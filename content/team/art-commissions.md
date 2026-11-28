@@ -42,3 +42,12 @@ read as what it is at both.
 - **Size:** about 40×36 px at 2x.
 - **Style:** one low lean-to of poles and brush matching the scene's own lean-to: warm wood, dark brush, a little
   ground shadow.
+
+## World map: a marker stamp (D-175)
+
+- **Status:** needed for `p_marker` (week four's place, not yet in content) and for `p_marker_hill`, which shows the
+  `crossing` stamp as a stand-in until this arrives.
+- **What:** a marker stamp, a new `Stamp` kind `marker` (`map_entries.Stamp`, `map_models.Stamp`) with its variants
+  under `$ASHFALL_ASSETS/art/map/marker/`, made by `tools/mapstamps.py` like the rest.
+- **Style:** the Widman 2.1 pack's engraved ink at its own line weight. The page uses only the alpha and fills it with
+  its ink, so draw it as a black mask on transparent. About the size of one `crossing` variant; two or three variants.
