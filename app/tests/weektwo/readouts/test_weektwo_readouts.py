@@ -5,6 +5,7 @@ first and the counting's parts before the visit readouts that reuse them. A chan
 from collections import Counter
 
 import pytest
+from _pytest.mark import ParameterSet
 
 from tests import readout_snapshot as rs
 from tests.daythree import counters
@@ -114,11 +115,15 @@ def test_a_day_thirty_one_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-thirtyone-{name}", report.route_text("thirtyone", name, *week_days))
 
 
-THIRTY_THREE_B = {"typical": "thirtythree-typical-b", "whenever": "thirtythree-whenever-b"}
-THIRTY_THREE_ROUTES = [pytest.param(("thirtythree", r), r, id=r, marks=[pytest.mark.weektwo_shard(THIRTY_THREE_B[r])] if r in THIRTY_THREE_B else [])
-                       for r in report.ROUTES]
-"""Day thirty-three's readout plays, the typical and whenever readers in a shard each of their own beside the shard that plays
-the route's checks: a shard's wall time is its one play's builds and readings in series (tools/weektwo_shards.py NIGHTLY_ONLY)."""
+def thirty_three(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day thirty-three's readout plays; those of `in_b`'s routes run in the named shard, which also runs the goals walk that
+    builds the play (checks/test_weektwo_goals.py), so a readout's setup is not on top of the build's (a 600 s ceiling)."""
+    return [pytest.param(("thirtythree", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+THIRTY_THREE_ROUTES = thirty_three({"whenever": "thirtythree-whenever-b"})
+THIRTY_THREE_PACING = thirty_three({"typical": "thirtythree-typical-b", "whenever": "thirtythree-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -126,7 +131,7 @@ def test_a_day_thirty_three_route_readout_is_reported(week_days: Days, name: str
     rs.check(f"weektwo-thirtythree-{name}", report.route_text("thirtythree", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", THIRTY_THREE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
