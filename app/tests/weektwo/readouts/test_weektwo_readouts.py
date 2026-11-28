@@ -5,6 +5,7 @@ first and the counting's parts before the visit readouts that reuse them. A chan
 from collections import Counter
 
 import pytest
+from _pytest.mark import ParameterSet
 
 from tests import readout_snapshot as rs
 from tests.daythree import counters
@@ -114,14 +115,23 @@ def test_a_day_thirty_one_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-thirtyone-{name}", report.route_text("thirtyone", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", [(("thirtythree", r), r) for r in report.ROUTES], indirect=["week_days"],
-                         ids=report.ROUTES)
+def thirty_three(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day thirty-three's readout plays; those of `in_b`'s routes run in the named shard, which also runs the goals walk that
+    builds the play (checks/test_weektwo_goals.py), so a readout's setup is not on top of the build's (a 600 s ceiling)."""
+    return [pytest.param(("thirtythree", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+THIRTY_THREE_ROUTES = thirty_three({"whenever": "thirtythree-whenever-b"})
+THIRTY_THREE_PACING = thirty_three({"typical": "thirtythree-typical-b", "whenever": "thirtythree-whenever-b"})
+
+
+@pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
 def test_a_day_thirty_three_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-thirtythree-{name}", report.route_text("thirtythree", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", [(("thirtythree", r), r) for r in report.ROUTES], indirect=["week_days"],
-                         ids=report.ROUTES)
+@pytest.mark.parametrize("week_days, name", THIRTY_THREE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -209,6 +219,7 @@ def test_day_thirty_ones_visit_readout_is_reported(thirtyone_counts: Counts, thi
                                                cap_lines(thirtyone_counts[0], verdicts.CHAPTERS["thirtyone"])))
 
 
+@pytest.mark.weektwo_shard("thirtythree-typical-b")
 def test_day_thirty_threes_visit_readout_is_reported(thirtythree_counts: Counts, thirtythree_marks: dict[str, str]):
     assert len(thirtythree_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-thirtythree", chapter_text("thirtythree", thirtythree_counts[1], thirtythree_marks,
