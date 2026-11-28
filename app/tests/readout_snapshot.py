@@ -48,9 +48,16 @@ class ReadoutChanged(UserWarning):
     """Today's readout differs from the committed text: the test warns; the job fails after uploading it."""
 
 
+BY_CHAPTER = ("weektwo",)
+"""Packages whose readouts are grouped again by the chapter their name carries: `weektwo-eight-sharp` is in weektwo/eight."""
+
+
 def group(name: str) -> str:
-    """The subdirectory of readouts/ holding readout `name` (a package's name, or its name then `-` and more)."""
-    package = name.split("-")[0]
+    """The subdirectory of readouts/ holding readout `name` (a package's name, or its name then `-` and more). The only
+    place a readout's name becomes a place: the writer, the checker, the pull and the staleness check all go through it."""
+    package, _, rest = name.partition("-")
+    if package in BY_CHAPTER and rest:
+        return f"{package}/{rest.split('-')[0]}"
     return GROUPS.get(package, package)
 
 
@@ -91,7 +98,7 @@ def write(name: str, text: str, root: Path = DIR) -> Path:
 
 def stray(package: str, names: tuple[str, ...], root: Path = DIR) -> tuple[list[str], list[str]]:
     """(committed files of `package` no readout writes, readouts of `package` with no committed file)."""
-    have = {f.stem for f in (root / group(package)).glob("*.txt") if f.stem == package or f.stem.startswith(package + "-")}
+    have = {f.stem for f in (root / group(package)).rglob("*.txt") if f.stem == package or f.stem.startswith(package + "-")}
     return sorted(have - set(names)), sorted(set(names) - have)
 
 

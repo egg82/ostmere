@@ -23,9 +23,6 @@
  "app/tests/daytwo": {
   "files": 22
  },
- "app/tests/readouts/weektwo": {
-  "files": 67
- },
  "app/tests/rules/content": {
   "files": 21
  },
