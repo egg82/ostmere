@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.engine import QUANTITY_SCALE as Q, CardId, InvalidRulesError, StoreId
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "trips" / "fighting_trip.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "trips" / "fighting_trip.toml"
 TWIN_ADDS = 'outcome = { stores = [{ store = "t3_ore", items = 2 }, { store = "t3_trips", items = 1 }] }'
 DIG_MAKES = 'work_s = 7200\noutcome = { stores = [{ store = "t3_ore", items = 1 }] }'
 

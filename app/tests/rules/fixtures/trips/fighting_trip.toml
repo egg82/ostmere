@@ -1,4 +1,4 @@
-# A test chapter merged onto the opening alone (tests/rules/loaders/test_fighting_trip_loader.py): a region opened by a
+# A test chapter merged onto the opening alone (tests/rules/loaders/fights/test_fighting_trip_loader.py): a region opened by a
 # beat, its clock a store a standing fills; a trip on the hands that fights a threat on the hands' side and keeps its
 # count as its fight's `fought` (rising on every walk, won or lost), its makes on the won share; its town twin, which
 # does not fight and adds the same one to the count; a dig card pair on an existing skill; finds on the count and the

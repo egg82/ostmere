@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine import QUANTITY_SCALE as Q
 from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chains" / "second_group.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chains" / "second_group.toml"
 
 
 def edited(tmp_path: Path, *edits: tuple[str, str]) -> Path:

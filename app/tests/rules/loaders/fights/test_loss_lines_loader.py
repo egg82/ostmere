@@ -9,7 +9,7 @@ from ashfall_app.rules.entries.entries import UnlockEntry
 from ashfall_app.rules.checks.cards.loss_checks import check_loss_order
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "loss_lines.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "loss_lines.toml"
 TEXT = FIXTURE.read_text()
 POOL_FIGHT = 'lost = "t_lost_pool", loss_pool'
 FIELDS = ('loss_pool = ["t_l_pool_1", "t_l_pool_2", "t_l_pool_3", "t_l_pool_4", "t_l_pool_5", "t_l_pool_6"], loss_notes = ["t_n_pool_1", "t_n_pool_2", "t_n_pool_3"], '
