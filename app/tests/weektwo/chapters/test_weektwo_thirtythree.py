@@ -37,11 +37,15 @@ def told() -> frozenset[TriggerId]:
     return frozenset(TriggerId(t.id) for t in o.triggers if any(o.line_kinds.get(k) == "story" for k in t.outcome.line_keys))
 
 
+def told_between(before: Save, after: Save, p: DayTwoPlayer) -> set[str]:
+    """The triggers that tell a moment, fired between two saves of one play."""
+    ids = [t.id for t in p.rules.triggers]
+    return {str(i) for i, a, b in zip(ids, before.fired, after.fired) if b and not a and i in told()}
+
+
 def told_after(save: Save, p: DayTwoPlayer) -> set[str]:
     """The triggers that tell a moment, fired in PAST_EDGE_S of `save` played on with nobody deciding."""
-    later = advance(save, p.rules, save.time + PAST_EDGE_S)
-    ids = [t.id for t in p.rules.triggers]
-    return {str(i) for i, a, b in zip(ids, save.fired, later.fired) if b and not a and i in told()}
+    return told_between(save, advance(save, p.rules, save.time + PAST_EDGE_S), p)
 
 
 def test_a_save_from_day_thirty_ones_end_loads_under_day_thirty_three_and_plays_on(rebased_thirtyone: Rebased):
@@ -82,10 +86,12 @@ def test_the_route_answers_the_last_job_its_way(thirtythree_route: Route):
 @pytest.mark.parametrize("thirtythree_route", ["typical"], indirect=True)
 def test_nothing_past_y15_tells_another_moment(thirtythree_route: Route):
     """Played on three days from Y15's visit with nobody deciding, no trigger with a story line fires: the end card is the
-    last thing written. The control: from B24's visit the same play-on tells day thirty-three's moments."""
+    last thing written. The control, read from the route's own play with no second play-on: between B24's visit and Y15's
+    the same reading tells day thirty-three's moments (that a play-on with nobody deciding fires them is the rebased
+    save's test above)."""
     _, p = thirtythree_route
     assert told_after(p.save, p) == set()
-    assert {"t_y12", "t_y13"} <= told_after(v1.exit_save(p, verdicts.THIRTY_ONE), p)
+    assert {"t_y12", "t_y13"} <= told_between(v1.exit_save(p, verdicts.THIRTY_ONE), p.save, p)
 
 
 def test_every_chip_shown_in_day_thirty_three_has_a_cure(thirtythree_cures: list[str]):

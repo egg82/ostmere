@@ -141,10 +141,10 @@ def counts(p: DayTwoPlayer, chapter: Later = EIGHT, decided: Decided | None = No
 
 def absences(p: DayTwoPlayer, chapter: Later) -> list[tuple[str, list[str]]]:
     """(label, what opened) for each absence between two of the chapter's visits, counted between the saves the play
-    passed through (daytwo/checks.py's reading)."""
+    passed through (daytwo/checks.py's reading), a trigger counting when its outcome tells a line."""
     first, last = v1.span(p, chapter)
     vs, back = p.visits[first - 1:last], returns(p)
-    return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start]))
+    return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start], told=True))
             for a, b in zip(vs, vs[1:]) if a.exit is not None and b.start in back]
 
 

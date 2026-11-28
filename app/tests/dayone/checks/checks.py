@@ -155,9 +155,11 @@ def absence_unlocks(rules: Rules, exit_save: Save, span: int = DAY_FORWARD_S) ->
     return unlocks_between(rules, exit_save, advance(exit_save, rules, exit_save.time + span))
 
 
-def unlocks_between(rules: Rules, exit_save: Save, later: Save) -> list[str]:
-    """absence_unlocks between two saves of one play: what opened from `exit_save` to `later` with nobody deciding."""
-    fired = [t for t, a, b in zip(rules.triggers, exit_save.fired, later.fired) if b and not a]
+def unlocks_between(rules: Rules, exit_save: Save, later: Save, told: bool = False) -> list[str]:
+    """absence_unlocks between two saves of one play: what opened from `exit_save` to `later` with nobody deciding.
+    `told` keeps only the triggers whose outcome carries a line: a moment is something the player is told."""
+    fired = [t for t, a, b in zip(rules.triggers, exit_save.fired, later.fired)
+             if b and not a and (t.outcome.lines or not told)]
     found = [f"trigger {t.id}" for t in one_per_moment(t for t in fired if opens(rules, t.outcome.unlocks, later, exit_save))]
     done_before = {c.card: c.work.start_value for c in exit_save.cards}
     for c in rules.cards:

@@ -7,8 +7,8 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.engine import (
-    AfterTime, AtLeast, Blocker, CardId, EntryId, NoteId, Outcome, StoreId, StoreValue, TriggerDef, TriggerId, Unlock,
-    UnlockKind, new_save, view,
+    AfterTime, AtLeast, Blocker, CardId, EntryId, LineKey, NoteId, Outcome, StoreId, StoreValue, TriggerDef, TriggerId, Unlock,
+    UnlockKind, advance, new_save, view,
 )
 from tests.dayone.checks import checks
 from tests.dayone.checks.bands import B3_CARD, b3_relative, presence_steps
@@ -125,6 +125,21 @@ def test_a_day_away_counts_each_new_opening_once():
     assert "trigger t_planted" in found and "trigger t_twin" not in found   # the same condition: one moment
     split = replace(more, triggers=(*more.triggers, replace(twin, when=AfterTime(101))))
     assert "trigger t_twin" in checks.absence_unlocks(split, new_save(split))   # a moment apart counts on its own
+
+
+def test_a_moment_is_told_only_when_its_trigger_carries_a_line():
+    """With `told`, an absence counts the triggers whose outcome has lines: a planted trigger opening a card with no
+    line is bookkeeping and is left out, the same opening with a line is counted, and both count without `told`."""
+    rules = opening_rules()
+    open_card = (Unlock(UnlockKind.CARD, CardId("rest")),)
+    quiet = TriggerDef(TriggerId("t_quiet"), AfterTime(100), Outcome(unlocks=open_card))
+    lined = TriggerDef(TriggerId("t_lined"), AfterTime(101), Outcome(unlocks=open_card, lines=(LineKey("l_planted"),)))
+    more = replace(rules, triggers=(*rules.triggers, quiet, lined))
+    start = new_save(more)
+    later = advance(start, more, start.time + checks.DAY_FORWARD_S)
+    assert {"trigger t_quiet", "trigger t_lined"} <= set(checks.unlocks_between(more, start, later))
+    told = checks.unlocks_between(more, start, later, told=True)
+    assert "trigger t_lined" in told and "trigger t_quiet" not in told
 
 
 def test_a_journal_entry_and_a_note_each_count_as_something_opened():
