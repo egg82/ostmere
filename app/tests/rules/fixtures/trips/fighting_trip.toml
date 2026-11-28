@@ -1,10 +1,27 @@
-# A test chapter merged after the shipped chapters (tests/rules/loaders/test_fighting_trip_loader.py): a region opened by a
+# A test chapter merged onto the opening alone (tests/rules/loaders/test_fighting_trip_loader.py): a region opened by a
 # beat, its clock a store a standing fills; a trip on the hands that fights a threat on the hands' side and keeps its
 # count as its fight's `fought` (rising on every walk, won or lost), its makes on the won share; its town twin, which
 # does not fight and adds the same one to the count; a dig card pair on an existing skill; finds on the count and the
 # clock. Not story: the ids and words are the tests' own. The planted variants are edits of this file.
 version = 1
 end_feature = "t3_find"
+
+[[lanes]]
+id = "t3_helper"
+label_key = "t3_l_helper"
+ruled = true
+told = "line"
+
+# The post's store, made by a standing that never runs out.
+[[stores]]
+id = "t3_post"
+label_key = "t3_s_post"
+cap_items = 24
+
+[[standing]]
+id = "t3_carts"
+label_key = "t3_a_carts"
+makes = [{ store = "t3_post", items_per_hour = 2 }]
 
 [[sides]]
 id = "t3_walker"
@@ -52,9 +69,9 @@ presentation = "action"
 label_key = "t3_c_walk"
 upside_key = "t3_up_walk"
 work_s = 7200
-skill = "wayfinding"
+skill = "scavenging"
 xp_per_hour = 360
-inputs = [{ store = "post_stores", items = 2 }]
+inputs = [{ store = "t3_post", items = 2 }]
 outcome = { stores = [{ store = "t3_ore", items = 2 }] }
 fight = { side = "t3_walker", threat = "t3_crawler", lost = "t3_lost", fought = "t3_trips" }
 
@@ -62,13 +79,13 @@ fight = { side = "t3_walker", threat = "t3_crawler", lost = "t3_lost", fought = 
 id = "{lane}_t3_walk"
 site = { no_site = "the tests' own" }
 twin_of = "t3_walk"
-lanes = ["n1", "n2"]
+lanes = ["t3_helper"]
 kinds = []
 presentation = "action"
 label_key = "t3_c_walk"
 upside_key = "t3_up_walk"
 work_s = 28800
-inputs = [{ store = "post_stores", items = 2 }]
+inputs = [{ store = "t3_post", items = 2 }]
 outcome = { stores = [{ store = "t3_ore", items = 2 }, { store = "t3_trips", items = 1 }] }
 
 [[cards]]
@@ -86,7 +103,7 @@ outcome = { stores = [{ store = "t3_ore", items = 1 }] }
 id = "{lane}_t3_dig"
 site = { no_site = "the tests' own" }
 twin_of = "t3_dig"
-lanes = ["n1", "n2"]
+lanes = ["t3_helper"]
 kinds = []
 presentation = "action"
 label_key = "t3_c_dig"
@@ -97,15 +114,18 @@ outcome = { stores = [{ store = "t3_ore", items = 1 }] }
 [[features]]
 id = "t3_find"
 
+[[features]]
+id = "combat"
+
 [[triggers]]
 id = "t3_opens"
-when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "walk_hill", value = 1 }
-outcome = { unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "action", id = "t3_hours" }, { unlock_kind = "store", id = "t3_ore" }, { unlock_kind = "card", id = "t3_walk" }, { unlock_kind = "card", id = "n1_t3_walk" }, { unlock_kind = "card", id = "n2_t3_walk" }] }
+when = { test = "after_time", value = 3600 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "action", id = "t3_hours" }, { unlock_kind = "action", id = "t3_carts" }, { unlock_kind = "store", id = "t3_post" }, { unlock_kind = "store", id = "t3_ore" }, { unlock_kind = "card", id = "t3_walk" }, { unlock_kind = "card", id = "t3_helper_t3_walk" }] }
 
 [[triggers]]
 id = "t3_first_walk"
 when = { test = "at_least", subject_kind = "store", id = "t3_trips", value = 1 }
-outcome = { unlocks = [{ unlock_kind = "card", id = "t3_dig" }, { unlock_kind = "card", id = "n1_t3_dig" }, { unlock_kind = "card", id = "n2_t3_dig" }] }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t3_dig" }, { unlock_kind = "card", id = "t3_helper_t3_dig" }] }
 
 [[triggers]]
 id = "t3_finds"
@@ -120,6 +140,9 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 outcome = { unlocks = [] }
 
 [text]
+t3_l_helper = "Helper"
+t3_s_post = "Post stores"
+t3_a_carts = "Carts"
 t3_side_walker = "The walker"
 t3_threat_crawler = "Crawler"
 t3_s_clock = "Region hours"
