@@ -1,4 +1,4 @@
-// The text keys of the Rules tab and the condition editor (ui/rules/rules.ts, ui/condition/condition.ts, ui/rules/rulewhy.ts; contract/dry-rules.txt, "Dry rules"),
+// The text keys of the Rules tab and the condition editor (ui/rules/rules.ts, ui/condition/condition.ts, ui/rules/rulewhy.ts; contract/goals/dry-rules.txt, "Dry rules"),
 // merged into `UI`, game/page/text.ts.
 export const RULE_KEYS = {
   ruleFull: "ui.rule.full", // in the place of the New rule button once the rules hold Content.limits.max_orders

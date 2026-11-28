@@ -1,4 +1,4 @@
-// A working's reach on its face (contract/spells.txt, "SPELLS"): "reaches up to 3" under its tap, the number a button
+// A working's reach on its face (contract/fights/spells.txt, "SPELLS"): "reaches up to 3" under its tap, the number a button
 // that opens the reach's sources, the base first, as a strength's do (ledger/strength.ts). Drawn from View.chains as
 // served: the page never works out a reach, a due count or a chain's length.
 import type { Chain, View } from "../../api/types";

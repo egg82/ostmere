@@ -61,20 +61,20 @@ class Card(BaseModel):
     cuts_in: bool
     """A tap now starts it although its lane is busy: a glowing step not yet done, while the hands run a task the queue
     or a rule starts again once it lands, or a cure for a chip shown now, while the hands run a task that is not one
-    (contract/cut-in.txt, "Cut-in")."""
+    (contract/time/cut-in.txt, "Cut-in")."""
     speed: int
     """Work units per second a tap started now runs at: bar_total / speed is one whole completion's time, whatever the
     bar holds (tap_s is the rest of the current one); 0 when tap_s is null."""
     spent_store: str | None
     """The store a spent card is stopped on; null unless run is spent."""
     gained: list[SpentShare]
-    """What each spent card of its mix on its lane gives it now, in mix order; empty when none (contract/spent.txt, "SPENT")."""
+    """What each spent card of its mix on its lane gives it now, in mix order; empty when none (contract/cards/spent.txt, "SPENT")."""
     crew: int | None
-    """A group card's free members now (contract/groups.txt, "GROUPS"); null on a card of no pooled lane. While above 0,
+    """A group card's free members now (contract/town/groups.txt, "GROUPS"); null on a card of no pooled lane. While above 0,
     share_bp and gained are the totals over those members; 0 with no free member."""
     full_store: str | None
     """The store a full pause stopped the card on: every store it fills is full, so it keeps its inputs until one has
-    room (contract/full-output.txt, "FULL OUTPUT"); null on any other card. Its run is paused."""
+    room (contract/cards/full-output.txt, "FULL OUTPUT"); null on any other card. Its run is paused."""
 
 
 class CompletedCard(BaseModel):

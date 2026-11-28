@@ -1,4 +1,4 @@
-"""A cast is for good (api/contract/casting.txt, "CASTING", "The pick" last paragraph): later counts, a later lane's
+"""A cast is for good (api/contract/town/casting.txt, "CASTING", "The pick" last paragraph): later counts, a later lane's
 joining and the cast lane's leaving move nothing, and a rebase keeps a held cast or makes the cast at its own instant.
 Written blind from that part."""
 from pathlib import Path

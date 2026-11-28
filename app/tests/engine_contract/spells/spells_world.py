@@ -1,4 +1,4 @@
-"""Fixtures and a model for the chain contract tests (engine/design/spells.txt, "SPELLS"; api/contract/spells.txt), built
+"""Fixtures and a model for the chain contract tests (engine/design/spells.txt, "SPELLS"; api/contract/fights/spells.txt), built
 from those two parts and the engine's public names alone.
 
 One side and one wolf threat of `members` members; a standing fight RAID on it, `PER_HR` fights an hour, with the fought,

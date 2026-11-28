@@ -1,4 +1,4 @@
-Wrong implementations of SPELLS (engine/design/spells.txt, "SPELLS"; api/contract/spells.txt, "SPELLS"), to plant one at a
+Wrong implementations of SPELLS (engine/design/spells.txt, "SPELLS"; api/contract/fights/spells.txt, "SPELLS"), to plant one at a
 time in a scratch copy; a test written blind from those parts alone must go red for each. `@kills(row)` on a test claims
 the row. Run:
   python -m tools.mutate_suite spells --run

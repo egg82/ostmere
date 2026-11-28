@@ -1,4 +1,4 @@
-"""The content's fight and find infos, from the rules' fights and the opening's entries (contract/fights.txt, "FIGHTS")."""
+"""The content's fight and find infos, from the rules' fights and the opening's entries (contract/fights/fights.txt, "FIGHTS")."""
 from ... import engine as e
 from ...rules.entries.entries import CardEntry, FightEntry
 from ...rules.schema import Opening
@@ -25,7 +25,7 @@ def find_infos(o: Opening) -> list[cm.FindInfo]:
 
 
 def chain_info(c: CardEntry) -> ChainInfo | None:
-    """A working's chain as the page reads it (contract/spells.txt, "SPELLS")."""
+    """A working's chain as the page reads it (contract/fights/spells.txt, "SPELLS")."""
     if c.chain is None:
         return None
     return ChainInfo(runner=c.chain.runner, link_line_keys=list(c.chain.link_line_keys))

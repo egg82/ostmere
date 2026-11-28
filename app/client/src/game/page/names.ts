@@ -1,7 +1,7 @@
-// The text table with its name slots filled (contract/text-and-numbers.txt, "Text and numbers").
+// The text table with its name slots filled (contract/wire/text-and-numbers.txt, "Text and numbers").
 import type { Content } from "../../api/types";
 
-/** The text table with every person's name slot and each find's `{found}` slot filled (contract/text-and-numbers.txt, "Text and
+/** The text table with every person's name slot and each find's `{found}` slot filled (contract/wire/text-and-numbers.txt, "Text and
  * numbers", {<lane>}, {found}): the lane's name_key text, lowercased in a line as the lines' voice writes it; the
  * amount a find found, in whole items. Any other slot is left for fill(). */
 export function named(content: Content): { table: Map<string, string>; names: Map<string, string>; lines: Set<string> } {

@@ -45,7 +45,7 @@ export const UI = {
   reach: "ui.card.reach", // "{store} {have}, next reach at {n}": the store a reach stake fills, against its next stop
   opensIn: "ui.card.opens_in", // "{d}": the foot of a card waiting to open, apart from a running card's bare timer
   takesNothing: "ui.card.takes_nothing", // a card that takes from no store: its only price is its share of time
-  noRoom: "ui.card.no_room", // "{store}": a full-paused card's face: every store it fills is full (contract/full-output.txt, "FULL OUTPUT")
+  noRoom: "ui.card.no_room", // "{store}": a full-paused card's face: every store it fills is full (contract/cards/full-output.txt, "FULL OUTPUT")
   needsStep: "ui.card.needs_step", // "{card} {have}/{n}": a card held back by another card's completions
   ledgerHeading: "ui.heading.ledger",
   ledgerYours: "ui.ledger.yours", // the ledger's group of the player's own stores
@@ -267,7 +267,7 @@ export class Text {
     this.roles = new Roles(content, t.names, t.lines);
   }
 
-  /** The roles cast in this view (contract/casting.txt, "CASTING"): each role's slot reads its person's name from now on. */
+  /** The roles cast in this view (contract/town/casting.txt, "CASTING"): each role's slot reads its person's name from now on. */
   cast(unlocked: readonly { category: string; id: string }[]): void {
     this.roles.cast(unlocked);
   }

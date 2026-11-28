@@ -1,4 +1,4 @@
-"""What the content serves of a cast (api/contract/casting.txt, "CASTING", "Served"): Content.cast_infos, one CastInfo per
+"""What the content serves of a cast (api/contract/town/casting.txt, "CASTING", "Served"): Content.cast_infos, one CastInfo per
 role cast by any outcome in content order, its lanes the role's candidates in declared order with the feature each cast
 unlocks. Written blind from that part."""
 from pathlib import Path

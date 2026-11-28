@@ -18,7 +18,7 @@ const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.str
 const canon = (x: unknown): string => JSON.stringify(x, (_, v: unknown) => (v !== null && typeof v === "object" && !Array.isArray(v)
   ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v));
 
-/** A condition with its share flags written out: one left out is false (contract/endpoints.txt, "Share levels"). */
+/** A condition with its share flags written out: one left out is false (contract/wire/endpoints.txt, "Share levels"). */
 const filled = (c: Condition): Condition => (c.kind === "after_time" ? c
   : { ...c, value_of_cap: c.value_of_cap ?? false, release_of_cap: c.release_of_cap ?? false });
 

@@ -50,7 +50,7 @@ CHOICES (held speed)
 - View: View.held lists standing holders too, after the cards, in rules.standing order, with share_bp BP; HeldView's
   `card` field holds the runner's id (one namespace). The wire's Strength.sources serves a standing holder's side
   entry as a card's (source the runner id, share_bp BP). A HeldSpeed entry is on no strength, so it reaches the wire
-  only through the rates and work times it changes, and through CardInfo.change_bp (contract/text-and-numbers.txt, "upside_of").
+  only through the rates and work times it changes, and through CardInfo.change_bp (contract/wire/text-and-numbers.txt, "upside_of").
 - Codec: HeldSpeed joins the rules encoding's classes; a StandingDef's `while_running` is left out while empty, as a
   card's is, so rules that declare none keep their digest. No Save field, no manifest change, FORMAT unchanged.
 

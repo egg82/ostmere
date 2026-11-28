@@ -143,7 +143,7 @@ def test_a_moment_is_told_only_when_its_trigger_carries_a_line():
 
 
 def test_a_journal_entry_and_a_note_each_count_as_something_opened():
-    """api/contract/journal.txt, "JOURNAL": an entry and each of its notes are unlocks, so a day away that writes them is
+    """api/contract/town/journal.txt, "JOURNAL": an entry and each of its notes are unlocks, so a day away that writes them is
     counted. A planted note alone, an entry alone, and an entry with its note in one outcome (one moment) each report."""
     rules = opening_rules()
     base = checks.absence_unlocks(rules, new_save(rules))

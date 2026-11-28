@@ -1,4 +1,4 @@
-"""Who a role is cast to (api/contract/casting.txt, "CASTING", "The pick"): the lane whose own count is highest on the
+"""Who a role is cast to (api/contract/town/casting.txt, "CASTING", "The pick"): the lane whose own count is highest on the
 first pattern, ties going to the next pattern, then to the earliest declared. Written blind from that part; each test
 states its premise from the control (the same play with no cast), so a numbers slip shows there, not as a wrong winner."""
 from pathlib import Path

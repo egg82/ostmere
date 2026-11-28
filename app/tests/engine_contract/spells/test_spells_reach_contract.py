@@ -1,4 +1,4 @@
-"""The reach (engine/design/spells.txt, "SPELLS": Reach, Resolving, Read model; invariant 188; api/contract/spells.txt:
+"""The reach (engine/design/spells.txt, "SPELLS": Reach, Resolving, Read model; invariant 188; api/contract/fights/spells.txt:
 View.chains), written blind from those parts alone. A group of 60 at fought 10 makes 50 due, so a reach under 50 is the
 length."""
 from hypothesis import given, strategies as st

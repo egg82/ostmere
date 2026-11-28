@@ -1,4 +1,4 @@
-"""A role cast from per-lane counts (api/contract/casting.txt, "CASTING"): unit tests written beside the implementation.
+"""A role cast from per-lane counts (api/contract/town/casting.txt, "CASTING"): unit tests written beside the implementation.
 The blind contract tests are written elsewhere, from the contract alone."""
 from dataclasses import replace
 

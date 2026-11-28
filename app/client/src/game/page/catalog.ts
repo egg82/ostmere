@@ -78,17 +78,17 @@ export class Catalog {
     return kind;
   }
 
-  /** What writes a line, read from where its key is authored (contract/endpoints.txt, "Line causes"); null: nothing does. */
+  /** What writes a line, read from where its key is authored (contract/wire/endpoints.txt, "Line causes"); null: nothing does. */
   lineCause(key: string): LineCause | null {
     return this.lines.get(key)?.cause ?? null;
   }
 
-  /** A mention line's lane and way (contract/people.txt, "PEOPLE"); null for any other line. */
+  /** A mention line's lane and way (contract/town/people.txt, "PEOPLE"); null for any other line. */
   mention(key: string): Mention | null {
     return this.lines.get(key)?.mention ?? null;
   }
 
-  /** The line tells a person told by a line joining or leaving (contract/people.txt, "PEOPLE"). */
+  /** The line tells a person told by a line joining or leaving (contract/town/people.txt, "PEOPLE"). */
   tellsPerson(key: string): boolean {
     return this.lines.get(key)?.person === true;
   }
@@ -130,7 +130,7 @@ export class Catalog {
     return this.cards.has(runner) ? this.cardLabel(runner) : this.laterLabel(this.content.standing_infos.find((a) => a.action === runner), view);
   }
 
-  /** A lane's label: the last of its later labels whose unlock `view` holds, else its own (contract/a-lane-run-by-rules.txt, "A lane run
+  /** A lane's label: the last of its later labels whose unlock `view` holds, else its own (contract/cards/a-lane-run-by-rules.txt, "A lane run
    * by rules"). */
   laneLabel(lane: string, view?: View): string {
     return this.laterLabel(this.lanes.get(lane), view);

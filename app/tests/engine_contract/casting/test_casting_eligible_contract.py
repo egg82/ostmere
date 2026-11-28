@@ -1,4 +1,4 @@
-"""Who may be cast (api/contract/casting.txt, "CASTING", "The pick" steps 1 and 2, and the order of an outcome's parts):
+"""Who may be cast (api/contract/town/casting.txt, "CASTING", "The pick" steps 1 and 2, and the order of an outcome's parts):
 a candidate that has joined, has not left and holds no cast feature; a lane that joins in the cast's own outcome is
 eligible. Written blind from that part."""
 from pathlib import Path

@@ -35,7 +35,7 @@ coming. Nobody starves because you were at work; thin rations are flavour, never
 How these parts stand today, moved from their rows in `systems.md`.
 
 Combat: planned in `docs/design/combat-plan.md`; interface in `engine/design/`, "FIGHTS", and
-`app/ashfall_app/api/contract/fights.txt`, "FIGHTS". A fight (side, threat, what a loss costs) sits on a card the player runs
+`app/ashfall_app/api/contract/fights/fights.txt`, "FIGHTS". A fight (side, threat, what a loss costs) sits on a card the player runs
 or a standing action that runs alone; odds are Modifiers entries from the two strengths, losses are flows, and the
 region's ramp is triggers on a clock store. No Save field, event kind or verb: a fight is never an event, and the
 engine keeps exact counts of fights and losses in tally stores. Only the schedule is a policy worth A/B; preparation
@@ -43,13 +43,13 @@ decides, chance shows (which fight the chronicle calls lost is the chronicle's).
 (a watch, a guard) says so on its face, where its share is set, and is listed with its share in that side's strength;
 a later chapter may add another side to the entries a card already holds (`pacing.md`, "A sink shows what it buys").
 A wounded store (one a lost fight adds to, like hurt) is a level the player sees, in whole items rounded up, never a
-cost in units; the server serves it as `View.levels`, off the ledger (`contract/fights.txt`, "FIGHTS").
+cost in units; the server serves it as `View.levels`, off the ledger (`contract/fights/fights.txt`, "FIGHTS").
 
 Workings are made from parts: a few axes the content names combine into many workings, so what a player learns about
 one part carries to every working that uses it. They are never a fixed list unlocked one by one.
 
 Chains: a threat the content marks as a group (`members` of 2 or more, fought one after another) can be reached by a
-working's chain (interface in `engine/design/`, "SPELLS", and `app/ashfall_app/api/contract/spells.txt`, "SPELLS").
+working's chain (interface in `engine/design/`, "SPELLS", and `app/ashfall_app/api/contract/fights/spells.txt`, "SPELLS").
 Fights stay flows: "due" is read from the standing fight's own tallies, the members of the group now under way still
 to be fought. At each completion the working resolves min(due, reach) of them in one instant, each a won fight with
 its own line, counted in a chained tally beside fought and lost; the reach is shown on the card before the tap and

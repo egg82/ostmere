@@ -1,4 +1,4 @@
-"""The loader's refusals and acceptances for a cast (api/contract/casting.txt, "CASTING", "Content" and "Loader
+"""The loader's refusals and acceptances for a cast (api/contract/town/casting.txt, "CASTING", "Content" and "Loader
 refusals"). Written blind from that part; the plain chapter loads in every test (the control the refusal edits)."""
 from pathlib import Path
 

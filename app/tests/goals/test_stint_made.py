@@ -1,4 +1,4 @@
-"""What a goal stint's save gained while it ran (contract/rule-runs.txt, "RULE RUNS", "Made"; "GOAL STINTS"): the engine reports
+"""What a goal stint's save gained while it ran (contract/cards/rule-runs.txt, "RULE RUNS", "Made"; "GOAL STINTS"): the engine reports
 the levels of the stores the stint's mix makes when the stint starts and when it lands, and the saves layer carries the
 start levels on the entry, turns the pair into `made` at the landing, and stores both."""
 import dataclasses

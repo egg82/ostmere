@@ -1,4 +1,4 @@
-"""Rule guards and fallbacks over the wire (contract/endpoints.txt, "Rule guards"; docs/design/rule-guards.md, "The saved shape"):
+"""Rule guards and fallbacks over the wire (contract/wire/endpoints.txt, "Rule guards"; docs/design/rule-guards.md, "The saved shape"):
 an Order carries `unless` and `or_else`, the View serves `order_guards`, `order_doing` and the state `paused`, and a rule
 with neither encodes and reads as it did before. Run through the wire models and the engine on the shipped rules."""
 import json
