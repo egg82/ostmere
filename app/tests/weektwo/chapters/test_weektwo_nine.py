@@ -1,4 +1,4 @@
-"""Week two's checks on its played routes through day nine (docs/design/week-two-plan.md, item 13; verdicts.py): each of
+"""Week two's checks on its played routes through day nine (docs/design/weeks/week-two-plan.md, item 13; verdicts.py): each of
 day nine's push routes plays from B9's visit to B10's; away from the
 chapter's end no gathered store loses over half its making to its cap; the babysitter ends no further ahead than the
 whenever player from B9's visit to an hour past B10; and typical's save at day eight's end, written under the rules

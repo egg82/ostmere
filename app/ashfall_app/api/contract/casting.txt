@@ -1,4 +1,4 @@
-CASTING (docs/design/week-five-plan.md, item 3; blind tests from this section alone, item 4)
+CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this section alone, item 4)
   A story moment may give a role to one person, chosen by what each did: the lane whose person did most of one kind of
   work holds the role from then on, and a text may name them as {<role>}. A role is cast once, by an outcome, at that
   outcome's instant, from counts the save holds then. What the cast is: one more feature unlock (the unlock set only

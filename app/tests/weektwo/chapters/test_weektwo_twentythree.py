@@ -1,4 +1,4 @@
-"""Day twenty-three's checks on its played routes (docs/design/week-four-plan.md, items 3, 7 and 10; verdicts.py): each
+"""Day twenty-three's checks on its played routes (docs/design/weeks/week-four-plan.md, items 3, 7 and 10; verdicts.py): each
 push route plays from B19's visit to B20's, week four's second chapter and the edge of written content; B20 lands at
 A39's finish, which opens at dawn 25; the post is built by its order card; O-book's book is made on the answer that
 queues it and on the one that only shows it, tapped later; every chip shown has a cure; the babysitter ends level with

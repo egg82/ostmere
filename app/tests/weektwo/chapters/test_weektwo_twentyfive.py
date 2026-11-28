@@ -1,4 +1,4 @@
-"""Day twenty-five's checks on its played routes (docs/design/week-four-plan.md, items 1, 6, 7 and 10; verdicts.py):
+"""Day twenty-five's checks on its played routes (docs/design/weeks/week-four-plan.md, items 1, 6, 7 and 10; verdicts.py):
 each push route plays from B20's visit to B21's, week four's third chapter and the edge of written content; the boar
 hunt runs in the mix from I8 and tells no loss before kept; both groups join, by either answer across the routes; the
 post's door lifts Camp 19; every chip shown has a cure; the babysitter ends level with the whenever player from the

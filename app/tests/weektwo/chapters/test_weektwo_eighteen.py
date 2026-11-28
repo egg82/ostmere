@@ -1,4 +1,4 @@
-"""Day eighteen's checks on its played routes (docs/design/week-three-plan.md, items 6 and 12; verdicts.py): each push
+"""Day eighteen's checks on its played routes (docs/design/weeks/week-three-plan.md, items 6 and 12; verdicts.py): each push
 route plays from B15's visit to B16's, the edge of written content; the arrivals the table draws join on either
 answer and B16 lands the morning after the fifteenth, past its sharp floor; every chip shown has a cure; the babysitter
 ends no further ahead than the whenever player from the visit before B15's to an hour past B16; and typical's save at

@@ -3,7 +3,7 @@
 Spoilers: this file is under `content/` and never shown to the owner. It picks up where `week-three.md` ends (T13, night
 21) and runs from the Still's turn at save time 504 h to the end of story day 28, the Still's last night, in four
 chapters. Numbers are targets unless `week-four-numbers.md` marks them measured; lines are written from
-`week-four-lines-brief.md`; engineering's side is `docs/design/week-four-plan.md` (spoiler-free). New canon is listed at
+`week-four-lines-brief.md`; engineering's side is `docs/design/weeks/week-four-plan.md` (spoiler-free). New canon is listed at
 the end as proposals (tentative until the lead confirms), new decisions as D-153 to D-170.
 
 Binding, carried: nothing is lost *because* the player was away (D-59); every return has something to spend and
@@ -113,7 +113,7 @@ holds smoked at 69.3 of 72 at 504 h; the simulator measures the cellar route too
 ramp, its first content use (D-138 holds: a clock store, no region state): at `r2_clock` ≥ 144 (six days in R2, about
 604 h on typical) the ash-boar's strength steps +25% ("boar sounders", `regions.md`, days 6-12).
 
-**6. "After week 3" (`docs/design/week-three-plan.md`).** The turn retires week three's chore rules (item 3 applies
+**6. "After week 3" (`docs/design/weeks/week-three-plan.md`).** The turn retires week three's chore rules (item 3 applies
 unchanged) and refills nothing of week three's pools: the beds, the deer and the ruin's beams stay spent, and D-125 hands
 their shares on. B18 opens week four with the floor above. The map gains a place per region reached: four this week.
 
@@ -523,7 +523,7 @@ authored field). No engine work: the engine already pays a lost fight as a waste
 
 What is new is three authored fields on a fight card's `fight` table, because nothing may be decided by matching a
 card's name: `loss_pool` (the pool its lost labels draw from), `loss_notes` (a journal note pool written per whole loss)
-and `on_loss_key` (its on-loss wording). The plan names them neutrally on purpose (`docs/design/week-four-plan.md`,
+and `on_loss_key` (its on-loss wording). The plan names them neutrally on purpose (`docs/design/weeks/week-four-plan.md`,
 item 1, "LOSS LINES"): `docs/` is the owner's, and whether the player can die is behind a spoiler the owner chose not
 to open (`open-questions.md`, 4). The loader refuses them on a town card, on a card with a town twin, on a standing
 fight, on a card whose `only_player` is not `"self"`, and on a card that can open before `kept` (`loss_after`).

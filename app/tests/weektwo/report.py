@@ -1,4 +1,4 @@
-"""The pacing simulator's report and readouts for a played route through day eight (docs/design/week-two-plan.md, item
+"""The pacing simulator's report and readouts for a played route through day eight (docs/design/weeks/week-two-plan.md, item
 1): the hours day eight's beats land, its visits with spend and decide (queuing a stage refused) per visit and per
 absence, the fights each runner fought and lost, the chapter's spine beats beside their target days, what each absence
 opens, and what the stores lose to their caps away from the chapter's end; the same for days nine, eleven, twelve,

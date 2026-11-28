@@ -3,7 +3,7 @@
 Spoilers: this file is under `content/` and never shown to the owner. It picks up where `week-four.md` ends (I13, night
 28) and runs from the Drift's second turn at save time 672 h to the end of story day 35, the Drift's last night, in four
 chapters. Numbers are targets unless `week-five-numbers.md` marks them measured; lines are written from
-`week-five-lines-brief.md`; engineering's side is `docs/design/week-five-plan.md` (spoiler-free). New canon is listed at
+`week-five-lines-brief.md`; engineering's side is `docs/design/weeks/week-five-plan.md` (spoiler-free). New canon is listed at
 the end as proposals (tentative until the lead confirms), new decisions as D-200 to D-220.
 
 Binding, carried: nothing is lost *because* the player was away (D-59); every return has something to spend and
@@ -83,7 +83,7 @@ raid and its latch; day thirty-three, a door opened by who you are, and the week
    the turn); what holds B23 is the season's morning on day 31 and the hair, which is a choice of where pelts go.
 4. **The repeatable cascade is a system; the first one is a story** (D-209, D-210). B23 is A42's finish, told (a beat's
    outcome carries no odds, as B20's death did). The working the player keeps is the Spells row's first slice
-   (`docs/design/week-five-plan.md`), and it lands beside the chapter, never in front of it.
+   (`docs/design/weeks/week-five-plan.md`), and it lands beside the chapter, never in front of it.
 5. **B24's gate is A43** (D-212), the player waking the house's ward, which waits on P5's eighth stage: P5 is the town's
    labour and timber, A43 the player's Arcana (`regions.md`, P5).
 6. **B25's gate: A44, B24 + 36 h, Wayfinding L2 and a floor** (D-213). Wayfinding 25 meets the same pre-calibration
@@ -382,7 +382,7 @@ fewer `post_stores` from B22 to night 35 than one that puts the tracker on the p
 of:** a risen notable (`cast.md`: "an authored role, cast per save from whoever is in town when its gate opens"), the
 first whose casting reads the save's own history. **Fits into:** People (notables, `name_key`, a later label), Unlocks
 (the cast is an only-growing fact, like a join), Catalogue (a town card expanded on every lane, each requiring its lane's
-cast). New: an outcome part that casts a role from per-lane card counts, and a role slot in text (`docs/design/
+cast). New: an outcome part that casts a role from per-lane card counts, and a role slot in text (`docs/design/weeks/
 week-five-plan.md`, item 3). Rejected: a fixed person (on a route where that lane never walked, the line "the one who
 had walked it most" would be false); a cast decided by a model (behaviour is never a model's); a new person for the role
 (the tracker rises; nobody arrives with the title).

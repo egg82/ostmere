@@ -1,4 +1,4 @@
-"""Week two's checks on its played routes through day twelve, to night 14 (docs/design/week-two-plan.md, item 13;
+"""Week two's checks on its played routes through day twelve, to night 14 (docs/design/weeks/week-two-plan.md, item 13;
 verdicts.py): each of day twelve's push routes plays from B11's visit to S4's, the edge of week two's content; dusk 14
 lands at 330 h on the calendar and S4 before B13's turn; the bear's hunts end with their pool; away from the chapter's
 end no gathered store loses over half its making to its cap; every chip shown has a cure; the babysitter ends no further

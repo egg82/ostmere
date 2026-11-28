@@ -1,4 +1,4 @@
-"""Day thirty-one's checks on its played routes (docs/design/week-five-plan.md, item 10; verdicts.py): each push route plays
+"""Day thirty-one's checks on its played routes (docs/design/weeks/week-five-plan.md, item 10; verdicts.py): each push route plays
 from B23's visit to B24's, week five's third chapter and the edge of written content; Y8, Y9, Y10, Y11 and A43 land before
 B24, and P5 is built to its last stage; every chip shown has a cure; the babysitter ends level with the whenever player
 from the visit before B23's to an hour past B24; and typical's save at day thirty's end, written under the rules without

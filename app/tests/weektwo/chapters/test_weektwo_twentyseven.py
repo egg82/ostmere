@@ -1,4 +1,4 @@
-"""Day twenty-seven's checks on its played routes (docs/design/week-four-plan.md, items 7, 10 and 14; verdicts.py): each
+"""Day twenty-seven's checks on its played routes (docs/design/weeks/week-four-plan.md, items 7, 10 and 14; verdicts.py): each
 push route plays from B21's visit to I13's, week four's last chapter and the edge of written content; I11, SL36, I12 and
 A40 land before I13, and I13 not before dusk 28; Lucy's last job is answered both ways across the routes; every chip
 shown has a cure; the babysitter ends level with the whenever player from the visit before B21's to an hour past I13;

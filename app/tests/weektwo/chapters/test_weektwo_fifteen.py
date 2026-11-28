@@ -1,4 +1,4 @@
-"""Day fifteen's checks on its played routes (docs/design/week-three-plan.md, items 6 and 12; verdicts.py): each push
+"""Day fifteen's checks on its played routes (docs/design/weeks/week-three-plan.md, items 6 and 12; verdicts.py): each push
 route plays from S4's visit to B14's, the edge of written content; B13 lands on the calendar; away from the chapter's
 end no gathered store loses over half its making to its cap; every chip shown has a cure; the babysitter ends no
 further ahead than the whenever player from the visit before S4's to an hour past B14; and typical's save at day
