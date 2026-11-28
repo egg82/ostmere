@@ -67,3 +67,22 @@ def test_every_package_names_a_report_module_with_names_of_its_own():
     for package in rs.PACKAGES:
         names = rs.module(package).NAMES
         assert names and all(n == package or n.startswith(package + "-") for n in names), package
+
+
+def test_a_weektwo_readout_lives_under_its_chapter(tmp_path: Path):
+    assert rs.path("weektwo-eight-sharp", tmp_path) == tmp_path / "weektwo" / "eight" / "weektwo-eight-sharp.txt"
+    assert rs.path("weektwo-eight", tmp_path) == tmp_path / "weektwo" / "eight" / "weektwo-eight.txt"
+    assert rs.path("weektwo-pacing-typical", tmp_path) == tmp_path / "weektwo" / "pacing" / "weektwo-pacing-typical.txt"
+    for name in ("weektwo-eight-sharp", "weektwo-nine", "weektwo-gone"):
+        rs.write(name, TEXT, tmp_path)
+    assert rs.stray("weektwo", ("weektwo-eight-sharp", "weektwo-nine", "weektwo-new"), tmp_path) == (
+        ["weektwo-gone"], ["weektwo-new"])
+
+
+def test_a_changed_weektwo_readout_is_written_under_its_chapter_in_the_artifact(tmp_path: Path,
+                                                                              monkeypatch: pytest.MonkeyPatch):
+    rs.write("weektwo-eight-sharp", TEXT, tmp_path)
+    monkeypatch.setenv(rs.OUT_ENV, str(tmp_path / "new"))
+    with pytest.warns(rs.ReadoutChanged):
+        rs.check("weektwo-eight-sharp", TEXT.replace("2", "0"), tmp_path)
+    assert (tmp_path / "new/weektwo/eight/weektwo-eight-sharp.txt").exists()

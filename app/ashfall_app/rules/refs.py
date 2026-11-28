@@ -170,13 +170,27 @@ def _check_condition(o: "Opening", ids: dict[str, list[str]], where: str, c: "Co
         fail(where, "release is on the wrong side of value")
 
 
-def _check_modifier(ids: dict[str, list[str]], where: str, m: "ModifierEntry") -> None:
+def _rate_lines(o: "Opening") -> dict[str, set[tuple[str, str]]]:
+    """Each runner's (flow, store) lines, as an engine RateRef names them: a card's make covers its outcome stores, its
+    cost its inputs."""
+    lines = {a.id: {("make", f.store) for f in a.makes} | {("cost", f.store) for f in a.costs} for a in o.standing}
+    for c in o.cards:
+        lines[c.id] = ({("make", f.store) for f in c.makes} | {("make", a.store) for a in c.outcome.stores}
+                       | {("cost", f.store) for f in c.costs} | {("cost", a.store) for a in c.inputs})
+    return lines
+
+
+def _check_modifier(ids: dict[str, list[str]], where: str, m: "ModifierEntry",
+                    lines: dict[str, set[tuple[str, str]]]) -> None:
     if m.target == "rate":
         need(where, "runner", m.id, ids["runner"])
         if m.flow is None or (m.flow == "xp") != (m.store is None):
             fail(where, "a rate modifier needs a flow, and a store unless the flow is xp")
         if m.store is not None:
             need(where, "store", m.store, ids["store"])
+            if (m.flow, m.store) not in lines[m.id]:
+                fail(where, f"aims at {m.id}'s {m.flow} of {m.store}, a line it does not have, so it would change "
+                     "nothing")
         return
     if m.flow is not None or m.store is not None:
         fail(where, f"a {m.target} modifier takes no flow or store")
@@ -196,8 +210,9 @@ def check_refs(o: "Opening") -> None:
     _check_fractions(o, ids)
     for where, c, is_gate in conditions(o):
         _check_condition(o, ids, where, c, is_gate)
+    lines = _rate_lines(o)
     for where, m in _modifiers(o):
-        _check_modifier(ids, where, m)
+        _check_modifier(ids, where, m, lines)
     for where, u in _unlocks(o):
         need(where, u.unlock_kind, u.id, _unlock_ids(ids, u.unlock_kind))
     holding = [a.id for a in (*o.standing, *o.cards) if a.while_running]

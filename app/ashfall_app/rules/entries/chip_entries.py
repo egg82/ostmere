@@ -14,6 +14,9 @@ class ChipEntry(Entry):
     off_line_keys: list[str] = []
     """Said in turn each time the chip stops showing, one a time (engine ChipDef.off_lines); a pool of at least
     pool_checks.MIN_POOL lines, or none."""
+    chore: bool = False
+    """A season's chore whose store a beat's standing makes, not the turn's (chores.py reads the turn's without it):
+    served as a chore, so it comes with the hint dot, and no order card answers it (choice-not-protection row 43)."""
     no_cure: bool = False
     """Shown with nothing the player can do about it, on purpose: the day-one gate that every chip shown has a cure
     (tests/dayone/fights/cures.py) passes it over."""

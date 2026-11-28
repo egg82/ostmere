@@ -35,3 +35,12 @@ def check_chip_card(o: "Opening", where: str, oc: "OrderCardEntry") -> None:
     if chip.off_line_keys:
         fail(f"chip {chip.id}", "has an order card and off_line_keys: the rule clears it every cycle and a line "
              "says each; say the first cure with a trigger instead")
+
+
+def check_not_a_chore(o: "Opening", where: str, oc: "OrderCardEntry") -> None:
+    """No order card answers a chip marked `chore`, by naming it or by a level on the store it watches: the chore's rule
+    is the player's to write (choice-not-protection row 43)."""
+    for marked in (c for c in o.chips if c.chore):
+        if oc.chip == marked.id or (marked.when.subject_kind, marked.when.id) == ("store", oc.store):
+            fail(where, f"answers chip {marked.id}, a chore: its rule is the player's to write, so no order card "
+                 "answers it (row 43)")

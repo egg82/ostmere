@@ -1,0 +1,113 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/test_upkeep_chip_loader.py): a beat (not a season's
+# turn) fills a finite pool and opens a standing that piles up rime from it; an outpost's upkeep standing draws the
+# outpost's store; a chip marked `chore` shows while the rime is high and raises what the upkeep draws; its first
+# showing opens its cures, a hands card and a helper's twin, each taking a store that sits at its cap and draining the
+# rime, with no order card (row 43). Not story: the ids and words are the tests' own. The planted variants are edits of
+# this file.
+version = 1
+
+[[stores]]
+id = "u_frost_left"
+label_key = "u_s_frost_left"
+cap_items = 150
+hidden = true
+
+[[stores]]
+id = "u_rime"
+label_key = "u_s_rime"
+cap_items = 24
+hidden = true
+
+[[stores]]
+id = "u_post"
+label_key = "u_s_post"
+cap_items = 60
+
+[[stores]]
+id = "u_kept"
+label_key = "u_s_kept"
+cap_items = 100000
+
+[[stores]]
+id = "u_spare"
+label_key = "u_s_spare"
+cap_items = 72
+
+[[standing]]
+id = "u_frost"
+label_key = "u_a_frost"
+costs = [{ store = "u_frost_left", items_per_hour = 1 }]
+makes = [{ store = "u_rime", items_per_hour = 1, every_hours = 2 }]
+
+[[standing]]
+id = "u_upkeep"
+label_key = "u_a_upkeep"
+costs = [{ store = "u_post", items_per_hour = 1 }]
+makes = [{ store = "u_kept", items_per_hour = 1 }]
+
+[[standing]]
+id = "u_spares"
+label_key = "u_a_spares"
+makes = [{ store = "u_spare", items_per_hour = 4 }]
+
+[[lanes]]
+id = "u_helper"
+label_key = "u_l_helper"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "u_bank"
+presentation = "action"
+label_key = "u_c_bank"
+upside_key = "u_up_bank"
+work_s = 600
+inputs = [{ store = "u_spare", items = 4 }]
+drains = [{ store = "u_rime", items = 12 }]
+
+[[cards]]
+id = "u_helper_bank"
+twin_of = "u_bank"
+lane = "u_helper"
+presentation = "action"
+label_key = "u_c_helper_bank"
+upside_key = "u_up_bank"
+work_s = 2400
+inputs = [{ store = "u_spare", items = 4 }]
+drains = [{ store = "u_rime", items = 12 }]
+
+[[chips]]
+id = "u_rimed"
+label_key = "u_ch_rimed"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "u_rime", value = 12 }
+effects = [{ target = "rate", id = "u_upkeep", flow = "cost", store = "u_post", kind = "mul_bp", amount_bp = 15000, source = "u_rimed" }]
+cost_key = "u_ch_rimed_cost"
+
+[[triggers]]
+id = "u_beat"
+when = { test = "after_time", value = 36000 }
+outcome = { stores = [{ store = "u_frost_left", items = 150 }, { store = "u_post", items = 60 }], unlocks = [{ unlock_kind = "action", id = "u_frost" }, { unlock_kind = "action", id = "u_upkeep" }, { unlock_kind = "action", id = "u_spares" }, { unlock_kind = "store", id = "u_post" }, { unlock_kind = "store", id = "u_kept" }, { unlock_kind = "store", id = "u_spare" }] }
+
+[[triggers]]
+id = "u_first"
+when = { test = "at_least", subject_kind = "store", id = "u_rime", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "u_upkeep", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "chip", id = "u_rimed" }, { unlock_kind = "card", id = "u_bank" }, { unlock_kind = "card", id = "u_helper_bank" }] }
+
+[text]
+u_s_frost_left = "Frost left"
+u_s_rime = "Rime"
+u_s_post = "Post stores"
+u_s_kept = "Kept"
+u_s_spare = "Spare"
+u_a_frost = "Frost"
+u_a_upkeep = "Upkeep"
+u_a_spares = "Spares"
+u_l_helper = "Helper"
+u_c_bank = "Bank"
+u_c_helper_bank = "Helper banks"
+u_ch_rimed = "Rimed"
+u_ch_rimed_cost = "upkeep draws more"
+u_up_bank = "clears the rime"
