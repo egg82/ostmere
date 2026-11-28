@@ -1,4 +1,4 @@
-"""Wire models of a working's chain (contract/spells.txt, "SPELLS"); the conventions in models.py hold here."""
+"""Wire models of a working's chain (contract/fights/spells.txt, "SPELLS"); the conventions in models.py hold here."""
 from pydantic import BaseModel
 
 from .fight_models import Strength
@@ -6,14 +6,14 @@ from .fight_models import Strength
 
 class ChainInfo(BaseModel):
     """A card's chain: the standing fight whose due fights it resolves (its threat always a group), and the keys its
-    link lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/spells.txt, "SPELLS")."""
+    link lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/fights/spells.txt, "SPELLS")."""
 
     runner: str
     link_line_keys: list[str]
 
 
 class Chain(BaseModel):
-    """One unlocked card with a chain that is not completed, now (contract/spells.txt, "SPELLS")."""
+    """One unlocked card with a chain that is not completed, now (contract/fights/spells.txt, "SPELLS")."""
 
     card: str
     runner: str

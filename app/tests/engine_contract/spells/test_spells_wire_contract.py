@@ -1,4 +1,4 @@
-"""A chain on the wire (api/contract/spells.txt, "SPELLS"; engine/design/spells.txt for the numbers behind it), written
+"""A chain on the wire (api/contract/fights/spells.txt, "SPELLS"; engine/design/spells.txt for the numbers behind it), written
 blind from those parts alone, on the real opening given one standing fight on a group threat and one working that chains
 it: the content's group size and chain, View.chains and Fight.chained as plain copies of the engine's reads, and a link
 told as a line of its own."""

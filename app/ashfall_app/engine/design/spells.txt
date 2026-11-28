@@ -1,5 +1,5 @@
 SPELLS (a working that resolves a chain on a group threat: docs/design/weeks/week-five-plan.md, item 6; blind tests from this
-part and api/contract/spells.txt alone, item 7, against app/tests/engine_contract/spells/MUTANTS_spells.txt). Where this
+part and api/contract/fights/spells.txt alone, item 7, against app/tests/engine_contract/spells/MUTANTS_spells.txt). Where this
 part and an entry above disagree, this part holds. Examples name ids only; which working, which threat and how far is
 content's.
 

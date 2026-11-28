@@ -8,7 +8,7 @@ from .entries import Entry
 
 
 class RepeatOffersEntry(Entry):
-    """When doing a thing by hand again and again makes it offered as a mix or a rule (api/contract/repeats.txt, "Repeats"):
+    """When doing a thing by hand again and again makes it offered as a mix or a rule (api/contract/time/repeats.txt, "Repeats"):
     a count reached within a span of game time."""
 
     hand_taps: int = Field(ge=2)

@@ -1,4 +1,4 @@
-// A working's chain on the page (contract/spells.txt, "SPELLS"): its reach on its face from View.chains, the number a
+// A working's chain on the page (contract/fights/spells.txt, "SPELLS"): its reach on its face from View.chains, the number a
 // button whose sources open the base first; nothing drawn while the view serves no chain for it; and each link line in
 // the chronicle only, live or on a return, one entry per line, read from ChainInfo and never from the text.
 import { install } from "../../fake-dom";

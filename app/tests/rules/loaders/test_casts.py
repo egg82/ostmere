@@ -1,4 +1,4 @@
-"""A role cast from per-lane counts (api/contract/casting.txt, "CASTING"): the loader's side. The `casts` part names a role and
+"""A role cast from per-lane counts (api/contract/town/casting.txt, "CASTING"): the loader's side. The `casts` part names a role and
 town-card patterns; the loader gives it every candidate lane's feature and cards, refuses a text naming the role where it
 can show before the cast, and the content serves each role's lanes."""
 import pytest

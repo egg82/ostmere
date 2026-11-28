@@ -45,7 +45,7 @@ class CastPickEntry(Entry):
 
 
 class CastEntry(Entry):
-    """A role given to one person at the outcome's instant (engine Cast; api/contract/casting.txt, "CASTING"): the eligible
+    """A role given to one person at the outcome's instant (engine Cast; api/contract/town/casting.txt, "CASTING"): the eligible
     single lane with the most completions of the first pattern's card, ties and none going to the next pattern, then
     the earliest declared. `patterns` are town-card id patterns, written with their {lane}, in priority order."""
 

@@ -1,45 +1,45 @@
 GAME API contract, one file per section, in reading order (concatenated in this order they are the whole contract). Read overview.txt first.
 
-overview.txt                         GAME API (overview)
-accounts-and-sessions.txt            ACCOUNTS AND SESSIONS
-endpoints.txt                        ENDPOINTS
-catching-up.txt                      CATCHING UP
-repeats.txt                          REPEATS
-rule-runs.txt                        RULE RUNS
-games-on-one-account.txt             GAMES ON ONE ACCOUNT
-moving-to-another-device.txt         MOVING TO ANOTHER DEVICE
-your-devices.txt                     YOUR DEVICES
-reminders.txt                        REMINDERS
-saves-across-releases-and-pods.txt   SAVES ACROSS RELEASES AND PODS
-request-limits.txt                   REQUEST LIMITS
-errors.txt                           ERRORS
-the-client-may.txt                   THE CLIENT MAY
-the-client-may-not.txt               THE CLIENT MAY NOT
-text-and-numbers.txt                 TEXT AND NUMBERS
-forecast.txt                         FORECAST
-prestige-phases.txt                  PRESTIGE PHASES
-the-end.txt                          THE END
-goals.txt                            GOALS
-goal-rows.txt                        GOAL ROWS
-store-rows.txt                       STORE ROWS
-dry-rules.txt                        DRY RULES
-goal-stints.txt                      GOAL STINTS
-a-features-card.txt                  A FEATURE'S CARD
-a-lane-run-by-rules.txt              A LANE RUN BY RULES
-offers.txt                           OFFERS
-until-done.txt                       UNTIL DONE
-cut-in.txt                           CUT-IN
-fights.txt                           FIGHTS
-journal.txt                          JOURNAL
-loss-lines.txt                       LOSS LINES
-map.txt                              MAP
-banked-time.txt                      BANKED TIME
-the-towns-mix.txt                    THE TOWN'S MIX
-groups.txt                           GROUPS
-leaves.txt                           LEAVES
-people.txt                           PEOPLE
-casting.txt                          CASTING
-spent.txt                            SPENT
-full-output.txt                      FULL OUTPUT
-mix-rows.txt                         MIX ROWS
-spells.txt                           SPELLS
+overview.txt                                GAME API (overview)
+account/accounts-and-sessions.txt           ACCOUNTS AND SESSIONS
+wire/endpoints.txt                          ENDPOINTS
+time/catching-up.txt                        CATCHING UP
+time/repeats.txt                            REPEATS
+cards/rule-runs.txt                         RULE RUNS
+account/games-on-one-account.txt            GAMES ON ONE ACCOUNT
+account/moving-to-another-device.txt        MOVING TO ANOTHER DEVICE
+account/your-devices.txt                    YOUR DEVICES
+account/reminders.txt                       REMINDERS
+account/saves-across-releases-and-pods.txt  SAVES ACROSS RELEASES AND PODS
+wire/request-limits.txt                     REQUEST LIMITS
+wire/errors.txt                             ERRORS
+wire/the-client-may.txt                     THE CLIENT MAY
+wire/the-client-may-not.txt                 THE CLIENT MAY NOT
+wire/text-and-numbers.txt                   TEXT AND NUMBERS
+time/forecast.txt                           FORECAST
+goals/prestige-phases.txt                   PRESTIGE PHASES
+goals/the-end.txt                           THE END
+goals/goals.txt                             GOALS
+goals/goal-rows.txt                         GOAL ROWS
+goals/store-rows.txt                        STORE ROWS
+goals/dry-rules.txt                         DRY RULES
+goals/goal-stints.txt                       GOAL STINTS
+cards/a-features-card.txt                   A FEATURE'S CARD
+cards/a-lane-run-by-rules.txt               A LANE RUN BY RULES
+cards/offers.txt                            OFFERS
+goals/until-done.txt                        UNTIL DONE
+time/cut-in.txt                             CUT-IN
+fights/fights.txt                           FIGHTS
+town/journal.txt                            JOURNAL
+fights/loss-lines.txt                       LOSS LINES
+town/map.txt                                MAP
+time/banked-time.txt                        BANKED TIME
+town/the-towns-mix.txt                      THE TOWN'S MIX
+town/groups.txt                             GROUPS
+town/leaves.txt                             LEAVES
+town/people.txt                             PEOPLE
+town/casting.txt                            CASTING
+cards/spent.txt                             SPENT
+cards/full-output.txt                       FULL OUTPUT
+cards/mix-rows.txt                          MIX ROWS
+fights/spells.txt                           SPELLS

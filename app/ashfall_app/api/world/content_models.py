@@ -45,7 +45,7 @@ class Scales(BaseModel):
 
 
 class Limits(BaseModel):
-    """What the page's editors stop at (contract/request-limits.txt, "Request limits"): a request past one is a 422."""
+    """What the page's editors stop at (contract/wire/request-limits.txt, "Request limits"): a request past one is a 422."""
 
     max_orders: int
     max_queue: int
@@ -55,7 +55,7 @@ class Limits(BaseModel):
     max_or_else: int
     """Fallbacks a rule may hold after its first action (Order.or_else)."""
     reserved_mix_prefix: str
-    """A new mix id beginning so is the game's: save_mix of one is a 422 (contract/the-towns-mix.txt, "The town's mix")."""
+    """A new mix id beginning so is the game's: save_mix of one is a 422 (contract/town/the-towns-mix.txt, "The town's mix")."""
 
 
 class TextEntry(BaseModel):
@@ -80,7 +80,7 @@ class Amount(BaseModel):
 
 
 class FightInfo(BaseModel):
-    """The odds a fight card or standing action runs under (contract/fights.txt, "FIGHTS"): the strengths' ids, and what one lost
+    """The odds a fight card or standing action runs under (contract/fights/fights.txt, "FIGHTS"): the strengths' ids, and what one lost
     fight costs. The strengths themselves are View.fights."""
 
     side: str
@@ -154,9 +154,9 @@ class CardInfo(BaseModel):
     glows: bool
     """The one glow lands on it the first time it is ready while its lane is free (contract/)."""
     fight: FightInfo | None
-    """Set on a fight card (contract/fights.txt, "FIGHTS")."""
+    """Set on a fight card (contract/fights/fights.txt, "FIGHTS")."""
     chain: ChainInfo | None
-    """Set on a working with a chain (contract/spells.txt, "SPELLS")."""
+    """Set on a working with a chain (contract/fights/spells.txt, "SPELLS")."""
     replaced_by: str | None
     """The card that takes this one's place once it retires, when the content names one: a greyed mix is fixed by the swap."""
 
@@ -170,7 +170,7 @@ class StandingInfo(BaseModel):
     """Its label is the label_key of the last of these whose `after` view.unlocked holds, else label_key, as a lane's."""
     skill: str | None
     fight: FightInfo | None
-    """Set on a threat that runs on its own (contract/fights.txt, "FIGHTS")."""
+    """Set on a threat that runs on its own (contract/fights/fights.txt, "FIGHTS")."""
 
 
 class FirstMix(BaseModel):
@@ -206,7 +206,7 @@ class ChipInfo(BaseModel):
 
 
 class AimInfo(BaseModel):
-    """What a stretch of play is for: one line at the band's top, in content order (contract/the-client-may.txt, "The client may")."""
+    """What a stretch of play is for: one line at the band's top, in content order (contract/wire/the-client-may.txt, "The client may")."""
 
     aim: str
     text_key: str
@@ -219,7 +219,7 @@ class AimInfo(BaseModel):
 
 class OrderCard(BaseModel):
     """The prefilled rule offered when a store's line is falling and uncovered: `when` is an at_most on `store`, which
-    the page words from ui text (contract/text-and-numbers.txt, "Text and numbers"); `then` taps a card."""
+    the page words from ui text (contract/wire/text-and-numbers.txt, "Text and numbers"); `then` taps a card."""
 
     store: str
     when: Condition
@@ -254,9 +254,9 @@ class Content(BaseModel):
     """Every node of every skill's track, in track order; empty when the content has no prestige."""
     lane_infos: list[LaneInfo]
     cast_infos: list[CastInfo]
-    """Every role an outcome casts, in content order (contract/casting.txt, "CASTING"); empty when none does."""
+    """Every role an outcome casts, in content order (contract/town/casting.txt, "CASTING"); empty when none does."""
     offer_infos: list[OfferInfo]
-    """Every offer, in content order (contract/offers.txt, "Offers")."""
+    """Every offer, in content order (contract/cards/offers.txt, "Offers")."""
     offer_kinds: list[OfferKindInfo]
     """Every kind of offer with its role labels, in content order."""
     end_line_keys: list[str]
@@ -266,19 +266,19 @@ class Content(BaseModel):
     sizes its story strip to the tallest it shows and sets each chronicle line by its kind, under its cause."""
     aim_infos: list[AimInfo]
     journal: JournalInfo | None
-    """The book, its pages and their notes (contract/journal.txt, "JOURNAL"); null until a chapter declares [journal]."""
+    """The book, its pages and their notes (contract/town/journal.txt, "JOURNAL"); null until a chapter declares [journal]."""
     places: list[PlaceInfo]
-    """Every place on the world map, in content order (contract/map.txt, "MAP"); empty when no chapter declares one."""
+    """Every place on the world map, in content order (contract/town/map.txt, "MAP"); empty when no chapter declares one."""
     camp: CampInfo | None
     people: PeopleInfo | None
-    """The bands a day's mention is worded from (contract/people.txt, "People"); null until a chapter declares [people]."""
+    """The bands a day's mention is worded from (contract/town/people.txt, "People"); null until a chapter declares [people]."""
     first_mix: FirstMix
     town_later_labels: list[LaneLabel]
     """The town's name once `after` is unlocked: the label_key of the last whose `after` view.unlocked holds, else
-    ui.town.title (contract/the-towns-mix.txt, "The town's mix")."""
+    ui.town.title (contract/town/the-towns-mix.txt, "The town's mix")."""
     game_mix_ids: list[str]
     """The mix ids the game makes (the town's mixes its joins make): the game's own, worded by ui.town.title and changed
-    in the town's editor. Every other saved mix is the player's (contract/the-towns-mix.txt, "The town's mix")."""
+    in the town's editor. Every other saved mix is the player's (contract/town/the-towns-mix.txt, "The town's mix")."""
     transfer_code_s: int
     """How long a transfer code works (TransferCode.expires_in_s), for the text that says so ({minutes})."""
 

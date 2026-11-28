@@ -1,4 +1,4 @@
-// A rule's condition on a count or a level, as the page builds, reads and words it (contract/the-client-may.txt, "a subject rule"): a
+// A rule's condition on a count or a level, as the page builds, reads and words it (contract/wire/the-client-may.txt, "a subject rule"): a
 // task's count of times done, a skill's level, the Camp's level. Counts and levels only ever go up, so each is one
 // threshold with no band, the plain AtLeast the engine already validates for its subject:
 //   done n times       at_least(card_count(card), n, n)
@@ -6,7 +6,7 @@
 //   Camp level n       at_least(store_value(camp), at, at), `at` the level's Content.camp.camp_levels entry; only the
 //                      levels below the first held one still waiting to be lifted, which the bar would not count yet
 //   while card runs    at_least(running(card), 1, 1), only on a rule tapping a person's lane, watching a card of another
-//                      lane (ruleoffers.subjectChoices); set_orders refuses every other Running (contract/endpoints.txt, "Decisions")
+//                      lane (ruleoffers.subjectChoices); set_orders refuses every other Running (contract/wire/endpoints.txt, "Decisions")
 import type { CampLevel, Condition, View } from "../../api/types";
 import { sample } from "../page/clock";
 import type { Catalog } from "../page/catalog";

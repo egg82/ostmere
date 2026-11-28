@@ -1,4 +1,4 @@
-"""What a Cast does to a save: one lane's feature joins the unlock set. Semantics: api/contract/casting.txt, "CASTING".
+"""What a Cast does to a save: one lane's feature joins the unlock set. Semantics: api/contract/town/casting.txt, "CASTING".
 Reads the counts and the people at the instant; the fact it writes only grows, so a rebase replays the same cast."""
 from dataclasses import replace
 

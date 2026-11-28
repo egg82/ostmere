@@ -1,4 +1,4 @@
-"""Wire models of the fights (contract/fights.txt, "FIGHTS"): the view's, and the content's sides and threats; the conventions
+"""Wire models of the fights (contract/fights/fights.txt, "FIGHTS"): the view's, and the content's sides and threats; the conventions
 in models.py hold here."""
 from enum import StrEnum
 
@@ -26,7 +26,7 @@ class StrengthEntry(BaseModel):
 
 class StoreLevel(BaseModel):
     """A store a lost fight adds to (FightDef.wounds), served though it has no ledger line: the page reads it in whole
-    items rounded up, as a level (contract/fights.txt, "FIGHTS")."""
+    items rounded up, as a level (contract/fights/fights.txt, "FIGHTS")."""
 
     store: str
     segment: Segment
@@ -34,14 +34,14 @@ class StoreLevel(BaseModel):
 
 class Strength(BaseModel):
     """A side's power or a threat's strength: `value` is what the engine uses; `sources` are every source behind it, the
-    base first, then the sum entries, then the factors, each in stack order (contract/fights.txt, "FIGHTS")."""
+    base first, then the sum entries, then the factors, each in stack order (contract/fights/fights.txt, "FIGHTS")."""
 
     value: int
     sources: list[StrengthEntry]
 
 
 class Fight(BaseModel):
-    """One unlocked fight card or standing action, now (contract/fights.txt, "FIGHTS")."""
+    """One unlocked fight card or standing action, now (contract/fights/fights.txt, "FIGHTS")."""
 
     runner: str
     side: str
@@ -54,7 +54,7 @@ class Fight(BaseModel):
     lost: int
     """Whole fights since the runner first ran; lost <= fought."""
     chained: int
-    """Whole links chains have resolved for this runner since it first ran, in neither fought nor lost (contract/spells.txt,
+    """Whole links chains have resolved for this runner since it first ran, in neither fought nor lost (contract/fights/spells.txt,
     "SPELLS"); 0 for a runner no chain names."""
 
 
@@ -68,4 +68,4 @@ class ThreatInfo(BaseModel):
     label_key: str
     members: int
     """One group's members, fought one after another: 1 for a single creature, 2 or more for a group a chain can reach
-    (contract/spells.txt, "SPELLS")."""
+    (contract/fights/spells.txt, "SPELLS")."""

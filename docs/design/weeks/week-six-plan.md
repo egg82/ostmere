@@ -78,7 +78,7 @@ last chapter.
    entry); a second `[[workings]]` row with a chain on it, same kind pair as the first, its link a piece of the target.
    Check first: two chain rows on two group threats in one save (`engine/combat/chains.py`, `validate/chaincheck.py`);
    due, reach and the firing cap are computed per threat. **5b** if the check fails: the chain contract extended for more
-   than one group, interface first (a paragraph in `engine/design/` "SPELLS" and `api/contract/spells.txt`), and a blind
+   than one group, interface first (a paragraph in `engine/design/` "SPELLS" and `api/contract/fights/spells.txt`), and a blind
    contract case added to the existing suite with mutants (a chain resolving the other group's due fights; one group's
    reach read for the other). Accept: a fixture with both groups due lands each chain on its own threat, the same queued as
    watched; the reach shown equals the reach run on each.
