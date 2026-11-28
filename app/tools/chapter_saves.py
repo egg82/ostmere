@@ -156,7 +156,9 @@ def typical_through(chapter: str) -> DayTwoPlayer:
 
 def write_readings(name: str) -> None:
     """The readings part `name`: each span's heavy steps of typical's play through its chapter, read one by one, each
-    reading in a file of its own, so a part split differently later leaves no file behind."""
+    reading in a file of its own, so a part split differently later leaves no file behind. Each span logs the chapter's
+    heavy-step count and how many of them fall in it (`steps=0` when the table counts more than the play has); the table
+    is resized from that count (tools/ci_costs.py)."""
     table = saves_plan.load()
     for chapter, first, after in READINGS[name]:
         wanted = range(first, after if after is not None else saves_plan.heavy_count(table, chapter))
@@ -164,7 +166,9 @@ def write_readings(name: str) -> None:
             continue
         p, later = typical_through(chapter), verdicts.CHAPTERS[chapter]
         steps = {v.label: v.steps for v in verdicts.chapter_visits(p, later)}
-        for i, (label, k) in enumerate(verdicts.heavy_steps(p, later)[first:after], first):
+        heavy = verdicts.heavy_steps(p, later)
+        print(span_line(name, chapter, len(heavy), first, len(heavy[first:after])), flush=True)
+        for i, (label, k) in enumerate(heavy[first:after], first):
             if ends.readings_path(chapter, i).exists():
                 continue
             started = time.process_time()
@@ -172,6 +176,11 @@ def write_readings(name: str) -> None:
             put(ends.readings_path(chapter, i), ends.readings_json({(label, k): decides}))
             print(f"event=chapter_saves.reading part={name} chapter={chapter} index={i} step={label}:{k} "
                   f"cpu_s={time.process_time() - started:.1f}", flush=True)
+
+
+def span_line(part: str, chapter: str, heavy: int, first: int, steps: int) -> str:
+    """What a readings span logs before its readings: the chapter's heavy-step count and how many fall in the span."""
+    return f"event=chapter_saves.readings part={part} chapter={chapter} heavy={heavy} first={first} steps={steps}"
 
 
 HASH_SEED = "0"

@@ -19,7 +19,7 @@ import pytest
 import yaml
 
 from tests.tools.test_saves_plan import today_inputs
-from tools import ci_costs, saves_plan
+from tools import chapter_saves, ci_costs, saves_plan
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "ci_costs"
 RUN, SLICE = 45934206912, 45945307701
@@ -131,6 +131,35 @@ def test_a_new_chapter_is_added_and_a_reading_with_no_step_in_the_table_is_repor
     new, _, unplaced = ci_costs.merge(table, measured, [1])
     assert new["ends"]["sharp"]["newchapter"] == 12
     assert new["readings"] == table["readings"] and sorted(unplaced) == [("readings", "eight", steps), ("readings", "newchapter", 0)]
+
+
+def test_a_readings_span_line_gives_the_chapters_heavy_count_and_no_cost():
+    line = chapter_saves.span_line("readings-eight-10", "eight", 9, 10, 0)
+    assert ci_costs.parse(line + "\n") == {("heavy", "eight"): 9}
+
+
+def test_the_newest_runs_count_wins_and_the_counts_leave_the_costs():
+    found, costs = ci_costs.counts([{("heavy", "a"): 9, ("rebased", "a"): 5}, {("heavy", "a"): 19, ("heavy", "b"): 3}])
+    assert found == {"a": 9, "b": 3} and costs == [{("rebased", "a"): 5}, {}]
+
+
+def test_a_readings_row_is_cut_or_lengthened_to_the_count_and_a_step_past_it_is_unplaced():
+    table = json.loads(saves_plan.TABLE.read_text())
+    eight, nine = (len(table["readings"][c]["steps_s"]) for c in ("eight", "nine"))
+    measured = {("readings", "eight", eight - 1): 30, ("readings", "nine", nine): 40}
+    new, unmeasured, unplaced = ci_costs.merge(table, measured, [1], {"eight": eight - 2, "nine": nine + 2})
+    assert new["readings"]["eight"]["steps_s"] == table["readings"]["eight"]["steps_s"][:eight - 2]
+    assert new["readings"]["nine"]["steps_s"] == table["readings"]["nine"]["steps_s"] + [40, table["unmeasured"]["readings"]["steps_s"][0]]
+    assert unplaced == [("readings", "eight", eight - 1)]
+    assert ("readings", "nine", nine + 1) in unmeasured and ("readings", "eight", eight - 2) not in unmeasured
+
+
+def test_a_refresh_resizes_from_the_logged_count_and_says_so(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    path = table_copy(tmp_path)
+    before = len(saves_plan.load(path)["readings"]["twelve"]["steps_s"])
+    assert ci_costs.refresh(ci_costs.GitHub("o/r", Stub({LINK1: chapter_saves.span_line("p", "twelve", 3, 0, 3)})), [RUN], 40, path) == 0
+    assert len(saves_plan.load(path)["readings"]["twelve"]["steps_s"]) == 3
+    assert f"event=ci_costs.resized readings=twelve:{before}->3" in capsys.readouterr().out
 
 
 def test_the_unmeasured_figures_are_derived_from_the_table_and_the_committed_ones_are_what_the_rule_gives():
