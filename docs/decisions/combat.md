@@ -45,6 +45,9 @@ a later chapter may add another side to the entries a card already holds (`pacin
 A wounded store (one a lost fight adds to, like hurt) is a level the player sees, in whole items rounded up, never a
 cost in units; the server serves it as `View.levels`, off the ledger (`contract/fights.txt`, "FIGHTS").
 
+Workings are made from parts: a few axes the content names combine into many workings, so what a player learns about
+one part carries to every working that uses it. They are never a fixed list unlocked one by one.
+
 Chains: a threat the content marks as a group (`members` of 2 or more, fought one after another) can be reached by a
 working's chain (interface in `engine/design/`, "SPELLS", and `app/ashfall_app/api/contract/spells.txt`, "SPELLS").
 Fights stay flows: "due" is read from the standing fight's own tallies, the members of the group now under way still
