@@ -65,6 +65,7 @@ unlocks = [
 id = "drifted"
 label_key = "chip_drifted"
 tone = "cold"
+chore = true
 when = { test = "at_least", subject_kind = "store", id = "road_ash", value = 12 }
 cost_key = "chip_drifted_cost"
 on_line_key = "l_drifted"
