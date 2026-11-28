@@ -1,0 +1,133 @@
+# A test chapter merged after the shipped chapters (tests/rules/loaders/test_fighting_trip_loader.py): a region opened by a
+# beat, its clock a store a standing fills; a trip on the hands that fights a threat on the hands' side and keeps its
+# count as its fight's `fought` (rising on every walk, won or lost), its makes on the won share; its town twin, which
+# does not fight and adds the same one to the count; a dig card pair on an existing skill; finds on the count and the
+# clock. Not story: the ids and words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "t3_find"
+
+[[sides]]
+id = "t3_walker"
+label_key = "t3_side_walker"
+base = 10
+
+[[threats]]
+id = "t3_crawler"
+label_key = "t3_threat_crawler"
+base = 10
+
+# Never drawn: the region's hours.
+[[stores]]
+id = "t3_clock"
+label_key = "t3_s_clock"
+cap_items = 8760
+hidden = true
+
+# Never drawn: every walk, won or lost, hands or town.
+[[stores]]
+id = "t3_trips"
+label_key = "t3_s_trips"
+cap_items = 8760
+tally = true
+
+[[stores]]
+id = "t3_lost"
+label_key = "t3_s_lost"
+cap_items = 8760
+
+[[stores]]
+id = "t3_ore"
+label_key = "t3_s_ore"
+cap_items = 12
+
+[[standing]]
+id = "t3_hours"
+label_key = "t3_a_hours"
+makes = [{ store = "t3_clock", items_per_hour = 1 }]
+
+[[cards]]
+id = "t3_walk"
+site = { no_site = "the tests' own" }
+presentation = "action"
+label_key = "t3_c_walk"
+upside_key = "t3_up_walk"
+work_s = 7200
+skill = "wayfinding"
+xp_per_hour = 360
+inputs = [{ store = "post_stores", items = 2 }]
+outcome = { stores = [{ store = "t3_ore", items = 2 }] }
+fight = { side = "t3_walker", threat = "t3_crawler", lost = "t3_lost", fought = "t3_trips" }
+
+[[town_cards]]
+id = "{lane}_t3_walk"
+site = { no_site = "the tests' own" }
+twin_of = "t3_walk"
+lanes = ["n1", "n2"]
+kinds = []
+presentation = "action"
+label_key = "t3_c_walk"
+upside_key = "t3_up_walk"
+work_s = 28800
+inputs = [{ store = "post_stores", items = 2 }]
+outcome = { stores = [{ store = "t3_ore", items = 2 }, { store = "t3_trips", items = 1 }] }
+
+[[cards]]
+id = "t3_dig"
+site = { no_site = "the tests' own" }
+presentation = "action"
+label_key = "t3_c_dig"
+upside_key = "t3_up_dig"
+work_s = 1800
+skill = "scavenging"
+xp_per_hour = 360
+outcome = { stores = [{ store = "t3_ore", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_t3_dig"
+site = { no_site = "the tests' own" }
+twin_of = "t3_dig"
+lanes = ["n1", "n2"]
+kinds = []
+presentation = "action"
+label_key = "t3_c_dig"
+upside_key = "t3_up_dig"
+work_s = 7200
+outcome = { stores = [{ store = "t3_ore", items = 1 }] }
+
+[[features]]
+id = "t3_find"
+
+[[triggers]]
+id = "t3_opens"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "walk_hill", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "action", id = "t3_hours" }, { unlock_kind = "store", id = "t3_ore" }, { unlock_kind = "card", id = "t3_walk" }, { unlock_kind = "card", id = "n1_t3_walk" }, { unlock_kind = "card", id = "n2_t3_walk" }] }
+
+[[triggers]]
+id = "t3_first_walk"
+when = { test = "at_least", subject_kind = "store", id = "t3_trips", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t3_dig" }, { unlock_kind = "card", id = "n1_t3_dig" }, { unlock_kind = "card", id = "n2_t3_dig" }] }
+
+[[triggers]]
+id = "t3_finds"
+when = { test = "at_least", subject_kind = "store", id = "t3_trips", value = 5 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "t3_dig", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "t3_find" }] }
+
+[[triggers]]
+id = "t3_late"
+when = { test = "at_least", subject_kind = "store", id = "t3_clock", value = 36 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t3_find", value = 1 }]
+outcome = { unlocks = [] }
+
+[text]
+t3_side_walker = "The walker"
+t3_threat_crawler = "Crawler"
+t3_s_clock = "Region hours"
+t3_s_trips = "Walks"
+t3_s_lost = "Lost"
+t3_s_ore = "Ore"
+t3_a_hours = "Region hours"
+t3_c_walk = "Walk"
+t3_up_walk = "ore, and a walk counted"
+t3_c_dig = "Dig"
+t3_up_dig = "ore"

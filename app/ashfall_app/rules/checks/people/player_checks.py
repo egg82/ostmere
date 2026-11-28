@@ -17,7 +17,9 @@ def check_player_only(o: "Opening") -> None:
     cards = {c.id: c for c in o.cards}
     twinned = {c.twin_of for c in o.cards if c.twin_of is not None}
     tallies = {x.id for x in o.stores if x.tally}
+    counts = {c.fight.fought: c.id for c in o.cards if c.fight is not None and c.fight.fought is not None}
     for c in o.cards:
+        _check_count_maker(c, counts)
         if c.twin_of is not None:
             if c.lane not in town:
                 fail(f"card {c.id}", "twin_of is set, but the card is not on a townsperson's lane")
@@ -32,8 +34,19 @@ def check_player_only(o: "Opening") -> None:
 
 
 def counted(c: "CardEntry", tallies: set[str]) -> list[tuple[str, int, int]]:
-    """What a completion adds to the tally stores, which only outcomes add to: the count a trip and its twin share."""
-    return sorted((a.store, a.items, a.every) for a in c.outcome.stores if a.store in tallies)
+    """What a completion adds to the tally stores: its outcome's, and a fighting trip's count (its fight's `fought`,
+    one per completion, won or lost; engine design/fights.txt, "A fighting trip's count"): the count a trip and its twin
+    share."""
+    count = [] if c.fight is None or c.fight.fought not in tallies else [(c.fight.fought, 1, 1)]
+    return sorted([*((a.store, a.items, a.every) for a in c.outcome.stores if a.store in tallies), *count])
+
+
+def _check_count_maker(c: "CardEntry", counts: dict[str, str]) -> None:
+    """Only a fighting trip's own town twins add to its count in their outcome."""
+    for a in c.outcome.stores:
+        trip = counts.get(a.store)
+        if trip is not None and c.twin_of != trip:
+            fail(f"card {c.id}", f"adds to {a.store}, the count of {trip}'s fight, but is not {trip}'s town twin")
 
 
 def town_lanes(o: "Opening") -> set[str]:

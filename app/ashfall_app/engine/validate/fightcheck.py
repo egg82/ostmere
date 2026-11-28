@@ -34,13 +34,15 @@ def check_fight(rules: "Rules", where: str, f: FightDef, others: list[StoreId], 
     _require(len(set(listed)) == len(listed), f"{where}: a store is listed twice across the runner's lines and its fight")
     if card is not None:
         _require(card.cap is None, f"{where}: a fight card has no cap")
-        _require(f.per_hour == 0 and f.fought is None, f"{where}: per_hour and fought belong to a standing fight")
+        _require(f.per_hour == 0, f"{where}: per_hour belongs to a standing fight")
     else:
         _require(f.per_hour > 0, f"{where}: a standing fight needs per_hour > 0")
 
 
-def _outcomes(rules: "Rules") -> list[Outcome]:
-    return [*(o for c in rules.cards for o in (c.outcome, c.finished)), *(t.outcome for t in rules.triggers),
+def _outcomes(rules: "Rules", twins: frozenset[str] = frozenset()) -> list[Outcome]:
+    """Every outcome but those of `twins` (their finished outcomes stay)."""
+    return [*(o for c in rules.cards for o in ((c.finished,) if str(c.id) in twins else (c.outcome, c.finished))),
+            *(t.outcome for t in rules.triggers),
             *(a.outcome for o in rules.offers for a in o.answers)]
 
 
@@ -57,16 +59,25 @@ def standing_stores(a: "StandingDef") -> list[StoreId]:
 
 
 def check_tallies(rules: "Rules") -> None:
-    """A tally (lost, fought) is made only by its own fight's line: no other runner's line and no outcome.
-    Listed once among its own runner's lines (check_fight), it is never also that runner's cost or input."""
-    lines = _lines_of(rules)
-    outcome_stores = {a.store for o in _outcomes(rules) for a in o.stores}
-    for runner, fight in [(str(c.id), c.fight) for c in rules.cards if c.fight] + [
-            (str(a.id), a.fight) for a in rules.standing if a.fight]:
+    """A tally (lost, fought) is made only by its own fight's line: no other runner's line and no outcome. A card's
+    fought (a trip's count) may also be in the outcome of a card with no fight, its town twin (design/fights.txt, "A
+    fighting trip's count"). Listed once among its own runner's lines (check_fight), it is never also that runner's cost
+    or input."""
+    for runner, fight, card in [(str(c.id), c.fight, True) for c in rules.cards if c.fight] + [
+            (str(a.id), a.fight, False) for a in rules.standing if a.fight]:
         for tally in (t for t in (fight.lost, fight.fought) if t is not None):
+            twins = _twin_makers(rules, tally) if card and tally == fight.fought else frozenset[str]()
+            outcome_stores = {a.store for o in _outcomes(rules, twins) for a in o.stores}
+            lines = {r: s for r, s in _lines_of(rules).items() if r not in twins}
             _require(tally not in outcome_stores, f"{runner}: tally store {tally} is made by an outcome")
             _require(all(tally not in s for r, s in lines.items() if r != runner),
                      f"{runner}: tally store {tally} is on another runner's line")
+
+
+def _twin_makers(rules: "Rules", tally: StoreId) -> frozenset[str]:
+    """The cards with no fight whose outcome, and no other line, adds to `tally`: the makers a card's count allows."""
+    return frozenset(str(c.id) for c in rules.cards if c.fight is None and any(a.store == tally for a in c.outcome.stores)
+                     and tally not in {f.store for f in (*c.makes, *c.costs)} | {a.store for a in (*c.inputs, *c.drains)})
 
 
 def check_no_odds_source(modifiers: tuple[Modifier, ...], where: str) -> None:
