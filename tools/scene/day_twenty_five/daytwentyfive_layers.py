@@ -6,6 +6,7 @@ Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from cast import people_day, people_hall
+from cast.people_moments import WALKERS, WINDOWS
 from day_twenty_five import daytwentyfive_made as made
 from day_twenty_five import daytwentyfive_poses as poses
 from frame.output import Layer
@@ -38,9 +39,15 @@ def poses_of(people: tuple[str, ...]) -> tuple[str, ...]:
             *(people_day.layer_id(p) for p in people if p in people_day.AT_WORK))
 
 
+GATE = WINDOWS["walkers"]
+"""I9's four at the gate (people_moments.py), while their offer's line is fresh."""
+WALKER_POSES = (*poses_of(WALKERS), *(f"figure_{n}_at_the_pot" for n in WALKERS))
+
 STEP_ASIDE: dict[str, tuple[str, ...]] = {
     **{layer_id: (RING,) for layer_id in poses_of(IN_THE_RING)},
+    **{layer_id: (RING, GATE) for layer_id in WALKER_POSES},
     "figure_n23_at_hall_door": (RING,),
     **{layer_id: (WAKE, RING) for layer_id in PLAYER_POSES},
 }
-"""The player's seat gives way to their waking and the ring; everyone in the ring leaves their other poses."""
+"""The player's seat gives way to their waking and the ring; everyone in the ring leaves their other poses, and the four
+leave theirs while they stand at the gate."""
