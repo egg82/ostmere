@@ -98,13 +98,13 @@ def _head(who: Who) -> Image.Image:
     return head.crop((box[0], box[1], box[2], box[1] + 22)).transpose(Image.Transpose.ROTATE_90)
 
 
-def lying() -> Image.Image:
-    """Wrapped in a bedroll, the back of his hood on the pillow end, as Lucy sleeps."""
-    roll, head = bedroll(), _head(STRANGER)
+def lying(who: Who = STRANGER, at: tuple[float, float] = LIES) -> Image.Image:
+    """Wrapped in a bedroll, the back of the head on the pillow end, as Lucy sleeps; `at` is the roll's top-left."""
+    roll, head = bedroll(), _head(who)
     img = canvas()
-    put(img, props.figure_shadow(roll.width + 4), LIES[0] - 2, LIES[1] + roll.height - 7)
-    put(img, roll, LIES[0], LIES[1])
-    put(img, head, LIES[0] - 6, LIES[1] + (roll.height - head.height) / 2 - 2)
+    put(img, props.figure_shadow(roll.width + 4), at[0] - 2, at[1] + roll.height - 7)
+    put(img, roll, at[0], at[1])
+    put(img, head, at[0] - 6, at[1] + (roll.height - head.height) / 2 - 2)
     return img
 
 

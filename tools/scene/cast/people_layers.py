@@ -10,6 +10,7 @@ from collections.abc import Iterable
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from day_eleven import dayeleven_poses
 from day_four import dayfour_poses
 from day_four import dayfour_world as world4
 from draw import kit
@@ -49,10 +50,14 @@ STONE: Spot = (BY_FIRE[0] - 10, BY_FIRE[1] + 8)
 WOOD_EDGE: Spot = (704, 266)
 HEARTH_WATCH: Spot = (WATCH[0] - 0.65 * T, WATCH[1] + 3.0 * T)
 """Where the hearth crew's watcher keeps the watch fire: its west side, below the others' seats (`dayfour_poses.N2_WATCH`)."""
-STRANGER_IN: Spot = (372, 160)
-NAMING_AT: Spot = (STRANGER_IN[0] - 26, STRANGER_IN[1] + 6)
 BOWL_AT: Spot = (SEAT[0] + 22, SEAT[1] + 2)
 STRANGER_APART: Spot = (190, 300)
+"""Where n13 stands apart from the ring at the fire, from B21."""
+STRANGER_SITS: Spot = (190, 324)
+"""Where n13 sits apart from the others at the fire, B19 to B21: below the camp stone, clear of whoever lies at it."""
+NAMING_AT: Spot = (STRANGER_SITS[0] - 36, STRANGER_SITS[1] + 2)
+SLEEPS_AT: Spot = (150, 292)
+"""The top-left of n13's bedroll at night, by the fire and outside the hall, below the rack."""
 HALL_DOOR: Spot = (700, 240)
 AT_BOARD: Spot = (352, 320)
 """Before the tally stump (dayeleven_made.BOARD_AT), facing it."""
@@ -110,7 +115,9 @@ def people_layers(walls: Image.Image) -> list[Layer]:
         Layer(id="figure_n2_hauling_in", img=_hauled(walls), when="store:ashwood_trips", until="store:ashwood_trips@2"),
         Layer(id="figure_n3_at_racks", img=person(N3, "left", RACKS), when="running:n3_wash_meat|mix:n3_wash_meat"),
         Layer(id="figure_n5_at_stone", img=person(WOMAN, "right", STONE, drop=9), when=w["stone"]),
-        Layer(id="figure_n13_arrived", img=person(N13, "down", STRANGER_IN), when="feature:stranger_home",
+        Layer(id="figure_n13_arrived", img=person(N13, "right", STRANGER_SITS, drop=9), when="feature:stranger_home",
+              until="feature:bedesman_home|dark"),
+        Layer(id="figure_n13_asleep", img=dayeleven_poses.lying(N13, SLEEPS_AT), when="feature:stranger_home&dark",
               until="feature:bedesman_home"),
         Layer(id="figure_n13_outside_ring", img=person(N13, "right", STRANGER_APART), when="feature:bedesman_home"),
         Layer(id="figure_n23_at_hall_door", img=person(N23, "down", HALL_DOOR), when="feature:bedesman_home"),
@@ -139,12 +146,10 @@ STEP_ASIDE: dict[str, tuple[str, ...]] = {
     "figure_n7_by_fire": ("running:g_field_pick|mix:g_field_pick",),
     "figure_n5_at_hall_door_dark": ("running:g_field_forage|mix:g_field_forage",),
     "figure_n6_at_hall_door_dark": ("running:g_hearth_watch|mix:g_hearth_watch",),
-    "figure_n13_arrived": (people_moments.WINDOWS["fiddle_2"],),
     "figure_n23_at_hall_door": (people_moments.WINDOWS["board"], people_moments.WINDOWS["hands"], "project:sit_names&dark"),
 }
-"""Each by-the-fire pose, each lodger seen at the hall's door, and the stranger at the gate, with the runs and moments
-that take the person from it: it gives way to them (a person is drawn in one place; the stranger steps back while the
-next newcomers come in at the gate)."""
+"""Each by-the-fire pose and each lodger seen at the hall's door, with the runs and moments that take the person from it:
+it gives way to them (a person is drawn in one place)."""
 
 
 def _join(*terms: str | None) -> str:

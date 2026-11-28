@@ -7732,6 +7732,10 @@
     {
       "store": "fiddle_2_clock",
       "made_by": []
+    },
+    {
+      "store": "walkers_gate_clock",
+      "made_by": []
     }
   ]
 }
