@@ -1,4 +1,4 @@
-"""A chip shown while its store is high (an at_least chip) takes an order card too, on fixtures/chipload.toml merged
+"""A chip shown while its store is high (an at_least chip) takes an order card too, on fixtures/chips/chipload.toml merged
 onto the opening alone: the card's `when` is the chip's and its task takes the store, so the rule spends what made the
 chip show. The loader accepts it, the rule runs the cure on a ruled lane at the chip's instant, and a card whose task
 does not take the store is refused."""
@@ -11,7 +11,7 @@ from ashfall_app.engine.loop.rates import tapped_cards
 from ashfall_app.rules.expand.convert import condition
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chipload.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "chipload.toml"
 LOAD, SHOVEL = StoreId("t_load"), CardId("t_shovel")
 CHIP_AT = 7_200
 """Load 0 rises 4 an hour: it reaches the chip's 8 after two hours."""
