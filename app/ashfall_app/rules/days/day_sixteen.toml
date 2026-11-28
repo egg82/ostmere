@@ -385,13 +385,14 @@ xp_per_hour = 360
 inputs = [{ store = "rime", items = 6 }]
 outcome = { stores = [{ store = "ash", items = 2 }, { store = "beds_covered", items = 1 }] }
 
-# "When frosted, warm the beds": its `when` the chip's, offered beside the covers' card.
+# "When frosted, warm the beds": its `when` the chip's, offered beside the covers' card, and ended with it (D-237).
 [[order_cards]]
 store = "rime"
 tap_card = "warm_beds"
 chip = "frosted"
 when = { test = "at_least", subject_kind = "store", id = "rime", value = 12 }
 offered_after = { unlock_kind = "card", id = "warm_beds" }
+offered_until = { unlock_kind = "feature", id = "frost_offered" }
 
 [[triggers]]
 id = "t_spell_2"
