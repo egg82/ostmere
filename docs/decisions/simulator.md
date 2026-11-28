@@ -121,7 +121,7 @@ come true. Everything else about the rhythm of play is taste, which the simulato
   gap, so a long job started in a visit is not idle time. The readout marks the visit that reaches
   the edge of written content and each return during a long wait the player chose.
 - **Shape:** every figure comes from the rules, never from text, and rounds the way its kind does: amounts down, costs
-  up, durations up, rates toward zero (`contract/text-and-numbers.txt`, "Text and numbers").
+  up, durations up, rates toward zero (`contract/wire/text-and-numbers.txt`, "Text and numbers").
 - **Display:** a figure shows the fewest digits that tell it apart (a rate of 2 reads `2/min`, never `2.00/min`, and a
   rate that is not zero never reads as zero); a store's name is capitalised where it leads a row and lowercase inside
   a sentence; one formatter (`game/page/format.ts`) and one label lookup (`game/page/catalog.ts`) produce them, each with a client test.
