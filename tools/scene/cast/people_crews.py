@@ -14,7 +14,7 @@ REAPERS: dict[str, Who] = {"n8": SINGERS[0], "n9": SINGERS[1], "n10": SINGERS[2]
 """Women in a red dress, a blue one and a purple hood, and a woman in a red dress: the crew that reaps the beds."""
 COOKS: dict[str, Who] = {
     "n14": ARRIVALS["n14"], "n15": ARRIVALS["n15"],
-    "n16": (SHEETS + "npc1.png", 0), "n17": (SHEETS + "npc1.png", 5), "n18": (SHEETS + "npc2.png", 1), "n19": (SHEETS + "npc1.png", 3),
+    **{n: ARRIVALS[n] for n in ("n16", "n17", "n18", "n19")},
     "n20": (SHEETS + "npc4.png", 0), "n21": (SHEETS + "npc4.png", 1), "n22": (SHEETS + "npc4.png", 6),
 }
 """Who stands at the fire for the pot and fish: the road crew's pair, the four and the three, and those of them the

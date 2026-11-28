@@ -36,6 +36,7 @@ WINDOWS: dict[str, str] = {
     "choir_2": "store:choir_2_clock@1..16",
     "road_pair": "store:road_pair_clock@1..16",
     "fiddle_2": "store:fiddle_2_clock@1..16",
+    "walkers": "store:walkers_gate_clock@1..16",
     "sun": "store:torn_clock@3..6",
     "deer": "store:clear_clock@18..21",
     "pot": "store:choir_clock@3..6",
@@ -55,11 +56,16 @@ SHEETS = "timefantasy_characters/timefantasy_characters/sheets/"
 SINGERS: tuple[Who, ...] = ((SHEETS + "npc2.png", 3), (SHEETS + "npc2.png", 4), (SHEETS + "npc2.png", 2))
 """Three women in a red dress, a blue one and a purple hood: n8, n9, n10."""
 ARRIVALS: dict[str, Who] = {"n11": (SHEETS + "npc3.png", 5), "n12": (SHEETS + "npc4.png", 4),
-                            "n14": (SHEETS + "npc3.png", 4), "n15": (SHEETS + "npc4.png", 3)}
+                            "n14": (SHEETS + "npc3.png", 4), "n15": (SHEETS + "npc4.png", 3),
+                            "n16": (SHEETS + "npc1.png", 0), "n17": (SHEETS + "npc1.png", 5),
+                            "n18": (SHEETS + "npc2.png", 1), "n19": (SHEETS + "npc1.png", 3)}
 """A red-haired man in a grey coat and a woman in a red dress (n11, n12); a grey-haired man in a green coat and a
-fair woman in a pale blue dress (n14, n15)."""
+fair woman in a pale blue dress (n14, n15); the four who walked in together (n16 to n19)."""
+WALKERS = ("n16", "n17", "n18", "n19")
 GATE_AT = ((350, 160), (374, 161), (398, 160))
 """Where people who have come to the palisade's gate stand: just inside it, clear of the lamps either side of the gate."""
+WALKERS_AT = ((350, 160), (386, 161), (422, 160), (458, 161))
+"""The four at the gate, side by side, a figure's width apart."""
 STRETCH_AT, POSTS_AT, TEST_AT = (360, 158), (516, 162), (392, 158)
 """Where he lashes the palisade's first stretch, braces the three posts and leans on one."""
 HAND_AT = (382, 266)
@@ -108,6 +114,7 @@ def _line_layers() -> list[Layer]:
         *_arrivals(w["choir_2"], {f"n{n}": s for n, s in zip((8, 9, 10), SINGERS)}, GATE_AT),
         *_arrivals(w["road_pair"], {k: ARRIVALS[k] for k in ("n11", "n12")}, GATE_AT[:2]),
         *_arrivals(w["fiddle_2"], {k: ARRIVALS[k] for k in ("n14", "n15")}, GATE_AT[:2]),
+        *_arrivals(w["walkers"], {k: ARRIVALS[k] for k in WALKERS}, WALKERS_AT),
     ]
 
 

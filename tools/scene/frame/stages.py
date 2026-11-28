@@ -251,9 +251,9 @@ _W4 = STAGES["67_still"].then({"joined:n8", "joined:n9", "joined:n10", "joined:n
 STAGES["68_ashwood"] = _W4.then(still_clock=4, ashwood_trips=1)
 STAGES["69_walked_elk"] = _W4.then(still_clock=8, ashwood_trips=2)
 STAGES["70_film"] = _W4.then({"chip:ashed"}, still_clock=16, ashwood_trips=3)
-STAGES["71_bowl"] = _W4.then(still_clock=26, ashwood_trips=3)
-STAGES["72_keeping_pace"] = _W4.then(still_clock=28, ashwood_trips=4)
-_SORREL = _W4.then({"feature:stranger_home"}, still_clock=30, ashwood_trips=6)
+STAGES["71_bowl"] = _W4.then({"feature:bowl_found"}, still_clock=26, ashwood_trips=3)
+STAGES["72_keeping_pace"] = _W4.then({"feature:bowl_found"}, still_clock=28, ashwood_trips=4)
+_SORREL = _W4.then({"feature:bowl_found", "feature:stranger_home"}, still_clock=30, ashwood_trips=6)
 STAGES["73_stranger_home"] = _SORREL
 STAGES["74_fiddle"] = _SORREL.then({"joined:n14", "joined:n15"}, still_clock=36, sorrel_clock=5, fiddle_2_clock=4)
 _POST = _SORREL.then({"joined:n14", "joined:n15"}, still_clock=44, sorrel_clock=12, ashwood_trips=14)
@@ -264,6 +264,9 @@ _KEPT = STAGES["77_fog"].then({"feature:kept"}, still_clock=74, dawn_25=20)
 STAGES["78_stone_wake"] = _KEPT.then(kept_clock=1)
 STAGES["79_bowl_set"] = _KEPT.then(kept_clock=9)
 _WALKERS = {"joined:n16", "joined:n17", "joined:n18", "joined:n19"}
+STAGES["80_walkers"] = _KEPT.then(kept_clock=14, walkers_gate_clock=4)
+STAGES["80_walkers_answered"] = _KEPT.then(_WALKERS | {"answer:o_walkers_food", "running:g_road_fungus_stew",
+                                                       "running:g_hearth_fungus_stew"}, kept_clock=15, walkers_gate_clock=12)
 STAGES["80_thanks"] = _KEPT.then(_WALKERS, kept_clock=31)
 _B21 = _KEPT.then(_WALKERS | {"joined:n20", "joined:n21", "joined:n22", "feature:bedesman_home"}, kept_clock=60)
 STAGES["81_bedesman"] = _B21.then(bede_clock=1)

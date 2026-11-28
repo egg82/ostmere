@@ -708,6 +708,11 @@ I9 = ["l_walkers_1"]
 I10 = ["l_thanks"]
 B21 = ["l_b21_1"]
 
+[line_doings.l_walkers_1]
+clock = "walkers_gate_clock"
+doings = ["n16", "n17", "n18", "n19"]
+whereabouts = [{ person = "n16", layer = "figure_n16_at_the_gate" }, { person = "n17", layer = "figure_n17_at_the_gate" }, { person = "n18", layer = "figure_n18_at_the_gate" }, { person = "n19", layer = "figure_n19_at_the_gate" }]
+
 # Each answer to a work offer lands a number a few hours after the answer, named for the answer (the ledger shows its
 # source): to the food, the camp's rest +3%; to the building, the player's hands +3%. Starting values, not tuned.
 [[triggers]]

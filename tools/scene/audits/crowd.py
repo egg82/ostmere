@@ -20,7 +20,6 @@ HELD: frozenset[tuple[str, str]] = frozenset({
     ("figure_n7_at_pot", "figure_on_stool"),
     ("figure_n10_singing", "figure_n9_singing"),
     ("figure_n8_singing", "figure_n9_singing"),
-    ("figure_n13_arrived", "figure_n3_names_the_stranger"),
     ("figure_n3_sets_the_bowl", "figure_on_stool"),
     ("figure_n3_holds_out_a_hand", "figure_on_stool"),
     ("figure_n10_at_the_gate", "figure_n9_at_the_gate"),

@@ -36,7 +36,7 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
         "ring", "fire_laid", "clay_hearth_1", "clay_hearth_2", "clay_hearth_3", "hearth_stones_1", "hearth_stones_2",
         "hearth_stones_3", "stones_1", "stones_2", "stones_3", "fireback", "clay_hearth_1_front",
         "clay_hearth_2_front", "clay_hearth_3_front", "stew_pot", "fire_lit", "stool", "pot_shelf_1", "pot_shelf_2",
-        "pot_shelf_3",
+        "pot_shelf_3", "bowl_upturned",
     ),
     "larder_floor": ("larder_floor_1", "larder_floor_2", "larder_floor_3", "wood_stack_1", "wood_stack_2", "wood_stack_3"),
     "raised_bed": ("raised_bed_1", "raised_bed_2", "raised_bed_3"),
