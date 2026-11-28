@@ -3,7 +3,7 @@
 Spoilers: this file is under `content/` and never shown to the owner. It picks up where `days-four-to-seven.md` ends (G2,
 night 7) and runs from B8, the turn to the Drift at save time 168 h, to the end of story day 14, the Drift's last night,
 in four chapters. Numbers are targets (`week-two-numbers.md`); lines are written from `week-two-lines-brief.md`;
-engineering's side is `docs/design/week-two-plan.md` (spoiler-free). New canon is listed at the end as proposals
+engineering's side is `docs/design/weeks/week-two-plan.md` (spoiler-free). New canon is listed at the end as proposals
 (tentative until the lead confirms), new decisions as D-111 to D-123 (week 1's back half's are
 D-106 to D-110 and D-140 to D-142).
 
@@ -705,7 +705,7 @@ Decisions to record:
 - D-117: `hurt` is kept in quarters (wounds 4, heal 1 an hour, poultice takes 4, cap 12) and never drawn; the chip is
   its face (closes G7 and G8).
   *Superseded 2026-10-31:* the drain shipped instead of quarters (!153; heal 1 per 4 h, the chip at a quarter, a cure drains
-  up to 3); see docs/design/week-two-plan.md, item 10. The text above is kept as decided then.
+  up to 3); see docs/design/weeks/week-two-plan.md, item 10. The text above is kept as decided then.
 - D-118: watch shares and the guard are entries on the `gap` side while their cards run, scaled by share.
 - D-119: every staged hands build from week 2 on is run by one order card that covers every stage and is passed over at
   its cap; a card that can open while the player is away opens onto a full store or a finite pool, or arrives running by

@@ -1,4 +1,4 @@
-"""Day eight's decide counter proven able to fail (docs/design/week-two-plan.md, item 1): a step whose only change is a
+"""Day eight's decide counter proven able to fail (docs/design/weeks/week-two-plan.md, item 1): a step whose only change is a
 queued stage of a staged build, one day three's counter counts as a decision (it moves which goal lands first), is
 refused by week two's; the counter still counts the chapter's real decisions; and it counts a change that moves a
 fight's odds or a goal's landing (the watch shifts below trade a build against the pack) and not one that moves nothing.

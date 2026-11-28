@@ -1,4 +1,4 @@
-"""Week two's checks on its played routes through day eight (docs/design/week-two-plan.md, item 1; verdicts.py), and each
+"""Week two's checks on its played routes through day eight (docs/design/weeks/week-two-plan.md, item 1; verdicts.py), and each
 chapter's counting read in parts. Each push route plays from G2's visit to B9's; away from the chapter's end no
 gathered store loses over half its making to its cap; and the babysitter ends no further ahead than the whenever
 player from G2's visit to an hour past B9. When the beats land, what each absence opens, each visit's counts and each

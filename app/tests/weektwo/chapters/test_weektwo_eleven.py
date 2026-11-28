@@ -1,4 +1,4 @@
-"""Week two's checks on its played routes through day eleven (docs/design/week-two-plan.md, items 11 and 13;
+"""Week two's checks on its played routes through day eleven (docs/design/weeks/week-two-plan.md, items 11 and 13;
 verdicts.py): each of day eleven's push routes plays from B10's visit to B11's; the family's offer joins three lanes
 and the tally reads nine with the man behind them; away from the
 chapter's end no gathered store loses over half its making to its cap; the babysitter ends no further ahead than the

@@ -1,4 +1,4 @@
-"""Week two's checks on a played route through a chapter (docs/design/week-two-plan.md, item 1): what each gathered
+"""Week two's checks on a played route through a chapter (docs/design/weeks/week-two-plan.md, item 1): what each gathered
 store loses to its cap away from the chapter's end, and the 2 AM test from the visit before the chapter's to an hour
 past its last beat; and what the readouts print (report.py): the chapter's spine beats beside their target days
 (daytwo/abs_band.py), spend and decide on every visit with queuing a stage refused (counters.py), what each absence

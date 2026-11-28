@@ -2,7 +2,7 @@
 
 Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no lines. The spec is `week-four.md`. Where a
 figure is marked measured, it is (method below). Everything else is a target or an estimate, labelled, for the
-week-four simulator (`docs/design/week-four-plan.md`, item 7) to replace.
+week-four simulator (`docs/design/weeks/week-four-plan.md`, item 7) to replace.
 
 ## Measured: where a player stands at 504 h
 

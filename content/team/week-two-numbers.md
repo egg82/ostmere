@@ -1,7 +1,7 @@
 # Week two: landing bands, targets and the arithmetic behind them
 
 Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no lines. The spec is `week-two.md`. **Nothing
-here is measured.** No simulator runs past night 7 yet (`docs/design/week-two-plan.md`, item 1), so every figure is a
+here is measured.** No simulator runs past night 7 yet (`docs/design/weeks/week-two-plan.md`, item 1), so every figure is a
 target or an estimate built on `days-four-to-seven-numbers.md` and its measured notes; the simulator replaces each.
 Where an estimate rests on another estimate, it says so.
 
@@ -402,7 +402,7 @@ B12 in hours from the save's start (B11 does not move: typical 279.8, sharp 233.
 
 Week two leaves these filling past their caps from night 14 (the cap-loss check at day twelve's end, levers applied:
 the bear's catch and pelt halved, the cellar's finish drawing 75% of a bloom a pick; measured on sharp and whenever
-seeds 0-2; typical passes). B14 opens the next tier's project (`docs/design/week-two-plan.md`, "After week 2"),
+seeds 0-2; typical passes). B14 opens the next tier's project (`docs/design/weeks/week-two-plan.md`, "After week 2"),
 and it takes them:
 
 | Store | Fails | Why nothing takes it |

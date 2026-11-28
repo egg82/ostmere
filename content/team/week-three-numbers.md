@@ -3,7 +3,7 @@
 Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no lines. The spec is `week-three.md`. Unlike
 week two's first pass, the simulator exists: **where a figure is marked measured, it is** (week two's routes played to
 S4's visit and advanced to 336 h, seed 0, main at 43f57c55; method below). Everything else is a target or an estimate,
-labelled, for the week-three simulator (`docs/design/week-three-plan.md`, item 6) to replace.
+labelled, for the week-three simulator (`docs/design/weeks/week-three-plan.md`, item 6) to replace.
 
 ## Measured: where a player stands at 336 h
 

@@ -3,7 +3,7 @@
 Spoilers: under `content/`, never shown to the owner. The spec is `week-three.md` (beats, side layer, canon ids); the data
 will be `day_fifteen.toml`, `day_sixteen.toml`, `day_eighteen.toml` and `day_nineteen.toml`, where every key below
 reads UNWRITTEN. The states below are the design's expectation. **Before the writers start**, regenerate them with the
-simulator's `--lines` (`docs/design/week-three-plan.md`, item 6) and replace this file's "States" notes with the
+simulator's `--lines` (`docs/design/weeks/week-three-plan.md`, item 6) and replace this file's "States" notes with the
 generated lists; a line written against the expectation alone is a draft.
 
 ## How the lines get written
