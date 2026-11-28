@@ -14,6 +14,9 @@ from tests.goals.walk import Met, misses, served_nothing, taps, unjudged, walk
 from tests.weektwo.routes import THIRTY_THREE_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
+BUILDS_IN_B = [pytest.param(r, marks=[pytest.mark.weektwo_shard(f"thirtythree-{r}-b")] if r in ("typical", "whenever") else []) for r in THIRTY_THREE_PUSH_ROUTES]
+"""The goals walk's setup builds day thirty-three's play: for typical and whenever it is in their second shard (tools/weektwo_shards.py),
+first among its tests, so the readouts there start from a built play."""
 
 
 @pytest.fixture
@@ -24,7 +27,7 @@ def walked(thirtythree_route: tuple[str, DayTwoPlayer]) -> tuple[list[Met], list
     return walk(p.history, p.rules, tapped=tapped), walk(p.history, p.rules, served_nothing, tapped)
 
 
-@pytest.mark.parametrize("thirtythree_route", THIRTY_THREE_PUSH_ROUTES, indirect=True)
+@pytest.mark.parametrize("thirtythree_route", BUILDS_IN_B, indirect=True)
 def test_every_gate_met_was_stated_before_it(walked: tuple[list[Met], list[Met]]):
     met, _ = walked
     assert sum(m.stated is not None for m in met) > 100, "judged too few gates: the walk is blind"
