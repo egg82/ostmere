@@ -26,3 +26,15 @@ def test_copy_in_across_artifact_folders(tmp_path: Path):
     assert all(f.read_text() == "new\n" for f in written)
     assert refused == ["readouts-new-b/ANCHOR", "readouts-new-b/other.txt"]
     assert sorted(str(p.relative_to(dst)) for p in dst.rglob("*.txt")) == ["dayone/dayone-typical.txt", "rules/opening.txt"]
+
+
+def test_a_weektwo_readout_is_pulled_into_its_chapter_and_compared(tmp_path: Path):
+    from tests import readout_snapshot as rs
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    (src / "readouts-new-a" / "weektwo" / "eight").mkdir(parents=True)
+    (src / "readouts-new-a" / "weektwo" / "eight" / "weektwo-eight-sharp.txt").write_text("new\n")
+    rs.write("weektwo-eight-sharp", "old\n", dst)
+    written, refused = copy_in(src, dst)
+    assert written == [dst / "weektwo" / "eight" / "weektwo-eight-sharp.txt"] and refused == []
+    assert rs.differences("weektwo-eight-sharp", "new\n", dst) == []
+    assert rs.differences("weektwo-eight-sharp", "old\n", dst) != []

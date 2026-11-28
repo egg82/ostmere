@@ -84,3 +84,10 @@ def test_a_long_diff_is_cut_with_the_count_it_lost() -> None:
     text = "\n".join(str(n) for n in range(10))
     assert clip(text, 10) == text
     assert clip(text, 4) == "0\n1\n2\n3\n[6 more lines omitted]"
+
+
+def test_a_readout_two_directories_down_is_read(repo: Path, tmp_path: Path) -> None:
+    anchor = commit(repo, "ashfall tests: first", **{"weektwo/eight/weektwo-eight-sharp.txt": "run 3\n"})
+    commit(repo, "ashfall tests: second", **{"weektwo/eight/weektwo-eight-sharp.txt": "run 5\n"})
+    got = gather("", repo, anchored(repo, tmp_path, anchor))
+    assert got is not None and "+run 5" in got.cumulative_diff
