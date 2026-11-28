@@ -25,6 +25,8 @@ from ashfall_app.saves.ruleset import ruleset
 PEOPLE = ("t_a", "t_b", "t_c", "t_m")
 CAST_AT = 205
 TOWN = MixId("town:main")
+SLOT_TEXT = 't_l_x = "{lead} is here."\n'
+"""A text holding the lead's slot, under the key t_l_x."""
 LEAD = "{ role = \"lead\", label_key = \"t_role\", patterns = [\"{lane}_chop\"] }"
 
 

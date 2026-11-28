@@ -75,7 +75,8 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
         and for an `answer` or `answered` unlock, the offer the answer belongs to. An unlock the opening starts with is
         never after the cast. Read to a fixed point, so a chain of owners each gated on the one before reaches back to
         the cast (a beat whose trigger requires a feature given only by a beat that requires the casting beat's feature).
-        A `when` on a store (a clock started after the cast) does not count: such an owner adds a require on an unlock.
+        A `when` on a store (a clock started after the cast) does not count: such an owner adds a require on an unlock,
+        and is then gated by that require alone (the store `when` neither helps nor hurts).
   Any other text that holds the slot fails the opening's checks, naming the key and the slot.
   A town card's `requires` conditions may name an id that holds {lane}, replaced by each lane the card is expanded on as
   its own id is: how a card reads the feature of its own lane.
@@ -114,4 +115,4 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   Known gaps (casting):
   - The earliest join is the earliest declared lane, not the earliest joined on the route.
   - A cast where no candidate has joined casts no one, and its outcome's own lines would show the slot as written, as would
-    a text allowed by (d).
+    a text allowed by (d): the outcome's other unlocks land all the same.
