@@ -109,8 +109,8 @@ def link_chapters(name: str) -> list[str]:
 
 
 def frozen(p: DayTwoPlayer) -> DayTwoPlayer:
-    """`p`, a saved end just loaded to be played on, with everything alive parked out of the collector's reach: the play
-    then never walks the save's objects (measured at about 8% of a late chapter's play)."""
+    """`p`, a saved end just loaded to be played on or read, with everything alive parked out of the collector's reach:
+    the play then never walks the save's objects (measured at about 8% of a late chapter's play)."""
     gc.collect()
     gc.freeze()
     return p
@@ -164,7 +164,9 @@ def write_readings(name: str) -> None:
             continue
         p, later = typical_through(chapter), verdicts.CHAPTERS[chapter]
         steps = {v.label: v.steps for v in verdicts.chapter_visits(p, later)}
-        for i, (label, k) in enumerate(verdicts.heavy_steps(p, later)[first:after], first):
+        heavy = verdicts.heavy_steps(p, later)[first:after]
+        frozen(p)
+        for i, (label, k) in enumerate(heavy, first):
             if ends.readings_path(chapter, i).exists():
                 continue
             started = time.process_time()

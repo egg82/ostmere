@@ -10,6 +10,7 @@ APP=$(cd "$(dirname "$0")/.." && pwd)
 
 PYTEST_GATES=(
   app/tests/gates/test_file_size.py
+  app/tests/gates/test_dir_width.py
   app/tests/gates/test_text_size.py
   app/tests/gates/test_function_size.py
   app/tests/gates/test_suppressions.py
