@@ -1,0 +1,19 @@
+Wrong implementations of A FIGHTING TRIP'S COUNT (engine/design/fights.txt, "A fighting trip's count", "Tally stores", invariant
+192; api/contract/fights/fights.txt, "FIGHTS"), to plant one at a time in a scratch copy; a test written blind from those parts
+alone must go red for each. `@kills(row)` on a test claims the row. No spec files exist yet: the implementer writes
+tools/mutants/fight_count/mNN.py for each row and registers the suite in tools/mutants/mutant_suites.py, then runs
+  python -m tools.mutate_suite fight_count --run
+
+ 1 count scaled by odds   the count rises by the win share (or the loss share) of a completion, not one unit.
+ 2 twin differs           the content check lets a twin add a different amount than the fighting card's count (2, or 0).
+ 3 trigger makes it       a trigger's outcome may add to the count store.
+ 4 card fought refused    a card's fight naming `fought` is still refused (the old rule left in).
+ 5 standing flow makes it a standing action with no fight may make the count with a flow.
+ 6 answer makes it        an answer's outcome may add to the count store.
+ 7 finished makes it      a card's finished (the fighting card's or another's) may add to the count store.
+ 8 other fight's line     another fight's fought, lost, loses or wounds may name the count store.
+ 9 only won fights count  the count rises only on a won completion (or a lost one only), or rises at the start not the completion.
+10 no-fight card ignored  a card with no fight adds nothing to the count from its outcome, or is refused for it.
+11 own outcome too        the fighting card's own outcome or flow may also make the count (a second maker on one card).
+12 shared by two fights   two fighting cards may name one count store as their fought.
+13 twin store unchecked   the content check lets a twin add the same amount to a different store than the fighting card's.
