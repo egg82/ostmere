@@ -9,11 +9,15 @@ if TYPE_CHECKING:
 
 
 def chores(o: "Opening", rules: Rules) -> list[ChipId]:
-    """The chips watching a store that has a maker, every one of them (cards and standing actions alike) a standing
-    action some season's turn unlocks."""
+    """The chips marked `chore`, and those watching a store that has a maker, every one of them (cards and standing
+    actions alike) a standing action some season's turn unlocks."""
     seasonal = {u.id for t in o.triggers if t.season for u in t.outcome.unlocks if u.unlock_kind == "action"}
+    marked = {c.id for c in o.chips if c.chore}
     found: list[ChipId] = []
     for chip in rules.chips:
+        if chip.id in marked:
+            found.append(chip.id)
+            continue
         when = chip.when
         if not isinstance(when, (AtLeast, AtMost)) or not isinstance(when.subject, StoreValue):
             continue

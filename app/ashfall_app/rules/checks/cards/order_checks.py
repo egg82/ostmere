@@ -2,7 +2,7 @@
 from typing import TYPE_CHECKING
 
 from ....engine import QUANTITY_SCALE, units
-from .chip_checks import check_chip_card
+from .chip_checks import check_chip_card, check_not_a_chore
 from ...expand.condition_convert import levels
 from ...offer_caps import Chain, offer_cap
 from ...refs import fail, need
@@ -19,6 +19,7 @@ def check_order_cards(o: "Opening", ids: dict[str, list[str]]) -> None:
     for oc in o.order_cards:
         where = f"order card for {oc.store}"
         need(where, "store", oc.store, ids["store"])
+        check_not_a_chore(o, where, oc)
         if (oc.tap_card is None) == (oc.switch_mix is None):
             fail(where, "needs exactly one of tap_card and switch_mix")
         if oc.tap_card is not None:

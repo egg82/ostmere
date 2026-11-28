@@ -1,7 +1,7 @@
 # A test chapter, merged onto the opening alone (tests/rules/cards/test_laid_up_chip.py): a chip on one side's
 # strength (week-six plan item 7). A trigger standing in for the beat fills a store a standing drains an hour at a time
 # and starts a hidden clock; a chip shows while the store holds and halves one side's strength; a hands cure and a
-# helper's twin each drain the store; the chip has no order card and is marked for the hint dot. The beat after waits
+# helper's twin each drain the store; the chip has no order card and is marked a chore, for the hint dot. The beat after waits
 # on the clock, never on the store. A second side fights beside the first so the halving can be seen to touch only its
 # own. Not story: the ids and words are the tests' own.
 version = 1
@@ -115,7 +115,7 @@ tone = "hurt"
 when = { test = "at_least", subject_kind = "store", id = "t_mend", value = 1 }
 effects = [{ target = "side", id = "t_watch", kind = "mul_bp", amount_bp = 5000, source = "t_laid_up" }]
 cost_key = "t_ch_laid_up_cost"
-hint_dot = true
+chore = true
 
 [[triggers]]
 id = "t_fights"

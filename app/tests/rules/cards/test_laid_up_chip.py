@@ -106,7 +106,7 @@ def test_the_chip_is_served_for_the_hint_dot_and_not_without_its_field(tmp_path:
 
     assert served(FIXTURE) is True
     text = FIXTURE.read_text()
-    assert text.count("hint_dot = true\n") == 1
+    assert text.count("chore = true\n") == 1
     bare = tmp_path / FIXTURE.name
-    bare.write_text(text.replace("hint_dot = true\n", ""))
+    bare.write_text(text.replace("chore = true\n", ""))
     assert served(bare) is False
