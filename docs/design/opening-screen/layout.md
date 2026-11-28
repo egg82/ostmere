@@ -37,7 +37,7 @@ editor takes the panel's place. Town is a view of its own (below): it takes the 
 Once the stool is built the figure does its jobs (knap, roast, read) sat on it, facing the fire; before, it kneels at
 the fire's left. The scene manifest says so with an all-of condition (`running:read_by_fire&feature:stool`).
 
-A trip is away from the scene like any job that takes the figure off the stool: its card id is listed in `tools/scene/trips.py`,
+A trip is away from the scene like any job that takes the figure off the stool: its card id is listed in `tools/scene/frame/trips.py`,
 so the seated figure gives way while the hands tap it and for its share of each cycle while the mix runs it. Its completions go
 to the chronicle alone and its finds to the chronicle's Finds, as an uncapped card's and a trigger's lines already do.
 
@@ -67,7 +67,7 @@ to the chronicle alone and its finds to the chronicle's Finds, as an uncapped ca
 
 Read in the top half, touch in the bottom. Only the strip and the mix's bar stay pinned while the panel scrolls under
 them, so the newest lines and what the hands run stay on screen while the thumb is on a card. The head and the aim sit
-above the strip in the stage and scroll away with the page, back at its top (`ui/headseat.ts` measures the stage and the
+above the strip in the stage and scroll away with the page, back at its top (`ui/story/headseat.ts` measures the stage and the
 strip, `--scene-vh` and `--stage-pin`; the stage is sticky at the strip's height less its own). The art is the Town tab's:
 on Tasks the cards get its room. It covers a room of `--scene-h` edge to edge, cut top and bottom around what the view
 shows (`scene/crop.ts`, the front page's placement at a cover scale); the strip is three rows (above), and the head keeps

@@ -14,14 +14,14 @@ import time
 from collections import Counter
 
 from ashfall_app.engine import view
-from ashfall_app.opening.schema import DAY_TWO
+from ashfall_app.rules.schema import DAY_TWO
 from tests.daythree import content as c3
 from tests.daythree import counters, lines
 from tests.daythree.report import absence_line
 from tests.daytwo import abs_band
 from tests.daytwo import checks as checks2
 from tests.daytwo.player import DayTwoPlayer
-from tests.dayone import daily
+from tests.dayone.absence import daily
 from tests.weekone import verdicts
 from tests.weekone.routes import week1
 

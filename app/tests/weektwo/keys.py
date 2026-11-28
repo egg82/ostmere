@@ -20,21 +20,27 @@ from pathlib import Path
 from typing import Any
 
 ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
-         "twentythree", "twentyfive")
+         "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree")
 """Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
-OPENING = "ashfall_app/opening"
+OPENING = "ashfall_app/rules"
+DAYS = "days"
 BEATS = "content/beats.yaml"
 """The one story file the plays read (the pace and the level gates); the rest of content/ is read by tests that play nothing."""
 WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone")
+WEEK_FIVE_CODE = "tests/weekfive"
+"""The week-five policies every week-five chapter's moves read (tests/weektwo/weekfive.py)."""
 MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
-        {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):]}
+        {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
+        {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):]}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
 DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five", "b7", "day_six"),
              "eight": ("day_eight",), "nine": ("day_nine",), "eleven": ("day_eleven",), "twelve": ("day_twelve",),
              "fifteen": ("day_fifteen",), "sixteen": ("day_sixteen",), "eighteen": ("day_eighteen",),
              "nineteen": ("day_nineteen",), "twentytwo": ("day_twenty_two",), "twentythree": ("day_twenty_three",),
-             "twentyfive": ("day_twenty_five",)}
+             "twentyfive": ("day_twenty_five",), "twentyseven": ("day_twenty_seven",),
+             "twentynine": ("day_twenty_nine",), "thirty": ("day_thirty",),
+             "thirtyone": ("day_thirty_one",), "thirtythree": ("day_thirty_three",)}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 
@@ -78,11 +84,12 @@ def shape_digest() -> str:
 
 
 def shared_files() -> list[Path]:
-    own = {f"{APP / OPENING / name}.toml" for names in DAY_FILES.values() for name in names}
-    opening = sorted(f for f in (APP / OPENING).iterdir() if f.suffix in (".py", ".toml") and str(f) not in own)
+    own = {f"{APP / OPENING / DAYS / name}.toml" for names in DAY_FILES.values() for name in names}
+    opening = sorted(f for f in (APP / OPENING).rglob("*") if f.suffix in (".py", ".toml") and str(f) not in own)
     moves = {APP / m for m in set(MOVES.values())}
     weektwo = [f for f in code_files("tests/weektwo") if f not in moves]
-    return [*sorted((APP / "ashfall_app/engine").rglob("*.py")), *opening, *weektwo, *code_files("tools/chapter_saves.py"),
+    return [*sorted((APP / "ashfall_app/engine").rglob("*.py")), *opening, *weektwo, *code_files(WEEK_FIVE_CODE),
+            *code_files("tools/chapter_saves.py"),
             APP.parent / BEATS]
 
 
@@ -92,7 +99,7 @@ def shared() -> str:
 
 
 def own_files(chapter: str) -> list[Path]:
-    toml = [APP / OPENING / f"{name}.toml" for name in DAY_FILES[chapter]]
+    toml = [APP / OPENING / DAYS / f"{name}.toml" for name in DAY_FILES[chapter]]
     if chapter == "week1":
         return [*toml, *(f for entry in WEEK_ONE_CODE for f in code_files(entry))]
     return [*toml, APP / MOVES[chapter]]

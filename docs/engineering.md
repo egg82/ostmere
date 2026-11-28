@@ -16,12 +16,13 @@ per-PR set: `tests` (three shards, on a `postgres:18.6` container, production's 
 `playthrough-slice` plays): a chapter is touched when its own files changed from the base's (its day toml, the file its
 moves live in, week one's own code), and each touched chapter's tests play on from the last nightly's saved end of the
 chapter before it. `playthrough-slice` runs one job per week-two shard of a touched chapter
-(`weektwo_shards.shards_of_chapter`), with a 6-minute timeout: the 10-minute critical path in `test_ci_budget.py` less
+(`weektwo_shards.shards_of_chapter`), with a 6-minute timeout: the 10-minute critical path in `tests/tools/test_ci_budget.py` less
 `changes`, `slice` and `ci-ok`. `slice` restores the last nightly's saves and plans the smoke instead when a shard's
 saved end of the chapter before is missing, saying why in the job summary. Shards whose wall time (the sum of the builds and heavy calls of their longest xdist
 loadgroup, not their slowest play), plus setup and 10% margin, is over 6 minutes are named in `weektwo_shards.NIGHTLY_ONLY` and play only in the full run; a pull request
 touching only those plays nothing of week two. A shard leaves that set by being split or made cheaper, never by a
-longer timeout. A change to what every chapter reads (the engine, the
+longer timeout. A new chapter's shards may be placed there by an earlier chapter's measured shape before any run has
+measured them; `weektwo_shards.py` says which, and the first nightly gives their wall time. A change to what every chapter reads (the engine, the
 opening's loader and shared data, the rules' ids and structure, `content/beats.yaml`, the shared play code), to week
 one, or a base without keys, gets the smoke instead: the day-eight plays of the push routes, from the start
 (`@pytest.mark.smoke`); a change every chapter reads, or week one's, also plays the `WHOLE_GAME` shards (`makers`, `tools/weektwo_shards.py`) from the start, so their readouts are read before merge, in `playthrough-whole-game`: a job of its own that waits on `changes` alone and decides for itself (`whole_game` in `tools/pr_plan.py`), with 8 minutes, the 10-minute chain less `changes` and `ci-ok`, since played from the start a route's chain plus readout runs ~265 s and overran the 6 minutes of a job after `slice`. The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
@@ -31,7 +32,9 @@ nightly holds the next release (`release` fails while the last completed nightly
 only because readouts differ: each readout job records whether its tests passed and which readouts changed
 (`.github/actions/readout-verdict`), `ci-ok` turns those into `readouts_only` (`app/tools/nightly_verdict.py`; a job with
 no verdict or a failed test is a real failure), and the nightly's `refresh-readouts` job uploads the `nightly-verdict`
-`release` reads and opens or updates one pull request from `bot/readout-refresh` with the pulled files. That pull
+`release` reads and opens one pull request with the pulled files from a branch named for the run
+(`bot/readout-refresh-<run id>`), closing any older refresh pull request: GITHUB_TOKEN may not update a branch in a way
+that changes workflow files, so a force-push over an older branch fails once main's workflows have moved. That pull
 request is made with GITHUB_TOKEN, so it runs no CI until the orchestrator closes and reopens it. Otherwise dispatch Nightly on
 `main` once it is fixed, and re-run the held job when it is green. A pull request builds the
 image and pushes nothing. On `main` the image is pushed by
@@ -45,7 +48,7 @@ the next day.
 Images go to two registries, `docker.io/<DOCKERHUB_USERNAME>/ostmere` and `ghcr.io/<owner>/ostmere`, named once in the
 workflow's `DOCKERHUB_REPO` and `GHCR_REPO`. The repository needs one variable, `DOCKERHUB_USERNAME`, and two secrets:
 `DOCKERHUB_TOKEN` (a Docker Hub access token with write access) and `OSTMERE_HOUSEHOLD_NAMES` (for
-`app/tests/test_household_names.py`); GHCR uses the workflow's own `GITHUB_TOKEN`.
+`app/tests/gates/test_household_names.py`); GHCR uses the workflow's own `GITHUB_TOKEN`.
 
 Flux image automation picks the newest `main-` tag of `ghcr.io/egg82/ostmere`, writes it to the cluster repo, and rolls
 the Deployment, whose migrate init container runs `python -m ashfall_app.db migrate` from the same image.
@@ -73,9 +76,10 @@ After merging a pull request that changes a readout, the merging session runs `p
 calls a model.
 
 A readout that differs from its committed text is uploaded as a `readouts-new-*` artifact by the job that played it
-(`.github/actions/readout-differs`, `app/tools/nightly_verdict.py report`). On a pull request the job stays green: the
-files and the pull command are listed in the job summary, and the orchestrator reads the diff before merging. On a push to
-`main`, the nightly and a manual dispatch the same step fails the job. A failed test fails the job on every event.
+(`.github/actions/readout-differs`, `app/tools/nightly_verdict.py report`). On a pull request or a push to `main` the job
+stays green: the files and the pull command are listed in the job summary, and the orchestrator reads the diff before
+merging (a push that failed would hold the release until the nightly's refresh merged). In the nightly and a manual
+dispatch the same step fails the job, which is what starts the refresh pull request. A failed test fails the job on every event.
 `python -m tools.readouts_pull <run-id>` (from `app/`) copies a run's readouts into `app/tests/readouts/`.
 Pull requests do not commit readouts and nothing refreshes them locally: the nightly refreshes main's in its own pull
 request, so they lag by up to a day. A default pull request produces the readouts of the chapters it touches; tests that
@@ -144,36 +148,41 @@ A gate with a ledger holds a per-file count, seeded at what the code had when th
 over its held count or new, and when it is under ("stale, lower it"), so the ledger always equals the code. Never raise
 a count; split, reduce or report. The ledgers are generated (`--write`) and live apart from hand-edited files: `app/tests/held/`
 for the Python-run gates, `app/client/gates/held/` for the client's. `app/tools/gates.sh` runs every row;
-`app/tests/test_gates_command.py` fails if a row's path is missing from it.
+`app/tests/gates/test_gates_command.py` fails if a row's path is missing from it.
 
 | Gate | Limit | Ledger |
 |---|---|---|
-| `app/tests/test_file_size.py` (Python and client source) | 300 lines | `file_size.json` |
-| `app/tests/test_text_size.py` (hand-written `.md`, `.txt`, `.css`, and `.jsonl` under `content/`; generated files, fixtures and readouts excluded by path) | 100,000 bytes, not lines, since a prose or CSS line has no length bound; a file past it splits by subject into a directory with an `index.md` (`docs/design/opening-screen/`) | `text_size.json` |
-| `app/tests/test_dir_width.py` (tracked files from `git ls-files`, counted directly in each directory; subdirectories do not add) | 20 files per directory; a wider one is grouped into subdirectories by subject, and a directory not in the ledger over 20 fails | `dir_width.json` (per directory; only shrinks) |
-| `app/tests/test_function_size.py` (Python) | 80 lines per function | none (its held list is empty and stays empty) |
+| `app/tests/gates/test_file_size.py` (Python and client source) | 300 lines | `file_size.json` |
+| `app/tests/gates/test_text_size.py` (hand-written `.md`, `.txt`, `.css`, and `.jsonl` under `content/`; generated files, fixtures and readouts excluded by path) | 100,000 bytes, not lines, since a prose or CSS line has no length bound; a file past it splits by subject into a directory with an `index.md` (`docs/design/opening-screen/`) | `text_size.json` |
+| `app/tests/gates/test_dir_width.py` (tracked files from `git ls-files`, counted directly in each directory; subdirectories do not add) | 20 files per directory; a wider one is grouped into subdirectories by subject, and a directory not in the ledger over 20 fails | `dir_width.json` (per directory; only shrinks) |
+| `app/tests/gates/test_function_size.py` (Python) | 80 lines per function | none (its held list is empty and stays empty) |
 | `app/client/gates/function-size.mjs` (client, run by `npm test`) | 80 lines | `function_size.json` |
-| `app/tests/test_suppressions.py` | counts of `# pyright: ignore`, `# type: ignore`, `# noqa`, `cast(`, `@ts-ignore`, `@ts-expect-error`, `as unknown as`; each names its rule and a ` -- reason` on its line | `suppressions.json` |
-| `app/tests/test_save_fields.py` | the fields of `Save`; a new engine part has its own state type (`systems.md`, "The engine") | `save_fields.json` |
-| `app/tests/opening/test_requires_shown.py` | every requirement of a tappable card drawn on its face | `card_faces.json` |
-| `app/tests/opening/test_player_only.py` | every card on a player's lane (the hands, or a lane not ruled) has a town copy naming it in `twin_of` or an `only_player` tag (`app/ashfall_app/opening/player_checks.py` checks both fields point the right way) | `player_only.json` |
-| `app/tests/test_boundaries.py` | package-to-package imports of `ashfall_app`: a new edge fails until added to `ALLOWED` | none (the list is in the test) |
-| `app/tests/test_doc_citations.py` | backticked paths in this file and `systems.md`, and symbols in `systems.md`, must resolve; `<!--planned-->` after a reference skips it while its target is missing and fails once it exists; `<!--external-->` is never checked | none |
-| `app/tests/engine/test_design_index.py` | `engine/DESIGN.txt` lists every part in `engine/design/` once and no missing one; every `design/<part>.txt` cited in the repo exists | none |
-| `app/tests/test_decision_citations.py` | a decision title quoted after `decisions.md` (or bare, closing a parenthesis) is an index entry or starts exactly one heading or bold lead in `docs/decisions/`; the index and those files' `##` headings agree | none |
-| `app/tests/test_scene_depth.py` (and the scene build, `tools/scene/depth.py` `fire_on_walls`) | no layer marked `open_fire` (a fire's ring, kindling, flames, ghosts; set where the layer is defined) meets a wall at any stage; fails too when no layer carries the mark | none |
-| `app/tests/test_scene_builds.py` (and the scene build, `tools/scene/builds.py`, run by `output.check_builds`) | no two builds (a build's states, parts and what it carries) share 30 px at any stage; every layer belongs to a build, `NOT_BUILDS`, the figures or an overlay; fails too when no stage shows two builds | none (`HELD_CROWDED` in `builds.py` only shrinks) |
-| `app/tests/test_scene_stores.py` | a scene layer's `store:` condition names only a store the opening unlocks (the page reads it from the ledger, which lists only unlocked stores) | none (its held list is in the test and only shrinks) |
-| `app/tests/test_scene_shown.py` (and the scene build, `tools/scene/shown.py`, which rewrites the committed `tools/scene/shown.json`) | every build the player can finish (a craft card with a cap) has a scene state, or is named in `NO_SCENE` (made, but no standing thing in the scene); fails too when a held build has gained a state, and when `shown.json` lists nothing | `HELD_UNSHOWN` in `tools/scene/builds.py` (only shrinks) |
-| `app/tests/opening/test_answer_gate.py` (`app/ashfall_app/opening/answer_checks.py`) | the answers of an offer differ by a lasting part (a sourced modifier, an unlock or answer something reads, or a role tally; lane alone does not count), and every role of a kinded offer names a tally | `app/tests/held/answers.json` (per offer or kind; only shrinks) |
-| `app/tests/test_scene_people.py` (the field is `whereabouts` on an outcome, `entries.WhereaboutsEntry`; `doings` is `entries.OutcomeEntry.doings`; layer ids come from `layers` in the committed `tools/scene/shown.json`) | every outcome that joins or leaves a person, or lists them in `doings` (an authored list of people the lines show doing something besides joining or leaving; marked in the data, never read off the lines), or is a line no outcome carries and is marked under its key in `[line_doings]` (a chapter file's table, `entries.LineDoingsEntry`: the same `doings` and `whereabouts`, owner `line:<key>`), names, per person, a scene layer that shows it or a `no_scene` reason; every named layer and person exists; fails when a held case gains its entry or names no outcome, and when a scene module names an offer, answer or lane the content lacks (the page reads `answered:<offer>`, `answer:<answer>`, `joined:<lane>` and `left:<lane>` off `view.unlocked`) | `HELD_UNPLACED` and `HELD_LINE_ONLY` in `tools/scene/people.py` (empty) |
-| `app/tests/opening/test_pool_checks.py` (`app/ashfall_app/opening/pool_checks.py`) | a line a source says again and again (a chip's off lines, a fight's won and lost lines, a people band's lines) draws from at least `MIN_POOL` (6) different keys, and an uncapped card says no line; counts keys, never reads them | none |
-| `app/tests/test_canon_ids.py` | every `C-<area>-<n>` and `D-<n>` id cited in the repo's text is a row of `content/canon/` or `content/decisions.jsonl`; canon rows keep their fields, a status of canon or tentative, and a source (`file#heading`) that resolves; decision rows keep their fields, status, date and by | none |
-| `app/tests/test_ci_budget.py` | every job in `ci.yml` is classed pull-request, full-run or main-only, and the longest chain of pull-request jobs at their `timeout-minutes` is at most 10 minutes | none |
+| `app/tests/gates/test_suppressions.py` | counts of `# pyright: ignore`, `# type: ignore`, `# noqa`, `cast(`, `@ts-ignore`, `@ts-expect-error`, `as unknown as`; each names its rule and a ` -- reason` on its line | `suppressions.json` |
+| `app/tests/gates/test_save_fields.py` | the fields of `Save`; a new engine part has its own state type (`systems.md`, "The engine") | `save_fields.json` |
+| `app/tests/rules/cards/test_requires_shown.py` | every requirement of a tappable card drawn on its face | `card_faces.json` |
+| `app/tests/rules/checks/test_player_only.py` | every card on a player's lane (the hands, or a lane not ruled) has a town copy naming it in `twin_of` or an `only_player` tag (`app/ashfall_app/rules/checks/people/player_checks.py` checks both fields point the right way) | `player_only.json` |
+| `app/tests/gates/test_boundaries.py` | package-to-package imports of `ashfall_app`: a new edge fails until added to `ALLOWED` | none (the list is in the test) |
+| `app/tests/gates/test_doc_citations.py` | backticked paths in this file and `systems.md`, and symbols in `systems.md`, must resolve; `<!--planned-->` after a reference skips it while its target is missing and fails once it exists; `<!--external-->` is never checked | none |
+| `app/tests/engine/core/test_design_index.py` | `engine/DESIGN.txt` lists every part in `engine/design/` once and no missing one; every `design/<part>.txt` cited in the repo exists | none |
+| `app/tests/gates/test_decision_citations.py` | a decision title quoted after `decisions.md` (or bare, closing a parenthesis) is an index entry or starts exactly one heading or bold lead in `docs/decisions/`; the index and those files' `##` headings agree | none |
+| `app/tests/scene/test_scene_depth.py` (and the scene build, `tools/scene/audits/depth.py` `fire_on_walls`) | no layer marked `open_fire` (a fire's ring, kindling, flames, ghosts; set where the layer is defined) meets a wall at any stage; fails too when no layer carries the mark | none |
+| `app/tests/scene/test_scene_builds.py` (and the scene build, `tools/scene/audits/builds.py`, run by `output.check_builds`) | no two builds (a build's states, parts and what it carries) share 30 px at any stage; every layer belongs to a build, `NOT_BUILDS`, the figures or an overlay; fails too when no stage shows two builds; every build is retired (`builds.RETIRED`: what supersedes it and its fate, each of its layers taking it as an `until`), kept with a reason (`builds.KEPT`), or held | none (`HELD_CROWDED` and `HELD_UNDECIDED` in `builds.py` only shrink) |
+| `app/tests/scene/test_scene_crowd.py` (and the scene build, `tools/scene/audits/crowd.py`, run by `output.check_crowd`) | no two figure layers a stage shows have drawn boxes that meet; the stages include everyone who can be at the watch fire at once; fails too when a held pair no longer meets and when no stage shows two figures | none (`crowd.HELD` only shrinks) |
+| `app/tests/scene/test_scene_stores.py` | a scene layer's `store:` condition names only a store the opening unlocks (the page reads it from the ledger, which lists only unlocked stores) | none (its held list is in the test and only shrinks) |
+| `app/tests/scene/test_scene_shown.py` (and the scene build, `tools/scene/audits/shown.py`, which rewrites the committed `tools/scene/audits/shown.json`) | every build the player can finish (a craft card with a cap) has a scene state, or is named in `NO_SCENE` (made, but no standing thing in the scene); fails too when a held build has gained a state, and when `shown.json` lists nothing | `HELD_UNSHOWN` in `tools/scene/audits/builds.py` (only shrinks) |
+| `app/tests/rules/checks/test_answer_gate.py` (`app/ashfall_app/rules/checks/cards/answer_checks.py`) | the answers of an offer differ by a lasting part (a sourced modifier, an unlock or answer something reads, or a role tally; lane alone does not count), and every role of a kinded offer names a tally; and every promise (an answer that queues the player's own work) is tested by a dilemma offer (`app/ashfall_app/rules/checks/cards/promise_checks.py`) | `app/tests/held/answers.json` (per offer, kind or promise; only shrinks) |
+| `app/tests/scene/test_scene_people.py` (the field is `whereabouts` on an outcome, `entries.WhereaboutsEntry`; `doings` is `entries.OutcomeEntry.doings`; layer ids come from `layers` in the committed `tools/scene/audits/shown.json`) | every outcome that joins or leaves a person, or lists them in `doings` (an authored list of people the lines show doing something besides joining or leaving; marked in the data, never read off the lines), or is a line no outcome carries and is marked under its key in `[line_doings]` (a chapter file's table, `entries.LineDoingsEntry`: the same `doings` and `whereabouts`, owner `line:<key>`), names, per person, a scene layer that shows it or a `no_scene` reason; every named layer and person exists; fails when a held case gains its entry or names no outcome, and when a scene module names an offer, answer or lane the content lacks (the page reads `answered:<offer>`, `answer:<answer>`, `joined:<lane>` and `left:<lane>` off `view.unlocked`) | `HELD_UNPLACED` and `HELD_LINE_ONLY` in `tools/scene/cast/people.py` (empty) |
+| `app/tests/scene/test_scene_lodging.py` (the field is `lodging` on a lane, `lane_entries.LodgingEntry`) | every person's lane says where they sleep: a `build` naming a card, or `elsewhere` and why; the scene sends home at dusk and night (`tools/scene/cast/people_hall.py`) only people the content lodges in the hall; fails when a lodging names neither or both, or the scene's table names a person lodged elsewhere | none |
+| `app/tests/scene/test_scene_sites.py` (the field is `site` on a card, `site_entries.SiteEntry`; layer ids from `layers` in the committed `tools/scene/audits/shown.json`) | every card names in `site` the scene layer its work is done at, or `no_site` and why; a site's layer exists; a card and its `twin_of` name the same site (`site_checks.check_sites`); fails too when almost no card has a site | `card_sites.json` (cards without a site, per chapter file; `python -m tests.test_scene_sites --write` from `app/`) |
+| `app/tests/scene/test_scene_day.py` (the field is `by_day` on a lane, `lane_entries.ByDayEntry`; the scene is `tools/scene/cast/people_day.py`) | a person's `by_day` names a card of their own lane or their crew's whose `site` is a scene layer, or `at_fire` or `off_scene` and why (exactly one); a crew's member stands at their site by day from their join, giving way to their crew pose; the scene draws by day at a site exactly the people the content sends there, at the layer that card names; fails when the two disagree, when a lane gained a `by_day` or lost its one without the held set following, and when a card is not the lane's own or has no layer site | `people_day.HELD_UNDECIDED` (person lanes with no `by_day`; empty, only shrinks) |
+| `app/tests/rules/checks/test_pool_checks.py` (`app/ashfall_app/rules/checks/text/pool_checks.py`) | a line a source says again and again (a chip's off lines, a fight's won and lost lines, a people band's lines) draws from at least `MIN_POOL` (6) different keys, and an uncapped card says no line; counts keys, never reads them | none |
+| `app/tests/gates/test_canon_ids.py` | every `C-<area>-<n>` and `D-<n>` id cited in the repo's text is a row of `content/canon/` or `content/decisions/` (one file per hundred ids); canon rows keep their fields, a status of canon or tentative, and a source (`file#heading`) that resolves; decision rows keep their fields, status, date and by | none |
+| `app/tests/tools/test_ci_budget.py` | every job in `ci.yml` is classed pull-request, full-run or main-only, and the longest chain of pull-request jobs at their `timeout-minutes` is at most 10 minutes | none |
+| `app/tests/tools/test_saves_plan.py` | every planned `chapter-saves` job is predicted within its cap less the margin; a planted chapter re-splits the plan; the workflow has the jobs and caps the plan assumes | none |
 | `app/tools/mutate_suite.py` `--plants` and `--check`, and `app/tests/journal_contract/plant_mutants.py` `--plants` for the journal plants (CI job `mutant-plants`) | every planted mutant's anchor occurs exactly once in the code it mutates, so no mutant is silently skipped, and every mutant row is claimed by a test marked `@kills` | none |
 
-The engine's own import rules (stdlib only, no clock or I/O) stay in `tests/engine_contract/test_purity.py`.
-`app/tests/test_household_names.py` fails when any tracked file names the household that runs the game (its people,
+The engine's own import rules (stdlib only, no clock or I/O) stay in `tests/engine_contract/invariants/test_purity.py`.
+`app/tests/gates/test_household_names.py` fails when any tracked file names the household that runs the game (its people,
 pets, network, towns, hosts); the names are the CI secret `OSTMERE_HOUSEHOLD_NAMES`, so it skips everywhere but CI.
 Moving a held string to another file moves its `KEPT` entry with it, read from CI's "stale" and "over" output (paths
 and counts, never the names). Test fixtures use neutral site names (`site-a`, `site-b`), never a real one.
@@ -184,7 +193,7 @@ A single-player web game with an API, played by its owner. **A pull request's CI
 (a docs-only one about a minute), and the nightly full run is where the whole-game simulations live. The yardstick is
 an outside one, never the suite's own history: a unit test costs milliseconds, 0.05 s at most. Each job's
 `timeout-minutes` in `ci.yml` is its budget, so a job that outgrows it goes red instead of quietly slowing every pull
-request. The pull-request jobs' timeouts sum to at most 10 minutes on their longest chain, which `test_ci_budget.py`
+request. The pull-request jobs' timeouts sum to at most 10 minutes on their longest chain, which `tests/tools/test_ci_budget.py`
 checks; a job that needs more is split or moves to the nightly, never given a longer timeout. Locally, and in every subagent, run the tests a change touches plus the structural gates; CI runs the rest.
 
 Test depth follows risk. The engine, saves, catch-up maths, the content loader and its checks, accounts and anything
@@ -213,7 +222,7 @@ suite still runs in seconds.
 - **Time never comes from the wall in a test**: a timeout, lease or retry takes an injected clock
   (`app/tests/fake_clock.py`) or a tiny timeout, and an unreachable dependency is a fake that fails at once. The one
   real wait kept is db/test_failover's silent-host smoke test (libpq times the connect itself), at a 1 s URL timeout.
-- **A performance test asserts a count, never a time** (the forecast's instants, `app/tests/dayone/test_dayone_forecast.py`);
+- **A performance test asserts a count, never a time** (the forecast's instants, `app/tests/dayone/engine/test_dayone_forecast.py`);
   what a unit of work costs is the engine bench's question.
 - **Whoever writes a test makes it fast before committing it**: run it under the gate, look at the slowest
   durations, and speed the test up, never the limit. The usual cause: sampling the engine from time zero at every
@@ -224,31 +233,46 @@ suite still runs in seconds.
   and checks every chapter, ~0.2 s (about 0.8 s on a slow CI node) that every app-booting test would otherwise
   pay, twice in a test that builds two.
 - **Property tests run at two depths:** the fast Hypothesis profile on every push, the deep one on a schedule.
-- **Scripted playthroughs are played once per test session and shared** (`app/tests/opening/routes.py`): a test reads
+- **Scripted playthroughs are played once per test session and shared** (`app/tests/rules/play/routes.py`): a test reads
   a play or a moment of one, never plays its own. Tests that read one are marked `playthrough`. A pull request plays
   only the opening's representative routes (`playthrough-smoke`); the full run plays the rest of the chapters, and the
   nightly deep run every route and seed. Of the bugs that reached `main` in a sample of the old repo's fixes, none
   needed a simulation to catch, while the nightly lane caught balance breaks on `main`; that is why they live there.
 - **Week two's chapters play on from saved ends, so its job grows by one chapter per chapter**
   (`app/tests/weektwo/ends.py`): each chapter starts from the saved end of the one before, and the rebased saves are
-  read, not replayed from the start. The saves are not in git: `python tools/chapter_saves.py --write` (from `app/`,
+  read, not replayed from the start. Writing a rebased save does not replay from the start either: it takes typical's
+  save at the end of the chapter before (`rebased.CHECKPOINT`), rebases it onto the chapter's old rules (dropping what
+  they lack), then replays typical's decisions after it under those rules, so it costs one chapter's decisions however
+  deep the chapter. Where later content acts before that checkpoint, its effects on what the old rules share stay in the
+  save while its ids go: the save has the old build's shape, not a fresh old-build player's numbers
+  (`app/tests/weektwo/rebased.py`). A play on from a saved end runs the route's schedule on to a margin past the new
+  chapter's stop beat's target day in `content/beats.yaml` (`DayTwoPlayer.play_on`, `schedules.extended`); schedules are
+  seeded and built visit by visit, so running one on only appends visits, and a new chapter needs no horizon edit. The
+  saves are not in git: `python tools/chapter_saves.py --write` (from `app/`,
   with `PYTHONPATH=.`, about 11 minutes) writes them under `~/.cache/ashfall/chapter-saves/`, one directory per chapter, named by that
   chapter's key (`app/tests/weektwo/keys.py`): a hash of the shared inputs (the engine, the opening's loader and shared
   data, the shape of the rules with its numbers masked, the code that plays every chapter), the chapter's own files and
   the key of the chapter before, so a change to one chapter re-keys it and the ones after it and leaves the ones before
-  alone. The typical route's heavy-step readings,
-  minutes each on day twelve, are saved beside them (`ends.READINGS`), so the counting tests read and do not compute
-  them. CI's `chapter-saves` jobs write them in parts: one per route chain, then, after typical's last link,
-  `chapter-saves-rebased` (replaying typical's decisions from its saved ends) and `chapter-saves-readings`, whose parts
-  start from typical's saved end (`chapter_saves.typical_through`) rather than replaying the play, so a part costs only
-  its own steps; a part near its limit is split by moving a span in `ends.READINGS` plus its matrix entry. Each job restores the last nightly's
+  alone. The typical route's heavy-step readings, minutes each on day twelve, are saved beside them, one file per heavy
+  step (`ends.readings_path`), so the counting tests read and do not compute them. CI's `chapter-saves` jobs write them in
+  parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
+  a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
+  it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
+  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Chapters pack in order into a job until
+  its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
+  re-splits the parts with no list to edit; a chapter with no row in the table is planned at its `unmeasured` figure and
+  named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
+  and `tests/tools/test_saves_plan.py` until a `chapter-saves-link-k` job is copied from the last. The table holds the worst
+  of the last three full runs' `cpu_s` per route and chapter, rebased chapter and reading step (a full run: every save
+  job `saves-plan` planned succeeded, judged by the job list, so a slice run is never read). The nightly refreshes it
+  (`app/tools/ci_costs.py` in `refresh-readouts`) and its refresh pull request runs `tests/tools/test_saves_plan.py`, so a
+  cost that puts a planned job over its cap is a red pull request. A key only some of the three measured takes their
+  max and is named `partial=`; a key none measured keeps its old value and is listed unmeasured; fewer than three full
+  runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
   wrote to the readers as artifacts they merge over the restored saves. A local `--write` is incremental the same way:
-  after a change to one chapter, only it and the chapters after it replay. A route
-  chain too long for one job is written in links (`LINKS` in `app/tools/chapter_saves.py`), each its own job after the one before
-  (`chapter-saves-sharp-a` to `-c`, `chapter-saves-whenever-a` to `-c`), starting from the saved end the link before uploaded; when a chapter pushes the
-  last link past about 18 minutes on GitHub's runner, add a link: one `LINKS` entry and one job copying the last. Week two's job runs one shard per chapter, day
+  after a change to one chapter, only it and the chapters after it replay. Week two's job runs one shard per chapter, day
   twelve's typical play in one of its own and the makers readouts in another (a test's `weektwo_shard` marker names its
   shard; `app/tools/weektwo_shards.py`), so a play's readers stay in one job; a test takes its play from a route
   fixture, since a play first built in a test's body fails it (`refuse_hidden_play` in `app/tests/weektwo/routes.py`,
@@ -267,7 +291,7 @@ suite still runs in seconds.
   session (7-8%, inside the box's ~20% run-to-run noise) and one reused database truncated between tests (no gain, and
   three tests rename a table).
 - **`tests` runs as three parallel shards** (`app/tools/shards.py`): shard a is `tests/saves`, `tests/accounts` and
-  `tests/api_contract`; shard c is `tests/opening`; shard b is everything else, as an `--ignore` of those paths, so a
+  `tests/api_contract`; shard c is `tests/rules`; shard b is everything else, as an `--ignore` of those paths, so a
   new test directory lands in b. The `shards-cover` job fails unless the three collect exactly what one run does.
 - **Test jobs install from pip's cache**, keyed on `requirements*.txt`, so a job spends seconds, not minutes, on
   `pip install`.
@@ -294,8 +318,8 @@ requests reach both builds. What holds:
 - A save is written by one request at a time (its row is locked for the transaction), and only forward. Builds are
   ordered by release, `BUILD_RELEASE` (the CI run number, 0 locally; `saves/ruleset.py`). A pod asked for a
   save last written by a later release answers `save_unavailable` and writes nothing, and the page asks again until a
-  newer pod answers (`app/ashfall_app/saves/load.py`). The app does not start while a live save's stored text cannot be
-  read (`app/ashfall_app/saves/check.py`): a rebase drops what the rules lack, so only corruption fails it.
+  newer pod answers (`app/ashfall_app/saves/builds/load.py`). The app does not start while a live save's stored text cannot be
+  read (`app/ashfall_app/saves/builds/check.py`): a rebase drops what the rules lack, so only corruption fails it.
 - Nothing shared between pods lives in process memory; the only per-pod state is a log-flood guard
   (`client_errors.RateLimit`) and the cap on recovery words hashed at once (`app/ashfall_app/accounts/words.py`), both
   per pod by design.
@@ -339,8 +363,8 @@ an example, check which side it is on.
 - **Content may change any id or outcome.** There is no release lock and no renames table: a save that held an id the
   rules no longer have loses it at its next load (logged as `save.dropped`, with the save id and a count per kind),
   and never fails to load for it. A change that should carry a save across (a rename worth keeping progress for) is a
-  step on the upgrade chain, `engine/upgrade.py`, as a bump of the save format (`engine.codec.FORMAT`) is;
-  `tests/engine/test_rebase_impl.py` checks every format has one. A renamed trigger is a new one to a save: if its
+  step on the upgrade chain, `engine/savefile/upgrade.py`, as a bump of the save format (`engine.savefile.codec.FORMAT`) is;
+  `tests/engine/savefile/test_rebase_impl.py` checks every format has one. A renamed trigger is a new one to a save: if its
   condition already holds it fires again. The golden saves (`app/tools/golden_saves.py`) run each older format through
   the chain. The rebase's rules: engine `DESIGN.txt`, "Rebase".
 - **Loading is the whole promise to a save in progress.** A change may move where a running game stands (a card it
@@ -381,5 +405,5 @@ the parts that apply to it.
 | Design canvas (six phone screens) | https://claude.ai/artifact/H6Foqa7diKmwDS1KGKJuxC, source in `docs/design/canvas/` |
 | Redesign comparison (six designs and the merge) | https://claude.ai/artifact/3zBFvQDBec1J6UWPqCuc6s, the chosen design in `docs/design/redesign/` |
 | Look test canvas | https://claude.ai/artifact/1EDLESML2xgre6iuvonRt1, source in `docs/design/look-test-canvas/` |
-| Writing and model tests | https://claude.ai/artifact/WbXhGSQedRy2SnN2gM3rNd, source in `docs/research/writing-test/` |
+| Writing and model tests | https://claude.ai/artifact/WbXhGSQedRy2SnN2gM3rNd, source in `docs/research/writing/writing-test/` |
 | Strawman doc (superseded by `decisions.md` where they differ) | https://claude.ai/code/artifact/571817bb-99df-498c-be29-3202fe5ef76e |

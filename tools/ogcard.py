@@ -19,10 +19,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import build
-import kit
-from output import ASSETS, composite
-from place import FIRE, H, W
-from stages import STAGES
+from draw import kit
+from frame.output import ASSETS, composite
+from draw.place import FIRE, H, W
+from frame.stages import STAGES
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "app" / "ashfall_app" / "static" / "fonts" / "im-fell-english-sc-latin.woff2"
@@ -36,7 +36,7 @@ FIRE_FROM_TOP = 0.68   # the fire sits this far down the card, clear of the titl
 
 
 def moment() -> Image.Image:
-    """The front page's canned camp (app/client/src/ui/camp-views.ts: fireback built, stool, stores) at night."""
+    """The front page's canned camp (app/client/src/ui/front/camp-views.ts: fireback built, stool, stores) at night."""
     state = STAGES["7_fireback_built"].then({"feature:night"})
     entries = build.write_layers(random.Random(build.SEED))
     return composite(entries, state)

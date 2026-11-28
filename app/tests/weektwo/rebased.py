@@ -1,10 +1,15 @@
 """A save at a chapter's end written under the rules the next chapter ships after, rebased onto today's and played on
 (docs/design/week-two-plan.md, item 13: "a save rebased from each earlier chapter's end loads and plays on"). The save is
-the route's own: its decisions from the start replayed under the rules without the next chapter to the end of the visit
-the chapter's last beat is seen in, each verb applied as it was (a verb that no longer fits fails the replay): each
-chapter's end under the shipped chapters without the ones after it (day nineteen's without days twenty-two and twenty-three,
-day twenty-two's without day twenty-three). The replay is written once, by tools/chapter_saves.py,
-and the tests read it back (from_saved, ends.py). Ids only (CLAUDE.md, "Never spoil the owner")."""
+the route's own: its save at the end of the saved chapter before (CHECKPOINT) with what the rules without the next
+chapter lack dropped, then its decisions after that replayed under those rules to the end of the visit the chapter's
+last beat is seen in, each verb applied as it was (a verb that no longer fits fails the replay); the first chapter's
+decisions are replayed from the start. Each chapter's end is under the shipped chapters without the ones after it (day
+nineteen's without days twenty-two and twenty-three, day twenty-two's without day twenty-three). A replay so costs one
+chapter's decisions, however deep the chapter. Where content after the chapter acts before the checkpoint (a rule that
+applies from early on), its effects on what the chapter's rules share stay in the save while its own ids go, so the save
+is the old build's shape but not, there, a fresh old-build player's numbers. The replay is written once, by
+tools/chapter_saves.py, and the tests read it back (from_saved, ends.py). Ids only (CLAUDE.md, "Never spoil the
+owner")."""
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
@@ -15,19 +20,22 @@ from ashfall_app.engine import (
     AnswerOffer, AtLeast, AtMost, Order, Rules, Save, SetOrders, StateFormatError, StoreValue, TapCard, TriggerId, Verb,
     advance, decide, decode, encode, new_save, rebase, verb_to_json,
 )
-from ashfall_app.engine.codec import Json, canonical
-from ashfall_app.opening.convert import build_rules
-from ashfall_app.opening.schema import (
-    CHAPTERS, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_NINE, DAY_NINETEEN, DAY_SIXTEEN, DAY_TWELVE, DAY_TWENTY_FIVE,
+from ashfall_app.engine.savefile.codec import Json, canonical
+from ashfall_app.rules.expand.convert import build_rules
+from ashfall_app.rules.schema import (
+    CHAPTERS, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_NINE, DAY_NINETEEN, DAY_SIXTEEN, DAY_TWELVE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN,
+    DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE,
     DAY_TWENTY_THREE, DAY_TWENTY_TWO, OPENING,
     load_opening,
 )
 from tests.daythree.content import rules3
 from tests.daytwo.player import DayTwoPlayer
 from tests.weekone import verdicts as v1
-from tests.weektwo import ends
+from tests.weektwo import ends, keys
 from tests.weektwo.routes import played
-from tests.weektwo.verdicts import EIGHT, EIGHTEEN, ELEVEN, FIFTEEN, NINE, NINETEEN, SIXTEEN, TWELVE, TWENTYTHREE, TWENTYTWO
+from tests.weektwo.verdicts import (
+    EIGHT, EIGHTEEN, ELEVEN, FIFTEEN, NINE, NINETEEN, SIXTEEN, THIRTY, THIRTY_ONE, TWELVE, TWENTYFIVE, TWENTYNINE, TWENTYSEVEN, TWENTYTHREE, TWENTYTWO,
+)
 
 PLAYED_ON_S = 24 * 3600
 
@@ -45,13 +53,13 @@ class Rebased:
 @cache
 def rules8() -> Rules:
     """The rules through day eight: the shipped chapters without days nine to nineteen, day eight the last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_NINE, DAY_ELEVEN, DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_NINE, DAY_ELEVEN, DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 @cache
 def rules9() -> Rules:
     """The rules through day nine: the shipped chapters without days eleven to nineteen, day nine the last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_ELEVEN, DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_ELEVEN, DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def known(order: Order, rules: Rules) -> bool:
@@ -72,12 +80,15 @@ def as_then(verb: Verb, rules: Rules) -> Verb | None:
     return SetOrders(tuple(o for o in verb.orders if known(o, rules))) if isinstance(verb, SetOrders) else verb
 
 
-def replayed(p: DayTwoPlayer, until: int, rules: Rules) -> Save:
-    """`p`'s decisions from the start applied at their times under `rules` (as_then), then advanced to `until`."""
-    s = new_save(rules)
+def replayed(p: DayTwoPlayer, until: int, rules: Rules, start: Save | None = None) -> Save:
+    """`p`'s decisions after `start` (from the start when None) applied at their times under `rules` (as_then), then
+    advanced to `until`."""
+    s = new_save(rules) if start is None else start
     for at, _, verb in p.decisions:
         if at > until:
             break
+        if start is not None and at <= start.time:
+            continue
         if (then := as_then(verb, rules)) is not None:
             s = decide(advance(s, rules, at), rules, at, then)
     return advance(s, rules, until)
@@ -106,7 +117,7 @@ def nine_end(p: DayTwoPlayer) -> int:
 @cache
 def rules11() -> Rules:
     """The rules through day eleven: the shipped chapters without days twelve to nineteen, day eleven the last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def eleven_end(p: DayTwoPlayer) -> int:
@@ -117,7 +128,7 @@ def eleven_end(p: DayTwoPlayer) -> int:
 @cache
 def rules12() -> Rules:
     """The rules through day twelve: the shipped chapters without days fifteen to nineteen, day twelve the last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def twelve_end(p: DayTwoPlayer) -> int:
@@ -129,7 +140,7 @@ def twelve_end(p: DayTwoPlayer) -> int:
 def rules15() -> Rules:
     """The rules through day fifteen: the shipped chapters without days sixteen to nineteen, day fifteen the last of
     them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def fifteen_end(p: DayTwoPlayer) -> int:
@@ -141,7 +152,7 @@ def fifteen_end(p: DayTwoPlayer) -> int:
 def rules16() -> Rules:
     """The rules through day sixteen: the shipped chapters without days eighteen and nineteen, day sixteen the last of
     them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def sixteen_end(p: DayTwoPlayer) -> int:
@@ -153,7 +164,7 @@ def sixteen_end(p: DayTwoPlayer) -> int:
 def rules18() -> Rules:
     """The rules through day eighteen: the shipped chapters without days nineteen and twenty-two, day eighteen the last
     of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_NINETEEN, DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def eighteen_end(p: DayTwoPlayer) -> int:
@@ -165,7 +176,7 @@ def eighteen_end(p: DayTwoPlayer) -> int:
 def rules19() -> Rules:
     """The rules through day nineteen: the shipped chapters without days twenty-two and twenty-three, day nineteen the
     last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_TWO, DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def nineteen_end(p: DayTwoPlayer) -> int:
@@ -177,7 +188,7 @@ def nineteen_end(p: DayTwoPlayer) -> int:
 def rules22() -> Rules:
     """The rules through day twenty-two: the shipped chapters without days twenty-three and twenty-five, day twenty-two
     the last of them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_THREE, DAY_TWENTY_FIVE))))
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def twentytwo_end(p: DayTwoPlayer) -> int:
@@ -187,9 +198,9 @@ def twentytwo_end(p: DayTwoPlayer) -> int:
 
 @cache
 def rules23() -> Rules:
-    """The rules through day twenty-three: the shipped chapters without day twenty-five, day twenty-three the last of
-    them."""
-    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c != DAY_TWENTY_FIVE)))
+    """The rules through day twenty-three: the shipped chapters without days twenty-five and twenty-seven, day
+    twenty-three the last of them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
 
 
 def twentythree_end(p: DayTwoPlayer) -> int:
@@ -197,30 +208,120 @@ def twentythree_end(p: DayTwoPlayer) -> int:
     return v1.exit_save(p, TWENTYTHREE).time
 
 
+@cache
+def rules25() -> Rules:
+    """The rules through day twenty-five: the shipped chapters without days twenty-seven and twenty-nine, day twenty-five
+    the last of them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
+
+
+def twentyfive_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B21 is seen in."""
+    return v1.exit_save(p, TWENTYFIVE).time
+
+
+@cache
+def rules27() -> Rules:
+    """The rules through day twenty-seven: the shipped chapters without days twenty-nine to thirty-three, day twenty-seven
+    the last of them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
+
+
+def twentyseven_end(p: DayTwoPlayer) -> int:
+    """The end of the visit I13 is seen in."""
+    return v1.exit_save(p, TWENTYSEVEN).time
+
+
+@cache
+def rules29() -> Rules:
+    """The rules through day twenty-nine: the shipped chapters without days thirty to thirty-three, day twenty-nine the
+    last of them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
+
+
+def twentynine_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B22 is seen in."""
+    return v1.exit_save(p, TWENTYNINE).time
+
+
+@cache
+def rules30() -> Rules:
+    """The rules through day thirty: the shipped chapters without days thirty-one and thirty-three, day thirty the last of
+    them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c not in (DAY_THIRTY_ONE, DAY_THIRTY_THREE))))
+
+
+def thirty_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B23 is seen in."""
+    return v1.exit_save(p, THIRTY).time
+
+
+@cache
+def rules31() -> Rules:
+    """The rules through day thirty-one: the shipped chapters without day thirty-three, day thirty-one the last of them."""
+    return build_rules(load_opening(OPENING, tuple(c for c in CHAPTERS if c != DAY_THIRTY_THREE)))
+
+
+def thirtyone_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B24 is seen in."""
+    return v1.exit_save(p, THIRTY_ONE).time
+
+
 ENDS: dict[str, Callable[[DayTwoPlayer], int]] = {"eight": eight_end, "nine": nine_end, "eleven": eleven_end,
                                                   "twelve": twelve_end, "fifteen": fifteen_end, "sixteen": sixteen_end,
                                                   "eighteen": eighteen_end, "nineteen": nineteen_end,
-                                                  "twentytwo": twentytwo_end, "twentythree": twentythree_end}
+                                                  "twentytwo": twentytwo_end, "twentythree": twentythree_end,
+                                                  "twentyfive": twentyfive_end, "twentyseven": twentyseven_end,
+                                                  "twentynine": twentynine_end,
+                                                  "thirty": thirty_end, "thirtyone": thirtyone_end}
 OLD: dict[str, Callable[[], Rules]] = {"eight": rules8, "nine": rules9, "eleven": rules11, "twelve": rules12,
                                        "fifteen": rules15, "sixteen": rules16, "eighteen": rules18,
-                                       "nineteen": rules19, "twentytwo": rules22, "twentythree": rules23}
+                                       "nineteen": rules19, "twentytwo": rules22, "twentythree": rules23,
+                                       "twentyfive": rules25, "twentyseven": rules27, "twentynine": rules29,
+                                       "thirty": rules30, "thirtyone": rules31}
 """Each saved chapter's end and the rules its save is written under: the shipped chapters without the ones after it."""
+_order = [c for c in keys.ORDER if c in OLD]
+CHECKPOINT: dict[str, str | None] = dict(zip(_order, [None, *_order]))
+"""The saved chapter at whose end each chapter's replay starts: the one before it, None for the first."""
 
 
-def inputs(p: DayTwoPlayer, end: int) -> str:
-    """What replayed(p, end, old) reads besides `old`, whose digest the written save's envelope carries: `p`'s decisions
-    to `end`, and the source of the engine (which imports nothing but itself) and of the replay's own functions."""
+def checkpoint(chapter: str, p: DayTwoPlayer) -> Save | None:
+    """`p`'s own save, under its rules, at the end of the chapter's CHECKPOINT (the exit of that visit); None for the
+    first chapter."""
+    prev = CHECKPOINT[chapter]
+    if prev is None:
+        return None
+    at = ENDS[prev](p)
+    found = [v.exit for v in p.visits if v.exit is not None and v.exit.time == at]
+    assert len(found) == 1, (chapter, prev, at, len(found))
+    return found[0]
+
+
+def inputs(p: DayTwoPlayer, end: int, start: str | None) -> str:
+    """What written() reads besides the old rules, whose digest the written save's envelope carries: the checkpoint's
+    save as encoded under `p`'s rules (`start`, None from the start), `p`'s decisions to `end`, and the source of the
+    engine (which imports nothing but itself) and of the replay's own functions."""
     code = sha256(ends.engine_digest().encode())
-    for fn in (replayed, as_then, known):
+    for fn in (replayed, as_then, known, checkpoint, written):
         code.update(getsource(fn).encode())
     log: list[Json] = [[at, verb_to_json(verb)] for at, _, verb in p.decisions if at <= end]
-    return sha256(canonical({"until": end, "decisions": log, "code": code.hexdigest()}).encode()).hexdigest()
+    begun = None if start is None else sha256(start.encode()).hexdigest()
+    return sha256(canonical({"until": end, "decisions": log, "code": code.hexdigest(), "from": begun}).encode()).hexdigest()
+
+
+def todays_inputs(chapter: str, p: DayTwoPlayer) -> str:
+    """inputs() of the chapter's save written from `p` today."""
+    at = checkpoint(chapter, p)
+    return inputs(p, ENDS[chapter](p), None if at is None else encode(at, p.rules))
 
 
 def written(chapter: str, p: DayTwoPlayer) -> ends.SavedRebased:
-    """`p`'s save at the chapter's end under its old rules, as tools/chapter_saves.py saves it."""
-    end, old = ENDS[chapter](p), OLD[chapter]()
-    return ends.SavedRebased(inputs(p, end), encode(replayed(p, end, old), old))
+    """`p`'s save at the chapter's end under its old rules, as tools/chapter_saves.py saves it: `p`'s save at the
+    checkpoint rebased onto the old rules (what they lack dropped), then `p`'s decisions after it replayed under them."""
+    end, old, at = ENDS[chapter](p), OLD[chapter](), checkpoint(chapter, p)
+    text = None if at is None else encode(at, p.rules)
+    start = None if text is None else rebase(text, old)
+    return ends.SavedRebased(inputs(p, end, text), encode(replayed(p, end, old, start), old))
 
 
 def from_saved(chapter: str) -> Rebased:

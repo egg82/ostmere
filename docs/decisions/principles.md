@@ -74,7 +74,7 @@ feeling they must babysit it, staying up at 2 AM for a timer to set up the next 
   lesson is kept once, skippable; its line is UI voice ("The UI speaks plainly, in numbers", below), and its note never covers the card the countdown is on. The edge of the written content has one end card (`end_card` in `opening.toml`), which the loader puts on the last shipped chapter's `end_feature`. The dusk card
   that said this at the end, minutes before any countdown, is retired: the player had nothing on screen to tie it to.
   Why: a reviewer took the wait after dusk for the end of the game and left
-  (`docs/research/galaxy-review.md`).
+  (`docs/research/design/galaxy-review.md`).
 - **The quiet stretch before the end shows the light going** (2026-10-18, after a cold tester left 13 s into it, 25 s
   before the end). The last step's lines keep the evening to themselves, since end lines that follow at once read as
   rushed; but the stretch is never a still screen: the scene moves into its dusk grade over the evening, so a player
@@ -104,7 +104,7 @@ as what is next, not as a store like any other. A wait on a card fight's lost ta
 fight's card and the count so far, and the card carries the story mark; the tally is never drawn as a store. A wait on the clock alone shows its countdown. A wait on a store the content marks `stated` shows its count beside the countdown on the wait line. A card shows every
 requirement that can refuse its tap before the tap: a store as have/need, a level or a step as its row, a night or
 other part of the day as when it opens ("Opens after dark"), any other clock as its countdown; a card the content
-can show with a requirement its face cannot draw fails the build (`app/tests/opening/test_requires_shown.py`, whose
+can show with a requirement its face cannot draw fails the build (`app/tests/rules/cards/test_requires_shown.py`, whose
 held list only shrinks). The same holds for rules: a subject the player can see is one a rule can watch, in a form
 that works for it (a task that repeats by its running, not by a count it soon passes for good).
 **Progress uses mechanics native to the genre and fits the game's type and story**: a milestone is a build,
@@ -165,7 +165,9 @@ made, named in the journal and still open there, as Ironsworn writes a vow down.
 beat that sets it against something else the player values (food, a person, another promise), and the player picks
 what to give up; "no good option" is allowed, as in the Witcher's quests. Breaking it is a legal choice whose price
 is shown and is higher than declining would have been. The dilemma waits for the player and resolves while they are
-there.
+there. How a dilemma reads a promise: the offer names it in `tests`, its answers that give it up name it in `breaks`
+and retire the card it queued, and it is shown while that card runs, so the player is there for it. Both answers carry
+a sourced modifier, so the price of each is on screen.
 
 **The game doesn't pull its punches, and never cheats** (owner: "not pull our punches. If there's no reason to").
 The reaction to aim for, in the owner's words: "oh, fuck, damnit, now what?" rather than "well that doesn't seem
@@ -219,9 +221,12 @@ start now.
 
 ## Open
 
-- Art, still to test before building on it: movement, a daylight grade, eerie tiles, monsters. Packs to buy if
-  those fall short (research 2026-10-11): Ruined Dungeons ($5, finalbossblues), Inside the Monster's Belly ($5,
-  eldritch), Lich Crusades (Patreon-only, dark characters).
+- Art, tested against the shipped scene. The daylight grade is in (`tools/scene/grades.py`), and beasts from the
+  Monsters pack hold. Gargoyles, skull niches, the catacomb floor and the pink growths sit in the graded palette; the
+  Dark Dimension crystals need a heavier desaturate than the world grade. The pack's stock enemies hold at grain and
+  palette but read as a fantasy party, not eerie, so an eldritch or invented creature needs Inside the Monster's Belly
+  ($5, eldritch). Still unbuilt: movement. The walk frames match the scene's figures; what it takes (paths the client
+  drives, figures sorted by depth, a walkable floor, a from and a to per person) is in issue #31's walking research.
 - Names: the app is **The Breaking of Ostmere** (short form Ostmere; `ostmere.yggdrasil.pub`). Ashfall was
   the name until 2026-10-21 (chosen 2026-10-11 over Afterlight as grimmer; galaxy.click's reviewer read it as a stock
   title). The repo, package and cluster still say ashfall. No subtitle

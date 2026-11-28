@@ -107,7 +107,7 @@ differently. It is taken as modules once habits' cleanup lands, never as a copy 
 
 How people stand today, moved from their row in `systems.md`. Arrival policy is the A/B target. Notables never die. A
 person's name is content beside their lane (`name_key`), which the page fills into any text's `{<lane>}` slot
-(`app/ashfall_app/opening/name_checks.py`; contract/text-and-numbers.txt, "Text and numbers"); one name per person in every save for
+(`app/ashfall_app/rules/checks/text/name_checks.py`; contract/text-and-numbers.txt, "Text and numbers"); one name per person in every save for
 now, the per-save draw from a pool still planned.
 
 **A person who matters is written into the story when they join or leave; the rest are a daily mention.** A journal
@@ -116,11 +116,11 @@ it mentions them (owner, 2026-11-13). Which a person gets is authored on their l
 required of every ruled lane), never a count threshold: a late arrival can matter and an early one may not. A `line`
 person is told by the story lines of the outcome that joins or leaves them, kind story so they reach the strip and the
 chronicle's Story; the loader refuses one whose joining or leaving writes no story line of its own, a counted join
-aside, since that person came earlier and was told then (`app/ashfall_app/opening/people_checks.py`). A `mention`
+aside, since that person came earlier and was told then (`app/ashfall_app/rules/checks/people/people_checks.py`). A `mention`
 person writes no line of their own: the loader gives each outcome that moves one a mention line with no text, so it
 lands in the save's log at the second it happened, and the page words each game day's mentions of a way as one line,
 from the `[people]` bands for how many came or went, drawn by a shuffle bag keyed by the save, the way and the band
-(`app/ashfall_app/opening/people.py`, `app/client/src/game/people.ts`; contract/people.txt, "PEOPLE"). The bands are words,
+(`app/ashfall_app/rules/people.py`, `app/client/src/game/town/people.ts`; contract/people.txt, "PEOPLE"). The bands are words,
 never a count, after A Dark Room, whose arrivals read as a stranger, a family, a group or a convoy by their size. The
 mention is decided in code and written by authored lines: no frequency word anywhere. Every person in the shipped
 chapters is `line`, since each joining so far is a beat with lines of its own. Rejected: a per-person line for everyone, which
@@ -139,22 +139,36 @@ content has one.
 
 How many things the Town view asks the player to tune (a person keeping their own split, or a group with a joined member
 who does not; a station such as the pot is neither) is a feel, "five-ish" by the owner's reckoning (2026-11-25), with six already "a bit much" (2026-11-26), so it is
-a readout and never a check: `app/tests/readouts/town.txt` lists, at each chapter's end, who keeps their own split and
-each group with its members, by id. Notables keep their own split: the story is written around them as individuals. A
+a readout and never a check: `app/tests/readouts/rules/town.txt` lists, at each chapter's end, who keeps their own split and
+each group with its members, by id, and beside each crew its size, its multiplier and the spread between the
+largest and the smallest, a readout like the rows, never a check. Notables keep their own split: the story is written around them as individuals. A
 newcomer the story does not single out is handed to a group at the moment they join, by the join or by a trigger of
 their arrival's answer that clears the mark and writes the line that says why, so a save already past the join gets the
 same change at its next load.
 
-**Groups follow what people can do** (#337). A group holds the work its members can do and nothing more
-(`check_group_abilities` in `app/ashfall_app/opening/groups.py`); a newcomer goes to the group whose work fits their
-list, and two arriving parties whose lists match share a group rather than each getting a row.
+**Groups follow the kind of work** (#337, #569; owner, 2026-11-27). A crew does one kind of work and holds every job of that kind. There are
+two crews from the first family's day, split by kind so two different jobs run at once, each under its own split: the
+field crew and the hearth crew, which share the staples; the road crew keeps its own kind. A job says its kinds once, in
+its town card's `kinds` (`[]` when it is not crew work), and each crew declares its `kind` on its lane: the loader fans
+the card out to every crew whose kind it names. A crew is never listed in a town card's `lanes`, and a card any crew
+member can do must say its kinds, or `kinds = []` (`check_crew_work` in `app/ashfall_app/rules/groups.py`), so a new job
+cannot silently miss its crew. A person's own limits shape their own list and never their crew's: a member who cannot do
+a job leaves it on the crew all the same. The early companions join the crew whose work suits them; where a person already
+has a hand-written card for a job the crew's list names, a town card's `own` lanes say so rather than expand a second one.
+A newcomer goes to the smallest crew they can join: a lane lists `crews`, and the loader sets its group to the smallest of
+them by arrival order, a tie to the first listed; a person only one crew can take lists that one, and a person the story
+places in a crew names `group`. Never by names.
+
+**A crew's size is its multiplier.** A crew card runs at its share times the crew's free members, linear and uncapped
+(engine `crewed`), whoever of them could do the job alone, so the spread between crews is a balance readout, kept even by
+the smallest-crew rule.
 
 **Who can do which job.** Everyday work (cooking a stew, digging clay, weaving wattle) goes to most people by default,
 withheld only where the story gives a reason someone could not (a child, an injury, a role that rules it out); skilled
 or story-bound work goes to whoever the story fits (owner, 2026-11-14). Every card on a player's lane has a town copy
 naming it in `twin_of`, or an `only_player` tag saying why not (alone, story, self, fight, magic, station, project), checked by
-`app/ashfall_app/opening/player_checks.py` and `app/tests/opening/test_player_only.py`. No person's list holds a job another beats
-outright (the same outcome, at least as fast, at no extra cost), checked by `app/ashfall_app/opening/choice_checks.py`.
+`app/ashfall_app/rules/checks/people/player_checks.py` and `app/tests/rules/checks/test_player_only.py`. No person's list holds a job another beats
+outright (the same outcome, at least as fast, at no extra cost), checked by `app/ashfall_app/rules/checks/cards/choice_checks.py`.
 Balance follows these: wide access is retuned in costs and rates, never withheld to save a number.
 
 - **A new job is said once.** A job offered to someone nobody has set to it is told in the story strip once, in the page's

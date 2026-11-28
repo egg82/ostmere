@@ -1,13 +1,13 @@
 """Day two's content as the simulator reads it: the rules with day_two.toml merged after the shipped chapters (as
-tests/opening/test_day_two.py loads it while day two is in writing), and which content step is which of day two's story
+tests/rules/content/test_day_two.py loads it while day two is in writing), and which content step is which of day two's story
 ids, read off a save. The simulator names story moments by these ids only (CLAUDE.md, "Never spoil the owner")."""
 from functools import cache
 
 from ashfall_app.engine import CardId, OfferId, Rules, Save, Unlock, UnlockKind
-from ashfall_app.engine.work import completions
-from ashfall_app.opening.schema import DAY_ONE, DAY_TWO, OPENING, Opening, load_opening, to_rules
-from tests.dayone.beats import STORY as DAY_ONE_STORY, landed as day_one_landed
-from tests.dayone.sinks import Chapter
+from ashfall_app.engine.loop.work import completions
+from ashfall_app.rules.schema import DAY_ONE, DAY_TWO, OPENING, Opening, load_opening, to_rules
+from tests.dayone.player.beats import STORY as DAY_ONE_STORY, landed as day_one_landed
+from tests.dayone.player.sinks import Chapter
 
 TRIGGERED = {"J2": ("t_night_2",), "J3": ("t_morning_3",), "B4": ("t_b4_went", "t_b4_she_went")}
 """Story ids that land when one of these triggers fires."""

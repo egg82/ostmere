@@ -867,6 +867,7 @@ export interface components {
             /** Glows */
             glows: boolean;
             fight: components["schemas"]["FightInfo"] | null;
+            chain: components["schemas"]["ChainInfo"] | null;
             /** Replaced By */
             replaced_by: string | null;
         };
@@ -887,6 +888,48 @@ export interface components {
             card: string;
             /** Share Bp */
             share_bp: number;
+        };
+        /**
+         * CastInfo
+         * @description A role some outcome casts: the lanes it may go to, in join order (contract/casting.txt, "CASTING"). A text's
+         *     {<role>} slot is the name of the lane whose feature view.unlocked holds.
+         */
+        CastInfo: {
+            /** Role */
+            role: string;
+            /** Label Key */
+            label_key: string;
+            /** Lanes */
+            lanes: components["schemas"]["CastLane"][];
+        };
+        /** CastLane */
+        CastLane: {
+            /** Lane */
+            lane: string;
+            /** Feature */
+            feature: string;
+        };
+        /**
+         * Chain
+         * @description One unlocked card with a chain that is not completed, now (contract/spells.txt, "SPELLS").
+         */
+        Chain: {
+            /** Card */
+            card: string;
+            /** Runner */
+            runner: string;
+            up_to: components["schemas"]["Strength"];
+        };
+        /**
+         * ChainInfo
+         * @description A card's chain: the standing fight whose due fights it resolves (its threat always a group), and the keys its
+         *     link lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/spells.txt, "SPELLS").
+         */
+        ChainInfo: {
+            /** Runner */
+            runner: string;
+            /** Link Line Keys */
+            link_line_keys: string[];
         };
         /** Change */
         Change: {
@@ -985,6 +1028,8 @@ export interface components {
             node_infos: components["schemas"]["NodeInfo"][];
             /** Lane Infos */
             lane_infos: components["schemas"]["LaneInfo"][];
+            /** Cast Infos */
+            cast_infos: components["schemas"]["CastInfo"][];
             /** Offer Infos */
             offer_infos: components["schemas"]["OfferInfo"][];
             /** Offer Kinds */
@@ -1165,6 +1210,8 @@ export interface components {
             fought: number;
             /** Lost */
             lost: number;
+            /** Chained */
+            chained: number;
         };
         /**
          * FightInfo
@@ -1908,6 +1955,7 @@ export interface components {
             when: components["schemas"]["Condition"];
             then: components["schemas"]["OrderVerb"];
             offered_after: components["schemas"]["Unlock"] | null;
+            offered_until: components["schemas"]["Unlock"] | null;
             /** Chip */
             chip: string | null;
             /** After End */
@@ -1982,6 +2030,9 @@ export interface components {
             reveal: components["schemas"]["Unlock"];
             /** Label Key */
             label_key: string | null;
+            labelled_after: components["schemas"]["Unlock"] | null;
+            /** Over */
+            over: string | null;
         };
         /**
          * Prestige
@@ -2446,6 +2497,8 @@ export interface components {
             action: string;
             /** Label Key */
             label_key: string;
+            /** Later Labels */
+            later_labels: components["schemas"]["LaneLabel"][];
             /** Skill */
             skill: string | null;
             fight: components["schemas"]["FightInfo"] | null;
@@ -2629,6 +2682,8 @@ export interface components {
             threat: string;
             /** Label Key */
             label_key: string;
+            /** Members */
+            members: number;
         };
         /** TransferCode */
         TransferCode: {
@@ -2753,6 +2808,8 @@ export interface components {
             offers: components["schemas"]["Offer"][];
             /** Fights */
             fights: components["schemas"]["Fight"][];
+            /** Chains */
+            chains: components["schemas"]["Chain"][];
             /** Goals */
             goals: components["schemas"]["Goal"][];
             /** Goal Rows */

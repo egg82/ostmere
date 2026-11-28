@@ -17,13 +17,15 @@ from tests.daythree.chapter import Later
 from tests.daytwo import abs_band
 from tests.daytwo.checks import returns
 from tests.daytwo.player import DayTwoPlayer
-from tests.dayone import checks, daily
-from tests.dayone.parity import Measured, Present, replay_pair
+from tests.dayone.checks import checks
+from tests.dayone.absence import daily
+from tests.dayone.pacing.parity import Measured, Present, replay_pair
 from tests.weekone import verdicts as v1
 from tests.weektwo import content as w2
 from tests.weektwo import counters, ends
+from tests.weektwo import weekfive as w5
 from tests.weektwo import weekfour as w4
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, twelve, twentyfive, twentythree, twentytwo, week2
+from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
 
 EIGHT = w2.day_eight("typical")
 """The chapter's span: its start and stop beats are the same on every route."""
@@ -37,10 +39,17 @@ NINETEEN = w2.day_nineteen("typical")
 TWENTYTWO = w4.day_twenty_two("typical")
 TWENTYTHREE = w4.day_twenty_three("typical")
 TWENTYFIVE = w4.day_twenty_five("typical")
+TWENTYSEVEN = w4.day_twenty_seven("typical")
+TWENTYNINE = w5.day_twenty_nine("typical")
+THIRTY = w5.day_thirty("typical")
+THIRTY_ONE = w5.day_thirty_one("typical")
+THIRTY_THREE = w5.day_thirty_three("typical")
 BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",), TWELVE.start: ("B12",),
          FIFTEEN.start: ("B14",), SIXTEEN.start: ("B15",), EIGHTEEN.start: ("B16",),
          NINETEEN.start: ("B17",), TWENTYTWO.start: ("B18", "B19"),
-         TWENTYTHREE.start: ("B20",), TWENTYFIVE.start: ("B21",)}
+         TWENTYTHREE.start: ("B20",), TWENTYFIVE.start: ("B21",), TWENTYSEVEN.start: (),
+         TWENTYNINE.start: ("B22",), THIRTY.start: ("B23",), THIRTY_ONE.start: ("B24",),
+         THIRTY_THREE.start: ("B25",)}
 """The spine beats each chapter lands, by the beat it starts at, each held to its band."""
 BOOSTS = (*v1.BOOSTS, str(w2.HIDE_FLAPS))
 """What the babysitter taps the second it can: week one's and the chapter's comfort. The build is its order's in both."""
@@ -55,10 +64,14 @@ def days(p: DayTwoPlayer, chapter: Later = EIGHT) -> dict[str, float]:
 
 CHAPTERS = {"eight": EIGHT, "nine": NINE, "eleven": ELEVEN, "twelve": TWELVE, "fifteen": FIFTEEN, "sixteen": SIXTEEN,
             "eighteen": EIGHTEEN, "nineteen": NINETEEN, "twentytwo": TWENTYTWO,
-            "twentythree": TWENTYTHREE, "twentyfive": TWENTYFIVE}
+            "twentythree": TWENTYTHREE, "twentyfive": TWENTYFIVE, "twentyseven": TWENTYSEVEN,
+            "twentynine": TWENTYNINE, "thirty": THIRTY, "thirtyone": THIRTY_ONE,
+            "thirtythree": THIRTY_THREE}
 PLAYS = {"eight": week2, "nine": nine, "eleven": eleven, "twelve": twelve, "fifteen": fifteen, "sixteen": sixteen,
          "eighteen": eighteen, "nineteen": nineteen, "twentytwo": twentytwo,
-         "twentythree": twentythree, "twentyfive": twentyfive}
+         "twentythree": twentythree, "twentyfive": twentyfive, "twentyseven": twentyseven,
+         "twentynine": twentynine, "thirty": thirty, "thirtyone": thirtyone,
+         "thirtythree": thirtythree}
 """Each chapter's typical play is the one its counting reads."""
 PART_STEPS = 1
 ALL = -1
@@ -70,7 +83,7 @@ Decided = dict[tuple[str, int], bool]
 def parts(chapter: str) -> tuple[int, ...]:
     """The parts a chapter's counting is split into, each the next PART_STEPS heavy steps (counters.heavy) in order, so
     each part is its own test's setup and none passes the per-test timeout on a slow node: as many as its saved readings
-    (ends.READINGS) hold, read at collection from files the run already has, never by playing. With none saved, the one
+    (ends.saved_readings) hold, read at collection from files the run already has, never by playing. With none saved, the one
     part ALL. A chapter with more heavy steps than its saved readings fails `decided_in`."""
     n = len(ends.saved_readings(chapter))
     return tuple(range(-(-n // PART_STEPS))) if n else (ALL,)
@@ -89,7 +102,7 @@ def heavy_steps(p: DayTwoPlayer, chapter: Later) -> list[tuple[str, int]]:
 @cache
 def decided_in(chapter: str, part: int) -> Decided:
     """Whether each of the part's heavy steps decides, kept once read: every step for ALL. Read from the saved readings
-    (ends.READINGS) where the saves are present; a step with none fails under ends.REQUIRE and is read here otherwise."""
+    (ends.saved_readings) where the saves are present; a step with none fails under ends.REQUIRE and is read here otherwise."""
     p, later = PLAYS[chapter]("typical"), CHAPTERS[chapter]
     heavy = heavy_steps(p, later)
     held = len(parts(chapter)) * PART_STEPS
@@ -128,10 +141,10 @@ def counts(p: DayTwoPlayer, chapter: Later = EIGHT, decided: Decided | None = No
 
 def absences(p: DayTwoPlayer, chapter: Later) -> list[tuple[str, list[str]]]:
     """(label, what opened) for each absence between two of the chapter's visits, counted between the saves the play
-    passed through (daytwo/checks.py's reading)."""
+    passed through (daytwo/checks.py's reading), a trigger counting when its outcome tells a line."""
     first, last = v1.span(p, chapter)
     vs, back = p.visits[first - 1:last], returns(p)
-    return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start]))
+    return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start], told=True))
             for a, b in zip(vs, vs[1:]) if a.exit is not None and b.start in back]
 
 

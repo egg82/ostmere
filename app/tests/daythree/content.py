@@ -1,5 +1,5 @@
 """Day three's content as the simulator reads it: the rules with the chapters in writing (IN_WRITING, day_three.toml)
-merged after the shipped ones, as tests/opening/test_day_two.py loads them; which content step is which of day three's
+merged after the shipped ones, as tests/rules/content/test_day_two.py loads them; which content step is which of day three's
 story ids, read off a save; and the chapter as the routes play it (chapter.Later). Ids only (CLAUDE.md, "Never spoil
 the owner")."""
 from functools import cache
@@ -7,10 +7,10 @@ from functools import cache
 from ashfall_app.engine import (
     AnswerId, AtLeast, CardId, OfferId, Order, QUANTITY_SCALE, Rules, StoreId, StoreValue, TapCard, Unlock, UnlockKind, ceil_div,
 )
-from ashfall_app.opening.convert import condition
-from ashfall_app.opening.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, to_rules
-from tests.daythree.chapter import Keep, Landings, Later
-from tests.dayone.sinks import Chapter, Trip
+from ashfall_app.rules.expand.convert import condition
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, to_rules
+from tests.daythree.chapter import Keep, Landings, Later, Offer
+from tests.dayone.player.sinks import Chapter, Trip
 
 TRIGGERED = {"K2": ("t_stream",), "K3": ("t_night_3",), "K5": ("t_joins",),
              "SL1": ("t_morning_4",), "SL3": ("t_watch_lit",), "SL4": ("t_scrap_ask",)}
@@ -69,14 +69,15 @@ def keeps() -> tuple[Keep, ...]:
     return tuple(Keep(CardId(card), StoreId(store), max(floor, need(rules3(), StoreId(store)))) for card, store, floor in KEPT)
 
 
-def order_cards(op: Opening, stores: tuple[str, ...] = ORDER_STORES) -> tuple[tuple[Unlock, Order], ...]:
-    """The chapter's order cards on `stores` that tap a card once offered, as the page fills them in (opening/convert.py)."""
+def order_cards(op: Opening, stores: tuple[str, ...] = ORDER_STORES) -> tuple[Offer, ...]:
+    """The chapter's order cards on `stores` that tap a card once offered, as the page fills them in (rules/expand/convert.py)."""
     cards = {c.id for c in op.cards}
-    out: list[tuple[Unlock, Order]] = []
+    out: list[Offer] = []
     for oc in op.order_cards:
         if oc.store in stores and oc.tap_card is not None and oc.offered_after is not None:
             after = Unlock(UnlockKind(oc.offered_after.unlock_kind), oc.offered_after.id)
-            out.append((after, Order(condition(oc.when, cards), TapCard(CardId(oc.tap_card)))))
+            until = oc.offered_until and Unlock(UnlockKind(oc.offered_until.unlock_kind), oc.offered_until.id)
+            out.append(Offer(after, Order(condition(oc.when, cards), TapCard(CardId(oc.tap_card))), until))
     return tuple(out)
 
 

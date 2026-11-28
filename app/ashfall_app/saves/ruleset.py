@@ -3,9 +3,9 @@
 import os
 
 from .. import engine as e
-from ..opening.convert import camp_trigger_id
-from ..opening.line_kinds import line_keys
-from ..opening.schema import Opening, to_rules
+from ..rules.expand.convert import camp_trigger_id
+from ..rules.line_kinds import line_keys
+from ..rules.schema import Opening, to_rules
 from .interface import Ruleset
 from .journal_rules import journal_rules
 from .repeats import RepeatRules
@@ -13,7 +13,7 @@ from .repeats import RepeatRules
 
 def build_release() -> int:
     """This build's place in deploy order: CI numbers each image build (BUILD_RELEASE), later builds higher. A save
-    written by a later release than a pod's own is left to the later pod (saves/load.py `newer`). 0 for a local run."""
+    written by a later release than a pod's own is left to the later pod (saves/builds/load.py `newer`). 0 for a local run."""
     return int(os.environ.get("BUILD_RELEASE", "0"))
 
 

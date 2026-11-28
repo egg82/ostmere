@@ -1,6 +1,6 @@
 # Adding content: the checklist
 
-Read this before changing anything in a chapter's data (a day toml in `app/ashfall_app/opening/`, `content/beats.yaml`,
+Read this before changing anything in a chapter's data (a day toml in `app/ashfall_app/rules/days/`, `content/beats.yaml`,
 a store, card, trigger, offer, person, aim, line or scene state). Each item below is something a past change missed and
 a later PR had to fix, most-missed first. Where a gate catches it, the gate is named. The rest are on you to check, so
 check them.
@@ -12,11 +12,19 @@ check them.
    before merge. No gate requires the row, and this was the most-missed item (14 follow-up PRs).
 2. **The scene shows it.**
    - An outcome that joins, leaves or sets a person doing something carries `whereabouts` (gated:
-     `app/tests/test_scene_people.py`).
-   - A finishable build has a scene state or a `NO_SCENE` entry (gated: `app/tests/test_scene_shown.py`).
+     `app/tests/scene/test_scene_people.py`).
+   - A finishable build has a scene state or a `NO_SCENE` entry (gated: `app/tests/scene/test_scene_shown.py`).
+   - A card carries `site`: the scene layer its work is done at, or `no_site` and why (gated, none held, so a card without one fails at once:
+     `app/tests/scene/test_scene_sites.py`). A card and its `twin_of` name the same one.
+   - A person's lane carries `by_day`: the card of theirs or their crew's whose site they stand at while idle by day,
+     or `at_fire` or `off_scene` and why (gated: `app/tests/scene/test_scene_day.py`; a lane with none fails). A card named there needs a layer `site`, and the scene's table (`tools/scene/cast/people_day.py`) names the same
+     layer.
    - **Not gated:** when you remove or rename a card, store or group id, grep `tools/scene/` (poses, layers,
      conditions), lessons, journal subjects and aims for it. A folded crew's card stayed in a pose condition once.
    - Render new scene states headless by day and night and look at them.
+   - **Any change that adds or moves a scene layer renders the whole composite** at the affected chapter ends, by day and
+     night, and looks at it as a player would: crowding, builds the camp has outgrown, props away from their purpose, idle
+     people. The new layer alone looking right has shipped a scene that did not make sense as a whole. Not gated.
 3. **Read the readouts for the chapter you touched** once CI has played it: the largest absence, decide counts, cap
    loss and beat landings in `app/tests/readouts/`. These are readouts that never fail, so only a reader catches a
    week with nothing to decide or four beats landing together (nine past misses).
@@ -26,29 +34,45 @@ check them.
 5. **A promise is broken only by a choice, never by a clock** (`docs/decisions/principles.md`). Not gated beyond
    "something reads it".
 6. **The next step is on screen with how far along it is.** Whatever holds the next beat, including a hidden store a
-   trigger feeding the beat waits on, shows as the goal with its value (`app/tests/opening/test_goal_defs.py`). An aim
+   trigger feeding the beat waits on, shows as the goal with its value (`app/tests/rules/content/test_goal_defs.py`). An aim
    whose step is done gives way.
-7. **Groups and twins.** A town card on a group is on every member with their own list; a trip's town twin adds the
-   same to a shared tally (`check_group_abilities`, `check_player_only`). Town view rows and crew sizes are a readout
-   (`app/tests/readouts/town.txt`): read it. Moving people: rebase a copy of the owner's save under the branch and
-   check the hand-over fires once and nothing goes negative (`app/tests/opening/test_hand_over_rebase.py`).
+7. **Groups and twins.** A town card says its `kinds` (`[]` when it is not crew work): each crew of one of those kinds takes it, and a crew is never
+   listed in `lanes` (`check_crew_work`). A new job of a kind needs no edit to the crews. A trip's town twin adds the
+   same to a shared tally (`check_player_only`). Town view rows and crew sizes are a readout
+   (`app/tests/readouts/rules/town.txt`): read it. Moving people: rebase a copy of the owner's save under the branch and
+   check the hand-over fires once and nothing goes negative (`app/tests/rules/content/test_hand_over_rebase.py`).
 8. **Every tapped card has its own upside text.** A missing `upside_key` is gated; two cards sharing one is not.
 9. **Nothing is named before it exists.** A line, chip or offer must not mention a thing the player can't have yet on
-   some route (stores and actions are gated by `unlock_order_checks`; text is not).
-10. **Spoilers.** Commit messages, PR text, test names and readout text name beats, lines and offers by id, never by
-    what happens. Nothing checks this.
+   some route (stores and actions are gated by `unlock_order_checks`; text is not). A `{<role>}` slot is gated:
+   `cast_checks.py` refuses it in any text that is not the casting outcome's own lines, a later label, or an owner gated
+   on a feature of that role.
+10. **Every line reads alone.** A line, aim, upside or action label can show with nothing written before or after it,
+    so a he, she, him or her in it points at someone that same text names: their `{<lane>}` slot, their name, or the
+    word the content uses for them before they are named ("the man"). Swap the pronoun for the name; don't add a clause
+    of context. A label or card shown beside a person uses no pronoun that points at someone else. Not gated: the
+    `pronouns` readout (`app/tests/readouts/rules/pronouns.txt`) lists each such text with a pronoun and no one in it.
+    It cannot see a pronoun that points at the wrong one of the people a text names, so read for that yourself.
+11. **Spoilers.** Commit messages, PR text, test names and readout text name beats, lines and offers by id, never by
+    what happens. A squash merge keeps the branch's commit messages, so they count as PR text. Nothing checks this.
 
 ## Mechanical steps
 
-- A loader pass that expands an authored field goes in `app/ashfall_app/opening/expansions.py::with_expansions`, so
-  `app/tests/opening/edited.py` sees the same content (`app/tests/opening/test_edited_merge.py`).
+- A loader pass that expands an authored field goes in `app/ashfall_app/rules/expand/expansions.py::with_expansions`, so
+  `app/tests/rules/play/edited.py` sees the same content (`app/tests/rules/content/test_edited_merge.py`).
 - Regenerate `app/client/fixtures/real_chip_cards.json` when a card, chip or store changes; its test
-  (`app/tests/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
-- A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `opening/schema.py`, with its `content/beats.yaml` ids and
-  `content/decisions.jsonl` rows.
+  (`app/tests/api/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
+- A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml` ids and
+  `content/decisions/` rows.
+- A new working is a `[[workings]]` row in its chapter (its axes; a declared cost must equal the computed one); a new
+  kind pair or link is a row in `app/ashfall_app/rules/working_rules.toml`, never a hand-priced card.
 - A new gate goes in `app/tools/gates.sh` **and** the "Structural gates" table in `docs/engineering.md` (via
   `doc-delta.txt`).
 - A held-list entry that gains its field leaves the list in the same change; a count is never raised.
+- A `requires` reads only an unlock, never a card count or a store: read a build's completion through a trigger that
+  unlocks a feature once it holds.
+- A store granted by a trigger counts as used up only once every trigger granting it has fired (`api/goals/sources.py`),
+  so a later `after_time` grant leaves the cards that need it with no shown source until then. Refill a store at a
+  turn through a standing on a one-item pool instead.
 - Run the full unit shards (`python -m tools.shards a|b|c` from `app/`) and `app/tools/gates.sh`.
 - Readouts: never replay locally. A pull request plays the chapters it touches; pull its readouts with
   `python -m tools.readouts_pull <run-id>` and read the diff before committing.

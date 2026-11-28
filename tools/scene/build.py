@@ -14,28 +14,39 @@ import random
 
 from PIL import Image, ImageChops
 
-import dayone
-import depth
-import dayone_poses
-import dayeight_layers as d8
-import dayeleven_layers as d11
-import dayfifteen_layers as d15
-import daysixteen_layers as d16
-import daytwelve_layers as d12
-import dayfour_layers as d4
-import daythree_layers as d3
-import daytwo_layers as d2
-import dayone_world as world
-import night
-import people_layers
-import props
-import trips
-from figures import figure
-from output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_depth, check_footing, write_manifest, write_previews
-from parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, carrying, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
+from audits import builds
+from day_one import dayone
+from audits import depth
+from day_one import dayone_poses
+from day_eight import dayeight_layers as d8
+from day_eleven import dayeleven_layers as d11
+from day_fifteen import dayfifteen_layers as d15
+from day_sixteen import daysixteen_layers as d16
+from day_twenty_five import daytwentyfive_layers as d25
+from day_twenty_seven import daytwentyseven_layers as d27
+from day_twenty_two import daytwentytwo_layers as d22
+from day_twenty_nine import daytwentynine_layers as d29
+from day_thirty import daythirty_layers as d30
+from day_thirty_one import daythirtyone_layers as d31
+from day_thirty_three import daythirtythree_layers as d33
+from day_twelve import daytwelve_layers as d12
+from day_four import dayfour_layers as d4
+from day_three import daythree_layers as d3
+from day_two import daytwo_layers as d2
+from day_one import dayone_world as world
+from draw import night
+from cast import give_way
+from cast import people_day
+from cast import people_hall
+from cast import people_layers
+from draw import props
+from frame import trips
+from draw.figures import figure
+from frame.output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_crowd, check_depth, check_footing, write_manifest, write_previews
+from draw.parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, carrying, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
                    rack, ruin, seated_at_work, stones_heap, stool, wood_drying)
-from place import BY_FIRE, GAP, H, LIE, LIP, LOWEST_HEAD, RIDGE, RUBBLE, SEAT, SLAB, W, WALL_REST, specks
-from tints import WOOD
+from draw.place import BY_FIRE, GAP, H, LIE, LIP, LOWEST_HEAD, RIDGE, RUBBLE, SEAT, SLAB, W, WALL_REST, specks
+from draw.tints import WOOD
 
 SEED = 7
 
@@ -67,8 +78,9 @@ BIRCH = "project:woodcutting|running:n1_cut"
 def layers(rng: random.Random) -> list[Layer]:
     """Every layer in draw order. `when` shows it, `until` hides it again (see the manifest's `conditions`)."""
     walls = ruin().getchannel("A")
-    return people_layers.step_aside([*_ground_layers(rng, walls), *_player_layers(), *_people_layers(walls),
-                                    *people_layers.people_layers(walls), *light_layers()])
+    every = people_layers.step_aside([*_ground_layers(rng, walls), *_player_layers(), *_people_layers(walls),
+                                      *people_layers.people_layers(walls), *light_layers()])
+    return builds.retire(people_hall.at_home(give_way.step_aside_late(people_day.at_work(every))))
 
 
 def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
@@ -89,6 +101,8 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d4.world_layers(walls),
         *d8.world_layers(walls),
         *d16.world_layers(walls),
+        *d25.world_layers(),
+        *d30.world_layers(),
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
         Layer(id="cleared", img=cleared(rng), when="pushes:clear_spot@2"),
@@ -125,7 +139,10 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d11.made_layers(),
         *d12.made_layers(),
         *d15.made_layers(),
+        *d29.made_layers(),
+        *d31.made_layers(),
         *d4.hang_layers(dayone.meat_on_rack()),
+        *d22.world_layers(),
     ]
 
 
@@ -180,8 +197,15 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d8.figure_layers(AWAY),
         *d11.figure_layers(AWAY),
         *d12.figure_layers(AWAY),
+        *d25.figure_layers(),
+        *d27.figure_layers(),
+        *d29.figure_layers(),
+        *d30.figure_layers(),
+        *d31.figure_layers(),
+        *d33.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
+        *d22.fog_layers(walls),
         Layer(id="smoke_plume", img=world.smoke_plume(ImageChops.lighter(walls, rack().getchannel("A"))), when=SMOKING),
     ]
 
@@ -198,6 +222,8 @@ def light_layers() -> list[Layer]:
         *d8.light_layers(),
         *d11.light_layers(),
         *d12.light_layers(),
+        *d30.light_layers(),
+        *d33.light_layers(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]
@@ -243,6 +269,7 @@ def main() -> None:
     check_depth(entries)
     check_footing(entries)
     check_builds(entries)
+    check_crowd(entries)
     write_manifest(entries)
     write_previews(entries)
     total = sum(p.stat().st_size for p in OUT.iterdir())

@@ -28,6 +28,7 @@ export type ErrorCode = S["ErrorCode"];
 export type FeatureCard = S["FeatureCard"];
 export type FeedbackRequest = S["FeedbackRequest"];
 export type Fight = S["Fight"];
+export type Chain = S["Chain"];
 export type Goal = S["Goal"];
 export type GoalRow = S["GoalRow"];
 export type StoreRow = S["StoreRow"];
@@ -103,6 +104,6 @@ export type SubMix = S["SubMix"];
 export type Unlock = S["Unlock"];
 export type Forecast = S["Forecast"];
 export type ForecastAnswer = S["ForecastAnswer"];
-/** The wire View, and on the page's side the forecast it holds for it (game/session.ts; contract/forecast.txt, "Forecast"):
+/** The wire View, and on the page's side the forecast it holds for it (game/page/session.ts; contract/forecast.txt, "Forecast"):
  * the server sends that by its own call, never inside a View. */
 export type View = S["View"] & { forecast?: Forecast | null };

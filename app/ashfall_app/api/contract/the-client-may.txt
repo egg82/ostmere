@@ -60,7 +60,7 @@ THE CLIENT MAY
     On a Step whose failed_tap names a card, pulse that card red and mark what its blocker names, and show no text for it: the need of its
     store (its have/need or when it opens; for a countdown the player never sees, the countdown), skill level or step;
     a blocker with nothing of its own on the card (a time) marks the countdown, and with no countdown either, the card
-    alone. Every require that can refuse a tap is one the card draws (tests/opening/test_requires_shown.py).
+    alone. Every require that can refuse a tap is one the card draws (tests/rules/cards/test_requires_shown.py).
   - draw a time for a skill's next level, a store's "full in" or its "empty in" only from the forecast it holds
     (FORECAST below), never from SkillBar.next_level_at, LedgerLine.fills_at or empties_at, which hold only until the
     next event.
@@ -95,7 +95,8 @@ THE CLIENT MAY
     pays_key (its {from} and {to} slots filled from pays_from and pays_to, {pct} from change_bp) in ui.camp.pays, shown only once
     every one of its `names` is in view.unlocked. A `held` level is not counted as reached while none of its
     lifted_by cards (a list of card ids, any one of which lifts it; empty, nothing does) is in view.completed: the
-    bar fills to it and holds, its marker still showing.
+    bar fills to it and holds, its marker still showing. While the bar is held there and one of its lifted_by cards is
+    in view.unlocked, the marker reads ui.camp.lifted instead ({card} that card's label); with none unlocked it is as above.
     It shows once view.unlocked holds that store and its first level is reached, and is not tappable.
   - fill a text entry's slots, and only that, and format numbers by the one rule below (Text and numbers).
   - offer to add to a mix any card in view.cards whose CardInfo.lane is "hands"; show a mix by its id (its name).
@@ -137,7 +138,9 @@ THE CLIENT MAY
   - an order_card with a `chip` is never shown under a ledger line: it is offered in the hands strip once that chip
     is in view.chips and no rule is set on the card's store and test, and then stays until such a rule is set (not
     when the chip clears). One with after_end waits for view.ended_at and for the end lines to have been read in that
-    page (below, "The end"). Accepting it is the same as above. A chip with several order_cards offers each, side by
+    page (below, "The end"). One with offered_until is offered no more (in the strip or under a line) once view.unlocked
+    holds it: offered once, the season's turn that retired its rule unlocks it, and the chip returns as a chore with its
+    hint dot alone (ChipInfo.chore). Accepting it is the same as above. A chip with several order_cards offers each, side by
     side, in content order; a rule set on the chip's store and test answers them all.
   - offer, in the condition editor's When list for a rule doing some cards (a task, or a mix's cards), first the
     stores those cards make (CardInfo.makes), then the stores they take (CardInfo.takes), then the stores of each

@@ -260,6 +260,73 @@
       "wounds": []
     },
     {
+      "card": "n1_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n1_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_walk_ashwood",
       "makes": [
         "charwood",
@@ -718,6 +785,73 @@
       "wounds": []
     },
     {
+      "card": "n2_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n2_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_walk_ashwood",
       "makes": [
         "charwood",
@@ -849,6 +983,16 @@
       "wounds": []
     },
     {
+      "card": "n2_pick",
+      "makes": [
+        "fungus"
+      ],
+      "takes": [
+        "bloom"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_fungus_stew",
       "makes": [
         "stew_fungus",
@@ -954,6 +1098,227 @@
       "wounds": []
     },
     {
+      "card": "g_field_forage",
+      "makes": [
+        "roots"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_walk_ashwood",
+      "makes": [
+        "charwood",
+        "fungus",
+        "ashwood_trips"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_fog_fish",
+      "makes": [
+        "catch"
+      ],
+      "takes": [
+        "fish_rising"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_clear_road",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_pull_beams",
+      "makes": [
+        "beams"
+      ],
+      "takes": [
+        "ruin_beams"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_reap",
+      "makes": [
+        "barley"
+      ],
+      "takes": [
+        "ripe"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_stack_cordwood",
+      "makes": [
+        "cordwood"
+      ],
+      "takes": [
+        "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_watch",
+      "makes": [],
+      "takes": [
+        "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_stakes",
+      "makes": [
+        "stakes"
+      ],
+      "takes": [
+        "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_cord",
+      "makes": [
+        "cord"
+      ],
+      "takes": [
+        "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_pick",
+      "makes": [
+        "fungus"
+      ],
+      "takes": [
+        "bloom"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_clear_roofs",
+      "makes": [
+        "ash"
+      ],
+      "takes": [
+        "roof_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_build_windbreak",
+      "makes": [
+        "windbreak"
+      ],
+      "takes": [
+        "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_cut",
+      "makes": [
+        "damp_wood"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_scavenge",
+      "makes": [
+        "stones"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_dig_clay",
+      "makes": [
+        "clay"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_field_track",
+      "makes": [
+        "track_laid"
+      ],
+      "takes": [
+        "damp_wood",
+        "stones",
+        "roots"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_watch",
       "makes": [],
       "takes": [
@@ -1024,6 +1389,73 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n3_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
       ],
       "wounds": []
     },
@@ -1263,6 +1695,14 @@
       "wounds": []
     },
     {
+      "card": "n4_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
       "card": "n4_fog_fish",
       "makes": [
         "catch"
@@ -1374,6 +1814,14 @@
       "wounds": []
     },
     {
+      "card": "n4_forage",
+      "makes": [
+        "roots"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
       "card": "n4_stew",
       "makes": [
         "stew"
@@ -1395,6 +1843,144 @@
       "makes": [],
       "takes": [
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_weave_wattle",
+      "makes": [
+        "wattle"
+      ],
+      "takes": [
+        "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_wash_meat",
+      "makes": [],
+      "takes": [
+        "film"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_clear_road",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_reap",
+      "makes": [
+        "barley"
+      ],
+      "takes": [
+        "ripe"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_barley_stew",
+      "makes": [
+        "stew_barley"
+      ],
+      "takes": [
+        "barley",
+        "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_cover_beds",
+      "makes": [
+        "beds_covered"
+      ],
+      "takes": [
+        "rime",
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_catch_broth",
+      "makes": [
+        "stew_catch"
+      ],
+      "takes": [
+        "catch",
+        "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_watch",
+      "makes": [],
+      "takes": [
+        "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_peg_flaps",
+      "makes": [],
+      "takes": [
+        "wind_torn",
+        "pelt",
+        "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_cord",
+      "makes": [
+        "cord"
+      ],
+      "takes": [
+        "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_fungus_stew",
+      "makes": [
+        "stew_fungus",
+        "fungus_stews"
+      ],
+      "takes": [
+        "fungus",
+        "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_sew_wraps",
+      "makes": [
+        "wraps_sewn"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_forage",
+      "makes": [
+        "roots"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_hearth_stew",
+      "makes": [
+        "stew"
+      ],
+      "takes": [
+        "roots",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1641,6 +2227,73 @@
       "takes": [
         "stakes",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n5_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
       ],
       "wounds": []
     },
@@ -1939,6 +2592,73 @@
       "wounds": []
     },
     {
+      "card": "n7_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n7_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_walk_ashwood",
       "makes": [
         "charwood",
@@ -2211,6 +2931,73 @@
       "wounds": []
     },
     {
+      "card": "n6_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n6_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n6_walk_ashwood",
       "makes": [
         "charwood",
@@ -2478,232 +3265,6 @@
       "card": "keep_vigil",
       "makes": [],
       "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_weave_wattle",
-      "makes": [
-        "wattle"
-      ],
-      "takes": [
-        "damp_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_clear_road",
-      "makes": [
-        "cleared"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_pull_beams",
-      "makes": [
-        "beams"
-      ],
-      "takes": [
-        "ruin_beams"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_reap",
-      "makes": [
-        "barley"
-      ],
-      "takes": [
-        "ripe"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_barley_stew",
-      "makes": [
-        "stew_barley"
-      ],
-      "takes": [
-        "barley",
-        "dry_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_cover_beds",
-      "makes": [
-        "beds_covered"
-      ],
-      "takes": [
-        "rime",
-        "pelt"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_stack_cordwood",
-      "makes": [
-        "cordwood"
-      ],
-      "takes": [
-        "damp_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_catch_broth",
-      "makes": [
-        "stew_catch"
-      ],
-      "takes": [
-        "catch",
-        "dry_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_forage",
-      "makes": [
-        "roots"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_cut",
-      "makes": [
-        "damp_wood"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_scavenge",
-      "makes": [
-        "stones"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_dig_clay",
-      "makes": [
-        "clay"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "g_field_stew",
-      "makes": [
-        "stew"
-      ],
-      "takes": [
-        "roots",
-        "smoked"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_field_track",
-      "makes": [
-        "track_laid"
-      ],
-      "takes": [
-        "damp_wood",
-        "stones",
-        "roots"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_build_windbreak",
-      "makes": [
-        "windbreak"
-      ],
-      "takes": [
-        "stones"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_sew_wraps",
-      "makes": [
-        "wraps_sewn"
-      ],
-      "takes": [
-        "pelt"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_stakes",
-      "makes": [
-        "stakes"
-      ],
-      "takes": [
-        "damp_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_cord",
-      "makes": [
-        "cord"
-      ],
-      "takes": [
-        "damp_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_pick",
-      "makes": [
-        "fungus"
-      ],
-      "takes": [
-        "bloom"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_fungus_stew",
-      "makes": [
-        "stew_fungus",
-        "fungus_stews"
-      ],
-      "takes": [
-        "fungus",
-        "dry_wood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_clear_roofs",
-      "makes": [
-        "ash"
-      ],
-      "takes": [
-        "roof_ash"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_peg_flaps",
-      "makes": [],
-      "takes": [
-        "wind_torn",
-        "pelt",
-        "stones"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "g_field_watch",
-      "makes": [],
-      "takes": [
-        "dry_wood"
-      ],
       "wounds": []
     },
     {
@@ -3001,6 +3562,14 @@
       "wounds": []
     },
     {
+      "card": "n11_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
       "card": "n11_weave_wattle",
       "makes": [
         "wattle"
@@ -3233,6 +3802,73 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n10_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
       ],
       "wounds": []
     },
@@ -3493,6 +4129,73 @@
       "wounds": []
     },
     {
+      "card": "n12_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n12_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n12_walk_ashwood",
       "makes": [
         "charwood",
@@ -3749,6 +4452,73 @@
       "wounds": []
     },
     {
+      "card": "n8_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n8_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_walk_ashwood",
       "makes": [
         "charwood",
@@ -4001,6 +4771,73 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n9_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
       ],
       "wounds": []
     },
@@ -4323,6 +5160,73 @@
       "wounds": []
     },
     {
+      "card": "n13_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n13_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_walk_ashwood",
       "makes": [
         "charwood",
@@ -4418,6 +5322,65 @@
       "wounds": []
     },
     {
+      "card": "g_road_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_fungus_stew",
       "makes": [
         "stew_fungus",
@@ -4478,6 +5441,73 @@
       "wounds": []
     },
     {
+      "card": "n14_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n14_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n14_fungus_stew",
       "makes": [
         "stew_fungus",
@@ -4534,6 +5564,73 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_track",
+      "makes": [
+        "line_walks"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n15_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
       ],
       "wounds": []
     },
@@ -4642,6 +5739,65 @@
       "wounds": []
     },
     {
+      "card": "n23_clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n23_fungus_stew",
       "makes": [
         "stew_fungus",
@@ -4688,6 +5844,182 @@
       "makes": [],
       "takes": [
         "film"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "far_snares",
+      "makes": [
+        "catch"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "sit_names",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "first_run",
+      "makes": [],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "run_cart",
+      "makes": [
+        "post_stores"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "walk_hill",
+      "makes": [
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "clear_track",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [
+        "road_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "net_moths",
+      "makes": [
+        "dust"
+      ],
+      "takes": [
+        "moths_up"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "dust_line",
+      "makes": [],
+      "takes": [
+        "dust"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "comb_pelts",
+      "makes": [
+        "hair"
+      ],
+      "takes": [
+        "pelt"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "call_pack",
+      "makes": [],
+      "takes": [
+        "hair"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "ward_gate",
+      "makes": [
+        "ash"
+      ],
+      "takes": [
+        "hair"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "jump_pack",
+      "makes": [
+        "ash"
+      ],
+      "takes": [
+        "hair"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "iron_latch",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "charwood",
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "waystation",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "stones",
+        "stakes",
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "wake_ward",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "post_roof",
+      "makes": [
+        "ash"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "drag_elk",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "new_pins",
+      "makes": [
+        "cord"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "open_ward",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "hill_stakes",
+      "makes": [
+        "stones"
+      ],
+      "takes": [
+        "stakes"
       ],
       "wounds": []
     }
@@ -4818,6 +6150,20 @@
         "value_of_cap": false,
         "release_of_cap": false
       }
+    },
+    {
+      "chip": "drifted",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "road_ash"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
     }
   ],
   "stores": [
@@ -4830,6 +6176,7 @@
         "n1_cut",
         "n2_gather",
         "n2_cut",
+        "g_field_cut",
         "n3_gather",
         "n5_gather",
         "n5_cut",
@@ -4837,7 +6184,6 @@
         "n7_cut",
         "n6_gather",
         "n6_cut",
-        "g_field_cut",
         "n11_first_out",
         "n11_cut",
         "n10_cut",
@@ -4860,19 +6206,37 @@
       "store": "stones",
       "made_by": [
         "scavenge",
+        "n1_walk_hill",
         "n1_scavenge",
+        "n2_walk_hill",
         "n2_scavenge",
-        "n3_scavenge",
-        "n5_scavenge",
-        "n7_scavenge",
-        "n6_scavenge",
+        "g_field_walk_hill",
         "g_field_scavenge",
+        "n3_walk_hill",
+        "n3_scavenge",
+        "n5_walk_hill",
+        "n5_scavenge",
+        "n7_walk_hill",
+        "n7_scavenge",
+        "n6_walk_hill",
+        "n6_scavenge",
         "n11_scavenge",
+        "n10_walk_hill",
         "n10_scavenge",
+        "n12_walk_hill",
         "n12_scavenge",
+        "n8_walk_hill",
         "n8_scavenge",
+        "n9_walk_hill",
         "n9_scavenge",
-        "pull_wall"
+        "n13_walk_hill",
+        "g_road_walk_hill",
+        "n14_walk_hill",
+        "n15_walk_hill",
+        "pull_wall",
+        "n23_walk_hill",
+        "walk_hill",
+        "hill_stakes"
       ]
     },
     {
@@ -4887,7 +6251,8 @@
         "scavenge",
         "field_track",
         "pull_beams",
-        "shovel_road"
+        "shovel_road",
+        "clear_track"
       ]
     },
     {
@@ -4896,11 +6261,13 @@
         "forage",
         "n1_forage",
         "n2_forage",
+        "g_field_forage",
         "n3_forage",
+        "n4_forage",
+        "g_hearth_forage",
         "n5_forage",
         "n7_forage",
         "n6_forage",
-        "g_field_forage",
         "n11_forage",
         "n10_forage",
         "n12_forage",
@@ -4948,7 +6315,8 @@
         "scavenge",
         "field_track",
         "pull_beams",
-        "shovel_road"
+        "shovel_road",
+        "clear_track"
       ]
     },
     {
@@ -4958,7 +6326,8 @@
         "dig_clay",
         "pick_fungus",
         "reap",
-        "fog_fish"
+        "fog_fish",
+        "net_moths"
       ]
     },
     {
@@ -4966,6 +6335,7 @@
       "made_by": [
         "n1_fog_fish",
         "n2_fog_fish",
+        "g_field_fog_fish",
         "n3_fog_fish",
         "n4_fog_fish",
         "hunt_wolf",
@@ -4986,7 +6356,8 @@
         "n14_fog_fish",
         "n15_fog_fish",
         "hunt_boar",
-        "n23_fog_fish"
+        "n23_fog_fish",
+        "far_snares"
       ]
     },
     {
@@ -5019,10 +6390,10 @@
         "n2_weave_wattle",
         "n3_weave_wattle",
         "n4_weave_wattle",
+        "g_hearth_weave_wattle",
         "n5_weave_wattle",
         "n7_weave_wattle",
         "n6_weave_wattle",
-        "g_field_weave_wattle",
         "n11_weave_wattle",
         "n10_weave_wattle",
         "n12_weave_wattle",
@@ -5078,11 +6449,11 @@
         "n1_field_track",
         "field_track",
         "n2_field_track",
+        "g_field_field_track",
         "n3_field_track",
         "n5_field_track",
         "n7_field_track",
         "n6_field_track",
-        "g_field_field_track",
         "n11_field_track",
         "n10_field_track",
         "n12_field_track",
@@ -5102,11 +6473,11 @@
         "n1_dig_clay",
         "dig_clay",
         "n2_dig_clay",
+        "g_field_dig_clay",
         "n3_dig_clay",
         "n5_dig_clay",
         "n7_dig_clay",
         "n6_dig_clay",
-        "g_field_dig_clay",
         "cut_steps",
         "n11_dig_clay",
         "n10_dig_clay",
@@ -5148,10 +6519,10 @@
         "n2_stew",
         "n3_stew",
         "n4_stew",
+        "g_hearth_stew",
         "n5_stew",
         "n7_stew",
         "n6_stew",
-        "g_field_stew",
         "keep_count",
         "n11_stew",
         "n10_stew",
@@ -5229,12 +6600,12 @@
       "made_by": [
         "n1_build_windbreak",
         "n2_build_windbreak",
+        "g_field_build_windbreak",
         "build_windbreak",
         "n3_build_windbreak",
         "n5_build_windbreak",
         "n7_build_windbreak",
         "n6_build_windbreak",
-        "g_field_build_windbreak",
         "n11_build_windbreak",
         "n10_build_windbreak",
         "n12_build_windbreak",
@@ -5259,6 +6630,10 @@
     },
     {
       "store": "night_6",
+      "made_by": []
+    },
+    {
+      "store": "bay2_mid",
       "made_by": []
     },
     {
@@ -5316,11 +6691,11 @@
         "n2_sew_wraps",
         "n3_sew_wraps",
         "n4_sew_wraps",
+        "g_hearth_sew_wraps",
         "sew_wraps",
         "n5_sew_wraps",
         "n7_sew_wraps",
         "n6_sew_wraps",
-        "g_field_sew_wraps",
         "n11_sew_wraps",
         "n10_sew_wraps",
         "n12_sew_wraps",
@@ -5341,11 +6716,11 @@
       "made_by": [
         "n1_stakes",
         "n2_stakes",
+        "g_field_stakes",
         "cut_stakes",
         "n5_stakes",
         "n7_stakes",
         "n6_stakes",
-        "g_field_stakes",
         "n11_stakes",
         "n10_stakes",
         "n12_stakes",
@@ -5362,19 +6737,21 @@
       "made_by": [
         "n1_cord",
         "n2_cord",
+        "g_field_cord",
         "n3_cord",
+        "g_hearth_cord",
         "twist_cord",
         "n4_cord",
         "n5_cord",
         "n7_cord",
         "n6_cord",
-        "g_field_cord",
         "hunt_deer",
         "n11_cord",
         "n10_cord",
         "n12_cord",
         "n8_cord",
-        "n9_cord"
+        "n9_cord",
+        "new_pins"
       ]
     },
     {
@@ -5398,6 +6775,9 @@
       "made_by": [
         "n1_walk_ashwood",
         "n2_walk_ashwood",
+        "n2_pick",
+        "g_field_walk_ashwood",
+        "g_field_pick",
         "n3_walk_ashwood",
         "n3_pick",
         "pick_fungus",
@@ -5407,7 +6787,6 @@
         "n7_pick",
         "n6_walk_ashwood",
         "n6_pick",
-        "g_field_pick",
         "n11_pick",
         "n10_walk_ashwood",
         "n10_pick",
@@ -5432,11 +6811,11 @@
         "n2_fungus_stew",
         "n3_fungus_stew",
         "n4_fungus_stew",
+        "g_hearth_fungus_stew",
         "fungus_stew",
         "n5_fungus_stew",
         "n7_fungus_stew",
         "n6_fungus_stew",
-        "g_field_fungus_stew",
         "n11_fungus_stew",
         "n10_fungus_stew",
         "n12_fungus_stew",
@@ -5455,11 +6834,11 @@
         "n2_fungus_stew",
         "n3_fungus_stew",
         "n4_fungus_stew",
+        "g_hearth_fungus_stew",
         "fungus_stew",
         "n5_fungus_stew",
         "n7_fungus_stew",
         "n6_fungus_stew",
-        "g_field_fungus_stew",
         "n11_fungus_stew",
         "n10_fungus_stew",
         "n12_fungus_stew",
@@ -5475,13 +6854,13 @@
       "store": "ash",
       "made_by": [
         "n1_clear_roofs",
+        "g_field_clear_roofs",
         "n3_clear_roofs",
         "clear_roofs",
         "n2_clear_roofs",
         "n5_clear_roofs",
         "n7_clear_roofs",
         "n6_clear_roofs",
-        "g_field_clear_roofs",
         "warm_beds",
         "smoke_hole",
         "n11_clear_roofs",
@@ -5490,7 +6869,10 @@
         "n8_clear_roofs",
         "n9_clear_roofs",
         "stir_air",
-        "dig_midden"
+        "dig_midden",
+        "ward_gate",
+        "jump_pack",
+        "post_roof"
       ]
     },
     {
@@ -5505,6 +6887,10 @@
     },
     {
       "store": "pack_lost",
+      "made_by": []
+    },
+    {
+      "store": "pack_chained",
       "made_by": []
     },
     {
@@ -5556,6 +6942,10 @@
       "made_by": []
     },
     {
+      "store": "hut_mid",
+      "made_by": []
+    },
+    {
       "store": "dig_clock",
       "made_by": []
     },
@@ -5592,10 +6982,10 @@
         "n2_catch_broth",
         "n3_catch_broth",
         "n4_catch_broth",
+        "g_hearth_catch_broth",
         "n5_catch_broth",
         "n7_catch_broth",
         "n6_catch_broth",
-        "g_field_catch_broth",
         "catch_broth",
         "n11_catch_broth",
         "n10_catch_broth",
@@ -5615,11 +7005,11 @@
       "made_by": [
         "n1_pull_beams",
         "n2_pull_beams",
+        "g_field_pull_beams",
         "n3_pull_beams",
         "n5_pull_beams",
         "n7_pull_beams",
         "n6_pull_beams",
-        "g_field_pull_beams",
         "pull_beams",
         "dig_beam",
         "n11_pull_beams",
@@ -5658,12 +7048,13 @@
       "made_by": [
         "n1_reap",
         "n2_reap",
+        "g_field_reap",
         "n3_reap",
         "n4_reap",
+        "g_hearth_reap",
         "n5_reap",
         "n7_reap",
         "n6_reap",
-        "g_field_reap",
         "reap",
         "n11_reap",
         "n10_reap",
@@ -5679,10 +7070,10 @@
         "n2_barley_stew",
         "n3_barley_stew",
         "n4_barley_stew",
+        "g_hearth_barley_stew",
         "n5_barley_stew",
         "n7_barley_stew",
         "n6_barley_stew",
-        "g_field_barley_stew",
         "barley_stew",
         "n11_barley_stew",
         "n10_barley_stew",
@@ -5701,10 +7092,10 @@
         "n1_cover_beds",
         "n2_cover_beds",
         "n4_cover_beds",
+        "g_hearth_cover_beds",
         "n5_cover_beds",
         "n7_cover_beds",
         "n6_cover_beds",
-        "g_field_cover_beds",
         "cover_beds",
         "n3_cover_beds",
         "warm_beds",
@@ -5732,11 +7123,11 @@
       "made_by": [
         "n1_stack_cordwood",
         "n2_stack_cordwood",
+        "g_field_stack_cordwood",
         "n3_stack_cordwood",
         "n5_stack_cordwood",
         "n7_stack_cordwood",
         "n6_stack_cordwood",
-        "g_field_stack_cordwood",
         "stack_cordwood",
         "n11_stack_cordwood",
         "n10_stack_cordwood",
@@ -5752,26 +7143,45 @@
     {
       "store": "cleared",
       "made_by": [
+        "n1_clear_track",
         "n1_clear_road",
+        "n2_clear_track",
         "n2_clear_road",
+        "g_field_clear_track",
+        "g_field_clear_road",
+        "n3_clear_track",
         "n3_clear_road",
         "n4_clear_road",
+        "g_hearth_clear_road",
+        "n5_clear_track",
         "n5_clear_road",
+        "n7_clear_track",
         "n7_clear_road",
+        "n6_clear_track",
         "n6_clear_road",
-        "g_field_clear_road",
         "shovel_road",
         "n11_first_out",
         "n11_clear_road",
+        "n10_clear_track",
         "n10_clear_road",
+        "n12_clear_track",
         "n12_clear_road",
+        "n8_clear_track",
         "n8_clear_road",
+        "n9_clear_track",
         "n9_clear_road",
         "n11_first_over",
+        "n13_clear_track",
+        "g_road_clear_track",
         "g_road_clear_road",
+        "n14_clear_track",
         "n14_clear_road",
+        "n15_clear_track",
         "n15_clear_road",
-        "n23_clear_road"
+        "n23_clear_track",
+        "n23_clear_road",
+        "clear_track",
+        "drag_elk"
       ]
     },
     {
@@ -5815,6 +7225,14 @@
       "made_by": []
     },
     {
+      "store": "work_food",
+      "made_by": []
+    },
+    {
+      "store": "work_build",
+      "made_by": []
+    },
+    {
       "store": "cut_night_clock",
       "made_by": []
     },
@@ -5839,6 +7257,7 @@
       "made_by": [
         "n1_walk_ashwood",
         "n2_walk_ashwood",
+        "g_field_walk_ashwood",
         "n3_walk_ashwood",
         "n5_walk_ashwood",
         "n7_walk_ashwood",
@@ -5860,6 +7279,7 @@
       "made_by": [
         "n1_walk_ashwood",
         "n2_walk_ashwood",
+        "g_field_walk_ashwood",
         "n3_walk_ashwood",
         "n5_walk_ashwood",
         "n7_walk_ashwood",
@@ -5970,6 +7390,202 @@
       "made_by": []
     },
     {
+      "store": "bede_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_28",
+      "made_by": []
+    },
+    {
+      "store": "gifts_left",
+      "made_by": []
+    },
+    {
+      "store": "still_end_left",
+      "made_by": []
+    },
+    {
+      "store": "fish_end_left",
+      "made_by": []
+    },
+    {
+      "store": "run_town_left",
+      "made_by": []
+    },
+    {
+      "store": "run_town",
+      "made_by": []
+    },
+    {
+      "store": "post_stores",
+      "made_by": [
+        "n1_run_cart",
+        "n2_run_cart",
+        "g_field_run_cart",
+        "n3_run_cart",
+        "n5_run_cart",
+        "n7_run_cart",
+        "n6_run_cart",
+        "n10_run_cart",
+        "n12_run_cart",
+        "n8_run_cart",
+        "n9_run_cart",
+        "n13_run_cart",
+        "g_road_run_cart",
+        "n14_run_cart",
+        "n15_run_cart",
+        "n23_run_cart",
+        "run_cart"
+      ]
+    },
+    {
+      "store": "hill_trips",
+      "made_by": [
+        "n1_walk_hill",
+        "n2_walk_hill",
+        "g_field_walk_hill",
+        "n3_walk_hill",
+        "n5_walk_hill",
+        "n7_walk_hill",
+        "n6_walk_hill",
+        "n10_walk_hill",
+        "n12_walk_hill",
+        "n8_walk_hill",
+        "n9_walk_hill",
+        "n13_walk_hill",
+        "g_road_walk_hill",
+        "n14_walk_hill",
+        "n15_walk_hill",
+        "n23_walk_hill",
+        "walk_hill"
+      ]
+    },
+    {
+      "store": "track_left",
+      "made_by": []
+    },
+    {
+      "store": "road_ash",
+      "made_by": []
+    },
+    {
+      "store": "line_clock",
+      "made_by": []
+    },
+    {
+      "store": "line_fought",
+      "made_by": []
+    },
+    {
+      "store": "line_lost",
+      "made_by": []
+    },
+    {
+      "store": "line_walks",
+      "made_by": [
+        "n1_track",
+        "n2_track",
+        "n3_track",
+        "n4_track",
+        "n5_track",
+        "n7_track",
+        "n6_track",
+        "n11_track",
+        "n10_track",
+        "n12_track",
+        "n8_track",
+        "n9_track",
+        "n13_track",
+        "n14_track",
+        "n15_track"
+      ]
+    },
+    {
+      "store": "moths_up",
+      "made_by": []
+    },
+    {
+      "store": "dust",
+      "made_by": [
+        "n1_net_moths",
+        "n2_net_moths",
+        "g_field_net_moths",
+        "n3_net_moths",
+        "n5_net_moths",
+        "n7_net_moths",
+        "n6_net_moths",
+        "n10_net_moths",
+        "n12_net_moths",
+        "n8_net_moths",
+        "n9_net_moths",
+        "n13_net_moths",
+        "g_road_net_moths",
+        "n14_net_moths",
+        "n15_net_moths",
+        "n23_net_moths",
+        "net_moths"
+      ]
+    },
+    {
+      "store": "night_30",
+      "made_by": []
+    },
+    {
+      "store": "hair",
+      "made_by": [
+        "n1_comb_pelts",
+        "n2_comb_pelts",
+        "g_field_comb_pelts",
+        "n3_comb_pelts",
+        "n5_comb_pelts",
+        "n7_comb_pelts",
+        "n6_comb_pelts",
+        "n10_comb_pelts",
+        "n12_comb_pelts",
+        "n8_comb_pelts",
+        "n9_comb_pelts",
+        "n13_comb_pelts",
+        "g_road_comb_pelts",
+        "n14_comb_pelts",
+        "n15_comb_pelts",
+        "n23_comb_pelts",
+        "comb_pelts"
+      ]
+    },
+    {
+      "store": "dawn_31",
+      "made_by": []
+    },
+    {
+      "store": "call_clock",
+      "made_by": []
+    },
+    {
+      "store": "larder_torn",
+      "made_by": []
+    },
+    {
+      "store": "hall_fought",
+      "made_by": []
+    },
+    {
+      "store": "hall_lost",
+      "made_by": []
+    },
+    {
+      "store": "ward_clock",
+      "made_by": []
+    },
+    {
+      "store": "mark_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_35",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -6059,6 +7675,26 @@
     },
     {
       "store": "echo_j_steam_hole_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_far_snares_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_post_roof_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_drag_elk_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_new_pins_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_hill_stakes_no_clock",
       "made_by": []
     },
     {

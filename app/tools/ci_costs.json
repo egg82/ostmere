@@ -1,0 +1,424 @@
+{
+ "measured": "max over the last three full runs (every planned save job ran) of the per-chapter cpu_s the chapter_saves jobs log; refreshed by tools/ci_costs.py",
+ "source_runs": [
+  45871053343,
+  45889036860,
+  45913754216
+ ],
+ "job_overhead_s": 45,
+ "ends": {
+  "sharp": {
+   "week1": 51,
+   "eight": 20,
+   "nine": 17,
+   "eleven": 20,
+   "twelve": 119,
+   "fifteen": 65,
+   "sixteen": 71,
+   "eighteen": 180,
+   "nineteen": 300,
+   "twentytwo": 137,
+   "twentythree": 239,
+   "twentyfive": 384,
+   "twentyseven": 384,
+   "twentynine": 384,
+   "thirty": 384,
+   "thirtyone": 384
+  },
+  "typical": {
+   "week1": 49,
+   "eight": 18,
+   "nine": 36,
+   "eleven": 15,
+   "twelve": 75,
+   "fifteen": 65,
+   "sixteen": 67,
+   "eighteen": 88,
+   "nineteen": 88,
+   "twentytwo": 234,
+   "twentythree": 170,
+   "twentyfive": 273,
+   "twentyseven": 273,
+   "twentynine": 273,
+   "thirty": 273,
+   "thirtyone": 273
+  },
+  "whenever": {
+   "week1": 38,
+   "eight": 20,
+   "nine": 39,
+   "eleven": 19,
+   "twelve": 86,
+   "fifteen": 131,
+   "sixteen": 51,
+   "eighteen": 88,
+   "nineteen": 206,
+   "twentytwo": 191,
+   "twentythree": 104,
+   "twentyfive": 168,
+   "twentyseven": 168,
+   "twentynine": 168,
+   "thirty": 168,
+   "thirtyone": 168
+  }
+ },
+ "rebased": {
+  "eight": 32,
+  "nine": 52,
+  "eleven": 62,
+  "twelve": 97,
+  "fifteen": 139,
+  "sixteen": 179,
+  "eighteen": 243,
+  "nineteen": 307,
+  "twentytwo": 298,
+  "twentythree": 369,
+  "twentyfive": 462,
+  "twentyseven": 578,
+  "twentynine": 116,
+  "thirty": 116,
+  "thirtyone": 116
+ },
+ "readings": {
+  "eight": {
+   "setup_s": 10,
+   "steps_s": [
+    14,
+    28,
+    29,
+    15,
+    15,
+    15,
+    16,
+    17,
+    19,
+    19,
+    19,
+    20,
+    22,
+    25
+   ]
+  },
+  "nine": {
+   "setup_s": 10,
+   "steps_s": [
+    22,
+    25,
+    27,
+    51,
+    47,
+    20
+   ]
+  },
+  "eleven": {
+   "setup_s": 10,
+   "steps_s": [
+    20,
+    16,
+    20,
+    24,
+    24,
+    25,
+    27
+   ]
+  },
+  "twelve": {
+   "setup_s": 12,
+   "steps_s": [
+    26,
+    25,
+    24,
+    23,
+    32,
+    27,
+    25,
+    80,
+    72,
+    90,
+    105,
+    101,
+    33
+   ]
+  },
+  "fifteen": {
+   "setup_s": 10,
+   "steps_s": [
+    34,
+    34,
+    38,
+    42,
+    44,
+    43,
+    42,
+    42,
+    43,
+    45,
+    44,
+    50,
+    50
+   ]
+  },
+  "sixteen": {
+   "setup_s": 10,
+   "steps_s": [
+    88,
+    89,
+    86,
+    40,
+    41
+   ]
+  },
+  "eighteen": {
+   "setup_s": 10,
+   "steps_s": [
+    44,
+    34,
+    59,
+    93,
+    94,
+    89,
+    91,
+    74,
+    61,
+    79,
+    60
+   ]
+  },
+  "nineteen": {
+   "setup_s": 11,
+   "steps_s": [
+    82,
+    88,
+    98,
+    74,
+    66,
+    74,
+    77,
+    104
+   ]
+  },
+  "twentytwo": {
+   "setup_s": 17,
+   "steps_s": [
+    91,
+    91,
+    83,
+    65,
+    111,
+    116,
+    80,
+    72,
+    161,
+    259,
+    249,
+    302,
+    292,
+    227,
+    157,
+    116,
+    105,
+    107,
+    121
+   ]
+  },
+  "twentythree": {
+   "setup_s": 13,
+   "steps_s": [
+    71,
+    73,
+    75,
+    86,
+    72
+   ]
+  },
+  "twentyfive": {
+   "setup_s": 273,
+   "steps_s": [
+    79,
+    79,
+    78,
+    73,
+    62,
+    170,
+    172,
+    232,
+    210
+   ]
+  },
+  "twentyseven": {
+   "setup_s": 273,
+   "steps_s": [
+    79,
+    79,
+    78,
+    73,
+    62,
+    170,
+    172,
+    232,
+    210
+   ]
+  },
+  "twentynine": {
+   "setup_s": 273,
+   "steps_s": [
+    79,
+    79,
+    78,
+    73,
+    62,
+    170,
+    172,
+    232,
+    210
+   ]
+  },
+  "thirty": {
+   "setup_s": 273,
+   "steps_s": [
+    124,
+    122,
+    109,
+    99,
+    98,
+    87,
+    92,
+    92,
+    92,
+    103,
+    103,
+    103,
+    140,
+    270,
+    318,
+    314,
+    318,
+    318,
+    318,
+    318,
+    318,
+    318
+   ]
+  },
+  "thirtyone": {
+   "setup_s": 273,
+   "steps_s": [
+    124,
+    122,
+    109,
+    99,
+    98,
+    87,
+    92,
+    92,
+    92,
+    103,
+    103,
+    103,
+    140,
+    270,
+    318,
+    314,
+    318,
+    318,
+    318,
+    318,
+    318,
+    318
+   ]
+  },
+  "thirtythree": {
+   "setup_s": 273,
+   "steps_s": [
+    124,
+    122,
+    109,
+    99,
+    98,
+    87,
+    92,
+    92,
+    92,
+    103,
+    103,
+    103,
+    140,
+    270,
+    318,
+    314,
+    318,
+    318,
+    318,
+    318,
+    318,
+    318
+   ]
+  }
+ },
+ "unmeasured": {
+  "ends": {
+   "sharp": 480,
+   "typical": 342,
+   "whenever": 258
+  },
+  "rebased": 723,
+  "readings": {
+   "setup_s": 342,
+   "steps_s": [
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398,
+    398
+   ]
+  },
+  "basis": "a chapter with no row is planned at the costliest measured one plus a quarter: per route, its dearest end; the dearest rebased save; the dearest setup and heavy step, at the step count of the chapter with the most reading time"
+ },
+ "estimated": {
+  "rows": [
+   "ends:typical:twentyfive",
+   "ends:sharp:twentyfive",
+   "ends:whenever:twentyfive",
+   "rebased:twentyfive",
+   "readings:twentyseven",
+   "ends:typical:twentyseven",
+   "ends:sharp:twentyseven",
+   "ends:whenever:twentyseven",
+   "rebased:twentyseven",
+   "readings:twentynine",
+   "ends:typical:twentynine",
+   "ends:sharp:twentynine",
+   "ends:whenever:twentynine",
+   "readings:thirty",
+   "rebased:twentynine",
+   "ends:typical:thirty",
+   "ends:sharp:thirty",
+   "ends:whenever:thirty",
+   "readings:thirtyone",
+   "rebased:thirty",
+   "ends:typical:thirtyone",
+   "ends:sharp:thirtyone",
+   "ends:whenever:thirtyone",
+   "readings:thirtythree",
+   "rebased:thirtyone"
+  ],
+  "basis": "not measured: written with day twenty-seven, from day twenty-five's shape. typical's end is day twenty-five's readings setup (typical played through day twenty-five from day twenty-three's end); sharp's and whenever's scale it by their day-twenty-three ends against typical's; the rebased save is day twenty-three's plus a quarter; day twenty-seven's readings row copies day twenty-five's. The nightly's refresh replaces each with its measurement and drops this block. Day twenty-nine's rows, written with it the same way: day twenty-seven's ends copy day twenty-five's (typical's is day twenty-seven's readings setup), its rebased save is day twenty-five's plus a quarter, and day twenty-nine's readings row copies day twenty-seven's. Day thirty's rows, written with it the same way: day twenty-nine's ends copy day twenty-seven's,. Day thirty's readings row: steps 0-15 measured on run 46080989305 (cpu_s, rounded up), steps 16-21 (the visit B23 is seen in) at the dearest of those, its setup day twenty-nine's. Day twenty-nine's rebased save replays from day twenty-seven's end (a checkpoint), so it is one chapter's increment of the from-start rows: day twenty-seven's less day twenty-five's. Day thirty-one's rows, written with it the same way: day thirty's ends copy day twenty-nine's, its rebased save is day twenty-nine's (one chapter's increment), and day thirty-one's readings row copies day thirty's. Day thirty-three's rows, written with it the same way: day thirty-one's ends copy day thirty's, its rebased save is day thirty's, and day thirty-three's readings row copies day thirty-one's."
+ }
+}

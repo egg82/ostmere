@@ -16,6 +16,7 @@ import "../src/slider.css";
 import "../src/map.css";
 import "../src/reminders.css";
 import { wireBegin } from "../src/begin";
+import { walkOffStale } from "../src/ui/back";
 import { fixtureContent, Q } from "./content";
 import { isFights, withHurtChip } from "./fights";
 import { isGroups, withGroups } from "./groups";
@@ -31,6 +32,7 @@ import { fixtureManifestUrl } from "./scene-manifest";
 import type { Decision, Order, Step, View } from "../src/api/types";
 import type { Phase } from "./steps";
 
+walkOffStale();
 const hash = new URLSearchParams(location.hash.slice(1));
 if (hash.has("kinded")) {
   for (const o of fixtureContent.offer_infos.filter((x) => x.offer === "ask")) {
@@ -58,7 +60,7 @@ MANY.n = Number(hash.get("stores") ?? 0);
 if (isSince(phase)) Object.assign(fixtureContent, withSince(fixtureContent));
 const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"));
 const kept = (hash.get("kept") ?? "").split(",").filter((l) => l.length > 0);
-// #stuck stands in for the server's View.order_dry (contract/dry-rules.txt, "Dry rules"; tested in tests/test_rule_dry.py): the rule
+// #stuck stands in for the server's View.order_dry (contract/dry-rules.txt, "Dry rules"; tested in tests/goals/test_rule_dry.py): the rule
 // holding the hands cannot let go, and a dry run says the rule being written may stop short.
 const dryOf = (v: View, holding: boolean): View => ({ ...v, order_dry: v.orders.map((o, i) => (!holding || v.order_states[i] === "on" ? (o.then.kind === "switch_mix" ? { store: "stone", holding } : null) : null)) });
 const stuck = hash.has("stuck");
@@ -69,7 +71,7 @@ const manyDone = (v: View): View => (hash.has("manydone") ? { ...v, completed: f
 const share = (o: Order, i: number): Order => (o.when.kind !== "at_most" || i > 1 ? o : { ...o, when: i === 0
   ? { ...o.when, value: 2500, release: 7500, value_of_cap: true, release_of_cap: true } : { ...o.when, release: 10000, release_of_cap: true } });
 const shared = (v: View): View => (hash.has("shares") ? { ...v, orders: v.orders.map(share) } : v);
-// #goalrows: a store goal on wood (30, an hour off), for the goal pickers (ui/stint.ts) with a store's shares under it.
+// #goalrows: a store goal on wood (30, an hour off), for the goal pickers (ui/next/stint.ts) with a store's shares under it.
 const woodGoal = (v: View): View => (!hash.has("goalrows") ? v : { ...v, goal_rows: [{ kind: "store", store: "wood", skill: null, target: 30 * Q,
   lands_at: v.at + 3600, per_hour: 60_000, limit: null, until: { kind: "at_least", watched: { kind: "store_value", store: "wood" }, value: 30 * Q, release: 30 * Q, value_of_cap: false, release_of_cap: false } }] });
 // #nextrow: Next's row moved up above the third rule, a Larder build queued, and that rule waiting behind Next
@@ -83,10 +85,11 @@ const plannedQueue = (v: View): View => (hash.has("planned") && planned !== null
 const founded = (v: View): View => (hash.has("founded") ? { ...v, unlocked: [...v.unlocked, { category: "feature", id: "founded" }] } : v);
 // #storerows: the stores' rows of the running mix, and of an edit's dry run (storerows.ts), for the editor's store section.
 const rows = (v: View, mix = runningMixOf(v)): View => (hash.has("storerows") ? { ...v, store_rows: storeRowsFor(v, mix) } : v);
-// #places[=N]: the map's fixture places, the first N revealed (places.ts)
-const placed = (v: View): View => (hash.has("places") ? placesView(v, hash.get("places") ? Number(hash.get("places")) : undefined) : v);
+// #places[=N]: the map's fixture places, the first N revealed (places.ts); #bridge also holds the feature a place is
+// named after
+const placed = (v: View): View => (hash.has("places") ? placesView(v, hash.get("places") ? Number(hash.get("places")) : undefined, hash.has("bridge") ? ["pl_bridge"] : []) : v);
 // #newjob (with phase town): the helper is offered a new card (a copy of Haul) from the second Step on, for the story's
-// line about it and the quiet dot on Town and the helper's Change (game/newjobs.ts).
+// line about it and the quiet dot on Town and the helper's Change (game/town/newjobs.ts).
 const haulInfo = fixtureContent.card_infos.find((c) => c.card === "haul");
 if (hash.has("newjob") && haulInfo) fixtureContent.card_infos.push({ ...haulInfo, card: "mend", label_key: "card.chop" });
 let stepsSeen = 0;

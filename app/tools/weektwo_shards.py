@@ -13,10 +13,13 @@ Run from app/: python -m tools.weektwo_shards --check   exits 1 unless each week
                                                         exactly one shard, so a chapter added to routes.CHAPTERS fails
                                                         CI until a shard names it; then prints `matrix=<json>`, the
                                                         shard names, which CI's `shards-cover` hands the week-two job.
+                                                        Each shard is a separate pytest collection, so they run in
+                                                        parallel: serially their sum grows with every shard.
 """
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -39,16 +42,40 @@ SHARDS: dict[str, frozenset[str]] = {
     "twentyfive-sharp": frozenset({"twentyfive-sharp"}),
     "twentyfive-whenever": frozenset({"twentyfive-whenever"}),
     "twentyfive": frozenset({"twentyfive"}),
+    "twentyseven-sharp": frozenset({"twentyseven-sharp"}),
+    "twentyseven-whenever": frozenset({"twentyseven-whenever"}),
+    "twentyseven": frozenset({"twentyseven"}),
+    "twentynine-sharp": frozenset({"twentynine-sharp"}),
+    "twentynine-whenever": frozenset({"twentynine-whenever"}),
+    "twentynine": frozenset({"twentynine"}),
+    "thirty-sharp": frozenset({"thirty-sharp"}),
+    "thirty-whenever": frozenset({"thirty-whenever"}),
+    "thirty": frozenset({"thirty"}),
+    "thirtyone-sharp": frozenset({"thirtyone-sharp"}),
+    "thirtyone-whenever": frozenset({"thirtyone-whenever"}),
+    "thirtyone": frozenset({"thirtyone"}),
+    "thirtythree-sharp": frozenset({"thirtythree-sharp"}),
+    "thirtythree-whenever": frozenset({"thirtythree-whenever"}),
+    "thirtythree": frozenset({"thirtythree"}),
+    "thirtythree-typical-b": frozenset({"thirtythree-typical-b"}),
+    "thirtythree-whenever-b": frozenset({"thirtythree-whenever-b"}),
     "makers": frozenset({"makers"}),
 }
-NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive"})
+NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
+                          "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
+                          "thirtyone", "thirtythree-sharp", "thirtythree", "thirtythree-typical-b", "thirtythree-whenever-b"})
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
 another), not its slowest play or test, and with more loadgroups than the job's four workers the groups queue. Last
 measured (#540): day twenty-five's typical shard 490 s and its sharp 612 s, against the ~334 s a slice job has after
-setup. The nightly plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
-is what tests/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
+setup. Day twenty-seven's typical and sharp shards are here unmeasured, split as day twenty-five's were, since each plays
+on from the chapter before's end with the same tests; the first nightly to play them gives their wall time. Day
+twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the same, unmeasured, and their goals and inputs walks read the whole game's history. Day
+thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
+on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling, so each -b shard starts with the goals walk, which pays the build alone. The nightly
+plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
+is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
 WHOLE_GAME = frozenset({"makers"})
 """The shards whose readouts read the whole game, not one chapter: a pull request's smoke plan plays them from the start where
 the change is one every chapter reads (tools/pr_plan.py `whole_game`, CI's `playthrough-whole-game`), since no chapter's
@@ -121,8 +148,10 @@ def in_week_two(item: pytest.Item) -> bool:
 
 def check() -> int:
     env = {k: v for k, v in os.environ.items() if k != ENV}
-    whole = collected(ARGS, SELECT, env)
-    picked = {name: collected(ARGS, SELECT, {**env, ENV: name}) for name in SHARDS}
+    with ThreadPoolExecutor(4) as pool:
+        whole_job = pool.submit(collected, ARGS, SELECT, env)
+        jobs = {name: pool.submit(collected, ARGS, SELECT, {**env, ENV: name}) for name in SHARDS}
+        whole, picked = whole_job.result(), {name: job.result() for name, job in jobs.items()}
     print(f"week two: {len(whole)} tests; " + ", ".join(f"{name} {len(ids)}" for name, ids in picked.items()))
     seen: dict[str, list[str]] = {}
     for name, ids in picked.items():

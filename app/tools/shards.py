@@ -3,15 +3,16 @@
 Run from app/: python -m tools.shards a|b|c [pytest args]  runs one shard (what CI does);
                python -m tools.shards --check             exits 1 unless the shards together collect what one
                                                           unsharded run does (CI's `shards-cover` job).
-Shard A is the three heaviest directories and shard C is tests/opening; shard B is everything else, as an --ignore of
+Shard A is the three heaviest directories and shard C is tests/rules; shard B is everything else, as an --ignore of
 those same paths, so a new test directory lands in B and nothing falls between the shards.
 """
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 A_PATHS = ("tests/saves", "tests/accounts", "tests/api_contract")
-C_PATHS = ("tests/opening",)
+C_PATHS = ("tests/rules",)
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
 
@@ -37,8 +38,8 @@ def collected(extra: list[str], select: tuple[str, ...] = SELECT, env: dict[str,
 
 
 def check() -> int:
-    whole = collected([])
-    a, b, c = (collected(shard_args(name)) for name in "abc")
+    with ThreadPoolExecutor(4) as pool:
+        whole, a, b, c = pool.map(collected, [[], *(shard_args(name) for name in "abc")])
     print(f"unsharded {len(whole)} tests; shard a {len(a)}, shard b {len(b)}, shard c {len(c)}")
     both, missing, extra = (a & b) | (a & c) | (b & c), whole - a - b - c, (a | b | c) - whole
     for label, ids in (("in both shards", both), ("in neither shard", missing), ("only in a shard", extra)):
@@ -52,4 +53,4 @@ if __name__ == "__main__":
         sys.exit(check())
     if len(sys.argv) < 2:
         sys.exit("usage: python -m tools.shards a|b|c|--check [pytest args]")
-    os.execvp(sys.executable, [sys.executable, "-m", "pytest", *shard_args(sys.argv[1]), *sys.argv[2:]])
+    os.execvp(sys.executable, [sys.executable, "-m", "pytest", *SELECT, *shard_args(sys.argv[1]), *sys.argv[2:]])
