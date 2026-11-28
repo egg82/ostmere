@@ -9,8 +9,10 @@ their `saves-plan` job planned ran and succeeded (the nightly's, or a pull reque
 save jobs are skipped, and one that measures a few chapters on its own runner would lower a worse figure). --scan bounds how
 many runs of each workflow are looked at. Each job's log is fetched once. The new table holds, per measured end (route and chapter), rebased
 chapter and reading step, the max over those runs, rounded up to whole seconds. A key only some of the runs measured (the
-others had its save cached) takes the max of those and is named on the `partial=` line. Anything no run measured keeps its
-old value and is listed as unmeasured, never dropped or zeroed; `job_overhead_s` and each reading row's `setup_s` (no job logs them) are kept. The `unmeasured` figures are derived
+others had its save cached) takes the max of those and is named on the `partial=` line. A chapter's readings row has as
+many steps as the newest run's readings jobs logged it has (`heavy=`): cut to that, or lengthened at the unmeasured step
+figure, and named on the `resized=` line, since a step past the play's count plans a job that reads nothing. Anything else
+no run measured keeps its old value and is listed as unmeasured, never dropped or zeroed; `job_overhead_s` and each reading row's `setup_s` (no job logs them) are kept. The `unmeasured` figures are derived
 again from the table (`unmeasured_row`).
 
 Standard library only: the nightly runs it with no install (it needs GH_TOKEN with actions: read).
@@ -32,9 +34,10 @@ WANTED = 3
 MEASURED = ("max over the last three full runs (every planned save job ran) of the per-chapter cpu_s the chapter_saves jobs "
             "log; refreshed by tools/ci_costs.py")
 PLANNED = re.compile(r"event=saves_plan\.job part=(\S+)")
-LINE = re.compile(r"event=chapter_saves\.(player|rebased|reading)\s(.*)")
+LINE = re.compile(r"event=chapter_saves\.(player|rebased|readings|reading)\s(.*)")
 Key = tuple[Any, ...]
-"""("ends", route, chapter), ("rebased", chapter) or ("readings", chapter, step index)."""
+"""("ends", route, chapter), ("rebased", chapter) or ("readings", chapter, step index); ("heavy", chapter) holds the
+chapter's heavy-step count, not a cost."""
 Gh = Callable[[list[str]], str]
 
 
@@ -47,13 +50,17 @@ def gh_cli(args: list[str]) -> str:
 
 def parse(log: str) -> dict[Key, int]:
     """The cost of each end, rebased save and reading a job's log reports, in whole seconds rounded up (the highest if a key
-    repeats). A reading line with no `index=` (logged before it was) is not placed in the table and is left out."""
+    repeats), and each chapter's heavy-step count its readings spans report. A reading line with no `index=` (logged before
+    it was) is not placed in the table and is left out."""
     found: dict[Key, int] = {}
     for line in log.splitlines():
         m = LINE.search(line)
         if not m:
             continue
         kind, fields = m[1], dict(re.findall(r"(\w+)=(\S+)", m[2]))
+        if kind == "readings":
+            found[("heavy", fields["chapter"])] = int(fields["heavy"])
+            continue
         if "cpu_s" not in fields:
             continue
         if kind == "player":
@@ -75,6 +82,17 @@ def worst(runs: list[dict[Key, int]]) -> dict[Key, int]:
         for key, seconds in run.items():
             out[key] = max(out.get(key, 0), seconds)
     return out
+
+
+def counts(costs: list[dict[Key, int]]) -> tuple[dict[str, int], list[dict[Key, int]]]:
+    """(each chapter's heavy-step count from the newest run that logged it, `costs` without the counts): `costs` is newest
+    first, and a count is what the play has now, so an older run's never outweighs it."""
+    found: dict[str, int] = {}
+    for run in costs:
+        for key, n in run.items():
+            if key[0] == "heavy":
+                found.setdefault(key[1], n)
+    return found, [{k: v for k, v in run.items() if k[0] != "heavy"} for run in costs]
 
 
 def table_keys(table: dict[str, Any]) -> list[Key]:
@@ -118,11 +136,15 @@ def unmeasured_row(table: dict[str, Any], basis: str) -> dict[str, Any]:
             "basis": basis}
 
 
-def merge(table: dict[str, Any], measured: dict[Key, int], runs: list[int]) -> tuple[dict[str, Any], list[Key], list[Key]]:
-    """(the new table, the keys of the old one nothing measured, the measured readings the table has no step for). A chapter
+def merge(table: dict[str, Any], measured: dict[Key, int], runs: list[int],
+          heavy: dict[str, int] | None = None) -> tuple[dict[str, Any], list[Key], list[Key]]:
+    """(the new table, the keys of the new one nothing measured, the measured readings the table has no step for). A chapter
     or route the table lacks is added for an end or rebased save; a reading is only ever placed in an existing row, whose
-    `setup_s` nothing logs."""
+    `setup_s` nothing logs, after the row is cut or lengthened to the chapter's count in `heavy`."""
     new = copy.deepcopy(table)
+    for chapter, n in (heavy or {}).items():
+        if row := new["readings"].get(chapter):
+            row["steps_s"] = row["steps_s"][:n] + [table["unmeasured"]["readings"]["steps_s"][0]] * (n - len(row["steps_s"]))
     unplaced: list[Key] = []
     for key, seconds in sorted(measured.items()):
         if key[0] == "ends":
@@ -136,7 +158,7 @@ def merge(table: dict[str, Any], measured: dict[Key, int], runs: list[int]) -> t
     new["measured"] = MEASURED
     new["source_runs"] = sorted(runs)
     new["unmeasured"] = unmeasured_row(new, table["unmeasured"]["basis"])
-    still = [k for k in table_keys(table) if k not in measured]
+    still = [k for k in table_keys(new) if k not in measured]
     if "estimated" in new:  # rows a chapter's PR wrote by hand ("ends:typical:twentyfive"): kept until all measured
         rows = [r for r in new["estimated"]["rows"] if any(k[:len(r.split(":"))] == tuple(r.split(":")) for k in still)]
         if rows:
@@ -208,14 +230,19 @@ def refresh(forge: GitHub, ids: list[int], scan: int, path: Path, write: bool = 
         print(f"event=ci_costs.finish measured={len(costs)} table=unchanged: found {len(used)} of the {WANTED} full runs wanted "
               f"in the last {scan} of each workflow, or none measured anything", file=sys.stderr)
         return 1
+    heavy, costs = counts(costs)
     measured = worst(costs)
-    new, unmeasured, unplaced = merge(table, measured, used)
+    new, unmeasured, unplaced = merge(table, measured, used, heavy)
+    resized = [f"{c}:{len(table['readings'][c]['steps_s'])}->{len(row['steps_s'])}" for c, row in new["readings"].items()
+               if c in table["readings"] and len(row["steps_s"]) != len(table["readings"][c]["steps_s"])]
     partial = [k for k in measured if sum(k in c for c in costs) < len(costs)]
     changed = sum(1 for k in measured if k not in unplaced and lookup(table, k) != measured[k])
     if write:
         path.write_text(json.dumps(new, indent=1) + "\n")
     print(f"event=ci_costs.finish runs={','.join(map(str, used))} measured={len(measured)} changed={changed} "
           f"partial={len(partial)} unmeasured={len(unmeasured)} unplaced={len(unplaced)} written={str(write).lower()}")
+    if resized:
+        print(f"event=ci_costs.resized readings={','.join(resized)}")
     if partial:
         print(f"event=ci_costs.partial of={len(costs)} keys={names(partial)}")
     if unmeasured:
