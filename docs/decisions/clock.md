@@ -26,8 +26,8 @@ the rewards; here seasons differ more than its slightly, and its latest took onl
 - Sized to last: a season's content is paced like the rest of the game, never a half-day burst.
 - **Each season brings its own chores**: problems specific to that season, so a new season brings
   different trouble from the last, and a season may bring several. Each chore arrives with its problem and a hint dot, and
-  the rule that answers it is the player's to write. A rule written for a chore goes away when its season ends
-  (probably), so a chore that returns in a later year asks for the rule again. Chores are a deliberate sink for the town's time, the player's time and banked resources,
+  the rule that answers it is the player's to write. A rule written for a chore stays when its season ends, unfired
+  until the chore returns, so a returning chore costs its time and stores again but never asks for the same rule twice. Chores are a deliberate sink for the town's time, the player's time and banked resources,
   and each fits the story naturally rather than reading as upkeep for its own sake. Leaving a chore undone is a real
   option with a real cost: some costs build up while it waits, some stay small. Doing it and living with what it
   brings are both legitimate choices, never a trap: either way, it's a choice.
