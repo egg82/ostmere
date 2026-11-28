@@ -99,6 +99,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d2.world_layers(walls),
         *d3.world_layers(walls),
         *d4.world_layers(walls),
+        *d16.gate_layers(),
         *d8.world_layers(walls),
         *d16.world_layers(walls),
         *d25.world_layers(),
