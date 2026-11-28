@@ -19,7 +19,10 @@ FIGHTS
   action's id (cards and standing actions share one namespace) and its share_bp 10000 while the action runs, the
   entry absent while it is paused. loss_bp is the share of fights
   lost now, 1 to 10000; for a running tap, the share it was started at and pays to its end. fought and lost count since
-  the runner first ran; lost <= fought.
+  the runner first ran; lost <= fought. For a fight card, fought is its own completions, won or lost. A fight card may
+  keep a count (a trip's, engine design/fights.txt, "A fighting trip's count"): a store that rises one item on every
+  completion whatever the odds, and on every completion of its town twins. It is a tally like lost: nothing on the wire
+  changes for it.
   A fight's pay is in the ledger like any line: its makes already scaled by the share won, its loses and wounds by the
   share lost, so the ledger's numbers are the fight's numbers. A card's Card.needs and takes_s are as for any card.
   Content.side_infos and threat_infos carry only the words (the strengths are View.fights). CardInfo.fight and

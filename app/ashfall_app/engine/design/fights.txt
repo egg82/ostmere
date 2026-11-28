@@ -58,8 +58,8 @@ CHOICES (fights)
     standing fight, refused on a card's, in rate units like a Flow's: RATE_SCALE per fight an hour).
   - Lines. `loses`: per lost fight, taken from a store: a cost line of the runner, RateRef(runner, COST, store).
     `wounds`: per lost fight, added to a store: a make line, RateRef(runner, MAKE, store). `lost`: one unit per lost
-    fight, a make line on the tally store. `fought` (standing only; a card counts its completions, CardCount): one
-    unit per fight, a make line. Each runs at amount * f, a lump run as a rate, rounded as every line is (makes down,
+    fight, a make line on the tally store. `fought`: one unit per fight, a make line; optional on a card (a fighting
+    trip's count, below), whose own completions CardCount counts either way. Each runs at amount * f, a lump run as a rate, rounded as every line is (makes down,
     costs up). Each store appears at most once across the runner's makes, costs, inputs, outcome stores, loses,
     wounds and tallies (the card rule, extended).
   - Odds. P = SideStrength(side), T = ThreatStrength(threat). loss_bp = ceil_div(BP * T, T + P), so 0 < loss_bp <= BP
@@ -76,8 +76,14 @@ CHOICES (fights)
     TAPS) and on a standing fight they are live: a new spear changes them at its instant.
   - Dry: a loses line is a cost, so a store it drains to empty pauses the runner as any cost does (the visitor's
     pause): a raid with nothing left to take stops taking. Its tallies pause with it, so fought and lost stay true.
-- Tally stores: StoreDefs no outcome unlocks (never drawn as a store), made only by their fight's line, read by
-  conditions (a gate on "a third fight lost" is allowed), never cost, never an input, never shared by two fights. Cap:
+- A fighting trip's count (week-six-plan item 4): a card's `fought` rises one unit on every completion, won or lost,
+  with no odds entry, so a count a trip's finds read rises whether the walk was won. Cards that do not fight may add
+  to it in their outcome (a trip's town twin, which keeps to ground already learned: its completion adds the same one
+  unit, held by the content check that a card and its twin add the same to a count, player_checks.py). Nothing else
+  makes it: no other fight's line, no standing action, no trigger's or answer's outcome, no card's finished.
+- Tally stores: StoreDefs no outcome unlocks (never drawn as a store), made only by their fight's line (and a card's
+  `fought` also by the outcomes of cards with no fight, above), read by conditions (a gate on "a third fight lost" is
+  allowed), never cost, never an input, never shared by two fights. Cap:
   content sets it at least a year of the fastest fight rate the rules can reach; a tally at its cap stops counting
   (KNOWN GAPS).
 - What a fight is not: a story fight (a beat's fight that goes as written) is a card or a trigger with lines and no
@@ -110,6 +116,8 @@ INVARIANTS (fights; numbered on from 79. A "fight runner" is a card or standing 
     lines by less than one unit (rounding once, as every store).
 85. A tap keeps its odds: a fight card tapped at t pays at loss_bp(t) until it lands, whatever is appended meanwhile.
 86. No instant: adding a FightDef to a runner adds no event to any advance (TAP_DONE and READY as without it).
+192. A card's count: over any span, a fight card's `fought` tally rises by one unit per completion of the card plus what
+     the outcomes of cards with no fight add to it, whatever loss_bp was; its odds move its makes, never its count.
 
 REJECTED, AND WHY (fights)
 - Dice in the engine, a seeded roll per fight: chance would move progress (decisions.md, "Chance decides how nice"),
