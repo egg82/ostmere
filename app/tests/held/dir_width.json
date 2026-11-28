@@ -1,0 +1,77 @@
+{
+ "app/ashfall_app/api/contract": {
+  "files": 44
+ },
+ "app/ashfall_app/engine/design": {
+  "files": 28
+ },
+ "app/ashfall_app/rules/days": {
+  "files": 23
+ },
+ "app/client/fixtures": {
+  "files": 30
+ },
+ "app/client/test/ui/cards": {
+  "files": 27
+ },
+ "app/client/test/ui/rules": {
+  "files": 26
+ },
+ "app/tests/api": {
+  "files": 35
+ },
+ "app/tests/daythree": {
+  "files": 25
+ },
+ "app/tests/daytwo": {
+  "files": 22
+ },
+ "app/tests/readouts/weektwo": {
+  "files": 67
+ },
+ "app/tests/rules/content": {
+  "files": 21
+ },
+ "app/tests/rules/fixtures": {
+  "files": 29
+ },
+ "app/tests/rules/play": {
+  "files": 21
+ },
+ "app/tools/mutants/casting": {
+  "files": 23
+ },
+ "app/tools/mutants/drains": {
+  "files": 24
+ },
+ "app/tools/mutants/guards": {
+  "files": 50
+ },
+ "app/tools/mutants/held": {
+  "files": 22
+ },
+ "app/tools/mutants/leaves": {
+  "files": 37
+ },
+ "app/tools/mutants/or_else": {
+  "files": 28
+ },
+ "app/tools/mutants/retire": {
+  "files": 23
+ },
+ "app/tools/mutants/spells": {
+  "files": 49
+ },
+ "app/tools/mutants/spent": {
+  "files": 24
+ },
+ "content/team": {
+  "files": 41
+ },
+ "docs/design": {
+  "files": 21
+ },
+ "docs/research/sketch-test": {
+  "files": 31
+ }
+}
