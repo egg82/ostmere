@@ -2,8 +2,9 @@
 differ by a lasting part the player can see, and the roles of a kinded offer are counted.
 
 Lasting parts of an answer: a modifier (it names its source), an unlock something reads (a condition on it, on the
-answer itself, or on the card's completions or running), and its role's tally. A difference of lane alone is none: two
-cards on different lanes that nothing reads differ by nothing.
+answer itself, or on the card's completions or running), a modifier kept by a card it shows or queues (that card's
+outcome or finish), and its role's tally. A difference of lane alone is none: two cards on different lanes that nothing
+reads differ by nothing.
 
 `check_tally_stores` runs in the loader. `unlasting_offers` and `untallied_kinds` are findings for the held gate
 (tests/rules/checks/test_answer_gate.py), which holds today's and lets the list only shrink."""
@@ -40,7 +41,22 @@ def unlasting_offers(o: "Opening") -> list[str]:
     """The offers whose answers all have the same lasting parts."""
     read = _read(o)
     tallies = {(k.kind, r.role): r.tally for k in o.offer_kinds for r in k.roles}
-    return [x.id for x in o.offers if len({_lasting(x, a, read, tallies) for a in x.answers}) == 1]
+    kept = _kept(o)
+    return [x.id for x in o.offers
+            if len({_lasting(x, a, read, tallies) | _shown_keeps(a, kept) for a in x.answers}) == 1]
+
+
+def _kept(o: "Opening") -> dict[str, frozenset[str]]:
+    """Each card whose outcome or finish keeps a modifier, with those modifiers."""
+    found = {c.id: frozenset(f"modifier {m.model_dump_json()}" for m in (*c.outcome.modifiers, *c.finished.modifiers))
+             for c in o.cards}
+    return {k: v for k, v in found.items() if v}
+
+
+def _shown_keeps(a: "AnswerEntry", kept: dict[str, frozenset[str]]) -> frozenset[str]:
+    """The modifiers kept by the cards the answer shows (unlocks) or queues."""
+    cards = {u.id for u in a.outcome.unlocks if u.unlock_kind == "card"} | set(a.outcome.queues)
+    return frozenset(p for c in cards for p in kept.get(c, ()))
 
 
 def _read(o: "Opening") -> frozenset[tuple[str, str]]:

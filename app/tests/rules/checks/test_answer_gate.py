@@ -13,7 +13,7 @@ from ashfall_app.engine import (
     QUANTITY_SCALE as Q, Rules, Save, StoreId, Unlock, UnlockKind, encode, new_save, rebase,
 )
 from ashfall_app.rules.checks.cards.answer_checks import check_tally_stores, unlasting_offers, untallied_kinds
-from ashfall_app.rules.entries.entries import OutcomeEntry
+from ashfall_app.rules.entries.entries import ModifierEntry, OutcomeEntry, UnlockEntry
 from ashfall_app.rules.entries.offer_entries import KindRoleEntry
 from ashfall_app.rules.checks.cards.promise_checks import unread_promises
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening, to_rules
@@ -127,3 +127,27 @@ if __name__ == "__main__":
         led = ledger(full())
         HELD.write_text(dump(led))
         print(f"wrote {HELD.name}: {total(led)} held")
+
+
+def showing_cards(o: Opening, keeps: tuple[list[ModifierEntry], list[ModifierEntry]]) -> Opening:
+    """`o` with o_bank's two answers each only showing its own one-off, a copy of post_roof keeping `keeps[i]`."""
+    base = next(c for c in o.cards if c.id == "post_roof")
+    cards = [base.model_copy(update={"id": f"t_keep_{i}", "outcome": base.outcome.model_copy(update={"modifiers": m})})
+             for i, m in enumerate(keeps)]
+    offers = [x.model_copy(update={"answers": [a.model_copy(update={"echo": None, "outcome": OutcomeEntry(
+        unlocks=[UnlockEntry(unlock_kind="card", id=f"t_keep_{i}")])}) for i, a in enumerate(x.answers)]})
+        if x.id == "o_bank" else x for x in o.offers]
+    return o.model_copy(update={"cards": [*o.cards, *cards], "offers": offers})
+
+
+def side(target: str, source: str) -> ModifierEntry:
+    return ModifierEntry(target="side", id=target, kind="add_bp", amount_bp=10_000, source=source)
+
+
+def test_a_one_off_an_answer_shows_keeps_its_modifier_as_the_answers_lasting_part(content: Opening):
+    assert len(next(x for x in content.offers if x.id == "o_bank").answers) == 2
+    apart = showing_cards(content, ([side("line", "t_keep_0")], [side("hands", "t_keep_1")]))
+    assert "o_bank" not in unlasting_offers(apart)
+    assert "o_bank" in unlasting_offers(showing_cards(content, ([], [])))
+    same = side("line", "t_keep")
+    assert "o_bank" in unlasting_offers(showing_cards(content, ([same], [same])))
