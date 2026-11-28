@@ -1,4 +1,4 @@
-"""What a route does in week five's four chapters, as data a chapter fills in when it lands (docs/design/week-five-plan.md,
+"""What a route does in week five's four chapters, as data a chapter fills in when it lands (docs/design/weeks/week-five-plan.md,
 item 9): a `Week` names one chapter's story ids and the ids each policy acts on, and `later` plays it on from the chapter
 before as week four's `weekfour.py` does, by the same `Later` the moves read (daythree/moves.py). The policies:
 

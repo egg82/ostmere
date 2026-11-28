@@ -1,4 +1,4 @@
-"""Week five's readings of a played route (docs/design/week-five-plan.md, item 9) that the week-two readouts do not
+"""Week five's readings of a played route (docs/design/weeks/week-five-plan.md, item 9) that the week-two readouts do not
 make: the lane a role was cast on, each chain's length per cast, the preparation gap, the visits with no decision, and the
 order a card opens in against the beat its outcome lands. Each reads saves and lines and takes its ids from the caller,
 so a chapter plugs in by naming them (policy.py). Readouts report; the unlock-order and undecided-visit checks return what

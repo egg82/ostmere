@@ -1,4 +1,4 @@
-"""Day twenty-two's checks on its played routes (docs/design/week-four-plan.md, items 7 and 10; verdicts.py): each push
+"""Day twenty-two's checks on its played routes (docs/design/weeks/week-four-plan.md, items 7 and 10; verdicts.py): each push
 route plays from T13's visit to B19's, week four's first chapter and the edge of written content; the walk is shown
 at T13 and B18 lands at its first finish after the turn; B19 waits on its count and both its clocks; a route that takes
 rules writes the film's chip rule, which no order card offers; every chip shown has a cure; the babysitter ends level

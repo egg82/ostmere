@@ -3,7 +3,7 @@
 Spoilers: under `content/`, never shown to the owner. The spec is `week-two.md` (beats, side layer, canon ids); the data will
 be `day_eight.toml`, `day_nine.toml`, `day_eleven.toml` and `day_twelve.toml`, where every key below reads "[line to
 write]". The states below are the design's expectation. **Before the writers start**, regenerate them with the
-simulator's `--lines` (`docs/design/week-two-plan.md`, item 1) and replace this file's "States" notes with the
+simulator's `--lines` (`docs/design/weeks/week-two-plan.md`, item 1) and replace this file's "States" notes with the
 generated lists; a line written against the expectation alone is a draft.
 
 ## How the lines get written

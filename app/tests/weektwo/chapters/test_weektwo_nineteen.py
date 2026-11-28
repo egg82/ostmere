@@ -1,4 +1,4 @@
-"""Day nineteen's checks on its played routes (docs/design/week-three-plan.md, items 6 and 12; verdicts.py): each push
+"""Day nineteen's checks on its played routes (docs/design/weeks/week-three-plan.md, items 6 and 12; verdicts.py): each push
 route plays from B16's visit to T13's, the end of week three and of written content; the road over the top comes after
 B16 and B17 lands at its last stretch, where the cutter's lane leaves with no rule of his left behind; T13 lands in night
 21; every chip shown has a cure; the babysitter ends no further ahead than the whenever player from the visit before

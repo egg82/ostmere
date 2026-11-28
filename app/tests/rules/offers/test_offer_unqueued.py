@@ -1,4 +1,4 @@
-"""An offer whose second answer leaves the one-off on the Tasks list (docs/design/week-four-plan.md, item 3), on
+"""An offer whose second answer leaves the one-off on the Tasks list (docs/design/weeks/week-four-plan.md, item 3), on
 fixtures/unqueued.toml merged onto the opening alone: one answer queues the capped hands card and unlocks it, the other
 only unlocks it; tapped later, its finish lands the feature as the queued one does. `gates_read_feature` names the
 feature later gates read: a gate reading the offer's answers instead, or a feature the card's finish does not unlock,

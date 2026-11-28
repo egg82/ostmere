@@ -144,7 +144,7 @@ last chapter.
 
 ## Where this meets the other plans
 
-- **Week 5** (`docs/design/week-five-plan.md`): its "After week 5" is answered: the next season's turn drains the last
+- **Week 5** (`docs/design/weeks/week-five-plan.md`): its "After week 5" is answered: the next season's turn drains the last
   season's two chip stores and retires no rule (item 1); B26 opens week 6 on the next joint project reached from B25's
   place (item 3); the Spells row gains a second group threat as a data row (item 5), and the interpreter never moves into
   the engine.

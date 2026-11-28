@@ -1,5 +1,5 @@
 """A save at a chapter's end written under the rules the next chapter ships after, rebased onto today's and played on
-(docs/design/week-two-plan.md, item 13: "a save rebased from each earlier chapter's end loads and plays on"). The save is
+(docs/design/weeks/week-two-plan.md, item 13: "a save rebased from each earlier chapter's end loads and plays on"). The save is
 the route's own: its save at the end of the saved chapter before (CHECKPOINT) with what the rules without the next
 chapter lack dropped, then its decisions after that replayed under those rules to the end of the visit the chapter's
 last beat is seen in, each verb applied as it was (a verb that no longer fits fails the replay); the first chapter's

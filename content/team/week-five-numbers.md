@@ -2,7 +2,7 @@
 
 Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no lines. The spec is `week-five.md`. A
 figure marked **measured** is; everything else is a target or an estimate, labelled, for the week-five simulator
-(`docs/design/week-five-plan.md`, item 9) to replace.
+(`docs/design/weeks/week-five-plan.md`, item 9) to replace.
 
 ## What is measured, and what is not
 

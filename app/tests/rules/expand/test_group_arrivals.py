@@ -1,4 +1,4 @@
-"""Arrivals that join as a pooled group (docs/design/week-four-plan.md, item 6), on fixtures/group_arrivals.toml merged
+"""Arrivals that join as a pooled group (docs/design/weeks/week-four-plan.md, item 6), on fixtures/group_arrivals.toml merged
 onto the opening alone: an offer of a two-role kind whose either answer joins four people, told by a mention, into one
 pooled lane's split, the answer picking the group's card; the kind's rule answers it with either role. A join whose card
 is on another group than the lane's fails the group checks, naming the answer."""

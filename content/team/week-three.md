@@ -3,7 +3,7 @@
 Spoilers: this file is under `content/` and never shown to the owner. It picks up where `week-two.md` ends (S4, night 14)
 and runs from B13, the turn to the Clear at save time 336 h, to the end of story day 21, the Clear's last night, in four
 chapters. Numbers are targets unless `week-three-numbers.md` marks them measured; lines are written from
-`week-three-lines-brief.md`; engineering's side is `docs/design/week-three-plan.md` (spoiler-free). New canon is listed
+`week-three-lines-brief.md`; engineering's side is `docs/design/weeks/week-three-plan.md` (spoiler-free). New canon is listed
 at the end as proposals (tentative until the lead confirms), new decisions as D-124 to D-139.
 
 Binding, carried: nothing is lost *because* the player was away (D-59); every return has something to spend and

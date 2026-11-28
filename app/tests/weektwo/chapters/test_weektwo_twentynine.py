@@ -1,4 +1,4 @@
-"""Day twenty-nine's checks on its played routes (docs/design/week-five-plan.md, items 1, 2, 3 and 10; verdicts.py): each
+"""Day twenty-nine's checks on its played routes (docs/design/weeks/week-five-plan.md, items 1, 2, 3 and 10; verdicts.py): each
 push route plays from I13's visit to B22's, week five's first chapter and the edge of written content; Y1, SL37, Y2 and Y3
 land before B22, and O-first-run is answered both ways across the routes; the season's turn drains the last season's
 film inside the hour and its chip never shows after; the tracker is cast at B22 on every route; every chip shown has a

@@ -1,4 +1,4 @@
-"""Day thirty-three's checks on its played routes (docs/design/week-five-plan.md, items 10 and 14; verdicts.py): each push
+"""Day thirty-three's checks on its played routes (docs/design/weeks/week-five-plan.md, items 10 and 14; verdicts.py): each push
 route plays from B24's visit to Y15's, week five's last chapter and the edge of written content; Y12, Y13, A44, B25 and
 Y14 land before Y15, and Y15 not before dusk 35; Lucy's last job is answered both ways across the routes; every chip
 shown has a cure; the babysitter ends level with the whenever player from the visit before B24's to an hour past Y15;

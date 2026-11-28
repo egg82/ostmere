@@ -1,5 +1,5 @@
 LOSS LINES
-  A fight card may tell its lost fights from pools of its own (docs/design/week-four-plan.md, item 1): the lines the
+  A fight card may tell its lost fights from pools of its own (docs/design/weeks/week-four-plan.md, item 1): the lines the
   chronicle labels them with, the card's words for a lost fight, and a note on the journal's day page for each whole
   lost fight. Nothing here changes a number: the lost tally, the odds and the wasted inputs are FIGHTS' as built, and
   the engine is unchanged. Which card tells its losses this way is said by authored fields, never by a card's id or
