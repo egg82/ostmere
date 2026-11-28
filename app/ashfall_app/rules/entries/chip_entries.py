@@ -21,3 +21,6 @@ class ChipEntry(Entry):
     """Drawn on the page only once this is unlocked, as an order card's is offered: the chip's cure is on screen. The
     engine's latch is the same either way, so a chip with effects has none (its cost would run unseen); unlock such a
     chip with its cure instead."""
+    hint_dot: bool = False
+    """Served as a chore (api ChipInfo.chore): drawn with the hint dot alone while no order card answers it and no rule
+    watches its store, its rule the player's to write. A season's chore needs no field (rules/chores.py reads it)."""

@@ -17,4 +17,4 @@ def chip_infos(o: Opening, rules: e.Rules) -> list[cm.ChipInfo]:
                         change_bp=changes(c.effects), on_line_key=c.on_line_key, off_line_keys=c.off_line_keys,
                         offered_after=None if c.offered_after is None
                         else convert.unlock(authored.unlock(c.offered_after)),
-                        chore=c.id in chore_chips) for c in o.chips]
+                        chore=c.id in chore_chips or c.hint_dot) for c in o.chips]

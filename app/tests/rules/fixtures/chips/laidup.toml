@@ -1,0 +1,162 @@
+# A test chapter, merged onto the opening alone (tests/rules/cards/test_laid_up_chip.py): a chip on one side's
+# strength (week-six plan item 7). A trigger standing in for the beat fills a store a standing drains an hour at a time
+# and starts a hidden clock; a chip shows while the store holds and halves one side's strength; a hands cure and a
+# helper's twin each drain the store; the chip has no order card and is marked for the hint dot. The beat after waits
+# on the clock, never on the store. A second side fights beside the first so the halving can be seen to touch only its
+# own. Not story: the ids and words are the tests' own.
+version = 1
+end_feature = "t_on_feet"
+
+[[stores]]
+id = "t_mend"
+label_key = "t_s_mend"
+cap_items = 48
+
+[[stores]]
+id = "t_mend_clock"
+label_key = "t_s_mend_clock"
+cap_items = 8760
+hidden = true
+
+[[stores]]
+id = "t_broth"
+label_key = "t_s_broth"
+cap_items = 20
+
+[[stores]]
+id = "t_goods"
+label_key = "t_s_goods"
+cap_items = 1000
+initial_items = 1000
+
+[[stores]]
+id = "t_watch_lost"
+label_key = "t_s_watch_lost"
+cap_items = 20000
+
+[[stores]]
+id = "t_gate_lost"
+label_key = "t_s_gate_lost"
+cap_items = 20000
+
+[[sides]]
+id = "t_watch"
+label_key = "t_side_watch"
+base = 40
+
+[[sides]]
+id = "t_gate"
+label_key = "t_side_gate"
+base = 40
+
+[[threats]]
+id = "t_prowler"
+label_key = "t_threat_prowler"
+base = 10
+
+[[standing]]
+id = "t_raid_watch"
+label_key = "t_a_raid_watch"
+fight = { side = "t_watch", threat = "t_prowler", lost = "t_watch_lost", fights_per_hour = 1, loses = [{ store = "t_goods", items = 1 }] }
+
+[[standing]]
+id = "t_raid_gate"
+label_key = "t_a_raid_gate"
+fight = { side = "t_gate", threat = "t_prowler", lost = "t_gate_lost", fights_per_hour = 1, loses = [{ store = "t_goods", items = 1 }] }
+
+[[standing]]
+id = "t_mending"
+label_key = "t_a_mending"
+costs = [{ store = "t_mend", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_mend_clock"
+label_key = "t_a_mend_clock"
+makes = [{ store = "t_mend_clock", items_per_hour = 1 }]
+
+[[lanes]]
+id = "t_helper"
+label_key = "t_l_helper"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "t_gather"
+presentation = "action"
+label_key = "t_c_gather"
+upside_key = "t_up_gather"
+work_s = 600
+makes = [{ store = "t_goods", items_per_hour = 6 }]
+
+[[cards]]
+id = "t_dress"
+presentation = "action"
+label_key = "t_c_dress"
+upside_key = "t_up_dress"
+work_s = 600
+inputs = [{ store = "t_broth", items = 1 }]
+drains = [{ store = "t_mend", items = 8 }]
+
+[[cards]]
+id = "t_helper_dress"
+twin_of = "t_dress"
+lane = "t_helper"
+presentation = "action"
+label_key = "t_c_helper_dress"
+upside_key = "t_up_dress"
+work_s = 2400
+inputs = [{ store = "t_broth", items = 1 }]
+drains = [{ store = "t_mend", items = 8 }]
+
+[[chips]]
+id = "t_laid_up"
+label_key = "t_ch_laid_up"
+tone = "hurt"
+when = { test = "at_least", subject_kind = "store", id = "t_mend", value = 1 }
+effects = [{ target = "side", id = "t_watch", kind = "mul_bp", amount_bp = 5000, source = "t_laid_up" }]
+cost_key = "t_ch_laid_up_cost"
+hint_dot = true
+
+[[triggers]]
+id = "t_fights"
+when = { test = "after_time", value = 0 }
+outcome = { stores = [{ store = "t_broth", items = 20 }], unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "action", id = "t_raid_watch" }, { unlock_kind = "action", id = "t_raid_gate" }, { unlock_kind = "store", id = "t_goods" }, { unlock_kind = "card", id = "t_gather" }, { unlock_kind = "store", id = "t_broth" }] }
+
+[[triggers]]
+id = "t_hurt"
+when = { test = "after_time", value = 3600 }
+outcome = { stores = [{ store = "t_mend", items = 48 }], unlocks = [{ unlock_kind = "action", id = "t_mending" }, { unlock_kind = "action", id = "t_mend_clock" }, { unlock_kind = "chip", id = "t_laid_up" }, { unlock_kind = "card", id = "t_dress" }, { unlock_kind = "card", id = "t_helper_dress" }, { unlock_kind = "store", id = "t_mend" }] }
+
+[[triggers]]
+id = "t_up_again"
+when = { test = "at_least", subject_kind = "store", id = "t_mend_clock", value = 44 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "t_on_feet" }] }
+
+[[features]]
+id = "t_on_feet"
+
+[[features]]
+id = "combat"
+
+[text]
+t_s_mend = "Mending"
+t_s_mend_clock = "Mend clock"
+t_s_broth = "Broth"
+t_s_goods = "Goods"
+t_s_watch_lost = "Watch lost"
+t_s_gate_lost = "Gate lost"
+t_side_watch = "The watch"
+t_side_gate = "The gate"
+t_threat_prowler = "Prowler"
+t_a_raid_watch = "Raids on the watch"
+t_a_raid_gate = "Raids on the gate"
+t_a_mending = "Mending"
+t_a_mend_clock = "Mend clock"
+t_l_helper = "Helper"
+t_c_dress = "Dress"
+t_c_gather = "Gather"
+t_up_gather = "more goods"
+t_c_helper_dress = "Helper dresses"
+t_up_dress = "mends sooner"
+t_ch_laid_up = "Laid up"
+t_ch_laid_up_cost = "{pct} watch strength"
