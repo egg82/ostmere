@@ -66,6 +66,16 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
     (c) an owner gated on a feature of that role: a card, trigger, offer (and its answers) or aim whose requires, `when`,
         gate or `after` is an `unlocked` condition on a feature of that role (at_least, a value of 1 or more), such as
         a town card whose requires holds {lane}: "<role>_{lane}".
+    (d) an owner gated after the cast: a card, trigger, offer (and its answers) or aim whose requires, `when`, gate or
+        `after` is an `unlocked` condition (at_least, a value of 1 or more) on an unlock that comes only after the cast,
+        or a `card_count` or `running` condition (at_least, a value of 1 or more) on a card whose unlock comes only after
+        the cast. An unlock comes only after the cast when something gives it and every giver is the outcome that casts
+        the role or an owner gated after the cast (by (c) or (d)). The givers of an unlock: every outcome that holds it
+        in its `unlocks` (a trigger's, an answer's, a card's outcome or finish, each owned by its trigger, answer or card),
+        and for an `answer` or `answered` unlock, the offer the answer belongs to. An unlock the opening starts with is
+        never after the cast. Read to a fixed point, so a chain of owners each gated on the one before reaches back to
+        the cast (a beat whose trigger requires a feature given only by a beat that requires the casting beat's feature).
+        A `when` on a store (a clock started after the cast) does not count: such an owner adds a require on an unlock.
   Any other text that holds the slot fails the opening's checks, naming the key and the slot.
   A town card's `requires` conditions may name an id that holds {lane}, replaced by each lane the card is expanded on as
   its own id is: how a card reads the feature of its own lane.
@@ -103,4 +113,5 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
 
   Known gaps (casting):
   - The earliest join is the earliest declared lane, not the earliest joined on the route.
-  - A cast where no candidate has joined casts no one, and its outcome's own lines would show the slot as written.
+  - A cast where no candidate has joined casts no one, and its outcome's own lines would show the slot as written, as would
+    a text allowed by (d).
