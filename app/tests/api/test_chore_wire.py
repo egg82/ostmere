@@ -29,3 +29,22 @@ def test_a_chip_whose_store_another_card_makes_is_no_chore(tmp_path: Path):
                                                    'label_key = "t_c_wash"\nupside_key = "t_up"\nwork_s = 60\n'
                                                    'makes = [{ store = "t_film", items_per_hour = 30 }]\n\n[[chips]]')))
     assert served(load_opening(OPENING, (path,)))["t_ashed"] is False
+
+
+def test_every_shipped_chip_on_a_seasons_drift_is_served_as_a_chore():
+    """A chip watching a store only standing actions make, each drawing pools no runner makes (a pool a season or a beat
+    filled once), is a chore wherever its standing was opened: the shipped ones are served as chores (the hint dot)."""
+    o = load_opening()
+    made = {f.store for a in o.standing for f in a.makes} | {f.store for c in o.cards for f in c.makes} \
+        | {a.store for c in o.cards for a in c.outcome.stores}
+
+    def drifts(store: str) -> bool:
+        makers = [a for a in o.standing if any(f.store == store for f in a.makes)]
+        cards = [c for c in o.cards if any(f.store == store for f in c.makes)]
+        return bool(makers) and not cards and all(f.store not in made for a in makers for f in a.costs) \
+            and all(a.costs for a in makers)
+
+    drifting = {c.id for c in o.chips if c.when.subject_kind == "store" and c.when.id and drifts(c.when.id)}
+    assert len(drifting) >= 5, "the probe sees the shipped seasons' chips"
+    chips = served(o)
+    assert {c: chips[c] for c in drifting} == dict.fromkeys(drifting, True)
