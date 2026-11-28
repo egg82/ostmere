@@ -5,8 +5,8 @@ an outcome retires it in A's favour (`replaced_by`, as the hands' gathering give
 fields only, never ids or words.
 
 Only jobs are compared: uncapped cards that make a store and whose completion does nothing else. A capped card is a
-step, and a card that makes nothing, holds a fight or a while-running entry, does more on completion than pay stores,
-or has its completion count read by a condition pays something the stores cannot show. Raises ValueError naming the
+step, and a card that makes nothing, holds a fight, a chain or a while-running entry, does more on completion than pay
+stores, or has its completion count read by a condition pays something the stores cannot show. Raises ValueError naming the
 pair (refs.fail)."""
 from collections import defaultdict
 from typing import TYPE_CHECKING
@@ -75,7 +75,8 @@ def _beats(pa: _Profile, pb: _Profile) -> bool:
 
 
 def _job(c: "CardEntry") -> bool:
-    return (c.cap is None and bool(c.outcome.stores or c.makes) and c.fight is None and not c.while_running
+    return (c.cap is None and bool(c.outcome.stores or c.makes) and c.fight is None and c.chain is None
+            and not c.while_running
             and c.outcome.model_copy(update={"stores": [], "line_keys": []}) == _NOTHING
             and c.finished.model_copy(update={"line_keys": []}) == _NOTHING)
 

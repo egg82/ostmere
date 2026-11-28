@@ -1,0 +1,85 @@
+# A test chapter merged after the shipped chapters (tests/rules/loaders/test_second_chain_loader.py): a second group threat
+# beside the shipped one, a standing fight on it whose losses take the outpost's store, a card that holds its side while
+# it runs, and a second working row with a chain on it, the same kind pair as the shipped chained working, its link a
+# piece of the target. Not story: the ids and words are the tests' own. The refusals are edits of this file.
+version = 1
+
+[[sides]]
+id = "t2_head"
+label_key = "t2_side_head"
+base = 10
+
+[[threats]]
+id = "t2_colony"
+label_key = "t2_threat_colony"
+base = 10
+members = 8
+
+[[stores]]
+id = "t2_fought"
+label_key = "t2_s_fought"
+cap_items = 100000
+
+[[stores]]
+id = "t2_lost"
+label_key = "t2_s_lost"
+cap_items = 100000
+
+[[stores]]
+id = "t2_chained"
+label_key = "t2_s_chained"
+cap_items = 100000
+
+[[standing]]
+id = "t2_head_raid"
+label_key = "t2_a_head_raid"
+fight = { side = "t2_head", threat = "t2_colony", lost = "t2_lost", fought = "t2_fought", chained = "t2_chained", fights_per_hour = 1, loses = [{ store = "post_stores", items = 1 }] }
+
+[[cards]]
+id = "t2_torch"
+site = { no_site = "the tests' own" }
+presentation = "action"
+label_key = "t2_c_torch"
+upside_key = "t2_up_torch"
+work_s = 900
+inputs = [{ store = "charwood", items = 1 }]
+stake = "side"
+while_running = [{ side = "t2_head", amount_bp = 20000 }]
+
+[[workings]]
+id = "t2_jump"
+site = { no_site = "the tests' own" }
+label_key = "t2_c_jump"
+upside_key = "t2_up_jump"
+work_s = 1200
+skill = "spellcraft"
+xp_per_hour = 360
+input = { store = "hair", items = 1 }
+from_kind = "heat"
+to_kind = "heat"
+distance = 2
+link = "piece"
+chain = { runner = "t2_head_raid", reach = 3, link_line_keys = ["t2_link_1", "t2_link_next"] }
+
+[[triggers]]
+id = "t2_opens"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "jump_pack", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "action", id = "t2_head_raid" }, { unlock_kind = "card", id = "t2_torch" }, { unlock_kind = "card", id = "t2_jump" }] }
+
+[line_kinds]
+t2_link_1 = "fight"
+t2_link_next = "fight"
+
+[text]
+t2_side_head = "The head"
+t2_threat_colony = "The colony"
+t2_s_fought = "Fought"
+t2_s_lost = "Lost"
+t2_s_chained = "Chained"
+t2_a_head_raid = "The colony comes up"
+t2_c_torch = "Torch"
+t2_up_torch = "holds the head"
+t2_c_jump = "Jump"
+t2_up_jump = "chains the colony"
+t2_link_1 = "the first"
+t2_link_next = "and the next"
