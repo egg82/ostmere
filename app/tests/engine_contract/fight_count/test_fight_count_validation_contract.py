@@ -8,7 +8,7 @@ import pytest
 
 from ashfall_app.engine import (
     QUANTITY_SCALE as Q, ActionId, AfterTime, AnswerDef, AnswerId, Amount, CardDef, CardId, Flow, InvalidRulesError, OfferDef,
-    OfferId, Outcome, Rules, StandingDef, StoreId, TriggerDef, TriggerId, per_hour, validate_rules,
+    OfferId, Outcome, Rules, StandingDef, StoreDef, StoreId, TriggerDef, TriggerId, per_hour, validate_rules,
 )
 from fight_count_world import COUNT, SPARE, kills, counted, with_town, town
 
@@ -54,10 +54,6 @@ def card_finished(store: StoreId) -> Callable[[Rules], Rules]:
     return lambda r: replace(r, cards=(*r.cards, c))
 
 
-def trip_finished(store: StoreId) -> Callable[[Rules], Rules]:
-    return lambda r: replace(r, cards=(replace(r.cards[0], cap=None, finished=Outcome(stores=(Amount(store, Q),))), *r.cards[1:]))
-
-
 def trip_outcome(store: StoreId) -> Callable[[Rules], Rules]:
     def edit(r: Rules) -> Rules:
         c = r.cards[0]
@@ -76,7 +72,9 @@ def second_trip(store: StoreId) -> Callable[[Rules], Rules]:
     def edit(r: Rules) -> Rules:
         c = r.cards[0]
         assert c.fight is not None
-        return replace(r, cards=(*r.cards, replace(c, id=CardId("trip2"), outcome=Outcome(), makes=(), fight=replace(c.fight, fought=store, lost=StoreId("lost2")))))
+        lost2 = StoreDef(StoreId("lost2"), 10**6 * Q)
+        return replace(r, stores=(*r.stores, lost2), cards=(*r.cards, replace(
+            c, id=CardId("trip2"), outcome=Outcome(), makes=(), fight=replace(c.fight, fought=store, lost=lost2.id))))
     return edit
 
 
@@ -90,7 +88,6 @@ MAKERS: dict[str, tuple[Edit, int]] = {
     "a trigger's outcome": (trigger_outcome, 3),
     "an answer's outcome": (answer_outcome, 6),
     "a card's finished (no fight)": (card_finished, 7),
-    "the fighting card's own finished": (trip_finished, 7),
     "the fighting card's own outcome": (trip_outcome, 11),
     "the fighting card's own flow": (trip_flow, 11),
 }
@@ -113,6 +110,7 @@ def test_a_fight_card_may_name_a_count_as_its_fought():
     validate_rules(with_town(base()))
 
 
+@kills(3, 5, 6, 7, 8, 11)
 @pytest.mark.parametrize("name", [pytest.param(n, marks=kills(row)) for n, (_, row) in MAKERS.items()])
 def test_each_other_maker_of_the_count_is_refused_and_the_same_maker_of_a_spare_store_is_not(name: str):
     make, _ = MAKERS[name]

@@ -29,7 +29,7 @@ def load(tmp_path: Path, old: str = "", new: str = "") -> Opening:
     return o
 
 
-@kills(2, 4, 13)
+@kills(4)
 def test_the_fixture_loads_with_the_trip_naming_the_count_and_its_twin_adding_one(tmp_path: Path):
     o = load(tmp_path)
     trip = next(c.fight for c in to_rules(o).cards if c.id == CardId("t_trip"))
@@ -37,6 +37,7 @@ def test_the_fixture_loads_with_the_trip_naming_the_count_and_its_twin_adding_on
     assert any(c.id == "t_scout_trip" and c.twin_of == "t_trip" for c in o.cards)
 
 
+@kills(2, 13)
 @pytest.mark.parametrize(("what", "new"), [
     pytest.param("two units", TWIN_ADDS.replace("items = 1", "items = 2"), marks=kills(2)),
     pytest.param("nothing", "", marks=kills(2)),
