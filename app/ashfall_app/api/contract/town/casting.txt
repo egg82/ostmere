@@ -56,7 +56,7 @@ CASTING (docs/design/week-five-plan.md, item 3; blind tests from this section al
   person holds no role is drawn as before, with no detail.
 
   Text. A slot {<role>} is the cast lane's person's name: the text of that lane's LaneInfo.name_key, lowercased in a line
-  (a key of Content.line_infos) as {<lane>} is (contract/text-and-numbers.txt, "Text and numbers"). The page resolves a slot
+  (a key of Content.line_infos) as {<lane>} is (contract/wire/text-and-numbers.txt, "Text and numbers"). The page resolves a slot
   only from view.unlocked at the moment it draws the text: of the role's CastInfo.lanes, the one whose feature the view
   holds. When none is held it leaves the slot as written: it never draws a guess (the leading lane so far, the first
   candidate, a lane that has the most completions). The loader holds the content to that: a text that holds {<role>} must

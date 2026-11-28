@@ -1,4 +1,4 @@
-"""Fixture content for the casting contract tests (api/contract/casting.txt, "CASTING"), built from that part and the
+"""Fixture content for the casting contract tests (api/contract/town/casting.txt, "CASTING"), built from that part and the
 loader's and engine's public entry points that existed before it. A chapter is written as text, merged onto the opening
 alone, and played through `to_rules`, `decide` and `advance`.
 

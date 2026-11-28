@@ -68,12 +68,12 @@ class FightEntry(Entry):
     loses: list[ItemAmount] = []
     wounds: list[ItemAmount] = []
     won_line_keys: list[str] = []
-    """The arrival queue's lines for one fight won, a pool the page draws from (api/contract/fights.txt, "FIGHTS"); empty:
+    """The arrival queue's lines for one fight won, a pool the page draws from (api/contract/fights/fights.txt, "FIGHTS"); empty:
     ui.fight.won. Words only: the engine never reads it."""
     lost_line_keys: list[str] = []
     """The same for one fight lost; empty: ui.fight.lost."""
     loss_pool: list[str] | None = None
-    """With loss_notes, on_loss_key and loss_after, all or none: api/contract/loss-lines.txt, "LOSS LINES" (loss_checks.py)."""
+    """With loss_notes, on_loss_key and loss_after, all or none: api/contract/fights/loss-lines.txt, "LOSS LINES" (loss_checks.py)."""
     loss_notes: list[str] | None = None
     on_loss_key: str | None = None
     loss_after: str | None = None

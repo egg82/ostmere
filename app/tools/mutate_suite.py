@@ -27,7 +27,7 @@ From app/:  python -m tools.mutate_suite SUITE --check
             python -m tools.mutate_suite SUITE --run [--only 1,5] [--specs DIR]
               copies app/ to a scratch directory, requires the unmutated suite to be green there with nothing
               skipped (a suite that skipped its database tests would let every mutant survive), then for each row
-              applies DIR/mNN.py (default the suite's specs directory) and runs the suite.
+              applies DIR/mNN.py, found in DIR or any subdirectory of it (default the suite's specs directory) and runs the suite.
 
 A row may have variants, DIR/mNN.py and DIR/mNNx.py (one letter or more), each planted alone: the row passes when
 every variant is KILLED, and one of the row's own claimed tests is red in some variant.
@@ -157,7 +157,7 @@ def unplanted(suite: Suite, specs: Path) -> list[str]:
     text the spec's earlier edits leave), a spec for no row, or a row with no spec. Nothing is written."""
     known = rows(suite)
     found: dict[int, list[Path]] = {}
-    for f in sorted(specs.glob("m[0-9][0-9]*.py")):
+    for f in sorted(specs.rglob("m[0-9][0-9]*.py")):
         found.setdefault(int(f.stem[1:3]), []).append(f)
     problems = [f"{f.name}: a spec for no row of {suite.mutants}" for n, fs in found.items() if n not in known for f in fs]
     problems += [f"m{n:02d}: no spec in {specs}" for n in sorted(set(known) - set(found))]
@@ -212,7 +212,7 @@ def run(suite: Suite, only: set[int], specs: Path, failing: bool) -> int:
         print(f"baseline green: {re.findall(r'\d+ passed', out)}")
         bad = 0
         for n in sorted(only or set(known)):
-            files = sorted([*specs.glob(f"m{n:02d}.py"), *specs.glob(f"m{n:02d}[a-z]*.py")])
+            files = sorted([*specs.rglob(f"m{n:02d}.py"), *specs.rglob(f"m{n:02d}[a-z]*.py")])
             outs = [(f.stem, run_one(f, suite, base)) for f in files] or [(f"m{n:02d}", Outcome("NOT PLANTED", detail=f"no {specs}/m{n:02d}.py"))]
             mine = claimed.get(n, [])
             failed = {f for _, o in outs for f in o.failed}

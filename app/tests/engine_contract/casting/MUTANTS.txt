@@ -1,4 +1,4 @@
-Wrong implementations of CASTING (api/contract/casting.txt, "CASTING"), to plant one at a time in a scratch copy; a test
+Wrong implementations of CASTING (api/contract/town/casting.txt, "CASTING"), to plant one at a time in a scratch copy; a test
 written blind from that part alone must go red for each. `@kills(row)` on a test claims the row. Run:
   python -m tools.mutate_suite casting --run
 

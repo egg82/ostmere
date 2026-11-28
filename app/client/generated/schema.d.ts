@@ -201,7 +201,7 @@ export interface paths {
         put?: never;
         /**
          * Forecast
-         * @description What lands from now if the player changes nothing (contract/forecast.txt, "Forecast"). Nothing is written; 409
+         * @description What lands from now if the player changes nothing (contract/time/forecast.txt, "Forecast"). Nothing is written; 409
          *     catching_up while the save is still behind.
          */
         post: operations["forecast"];
@@ -223,7 +223,7 @@ export interface paths {
         /**
          * Mix Rows
          * @description The player's saved mixes on separate numbers as if each ran from now, and the earlier best per goal
-         *     (contract/mix-rows.txt, "Mix rows"). Nothing is written; 409 catching_up while the save is still behind.
+         *     (contract/cards/mix-rows.txt, "Mix rows"). Nothing is written; 409 catching_up while the save is still behind.
          */
         post: operations["mix_rows"];
         delete?: never;
@@ -570,7 +570,7 @@ export interface components {
         };
         /**
          * AimInfo
-         * @description What a stretch of play is for: one line at the band's top, in content order (contract/the-client-may.txt, "The client may").
+         * @description What a stretch of play is for: one line at the band's top, in content order (contract/wire/the-client-may.txt, "The client may").
          */
         AimInfo: {
             /** Aim */
@@ -625,7 +625,7 @@ export interface components {
         /**
          * AnswerKind
          * @description Order verb only (never a Decision): answer the first open offer of `offer_kind` with its answer of `role`
-         *     (contract/offers.txt, "Offers"). 422 when no offer declares that kind and role.
+         *     (contract/cards/offers.txt, "Offers"). 422 when no offer declares that kind and role.
          */
         AnswerKind: {
             /**
@@ -640,7 +640,7 @@ export interface components {
         };
         /**
          * AnswerOffer
-         * @description Answer a shown, open offer (contract/offers.txt, "Offers"): 422 when the answer is not one of the offer's, or the
+         * @description Answer a shown, open offer (contract/cards/offers.txt, "Offers"): 422 when the answer is not one of the offer's, or the
          *     offer is not shown or already answered.
          */
         AnswerOffer: {
@@ -667,7 +667,7 @@ export interface components {
         };
         /**
          * ApiError
-         * @description Every error's body (contract/errors.txt, ERRORS).
+         * @description Every error's body (contract/wire/errors.txt, ERRORS).
          */
         ApiError: {
             code: components["schemas"]["ErrorCode"];
@@ -679,7 +679,7 @@ export interface components {
         /**
          * AtLeast
          * @description value_of_cap, release_of_cap: that level is basis points (0..10000) of the watched store's cap now, not a
-         *     quantity; on a store_value, in orders and queue entries only (contract/the-client-may.txt, "a store rule"; engine design/share-levels.txt,
+         *     quantity; on a store_value, in orders and queue entries only (contract/wire/the-client-may.txt, "a store rule"; engine design/share-levels.txt,
          *     "SHARE LEVELS").
          */
         AtLeast: {
@@ -891,7 +891,7 @@ export interface components {
         };
         /**
          * CastInfo
-         * @description A role some outcome casts: the lanes it may go to, in join order (contract/casting.txt, "CASTING"). A text's
+         * @description A role some outcome casts: the lanes it may go to, in join order (contract/town/casting.txt, "CASTING"). A text's
          *     {<role>} slot is the name of the lane whose feature view.unlocked holds.
          */
         CastInfo: {
@@ -911,7 +911,7 @@ export interface components {
         };
         /**
          * Chain
-         * @description One unlocked card with a chain that is not completed, now (contract/spells.txt, "SPELLS").
+         * @description One unlocked card with a chain that is not completed, now (contract/fights/spells.txt, "SPELLS").
          */
         Chain: {
             /** Card */
@@ -923,7 +923,7 @@ export interface components {
         /**
          * ChainInfo
          * @description A card's chain: the standing fight whose due fights it resolves (its threat always a group), and the keys its
-         *     link lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/spells.txt, "SPELLS").
+         *     link lines use: link i, from 1, reads link_line_keys[min(i, n) - 1] (contract/fights/spells.txt, "SPELLS").
          */
         ChainInfo: {
             /** Runner */
@@ -1193,7 +1193,7 @@ export interface components {
         };
         /**
          * Fight
-         * @description One unlocked fight card or standing action, now (contract/fights.txt, "FIGHTS").
+         * @description One unlocked fight card or standing action, now (contract/fights/fights.txt, "FIGHTS").
          */
         Fight: {
             /** Runner */
@@ -1215,7 +1215,7 @@ export interface components {
         };
         /**
          * FightInfo
-         * @description The odds a fight card or standing action runs under (contract/fights.txt, "FIGHTS"): the strengths' ids, and what one lost
+         * @description The odds a fight card or standing action runs under (contract/fights/fights.txt, "FIGHTS"): the strengths' ids, and what one lost
          *     fight costs. The strengths themselves are View.fights.
          */
         FightInfo: {
@@ -1329,7 +1329,7 @@ export interface components {
         };
         /**
          * Games
-         * @description The account's saves (contract/games-on-one-account.txt, "Games on one account").
+         * @description The account's saves (contract/account/games-on-one-account.txt, "Games on one account").
          */
         Games: {
             /** Saves */
@@ -1382,7 +1382,7 @@ export interface components {
         };
         /**
          * GoalRow
-         * @description How the setup as set moves one goal (contract/goal-rows.txt, "Goal rows"): a store reaching `target` (store) or a skill
+         * @description How the setup as set moves one goal (contract/goals/goal-rows.txt, "Goal rows"): a store reaching `target` (store) or a skill
          *     reaching level `target` (skill), when it lands at today's rates, and the line that binds it.
          */
         GoalRow: {
@@ -1523,7 +1523,7 @@ export interface components {
         /**
          * LaneInfo
          * @description Every lane, "hands" included. Its label is the label_key of the last of later_labels whose `after`
-         *     view.unlocked holds, else label_key (contract/a-lane-run-by-rules.txt, "A lane run by rules").
+         *     view.unlocked holds, else label_key (contract/cards/a-lane-run-by-rules.txt, "A lane run by rules").
          */
         LaneInfo: {
             /** Lane */
@@ -1604,7 +1604,7 @@ export interface components {
         };
         /**
          * Limits
-         * @description What the page's editors stop at (contract/request-limits.txt, "Request limits"): a request past one is a 422.
+         * @description What the page's editors stop at (contract/wire/request-limits.txt, "Request limits"): a request past one is a 422.
          */
         Limits: {
             /** Max Orders */
@@ -1667,7 +1667,7 @@ export interface components {
         };
         /**
          * Mention
-         * @description A mention line: `lane`'s person joined or left, counted into the day's one line the page words (contract/people.txt,
+         * @description A mention line: `lane`'s person joined or left, counted into the day's one line the page words (contract/town/people.txt,
          *     "People").
          */
         Mention: {
@@ -1699,7 +1699,7 @@ export interface components {
         };
         /**
          * MergeSummary
-         * @description What joining would bring together (contract/moving-to-another-device.txt, "Moving to another device").
+         * @description What joining would bring together (contract/account/moving-to-another-device.txt, "Moving to another device").
          */
         MergeSummary: {
             /** Here */
@@ -1736,7 +1736,7 @@ export interface components {
         };
         /**
          * MixRow
-         * @description One saved mix of the player's own as if it ran from now (contract/mix-rows.txt, "Mix rows").
+         * @description One saved mix of the player's own as if it ran from now (contract/cards/mix-rows.txt, "Mix rows").
          */
         MixRow: {
             /** Id */
@@ -1818,7 +1818,7 @@ export interface components {
         };
         /**
          * NodeInfo
-         * @description One node of `skill`'s prestige track (contract/prestige-phases.txt, "PRESTIGE PHASES"); SkillPrestige.menu_nodes names it.
+         * @description One node of `skill`'s prestige track (contract/goals/prestige-phases.txt, "PRESTIGE PHASES"); SkillPrestige.menu_nodes names it.
          */
         NodeInfo: {
             /** Node */
@@ -1923,7 +1923,7 @@ export interface components {
         /**
          * Order
          * @description A rule. Its actions are `then` followed by `or_else`: the first that can act is the one it runs. While any
-         *     guard in `unless` holds, the rule is paused. Both lists are left out when empty (contract/endpoints.txt, "Rule guards").
+         *     guard in `unless` holds, the rule is paused. Both lists are left out when empty (contract/wire/endpoints.txt, "Rule guards").
          */
         Order: {
             when: components["schemas"]["Condition"];
@@ -1947,7 +1947,7 @@ export interface components {
         /**
          * OrderCard
          * @description The prefilled rule offered when a store's line is falling and uncovered: `when` is an at_most on `store`, which
-         *     the page words from ui text (contract/text-and-numbers.txt, "Text and numbers"); `then` taps a card.
+         *     the page words from ui text (contract/wire/text-and-numbers.txt, "Text and numbers"); `then` taps a card.
          */
         OrderCard: {
             /** Store */
@@ -1973,7 +1973,7 @@ export interface components {
         };
         /**
          * OrderState
-         * @description Where a rule stands now, so the page can say why one is off (contract/the-client-may.txt, "THE CLIENT MAY").
+         * @description Where a rule stands now, so the page can say why one is off (contract/wire/the-client-may.txt, "THE CLIENT MAY").
          * @enum {string}
          */
         OrderState: "on" | "waiting" | "outranked" | "paused" | "passed_over" | "behind_next";
@@ -2036,7 +2036,7 @@ export interface components {
         };
         /**
          * Prestige
-         * @description By hand only, never an order's or a queue entry's verb (contract/prestige-phases.txt, "PRESTIGE PHASES"): one rank into `node`
+         * @description By hand only, never an order's or a queue entry's verb (contract/goals/prestige-phases.txt, "PRESTIGE PHASES"): one rank into `node`
          *     on `skill`'s track. At the skill's top it is the click into the next phase; with SkillPrestige.pick_owed it fills
          *     that pick. A refusal is 422 invalid_decision, its message naming why.
          */
@@ -2111,7 +2111,7 @@ export interface components {
         };
         /**
          * RepeatedSwitch
-         * @description The player's own mix switched to `mix_id` `count` times in the window while `chip` showed (contract/repeats.txt,
+         * @description The player's own mix switched to `mix_id` `count` times in the window while `chip` showed (contract/time/repeats.txt,
          *     "Repeats").
          */
         RepeatedSwitch: {
@@ -2124,7 +2124,7 @@ export interface components {
         };
         /**
          * RepeatedTap
-         * @description A hands card tapped `count` times in the window while the hands ran a mix without it (contract/repeats.txt,
+         * @description A hands card tapped `count` times in the window while the hands ran a mix without it (contract/time/repeats.txt,
          *     "Repeats").
          */
         RepeatedTap: {
@@ -2157,7 +2157,7 @@ export interface components {
         };
         /**
          * RuleDry
-         * @description A store rule's mix that cannot reach the rule's release for want of a store (contract/dry-rules.txt, "Dry rules"): the rule
+         * @description A store rule's mix that cannot reach the rule's release for want of a store (contract/goals/dry-rules.txt, "Dry rules"): the rule
          *     holds the hands and the store is dry (`holding`), or no card of the mix makes the store, so the mix may stop short.
          */
         RuleDry: {
@@ -2172,7 +2172,7 @@ export interface components {
          *     until it has let go), each with the amount of the store its condition reads (null for a condition on no store).
          *     `order` is the rule as the save has it now: equal to one of View.orders, unless `ended` is set: the game removed
          *     the rule, at a season's turn or when its person left, at off_at. on_at is null only on an ended rule that never
-         *     came on. `ended` "stint" is a goal stint that popped at its goal (contract/rule-runs.txt, "Rule runs"): `order` is
+         *     came on. `ended` "stint" is a goal stint that popped at its goal (contract/cards/rule-runs.txt, "Rule runs"): `order` is
          *     {when: its until, then: its switch_mix}, on_at when its mix began to run (null if the goal held as it came to
          *     control), off_at when its goal landed; "dry" is one the game handed back because its card ran out of input: the same,
          *     off_at when it did. `made`, on an ended stint and on a rule whose `then` switches a mix, once it
@@ -2224,7 +2224,7 @@ export interface components {
          * Running
          * @description 1 while the runner runs, else 0. In set_orders, taken only on an order whose every action is a tap_card of a card
          *     on one lane other than the hands, watching a card of another lane (the hands' or another person's); every other
-         *     order's, and every queue entry's, is 422 invalid_decision (contract/endpoints.txt, "Decisions").
+         *     order's, and every queue entry's, is 422 invalid_decision (contract/wire/endpoints.txt, "Decisions").
          */
         Running: {
             /**
@@ -2565,7 +2565,7 @@ export interface components {
         /**
          * StoreLevel
          * @description A store a lost fight adds to (FightDef.wounds), served though it has no ledger line: the page reads it in whole
-         *     items rounded up, as a level (contract/fights.txt, "FIGHTS").
+         *     items rounded up, as a level (contract/fights/fights.txt, "FIGHTS").
          */
         StoreLevel: {
             /** Store */
@@ -2607,7 +2607,7 @@ export interface components {
         /**
          * Strength
          * @description A side's power or a threat's strength: `value` is what the engine uses; `sources` are every source behind it, the
-         *     base first, then the sum entries, then the factors, each in stack order (contract/fights.txt, "FIGHTS").
+         *     base first, then the sum entries, then the factors, each in stack order (contract/fights/fights.txt, "FIGHTS").
          */
         Strength: {
             /** Value */

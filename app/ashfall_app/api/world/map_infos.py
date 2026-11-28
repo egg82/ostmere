@@ -1,4 +1,4 @@
-"""The content's places on the world map (contract/map.txt, "MAP")."""
+"""The content's places on the world map (contract/town/map.txt, "MAP")."""
 from ...rules.expand import convert as authored
 from ...rules.schema import Opening
 from .. import convert

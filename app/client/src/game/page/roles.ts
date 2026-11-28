@@ -1,4 +1,4 @@
-// Each cast role's person, read from the view's unlocked features at each draw (contract/casting.txt, "CASTING"): a role's
+// Each cast role's person, read from the view's unlocked features at each draw (contract/town/casting.txt, "CASTING"): a role's
 // slot is the cast lane's name, lowercased in a line as a lane's slot is, and stays as written while no feature of the role
 // is held. The page never guesses a person.
 import type { Content } from "../../api/types";

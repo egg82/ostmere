@@ -1,7 +1,4 @@
 {
- "app/ashfall_app/api/contract": {
-  "files": 44
- },
  "app/ashfall_app/engine/design": {
   "files": 28
  },
@@ -44,23 +41,14 @@
  "app/tools/mutants/drains": {
   "files": 24
  },
- "app/tools/mutants/guards": {
-  "files": 50
- },
  "app/tools/mutants/held": {
   "files": 22
- },
- "app/tools/mutants/leaves": {
-  "files": 37
  },
  "app/tools/mutants/or_else": {
   "files": 28
  },
  "app/tools/mutants/retire": {
   "files": 23
- },
- "app/tools/mutants/spells": {
-  "files": 49
  },
  "app/tools/mutants/spent": {
   "files": 24

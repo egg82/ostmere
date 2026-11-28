@@ -60,7 +60,7 @@ first chapter.
    card's never do; each planted loader refusal fails naming the id; the composer writes exactly one note per unit
    crossed and the same notes on every read of the same day; a long absence folds to one note and a count line; nothing
    on the page totals these losses beyond the served tally.
-2. **Blind contract tests for item 1** (**S**, tests), by an agent that never reads item 1's code: from `contract/loss-lines.txt`
+2. **Blind contract tests for item 1** (**S**, tests), by an agent that never reads item 1's code: from `contract/fights/loss-lines.txt`
    "LOSS LINES" alone, with a `MUTANTS.txt` (labels a plain fight's loss from the card pool; notes per fight instead of per whole
    unit; draws notes from the engine's state; repeats a note in a row; folds nothing). Accept: each mutant goes red;
    ambiguities answered in `contract/` before item 1 merges.

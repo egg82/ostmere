@@ -222,7 +222,7 @@ def _check_joins(cards: dict[str, "CardEntry"], ruled: set[str], where: str, out
 # ---------- text keys ----------
 
 def _check_text(o: "Opening") -> None:
-    """Text holds words and named slots, never a digit (api/contract/text-and-numbers.txt, "Text and numbers"); every fixed ui key
+    """Text holds words and named slots, never a digit (api/contract/wire/text-and-numbers.txt, "Text and numbers"); every fixed ui key
     exists."""
     for key, text in o.text.items():
         if any(map(str.isdigit, without_slots(text))):

@@ -93,7 +93,7 @@ def test_a_decision_goes_through_once_the_save_has_caught_up(game: GameClient, b
 ], ids=["forecast", "dry-run"])
 def test_a_forecast_or_a_dry_run_on_a_save_that_is_behind_is_refused_and_writes_nothing(
         game: GameClient, behind: int, path: str, body: Json | None):
-    """Both are reads (contract/forecast.txt, "Forecast"): the 409's step is the save as stored, with no lines."""
+    """Both are reads (contract/time/forecast.txt, "Forecast"): the 409's step is the save as stored, with no lines."""
     before = stored(game, behind)
     r = game.client.post(f"/api/saves/{behind}/{path}", json=body)
     assert r.status_code == 409 and r.json()["code"] == "catching_up", r.text

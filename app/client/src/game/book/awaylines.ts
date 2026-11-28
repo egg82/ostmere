@@ -20,7 +20,7 @@ export function awayLines(catalog: Catalog, lines: LogLine[], view: View, prev: 
 }
 
 /** One placement per line while the player is here: a chain's link line in the chronicle only, one entry each, every
- * other line on the band (contract/spells.txt, "SPELLS"). */
+ * other line on the band (contract/fights/spells.txt, "SPELLS"). */
 export function liveLines(catalog: Catalog, lines: readonly Pick<LogLine, "key" | "card">[]): Placement[] {
   return lines.map((line) => (isLink(catalog, line) ? "chronicle" : "band"));
 }

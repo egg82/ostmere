@@ -33,7 +33,7 @@ class NodeChange(BaseModel):
 
 
 class NodeInfo(BaseModel):
-    """One node of `skill`'s prestige track (contract/prestige-phases.txt, "PRESTIGE PHASES"); SkillPrestige.menu_nodes names it."""
+    """One node of `skill`'s prestige track (contract/goals/prestige-phases.txt, "PRESTIGE PHASES"); SkillPrestige.menu_nodes names it."""
 
     node: str
     skill: str

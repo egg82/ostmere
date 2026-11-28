@@ -1,4 +1,4 @@
-// A role's slot ({<role>}, contract/casting.txt "CASTING") is the cast lane's name, read from the view's unlocked features at each
+// A role's slot ({<role>}, contract/town/casting.txt "CASTING") is the cast lane's name, read from the view's unlocked features at each
 // draw: it stays as written while no feature of the role is held, follows the one held, and is lowercased in a line.
 import { fixtureContent } from "../../../fixtures/content";
 import { Text } from "../../../src/game/page/text";

@@ -1,4 +1,4 @@
-"""The checks on a role's cast (api/contract/casting.txt, "CASTING", "Loader refusals"): where a cast may sit, what a role
+"""The checks on a role's cast (api/contract/town/casting.txt, "CASTING", "Loader refusals"): where a cast may sit, what a role
 is called, that its patterns are town cards, and that a text naming the role can only show once it is cast. Raises
 ValueError naming the entry (refs.fail)."""
 import re

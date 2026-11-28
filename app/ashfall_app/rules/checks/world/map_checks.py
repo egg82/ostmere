@@ -1,4 +1,4 @@
-"""The loader's checks on the world map's places (api/contract/map.txt, "MAP"), each naming the place: its reveal and its
+"""The loader's checks on the world map's places (api/contract/town/map.txt, "MAP"), each naming the place: its reveal and its
 labelled_after are unlocks something in the content adds, and no two places share a cell, the town's included, unless one
 is declared `over` the other. A label's key is the text checks'. Raises ValueError naming the place."""
 from typing import TYPE_CHECKING

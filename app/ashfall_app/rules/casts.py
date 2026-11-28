@@ -1,4 +1,4 @@
-"""A role cast from per-lane counts (api/contract/casting.txt, "CASTING"): the `casts` an outcome holds, the features
+"""A role cast from per-lane counts (api/contract/town/casting.txt, "CASTING"): the `casts` an outcome holds, the features
 they declare, and the picks the loader fills in once the content is merged. Pure; the checks are cast_checks.py."""
 from collections.abc import Iterator
 from typing import TYPE_CHECKING

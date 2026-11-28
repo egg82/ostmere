@@ -147,7 +147,7 @@ class Cast:
     """A role given to one person at the outcome's instant: of the picks whose person is present and holds no role, the
     lane with the most completions of the first pattern's card, ties and none going to the next pattern, then the
     earliest pick, is unlocked its feature; a role already cast changes nothing. `picks` are in join order (the order
-    the content declares the lanes in). Semantics: api/contract/casting.txt, "CASTING"."""
+    the content declares the lanes in). Semantics: api/contract/town/casting.txt, "CASTING"."""
 
     role: str
     picks: tuple[CastPick, ...]
