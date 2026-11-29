@@ -79,7 +79,8 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
         and is then gated by that require alone (the store `when` neither helps nor hurts).
   Any other text that holds the slot fails the opening's checks, naming the key and the slot.
   A town card's `requires` conditions may name an id that holds {lane}, replaced by each lane the card is expanded on as
-  its own id is: how a card reads the feature of its own lane.
+  its own id is: how a card reads the feature of its own lane, with at_least (a card for the cast lane) or at_most (a card
+  every lane but the cast one has).
 
   Loader refusals (ValueError, `where` as the other refusals name it: "trigger {id}", "answer {id}"):
     "{where}: only a trigger's or an answer's outcome casts a role"
