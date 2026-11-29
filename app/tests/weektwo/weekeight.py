@@ -4,7 +4,7 @@ chapter's Week names for the policies. Ids only (CLAUDE.md, "Never spoil the own
 from ashfall_app.engine import AnswerId, CardId, OfferId
 from tests.daythree.play import content as c3
 from tests.daythree.play.chapter import Landings, Later, Offer
-from tests.weekfive.policy import CastCard, RouteShare, Week, chip_cure, later
+from tests.weekfive.policy import CastCard, RouteShare, TwoAnswer, Week, chip_cure, later
 from tests.weektwo import weekseven as w7
 
 FIFTY = Landings(
@@ -135,3 +135,28 @@ def day_fifty_two(route: str) -> Later:
     cards, O-split by the route's answer, Lucy's jobs answered and tapped, and A55 queued When ready once shown, or tapped
     when ready."""
     return later(day_fifty_one(route), week_fifty_two(route), route)
+
+
+FIFTY_THREE = Landings(
+    {"V13": ("t_v13",), "SL54": ("t_bedesman_stone",), "V14": ("t_v14",), "SB-face": ("t_face",), "B37": ("t_b37",),
+     "V15": ("t_v15",), "V16": ("t_v16",)},
+    {"A56": ("far_end",)}, {}, {"O-price": OfferId("o_price")})
+FAR_END = CardId("far_end")
+PRICE = TwoAnswer(OfferId("o_price"), {"typical": AnswerId("o_price_stand"), "sharp": AnswerId("o_price_ask")})
+"""The ending offer, answered by hand in the visit it shows (no kind's rule answers it): typical lets the custom stand,
+sharp asks (a route not named follows typical), so both answers are measured (week-eight plan item 14)."""
+
+
+def week_fifty_three(route: str) -> Week:
+    """Day fifty-three's ids for `route`: B36's visit to V16's, dusk 56 on the calendar. The causeway's order card is day
+    fifty-two's Week's, carried on."""
+    return Week(
+        start="B36", stop="V16", landed=FIFTY_THREE.of,
+        news=("V13", "SL54", "V14", "SB-face", "O-price", "A56", "B37", "V15", "V16"),
+        two_answers=(PRICE,), steps=(FAR_END,), queued=(FAR_END,))
+
+
+def day_fifty_three(route: str) -> Later:
+    """B36's visit to V16's, week eight's last: day fifty-two's moves carried on, the causeway still on its order card,
+    O-price answered by the route's hand, and A56 queued When ready once shown, or tapped when ready."""
+    return later(day_fifty_two(route), week_fifty_three(route), route)

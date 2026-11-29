@@ -114,6 +114,11 @@ SHARDS: dict[str, frozenset[str]] = {
     "fiftytwo": frozenset({"fiftytwo"}),
     "fiftytwo-typical-b": frozenset({"fiftytwo-typical-b"}),
     "fiftytwo-whenever-b": frozenset({"fiftytwo-whenever-b"}),
+    "fiftythree-sharp": frozenset({"fiftythree-sharp"}),
+    "fiftythree-whenever": frozenset({"fiftythree-whenever"}),
+    "fiftythree": frozenset({"fiftythree"}),
+    "fiftythree-typical-b": frozenset({"fiftythree-typical-b"}),
+    "fiftythree-whenever-b": frozenset({"fiftythree-whenever-b"}),
     "makers-typical": frozenset({"makers-typical"}),
     "makers-sharp": frozenset({"makers-sharp"}),
     "makers-whenever": frozenset({"makers-whenever"}),
@@ -131,7 +136,8 @@ NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp",
                           "fortysix-sharp", "fortysix", "fortysix-typical-b", "fortysix-whenever-b",
                           "fifty-sharp", "fifty", "fifty-typical-b", "fifty-whenever-b",
                           "fiftyone-sharp", "fiftyone", "fiftyone-typical-b", "fiftyone-whenever-b",
-                          "fiftytwo-sharp", "fiftytwo", "fiftytwo-typical-b", "fiftytwo-whenever-b"})
+                          "fiftytwo-sharp", "fiftytwo", "fiftytwo-typical-b", "fiftytwo-whenever-b",
+                          "fiftythree-sharp", "fiftythree", "fiftythree-typical-b", "fiftythree-whenever-b"})
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
@@ -142,7 +148,7 @@ on from the chapter before's end with the same tests; the first nightly to play 
 twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the same, unmeasured, and their goals and inputs walks read the whole game's history. Day
 thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
 on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling, so each -b shard starts with the goals walk, which pays the build alone. Day thirty-six's,
-thirty-seven's, thirty-eight's, thirty-nine's, forty-three's, forty-four's, forty-five's, forty-six's, fifty's, fifty-one's and fifty-two's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
+thirty-seven's, thirty-eight's, thirty-nine's, forty-three's, forty-four's, forty-five's, forty-six's, fifty's, fifty-one's, fifty-two's and fifty-three's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
 written content. The nightly
 plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
