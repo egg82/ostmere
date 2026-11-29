@@ -20,7 +20,9 @@ def figure_layers() -> list[Layer]:
             for i, (img, front) in enumerate(poses.sat_at_fire())]
 
 
+OTHER_POSES = ("figure_n2_guarding",)
+"""Poses of the circle's people that neither the fire's idle table nor the work table names."""
 STEP_ASIDE: dict[str, tuple[str, ...]] = {
-    layer_id: (NAMES,) for layer_id in (*d25.poses_of(AT_THE_FIRE), *d25.PLAYER_POSES)
+    layer_id: (NAMES,) for layer_id in (*d25.poses_of(AT_THE_FIRE), *d25.PLAYER_POSES, *OTHER_POSES)
 }
 """Everyone sat in the circle leaves their other poses."""
