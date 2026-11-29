@@ -4,12 +4,12 @@
 // by a screenshot run that made them with tools/mapstamps.py; without them the sheet draws its labels alone.
 //   The set: a named village beside the town, neighbours on adjacent cells with long names (labels that must find room),
 //   an unnamed forest and range, and a fort at the map's reach. Then the week-five shapes: a place shown unnamed until the
-//   feature `pl_bridge` is held (#bridge adds it), and two places revealed together by `pl_dusk`, one of them a stamp
+//   feature `pl_bridge` is held (#bridge adds it), a place drawn as a town once the same feature is held, and two places revealed together by `pl_dusk`, one of them a stamp
 //   drawn over the village's.
 import type { Content, View } from "../src/api/types";
 
 type Place = Content["places"][number];
-const NO: Pick<Place, "labelled_after" | "over"> = { labelled_after: null, over: null };
+const NO: Pick<Place, "labelled_after" | "over" | "stamps"> = { labelled_after: null, over: null, stamps: [] };
 const PLACES: Place[] = ([
   { place: "pl_mill", stamp: "village", east: 1, north: 1, label_key: "pl.mill" },
   { place: "pl_woods", stamp: "forest", east: -1, north: 0, label_key: null },
@@ -18,9 +18,10 @@ const PLACES: Place[] = ([
   { place: "pl_peaks", stamp: "range", east: -2, north: 3, label_key: null },
   { place: "pl_watch", stamp: "fort", east: 5, north: -4, label_key: "pl.watch" },
   { place: "pl_hamlet", stamp: "hill_village", east: -3, north: -2, label_key: "pl.hamlet" },
-] satisfies Omit<Place, "reveal" | "labelled_after" | "over">[]).map((p) => ({ ...p, ...NO, reveal: { category: "feature" as const, id: p.place } }));
+] satisfies Omit<Place, "reveal" | "labelled_after" | "over" | "stamps">[]).map((p) => ({ ...p, ...NO, reveal: { category: "feature" as const, id: p.place } }));
 const DUSK = { category: "feature" as const, id: "pl_dusk" };
 PLACES[2] = { ...PLACES[2]!, labelled_after: { category: "feature", id: "pl_bridge" } };
+PLACES[0] = { ...PLACES[0]!, stamps: [{ kind: "town", after: { category: "feature", id: "pl_bridge" } }] };
 PLACES.push(
   { place: "pl_beacon", stamp: "mountain", east: -4, north: -3, label_key: "pl.beacon", ...NO, reveal: DUSK },
   { place: "pl_cairn", stamp: "tree", east: 1, north: 1, label_key: null, ...NO, over: "pl_mill", reveal: DUSK },

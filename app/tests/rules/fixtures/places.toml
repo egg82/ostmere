@@ -63,6 +63,7 @@ stamp = "mountain"
 at = [-5, -3]
 reveal = { unlock_kind = "feature", id = "m_far" }
 label_key = "m_p_ridge"
+stamps = [{ kind = "range", after = { unlock_kind = "feature", id = "m_bridge" } }]
 
 [[places]]
 id = "m_banner"
