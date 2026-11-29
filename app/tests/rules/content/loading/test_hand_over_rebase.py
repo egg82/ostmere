@@ -15,7 +15,7 @@ from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import Opening
 from tests.shipped_ruleset import ShippedRuleset
 
-SAVE = Path(__file__).parents[1] / "fixtures" / "eighteen_typical_end_5bf8c553.txt.xz"
+SAVE = Path(__file__).parents[2] / "fixtures" / "eighteen_typical_end_5bf8c553.txt.xz"
 HANDED = ["n8", "n9", "n10", "n11", "n12"]
 HAND_OVERS = ("t_choir_groups_beds", "t_choir_groups_road", "t_cutter_groups_beds", "t_cutter_groups_road")
 PAIR = "t_pair_crews"

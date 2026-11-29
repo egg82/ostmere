@@ -3,7 +3,7 @@ store_value condition on it as on any store, so "when hurt, make a poultice" is 
 from ashfall_app.engine import AtLeast, Order, SetOrders, StoreValue, TapCard
 from ashfall_app.engine.core.api import decide_logged
 from ashfall_app.engine.loop.rates import tapped_cards
-from tests.rules.content.test_poultice_tap import HURT, POULTICE, in_hand, rules
+from tests.rules.content.hurt.test_poultice_tap import HURT, POULTICE, in_hand, rules
 from ashfall_app.engine import QUANTITY_SCALE as Q
 
 RULE = SetOrders((Order(AtLeast(StoreValue(HURT), Q, Q), TapCard(POULTICE)),))
