@@ -12,6 +12,13 @@ MAP_REACH = 8
 """The farthest a place lies from the town, in cells each way."""
 
 
+class StampChangeEntry(Entry):
+    """A stamp a place takes on once `after` is held; the latest one in the place's list whose unlock is held wins."""
+
+    kind: Stamp
+    after: UnlockEntry
+
+
 class PlaceEntry(Entry):
     """One place on the world map, drawn once view.unlocked holds `reveal`. `at` is [east, north] in whole cells from the
     town at [0, 0]: roughly where, since the page places the art."""
@@ -24,5 +31,7 @@ class PlaceEntry(Entry):
     """None for a place drawn unnamed (a forest, a range)."""
     labelled_after: UnlockEntry | None = None
     """When set, the place is drawn unlabelled until this unlock is held, then takes its label_key. A reveal's kinds."""
+    stamps: list[StampChangeEntry] = []
+    """Later stamps, each shown once its unlock is held, the latest held winning; `stamp` is the one before any. A reveal's kinds."""
     over: str | None = None
     """The id of the place whose cell this one shares, drawn as a stamp on its stamp: the only way two places hold one cell."""

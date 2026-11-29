@@ -5931,6 +5931,13 @@
               }
             ]
           },
+          "stamps": {
+            "items": {
+              "$ref": "#/components/schemas/StampChange"
+            },
+            "type": "array",
+            "title": "Stamps"
+          },
           "over": {
             "anyOf": [
               {
@@ -5952,6 +5959,7 @@
           "reveal",
           "label_key",
           "labelled_after",
+          "stamps",
           "over"
         ],
         "title": "PlaceInfo",
@@ -7025,6 +7033,23 @@
         ],
         "title": "Stamp",
         "description": "The kind of stamp a place is drawn with: each is art the page owns (/assets/art/map/manifest.json)."
+      },
+      "StampChange": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Stamp"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Unlock"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "after"
+        ],
+        "title": "StampChange",
+        "description": "A stamp a place takes on once view.unlocked holds `after`."
       },
       "StandingBar": {
         "properties": {

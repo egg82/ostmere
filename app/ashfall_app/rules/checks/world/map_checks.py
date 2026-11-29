@@ -36,6 +36,8 @@ def check_places(o: "Opening") -> None:
             if p.label_key is None:
                 fail(where, "labelled_after on a place with no label_key labels nothing")
             check_unlock(where, "labelled_after", p.labelled_after)
+        for s in p.stamps:
+            check_unlock(where, "stamps after", s.after)
         if any(abs(v) > MAP_REACH for v in p.at):
             fail(where, f"at {list(p.at)} is past the map's reach of {MAP_REACH} cells")
         if p.over is None:
