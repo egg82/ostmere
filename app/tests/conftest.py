@@ -21,7 +21,7 @@ from collections.abc import Generator, Iterator
 import pytest
 
 from ashfall_app import main
-from ashfall_app.rules.schema import Opening
+from ashfall_app.rules.schema import IN_WRITING, Opening, merge_chapters
 from tests import pg
 from tests.game_client import GameClient, game_client
 from tests.shipped_ruleset import ShippedRuleset
@@ -50,6 +50,13 @@ def townsfolk_opening(shipped_opening: Opening) -> Opening:
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(main, "load_opening", lambda: shipped_opening)
         return loaded()
+
+
+@pytest.fixture(scope="session")
+def written_opening(shipped_opening: Opening) -> Opening:
+    """Every chapter, those in writing too, built once per session: the shipped opening with IN_WRITING merged on, the
+    shipped opening itself while none is in writing."""
+    return merge_chapters(shipped_opening, IN_WRITING) if IN_WRITING else shipped_opening
 
 
 @pytest.fixture(scope="session")
