@@ -7,7 +7,7 @@ from ashfall_app.api.service import Game
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent / "rules" / "fixtures" / "chips" / "chorechip.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "chips" / "chorechip.toml"
 
 
 def served(o: Opening) -> dict[str, bool]:

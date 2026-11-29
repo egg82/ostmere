@@ -11,14 +11,14 @@ SPECS = ms.APP / "tools" / SPENT.specs
 
 
 def _specs_with(tmp_path: Path, broken: str, old: str) -> Path:
-    for f in SPECS.glob("m*.py"):
+    for f in SPECS.rglob("m*.py"):
         (tmp_path / f.name).write_text(f.read_text())
     (tmp_path / broken).write_text(f'EDITS = [("ashfall_app/engine/mixes/spent.py", {old!r}, "pass\\n")]\n')
     return tmp_path
 
 
 def test_every_spent_mutant_plants_on_the_current_engine():
-    assert len(list(SPECS.glob("m*.py"))) >= len(ms.rows(SPENT))
+    assert len(list(SPECS.rglob("m*.py"))) >= len(ms.rows(SPENT))
     assert ms.unplanted(SPENT, SPECS) == []
 
 

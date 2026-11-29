@@ -1160,7 +1160,7 @@ jobs:
         run: pyright
 
   # The client (app/client/): its generated API types in step with the checked-in openapi.json (the spec's own match with
-  # the app is tests/api/test_openapi_spec.py, in `tests`), strict tsc over src/, fixtures/ and test/, the tests, and the
+  # the app is tests/api/wire/test_openapi_spec.py, in `tests`), strict tsc over src/, fixtures/ and test/, the tests, and the
   # bundle.
   client:
     needs: changes

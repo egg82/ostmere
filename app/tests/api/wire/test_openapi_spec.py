@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ashfall_app.main import create_app
 
-SPEC = Path(__file__).resolve().parent.parent.parent / "client" / "generated" / "openapi.json"
+SPEC = Path(__file__).resolve().parent.parent.parent.parent / "client" / "generated" / "openapi.json"
 REGEN = ("regenerate (in app/): python -c 'import json, pathlib; from ashfall_app.main import create_app; "
          "pathlib.Path(\"client/generated/openapi.json\").write_text(json.dumps(create_app().openapi(), indent=2, "
          "ensure_ascii=False) + \"\\n\")', then in client/: npm run types (stdout carries the app's log lines)")
