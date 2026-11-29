@@ -5,12 +5,12 @@ bedesman's own pose is people_layers.py's). Its condition names that chapter's c
 Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
+from cast.people_moments import NAMES_NIGHT
 from day_twenty_five import daytwentyfive_layers as d25
 from day_twenty_five import daytwentyfive_poses as poses
 from frame.output import Layer
 
-NAMES = "project:sit_names&dark"
-"""A40's sitting, while night 28 lasts."""
+NAMES = NAMES_NIGHT
 AT_THE_FIRE = ("n1", "n2", "n3")
 """The camp's people the circle draws (daytwentyfive_poses.SAT): taken from every other pose of theirs while it sits."""
 

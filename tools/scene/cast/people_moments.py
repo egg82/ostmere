@@ -48,6 +48,9 @@ WINDOWS: dict[str, str] = {
     "board": "store:bede_clock@4..7",
     "hands": "store:bede_clock@10..13",
 }
+NAMES_NIGHT = "project:sit_names&dark&store:drift_clock@0..504"
+"""A40's sitting at the fire on night 28, which week five's turn ends (`drift_clock` 504 is Y1, frame/grades.py
+`drift_2`): the sitting is done once, so without the clock it would come back every later night."""
 """Each moment's window. The seed's is the pair's own three-hour count, which the trigger reads at 20; the first
 group are clocks of the moment's own, started by the outcome that tells it, and the last the chapters' own hours-since
 clocks (hours, not twentieths)."""
