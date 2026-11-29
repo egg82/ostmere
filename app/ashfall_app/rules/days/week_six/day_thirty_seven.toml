@@ -257,6 +257,7 @@ outcome = { stores = [{ store = "ore", items = 1 }] }
 id = "e_crawler"
 title_key = "e_crawler_title"
 section = "creatures"
+sketch = "crawler"
 hand = "ink"
 runners = ["walk_seams", "colony_lift"]
 

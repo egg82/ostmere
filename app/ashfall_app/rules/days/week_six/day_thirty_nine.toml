@@ -152,6 +152,19 @@ requires = [
 ]
 outcome = { doings = ["n1"], line_keys = ["l_x13_1", "l_x13_2"], unlocks = [{ unlock_kind = "feature", id = "pot_back" }], whereabouts = [{ person = "n1", no_scene = "walks a pot out up the north road and back, off the scene" }] }
 
+[[entries]]
+id = "e_pot"
+title_key = "e_pot_title"
+section = "places"
+sketch = "pot"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_pot_1"
+entry = "e_pot"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pot_back", value = 1 }
+
 # ---------- SL46 ----------
 
 [[triggers]]
@@ -617,6 +630,8 @@ up_carry_water = "the tracker mends a little sooner"
 l_carry_water = "the tracker drinks, and sleeps."
 pays_arc_17_reach = "{pct} arcana speed, {pct_b} reach calling through the swarm"
 aim_mend = "get the tracker back on their feet."
+e_pot_title = "The pot"
+n_pot_1 = "a stew pot left out on the road came back to the gate post, scrubbed. a word is written in the soot on its bottom, in letters nobody reads"
 n_day_b29 = "lit the forge on the seam's heat. people came in off the road. an old man looked at my wrist"
 j_b29_catchup = "the forge was lit"
 j_b29_late = "the forge burns on the seam's heat"
