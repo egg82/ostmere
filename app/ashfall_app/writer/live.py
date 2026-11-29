@@ -16,8 +16,8 @@ import anthropic
 
 from .. import logs
 from .interface import Brief, Client
-from .kinds import Ending
-from .service import Writer
+from .kinds import SHIPPED, Ending, load_kinds
+from .service import Registry, Writer
 
 log = logging.getLogger("ashfall.writer.live")
 KEY_VAR = "ANTHROPIC_API_KEY"
@@ -114,9 +114,11 @@ def _ms(t0: float) -> int:
 
 
 def build_writer(env: Mapping[str, str], sdk: anthropic.Anthropic | None = None) -> Writer:
-    """The service locator's writer: live only when the key is in `env`, otherwise the Null Object's."""
+    """The service locator's writer, knowing the game's kinds: live only when the key is in `env`, otherwise the Null
+    Object's."""
+    registry = Registry(load_kinds(SHIPPED))
     key = env.get(KEY_VAR, "").strip()
     if not key:
-        return Writer()
+        return Writer(registry)
     client: Client = LiveClient(sdk or anthropic.Anthropic(api_key=key), load_config())
-    return Writer(client=client)
+    return Writer(registry, client)

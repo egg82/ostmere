@@ -45,4 +45,5 @@ SUITES = {
     "queue": Suite("MUTANTS_queue.txt", "test_queue.py", "mutants/queue", home="tests/writer"),
     "live": Suite("MUTANTS_live.txt", "test_live.py", "mutants/live", home="tests/writer"),
     "brief": Suite("MUTANTS_brief.txt", "test_brief*.py", "mutants/brief", home="tests/writer"),
+    "arrival": Suite("MUTANTS_arrival.txt", "test_arrival*.py", "mutants/arrival", home="tests/writer"),
 }
