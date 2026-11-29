@@ -260,6 +260,15 @@
       "wounds": []
     },
     {
+      "card": "n1_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_keep_camp",
       "makes": [],
       "takes": [],
@@ -880,6 +889,15 @@
       "wounds": []
     },
     {
+      "card": "n2_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_keep_camp",
       "makes": [],
       "takes": [],
@@ -1296,6 +1314,15 @@
       "wounds": []
     },
     {
+      "card": "g_field_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_keep_camp",
       "makes": [],
       "takes": [],
@@ -1663,6 +1690,15 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -2611,6 +2647,15 @@
       "wounds": []
     },
     {
+      "card": "n5_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_keep_camp",
       "makes": [],
       "takes": [],
@@ -3067,6 +3112,15 @@
       "wounds": []
     },
     {
+      "card": "n7_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_keep_camp",
       "makes": [],
       "takes": [],
@@ -3497,6 +3551,15 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -4482,6 +4545,15 @@
       "wounds": []
     },
     {
+      "card": "n10_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_keep_camp",
       "makes": [],
       "takes": [],
@@ -4896,6 +4968,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -5318,6 +5399,15 @@
       "wounds": []
     },
     {
+      "card": "n8_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_keep_camp",
       "makes": [],
       "takes": [],
@@ -5732,6 +5822,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -6216,6 +6315,15 @@
       "wounds": []
     },
     {
+      "card": "n13_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_keep_camp",
       "makes": [],
       "takes": [],
@@ -6473,6 +6581,15 @@
       "wounds": []
     },
     {
+      "card": "g_road_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_keep_camp",
       "makes": [],
       "takes": [],
@@ -6682,6 +6799,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -6904,6 +7030,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -7170,6 +7305,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
       ],
       "wounds": []
     },
@@ -7887,6 +8031,16 @@
       "wounds": []
     },
     {
+      "card": "n31_read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n32_sort_pages",
       "makes": [
         "marks_learned"
@@ -7897,9 +8051,29 @@
       "wounds": []
     },
     {
+      "card": "n32_read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n33_sort_pages",
       "makes": [
         "marks_learned"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n33_read_pages",
+      "makes": [
+        "charts"
       ],
       "takes": [
         "pages"
@@ -8032,6 +8206,75 @@
       ],
       "takes": [
         "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "dig_hall",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "causeway",
+      "makes": [],
+      "takes": [
+        "seam_stone",
+        "stakes",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "mark_flats",
+      "makes": [],
+      "takes": [
+        "charts"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "into_the_dig",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "dig_ladder",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "flats_poles",
+      "makes": [],
+      "takes": [
+        "stakes"
       ],
       "wounds": []
     }
@@ -8232,6 +8475,20 @@
         "value_of_cap": false,
         "release_of_cap": false
       }
+    },
+    {
+      "chip": "camp_choked",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "camp_ash"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
     }
   ],
   "stores": [
@@ -8325,7 +8582,8 @@
         "bank_post",
         "dig_ore",
         "fire_shaft",
-        "quarry"
+        "quarry",
+        "dig_hall"
       ]
     },
     {
@@ -8393,7 +8651,8 @@
         "bank_post",
         "dig_ore",
         "fire_shaft",
-        "quarry"
+        "quarry",
+        "dig_hall"
       ]
     },
     {
@@ -8404,7 +8663,8 @@
         "pick_fungus",
         "reap",
         "fog_fish",
-        "net_moths"
+        "net_moths",
+        "hang_cloths"
       ]
     },
     {
@@ -10005,6 +10265,15 @@
       "made_by": []
     },
     {
+      "store": "charts",
+      "made_by": [
+        "n31_read_pages",
+        "n32_read_pages",
+        "n33_read_pages",
+        "read_pages"
+      ]
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -10210,6 +10479,14 @@
     },
     {
       "store": "echo_j_camp_oven_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_dig_ladder_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_flats_poles_no_clock",
       "made_by": []
     },
     {
