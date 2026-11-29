@@ -5,18 +5,17 @@ every side strength's source has a label the fight panel shows."""
 import pytest
 
 from ashfall_app.api.world.content_models import Content
-from ashfall_app.api.service import Game
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.line_kinds import line_keys
 from ashfall_app.rules.refs import outcomes
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def everything() -> Opening:
-    """Every chapter, those in writing too, loaded once for the module: each chapter adds to the load."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def everything(shipped_opening: Opening) -> Opening:
+    """Every chapter, those in writing too: the session's shipped opening while none is in writing."""
+    return load_opening(chapters=(*CHAPTERS, *IN_WRITING)) if IN_WRITING else shipped_opening
 
 
 def test_the_story_fight_the_chip_and_the_poultice_carry_their_lines(everything: Opening):
@@ -39,9 +38,9 @@ def test_every_fight_has_both_pools_and_they_are_lines(everything: Opening):
         assert {*f.won_line_keys, *lost} <= keys
 
 
-def test_the_content_serves_each_fights_pools(everything: Opening):
+def test_the_content_serves_each_fights_pools(everything: Opening, shipped_ruleset: ShippedRuleset):
     o = everything
-    content = Game(o, ruleset(o, "test", 1)).content()
+    content = shipped_ruleset.game_of(o).content()
     hunt = next(c for c in content.card_infos if c.card == "hunt_wolf").fight
     rats = next(a for a in content.standing_infos if a.action == "rats").fight
     assert hunt is not None and hunt.won_line_keys == [f"l_fight_hunt_won_{i}" for i in range(1, 7)]
@@ -76,9 +75,9 @@ def unworded(o: Opening, content: Content) -> list[str]:
     return [f"{w}: {s}" for w, s in side_sources(o) if s not in named]
 
 
-def test_every_side_strengths_source_has_a_label_the_fight_panel_shows(everything: Opening):
+def test_every_side_strengths_source_has_a_label_the_fight_panel_shows(everything: Opening, shipped_ruleset: ShippedRuleset):
     o = everything
-    content = Game(o, ruleset(o, "test", 1)).content()
+    content = shipped_ruleset.game_of(o).content()
     assert len(side_sources(o)) >= 6 and unworded(o, content) == []
     no_melee = content.model_copy(update={"skill_infos": [s for s in content.skill_infos if s.skill != "melee"]})
     assert unworded(o, no_melee) == [f"trigger t_melee_{n}: melee" for n in (2, 4, *range(5, 26))]
