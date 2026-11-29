@@ -40,6 +40,7 @@ def merge(o: "Opening", ch: "Chapter") -> "Opening":
         "standing": [*_labelled(o.standing, ch.standing_labels, "standing_labels", "actions"), *ch.standing],
         "sides": [*o.sides, *ch.sides], "threats": [*o.threats, *ch.threats], "lanes": lanes,
         "town_later_labels": [*o.town_later_labels, *ch.town_later_labels],
+        "town_stamps": [*o.town_stamps, *ch.town_stamps],
         "cards": expand([*_held(o.cards, ch.while_running), *ch.cards, *expand_workings(ch.workings)], town, {x.id for x in lanes}, {x.id for x in ch.lanes}, len(ch.town_cards),
                          {x.id: x.kind for x in lanes if x.pooled and x.kind is not None}),
         "town_cards": town,

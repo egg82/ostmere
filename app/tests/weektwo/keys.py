@@ -30,7 +30,7 @@ from typing import Any
 ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
          "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree",
          "thirtysix", "thirtyseven", "thirtyeight", "thirtynine", "fortythree", "fortyfour", "fortyfive",
-         "fortysix", "fifty")
+         "fortysix", "fifty", "fiftyone")
 """Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
 OPENING = "ashfall_app/rules"
@@ -69,7 +69,8 @@ DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_thr
              "fortyfour": ("week_seven/day_forty_four",),
              "fortyfive": ("week_seven/day_forty_five",),
              "fortysix": ("week_seven/day_forty_six",),
-             "fifty": ("week_eight/day_fifty",)}
+             "fifty": ("week_eight/day_fifty",),
+             "fiftyone": ("week_eight/day_fifty_one",)}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 

@@ -14,7 +14,6 @@ from ashfall_app.engine import (
 from ashfall_app.engine.unlocks.gates import store_cap
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.rules.schema import DAY_ONE, DAY_TWO, OPENING, Opening, load_opening, to_rules
-from tests.rules.content.loading.test_day_two import with_day_two
 
 CAMP = StoreId("camp")
 WALKS = ("walk_ridge", "n1_walk_ridge")
@@ -25,14 +24,14 @@ def day_one() -> Rules:
     return to_rules(load_opening(chapters=(DAY_ONE,)))
 
 
-@cache
-def day_two() -> Rules:
-    return to_rules(with_day_two())
+@pytest.fixture(scope="module")
+def day_two(written_opening: Opening) -> Rules:
+    return to_rules(written_opening)
 
 
-def at(n: int) -> int:
+def at(o: Opening, n: int) -> int:
     """Camp level n's at, in quantity units, with day two merged."""
-    camp = with_day_two().camp
+    camp = o.camp
     assert camp is not None
     return units(camp.levels[n - 1].at_items)
 
@@ -76,38 +75,38 @@ def past_day_ones_lift() -> Save:
     return replace(s, stores=stores, fired=fired)
 
 
-def test_a_save_past_day_ones_lift_reaches_camp_7_at_its_rebase():
+def test_a_save_past_day_ones_lift_reaches_camp_7_at_its_rebase(written_opening: Opening, day_two: Rules):
     """Fault 1: the save keeps day one's raise; day two's rules must give it Camp 7's room at the load."""
     s = past_day_ones_lift()
     assert store_cap(s, day_one(), CAMP) >= units(54000)   # control: day one's lift landed
-    s2 = rebase(encode(s, day_one()), day_two())
-    assert store_cap(s2, day_two(), CAMP) >= at(7)
+    s2 = rebase(encode(s, day_one()), day_two)
+    assert store_cap(s2, day_two, CAMP) >= at(written_opening, 7)
 
 
-def test_day_ones_lift_as_released_climbs_to_camp_7_and_holds_under_camp_8():
+def test_day_ones_lift_as_released_climbs_to_camp_7_and_holds_under_camp_8(written_opening: Opening, day_two: Rules):
     """Faults 1 and 2 with the bar filled as far as it goes: from the raise day one released, Camp 7 lands and Camp 8
     does not."""
-    cap = climbed(day_two(), lift(day_one(), "take_stock"))
-    assert at(7) <= cap < at(8)
+    cap = climbed(day_two, lift(day_one(), "take_stock"))
+    assert at(written_opening, 7) <= cap < at(written_opening, 8)
 
 
-def test_no_lift_rounds_past_camp_8():
+def test_no_lift_rounds_past_camp_8(written_opening: Opening, day_two: Rules):
     """Fault 2: take_stock's lift under day two's rules, the bar filled, stays under Camp 8."""
-    cap = climbed(day_two(), lift(day_two(), "take_stock"))
-    assert at(7) <= cap < at(8)
+    cap = climbed(day_two, lift(day_two, "take_stock"))
+    assert at(written_opening, 7) <= cap < at(written_opening, 8)
 
 
 @pytest.mark.parametrize("walk", WALKS)
-def test_either_walk_lifts_camp_8_by_the_same_raise(walk: str):
+def test_either_walk_lifts_camp_8_by_the_same_raise(walk: str, written_opening: Opening, day_two: Rules):
     """Fault 3: each answer's walk carries Camp 8's lift, and from either the bar reaches Camp 8."""
-    r = day_two()
+    r = day_two
     assert lift(r, walk) > 0 and lift(r, walk) == lift(r, WALKS[0])
-    assert climbed(r, lift(r, "take_stock") + lift(r, walk)) >= at(8)
-    assert climbed(r, lift(day_one(), "take_stock") + lift(r, walk)) >= at(8)
+    assert climbed(r, lift(r, "take_stock") + lift(r, walk)) >= at(written_opening, 8)
+    assert climbed(r, lift(day_one(), "take_stock") + lift(r, walk)) >= at(written_opening, 8)
 
 
-def test_day_twos_camp_8_names_both_walks():
-    camp = with_day_two().camp
+def test_day_twos_camp_8_names_both_walks(written_opening: Opening):
+    camp = written_opening.camp
     assert camp is not None
     assert sorted(camp.levels[7].lifted_by) == sorted(WALKS) and camp.levels[7].held
 

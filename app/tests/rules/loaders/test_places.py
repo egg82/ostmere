@@ -57,7 +57,7 @@ def test_the_fixture_is_served_in_content_order_with_each_field():
                   label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), stamps=[], over=None),
         PlaceInfo(place="m_ridge", stamp=Stamp.MOUNTAIN, east=-5, north=-3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
                   label_key="m_p_ridge", labelled_after=None,
-                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"))], over=None),
+                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), cold=False)], over=None),
         PlaceInfo(place="m_banner", stamp=Stamp.FORT, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
                   label_key=None, labelled_after=None, stamps=[], over="m_hamlet"),
     ]
@@ -140,7 +140,7 @@ def late_chapter(tmp_path: Path, row: str = LATE_ROW) -> Path:
 
 def test_a_later_chapters_stamp_is_served_on_the_earlier_chapters_place(tmp_path: Path):
     places = {p.place: p for p in game_of(FIXTURE, late_chapter(tmp_path)).content().places}
-    assert places["m_hamlet"].stamps == [StampChange(kind=Stamp.CITY, after=Unlock(category=UnlockKind.FEATURE, id="m_late"))]
+    assert places["m_hamlet"].stamps == [StampChange(kind=Stamp.CITY, after=Unlock(category=UnlockKind.FEATURE, id="m_late"), cold=False)]
     assert places["m_hamlet"].stamp == Stamp.VILLAGE and places["m_ridge"].stamps[0].kind == Stamp.RANGE
 
 
@@ -176,7 +176,8 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         *((p, Stamp.VILLAGE, "house_woken", None) for p in ("p_mark_ridge", "p_mark_west", "p_ring_north", "p_ring_east",
                                                              "p_ring_south", "p_ring_west")),
         ("p_marker_hill", Stamp.CROSSING, "marker_found", "place_marker_hill"),
-        ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None)]
+        ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None),
+        ("p_mining_camp", Stamp.FORT, "camp_built", "place_mining_camp")]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
     later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}

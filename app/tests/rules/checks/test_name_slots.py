@@ -4,14 +4,13 @@ import pytest
 
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.text.name_checks import SLOT
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def everything(shipped_opening: Opening) -> Opening:
-    """Every chapter, those in writing too: the session's shipped opening while none is in writing."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING)) if IN_WRITING else shipped_opening
+def everything(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def with_text(o: Opening, **text: str) -> Opening:
@@ -21,7 +20,7 @@ def with_text(o: Opening, **text: str) -> Opening:
 def test_every_person_who_joins_has_a_name_and_their_named_label_is_theirs(everything: Opening):
     o = everything
     named = {x.id: x for x in o.lanes if x.name_key is not None}
-    assert set(named) == {"n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n26", "n27", "n28", "n31", "n32", "n33", "n43"}
+    assert set(named) == {"n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n26", "n27", "n28", "n31", "n32", "n33", "n43", "n44"}
     for lane in named.values():
         assert lane.name_key is not None and o.text[lane.name_key]
         assert o.text[lane.later_labels[-1].label_key] == "{%s}'s hands" % lane.id

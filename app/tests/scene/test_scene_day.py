@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.entries.lane_entries import ByDayEntry
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from tests.scene.test_scene_lodging import person_lanes
 
 SCENE = Path(__file__).resolve().parent.parents[2] / "tools" / "scene"
@@ -54,8 +54,8 @@ def scene_disagrees(o: Opening, table: dict[str, "people_day.Work"]) -> list[str
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_a_lane_without_by_day_is_held_and_only_it(content: Opening):

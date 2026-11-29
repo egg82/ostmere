@@ -54,7 +54,7 @@ from .chapter_files import (
     DAY_THIRTY_THREE as DAY_THIRTY_THREE, DAY_THIRTY_SIX as DAY_THIRTY_SIX, DAY_THIRTY_SEVEN as DAY_THIRTY_SEVEN,
     DAY_THIRTY_EIGHT as DAY_THIRTY_EIGHT, DAY_THIRTY_NINE as DAY_THIRTY_NINE,
     DAY_FORTY_THREE as DAY_FORTY_THREE, DAY_FORTY_FOUR as DAY_FORTY_FOUR, DAY_FORTY_FIVE as DAY_FORTY_FIVE,
-    DAY_FORTY_SIX as DAY_FORTY_SIX, DAY_FIFTY as DAY_FIFTY,
+    DAY_FORTY_SIX as DAY_FORTY_SIX, DAY_FIFTY as DAY_FIFTY, DAY_FIFTY_ONE as DAY_FIFTY_ONE,
     PRESTIGE as PRESTIGE, PHASE_PAYS as PHASE_PAYS, CHAPTERS as CHAPTERS, DAYS as DAYS, CLOSING as CLOSING, IN_WRITING as IN_WRITING,
     UNWRITTEN as UNWRITTEN,
 )
@@ -75,6 +75,8 @@ class Opening(Entry):
     lanes: list[LaneEntry] = []
     town_later_labels: list[LaneLabelEntry] = []
     """The town's shown name once `after` is unlocked (the last one held wins), else `ui.town.title`: a chapter's."""
+    town_stamps: list[StampChangeEntry] = []
+    """Stamps the town takes on once `after` is unlocked (the last one held wins), else a village: a chapter's."""
     cards: list[CardEntry]
     town_cards: list[TownCardEntry] = []
     """Only what chapters.merge carries; the opening's own file holds none (load_opening refuses it)."""
@@ -186,6 +188,8 @@ class Chapter(Entry):
     """Later labels for a lane an earlier file declares, by lane id, after any it has: a joined person named later."""
     standing_labels: dict[str, list[LaneLabelEntry]] = {}
     """The same for a standing action an earlier file declares, by its id."""
+    town_stamps: list[StampChangeEntry] = []
+    """Stamps the town takes on, appended after the content's so far, as `stamps` of a place."""
     place_stamps: dict[str, list[StampChangeEntry]] = {}
     """Later stamps for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
     text: dict[str, str] = {}

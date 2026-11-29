@@ -19,6 +19,22 @@ SENDS = (
     (cursors.BaseCursor, "_send_query_prepared"),
 )
 
+HELD = {
+    "begin, signed in": 13,
+    "me": 3,
+    "view": 3,
+    "open": 6,
+    "advance": 6,
+    "forecast": 3,
+    "decide": 7,
+    "games": 3,
+    "devices": 3,
+    "advance, renewing the session": 10,
+    "begin, no account": 23,
+}
+"""Each route's trips, held as the structural gates' ledgers are (docs/engineering.md, "Structural gates"): a route over
+its count fails, and one under it fails until the count is lowered. Never raised."""
+
 
 @pytest.fixture
 def trips(monkeypatch: pytest.MonkeyPatch) -> Generator[list[int]]:
@@ -60,6 +76,7 @@ def test_each_route_takes_its_round_trips(game: GameClient, trips: list[int]):
     counts = {
         "begin, signed in": taken(lambda: client.post("/api/saves")),
         "me": taken(lambda: client.get("/api/me")),
+        "view": taken(lambda: client.get(f"/api/saves/{save}/view")),
         "open": taken(lambda: client.post(f"/api/saves/{save}/open")),
         "advance": taken(lambda: game.advance(save)),
         "forecast": taken(lambda: client.post(f"/api/saves/{save}/forecast")),
@@ -70,15 +87,8 @@ def test_each_route_takes_its_round_trips(game: GameClient, trips: list[int]):
     game.clock.tick(days=2)
     counts["advance, renewing the session"] = taken(lambda: game.advance(save))
     counts["begin, no account"] = taken(lambda: game.stranger().post("/api/saves"))
-    assert counts == {
-        "begin, signed in": 13,
-        "me": 5,
-        "open": 6,
-        "advance": 6,
-        "forecast": 5,
-        "decide": 7,
-        "games": 6,
-        "devices": 5,
-        "advance, renewing the session": 10,
-        "begin, no account": 23,
-    }
+    over = {k: (n, HELD[k]) for k, n in counts.items() if n > HELD[k]}
+    under = {k: (n, HELD[k]) for k, n in counts.items() if n < HELD[k]}
+    assert not over, f"(trips, held): a route takes more round trips than it did; cut them, never raise HELD: {over}"
+    assert not under, f"(trips, held): a route takes fewer round trips; lower HELD to match: {under}"
+    assert counts.keys() == HELD.keys()

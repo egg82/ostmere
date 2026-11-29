@@ -11,7 +11,7 @@ from ashfall_app.rules.chores import chores
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "chorechip.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chips" / "chorechip.toml"
 CHIP = ChipId("t_ashed")
 
 PLANTS = (

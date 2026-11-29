@@ -25,7 +25,7 @@ from .world.feature_infos import feature_info
 from .goals.goalrows import goal_rows
 from .world.storerows import store_rows
 from .rules.lane_infos import cast_infos, lane_infos, later_labels
-from .world.map_infos import place_infos
+from .world.map_infos import place_infos, stamp_changes
 from .rules.mixrows import MixNumbers
 from .goals.levels import levels
 from .world.scenestores import scene_stores
@@ -177,7 +177,7 @@ def _content(o: Opening, rules: e.Rules, digest: str) -> cm.Content:
                      for k in o.offer_kinds],
         end_line_keys=list(o.end_line_keys),
         line_infos=line_infos(o),
-        journal=_journal(o), places=place_infos(o),
+        journal=_journal(o), places=place_infos(o), town_stamps=stamp_changes(o.town_stamps),
         aim_infos=[cm.AimInfo(aim=a.id, text_key=a.text_key,
                               after=None if a.after is None else convert.unlock(authored.unlock(a.after)),
                               ends_after=None if a.until is None else convert.unlock(authored.unlock(a.until)))

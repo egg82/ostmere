@@ -68,10 +68,11 @@ Order: 1 first (the design read the newest saved ends, week 7's first chapter's)
    one town card on that lane only. Accept: the town readout lists the lane as keeping its own split; the card exists on
    that lane alone.
 5. **An outpost and its cards** (**S**, content). A staged hands build, one order card; its third stage unlocks a feature
-   (item 6's raid reads it); its last shows a glowing step on a morning clock and opens the outpost's cards: a hands card
-   making the outpost's store, a crew card (`kinds`) and one named lane making the same from food, and a watch town card
-   on every lane the week 7 "who goes" card runs on, plus the crews (a second entry, as `docs/adding-content.md` says),
-   holding a new side while it runs, left out on week 5's cast role's lane by its `at_most` require. A map stamp at the
+   that item 6's raid reads and opens the watch, so the watch is there before the first raid: a watch town card on every
+   lane the week 7 "who goes" card runs on, plus the crews (a second entry, as `docs/adding-content.md` says), holding a
+   new side while it runs, left out on week 5's cast role's lane by its `at_most` require. Its last stage shows a glowing
+   step on a morning clock and opens the outpost's making cards: a hands card making the outpost's store, and a crew card
+   (`kinds`) and one named lane making the same from food. A map stamp at the
    outpost's finish. Accept: the crew card fans out by kind; the watch's face lists its hold; the cast lane has no watch
    card on a save that cast it; the stamp is placed at the finish.
 6. **A standing raid** (**S**, content, tests). A new side and threat; a standing fight once an hour from item 5's feature,
@@ -92,8 +93,8 @@ Order: 1 first (the design read the newest saved ends, week 7's first chapter's)
    the same tallies watched or away; a planted order card for the chip is refused by row 43's check.
 10. **Arrivals and asks** (**S**, content). (a) A named light-tier join told by line at item 5's opening beat, handed to a
     crew. (b) One arrival offer of the work kind (week 4's), two joining a crew, each answer keeping a lasting sourced
-    entry (`tests/held/answers.json`). (c) Four offers of no kind on the ask countdown, each yes queuing a hands one-off,
-    each no its own line (D-133's shape). Accept: the join's lane names its crew; the kind's rule answers the offer; each
+    entry (`tests/held/answers.json`). (c) Four offers of no kind on the ask countdown, each yes showing a hands one-off
+    (not queuing it: a queued job is a new promise, which needs a dilemma that tests it, D-176's reason), each no its own line (D-133's shape). Accept: the join's lane names its crew; the kind's rule answers the offer; each
     answer's entry is listed with its source; the countdown and the order hold on a fixture.
 11. **The cast role's building cards** (**S**, content). A town card on week 7's cast role's lane only (requires the
     role's feature for `{lane}`, listing only its three candidate lanes), a hands twin, and a one-off keeping a lasting

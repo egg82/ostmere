@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, load_opening
+from ashfall_app.rules.schema import Opening
 
 SCENE = Path(__file__).resolve().parents[5] / "tools" / "scene"
 BUILD = SCENE / "build.py"
@@ -31,10 +31,10 @@ def condition_atoms(source: str) -> set[tuple[str, str]]:
 
 
 @pytest.fixture(scope="module")
-def ids() -> dict[str, set[str]]:
+def ids(written_opening: Opening) -> dict[str, set[str]]:
     """Ids from every chapter, the ones still in writing included: a chapter's art is built before its lines are, and its
     layers never show until the chapter ships. Loaded once for the module: each chapter adds to the load."""
-    o = load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+    o = written_opening
     cards = {c.id for c in o.cards}
     return {
         "project": cards, "pushes": cards, "mix": cards, "running": cards | {a.id for a in o.standing},
