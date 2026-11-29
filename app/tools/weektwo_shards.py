@@ -13,18 +13,18 @@ Run from app/: python -m tools.weektwo_shards --check   exits 1 unless each week
                                                         exactly one shard, so a chapter added to routes.CHAPTERS fails
                                                         CI until a shard names it; then prints `matrix=<json>`, the
                                                         shard names, which CI's `shards-cover` hands the week-two job.
-                                                        Each shard is a separate pytest collection, so they run in
-                                                        parallel: serially their sum grows with every shard.
+                                                        One collection places every test (`Placer`) by the same
+                                                        `shard_of` the conftest applies under WEEKTWO_SHARD, so the
+                                                        check's time does not grow with the shards.
 """
+import contextlib
+import io
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
-
-from tools.shards import collected
 
 NO_PLAY = "no-play"
 SHARDS: dict[str, frozenset[str]] = {
@@ -171,27 +171,51 @@ def in_week_two(item: pytest.Item) -> bool:
     return WEEK_TWO in item.path.parents
 
 
-def check() -> int:
-    env = {k: v for k, v in os.environ.items() if k != ENV}
-    with ThreadPoolExecutor(4) as pool:
-        whole_job = pool.submit(collected, ARGS, SELECT, env)
-        jobs = {name: pool.submit(collected, ARGS, SELECT, {**env, ENV: name}) for name in SHARDS}
-        whole, picked = whole_job.result(), {name: job.result() for name, job in jobs.items()}
-    print(f"week two: {len(whole)} tests; " + ", ".join(f"{name} {len(ids)}" for name, ids in picked.items()))
-    seen: dict[str, list[str]] = {}
-    for name, ids in picked.items():
-        for node in ids:
-            seen.setdefault(node, []).append(name)
-    missing = sorted(whole - set(seen))
-    twice = sorted(node for node, names in seen.items() if len(names) > 1)
-    extra = sorted(set(seen) - whole)
-    for label, nodes in (("in no shard", missing), ("in more than one shard", twice), ("only in a shard", extra)):
+class Placer:
+    """A pytest plugin: collects once and records the play and `weektwo_shard` marker each selected test reads, which
+    `shard_of` turns into a shard just as the conftest's `keep_shard` does, so the check agrees with a real shard run
+    without collecting once per shard."""
+
+    def __init__(self) -> None:
+        self.placed: dict[str, tuple[tuple[str, str] | None, str | None]] = {}
+
+    def pytest_collection_finish(self, session: pytest.Session) -> None:
+        week_two = next(p for p in session.config.pluginmanager.get_plugins() if hasattr(p, "play_of"))
+        for item in session.items:
+            if in_week_two(item):
+                self.placed[item.nodeid] = (week_two.play_of(item), week_two.named_shard(item))
+
+
+def placed() -> dict[str, tuple[tuple[str, str] | None, str | None]]:
+    """Each week-two playthrough test's (play, `weektwo_shard` marker), from one collection."""
+    for name in (ENV, SLICE, FILES):
+        os.environ.pop(name, None)
+    placer = Placer()
+    with contextlib.redirect_stdout(io.StringIO()) as listing:
+        code = pytest.main(["--collect-only", "-q", *SELECT, *ARGS], plugins=[placer])
+    if code != 0 or not placer.placed:
+        sys.exit(f"collection failed (exit {code}, {len(placer.placed)} tests):\n{listing.getvalue()[-2000:]}")
+    return placer.placed
+
+
+def check(reads: dict[str, tuple[tuple[str, str] | None, str | None]] | None = None) -> int:
+    picked = {node: shard_of(*read) for node, read in (placed() if reads is None else reads).items()}
+    held: dict[str, list[str]] = {}
+    for name, keys in SHARDS.items():
+        for key in keys:
+            held.setdefault(key, []).append(name)
+    counts = {name: sum(1 for shard in picked.values() if shard == name) for name in SHARDS}
+    print(f"week two: {len(picked)} tests; " + ", ".join(f"{name} {n}" for name, n in counts.items()))
+    missing = sorted(node for node, shard in picked.items() if shard is None)
+    twice = sorted(key for key, names in held.items() if len(names) > 1)
+    empty = sorted(name for name, n in counts.items() if n == 0)
+    for label, nodes in (("in no shard", missing), ("key held by more than one shard", twice), ("shard selects no test", empty)):
         for node in nodes[:10]:
-            print(f"{label}: {node} {seen.get(node, [])}")
+            print(f"{label}: {node} {held.get(node, [])}")
     unknown = sorted((NIGHTLY_ONLY | WHOLE_GAME) - set(SHARDS))
     for name in unknown:
         print(f"NIGHTLY_ONLY or WHOLE_GAME names no shard: {name}")
-    return 1 if missing or twice or extra or unknown else 0
+    return 1 if missing or twice or empty or unknown else 0
 
 
 if __name__ == "__main__":
