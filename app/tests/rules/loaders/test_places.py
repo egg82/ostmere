@@ -125,6 +125,46 @@ def test_a_reveal_by_a_journal_entry_loads(tmp_path: Path):
     assert [p.id for p in load_opening(OPENING, (FIXTURE, second)).places] == ["m_hamlet", "m_woods", "m_tower", "m_ridge", "m_banner", "m_ford"]
 
 
+# ---------- 2b: a later chapter's stamp on an earlier chapter's place ----------
+
+LATE_CHAPTER = ('end_feature = "m_late"\n[[features]]\nid = "m_late"\n'
+                '[[triggers]]\nid = "m_late_on"\nwhen = {{ test = "after_time", value = 400 }}\n'
+                'outcome = {{ unlocks = [{{ unlock_kind = "feature", id = "m_late" }}] }}\n'
+                '[place_stamps]\n{row}\n')
+LATE_ROW = 'm_hamlet = [{ kind = "city", after = { unlock_kind = "feature", id = "m_late" } }]'
+
+
+def late_chapter(tmp_path: Path, row: str = LATE_ROW) -> Path:
+    return later(tmp_path, LATE_CHAPTER.format(row=row))
+
+
+def test_a_later_chapters_stamp_is_served_on_the_earlier_chapters_place(tmp_path: Path):
+    places = {p.place: p for p in game_of(FIXTURE, late_chapter(tmp_path)).content().places}
+    assert places["m_hamlet"].stamps == [StampChange(kind=Stamp.CITY, after=Unlock(category=UnlockKind.FEATURE, id="m_late"))]
+    assert places["m_hamlet"].stamp == Stamp.VILLAGE and places["m_ridge"].stamps[0].kind == Stamp.RANGE
+
+
+def test_a_later_stamp_follows_the_place_s_own_in_chapter_order(tmp_path: Path):
+    both = late_chapter(tmp_path, 'm_ridge = [{ kind = "mountain", after = { unlock_kind = "feature", id = "m_late" } }]')
+    ridge = next(p for p in game_of(FIXTURE, both).content().places if p.place == "m_ridge")
+    assert [(s.kind, s.after.id) for s in ridge.stamps] == [(Stamp.RANGE, "m_bridge"), (Stamp.MOUNTAIN, "m_late")]
+
+
+LATE_PLANTS = {
+    "a row for an unknown place": ('m_nowhere = [{ kind = "city", after = { unlock_kind = "feature", id = "m_late" } }]', "place_stamps: unknown places ['m_nowhere']"),
+    "a row of an unknown kind": (LATE_ROW.replace("city", "volcano"), "place_stamps.m_hamlet.0.kind"),
+    "a row after an unknown unlock": (LATE_ROW.replace("m_late", "m_nowhere"), "place m_hamlet"),
+}
+
+
+@pytest.mark.parametrize("plant", LATE_PLANTS)
+def test_each_bad_later_stamp_fails_the_load_naming_the_key(tmp_path: Path, plant: str):
+    row, key = LATE_PLANTS[plant]
+    with pytest.raises(ValueError) as e:
+        load_opening(OPENING, (FIXTURE, late_chapter(tmp_path, row)))
+    assert key in str(e.value), str(e.value)
+
+
 # ---------- 3: the shipped content's places ----------
 
 def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset: ShippedRuleset):
@@ -139,6 +179,8 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None)]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
+    later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}
+    assert later_stamps == {"p_house": [(Stamp.STRONGHOLD, "lift_woken")]}
 
 
 def test_the_spec_names_the_maps_components():
