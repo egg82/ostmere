@@ -285,7 +285,11 @@ suite still runs in seconds.
   wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
   on from, so `chapter-saves-unread` writes the rest: each push route's end of every chapter in `keys.ORDER` that no
   later chapter reads (`routes.UNREAD`), uploaded on every full run as the artifact `chapter-saves-unread`, kept seven
-  days, for the design reads at a turn. A chapter added to the chain needs no edit there. A local `--write` is incremental the same way:
+  days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
+  chapter's saved ends, `tools/turn_figures/eight.py`), which the nightly posts as one comment on issue 27, replaced
+  each night and never turning the nightly red. Code that reads a saved end but is not part of a chapter's play lives
+  outside `tests/weektwo` and `tools/chapter_saves.py`: every file there is in every saved end's key
+  (`tests/weektwo/keys.py`, `shared_files`), so an edit there rewrites them all. A chapter added to the chain needs no edit there. A local `--write` is incremental the same way:
   after a change to one chapter, only it and the chapters after it replay. Week two's job runs one shard per chapter, day
   twelve's typical play in one of its own and the makers readouts in another (a test's `weektwo_shard` marker names its
   shard; `app/tools/weektwo_shards.py`), so a play's readers stay in one job; a test takes its play from a route
@@ -347,8 +351,9 @@ an example, check which side it is on.
 - **Postgres from the first table**, Postgres 18 with C collation (seeded orders depend on byte sort). SQL lives only in
   `db/`, through SQLAlchemy Core into typed records; the first migration is an Alembic revision; tests run against a
   Postgres service, a database per test. habits began on SQLite and is still paying for raw SQL outside `db/`.
-- **The schema changes only by a new Alembic revision** in `app/ashfall_app/db/alembic/versions/`, never by editing one
-  that shipped; `app/ashfall_app/db/tables.py` is the same schema for queries, held equal by `tests/db/test_shape.py`.
+- **The schema changes only by a new Alembic revision** in `app/ashfall_app/db/alembic/versions/` or a subdirectory of
+  it by subject (migrate reads it recursively), never by editing one that shipped; a test that needs an older build's
+  schema uses `tests/pg.py`'s `scripts_before`; `app/ashfall_app/db/tables.py` is the same schema for queries, held equal by `tests/db/test_shape.py`.
   `python -m ashfall_app.db migrate` (the pod's migrate init container) runs every revision in one transaction under an
   advisory lock and refuses a database not in C collation; each revision waits at most 5 s for a table's lock. A
   database already past the build's revisions (a rollback) is left as it is (log `migrate.ahead`, exit 0), and the app
@@ -359,6 +364,7 @@ an example, check which side it is on.
   postgres:18.6 container and pass its URL as ASHFALL_TEST_PG. Without it those tests skip locally and fail in CI.
 - **The web process only answers requests.** Background loops are `python -m ashfall_app.jobs <name>` run by a worker
   Deployment or CronJobs; migrations are their own command in an init container. A job claims its work before doing it.
+  The `reminders` job's minute run also drains the writer's queued jobs (`jobs/writer.py`) before keeping saves ahead.
   Nothing that must be shared between pods lives in process memory.
 - **Typed and checked.** Pyright strict on every package (`ashfall_app`, `tests`, `tools`, `tools/scene`), gating CI, no
   held count; an ignore comment that is no longer needed is itself an error. The client is TypeScript from its

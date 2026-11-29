@@ -55,3 +55,12 @@ share is exact each round, and a pool gives every item once before any repeats. 
 each, with single-word names, because a key's wording reaches the line as surely as a value's. The ending is a field on
 the lens: a turn the reader completes, or a plain record, which only a kind marked as event-log may ask for. The
 stand-in is never sent: a quoted line becomes the shape of every reply, so it stays the fallback only.
+
+A job's draw is the save's count of earlier jobs of that kind, taken when the job is queued, so a job never queued takes
+none and a restart goes on from the stored count. A kind's data sits beside the writer (`writer/kinds.json`), not under
+`content/`: the image ships no `content/`, and the live writer needs the pools at run time.
+
+An arrival job is queued per game day people joined on, by the presentation write that brings the return, and run by
+the jobs worker. Its line shows from the save's next open, never in place of one already on screen, since "Since you
+left" shows before a line can exist. The page uses a kept line only while the day still counts what it was written
+for, so a day that grew keeps its band line; a job answered by its stand-in keeps nothing.
