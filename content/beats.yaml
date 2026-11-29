@@ -152,8 +152,8 @@ beats:
   - {id: B29, region: R1, target_day: 41, weekly: false, gate: {all: [{project: A48}, {beat: B28}]},
      turn: up, outcome: "yes_but", opens: [C-promise-12], advances: [C-promise-1, C-promise-2, C-promise-10], pays: [C-promise-45], cost: stores, moves: [N6, N7, N1, N3, PC], thread: {id: th-mentor, at: start}, register: warm}
   # week 7
-  - {id: B30, region: R3, target_day: 43, weekly: true, gate: {all: [{region_days: {region: R3, days: 6}}, {skill_level: {skill: wayfinding, level: 35}}]},
-     turn: down, outcome: "yes_but", advances: [C-promise-1, C-promise-5, C-promise-11], cost: time, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
+  - {id: B30, region: R3, target_day: 43, weekly: true, gate: {all: [{project: A49}, {beat: B29}, {beat: W1}]},
+     turn: down, outcome: "yes_but", advances: [C-promise-1, C-promise-5, C-promise-11], pays: [C-promise-47], cost: time, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
   - {id: B31, region: R1, target_day: 45, weekly: false, gate: {all: [{beat: B29}, {skill_level: {skill: arcana, level: 40}}]},
      turn: up, outcome: "yes_but", advances: [C-promise-12], pays: [C-promise-1], cost: trust, moves: [N6, PC], thread: {id: th-self, at: end}, register: grim}
   - {id: B32, region: R3, target_day: 46, weekly: false, gate: {beat: B31},
@@ -721,6 +721,22 @@ day_forty_two_night:
   - {id: X15,  kind: beat,   region: R1, target_day: 42, weekly: false, visit: 42d, target_hour: 36, gate: {all: [{save_hours: 1002}, {beat: X14}]},
      turn: down, cost: none, pays: [C-promise-46], moves: [N7, PC], thread: {id: th-town, at: middle}, register: wry}
 
+# Day forty-three: from the Still's third turn (W1) through SL47, the lamp line (W2, lamp_way shown) and W3 to A49 and
+# B30 (the week's star), which pays the day's near promise. Spec: content/team/week-seven/week-seven.md, "Day
+# forty-three". Ids only. Kinds as day_two:. target_hour: game hours after B29 lands, typical route (a local probe of
+# the routes; the week-seven simulator's CI plays replace it).
+day_forty_three_near_promise: C-promise-47
+day_forty_three:
+  - {id: B29,  kind: ref,    visit: 41c, target_hour: 0}
+  - {id: W1,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43a, target_hour: 42, gate: {save_hours: 1008},
+     turn: down, cost: none, moves: [PC], thread: {id: th-burn, at: middle}, register: dread}
+  - {id: W2,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43b, target_hour: 45, gate: {all: [{save_hours: 1011}, {beat: W1}]},
+     turn: up, cost: none, opens: [C-promise-47], moves: [PC, N1], thread: {id: th-self, at: middle}, register: wry}
+  - {id: W3,   kind: beat,   region: R3, target_day: 43, weekly: false, visit: 43c, target_hour: 50, gate: {all: [{completions: {card: lamp_way, n: 3}}, {beat: W2}]},
+     turn: up, cost: none, advances: [C-promise-47], moves: [PC], thread: {id: th-self, at: middle}, register: wry}
+  - {id: A49,  kind: action, visit: 43d, target_hour: 59, gate: {all: [{save_hours: 1016}, {completions: {card: lamp_way, n: 6}}]}}   # go in alone
+  - {id: B30,  kind: ref,    visit: 43d, target_hour: 59}
+
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/designs/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
 #   kind: find | trip | arc | comfort | thread;  offers: decision | spend | both
@@ -769,6 +785,7 @@ side_layer:
   - {id: SL44, kind: thread,  chapter: day_thirty_eight, thread: th-faith, offers: decision, gate: {hours_after: {beat: B27, hours: 8}}}
   - {id: SL45, kind: thread,  chapter: day_thirty_nine, thread: th-town, offers: decision, gate: {hours_after: {beat: B28, hours: 12}}}
   - {id: SL46, kind: find,    chapter: day_thirty_nine, thread: th-survive, offers: decision, gate: {save_hours: 946}}
+  - {id: SL47, kind: find,    chapter: day_forty_three, thread: th-survive, offers: decision, gate: {save_hours: 1010}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".

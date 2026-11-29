@@ -1,0 +1,335 @@
+# Day forty-three: from W1 (the Still's third turn) through SL47, W2 and W3 to A49 and B30, week seven's first chapter, as
+# data merged after week_six/day_thirty_nine.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the
+# owner. Spec: content/team/week-seven/week-seven.md, "Day forty-three"; numbers: content/team/week-seven/week-seven-numbers.md.
+version = 1
+end_feature = "chamber_seen"
+
+# ---------- W1: the Still's third turn ----------
+
+# W1 at 1008 h. The Still reads still_clock, which has run since I1: 504 at the turn. The film and the fog fish come back
+# within the hour on a standing that draws a one-item pool (D-224's shape). Each of the Clear's four leftovers drains on
+# its own one-item pool (D-221): the frost's two pools within the half hour, and each chip's store once the pool that
+# feeds it is spent, since a drain stops for good the moment its store runs dry and the frost would fill it again. No
+# rule is retired (D-259, D-261). The arrivals' count may run half again past its cap (D-164's shape).
+[[triggers]]
+id = "t_w1"
+season = true
+when = { test = "after_time", value = 3628800 }
+[triggers.outcome]
+line_keys = ["l_w1_1", "l_w1_2", "l_w1_3"]
+stores = [
+  { store = "still_refill_left", items = 1 },
+  { store = "frost_end_left", items = 1 },
+  { store = "post_frost_end_left", items = 1 },
+]
+unlocks = [
+  { unlock_kind = "feature", id = "still_three" },
+  { unlock_kind = "action", id = "still_back" },
+  { unlock_kind = "action", id = "frost_ends" },
+  { unlock_kind = "action", id = "post_frost_ends" },
+]
+modifiers = [{ target = "cap", id = "arrivals", kind = "mul_bp", amount_bp = 15000, source = "t_w1" }]
+
+# Never drawn: the hour in which the settling and the fish come back.
+[[stores]]
+id = "still_refill_left"
+label_key = "store_still_refill_left"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "still_back"
+label_key = "action_still_back"
+costs = [{ store = "still_refill_left", items_per_hour = 1 }]
+makes = [{ store = "still_left", items_per_hour = 168 }, { store = "fish_rising", items_per_hour = 24 }]
+
+# Never drawn: the hours in which the last of the Clear's frost and rime go, one pool each.
+[[stores]]
+id = "rime_end_left"
+label_key = "store_rime_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "frost_end_left"
+label_key = "store_frost_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "post_rime_end_left"
+label_key = "store_post_rime_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "post_frost_end_left"
+label_key = "store_post_frost_end_left"
+cap_items = 1
+hidden = true
+
+# Each pool at its cap over the half hour: no more than the turns that filled it (the finite check).
+[[standing]]
+id = "frost_ends"
+label_key = "action_frost_ends"
+costs = [{ store = "frost_end_left", items_per_hour = 2 }, { store = "frost_left", items_per_hour = 336 }]
+
+[[standing]]
+id = "post_frost_ends"
+label_key = "action_post_frost_ends"
+costs = [{ store = "post_frost_end_left", items_per_hour = 2 }, { store = "post_frost_left", items_per_hour = 300 }]
+
+# Each chip's store, once nothing can feed it again: four times its cap over the quarter hour.
+[[triggers]]
+id = "t_frost_spent"
+when = { test = "at_most", subject_kind = "store", id = "frost_left", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { stores = [{ store = "rime_end_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "rime_ends" }] }
+
+[[triggers]]
+id = "t_post_frost_spent"
+when = { test = "at_most", subject_kind = "store", id = "post_frost_left", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { stores = [{ store = "post_rime_end_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "post_rime_ends" }] }
+
+[[standing]]
+id = "rime_ends"
+label_key = "action_rime_ends"
+costs = [{ store = "rime_end_left", items_per_hour = 4 }, { store = "rime", items_per_hour = 96 }]
+
+[[standing]]
+id = "post_rime_ends"
+label_key = "action_post_rime_ends"
+costs = [{ store = "post_rime_end_left", items_per_hour = 4 }, { store = "post_rime", items_per_hour = 96 }]
+
+# ---------- SL47: the fish again ----------
+
+# Two hours into the still air.
+[[triggers]]
+id = "t_fish_again"
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 506 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { line_keys = ["l_fish_again"] }
+
+# ---------- W2: the lamp line, and lamp_way ----------
+
+# The morning's third hour (1011 h), once the turn has come.
+[[triggers]]
+id = "t_w2"
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 507 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { line_keys = ["l_w2_1", "l_w2_2", "l_way_shown"], unlocks = [{ unlock_kind = "feature", id = "way_begun" }, { unlock_kind = "card", id = "lamp_way" }] }
+
+# lamp_way: six stages from stores that sat at their caps at the end of week six (D-264), so the hands' time binds it and
+# A49's morning binds B30. Stage 3 is W3; the last shows A49 and lifts Camp 23. Run by its order card (D-119).
+[[cards]]
+id = "lamp_way"
+site = { no_site = "the lamps run through the galleries under the far hill, off the scene" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_lamp_way"
+upside_key = "up_lamp_way"
+work_s = 2400
+cap = 6
+inputs = [
+  { store = "charwood", items = 4 },
+  { store = "stakes", items = 4 },
+  { store = "cord", items = 1 },
+]
+
+# "When charwood reaches 8, work on the way in": two stages' worth.
+[[order_cards]]
+store = "charwood"
+tap_card = "lamp_way"
+when = { test = "at_least", subject_kind = "store", id = "charwood", value = 8, release = 8 }
+offered_after = { unlock_kind = "card", id = "lamp_way" }
+
+# ---------- W3 ----------
+
+[[triggers]]
+id = "t_w3"
+when = { test = "at_least", subject_kind = "card_count", id = "lamp_way", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "way_begun", value = 1 }]
+outcome = { line_keys = ["l_w3"] }
+
+# ---------- A49 and B30 ----------
+
+# lamp_way's last stage shows A49.
+[[triggers]]
+id = "t_way_lit"
+when = { test = "at_least", subject_kind = "card_count", id = "lamp_way", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "way_begun", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "card", id = "go_in_alone" }] }
+
+# A49: a story step on the hands, no odds (a beat never rolls); its one require is first light on day 43 (1016 h), so its
+# face draws the countdown (face_checks.py) and B30 lands on that morning on every route that has lit the way (D-263).
+[[cards]]
+id = "go_in_alone"
+site = { no_site = "the player walks the galleries under the far hill alone, off the scene" }
+only_player = "alone"
+presentation = "action"
+label_key = "c_go_in_alone"
+upside_key = "up_go_in_alone"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "still_clock", value = 512 }]
+
+# B30 at A49's finish. It takes nothing: its cost is the walk (time). What it opens below comes with day forty-four, on
+# this feature.
+[[triggers]]
+id = "t_b30"
+when = { test = "at_least", subject_kind = "card_count", id = "go_in_alone", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 },
+]
+outcome = { line_keys = ["l_b30_1", "l_b30_2", "l_b30_3", "l_b30_4", "l_b30_5"], unlocks = [{ unlock_kind = "feature", id = "chamber_seen" }] }
+
+# ---------- the Camp ----------
+
+# Day thirty-nine's held marker filled in, lifted by lamp_way's last stage: ore holds half again, for the forge's iron.
+[[camp_levels]]
+at_items = 9600000
+pays_key = "camp_pays_23"
+pays_from = 24
+pays_to = 36
+held = true
+lifted_by = ["lamp_way"]
+line_keys = ["l_camp_23"]
+modifiers = [{ target = "cap", id = "ore", kind = "mul_bp", amount_bp = 15000, source = "camp_23" }]
+
+# Held at a "?" past the chapter, a goal on screen.
+[[camp_levels]]
+at_items = 10800000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- levels and finds ----------
+
+# First light on day 43, a fact of the season's clock for the find below.
+[[triggers]]
+id = "t_still_8h"
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 512 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "still_8h" }] }
+
+# On the next speed-only level past what typical held at the turn (week-seven-numbers.md: Foraging 16 on typical and
+# sharp, 17 on whenever, every route in phase 1), restating its row with a pays naming both. Its fact is the season's
+# clock, so it lands in this chapter; a route already past the level gets it at the fact (D-276).
+[[skill_levels]]
+skill = "foraging"
+levels = [{ level = 17, pays_key = "pays_for_17_fish" }]
+
+# Lifting fish a quarter less time.
+[[triggers]]
+id = "t_for_17_fish"
+when = { test = "at_least", subject_kind = "skill_level", id = "foraging", value = 17 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_8h", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "fog_fish", kind = "mul_bp", amount_bp = 13333, source = "foraging_17_fish" }] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_way"
+text_key = "aim_way"
+after = { unlock_kind = "feature", id = "way_begun" }
+until = { unlock_kind = "feature", id = "chamber_seen" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b30"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b30" }
+first = { keys = ["n_day_b30"] }
+catchup = { keys = ["j_b30_catchup"] }
+late = { keys = ["j_b30_late"] }
+
+[[entries]]
+id = "e_chamber"
+title_key = "e_chamber_title"
+section = "places"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_chamber_1"
+entry = "e_chamber"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }
+
+# ---------- features ----------
+
+[[features]]
+id = "still_three"
+
+[[features]]
+id = "way_begun"
+
+[[features]]
+id = "still_8h"
+
+[[features]]
+id = "chamber_seen"
+
+# ---------- text ----------
+
+[beat_lines]
+W1 = ["l_w1_1"]
+W2 = ["l_w2_1"]
+W3 = ["l_w3"]
+B30 = ["l_b30_1"]
+
+[line_kinds]
+l_w1_1 = "story"
+l_w1_2 = "story"
+l_w1_3 = "story"
+l_fish_again = "story"
+l_w2_1 = "story"
+l_w2_2 = "story"
+l_way_shown = "story"
+l_w3 = "story"
+l_b30_1 = "story"
+l_b30_2 = "story"
+l_b30_3 = "story"
+l_b30_4 = "story"
+l_b30_5 = "story"
+l_camp_23 = "level"
+
+[text]
+store_still_refill_left = "the season's hour"
+action_still_back = "The air going still"
+store_rime_end_left = "the still hour"
+store_frost_end_left = "the still hour"
+store_post_rime_end_left = "the still hour"
+store_post_frost_end_left = "the still hour"
+action_rime_ends = "Frost off the beds"
+action_frost_ends = "The frost done"
+action_post_rime_ends = "Rime off the post"
+action_post_frost_ends = "The post's frost done"
+l_w1_1 = "before dawn the wind stops. by first light, fog fills the low ground."
+l_w1_2 = "the far hill's steam lies flat under the fog, like a lid."
+l_w1_3 = "from the yard, in the quiet, you can hear the drum in the shaft turn."
+l_fish_again = "fog sits flat on the warm water again. pale fish come up into it and hang."
+l_w2_1 = "at the fire Lucy says what nobody has: the stone things never touched you."
+l_w2_2 = "Lucy sends walkers down with lamps and rope, \"so you find your way back.\""
+l_way_shown = "Lucy tells the walkers: a lamp on every stake, a rope rail between."
+c_lamp_way = "Run the lamp line"
+up_lamp_way = "lamps and a rope to the gallery's mouth"
+l_w3 = "by morning the end lamp sits just inside the mouth, set down square, still lit."
+c_go_in_alone = "Go in alone"
+up_go_in_alone = "what is at the gallery's end"
+l_b30_1 = "you walk in alone, past the last lamp."
+l_b30_2 = "the stone things step round you."
+l_b30_3 = "a low door at the end. cut over it, the same mark as the one on your wrist."
+l_b30_4 = "inside, a cot, and a cup on the floor beside it."
+l_b30_5 = "scratched in the wall by the cot, marks in groups. the last group stops short."
+camp_pays_23 = "ore holds {to}, was {from}"
+l_camp_23 = "the ore gets a lean-to of its own by the forge."
+pays_for_17_fish = "{pct} foraging speed, {pct_b} lifting fish"
+aim_way = "find a way in."
+n_day_b30 = "walked the lamp line into the gallery alone. the stone things stepped round me. a door with my mark over it, a cot, a cup"
+j_b30_catchup = "the gallery's end was walked to"
+j_b30_late = "a lamp line runs to the gallery's end"
+e_chamber_title = "Past the lamps"
+n_chamber_1 = "a low door with a mark cut over it. inside, a cot and a cup. marks in groups scratched by the cot, the last group short"

@@ -90,6 +90,7 @@ HIDDEN = {
     "mark_clock", "night_35",
     "refill_left", "roofs_clear_left", "track_clear_left",
     "r3_clock", "post_frost_left", "post_rime", "night_37", "pipe_clock", "mend_clock", "forge_clock", "night_42",
+    "still_refill_left", "rime_end_left", "frost_end_left", "post_rime_end_left", "post_frost_end_left",
     "own_hands", "left_to_them", "work_food", "work_build", "bay2_mid", "hut_mid",
 }
 
