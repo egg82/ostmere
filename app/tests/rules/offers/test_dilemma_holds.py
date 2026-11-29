@@ -38,12 +38,10 @@ def test_the_control_kept_at_once_finishes_the_build_while_away(rules: Rules):
     assert completions(advance(s, rules, AWAY_UNTIL), rules, BUILD) == 1
 
 
-@pytest.mark.xfail(strict=True, reason="#729: an open dilemma does not hold its promise's work")
 def test_an_open_dilemma_holds_the_promised_work(rules: Rules):
     assert completions(advance(shown(rules), rules, AWAY_UNTIL), rules, BUILD) == 0
 
 
-@pytest.mark.xfail(strict=True, reason="#729: an open dilemma does not hold its promise's work")
 def test_breaking_after_time_away_retires_unfinished_work_and_hands_it_over(rules: Rules):
     s = decide(advance(shown(rules), rules, AWAY_UNTIL), rules, AWAY_UNTIL, AnswerOffer(TEST, BREAK))
     assert Unlock(UnlockKind.RETIRED, BUILD) in s.unlocked
@@ -51,7 +49,6 @@ def test_breaking_after_time_away_retires_unfinished_work_and_hands_it_over(rule
     assert completions(s, rules, BUILD) == 0, "the breaking answer retired work that had already finished"
 
 
-@pytest.mark.xfail(strict=True, reason="#729: an open dilemma does not hold its promise's work")
 def test_keeping_after_time_away_lets_the_build_run_on_to_its_finish(rules: Rules):
     s = advance(shown(rules), rules, AWAY_UNTIL)
     assert completions(s, rules, BUILD) == 0

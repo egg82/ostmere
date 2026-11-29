@@ -25,8 +25,10 @@ CHOICES (dilemma holds)
   a breaking answer retires the card, so that entry is dead and pops.
 - Several open offers holding one card are one hold, read off the first in rules order.
 - Saves: nothing stored changes, so a save loads as before. In a save written before this part with a dilemma open and
-  its card still running, the card is held from the first instant the new build evaluates; one whose card had already
-  finished stays finished, and its dilemma stays answerable (KNOWN GAPS).
+  its card still running, the card is held from the rebase instant: the rebase interrupts a tap whose card no longer
+  moves before it resolves its instant, as every handled event already does after it (else the hands would stay
+  occupied by a frozen tap until something else happened). One whose card had already finished stays finished, and its
+  dilemma stays answerable (KNOWN GAPS).
 
 INVARIANTS (dilemma holds; numbered on from 192)
 193. Held: while offer o is shown and not answered, no card in o.holds gains work and no tap of one starts.
