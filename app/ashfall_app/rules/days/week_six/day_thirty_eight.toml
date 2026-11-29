@@ -223,6 +223,7 @@ outcome = { line_keys = ["l_b28_1", "l_b28_2", "l_b28_3", "l_b28_4", "l_b28_5"],
 id = "e_keeper"
 title_key = "e_keeper_title"
 section = "creatures"
+sketch = "keeper"
 hand = "ink"
 runners = []
 
@@ -235,6 +236,19 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 id = "n_keeper_2"
 entry = "e_keeper"
 gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }
+
+[[entries]]
+id = "e_glass_pipe"
+title_key = "e_glass_pipe_title"
+section = "places"
+sketch = "glass_pipe"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_glass_pipe_1"
+entry = "e_glass_pipe"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_found", value = 1 }
 
 # ---------- Lucy's third job ----------
 
@@ -468,6 +482,8 @@ l_b28_5 = "{tracker} goes up in the cage over a walker's shoulder."
 e_keeper_title = "Stone things"
 n_keeper_1 = "a frame of dressed stone with bone at the joints and a lantern for a head. it stands at a gallery mouth"
 n_keeper_2 = "one carries a slate"
+e_glass_pipe_title = "Glass pipe"
+n_glass_pipe_1 = "a run of glass pipe in a side gallery, thick as a thigh and warm to the hand. broken off at one end, and running back into the rock"
 o_j_trench = "Lucy says somebody has to dig the pipe's trench across the yard."
 a_j_trench_yes = "I'll dig it"
 l_j_trench_yes = "you take a spade out to the yard."
