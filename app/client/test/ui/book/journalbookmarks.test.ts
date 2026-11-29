@@ -1,7 +1,7 @@
 // The journal's sections and bookmarks (contract/town/journal.txt, "JOURNAL", THE CLIENT MAY), run against the rendered sheet on the
 // fixture pages: D is a days page (no sketch), A and C are creatures pages, B is a places page; content order is B, A, C, D.
 import { catalog, expect, fire, requests, rig, text } from "./journalrig";
-import { NOTE_B, NOTE_C, NOTES_A, NOTES_D } from "../../../fixtures/journal";
+import { NOTE_B, NOTE_C, NOTES_A, NOTES_D } from "../../../fixtures/game/book/journal";
 
 const EVERY = [...NOTES_D, ...NOTES_A, NOTE_C, NOTE_B];
 type Rig = ReturnType<typeof rig>;

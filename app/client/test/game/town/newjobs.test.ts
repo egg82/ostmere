@@ -2,7 +2,7 @@
 // card, one naming the job when it fans out over several people, one for a person's several jobs, one for the town's
 // several; never one per lane; none for a card that arrives at work,
 // for a person who joins in the same step, or on the first view.
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

@@ -33,3 +33,4 @@ design/orders/or-else.txt: OR ELSE
 design/orders/nexts-row.txt: NEXT'S ROW
 design/cards/full-output.txt: FULL OUTPUT
 design/combat/spells.txt: SPELLS
+design/offers/dilemma-holds.txt: DILEMMA HOLDS

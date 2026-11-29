@@ -6,7 +6,7 @@
 import type { GameApi } from "../../../src/api/api";
 import type { Content, PastLine, Step } from "../../../src/api/types";
 import { fixtureContent } from "../../../fixtures/content";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { play } from "../../../src/game";
 import { fakeDocument, install } from "../../fake-dom";
 import { NEW_SAVE, NEW_ACCOUNT, NEW_SETTINGS } from "../../../src/game/account/keeps";

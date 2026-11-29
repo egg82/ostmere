@@ -11,6 +11,7 @@ from .mixes import CardShare, Mix, SpentShare, flatten_shares
 from ..modifiers.modifiers import Run, RunKind
 from ..orders.plan import keep_mix_ids, running_mix_id, running_town_mix_id
 from ..cards.requires import first_unmet
+from ..offers.holds import hold
 from ..core.rules import Rules
 from .spent import keep_spent, spend, spent_stores, yielded
 from ..core.state import Save
@@ -131,6 +132,6 @@ def _mix_run(save: Save, rules: Rules, card: CardId, paused_on: StoreId | None, 
     if paused_on is not None:
         return Run(RunKind.PAUSED, 0, 1, paused_on)
     unmet = first_unmet(save, rules, index(rules).cards[card])
-    if unmet is not None:
+    if unmet is not None or hold(save, rules, card) is not None:
         return Run(RunKind.WAITING, 0, 1, None, unmet)
     return Run(RunKind.YIELDED, 0, 1) if handed else Run(RunKind.FULL)

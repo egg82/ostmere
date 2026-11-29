@@ -6,7 +6,7 @@
 import { fakeDocument, type FakeEl, install } from "../fake-dom";
 import { fixtureContent } from "../../fixtures/content";
 import { fixtureStep } from "../../fixtures/steps";
-import { townStep } from "../../fixtures/town";
+import { townStep } from "../../fixtures/game/town/town";
 import { Catalog } from "../../src/game/page/catalog";
 import { Keeps } from "../../src/game/account/keeps";
 import { LOW_UNDER_SCENE, RAIL } from "../../src/ui/layout";

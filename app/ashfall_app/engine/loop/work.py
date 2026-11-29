@@ -20,6 +20,7 @@ from ..people.casts import cast_roles
 from ..people.joins import joined
 from ..people.leaves import left, present_installs
 from ..people.marks import marked
+from ..offers.holds import hold
 from ..orders.plan import candidates
 from ..orders.lanes import TapCard
 from ..cards.inputs import input_rest
@@ -46,12 +47,14 @@ def blocker(save: Save, rules: Rules, card: CardId) -> Blocker | None:
 
 
 def unmet_conditions(save: Save, rules: Rules, card: CardId) -> tuple[Condition, ...]:
-    """What a tap of `card` now still lacks: each input's rest in declaration order, then each requires, then a dry
-    pause."""
+    """What a tap of `card` now still lacks: each input's rest in declaration order, then each requires, then an open
+    dilemma's hold (design/offers/dilemma-holds.txt), then a dry pause."""
     c = index(rules).cards[card]
     found: list[Condition] = [AtLeast(StoreValue(store), q, q)
                               for store, q in input_rest(save, rules, c) if store_value(save, store) < q]
     found += [cond for cond in c.requires if not is_true(save, rules, cond)]
+    if (held := hold(save, rules, card)) is not None:
+        found.append(held)
     pause = next((p for p in save.pauses if p.runner == card), None)
     if pause is not None and pause.store not in card_makes(c):   # a full pause holds no tap (design/cards/full-output.txt, "FULL OUTPUT")
         found.append(AtLeast(StoreValue(pause.store), pause.resume_at, pause.resume_at))

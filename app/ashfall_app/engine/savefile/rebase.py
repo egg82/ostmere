@@ -12,7 +12,7 @@ from .dropping import Gone, dropped_save
 from ..core.errors import StateFormatError
 from ..cards.full import is_full_pause
 from ..unlocks.gates import store_cap
-from ..loop.handlers import Emit, ignore
+from ..loop.handlers import Emit, ignore, stop_stalled
 from ..core.ids import CardId, IdKind, SkillId
 from ..core.index import index
 from ..loop.instant import resolve_instant
@@ -56,7 +56,8 @@ def rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
     work_s = {CardId(c.id): c.work_s for c in manifest.cards}
     shaped = _reshape(dropped_save(save, gone, rules), rules, dict(zip(manifest.chips, zip(save.chips, save.chips_seen))),
                       dict(zip(manifest.triggers, save.fired)), work_s)
-    return shaped, resolve_instant(rebuild(shaped, rules), rules, [], True, emit), gone
+    stalled, _ = stop_stalled(rebuild(shaped, rules), rules, False)
+    return shaped, resolve_instant(stalled, rules, [], True, emit), gone
 
 
 def _read(text: str) -> dict[str, Json]:

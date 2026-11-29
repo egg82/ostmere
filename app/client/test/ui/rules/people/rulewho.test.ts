@@ -4,7 +4,7 @@
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { pageRig } from "../../town/personrig";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { View } from "../../../../src/api/types";
 import type { RuleSide } from "../../../../src/game/rules/ruleside";
 import { RulesTab } from "../../../../src/ui/rules/rules";

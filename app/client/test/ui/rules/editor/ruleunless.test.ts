@@ -5,7 +5,7 @@
 import { fakeDocument, FakeEl, FakeEvent, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { fixtureContent, BP, Q } from "../../../../fixtures/content";
-import { guardsStep } from "../../../../fixtures/guards";
+import { guardsStep } from "../../../../fixtures/game/rules/guards";
 import { fixtureStep } from "../../../../fixtures/steps";
 import type { Condition, Decision, Order, View } from "../../../../src/api/types";
 import { buildGuard, guardValid } from "../../../../src/game/condition/guarddraft";
