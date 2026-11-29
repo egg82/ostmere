@@ -21,7 +21,7 @@ def offer_cap(o: "Opening", store: str, after: "UnlockEntry | None", chain: "Cha
     if after is None:
         return base
     chain = chain or Chain(o)
-    ways = [_with(base, store, chain.cap_modifiers(chain.before[where])) for where in chain.unlockers(after.unlock_kind, after.id)]
+    ways = [_with(base, store, chain.cap_modifiers(where)) for where in chain.unlockers(after.unlock_kind, after.id)]
     return min(ways, default=base)
 
 
@@ -53,6 +53,7 @@ class Chain:
                 self.unlocked_by.setdefault(("answered", x.id), []).append(f"answer {a.id}")
         self.waits = {w: self._wait_ways(w) for w in self.out}
         self.before = self._solve()
+        self.modded = [(self.before.bit(w), self.out[w].modifiers) for w in sorted(self.out) if self.out[w].modifiers]
 
     def _solve(self) -> "Before":
         """A worklist: an outcome is solved again only when an outcome its conditions read has shrunk. Each set only
@@ -119,21 +120,27 @@ class Chain:
             return [[w] for w in makers] if total <= levels(c)[0] else [makers]
         return []
 
-    def cap_modifiers(self, done: frozenset[str]) -> "list[ModifierEntry]":
-        """The modifiers of the outcomes done and of the camp levels landed. The camp's levels land in order (engine
-        design/cards/camp.txt, "THE CAMP"), and a held level lands when its lifting card finishes, the bar waiting just under it:
-        so once the highest lifted level a certain card lifts has landed, every level below has, each lifting card
-        finished, and what that needed (the chain of those cards) was done too."""
+    def cap_modifiers(self, where: str) -> "list[ModifierEntry]":
+        """The modifiers of the outcomes done once `where` has happened (its `before`), in name order, and of the camp
+        levels landed. The camp's levels land in order (engine design/cards/camp.txt, "THE CAMP"), and a held level lands
+        when its lifting card finishes, the bar waiting just under it: so once the highest lifted level a certain card
+        lifts has landed, every level below has, each lifting card finished, and what that needed (the chain of those
+        cards) was done too. Read on the solved masks: a cap is asked for per order card and way, on every chapter's
+        state."""
+        done = self.before.mask(where)
         camp = self.o.camp
         landed = [i for i, lv in enumerate(camp.levels if camp else [])
-                  if lv.held and lv.lifted_by and all(f"card {c} finished" in done for c in lv.lifted_by)]
+                  if lv.held and lv.lifted_by and all(done & self.before.bit(f"card {c} finished") for c in lv.lifted_by)]
         mods: list[ModifierEntry] = []
         if camp is not None and landed:
             for lv in camp.levels[:max(landed) + 1]:
                 mods.extend(lv.modifiers)
                 if lv.held and lv.lifted_by:
-                    done = done | _common(self.before, [f"card {c} finished" for c in lv.lifted_by])
-        return [*(m for w in sorted(done) for m in self.out[w].modifiers), *mods]
+                    common = -1
+                    for c in lv.lifted_by:
+                        common &= self.before.mask(f"card {c} finished")
+                    done |= common
+        return [*(m for bit, ms in self.modded if done & bit for m in ms), *mods]
 
 
 class Before(Mapping[str, frozenset[str]]):
@@ -141,6 +148,14 @@ class Before(Mapping[str, frozenset[str]]):
 
     def __init__(self, masks: dict[str, int], names: list[str]) -> None:
         self._masks, self._names, self._read = masks, names, dict[str, frozenset[str]]()
+        self._bits = {w: 1 << i for i, w in enumerate(names)}
+
+    def mask(self, where: str) -> int:
+        return self._masks[where]
+
+    def bit(self, where: str) -> int:
+        """`where`'s bit, 0 for a name that is no outcome (so never done)."""
+        return self._bits.get(where, 0)
 
     def __getitem__(self, where: str) -> frozenset[str]:
         if where not in self._read:
@@ -162,12 +177,6 @@ def _names(mask: int, names: list[str]) -> frozenset[str]:
         out.append(names[low.bit_length() - 1])
         mask ^= low
     return frozenset(out)
-
-
-def _common(before: Before, ways: list[str]) -> frozenset[str]:
-    """What every one of `ways` has behind it."""
-    sets = [before[w] for w in ways]
-    return sets[0].intersection(*sets[1:])
 
 
 def _with(base: float, store: str, mods: "list[ModifierEntry]") -> float:

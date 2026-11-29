@@ -13,6 +13,8 @@ if TYPE_CHECKING:
 
 def check_retire(rules: "Rules", o: Outcome, where: str, trigger: bool) -> None:
     """retire_orders only in a trigger's outcome (`trigger`), each a declared card, none named twice."""
+    if not o.retire_orders:
+        return
     cards = {c.id for c in rules.cards}
     seen: set[str] = set()
     for c in o.retire_orders:
@@ -52,6 +54,8 @@ def check_one_leave_each(rules: "Rules") -> None:
 def check_casts(rules: "Rules", o: Outcome, where: str, once_only: bool) -> None:
     """Casts only in a trigger's or an answer's outcome (`once_only`), each with at least one lane, a declared ruled lane
     that is no group, and per pattern a card on that lane or none."""
+    if not o.casts:
+        return
     people = {d.id for d in rules.lanes if d.ruled and not d.pooled}
     cards = {c.id: c.lane for c in rules.cards}
     for c in o.casts:
