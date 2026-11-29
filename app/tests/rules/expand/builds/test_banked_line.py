@@ -11,7 +11,7 @@ from ashfall_app.engine.loop.rates import tapped_cards
 from ashfall_app.rules.checks.people.player_checks import unmarked
 from ashfall_app.rules.expand.convert import build_rules
 
-from tests.rules.expand.builds_world import HOUR, at, cards, completions, features, makers, opening_of, played, tap
+from tests.rules.expand.builds.builds_world import HOUR, at, cards, completions, features, makers, opening_of, played, tap
 
 LINE, STEP, MORNING = "t_line", "t_walk", 30 * HOUR
 STORES = ("t_cord", "t_stakes")

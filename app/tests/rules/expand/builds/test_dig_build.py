@@ -10,7 +10,7 @@ from ashfall_app.engine.loop.rates import tapped_cards
 from ashfall_app.rules.checks.people.player_checks import unmarked
 from ashfall_app.rules.expand.convert import build_rules
 
-from tests.rules.expand.builds_world import HOUR, at, cards, completions, features, opening_of, played, tap, told
+from tests.rules.expand.builds.builds_world import HOUR, at, cards, completions, features, opening_of, played, tap, told
 
 DIG, STEP, MORNING = "t_dig", "t_descend", 54 * HOUR
 LINES = {"t_l_dig_two": 2, "t_l_dig_four": 4}

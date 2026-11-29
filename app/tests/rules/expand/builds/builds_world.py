@@ -10,7 +10,7 @@ from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.expand.convert import condition
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "builds" / "builds.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "builds" / "builds.toml"
 HOUR = 3600
 
 
