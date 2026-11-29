@@ -212,3 +212,25 @@ def week_eight_dig(s: dict[str, State]) -> None:
     s["153_layers"] = s["152_second_floor"].then({"feature:dig_done", "project:into_the_dig", "feature:layers_seen",
                                                   "action:layers_clock"} | built("dig_hall", 6), drift_clock=1089,
                                                  drift_left=176, camp_clock=48)
+    week_eight_road(s)
+
+
+def week_eight_road(s: dict[str, State]) -> None:
+    """Day fifty-three (app/ashfall_app/rules/days/week_eight/day_fifty_three.toml) on `layers_clock` from B36 and
+    `camp_clock`: the causeway's third stage brings V13, its ninth V14, SB-face comes on `camp_clock`, B37 lands at A56's
+    finish, V15 six hours on `r4_clock`, and V16 at dusk 56, which night 56 follows."""
+    s["154_first_paces"] = s["153_layers"].then({"feature:causeway_third", "feature:paces_held"} | built("causeway", 3),
+                                                drift_clock=1093, drift_left=168, camp_clock=52, layers_clock=4)
+    s["155_sunk"] = s["154_first_paces"].then({"feature:stones_sunk", "project:flats_poles"} | built("causeway", 9),
+                                              drift_clock=1115, drift_left=124, camp_clock=74, layers_clock=26)
+    s["156_no_face"] = s["155_sunk"].then({"feature:face_told"}, drift_clock=1138, drift_left=78, camp_clock=97,
+                                          layers_clock=49)
+    s["157_far_side"] = s["156_no_face"].then({"feature:causeway_laid", "project:far_end", "feature:far_side",
+                                               "feature:n13_stays", "action:r4_clock"} | built("causeway", 12),
+                                              drift_clock=1141, drift_left=72, camp_clock=100, layers_clock=52)
+    s["158_far_lights"] = s["157_far_side"].then({"feature:far_lights"}, drift_clock=1147, drift_left=60, camp_clock=106,
+                                                 layers_clock=58, r4_clock=6)
+    s["159_wasp"] = s["158_far_lights"].then({"action:night_56", "feature:week_eight_end"}, drift_clock=1170, drift_left=14,
+                                             camp_clock=129, layers_clock=81, r4_clock=29)
+    s["159_night_56"] = s["159_wasp"].then(drift_clock=1171, drift_left=12, camp_clock=130, layers_clock=82, r4_clock=30,
+                                           night_56=20)

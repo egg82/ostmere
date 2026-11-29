@@ -3,6 +3,7 @@ camp fire's and the ridge's light, as one group."""
 from __future__ import annotations
 
 from day_eight import dayeight_layers as d8
+from day_fifty_three import dayfiftythree_layers as d53
 from day_eleven import dayeleven_layers as d11
 from day_forty_five import dayfortyfive_layers as d45
 from day_four import dayfour_layers as d4
@@ -29,4 +30,5 @@ def day_lights() -> list[Layer]:
         *d37.light_layers(),
         *d39.light_layers(),
         *d45.light_layers(),
+        *d53.light_layers(),
     ]

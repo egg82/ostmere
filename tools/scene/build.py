@@ -40,6 +40,7 @@ from day_forty_six import dayfortysix_layers as d46
 from day_fifty import dayfifty_layers as d50
 from day_fifty_one import dayfiftyone_layers as d51
 from day_fifty_two import dayfiftytwo_layers as d52
+from day_fifty_three import dayfiftythree_layers as d53
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -142,6 +143,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d38.made_layers(),
         *d39.made_layers(),
         *d52.made_layers(),
+        *d53.made_layers(),
         *d4.hang_layers(dayone.meat_on_rack()),
         *d22.world_layers(),
     ]
@@ -179,6 +181,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d50.figure_layers(),
         *d51.figure_layers(),
         *d52.figure_layers(),
+        *d53.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),

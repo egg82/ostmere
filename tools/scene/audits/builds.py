@@ -77,17 +77,16 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "road": ("road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2", "road_cloths"),
     "pipe": ("pipe_trench", *(f"pipe_{n}" for n in range(1, 11)), "forge_pit", "forge_coals"),
     "dig_hall": ("dig_1", "dig_2", "dig_3", "dig_stepped", "dig_ladder"),
+    "causeway": ("causeway_1", "causeway_2", "causeway_3", "flats_poles"),
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way", "mining_camp", "causeway"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way", "mining_camp"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
 (content/team/designs/week-four.md, week-five.md and week-six/week-six.md, Art); `lamp_way` runs through the galleries under
 the far hill, which no stamp kind fits (week-seven/week-seven.md, Art); `bind_book` is a book handed to a person, which
-the journal shows, not the camp; `mining_camp` is at the spring under the far hill, a map stamp (week-eight/week-eight.md, Art);
-`causeway` until the art item draws the causeway's start at the map's edge (week-eight/week-eight.md, Art), which
-moves it to BUILDS."""
+the journal shows, not the camp; `mining_camp` is at the spring under the far hill, a map stamp (week-eight/week-eight.md, Art)."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
 """Builds with no scene state today, held so the check stays on for the rest: may only shrink."""
@@ -114,6 +113,7 @@ PELTS = "the layer is the pelt store's stock (`store:pelt`), shown while the sto
 TALLY = "the town's tally board: the content reads it again in a later chapter (`B12`), so it is not outgrown"
 PIT = "a dug pit stays dug: nothing in the content fills it"
 SNARES = "the snare line is worked all game: day sixteen's `reset_snares` sets it again"
+CAUSEWAY = "the causeway is the way across the flats that B37 opens, which nothing in the content takes up"
 PIPE = "the pipe carries the seam's heat up into the forge at its end (B29), which nothing in the content takes down"
 KEPT: Mapping[str, str] = {
     "tally_board": TALLY,
@@ -126,6 +126,7 @@ KEPT: Mapping[str, str] = {
     "snare_4": SNARES,
     "pipe": PIPE,
     "dig_hall": PIT,
+    "causeway": CAUSEWAY,
 }
 """Builds that stay up, and why."""
 

@@ -31,11 +31,14 @@ FLAT = frozenset({
     "cellar_1", "cellar_2", "cellar_3", "cellar_4", "road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2",
     "road_cloths", "yard_tracks", "horizon_steam", "horizon_lid", "stars_37", "stars_42", "pipe_trench", *(f"pipe_{n}" for n in range(1, 11)),
     "yard_crack", "yard_seam", "dig_1", "dig_2", "dig_3", "dig_stepped", "dig_ladder",
+    "causeway_1", "causeway_2", "causeway_3",
 })
 """Lie on the ground or are the backdrop: drawn first, in manifest order, under everything that stands."""
 
-OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "fog_still_3", "ash_drift", "smoke_plume", "wood_steam", "ash", "ridge_light"})
-"""Not things in the scene (an ungraded layer with a blend, a light, is one too): drawn last, in manifest order."""
+OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "fog_still_3", "ash_drift", "smoke_plume", "wood_steam", "ash", "ridge_light",
+                     "wasp_window"})
+"""Not things in the scene (an ungraded layer with a blend, a light, is one too), and the wasp, a speck that must lie over
+the lit window it sits in: drawn last, in manifest order."""
 
 
 def unplaced_glows(entries: Sequence[Entry | Layer]) -> list[str]:

@@ -274,7 +274,7 @@ unlocks = [
 # lays a stage as stone comes in (D-119). Its stages' beats and its step are day fifty-three's.
 [[cards]]
 id = "causeway"
-site = { no_site = "the flats' edge is past the scene's edge until the art item draws the causeway's start" }
+site = { layer = "causeway_1" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_causeway"
@@ -333,7 +333,7 @@ outcome = { stores = [{ store = "charts", items = 1 }] }
 # Three charts for good: every causeway stage a quarter less time (a work entry of 13333 is a rate of a third more).
 [[cards]]
 id = "mark_flats"
-site = { no_site = "the flats' edge is past the scene's edge until the art item draws the causeway's start" }
+site = { layer = "causeway_1" }
 only_player = "story"
 presentation = "action"
 label_key = "c_mark_flats"
@@ -492,7 +492,7 @@ whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no
 
 [[cards]]
 id = "flats_poles"
-site = { no_site = "the flats' edge is past the scene's edge until the art item draws the causeway's start" }
+site = { layer = "flats_poles" }
 only_player = "story"
 presentation = "action"
 label_key = "c_flats_poles"
