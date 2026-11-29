@@ -1,4 +1,4 @@
-"""A side's or a threat's strength now: its base under the entries aimed at it (design/fights.txt, "FIGHTS")."""
+"""A side's or a threat's strength now: its base under the entries aimed at it (design/combat/fights.txt, "FIGHTS")."""
 from ..unlocks.gates import base_stack
 from ..modifiers.modifiers import SideStrength, ThreatStrength
 from ..core.rules import Rules

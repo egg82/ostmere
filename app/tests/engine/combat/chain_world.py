@@ -1,4 +1,4 @@
-"""A small world for a working's chain (engine design/spells.txt, "SPELLS"): one standing fight on a group threat and
+"""A small world for a working's chain (engine design/combat/spells.txt, "SPELLS"): one standing fight on a group threat and
 one hands card whose completions resolve chains on it. The fight runs `per_hour` whole fights an hour, so its fought
 tally is exact at whole multiples of 3600 / per_hour seconds."""
 from dataclasses import replace

@@ -249,7 +249,7 @@ Totals (rows 1-37): 236 planted, 202 red at once, 34 survived a pass: 21 killed,
                   [unlocked] cases of test_a_dead_entry_whose_until_cannot_fall_settles_at_once); i equivalent: the pop
                   stays pending at that instant until no entry settles, so one per pop drops the same entries. The
                   property test alone is red for c.
-48 offer kinds  the kind's answer verb AnswerKind (design/offer-kinds.txt, "OFFER KINDS", invariants 98-105; test_cards_offer_kinds.py). Wrong engines to
+48 offer kinds  the kind's answer verb AnswerKind (design/offers/offer-kinds.txt, "OFFER KINDS", invariants 98-105; test_cards_offer_kinds.py). Wrong engines to
                 plant one at a time, each at the verb's two places: where the engine decides it can act and is dead, and where it
                 applies it. All thirteen planted (m as its four validation checks, l as its two): each is killed by the tests
                 named in brackets. h cannot be planted on the order's own verb, because evaluation sees the AnswerOffer it

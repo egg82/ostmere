@@ -1,4 +1,4 @@
-"""A chain is no chance and no clock (engine/design/spells.txt, "SPELLS": Determinism, Same instant; invariants 81, 189),
+"""A chain is no chance and no clock (engine/design/combat/spells.txt, "SPELLS": Determinism, Same instant; invariants 81, 189),
 written blind from that part alone."""
 import random
 

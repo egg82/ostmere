@@ -1,5 +1,5 @@
 """Repeating taps: a lane whose rules would start the same card again at each of its completions runs that card as a
-rate, its work with no limit, so its completions cost no instant (design/repeating-taps.txt, part "REPEATING TAPS").
+rate, its work with no limit, so its completions cost no instant (design/orders/repeating-taps.txt, part "REPEATING TAPS").
 
 The settle, run at the end of every instant, decides which taps repeat; the watch events mark the one change of a
 lane's task that nothing else would (an earlier rule's card turning ready while the lane is busy)."""
@@ -22,7 +22,7 @@ from ..loop.work import blocker, land
 def may_repeat(card: CardDef) -> bool:
     """A card whose landing does nothing a rate would miss: uncapped (no COMPLETION), no inputs or drains (no
     threshold read at each landing), no tap line, and off the hands (a landing there lets the mix run for the
-    instant), and no chain (each landing resolves one: design/spells.txt, "SPELLS")."""
+    instant), and no chain (each landing resolves one: design/combat/spells.txt, "SPELLS")."""
     return (card.lane != HANDS and card.cap is None and not card.inputs and not card.drains and not card.lines
             and card.chain is None)
 
@@ -76,7 +76,7 @@ def _limited(save: Save, card: CardId, limit: int | None) -> Save:
 
 def watch_events(save: Save, rules: Rules) -> list[Event]:
     """While a lane repeats, a READY at the ready_at of each card a true order earlier than the first one tapping the
-    lane's card would tap on that lane, unlocked, not completed and blocked (design/repeating-taps.txt, "What can end a task")."""
+    lane's card would tap on that lane, unlocked, not completed and blocked (design/orders/repeating-taps.txt, "What can end a task")."""
     found: list[Event] = []
     ix = index(rules)
     for ls in save.lanes:

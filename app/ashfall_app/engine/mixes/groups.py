@@ -1,5 +1,5 @@
 """A group's crew at run time: who is in a pooled lane, who of them is free, and a group card's share times its crew
-(design/groups.txt, "GROUPS (pooled lanes)", "How a group's split runs"). mixruns._town_entries is the one reader."""
+(design/people/groups.txt, "GROUPS (pooled lanes)", "How a group's split runs"). mixruns._town_entries is the one reader."""
 from dataclasses import dataclass
 
 from ..people.gone import is_left

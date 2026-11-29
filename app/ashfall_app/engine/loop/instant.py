@@ -1,8 +1,8 @@
 """Resolving one instant: handle events in (kind, sequence) order until none is pending, evaluating orders and the
-queue whenever a latch changed or the queue popped, and clearing pauses whenever the running mix changed (design/cards.txt,
+queue whenever a latch changed or the queue popped, and clearing pauses whenever the running mix changed (design/cards/cards.txt,
 "Order mix"). Once the instant's firings reach the cap, evaluation is suspended for the rest of it and a CascadeLimit
 is recorded; events still resolve. Once nothing is pending and evaluation has ended, the settle decides which lanes
-repeat their tap (retap.py, design/repeating-taps.txt "REPEATING TAPS"), which may land one and start the loop again."""
+repeat their tap (retap.py, design/orders/repeating-taps.txt "REPEATING TAPS"), which may land one and start the loop again."""
 from dataclasses import replace
 
 from ..orders import retap

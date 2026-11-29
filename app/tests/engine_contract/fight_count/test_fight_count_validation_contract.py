@@ -1,4 +1,4 @@
-"""Who may make a fighting trip's count (engine/design/fights.txt, "A fighting trip's count" and "Tally stores"): the card's
+"""Who may make a fighting trip's count (engine/design/combat/fights.txt, "A fighting trip's count" and "Tally stores"): the card's
 fight, and the outcome of a card with no fight. Every other maker is refused, each paired with the control that makes a
 spare store the same way and is valid. Written blind from that part alone."""
 from collections.abc import Callable

@@ -1,4 +1,4 @@
-"""What a chain adds to the read model and the codec (engine/design/spells.txt, "SPELLS": Read model, Codec, Rebase;
+"""What a chain adds to the read model and the codec (engine/design/combat/spells.txt, "SPELLS": Read model, Codec, Rebase;
 invariants 188, 191), written blind from that part alone."""
 from dataclasses import replace
 

@@ -77,7 +77,7 @@ class WorkingEntry(Entry):
     link: str = "none"
     tithe: int | None = None
     chain: ChainEntry | None = None
-    """A working that resolves a chain of a group threat's due fights at each completion (engine design/spells.txt)."""
+    """A working that resolves a chain of a group threat's due fights at each completion (engine design/combat/spells.txt)."""
     while_running: list[WhileRunningEntry] = []
     """Sides the working holds while it runs, as a card's."""
     site: SiteEntry | None = None

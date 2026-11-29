@@ -1,4 +1,4 @@
-Wrong implementations of a leave (engine design/leaves.txt, "LEAVES", invariants 148-155; week-three plan, items 4 and 5) and of
+Wrong implementations of a leave (engine design/people/leaves.txt, "LEAVES", invariants 148-155; week-three plan, items 4 and 5) and of
 the retired chores beside it (invariants 142-147), to plant one at a time in a scratch copy; a test written blind from
 those parts alone must go red for each. Rows are claimed by `@kills(row)` markers on the tests of leaves_world.py's and
 retire_world.py's suites: test_leaves_*.py and test_retire_*.py. Record each run below the list as MUTANTS_drains.txt

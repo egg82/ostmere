@@ -58,7 +58,7 @@ JOURNAL
       engine/design/, "Rebase").
 
   Engine: UnlockKind gains entry (its id an EntryId) and note (a NoteId), ordinary kinds (not PRESENT_ONLY); engine
-  design/core.txt, "Unlocks", lists them. The engine never reads them. Gates read
+  design/core/core.txt, "Unlocks", lists them. The engine never reads them. Gates read
   them as any unlock (subject "unlocked" with unlock_kind entry or note), so a gate on several entries is one Unlocked
   condition each, and no count store mirrors them.
 
