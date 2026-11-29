@@ -27,7 +27,11 @@ requires = [
   { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "split_back", value = 1 },
   { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
 ]
-outcome = { line_keys = ["l_v9_1", "l_v9_2", "l_dig_shown"], unlocks = [{ unlock_kind = "feature", id = "hall_marked" }, { unlock_kind = "card", id = "dig_hall" }] }
+[triggers.outcome]
+line_keys = ["l_v9_1", "l_v9_2", "l_dig_shown"]
+unlocks = [{ unlock_kind = "feature", id = "hall_marked" }, { unlock_kind = "card", id = "dig_hall" }]
+doings = ["n43"]
+whereabouts = [{ person = "n43", layer = "figure_n43_at_the_ruin" }]
 
 # dig_hall: six stages from stakes and charwood, both with uncapped makers (D-291); tallow and scrap are left out, having
 # none. The player's hands on the walls, so no twin. Stage 2 is V10, stage 5 V12, the last shows A55. Run by its order

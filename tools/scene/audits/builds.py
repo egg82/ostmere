@@ -76,18 +76,18 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "midden": ("midden_pit",),
     "road": ("road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2", "road_cloths"),
     "pipe": ("pipe_trench", *(f"pipe_{n}" for n in range(1, 11)), "forge_pit", "forge_coals"),
+    "dig_hall": ("dig_1", "dig_2", "dig_3", "dig_stepped", "dig_ladder"),
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way", "mining_camp", "dig_hall",
-                                      "causeway"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way", "mining_camp", "causeway"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
 (content/team/designs/week-four.md, week-five.md and week-six/week-six.md, Art); `lamp_way` runs through the galleries under
 the far hill, which no stamp kind fits (week-seven/week-seven.md, Art); `bind_book` is a book handed to a person, which
 the journal shows, not the camp; `mining_camp` is at the spring under the far hill, a map stamp (week-eight/week-eight.md, Art);
-`dig_hall` and `causeway` until the art item draws the dig by the ruin's stone and the causeway's start at the map's
-edge (week-eight/week-eight.md, Art), which moves them to BUILDS."""
+`causeway` until the art item draws the causeway's start at the map's edge (week-eight/week-eight.md, Art), which
+moves it to BUILDS."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
 """Builds with no scene state today, held so the check stays on for the rest: may only shrink."""
@@ -125,6 +125,7 @@ KEPT: Mapping[str, str] = {
     "snare_3": SNARES,
     "snare_4": SNARES,
     "pipe": PIPE,
+    "dig_hall": PIT,
 }
 """Builds that stay up, and why."""
 

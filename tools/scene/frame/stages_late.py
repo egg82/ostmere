@@ -191,3 +191,24 @@ def week_eight_camp(s: dict[str, State]) -> None:
                                                   drift_left=280, knot_clock=20)
     s["148_the_trade"] = s["147_elder_word"].then({"project:go_to_elder", "feature:warm_trade", "action:vent_breath",
                                                    "action:camp_clock"}, drift_clock=1041, drift_left=272, knot_clock=24)
+    week_eight_dig(s)
+
+
+def week_eight_dig(s: dict[str, State]) -> None:
+    """Day fifty-two (app/ashfall_app/rules/days/week_eight/day_fifty_two.toml) on `camp_clock` from B35: V9 marks the hall
+    and shows the dig, O-split asks at the gate and is answered, `dig_hall`'s second stage brings V10, V11 shows the road
+    and Lucy's ladder is lashed, the fifth stage brings V12, and B36 lands at A55's finish on the morning of day 53."""
+    marked = s["148_the_trade"].then({"feature:split_back", "feature:hall_marked"}, drift_clock=1051, drift_left=252,
+                                     camp_clock=10)
+    s["149_hall_stood_here"] = marked
+    s["149_split_asks"] = marked.then(built("dig_hall", 1), drift_clock=1055, drift_left=244, camp_clock=14)
+    s["150_first_floor"] = s["149_split_asks"].then({"answered:o_split", "answer:o_split_food", "joined:n45", "joined:n46",
+                                                     "feature:first_floor"} | built("dig_hall", 2), drift_clock=1059,
+                                                    drift_left=236, camp_clock=18)
+    s["151_flats"] = s["150_first_floor"].then({"feature:road_shown", "project:dig_ladder"} | built("dig_hall", 3),
+                                               drift_clock=1063, drift_left=228, camp_clock=22)
+    s["152_second_floor"] = s["151_flats"].then({"chip:camp_choked"} | built("dig_hall", 5), drift_clock=1073, drift_left=208,
+                                                camp_clock=32)
+    s["153_layers"] = s["152_second_floor"].then({"feature:dig_done", "project:into_the_dig", "feature:layers_seen",
+                                                  "action:layers_clock"} | built("dig_hall", 6), drift_clock=1089,
+                                                 drift_left=176, camp_clock=48)
