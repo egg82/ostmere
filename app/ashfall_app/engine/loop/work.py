@@ -68,7 +68,7 @@ def tappable(save: Save, rules: Rules, card: CardId) -> bool:
 
 def ready(save: Save, rules: Rules, card: CardId) -> bool:
     """A tap now by an order or the queue would begin a ready completion: tappable and no blocker."""
-    return tappable(save, rules, card) and blocker(save, rules, card) is None
+    return tappable(save, rules, card) and not unmet_conditions(save, rules, card)
 
 
 def tap_seconds(save: Save, rules: Rules, card: CardId) -> int | None:
@@ -100,7 +100,7 @@ def tap(save: Save, rules: Rules, verb: TapCard, by_player: bool) -> Save:
         if by_player:
             raise InvalidVerbError(refusal)
         return save
-    if blocker(save, rules, verb.card) is not None:
+    if unmet_conditions(save, rules, verb.card):
         return save
     lane = index(rules).cards[verb.card].lane
     speed = tap_speed(save, rules, verb.card) if lane == HANDS else None
