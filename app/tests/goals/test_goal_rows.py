@@ -50,7 +50,7 @@ def running(r: Rules, s: Save, shares: dict[str, int]) -> Save:
 
 
 def plank_goal(target: int) -> g.Goal:
-    return g.Goal(kind=g.GoalKind.STORE, store=str(PLANK), card=None, skill=None, target=target, value=None, at=None, feeds=[])
+    return g.Goal(kind=g.GoalKind.STORE, store=str(PLANK), card=None, skill=None, target=target, value=None, at=None, feeds=[], stopped=False)
 
 
 def rows(r: Rules, s: Save, goals: list[g.Goal] | None = None) -> list[g.GoalRow]:
@@ -147,5 +147,5 @@ def test_a_skill_at_its_top_level_has_no_row() -> None:
     r, s = world(logs=40)
     s = e.advance(running(r, s, {"chop": BP}), r, s.time + 11 * 3600)
     assert e.view(s, r).skills[0].level == 3, "control: the curve's last level"
-    story = g.Goal(kind=g.GoalKind.LEVEL, store=None, card=None, skill="k", target=4, value=None, at=None, feeds=[])
+    story = g.Goal(kind=g.GoalKind.LEVEL, store=None, card=None, skill="k", target=4, value=None, at=None, feeds=[], stopped=False)
     assert rows(r, s, [story]) == []

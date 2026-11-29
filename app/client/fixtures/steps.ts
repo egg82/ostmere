@@ -32,7 +32,7 @@ import type { GroupsPhase } from "./game/town/groups";
 import type { TownPhase } from "./game/town/town";
 
 export type Phase = "start" | "standing" | "mid" | "covered" | "firstmix" | "greyed" | "full" | "capfull" | "orderlist" | "rulemix" | "written" | "redrule" | "away"
-  | "restoffer" | "restrule" | "restaway" | "rulestab" | "ruleoffer" | "ruleon" | "repeattap" | "repeatswitch" | "alone" | "aloneDone" | "dry" | "drystore" | "fullpause" | "askheld" | "trip" | "tripmix" | "goals" | "goalsearly" | "held" | "heldstint" | "heldstaged" | DayOnePhase | DayTwoPhase | FightsPhase | JournalPhase | TownPhase | GroupsPhase | PrestigePhase | ChroniclePhase | SincePhase | AsksPhase | LedgerPhase | GuardsPhase | FeelPhase;
+  | "restoffer" | "restrule" | "restaway" | "rulestab" | "ruleoffer" | "ruleon" | "repeattap" | "repeatswitch" | "alone" | "aloneDone" | "dry" | "drystore" | "fullpause" | "askheld" | "trip" | "tripmix" | "goals" | "goalsearly" | "goalsstopped" | "held" | "heldstint" | "heldstaged" | DayOnePhase | DayTwoPhase | FightsPhase | JournalPhase | TownPhase | GroupsPhase | PrestigePhase | ChroniclePhase | SincePhase | AsksPhase | LedgerPhase | GuardsPhase | FeelPhase;
 
 export const PHASES: readonly Phase[] = ["start", "standing", "mid", "covered", "firstmix", "greyed", "full", "capfull", "orderlist", "rulemix", "written", "redrule", "away",
   "restoffer", "restrule", "restaway", "rulestab", "ruleoffer", "ruleon", "repeattap", "repeatswitch", "alone", "aloneDone", "dry", "drystore"];
@@ -308,12 +308,14 @@ function variant(phase: Phase, view: View, at: number): View {
   if (phase === "held" || phase === "heldstint") return heldVariant(phase, view, at);
   if (phase === "full" || phase === "capfull") return { ...view, ledger: view.ledger.map((l) => (l.store === "wood" ? store(at, "wood", 40, 300, 40, false) : l)) };
   if (phase === "trip" || phase === "tripmix") return tripVariant(phase, view, at);
+  if (phase === "goalsstopped") return { ...view, goals: [   // the wait line's clock stopped with no dry store, ahead of a running one
+    { kind: "clock", store: "wood", card: null, skill: null, target: 30 * Q, value: { start: at, start_value: 14 * Q, rate: 0, limit: null }, at: null, feeds: [], stopped: true }] };
   if (phase === "goals") return { ...view, goals: [   // a story beat's marks: a card, a line, a skill row; and the wait line (game/story/story.ts)
-    { kind: "card", store: null, card: "look", skill: null, target: 1, value: null, at: null, feeds: [] },
-    { kind: "store", store: "wood", card: null, skill: null, target: 30 * Q, value: { start: at, start_value: 14 * Q, rate: 0, limit: null }, at: null, feeds: [] },
-    { kind: "level", store: null, card: null, skill: "foraging", target: 3, value: null, at: null, feeds: [] },
-    { kind: "fight", store: "hurt", card: "far_hunt", skill: null, target: 3 * Q, value: { start: at, start_value: Q, rate: 0, limit: null }, at: null, feeds: [] },
-    { kind: "clock", store: null, card: null, skill: null, target: 0, value: null, at: at + 2 * 3600 + 10 * 60, feeds: ["wood"] }] };
+    { kind: "card", store: null, card: "look", skill: null, target: 1, value: null, at: null, feeds: [], stopped: false },
+    { kind: "store", store: "wood", card: null, skill: null, target: 30 * Q, value: { start: at, start_value: 14 * Q, rate: 0, limit: null }, at: null, feeds: [], stopped: false },
+    { kind: "level", store: null, card: null, skill: "foraging", target: 3, value: null, at: null, feeds: [], stopped: false },
+    { kind: "fight", store: "hurt", card: "far_hunt", skill: null, target: 3 * Q, value: { start: at, start_value: Q, rate: 0, limit: null }, at: null, feeds: [], stopped: false },
+    { kind: "clock", store: null, card: null, skill: null, target: 0, value: null, at: at + 2 * 3600 + 10 * 60, feeds: ["wood"], stopped: false }] };
   if (phase === "restoffer" || phase === "restrule" || phase === "restaway" || phase === "rulestab") {
     const tired = phase !== "restaway";
     const resting = phase === "restrule" || phase === "rulestab";
@@ -330,8 +332,8 @@ export function fixtureStep(phase: Phase, at: number, kept: Kept = {}, decisions
   const mix = kept.mix ?? MIX;
   const covered = phase === "covered" || phase === "orderlist" || phase === "rulemix" || phase === "written" || phase === "restoffer" || phase === "restrule" || phase === "restaway" || phase === "rulestab";
   const view = phase === "goalsearly" ? { ...standing(at), goals: [   // a store with no line yet, and the wait stopped on a dry store
-    { kind: "store" as const, store: "stone", card: null, skill: null, target: 3 * Q, value: { start: at, start_value: Q, rate: 0, limit: null }, at: null, feeds: [] },
-    { kind: "clock" as const, store: null, card: null, skill: null, target: 0, value: null, at: null, feeds: ["wood"] }] }
+    { kind: "store" as const, store: "stone", card: null, skill: null, target: 3 * Q, value: { start: at, start_value: Q, rate: 0, limit: null }, at: null, feeds: [], stopped: false },
+    { kind: "clock" as const, store: null, card: null, skill: null, target: 0, value: null, at: null, feeds: ["wood"], stopped: true }] }
     : phase === "aloneDone" ? { ...base(at), cards: [], completed: [{ card: "stand", completions: 1 }] } : phase === "firstmix" || phase === "away" ? firstMix(at) : phase === "start" || phase === "alone" ? base(at) : phase === "standing" ? standing(at) : variant(phase, mid(at, mix, covered, planOf(phase, kept)), at);
   // mid's first line is written by the first card ("stand"): on that card when the player's tap of it led here
   const midLines = lines(at, "line.3", "line.4").map((l, i) => (i === 0 ? { ...l, card: "stand" } : l));

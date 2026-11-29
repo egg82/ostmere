@@ -1,7 +1,7 @@
 // The wait line (contract/goals/goals.txt, "Goals"; decisions.md, "Progress is stated, never hinted"): when a story beat waits on the
 // clock alone, or on a card's fights lost, one line of plain text at the top of the deck says so: "Something new", the
 // fights lost against the count a card's beat waits on, a hidden store's count the content says to state, the time left, and the store whose running dry stops the
-// clock, whose line carries the story mark. It names no beat. Not a card and not a control: nothing to tap or focus.
+// clock (or "not running" for a stopped one no dry store explains), whose line carries the story mark. It names no beat. Not a card and not a control: nothing to tap or focus.
 // Gone while no story beat waits on either.
 import type { Goal, View } from "../../api/types";
 import { sample } from "../../game/page/clock";
@@ -14,6 +14,7 @@ export class WaitLine {
   readonly root = el("p", "wait-line");
   private at: number | null = null;
   private feed: string | null = null;
+  private stopped = false;
   private fights: Goal[] = [];
   private count: Goal | null = null;
 
@@ -27,6 +28,7 @@ export class WaitLine {
     this.fights = fights;
     this.at = clock?.at ?? null;
     this.feed = clock?.feeds[0] ?? null;
+    this.stopped = clock?.stopped ?? false;
     this.count = clock !== null && clock.store !== null && clock.value !== null ? clock : null;
   }
 
@@ -37,7 +39,8 @@ export class WaitLine {
     const title = text.get(UI.nextUnnamed);
     const store = this.feed === null ? "" : catalog.storeLabel(this.feed);
     const left = this.at === null ? "" : text.fill(UI.goalIn, { d: format.duration(Math.max(0, this.at - t)) });
-    const feed = this.feed === null ? "" : text.fill(this.at === null ? UI.goalPaused : UI.goalWhile, { store });
+    const feed = this.feed !== null ? text.fill(this.stopped ? UI.goalPaused : UI.goalWhile, { store })
+      : this.stopped ? text.get(UI.goalStopped) : "";
     const lost = this.fights.map((g) => text.fill(UI.goalLost, {
       card: catalog.cardLabel(g.card ?? ""), n: format.amount(g.value ? sample(g.value, t) : 0, g.target),
     }));
