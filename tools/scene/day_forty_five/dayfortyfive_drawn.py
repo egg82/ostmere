@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import random
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageFilter
 
 from day_eleven.dayeleven_poses import kid
 from day_one.dayone_world import blank_mask, soft
@@ -21,8 +21,10 @@ CRACK: tuple[tuple[int, int], ...] = ((537, 340), (543, 314), (538, 290), (548, 
 """The crack's line, from the foot of the forge's right side up through the open yard to the palisade's foot, between
 the pipe's bracket and the watch ring."""
 TOWN = "hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/tilesets/"
-WINDOW_GLASS = (TOWN + "tileB_town.png", (224, 150, 240, 160))
-"""The kit's small window, its frame and four panes."""
+WINDOW_GLASS = ("................", "................", "................", "...bbbbbbbbbb...", "...bsssbbssss...",
+                "...bsssbbssss...", "...bsssbbssss...", "................", "................", "................")
+"""The kit's small window (its frame and four panes) as a 1x map of its panes: `b` is glass, `s` the shine on it. The
+lights are drawn without the sheets, as the others are, so the glass is written out here."""
 WINDOW_AT = (650, 178)
 """The window's top-left on the hall's west end wall, under the eave, between the figure at the corner and the door."""
 CHEST = (TOWN + "tileB_inside.png", (80, 48, 97, 65))
@@ -99,12 +101,11 @@ def seam() -> Image.Image:
 def window() -> Image.Image:
     """The window's panes alight: the kit window's glass, warm, for a screen blend, the frame and a cross of glazing
     bars left clear so the wall's own wood shows as them; a faint spill of light round it."""
-    sheet, box = WINDOW_GLASS
-    src = kit.up(kit.load(sheet).crop(box)).convert("RGBA")
-    r, _, b, a = src.split()
-    blue = ImageChops.multiply(kit.point(ImageChops.subtract(b, r), lambda v: 255 if v > 40 else 0), a)
-    shine = ImageChops.multiply(blue, kit.point(b, lambda v: 255 if v > 230 else 0))
-    glass = Image.new("RGBA", src.size, (255, 190, 96, 235))
+    size = (len(WINDOW_GLASS[0]) * 2, len(WINDOW_GLASS) * 2)
+    white, clear = (255, 255, 255, 255), (0, 0, 0, 0)
+    blue = kit.up(kit.pixels(list(WINDOW_GLASS), {"b": white, "s": white})).getchannel("A")
+    shine = kit.up(kit.pixels(list(WINDOW_GLASS), {"b": clear, "s": white})).getchannel("A")
+    glass = Image.new("RGBA", size, (255, 190, 96, 235))
     glass.paste((255, 222, 150, 235), mask=shine)
     glass.putalpha(kit.point(blue, lambda v: 235 if v else 0))
     box = glass.getbbox()
@@ -113,8 +114,8 @@ def window() -> Image.Image:
     glass.paste((0, 0, 0, 0), (mid_x - 1, box[1], mid_x + 1, box[3]))
     glass.paste((0, 0, 0, 0), (box[0], mid_y - 1, box[2], mid_y + 1))
     out = canvas()
-    spill = Image.new("RGBA", (src.width + 16, src.height + 16))
-    spill.paste((255, 150, 60, 70), (8, 8, 8 + src.width, 8 + src.height))
+    spill = Image.new("RGBA", (size[0] + 16, size[1] + 16))
+    spill.paste((255, 150, 60, 70), (8, 8, 8 + size[0], 8 + size[1]))
     out.alpha_composite(spill.filter(ImageFilter.GaussianBlur(4)), (WINDOW_AT[0] - 8, WINDOW_AT[1] - 8))
     out.alpha_composite(glass, WINDOW_AT)
     return out
