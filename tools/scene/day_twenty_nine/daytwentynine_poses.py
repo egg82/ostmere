@@ -31,14 +31,14 @@ def n2_on_the_roof() -> Image.Image:
     return person(N2, "down", ON_THE_ROOF, drop=ROOF_CROUCH, held=[(tool, 8, -tool.height + 4)])
 
 
-def _fiddle() -> Image.Image:
+def fiddle() -> Image.Image:
     return kit.grade(cut(*LUTE), sat=0.6, mul=(1.0, 0.95, 0.88), bright=0.95, contrast=1.05)
 
 
 def fiddling(who: Who, facing: str, feet: tuple[float, float], seated: bool = True) -> Image.Image:
     """A person playing: the fiddle up at the shoulder and, sat, the cloth it was wrapped in across the knee."""
-    fiddle = _fiddle() if facing == "left" else ImageOps.mirror(_fiddle())
-    held = [(fiddle, 4 if facing != "left" else -fiddle.width - 4, -fiddle.height - (22 if seated else 34))]
+    up = fiddle() if facing == "left" else ImageOps.mirror(fiddle())
+    held = [(up, 4 if facing != "left" else -up.width - 4, -up.height - (22 if seated else 34))]
     if seated:
         cloth = kit.resize(hide(), (hide().width * 2 // 5, hide().height // 4))
         held.insert(0, (cloth, 0, -cloth.height - 8))

@@ -16,6 +16,11 @@ class State:
         return State((self.facts - frozenset(drop)) | frozenset(add), tuple({**dict(self.stores), **stores}.items()))
 
 
+def built(card: str, n: int) -> set[str]:
+    """The facts of a staged build's first `n` pushes."""
+    return {f"pushes:{card}@{k}" for k in range(1, n + 1)}
+
+
 def holds(cond: str | None, state: State) -> bool:
     """The page's rule (app/client/src/scene/conditions.ts) over a composite's State."""
     if cond is None or cond == "always":
