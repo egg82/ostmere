@@ -5,6 +5,7 @@ both rules declare, drop the old store, and run on (engine design/savefile/saves
 
 Pushes advance each save one game day (the per-test ceiling, tests/conftest.py); the nightly tests-deep run sets
 SAVES_DAYS=30."""
+from functools import cache
 import os
 from pathlib import Path
 
@@ -30,11 +31,16 @@ def todays(shipped_ruleset: ShippedRuleset) -> Rules:
     return shipped_ruleset.rs.rules
 
 
+@cache
+def changed_rules() -> Rules:
+    return to_rules(changed_opening())
+
+
 @pytest.fixture(scope="module")
 def changed() -> Rules:
     """The change's Rules, built in setup: it re-parses and merges every content file, so it grows with each chapter and
     belongs to the fixture's own ceiling and not to the first test that reads it."""
-    return to_rules(changed_opening())
+    return changed_rules()
 
 
 def text(path: Path) -> str:

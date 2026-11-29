@@ -14,21 +14,21 @@ from ashfall_app.engine.savefile.codec import save_from_json
 from ashfall_app.engine.savefile.manifest import read_manifest
 from ashfall_app.engine.savefile.rebase import rebased
 from ashfall_app.engine.unlocks.unlocks import unlock_key
-from tests.saves.builds.test_golden import GOLDEN, changed, text
+from tests.saves.builds.test_golden import GOLDEN, changed_rules, text
 
 ROOTS = StoreId("roots")
 LATE = sorted((GOLDEN / f"f{FORMAT}").glob("*end*.json"))
 
 
 def _shaped(path: Path) -> Save:
-    return rebased(text(path), changed(), ignore)[0]
+    return rebased(text(path), changed_rules(), ignore)[0]
 
 
 @pytest.mark.parametrize("path", LATE, ids=lambda p: p.stem)
 def test_the_reshaped_save_carries_unlocked_xp_and_fired_over(path: Path):
     envelope = json.loads(text(path))
     manifest, saved = read_manifest(envelope["manifest"]), save_from_json(envelope["save"])
-    shaped, rules = _shaped(path), changed()
+    shaped, rules = _shaped(path), changed_rules()
     assert saved.unlocked and any(s.xp.start_value for s in saved.skills) and any(saved.fired)
     assert shaped.unlocked == tuple(sorted((u for u in saved.unlocked if u != Unlock(UnlockKind.STORE, ROOTS)), key=unlock_key))
     xp = {s.skill: s for s in saved.skills}
