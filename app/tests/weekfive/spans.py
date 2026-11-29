@@ -46,7 +46,8 @@ def hours_under_one(saves: Sequence[Save], rules: Rules, store: StoreId) -> floa
 
 @dataclass(frozen=True)
 class Rounds:
-    """A standing fight's rounds (whole items of its tallies) over some stretches."""
+    """A standing fight's rounds (items of its tallies, which grow by fractions) over some stretches; a share lost is
+    printed once a whole round was fought."""
 
     fought: float = 0.0
     lost: float = 0.0
@@ -55,7 +56,7 @@ class Rounds:
         return Rounds(self.fought + fought, self.lost + lost)
 
     def text(self) -> str:
-        share = f"{self.lost / self.fought:.0%}" if self.fought else "-"
+        share = f"{self.lost / self.fought:.0%}" if self.fought >= 1 else "-"
         return f"{self.fought:.1f} fought, {self.lost:.1f} lost ({share})"
 
 
