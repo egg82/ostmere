@@ -62,7 +62,7 @@ def purge(conn: Connection, now: datetime) -> int:
 
 
 def listed(conn: Connection, account_id: int, now: datetime) -> Games:
-    held = rows.deleted_of(conn, account_id, now - KEPT)
-    return Games(saves=tuple(info(r) for r in rows.saves_of(conn, account_id)),
+    live, held = rows.games_of(conn, account_id, now - KEPT)
+    return Games(saves=tuple(info(r) for r in live),
                  deleted=tuple(Deleted(info=info(r), deleted_at=r.deleted_at, purge_at=r.deleted_at + KEPT)
                                for r in held if r.deleted_at is not None))
