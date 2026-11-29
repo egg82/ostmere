@@ -27,7 +27,6 @@ from day_two.daytwo import cut
 from day_two.daytwo_poses import Who, person
 from draw.kit import FORT, T
 from draw.parts import FLICKER
-from audits.builds import ROOFED
 from frame.output import Layer
 from cast.people_hall import INDOORS
 from draw.place import BY_FIRE, SEAT, WATCH
@@ -100,8 +99,7 @@ def people_layers(walls: Image.Image) -> list[Layer]:
         Layer(id="figure_n3_pulled_rows", img=_carrying(BEDS_PATH), when="store:rows_black_left"),
         Layer(id="figure_n4_in_the_sun", img=person(N4, "up", SUN_EDGE), when=w["sun"]),
         Layer(id="figure_n2_at_warm_edge", img=person(N2, "right", WARM_EDGE), when=w["deer"]),
-        Layer(id="hall_lit", flicker=FLICKER, img=made15.door_light(0.7), when=f"action:table&{ROOFED}|{INDOORS}",
-              blend="screen", ungraded=True),
+        Layer(id="hall_lit", flicker=FLICKER, img=made15.door_light(0.7), when=INDOORS, blend="screen", ungraded=True),
         Layer(id="figure_n3_at_pot", img=person(N3, "left", POT_LEFT), when=w["pot"]),
         Layer(id="figure_n2_hauling_in", img=_hauled(walls), when="store:ashwood_trips", until="store:ashwood_trips@2"),
         Layer(id="figure_n3_at_racks", img=person(N3, "left", RACKS), when="running:n3_wash_meat|mix:n3_wash_meat"),

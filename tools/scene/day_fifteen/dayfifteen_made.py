@@ -114,15 +114,15 @@ def _doorway() -> tuple[int, int, int, int]:
 
 
 def door_light(strength: float) -> Image.Image:
-    """The hall lit from inside, for a screen blend: the doorway's opening filled with the fire's light, brightest at
-    the floor, and that light thrown out onto the ground before the wall, the camp fire's falloff at a smaller reach.
-    The kept wall has no window, so the doorway is all that shows it."""
+    """The hall lit from inside, for a screen blend: a glow rising in the doorway's dark from the middle of its floor,
+    as from a hearth within, gone before the lintel and the jambs, and that light thrown out onto the ground before the
+    wall, the camp fire's falloff at a smaller reach. The kept wall has no window, so the doorway is all that shows it."""
     x0, y0, x1, y1 = _doorway()
     foot = ((x0 + x1) / 2, y1)
-    mask = kit.radial(canvas().size, foot, 2.0 * kit.T, int(255 * strength), 0, squash=0.6)
+    mask = kit.radial(canvas().size, foot, 2.0 * kit.T, int(200 * strength), 0, squash=0.6)
     ImageDraw.Draw(mask).rectangle((0, 0, mask.width, HALL[1] - STONES_H // 2 - 1), fill=0)
     mask = mask.filter(ImageFilter.GaussianBlur(1.5))
-    inside = kit.radial(mask.size, foot, 1.4 * (y1 - y0), int(255 * min(1.0, strength * 1.5)), 40)
+    inside = kit.radial(mask.size, foot, 0.9 * (y1 - y0), int(220 * strength), 0)
     opening = Image.new("L", mask.size)
     opening.paste(inside.crop((x0, y0, x1, y1)), (x0, y0))
     light = Image.new("RGBA", mask.size, (*FIRELIGHT, 255))
