@@ -10,8 +10,10 @@ from day_two.daytwo_poses import Who, person
 from frame.output import Layer
 from cast.people_moments import ARRIVALS, SHEETS, SINGERS
 
-REAPERS: dict[str, Who] = {"n8": SINGERS[0], "n9": SINGERS[1], "n10": SINGERS[2], "n12": ARRIVALS["n12"]}
-"""Women in a red dress, a blue one and a purple hood, and a woman in a red dress: the crew that reaps the beds."""
+REAPERS: dict[str, Who] = {"n8": SINGERS[0], "n9": SINGERS[1], "n10": SINGERS[2], "n12": ARRIVALS["n12"],
+                           "n27": ARRIVALS["n27"], "n28": ARRIVALS["n28"]}
+"""Women in a red dress, a blue one and a purple hood, a woman in a red dress, and the pair from the north: the crew that
+reaps the beds."""
 COOKS: dict[str, Who] = {
     "n14": ARRIVALS["n14"], "n15": ARRIVALS["n15"],
     **{n: ARRIVALS[n] for n in ("n16", "n17", "n18", "n19")},
@@ -25,7 +27,8 @@ HEARTH_REAPERS = {"n8", "n10"}
 """The two of the reapers who work in the hearth crew; the others reap with the field crew."""
 FISH = "n14"
 """The one of them whose first job there is the fish (the answer's card); the rest are on the stew."""
-REAP_AT = {n: (626.0 + 40 * i, 418.0) for i, n in enumerate(REAPERS)}
+REAP_AT = {n: (626.0 + 40 * i, 418.0) for i, n in enumerate(("n8", "n9", "n10", "n12"))} | {"n27": (586.0, 418.0), "n28": (546.0, 418.0)}
+"""Along the beds' lower edge, the pair from the north on from its left end (the right end is the scene's edge)."""
 COOK_AT: dict[str, tuple[float, float, str]] = {
     "n16": (106, 298, "right"), "n17": (112, 366, "right"),
     "n15": (356, 320, "up"), "n18": (400, 346, "up"), "n19": (306, 380, "up"),

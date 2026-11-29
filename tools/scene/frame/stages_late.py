@@ -43,6 +43,7 @@ def week_six(s: dict[str, State]) -> None:
     s["106_lift_woken"] = s["105_drum"].then({"project:lift", "feature:lift_woken", "feature:ward_spent"} | built("lift", 6),
                                              clear_clock=513)
     day_thirty_seven(s)
+    day_thirty_eight(s)
 
 
 def day_thirty_seven(s: dict[str, State]) -> None:
@@ -57,3 +58,18 @@ def day_thirty_seven(s: dict[str, State]) -> None:
     s["108_lamps_down"] = s["108_dusk_37"].then(clear_clock=551, night_37=20)
     s["110_names"] = s["108_lamps_down"].then({"feature:names_heard"}, {"chip:frosted"}, clear_clock=559)
     s["111_warm"] = s["110_names"].then({"feature:warm_met", "action:pipe_clock"}, clear_clock=563)
+
+
+def day_thirty_eight(s: dict[str, State]) -> None:
+    """Day thirty-eight (app/ashfall_app/rules/days/week_six/day_thirty_eight.toml), on the camp as B27 left it: P7's trench
+    and its stages laid, the pair from the north at the gate and then at the beds, the stone things and the gallery off
+    the scene. The pipe's last stages are day thirty-nine's."""
+    pipe = s["111_warm"].then({"feature:pipe_found"} | built("forge_pipe", 1), clear_clock=567, pipe_clock=4)
+    s["112_glass_pipe"] = pipe
+    s["113_keeper"] = pipe.then({"feature:keeper_seen", "project:trench"} | built("forge_pipe", 3), clear_clock=574, pipe_clock=11)
+    s["113_steam"] = s["113_keeper"].then({"feature:pipe_10h"}, meals=600)
+    s["113_steam_reaping"] = s["113_steam"].then({"answered:o_steam", "answer:o_steam_food", "joined:n27", "joined:n28",
+                                                  "running:g_field_reap"}, clear_clock=576, pipe_clock=13)
+    s["114_set_down"] = s["113_steam_reaping"].then({"feature:walker_set_down"} | built("forge_pipe", 5), {"running:g_field_reap"},
+                                                   clear_clock=588, pipe_clock=25)
+    s["115_gallery"] = s["114_set_down"].then({"feature:keepers_met"} | built("forge_pipe", 6), clear_clock=596, pipe_clock=33)

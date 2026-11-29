@@ -31,6 +31,7 @@ from day_thirty_one import daythirtyone_layers as d31
 from day_thirty_three import daythirtythree_layers as d33
 from day_thirty_six import daythirtysix_layers as d36
 from day_thirty_seven import daythirtyseven_layers as d37
+from day_thirty_eight import daythirtyeight_layers as d38
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -146,6 +147,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d15.made_layers(),
         *d29.made_layers(),
         *d31.made_layers(),
+        *d38.made_layers(),
         *d4.hang_layers(dayone.meat_on_rack()),
         *d22.world_layers(),
     ]
@@ -209,6 +211,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d31.figure_layers(),
         *d33.figure_layers(),
         *d36.figure_layers(),
+        *d38.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),
