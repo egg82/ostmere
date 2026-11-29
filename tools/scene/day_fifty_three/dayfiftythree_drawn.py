@@ -1,7 +1,7 @@
 """Day fifty-three's drawn things: the causeway's start at the scene's edge, laid out over the slurry of the flats' edge a
 stretch at a time, the poles along that edge, the lights low on the far hill, and the wasp in the dry room's lit window.
 The causeway's stone is the castle sheet's cobbles in the seam stone's grey, the wasp the animals sheet's bee shrunk to a
-thumb's length and dulled. Drawn are the slurry and the bare poles, which no sheet has, and the lights, a single grain at
+thumb's length and dulled, written out so the light pass reads no sheet. Drawn are the slurry and the bare poles, which no sheet has, and the lights, a single grain at
 that distance as the lift head's are.
 
 Story spoilers (content/team/week-eight/week-eight.md, Art): never shown to the owner."""
@@ -36,12 +36,14 @@ LIGHTS = ((-34, 3), (-30, 2), (-27, 3))
 """The far hill's lights (art half grain, from the column's foot): a few low points well left of the lift head's lamps,
 so the two never read as one."""
 LIGHT, HALO = (255, 196, 120), (220, 120, 54)
-BEE = ("TimeFantasyAnimals2/TimeFantasyAnimals2/1x/bee.png", (0, 36, 26, 72))
-"""The bee's side-on frame, flying left."""
-WASP = (6, 5)
-"""Its size on the scene: a thumb's length against the window's panes."""
-WASP_GRADE = kit.Grade(sat=0.55, mul=(1.0, 0.92, 0.75), bright=0.7, contrast=1.15)
-"""The bee's yellow taken down to a paper wasp's duller amber."""
+WASP = (".abc.", ".def.", "ghijk")
+"""The animals sheet's side-on bee shrunk to a thumb's length (5 by 3) and dulled to a paper wasp's amber, written out
+pixel by pixel from that cut, as the dry room's window glass is: the lights are drawn without the sheets."""
+WASP_KEY = {"a": (53, 62, 61, 255), "b": (123, 117, 96, 255), "c": (119, 115, 93, 255), "d": (53, 55, 50, 255),
+            "e": (115, 124, 113, 255), "f": (94, 98, 86, 255), "g": (85, 73, 33, 255), "h": (123, 107, 42, 255),
+            "i": (67, 61, 39, 255), "j": (49, 36, 23, 255), "k": (47, 31, 21, 255)}
+WASP_AT = (WINDOW_AT[0] + 10, WINDOW_AT[1] + 11)
+"""On the lower left pane."""
 
 
 def slurry() -> Image.Image:
@@ -116,12 +118,6 @@ def far_lights() -> Image.Image:
 
 def wasp() -> Image.Image:
     """The wasp on the window's lower pane, as small as it is beside the glass."""
-    sheet, box = BEE
-    src = kit.grade(kit.load(sheet).crop(box), **WASP_GRADE)
-    bbox = src.getchannel("A").getbbox()
-    assert bbox is not None
-    small = kit.resize(src.crop(bbox), WASP, Image.Resampling.LANCZOS)
-    small.putalpha(kit.point(small.getchannel("A"), lambda v: 255 if v > 110 else 0))
     out = canvas()
-    put(out, small, WINDOW_AT[0] + 9, WINDOW_AT[1] + 11)
+    put(out, kit.pixels(list(WASP), WASP_KEY), *WASP_AT)
     return out
