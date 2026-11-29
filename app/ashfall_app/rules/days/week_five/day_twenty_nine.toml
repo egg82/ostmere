@@ -143,6 +143,10 @@ unlocks = [{ unlock_kind = "card", id = "first_run" }]
 id = "o_first_run_other"
 label_key = "a_job_no"
 cost_key = "a_first_run_other_cost"
+[offers.answers.echo]
+after_h = 12
+line_key = "l_echo_o_first_run_other"
+modifier = { target = "rate", id = "smoke_catch", flow = "make", store = "smoked", kind = "mul_bp", amount_bp = 10300, source = "o_first_run_other" }
 [offers.answers.outcome]
 doings = ["n1"]
 whereabouts = [{ person = "n1", no_scene = "finds someone to take the load out, never named; the run is two hidden hours off the scene" }]
@@ -388,6 +392,7 @@ l_pin = "story"
 l_first_run_ask = "story"
 l_first_run_yes = "story"
 l_first_run_other = "story"
+l_echo_o_first_run_other = "story"
 l_b22_1y = "story"
 l_b22_2y = "story"
 l_b22_3y = "story"
@@ -422,6 +427,7 @@ a_first_run_yes = "I'll take it"
 a_first_run_yes_cost = "the load, and an hour of your time"
 a_first_run_other_cost = "the load"
 l_first_run_yes = "you said you would. you load the cart."
+l_echo_o_first_run_other = "what went out with the run is missed at the rack, and the next catch is hung with more care."
 l_first_run_other = "Lucy finds someone to take it."
 c_first_run = "Take the cart out"
 up_first_run = "the post's first load"
