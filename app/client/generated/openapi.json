@@ -2072,8 +2072,8 @@
       "BlockedBy": {
         "type": "string",
         "enum": [
-          "mix_paused",
-          "mix_spent"
+          "paused",
+          "spent"
         ],
         "title": "BlockedBy"
       },
@@ -6282,12 +6282,17 @@
           "store": {
             "type": "string",
             "title": "Store"
+          },
+          "resume_at": {
+            "type": "integer",
+            "title": "Resume At"
           }
         },
         "type": "object",
         "required": [
           "why",
-          "store"
+          "store",
+          "resume_at"
         ],
         "title": "RuleBlocked"
       },

@@ -734,7 +734,7 @@ export interface components {
          * BlockedBy
          * @enum {string}
          */
-        BlockedBy: "mix_paused" | "mix_spent";
+        BlockedBy: "paused" | "spent";
         /**
          * Blocker
          * @description The first unmet precondition, as the condition that would make it ready; ready_at null: not by itself.
@@ -2161,6 +2161,8 @@ export interface components {
             why: components["schemas"]["BlockedBy"];
             /** Store */
             store: string;
+            /** Resume At */
+            resume_at: number;
         };
         /**
          * RuleChange

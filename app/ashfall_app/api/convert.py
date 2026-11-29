@@ -150,7 +150,7 @@ def view(save: e.Save, v: e.View, sources: Mapping[tuple[str, str], Source] | No
         order_states=[w.OrderState(s.value) for s in v.order_states],
         order_guards=[[w.OrderGuard(on=g.on, lets_go=g.lets_go) for g in gs] for gs in v.order_guards],
         order_doing=list(v.order_doing),
-        order_blocked=[None if b is None else w.RuleBlocked(why=w.BlockedBy(b.why.value), store=b.store) for b in v.order_blocked]
+        order_blocked=[None if b is None else w.RuleBlocked(why=w.BlockedBy(b.why.value), store=b.store, resume_at=b.resume_at) for b in v.order_blocked]
                       or [None] * len(save.orders),
         order_dry=list(order_dry) or [None] * len(save.orders),
         orders=[order(o) for o in save.orders],

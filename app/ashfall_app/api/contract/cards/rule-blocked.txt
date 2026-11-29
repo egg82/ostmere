@@ -1,10 +1,11 @@
 RULE BLOCKED (engine orders/blocked.py; View.order_blocked)
-  view.order_blocked[i] is null or {why, store} for orders[i]; the engine decides, the client only words it. It is set for
-  a rule that is on (its condition holds, no guard lets it) whose actions are all taps, none of which can act now, when the
-  first of them whose card runs in the running mix (hands or town) holds a Pause: that card's input `store` ran dry, and a
-  tap of it is refused until the store is back (the same Pause the tap's refusal reads). order_states[i] stays `on`.
-  why is mix_paused (the store may come back) or mix_spent (nothing in play can make it again).
-  - null otherwise: a rule that is off, a rule whose tap is refused for another reason, a rule of a switch_mix or an
-    answer.
-  THE CLIENT MAY: under a rule with order_blocked[i] set, one quiet line, ui.rule.mix_paused {store} or
-  ui.rule.mix_spent {store} (store the label). It states a fact; it names no fix.
+  view.order_blocked[i] is null or {why, store, resume_at} for orders[i]; the engine decides, the client only words it. It is
+  set for a rule that is on (its condition holds, no guard lets it) whose actions are all taps, none of which runs or can act
+  now, when the first of them holds a dry Pause: that card's input `store` ran dry, and a tap of it is refused until the
+  store is back at `resume_at` (the Pause loop.work.refusing_pause returns, the one the tap's refusal reads). The pause may
+  be a running mix's or one left on the card itself; the rule's own state stays `on`.
+  why is paused (the store may come back) or spent (nothing in play can make it again: engine spent_stores).
+  - null otherwise: a rule that is off, a rule that is running or can act through one of its actions, a rule whose tap is
+    refused for another reason, a rule of a switch_mix or an answer.
+  THE CLIENT MAY: under a rule with order_blocked[i] set, one quiet line, ui.rule.waits_store {store} or ui.rule.waits_spent
+  {store} (store the label). It states a fact; it names no fix.

@@ -46,10 +46,10 @@ export function dryWords(catalog: Catalog, order: Order, dry: RuleDry | null): s
   return catalog.text.fill(dry.holding ? UI.ruleStuck : UI.ruleUnfed, slots);
 }
 
-/** What a rule that is on and taps nothing says (View.order_blocked): its card is paused in the running mix; null for none. */
+/** What a rule that is on and taps nothing says (View.order_blocked): a dry pause holds its card; null for none. */
 function blockedWords(catalog: Catalog, blocked: RuleBlocked | null | undefined): string | null {
   if (!blocked) return null;
-  return catalog.text.fill(blocked.why === "mix_spent" ? UI.ruleMixSpent : UI.ruleMixPaused, { store: catalog.storeLabel(blocked.store) });
+  return catalog.text.fill(blocked.why === "spent" ? UI.ruleWaitsSpent : UI.ruleWaitsStore, { store: catalog.storeLabel(blocked.store) });
 }
 
 /** What a rule with fallbacks that is on runs: "on now · {action}" past its first, "on now · nothing it lists can start

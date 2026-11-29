@@ -68,9 +68,9 @@ const kept = (hash.get("kept") ?? "").split(",").filter((l) => l.length > 0);
 const dryOf = (v: View, holding: boolean): View => ({ ...v, order_dry: v.orders.map((o, i) => (!holding || v.order_states[i] === "on" ? (o.then.kind === "switch_mix" ? { store: "stone", holding } : null) : null)) });
 const stuck = hash.has("stuck");
 // #blocked stands in for the server's View.order_blocked (contract/cards/rule-blocked.txt, "Rule blocked"; tested in
-// tests/engine_contract/town_mix/test_town_mix_blocked.py): each task rule that is on has its card paused in the running mix, #blocked=spent for good.
+// tests/engine_contract/town_mix/test_town_mix_blocked.py): each task rule that is on has its card held by a dry pause, #blocked=spent for good.
 const blockedOf = (v: View): View => ({ ...v, order_blocked: v.orders.map((o, i) => (v.order_states[i] === "on" && o.then.kind === "tap_card"
-  ? { why: hash.get("blocked") === "spent" ? "mix_spent" : "mix_paused", store: "stone" } : null)) });
+  ? { why: hash.get("blocked") === "spent" ? "spent" : "paused", store: "stone", resume_at: 5 * Q } : null)) });
 // #manydone: every card of the content finished, for the Book's Done page at its fullest.
 const manyDone = (v: View): View => (hash.has("manydone") ? { ...v, completed: fixtureContent.card_infos.map((c) => ({ card: c.card, completions: 3 })) } : v);
 // #shares: the first rule's levels as shares of the cap (down to a quarter, until three quarters), the second's until

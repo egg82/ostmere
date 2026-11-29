@@ -223,7 +223,7 @@ class View(BaseModel):
     """order_doing[i]: the index in the rule's actions (then, then or_else) of the one it runs now: its lane runs
     that card for this rule, or the running mix is that mix by this rule; else null."""
     order_blocked: list[RuleBlocked | None]
-    """order_blocked[i]: a rule that is on and taps nothing because its card is paused in the running mix: why, and the store
+    """order_blocked[i]: a rule that is on and taps nothing because a dry pause holds its card: why, the store
     it waits for (contract/cards/rule-blocked.txt, "Rule blocked"); else null."""
     order_dry: list[RuleDry | None]
     """order_dry[i]: a store rule whose mix is, or may be, short of an input (contract/goals/dry-rules.txt, "Dry rules"); else null."""
