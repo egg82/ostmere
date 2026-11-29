@@ -6,18 +6,18 @@ grade is in frame/grades.py; the shaft and its build are off the scene (`builds.
 Story spoilers (content/team/week-six/week-six.md, Art): never shown to the owner."""
 from __future__ import annotations
 
+from day_forty_three.dayfortythree_layers import STILL_THREE
 from day_thirty_six import daythirtysix_poses as poses
 from frame.output import Layer
 
 CLEAR_TWO = "feature:clear_two"
-"""X1, the Clear's second turn. The column stands until the Still's turn, which week seven's chapter adds as its
-`until`."""
+"""X1, the Clear's second turn. The column stands until the Still's turn (W1), when the lid takes its place."""
 WRAP = f"{CLEAR_TWO}&store:clear_clock@505..509"
 """SL42 (`t_fiddle_wrapped` at `clear_clock` 505) and its next hours: n14 and n15 at the fire with the fiddle."""
 
 
 def world_layers() -> list[Layer]:
-    return [Layer(id="horizon_steam", img=poses.steam_column(), when=CLEAR_TWO)]
+    return [Layer(id="horizon_steam", img=poses.steam_column(), when=CLEAR_TWO, until=STILL_THREE)]
 
 
 def figure_layers() -> list[Layer]:
