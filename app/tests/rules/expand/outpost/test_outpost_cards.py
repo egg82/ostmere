@@ -13,7 +13,7 @@ from ashfall_app.engine import BP, QUANTITY_SCALE, CardId, Rules, Save, WhileRun
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.saves.ruleset import ruleset
 
-from tests.rules.expand.outpost_world import HOUR, LANES, cards, features, only_joining, opening_of, played, rules_of
+from tests.rules.expand.outpost.outpost_world import HOUR, LANES, cards, features, only_joining, opening_of, played, rules_of
 
 QUARRY_CARDS = ("o_quarry", "o_n_o_quarry", "o_crew_o_quarry")
 STEP = 'when = { test = "at_least", subject_kind = "card_count", id = "o_camp", value = 3 }'

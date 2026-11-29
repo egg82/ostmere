@@ -10,7 +10,7 @@ import pytest
 from ashfall_app.engine import BP, QUANTITY_SCALE as Q, RATE_SCALE, Rules, Save, UnlockKind, advance, view
 from ashfall_app.rules.expand.convert import build_rules
 
-from tests.rules.expand.outpost_world import HOUR, opening_of, played, rules_of, stored
+from tests.rules.expand.outpost.outpost_world import HOUR, opening_of, played, rules_of, stored
 
 TWO = ("o_b_o_watch", "o_c_o_watch")
 STEPLESS = (6, 9)

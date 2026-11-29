@@ -10,7 +10,7 @@ from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.expand.convert import build_rules, condition
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "outpost" / "outpost.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "outpost" / "outpost.toml"
 HOUR = 3600
 LANES = ("o_a", "o_b", "o_c")
 ANCHOR_JOIN = 'id = "o_join_{}"\nwhen = {{ test = "after_time", value = 0 }}'

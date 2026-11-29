@@ -1,4 +1,4 @@
-# A test chapter, merged onto the opening alone (tests/rules/expand/test_outpost_cards.py and test_standing_raid.py): a
+# A test chapter, merged onto the opening alone (tests/rules/expand/outpost/test_outpost_cards.py and test_standing_raid.py): a
 # staged hands build whose third stage unlocks a feature, a standing raid on a side and its watch town cards, and whose last
 # stage opens the outpost's cards, a glowing step on a morning clock and a map stamp. Three people may be cast as a role
 # the watch is left out on; a fourth is a named lane, a fifth the member of a crew of one kind. Not story: the ids and
