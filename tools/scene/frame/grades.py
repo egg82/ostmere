@@ -121,6 +121,10 @@ week eight's turn ends it."""
 GRADES["drift_3"] = {**GRADES["drift"], "when": "feature:drift_three"}
 """Week eight's Drift (content/team/week-eight/week-eight.md, Art; D-302): week two's brown light from V1 (`drift_three`),
 later in the list than night 49 so the turn's morning ends it."""
+GRADES["dusk_56"] = {**GRADES["dusk_30"], "when": "action:night_56"}
+GRADES["night_56"] = {**GRADES["night_30"], "when": "store:night_56@20"}
+"""Night 56 (D-302), the week's last and the Drift's own night, as nights 30 and 35, from dusk's standing action
+(day_fifty_three.toml `night_56`); week nine's turn ends it. The far hill's glow is the art item's."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

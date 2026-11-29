@@ -1,0 +1,370 @@
+# Day fifty-three: from B36 through V13, SL54 and V14 (the causeway's stages), SB-face and O-price to A56 and B37, then
+# the night's list, V15 and V16 at dusk 56, week eight's last chapter, as data merged after
+# week_eight/day_fifty_two.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec:
+# content/team/week-eight/week-eight.md, "Day fifty-three" and "The night (night 56)"; numbers: week-eight-numbers.md.
+# Its moments run on layers_clock (from B36), on P10's stages, on camp_clock (from B35), on r4_clock (from B37) and on
+# the calendar.
+version = 1
+end_feature = "week_eight_end"
+
+# ---------- the chapter's clock ----------
+
+# Never drawn: game hours since B36. V13 reads it. Started on its own trigger, so an edit to B36 moves nothing here.
+[[stores]]
+id = "layers_clock"
+label_key = "store_layers_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "layers_clock"
+label_key = "action_layers_clock"
+makes = [{ store = "layers_clock", items_per_hour = 1 }]
+
+[[triggers]]
+id = "t_layers_clock"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "action", id = "layers_clock" }] }
+
+# ---------- P10's stages: V13, SL54 and V14 (week-eight plan item 12) ----------
+
+# The causeway's third stage, a fact V13 waits on beside its clock.
+[[triggers]]
+id = "t_causeway_third"
+when = { test = "at_least", subject_kind = "card_count", id = "causeway", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_shown", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "causeway_third" }] }
+
+# V13 at the third stage and four hours after B36, whichever is later, so a route that laid stone before the dig's
+# step never lands it beside B36.
+[[triggers]]
+id = "t_v13"
+when = { test = "at_least", subject_kind = "store", id = "layers_clock", value = 4 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "causeway_third", value = 1 }]
+outcome = { line_keys = ["l_v13_1", "l_v13_2"], unlocks = [{ unlock_kind = "feature", id = "paces_held" }] }
+
+# SL54 at the sixth stage, once V13 has landed, so the side beat never comes before the chapter's first.
+[[triggers]]
+id = "t_bedesman_stone"
+when = { test = "at_least", subject_kind = "card_count", id = "causeway", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "paces_held", value = 1 }]
+outcome = { line_keys = ["l_bedesman_stone"] }
+
+[[triggers]]
+id = "t_v14"
+when = { test = "at_least", subject_kind = "card_count", id = "causeway", value = 9 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "paces_held", value = 1 }]
+outcome = { line_keys = ["l_v14"], unlocks = [{ unlock_kind = "feature", id = "stones_sunk" }] }
+
+# ---------- SB-face and O-price (week-eight plan item 13, D-290, D-292) ----------
+
+# Four days on the trade's clock.
+[[triggers]]
+id = "t_face"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 96 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 }]
+outcome = { line_keys = ["l_face_1", "l_face_2"], unlocks = [{ unlock_kind = "feature", id = "face_told" }] }
+
+# The ending offer, two hours after SB-face: no kind, so no rule answers it and nothing waits on it. The ask's price is
+# on the trade card, with its source, before the tap; the stand's echo lands at a fixed eight hours. Each answer keeps
+# a feature the ending reads (beats.yaml, S-seam).
+[[offers]]
+id = "o_price"
+text_key = "o_price"
+gate = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 98 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "face_told", value = 1 }]
+line_keys = ["l_price_ask"]
+permanence_key = "o_price_permanence"
+
+[[offers.answers]]
+id = "o_price_ask"
+label_key = "a_price_ask"
+cost_key = "a_price_ask_cost"
+[offers.answers.outcome]
+line_keys = ["l_price_asked"]
+unlocks = [{ unlock_kind = "feature", id = "price_asked" }]
+modifiers = [
+  { target = "rate", id = "trade_warm", flow = "cost", store = "wraps_sewn", kind = "mul_bp", amount_bp = 15000, source = "o_price_ask" },
+  { target = "rate", id = "trade_warm", flow = "cost", store = "roots", kind = "mul_bp", amount_bp = 15000, source = "o_price_ask" },
+  { target = "rate", id = "trade_warm", flow = "cost", store = "clay", kind = "mul_bp", amount_bp = 15000, source = "o_price_ask" },
+]
+
+[[offers.answers]]
+id = "o_price_stand"
+label_key = "a_price_stand"
+cost_key = "a_price_stand_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_price_stood"
+modifier = { target = "work", id = "trade_warm", kind = "mul_bp", amount_bp = 10500, source = "o_price_stand" }
+[offers.answers.outcome]
+line_keys = ["l_price_stood"]
+unlocks = [{ unlock_kind = "feature", id = "price_stood" }]
+
+# ---------- A56 and B37 (week-eight plan item 12, D-295) ----------
+
+# The causeway laid (day fifty-two's t_causeway_laid) shows A56.
+[[triggers]]
+id = "t_far_end_shown"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "causeway_laid", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "far_end" }] }
+
+# A56: a story step on the hands, no odds (a beat never rolls); its one require is first light on day 55 (1304 h), so its
+# face draws the countdown and B37 lands on that morning on every route that has laid the causeway.
+[[cards]]
+id = "far_end"
+site = { no_site = "the causeway's far end is past the scene's edge, across the flats" }
+only_player = "story"
+presentation = "action"
+label_key = "c_far_end"
+upside_key = "up_far_end"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", value = 1136 }]
+
+# B37 at A56's finish, once B36 (D-295, not the spine's P10 alone). Its cost is time. R4's clock starts (its roster is
+# week nine's), n13_stays is the authored field week nine's R4 cards require at most 0, the stamp shows, and Camp 26
+# lifts on the card (below).
+[[triggers]]
+id = "t_b37"
+when = { test = "at_least", subject_kind = "card_count", id = "far_end", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_b37_1", "l_b37_2", "l_b37_3", "l_b37_4", "l_b37_5"]
+unlocks = [
+  { unlock_kind = "feature", id = "far_side" },
+  { unlock_kind = "feature", id = "n13_stays" },
+  { unlock_kind = "action", id = "r4_clock" },
+]
+
+# Never drawn: game hours since B37, R4's clock (D-138's region clocks). V15 reads it; week nine's roster runs on it.
+[[stores]]
+id = "r4_clock"
+label_key = "store_r4_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "r4_clock"
+label_key = "action_r4_clock"
+makes = [{ store = "r4_clock", items_per_hour = 1 }]
+
+[[places]]
+id = "p_causeway"
+stamp = "crossing"
+at = [1, 8]
+reveal = { unlock_kind = "feature", id = "far_side" }
+label_key = "place_causeway"
+
+# ---------- the Camp (D-300) ----------
+
+# Held at a "?" since day fifty, lifted by A56's finish: seam stone holds twice as much, for week nine's road.
+[[camp_levels]]
+at_items = 13200000
+pays_key = "camp_pays_26"
+pays_from = 12
+pays_to = 24
+held = true
+lifted_by = ["far_end"]
+line_keys = ["l_camp_26"]
+modifiers = [{ target = "cap", id = "seam_stone", kind = "mul_bp", amount_bp = 20000, source = "camp_26" }]
+
+# Held at a "?" past week eight's content, a goal on screen.
+[[camp_levels]]
+at_items = 14400000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- the night's list: V15 and V16 ----------
+
+# Six hours after B37, on R4's clock.
+[[triggers]]
+id = "t_v15"
+when = { test = "at_least", subject_kind = "store", id = "r4_clock", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "far_side", value = 1 }]
+outcome = { line_keys = ["l_v15"], unlocks = [{ unlock_kind = "feature", id = "far_lights" }] }
+
+# Dusk 56 at 1338 h on the calendar, a hidden clock the scene's night grade reads (day_forty_six.toml's night_49).
+[[stores]]
+id = "night_56"
+label_key = "store_night_56"
+cap_items = 20
+hidden = true
+clock = "night"
+
+[[standing]]
+id = "night_56"
+label_key = "action_night_56"
+makes = [{ store = "night_56", items_per_hour = 20 }]
+
+[[triggers]]
+id = "t_night_56"
+when = { test = "after_time", value = 4816800 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 }]
+outcome = { line_keys = ["l_night_56"], unlocks = [{ unlock_kind = "action", id = "night_56" }] }
+
+# V16 at dusk once V15 has landed: week eight's last beat, the chapter's end feature and the edge of written content. No
+# glowing step: the night arrives on its own. It names the scribe, so it reads B33's script_read, which only the scribe's
+# casting gives (cast_after.py).
+[[triggers]]
+id = "t_v16"
+when = { test = "after_time", value = 4816800 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "far_lights", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 },
+]
+outcome = { line_keys = ["l_v16_1", "l_v16_2"], unlocks = [{ unlock_kind = "feature", id = "week_eight_end" }] }
+
+# ---------- the book's pages (D-303) ----------
+
+# While the book is given, a page on the mornings of days 54, 55 and 56 on the season's clock, once B36 has landed.
+[[triggers]]
+id = "t_book_27"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1112 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 },
+]
+outcome = { line_keys = ["l_book_27"] }
+
+[[triggers]]
+id = "t_book_28"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1136 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 },
+]
+outcome = { line_keys = ["l_book_28"] }
+
+[[triggers]]
+id = "t_book_29"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1160 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 },
+]
+outcome = { line_keys = ["l_book_29"] }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b37"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b37" }
+first = { keys = ["n_day_b37"] }
+catchup = { keys = ["j_b37_catchup"] }
+late = { keys = ["j_b37_late"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "causeway_third"
+
+[[features]]
+id = "paces_held"
+
+[[features]]
+id = "stones_sunk"
+
+[[features]]
+id = "face_told"
+
+[[features]]
+id = "price_asked"
+
+[[features]]
+id = "price_stood"
+
+[[features]]
+id = "far_side"
+
+[[features]]
+id = "n13_stays"
+
+[[features]]
+id = "far_lights"
+
+[[features]]
+id = "week_eight_end"
+
+# ---------- text ----------
+
+[beat_lines]
+V13 = ["l_v13_1"]
+V14 = ["l_v14"]
+B37 = ["l_b37_1"]
+V15 = ["l_v15"]
+V16 = ["l_v16_1"]
+
+[line_kinds]
+l_v13_1 = "story"
+l_v13_2 = "story"
+l_bedesman_stone = "story"
+l_v14 = "story"
+l_face_1 = "story"
+l_face_2 = "story"
+l_price_ask = "story"
+l_price_asked = "story"
+l_price_stood = "story"
+l_echo_price_stood = "story"
+l_b37_1 = "story"
+l_b37_2 = "story"
+l_b37_3 = "story"
+l_b37_4 = "story"
+l_b37_5 = "story"
+l_camp_26 = "level"
+l_v15 = "story"
+l_night_56 = "story"
+l_v16_1 = "story"
+l_v16_2 = "story"
+l_book_27 = "story"
+l_book_28 = "story"
+l_book_29 = "story"
+
+[text]
+store_layers_clock = "hours since the dig"
+action_layers_clock = "Since the dig"
+l_v13_1 = "ten paces of stone hold on the slurry."
+l_v13_2 = "Lucy walks the stone, stamps twice, walks back."
+l_bedesman_stone = "the bedesman keeps both hands on the camp stone. it's warm."
+l_v14 = "the last stones have sunk to their tops. more rubble, more stone."
+l_face_1 = "{n44} tries to tell Lucy what his wife looked like."
+l_face_2 = "{n44} stops at the eyes. Lucy says nothing."
+o_price = "Lucy asks: should the elder be told to stop asking the town's people whose they are?"
+o_price_permanence = "Either answer stays for good."
+l_price_ask = "Lucy: should the elder stop asking guests whose they are?"
+a_price_ask = "Ask them not to"
+a_price_stand = "Let the custom stand"
+a_price_ask_cost = "{pct} on the trade's price, for good"
+a_price_stand_cost = "nothing"
+l_price_asked = "the elder's price goes up, and stays up."
+l_price_stood = "nobody says anything to the elder."
+l_echo_price_stood = "the elder asks the next carrier who waits at home."
+c_far_end = "Walk to the far end"
+up_far_end = "the causeway walked, out to the far side"
+l_b37_1 = "Lucy lays the last stone on the far side."
+l_b37_2 = "everybody walks out on the causeway."
+l_b37_3 = "{n13} stops at the first stone."
+l_b37_4 = "{n13} goes back to the fire, both feet still on the ash."
+l_b37_5 = "the towers are close enough to see windows."
+store_r4_clock = "hours across"
+action_r4_clock = "Hours across"
+place_causeway = "The causeway"
+camp_pays_26 = "seam stone holds {to}, was {from}"
+l_camp_26 = "the camp gets a second bin for seam stone."
+l_v15 = "low, steady lights on the far hill. the ash melts there."
+store_night_56 = "night"
+action_night_56 = "Night"
+l_night_56 = "dusk. ash falling, a glow past the flats."
+l_v16_1 = "a paper wasp lands on {scribe}'s table."
+l_v16_2 = "in the wasp's jaws, grey paper with a line of the old letters."
+l_book_27 = "{n13}'s book: ash in the water. strained it."
+l_book_28 = "{n13}'s book: lost my spoon in the ash. found it in the pot."
+l_book_29 = "{n13}'s book: the wind dropped at dusk. the pot ticked."
+n_day_b37 = "the road reached the far side, and everybody walked out to look at the towers"
+j_b37_catchup = "the road across the flats reached the far side"
+j_b37_late = "the road runs across the flats to the hill with the towers"

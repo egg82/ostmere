@@ -8277,6 +8277,12 @@
         "stakes"
       ],
       "wounds": []
+    },
+    {
+      "card": "far_end",
+      "makes": [],
+      "takes": [],
+      "wounds": []
     }
   ],
   "chips": [
@@ -10274,6 +10280,18 @@
       ]
     },
     {
+      "store": "layers_clock",
+      "made_by": []
+    },
+    {
+      "store": "r4_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_56",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -10487,6 +10505,10 @@
     },
     {
       "store": "echo_j_flats_poles_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_o_price_stand_clock",
       "made_by": []
     },
     {
