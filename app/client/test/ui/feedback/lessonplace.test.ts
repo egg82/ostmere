@@ -123,10 +123,10 @@ expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: bo
 
   const editor = rows(100, 215, 275, 330);   // the editor's name row above the bar, its rows below it
   const note = docked(editor);
-  expect("below and above the control each cover a control: the note docks above the editor's first row", [note.left, note.top], [16, 8]);
+  expect("below and above the control each cover a control: the note docks in the band just above the editor's first row", [note.left, note.top], [16, 32]);
   expect("and covers none of the editor's controls", editor.some((t) => meets(note, t)), false);
-  const nearer = docked([...rows(8), ...rows(100, 215, 275)]);   // the top band holds a control now: the bottom corner is the one left
-  expect("the top band taken: the bottom corner", [nearer.left, nearer.top], [16, 432]);
+  const nearer = docked([...rows(8), ...rows(100, 215, 275)]);   // the top band holds a control now: the band under the rows is the one left
+  expect("the top band taken: the free band under the last row, nearer than the bottom corner", [nearer.left, nearer.top], [16, 327]);
   expect("and covers none of the controls", [...rows(8), ...rows(100, 215, 275)].some((t) => meets(nearer, t)), false);
   const free = docked(rows(100));   // below the bar is clear: the note stays beside its control, no dock
   expect("a clear spot near the control: not docked", [free.left, free.top], [16, 208]);

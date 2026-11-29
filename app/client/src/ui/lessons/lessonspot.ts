@@ -20,7 +20,7 @@ const GUTTER_PX = 16;
    * window's gutters that covers no sibling of the control, not the card it sits in (then above or below that card), not the panel's tabs,
    * not the next step's control when it is already on show, and no control the player can tap. When every one of those covers
    * a control (a short window under an open editor), the note docks at a corner of the window (top or bottom, at the control's left,
-   * the left gutter or the right one): the nearest that covers none and not its own control. With none clear, the one that takes
+   * the left gutter or the right one, or the free band beside a control: an editor's empty space below its rows): the nearest that covers none and not its own control. With none clear, the one that takes
    * fewest taps, then covers least. */
 export function pickSpot({ target: r, card, w, h, vw, vh, covered, taps }: Surroundings): Spot {
   const across = Math.max(GUTTER_PX, Math.min(r.left, vw - w - GUTTER_PX));
@@ -39,8 +39,9 @@ export function pickSpot({ target: r, card, w, h, vw, vh, covered, taps }: Surro
   const clear = (s: Spot): boolean => hidden(s) === 0 && pressed(s) === 0;
   const room = spots.filter(fits);
   const corners: Spot[] = [across, GUTTER_PX, vw - w - GUTTER_PX].flatMap((left) => [{ left, top: GAP_PX }, { left, top: vh - GAP_PX - h }]);
+  const beside: Spot[] = [...covered, ...taps].flatMap((c) => [{ left: across, top: c.bottom + GAP_PX }, { left: across, top: c.top - GAP_PX - h }]);   // the free band between two controls, or past the last
   const away = (s: Spot): number => Math.hypot(s.left + w / 2 - r.left - r.width / 2, s.top + h / 2 - r.top - r.height / 2);
-  const docks = corners.filter((s) => fits(s) && !meets(s, r)).sort((a, b) => away(a) - away(b));
+  const docks = [...corners, ...beside].filter((s) => fits(s) && !meets(s, r)).sort((a, b) => away(a) - away(b));
   return room.find(clear) ?? (room.every((s) => pressed(s) > 0) ? docks.find(clear) : undefined) ?? room.find((s) => hidden(s) === 0)
     ?? room.sort((a, b) => pressed(a) - pressed(b) || hidden(a) - hidden(b))[0] ?? { left: across, top: Math.max(GUTTER_PX, r.top - GAP_PX - h) };
 }
