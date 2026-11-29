@@ -112,9 +112,9 @@ offered_after = { unlock_kind = "card", id = "hall" }
 # ---------- B13: the season's turn ----------
 
 # B13 at 336 h. What only the season brings draws a pool this turn fills (season_checks): the frost's hours, the beds'
-# growing hours, the wind off the roofs, the herd at the warm ground. No rate is raised. The last season's chore rules go
-# (D-126, retire_checks); their order cards come back while their chips show uncovered. The rime starts at 2, so it
-# reaches the chip's 12 at B13 + 10 h, T1's instant.
+# growing hours, the wind off the roofs, the herd at the warm ground. No rate is raised. The last season's chore rules
+# stay, unfired once their chips cannot show, until the chore returns (D-259). The rime starts at 2, so it reaches the
+# chip's 12 at B13 + 10 h, T1's instant.
 [[triggers]]
 id = "t_b13"
 season = true
@@ -133,7 +133,6 @@ unlocks = [
   { unlock_kind = "action", id = "frost" },
   { unlock_kind = "action", id = "roof_wind" },
 ]
-retire_orders = ["clear_roofs", "n2_clear_roofs", "peg_flaps", "n1_peg_flaps"]
 
 # Never drawn: the season's hours of frost left. B13 fills it; the frost draws it, so it ends at 504 h.
 [[stores]]

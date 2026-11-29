@@ -235,8 +235,8 @@ outcome = { modifiers = [{ target = "work", id = "walk_ashwood", kind = "mul_bp"
 # ---------- I1: the season's turn ----------
 
 # I1 at 504 h. What only the season brings draws a pool this turn fills (season_checks): the film's hours, the hour of
-# thaw that takes the last season's rime, the fish under the fog. No rate is raised. The Clear's chore rules go (D-154,
-# retire_checks), and the arrivals' count may run past 20 (D-164).
+# thaw that takes the last season's rime, the fish under the fog. No rate is raised. The Clear's chore rules stay,
+# unfired once the rime is gone, until the frost returns (D-259), and the arrivals' count may run past 20 (D-164).
 [[triggers]]
 id = "t_i1"
 season = true
@@ -254,7 +254,6 @@ unlocks = [
   { unlock_kind = "action", id = "thaw" },
 ]
 modifiers = [{ target = "cap", id = "arrivals", kind = "mul_bp", amount_bp = 20000, source = "t_i1" }]
-retire_orders = ["cover_beds", "n3_cover_beds", "warm_beds"]
 
 # Never drawn: the season's hours of settling ash left. I1 fills it; the settling draws it, so it ends at 672 h.
 [[stores]]
