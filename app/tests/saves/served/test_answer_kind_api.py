@@ -9,7 +9,7 @@ import pytest
 
 from ashfall_app import main
 from ashfall_app.db import saves as rows
-from ashfall_app.rules.schema import CHAPTERS, load_opening
+from ashfall_app.rules.schema import Opening, merge_chapters
 from tests.game_client import GameClient, game_client
 from tests.shipped_ruleset import ShippedRuleset
 
@@ -22,10 +22,10 @@ def order(kind: str, role: str) -> dict[str, object]:
 
 
 @pytest.fixture(scope="module")
-def kinded_rules() -> ShippedRuleset:
-    """The shipped chapters with the test chapter merged on: loaded, with its Ruleset and Game, once for the module's
+def kinded_rules(shipped_opening: Opening) -> ShippedRuleset:
+    """The session's shipped opening with the test chapter merged on: with its Ruleset and Game, once for the module's
     tests (the session's shipped rules are for the shipped opening only)."""
-    return ShippedRuleset(load_opening(chapters=(*CHAPTERS, FIXTURE)))
+    return ShippedRuleset(merge_chapters(shipped_opening, (FIXTURE,)))
 
 
 @pytest.fixture

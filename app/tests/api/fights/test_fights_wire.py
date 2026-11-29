@@ -12,6 +12,7 @@ from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
 from ashfall_app.rules.entries.fight_entries import SideEntry, ThreatEntry
 from ashfall_app.rules.schema import Opening, load_opening, to_rules
+from ashfall_app.saves.interface import Ruleset
 from ashfall_app.saves.ruleset import ruleset
 
 HAND, WOLF = e.SideId("hand"), e.ThreatId("wolf")
@@ -27,8 +28,13 @@ def shipped() -> Opening:
 
 
 @cache
+def shipped_rules() -> e.Rules:
+    return to_rules(shipped())
+
+
+@cache
 def rules() -> e.Rules:
-    base = to_rules(shipped())
+    base = shipped_rules()
     lost, fought, raid_lost = (e.StoreId(s) for s in ("dry_wood", "damp_wood", "stones"))
     cards = tuple(replace(c, fight=e.FightDef(HAND, WOLF, lost, loses=LOSES, wounds=WOUNDS)) if c.id == HUNT else c
                   for c in base.cards)
@@ -40,11 +46,18 @@ def rules() -> e.Rules:
     return replace(base, cards=cards, standing=standing, opening=unlocked, sides=(*base.sides, e.SideDef(HAND, 300)), threats=(*base.threats, e.ThreatDef(WOLF, 100)))
 
 
-def game_of(r: e.Rules) -> Game:
+@cache
+def fought() -> tuple[Opening, Ruleset]:
+    """The shipped content with the test's side and threat, and its ruleset: built once for every game."""
     o = shipped()
     o = o.model_copy(update={"sides": [*o.sides, SideEntry(id=HAND, label_key="side.hand", base=300)],
                              "threats": [*o.threats, ThreatEntry(id=WOLF, label_key="threat.wolf", base=100)]})
-    return Game(o, replace(ruleset(o, "test", 1), rules=r))
+    return o, ruleset(o, "test", 1)
+
+
+def game_of(r: e.Rules) -> Game:
+    o, rs = fought()
+    return Game(o, replace(rs, rules=r))
 
 
 @cache
@@ -67,7 +80,7 @@ def test_the_content_serves_the_sides_threats_and_each_runners_fight():
                         loss_pool=None, loss_notes=None, on_loss_key=None)
     assert [x.card for x in c.card_infos if x.fight == info] == ["gather_wood"]
     assert [x.action for x in c.standing_infos if x.fight == info] == ["chill"]
-    base = to_rules(shipped())   # control: nothing else carries one, beyond what the content ships
+    base = shipped_rules()   # control: nothing else carries one, beyond what the content ships
     real = sum(r.fight is not None for r in (*base.cards, *base.standing))
     assert sum(x.fight is not None for x in (*c.card_infos, *c.standing_infos)) == real + 2
 

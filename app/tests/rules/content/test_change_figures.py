@@ -8,17 +8,17 @@ import pytest
 from ashfall_app.api.world.content_models import Content
 from ashfall_app.api.service import Game
 from ashfall_app.rules.entries.entries import ModifierEntry
-from ashfall_app.rules.schema import Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
-from tests.rules.play.edited import Edit, edited, same
+from tests.rules.play.edited import Edit, edited
+from tests.shipped_ruleset import ShippedRuleset
 
 SLOTS = ("{pct}", "{pct_b}")
 
 
 @pytest.fixture(scope="module")
-def content() -> Content:
-    o = load_opening()
-    return Game(o, ruleset(o, "dev", 1)).content()
+def content(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> Content:
+    return shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs).content()
 
 
 def worded(content: Content) -> list[tuple[str, str, list[int]]]:
@@ -71,13 +71,13 @@ def test_a_camp_level_with_a_pct_slot_is_served_the_change(content: Content):
     assert all(lv.change_bp == [] for lv in levels if lv.held)
 
 
-def served_card_changes(card: str, data: Edit = same) -> list[int]:
+def served_card_changes(card: str, data: Edit) -> list[int]:
     o = edited(data=data)
     return {c.card: c.change_bp for c in Game(o, ruleset(o, "dev", 1)).content().card_infos}[card]
 
 
-def test_a_staged_build_is_served_the_change_its_stages_outcome_carries():
-    assert served_card_changes("palisade") == [5000]
+def test_a_staged_build_is_served_the_change_its_stages_outcome_carries(content: Content):
+    assert {c.card: c.change_bp for c in content.card_infos}["palisade"] == [5000]
 
 
 def modifier_removed(part: str) -> str:
@@ -123,13 +123,14 @@ def test_a_card_that_holds_entries_serves_them_and_the_rest_serve_none(content: 
     assert [c.card for c in content.card_infos if not c.kept and c.card == "stew"] == ["stew"]
 
 
-def test_a_kept_entry_names_its_slot_and_an_equal_unscaled_change_has_another(content: Content, shipped_opening: Opening):
+def test_a_kept_entry_names_its_slot_and_an_equal_unscaled_change_has_another(
+        content: Content, shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
     for c in (c for c in content.card_infos if c.kept):
         assert all(c.change_bp[k.slot] == k.amount_bp for k in c.kept), c.card
     o = shipped_opening
     same_amount = ModifierEntry(target="rate", id="x", flow="make", store="x", kind="add_bp", amount_bp=5000, source="x")
     cards = [c.model_copy(update={"outcome": c.outcome.model_copy(update={"modifiers": [same_amount]})}) if c.id == "n4_watch" else c
              for c in o.cards]
-    served = Game(o.model_copy(update={"cards": cards}), ruleset(o, "dev", 1)).content()
+    served = Game(o.model_copy(update={"cards": cards}), shipped_ruleset.rs).content()
     watch = next(c for c in served.card_infos if c.card == "n4_watch")
     assert (watch.change_bp, [k.slot for k in watch.kept]) == ([5000, 5000], [1, 1])

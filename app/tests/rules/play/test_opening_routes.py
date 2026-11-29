@@ -16,8 +16,8 @@ from ashfall_app.engine import (
     decide_logged, new_save, rules_digest, units,
 )
 from ashfall_app.main import create_app
-from ashfall_app.rules.schema import load_opening
-from ashfall_app.saves.ruleset import ruleset
+from ashfall_app.rules.schema import Opening
+from tests.shipped_ruleset import ShippedRuleset
 from tests.game_client import GameClient
 from tests.rules.play.playthrough import Player, opening_rules
 
@@ -36,9 +36,8 @@ def client() -> TestClient:
 
 
 @pytest.fixture(scope="module")
-def game_wire() -> Game:
-    o = load_opening()
-    return Game(o, ruleset(o, "dev", 1))
+def game_wire(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> Game:
+    return shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs)
 
 
 def tap(card: str) -> Json:

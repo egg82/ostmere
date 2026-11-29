@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.engine import Rules, Save, rebase
-from ashfall_app.rules.schema import load_opening, to_rules
 from tests.saves.catching_up.absence import advanced_counted
+from tests.shipped_ruleset import ShippedRuleset
 
 GOLDEN = Path(__file__).resolve().parent.parent / "golden"
 DAYS = 1
@@ -28,8 +28,8 @@ def _end_save() -> Path:
 
 
 @pytest.fixture(scope="module")
-def opening_rules() -> Rules:
-    return to_rules(load_opening())
+def opening_rules(shipped_ruleset: ShippedRuleset) -> Rules:
+    return shipped_ruleset.rs.rules
 
 
 @pytest.fixture(scope="module")
