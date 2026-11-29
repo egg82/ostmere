@@ -1,4 +1,4 @@
-"""A working's chain on a group threat (engine design/spells.txt, "SPELLS"): unit tests written beside the
+"""A working's chain on a group threat (engine design/combat/spells.txt, "SPELLS"): unit tests written beside the
 implementation, one per Accept case of week-five-plan item 6. The contract tests are written blind elsewhere (item 7)."""
 from collections.abc import Callable
 from dataclasses import replace

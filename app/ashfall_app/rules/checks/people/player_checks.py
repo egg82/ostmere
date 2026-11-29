@@ -35,7 +35,7 @@ def check_player_only(o: "Opening") -> None:
 
 def counted(c: "CardEntry", tallies: set[str]) -> list[tuple[str, int, int]]:
     """What a completion adds to the tally stores: its outcome's, and a fighting trip's count (its fight's `fought`,
-    one per completion, won or lost; engine design/fights.txt, "A fighting trip's count"): the count a trip and its twin
+    one per completion, won or lost; engine design/combat/fights.txt, "A fighting trip's count"): the count a trip and its twin
     share."""
     count = [] if c.fight is None or c.fight.fought not in tallies else [(c.fight.fought, 1, 1)]
     return sorted([*((a.store, a.items, a.every) for a in c.outcome.stores if a.store in tallies), *count])

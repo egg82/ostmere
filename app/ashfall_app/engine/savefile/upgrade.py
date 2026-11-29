@@ -54,7 +54,7 @@ def _no_offers(envelope: Json) -> Json:
 
 def _no_kept_speed(envelope: Json) -> Json:
     """Format 7 to 8: each LaneState gains speed, None, so a tap a format 7 save began reads the live stack to its end,
-    as it did when it began (design/core.txt, "Speed")."""
+    as it did when it began (design/core/core.txt, "Speed")."""
     if not isinstance(envelope, dict) or not isinstance(save := envelope.get("save"), dict) \
             or not isinstance(lanes := save.get("lanes"), list):
         raise StateFormatError("not a format 7 save envelope")

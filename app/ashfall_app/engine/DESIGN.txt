@@ -5,31 +5,31 @@ One file per part, in design/. A later part wins where it disagrees with an earl
 above disagree, this part holds"), and invariants are numbered across the parts. Concatenate the files below, in this
 order, to read it as one document.
 
-design/core.txt: THE ENGINE (choices, known gaps, invariants, rejected)
-design/cards.txt: CARDS
-design/end.txt: THE END
-design/saves-across-releases.txt: SAVES ACROSS RELEASES
-design/townsfolk.txt: TOWNSFOLK, INSTALLED RULES AND OFFERS
-design/camp.txt: THE CAMP
-design/bounded-advance.txt: BOUNDED ADVANCE
-design/repeating-taps.txt: REPEATING TAPS
-design/fights.txt: FIGHTS
-design/banked-time.txt: BANKED TIME
-design/towns-mix.txt: THE TOWN'S MIX
-design/leaves.txt: LEAVES
-design/groups.txt: GROUPS
-design/offer-kinds.txt: OFFER KINDS
-design/cut-in.txt: CUT-IN
-design/cure-cut-in.txt: CURE CUT-IN
-design/order-card-staged-build.txt: ORDER CARD ON A STAGED BUILD
-design/entries-held.txt: ENTRIES HELD WHILE A CARD RUNS
-design/held-speed.txt: HELD SPEED, AND ENTRIES HELD BY STANDING ACTIONS
-design/drains.txt: DRAINS
-design/spent.txt: SPENT
-design/prestige-phases.txt: PRESTIGE PHASES
-design/share-levels.txt: SHARE LEVELS
-design/rule-guards.txt: RULE GUARDS
-design/or-else.txt: OR ELSE
-design/nexts-row.txt: NEXT'S ROW
-design/full-output.txt: FULL OUTPUT
-design/spells.txt: SPELLS
+design/core/core.txt: THE ENGINE (choices, known gaps, invariants, rejected)
+design/cards/cards.txt: CARDS
+design/unlocks/end.txt: THE END
+design/savefile/saves-across-releases.txt: SAVES ACROSS RELEASES
+design/people/townsfolk.txt: TOWNSFOLK, INSTALLED RULES AND OFFERS
+design/cards/camp.txt: THE CAMP
+design/savefile/bounded-advance.txt: BOUNDED ADVANCE
+design/orders/repeating-taps.txt: REPEATING TAPS
+design/combat/fights.txt: FIGHTS
+design/cards/banked-time.txt: BANKED TIME
+design/mixes/towns-mix.txt: THE TOWN'S MIX
+design/people/leaves.txt: LEAVES
+design/people/groups.txt: GROUPS
+design/offers/offer-kinds.txt: OFFER KINDS
+design/orders/cut-in.txt: CUT-IN
+design/orders/cure-cut-in.txt: CURE CUT-IN
+design/orders/order-card-staged-build.txt: ORDER CARD ON A STAGED BUILD
+design/modifiers/entries-held.txt: ENTRIES HELD WHILE A CARD RUNS
+design/modifiers/held-speed.txt: HELD SPEED, AND ENTRIES HELD BY STANDING ACTIONS
+design/cards/drains.txt: DRAINS
+design/mixes/spent.txt: SPENT
+design/prestige/prestige-phases.txt: PRESTIGE PHASES
+design/orders/share-levels.txt: SHARE LEVELS
+design/orders/rule-guards.txt: RULE GUARDS
+design/orders/or-else.txt: OR ELSE
+design/orders/nexts-row.txt: NEXT'S ROW
+design/cards/full-output.txt: FULL OUTPUT
+design/combat/spells.txt: SPELLS

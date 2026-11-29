@@ -42,7 +42,7 @@ def check_fights(o: "Opening") -> None:
 
 def check_chains(o: "Opening") -> None:
     """A card's chain names a standing fight on a group threat with a chained tally, and its link lines are in text
-    (engine design/spells.txt, "SPELLS")."""
+    (engine design/combat/spells.txt, "SPELLS")."""
     standing = {a.id: a.fight for a in o.standing}
     members = {t.id: t.members for t in o.threats}
     for c in o.cards:
