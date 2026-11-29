@@ -115,6 +115,10 @@ line_keys = ["l_pelt_ask"]
 id = "o_pelt_give"
 label_key = "a_pelt_give"
 cost_key = "a_pelt_give_cost"
+[offers.answers.echo]
+after_h = 12
+line_key = "l_echo_o_pelt_give"
+modifier = { target = "rate", id = "rest", flow = "make", store = "energy", kind = "mul_bp", amount_bp = 10400, source = "o_pelt_give" }
 [offers.answers.outcome]
 unlocks = [{ unlock_kind = "card", id = "give_pelt" }]
 queues = ["give_pelt"]
@@ -385,6 +389,7 @@ whereabouts = [{ person = "n3", layer = "figure_n3_holds_out_a_hand" }]
 
 [line_kinds]
 l_echo_o_pelt_keep = "story"
+l_echo_o_pelt_give = "story"
 l_morning_7 = "story"
 l_spear = "story"
 l_rats_first = "story"
@@ -407,6 +412,7 @@ l_g2_3 = "story"
 l_camp_12 = "level"
 
 [text]
+l_echo_o_pelt_give = "the pelt has taken the shape of the ground, and the bed over it is warm to lie in."
 l_echo_o_pelt_keep = "the sacking has taken the damp, and the ground under it is dry."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-six routes give each line its states and the writers'
