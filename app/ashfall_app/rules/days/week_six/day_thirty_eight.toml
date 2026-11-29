@@ -17,7 +17,7 @@ outcome = { line_keys = ["l_x8_1", "l_x8_2", "l_p7_shown"], unlocks = [{ unlock_
 # its order card (D-119). Its last stage and what follows are day thirty-nine's.
 [[cards]]
 id = "forge_pipe"
-site = { no_site = "the pipe comes up from the galleries under the far hill, off the scene, until the forge's art draws it" }
+site = { layer = "pipe_trench" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_forge_pipe"
@@ -94,8 +94,8 @@ joins = [
   { lane = "n28", mix = "town:camp", card = "g_field_reap", own_split = false },
 ]
 whereabouts = [
-  { person = "n27", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
-  { person = "n28", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
+  { person = "n27", layer = "figure_n27_reaping" },
+  { person = "n28", layer = "figure_n28_reaping" },
 ]
 modifiers = [
   { target = "rate", id = "beds", flow = "make", store = "ripe", kind = "mul_bp", amount_bp = 11000, source = "o_steam_food" },
@@ -157,7 +157,7 @@ outcome = { line_keys = ["l_kept_o_steam_build"] }
 [[lanes]]
 id = "n27"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n27"
 ruled = true
 told = "line"
@@ -168,7 +168,7 @@ crews = ["g_field"]
 [[lanes]]
 id = "n28"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n28"
 ruled = true
 told = "line"
@@ -275,7 +275,7 @@ whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no
 
 [[cards]]
 id = "trench"
-site = { no_site = "the trench runs to the forge's yard, which the week's art adds; until then off the scene" }
+site = { layer = "pipe_trench" }
 only_player = "story"
 presentation = "action"
 label_key = "c_trench"

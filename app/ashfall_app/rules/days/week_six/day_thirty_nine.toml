@@ -77,7 +77,7 @@ effects = [{ target = "side", id = "line", kind = "mul_bp", amount_bp = 5000, so
 # takes eight hours off the mending.
 [[cards]]
 id = "dress_wound"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 presentation = "action"
 label_key = "c_dress_wound"
 upside_key = "up_dress_wound"
@@ -89,7 +89,7 @@ drains = [{ store = "mend", items = 8 }]
 
 [[town_cards]]
 id = "{lane}_dress_wound"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 twin_of = "dress_wound"
 lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
 kinds = ["field", "road"]
@@ -176,7 +176,7 @@ outcome = { unlocks = [{ unlock_kind = "card", id = "bind_forge" }] }
 # face draws the countdown (face_checks.py) and B29 lands on that morning on every route that has laid the pipe (D-246).
 [[cards]]
 id = "bind_forge"
-site = { no_site = "the forge's pit is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "magic"
 presentation = "action"
 label_key = "c_bind_forge"
@@ -209,9 +209,9 @@ joins = [
 ]
 casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"] }]
 whereabouts = [
-  { person = "n26", no_scene = "at the forge, which the week's art adds; until then the line tells it" },
-  { person = "n29", no_scene = "works with the field's crew, a figure the week's art adds" },
-  { person = "n30", no_scene = "works with the field's crew, a figure the week's art adds" },
+  { person = "n26", layer = "figure_n26_by_fire" },
+  { person = "n29", layer = "figure_n29_at_the_forge" },
+  { person = "n30", layer = "figure_n30_at_the_forge" },
 ]
 modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 7500, source = "t_b29" }]
 
@@ -237,7 +237,7 @@ outcome = { unlocks = [{ unlock_kind = "feature", id = "forge_2h" }] }
 [[lanes]]
 id = "n26"
 lodging = { build = "hall" }
-by_day = { off_scene = "works at the forge, which the week's art adds" }
+by_day = { at_fire = "waits at the camp fire: his work at the forge is week seven's" }
 label_key = "lane_n26"
 ruled = true
 told = "line"
@@ -248,7 +248,7 @@ name_key = "name_n26"
 [[lanes]]
 id = "n29"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n29"
 ruled = true
 told = "line"
@@ -257,7 +257,7 @@ crews = ["g_field"]
 [[lanes]]
 id = "n30"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n30"
 ruled = true
 told = "line"
@@ -292,7 +292,7 @@ unlocks = [{ unlock_kind = "card", id = "iron_gate" }]
 
 [[cards]]
 id = "iron_pins"
-site = { no_site = "the forge is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "story"
 presentation = "action"
 label_key = "c_iron_pins"
@@ -305,7 +305,7 @@ line_keys = ["l_iron_pins"]
 
 [[cards]]
 id = "iron_gate"
-site = { no_site = "the forge is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "story"
 presentation = "action"
 label_key = "c_iron_gate"
@@ -413,7 +413,7 @@ whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no
 
 [[cards]]
 id = "carry_water"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 only_player = "story"
 presentation = "action"
 label_key = "c_carry_water"
