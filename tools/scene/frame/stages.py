@@ -2,7 +2,8 @@
 for whether a layer's condition holds in one)."""
 from __future__ import annotations
 
-from frame.conditions import State
+from frame import stages_late
+from frame.conditions import State, built
 
 
 UP = State(frozenset({"pushes:stand_up@1", "pushes:stand_up@2", "pushes:stand_up@3", "project:look_around"}))
@@ -98,27 +99,21 @@ STAGES["40_night_seven"] = STAGES["39_hunt"].then({"action:night_7", "feature:ni
                                                    "pushes:pelt_bedding@2", "pushes:pelt_bedding@3"}, {"running:hunt_wolf"},
                                                   pelt=3, smoked=18)
 # Days eight and nine (app/ashfall_app/opening/{day_eight,day_nine}.toml; the list is content/team/week-two.md's, Art).
-
-
-def _built(card: str, n: int) -> set[str]:
-    return {f"pushes:{card}@{k}" for k in range(1, n + 1)}
-
-
-STAGES["41_drift"] = STAGES["40_night_seven"].then({"feature:drift", "action:ashfall", "running:n3_pick", "project:woodcutting"} | _built("palisade", 2),
+STAGES["41_drift"] = STAGES["40_night_seven"].then({"feature:drift", "action:ashfall", "running:n3_pick", "project:woodcutting"} | built("palisade", 2),
                                                    {"running:n3_dig_bed"}, drift_left=330, bloom=1990, stakes=9)
-STAGES["42_ash_roofs"] = STAGES["41_drift"].then({"chip:ash_laden", "running:n4_cord", "running:palisade"} | _built("palisade", 3),
+STAGES["42_ash_roofs"] = STAGES["41_drift"].then({"chip:ash_laden", "running:n4_cord", "running:palisade"} | built("palisade", 3),
                                                  {"running:n3_pick"}, drift_left=320, stakes=14)
 STAGES["42_roofs_cleared"] = STAGES["42_ash_roofs"].then({"feature:roofs_cleared", "running:n3_ash_ground"},
                                                          {"chip:ash_laden", "running:palisade"}, ash=4, ashed_ground=1)
-STAGES["43_pack_gap"] = STAGES["42_roofs_cleared"].then({"feature:pack_near", "action:pack"} | _built("palisade", 5),
+STAGES["43_pack_gap"] = STAGES["42_roofs_cleared"].then({"feature:pack_near", "action:pack"} | built("palisade", 5),
                                                         {"running:n4_cord", "running:n3_ash_ground"}, stakes=4)
 STAGES["44_journal"] = STAGES["43_pack_gap"].then({"feature:b9", "action:b9_clock"}, b9_clock=3, pack_fought=1)
 STAGES["45_ring_half"] = STAGES["44_journal"].then({"action:snare_4", "action:e2_strip", "running:n4_cord"}
-                                                   | _built("palisade", 6) | _built("gap_fire", 2), b9_clock=9, e2_clock=6)
-STAGES["45_smoke"] = STAGES["45_ring_half"].then(_built("palisade", 9), {"running:n4_cord"}, b9_clock=20, e2_clock=0,
+                                                   | built("palisade", 6) | built("gap_fire", 2), b9_clock=9, e2_clock=6)
+STAGES["45_smoke"] = STAGES["45_ring_half"].then(built("palisade", 9), {"running:n4_cord"}, b9_clock=20, e2_clock=0,
                                                  stakes=20)
 STAGES["46_ring_closed"] = STAGES["45_smoke"].then({"feature:ring_closed", "feature:safety", "action:stranger_clock"}
-                                                   | _built("palisade", 12),
+                                                   | built("palisade", 12),
                                                    b9_clock=30, stakes=6)
 # Day eleven (app/ashfall_app/opening/day_eleven.toml; the list is content/team/week-two.md's, Art).
 STAGES["47_family"] = STAGES["46_ring_closed"].then({"action:stranger_clock", "running:make_hut"}, stranger_clock=20,
@@ -146,36 +141,36 @@ STAGES["50_steps"] = STAGES["50_sign"].then({"project:hunt_bear", "pushes:dig_ce
 STAGES["50_cellar"] = STAGES["50_steps"].then({"pushes:dig_cellar@4", "project:dig_cellar", "feature:cellar",
                                               "running:tallow_lamps", "pushes:tallow_lamps@1"}, {"running:dig_cellar"},
                                              tallow=0)
-STAGES["51_lamps"] = STAGES["50_cellar"].then(_built("tallow_lamps", 3) | {"project:tallow_lamps"},
+STAGES["51_lamps"] = STAGES["50_cellar"].then(built("tallow_lamps", 3) | {"project:tallow_lamps"},
                                             {"running:tallow_lamps"}, drift_clock=140)
 STAGES["51_sitter"] = STAGES["51_lamps"].then({"feature:sitter"}, drift_clock=150)
 STAGES["52_night_fourteen"] = STAGES["51_sitter"].then({"action:night_14"}, drift_clock=163, night_14=20)
 STAGES["52_week_end"] = STAGES["52_night_fourteen"].then({"project:sit_last_night", "feature:week_two_end"})
 # Day fifteen (app/ashfall_app/opening/day_fifteen.toml; content/team/week-three.md, Art): the hall's states.
-STAGES["56_hall_raised"] = STAGES["52_week_end"].then({"feature:clear", "running:hall"} | _built("hall", 2))
-STAGES["56_hall_walls"] = STAGES["56_hall_raised"].then(_built("hall", 4))
-STAGES["56_hall_roofing"] = STAGES["56_hall_walls"].then(_built("hall", 6))
-STAGES["57_hall_built"] = STAGES["56_hall_roofing"].then(_built("hall", 8) | {"project:hall"}, {"running:hall"})
+STAGES["56_hall_raised"] = STAGES["52_week_end"].then({"feature:clear", "running:hall"} | built("hall", 2))
+STAGES["56_hall_walls"] = STAGES["56_hall_raised"].then(built("hall", 4))
+STAGES["56_hall_roofing"] = STAGES["56_hall_walls"].then(built("hall", 6))
+STAGES["57_hall_built"] = STAGES["56_hall_roofing"].then(built("hall", 8) | {"project:hall"}, {"running:hall"})
 # Week three's and week four's light (frame/grades.py), each day and night on the stale clocks of the nights before it.
 STAGES["53_clear"] = STAGES["52_week_end"].then({"feature:clear"})
 STAGES["54_dusk_15"] = STAGES["53_clear"].then({"action:night_15"}, night_15=6)
 STAGES["54_frost_night"] = STAGES["53_clear"].then({"action:night_15"}, night_15=20)
 STAGES["54_day_16"] = STAGES["54_frost_night"].then(clear_clock=18)
 # Builds finished on the day each can be (day-three.md, week-two.md and week-three.md, Art), then all of them at once.
-STAGES["31_stack_shelf"] = STAGES["31_warm_ground"].then(_built("wood_stack", 3) | _built("pot_shelf", 3)
+STAGES["31_stack_shelf"] = STAGES["31_warm_ground"].then(built("wood_stack", 3) | built("pot_shelf", 3)
                                                          | {"project:wood_stack", "project:pot_shelf"})
-STAGES["42_flaps"] = STAGES["42_roofs_cleared"].then(_built("hide_flaps", 4) | {"project:hide_flaps"})
+STAGES["42_flaps"] = STAGES["42_roofs_cleared"].then(built("hide_flaps", 4) | {"project:hide_flaps"})
 STAGES["48_posts_set"] = STAGES["48_count"].then({"project:n6_posts"})
-STAGES["58_sown"] = STAGES["57_hall_built"].then(_built("n3_sow", 1))
-STAGES["58_green"] = STAGES["58_sown"].then(_built("n3_sow", 3))
-STAGES["58_ripe"] = STAGES["58_green"].then(_built("n3_sow", 6) | {"project:n3_sow"})
+STAGES["58_sown"] = STAGES["57_hall_built"].then(built("n3_sow", 1))
+STAGES["58_green"] = STAGES["58_sown"].then(built("n3_sow", 3))
+STAGES["58_ripe"] = STAGES["58_green"].then(built("n3_sow", 6) | {"project:n3_sow"})
 STAGES["59_hall_hearth"] = STAGES["58_ripe"].then({"project:hall_hearth"})
-STAGES["60_road_cut"] = STAGES["59_hall_hearth"].then(_built("cut_road", 3))
-STAGES["60_road_half"] = STAGES["60_road_cut"].then(_built("cut_road", 6))
-STAGES["60_road_far"] = STAGES["60_road_half"].then(_built("cut_road", 8))
-STAGES["61_road_head"] = STAGES["60_road_far"].then(_built("cut_road", 10) | {"project:cut_road"})
-STAGES["62_cloths"] = STAGES["61_road_head"].then(_built("cut_over", 3) | {"project:road_cloths"})
-STAGES["63_over_top"] = STAGES["62_cloths"].then(_built("cut_over", 6) | {"project:cut_over"})
+STAGES["60_road_cut"] = STAGES["59_hall_hearth"].then(built("cut_road", 3))
+STAGES["60_road_half"] = STAGES["60_road_cut"].then(built("cut_road", 6))
+STAGES["60_road_far"] = STAGES["60_road_half"].then(built("cut_road", 8))
+STAGES["61_road_head"] = STAGES["60_road_far"].then(built("cut_road", 10) | {"project:cut_road"})
+STAGES["62_cloths"] = STAGES["61_road_head"].then(built("cut_over", 3) | {"project:road_cloths"})
+STAGES["63_over_top"] = STAGES["62_cloths"].then(built("cut_over", 6) | {"project:cut_over"})
 STAGES["64_all_built"] = STAGES["63_over_top"].then(STAGES["31_stack_shelf"].facts - STAGES["31_warm_ground"].facts
                                                     | STAGES["42_flaps"].facts - STAGES["42_roofs_cleared"].facts
                                                     | {"project:n6_posts"})
@@ -275,25 +270,4 @@ STAGES["81_bedesman"] = _B21.then(bede_clock=1)
 STAGES["82_board"] = _B21.then(bede_clock=5)
 STAGES["83_names_night"] = _B21.then({"project:sit_names", "action:night_28"}, bede_clock=38, night_28=20)
 STAGES["69_before_the_join"] = _ALL.then({"running:g_field_reap", "running:g_hearth_reap", "running:g_road_fungus_stew"})
-# Week five (app/ashfall_app/rules/days/day_twenty_nine.toml to day_thirty_three.toml; content/team/week-five.md, Art), on
-# the camp as week four left it, its stale night clocks still full: the Drift's grades have to win over them.
-_W5 = STAGES["71_names_night"].then({"feature:drift_two", "action:night_28"}, night_28=20, drift_clock=504, drift_left=336)
-STAGES["84_drift_two"] = _W5.then(drift_clock=505)
-STAGES["84_ash_laden"] = _W5.then({"chip:ash_laden"}, drift_clock=515)
-STAGES["84_fiddle"] = _W5.then(drift_clock=509)
-_B22 = _W5.then({"feature:run_done", "feature:outpost", "feature:tracker_n5"}, drift_clock=530)
-STAGES["90_pack_yard"] = _B22.then({"feature:pack_yard", "action:night_30", "action:dawn_31"}, drift_clock=541, night_30=20, dawn_31=2)
-STAGES["90_dusk_30"] = _B22.then({"feature:pack_yard", "action:night_30", "action:dawn_31"}, drift_clock=540, night_30=6)
-STAGES["92_call"] = STAGES["90_pack_yard"].then({"running:call_pack"}, drift_clock=552, dawn_31=12)
-STAGES["92_ward"] = STAGES["92_call"].then({"feature:pack_called", "action:call_clock", "running:ward_gate"},
-                                           {"running:call_pack"}, call_clock=1)
-STAGES["92_tracks"] = STAGES["92_ward"].then(drop={"running:ward_gate"}, call_clock=1)
-STAGES["92_tracks_late"] = STAGES["92_tracks"].then(call_clock=4)
-_B23 = STAGES["92_tracks"].then(drop={"feature:pack_yard"}, drift_clock=560)
-STAGES["93_larder"] = _B23.then({"feature:larder_raided", "running:iron_latch"}, call_clock=7)
-STAGES["93_scrape"] = _B23.then({"feature:larder_raided", "feature:hill_walked", "feature:house_found"}, call_clock=15)
-STAGES["96_latch_cat"] = STAGES["93_scrape"].then({"project:iron_latch"} | _built("iron_latch", 4), call_clock=30)
-_B25 = STAGES["96_latch_cat"].then({"feature:house_woken", "feature:ward_open", "feature:mark_kept", "action:ward_clock",
-                                    "action:mark_clock"}, drift_clock=660, ward_clock=50, mark_clock=7)
-STAGES["102_dusk_35"] = _B25.then({"action:night_35"}, night_35=6)
-STAGES["102_night_35"] = _B25.then({"action:night_35", "feature:week_five_end"}, night_35=20)
+stages_late.week_five(STAGES)
