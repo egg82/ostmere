@@ -28,3 +28,17 @@ def week_five(s: dict[str, State]) -> None:
                                   "action:mark_clock"}, drift_clock=660, ward_clock=50, mark_clock=7)
     s["102_dusk_35"] = b25.then({"action:night_35"}, night_35=6)
     s["102_night_35"] = b25.then({"action:night_35", "feature:week_five_end"}, night_35=20)
+
+
+def week_six(s: dict[str, State]) -> None:
+    """Day thirty-six (app/ashfall_app/rules/days/week_six/day_thirty_six.toml; content/team/week-six/week-six.md, Art),
+    on the camp as night 35 left it, its night clocks still full and the Drift's ash run out: the Clear's grade has to win
+    over them. The shaft and its build are off the scene, so their stages show what the camp shows meanwhile."""
+    x1 = s["102_night_35"].then({"feature:clear_two", "action:clear_back", "action:roofs_clear", "action:track_clear"},
+                                drift_left=0, clear_clock=504)
+    s["103_clear_two"] = x1
+    s["103_fire_wrap"] = x1.then(clear_clock=506)
+    s["104_cage"] = x1.then({"feature:cage_found"} | built("lift", 1), clear_clock=508)
+    s["105_drum"] = s["104_cage"].then(built("lift", 3), clear_clock=510)
+    s["106_lift_woken"] = s["105_drum"].then({"project:lift", "feature:lift_woken", "feature:ward_spent"} | built("lift", 6),
+                                             clear_clock=513)
