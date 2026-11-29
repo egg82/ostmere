@@ -5,9 +5,10 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.engine import (
-    BP, AfterTime, CardShare, Mix, MixId, SaveMix, SwitchMix, advance, decide, new_save,
+    BP, AfterTime, CardShare, Mix, MixId, SaveMix, SwitchMix, TapCard, advance, decide, new_save,
 )
 from tests.banked.chapter import GATHER, TRIP, rules
+from tests.engine.offers.test_dilemma_holds_impl import P, world
 from tests.daythree.checks import plumbing
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
@@ -43,3 +44,15 @@ def test_a_trip_shown_ready_but_held_by_an_unlisted_requirement_is_caught():
     assert plumbing.check([s], r).problems == ()
     found = plumbing.check([s], planted)
     assert found.judged > 0 and any(x.startswith(str(TRIP)) for x in found.problems)
+
+
+@pytest.mark.xfail(strict=True, reason="a dilemma's hold reads as a drawn landing not kept and as a hidden blocker")
+def test_a_dilemma_holding_tapped_work_breaks_nothing():
+    """Week one's make_bay2 in small (engine design/offers/dilemma-holds.txt): P tapped, then the offer shows
+    mid-run and holds it until answered. The tap's save draws no landing the hold stops, and the held card's face names
+    the ask it waits on (CardView.held_by), so neither is a problem."""
+    r = world()
+    tapped = decide(new_save(r), r, 0, TapCard(P))
+    held = advance(tapped, r, 5_000)
+    found = plumbing.check([tapped, held], r)
+    assert found.judged > 0 and found.problems == ()

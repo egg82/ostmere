@@ -4,6 +4,8 @@ WAITING, keeping releases the card with the work it had, breaking retires it unf
 the hold existed loads and plays on held."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.engine import (
     BP, QUANTITY_SCALE as Q, AfterTime, AnswerDef, AnswerId, AnswerOffer, AtLeast, Blocker, CardCount, CardDef, CardId,
     CardShare, CardView, Mix, MixId, OfferDef, OfferId, Outcome, PacingCurve, QueueEntry, Rules, RunKind, Running, Save,
@@ -95,6 +97,24 @@ def test_a_save_written_before_the_hold_loads_mid_dilemma_and_plays_on():
     assert completions(later, new, P) == 0 and work_value(later, P) == (SHOWS + 10) * BP
     kept = decide(later, new, 5_000, AnswerOffer(D, KEEP))
     assert completions(advance(decide(kept, new, 5_000, TapCard(P)), new, 6_000), new, P) == 1
+
+
+@pytest.mark.xfail(strict=True, reason="the view draws a landing the hold will stop (weekone plumbing, make_bay2)")
+def test_a_tap_the_offer_will_hold_before_it_lands_draws_no_landing():
+    """The offer shows SHOWS seconds into P's run, so the bar's end at 100 will not come true by itself; the page draws
+    no landing, on the card or its lane. Control: with no hold the same tap draws 100 and lands then; and a tap after
+    the answer draws its landing again."""
+    r = world()
+    s = decide(new_save(r), r, 0, TapCard(P))
+    assert card(r, s).completes_at is None
+    assert [b.completes_at for b in view(s, r).lanes if b.card == P] == [None]
+    free = world(holds=())
+    s0 = decide(new_save(free), free, 0, TapCard(P))
+    assert card(free, s0).completes_at == 100
+    assert completions(advance(s0, free, 99), free, P) == 0 and completions(advance(s0, free, 100), free, P) == 1
+    kept = decide(decide(advance(s, r, 5_000), r, 5_000, AnswerOffer(D, KEEP)), r, 5_000, TapCard(P))
+    assert card(r, kept).completes_at == 5_000 + 100 - SHOWS
+    assert completions(advance(kept, r, 5_000 + 100 - SHOWS), r, P) == 1
 
 
 def test_the_view_names_the_open_offer_holding_a_card_until_it_is_answered():
