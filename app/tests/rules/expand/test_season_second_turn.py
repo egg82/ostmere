@@ -91,3 +91,10 @@ def test_the_thaw_check_sees_this_fixture(tmp_path: Path, monkeypatch: pytest.Mo
         load_opening(OPENING, (path,))
     monkeypatch.setattr(checks, "check_season_turns", skipped)
     load_opening(OPENING, (path,))
+
+
+def test_no_shipped_season_turn_retires_a_rule():
+    """docs/decisions/clock.md: a rule the player wrote for a chore stays when its season ends, unfired until the chore
+    returns (D-259), so the shipped content's turns carry no retire_orders. The fixture above keeps one, for the engine."""
+    o = load_opening()
+    assert [t.id for t in o.triggers if t.season] and [t.id for t in o.triggers if t.outcome.retire_orders] == []

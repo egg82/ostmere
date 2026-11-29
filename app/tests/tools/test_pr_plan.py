@@ -1,6 +1,9 @@
 """A pull request's plan (tools/pr_plan.py) follows which chapters' own inputs changed, and falls to the smoke wherever no
 chapter's saved end before it could be the base's."""
 from dataclasses import replace
+from pathlib import Path
+
+import yaml
 
 from tools.pr_plan import Snap, here, plan
 from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME
@@ -56,12 +59,17 @@ def test_week_one_a_changed_shared_input_and_a_base_without_keys_are_the_smoke()
 def test_a_change_every_chapter_reads_also_plays_the_whole_game_shards_from_the_start():
     for got in (plan(replace(BASE, shared="another"), False, []), plan(changed(week1="x"), False, [])):
         assert got["mode"] == "smoke" and got["shards"] == ["smoke"] and got["left"] == []
-        assert got["whole_game"] == ["makers"]
+        assert got["whole_game"] == sorted(WHOLE_GAME)
     for got in (plan(None, False, []), plan(changed(fifteen="x"), False, [], lambda key: False), plan(changed(twelve="x"), False, [])):
         assert got["whole_game"] == []
     assert plan(None, False, [])["shards"] == ["smoke"]
     assert plan(changed(fifteen="x"), False, [], lambda key: False)["shards"] == ["smoke"]
-    assert "makers" in WHOLE_GAME and WHOLE_GAME <= set(SHARDS) - NIGHTLY_ONLY
+    assert "makers-typical" in WHOLE_GAME and WHOLE_GAME <= set(SHARDS) - NIGHTLY_ONLY
+
+
+def test_the_whole_game_job_has_one_leg_per_whole_game_shard():
+    ci = yaml.safe_load((Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml").read_text())
+    assert ci["jobs"]["playthrough-whole-game"]["strategy"]["matrix"]["shard"] == sorted(WHOLE_GAME)
 
 
 def test_the_label_asks_for_everything():

@@ -441,7 +441,7 @@ unlocks = [
 ]
 
 # "When ash-laden, he clears the roofs": day one's hunger card on his lane (D-91's shape), its `when` the chip's. Offered
-# once: the Clear's turn retires its rule, and the Drift's chore comes back with its hint dot alone (D-203). The feature
+# once, so the Drift's chore comes back with its hint dot alone (D-203). The feature
 # that ends the offering is unlocked once the Clear has turned (day_twenty_nine.toml).
 [[order_cards]]
 store = "roof_ash"

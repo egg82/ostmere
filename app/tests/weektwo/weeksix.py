@@ -12,8 +12,8 @@ THIRTY_SIX = Landings(
     {"A45": ("wake_lift",)}, {}, {})
 LIFT, WAKE_LIFT = CardId("lift"), CardId("wake_lift")
 FROST = chip_cure("frosted", "n3_cover_beds")
-"""The rule a route that takes rules writes on the frost's chip: the Still's turn retired week three's (D-154), and its
-order card is not offered again (D-237)."""
+"""The rule a route that takes rules writes on the frost's chip once seen, where it has none from week three (its order
+card is not offered again, D-237)."""
 
 
 def week_thirty_six(route: str) -> Week:

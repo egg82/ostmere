@@ -33,9 +33,12 @@ def test_a_chip_whose_store_another_card_makes_is_no_chore(tmp_path: Path):
 
 def test_every_shipped_chip_on_a_seasons_drift_is_served_as_a_chore():
     """A chip watching a store only standing actions make, each drawing pools no runner makes (a pool a season or a beat
-    filled once), is a chore wherever its standing was opened: the shipped ones are served as chores (the hint dot)."""
+    filled once), is a chore wherever its standing was opened: the shipped ones are served as chores (the hint dot). A
+    standing a season's turn opens to refill its pools within the hour (day_thirty_six.toml's `clear_back`) fills them
+    for the season as the turn's own grant would, so it is no runner here."""
     o = load_opening()
-    made = {f.store for a in o.standing for f in a.makes} | {f.store for c in o.cards for f in c.makes} \
+    turns = {u.id for t in o.triggers if t.season for u in t.outcome.unlocks if u.unlock_kind == "action"}
+    made = {f.store for a in o.standing if a.id not in turns for f in a.makes} | {f.store for c in o.cards for f in c.makes} \
         | {a.store for c in o.cards for a in c.outcome.stores}
 
     def drifts(store: str) -> bool:
