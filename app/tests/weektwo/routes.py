@@ -13,8 +13,8 @@ at B21's, day twenty-nine's, week five's first, day twenty-seven's copied at I13
 twenty-nine's copied at B22's, day thirty-one's day thirty's copied at B23's, day thirty-three's day
 thirty-one's copied at B24's, day thirty-six's, week six's first, day thirty-three's copied at Y15's, day
 thirty-seven's day thirty-six's copied at B26's, day thirty-eight's day thirty-seven's copied at B27's, day
-thirty-nine's day thirty-eight's copied at B28's, and day forty-three's, week seven's first, day thirty-nine's copied at
-X15's.
+thirty-nine's day thirty-eight's copied at B28's, day forty-three's, week seven's first, day thirty-nine's copied at
+X15's, and day forty-four's day forty-three's copied at B30's.
 Each chapter plays on from the saved end of the one before (ends.py) where the route's is saved and the saves are present, so a session plays each
 chapter once and week one not at all; `played` is the same chain from the start, which the saved ends are written from."""
 import copy
@@ -72,6 +72,8 @@ THIRTY_NINE_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day thirty-nine's, the same."""
 FORTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-three's, the same."""
+FORTY_FOUR_PUSH_ROUTES = NINE_PUSH_ROUTES
+"""Day forty-four's, the same."""
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
 
 
@@ -95,7 +97,7 @@ BEFORE = {"eight": "week1", "nine": "eight", "eleven": "nine", "twelve": "eleven
           "twentynine": "twentyseven", "thirty": "twentynine", "thirtyone": "thirty",
           "thirtythree": "thirtyone", "thirtysix": "thirtythree", "thirtyseven": "thirtysix",
           "thirtyeight": "thirtyseven", "thirtynine": "thirtyeight",
-          "fortythree": "thirtynine"}
+          "fortythree": "thirtynine", "fortyfour": "fortythree"}
 SAVED = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_ROUTES, "eleven": TWELVE_PUSH_ROUTES,
          "twelve": FIFTEEN_PUSH_ROUTES, "fifteen": SIXTEEN_PUSH_ROUTES, "sixteen": EIGHTEEN_PUSH_ROUTES,
          "eighteen": NINETEEN_PUSH_ROUTES, "nineteen": TWENTYTWO_PUSH_ROUTES,
@@ -104,7 +106,8 @@ SAVED = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_RO
          "twentynine": THIRTY_PUSH_ROUTES, "thirty": THIRTY_ONE_PUSH_ROUTES,
          "thirtyone": THIRTY_THREE_PUSH_ROUTES, "thirtythree": THIRTY_SIX_PUSH_ROUTES,
          "thirtysix": THIRTY_SEVEN_PUSH_ROUTES, "thirtyseven": THIRTY_EIGHT_PUSH_ROUTES,
-         "thirtyeight": THIRTY_NINE_PUSH_ROUTES, "thirtynine": FORTY_THREE_PUSH_ROUTES}
+         "thirtyeight": THIRTY_NINE_PUSH_ROUTES, "thirtynine": FORTY_THREE_PUSH_ROUTES,
+         "fortythree": FORTY_FOUR_PUSH_ROUTES}
 """The routes whose end of each chapter is saved (ends.py): the ones the next chapter plays on a push, seed 0."""
 DAYS = {"eight": w2.day_eight, "nine": w2.day_nine, "eleven": w2.day_eleven, "twelve": w2.day_twelve,
         "fifteen": w2.day_fifteen, "sixteen": w2.day_sixteen, "eighteen": w2.day_eighteen,
@@ -114,7 +117,7 @@ DAYS = {"eight": w2.day_eight, "nine": w2.day_nine, "eleven": w2.day_eleven, "tw
         "thirtyone": w5.day_thirty_one, "thirtythree": w5.day_thirty_three,
         "thirtysix": w6.day_thirty_six, "thirtyseven": w6.day_thirty_seven,
         "thirtyeight": w6.day_thirty_eight, "thirtynine": w6.day_thirty_nine,
-        "fortythree": w7.day_forty_three}
+        "fortythree": w7.day_forty_three, "fortyfour": w7.day_forty_four}
 
 
 def laters(chapter: str, name: str) -> tuple[Later, ...]:
@@ -271,5 +274,10 @@ def thirtynine(name: str, seed: int = 0) -> DayTwoPlayer:
 
 
 def fortythree(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day thirty-nine's play played on through day forty-three to B30's visit, the edge of written content."""
+    """Day thirty-nine's play played on through day forty-three to B30's visit."""
     return from_saved("fortythree", name, seed)
+
+
+def fortyfour(name: str, seed: int = 0) -> DayTwoPlayer:
+    """Day forty-three's play played on through day forty-four to B31's visit, the edge of written content."""
+    return from_saved("fortyfour", name, seed)

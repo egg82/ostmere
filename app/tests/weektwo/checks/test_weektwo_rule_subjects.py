@@ -1,4 +1,4 @@
-"""Every subject the page has shown in a chapter of week two and days fifteen to forty-three is one the full condition editor offers
+"""Every subject the page has shown in a chapter of week two and days fifteen to forty-four is one the full condition editor offers
 (tests/rule_subjects.py; week one's own is test_weekone_rule_subjects.py). Each chapter's typical play is read from
 the save it starts on, so a chapter costs its own play alone. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
@@ -236,3 +236,13 @@ def test_every_subject_shown_on_day_thirty_nine_is_offered(content: cm.Content, 
 @pytest.mark.parametrize("fortythree_route", TYPICAL, indirect=True)
 def test_every_subject_shown_on_day_forty_three_is_offered(content: cm.Content, fortythree_views: list[w.View]):
     assert rule_subjects.unoffered(content, fortythree_views) == []
+
+
+@pytest.fixture(scope="session")
+def fortyfour_views(fortyfour_route: Route) -> list[w.View]:
+    return chapter_views("fortyfour", fortyfour_route)
+
+
+@pytest.mark.parametrize("fortyfour_route", TYPICAL, indirect=True)
+def test_every_subject_shown_on_day_forty_four_is_offered(content: cm.Content, fortyfour_views: list[w.View]):
+    assert rule_subjects.unoffered(content, fortyfour_views) == []
