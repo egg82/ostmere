@@ -134,6 +134,23 @@ id = "t_i13"
 when = { test = "at_least", subject_kind = "card_count", id = "sit_names", value = 1 }
 outcome = { doings = ["n23"], line_keys = ["l_i13_1", "l_i13_2", "l_i13_3"], unlocks = [{ unlock_kind = "feature", id = "week_four_end" }], whereabouts = [{ person = "n23", layer = "figure_n23_says_the_names" }] }
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_2"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 120 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_2"] }
+
+[[triggers]]
+id = "t_book_3"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 144 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_3"] }
+
 # ---------- aims ----------
 
 [[aims]]
@@ -157,6 +174,8 @@ I12 = ["l_names_given_1"]
 I13 = ["l_i13_1"]
 
 [line_kinds]
+l_book_2 = "story"
+l_book_3 = "story"
 l_board_1 = "story"
 l_board_2 = "story"
 l_board_3 = "story"
@@ -197,3 +216,5 @@ l_i13_1 = "the bedesman stands and says every name they were given."
 l_i13_2 = "the names go down the valley and come back. {n11}'s, twice."
 l_i13_3 = "at the end, nothing, as long as a name would take. then they sit."
 aim_names = "hear the names the town can give."
+l_book_2 = "{n13}'s book: i came here this morning. the road is already gone."
+l_book_3 = "{n13}'s book: the woman with the pot gave me a name. i don't know why."

@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from ashfall_app.rules.schema import OPENING, load_opening
+from ashfall_app.rules.schema import OPENING
+from tests.rules.play.opening.test_opening_loader import alone
 
 TEXT = OPENING.read_text()
 SAYS = '[[triggers]]\nid = "t_says_once"\n{mark}when = {{ test = "at_least", subject_kind = "skill_level", id = "scavenging", value = 2 }}\noutcome = {{ {outcome} }}\n'
@@ -13,7 +14,7 @@ SAYS = '[[triggers]]\nid = "t_says_once"\n{mark}when = {{ test = "at_least", sub
 def loaded(tmp_path: Path, mark: str = "line_only = true\n", outcome: str = 'line_keys = ["l_flint"]', extra: str = ""):
     path = tmp_path / "opening.toml"
     path.write_text(TEXT + "\n" + SAYS.format(mark=mark, outcome=outcome) + extra)
-    return load_opening(path)
+    return alone(path)
 
 
 def test_a_line_only_trigger_that_tells_lines_loads(tmp_path: Path):
