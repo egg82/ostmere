@@ -212,7 +212,10 @@ suite still runs in seconds.
   (class/module/package/session) fixture, timed on its own by name and taken out of the test's charge. HELD and
   HELD_FIXTURES start and stay empty. Wall clock, because setup and waiting are what a person waits on: the CPU-only gate
   it replaced timed the call alone, and speed commits moved cost into fixtures where nothing measured it. Tests marked
-  `playthrough`, and the plays they set up, are budgeted by their CI job's timeout instead. pytest.ini's `timeout = 6`
+  `playthrough`, and the plays they set up, are budgeted by their CI job's timeout instead. A shared fixture that is
+  not a play (not a name a conftest gives `mark_plays`) is still guarded on its own under the hang guard, as it is for a
+  timed test, so the content a session's first reader loads is not charged to that playthrough
+  (`app/tests/rules/conftest.py`, `the_opening_loaded`). pytest.ini's `timeout = 6`
   is the hang guard above the budget. A test over the 4 s ceiling is timed once more in the same worker
   (`pytest_runtest_protocol` in `time_gate.py`); it fails only if over again, otherwise it passes and the summary
   section "time gate: slow once" names it. Ceilings and held lists are unchanged; a first timing that trips the 6 s
@@ -220,6 +223,11 @@ suite still runs in seconds.
 - **Content loads once per test process** (`app/tests/content_cache.py`, installed by `app/tests/conftest.py`):
   `load_opening` is memoised on path, chapters and a digest of the files' bytes, and each caller gets a deep copy, so
   a test pays one load per distinct set per process, never one per test. The production loader is untouched.
+- **An edit test never re-merges every chapter over its edit.** A test that edits the opening loads it alone
+  (`alone`, `app/tests/rules/play/opening/test_opening_loader.py`): the loader checks the opening as a whole game, structure
+  and content, before any chapter merges. A plant that only adds entries is a test chapter of its own merged onto
+  `shipped_opening` (`merge_chapters`), so the whole content is checked with it once. A prefix of the shipped chapters
+  is not a whole game (a later chapter may hold what an earlier one's stake needs), so neither form truncates the chain.
 - **Time never comes from the wall in a test**: a timeout, lease or retry takes an injected clock
   (`app/tests/fake_clock.py`) or a tiny timeout, and an unreachable dependency is a fake that fails at once. The one
   real wait kept is db/test_failover's silent-host smoke test (libpq times the connect itself), at a 1 s URL timeout.
