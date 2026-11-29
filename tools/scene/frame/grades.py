@@ -102,6 +102,11 @@ standing action, night once its hidden clock has run its hour (day_thirty.toml `
 GRADES["clear_2"] = {**GRADES["clear"], "when": "feature:clear_two"}
 """Week six's Clear (content/team/week-six/week-six.md, Art): week three's light from X1 (`clear_two`), later in the list
 than night 35 so the turn's morning ends it."""
+GRADES["dusk_37"] = {**GRADES["dusk"], "when": "action:night_37"}
+GRADES["night_37"] = {**GRADES["night_15"], "when": "store:night_37@20"}
+GRADES["day_38"] = {**GRADES["clear"], "when": "store:clear_clock@558"}
+"""Night 37 (D-258) as week three's Clear nights, from X5's standing action (day_thirty_seven.toml `night_37`); morning 38
+(`clear_clock` 558) ends it."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

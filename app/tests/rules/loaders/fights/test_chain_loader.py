@@ -42,12 +42,13 @@ def test_the_fixture_loads_a_group_a_chained_tally_a_chain_and_a_reach_pay() -> 
         ChainReach(CardId("t_jump")), ModifierKind.ADD_BP, 5000, SourceId("t_reach_pay"))
 
 
-def test_the_shipped_wolf_pack_is_the_one_group_and_jump_pack_the_one_chain() -> None:
+def test_the_shipped_groups_are_the_pack_and_the_colony_each_with_its_one_chain() -> None:
     r = to_rules(load_opening())
-    assert {t.id: t.members for t in r.threats if t.members != 1} == {ThreatId("wolf_pack"): 6}
-    assert [(c.id, c.chain.runner) for c in r.cards if c.chain is not None] == [(CardId("jump_pack"), ActionId("pack"))]
+    assert {t.id: t.members for t in r.threats if t.members != 1} == {ThreatId("wolf_pack"): 6, ThreatId("colony"): 8}
+    assert [(c.id, c.chain.runner) for c in r.cards if c.chain is not None] == [
+        (CardId("jump_pack"), ActionId("pack")), (CardId("jump_colony"), ActionId("colony_lift"))]
     assert [(a.id, a.fight.chained) for a in r.standing if a.fight is not None and a.fight.chained is not None] == \
-        [(ActionId("pack"), StoreId("pack_chained"))]
+        [(ActionId("pack"), StoreId("pack_chained")), (ActionId("colony_lift"), StoreId("colony_chained"))]
 
 
 @pytest.mark.parametrize("edit,message", [
