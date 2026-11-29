@@ -28,8 +28,8 @@ def test_a_touched_chapter_is_sliced_and_one_before_it_is_not_touched():
 
 def test_a_chapter_with_two_routes_plays_one_job_per_shard_and_a_long_shard_is_left_to_the_nightly():
     got = plan(changed(twentyfive="x"), False, [])
-    assert (got["shards"], got["left"]) == (["twentyfive-whenever"], ["twentyfive-sharp", "twentyfive"])
-    assert NIGHTLY_ONLY >= {"twentyfive-sharp", "twentyfive"}
+    assert (got["shards"], got["left"]) == (["twentyfive-whenever", "twentyfive"], ["twentyfive-sharp"])
+    assert "twentyfive-sharp" in NIGHTLY_ONLY and "twentyfive" not in NIGHTLY_ONLY
     got = plan(changed(twentyseven="x"), False, [])
     assert (got["shards"], got["left"]) == (["twentyseven-whenever"], ["twentyseven-sharp", "twentyseven"])
     got = plan(changed(twentynine="x"), False, [])

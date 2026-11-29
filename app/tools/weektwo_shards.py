@@ -88,7 +88,7 @@ SHARDS: dict[str, frozenset[str]] = {
     "makers-sharp": frozenset({"makers-sharp"}),
     "makers-whenever": frozenset({"makers-whenever"}),
 }
-NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
+NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
                           "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
                           "thirtyone", "thirtythree-sharp", "thirtythree", "thirtythree-typical-b", "thirtythree-whenever-b",
                           "thirtysix-sharp", "thirtysix", "thirtysix-typical-b", "thirtysix-whenever-b",
@@ -99,9 +99,11 @@ NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp",
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
-another), not its slowest play or test, and with more loadgroups than the job's four workers the groups queue. Last
-measured (#540): day twenty-five's typical shard 490 s and its sharp 612 s, against the ~334 s a slice job has after
-setup. Day twenty-seven's typical and sharp shards are here unmeasured, split as day twenty-five's were, since each plays
+another), not its slowest play or test, and with more loadgroups than the job's four workers the groups queue. Only the tests the
+slice keeps count (tests/weektwo/conftest.py `keep_slice` drops those reading a chapter's own saved end, readings or rebased save).
+Last measured (#540): day twenty-five's sharp, whose slice tests took 264 s when its build took 227 s and about 496 s when
+the same build took 435 s on another night's runner, against the ~334 s a slice job has after setup; its typical's, 261 s on
+the slower of two nights, fits and plays in the slice. Day twenty-seven's typical and sharp shards are here unmeasured, split as day twenty-five's were, since each plays
 on from the chapter before's end with the same tests; the first nightly to play them gives their wall time. Day
 twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the same, unmeasured, and their goals and inputs walks read the whole game's history. Day
 thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
