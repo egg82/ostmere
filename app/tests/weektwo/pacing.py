@@ -5,9 +5,9 @@ Ids, kinds and counts only (CLAUDE.md, "Never spoil the owner")."""
 from collections import Counter
 from collections.abc import Sequence
 
-from tests.daythree import content as c3
-from tests.daytwo import abs_band
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play import content as c3
+from tests.daytwo.readouts import abs_band
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import absence, daily
 from tests.weektwo import verdicts
 

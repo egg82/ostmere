@@ -1,4 +1,4 @@
-"""Days eight, nine, eleven, twelve, fifteen, sixteen, eighteen and nineteen as the routes play them (daythree/chapter.Later): which content step is which story id, read off a save,
+"""Days eight, nine, eleven, twelve, fifteen, sixteen, eighteen and nineteen as the routes play them (daythree/play/chapter.Later): which content step is which story id, read off a save,
 and the chapter's sinks, order cards, shares and each route's split of the town, on the rules day three loads (every
 chapter in writing merged). Ids only (CLAUDE.md, "Never spoil the owner")."""
 from ashfall_app.engine import (
@@ -6,8 +6,8 @@ from ashfall_app.engine import (
     View,
 )
 from ashfall_app.engine.loop.rates import store_value
-from tests.daythree import content as c3
-from tests.daythree.chapter import Landings, Later, Offer, Share
+from tests.daythree.play import content as c3
+from tests.daythree.play.chapter import Landings, Later, Offer, Share
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import Chapter, Trip
 from tests.weekone import content as w1

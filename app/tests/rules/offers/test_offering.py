@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ashfall_app.engine import Unlock, UnlockKind, new_save
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
-from tests.daythree import content, moves
+from tests.daythree.play import content, moves
 from tests.rules.play.playthrough import offering, opening
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "seasonturn.toml"

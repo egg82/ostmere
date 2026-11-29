@@ -7,9 +7,9 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.engine import AtLeast, Rules, Save, StoreId, StoreValue, view
-from tests.daythree import counters
+from tests.daythree.counters import counters
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import absence, daily
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]

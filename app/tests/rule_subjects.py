@@ -17,7 +17,7 @@ from ashfall_app.api.world import content_models as cm
 from ashfall_app.api import convert
 from ashfall_app.api import models as w
 from ashfall_app.engine import Save, View
-from tests.daythree.content import opening3
+from tests.daythree.play.content import opening3
 from tests.shipped_ruleset import ShippedRuleset
 
 LEDGER_FEATURE = "ledger"

@@ -1,7 +1,7 @@
 """A fixture chapter for a season's chore with no order card (week-four-plan item 4), as the engine sees it: a standing
 action piles up a film an item an hour from 0; a chip shows at 12 and cuts the table's making while it shows; the
 trigger at the chip's first showing opens its cures, a hands card and a helper's twin on a ruled lane, each taking 12
-film. No order card: the rule is the player's (daythree/moves.chip_rule). Never a shipped chapter (CLAUDE.md, "Never
+film. No order card: the rule is the player's (daythree/play/moves.chip_rule). Never a shipped chapter (CLAUDE.md, "Never
 spoil the owner")."""
 from ashfall_app.engine import (
     QUANTITY_SCALE, RATE_SCALE, ActionId, Amount, AtLeast, CardDef, CardId, ChipDef, ChipId, Flow, FlowKind, LaneDef,

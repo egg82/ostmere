@@ -3,10 +3,12 @@
 typical route's per-visit counts, `day3_readout` its readout (report.py), `day3_plumbed` the checks past the sinks over typical's saves, `two_am3_run` the 2 AM replay pair. A test reading one is marked playthrough."""
 import pytest
 
-from tests.daythree import counters, plumbing, report, verdicts
-from tests.daythree.routes import day3
+from tests.daythree.counters import counters
+from tests.daythree.checks import plumbing, verdicts
+from tests.daythree.readouts import report
+from tests.daythree.play.routes import day3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured
 from tests.plays import mark_plays
 

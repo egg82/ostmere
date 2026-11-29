@@ -6,7 +6,7 @@ from functools import cache
 from dataclasses import dataclass, fields
 
 from ashfall_app.engine import InvalidVerbError, Rules, Save, SetQueue, TapCard, Verb, advance, decide, view
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.player.schedules import schedule
 from tests.weekone import content as w1
 from tests.weekone import verdicts

@@ -8,7 +8,7 @@ import os
 import pytest
 
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone.routes import week1
 from tests.weektwo import ends
 from tests.weektwo.routes import SAVED, laters, saved_end

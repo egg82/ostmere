@@ -1,10 +1,10 @@
 """The hunt's drawn landing (dayone/fightchecks.fight_landings; combat-plan.md, item 10) over the typical route's saves
-(daythree/plumbing.sampled): the mixed hunt claims no landing, and the same saves with the hunt tapped draw one that
+(daythree/checks/plumbing.sampled): the mixed hunt claims no landing, and the same saves with the hunt tapped draw one that
 comes true with nobody deciding. Each judged on a non-empty set."""
 import pytest
 
 from ashfall_app.engine import CardId, Rules, RunBy, Save, view
-from tests.daythree import plumbing
+from tests.daythree.checks import plumbing
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.dayone.fights import cures, fightchecks
 from tests.weekone.routes import week1

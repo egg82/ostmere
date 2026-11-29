@@ -1,4 +1,4 @@
-"""What a route does in week two's chapters before the shared chapter moves (daythree/moves.py, Later.own), read off the
+"""What a route does in week two's chapters before the shared chapter moves (daythree/play/moves.py, Later.own), read off the
 save the way the page shows it: a person's split in the town's mix set once a moment has come (the town mix's Change),
 one decision. Ids come from the chapter (CLAUDE.md, "Never spoil the owner")."""
 from dataclasses import dataclass

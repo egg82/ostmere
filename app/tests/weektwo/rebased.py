@@ -28,8 +28,8 @@ from ashfall_app.rules.schema import (
     DAY_TWENTY_THREE, DAY_TWENTY_TWO, OPENING,
     load_opening,
 )
-from tests.daythree.content import rules3
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play.content import rules3
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import verdicts as v1
 from tests.weektwo import ends, keys
 from tests.weektwo.routes import played

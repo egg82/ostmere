@@ -17,8 +17,8 @@ chapter once and week one not at all; `played` is the same chain from the start,
 import copy
 from functools import cache
 
-from tests.daythree.chapter import Later
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play.chapter import Later
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import content as w1
 from tests.weekone.routes import week1
 from tests.weektwo import content as w2
