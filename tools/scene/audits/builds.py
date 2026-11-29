@@ -26,7 +26,7 @@ NOT_BUILDS = frozenset({
     "scored_line", "roof_posts", "lean_to_ghost", "larder_ghost", "smoke_rack_ghost", "n1_shelter_ghost",
     "woodstack_ghost", "bay_ghost", "bay2_ghost", "hut_ghost", "hall_ghost", "lamp_1", "lamp_2", "lamps_lit", "vigil_body",
     "pyre_flames", "wolf_sitting", "wolf_edge_1", "wolf_edge_2", "rat_larder", "crows_roof", "crows_hang", "yard_tracks",
-    "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam",
+    "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam", "stars_37",
 })
 """Layers that are not a build: the backdrop and the world beyond it, marks on the ground, the palisade, the lamps,
 a body, the beasts and birds, and the ghosts a build shows while it is being made."""
@@ -41,7 +41,8 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "larder_floor": ("larder_floor_1", "larder_floor_2", "larder_floor_3", "wood_stack_1", "wood_stack_2", "wood_stack_3"),
     "raised_bed": ("raised_bed_1", "raised_bed_2", "raised_bed_3"),
     "watch_ring": ("watch_ring", "watch_laid", "watch_banked", "watch_lit"),
-    "plot": ("turned_1", "turned_2", "turned_3", "turned_pelt", "turned_sacking", "ashed_1", "ashed_2", "ashed_3", "beds_1", "beds_2", "beds_3"),
+    "plot": ("turned_1", "turned_2", "turned_3", "turned_pelt", "turned_sacking", "ashed_1", "ashed_2", "ashed_3", "beds_1", "beds_2", "beds_3",
+             "beds_frost_1", "beds_frost_2", "beds_frost_3"),
     "pelt_pegged_1": ("pelt_pegged_1",),
     "pelt_pegged_2": ("pelt_pegged_2",),
     "gap_ring": ("gap_ring", "gap_laid", "gap_banked", "gap_lit"),

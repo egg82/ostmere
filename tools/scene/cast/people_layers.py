@@ -123,7 +123,7 @@ def people_layers(walls: Image.Image) -> list[Layer]:
         Layer(id="figure_n23_at_hall_door", img=person(N23, "down", HALL_DOOR), when="feature:bedesman_home"),
         Layer(id="figure_n23_at_board", img=person(N23, "up", AT_BOARD), when=w["board"]),
         Layer(id="figure_n23_at_stone", img=person(N23, "left", AT_STONE, drop=9), when=w["hands"]),
-        Layer(id="figure_n23_says_the_names", img=person(N23, "up", NAMES_AT), when="project:sit_names&dark", front=True),
+        Layer(id="figure_n23_says_the_names", img=person(N23, "up", NAMES_AT), when=people_moments.NAMES_NIGHT, front=True),
         Layer(id="figure_n5_at_wood_edge", img=person(WOMAN, "left", WOOD_EDGE), when=field),
         Layer(id="figure_n6_at_the_watch_fire", img=person(HUSBAND, "up", HEARTH_WATCH), when=watching),
         Layer(id="figure_n7_at_pot", img=person(BROTHER, "left", POT_RIGHT), when=picking),
@@ -146,7 +146,7 @@ STEP_ASIDE: dict[str, tuple[str, ...]] = {
     "figure_n7_by_fire": ("running:g_field_pick|mix:g_field_pick",),
     "figure_n5_at_hall_door_dark": ("running:g_field_forage|mix:g_field_forage",),
     "figure_n6_at_hall_door_dark": ("running:g_hearth_watch|mix:g_hearth_watch",),
-    "figure_n23_at_hall_door": (people_moments.WINDOWS["board"], people_moments.WINDOWS["hands"], "project:sit_names&dark"),
+    "figure_n23_at_hall_door": (people_moments.WINDOWS["board"], people_moments.WINDOWS["hands"], people_moments.NAMES_NIGHT),
 }
 """Each by-the-fire pose and each lodger seen at the hall's door, with the runs and moments that take the person from it:
 it gives way to them (a person is drawn in one place)."""

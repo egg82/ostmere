@@ -30,6 +30,7 @@ from day_thirty import daythirty_layers as d30
 from day_thirty_one import daythirtyone_layers as d31
 from day_thirty_three import daythirtythree_layers as d33
 from day_thirty_six import daythirtysix_layers as d36
+from day_thirty_seven import daythirtyseven_layers as d37
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -105,6 +106,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d16.world_layers(walls),
         *d25.world_layers(),
         *d30.world_layers(),
+        *d37.world_layers(backdrop),
         *d36.world_layers(),
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
@@ -228,6 +230,7 @@ def light_layers() -> list[Layer]:
         *d12.light_layers(),
         *d30.light_layers(),
         *d33.light_layers(),
+        *d37.light_layers(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]
