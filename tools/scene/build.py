@@ -32,6 +32,7 @@ from day_thirty_three import daythirtythree_layers as d33
 from day_thirty_six import daythirtysix_layers as d36
 from day_thirty_seven import daythirtyseven_layers as d37
 from day_thirty_eight import daythirtyeight_layers as d38
+from day_thirty_nine import daythirtynine_layers as d39
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -108,6 +109,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d25.world_layers(),
         *d30.world_layers(),
         *d37.world_layers(backdrop),
+        *d39.world_layers(backdrop),
         *d36.world_layers(),
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
@@ -148,6 +150,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d29.made_layers(),
         *d31.made_layers(),
         *d38.made_layers(),
+        *d39.made_layers(),
         *d4.hang_layers(dayone.meat_on_rack()),
         *d22.world_layers(),
     ]
@@ -165,6 +168,8 @@ def _player_layers() -> list[Layer]:
              when="project:strike_fire", until=f"{AWAY}|{DOING}|feature:stool"),
         Layer(id="figure_on_stool", img=figure("crouch (1)", SEAT, tweak=props.seated),
              when="feature:stool", until=f"{AWAY}|{DOING}|{ELSEWHERE}|{SIT_UP}"),
+        Layer(id="figure_by_fire_stool_away", img=figure("status (1)", SEAT, flip=True),
+             when=d39.STOOL_AWAY, until=f"{AWAY}|{DOING}|{ELSEWHERE}|{SIT_UP}"),
         Layer(id="figure_knapping", img=figure("crouch (3)", BY_FIRE, flip=True, held=[(props.flint(), 4, -14)]),
              when=KNAP, until=f"{AWAY}|feature:stool"),
         Layer(id="figure_knapping_seated", img=seated_at_work("crouch (3)", (props.flint(), 4, -14)),
@@ -212,6 +217,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d33.figure_layers(),
         *d36.figure_layers(),
         *d38.figure_layers(),
+        *d39.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),
@@ -234,6 +240,7 @@ def light_layers() -> list[Layer]:
         *d30.light_layers(),
         *d33.light_layers(),
         *d37.light_layers(),
+        *d39.light_layers(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]

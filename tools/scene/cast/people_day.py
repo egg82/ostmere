@@ -42,7 +42,7 @@ AT_WORK: dict[str, Work] = {
     "n6": Work("watch_lit", "figure_n6_by_fire", "project:watch_fire|project:n1_build_watch", HUSBAND, "left", (WATCH[0] + 1.9 * T, WATCH[1] + 1.2 * T)),
     "n7": Work("birch_log", "figure_n7_by_fire", "project:woodcutting|running:n1_cut", BROTHER, "left", (452, 226)),
     "n2": Work("watch_lit", "figure_n2_by_fire", "project:watch_fire|project:n1_build_watch", N2, "up", N2_WATCH),
-    **{n: Work("beds_3", None, None, REAPERS[n], "down", REAP_AT[n], f"figure_{n}_reaping") for n in ("n8", "n9", "n10", "n27", "n28")},
+    **{n: Work("beds_3", None, None, REAPERS[n], "down", REAP_AT[n], f"figure_{n}_reaping") for n in ("n8", "n9", "n10", "n27", "n28", "n29", "n30")},
     "n12": Work("stakes_1", None, None, ARRIVALS["n12"], "left", (700, 350), "figure_n12_reaping"),
     "n14": Work("fire_lit", None, None, ARRIVALS["n14"], "right", (150, 352), "figure_n14_fishing"),
     "n15": Work("smoke_rack", None, None, ARRIVALS["n15"], "down", (150, 232), "figure_n15_at_the_pot"),

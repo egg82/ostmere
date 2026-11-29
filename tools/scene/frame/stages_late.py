@@ -44,6 +44,7 @@ def week_six(s: dict[str, State]) -> None:
                                              clear_clock=513)
     day_thirty_seven(s)
     day_thirty_eight(s)
+    day_thirty_nine(s)
 
 
 def day_thirty_seven(s: dict[str, State]) -> None:
@@ -73,3 +74,27 @@ def day_thirty_eight(s: dict[str, State]) -> None:
     s["114_set_down"] = s["113_steam_reaping"].then({"feature:walker_set_down"} | built("forge_pipe", 5), {"running:g_field_reap"},
                                                    clear_clock=588, pipe_clock=25)
     s["115_gallery"] = s["114_set_down"].then({"feature:keepers_met"} | built("forge_pipe", 6), clear_clock=596, pipe_clock=33)
+
+
+def day_thirty_nine(s: dict[str, State]) -> None:
+    """Day thirty-nine (app/ashfall_app/rules/days/week_six/day_thirty_nine.toml), on the camp as B28 left it: the tracker
+    laid up and then on the hall's step, P7's last stages and the forge at the trench's end, B29's arrivals and the
+    smith (cast on `n3`, as the typical route casts it), the stool, and night 42. The road's fire and the pot are lines
+    only, so their stages show the camp meanwhile."""
+    laid = s["115_gallery"].then({"chip:laid_up", "action:mending", "action:mend_clock"}, clear_clock=598, mend_clock=2)
+    s["116_laid_up"] = laid
+    s["116_tracker_up"] = laid.then({"feature:tracker_up"} | built("forge_pipe", 7), clear_clock=620, mend_clock=24)
+    s["117_road_fire"] = s["116_tracker_up"].then({"feature:mend_30h", "feature:road_fire"}, clear_clock=626, mend_clock=30)
+    s["118_pot"] = s["117_road_fire"].then({"feature:mend_36h", "feature:pot_back"} | built("forge_pipe", 8),
+                                           clear_clock=632, mend_clock=36)
+    s["119_pipe_laid"] = s["118_pot"].then({"feature:pipe_laid"} | built("forge_pipe", 10), clear_clock=634, mend_clock=38)
+    lit = s["119_pipe_laid"].then({"project:bind_forge", "feature:esteem", "feature:forge_lit", "action:forge_clock",
+                                   "joined:n26", "joined:n29", "joined:n30", "feature:smith_n3"},
+                                  clear_clock=636, mend_clock=40, forge_clock=1)
+    s["119_forge_lit"] = lit
+    s["119_first_iron"] = lit.then({"feature:forge_2h"}, clear_clock=639, mend_clock=43, forge_clock=4)
+    s["120_stool"] = s["119_first_iron"].then({"feature:stool_taken", "answered:o_first_iron"}, {"chip:laid_up"},
+                                              clear_clock=644, mend_clock=48, forge_clock=9)
+    dusk = s["120_stool"].then({"action:night_42", "feature:week_six_end"}, clear_clock=672, mend_clock=76, forge_clock=36)
+    s["121_dusk_42"] = dusk.then(night_42=6)
+    s["121_night_42"] = dusk.then(night_42=20)
