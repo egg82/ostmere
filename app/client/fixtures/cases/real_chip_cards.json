@@ -9318,6 +9318,10 @@
       "made_by": []
     },
     {
+      "store": "echo_o_pelt_give_clock",
+      "made_by": []
+    },
+    {
       "store": "echo_o_pelt_keep_clock",
       "made_by": []
     },
@@ -9435,6 +9439,10 @@
     },
     {
       "store": "echo_j_far_snares_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_o_first_run_other_clock",
       "made_by": []
     },
     {
