@@ -1,0 +1,135 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/chores/test_camp_chore_loader.py): a beat (not a season's
+# turn) fills a finite pool and opens a standing that piles up ash from it; a chip marked `chore` shows while the ash is
+# high and halves what the outpost's quarry cards make, the hands' and a road crew's twin (which also takes smoked); its
+# first showing opens its cures, a hands card and a twin on a ruled lane, each taking wraps that sit at their cap and
+# draining the ash, with no order card (row 43). Not story: the ids and words are the tests' own. The planted variants
+# are edits of this file.
+version = 1
+
+[[stores]]
+id = "t_ash_left"
+label_key = "t_s_ash_left"
+cap_items = 130
+hidden = true
+
+[[stores]]
+id = "t_ash"
+label_key = "t_s_ash"
+cap_items = 24
+hidden = true
+
+[[stores]]
+id = "t_stone"
+label_key = "t_s_stone"
+cap_items = 100000
+
+[[stores]]
+id = "t_wraps"
+label_key = "t_s_wraps"
+cap_items = 130
+
+[[stores]]
+id = "t_smoked"
+label_key = "t_s_smoked"
+cap_items = 72
+
+[[standing]]
+id = "t_vent"
+label_key = "t_a_vent"
+costs = [{ store = "t_ash_left", items_per_hour = 1 }]
+makes = [{ store = "t_ash", items_per_hour = 1, every_hours = 2 }]
+
+[[standing]]
+id = "t_cloth"
+label_key = "t_a_cloth"
+makes = [{ store = "t_wraps", items_per_hour = 4 }]
+
+[[standing]]
+id = "t_smoke"
+label_key = "t_a_smoke"
+makes = [{ store = "t_smoked", items_per_hour = 4 }]
+
+[[lanes]]
+id = "t_road"
+label_key = "t_l_road"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "t_quarry"
+presentation = "action"
+label_key = "t_c_quarry"
+upside_key = "t_up_quarry"
+work_s = 1800
+outcome = { stores = [{ store = "t_stone", items = 3 }] }
+
+[[cards]]
+id = "t_road_quarry"
+twin_of = "t_quarry"
+lane = "t_road"
+presentation = "action"
+label_key = "t_c_quarry"
+upside_key = "t_up_quarry"
+work_s = 2400
+inputs = [{ store = "t_smoked", items = 1 }]
+outcome = { stores = [{ store = "t_stone", items = 3 }] }
+
+[[cards]]
+id = "t_hang"
+presentation = "action"
+label_key = "t_c_hang"
+upside_key = "t_up_hang"
+work_s = 600
+inputs = [{ store = "t_wraps", items = 2 }]
+drains = [{ store = "t_ash", items = 12 }]
+
+[[cards]]
+id = "t_road_hang"
+twin_of = "t_hang"
+lane = "t_road"
+presentation = "action"
+label_key = "t_c_hang"
+upside_key = "t_up_hang"
+work_s = 2400
+inputs = [{ store = "t_wraps", items = 2 }]
+drains = [{ store = "t_ash", items = 12 }]
+
+[[chips]]
+id = "t_choked"
+label_key = "t_ch_choked"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "t_ash", value = 12 }
+effects = [
+  { target = "rate", id = "t_quarry", flow = "make", store = "t_stone", kind = "mul_bp", amount_bp = 5000, source = "t_choked" },
+  { target = "rate", id = "t_road_quarry", flow = "make", store = "t_stone", kind = "mul_bp", amount_bp = 5000, source = "t_choked" },
+]
+cost_key = "t_ch_choked_cost"
+
+[[triggers]]
+id = "t_beat"
+when = { test = "after_time", value = 36000 }
+outcome = { stores = [{ store = "t_ash_left", items = 130 }, { store = "t_wraps", items = 130 }], unlocks = [{ unlock_kind = "action", id = "t_vent" }, { unlock_kind = "action", id = "t_cloth" }, { unlock_kind = "action", id = "t_smoke" }, { unlock_kind = "store", id = "t_ash" }, { unlock_kind = "store", id = "t_stone" }, { unlock_kind = "store", id = "t_wraps" }, { unlock_kind = "store", id = "t_smoked" }, { unlock_kind = "card", id = "t_quarry" }, { unlock_kind = "card", id = "t_road_quarry" }] }
+
+[[triggers]]
+id = "t_first"
+when = { test = "at_least", subject_kind = "store", id = "t_ash", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "t_vent", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "chip", id = "t_choked" }, { unlock_kind = "card", id = "t_hang" }, { unlock_kind = "card", id = "t_road_hang" }] }
+
+[text]
+t_s_ash_left = "Ash left"
+t_s_ash = "Ash"
+t_s_stone = "Stone"
+t_s_wraps = "Wraps"
+t_s_smoked = "Smoked"
+t_a_vent = "Vent"
+t_a_cloth = "Cloth"
+t_a_smoke = "Smoke"
+t_l_road = "Road"
+t_c_quarry = "Quarry"
+t_c_hang = "Hang cloths"
+t_up_quarry = "stone from the seam"
+t_up_hang = "catches the ash"
+t_ch_choked = "Choked"
+t_ch_choked_cost = "the quarry makes less"
