@@ -109,7 +109,11 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
     def dump(p: object) -> bytes:
         return b"end"
 
+    def at_end(before: str | None, name: str, p: object) -> list[object]:
+        return []
+
     monkeypatch.setattr(chapter_saves.ends, "dump", dump)
+    monkeypatch.setattr(chapter_saves.tally, "at_end", at_end)
     chapter_saves.write_unread()
     assert played == [("fortyfour", "typical"), ("fortyfour", "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
