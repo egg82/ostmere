@@ -3,7 +3,7 @@
 # <out> is $OUT if set (a script may save under another name, e.g. OUT=wolf for wolf3.py), else the script name.
 set -euo pipefail
 cd "$(dirname "$0")"
-src="$1.py"; [ -f "$src" ] || src="drawings/$1.py"
+src="$1.py"; [ -f "$src" ] || src=$(find drawings -name "$1.py" | head -n 1)
 PYTHONPATH=. python3 "$src"
 out="${OUT:-$1}"
 rsvg-convert -w 1200 "$out.svg" -o "${out}_ink.png"

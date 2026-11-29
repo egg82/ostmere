@@ -1,5 +1,5 @@
 # Week seven's journal sketches: the drawing scripts' descriptions
-What each `docs/research/sketch-test/drawings/entry_<id>.py` was measured and built from, kept here because it names the story's subjects (`CLAUDE.md`, never in `docs/`). Each entry's words on the page are `<id>.json` beside this file.
+What each `docs/research/sketch-test/drawings/week_seven/entry_<id>.py` was measured and built from, kept here because it names the story's subjects (`CLAUDE.md`, never in `docs/`). Each entry's words on the page are `<id>.json` beside this file.
 
 ## `salamander`
 
