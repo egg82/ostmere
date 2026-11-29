@@ -6,7 +6,7 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   decision, no endpoint.
 
   Content. An outcome part `casts`, in a trigger's or an answer's outcome only (as joins and leaves are): a list of
-  { role, label_key, patterns }.
+  { role, label_key, patterns, lanes }.
     role      a word of letters, digits and underscores that starts with a letter, authored. It is not a lane id, and not a
               slot the page fills elsewhere ({n}, {card}, {pct} ...). One outcome casts a role: two parts naming the same
               role, in one outcome or two, are refused.
@@ -15,11 +15,15 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   patterns  one or more town-card id patterns, in priority order, each written exactly as a `[[town_cards]]` entry's
               `id` is, with its {lane} (such as "<word>_{lane}"). Each is the id of a town-card entry the content holds;
               none twice.
+  lanes     optional: one or more lane ids naming the role's candidate lanes. Each must be a single person as below; none
+              twice. Absent, the candidates are every single person. Present, they are the listed lanes only, and the list's
+              order means nothing: the order below is the declared one. An empty list is refused at the entry.
   A role's candidates are the lanes that are a single person: ruled, with a name_key, not pooled (never a group) and not a
-  station. Their order is the order the content declares the lanes in (the order of Content.lane_infos), the only order the
-  casting calls "join order": a save keeps no join times, so "earliest join" is the earliest declared.
+  station, and, when the part lists `lanes`, listed. Their order is the order the content declares the lanes in (the order
+  of Content.lane_infos), the only order the casting calls "join order": a save keeps no join times, so "earliest join" is
+  the earliest declared of the candidates still in the running.
   The cast unlocks the feature `<role>_<lane>`: the role's id, an underscore, the cast lane's id. The part declares those
-  features, one per candidate lane, and nothing else does: the loader accepts such an id wherever it reads a feature id (an
+  features, one per candidate lane (so none for a lane the list leaves out), and nothing else does: the loader accepts such an id wherever it reads a feature id (an
   `unlocked` condition, a lane's later_labels, an aim's or an offer's gate), whether or not the lane has joined yet.
 
   The pick. When the outcome lands, in the order of an outcome's parts: stores, unlocks, modifiers, raises, retire_orders,
@@ -89,9 +93,11 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
     "{where}: casts {role}, which another outcome already casts"   (also for a role named twice in one outcome)
     "{where}: casts {role} by {pattern}, which is no town card's id pattern"
     "{where}: casts {role} by {pattern} twice"
+    "{where}: casts {role} on {lane}, which is no candidate lane (a single person: ruled, named, not pooled, not a station)"
+    "{where}: casts {role} on {lane} twice"
     "text {key}: holds the slot {<role>}, which can show before <role> is cast (in {owner})"   ({owner}: the entry that names the key)
-  A cast with no patterns is refused at the entry. An unknown feature `<role>_<lane>` where the lane is no candidate (not a
-  single person) fails as an unknown feature does.
+  A cast with no patterns, or with an empty `lanes`, is refused at the entry. An unknown feature `<role>_<lane>` where the
+  lane is no candidate of the role (not a single person, or left out of its `lanes`) fails as an unknown feature does.
   Engine validation (InvalidRulesError), for rules built by hand: only a trigger's or an answer's outcome casts; a role
   is cast by one outcome across the rules; a cast has at least one lane, each a declared ruled lane that is not pooled;
   each lane names, for every pattern, a card on that lane or none. Rules with no cast keep their digest.
@@ -104,6 +110,8 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   - resolve a slot with no cast feature held.
 
   Rejected, and why (casting):
+  - A `lanes` list read as priority (its first lane winning, or breaking ties): the counts and the declared order decide,
+    the list only says who may be cast.
   - A fixed person for the role: the role's words would be false on a route where that lane never did the work.
   - A model choosing the person: behaviour is never a model's.
   - The page choosing: the client never decides what exists.

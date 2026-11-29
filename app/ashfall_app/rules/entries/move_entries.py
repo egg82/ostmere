@@ -47,12 +47,14 @@ class CastPickEntry(Entry):
 class CastEntry(Entry):
     """A role given to one person at the outcome's instant (engine Cast; api/contract/town/casting.txt, "CASTING"): the eligible
     single lane with the most completions of the first pattern's card, ties and none going to the next pattern, then
-    the earliest declared. `patterns` are town-card id patterns, written with their {lane}, in priority order."""
+    the earliest declared (of the candidates, which `lanes` may narrow). `patterns` are town-card id patterns, written with their {lane}, in priority order."""
 
     role: str
     label_key: str
     """The text key of the role's display name: the title of the cast person's row in the town list."""
     patterns: list[str] = Field(min_length=1)
+    lanes: list[str] | None = Field(default=None, min_length=1)
+    """The role's candidate lanes, when the content names them; absent, every single person is a candidate."""
     picks: list[CastPickEntry] = []
     """Filled by the loader (casts.py), never authored."""
 

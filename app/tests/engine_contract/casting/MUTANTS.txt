@@ -39,3 +39,11 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 35 d: value below one  an `unlocked` condition with a value of 0 or less counted as gated after the cast.
 36 d: answers unowned  an offer's text or its answers' texts refused though the offer is gated after the cast, or allowed though it is not.
 37 d: no one cast      a cast that picks no one (no candidate has joined) also withholds the same outcome's other unlocks.
+38 listed dropped      a lane the cast's `lanes` lists is left out of the candidates (the last one, say).
+39 unlisted cast       `lanes` is not read by the pick: every single person is in the running.
+40 fallback over all   an unlisted lane counts nothing but still takes a tie through every pattern, as the earliest declared of all.
+41 list order          the candidates are in the list's order, so a tie through every pattern goes to the first listed.
+42 non-candidate       a listed lane that is no single person (pooled, a station, the hands, unknown) is accepted.
+43 unlisted feature    `<role>_<lane>` is declared, and accepted as a feature, for a lane the list leaves out.
+44 listed twice        a lane listed twice is accepted.
+45 empty list          an empty `lanes` is accepted.
