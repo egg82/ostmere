@@ -4,15 +4,13 @@ card on that lane; a rate, a cap or a find names none."""
 import pytest
 
 from ashfall_app.api.world.content_models import Content
-from ashfall_app.api.service import Game
-from ashfall_app.rules.schema import load_opening
-from ashfall_app.saves.ruleset import ruleset
+from ashfall_app.rules.schema import Opening
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def content() -> Content:
-    o = load_opening()
-    return Game(o, ruleset(o, "dev", 1)).content()
+def content(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> Content:
+    return shipped_ruleset.game_of(shipped_opening).content()
 
 
 def speeds(content: Content) -> dict[tuple[str, int], list[str]]:

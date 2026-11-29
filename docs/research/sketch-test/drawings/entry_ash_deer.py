@@ -13,7 +13,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 23))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 5)), "entry_ash_deer", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 5)), "entries/entry_ash_deer", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 S = 0.85
 t = lambda x, y: A((x - 50) * S + 120, (y - 605) * S + 500)

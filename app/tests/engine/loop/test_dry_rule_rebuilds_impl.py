@@ -3,8 +3,9 @@ net after each, but rebuilds the save once, when it is done."""
 import pytest
 
 from ashfall_app.engine import (
-    QUANTITY_SCALE as Q, ActionId, Flow, PacingCurve, Rules, Save, SkillDef, SkillId, StandingDef, StoreDef, StoreId,
-    advance, new_save, per_hour, segment, validate_rules,
+    BP, QUANTITY_SCALE as Q, ActionId, Amount, CardDef, CardId, CardShare, Flow, Mix, MixId, Outcome, PacingCurve,
+    Rules, Save, SaveMix, SkillDef, SkillId, StandingDef, StoreDef, StoreId, SwitchMix, advance, decide, new_save,
+    next_event, per_hour, segment, validate_rules,
 )
 from ashfall_app.engine.loop import handlers
 
@@ -44,3 +45,36 @@ def test_pausing_three_consumers_rebuilds_the_save_once(monkeypatch: pytest.Monk
     s = advance(s, r, 4800)
     assert len(s.pauses) == 3
     assert calls == [4800]
+
+
+MAKER = CardId("maker")
+
+
+def lump_world() -> tuple[Rules, Save]:
+    """As world, but x is made by a mixed card's outcome, an item every two hours: a lump line, which moves x by the
+    card's work, so the store's net after a pause needs that card's work too."""
+    eaters = tuple(StandingDef(a, (), (Flow(X, per_hour(1) // 4),)) for a in EATERS)
+    maker = CardDef(MAKER, 7200, outcome=Outcome(stores=(Amount(X, Q),)))
+    r = Rules(stores=(StoreDef(X, 100 * Q, Q),), skills=(SkillDef(SkillId("k")),), standing=eaters,
+              curve=PacingCurve((10**15,)), cards=(maker,))
+    validate_rules(r)
+    s = decide(new_save(r), r, 0, SaveMix(Mix(MixId("m"), (CardShare(MAKER, BP),))))
+    return r, decide(s, r, 0, SwitchMix(MixId("m")))
+
+
+def test_pausing_consumers_of_a_store_a_lump_line_moves_rebuilds_the_save_once(monkeypatch: pytest.MonkeyPatch):
+    r, s = lump_world()
+    empty = next_event(s, r)
+    assert empty is not None
+    s = advance(s, r, empty.time - 1)
+    calls: list[int] = []
+    real = handlers.rebuild
+
+    def counted(save: Save, rules: Rules) -> Save:
+        calls.append(save.time)
+        return real(save, rules)
+
+    monkeypatch.setattr(handlers, "rebuild", counted)
+    s = advance(s, r, empty.time)
+    assert [p.runner for p in s.pauses] == list(EATERS[2:])
+    assert calls == [empty.time]

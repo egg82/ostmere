@@ -8722,6 +8722,14 @@
       "made_by": []
     },
     {
+      "store": "echo_o_book_make_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_o_book_later_clock",
+      "made_by": []
+    },
+    {
       "store": "echo_j_drag_marks_no_clock",
       "made_by": []
     },
