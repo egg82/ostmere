@@ -98,7 +98,7 @@ BEFORE = {"eight": "week1", "nine": "eight", "eleven": "nine", "twelve": "eleven
           "thirtythree": "thirtyone", "thirtysix": "thirtythree", "thirtyseven": "thirtysix",
           "thirtyeight": "thirtyseven", "thirtynine": "thirtyeight",
           "fortythree": "thirtynine", "fortyfour": "fortythree"}
-SAVED = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_ROUTES, "eleven": TWELVE_PUSH_ROUTES,
+SAVED: dict[str, tuple[str, ...]] = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_ROUTES, "eleven": TWELVE_PUSH_ROUTES,
          "twelve": FIFTEEN_PUSH_ROUTES, "fifteen": SIXTEEN_PUSH_ROUTES, "sixteen": EIGHTEEN_PUSH_ROUTES,
          "eighteen": NINETEEN_PUSH_ROUTES, "nineteen": TWENTYTWO_PUSH_ROUTES,
          "twentytwo": TWENTYTHREE_PUSH_ROUTES, "twentythree": TWENTYFIVE_PUSH_ROUTES,
@@ -109,6 +109,15 @@ SAVED = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_RO
          "thirtyeight": THIRTY_NINE_PUSH_ROUTES, "thirtynine": FORTY_THREE_PUSH_ROUTES,
          "fortythree": FORTY_FOUR_PUSH_ROUTES}
 """The routes whose end of each chapter is saved (ends.py): the ones the next chapter plays on a push, seed 0."""
+
+
+def unread(order: tuple[str, ...], before: dict[str, str], saved: dict[str, tuple[str, ...]]) -> dict[str, tuple[str, ...]]:
+    """The chapters of `order` no later chapter plays on from (so `saved` has none), each with the push routes of the chapter
+    before it: their ends are saved too, for the design to read."""
+    return {c: saved[before[c]] for c in order[1:] if c not in saved}
+
+
+UNREAD = unread(keys.ORDER, BEFORE, SAVED)
 DAYS = {"eight": w2.day_eight, "nine": w2.day_nine, "eleven": w2.day_eleven, "twelve": w2.day_twelve,
         "fifteen": w2.day_fifteen, "sixteen": w2.day_sixteen, "eighteen": w2.day_eighteen,
         "nineteen": w2.day_nineteen, "twentytwo": w4.day_twenty_two,
