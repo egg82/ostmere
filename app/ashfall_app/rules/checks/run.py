@@ -1,5 +1,6 @@
 """What makes a parsed Opening valid beyond its shape: unique ids, every reference known, every `*_key` in `text`,
 every fraction exact. Raises ValueError naming the entry. Imports the schema for types only (schema.py calls this)."""
+from collections import Counter
 from typing import TYPE_CHECKING
 
 from ...engine import HANDS, TOWN_PREFIX, StoreId
@@ -129,11 +130,13 @@ def check_content(o: "Opening") -> None:
 
 
 def _check_unique(o: "Opening") -> None:
-    for kind, ids in ids_by_kind(o).items():
+    by_kind = ids_by_kind(o)
+    for kind, ids in by_kind.items():
+        counts = Counter(ids)
         for i in ids:
-            if ids.count(i) > 1:
+            if counts[i] > 1:
                 fail(kind, f"duplicate id {i}")
-    if HANDS in ids_by_kind(o)["lane"]:
+    if HANDS in by_kind["lane"]:
         fail("lane", "hands always exists and is never declared")
     th = o.curve_items
     if not th or th[0] <= 0 or any(a >= b for a, b in zip(th, th[1:])):
