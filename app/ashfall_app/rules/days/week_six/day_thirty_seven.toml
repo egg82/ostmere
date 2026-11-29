@@ -624,6 +624,16 @@ text_key = "aim_seams"
 after = { unlock_kind = "feature", id = "lift_woken" }
 until = { unlock_kind = "feature", id = "warm_met" }
 
+# ---------- the book's pages (D-254) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_12"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 534 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_12"] }
+
 # ---------- the journal ----------
 
 [[subjects]]
@@ -677,6 +687,7 @@ X7 = ["l_x7_1"]
 B27 = ["l_b27_1"]
 
 [line_kinds]
+l_book_12 = "story"
 l_x4_1 = "story"
 l_x4_2 = "story"
 l_x5_1 = "story"
@@ -832,3 +843,4 @@ aim_seams = "see what's down there."
 n_day_b27 = "the people under the hill say names down a crack. i asked whose one was and got the name back"
 j_b27_catchup = "the people under the hill were met"
 j_b27_late = "people live under the hill, by a hot spring"
+l_book_12 = "{n13}'s book: i learned the way to the water today. i did not need to."
