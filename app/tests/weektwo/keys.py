@@ -63,7 +63,7 @@ DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_thr
              "thirtyseven": ("week_six/day_thirty_seven",),
              "thirtyeight": ("week_six/day_thirty_eight",),
              "thirtynine": ("week_six/day_thirty_nine",),
-             "fortythree": ("week_seven/day_forty_three",)}
+             "fortythree": ("week_seven/day_forty_three", "week_seven/day_forty_four")}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 

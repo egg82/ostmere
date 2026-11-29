@@ -1,0 +1,307 @@
+# Day forty-four's offers, merged after day_forty_three.toml (schema.Chapter, chapters.merge): O-hammer and Lucy's first two
+# jobs; the rest of the chapter is added to this file. Story spoilers: never shown to the owner. Spec:
+# content/team/week-seven/week-seven.md, "O-hammer" and "Lucy's jobs"; numbers: week-seven-numbers.md. The later two jobs
+# and O-fog go in the chapters that carry their gates (the third waits on W8, the last on B32, O-fog on B33).
+version = 1
+
+# ---------- O-hammer: four from the next valley ----------
+
+# Seventy-two hours after the forge was lit (D-273: the week's twelve arrivals). All four
+# join on either answer, in the road crew, their first work by the answer (the kind's roles, day_eighteen.toml); what the
+# answer keeps is D-147's size: the carts' smoke for good, or all the hill's walks and the everyday scavenging. The table
+# feeds four more.
+[[offers]]
+id = "o_hammer"
+text_key = "o_hammer"
+kind = "work"
+gate = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 72 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+line_keys = ["l_hammer_1", "l_hammer_2"]
+
+[[offers.answers]]
+id = "o_hammer_food"
+label_key = "a_hammer_food"
+cost_key = "a_hammer_food_cost"
+role = "food"
+[offers.answers.outcome]
+line_keys = ["l_hammer_food"]
+stores = [{ store = "arrivals", items = 4 }]
+joins = [
+  { lane = "n34", mix = "town:camp", card = "g_road_run_cart", own_split = false },
+  { lane = "n35", mix = "town:camp", card = "g_road_run_cart", own_split = false },
+  { lane = "n36", mix = "town:camp", card = "g_road_run_cart", own_split = false },
+  { lane = "n37", mix = "town:camp", card = "g_road_run_cart", own_split = false },
+]
+whereabouts = [
+  { person = "n34", no_scene = "runs the carts out to the post, past the wall, off the scene" },
+  { person = "n35", no_scene = "runs the carts out to the post, past the wall, off the scene" },
+  { person = "n36", no_scene = "runs the carts out to the post, past the wall, off the scene" },
+  { person = "n37", no_scene = "runs the carts out to the post, past the wall, off the scene" },
+]
+modifiers = [
+  { target = "rate", id = "smoke_catch", flow = "make", store = "smoked", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_food" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_hammer_food" },
+]
+
+[[offers.answers]]
+id = "o_hammer_build"
+label_key = "a_hammer_build"
+cost_key = "a_hammer_build_cost"
+role = "build"
+[offers.answers.outcome]
+line_keys = ["l_hammer_build"]
+stores = [{ store = "arrivals", items = 4 }]
+joins = [
+  { lane = "n34", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+  { lane = "n35", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+  { lane = "n36", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+  { lane = "n37", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+]
+whereabouts = [
+  { person = "n34", no_scene = "walks the hill and back for stones, off the scene" },
+  { person = "n35", no_scene = "walks the hill and back for stones, off the scene" },
+  { person = "n36", no_scene = "walks the hill and back for stones, off the scene" },
+  { person = "n37", no_scene = "walks the hill and back for stones, off the scene" },
+]
+modifiers = [
+  { target = "work", id = "scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n1_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n1_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n2_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n2_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "g_field_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "g_field_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n3_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n3_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n5_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n5_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n7_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n7_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n6_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n6_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n11_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n10_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n10_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n12_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n12_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n8_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n8_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n9_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n9_scavenge", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n13_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "g_road_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n14_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n15_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "n23_walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "work", id = "walk_hill", kind = "mul_bp", amount_bp = 11000, source = "o_hammer_build" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_hammer_build" },
+]
+
+# The four, told by line and never named (week six's skilled).
+[[lanes]]
+id = "n34"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's carts and walks, out past the wall, which the scene does not draw; the scene draws the figure art of a later item" }
+label_key = "lane_n34"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[lanes]]
+id = "n35"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's carts and walks, out past the wall, which the scene does not draw; the scene draws the figure art of a later item" }
+label_key = "lane_n35"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[lanes]]
+id = "n36"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's carts and walks, out past the wall, which the scene does not draw; the scene draws the figure art of a later item" }
+label_key = "lane_n36"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[lanes]]
+id = "n37"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's carts and walks, out past the wall, which the scene does not draw; the scene draws the figure art of a later item" }
+label_key = "lane_n37"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+# ---------- Lucy's first two jobs ----------
+
+# After day thirty-nine's last, once B30 has landed, on its countdown after the last answer. Each yes shows a short hands
+# job paying a one-off rather than queuing it (D-176); each no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_deep_rope"
+text_key = "o_j_deep_rope"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_tracker_water", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_deep_rope_yes"
+label_key = "a_j_deep_rope_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_deep_rope_yes"]
+unlocks = [{ unlock_kind = "card", id = "deep_rope" }]
+
+[[offers.answers]]
+id = "j_deep_rope_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_deep_rope_no"
+modifier = { target = "work", id = "walk_seams", kind = "mul_bp", amount_bp = 10300, source = "j_deep_rope_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_deep_rope_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "deep_rope"
+site = { no_site = "the spring's ladder is in the galleries under the far hill, off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_deep_rope"
+upside_key = "up_deep_rope"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "cord", items = 2 }] }
+line_keys = ["l_deep_rope"]
+
+[[offers]]
+id = "j_forge_hood"
+text_key = "o_j_forge_hood"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_deep_rope", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_forge_hood_yes"
+label_key = "a_j_forge_hood_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_forge_hood_yes"]
+unlocks = [{ unlock_kind = "card", id = "forge_hood" }]
+
+[[offers.answers]]
+id = "j_forge_hood_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_forge_hood_no"
+modifier = { target = "work", id = "forge_pipe", kind = "mul_bp", amount_bp = 10300, source = "j_forge_hood_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_forge_hood_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "forge_hood"
+site = { no_site = "the hood is a roof over the forge, which the scene draws as the forge alone" }
+only_player = "story"
+presentation = "action"
+label_key = "c_forge_hood"
+upside_key = "up_forge_hood"
+work_s = 1200
+cap = 1
+outcome = { stores = [{ store = "stakes", items = 3 }] }
+line_keys = ["l_forge_hood"]
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_n34_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n34", way = "joined" }
+first = { keys = ["j_hammer_first"] }
+catchup = { keys = ["j_hammer_catchup"] }
+
+[[subjects]]
+id = "s_n35_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n35", way = "joined" }
+first = { keys = ["j_hammer_first"] }
+catchup = { keys = ["j_hammer_catchup"] }
+
+[[subjects]]
+id = "s_n36_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n36", way = "joined" }
+first = { keys = ["j_hammer_first"] }
+catchup = { keys = ["j_hammer_catchup"] }
+
+[[subjects]]
+id = "s_n37_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n37", way = "joined" }
+first = { keys = ["j_hammer_first"] }
+catchup = { keys = ["j_hammer_catchup"] }
+
+# ---------- text ----------
+
+[line_kinds]
+l_hammer_1 = "story"
+l_hammer_2 = "story"
+l_hammer_food = "story"
+l_hammer_build = "story"
+l_j_deep_rope_yes = "story"
+l_j_deep_rope_no = "story"
+l_echo_j_deep_rope_no = "story"
+l_deep_rope = "story"
+l_j_forge_hood_yes = "story"
+l_j_forge_hood_no = "story"
+l_echo_j_forge_hood_no = "story"
+l_forge_hood = "story"
+
+[text]
+o_hammer = "Four from the next valley walked toward the hammer. Where do they work first?"
+a_hammer_food = "To the food"
+a_hammer_build = "To the building"
+a_hammer_food_cost = "{pct} smoked from the rack, {pct_b} smoked at the table"
+a_hammer_build_cost = "{pct} the hill's walks and scavenging, {pct_b} smoked at the table"
+l_hammer_1 = "four from the next valley are at the gate."
+l_hammer_2 = "the four heard the hammer. Lucy asks where they'd be most use."
+l_hammer_food = "the four take the carts and the racks."
+l_hammer_build = "the four take the hill's walks."
+lane_n34 = "One of the four"
+lane_n35 = "One of the four"
+lane_n36 = "One of the four"
+lane_n37 = "One of the four"
+o_j_deep_rope = "Lucy says somebody has to rope the ladder down past the spring."
+a_j_deep_rope_yes = "I'll rope it"
+l_j_deep_rope_yes = "you take cord down to the spring."
+l_j_deep_rope_no = "Lucy goes to ask who ties a good knot."
+l_echo_j_deep_rope_no = "someone roped the ladder. the walkers go down easier."
+c_deep_rope = "Rope the ladder"
+up_deep_rope = "cord left over, once the ladder is roped"
+l_deep_rope = "the ladder hangs roped past the spring, every knot pulled tight."
+o_j_forge_hood = "Lucy says somebody has to hood the forge, so the smoke goes up the yard."
+a_j_forge_hood_yes = "I'll hood it"
+l_j_forge_hood_yes = "you carry stakes up to the forge."
+l_j_forge_hood_no = "Lucy says she'll find someone who'll climb."
+l_echo_j_forge_hood_no = "someone hooded the forge. the smoke goes up the yard now."
+c_forge_hood = "Hood the forge"
+up_forge_hood = "stakes left over, once the hood is framed"
+l_forge_hood = "a hood over the forge, and the smoke goes up the yard."
+j_hammer_first = "four came from the next valley, walking toward the hammer"
+j_hammer_catchup = "four more at the table"

@@ -6919,6 +6919,22 @@
       "makes": [],
       "takes": [],
       "wounds": []
+    },
+    {
+      "card": "deep_rope",
+      "makes": [
+        "cord"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "forge_hood",
+      "makes": [
+        "stakes"
+      ],
+      "takes": [],
+      "wounds": []
     }
   ],
   "chips": [
@@ -7660,7 +7676,8 @@
         "g_road_stakes",
         "n14_stakes",
         "n15_stakes",
-        "n23_stakes"
+        "n23_stakes",
+        "forge_hood"
       ]
     },
     {
@@ -7682,7 +7699,8 @@
         "n12_cord",
         "n8_cord",
         "n9_cord",
-        "new_pins"
+        "new_pins",
+        "deep_rope"
       ]
     },
     {
@@ -8859,6 +8877,14 @@
     },
     {
       "store": "echo_j_tracker_water_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_deep_rope_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_forge_hood_no_clock",
       "made_by": []
     },
     {
