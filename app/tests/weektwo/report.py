@@ -117,14 +117,14 @@ def readouts() -> dict[str, str]:
         for name in ROUTES:
             p = play(name)
             texts[f"weektwo-{chapter}-{name}"] = route_text(chapter, name, p,
-                                                           None if chapter == "eight" else verdicts.calendar_days(p))
+                                                           None if chapter == "eight" else verdicts.chapter_days(chapter, name, p))
         p = play("typical")
         found = verdicts.counts(p, verdicts.CHAPTERS[chapter], verdicts.typical_decided(chapter))
         texts[f"weektwo-{chapter}"] = chapter_text(chapter, found, checks2.marks(p, first=1),
                                                    v1.cap_lines(p, verdicts.CHAPTERS[chapter]))
     for name in ROUTES:
         p = fortyfour(name)
-        texts[f"weektwo-pacing-{name}"] = pacing.text(name, p, verdicts.calendar_days(p))
+        texts[f"weektwo-pacing-{name}"] = pacing.text(name, p, verdicts.chapter_days("fortyfour", name, p))
     for name in ROUTES:
         texts[f"weektwo-turnseven-{name}"] = turn_figures.text(name, thirtynine(name))
     return texts

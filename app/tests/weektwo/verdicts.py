@@ -22,12 +22,12 @@ from tests.dayone.absence import daily
 from tests.dayone.pacing.parity import Measured, Present, replay_pair
 from tests.weekone import verdicts as v1
 from tests.weektwo import content as w2
-from tests.weektwo import counters, ends
+from tests.weektwo import counters, ends, tally
 from tests.weektwo import weekfive as w5
 from tests.weektwo import weekfour as w4
 from tests.weektwo import weeksix as w6
 from tests.weektwo import weekseven as w7
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
+from tests.weektwo.routes import BEFORE, SAVED, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
 
 EIGHT = w2.day_eight("typical")
 """The chapter's span: its start and stop beats are the same on every route."""
@@ -169,6 +169,14 @@ WEEK_ONE_DAYS = 6
 def calendar_days(p: DayTwoPlayer) -> list[Counter[str]]:
     """The arrivals by kind of each whole calendar day after week one's the route was played through (dayone/daily.py)."""
     return daily.played(p, p.visits[-1].end, c3.opening3())[WEEK_ONE_DAYS:]
+
+
+def chapter_days(chapter: str, name: str, p: DayTwoPlayer) -> list[Counter[str]]:
+    """calendar_days of `p`, route `name`'s play through `chapter`, with the days settled at the saved end it played on
+    from read from beside that end (tally.py), not counted again: a chapter counts only the days its own play adds."""
+    before = BEFORE[chapter]
+    have = tally.saved(before, name) if name in SAVED[before] else []
+    return tally.counted(p, daily.whole_days(p, p.visits[-1].end), have)[WEEK_ONE_DAYS:]
 
 
 def exit_save(p: DayTwoPlayer, chapter: Later = EIGHT) -> Save:

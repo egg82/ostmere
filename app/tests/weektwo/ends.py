@@ -96,6 +96,11 @@ def readings_path(chapter: str, step: int) -> Path:
     return golden(chapter) / f"readings-{chapter}-{step}.json"
 
 
+def days_path(chapter: str, name: str) -> Path:
+    """The calendar days route `name`'s play has settled by `chapter`'s end (tally.py), counted from its saved end."""
+    return golden(chapter) / f"days-{chapter}-{name}.json"
+
+
 def saved_readings(chapter: str) -> dict[tuple[str, int], bool]:
     """Every saved reading of `chapter`'s heavy steps, by (visit label, step index)."""
     found: dict[tuple[str, int], bool] = {}

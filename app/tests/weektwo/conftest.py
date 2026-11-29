@@ -263,10 +263,10 @@ def two_am_nine_run() -> tuple[Measured, Measured]:
 @pytest.fixture(scope="session")
 def week_days(request: pytest.FixtureRequest) -> tuple[DayTwoPlayer, list[Counter[str]]]:
     """One chapter's route's arrivals by kind per whole calendar day after week one's, through the chapter
-    (verdicts.calendar_days), counted in setup."""
+    (verdicts.chapter_days), counted in setup."""
     chapter, route = request.param
     p = verdicts.PLAYS[chapter](route)
-    return p, verdicts.calendar_days(p)
+    return p, verdicts.chapter_days(chapter, route, p)
 
 
 @pytest.fixture(scope="session")
