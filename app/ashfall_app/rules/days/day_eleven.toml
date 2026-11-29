@@ -193,6 +193,10 @@ modifiers = [{ target = "rate", id = "stew", flow = "make", store = "stew", kind
 id = "o_pot_trade"
 label_key = "a_pot_trade"
 cost_key = "a_pot_trade_cost"
+[offers.answers.echo]
+after_h = 9
+line_key = "l_echo_o_pot_trade"
+modifier = { target = "rate", id = "stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 9700, source = "o_pot_trade" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "scrap", items = 6 }]
 
@@ -219,6 +223,10 @@ modifiers = [{ target = "side", id = "gap", kind = "add_bp", amount_bp = 1000, s
 id = "o_ditch_bank"
 label_key = "a_ditch_bank"
 cost_key = "a_ditch_bank_cost"
+[offers.answers.echo]
+after_h = 11
+line_key = "l_echo_o_ditch_bank"
+modifier = { target = "rate", id = "rest", flow = "make", store = "energy", kind = "mul_bp", amount_bp = 9700, source = "o_ditch_bank" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "stones", items = 6 }]
 
@@ -837,6 +845,8 @@ orders = [{ tap_card = "n5_build_hut", first = true }]
 modifiers = [{ target = "lane", id = "n5", kind = "mul_bp", amount_bp = 9200, source = "o_family_gap_gap" }]
 
 [line_kinds]
+l_echo_o_pot_trade = "story"
+l_echo_o_ditch_bank = "story"
 l_family_gap_1 = "story"
 l_family_gap_2 = "story"
 l_family_gap_hut = "story"
@@ -883,6 +893,8 @@ pot_stew = [{ lane = "n5", amount_bp = 1500 }, { lane = "n6", amount_bp = 1500 }
 pot_fungus_stew = [{ lane = "n5", amount_bp = 1000 }, { lane = "n6", amount_bp = 1000 }, { lane = "n7", amount_bp = 1000 }]
 
 [text]
+l_echo_o_pot_trade = "with the pot gone, the stew takes longer to come."
+l_echo_o_ditch_bank = "the ash banked against the posts holds the damp, and it seeps under the hut floor."
 l_kept_o_family_room = "the hut is yours, and the woman watched every board go on. she works the quicker for it."
 l_kept_o_family_theirs = "the family built their own hut. nobody in it needs telling how it is done, and the camp rests a little easier."
 l_pattern_by_hand = "you have built it with your own hands more than once. everyone works a little better for it, and you a little less."

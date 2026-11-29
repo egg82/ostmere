@@ -82,7 +82,7 @@ def with_answer(o: Opening, answer: str, outcome: OutcomeEntry) -> Opening:
 def test_an_answer_that_only_changes_stores_or_says_a_line_is_found_and_each_lasting_kind_is_not(content: Opening):
     answers = [a for x in content.offers for a in x.answers]
     store = next(a for a in answers if a.id == "o_rack_down").outcome
-    assert store.stores and "o_rack_down" in one_off_answers(content)
+    assert store.stores and one_off_answers(content) == []
     plant = next(x for x in content.offers if x.id == "o_bank").answers[0].id
     assert plant not in one_off_answers(content)
     for outcome in (store, OutcomeEntry(line_keys=["l_x"]), OutcomeEntry()):
