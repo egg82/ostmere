@@ -45,3 +45,13 @@ model id per job kind, the effort, `max_tokens` and the timeout are `app/ashfall
 answers a kind with no entry), so changing a kind's model is a data edit that the blind model test feeds. The call
 does not retry: a timeout, an API error, a refusal, a reply cut off at `max_tokens` and an empty reply each raise,
 and the stand-in plays, because a late line is worth less than the player's wait and the queue's budget counts calls.
+
+**Code chooses, the prompt carries.** Every choice a runtime line depends on is made in code before the call, from the kind's data, so one stateless call
+never has to keep a rate (`docs/research/writing/llm-writing.md`, "Rules for runtime writing"). A kind
+(`app/ashfall_app/writer/kinds.py`) names the moment the line is for, the facts its caller supplies, its pools and its
+lenses. Each job draws one lens and one item per pool from the engine's seeded shuffle bag, keyed by the save, the kind
+and the bag, at the save's count of earlier jobs of that kind; a lens sits in its bag once per unit of weight, so its
+share is exact each round, and a pool gives every item once before any repeats. Facts travel as attributes, one tag
+each, with single-word names, because a key's wording reaches the line as surely as a value's. The ending is a field on
+the lens: a turn the reader completes, or a plain record, which only a kind marked as event-log may ask for. The
+stand-in is never sent: a quoted line becomes the shape of every reply, so it stays the fallback only.
