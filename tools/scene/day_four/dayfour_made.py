@@ -3,7 +3,7 @@ turned ground (and a pelt over it for a night), the hearth stones round the pot,
 bays, and the spear leaning at the lean-to. Staged builds are additive layers, as day three's are.
 Pieces are Time Fantasy's: the firewood stacks, the dirt mounds and the hide from the Farm and Fort and outside sheets,
 the stones the Ashlands' loose rocks. What is drawn is the shed's poles and thatch, in the kit's manner, which the kit has no shed for.
-Story spoilers (content/team/days-four-to-seven.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/days-four-to-seven.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import math

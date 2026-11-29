@@ -4,7 +4,7 @@ the grey film on the racks' meat while the chip `ashed` shows (the meat the rack
 upside down on the ring's stones before the hearth until B19 (Four Seasons' small round mound, 1x, doubled to the scene's grain,
 in the made things' wood grade). Every condition names an id from that chapter, or the next season's turn that ends it.
 
-Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

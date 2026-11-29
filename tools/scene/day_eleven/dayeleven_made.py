@@ -2,7 +2,7 @@
 mark. The hut's walls are Farm and Fort's low pointed logs on a course of the Ashlands' stones, its roof brush drawn
 as the woodshed's is (the kit's huts are four and five tiles wide, three times the camp's builds); the tally stump is Time
 Fantasy's cut tree stump. What is drawn is the roof, the doorway's dark and the one mark.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 

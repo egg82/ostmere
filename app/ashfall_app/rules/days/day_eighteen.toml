@@ -1,6 +1,6 @@
 # Day eighteen: from B15 (the field stone) through SL27, T7-T9 and the arrivals the table draws to B16 (the empty
 # place), as data merged after day_sixteen.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the
-# owner. Spec: content/team/week-three.md, "Day eighteen"; numbers: content/team/week-three-numbers.md.
+# owner. Spec: content/team/designs/week-three.md, "Day eighteen"; numbers: content/team/numbers/week-three-numbers.md.
 version = 1
 end_feature = "place_empty"
 

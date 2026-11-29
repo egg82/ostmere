@@ -1,7 +1,7 @@
 # Day twenty-three: from B19 (the stranger home) through SL31, I5 and O-fiddle, I6 (the post shown), O-book, SL32, I7,
 # SL33 (night 24) and A39 to B20, as data merged after day_twenty_two.toml (schema.Chapter, chapters.merge). Story
-# spoilers: never shown to the owner. Spec: content/team/week-four.md, "Day twenty-three"; numbers:
-# content/team/week-four-numbers.md.
+# spoilers: never shown to the owner. Spec: content/team/designs/week-four.md, "Day twenty-three"; numbers:
+# content/team/numbers/week-four-numbers.md.
 version = 1
 end_feature = "kept"
 
@@ -280,8 +280,9 @@ outcome = { line_keys = ["l_post_ring_1", "l_post_ring_2"], unlocks = [{ unlock_
 # ---------- O-book ----------
 
 # Day twenty-four's morning. Either answer leaves the book's making on the tasks: the first queues it, the second only
-# shows it, and tapping it later is the same as the first. What reads the book reads its finish, never the answer
-# (D-162, gates_read_feature).
+# shows it, and tapping it later makes the same book. What reads the book reads its finish, never the answer
+# (D-162, gates_read_feature). What differs is each answer's echo, eight hours on, named for the answer: made, that
+# person's lane +10%; not now, the camp's rest +5%. Starting values, not tuned (the arrival offers' kept pair's sizes).
 [[offers]]
 id = "o_book"
 text_key = "o_book"
@@ -294,6 +295,10 @@ gates_read_feature = ["book_given"]
 id = "o_book_make"
 label_key = "a_book_make"
 cost_key = "a_book_make_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_o_book_make"
+modifier = { target = "lane", id = "n13", kind = "mul_bp", amount_bp = 11000, source = "o_book_make" }
 [offers.answers.outcome]
 line_keys = ["l_book_yes"]
 unlocks = [{ unlock_kind = "card", id = "bind_book" }]
@@ -303,6 +308,10 @@ queues = ["bind_book"]
 id = "o_book_later"
 label_key = "a_book_later"
 cost_key = "a_book_later_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_o_book_later"
+modifier = { target = "rate", id = "rest", flow = "make", store = "energy", kind = "mul_bp", amount_bp = 10500, source = "o_book_later" }
 [offers.answers.outcome]
 line_keys = ["l_book_no"]
 unlocks = [{ unlock_kind = "card", id = "bind_book" }]
@@ -647,6 +656,8 @@ l_book_ask = "story"
 l_book_yes = "story"
 l_book_no = "story"
 l_book_given = "story"
+l_echo_o_book_make = "story"
+l_echo_o_book_later = "story"
 l_stir_air = "story"
 l_j_drag_marks_yes = "story"
 l_j_drag_marks_no = "story"
@@ -734,6 +745,8 @@ l_book_no = "you close your book."
 c_bind_book = "Make a book"
 up_bind_book = "a book for {n13}"
 l_book_given = "{n13} takes it in both hands, says thank you, and doesn't open it while you're there."
+l_echo_o_book_make = "{n13} sits nearer the fire now when you write, and works the steadier for it."
+l_echo_o_book_later = "{n13} no longer watches you write. your evenings at the fire are your own, and you rest the better for them."
 l_stir_air = "one hand flat in the stream, the other over the racks. the air moves once, and the film lifts."
 c_stir_air = "Move the air"
 o_j_drag_marks = "Lucy says somebody has to follow the drag-marks from the warm patch and see where they go."

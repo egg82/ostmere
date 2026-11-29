@@ -3,7 +3,7 @@ with the cloth strips on its marker stakes (the stream and its bridge lie on the
 sight). The cut is the Ashlands' scraped stone (the cleared ground's tiles) in a strip that narrows as it climbs, the
 markers Farm and Fort's torn cloth on its pole; all of it as hazy as the slope it lies on, and cut away behind the
 ruin's walls. Nothing is drawn.
-Story spoilers (content/team/week-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageDraw

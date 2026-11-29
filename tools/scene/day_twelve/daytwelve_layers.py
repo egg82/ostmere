@@ -1,4 +1,4 @@
-"""Day twelve's layers (content/team/week-two.md, Art and the timeline's Scene column; ids from
+"""Day twelve's layers (content/team/designs/week-two.md, Art and the timeline's Scene column; ids from
 app/ashfall_app/opening/day_twelve.toml), in the groups build.py splices into its draw order: the cellar and the lamps,
 the bear's sign on the birch, the figures with the pyre and the wolf at the light's edge, then night 14's lights.
 Every condition names an id from that chapter, so nothing here shows before day twelve.

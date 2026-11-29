@@ -22,7 +22,7 @@ entry (D-103), Z and the rest are live beat ids, V the simulator's visits. Beats
 `37b` by the story day they start in. Side beats continue at SL42 (SL41 is day thirty-one's).
 
 **How this was written.** One lead, drafting alone, as week five: no blind proposers or critics on the design. Four
-lenses drawn by code (`python3 content/team/draw_lenses.py week-six-design --writers 4`: what a stranger would get wrong;
+lenses drawn by code (`python3 content/team/tools/draw_lenses.py week-six-design --writers 4`: what a stranger would get wrong;
 what is traded for it, and who sets the price; the smallest object in the room; the day after), and every beat and side
 beat was put through each before it was kept. The lines brief draws its own. The proposer-and-critic pass belongs to the
 lines.
@@ -505,7 +505,7 @@ engine work.
 
 - **n27**, a woman of forty who cut peat in the north and talks about the cold as if it were a neighbour. **n28**, her
   husband, older, who walks with a hand on her shoulder in the dark and sees well enough by day. Names by code
-  (`content/team/draw_names.py`, `LATER`, drawn on after n25 in the same stream): n27 Sybil, n28 Ralph. Light tier: no
+  (`content/team/tools/draw_names.py`, `LATER`, drawn on after n25 in the same stream): n27 Sybil, n28 Ralph. Light tier: no
   backstory past the peat and the walk.
 
 ### The beats

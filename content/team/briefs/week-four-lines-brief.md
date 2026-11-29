@@ -77,7 +77,7 @@ set especially, which I1 follows). Reuse no phrase from them; three-word echoes 
 
 ## Lenses
 
-`python3 content/team/draw_lenses.py week-four-lines --writers 3`:
+`python3 content/team/tools/draw_lenses.py week-four-lines --writers 3`:
 
 | Writer | Lens |
 |---|---|

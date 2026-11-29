@@ -60,7 +60,7 @@ especially, which B8 follows). Reuse no phrase from them.
 
 ## Lenses
 
-`python3 content/team/draw_lenses.py week-two-lines --writers 3`:
+`python3 content/team/tools/draw_lenses.py week-two-lines --writers 3`:
 
 | Writer | Lens |
 |---|---|

@@ -2,7 +2,7 @@
 
 Run from app/: python -m tools.readouts_pull <run-id>
 
-A job whose readout differs from its committed text fails after uploading the new text as a `readouts-new-*` artifact.
+A job whose readout differs from its committed text uploads the new text as a `readouts-new-*` artifact and lists it.
 This downloads that run's artifacts and copies each readout into its group under tests/readouts/; commit the result. A file whose name is
 no readout's (a package's name, then `-` and a readout's name, then `.txt`) is refused.
 """

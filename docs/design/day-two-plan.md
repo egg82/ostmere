@@ -1,7 +1,7 @@
 # Day two: what engineering builds
 
 Day two runs from B3 (the first arrival, day one's last beat) to B4, through beats J1–J4 and steps A15–A19. Its
-design is in `content/` (`team/day-two.md`, never shown to the owner); this file holds only what the code needs: which
+design is in `content/` (`team/designs/day-two.md`, never shown to the owner); this file holds only what the code needs: which
 systems it touches, the new kinds of things and their fit, rough sizes, and what must exist before its content ships.
 Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or more.
 
@@ -43,9 +43,9 @@ RUN BY RULES" and "OFFERS".
 7. **Levels** (**S**). Append levels 21–25 to the curve. Day two reaches shipped levels that pay speed three running,
    so it adds a find beside the speed-up at a few of them, each as a new trigger; check the release lock reads that as
    additive, or the "every third level pays a thing" test fails once routes reach them.
-8. **Art** (**M**). A second figure with a pose per task and the few the beats ask for (listed in `content/team/day-two.md`,
+8. **Art** (**M**). A second figure with a pose per task and the few the beats ask for (listed in `content/team/designs/day-two.md`,
    "Art"); two new built pieces; one world layer gains a second state at J2 (`tools/scene`, stages 17–24).
-9. **Flat check** (**S**). `content/team/flatcheck.py` reads `day_one:` only; teach it `day_two:` (same checks, its own
+9. **Flat check** (**S**). `content/team/tools/flatcheck.py` reads `day_one:` only; teach it `day_two:` (same checks, its own
    near promise), or a generic `day_*:` list.
 10. **The simulator past B3** (**M**). Day-two routes (the same ten), policies for the townsperson's task and the offer's
     answer, per-visit and per-absence counters, the 2 AM test with the second lane and the installed rules, B4's

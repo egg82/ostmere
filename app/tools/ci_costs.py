@@ -197,7 +197,7 @@ class GitHub:
         return bool(parts) and set(parts) <= done
 
     def log(self, job: int) -> str:
-        return self.gh(["api", f"repos/{self.repo}/actions/jobs/{job}/logs"])
+        return self.gh(["api", "--allow-escape-sequences", f"repos/{self.repo}/actions/jobs/{job}/logs"])
 
 
 def read_run(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:

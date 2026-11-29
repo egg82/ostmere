@@ -1,6 +1,6 @@
 """The side layer as the simulator counts it (content/beats.yaml, `side_layer:`): which story ids are spine, chapter or
 side beats, and how many of each (side ones by kind) a visit or a week of play showed as new things. Ids and counts
-only (CLAUDE.md, "Never spoil the owner"). The fields themselves are checked by content/team/flatcheck.py."""
+only (CLAUDE.md, "Never spoil the owner"). The fields themselves are checked by content/team/tools/flatcheck.py."""
 import re
 from collections import Counter
 from collections.abc import Callable, Iterable
