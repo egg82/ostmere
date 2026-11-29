@@ -42,3 +42,18 @@ def week_six(s: dict[str, State]) -> None:
     s["105_drum"] = s["104_cage"].then(built("lift", 3), clear_clock=510)
     s["106_lift_woken"] = s["105_drum"].then({"project:lift", "feature:lift_woken", "feature:ward_spent"} | built("lift", 6),
                                              clear_clock=513)
+    day_thirty_seven(s)
+
+
+def day_thirty_seven(s: dict[str, State]) -> None:
+    """Day thirty-seven (app/ashfall_app/rules/days/week_six/day_thirty_seven.toml), on the camp as B26 left it: the
+    galleries, the post and the lift head are off the scene, so its stages show the beds' frost back, night 37 and the
+    morning after. X6 comes before the night here, as on the typical route; its stage keeps the plan's number."""
+    b26 = s["106_lift_woken"].then({"feature:combat", "action:r3_clock", "action:post_frost"})
+    s["107_crawlers"] = b26.then({"feature:crawlers_met"}, clear_clock=518)
+    s["109_footprints"] = s["107_crawlers"].then({"chip:frosted", "chip:rimed_post", "feature:prints_found"}, clear_clock=541)
+    s["108_dusk_37"] = s["109_footprints"].then({"feature:lamps_down", "action:night_37", "action:colony_lift"},
+                                                clear_clock=549, night_37=6)
+    s["108_lamps_down"] = s["108_dusk_37"].then(clear_clock=551, night_37=20)
+    s["110_names"] = s["108_lamps_down"].then({"feature:names_heard"}, {"chip:frosted"}, clear_clock=559)
+    s["111_warm"] = s["110_names"].then({"feature:warm_met", "action:pipe_clock"}, clear_clock=563)

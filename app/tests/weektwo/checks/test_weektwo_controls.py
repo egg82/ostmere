@@ -12,12 +12,12 @@ import pytest
 
 from ashfall_app.engine import CardId, CardShare, Mix, Rules, Save, SaveMix, SetQueue, TapCard, decide, rebase, view
 from ashfall_app.engine.savefile.codec import canonical
-from tests.daythree import counters as c3
-from tests.daythree import shifts, visits
-from tests.daythree.content import rules3
-from tests.daythree.counters import Step
+from tests.daythree.counters import counters as c3
+from tests.daythree.counters import shifts, visits
+from tests.daythree.play.content import rules3
+from tests.daythree.counters.counters import Step
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import absence, daily
 from tests.dayone.player import sinks
 from tests.weekone import verdicts as v1

@@ -6,11 +6,11 @@ a day-one one, so every test reading one runs under PLAY_TIMEOUT_S (tests/plays.
 against."""
 import pytest
 
-from tests.daytwo.parity import two_am2
-from tests.daytwo.player import DayTwoPlayer
-from tests.daytwo.report import route_text
-from tests.daytwo.routes import day2
-from tests.daytwo.verdicts import verdicts
+from tests.daytwo.absence.parity import two_am2
+from tests.daytwo.play.player import DayTwoPlayer
+from tests.daytwo.readouts.report import route_text
+from tests.daytwo.play.routes import day2
+from tests.daytwo.checks.verdicts import verdicts
 from tests.dayone.pacing.parity import Measured
 from tests.plays import mark_plays
 

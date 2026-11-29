@@ -27,6 +27,8 @@ SIGN = "store:bear_sign|project:hunt_bear"
 SITTER, DAWN = "feature:sitter", "feature:week_two_end"
 """S3's wolf at the light's edge, gone by S4's dawn."""
 NIGHT_14 = "action:night_14"
+MORNING_15 = "feature:clear"
+"""Week three's first morning, which ends night 14 (frame/grades.py `clear`)."""
 STAGES = 4
 LAMPS = "pushes:tallow_lamps@3"
 """The lamps' last stage: both lit."""
@@ -66,6 +68,7 @@ def light_layers() -> list[Layer]:
     """The lamps' light, and night 14's fire as night 12's: the evening's firelight and the warm ground's glow."""
     return [
         Layer(id="lamp_light", img=made.lamp_light(), when=LAMPS, blend="screen", ungraded=True),
-        Layer(id="warm_glow_14", img=day3_world.warm_glow(146), when=NIGHT_14, blend="screen"),
-        Layer(id="firelight_dusk_14", flicker=FLICKER, sound="evening", img=firelight(0.7), when=NIGHT_14, blend="screen", ungraded=True),
+        Layer(id="warm_glow_14", img=day3_world.warm_glow(146), when=NIGHT_14, until=MORNING_15, blend="screen"),
+        Layer(id="firelight_dusk_14", flicker=FLICKER, sound="evening", img=firelight(0.7), when=NIGHT_14, until=MORNING_15,
+              blend="screen", ungraded=True),
     ]

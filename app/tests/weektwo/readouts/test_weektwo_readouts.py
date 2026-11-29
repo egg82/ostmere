@@ -8,9 +8,9 @@ import pytest
 from _pytest.mark import ParameterSet
 
 from tests import readout_snapshot as rs
-from tests.daythree import counters
+from tests.daythree.counters import counters
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone.report import chapter_text
 from tests.weekone.verdicts import cap_lines
 from tests.weektwo import pacing, report, verdicts

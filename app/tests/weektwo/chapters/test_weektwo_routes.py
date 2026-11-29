@@ -6,9 +6,9 @@ calendar day's arrivals are the readouts' (test_weektwo_readouts.py)."""
 
 import pytest
 
-from tests.daythree import counters
+from tests.daythree.counters import counters
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import verdicts
 from tests.weektwo.routes import PUSH_ROUTES

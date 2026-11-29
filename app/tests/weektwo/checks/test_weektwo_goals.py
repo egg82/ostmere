@@ -8,7 +8,7 @@ import pytest
 
 from ashfall_app.engine import AtLeast
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.goals import walk as walk_module
 from tests.goals.walk import Met, misses, served_nothing, taps, unjudged, walk
 from tests.weektwo.routes import THIRTY_EIGHT_PUSH_ROUTES

@@ -1,12 +1,12 @@
 """A route on the chore fixture (chore/chapter.py): the visits it makes, the chapter moves it makes at each visit's start
-and end (daythree/moves.move, the chip rule its only work), and the log of every verb it sent, for the 2 AM replay
+and end (daythree/play/moves.move, the chip rule its only work), and the log of every verb it sent, for the 2 AM replay
 (dayone/parity.py)."""
 from dataclasses import dataclass, field
 
 from ashfall_app.engine import CardId, Save, Verb, advance, decide, new_save, view
 from tests.chore.chapter import ASHED, rules
-from tests.daythree import moves
-from tests.daythree.chapter import ChipRule, Later
+from tests.daythree.play import moves
+from tests.daythree.play.chapter import ChipRule, Later
 from tests.dayone.player.sinks import Chapter, SinkKnobs
 
 Visit = tuple[int, int]

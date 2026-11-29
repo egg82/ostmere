@@ -9,7 +9,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.engine.mixes.mixes import flatten_shares
 from ashfall_app.engine.mixes.mixruns import running_town_mix
-from tests.daythree.chapter import ChipRule, Keep, Later
+from tests.daythree.play.chapter import ChipRule, Keep, Later
 from tests.dayone.player.policy import Move
 from tests.weekfive import fixtures, policy
 from tests.weekfive.policy import CastCard, RouteShare, TwoAnswer, Week

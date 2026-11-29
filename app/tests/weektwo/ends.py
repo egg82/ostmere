@@ -23,9 +23,9 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-from tests.daythree.chapter import Later
-from tests.daythree.content import rules3
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play.chapter import Later
+from tests.daythree.play.content import rules3
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import keys
 
 APP = Path(__file__).resolve().parents[2]

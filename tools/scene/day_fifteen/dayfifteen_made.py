@@ -8,6 +8,8 @@ drawn.
 Story spoilers (content/team/week-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
+import random
+
 from PIL import Image
 
 from draw import kit
@@ -15,7 +17,8 @@ from draw import smoke
 from day_one.dayone import ghost
 from day_two.daytwo import footing
 from draw.place import canvas, put
-from day_four.dayfour_made import TURNED
+from day_four.dayfour_made import TURNED, turned
+from day_three.daythree_world import FROST, WASH
 from draw.tints import STONE, WOOD
 
 LONGHOUSE = "village_longhouse"
@@ -113,6 +116,29 @@ def hall_smoke() -> Image.Image:
     """The chimney's smoke: the pack's curls going up from its cap."""
     box = CHIMNEY[1]
     return smoke.plume((CHIMNEY_AT[0] + (box[2] - box[0]) / 2, CHIMNEY_AT[1] - (box[3] - box[1]) - 2), 2)
+
+
+def beds_frost(state: int) -> Image.Image:
+    """Rime on her turned ground and on the beds at `state`: a cold wash over every drawn grain, and white on the grains
+    open to the sky (nothing drawn above them), thinned at random so it lies in patches. The kit has no frosted soil."""
+    ground = canvas()
+    for row in range(1, ROWS + 1):
+        ground.alpha_composite(turned(row))
+    ground.alpha_composite(beds(state))
+    a = ground.getchannel("A")
+    rng = random.Random(15 + state)
+    out = canvas()
+    box = a.getbbox()
+    assert box is not None
+    patch = {(x, y): rng.random() < 0.8
+             for x in range(box[0] // 4, box[2] // 4 + 1) for y in range(box[1] // 4, box[3] // 4 + 1)}
+    for y in range(box[1], box[3]):
+        for x in range(box[0], box[2]):
+            if not a.getpixel((x, y)):
+                continue
+            top = not a.getpixel((x, y - 1)) or not a.getpixel((x, y - 2))
+            out.putpixel((x, y), (*FROST, 225) if top and patch[(x // 4, y // 4)] else (*WASH, 64))
+    return out
 
 
 def beds(state: int) -> Image.Image:

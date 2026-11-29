@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.schema import CHAPTERS as CHAPTER_FILES
-from tests.daythree.content import rules3
+from tests.daythree.play.content import rules3
 from tests.weektwo import ends, keys
 from tests.weektwo.routes import BEFORE, DAYS, SAVED
 

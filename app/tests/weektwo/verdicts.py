@@ -1,7 +1,7 @@
 """Week two's checks on a played route through a chapter (docs/design/weeks/week-two-plan.md, item 1): what each gathered
 store loses to its cap away from the chapter's end, and the 2 AM test from the visit before the chapter's to an hour
 past its last beat; and what the readouts print (report.py): the chapter's spine beats beside their target days
-(daytwo/abs_band.py), spend and decide on every visit with queuing a stage refused (counters.py), what each absence
+(daytwo/readouts/abs_band.py), spend and decide on every visit with queuing a stage refused (counters.py), what each absence
 between its visits opens, and each calendar day's arrivals; the same for days nine to twelve and for day fifteen,
 week three's first, which plays on from day twelve's end. Each takes day eight unless given another chapter. Ids
 and numbers only (CLAUDE.md, "Never spoil the owner")."""
@@ -10,13 +10,13 @@ from collections import Counter
 from functools import cache
 
 from ashfall_app.engine import Save, SetQueue, TapCard, Verb
-from tests.daythree import content as c3
-from tests.daythree import counters as dc
-from tests.daythree import visits
-from tests.daythree.chapter import Later
-from tests.daytwo import abs_band
-from tests.daytwo.checks import returns
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play import content as c3
+from tests.daythree.counters import counters as dc
+from tests.daythree.counters import visits
+from tests.daythree.play.chapter import Later
+from tests.daytwo.readouts import abs_band
+from tests.daytwo.checks.checks import returns
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.checks import checks
 from tests.dayone.absence import daily
 from tests.dayone.pacing.parity import Measured, Present, replay_pair
@@ -148,7 +148,7 @@ def counts(p: DayTwoPlayer, chapter: Later = EIGHT, decided: Decided | None = No
 
 def absences(p: DayTwoPlayer, chapter: Later) -> list[tuple[str, list[str]]]:
     """(label, what opened) for each absence between two of the chapter's visits, counted between the saves the play
-    passed through (daytwo/checks.py's reading), a trigger counting when its outcome tells a line."""
+    passed through (daytwo/checks/checks.py's reading), a trigger counting when its outcome tells a line."""
     first, last = v1.span(p, chapter)
     vs, back = p.visits[first - 1:last], returns(p)
     return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start], told=True))

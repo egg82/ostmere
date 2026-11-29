@@ -8,9 +8,10 @@ import pytest
 
 from ashfall_app.engine import CardShare, SaveMix, advance, view
 from tests import readout_snapshot as rs
-from tests.daythree import counters, plumbing
+from tests.daythree.counters import counters
+from tests.daythree.checks import plumbing
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weekone import content as w1
 from tests.weekone import report, verdicts

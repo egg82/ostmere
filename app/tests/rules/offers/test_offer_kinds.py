@@ -11,8 +11,8 @@ from ashfall_app.engine import (
     new_save, view,
 )
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
-from tests.daytwo.content import GO, OFFER
-from tests.daytwo.policy import Knobs2, answer
+from tests.daytwo.play.content import GO, OFFER
+from tests.daytwo.play.policy import Knobs2, answer
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offerkinds.toml"
 HEARTH = RateRef(CardId("k_hearth"), FlowKind.MAKE, StoreId("damp_wood"))
