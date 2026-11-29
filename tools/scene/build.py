@@ -34,7 +34,6 @@ from day_thirty_seven import daythirtyseven_layers as d37
 from day_thirty_eight import daythirtyeight_layers as d38
 from day_thirty_nine import daythirtynine_layers as d39
 from day_forty_three import dayfortythree_layers as d43
-from day_forty_five import dayfortyfive_layers as d45
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -47,6 +46,7 @@ from cast import people_hall
 from cast import people_layers
 from draw import props
 from frame import trips
+from frame.lights import day_lights
 from draw.figures import figure
 from frame.output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_crowd, check_depth, check_footing, write_manifest, write_previews
 from draw.parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, carrying, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
@@ -234,17 +234,7 @@ def light_layers() -> list[Layer]:
         Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="project:strike_fire", blend="screen", ungraded=True),
         Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback", blend="screen", ungraded=True),
         Layer(id="firelight_dusk", flicker=FLICKER, sound="evening", img=firelight(0.7), when="end:showing", until="feature:morning", blend="screen", ungraded=True),
-        *d2.light_layers(),
-        *d3.light_layers(),
-        *d4.light_layers(),
-        *d8.light_layers(),
-        *d11.light_layers(),
-        *d12.light_layers(),
-        *d30.light_layers(),
-        *d33.light_layers(),
-        *d37.light_layers(),
-        *d39.light_layers(),
-        *d45.light_layers(),
+        *day_lights(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]
