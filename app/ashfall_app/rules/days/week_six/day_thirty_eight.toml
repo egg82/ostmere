@@ -338,6 +338,16 @@ text_key = "aim_pipe"
 after = { unlock_kind = "feature", id = "pipe_found" }
 until = { unlock_kind = "feature", id = "pipe_laid" }
 
+# ---------- the book's pages (D-254) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_13"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 558 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_13"] }
+
 # ---------- the journal ----------
 
 [[subjects]]
@@ -404,6 +414,7 @@ X10 = ["l_x10"]
 B28 = ["l_b28_1"]
 
 [line_kinds]
+l_book_13 = "story"
 l_x8_1 = "story"
 l_x8_2 = "story"
 l_p7_shown = "story"
@@ -483,3 +494,4 @@ aim_pipe = "bring the heat up to the yard."
 n_day_b28 = "went into a gallery with the tracker. the stone things went for everyone but me. one marked a slate each time"
 j_b28_catchup = "the gallery was gone into"
 j_b28_late = "stone things stand in the galleries"
+l_book_13 = "{n13}'s book: i have no way to the water. someone carried it to me."
