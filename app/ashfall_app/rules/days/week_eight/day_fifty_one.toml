@@ -49,7 +49,7 @@ line_keys = ["l_v5_1", "l_v5_2", "l_v5_3", "l_camp_shown"]
 stores = [{ store = "arrivals", items = 1 }]
 unlocks = [{ unlock_kind = "feature", id = "camp_laid" }, { unlock_kind = "card", id = "mining_camp" }]
 joins = [{ lane = "n44", mix = "town:camp", card = "g_road_run_cart", own_split = false }]
-whereabouts = [{ person = "n44", no_scene = "carries for the camp at the spring under the far hill, off the scene" }]
+whereabouts = [{ person = "n44", layer = "figure_n44_at_the_gate" }]
 modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_v5" }]
 
 # Named from V5's last line.

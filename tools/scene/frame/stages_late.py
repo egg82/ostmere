@@ -175,3 +175,19 @@ def week_eight(s: dict[str, State]) -> None:
                                                   {"running:snare_line"}, drift_clock=1016, drift_left=322)
     s["144_the_knot"] = s["144_walking"].then({"project:walk_the_line", "feature:knot_known", "joined:n43"},
                                               {"running:walk_the_line"}, drift_clock=1017, drift_left=320)
+    week_eight_camp(s)
+
+
+def week_eight_camp(s: dict[str, State]) -> None:
+    """Day fifty-one (app/ashfall_app/rules/days/week_eight/day_fifty_one.toml) on `knot_clock` from B34: V5 lays the camp
+    out and n44 joins, P9's third stage starts the raid before V6, its sixth brings V7, and B35 lands at A54's finish. The
+    camp is off the scene, so the stages past V5 show the town meanwhile."""
+    laid = s["144_the_knot"].then({"action:knot_clock", "feature:camp_laid", "joined:n44"}, drift_clock=1023, drift_left=308,
+                                  knot_clock=6)
+    s["145_camp_laid"] = laid
+    s["146_raid_dark"] = laid.then({"feature:camp_half", "feature:combat", "action:raid_camp", "feature:raiders_seen"},
+                                   drift_clock=1031, drift_left=292, knot_clock=14)
+    s["147_elder_word"] = s["146_raid_dark"].then({"feature:camp_built", "feature:elder_word"}, drift_clock=1037,
+                                                  drift_left=280, knot_clock=20)
+    s["148_the_trade"] = s["147_elder_word"].then({"project:go_to_elder", "feature:warm_trade", "action:vent_breath",
+                                                   "action:camp_clock"}, drift_clock=1041, drift_left=272, knot_clock=24)
