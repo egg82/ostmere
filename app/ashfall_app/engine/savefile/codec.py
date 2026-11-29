@@ -200,7 +200,7 @@ def _manifest_offer(o: OfferDef) -> Json:
 
 
 _OMITTED_WHEN_EMPTY = frozenset({("Order", "unless"), ("Order", "or_else"), ("Outcome", "joins"), ("Outcome", "retire_orders"),
-                                 ("Outcome", "leaves"), ("OfferDef", "kind"), ("AnswerDef", "role"), ("PhaseState", "parked"),
+                                 ("Outcome", "leaves"), ("OfferDef", "kind"), ("OfferDef", "holds"), ("AnswerDef", "role"), ("PhaseState", "parked"),
                                  ("Outcome", "marks"), ("Outcome", "casts")})
 """Fields left out of the encoding while empty, so rules that use none keep the digest they had before the field
 existed; decoding supplies the empty default."""

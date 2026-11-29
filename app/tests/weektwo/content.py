@@ -61,6 +61,7 @@ ASKS_NINE = tuple((OfferId(o), AnswerId(a)) for o, a in (
     ("o_gate", "o_gate_road"), ("o_skin", "o_skin_flaps")))
 """Day nine's asks, as every route answers them: one a return from E2 (content/team/designs/week-two.md, "The asks")."""
 ARRIVAL_ELEVEN = (OfferId("o_family"), AnswerId("o_family_room"))
+GAP_ELEVEN = (OfferId("o_family_gap"), AnswerId("o_family_gap_hut"))
 """The family's offer as a route that lets newcomers stay answers it; the kind's rule takes the role of the first."""
 GUARD = (OfferId("o_guard"), AnswerId("o_guard_n7"))
 """Who stands the gap, as every route answers it, in the visit it shows."""
@@ -259,7 +260,7 @@ def day_eleven(route: str) -> Later:
     nine = day_nine(route)
     return Later(
         start="B10", stop="B11",
-        sinks=Chapter(trips=nine.sinks.trips, comforts=nine.sinks.comforts, arrivals=(*nine.sinks.arrivals, ARRIVAL_ELEVEN)),
+        sinks=Chapter(trips=nine.sinks.trips, comforts=nine.sinks.comforts, arrivals=(*nine.sinks.arrivals, ARRIVAL_ELEVEN, GAP_ELEVEN)),
         steps=(VIGIL,), order_cards=(*nine.order_cards, POSTS_RULE, *order_cards(stores=("smoked",))), keeps=nine.keeps,
         landed=ELEVEN.of, news=("O-family", "Z1", "O-guard", "Z2", "SL19", "Z3", "A31", "B11"),
         answers=(*nine.answers, *ASKS_ELEVEN, GUARD), shares=nine.shares, cures=nine.cures, own=nine.own, queued=(VIGIL,))

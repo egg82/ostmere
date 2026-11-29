@@ -31,6 +31,7 @@ def build_rules(o: "Opening") -> Rules:
     cards = {c.id for c in o.cards}
     ruled = {LaneId(x.id) for x in o.lanes if x.ruled and not x.station}
     lifts = lifts_by_card(o.camp)
+    promised = {a.id: a.outcome.queues for x in o.offers for a in x.answers}
     return Rules(
         stores=tuple(StoreDef(StoreId(s.id), units(s.cap_items), units(s.initial_items)) for s in o.stores),
         skills=tuple(SkillDef(SkillId(s.id)) for s in o.skills),
@@ -45,15 +46,17 @@ def build_rules(o: "Opening") -> Rules:
         + tuple(_offer_trigger(x, cards) for x in o.offers) + _note_triggers(o, cards) + tally_triggers(o),
         opening=tuple(unlock(u) for u in o.start),
         end=FeatureId(o.end_feature),
-        offers=tuple(_offer(x, cards) for x in o.offers),
+        offers=tuple(_offer(x, cards, promised) for x in o.offers),
         prestige=prestige_def(o.prestige), nodes=tuple(node_def(n, cards) for n in o.nodes),
     )
 
 
-def _offer(x: "OfferEntry", cards: set[str]) -> OfferDef:
+def _offer(x: "OfferEntry", cards: set[str], promised: dict[str, list[str]]) -> OfferDef:
+    """A dilemma holds the work each promise it `tests` queued (engine design/offers/dilemma-holds.txt)."""
     answers = tuple(AnswerDef(AnswerId(a.id), _outcome(a.outcome, cards), None if a.role is None else RoleId(a.role))
                     for a in x.answers)
-    return OfferDef(OfferId(x.id), answers, None if x.kind is None else KindId(x.kind))
+    holds = tuple(CardId(c) for p in x.tests for c in promised.get(p, ()))
+    return OfferDef(OfferId(x.id), answers, None if x.kind is None else KindId(x.kind), holds)
 
 
 def offer_trigger_id(offer: str) -> TriggerId:
