@@ -37,7 +37,7 @@ def test_two_chain_rows_on_two_group_threats_load_each_on_its_own_runner() -> No
     assert chains[CardId("jump_pack")].runner == ActionId("pack")
     fights = {a.id: a.fight for a in r.standing if a.fight is not None}
     groups = {t.id: t.members for t in r.threats if t.members >= 2}
-    assert {fights[c.runner].threat for c in chains.values()} == {ThreatId("wolf_pack"), ThreatId("t2_colony")} <= set(groups)
+    assert {fights[c.runner].threat for c in chains.values()} == {ThreatId("wolf_pack"), ThreatId("colony"), ThreatId("t2_colony")} <= set(groups)
     head = fights[ActionId("t2_head_raid")]
     assert head.loses == (Amount(StoreId("post_stores"), Q),) and head.chained == StoreId("t2_chained")
     cards = {c.id: c for c in r.cards}
