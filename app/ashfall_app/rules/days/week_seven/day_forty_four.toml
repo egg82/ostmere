@@ -6,24 +6,7 @@ version = 1
 
 # ---------- O-hammer: four from the next valley ----------
 
-# Seventy-two hours after the forge was lit, a fact the offer can require.
-[[triggers]]
-id = "t_forge_72h"
-when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 72 }
-outcome = { unlocks = [{ unlock_kind = "action", id = "forge_72h" }] }
-
-[[stores]]
-id = "forge_72h"
-label_key = "store_forge_72h"
-cap_items = 1
-hidden = true
-
-[[standing]]
-id = "forge_72h"
-label_key = "action_forge_72h"
-makes = [{ store = "forge_72h", items_per_hour = 1 }]
-
-# The tier's count at 700 meals, seventy-two hours after the forge was lit (D-273: the week's twelve arrivals). All four
+# Seventy-two hours after the forge was lit (D-273: the week's twelve arrivals). All four
 # join on either answer, in the road crew, their first work by the answer (the kind's roles, day_eighteen.toml); what the
 # answer keeps is D-147's size: the carts' smoke for good, or all the hill's walks and the everyday scavenging. The table
 # feeds four more.
@@ -31,11 +14,8 @@ makes = [{ store = "forge_72h", items_per_hour = 1 }]
 id = "o_hammer"
 text_key = "o_hammer"
 kind = "work"
-gate = { test = "at_least", subject_kind = "store", id = "meals", value = 700 }
-requires = [
-  { test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "forge_72h", value = 1 },
-  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
-]
+gate = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 72 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
 line_keys = ["l_hammer_1", "l_hammer_2"]
 
 [[offers.answers]]
@@ -294,8 +274,6 @@ l_echo_j_forge_hood_no = "story"
 l_forge_hood = "story"
 
 [text]
-store_forge_72h = "clock"
-action_forge_72h = "Clock"
 o_hammer = "Four from the next valley walked toward the hammer. Where do they work first?"
 a_hammer_food = "To the food"
 a_hammer_build = "To the building"
