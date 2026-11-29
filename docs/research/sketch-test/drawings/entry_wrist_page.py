@@ -1,20 +1,14 @@
-"""Journal entry `wrist_page`: a forearm and open hand lying palm up on a table, and a single page laid flat beside the
-wrist, covered in rows of marks. Run: bash render.sh entry_wrist_page -> entry_wrist_page_ink.png
+"""Journal entry `wrist_page`. Run: bash render.sh entry_wrist_page -> entry_wrist_page_ink.png
 
-Measured off my own forearm and a sheet of paper, hand length Hd (wrist crease to the middle fingertip) = 150: the palm
-~0.55 Hd long and ~0.5 Hd across, the fingers ~0.45 to 0.55 Hd (the middle longest), each ~0.1 Hd wide and tapering,
-slightly curled when relaxed; the thumb ~0.4 Hd from the palm's side; the wrist ~0.42 Hd across and the forearm
-widening to ~0.55 Hd at the elbow end. The page is ~0.9 Hd across and ~1.3 Hd long, drawn as a slightly skewed
-rectangle with one corner curled; rows of marks ~0.09 Hd tall, six or seven to a row. The marks are no script: each is
-a few strokes put together differently. Three marks lie along the wrist's inner side, and the same three are ringed in a
-row on the page.
+Ratios, hand length Hd = 150: palm ~0.55 Hd long, ~0.5 Hd across; fingers ~0.45-0.55 Hd, ~0.1 Hd wide; thumb ~0.4 Hd; wrist ~0.42 Hd across, forearm ~0.55 Hd at its far end; sheet ~0.9 Hd x 1.3 Hd; rows of marks ~0.09 Hd tall, six or seven to a row.
+Description and the words on the page: content/team/week-seven/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 33))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 58)), "entries/entry_wrist_page", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 58)), "../../../../content/team/week-seven/sketches/wrist_page", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 

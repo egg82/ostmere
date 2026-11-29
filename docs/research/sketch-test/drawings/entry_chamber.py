@@ -1,20 +1,14 @@
-"""Journal entry `chamber` (places): the end wall of a small cut room seen square on, a low doorway in it, a cot along
-the wall and a cup on the floor, marks scratched on the wall above the cot. Run: bash render.sh entry_chamber ->
-entry_chamber_ink.png
+"""Journal entry `chamber`. Run: bash render.sh entry_chamber -> entry_chamber_ink.png
 
-A place, built in metres at 150 px to the metre and drawn straight on, as the cellar's room is: a cot ~1.9 m long, 0.6 m
-wide and 0.45 m to the top of the frame, its mattress ~0.1 m thick; a doorway ~0.7 m wide and 1.3 m to the lintel, the
-lintel a single stone ~0.25 m deep; a cup ~0.1 m across and 0.12 m tall on the floor; the wall tool-cut, its face
-ridged by the chisel. The cot's far rail is drawn 24 px up and right of the near rail, which is all the depth it gets.
-The marks are in groups of five, four strokes and a slash, scratched at a hand's height over the cot; the last group is
-short. The sign over the door is no script: a ring, a bar through it and three dots.
+Built in metres at 150 px to the metre and drawn square on: frame 1.9 x 0.6 x 0.45 m; opening 0.7 m wide, 1.3 m to the lintel, lintel ~0.25 m deep; vessel ~0.1 m across, 0.12 m tall; the far rail is drawn 24 px up and right of the near.
+Description and the words on the page: content/team/week-seven/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 30))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 44)), "entries/entry_chamber", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 44)), "../../../../content/team/week-seven/sketches/chamber", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 

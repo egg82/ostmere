@@ -1,18 +1,14 @@
-"""Journal entry `owl`: a large owl sitting upright on a ridge timber, seen from the front, head turned a little.
-Run: bash render.sh entry_owl -> entry_owl_ink.png
+"""Journal entry `owl`. Run: bash render.sh entry_owl -> entry_owl_ink.png
 
-Measured off a barn owl and a eagle owl, height H from the perch to the crown: here ~1.8 m, so the page scale is H = 380.
-Head ~0.34 H across and flat-topped, merging into the body with no neck; the facial disc two overlapping circles ~0.27 H
-across each, rimmed, the eyes small and set in the lower middle, the bill short and hooked, set between them. Body an egg
-~0.45 H wide, the folded wings long narrow masses either side reaching nearly to the perch, the tail a short blunt
-block behind. Feathered legs to the toes; toes ~0.13 H, three forward and one back, claws curved.
+Ratios, height H = 380 from perch to crown: head ~0.34 H across; face discs ~0.27 H across each; body ~0.45 H wide; toes ~0.13 H.
+Description and the words on the page: content/team/week-seven/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 49))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 11)), "entries/entry_owl", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 11)), "../../../../content/team/week-seven/sketches/owl", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 

@@ -1,18 +1,14 @@
-"""Journal entry `salamander`: a stocky salamander the length of a forearm and a half, side on, on bare ground, head
-turned a little toward the viewer. Run: bash render.sh entry_salamander -> entry_salamander_ink.png
+"""Journal entry `salamander`. Run: bash render.sh entry_salamander -> entry_salamander_ink.png
 
-Measured off a fire salamander and an axolotl, snout-to-vent length B (here 330): head ~0.2 B long and flat, wider than
-deep, blunt at the snout; trunk depth ~0.2 B, a little deeper at the belly; tail ~0.8 B, deep and flattened at the root
-and tapering to a point, held in a low curve; legs short, ~0.25 B from the body to the ground, held out sideways and
-bent at the elbow and knee, the fore foot with four toes and the hind foot with five. Costal grooves ~0.04 B apart
-along the flank. Three branched gill stalks each side behind the head, each ~0.2 B long and fringed on one side.
+Ratios, snout-to-vent length B = 330: head ~0.2 B long; trunk depth ~0.2 B; tail ~0.8 B; limbs ~0.25 B to the ground; groove spacing ~0.04 B; gill stalks ~0.2 B.
+Description and the words on the page: content/team/week-seven/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 51))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 11)), "entries/entry_salamander", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 11)), "../../../../content/team/week-seven/sketches/salamander", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 
