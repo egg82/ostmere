@@ -1,10 +1,9 @@
 """The loader's refusals and acceptances for a cast (api/contract/town/casting.txt, "CASTING", "Content" and "Loader
 refusals"). Written blind from that part; the plain chapter loads in every test (the control the refusal edits)."""
 from pathlib import Path
-
 import pytest
 
-from casting_world import LEAD, kills, opening_of, refused, rules_of
+from casting_world import LEAD, SLOT_TEXT, kills, opening_of, refused, rules_of
 
 OTHER_OUTCOME = ('[[triggers]]\nid = "t_second"\nwhen = {{ test = "after_time", value = 400 }}\n'
                  'outcome = {{ casts = [{casts}] }}\n\n')
@@ -106,9 +105,6 @@ def test_a_cast_feature_of_a_lane_that_is_not_a_single_person_is_unknown(tmp_pat
 def test_a_role_nothing_casts_declares_no_feature(tmp_path: Path):
     with pytest.raises(ValueError):
         rules_of(tmp_path, casts=None, extra_text=XTEXT, **after_cast("lead_t_a"))
-
-
-SLOT_TEXT = 't_l_x = "{lead} is here."\n'
 
 
 def test_the_outcomes_own_lines_may_hold_the_slot(tmp_path: Path):
