@@ -32,6 +32,9 @@ class GoalDef:
     """A clock on a store authored `stated`: the store whose amount the wait line states against `target`."""
     tally: str | None = None
     """A fight's: the lost tally store the card's fight adds to."""
+    on_store: bool = False
+    """A clock's: it waits on a store the player's setup moves (a standing action), not on the story's own time; with
+    every require held and no time, it is stopped and the player can start it."""
 
 
 def goal_defs(o: "Opening", rules: Rules) -> dict[str, GoalDef]:
@@ -102,6 +105,6 @@ def _goal(o: "Opening", t: TriggerDef, clocks: frozenset[str], camp: str | None,
     if isinstance(w, AtMost) or s.store in clocks:
         store = str(s.store)
         if isinstance(w, AtLeast) and store in stated:
-            return GoalDef("clock", None, w.value, fed_by=_fed_by(o, store), count=store)
-        return GoalDef("clock", None, 0, fed_by=_fed_by(o, store))
+            return GoalDef("clock", None, w.value, fed_by=_fed_by(o, store), count=store, on_store=True)
+        return GoalDef("clock", None, 0, fed_by=_fed_by(o, store), on_store=True)
     return GoalDef("store", str(s.store), w.value, tuple(made_by(o, str(s.store))))

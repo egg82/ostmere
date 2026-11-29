@@ -6,7 +6,7 @@ each trigger that fires between two moments, reads the earlier one. Beats are na
 A beat is a trigger whose outcome is story (rules/goals.py, `story`), unless the trigger is marked `line_only`: it
 only says its line once and gates nothing, so it is no beat. Shown means View.goals (api/goals/goals.py) marked
 the store, card or skill it waits on, or, for a wait on the clock, served the wait line with a time no later than the
-beat (or stopped, naming the dry store) and naming every store whose running dry pauses that clock. Not beats here: a
+beat (or stopped, which the line serves ahead of any running clock, naming the dry store) and naming every store whose running dry pauses that clock. Not beats here: a
 beat on an unlock (it lands with what gives it), on a lane's rules (the lesson is the step), on the Camp's store (its
 bar).
 
@@ -149,7 +149,7 @@ def _gate(t: TriggerDef, camp: str | None, gd: Mapping[str, GoalDef]) -> bool:
 def _stated(t: TriggerDef, m: _Moment, gd: Mapping[str, GoalDef], starts: _Starts, seen: set[str]) -> bool | None:
     """Its own wait shown, or else the step that starts it (module docstring)."""
     p, d = m.pend.get(t.id), gd.get(t.id)
-    if p is not None and d is not None and not _unseen(d, p.at, m):
+    if p is not None and d is not None and not _unseen(d, p.at, p.held, m):
         return _shown(d, m.by, p.at, m.shown, m.unlocked)
     steps = [s for s in _steps(t, m.save, starts) if s.id in m.pend and s.id not in seen]
     seen |= {s.id for s in steps}
@@ -193,10 +193,10 @@ def _starts(o: Opening, rules: Rules) -> _Starts:
     return _Starts(givers, movers)
 
 
-def _unseen(d: GoalDef, at: int | None, m: _Moment) -> bool:
+def _unseen(d: GoalDef, at: int | None, held: bool, m: _Moment) -> bool:
     """Nothing could have shown its own wait at this moment (module docstring)."""
     if d.kind == "clock":
-        return at is None and not stopped(m.save, m.rules, d)
+        return at is None and not stopped(m.save, m.rules, d, held)
     if d.kind == "card":
         return d.subject not in {str(c.card) for c in m.view.cards}
     if d.kind == "fight":
@@ -211,7 +211,7 @@ def _shown(d: GoalDef, by: int, at: int | None, shown: list[g.Goal], unlocked: s
         feeds = set(d.fed_by) & unlocked
         return any(x.kind == g.GoalKind.CLOCK and (
             (x.at is not None and x.at <= by and (x.at != at or feeds <= set(x.feeds)))
-            or (x.at is None and at is None and feeds <= set(x.feeds))) for x in shown)
+            or (x.stopped and (at is not None or feeds <= set(x.feeds)))) for x in shown)
     return any({"store": x.store, "card": x.card, "level": x.skill, "fight": x.card}[d.kind] == d.subject
                for x in shown if x.kind.value == d.kind)
 

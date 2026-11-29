@@ -1356,7 +1356,7 @@ export interface components {
          *     reaching `target` or the card running at target 0 (card), a skill's level reaching `target` (skill), a card's fight
          *     lost `target` times (fight: card, and its lost tally as store and value), or a wait on the clock landing at
          *     `at`, which states a store's amount against `target` (store, value) when the content says to. The page marks the store's line, the card or the skill's row; a store with no line yet, the fight and the
-         *     clock, it states as a line of their own, the clock's naming what keeps it moving.
+         *     clock, it states as a line of their own, the clock's naming what keeps it moving, or that it is stopped.
          */
         Goal: {
             kind: components["schemas"]["GoalKind"];
@@ -1373,6 +1373,8 @@ export interface components {
             at: number | null;
             /** Feeds */
             feeds: string[];
+            /** Stopped */
+            stopped: boolean;
         };
         /**
          * GoalKind

@@ -122,7 +122,7 @@ def test_the_check_fails_a_clock_nothing_moves(merged: tuple[Opening, Rules]):
 
 def test_h7s_wait_names_the_store_that_keeps_it_moving(merged: tuple[Opening, Rules]):
     o, r = merged
-    assert goal_defs(o, r)["t_prints"] == GoalDef("clock", None, 0, fed_by=("roots",))
+    assert goal_defs(o, r)["t_prints"] == GoalDef("clock", None, 0, fed_by=("roots",), on_store=True)
 
 
 def with_lost_beat(merged: tuple[Opening, Rules]) -> tuple[Opening, Rules, str, str]:
