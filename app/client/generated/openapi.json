@@ -2069,6 +2069,14 @@
         "title": "AtMost",
         "description": "value_of_cap, release_of_cap as AtLeast's."
       },
+      "BlockedBy": {
+        "type": "string",
+        "enum": [
+          "mix_paused",
+          "mix_spent"
+        ],
+        "title": "BlockedBy"
+      },
       "Blocker": {
         "properties": {
           "condition": {
@@ -6266,6 +6274,23 @@
         "title": "Repeats",
         "description": "What the player keeps doing by hand, counted from the save's decision log: only what reached its count."
       },
+      "RuleBlocked": {
+        "properties": {
+          "why": {
+            "$ref": "#/components/schemas/BlockedBy"
+          },
+          "store": {
+            "type": "string",
+            "title": "Store"
+          }
+        },
+        "type": "object",
+        "required": [
+          "why",
+          "store"
+        ],
+        "title": "RuleBlocked"
+      },
       "RuleChange": {
         "properties": {
           "order": {
@@ -8000,6 +8025,20 @@
             "type": "array",
             "title": "Order Doing"
           },
+          "order_blocked": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RuleBlocked"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Order Blocked"
+          },
           "order_dry": {
             "items": {
               "anyOf": [
@@ -8115,6 +8154,7 @@
           "order_states",
           "order_guards",
           "order_doing",
+          "order_blocked",
           "order_dry",
           "runs_out_at",
           "orders",

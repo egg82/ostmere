@@ -74,6 +74,7 @@ from .goals.goal_models import (
 from .world.store_models import Heading as Heading, StoreRow as StoreRow
 from .rules.repeat_models import RepeatedSwitch as RepeatedSwitch, RepeatedTap as RepeatedTap, Repeats as Repeats
 from .rules.rulerun_models import RuleRun as RuleRun
+from .rules.block_models import BlockedBy as BlockedBy, RuleBlocked as RuleBlocked
 from .goals.spent_models import SpentShare as SpentShare
 from .goals.card_models import Card as Card, CompletedCard as CompletedCard, RunBy as RunBy, RunKind as RunKind
 from .goals.phase_models import MenuNode as MenuNode, ParkedPick as ParkedPick, SkillPrestige as SkillPrestige
@@ -221,6 +222,9 @@ class View(BaseModel):
     order_doing: list[int | None]
     """order_doing[i]: the index in the rule's actions (then, then or_else) of the one it runs now: its lane runs
     that card for this rule, or the running mix is that mix by this rule; else null."""
+    order_blocked: list[RuleBlocked | None]
+    """order_blocked[i]: a rule that is on and taps nothing because its card is paused in the running mix: why, and the store
+    it waits for (contract/cards/rule-blocked.txt, "Rule blocked"); else null."""
     order_dry: list[RuleDry | None]
     """order_dry[i]: a store rule whose mix is, or may be, short of an input (contract/goals/dry-rules.txt, "Dry rules"); else null."""
     runs_out_at: int | None

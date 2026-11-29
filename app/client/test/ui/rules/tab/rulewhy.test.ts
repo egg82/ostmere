@@ -69,6 +69,15 @@ const states = (...s: OrderState[]): OrderState[] => s;
   expect("passed over, and no line for the chip's rule", draw(view).why(), { 0: "passed over · a task it runs is done" });
 }
 
+// A rule that is on and whose card is paused in the running mix says so, from the server's order_blocked.
+{
+  const blocked = (why: "mix_paused" | "mix_spent") => ({ why, store: "stone" }) as const;
+  const view = (b: ReturnType<typeof blocked> | null): View => ({ ...base, order_states: states("on", "on", "on", "on"), order_blocked: [null, null, null, b] });
+  expect("paused in the mix", draw(view(blocked("mix_paused"))).why()["3"], "held by the mix · its task is paused there, Flint ran out");
+  expect("paused for good", draw(view(blocked("mix_spent"))).why()["3"], "held by the mix · its task is paused there, and Flint cannot be made now");
+  expect("nothing blocked, no line", draw(view(null)).why()["3"], undefined);
+}
+
 // A side lane's task rule that is waiting carries its line under its own row.
 {
   const view = amounts({ ...base, order_states: states("on", "on", "on", "waiting") }, { stone: [5] });

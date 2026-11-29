@@ -82,6 +82,7 @@ export type RepeatedSwitch = S["RepeatedSwitch"];
 export type RepeatedTap = S["RepeatedTap"];
 export type Repeats = S["Repeats"];
 export type RuleDry = S["RuleDry"];
+export type RuleBlocked = S["RuleBlocked"];
 export type RuleRun = S["RuleRun"];
 export type SaveInfo = S["SaveInfo"];
 export type SavePresentation = S["SavePresentation"];

@@ -3,7 +3,7 @@
 // holds now, sampled from its ledger line as the ledger samples it; a paused rule names where its guards let go
 // (game/condition/guardwords.ts), a rule waiting under Next names what the queue runs, and a rule with fallbacks that is on names
 // the one it runs past its first.
-import type { Order, RuleDry, View } from "../../api/types";
+import type { Order, RuleBlocked, RuleDry, View } from "../../api/types";
 import type { Catalog } from "../../game/page/catalog";
 import { sample } from "../../game/page/clock";
 import { alwaysWords } from "../../game/town/lanes";
@@ -20,7 +20,7 @@ export function whyOff(catalog: Catalog, view: View, index: number, t: number): 
   const order = view.orders[index];
   const state = view.order_states[index];
   if (!order || state === undefined) return null;
-  if (state === "on") return dryWords(catalog, order, view.order_dry[index]?.holding ? view.order_dry[index] : null) ?? doingWords(catalog, view, index);
+  if (state === "on") return blockedWords(catalog, view.order_blocked[index]) ?? dryWords(catalog, order, view.order_dry[index]?.holding ? view.order_dry[index] : null) ?? doingWords(catalog, view, index);
   if (state === "passed_over") return catalog.text.get(order.or_else.length > 0 ? UI.rulePassedOverAll : UI.rulePassedOver);
   if (state === "paused") return pausedWords(catalog, view, index, t);
   if (state === "behind_next") return behindNext(catalog, view);
@@ -44,6 +44,12 @@ export function dryWords(catalog: Catalog, order: Order, dry: RuleDry | null): s
   if (!dry || !rule) return null;
   const slots = { store: catalog.storeLabel(dry.store), n: levelWords(catalog, rule.m ?? rule.n) };
   return catalog.text.fill(dry.holding ? UI.ruleStuck : UI.ruleUnfed, slots);
+}
+
+/** What a rule that is on and taps nothing says (View.order_blocked): its card is paused in the running mix; null for none. */
+function blockedWords(catalog: Catalog, blocked: RuleBlocked | null | undefined): string | null {
+  if (!blocked) return null;
+  return catalog.text.fill(blocked.why === "mix_spent" ? UI.ruleMixSpent : UI.ruleMixPaused, { store: catalog.storeLabel(blocked.store) });
 }
 
 /** What a rule with fallbacks that is on runs: "on now · {action}" past its first, "on now · nothing it lists can start
