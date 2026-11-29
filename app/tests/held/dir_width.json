@@ -8,12 +8,6 @@
  "app/client/fixtures": {
   "files": 30
  },
- "app/client/test/ui/cards": {
-  "files": 27
- },
- "app/client/test/ui/rules": {
-  "files": 26
- },
  "app/tests/daythree": {
   "files": 25
  },

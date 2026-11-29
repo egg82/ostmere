@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.rules.chapters import merge
 from ashfall_app.rules.entries.entries import CardEntry, ItemAmount, OutcomeEntry
-from ashfall_app.rules.schema import CHAPTERS, OPENING, Chapter, Opening, load_opening
+from ashfall_app.rules.schema import Chapter, Opening, merge_chapters
 from ashfall_app.rules.expand.workings import WorkingEntry, load_rules, tithe
 from tests.rules.play.playthrough import opening
 
@@ -67,18 +67,18 @@ def test_a_declared_tithe_that_matches_is_accepted():
     assert expanded(opening(), tithe=computed()).outcome.stores[0].items == computed()
 
 
-def test_a_declared_tithe_that_differs_is_refused_naming_the_id(tmp_path: Path):
+def test_a_declared_tithe_that_differs_is_refused_naming_the_id(shipped_opening: Opening, tmp_path: Path):
     path = tmp_path / "planted.toml"
     path.write_text(TOML + f"tithe = {computed() + 1}\n")
     with pytest.raises(ValueError, match="working fixture_working: declares a tithe of 5, the rules compute 4"):
-        load_opening(OPENING, (*CHAPTERS, path))
+        merge_chapters(shipped_opening, (path,))
 
 
-def test_the_unplanted_fixture_loads_through_the_loader(tmp_path: Path):
+def test_the_unplanted_fixture_loads_through_the_loader(shipped_opening: Opening, tmp_path: Path):
     """The control for the refusal above: the same entry without the declared tithe loads, so the refusal is the tithe's."""
     path = tmp_path / "fixture.toml"
     path.write_text(TOML)
-    card = next(c for c in load_opening(OPENING, (*CHAPTERS, path)).cards if c.id == "fixture_working")
+    card = next(c for c in merge_chapters(shipped_opening, (path,)).cards if c.id == "fixture_working")
     assert card.outcome.stores[0].items == 4
 
 

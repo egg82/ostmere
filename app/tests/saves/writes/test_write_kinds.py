@@ -2,19 +2,16 @@
 is served, not a 500: the route reads KINDS before it applies the verb."""
 from collections.abc import Iterator
 from dataclasses import replace
-from functools import cache
 from typing import get_args
 
 import pytest
 
 from ashfall_app import engine as e
-from ashfall_app import main
 from ashfall_app.db.stored import savewrite
-from ashfall_app.rules.schema import CHAPTERS, Opening, load_opening
 from ashfall_app.saves import write
 from ashfall_app.saves.interface import Ruleset
-from ashfall_app.saves.ruleset import ruleset
 from tests.game_client import GameClient, game_client
+from tests.shipped_ruleset import ShippedRuleset
 
 OFFER, ANSWER = "o_cart", "o_cart_go"
 
@@ -25,20 +22,14 @@ def test_every_verb_has_a_kind():
     assert [v for v in verbs if v not in write.KINDS] == []
 
 
-@cache
-def day_two_opening() -> Opening:
-    return load_opening(chapters=CHAPTERS)
-
-
 @pytest.fixture(scope="module")
-def day_two_rs() -> Ruleset:
-    return ruleset(day_two_opening(), "dev", 0)
+def day_two_rs(shipped_ruleset: ShippedRuleset) -> Ruleset:
+    return shipped_ruleset.rs
 
 
 @pytest.fixture
 def day_two(pg_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[GameClient]:
     """The app on the opening, day one and day two."""
-    monkeypatch.setattr(main, "load_opening", day_two_opening)
     with game_client(pg_url, monkeypatch) as found:
         yield found
 

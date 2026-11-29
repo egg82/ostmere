@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.engine import rules_digest
 from ashfall_app.rules.expand.convert import build_rules
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, to_rules
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, merge_chapters, to_rules
 from ashfall_app.rules.expand.town import TownCardEntry, undeclared_lanes
 from tests.rules.play.playthrough import opening
 
@@ -66,10 +66,10 @@ def test_an_expansion_that_collides_with_an_id_fails_the_loader_naming_it(tmp_pa
 
 
 @pytest.fixture(scope="module")
-def everything() -> Opening:
+def everything(shipped_opening: Opening) -> Opening:
     """Every chapter, those in writing too, loaded once: a lane a shipped entry names may be declared in
     a chapter still in writing, and expands there."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+    return merge_chapters(shipped_opening, tuple(IN_WRITING))
 
 
 def test_every_lane_a_town_card_names_is_declared(everything: Opening):
