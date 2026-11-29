@@ -1,4 +1,4 @@
-"""A chip's order card whose task is a card on a ruled lane (week-two-plan item 7), on fixtures/chipcure.toml merged
+"""A chip's order card whose task is a card on a ruled lane (week-two-plan item 7), on fixtures/chips/chipcure.toml merged
 onto the opening alone. Nothing in the loader or the page needed to change: the card loads as day one's chip cards do,
 the rule it makes runs the cure on the lane at the chip's instant, and a card naming a task no lane has is refused."""
 from pathlib import Path
@@ -11,7 +11,7 @@ from ashfall_app.rules.expand.convert import condition
 from ashfall_app.rules.entries.order_entries import OrderCardEntry
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chipcure.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "chipcure.toml"
 HEAT, STOKE = StoreId("t_heat"), CardId("t_stoke")
 CHIP_AT = 6_300
 """Warmth 10 falls 4 an hour: it reaches the chip's 3 after one hour and three quarters."""

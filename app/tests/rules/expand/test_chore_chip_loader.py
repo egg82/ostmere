@@ -1,4 +1,4 @@
-"""A season's chore with no order card (week-four-plan item 4), on fixtures/chorechip.toml merged onto the opening alone:
+"""A season's chore with no order card (week-four-plan item 4), on fixtures/chips/chorechip.toml merged onto the opening alone:
 the chip has two cures, a hands card and a helper's twin, and no `[[order_cards]]` entry, and loads; it reads as a
 chore. The plants show the chip and season checks see this fixture: each is the fixture edited, refused by name."""
 from pathlib import Path
@@ -11,7 +11,7 @@ from ashfall_app.rules.chores import chores
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chorechip.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "chorechip.toml"
 CHIP = ChipId("t_ashed")
 
 PLANTS = (
