@@ -6903,6 +6903,22 @@
         "mend"
       ],
       "wounds": []
+    },
+    {
+      "card": "lamp_way",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "stakes",
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "go_in_alone",
+      "makes": [],
+      "takes": [],
+      "wounds": []
     }
   ],
   "chips": [
@@ -8647,6 +8663,26 @@
     },
     {
       "store": "night_42",
+      "made_by": []
+    },
+    {
+      "store": "still_refill_left",
+      "made_by": []
+    },
+    {
+      "store": "rime_end_left",
+      "made_by": []
+    },
+    {
+      "store": "frost_end_left",
+      "made_by": []
+    },
+    {
+      "store": "post_rime_end_left",
+      "made_by": []
+    },
+    {
+      "store": "post_frost_end_left",
       "made_by": []
     },
     {

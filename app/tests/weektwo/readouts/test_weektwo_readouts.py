@@ -13,7 +13,7 @@ from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone.report import chapter_text
 from tests.weekone.verdicts import cap_lines
-from tests.weektwo import pacing, report, verdicts
+from tests.weektwo import pacing, report, turn_figures, verdicts
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
@@ -160,7 +160,16 @@ def thirty_nine(in_b: dict[str, str]) -> list[ParameterSet]:
 
 
 THIRTY_NINE_ROUTES = thirty_nine({"whenever": "thirtynine-whenever-b"})
-THIRTY_NINE_PACING = thirty_nine({"typical": "thirtynine-typical-b", "whenever": "thirtynine-whenever-b"})
+
+
+def forty_three(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day forty-three's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fortythree", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FORTY_THREE_ROUTES = forty_three({"whenever": "fortythree-whenever-b"})
+FORTY_THREE_PACING = forty_three({"typical": "fortythree-typical-b", "whenever": "fortythree-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -188,7 +197,20 @@ def test_a_day_thirty_nine_route_readout_is_reported(week_days: Days, name: str)
     rs.check(f"weektwo-thirtynine-{name}", report.route_text("thirtynine", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", THIRTY_NINE_PACING, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", FORTY_THREE_ROUTES, indirect=["week_days"])
+def test_a_day_forty_three_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fortythree-{name}", report.route_text("fortythree", name, *week_days))
+
+
+@pytest.mark.parametrize("thirtynine_route", report.ROUTES, indirect=True)
+def test_the_figures_at_week_sevens_turn_are_reported(thirtynine_route: Route):
+    """Week seven's plan, item 12: the figures its design reads at the turn, stored as a readout CI writes from the
+    saved night-42 ends."""
+    name, p = thirtynine_route
+    rs.check(f"weektwo-turnseven-{name}", turn_figures.text(name, p))
+
+
+@pytest.mark.parametrize("week_days, name", FORTY_THREE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -309,3 +331,10 @@ def test_day_thirty_nines_visit_readout_is_reported(thirtynine_counts: Counts, t
     assert len(thirtynine_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-thirtynine", chapter_text("thirtynine", thirtynine_counts[1], thirtynine_marks,
                                                 cap_lines(thirtynine_counts[0], verdicts.CHAPTERS["thirtynine"])))
+
+
+@pytest.mark.weektwo_shard("fortythree-typical-b")
+def test_day_forty_threes_visit_readout_is_reported(fortythree_counts: Counts, fortythree_marks: dict[str, str]):
+    assert len(fortythree_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fortythree", chapter_text("fortythree", fortythree_counts[1], fortythree_marks,
+                                                cap_lines(fortythree_counts[0], verdicts.CHAPTERS["fortythree"])))
