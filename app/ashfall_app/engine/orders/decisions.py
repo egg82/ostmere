@@ -38,7 +38,7 @@ type PlanVerb = SwitchMix | SaveMix | DeleteMix | SetOrders | SetQueue | TapCard
 def switch(save: Save, rules: Rules, verb: SwitchMix) -> Save:
     """Make a saved mix the player's own (save.active). Switching to the active mix changes nothing. A greyed mix may
     be made active by the player (nothing in it runs). While an order's mix runs, this sets only the mix that comes
-    back (design/cards.txt, "Order mix")."""
+    back (design/cards/cards.txt, "Order mix")."""
     if verb.mix == save.active:
         return save
     return with_running_mix(save, rules, replace(save, active=verb.mix))
@@ -90,7 +90,7 @@ def _tap_below(save: Save, rules: Rules) -> TapCard | None:
 
 def _tap_order_verb(save: Save, rules: Rules) -> TapCard | None:
     """The first TapCard that can act (ready, and its speed above 0) listed by an order that is on, orders in order and
-    each order's actions in list order; taps that cannot act are skipped, never chosen (design/or-else.txt, "OR ELSE")."""
+    each order's actions in list order; taps that cannot act are skipped, never chosen (design/orders/or-else.txt, "OR ELSE")."""
     for _, verb, latch in listed(save.orders, save.latches):
         if rule_on(latch) and isinstance(verb, TapCard) and _can_act(save, rules, verb):
             return verb
@@ -113,7 +113,7 @@ def _queue_verb(save: Save, rules: Rules) -> OrderVerb | None:
 
 def _ready_queue_verb(save: Save, rules: Rules) -> TapCard | AnswerOffer | None:
     """The controlling queue entry's tap or answer when it can act now and no order's mix above Next runs: then it comes
-    before the orders under Next, whose mix it yields as any tap does (design/nexts-row.txt, "Next's row"). A switch is never
+    before the orders under Next, whose mix it yields as any tap does (design/orders/nexts-row.txt, "Next's row"). A switch is never
     this: the queue's mix runs by plan.running_mix_id, and its no-op verb is read last (_queue_verb)."""
     verb = plan.live_queue_verb(save, rules)
     running = plan.mix_order(save, rules)
@@ -126,7 +126,7 @@ def _ready_queue_verb(save: Save, rules: Rules) -> TapCard | AnswerOffer | None:
 
 def _resumes(save: Save, rules: Rules, verb: OrderVerb | None) -> bool:
     """`verb` taps a HANDS card stopped mid-completion (a cure cut in on it, or a dry store stopped it). As a tap it held
-    the hands over any order's mix, so it takes them back over one (design/cure-cut-in.txt, "CURE CUT-IN")."""
+    the hands over any order's mix, so it takes them back over one (design/orders/cure-cut-in.txt, "CURE CUT-IN")."""
     if not isinstance(verb, TapCard):
         return False
     c = index(rules).cards.get(verb.card)
@@ -147,7 +147,7 @@ def cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
 def _glow_cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
     """`card` glows, is on the hands, has never completed and would start were they free, and the task is one the queue
     or an order would start again once `card` lands (holds), or one an order names (_ordered), so the cut-in loses
-    nothing (design/entries-held.txt, "Cut-in")."""
+    nothing (design/modifiers/entries-held.txt, "Cut-in")."""
     c = index(rules).cards.get(card)
     if c is None or not c.glows or c.lane != HANDS:
         return False
@@ -167,7 +167,7 @@ def _ordered(save: Save, card: CardId) -> bool:
 
 def cure_cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
     """A player's tap of `card` now takes the hands from the task they run: `card` is on the hands
-    and a cure for a chip shown now, the task is not one, and `card` would start were the hands free (design/cure-cut-in.txt,
+    and a cure for a chip shown now, the task is not one, and `card` would start were the hands free (design/orders/cure-cut-in.txt,
     "CURE CUT-IN")."""
     c = index(rules).cards.get(card)
     if c is None or c.lane != HANDS:
@@ -182,7 +182,7 @@ def cure_cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
 def cut_in(save: Save, rules: Rules) -> Save:
     """The hands' task interrupted where it stands, its work kept; a task no true order or queue entry taps goes to the
     queue's front as the page's When ready entry for its current completion (installs.queued), so it is taken up
-    again (design/cure-cut-in.txt, "CURE CUT-IN")."""
+    again (design/orders/cure-cut-in.txt, "CURE CUT-IN")."""
     running = lane_state(save, HANDS).card
     assert running is not None, "a cut-in needs a task on the hands"
     return requeued(interrupt(save, rules, HANDS), rules, running)

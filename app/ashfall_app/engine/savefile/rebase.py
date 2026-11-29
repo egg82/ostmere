@@ -38,7 +38,7 @@ def rebase(text: str, rules: Rules) -> Save:
 
 def rebase_logged(text: str, rules: Rules) -> Step:
     """rebase(), plus the lines its instant emitted (all at the save's time, seq from 0), its rule changes (each
-    order's latch that the instant turned, a rule an outcome installed included: design/townsfolk.txt, "Rebase" in part
+    order's latch that the instant turned, a rule an outcome installed included: design/people/townsfolk.txt, "Rebase" in part
     "TOWNSFOLK, INSTALLED RULES AND OFFERS") and how many ids of each kind it dropped."""
     lines, emit = recorder()
     before, after, gone = _rebased(text, rules, emit)

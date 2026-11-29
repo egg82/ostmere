@@ -1,5 +1,5 @@
 """Share levels: a store condition's level given as basis points of the store's cap, read as a quantity off the cap at
-the instant the condition is read. design/share-levels.txt, "SHARE LEVELS" (the reading table and the band of one item)."""
+the instant the condition is read. design/orders/share-levels.txt, "SHARE LEVELS" (the reading table and the band of one item)."""
 from ..unlocks.gates import store_cap
 from .orders import AtLeast, AtMost, StoreValue
 from ..core.rules import Rules

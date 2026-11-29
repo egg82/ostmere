@@ -60,7 +60,7 @@ def standing_stores(a: "StandingDef") -> list[StoreId]:
 
 def check_tallies(rules: "Rules") -> None:
     """A tally (lost, fought) is made only by its own fight's line: no other runner's line and no outcome. A card's
-    fought (a trip's count) may also be in the outcome of a card with no fight, its town twin (design/fights.txt, "A
+    fought (a trip's count) may also be in the outcome of a card with no fight, its town twin (design/combat/fights.txt, "A
     fighting trip's count"). Listed once among its own runner's lines (check_fight), it is never also that runner's cost
     or input."""
     for runner, fight, card in [(str(c.id), c.fight, True) for c in rules.cards if c.fight] + [

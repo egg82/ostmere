@@ -1,4 +1,4 @@
-"""Two chains on two group threats in one save (week-six-plan item 5's check; engine design/spells.txt, "SPELLS"): due,
+"""Two chains on two group threats in one save (week-six-plan item 5's check; engine design/combat/spells.txt, "SPELLS"): due,
 reach and the links are each computed on the chain's own runner. The groups differ in members and the chains in reach,
 and one chain's reach is raised by an entry, so a chain that read the other group's due fights, tally or reach would
 land a different count."""

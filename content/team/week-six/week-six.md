@@ -338,7 +338,7 @@ gallery a voice says names, one after another, slowly, and doesn't stop.
 
 **What it is:** R3, under the hill, reached by the lift. **Instance of:** week four's R2 (a region opened by a beat, its
 threats on a region clock store, trips as uncapped cards with inputs and a count store, finds as triggers on the count).
-**Fits into:** Regions (a clock store, D-138: no region state), Cards (trips: `design/banked-time.txt`, "BANKED TIME"),
+**Fits into:** Regions (a clock store, D-138: no region state), Cards (trips: `design/cards/banked-time.txt`, "BANKED TIME"),
 Triggers, Combat (a fighting trip: FightDef on the trip's card, the hands' side), Knowledge. No engine work. Rejected: a
 region state; a lift-crossing mechanic (the cage is the trip card's site, nothing more); a side made of who goes (D-242:
 week seven's).
@@ -583,7 +583,7 @@ hours by itself, faster with a cure card), its store filled by a beat's outcome 
 drain shape). **Fits into:** Chips, Cards, Standing actions, Combat (a chip effect on a side's strength, as modifiers are).
 No engine work. Rejected: a lane slowed by name (a chip's effect must name its target at authoring, and the tracker is
 whoever the save cast; the line is what the tracker's card holds, so the line is what goes blind); a Leave and a rejoin
-(a leave is for good: `design/leaves.txt`); a death (notables never die).
+(a leave is for good: `design/people/leaves.txt`); a death (notables never die).
 
 | Store | Cap | Drawn | Notes |
 |---|---|---|---|

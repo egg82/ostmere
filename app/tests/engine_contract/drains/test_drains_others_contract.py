@@ -1,4 +1,4 @@
-"""Drains, part two: forgiveness is the drain's alone, and what it does to the store's other lines (engine design/drains.txt,
+"""Drains, part two: forgiveness is the drain's alone, and what it does to the store's other lines (engine design/cards/drains.txt,
 "DRAINS", invariants 125-127). Written blind from that part and the public interface; the `kills` marker names the rows
 of MUTANTS_drains.txt each test must turn red for."""
 from typing import Any

@@ -1,4 +1,4 @@
-"""The read model's fights: one FightView per unlocked fight runner (design/fights.txt, "FIGHTS", "View")."""
+"""The read model's fights: one FightView per unlocked fight runner (design/combat/fights.txt, "FIGHTS", "View")."""
 from dataclasses import dataclass, field
 
 from ..cards.counts import completions
@@ -31,7 +31,7 @@ class FightView:
     fought: int
     lost: int
     chained: int = field(default=0, repr=False)
-    """Whole links chains resolved for this runner (design/spells.txt, "SPELLS"); out of the repr, so the recorded
+    """Whole links chains resolved for this runner (design/combat/spells.txt, "SPELLS"); out of the repr, so the recorded
     fingerprints stay those of a game with none."""
 
 

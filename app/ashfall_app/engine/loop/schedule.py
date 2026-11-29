@@ -68,7 +68,7 @@ def _pop_events(save: Save, rules: Rules) -> list[Event]:
 
 def settled_entries(save: Save, rules: Rules) -> tuple[int, ...]:
     """The indices of dead queue entries whose `until` holds and cannot fall: a revival would pop them at once, so
-    they pop now (design/cards.txt, "Greyed mix"); and every entry answering an answered offer or tapping a completed card,
+    they pop now (design/cards/cards.txt, "Greyed mix"); and every entry answering an answered offer or tapping a completed card,
     whatever its `until` (engine/design/, "Dead", "Greyed mix")."""
     return tuple(i for i, e in enumerate(save.queue) if _gone(save, rules, e.verb) or (
         is_dead(save, rules, e.verb) and not can_fall(e.until) and is_true(save, rules, e.until)))
@@ -174,7 +174,7 @@ def _dry_resume_time(save: Save, rules: Rules, p: Pause) -> int | None:
 
 def _completion_events(save: Save, rules: Rules) -> list[Event]:
     """A running capped card's, or chain card's, work first reaches its next completion, solved off the segment as a
-    latch is (design/spells.txt, "SPELLS": a chain is a discrete effect)."""
+    latch is (design/combat/spells.txt, "SPELLS": a chain is a discrete effect)."""
     ix = index(rules)
     found: list[Event] = []
     for cs in save.cards:   # a card with no state has no work rising
@@ -262,7 +262,7 @@ def _ready_events(save: Save, rules: Rules) -> list[Event]:
 
 def _cardless_waits(save: Save, rules: Rules) -> bool:
     """A verb with no card could act: a true order's AnswerOffer or AnswerKind that can act, or, while no order's mix
-    above Next runs, a controlling queue entry's AnswerOffer that can act (design/nexts-row.txt, "Next's row")."""
+    above Next runs, a controlling queue entry's AnswerOffer that can act (design/orders/nexts-row.txt, "Next's row")."""
     if any(rule_on(latch) and isinstance(o.then, (AnswerOffer, AnswerKind)) and acting(save, rules, o.then) is not None
            for o, latch in zip(save.orders, save.latches)):
         return True

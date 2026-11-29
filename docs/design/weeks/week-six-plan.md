@@ -27,11 +27,11 @@ region's clock. Week 7 opens on the next season's turn.
 | The last shipped chore order card retired | Chips, Standing orders | The `offered_until` field week 5 added to a shipped order card; row 43 of `choice-not-protection.md` |
 | A second seasonal chore at the outpost | Chips (a cost on a standing's draw while shown), Cards (a cure and its town twin) | Week 5's second chore on the supply line: the season's trouble moves with the town |
 | A staged build fed from stores at their caps, woken by a step | Cards, Standing orders, Triggers | The previous week's joint-project shape; A44's countdown on the step |
-| A third region opened by a beat | Regions (a clock store, D-138), Cards (trips: `design/banked-time.txt`), Combat (a fighting trip on the hands' side), Triggers | Week 4's second region: no region state |
+| A third region opened by a beat | Regions (a clock store, D-138), Cards (trips: `design/cards/banked-time.txt`), Combat (a fighting trip on the hands' side), Triggers | Week 4's second region: no region state |
 | Digging as a method of an existing skill | Cards, Pacing curve | `regions.md`: new methods for existing skills, no new skills |
 | A group threat at the region's entrance, held by a card and reached by a chain | Combat, Spells | D-225's group and chain; the chain row is data (item 5's check) |
 | A told expedition step | Cards, Triggers, Knowledge | An earlier week's chosen expedition, told: a beat never rolls |
-| A notable laid up | Chips (an effect on a side's strength while shown), Standing actions, Cards (a cure) | The hurt chip's shape (shows while a store holds, heals by itself, faster with a cure); a leave is for good (`design/leaves.txt`), so it is not one |
+| A notable laid up | Chips (an effect on a side's strength while shown), Standing actions, Cards (a cure) | The hurt chip's shape (shows while a store holds, heals by itself, faster with a cure); a leave is for good (`design/people/leaves.txt`), so it is not one |
 | A tier opened, a fixed notable joining, a second cast role, the role's first offer | People (`casts`, CASTING), Offers, Unlocks, Modifiers | Week 5's cast; an offer of no kind whose answers each queue a hands one-off carrying a lasting entry |
 
 **New engine work: none planned.** Items 5 and 7 each start with a check of what the engine already allows (two chains on

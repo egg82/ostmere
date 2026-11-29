@@ -1,4 +1,4 @@
-"""Invariants 47 to 56: a save crossing releases (design/saves-across-releases.txt, part "SAVES ACROSS RELEASES"). The new rules are
+"""Invariants 47 to 56: a save crossing releases (design/savefile/saves-across-releases.txt, part "SAVES ACROSS RELEASES"). The new rules are
 generated rules transformed the way content changes them: ids added, renamed (so the old id is gone), work_s changed,
 a card moved to another lane, caps raised, declarations reordered.
 

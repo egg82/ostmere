@@ -1,4 +1,4 @@
-"""The content file's sides and threats (engine design/fights.txt, "FIGHTS"), as Type Objects. Beside entries.py, whose
+"""The content file's sides and threats (engine design/combat/fights.txt, "FIGHTS"), as Type Objects. Beside entries.py, whose
 FightEntry names them."""
 from pydantic import Field
 
@@ -15,7 +15,7 @@ class SideEntry(Entry):
 
 class ThreatEntry(Entry):
     """One entry of a roster: `base` before any trigger of the region's schedule raises it (engine ThreatDef). members:
-    2 or more marks a group, fought one after another, that a chain can reach (engine design/spells.txt, "SPELLS")."""
+    2 or more marks a group, fought one after another, that a chain can reach (engine design/combat/spells.txt, "SPELLS")."""
 
     id: str
     label_key: str

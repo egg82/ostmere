@@ -1,4 +1,4 @@
-"""A fighting trip's count (engine design/fights.txt, "A fighting trip's count"; week-six-plan item 4b): unit tests beside
+"""A fighting trip's count (engine design/combat/fights.txt, "A fighting trip's count"; week-six-plan item 4b): unit tests beside
 the implementation. A card's fight names `fought`, which rises one unit on every completion whatever the odds, while its
 makes come on the won share and its inputs are spent either way; a card with no fight (its town twin) may add to it in
 its outcome, and nothing else may make it."""

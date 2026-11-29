@@ -94,7 +94,7 @@ class Week:
 def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, Rules], Move | None]:
     """The first cast card not yet in the mix, put in at the route's share once its role is cast. A card on the hands goes
     in the hands' mix (chapter.Share's move); one on a person's lane in the running town mix, at that share of the
-    person's own time, their other shares scaled to leave it (engine design/towns-mix.txt, "Town share")."""
+    person's own time, their other shares scaled to leave it (engine design/mixes/towns-mix.txt, "Town share")."""
     def move(v: View, save: Save, rules: Rules) -> Move | None:
         shown = {c.card for c in v.cards}
         for c in casts:
