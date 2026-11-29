@@ -1,4 +1,4 @@
-"""Two engine questions day one's content rests on, answered by test (content/team/day-one.md, "Open" 4; engine/design/,
+"""Two engine questions day one's content rests on, answered by test (content/team/designs/day-one.md, "Open" 4; engine/design/,
 KNOWN GAPS, "READY solves only StoreValue and SkillLevel").
 
 1. A card on a lane other than HANDS trains its skill: tapped by the player, by an order or by the queue, its XP line

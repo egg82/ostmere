@@ -2,7 +2,7 @@
 dead field where it ends, the frost on the third night, the glow of the warm ground under the hearth; and the cairns the
 camp sets along the track (warm, because the camp made them).
 Soft or distant things are drawn at the art's 1x grain and scaled with NEAREST.
-Story spoilers (content/team/day-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import math

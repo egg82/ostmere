@@ -6,7 +6,7 @@ from frame.conditions import State, built
 
 
 def week_five(s: dict[str, State]) -> None:
-    """Week five (app/ashfall_app/rules/days/day_twenty_nine.toml to day_thirty_three.toml; content/team/week-five.md,
+    """Week five (app/ashfall_app/rules/days/day_twenty_nine.toml to day_thirty_three.toml; content/team/designs/week-five.md,
     Art), on the camp as week four left it, its stale night clocks still full: the Drift's grades have to win over them."""
     w5 = s["71_names_night"].then({"feature:drift_two", "action:night_28"}, night_28=20, drift_clock=504, drift_left=336)
     s["84_drift_two"] = w5.then(drift_clock=505)

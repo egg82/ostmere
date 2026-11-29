@@ -1,7 +1,7 @@
 # Day thirty-three: from B24 (the house woken) through Y12, Y13 and A44 to B25, then night 35's own list, Y14 and Y15,
 # week five's last chapter and the edge of written content, as data merged after day_thirty_one.toml (schema.Chapter,
-# chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-five.md, "Day thirty-three"; numbers:
-# content/team/week-five-numbers.md. Its moments run on day thirty-one's ward_clock, from B24, and on the calendar.
+# chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/week-five.md, "Day thirty-three"; numbers:
+# content/team/numbers/week-five-numbers.md. Its moments run on day thirty-one's ward_clock, from B24, and on the calendar.
 version = 1
 end_feature = "week_five_end"
 

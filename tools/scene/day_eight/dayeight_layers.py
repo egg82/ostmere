@@ -1,4 +1,4 @@
-"""Days eight and nine's layers (content/team/week-two.md, Art and the timelines' Scene column; ids from
+"""Days eight and nine's layers (content/team/designs/week-two.md, Art and the timelines' Scene column; ids from
 app/ashfall_app/opening/{day_eight,day_nine}.toml), in the groups build.py splices into its draw order: the Drift's world
 and the people beyond the back line, the camp's new builds, the ash on its roofs, the fungus on the birch, the figures
 and the gap fire's light. Every condition names an id from those chapters, so nothing here shows before day eight.

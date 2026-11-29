@@ -86,7 +86,7 @@ nothing else about her. The ridge holds something dark and square where a light 
 
 ## Lenses
 
-`lenses.txt`, one per line (16). **The draw:** `python3 content/team/draw_lenses.py <task id> --writers 3`, seeded
+`lenses.txt`, one per line (16). **The draw:** `python3 content/team/tools/draw_lenses.py <task id> --writers 3`, seeded
 from the task id. Task id `day-two-lines`:
 
 | Writer | Lens |

@@ -1,7 +1,7 @@
 # Day twenty-five: from B20 (the wake at the stone) through I8 and the boar hunt, I9 and O-walkers, SL35, the
 # post's door and Camp 19, I10, O-widowers and Lucy's next jobs to B21, as data merged after day_twenty_three.toml
-# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-four.md, "Day
-# twenty-five"; numbers: content/team/week-four-numbers.md.
+# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/week-four.md, "Day
+# twenty-five"; numbers: content/team/numbers/week-four-numbers.md.
 version = 1
 end_feature = "bedesman_home"
 

@@ -1,4 +1,4 @@
-"""Days fifteen and sixteen's layers (content/team/week-three.md, Art; ids from
+"""Days fifteen and sixteen's layers (content/team/designs/week-three.md, Art; ids from
 app/ashfall_app/opening/{day_fifteen,day_sixteen}.toml), in the group build.py splices into its draw order: the hall's
 ghost while it is built, its four states and its hearth, and her beds' three. Every condition names an id from those
 chapters, so nothing here shows before day fifteen.

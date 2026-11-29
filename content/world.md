@@ -35,7 +35,7 @@ faces.
 | Magic's waste | **tithe**, or just ash | Every exchange pays it. |
 | The starting valley | **the Hollow** | |
 
-**How names are made** (each name's verdict and source: `team/names.jsonl`; never take one from a model's head):
+**How names are made** (each name's verdict and source: `team/records/names.jsonl`; never take one from a model's head):
 - **People** take a given name from late-16th-century English records (Talan Gwynek, "Late 16C English Given Names",
   https://heraldry.sca.org/names/eng16/eng16ffreq.html for women) and, when they need one, a family name from the
   Durham and Northumberland marriage registers, 1521-1615

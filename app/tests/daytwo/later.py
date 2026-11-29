@@ -19,7 +19,7 @@ PLACEHOLDERS = {"B5": ("foraging", 10), "B6": ("scavenging", 20)}
 """beats.yaml's day-three level gates (Open 1's placeholders)."""
 CAMP_LEVELS = (7, 8)
 DAY_TWO_H = 30.0
-"""Day two's written length in game hours after B3 (content/team/day-two.md, "Landing targets"): where the report reads
+"""Day two's written length in game hours after B3 (content/team/designs/day-two.md, "Landing targets"): where the report reads
 a projected level as inside day three or past it."""
 
 

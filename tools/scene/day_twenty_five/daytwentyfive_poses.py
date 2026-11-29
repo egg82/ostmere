@@ -3,7 +3,7 @@ down frame), and the town in a circle round the fire, standing (B21's ring) or s
 kit's walking sheets of the people who are always there, each facing the fire; the poses key on their moments, never
 on a lane. Nothing is drawn.
 
-Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

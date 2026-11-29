@@ -1,7 +1,7 @@
 # Day twenty-nine: from Y1 (the Drift's second turn) through SL37, Y2, Y3 and O-first-run to the first run and B22,
 # week five's first chapter, as data merged after day_twenty_seven.toml (schema.Chapter, chapters.merge). Story
-# spoilers: never shown to the owner. Spec: content/team/week-five.md, "Day twenty-nine"; numbers:
-# content/team/week-five-numbers.md.
+# spoilers: never shown to the owner. Spec: content/team/designs/week-five.md, "Day twenty-nine"; numbers:
+# content/team/numbers/week-five-numbers.md.
 version = 1
 end_feature = "outpost"
 

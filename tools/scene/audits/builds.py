@@ -80,7 +80,7 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
 NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
-(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `bind_book` is a book handed to a person, which the journal shows, not
+(content/team/designs/week-four.md, week-five.md and week-six/week-six.md, Art); `bind_book` is a book handed to a person, which the journal shows, not
 the camp."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})

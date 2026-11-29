@@ -261,7 +261,7 @@ the report names the visit.
 
 - **The flat check over the designed order.** A scratch copy of `content/beats.yaml` with week four's day-twenty-seven
   list as `week-four.md` designs it, this week's five lists as `week-five.md` designs them, the four spine entries'
-  gates and `pays` as designed, and SL36 to SL41, run through `content/team/flatcheck.py`: this week raises only the
+  gates and `pays` as designed, and SL36 to SL41, run through `content/team/tools/flatcheck.py`: this week raises only the
   expected flags D-219 names (near_untouched on 29a, 30a, 30b, 31b and 32c; th-town's open end moving to O-burners).
   The run also flags week four's I12 (three down from I10) because the designed day-twenty-seven list ties I11 and I12
   with B21 on day 27; that list is the chapter writer's, and the flag goes away once B21 is ordered first.

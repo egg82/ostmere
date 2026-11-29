@@ -408,10 +408,10 @@ def check_side(side, chapters, spine_entries):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
-    ap.add_argument("beats", nargs="?", default=os.path.join(here, "..", "beats.yaml"))
+    ap.add_argument("beats", nargs="?", default=os.path.join(here, "..", "..", "beats.yaml"))
     ap.add_argument("--route")
     ap.add_argument("--days", help="comma-separated day lists to check; default every day_*: list")
-    ap.add_argument("--decisions", default=os.path.join(here, "..", "decisions"))
+    ap.add_argument("--decisions", default=os.path.join(here, "..", "..", "decisions"))
     a = ap.parse_args()
     lines = open(a.beats).read().splitlines()
     beats, regions = read_block(lines, "beats"), read_block(lines, "regions")

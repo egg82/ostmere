@@ -1,7 +1,7 @@
 # Day thirty: from B22 (the post an outpost) through the track's chore, the line's raids, Y4, SL38, Y5, Y6 (night 30),
 # SL39 and Y7 to A42 and B23, week five's second chapter, as data merged after day_twenty_nine.toml (schema.Chapter,
-# chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-five.md, "Day thirty"; numbers:
-# content/team/week-five-numbers.md. What day twenty-nine left here opens on its end feature, outpost (D-223).
+# chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/week-five.md, "Day thirty"; numbers:
+# content/team/numbers/week-five-numbers.md. What day twenty-nine left here opens on its end feature, outpost (D-223).
 version = 1
 end_feature = "pack_called"
 

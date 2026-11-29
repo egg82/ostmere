@@ -3,7 +3,7 @@ raised bed, the bay against the lean-to, the wood stack and the pot shelf. Each 
 (`stage` 1..n draws only what that stage adds), so a stage's layer shows from its push and the earlier ones stay under it.
 Drawn at the packs' 1x grain in day one's palette and scaled with NEAREST, but for the stack and the shelf, which are
 the kit's own firewood, stones, pot and bowl.
-Story spoilers (content/team/day-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import random

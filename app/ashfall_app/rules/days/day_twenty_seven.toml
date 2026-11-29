@@ -1,7 +1,7 @@
 # Day twenty-seven: from B21 (the bedesman home) through I11, SL36, I12 and Lucy's last job to night 28, A40 and I13,
 # week four's last beat, as data merged after day_twenty_five.toml (schema.Chapter, chapters.merge). Story spoilers:
-# never shown to the owner. Spec: content/team/week-four.md, "Day twenty-seven"; numbers:
-# content/team/week-four-numbers.md.
+# never shown to the owner. Spec: content/team/designs/week-four.md, "Day twenty-seven"; numbers:
+# content/team/numbers/week-four-numbers.md.
 version = 1
 end_feature = "week_four_end"
 

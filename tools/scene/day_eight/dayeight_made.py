@@ -3,7 +3,7 @@ stakes stacked for it, the fire laid at the gap, the heap of ash off the roofs, 
 Pieces are Time Fantasy's: the palisade, its gate and the stakes are Farm and Fort's pointed-log fort wall (the stakes
 its logs laid down), the gap fire the watch fire's stones and flames, the ash heap and the ground the pack's soil mounds.
 Nothing is drawn.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageChops

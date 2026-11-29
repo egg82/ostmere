@@ -6,7 +6,7 @@ night's grade is in frame/grades.py.
 The crowd is the camp's people from the sheets they are drawn with everywhere else, stood in two loose rows, the back
 row facing the fiddler, the front row facing the hall; drawn as one layer, so the crowd check sees one group.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

@@ -2,7 +2,7 @@
 the fiddle and a cloth across his knee. The fiddle is Farm and Fort's lute icon at the kit's 1x grain; the cloth is day
 four's hide in the camp's wood grade. Everything else is a frame the camp's people already use.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageOps

@@ -1,7 +1,7 @@
 # Day thirty-one: from B23 (the pack called) through Y8 (the hall's raid and the latch), Y9 (the house and P5), O-burners,
 # SL40, Y10, SL41, Y11 and Camp 20 to A43 and B24, week five's third chapter, as data merged after day_thirty.toml
-# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-five.md, "Day
-# thirty-one"; numbers: content/team/week-five-numbers.md. Its moments run on day thirty's call_clock, from B23.
+# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/week-five.md, "Day
+# thirty-one"; numbers: content/team/numbers/week-five-numbers.md. Its moments run on day thirty's call_clock, from B23.
 version = 1
 end_feature = "house_woken"
 

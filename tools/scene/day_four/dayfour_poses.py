@@ -3,7 +3,7 @@ side, the newcomer on his watch, and the two who join on day five, picked from T
 (a woman in a blue dress with a sack from the Caves and Mines props, and an old man with white hair and a beard on a stick
 cut from the Farm and Fort spear). The player's and the people's frames are day one's to three's; what is new is where they
 stand and what they hold.
-Story spoilers (content/team/days-four-to-seven.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/days-four-to-seven.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageEnhance, ImageOps

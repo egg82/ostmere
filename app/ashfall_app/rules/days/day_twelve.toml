@@ -1,6 +1,6 @@
 # Day twelve: B11 through the dig (S1, S2), SL20 and the bear, B12 (the cellar), SL21 and S3 to night 14 and S4, the
 # edge of week 2's content, as data merged after day_eleven.toml (schema.Chapter, chapters.merge). Story spoilers:
-# never shown to the owner. Spec: content/team/week-two.md, "Day twelve"; numbers: content/team/week-two-numbers.md.
+# never shown to the owner. Spec: content/team/designs/week-two.md, "Day twelve"; numbers: content/team/numbers/week-two-numbers.md.
 version = 1
 end_feature = "week_two_end"
 
@@ -829,7 +829,7 @@ e_cellar_title = "the cellar"
 e_bear_title = "bear"
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-twelve routes give each line its states and the writers'
-# pick lands (content/team/week-two-lines-brief.md). tests/rules/content/test_day_two.py keeps this text out of any shipping
+# pick lands (content/team/briefs/week-two-lines-brief.md). tests/rules/content/test_day_two.py keeps this text out of any shipping
 # release: replace each value, never the marker's spelling.
 l_dig_open = "the larder is full. the rest of the food needs a storage pit."
 store_dig_clock = "clock"

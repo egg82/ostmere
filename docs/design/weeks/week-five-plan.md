@@ -1,7 +1,7 @@
 # Week five: what engineering builds
 
 Week 5, from the season after's second turn at save time 672 h to the end of story day 35: four chapter files. Its
-design is in `content/` (`team/week-five.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file
+design is in `content/` (`team/designs/week-five.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file
 holds only what the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a
 week or more. Week 5's chapter beats are Y1-Y15 (one letter a week, as week 4's I).
 
