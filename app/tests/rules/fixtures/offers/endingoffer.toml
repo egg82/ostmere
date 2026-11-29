@@ -1,0 +1,186 @@
+# A test chapter, merged onto the opening alone (tests/rules/offers/test_ending_offer.py): a beat starts a hidden clock
+# and unlocks a trade only the player may run; a line at ninety-six hours on that clock; an offer of no kind two hours
+# after it, once the line is told, whose answers each keep something for good (the first a sourced price entry on each
+# of the trade's three stores, the second an echo) and each unlock a feature that a later beat reads; and a goal card
+# that nothing in the offer touches. Not story: the ids and words are the tests' own. The planted variants are edits of
+# this file.
+version = 1
+end_feature = "t_goal_done"
+
+[[features]]
+id = "t_face_told"
+
+[[features]]
+id = "t_asked"
+
+[[features]]
+id = "t_stood"
+
+[[features]]
+id = "t_goal_done"
+
+# The trade takes three stores at their caps, so a raised price still fits under each cap; the goal takes its own.
+[[stores]]
+id = "t_wraps"
+label_key = "t_s_wraps"
+cap_items = 6
+initial_items = 6
+
+[[stores]]
+id = "t_roots"
+label_key = "t_s_roots"
+cap_items = 12
+initial_items = 12
+
+[[stores]]
+id = "t_clay"
+label_key = "t_s_clay"
+cap_items = 2
+initial_items = 2
+
+[[stores]]
+id = "t_oil"
+label_key = "t_s_oil"
+cap_items = 20
+
+[[stores]]
+id = "t_wood"
+label_key = "t_s_wood"
+cap_items = 50
+initial_items = 50
+
+# Never drawn: game hours since the beat that starts it.
+[[stores]]
+id = "t_clock"
+label_key = "t_s_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "t_clock_run"
+label_key = "t_a_clock"
+makes = [{ store = "t_clock", items_per_hour = 1 }]
+
+[[cards]]
+id = "t_trade"
+only_player = "story"
+presentation = "action"
+label_key = "t_c_trade"
+upside_key = "t_up_trade"
+work_s = 1800
+cap = 1
+inputs = [{ store = "t_wraps", items = 3 }, { store = "t_roots", items = 6 }, { store = "t_clay", items = 1 }]
+outcome = { stores = [{ store = "t_oil", items = 4 }] }
+
+[[cards]]
+id = "t_goal"
+presentation = "craft"
+label_key = "t_c_goal"
+upside_key = "t_up_goal"
+work_s = 1200
+cap = 2
+inputs = [{ store = "t_wood", items = 2 }]
+
+[[triggers]]
+id = "t_beat"
+when = { test = "after_time", value = 0 }
+[triggers.outcome]
+line_keys = ["t_l_beat"]
+unlocks = [
+  { unlock_kind = "store", id = "t_wraps" },
+  { unlock_kind = "store", id = "t_roots" },
+  { unlock_kind = "store", id = "t_clay" },
+  { unlock_kind = "store", id = "t_oil" },
+  { unlock_kind = "store", id = "t_wood" },
+  { unlock_kind = "card", id = "t_trade" },
+  { unlock_kind = "card", id = "t_goal" },
+  { unlock_kind = "action", id = "t_clock_run" },
+]
+
+# The side beat: a line ninety-six hours on the clock the beat started, once told it opens the offer.
+[[triggers]]
+id = "t_face"
+when = { test = "at_least", subject_kind = "store", id = "t_clock", value = 96 }
+outcome = { line_keys = ["t_l_face"], unlocks = [{ unlock_kind = "feature", id = "t_face_told" }] }
+
+# The ending offer: no kind, so no rule answers it; its answers differ by what they keep.
+[[offers]]
+id = "t_o_price"
+text_key = "t_o_price"
+gate = { test = "at_least", subject_kind = "store", id = "t_clock", value = 98 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_face_told", value = 1 }]
+permanence_key = "t_perm"
+
+[[offers.answers]]
+id = "t_price_ask"
+label_key = "t_a_ask"
+cost_key = "t_a_ask_cost"
+[offers.answers.outcome]
+unlocks = [{ unlock_kind = "feature", id = "t_asked" }]
+modifiers = [
+  { target = "rate", id = "t_trade", flow = "cost", store = "t_wraps", kind = "mul_bp", amount_bp = 15000, source = "t_price_ask" },
+  { target = "rate", id = "t_trade", flow = "cost", store = "t_roots", kind = "mul_bp", amount_bp = 15000, source = "t_price_ask" },
+  { target = "rate", id = "t_trade", flow = "cost", store = "t_clay", kind = "mul_bp", amount_bp = 15000, source = "t_price_ask" },
+]
+
+[[offers.answers]]
+id = "t_price_stand"
+label_key = "t_a_stand"
+cost_key = "t_a_stand_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "t_l_echo"
+modifier = { target = "work", id = "t_trade", kind = "mul_bp", amount_bp = 10500, source = "t_price_stand" }
+[offers.answers.outcome]
+unlocks = [{ unlock_kind = "feature", id = "t_stood" }]
+
+# What the ending reads: the feature each answer unlocks.
+[[triggers]]
+id = "t_end_asked"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_asked", value = 1 }
+outcome = { line_keys = ["t_l_end_asked"] }
+
+[[triggers]]
+id = "t_end_stood"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_stood", value = 1 }
+outcome = { line_keys = ["t_l_end_stood"] }
+
+[[triggers]]
+id = "t_goal_beat"
+when = { test = "at_least", subject_kind = "card_count", id = "t_goal", value = 2 }
+outcome = { line_keys = ["t_l_goal"], unlocks = [{ unlock_kind = "feature", id = "t_goal_done" }] }
+
+[line_kinds]
+t_l_beat = "story"
+t_l_face = "story"
+t_l_echo = "story"
+t_l_end_asked = "story"
+t_l_end_stood = "story"
+t_l_goal = "story"
+
+[text]
+t_up_trade = "goods for oil"
+t_up_goal = "a store laid by"
+t_s_wraps = "Wraps"
+t_s_roots = "Roots"
+t_s_clay = "Clay"
+t_s_oil = "Oil"
+t_s_wood = "Wood"
+t_s_clock = "Clock"
+t_a_clock = "Clock"
+t_c_trade = "Trade"
+t_c_goal = "Lay by"
+t_o_price = "Should the price be asked of them?"
+t_perm = "The price stays as it is answered."
+t_a_ask = "Ask for a fair price"
+t_a_ask_cost = "the trade costs half again as much, for good"
+t_a_stand = "Let the price stand"
+t_a_stand_cost = "the trade takes a little longer, later"
+store_moment_clock = "hours since the answer"
+action_moment_clock = "Since the answer"
+t_l_beat = "The trade is open."
+t_l_face = "A face cannot be called up."
+t_l_echo = "The price has stood a while."
+t_l_end_asked = "The price was asked."
+t_l_end_stood = "The price was let stand."
+t_l_goal = "The store is laid by."

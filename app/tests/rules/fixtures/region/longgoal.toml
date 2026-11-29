@@ -1,0 +1,225 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/regions/test_long_goal_region.py): a staged hands build
+# on one order card, taking three stores (one a store a hands card keeps, two banked with makers that have no cap), whose
+# last stage shows a glowing step held to a morning on a clock; the beat at the step's finish starts a second hidden clock
+# (the next region's), places a stamp on the map and unlocks a feature that a card on one fixed lane requires at most
+# zero of, beside the same card on another lane. Not story: the ids and words are the tests' own. The planted variants
+# are edits of this file.
+version = 1
+end_feature = "t_crossed"
+
+[[features]]
+id = "t_open"
+
+[[features]]
+id = "t_stays"
+
+[[features]]
+id = "t_crossed"
+
+[[features]]
+id = "t_far_late"
+
+# The build's three stores, the morning clock for the step and the region's clock the beat starts.
+[[stores]]
+id = "t_out"
+label_key = "t_s_out"
+cap_items = 20
+initial_items = 6
+
+[[stores]]
+id = "t_cord"
+label_key = "t_s_cord"
+cap_items = 12
+initial_items = 9
+
+[[stores]]
+id = "t_stakes"
+label_key = "t_s_stakes"
+cap_items = 20
+initial_items = 16
+
+[[stores]]
+id = "t_clock"
+label_key = "t_s_clock"
+cap_items = 8760
+hidden = true
+
+[[stores]]
+id = "t_far_clock"
+label_key = "t_s_far_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "t_clock_run"
+label_key = "t_a_clock"
+makes = [{ store = "t_clock", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_far_clock_run"
+label_key = "t_a_far_clock"
+makes = [{ store = "t_far_clock", items_per_hour = 1 }]
+
+# The makers: a hands card per store, no cap.
+[[cards]]
+id = "t_haul"
+presentation = "action"
+label_key = "t_c_haul"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_out", items = 1 }] }
+
+[[cards]]
+id = "t_twist"
+presentation = "action"
+label_key = "t_c_twist"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_cord", items = 1 }] }
+
+[[cards]]
+id = "t_cut"
+presentation = "action"
+label_key = "t_c_cut"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_stakes", items = 1 }] }
+
+# The goal: three stages, each taking all three stores, run by its order card.
+[[cards]]
+id = "t_goal"
+only_player = "story"
+presentation = "craft"
+label_key = "t_c_goal"
+upside_key = "t_up_goal"
+work_s = 1800
+cap = 3
+inputs = [{ store = "t_out", items = 2 }, { store = "t_cord", items = 3 }, { store = "t_stakes", items = 2 }]
+
+[[order_cards]]
+store = "t_out"
+tap_card = "t_goal"
+when = { test = "at_least", subject_kind = "store", id = "t_out", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "t_goal" }
+
+# The step: shown at the last stage, its one require the morning on the clock.
+[[cards]]
+id = "t_cross"
+presentation = "action"
+label_key = "t_c_cross"
+upside_key = "t_up_cross"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "t_clock", value = 30 }]
+
+# The region's cards: the same card on two lanes, the fixed lane's requiring the feature the beat unlocks at most zero.
+[[lanes]]
+id = "t_fixed"
+label_key = "t_l_fixed"
+ruled = true
+told = "line"
+
+[[lanes]]
+id = "t_other"
+label_key = "t_l_other"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "t_fixed_far"
+lane = "t_fixed"
+presentation = "action"
+label_key = "t_c_far"
+upside_key = "t_up"
+work_s = 600
+requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "t_stays", value = 0 }]
+
+[[cards]]
+id = "t_other_far"
+lane = "t_other"
+presentation = "action"
+label_key = "t_c_far"
+upside_key = "t_up"
+work_s = 600
+
+[[triggers]]
+id = "t_open"
+when = { test = "after_time", value = 0 }
+[triggers.outcome]
+line_keys = ["t_l_open"]
+unlocks = [
+  { unlock_kind = "feature", id = "t_open" },
+  { unlock_kind = "store", id = "t_out" },
+  { unlock_kind = "store", id = "t_cord" },
+  { unlock_kind = "store", id = "t_stakes" },
+  { unlock_kind = "card", id = "t_haul" },
+  { unlock_kind = "card", id = "t_twist" },
+  { unlock_kind = "card", id = "t_cut" },
+  { unlock_kind = "card", id = "t_goal" },
+  { unlock_kind = "card", id = "t_fixed_far" },
+  { unlock_kind = "card", id = "t_other_far" },
+]
+
+# The morning clock starts on its own beat, so an edit to this one moves the step's countdown and nothing else.
+[[triggers]]
+id = "t_clock_on"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "action", id = "t_clock_run" }] }
+
+[[triggers]]
+id = "t_goal_shown"
+when = { test = "at_least", subject_kind = "card_count", id = "t_goal", value = 3 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_cross" }] }
+
+# The beat at the step's finish: the region's clock starts, the feature and the stamp's reveal are unlocked.
+[[triggers]]
+id = "t_beat"
+when = { test = "at_least", subject_kind = "card_count", id = "t_cross", value = 1 }
+[triggers.outcome]
+line_keys = ["t_l_beat"]
+unlocks = [
+  { unlock_kind = "action", id = "t_far_clock_run" },
+  { unlock_kind = "feature", id = "t_stays" },
+  { unlock_kind = "feature", id = "t_crossed" },
+]
+
+# A beat on the region's own clock, so the clock is read from the beat on and not before.
+[[triggers]]
+id = "t_far_late"
+when = { test = "at_least", subject_kind = "store", id = "t_far_clock", value = 8 }
+outcome = { line_keys = ["t_l_far_late"], unlocks = [{ unlock_kind = "feature", id = "t_far_late" }] }
+
+[[places]]
+id = "t_p_edge"
+stamp = "crossing"
+at = [3, 2]
+reveal = { unlock_kind = "feature", id = "t_crossed" }
+
+[line_kinds]
+t_l_open = "story"
+t_l_beat = "story"
+t_l_far_late = "story"
+
+[text]
+t_up = "what it is for"
+t_up_goal = "a long road laid"
+t_up_cross = "the road walked"
+t_s_out = "Stone"
+t_s_cord = "Cord"
+t_s_stakes = "Stakes"
+t_s_clock = "Clock"
+t_s_far_clock = "Far clock"
+t_a_clock = "Clock"
+t_a_far_clock = "Far clock"
+t_l_fixed = "Fixed"
+t_l_other = "Other"
+t_c_haul = "Haul"
+t_c_twist = "Twist"
+t_c_cut = "Cut"
+t_c_goal = "Lay the road"
+t_c_cross = "Walk the road"
+t_c_far = "Go far"
+t_l_open = "It begins."
+t_l_beat = "The road is walked."
+t_l_far_late = "The far side is quiet."
