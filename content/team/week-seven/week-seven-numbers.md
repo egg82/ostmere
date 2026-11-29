@@ -109,6 +109,26 @@ PR #719 (item 11's readouts) is open, not merged; its figures are not on main an
 
 **Not measured:** anything inside week seven. Nothing is played past 1008.6 h.
 
+## Measured: day forty-three
+
+One local probe per route (the writer rules' allowance): the day-thirty-nine writer's saved night-42 ends, rebased onto
+day forty-three's branch, played through the chapter by the route players. Hours from the save's start.
+
+| Beat | Sharp | Typical | Whenever | Band (typical) |
+|---|---|---|---|---|
+| W1 | 1008.0 | 1008.6 (the save ended past the turn: W1 at load) | 1008.0 | 1008 |
+| SL47 | 1010.0 | 1010.0 | 1010.0 | |
+| W2 | 1011.0 | 1011.0 | 1011.0 | |
+| W3 (`lamp_way` stage 3) | 1015.3 | 1016.1 | 1014.2 | |
+| `lamp_way` stage 6 seen | 1024.5 | 1025.2 | 1023.3 | |
+| A49 → B30 | 1024.6 | 1025.4 | 1023.5 | 1008-1032 |
+
+The build, not A49's morning, binds B30 on every route: the hands share their time, so six stages take 12-14 h from W2
+against the estimate's four. Inside the band, so nothing is moved. The four leftovers stand at 0 by each chapter's end.
+On typical and sharp the film's chip (`ashed`) shows from 1020 h to the chapter's end unanswered: their week-four rule taps
+`n3_wash_meat`, and n3 now holds a share of the running town mix (week six's routes put n3 on the digging), so the
+rule is passed over. Whenever's rule runs and its chip never shows.
+
 ## Landing bands
 
 D-93 (`pace_scale` 1.0), hours from the save's start. Week seven opens on the calendar (the Still's turn at 1008 h). Sharp
