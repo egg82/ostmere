@@ -9,9 +9,9 @@ import pytest
 
 from ashfall_app.engine import AnswerOffer
 from ashfall_app.engine.loop.work import completions
-from tests.daythree.content import rules3
+from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import weekfive as w5
 from tests.weektwo.rebased import Rebased, fired, rules31

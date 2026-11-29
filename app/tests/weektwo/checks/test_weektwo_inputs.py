@@ -15,7 +15,7 @@ from ashfall_app.api.goals.sources import Source, StoreSources, sources, store_s
 from ashfall_app.engine import Rules, Save, View, value_at
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo.routes import THIRTY_SEVEN_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]

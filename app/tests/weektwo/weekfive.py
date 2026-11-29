@@ -1,9 +1,9 @@
-"""Week five's chapters as the routes play them (daythree/chapter.Later), played on from week four's end by the same
+"""Week five's chapters as the routes play them (daythree/play/chapter.Later), played on from week four's end by the same
 players (tests/weekfive/policy.py `later`): which content step is which story id, read off a save, and what each
 chapter's Week names for the policies. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from ashfall_app.engine import AnswerId, CardId, OfferId, StoreId
-from tests.daythree import content as c3
-from tests.daythree.chapter import Keep, Landings, Later
+from tests.daythree.play import content as c3
+from tests.daythree.play.chapter import Keep, Landings, Later
 from tests.weekfive.policy import CastCard, RouteShare, TwoAnswer, Week, chip_cure, later
 from tests.dayone.player.sinks import SINKS
 from tests.weektwo import weekfour as w4

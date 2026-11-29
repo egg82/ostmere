@@ -1,13 +1,13 @@
-"""Week one's routes: day three's (daythree/routes.py) played on past B5 through days four to six to the visit G2 is seen
-in, one player over all four chapters (daytwo/player.laters). Played once per pytest session, in a fixture's setup
+"""Week one's routes: day three's (daythree/play/routes.py) played on past B5 through days four to six to the visit G2 is seen
+in, one player over all four chapters (daytwo/play/player.laters). Played once per pytest session, in a fixture's setup
 (docs/engineering.md, "Fast from the start")."""
 from functools import cache
 
 from ashfall_app.engine import Rules
-from tests.daythree import content as c3
-from tests.daythree.chapter import Later
-from tests.daytwo.player import DayTwoPlayer
-from tests.daytwo.routes import ROUTES
+from tests.daythree.play import content as c3
+from tests.daythree.play.chapter import Later
+from tests.daytwo.play.player import DayTwoPlayer
+from tests.daytwo.play.routes import ROUTES
 from tests.dayone.player.routes import ROUTES as DAY_ONE
 from tests.dayone.player.schedules import HOUR, schedule
 from tests.dayone.player.sinks import SINKS, SinkKnobs

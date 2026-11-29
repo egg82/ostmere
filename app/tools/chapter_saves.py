@@ -23,7 +23,7 @@ from pathlib import Path
 
 from tests.weektwo import counters, ends, keys, rebased, verdicts
 from tools import saves_plan
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo.routes import BEFORE, SAVED, laters, play_on, played
 
 PLAN = saves_plan.today()

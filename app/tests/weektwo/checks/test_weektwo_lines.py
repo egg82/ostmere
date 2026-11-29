@@ -5,10 +5,10 @@ import pytest
 
 from ashfall_app.rules.checks.world.fight_refs import fights
 from ashfall_app.rules.schema import DAY_EIGHT
-from tests.daythree import content as c3
-from tests.daythree import lines
+from tests.daythree.play import content as c3
+from tests.daythree.checks import lines
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import verdicts as v1
 from tests.weektwo import verdicts
 

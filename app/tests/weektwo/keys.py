@@ -16,7 +16,7 @@ every chapter from the start, is where that is checked.
 A file is hashed in the form play reads it in (`form`), so an edit that cannot change play keeps every key: Python as its
 syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order (a table's
 key order can be a dict's order in the rules, so it counts). beats.yaml stays raw: the plays read it by regex over its text,
-where a blank line ends a section (tests/daytwo/abs_band.py)."""
+where a blank line ends a section (tests/daytwo/readouts/abs_band.py)."""
 import ast
 import hashlib
 import json
@@ -128,7 +128,7 @@ def masked(obj: Any) -> Any:
 
 @cache
 def shape_digest() -> str:
-    from tests.daythree.content import rules3
+    from tests.daythree.play.content import rules3
     return hashlib.sha256(repr(masked(rules3())).encode()).hexdigest()
 
 
