@@ -543,6 +543,23 @@ link = "piece"
 tithe = 2
 chain = { runner = "pack", reach = 3, link_line_keys = ["l_jump_link_1", "l_jump_link_2", "l_jump_link_next"] }
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_5"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 528 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_5"] }
+
+[[triggers]]
+id = "t_book_6"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 552 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_6"] }
+
 # ---------- the journal ----------
 
 [[subjects]]
@@ -608,6 +625,8 @@ l_b23_4 = "story"
 l_jump_link_1 = "fight"
 l_jump_link_2 = "fight"
 l_jump_link_next = "fight"
+l_book_5 = "story"
+l_book_6 = "story"
 
 [text]
 store_track_left = "the drifting season"
@@ -686,3 +705,5 @@ l_jump_link_next = "and the next, along the pack."
 n_day_b23 = "took the heat out of one wolf through its hair. it ran through the whole pack. they went"
 j_b23_catchup = "the pack came into the yard and went again, all of them"
 j_b23_late = "the pack keeps off the yard now"
+l_book_5 = "{n13}'s book: a man played. i knew it."
+l_book_6 = "{n13}'s book: nobody here plays anything."

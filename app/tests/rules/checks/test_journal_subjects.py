@@ -1,5 +1,5 @@
 """The journal's subjects as the loader checks them (rules/checks/world/subject_checks.py; docs/design/journal.md, "The content's
-side"), on fixtures/subjects.toml merged onto the opening alone. Each refusal is the fixture edited to break it, beside
+side"), on fixtures/town/subjects.toml merged onto the opening alone. Each refusal is the fixture edited to break it, beside
 the control that loads; each names its ids and fields, never text."""
 from pathlib import Path
 
@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening
 from ashfall_app.rules.checks.world.subject_checks import AWAITING_SLOTS, CATCHUP_KINDS, check_subjects
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "subjects.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "subjects.toml"
 STORM_FIRST = 'first = { keys = ["t_day_storm"] }\n'
 DIG_PAIR = 'misremember = { keys = ["t_j_dig_wrong"] }\ncorrection = { keys = ["t_j_dig_right"] }\n'
 PAIR = DIG_PAIR.replace("t_j_dig_wrong", "t_j_storm").replace("t_j_dig_right", "t_j_storm")

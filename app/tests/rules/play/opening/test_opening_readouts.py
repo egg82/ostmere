@@ -3,7 +3,7 @@ moves is reported by the test and fails its job after the upload; commit it with
 import pytest
 
 from tests import readout_snapshot as rs
-from tests.rules.play import report
+from tests.rules.play.readouts import report
 from tests.rules.play.afterend import AfterEnd, AfterEndPlayer
 
 pytestmark = pytest.mark.playthrough

@@ -1,12 +1,12 @@
 """Crews take town cards by kind (rules/expand/town.py `kinds`, rules/groups.py check_crew_work), on
-fixtures/crew_kinds.toml merged onto the opening alone. Each refusal is the fixture edited, beside the control that loads."""
+fixtures/town/crew_kinds.toml merged onto the opening alone. Each refusal is the fixture edited, beside the control that loads."""
 from pathlib import Path
 
 import pytest
 
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "crew_kinds.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "crew_kinds.toml"
 PLANTS = (
     ("a crew listed in a card's lanes", "town card {lane}_a: lists crews t_crew in lanes",
      (('lanes = ["t_m2"]\nkinds = ["t_k"]', 'lanes = ["t_m2", "t_crew"]\nkinds = ["t_k"]'),)),

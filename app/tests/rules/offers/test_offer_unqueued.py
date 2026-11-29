@@ -1,5 +1,5 @@
 """An offer whose second answer leaves the one-off on the Tasks list (docs/design/weeks/week-four-plan.md, item 3), on
-fixtures/unqueued.toml merged onto the opening alone: one answer queues the capped hands card and unlocks it, the other
+fixtures/offers/unqueued.toml merged onto the opening alone: one answer queues the capped hands card and unlocks it, the other
 only unlocks it; tapped later, its finish lands the feature as the queued one does. `gates_read_feature` names the
 feature later gates read: a gate reading the offer's answers instead, or a feature the card's finish does not unlock,
 fails the load by name."""
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "unqueued.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "unqueued.toml"
 OFFER, JOB, HEAP = OfferId("t_help"), CardId("t_job"), StoreId("t_heap")
 FEATURE = Unlock(UnlockKind.FEATURE, "t_job_done")
 NOW, LATER = AnswerId("t_help_now"), AnswerId("t_help_later")

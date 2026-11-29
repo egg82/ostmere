@@ -7,7 +7,7 @@ from pathlib import Path
 from ashfall_app.rules.schema import Opening
 from ashfall_app.rules.checks.world.subject_checks import slots_of
 
-SKETCH_SCRIPTS = Path(__file__).resolve().parents[4] / "docs" / "research" / "sketch-test"
+SKETCH_SCRIPTS = Path(__file__).resolve().parents[5] / "docs" / "research" / "sketch-test"
 
 
 def sketch_ids(o: Opening) -> list[tuple[str, str | None]]:

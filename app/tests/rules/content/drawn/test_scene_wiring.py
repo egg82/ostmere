@@ -13,7 +13,7 @@ import pytest
 
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, load_opening
 
-SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
+SCENE = Path(__file__).resolve().parents[5] / "tools" / "scene"
 BUILD = SCENE / "build.py"
 LAYERS = [BUILD, SCENE / "day_two" / "daytwo_layers.py", SCENE / "day_three" / "daythree_layers.py",
           SCENE / "day_four" / "dayfour_layers.py", SCENE / "day_eight" / "dayeight_layers.py",

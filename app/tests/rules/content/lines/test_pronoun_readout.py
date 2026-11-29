@@ -1,9 +1,9 @@
-"""The pronouns readout (tests/rules/play/pronouns_readout.py) flags a text that can show alone (a line, an aim, an upside)
+"""The pronouns readout (tests/rules/play/readouts/pronouns_readout.py) flags a text that can show alone (a line, an aim, an upside)
 whose he/she has no one in it to point at, and none that holds a person's slot, a name or a word for a person; it
 reports and fails nothing."""
 from ashfall_app.rules.schema import Opening
 from tests import readout_snapshot as rs
-from tests.rules.play import pronouns_readout as readout
+from tests.rules.play.readouts import pronouns_readout as readout
 
 
 def with_lines(o: Opening, lines: dict[str, str]) -> Opening:

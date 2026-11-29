@@ -1,6 +1,6 @@
 """Arrivals as a gate (docs/design/day-three-plan.md, item 4): `arrivals: n` is an at_least on a tally store that the
 first arrival's trigger and each later join add one to; a save already past the first arrival gets 1 at rebase; no
-card takes a tally store. Built on fixtures/arrivals.toml merged after the shipped chapters."""
+card takes a tally store. Built on fixtures/arrivals/arrivals.toml merged after the shipped chapters."""
 from dataclasses import replace
 from pathlib import Path
 
@@ -12,7 +12,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine.core.ids import FeatureId
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals" / "arrivals.toml"
 TEXT = FIXTURE.read_text()
 ARRIVALS = StoreId("t_arrivals")
 TWO = Unlock(UnlockKind.FEATURE, FeatureId("t_two_here"))

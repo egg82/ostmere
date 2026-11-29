@@ -3,7 +3,7 @@ route, the end moment and the longest run of taps of one card; the typical route
 things; what a day away opens from the first order; how the two crafts first show; each skill's climb against the
 fastest; each later phase's longest stretch of levels paying only speed; and the by_hand player's steps past the end. Minutes, counts and ids only (CLAUDE.md, "Never spoil the owner").
 
-    python -m tests.rules.play.report     # from app/: print it
+    python -m tests.rules.play.readouts.report     # from app/: print it
 """
 import sys
 from collections.abc import Mapping
@@ -14,10 +14,10 @@ from ashfall_app.rules.expand.phase_pays import longest_speed_only
 from ashfall_app.rules.schema import Opening
 from tests.dayone.pacing.growth import climb_hours
 from tests.rules.play.afterend import AfterEnd
-from tests.rules.play.blank_levels import blank_lines
+from tests.rules.play.readouts.blank_levels import blank_lines
 from tests.rules.play.playthrough import CRAFTS, News, Player, opening, opening_rules
 from tests.rules.play.routes import PUSH_ROUTES, after_end, route
-from tests.rules.play.speed_reach import node_size_lines, reach_lines
+from tests.rules.play.readouts.speed_reach import node_size_lines, reach_lines
 
 NAMES = ("opening",)
 DAY_S = 24 * 3600
