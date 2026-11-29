@@ -27,21 +27,24 @@ def candidates(o: "Opening") -> list[str]:
     return [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None]
 
 
+def cast_lanes(o: "Opening", c: CastEntry) -> list[str]:
+    """The lanes this cast may give its role to, in declaration order: the candidates, narrowed to `lanes` when authored."""
+    return [x for x in candidates(o) if c.lanes is None or x in c.lanes]
+
+
 def feature_id(role: str, lane: str) -> str:
     return f"{role}_{lane}"
 
 
 def role_features(o: "Opening") -> dict[str, set[str]]:
     """Each role a cast names, with the features its cast may unlock: one per candidate lane."""
-    lanes = candidates(o)
-    return {c.role: {feature_id(c.role, lane) for lane in lanes} for _, c in casts(o)}
+    return {c.role: {feature_id(c.role, lane) for lane in cast_lanes(o, c)} for _, c in casts(o)}
 
 
 def cast_unlocks(o: "Opening") -> Iterator[tuple[str, tuple[str, str]]]:
     """Each outcome that casts a role, with each (kind, id) its cast may unlock."""
-    lanes = candidates(o)
     for where, c in casts(o):
-        yield from ((where, ("feature", feature_id(c.role, lane))) for lane in lanes)
+        yield from ((where, ("feature", feature_id(c.role, lane))) for lane in cast_lanes(o, c))
 
 
 def cast_feature_ids(o: "Opening") -> list[str]:
@@ -49,11 +52,10 @@ def cast_feature_ids(o: "Opening") -> list[str]:
 
 
 def with_cast_picks(o: "Opening") -> "Opening":
-    """`o` with every cast holding its picks: each candidate lane, its feature and, per pattern, the card the pattern's
+    """`o` with every cast holding its picks: each of its candidate lanes, its feature and, per pattern, the card the pattern's
     town card made on that lane. Idempotent."""
     if not any(True for _ in casts(o)):
         return o
-    lanes = candidates(o)
     town = {tc.id: set(tc.lanes) for tc in o.town_cards}
     cards = {c.id for c in o.cards}
 
@@ -64,7 +66,7 @@ def with_cast_picks(o: "Opening") -> "Opening":
     def picked(c: CastEntry) -> CastEntry:
         return c.model_copy(update={"picks": [CastPickEntry(lane=lane, feature=feature_id(c.role, lane),
                                                            counted=[counted(p, lane) for p in c.patterns])
-                                              for lane in lanes]})
+                                              for lane in cast_lanes(o, c)]})
 
     def out(x: OutcomeEntry) -> OutcomeEntry:
         return x.model_copy(update={"casts": [picked(c) for c in x.casts]}) if x.casts else x

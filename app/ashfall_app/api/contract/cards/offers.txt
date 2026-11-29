@@ -27,8 +27,11 @@ OFFERS
   Unlock categories gain offer (shown), answered (answered, by any answer; its id is the offer's) and answer (its id
   is the answer given); gates read them as any unlock. A dilemma holds the work it tests while it is open (engine
   design/offers/dilemma-holds.txt): that card's blocker is at_least 1 on `answered` of the offer, ready_at null, its
-  work does not move, and a queue entry tapping it waits; the answer releases it at once. View: Card gains held_by, the id of
-  the first open offer holding the card (null while none does), set whatever else the blocker names first.
+  work does not move, and a queue entry tapping it waits; the answer releases it at once. A promise is an answer the
+  content marks `promise` (the player's word, given over work long enough for a dilemma to show while it runs), never
+  any answer that queues a card; a dilemma's `tests` names only promises, and it holds the work each one queued. View:
+  Card gains held_by, the id of the first open offer holding the card (null while none does), set whatever else the
+  blocker names first.
   THE CLIENT MUST, while held_by is set, draw ui.card.held {ask} (the offer's OfferInfo.text_key) on the card's face where its
   needs sit, quiet and not short: only the answer ends it, so no countdown stands beside it.
   Text keys (Content.text_entries): ui.card.held {ask}       why a held card waits

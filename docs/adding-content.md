@@ -31,8 +31,10 @@ check them.
 4. **Every answer keeps a lasting consequence** (a sourced modifier, an unlock something reads, a tally or an `echo`),
    and a one-off store is never set against a lasting change (`docs/decisions/principles.md`). The first half is gated
    (`app/tests/held/answers.json`); the one-off-against-lasting half is not.
-5. **A promise is broken only by a choice, never by a clock** (`docs/decisions/principles.md`). Not gated beyond
-   "something reads it".
+5. **A promise is broken only by a choice, never by a clock** (`docs/decisions/principles.md`). An answer that gives
+   the player's word over work long enough for a dilemma to show while it runs is marked `promise = true`; a quick job
+   the answer queues is not one. Only a marked answer may be named in a dilemma's `tests`, and every marked answer
+   not yet tested is held in `app/tests/held/answers.json`.
 6. **The next step is on screen with how far along it is.** Whatever holds the next beat, including a hidden store a
    trigger feeding the beat waits on, shows as the goal with its value (`app/tests/rules/content/loading/test_goal_defs.py`). An aim
    whose step is done gives way.
