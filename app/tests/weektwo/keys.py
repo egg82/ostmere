@@ -46,7 +46,8 @@ WEEK_FIVE_CODE = "tests/weekfive"
 MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
         {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
         {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
-        {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):]}
+        {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):ORDER.index("fortythree")]} | \
+        {c: "tests/weektwo/weekseven.py" for c in ORDER[ORDER.index("fortythree"):]}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
 DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five", "b7", "day_six"),
              "eight": ("day_eight",), "nine": ("day_nine",), "eleven": ("day_eleven",), "twelve": ("day_twelve",),
