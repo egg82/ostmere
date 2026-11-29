@@ -38,7 +38,7 @@ def test_the_cures_reach_the_last_chores_lanes_each_with_its_own_unlock_and_no_o
     lanes = lanes_of(o, "{lane}_hang_cloths")
     assert lanes == lanes_of(o, "{lane}_warm_post") and {"n1", "g_field", "g_road"} <= lanes
     assert unlocked_cards(o, "t_camp_choked") == {"hang_cloths", *(f"{x}_hang_cloths" for x in lanes)}
-    assert not [x for x in o.order_cards if x.tap_card.endswith("hang_cloths")]
+    assert not [x for x in o.order_cards if (x.tap_card or "").endswith("hang_cloths")]
 
 
 @pytest.mark.parametrize("build, store, cap", [("dig_hall", "stakes", 6), ("causeway", "seam_stone", 12)])
