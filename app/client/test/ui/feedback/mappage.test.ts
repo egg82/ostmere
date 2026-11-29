@@ -61,6 +61,11 @@ function rig(lessons: string[]) {
   expect("and is unnamed again where the unlock is not held (the name follows the view)", rows(), [town, "The Old Mill"]);
   r.show(3, ["pl_dusk"]);
   expect("places revealed together: the named one is listed, the unnamed one over a stamp is not", rows(), [town, "The Old Mill", "The Beacon"]);
+  r.show(6);
+  const cold = (): string[] => [...r.screen.root.querySelectorAll<HTMLElement>(".map-row.cold")].map((n) => n.dataset["place"] ?? "");
+  expect("no row is cold while no cold change is held", cold(), []);
+  r.show(6, ["pl_chill"]);
+  expect("a place whose cold change is held has a cold row", cold(), ["pl_watch"]);
   r.show(3, ["pl_bridge"]);
   r.q('.book [data-page="map"]')!.click();
   const before = [requests.length, r.sent.length];

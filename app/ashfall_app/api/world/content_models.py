@@ -18,7 +18,7 @@ from ..player.journal_models import (
 )
 from ..rules.lane_models import CastInfo, CastLane as CastLane, LaneInfo, LaneLabel as LaneLabel
 from .line_models import LineInfo, PeopleInfo
-from .map_models import PlaceInfo, Stamp as Stamp
+from .map_models import PlaceInfo, Stamp as Stamp, StampChange
 from ..models import Condition, OrderVerb, Unlock
 from ..goals.need_models import SkillNeed as SkillNeed, StepNeed as StepNeed
 from .store_info_models import StoreInfo as StoreInfo
@@ -270,6 +270,8 @@ class Content(BaseModel):
     """The book, its pages and their notes (contract/town/journal.txt, "JOURNAL"); null until a chapter declares [journal]."""
     places: list[PlaceInfo]
     """Every place on the world map, in content order (contract/town/map.txt, "MAP"); empty when no chapter declares one."""
+    town_stamps: list[StampChange]
+    """Stamps the town takes on once view.unlocked holds `after`, the last held winning, else a village (contract/town/map.txt, "MAP"); empty when none."""
     camp: CampInfo | None
     people: PeopleInfo | None
     """The bands a day's mention is worded from (contract/town/people.txt, "People"); null until a chapter declares [people]."""
