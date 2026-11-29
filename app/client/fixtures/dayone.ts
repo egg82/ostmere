@@ -1,4 +1,4 @@
-// FIXTURE, never shipped: day one's phases (content/team/day-one.md's shapes, with the fixture's placeholder ids),
+// FIXTURE, never shipped: day one's phases (content/team/designs/day-one.md's shapes, with the fixture's placeholder ids),
 // built on the rest rule's ended camp (steps.ts, restrule): the end long behind, a mix running, the rules set.
 //   whenready: two builds in view, the larder waiting on flint the mix makes (a ready time: When ready, with the glow)
 //              and the lean-to on wood nothing makes now (no ready time); queued: the larder in the queue (Next, the

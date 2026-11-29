@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""Tell a nightly that is red only because readouts drifted from one that is really red (issue #573).
+"""Tell a nightly that has readouts to refresh, which never turns it red (issues #573, #591).
 
 Standard library only: the workflow runs it without installing anything. Subcommands, each a step of the workflow:
 
   verdict      a readout job's own record (.github/actions/readout-verdict): did every step before the drift step
                succeed, and which readouts changed. Written as JSON under --out.
   report       a readout job's last step (.github/actions/readout-differs): list the readouts that differ in the job log and
-               summary with the pull command; exit 1 only in the nightly (`schedule`, `workflow_dispatch`), whose red
-               starts the refresh pull request. On a pull request or a push to main they are read, not gated: a push
-               that failed on one would hold the release until the nightly's refresh merged.
-  readouts-only  ci-ok's decision from `toJSON(needs)` and the downloaded verdicts: prints `only=true` or `only=false`.
-  decide       the nightly's decision from the called workflow's `only` and the other nightly jobs' results: prints
-               `refresh=true|false`, and writes the nightly's verdict file when true.
-  held         `release`'s check: exit 1 (hold) unless the last nightly succeeded or left a readouts-only verdict.
+               summary with the pull command. Always exits 0, on every event: a readout that differs is read, not gated, and
+               the nightly's refresh pull request carries it. A run red for it would hold the release.
+  drift        ci-ok's decision from the downloaded verdicts: prints `drift=true` when any readout changed.
+  decide       the nightly's decision from the called workflow's `drift` and the other nightly jobs' results: prints
+               `refresh=true|false`.
+  held         `release`'s check: exit 1 (hold) when the last nightly failed.
   body         the refresh pull request's body from changed paths on stdin.
   title        its title from the same paths: readouts, the chapter-save cost table (tools/ci_costs.json), or both.
 
-A red job is a drift-only red when every verdict of that job exists (one per matrix leg), each says its tests passed,
-and at least one lists a changed readout. Anything else that is red, including a job with no verdict, is a real failure.
+A nightly is red only for a failed test or a failed refresh push.
 """
 import argparse
 import json
@@ -25,8 +23,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-VERDICT_FILE = "nightly-verdict.json"
-RED = {"failure", "cancelled", "timed_out"}
 Record = dict[str, Any]
 
 
@@ -46,37 +42,24 @@ def load_verdicts(directory: Path) -> dict[str, list[Record]]:
     return found
 
 
-def drift_only(legs: list[Record]) -> bool:
-    """True when `legs` are every leg of one job, all with passing tests, and some readout changed."""
-    if not legs or len({v["index"] for v in legs}) != len(legs) or len(legs) != legs[0]["total"]:
-        return False
-    return all(v["tests_ok"] for v in legs) and any(v["changed"] for v in legs)
+def drifted(verdicts: dict[str, list[Record]]) -> bool:
+    """True when any leg of any job lists a changed readout."""
+    return any(v["changed"] for legs in verdicts.values() for v in legs)
 
 
-def readouts_only(needs: dict[str, Record], verdicts: dict[str, list[Record]]) -> bool:
-    red = [job for job, n in needs.items() if n["result"] in RED]
-    return bool(red) and all(drift_only(verdicts.get(job, [])) for job in red)
+def refresh(drift: str, deep: str, health: str) -> bool:
+    return drift == "true" and deep == "success" and health == "success"
 
 
-def refresh(full_only: str, deep: str, health: str) -> bool:
-    return full_only == "true" and deep == "success" and health == "success"
+def held(conclusion: str) -> bool:
+    """Whether `release` holds for the last completed nightly's conclusion."""
+    return conclusion == "failure"
 
 
-def held(conclusion: str, run_id: str, directory: Path) -> bool:
-    """Whether `release` holds for the last completed nightly (its conclusion, run id, and downloaded verdict dir)."""
-    if conclusion != "failure":
-        return False
-    f = directory / VERDICT_FILE
-    if not f.is_file():
-        return True
-    v = json.loads(f.read_text())
-    return not (v.get("readouts_only") is True and str(v.get("run")) == run_id)
-
-
-def report(event: str, run_id: str, readouts: Path, summary: Path | None) -> int:
+def report(run_id: str, readouts: Path, summary: Path | None) -> None:
     names = sorted(p.name for p in readouts.rglob("*") if p.is_file()) if readouts.is_dir() else []
     if not names:
-        return 0
+        return
     text = "".join(f"readout differs from its committed text: {n}\n" for n in names)
     text += f"pull: cd app && python -m tools.readouts_pull {run_id}\n"
     sys.stdout.write(text)
@@ -84,7 +67,6 @@ def report(event: str, run_id: str, readouts: Path, summary: Path | None) -> int
         with summary.open("a") as f:
             f.write("### Readouts that differ from their committed text\n\n" + "".join(f"- `{n}`\n" for n in names)
                     + f"\nPull them with `cd app && python -m tools.readouts_pull {run_id}`.\n")
-    return 0 if event in ("pull_request", "push") else 1
 
 
 COSTS = "app/tools/ci_costs.json"
@@ -116,21 +98,15 @@ def main(argv: list[str]) -> int:
     v.add_argument("--status", required=True)
     v.add_argument("--readouts", type=Path, required=True)
     v.add_argument("--out", type=Path, required=True)
-    r = sub.add_parser("readouts-only")
-    r.add_argument("--needs", type=Path, required=True)
+    r = sub.add_parser("drift")
     r.add_argument("--verdicts", type=Path, required=True)
     d = sub.add_parser("decide")
-    d.add_argument("--full-only", default="")
+    d.add_argument("--drift", default="")
     d.add_argument("--deep", default="")
     d.add_argument("--health", default="")
-    d.add_argument("--run", required=True)
-    d.add_argument("--out", type=Path, required=True)
     h = sub.add_parser("held")
     h.add_argument("--conclusion", default="")
-    h.add_argument("--run", default="")
-    h.add_argument("--verdict", type=Path, required=True)
     rp = sub.add_parser("report")
-    rp.add_argument("--event", required=True)
     rp.add_argument("--run", required=True)
     rp.add_argument("--readouts", type=Path, required=True)
     rp.add_argument("--summary", type=Path)
@@ -140,20 +116,16 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "verdict":
         write_verdict(a.job, a.index, a.total, a.status, a.readouts, a.out)
-    elif a.cmd == "readouts-only":
-        print(f"only={str(readouts_only(json.loads(a.needs.read_text()), load_verdicts(a.verdicts))).lower()}")
+    elif a.cmd == "drift":
+        print(f"drift={str(drifted(load_verdicts(a.verdicts))).lower()}")
     elif a.cmd == "decide":
-        go = refresh(a.full_only, a.deep, a.health)
-        if go:
-            a.out.mkdir(parents=True, exist_ok=True)
-            (a.out / VERDICT_FILE).write_text(json.dumps({"run": a.run, "readouts_only": True}))
-        print(f"refresh={str(go).lower()}")
+        print(f"refresh={str(refresh(a.drift, a.deep, a.health)).lower()}")
     elif a.cmd == "held":
-        if held(a.conclusion, a.run, a.verdict):
-            print(f"HOLDING: the last nightly on main ({a.conclusion or 'none'}, run {a.run or '-'}) failed for more than readouts.", file=sys.stderr)
+        if held(a.conclusion):
+            print("HOLDING: the last nightly on main failed.", file=sys.stderr)
             return 1
     elif a.cmd == "report":
-        return report(a.event, a.run, a.readouts, a.summary)
+        report(a.run, a.readouts, a.summary)
     elif a.cmd == "title":
         print(title(sys.stdin.read().split(), a.run))
     else:

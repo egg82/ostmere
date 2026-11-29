@@ -26,7 +26,7 @@ STAGES["9_reading"] = STAGES["6_stool_built"].then({"running:read_by_fire"})
 STAGES["9_resting"] = STAGES["5_fire_lit"].then({"running:rest"})
 STAGES["9_birch"] = STAGES["5_fire_lit"].then({"project:woodcutting"})
 STAGES["9_reading_no_stool"] = STAGES["5_fire_lit"].then({"running:read_by_fire"})
-# Day one (app/ashfall_app/opening/day_one.toml; the list is content/team/day-one.md's, Art). `running:night` stands
+# Day one (app/ashfall_app/opening/day_one.toml; the list is content/team/designs/day-one.md's, Art). `running:night` stands
 # for the night grade's condition.
 STAGES["10_night"] = STAGES["8_dusk"].then({"running:night", "running:sit_up"})
 STAGES["11_morning"] = STAGES["10_night"].then({"feature:morning", "project:look_out"}, {"running:night", "running:sit_up"})
@@ -40,7 +40,7 @@ STAGES["14_smoking"] = STAGES["13_builds"].then({"feature:smoke_rack", "running:
 STAGES["15_prints"] = STAGES["14_smoking"].then({"feature:prints"}, {"running:smoke_catch"})
 STAGES["16_arrival"] = STAGES["15_prints"].then({"feature:n1"})
 STAGES["16_walking_in"] = STAGES["15_prints"].then({"running:take_stock"})
-# Day two (app/ashfall_app/opening/day_two.toml; the list is content/team/day-two.md's, Art). Her lane always runs a
+# Day two (app/ashfall_app/opening/day_two.toml; the list is content/team/designs/day-two.md's, Art). Her lane always runs a
 # task, so each stage names one.
 STAGES["17_her_row"] = STAGES["16_arrival"].then({"running:n1_forage"})
 STAGES["18_stool"] = STAGES["17_her_row"].then({"running:give_stool"})
@@ -56,7 +56,7 @@ STAGES["22_offer"] = STAGES["21_room_for_two"].then({"feature:n1_shelter", "feat
 STAGES["23_walk"] = STAGES["22_offer"].then({"running:walk_ridge", "running:n1_scavenge"}, {"running:n1_cut"})
 STAGES["23_she_walks"] = STAGES["22_offer"].then({"running:n1_walk_ridge"}, {"running:n1_cut"})
 STAGES["24_news"] = STAGES["22_offer"].then({"feature:cart_news", "running:n1_forage"}, {"running:n1_cut"}, walk=1)
-# Day three (app/ashfall_app/opening/day_three.toml; the list is content/team/day-three.md's, Art). Facts the page
+# Day three (app/ashfall_app/opening/day_three.toml; the list is content/team/designs/day-three.md's, Art). Facts the page
 # reads off the view: the trip's card running puts the figure away, a staged build's pushes show its stages.
 STAGES["25_edge"] = STAGES["24_news"].then({"running:walk_edge"})
 STAGES["26_track"] = STAGES["24_news"].then({"project:walk_edge", "feature:track_open", "running:field_track",
@@ -76,7 +76,7 @@ STAGES["30_three"] = STAGES["29_stranger"].then({"feature:n2_joined", "pushes:ra
 STAGES["30_bay_going_up"] = STAGES["29_stranger"].then({"feature:n2_joined", "running:n2_build_bay"}, {"running:n1_forage"})
 STAGES["31_warm_ground"] = STAGES["30_three"].then({"action:evening_4", "feature:night_4", "feature:warm_ground"})
 # Days four to seven (app/ashfall_app/opening/{day_four,day_five,b7,day_six}.toml; the lists are
-# content/team/days-four-to-seven.md's, Art, with combat-open.md C9 and banked-time-open.md BT3).
+# content/team/designs/days-four-to-seven.md's, Art, with combat-open.md C9 and banked-time-open.md BT3).
 STAGES["32_fog"] = STAGES["31_warm_ground"].then({"feature:morning_5", "feature:fog_5", "feature:fog_open", "running:woodshed",
                                                   "pushes:woodshed@1", "running:n1_forage"})
 STAGES["33_sign"] = STAGES["32_fog"].then({"feature:fog_2h", "feature:wolf_sign", "pushes:woodshed@2", "running:n2_watch"},
@@ -98,7 +98,7 @@ STAGES["39_hunt"] = STAGES["38_bare_rack"].then({"feature:morning_7", "running:h
 STAGES["40_night_seven"] = STAGES["39_hunt"].then({"action:night_7", "feature:night_7", "project:give_pelt",
                                                    "pushes:pelt_bedding@2", "pushes:pelt_bedding@3"}, {"running:hunt_wolf"},
                                                   pelt=3, smoked=18)
-# Days eight and nine (app/ashfall_app/opening/{day_eight,day_nine}.toml; the list is content/team/week-two.md's, Art).
+# Days eight and nine (app/ashfall_app/opening/{day_eight,day_nine}.toml; the list is content/team/designs/week-two.md's, Art).
 STAGES["41_drift"] = STAGES["40_night_seven"].then({"feature:drift", "action:ashfall", "running:n3_pick", "project:woodcutting"} | built("palisade", 2),
                                                    {"running:n3_dig_bed"}, drift_left=330, bloom=1990, stakes=9)
 STAGES["42_ash_roofs"] = STAGES["41_drift"].then({"chip:ash_laden", "running:n4_cord", "running:palisade"} | built("palisade", 3),
@@ -115,7 +115,7 @@ STAGES["45_smoke"] = STAGES["45_ring_half"].then(built("palisade", 9), {"running
 STAGES["46_ring_closed"] = STAGES["45_smoke"].then({"feature:ring_closed", "feature:safety", "action:stranger_clock"}
                                                    | built("palisade", 12),
                                                    b9_clock=30, stakes=6)
-# Day eleven (app/ashfall_app/opening/day_eleven.toml; the list is content/team/week-two.md's, Art).
+# Day eleven (app/ashfall_app/opening/day_eleven.toml; the list is content/team/designs/week-two.md's, Art).
 STAGES["47_family"] = STAGES["46_ring_closed"].then({"action:stranger_clock", "running:make_hut"}, stranger_clock=20,
                                                     stakes=0)
 STAGES["47_they_build"] = STAGES["47_family"].then({"running:n5_build_hut"}, {"running:make_hut"})
@@ -129,7 +129,7 @@ STAGES["48_count"] = STAGES["48_guard"].then(drop={"running:n6_posts"}, stranger
 STAGES["49_dusk"] = STAGES["48_count"].then({"action:night_12"}, stranger_clock=440)
 STAGES["49_vigil"] = STAGES["49_dusk"].then({"project:keep_vigil", "pushes:keep_vigil@1", "feature:b11"},
                                             stranger_clock=460, night_12=20)
-# Day twelve (app/ashfall_app/opening/day_twelve.toml; the list is content/team/week-two.md's, Art).
+# Day twelve (app/ashfall_app/opening/day_twelve.toml; the list is content/team/designs/week-two.md's, Art).
 STAGES["50_pyre"] = STAGES["49_vigil"].then({"feature:dig", "action:dig_clock", "action:morning_13", "running:dig_cellar"},
                                            dig_clock=1, morning_13=10)
 STAGES["50_dig"] = STAGES["50_pyre"].then({"pushes:dig_cellar@1"}, dig_clock=3, morning_13=20)
@@ -146,7 +146,7 @@ STAGES["51_lamps"] = STAGES["50_cellar"].then(built("tallow_lamps", 3) | {"proje
 STAGES["51_sitter"] = STAGES["51_lamps"].then({"feature:sitter"}, drift_clock=150)
 STAGES["52_night_fourteen"] = STAGES["51_sitter"].then({"action:night_14"}, drift_clock=163, night_14=20)
 STAGES["52_week_end"] = STAGES["52_night_fourteen"].then({"project:sit_last_night", "feature:week_two_end"})
-# Day fifteen (app/ashfall_app/opening/day_fifteen.toml; content/team/week-three.md, Art): the hall's states.
+# Day fifteen (app/ashfall_app/opening/day_fifteen.toml; content/team/designs/week-three.md, Art): the hall's states.
 STAGES["56_hall_raised"] = STAGES["52_week_end"].then({"feature:clear", "running:hall"} | built("hall", 2))
 STAGES["56_hall_walls"] = STAGES["56_hall_raised"].then(built("hall", 4))
 STAGES["56_hall_roofing"] = STAGES["56_hall_walls"].then(built("hall", 6))
@@ -243,7 +243,7 @@ STAGES["67_still"] = STAGES["66_night_21"].then({"feature:still"}, dawn_22=20)
 STAGES["72_dusk_24"] = STAGES["67_still"].then({"action:night_24"}, night_24=6)
 STAGES["72_night_24"] = STAGES["67_still"].then({"action:night_24"}, night_24=20)
 STAGES["72_day_25"] = STAGES["72_night_24"].then(dawn_25=12)
-# Week four's moments (content/team/week-four.md, Art), in order on the camp week three left, joining as the content does.
+# Week four's moments (content/team/designs/week-four.md, Art), in order on the camp week three left, joining as the content does.
 _W4 = STAGES["67_still"].then({"joined:n8", "joined:n9", "joined:n10", "joined:n12"})
 STAGES["68_ashwood"] = _W4.then(still_clock=4, ashwood_trips=1)
 STAGES["69_walked_elk"] = _W4.then(still_clock=8, ashwood_trips=2)

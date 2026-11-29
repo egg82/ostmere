@@ -1,7 +1,7 @@
 # Week three: what engineering builds
 
 Week 3, from B13 (the next season's turn at save time 336 h) to the end of story day 21: four chapter files. Its design
-is in `content/` (`team/week-three.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only
+is in `content/` (`team/designs/week-three.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only
 what the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or
 more. From week 3 a week's chapter beats share one letter, numbered through the week (T1-T13), since the single
 letters ran out.
@@ -145,7 +145,7 @@ last chapter needs 7; 13-15 follow the content; 11 with the last chapter.
     the cap-loss check passes at the chapter's end or names the store that fails, with the content's lever applied
     before any sink is added; per absence at most two unlocks; a save rebased from each earlier chapter's end loads and
     plays on.
-13. **`beats.yaml` and the flat check** (**S**, content and `content/team/flatcheck.py`). The chapters' twin lists
+13. **`beats.yaml` and the flat check** (**S**, content and `content/team/tools/flatcheck.py`). The chapters' twin lists
     (week 3's ids T1-T13), side entries SL22-SL28, the spine entries' changed gates (B15, B16, B17) and their `pays`,
     and the accepted exceptions. Accept: the flat check on the authored order raises nothing for week 3 beyond the
     accepted exceptions; a planted entry with a third turn in a row is flagged.

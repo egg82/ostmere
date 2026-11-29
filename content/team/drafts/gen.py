@@ -18,8 +18,8 @@ WEEK_TWO = "--week-two" in sys.argv
 ARGS = [a for a in sys.argv[1:] if a != "--week-two"]
 REPORT = Path(ARGS[0])
 ONLY = ARGS[1:]
-BRIEF_FILE = "week-two-lines-brief.md" if WEEK_TWO else "days-four-to-seven-lines-brief.md"
-SPEC = "week-two.md" if WEEK_TWO else "days-four-to-seven.md"
+BRIEF_FILE = "briefs/week-two-lines-brief.md" if WEEK_TWO else "briefs/days-four-to-seven-lines-brief.md"
+SPEC = "designs/week-two.md" if WEEK_TWO else "designs/days-four-to-seven.md"
 BRIEF = (TEAM / BRIEF_FILE).read_text().splitlines()
 
 CHAPTERS = {
@@ -187,7 +187,7 @@ def rules_block() -> str:
 
 
 def exemplars() -> str:
-    d2 = (TEAM / "day-two-lines-brief.md").read_text().splitlines()
+    d2 = (TEAM / "briefs/day-two-lines-brief.md").read_text().splitlines()
     table = "\n".join(d2[49:82])
     if WEEK_TWO:
         return f"## Voice exemplars (shipped, verbatim)\n\nRead them for voice; reuse no phrase from them.\n\n{table}"

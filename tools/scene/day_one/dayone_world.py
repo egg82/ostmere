@@ -3,7 +3,7 @@ stream's steam rising out of it (all behind the ruin's walls), the player's smok
 
 Soft things are drawn at the art's 1x grain, blurred, then snapped to a few alpha levels and scaled with NEAREST, so
 even fog steps in the art's pixels.
-Story spoilers (content/team/day-one.md, Art): never shown to the owner.
+Story spoilers (content/team/designs/day-one.md, Art): never shown to the owner.
 """
 from __future__ import annotations
 

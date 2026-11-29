@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "joint", "required": true, "text": ["joint, front.", "bone, not stone"]},
+  {"kind": "study", "id": "slate", "required": true, "text": ["slate, flat"]},
+  {"kind": "label", "anchor": [332, 124], "text": ["lantern, lit"]},
+  {"kind": "label", "anchor": [270, 240], "text": ["dressed stone,", "courses show"]},
+  {"kind": "label", "anchor": [424, 366], "text": ["marks in rows"]}
+]

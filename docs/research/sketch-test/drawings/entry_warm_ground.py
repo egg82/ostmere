@@ -12,7 +12,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 31))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", SEED)), "entry_warm_ground", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", SEED)), "entries/entry_warm_ground", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 DEPTH = 0.4
 """How deep a circle on the ground draws, as a fraction of its width."""

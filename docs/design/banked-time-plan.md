@@ -2,7 +2,7 @@
 
 Open-work item 8: hours away should have somewhere to go. By day two's end every gathered store sits at its cap, so
 what the hands and the townsfolk make past it is lost. This plan gives that production sinks: work that takes stores.
-Their content is in `content/` (`team/banked-time-open.md`, questions BT1–BT6, never shown to the owner); this file holds
+Their content is in `content/` (`team/designs/banked-time-open.md`, questions BT1–BT6, never shown to the owner); this file holds
 only what the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a
 week or more.
 

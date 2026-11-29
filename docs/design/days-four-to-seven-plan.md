@@ -1,7 +1,7 @@
 # Days four to seven: what engineering builds
 
 The rest of week 1, after day three: four chapter files from B5 to the end of story day 7. Its design is in `content/`
-(`team/days-four-to-seven.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what the
+(`team/designs/days-four-to-seven.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what the
 code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or more.
 
 ## The chapters
@@ -61,7 +61,7 @@ pass (below, "Gaps the chapter files found"): 13 before day three ships, 14 befo
    plus: a fixture save that set the arrival kind's answer rule after answering day three's offer has this chapter's
    offer answered by it at the instant it shows; the arrivals tally
    reads 4 after the join and B7's arrivals gate is met.
-4. **`b7.toml`** (**M**, content; this is combat-plan item 8, settled by `team/days-four-to-seven.md`, "B7"). B7's
+4. **`b7.toml`** (**M**, content; this is combat-plan item 8, settled by `team/designs/days-four-to-seven.md`, "B7"). B7's
    outcome (a standing drain with a clock store on one side lane's stores only, the one-off story fight, the aim);
    the combat feature at the one-off's completion; one hunt card, one gear card, two standing fights against the
    camp's stores whose sides take entries from two day-three builds, a lost-fight bad state with a self-heal standing
@@ -79,7 +79,7 @@ pass (below, "Gaps the chapter files found"): 13 before day three ships, 14 befo
    Knowledge row's first use, as a page reading, not a model. Must ship with or before combat item 7. Accept: a client
    test that a view with fought 0 renders no odds figure anywhere on the card, the strength sheet or the ledger, and
    one with fought 1 renders the served odds; a render at phone width and in dark mode, looked at.
-7. **`beats.yaml` and the flat check** (**S**, content and `content/team/flatcheck.py`). The chapters' twin lists
+7. **`beats.yaml` and the flat check** (**S**, content and `content/team/tools/flatcheck.py`). The chapters' twin lists
    (`day_four:`, `day_five:`, `day_six:`, as `day_three:`), side entries SL7-SL14, and the two spine entries that gain a
    `pays` (B6, B7). The flat check reads every chapter list, not only `day_one:` (day-three item 2 adds the side layer;
    this adds the later chapter lists). Accept: the flat check on the authored order raises nothing for week 1 (no
@@ -112,11 +112,11 @@ the player both, and the policies then use only what the page offers.
   per store (two consumers at one level have no defined split: the passes resolve them in declaration order, not by
   share, and the joint solve is deferred in `engine/design/`, "Hold"); content. Decided: content. The
   Arcana card takes the hold on the shared store when it joins the mix and the trip's hold moves to another of its
-  supplies (`team/days-four-to-seven.md`, "Arcana"); the shares still cap each card's draw. One hold per store stays,
+  supplies (`team/designs/days-four-to-seven.md`, "Arcana"); the shares still cap each card's draw. One hold per store stays,
   as `decisions.md`'s one target control per resource line has it. The page's hold is item 13.
 - **G3, level finds on levels that already pay a find.** Decided: content, no code. A find goes only on a level whose
   row pays speed alone, restating that row (day three's idiom for its finds), never on one that already has a find;
-  the levels are in `team/days-four-to-seven.md`, "Levels and finds".
+  the levels are in `team/designs/days-four-to-seven.md`, "Levels and finds".
 - **G5, a chip whose cure works through a count store.** Intended: the cure is an existing build, so a cure is in
   reach by construction. The chip has to read a count store (it must turn off at a story moment as well as at the
   build, and a chip reads one condition), which the build adds to through a trigger on its completion count. The cure

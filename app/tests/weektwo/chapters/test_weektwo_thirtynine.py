@@ -2,10 +2,11 @@
 each push route plays from B28's visit through B29 and night 42 to X15's, week six's last chapter and the edge of
 written content; SL45, X11, X12, SL46, X13, A48, B29, O-first-iron and X14 land before X15, with the tier opened, the
 notable and the skilled joined and the second role cast on a lane the first role does not hold; O-first-iron and Lucy's
-last job are answered both ways across the routes; every chip shown has a cure; the babysitter ends level with the
-whenever player; past X15 nothing in the content tells another moment; and typical's save at day thirty-eight's end,
-written under the rules without day thirty-nine, loads under today's and plays on with nobody deciding. The bands and
-the rhythm are the readouts' and the shared band checks'. Ids only (CLAUDE.md, "Never spoil the owner")."""
+last job are answered both ways across the routes; every chip shown has a cure, none opening before its chip; the
+babysitter ends level with the whenever player; past X15 nothing in the content tells another moment; and typical's
+save at day thirty-eight's end, written under the rules without day thirty-nine, loads under today's and plays on with
+nobody deciding. The bands and the rhythm are the readouts' and the shared band checks'. Ids only (CLAUDE.md, "Never
+spoil the owner")."""
 from functools import cache
 
 import pytest
@@ -17,6 +18,7 @@ from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
+from tests.weekfive import spans
 from tests.weekfive.reads import cast_lane
 from tests.weekone import verdicts as v1
 from tests.weektwo import verdicts
@@ -102,6 +104,15 @@ def test_nothing_past_x15_tells_another_moment(thirtynine_route: Route):
     _, p = thirtynine_route
     assert told_after(p.save, p) == set()
     assert {"t_x11", "t_b29", "t_x15"} <= told_between(v1.exit_save(p, verdicts.THIRTY_EIGHT), p.save, p)
+
+
+@pytest.mark.parametrize("thirtynine_route", ["typical"], indirect=True)
+def test_no_cure_of_the_laid_up_chip_opens_before_it(thirtynine_route: Route):
+    """Week-six plan item 11: the laid-up chip's cures, on the hands and the town's lanes, open no earlier than it."""
+    _, p = thirtynine_route
+    pairs = [(w6.MENDING.chip, c) for c in spans.cures_of(p.rules, w6.MENDING.chip)]
+    assert len(pairs) > 1, "the laid-up chip has cures on the hands and on the town's lanes"
+    assert spans.cure_order((s for s, _ in p.history), pairs) == []
 
 
 def test_every_chip_shown_in_day_thirty_nine_has_a_cure(thirtynine_cures: list[str]):

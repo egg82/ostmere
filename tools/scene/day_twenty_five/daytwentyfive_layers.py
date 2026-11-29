@@ -2,7 +2,7 @@
 draw order: the midden pit, the player waking at the camp stone (`stone:wake`, B20's visit) and B21's ring at the fire
 (`fire:ring`, until I11). Every condition names an id from that chapter or a clock it starts.
 
-Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from cast import people_day, people_hall

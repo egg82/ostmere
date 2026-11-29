@@ -11,6 +11,15 @@ if TYPE_CHECKING:
     from ..schema import Opening
 
 
+def echo_starts(o: "Opening") -> frozenset[str]:
+    """The trigger each authored echo starts from, the one expanded entry that reads its answer."""
+    return frozenset(_start(a.id) for x in o.offers for a in x.answers if a.echo is not None)
+
+
+def _start(answer: str) -> str:
+    return f"t_echo_{answer}_start"
+
+
 def with_answer_echoes(o: "Opening") -> "Opening":
     """`o` with the two triggers of each echo; an echo already expanded is left alone. Run before with_moment_clocks."""
     have = {t.id for t in o.triggers}
@@ -25,7 +34,7 @@ def with_answer_echoes(o: "Opening") -> "Opening":
             clock = f"echo_{a.id}_clock"
             given = ConditionEntry(test="at_least", subject_kind="unlocked", unlock_kind="answer", id=a.id, value=1)
             made += [
-                TriggerEntry(id=f"t_echo_{a.id}_start", when=given, outcome=OutcomeEntry(clock=clock)),
+                TriggerEntry(id=_start(a.id), when=given, outcome=OutcomeEntry(clock=clock)),
                 TriggerEntry(id=f"t_echo_{a.id}", outcome=OutcomeEntry(line_keys=[e.line_key], modifiers=[e.modifier]),
                              when=ConditionEntry(test="at_least", subject_kind="store", id=clock, value=e.after_h * PER_HOUR)),
             ]

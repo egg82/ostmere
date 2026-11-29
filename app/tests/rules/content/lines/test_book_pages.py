@@ -1,7 +1,8 @@
-"""D-218: while `book_given` holds, one page is told a story day: four on the still's clock at 96 to 168 (week four),
-seven on the drift's at 528 to 672 (week five), each a day apart; a save without it is told none. The shipped page
-triggers run alone on the shipped rules, with the season's turn and the book given at fixed hours (both machinery here,
-not under test), so nothing else in the content can tell or block one."""
+"""D-218 and D-254: while `book_given` holds, one page is told a story day: four on the still's clock at 96 to 168
+(week four), seven on the drift's at 528 to 672 (week five), six on the clear's at 534 to 654 (week six), each a day
+apart; a save without it is told none. The shipped page triggers run alone on the shipped rules, with the season's turn
+and the book given at fixed hours (both machinery here, not under test), so nothing else in the content can tell or
+block one."""
 from dataclasses import replace
 
 import pytest
@@ -18,8 +19,9 @@ TURN_S = 168 * HOUR
 SEASONS = {
     "still": ("t_still_clock", {f"t_book_{k}": 96 + 24 * (k - 1) for k in range(1, 5)}),
     "drift": ("t_drift_clock", {f"t_book_{k}": 528 + 24 * (k - 5) for k in range(5, 12)}),
+    "clear": ("t_clear_clock", {f"t_book_{k}": 534 + 24 * (k - 12) for k in range(12, 18)}),
 }
-"""Each season: the trigger that starts its clock, and each page's trigger with its hour on that clock (D-218)."""
+"""Each season: the trigger that starts its clock, and each page's trigger with its hour on that clock (D-218, D-254)."""
 
 
 def _rules(season: str, book_at: int | None) -> Rules:

@@ -1,5 +1,5 @@
 # Day one: from the opening's end (story dusk) through the night and the next day to the first arrival, as data merged
-# onto opening.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/day-one.md.
+# onto opening.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/day-one.md.
 # Every number is provisional until the pacing simulator (tests/dayone) has tuned it; every line is the lead's pick
 # from the writers' drafts (content/team/drafts/selection.md) until the voice pass reads them in player order.
 version = 1
