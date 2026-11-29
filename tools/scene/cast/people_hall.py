@@ -24,6 +24,7 @@ IDLE: dict[str, tuple[str, ...]] = {
     "n5": ("figure_n5_by_fire", "figure_child_by_fire"),
     "n6": ("figure_n6_by_fire",),
     "n7": ("figure_n7_by_fire",),
+    "n26": ("figure_n26_by_fire",),
 }
 """Each lodger's idle poses at the camp fire (a person who works is at the work): they give way at dusk and night. The
 child is the household's, shown with the mother."""
