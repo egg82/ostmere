@@ -22,14 +22,14 @@ from types import ModuleType
 
 DIR = Path(__file__).resolve().parent / "readouts"
 PACKAGES = {
-    "opening": "tests.rules.play.report",
-    "tracks": "tests.rules.play.tracks_readout",
-    "town": "tests.rules.play.town_readout",
-    "closecalls": "tests.rules.play.close_calls_readout",
-    "pronouns": "tests.rules.play.pronouns_readout",
+    "opening": "tests.rules.play.readouts.report",
+    "tracks": "tests.rules.play.readouts.tracks_readout",
+    "town": "tests.rules.play.readouts.town_readout",
+    "closecalls": "tests.rules.play.readouts.close_calls_readout",
+    "pronouns": "tests.rules.play.readouts.pronouns_readout",
     "dayone": "tests.dayone.pacing.report",
-    "daytwo": "tests.daytwo.report",
-    "daythree": "tests.daythree.report",
+    "daytwo": "tests.daytwo.readouts.report",
+    "daythree": "tests.daythree.readouts.report",
     "weekone": "tests.weekone.report",
     "weektwo": "tests.weektwo.report",
     "ladder": "tests.ladder.readout",

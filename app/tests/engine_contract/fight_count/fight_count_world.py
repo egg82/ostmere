@@ -1,4 +1,4 @@
-"""Fixtures for a fighting trip's count (engine/design/fights.txt, "A fighting trip's count", invariant 192), built from that
+"""Fixtures for a fighting trip's count (engine/design/combat/fights.txt, "A fighting trip's count", invariant 192), built from that
 part and the engine's public names alone, on fight_world's fight card (its `lost`, loses and wounds) with the count named by
 the card's fight as `fought`. TOWN is a card with no fight, adding to the count in its outcome."""
 from dataclasses import replace

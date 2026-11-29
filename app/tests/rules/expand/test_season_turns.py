@@ -1,4 +1,4 @@
-"""A season's turn as content (week-two-plan item 6), on fixtures/season.toml merged onto the opening alone: the
+"""A season's turn as content (week-two-plan item 6), on fixtures/season/season.toml merged onto the opening alone: the
 standing action the turn opens stops at the next turn's instant exactly, and the loader refuses a card or standing
 action a turn opens without a pool that turn fills, or a turn aimed at a rate. Each refusal is the fixture edited,
 beside a control that loads."""
@@ -9,9 +9,9 @@ import pytest
 from ashfall_app.engine import Rules, StoreId, advance, new_save, units, value
 from ashfall_app.rules.checks import run as checks
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
-from tests.rules.play.season_plants import PLANTS, Plant
+from tests.rules.play.variants.season_plants import PLANTS, Plant
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "season.toml"
 TURN_1, TURN_2 = 36_000, 50_400
 POOL = StoreId("t_pool")
 

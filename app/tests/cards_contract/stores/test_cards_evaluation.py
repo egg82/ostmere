@@ -1,4 +1,4 @@
-"""Evaluation applies every verb (design/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS": "Evaluation applies every
+"""Evaluation applies every verb (design/people/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS": "Evaluation applies every
 verb", "Evaluation after a cascade", "A chip that shows or hides evaluates", "Shipping the evaluation change", invariant
 57). One evaluation is a loop: the TapCard of the first true order whose card can act (speed above 0 included), else,
 while no order's mix runs, the controlling queue entry's verb; applied, then picked again until nothing can act or the

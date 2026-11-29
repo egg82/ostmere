@@ -1,9 +1,9 @@
-"""Days four to six as the routes play them (daythree/chapter.Later): which content step is which story id, read off a
+"""Days four to six as the routes play them (daythree/play/chapter.Later): which content step is which story id, read off a
 save, and each chapter's sinks, steps, shares and cures, on the rules day three loads (all the chapters in writing
 merged). Ids only (CLAUDE.md, "Never spoil the owner")."""
 from ashfall_app.engine import AfterTime, AnswerId, CardId, OfferId, Order, StoreId, TapCard, Unlock, UnlockKind
-from tests.daythree import content as c3
-from tests.daythree.chapter import Cure, Landings, Later, Offer, Share
+from tests.daythree.play import content as c3
+from tests.daythree.play.chapter import Cure, Landings, Later, Offer, Share
 from tests.dayone.player.sinks import Chapter, Trip
 
 HAND_ON_STONE, STONES, HURT = CardId("hand_on_stone"), StoreId("stones"), StoreId("hurt")

@@ -87,7 +87,7 @@ design estimates at 672 h**; 10 needs 1-3, 5 and 9; 11-13 follow the content; 14
    marks as a group (several members, fought one after another) resolves, at its finish, a chain of that threat's due fights, up to the working's reach, each
    one won and each its own chronicle line, in one instant under the firing cap; the reach is on the card before the tap
    ("reaches up to n"), from the skill's level pays and the input the working takes; chance never sets the length.
-   The engine design names what "due" means for a standing fight (fights are flows, never events: design/fights.txt
+   The engine design names what "due" means for a standing fight (fights are flows, never events: design/combat/fights.txt
    "FIGHTS"), so the chain is exact against the tallies. Fits into: Spells, Combat, Triggers, Chronicle. Rejected: a
    timed bonus on the side (no chain, nothing runs); a random chain length (`decisions.md`, "Chance decides how nice,
    never how far"); an event per fight in the engine (FIGHTS' REJECTED). Accept: a fixture group threat with a known due

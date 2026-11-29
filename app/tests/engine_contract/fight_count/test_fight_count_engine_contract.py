@@ -1,4 +1,4 @@
-"""A fighting trip's count (engine/design/fights.txt, "A fighting trip's count" and invariant 192): a card's `fought` rises
+"""A fighting trip's count (engine/design/combat/fights.txt, "A fighting trip's count" and invariant 192): a card's `fought` rises
 one unit on every completion, won or lost, with no odds entry; a card with no fight may add to it in its outcome. Written
 blind from that part alone."""
 from hypothesis import given, strategies as st

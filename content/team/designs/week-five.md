@@ -140,7 +140,7 @@ an 8 h absence): stakes and wraps 100% lost, roots 98%, stones 71%, charwood 19%
 iron latch takes stakes, P5 takes stones and charwood, the hill's walks and the upkeep line take what the carts carry.
 Roots have no new sink this week; the lever is the table's eaters (the burners), never a sink made for its own sake.
 
-**9. Who goes.** Still one person per walk (`design/banked-time.txt` "BANKED TIME", KNOWN GAPS, "Who goes"): the hill is
+**9. Who goes.** Still one person per walk (`design/cards/banked-time.txt` "BANKED TIME", KNOWN GAPS, "Who goes"): the hill is
 walked alone, the tracker scouts alone. The first trip whose fight needs a side made of who goes stays week seven's.
 
 ## Finite pools: nothing progress needs can run out
@@ -532,7 +532,7 @@ clears out the stone house there to wake it. **Instance of:** week four's trip (
 town twin on any lane, a count store every walk adds to, finds as triggers on the count) whose input is the outpost's
 store; and a staged hands build run by one order card (the post's shape), finished by the player's glowing step (A39's
 shape, with Arcana's level). **Fits into:** Cards, Triggers, Stores, the Pacing curve (Wayfinding), Town map and world
-map. No engine work. Rejected: a destination state for the walks (`design/banked-time.txt` "BANKED TIME", REJECTED);
+map. No engine work. Rejected: a destination state for the walks (`design/cards/banked-time.txt` "BANKED TIME", REJECTED);
 P5's stages taking smoked from town (the outpost would be bypassed: the walks and the build eat at the post).
 
 | Store | Cap | Drawn | Notes |

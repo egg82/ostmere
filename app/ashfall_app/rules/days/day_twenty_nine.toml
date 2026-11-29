@@ -325,6 +325,16 @@ id = "aim_line"
 text_key = "aim_line"
 after = { unlock_kind = "feature", id = "outpost" }
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_4"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 168 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_4"] }
+
 # ---------- the journal ----------
 
 [[subjects]]
@@ -367,6 +377,7 @@ Y3 = ["l_pin"]
 B22 = ["l_b22_1y", "l_b22_1o"]
 
 [line_kinds]
+l_book_4 = "story"
 l_y1_1 = "story"
 l_y1_2 = "story"
 l_y1_3 = "story"
@@ -430,3 +441,4 @@ aim_line = "keep the post fed."
 n_day_b22 = "took the first load out. lost it under the trees, pins and all. the tracks were cats. they know the road now"
 j_b22_catchup = "the first load went out to the post and never got there"
 j_b22_late = "the carts go out to the post most days now"
+l_book_4 = "{n13}'s book: the same fire, the same faces. i know none of them."

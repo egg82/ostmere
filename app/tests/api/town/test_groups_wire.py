@@ -1,4 +1,4 @@
-"""Groups on the wire (api/contract/town/groups.txt, "GROUPS"), on the test chapter tests/rules/fixtures/groups_wire.toml merged
+"""Groups on the wire (api/contract/town/groups.txt, "GROUPS"), on the test chapter tests/rules/fixtures/arrivals/groups_wire.toml merged
 after the shipped content: a pooled lane t_crew, two people handed to it (t_m1, t_m3) and one marked (t_m2). The
 content's pooled and group, the view's own_split and crew, each a plain copy of the engine's."""
 from functools import cache
@@ -13,7 +13,7 @@ from ashfall_app.api.service import Game
 from ashfall_app.rules.schema import Opening, merge_chapters
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "groups_wire.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "arrivals" / "groups_wire.toml"
 CREW_CARD = "t_crew_work"
 WORKED = 400   # after the third join (300): two members of the group, one marked person
 

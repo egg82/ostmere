@@ -8,8 +8,8 @@ from ashfall_app.engine import (
     TapCard, TriggerDef, TriggerId, Unlock, UnlockKind, Amount, advance, decide, new_save, view,
 )
 from tests.banked.chapter import CHAPTER, COMFORT, FOUND, GATHER, HOUR, RATE, TRIP, WOOD, rules
-from tests.daythree import moves
-from tests.daythree.chapter import Later
+from tests.daythree.play import moves
+from tests.daythree.play.chapter import Later
 from tests.dayone.player import sinks
 from tests.dayone.player.policy import Move
 

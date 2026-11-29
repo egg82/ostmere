@@ -8,10 +8,10 @@ import pytest
 
 from ashfall_app.engine import StoreId, Unlock, UnlockKind, units
 from ashfall_app.engine.loop.rates import store_value
-from tests.daythree import counters
-from tests.daythree.content import rules3
+from tests.daythree.counters import counters
+from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import verdicts
 from tests.weektwo.rebased import Rebased, fired, rules9

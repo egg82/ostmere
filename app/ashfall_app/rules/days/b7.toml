@@ -272,7 +272,7 @@ upside_key = "up_poultice"
 work_s = 60
 inputs = [{ store = "clay", items = 2 }, { store = "roots", items = 6 }]
 # Takes up to a whole stack of hurt, forgiven past what is there: one tap clears any level, and it can be tapped
-# whenever the chip shows (engine design/drains.txt, "DRAINS").
+# whenever the chip shows (engine design/cards/drains.txt, "DRAINS").
 drains = [{ store = "hurt", items = 3 }]
 
 # The first poultice's line: an uncapped card's outcome holds stores only.
@@ -292,7 +292,7 @@ id = "hurt"
 label_key = "chip_hurt"
 tone = "hurt"
 # Shows from a quarter hurt, the level the heal resumes at after pausing at 0, so it never shows with nothing healing
-# (engine design/drains.txt, "DRAINS", KNOWN GAPS).
+# (engine design/cards/drains.txt, "DRAINS", KNOWN GAPS).
 when = { test = "at_least", subject_kind = "store", id = "hurt", value = 1, every = 4 }
 effects = [
   { target = "lane", id = "hands", kind = "mul_bp", amount_bp = 8500, source = "hurt" },
@@ -580,7 +580,7 @@ l_fight_crows_lost_6 = "fight"
 [text]
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's B7 routes give each line its states and the writers' pick
-# lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/test_day_two.py keeps this text out of any
+# lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
 # shipping release: replace each value, never the marker's spelling.
 c_bank_fire_6 = "Tend the fire"
 l_b7_1 = "low stars, out on the ash. some of them blink."

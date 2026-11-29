@@ -1,5 +1,5 @@
 """A working's chain on a group threat: what is due, how far it reaches, and the links one completion resolves
-(design/spells.txt, "SPELLS"). Reads the runner's tallies; writes only its chained tally and the link lines."""
+(design/combat/spells.txt, "SPELLS"). Reads the runner's tallies; writes only its chained tally and the link lines."""
 from dataclasses import dataclass
 
 from ..cards.cards import Amount, Outcome

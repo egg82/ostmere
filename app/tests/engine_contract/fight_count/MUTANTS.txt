@@ -1,4 +1,4 @@
-Wrong implementations of A FIGHTING TRIP'S COUNT (engine/design/fights.txt, "A fighting trip's count", "Tally stores", invariant
+Wrong implementations of A FIGHTING TRIP'S COUNT (engine/design/combat/fights.txt, "A fighting trip's count", "Tally stores", invariant
 192; api/contract/fights/fights.txt, "FIGHTS"), to plant one at a time in a scratch copy; a test written blind from those parts
 alone must go red for each. `@kills(row)` on a test claims the row. No spec files exist yet: the implementer writes
 tools/mutants/fight_count/mNN.py for each row and registers the suite in tools/mutants/mutant_suites.py, then runs

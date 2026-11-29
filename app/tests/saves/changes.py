@@ -5,7 +5,7 @@ from functools import cache
 from ashfall_app.engine import CardId
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.schema import OPENING, CardEntry, Opening, TriggerEntry
-from tests.rules.play.edited import edited, roots_renamed
+from tests.rules.play.variants.edited import edited, roots_renamed
 
 RETUNED = CardId("lay_to_dry")
 

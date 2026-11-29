@@ -107,6 +107,10 @@ GRADES["night_37"] = {**GRADES["night_15"], "when": "store:night_37@20"}
 GRADES["day_38"] = {**GRADES["clear"], "when": "store:clear_clock@558"}
 """Night 37 (D-258) as week three's Clear nights, from X5's standing action (day_thirty_seven.toml `night_37`); morning 38
 (`clear_clock` 558) ends it."""
+GRADES["dusk_42"] = {**GRADES["dusk"], "when": "action:night_42"}
+GRADES["night_42"] = {**GRADES["night_15"], "when": "store:night_42@20"}
+"""Night 42 (D-258), the week's last, as night 37, from dusk's standing action (day_thirty_nine.toml `night_42`); week
+seven's turn ends it."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

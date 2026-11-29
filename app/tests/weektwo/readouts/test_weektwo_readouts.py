@@ -8,9 +8,9 @@ import pytest
 from _pytest.mark import ParameterSet
 
 from tests import readout_snapshot as rs
-from tests.daythree import counters
+from tests.daythree.counters import counters
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone.report import chapter_text
 from tests.weekone.verdicts import cap_lines
 from tests.weektwo import pacing, report, verdicts
@@ -142,7 +142,25 @@ def thirty_seven(in_b: dict[str, str]) -> list[ParameterSet]:
 
 
 THIRTY_SEVEN_ROUTES = thirty_seven({"whenever": "thirtyseven-whenever-b"})
-THIRTY_SEVEN_PACING = thirty_seven({"typical": "thirtyseven-typical-b", "whenever": "thirtyseven-whenever-b"})
+
+
+def thirty_eight(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day thirty-eight's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("thirtyeight", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+THIRTY_EIGHT_ROUTES = thirty_eight({"whenever": "thirtyeight-whenever-b"})
+
+
+def thirty_nine(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day thirty-nine's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("thirtynine", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+THIRTY_NINE_ROUTES = thirty_nine({"whenever": "thirtynine-whenever-b"})
+THIRTY_NINE_PACING = thirty_nine({"typical": "thirtynine-typical-b", "whenever": "thirtynine-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -160,7 +178,17 @@ def test_a_day_thirty_seven_route_readout_is_reported(week_days: Days, name: str
     rs.check(f"weektwo-thirtyseven-{name}", report.route_text("thirtyseven", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", THIRTY_SEVEN_PACING, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", THIRTY_EIGHT_ROUTES, indirect=["week_days"])
+def test_a_day_thirty_eight_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-thirtyeight-{name}", report.route_text("thirtyeight", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", THIRTY_NINE_ROUTES, indirect=["week_days"])
+def test_a_day_thirty_nine_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-thirtynine-{name}", report.route_text("thirtynine", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", THIRTY_NINE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -267,3 +295,17 @@ def test_day_thirty_sevens_visit_readout_is_reported(thirtyseven_counts: Counts,
     assert len(thirtyseven_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-thirtyseven", chapter_text("thirtyseven", thirtyseven_counts[1], thirtyseven_marks,
                                                  cap_lines(thirtyseven_counts[0], verdicts.CHAPTERS["thirtyseven"])))
+
+
+@pytest.mark.weektwo_shard("thirtyeight-typical-b")
+def test_day_thirty_eights_visit_readout_is_reported(thirtyeight_counts: Counts, thirtyeight_marks: dict[str, str]):
+    assert len(thirtyeight_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-thirtyeight", chapter_text("thirtyeight", thirtyeight_counts[1], thirtyeight_marks,
+                                                 cap_lines(thirtyeight_counts[0], verdicts.CHAPTERS["thirtyeight"])))
+
+
+@pytest.mark.weektwo_shard("thirtynine-typical-b")
+def test_day_thirty_nines_visit_readout_is_reported(thirtynine_counts: Counts, thirtynine_marks: dict[str, str]):
+    assert len(thirtynine_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-thirtynine", chapter_text("thirtynine", thirtynine_counts[1], thirtynine_marks,
+                                                cap_lines(thirtynine_counts[0], verdicts.CHAPTERS["thirtynine"])))

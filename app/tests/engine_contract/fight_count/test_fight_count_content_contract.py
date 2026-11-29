@@ -1,4 +1,4 @@
-"""The content check on a fighting trip's town twin (engine/design/fights.txt, "A fighting trip's count": "its completion adds
+"""The content check on a fighting trip's town twin (engine/design/combat/fights.txt, "A fighting trip's count": "its completion adds
 the same one unit, held by the content check that a card and its twin add the same to a count"), on fight_count.toml merged
 onto the opening alone: the twin adds exactly what the fighting card's count adds, on the same store. Written blind from that
 part and the existing twin checks' tests."""

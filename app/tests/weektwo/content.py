@@ -1,4 +1,4 @@
-"""Days eight, nine, eleven, twelve, fifteen, sixteen, eighteen and nineteen as the routes play them (daythree/chapter.Later): which content step is which story id, read off a save,
+"""Days eight, nine, eleven, twelve, fifteen, sixteen, eighteen and nineteen as the routes play them (daythree/play/chapter.Later): which content step is which story id, read off a save,
 and the chapter's sinks, order cards, shares and each route's split of the town, on the rules day three loads (every
 chapter in writing merged). Ids only (CLAUDE.md, "Never spoil the owner")."""
 from ashfall_app.engine import (
@@ -6,8 +6,8 @@ from ashfall_app.engine import (
     View,
 )
 from ashfall_app.engine.loop.rates import store_value
-from tests.daythree import content as c3
-from tests.daythree.chapter import Landings, Later, Offer, Share
+from tests.daythree.play import content as c3
+from tests.daythree.play.chapter import Landings, Later, Offer, Share
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import Chapter, Trip
 from tests.weekone import content as w1
@@ -59,7 +59,7 @@ ASKS_NINE = tuple((OfferId(o), AnswerId(a)) for o, a in (
     ("o_margin", "o_margin_gap"), ("o_rack", "o_rack_high"), ("o_deep", "o_deep_pace"), ("o_bark", "o_bark_tinder"),
     ("o_footing", "o_footing_hearth"), ("o_fed", "o_fed_pot"), ("o_lookout", "o_lookout_wall"),
     ("o_gate", "o_gate_road"), ("o_skin", "o_skin_flaps")))
-"""Day nine's asks, as every route answers them: one a return from E2 (content/team/week-two.md, "The asks")."""
+"""Day nine's asks, as every route answers them: one a return from E2 (content/team/designs/week-two.md, "The asks")."""
 ARRIVAL_ELEVEN = (OfferId("o_family"), AnswerId("o_family_room"))
 """The family's offer as a route that lets newcomers stay answers it; the kind's rule takes the role of the first."""
 GUARD = (OfferId("o_guard"), AnswerId("o_guard_n7"))
@@ -72,7 +72,7 @@ ASKS_TWELVE = tuple((OfferId(o), AnswerId(a)) for o, a in (
     ("o_spoil", "o_spoil_ring"), ("o_cradle", "o_cradle_fire"), ("o_shaft", "o_shaft_bind"),
     ("o_cold_air", "o_cold_air_meat"), ("o_lean_to", "o_lean_to_wood"), ("o_lye", "o_lye_bedding"),
     ("o_wet", "o_wet_drain"), ("o_crows", "o_crows_be"), ("o_sag", "o_sag_prop")))
-"""Day twelve's asks while the cellar goes down, as every route answers them (content/team/week-two.md, "The asks (day
+"""Day twelve's asks while the cellar goes down, as every route answers them (content/team/designs/week-two.md, "The asks (day
 twelve)")."""
 ASKS_FIFTEEN = ((OfferId("o_sun_rack"), AnswerId("o_sun_rack_sun")), (OfferId("o_door_ice"), AnswerId("o_door_ice_shave")))
 """Day fifteen's two asks, as every route answers them."""

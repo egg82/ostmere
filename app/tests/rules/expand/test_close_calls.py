@@ -9,8 +9,8 @@ from ashfall_app.rules.entries.close_call_entries import CloseCallEntry
 from ashfall_app.rules.checks.run import check_structure
 from ashfall_app.rules.schema import Opening
 from tests import readout_snapshot as rs
-from tests.daytwo.abs_band import Pace, load_pace
-from tests.rules.play import close_calls_readout as readout
+from tests.daytwo.readouts.abs_band import Pace, load_pace
+from tests.rules.play.readouts import close_calls_readout as readout
 
 PACE = Pace(scale=2.0, targets={"B5": 5, "B9": 9})
 

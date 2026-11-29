@@ -1,4 +1,4 @@
-"""Retired chores as content (engine design/townsfolk.txt, "Retired chores", "Content"), on fixtures/chores.toml merged onto the
+"""Retired chores as content (engine design/people/townsfolk.txt, "Retired chores", "Content"), on fixtures/chips/chores.toml merged onto the
 opening alone: the next turn retires the clearing card's orders, and the loader refuses retire_orders anywhere but a
 season's turn and on a card that cures no chore. Each refusal is the fixture edited, beside the control that loads."""
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.engine import AfterTime, CardId, Order, SetOrders, TapCard, advance, decide, new_save
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chores.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "chores.toml"
 RETIRE = 'retire_orders = ["t_clear"]'
 TURN_2 = 'id = "t_turn_2"\nseason = true\n'
 

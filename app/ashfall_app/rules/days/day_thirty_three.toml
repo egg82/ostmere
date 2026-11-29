@@ -142,7 +142,7 @@ when = { test = "at_least", subject_kind = "skill_level", id = "spellcraft", val
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "ward_26h", value = 1 }]
 outcome = { modifiers = [{ target = "work", id = "ward_gate", kind = "mul_bp", amount_bp = 13333, source = "spellcraft_12_gate" }] }
 
-# The call through the pack reaches one more: 3 x 1.3334 floors to 4 (engine design/spells.txt, "Reach").
+# The call through the pack reaches one more: 3 x 1.3334 floors to 4 (engine design/combat/spells.txt, "Reach").
 [[triggers]]
 id = "t_arc_16_reach"
 when = { test = "at_least", subject_kind = "skill_level", id = "arcana", value = 16 }
@@ -265,6 +265,30 @@ id = "aim_shaft"
 text_key = "aim_shaft"
 after = { unlock_kind = "feature", id = "ward_open" }
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_9"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 624 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_9"] }
+
+[[triggers]]
+id = "t_book_10"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 648 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_10"] }
+
+[[triggers]]
+id = "t_book_11"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 672 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_11"] }
+
 # ---------- the journal ----------
 
 [[subjects]]
@@ -326,6 +350,9 @@ l_j_hill_stakes_yes = "story"
 l_j_hill_stakes_no = "story"
 l_echo_j_hill_stakes_no = "story"
 l_hill_stakes = "story"
+l_book_9 = "story"
+l_book_10 = "story"
+l_book_11 = "story"
 
 [text]
 l_y12_1 = "clearing the last ash from the back of the house, the walkers find a second door, black stone, set flush."
@@ -365,3 +392,6 @@ aim_shaft = "the way down."
 n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew it in charcoal, and it opened once for them"
 j_b25_catchup = "the black door at the back of the house was opened"
 j_b25_late = "the black door at the back of the house stands open"
+l_book_9 = "{n13}'s book: the woman with the pot let me stir it."
+l_book_10 = "{n13}'s book: nobody lets me near the pot."
+l_book_11 = "{n13}'s book: the wind will stay like this."

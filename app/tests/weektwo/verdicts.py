@@ -1,7 +1,7 @@
 """Week two's checks on a played route through a chapter (docs/design/weeks/week-two-plan.md, item 1): what each gathered
 store loses to its cap away from the chapter's end, and the 2 AM test from the visit before the chapter's to an hour
 past its last beat; and what the readouts print (report.py): the chapter's spine beats beside their target days
-(daytwo/abs_band.py), spend and decide on every visit with queuing a stage refused (counters.py), what each absence
+(daytwo/readouts/abs_band.py), spend and decide on every visit with queuing a stage refused (counters.py), what each absence
 between its visits opens, and each calendar day's arrivals; the same for days nine to twelve and for day fifteen,
 week three's first, which plays on from day twelve's end. Each takes day eight unless given another chapter. Ids
 and numbers only (CLAUDE.md, "Never spoil the owner")."""
@@ -10,13 +10,13 @@ from collections import Counter
 from functools import cache
 
 from ashfall_app.engine import Save, SetQueue, TapCard, Verb
-from tests.daythree import content as c3
-from tests.daythree import counters as dc
-from tests.daythree import visits
-from tests.daythree.chapter import Later
-from tests.daytwo import abs_band
-from tests.daytwo.checks import returns
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play import content as c3
+from tests.daythree.counters import counters as dc
+from tests.daythree.counters import visits
+from tests.daythree.play.chapter import Later
+from tests.daytwo.readouts import abs_band
+from tests.daytwo.checks.checks import returns
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.checks import checks
 from tests.dayone.absence import daily
 from tests.dayone.pacing.parity import Measured, Present, replay_pair
@@ -26,7 +26,7 @@ from tests.weektwo import counters, ends
 from tests.weektwo import weekfive as w5
 from tests.weektwo import weekfour as w4
 from tests.weektwo import weeksix as w6
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
+from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
 
 EIGHT = w2.day_eight("typical")
 """The chapter's span: its start and stop beats are the same on every route."""
@@ -47,13 +47,16 @@ THIRTY_ONE = w5.day_thirty_one("typical")
 THIRTY_THREE = w5.day_thirty_three("typical")
 THIRTY_SIX = w6.day_thirty_six("typical")
 THIRTY_SEVEN = w6.day_thirty_seven("typical")
+THIRTY_EIGHT = w6.day_thirty_eight("typical")
+THIRTY_NINE = w6.day_thirty_nine("typical")
 BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",), TWELVE.start: ("B12",),
          FIFTEEN.start: ("B14",), SIXTEEN.start: ("B15",), EIGHTEEN.start: ("B16",),
          NINETEEN.start: ("B17",), TWENTYTWO.start: ("B18", "B19"),
          TWENTYTHREE.start: ("B20",), TWENTYFIVE.start: ("B21",), TWENTYSEVEN.start: (),
          TWENTYNINE.start: ("B22",), THIRTY.start: ("B23",), THIRTY_ONE.start: ("B24",),
          THIRTY_THREE.start: ("B25",), THIRTY_SIX.start: ("B26",),
-         THIRTY_SEVEN.start: ("B27",)}
+         THIRTY_SEVEN.start: ("B27",), THIRTY_EIGHT.start: ("B28",),
+         THIRTY_NINE.start: ("B29",)}
 """The spine beats each chapter lands, by the beat it starts at, each held to its band."""
 BOOSTS = (*v1.BOOSTS, str(w2.HIDE_FLAPS))
 """What the babysitter taps the second it can: week one's and the chapter's comfort. The build is its order's in both."""
@@ -70,12 +73,14 @@ CHAPTERS = {"eight": EIGHT, "nine": NINE, "eleven": ELEVEN, "twelve": TWELVE, "f
             "eighteen": EIGHTEEN, "nineteen": NINETEEN, "twentytwo": TWENTYTWO,
             "twentythree": TWENTYTHREE, "twentyfive": TWENTYFIVE, "twentyseven": TWENTYSEVEN,
             "twentynine": TWENTYNINE, "thirty": THIRTY, "thirtyone": THIRTY_ONE,
-            "thirtythree": THIRTY_THREE, "thirtysix": THIRTY_SIX, "thirtyseven": THIRTY_SEVEN}
+            "thirtythree": THIRTY_THREE, "thirtysix": THIRTY_SIX, "thirtyseven": THIRTY_SEVEN,
+            "thirtyeight": THIRTY_EIGHT, "thirtynine": THIRTY_NINE}
 PLAYS = {"eight": week2, "nine": nine, "eleven": eleven, "twelve": twelve, "fifteen": fifteen, "sixteen": sixteen,
          "eighteen": eighteen, "nineteen": nineteen, "twentytwo": twentytwo,
          "twentythree": twentythree, "twentyfive": twentyfive, "twentyseven": twentyseven,
          "twentynine": twentynine, "thirty": thirty, "thirtyone": thirtyone,
-         "thirtythree": thirtythree, "thirtysix": thirtysix, "thirtyseven": thirtyseven}
+         "thirtythree": thirtythree, "thirtysix": thirtysix, "thirtyseven": thirtyseven,
+         "thirtyeight": thirtyeight, "thirtynine": thirtynine}
 """Each chapter's typical play is the one its counting reads."""
 PART_STEPS = 1
 ALL = -1
@@ -145,7 +150,7 @@ def counts(p: DayTwoPlayer, chapter: Later = EIGHT, decided: Decided | None = No
 
 def absences(p: DayTwoPlayer, chapter: Later) -> list[tuple[str, list[str]]]:
     """(label, what opened) for each absence between two of the chapter's visits, counted between the saves the play
-    passed through (daytwo/checks.py's reading), a trigger counting when its outcome tells a line."""
+    passed through (daytwo/checks/checks.py's reading), a trigger counting when its outcome tells a line."""
     first, last = v1.span(p, chapter)
     vs, back = p.visits[first - 1:last], returns(p)
     return [(f"V{a.index}->V{b.index}", checks.unlocks_between(p.rules, a.exit, back[b.start], told=True))

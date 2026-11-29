@@ -9,8 +9,8 @@ from ashfall_app.engine import (
     HANDS, AfterTime, AnswerId, AnswerOffer, CardDef, OfferId, QueueEntry, SetQueue, TapCard, Unlock, UnlockKind, decide,
     new_save,
 )
-from tests.daythree import counters as c3
-from tests.daythree.counters import Counts, Step, Visit
+from tests.daythree.counters import counters as c3
+from tests.daythree.counters.counters import Counts, Step, Visit
 from tests.weekfive import fixtures, reads
 from tests.weekone import fights
 

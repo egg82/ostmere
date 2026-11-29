@@ -1,4 +1,4 @@
-SPELLS (engine design/spells.txt, "SPELLS")
+SPELLS (engine design/combat/spells.txt, "SPELLS")
   A working is a card. A working with a chain, cast on a threat the content marks as a group, resolves at each of its
   completions a chain of that threat's due fights, up to its reach, each link a won fight with its own line, all in one
   instant. Nothing on the wire is chance: the reach is exact, the length is a minimum of served numbers, and each link

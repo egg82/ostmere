@@ -1,7 +1,7 @@
-"""Two kinds of offer on a test chapter (fixtures/offerkinds.toml) merged after the shipped ones: one whose answers
+"""Two kinds of offer on a test chapter (fixtures/offers/offerkinds.toml) merged after the shipped ones: one whose answers
 start a card, one whose answers start nothing and install a modifier. The loader carries each answer's modifier, an
 answer lands it in its target's explain() with the answer as source, and the simulator's policy answers both kinds by hand
-(day two's own offer, a card kind, and a modifier kind; docs/design/day-three-plan.md, item 5; engine design/townsfolk.txt, "Offers")."""
+(day two's own offer, a card kind, and a modifier kind; docs/design/day-three-plan.md, item 5; engine design/people/townsfolk.txt, "Offers")."""
 from pathlib import Path
 
 import pytest
@@ -11,10 +11,10 @@ from ashfall_app.engine import (
     new_save, view,
 )
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
-from tests.daytwo.content import GO, OFFER
-from tests.daytwo.policy import Knobs2, answer
+from tests.daytwo.play.content import GO, OFFER
+from tests.daytwo.play.policy import Knobs2, answer
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offerkinds.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "offerkinds.toml"
 HEARTH = RateRef(CardId("k_hearth"), FlowKind.MAKE, StoreId("damp_wood"))
 
 

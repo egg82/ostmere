@@ -49,7 +49,7 @@ are done.
 | 8 | Chance decides how nice, never how far | dec:150; `docs/systems.md`:61 | A | | flatter risk, but this is taste, not a protection | keep |
 | 9 | The game never judges | dec:335 | A | | nothing; it is the anti-D rule | keep |
 | 10 | Idle time pays mostly in the old; one or two unlocks a day away | dec:509; `app/tests/dayone/checks/checks.py`, `absences` | taste | | nothing | keep as a design aim; what each absence opens is printed, never held to a number (`sim-invariants.md`) |
-| 11 | Dry store hands its share to the rest of the mix | dec:516; `engine/design/core.txt`:35 | A | D | small: where the freed share goes | keep: a store can't go negative, and the share goes to the player's own mix, the answer that decides least |
+| 11 | Dry store hands its share to the rest of the mix | dec:516; `engine/design/core/core.txt`:35 | A | D | small: where the freed share goes | keep: a store can't go negative, and the share goes to the player's own mix, the answer that decides least |
 | 12 | A greyed mix falls through to the queue and rules | dec:740 | A | | nothing; it is the player's own plan | keep |
 | 13 | Carry window; an ordinary absence loses no prestige XP | dec:566; pp:9-14 | A | | a cap on XP about two days past a top | keep: the click is by hand, so no tool can cover it; the window is that tool's stand-in |
 | 14 | A phase takes at least 4x an ordinary absence | pp:15, pp:224 | A | | the fastest methods can't be very fast | keep while 13 stands; it exists only because of 13 |
@@ -76,8 +76,8 @@ are done.
 | 35 | Leaving and coming back always pays | dec:894 | A | | nothing | keep |
 | 36 | No calendar day is dead | dec:941; `app/tests/weekone/test_weekone_routes.py`:68 | A | | nothing; held on typical, sharp and whenever | keep |
 | 37 | Day one's checks run on `by_hand` (no rules, no queue) every push and on `lazy` nightly | `app/tests/dayone/player/routes.py`:45, 50; `verdicts.py` | C | | content is tuned so a player who writes no rules meets every per-visit, absence and goals bar | hold typical, whenever and sharp; report `by_hand` and `lazy`, plus one check that they land measurably behind (`human_flags.classify` already wants that gap) |
-| 38 | Day two holds per-visit misses for `by_hand` and `lazy` | `app/tests/daytwo/verdicts.py`:61-66 | C | | the same, as held debt | delete those entries once 37 lands; those routes stop being checked |
-| 39 | Babysitter floors; routes lag the babysitter only by their gaps | `app/tests/dayone/checks/bands.py`, `b3_relative`; `daytwo/checks.py`, `b4_relative` | A (the lag); taste (the floors) | | nothing | keep the lag bound on players who use the tools; the floors go, and each beat's day is printed beside its target day (`sim-invariants.md`) |
+| 38 | Day two holds per-visit misses for `by_hand` and `lazy` | `app/tests/daytwo/checks/verdicts.py`:61-66 | C | | the same, as held debt | delete those entries once 37 lands; those routes stop being checked |
+| 39 | Babysitter floors; routes lag the babysitter only by their gaps | `app/tests/dayone/checks/bands.py`, `b3_relative`; `daytwo/checks/checks.py`, `b4_relative` | A (the lag); taste (the floors) | | nothing | keep the lag bound on players who use the tools; the floors go, and each beat's day is printed beside its target day (`sim-invariants.md`) |
 | 40 | Every verb has an order | `docs/systems.md`:53 | A | | nothing; it is what makes the 2 AM guarantee possible | keep |
 | 41 | Cap loss at most half over 8 h and 24 h, on typical | `banked-time-plan.md`:28; `app/tests/dayone/absence/capcheck.py` | A | | nothing; measured on typical with its sinks | keep |
 | 42 | A rate-raising step is shown queueable before it is due | `app/tests/dayone/checks/checks.py`:259 | A | | nothing; tool availability | keep |
@@ -88,7 +88,7 @@ are done.
 | 47 | Defaults never wasteful; keeper stays in the length band; its gap to tuner is goals, never beats | wac:169-170 | C | | content must carry a player who never touches a mix | keeper is reported; its gap may include beats, inside the band's lazy end |
 | 48 | Ceiling of about one worthwhile change per ordinary absence | wac:198 | B | | caps the opportunities a keen player gets, to spare one who feels compelled | drop the ceiling and the floor; changes per absence are a readout (`sim-invariants.md`) |
 | 49 | An arrival's first task is an installed rule | `day-two-plan.md`:13, 31; `engine/design/` "TOWNSFOLK" | A | D | small | keep: no rule could name a person before they existed, so an idle arrival would fail a tool user; it is an ordinary, editable rule |
-| 50 | A townsperson's card can't be tapped by hand | `engine/design/saves-across-releases.txt`:108 | B | | removes the choice to micromanage | low priority: a hand tap on a ruled lane runs once, then the rules resume |
+| 50 | A townsperson's card can't be tapped by hand | `engine/design/savefile/saves-across-releases.txt`:108 | B | | removes the choice to micromanage | low priority: a hand tap on a ruled lane runs once, then the rules resume |
 | 51 | Teaching cues: idle nudge, hint dots, Show me lessons, first-mix lesson, the switch-mix lesson | `app/client/src/ui/story/nudge.ts`, `game/story/teach.ts`, `game/hands/hints.ts`, `ui/story/chipoffer.ts` (`offers-step-back`) | A | (D) | the switch-mix lesson names one saved mix, once per save | keep: they point and never build; the nudge stops at the first mix |
 
 **Counts.** A: 32. B: 12. C: 5. Row 10 is taste (`sim-invariants.md`, which sorted the simulator's checks after this
