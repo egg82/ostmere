@@ -110,7 +110,7 @@ jobs:
             while read -r old; do gh pr close "$old" --delete-branch --comment "Superseded by nightly $GITHUB_RUN_ID."; done
 
   # Week eight's turn figures (week-eight-plan.md, item 1), read from the newest chapter's saved ends by ci.yml's
-  # `chapter-saves-unread`: one comment on issue 27, found by its marker and replaced each night. A job that cannot post
+  # `turn-figures-eight`: one comment on issue 27, found by its marker and replaced each night. A job that cannot post
   # (no artifact, no write) never turns the run red; the figures are also the run's `turn-figures` artifact and summary.
   turn-figures:
     needs: [full]
