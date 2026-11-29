@@ -72,11 +72,13 @@ def tapped(*mods: e.Modifier) -> e.Step:
 @kills(38)
 def test_the_content_serves_the_group_size_and_the_chain_of_the_working():
     c = game().content()
-    assert [x.members for x in c.threat_infos if x.threat == "wolf"] == [MEMBERS]
-    assert {x.members for x in c.threat_infos if x.threat not in ("wolf", "wolf_pack")} == {1}
-    chain = [x.chain for x in c.card_infos if x.card == "gather_wood"]
-    assert chain[0] is not None and (chain[0].runner, chain[0].link_line_keys) == ("chill", list(KEYS))
-    assert [x.card for x in c.card_infos if x.chain is not None and x.card != "jump_pack"] == ["gather_wood"]
+    r = rules()
+    assert {x.threat: x.members for x in c.threat_infos} == {t.id: t.members for t in r.threats}
+    assert max(t.members for t in r.threats) == MEMBERS > 1
+    chained = {k.id: k.chain for k in r.cards if k.chain is not None}
+    assert {x.card: (x.chain.runner, x.chain.link_line_keys) for x in c.card_infos if x.chain is not None} == \
+        {i: (ch.runner, list(ch.lines)) for i, ch in chained.items()}
+    assert WORKING in chained and chained[WORKING].lines == tuple(KEYS)
 
 
 @kills(39)

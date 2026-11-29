@@ -14,6 +14,7 @@ from ashfall_app.rules.entries.lane_entries import LaneLabelEntry
 from ashfall_app.rules.entries.move_entries import CastEntry
 from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 PATTERNS = ["{lane}_forage", "{lane}_gather"]
 LINE = "line.cast_test"
@@ -61,13 +62,14 @@ def test_a_group_or_a_station_is_never_a_candidate_whatever_it_is_named(shipped_
     assert candidates(o) == candidates(shipped_opening) and len(candidates(o)) > 10
 
 
-def test_the_content_serves_each_role_with_its_lanes_in_join_order(shipped_opening: Opening):
+def test_the_content_serves_each_role_with_its_lanes_in_join_order(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
     o = casting(shipped_opening)
     infos = Game(o, ruleset(o, "test", 1)).content().cast_infos
     assert [i.role for i in infos] == ["tracker", "scout"]
     assert [(x.lane, x.feature) for x in infos[1].lanes][:2] == [("n1", "scout_n1"), ("n2", "scout_n2")]
     assert infos[1].label_key == LABEL
-    assert [i.role for i in Game(shipped_opening, ruleset(shipped_opening, "test", 1)).content().cast_infos] == ["tracker"]
+    shipped_game = shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs)
+    assert [i.role for i in shipped_game.content().cast_infos] == ["tracker"]
 
 
 def test_the_part_declares_the_features_a_condition_or_a_label_may_name(shipped_opening: Opening):

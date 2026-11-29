@@ -11,7 +11,7 @@ from ashfall_app.engine import (
     ActionId, Amount, CardId, ChainDef, InvalidRulesError, LineKey, SideId, StoreId, ThreatId, WhileRunning,
 )
 from ashfall_app.engine import QUANTITY_SCALE as Q
-from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, load_opening, to_rules
+from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
 FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chains" / "second_group.toml"
 
@@ -26,12 +26,13 @@ def edited(tmp_path: Path, *edits: tuple[str, str]) -> Path:
     return path
 
 
-def load_with(path: Path) -> Opening:
-    return load_opening(OPENING, (*CHAPTERS, path))
+def load_with(shipped: Opening, path: Path) -> Opening:
+    """The session's shipped opening with the fixture merged after it: only the fixture's chapter is parsed and checked."""
+    return merge_chapters(shipped, (path,))
 
 
-def test_two_chain_rows_on_two_group_threats_load_each_on_its_own_runner() -> None:
-    r = to_rules(load_with(FIXTURE))
+def test_two_chain_rows_on_two_group_threats_load_each_on_its_own_runner(shipped_opening: Opening) -> None:
+    r = to_rules(load_with(shipped_opening, FIXTURE))
     chains = {c.id: c.chain for c in r.cards if c.chain is not None}
     assert chains[CardId("t2_jump")] == ChainDef(ActionId("t2_head_raid"), 3, (LineKey("t2_link_1"), LineKey("t2_link_next")))
     assert chains[CardId("jump_pack")].runner == ActionId("pack")
@@ -50,6 +51,7 @@ def test_two_chain_rows_on_two_group_threats_load_each_on_its_own_runner() -> No
     (('chained = "t2_chained"', 'chained = "pack_chained"'), "action pack: chained tally store pack_chained is another tally too"),
     (('runner = "t2_head_raid"', 'runner = "t2_nobody"'), "card t2_jump: chain names t2_nobody, which is not a standing fight"),
 ])
-def test_a_second_chain_that_cannot_be_exact_is_refused(tmp_path: Path, edit: tuple[str, str], message: str) -> None:
+def test_a_second_chain_that_cannot_be_exact_is_refused(shipped_opening: Opening, tmp_path: Path, edit: tuple[str, str],
+                                                        message: str) -> None:
     with pytest.raises((ValueError, InvalidRulesError), match=message):
-        to_rules(load_with(edited(tmp_path, edit)))
+        to_rules(load_with(shipped_opening, edited(tmp_path, edit)))

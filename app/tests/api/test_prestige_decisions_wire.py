@@ -16,6 +16,7 @@ from ashfall_app.rules.prestige import NodeChangeEntry, NodeEntry
 from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.engine.prestige.test_prestige_impl import A, GATHER, H, RULES, START
+from tests.shipped_ruleset import ShippedRuleset
 
 DECISION = TypeAdapter[w.Decision](w.Decision)
 ORDER_VERB = TypeAdapter[w.OrderVerb](w.OrderVerb)
@@ -64,11 +65,12 @@ def test_the_row_serves_topped_at_and_pick_owed():
     assert (undone.pick_owed, undone.undo_open, undone.phase) == (True, False, 2)
 
 
-def test_content_serves_each_node_as_authored(shipped_opening: Opening):
+def test_content_serves_each_node_as_authored(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
     def content(o: Opening) -> cm.Content:
-        return Game(o, ruleset(shipped_opening, "test", 1)).content()
+        return Game(o, shipped_ruleset.rs).content()
 
-    assert [n.node for n in content(shipped_opening).node_infos] == [n.id for n in shipped_opening.nodes]
+    assert [n.node for n in shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs).content().node_infos] == \
+        [n.id for n in shipped_opening.nodes]
     nodes = [NodeEntry(id="n_cap", skill="s", label_key="node.cap", changes=NodeChangeEntry(target="cap", id="wood"),
                        ranks=2, per_rank_bp=500),
              NodeEntry(id="n_make", skill="s", label_key="node.make",
