@@ -1,4 +1,4 @@
-Wrong implementations of held speed and entries held by standing actions (engine design/held-speed.txt, "HELD SPEED", invariants
+Wrong implementations of held speed and entries held by standing actions (engine design/modifiers/held-speed.txt, "HELD SPEED", invariants
 156-161, with 110-118 as that part extends them), to plant one at a time in a scratch copy of the engine; a test
 written blind from engine/design/ and api/contract/ must go red for each. "Eater" is a standing action with a HeldSpeed
 on a declared lane; "worker" is a card on that lane. Record each run below the list as MUTANTS_held.txt does.

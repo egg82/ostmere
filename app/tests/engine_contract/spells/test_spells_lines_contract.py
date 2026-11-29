@@ -1,4 +1,4 @@
-"""The lines a chain emits and the firing room it runs in (engine/design/spells.txt, "SPELLS": Resolving, Completion,
+"""The lines a chain emits and the firing room it runs in (engine/design/combat/spells.txt, "SPELLS": Resolving, Completion,
 Answers to the blind tests' questions; invariant 190), written blind from that part and api/contract/fights/spells.txt alone."""
 from collections.abc import Sequence
 

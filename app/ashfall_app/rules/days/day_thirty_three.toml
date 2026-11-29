@@ -142,7 +142,7 @@ when = { test = "at_least", subject_kind = "skill_level", id = "spellcraft", val
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "ward_26h", value = 1 }]
 outcome = { modifiers = [{ target = "work", id = "ward_gate", kind = "mul_bp", amount_bp = 13333, source = "spellcraft_12_gate" }] }
 
-# The call through the pack reaches one more: 3 x 1.3334 floors to 4 (engine design/spells.txt, "Reach").
+# The call through the pack reaches one more: 3 x 1.3334 floors to 4 (engine design/combat/spells.txt, "Reach").
 [[triggers]]
 id = "t_arc_16_reach"
 when = { test = "at_least", subject_kind = "skill_level", id = "arcana", value = 16 }

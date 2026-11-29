@@ -23,7 +23,7 @@ class StrengthExplanation:
 def explain_over(
     stack: tuple[Modifier, ...], rules: Rules, target: SideStrength | ThreatStrength | ChainReach,
 ) -> StrengthExplanation:
-    """The strength (or a chain's reach: design/spells.txt, "SPELLS") of an id the rules declare, under the entries of
+    """The strength (or a chain's reach: design/combat/spells.txt, "SPELLS") of an id the rules declare, under the entries of
     `stack` aimed at it."""
     base = _base(rules, target)
     aimed = [m for m in stack if m.target == target]

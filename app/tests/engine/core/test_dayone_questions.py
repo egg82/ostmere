@@ -2,7 +2,7 @@
 KNOWN GAPS, "READY solves only StoreValue and SkillLevel").
 
 1. A card on a lane other than HANDS trains its skill: tapped by the player, by an order or by the queue, its XP line
-   runs at a full share for its bar's time, exactly as a hands tap's does (design/core.txt, "Projects": its flows and XP are
+   runs at a full share for its bar's time, exactly as a hands tap's does (design/core/core.txt, "Projects": its flows and XP are
    ordinary rates). Day one's Smoke lane trains Cooking.
 2. A queued card waiting on a discrete requires (Unlocked, CardCount) starts at the instant the last of its
    requires turns true, whichever kind that is and whatever turned it: a trigger, a capped card's completion in the

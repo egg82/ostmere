@@ -147,8 +147,8 @@ beats:
      turn: up, outcome: "yes_but", advances: [C-promise-7], pays: [C-promise-42], cost: option, moves: [PC], thread: {id: th-seams, at: start}, register: wonder}
   - {id: B27, region: R3, target_day: 38, weekly: false, gate: {all: [{store_at_least: {store: seam_trips, n: 5}}, {hours_after: {beat: B26, hours: 36}}, {beat: X7}, {beat: X5}]},
      turn: down, outcome: "no", opens: [C-promise-17], advances: [C-promise-3, C-promise-4, C-promise-11], pays: [C-promise-43], cost: time, moves: [PC, N4], thread: {id: th-seams, at: middle}, register: wonder}
-  - {id: B28, region: R3, target_day: 39, weekly: false, gate: {all: [{region_days: {region: R3, days: 2}}, {beat: B27}]},
-     turn: down, outcome: "no_and", advances: [C-promise-1], cost: people, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
+  - {id: B28, region: R3, target_day: 39, weekly: false, gate: {all: [{project: A47}, {beat: B27}]},
+     turn: down, outcome: "no_and", advances: [C-promise-1], pays: [C-promise-44], cost: people, moves: [PC, N5], thread: {id: th-self, at: middle}, register: dread}
   - {id: B29, region: R1, target_day: 41, weekly: false, gate: {project: P7},
      turn: up, outcome: "yes_but", opens: [C-promise-12], advances: [C-promise-1, C-promise-2, C-promise-10], cost: stores, moves: [N6, N7, N1, N3, PC], thread: {id: th-mentor, at: start}, register: warm}
   # week 7
@@ -676,6 +676,23 @@ day_thirty_seven:
      turn: up, cost: none, advances: [C-promise-43], moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
   - {id: B27,  kind: ref,    visit: 38a, target_hour: 40}
 
+# Day thirty-eight: from B27 through X8 (P7 shown), X9, O-steam and X10 (A47 shown) to A47 and B28, which pays the day's
+# near promise. Spec: content/team/week-six/week-six.md, "Day thirty-eight". Ids only. Kinds as day_two:. target_hour:
+# game hours after B27 lands, typical route (a local probe of the routes; the week-six simulator's CI plays replace it).
+day_thirty_eight_near_promise: C-promise-44
+day_thirty_eight:
+  - {id: B27,  kind: ref,    visit: 38a, target_hour: 0}
+  - {id: X8,   kind: beat,   region: R3, target_day: 38, weekly: false, visit: 38b, target_hour: 4, gate: {all: [{hours_after: {beat: B27, hours: 4}}, {beat: B27}]},
+     turn: up, outcome: "yes", cost: none, moves: [PC, N1], thread: {id: th-seams, at: middle}, register: wry}
+  - {id: X9,   kind: beat,   region: R3, target_day: 38, weekly: false, visit: 38c, target_hour: 8, gate: {all: [{hours_after: {beat: B26, hours: 48}}, {beat: B27}]},
+     turn: down, cost: none, opens: [C-promise-44], moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
+  - {id: O-steam, kind: offer, target_day: 38, visit: 38d, target_hour: 10, gate: {all: [{store_at_least: {store: meals, n: 560}}, {hours_after: {beat: B27, hours: 10}}]},
+     moves: [PC], thread: {id: th-town, at: middle}}
+  - {id: X10,  kind: beat,   region: R3, target_day: 39, weekly: false, visit: 39a, target_hour: 16, gate: {all: [{store_at_least: {store: seam_trips, n: 6}}, {hours_after: {beat: B26, hours: 56}}, {beat: X9}]},
+     turn: up, cost: none, advances: [C-promise-44], moves: [PC], thread: {id: th-seams, at: middle}, register: wry}
+  - {id: A47,  kind: action, visit: 39b, target_hour: 24, gate: {all: [{hours_after: {beat: B26, hours: 64}}, {beat: X10}]}}   # into the gallery
+  - {id: B28,  kind: ref,    visit: 39b, target_hour: 24}
+
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/designs/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
 #   kind: find | trip | arc | comfort | thread;  offers: decision | spend | both
@@ -721,6 +738,7 @@ side_layer:
   - {id: SL41, kind: find,    chapter: day_thirty_one, thread: th-survive, offers: spend, gate: {save_hours: 758}}
   - {id: SL42, kind: thread,  chapter: day_thirty_six, thread: th-town, offers: decision, gate: {save_hours: 841}}
   - {id: SL43, kind: find,    chapter: day_thirty_seven, thread: th-survive, offers: decision, gate: {save_hours: 876}}
+  - {id: SL44, kind: thread,  chapter: day_thirty_eight, thread: th-faith, offers: decision, gate: {hours_after: {beat: B27, hours: 8}}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".

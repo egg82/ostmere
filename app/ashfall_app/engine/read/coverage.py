@@ -21,7 +21,7 @@ from ..loop.work import starved
 
 def covered(save: Save, rules: Rules, store: StoreId) -> bool:
     """Some order's verb (latched or not) or the queue's controlling entry makes this store, a dead verb covering
-    nothing; or a card paused full pays it, and resumes as it falls (design/full-output.txt, "FULL OUTPUT", "Read model")."""
+    nothing; or a card paused full pays it, and resumes as it falls (design/cards/full-output.txt, "FULL OUTPUT", "Read model")."""
     return store in _COVERING.get(save, rules, lambda: _covering(save, rules)) or _held_full(save, rules, store)
 
 
