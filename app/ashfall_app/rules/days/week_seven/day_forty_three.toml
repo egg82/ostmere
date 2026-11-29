@@ -250,6 +250,7 @@ late = { keys = ["j_b30_late"] }
 id = "e_chamber"
 title_key = "e_chamber_title"
 section = "places"
+sketch = "chamber"
 hand = "ink"
 runners = []
 
