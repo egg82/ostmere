@@ -6,7 +6,7 @@
 // absence comes back in slices (Step.catching_up_to): the page asks advance again at once until one reaches now, holding
 // its decisions and the forecast until then, and draws the slices as one return.
 import { ApiFailure, type GameApi } from "../../api/api";
-import type { Content, Decision, MixRows, NewSave, PastLine, SavePresentation, Step, View } from "../../api/types";
+import type { Content, Decision, MixRows, NewSave, Opened, SavePresentation, Step, View } from "../../api/types";
 import { Asking } from "./asking";
 import { chapterOf } from "../book/chapter";
 import { Clock } from "./clock";
@@ -15,9 +15,9 @@ import { Keeps, NEW_SAVE, sentKeeps, type Kept } from "../account/keeps";
 import { progressed } from "./progressed";
 
 export interface SessionEvents {
-  /** A game began or opened, or the content changed under it (a deploy: the server rebased the save). `history`: the
-   * save's last lines before it opened, each with its game second ([] for a new game; null for a redraw of the same save). */
-  started(content: Content, step: Step, keeps: Keeps, history: PastLine[] | null): void;
+  /** A game began or opened, or the content changed under it (a deploy: the server rebased the save). `past`: the save's
+   * last lines before it opened, each with its game second, and the writer's lines (none for a new game; null for a redraw). */
+  started(content: Content, step: Step, keeps: Keeps, past: Pick<Opened, "history" | "written"> | null): void;
   /** A later Step: draw `step.view`, append `step.lines`. `prev` is the view it replaces. `away`: it answers the
    * player's return (an open, or the page shown again), so what it brings arrived while they were gone. */
   stepped(step: Step, prev: View, away: boolean): void;
@@ -139,7 +139,7 @@ export class Session {
     try {
       const early = this.contentAlongside();
       const made = given ?? await this.asking.answered(() => this.api.begin());
-      this.begun(await this.contentFor(made.step, early), made.step, made.save.save_id, [], made.presentation ?? NEW_SAVE);
+      this.begun(await this.contentFor(made.step, early), made.step, made.save.save_id, { history: [], written: [] }, made.presentation ?? NEW_SAVE);
     } catch (e) {
       this.failed(e, null);
     }
@@ -151,7 +151,7 @@ export class Session {
       const opened = await this.asking.answered(() => this.api.open(saveId));
       const content = await this.contentFor(opened.step, early);
       const was: Step = { ...opened.step, view: opened.was, lines: [], failed_tap: null, catching_up_to: null, journal_days: opened.journal_days ?? [] };
-      this.begun(content, was, saveId, opened.history, opened.presentation ?? NEW_SAVE);   // an older pod answers none: none kept, never the last save's
+      this.begun(content, was, saveId, opened, opened.presentation ?? NEW_SAVE);   // an older pod answers none: none kept, never the last save's
       await this.took(await this.caughtUp(opened.step, saveId), opened.was, true);
     } catch (e) {
       this.failed(e, null);
@@ -220,7 +220,7 @@ export class Session {
   }
 
   /** `kept`: what the save keeps about its teaching, as answered; null for a redraw of the same save (its copy stays). */
-  private begun(content: Content, step0: Step, saveId: number, history: PastLine[] | null, kept: SavePresentation | null): void {
+  private begun(content: Content, step0: Step, saveId: number, past: Pick<Opened, "history" | "written"> | null, kept: SavePresentation | null): void {
     if (saveId !== this.saveId) this.forecast.drop();   // another save's future
     const step = this.forecast.withForecast(step0);
     this.content = content;
@@ -229,7 +229,7 @@ export class Session {
     this.keeps = sentKeeps(this.api, saveId, this.keeps.kept, kept);
     this.events.build(step.build);
     this.clock.start(step.view.at);
-    this.events.started(content, step, this.keeps, history);
+    this.events.started(content, step, this.keeps, past);
     progressed(content, step.view);
   }
 

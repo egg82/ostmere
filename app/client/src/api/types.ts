@@ -71,6 +71,7 @@ export type OfferInfo = S["OfferInfo"];
 export type OfferedSwitch = S["OfferedSwitch"];
 export type LessonEnd = S["LessonEnd"];
 export type PastLine = S["PastLine"];
+export type WrittenLine = S["WrittenLine"];
 export type Visit = S["Visit"];
 export type Chapter = S["Chapter"];
 export type Figure = S["Figure"];

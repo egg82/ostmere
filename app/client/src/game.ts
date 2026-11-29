@@ -1,7 +1,8 @@
 // The game, started in place on the front page: a Session on the save the server holds, a Screen drawing it, the
 // Scene inside it, and one animation frame loop sampling the view against the page's clock.
 import type { GameApi } from "./api/api";
-import type { Account } from "./api/types";
+import type { Account, JournalDay, Opened, WrittenLine } from "./api/types";
+import type { Carried, Past } from "./game/book/chronicle";
 import { Catalog } from "./game/page/catalog";
 import { onLost } from "./game/page/lost";
 import type { Keeps } from "./game/account/keeps";
@@ -50,7 +51,7 @@ export function play(api: GameApi, host: HTMLElement, what: Play, sceneManifest 
   // held while a dialog is open, and while the screen still reveals in turn (a reload never cuts a line short)
   const updater = new SelfUpdate(() => document.querySelector("dialog[open]") !== null || (screen?.revealing ?? false));
   const session: Session = new Session(api, {
-    started(content, step, keeps, history) {
+    started(content, step, keeps, past) {
       const carried = screen?.carried ?? null;   // a deploy redraws the screen: its story and its written days stay
       keepGame(step.save_id);
       screen?.root.remove();
@@ -75,7 +76,7 @@ export function play(api: GameApi, host: HTMLElement, what: Play, sceneManifest 
         () => pushCap(browserEnv()));
       if (join !== null) devices.open(join);
       join = null;
-      screen.restore(history ?? carried?.past ?? [], history === null ? carried?.days ?? [] : []);
+      screen.restore(...restoring(past, carried));
       screen.show(step);
       const { sceneBox, sceneCanvas } = screen;
       sceneBox.classList.add("loading");
@@ -179,4 +180,11 @@ function skipLessons(keeps: Keeps, redraw: () => void): Straight {
 /** The tab's game, kept in its address (#game=ID) as it starts, so a reload opens it again whatever the front page's setting (begin.ts). */
 function keepGame(saveId: number): void {
   history.replaceState(history.state, "", `${location.pathname}${location.search}#game=${saveId}`);
+}
+
+/** What a new screen restores: the lines and writer's lines the save opened with (`past`), or, for a redraw (null), what
+ * the screen it replaces carried. */
+function restoring(past: Pick<Opened, "history" | "written"> | null, carried: Carried | null): [Past[], JournalDay[], WrittenLine[]] {
+  if (past === null) return [carried?.past ?? [], carried?.days ?? [], carried?.written ?? []];
+  return [past.history, [], past.written ?? []];   // an older pod answers no written lines
 }

@@ -24,7 +24,7 @@ import { isJournal, withJournal, withLongBook } from "./game/book/journal";
 import { kindsView, withKinds } from "./game/condition/kinds";
 import { isPrestige, withPrestige } from "./game/skills/prestige";
 import { placesView, withPlaces } from "./game/book/places";
-import { isSince, MANY, withSince } from "./game/book/since";
+import { isSince, MANY, SINCE_WRITTEN, withSince } from "./game/book/since";
 import { runningMixOf, storeRowsFor } from "./game/ledger/storerows";
 import { fixtureApi } from "./api/fixture-api";
 import { catchingUpApi } from "./api/catchup";
@@ -58,7 +58,10 @@ if (hash.has("places")) Object.assign(fixtureContent, withPlaces(fixtureContent)
 if (hash.has("kinds")) Object.assign(fixtureContent, withKinds(fixtureContent));   // #kinds: kinds of one card and store, and a station (kinds.ts)
 MANY.n = Number(hash.get("stores") ?? 0);
 if (isSince(phase)) Object.assign(fixtureContent, withSince(fixtureContent));
-const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"));
+// #reopen (a since phase): the account has the save and Begin's Continue opens it after its return; #written serves the
+// writer's arrival line for its day (sincemention), shown in place of the band line.
+const reopen = hash.has("reopen") ? (hash.has("written") ? [SINCE_WRITTEN] : []) : null;
+const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"), reopen);
 const kept = (hash.get("kept") ?? "").split(",").filter((l) => l.length > 0);
 // #stuck stands in for the server's View.order_dry (contract/goals/dry-rules.txt, "Dry rules"; tested in tests/goals/test_rule_dry.py): the rule
 // holding the hands cannot let go, and a dry run says the rule being written may stop short.
