@@ -76,6 +76,10 @@ check them.
 - A store granted by a trigger counts as used up only once every trigger granting it has fired (`api/goals/sources.py`),
   so a later `after_time` grant leaves the cards that need it with no shown source until then. Refill a store at a
   turn through a standing on a one-item pool instead.
+- A drain that costs a chip store stops for good once that store runs dry (D-221), even if the store fills again. So
+  when a season's pool still feeds its chip store at the turn, drain the pool first and start the chip store's drain
+  only once the pool is spent (a trigger on the pool at 0 grants the drain's one-item pool and unlocks it). Draining
+  both together leaves the chip store stuck above 0 (measured on day forty-three's turn).
 - Run the full unit shards (`python -m tools.shards a|b|c` from `app/`) and `app/tools/gates.sh`.
 - Readouts: never replay locally. A pull request plays the chapters it touches; pull its readouts with
   `python -m tools.readouts_pull <run-id>` and read the diff before committing.
