@@ -17,12 +17,13 @@ from day_one.dayone_world import FOG_BANDS, STEAM, fog_ground, steam_ground
 from draw.place import LIP
 
 if TYPE_CHECKING:
-    from frame.output import Entry
+    from frame.output import Entry, Layer
 
 FLAT = frozenset({
     "ruin", "ridge_shape", "ridge_bare", "track", "dead_field", "frost", "cairns_1",
     "cairns_2", "cairns_3", "kill", "wolf_prints", "ring_prints", "ridge_shapes", "road_smoke",
-    "cleared", "crack_glow", "warm_glow", "warm_glow_5", "warm_glow_6", "warm_glow_7", "prints", "ring", "fire_laid",
+    "cleared", "crack_glow", "warm_glow", "warm_glow_5", "warm_glow_6", "warm_glow_7", "warm_glow_12", "warm_glow_14",
+    "prints", "ring", "fire_laid",
     "clay_hearth_1", "clay_hearth_2", "clay_hearth_3", "hearth_stones_1", "hearth_stones_2", "hearth_stones_3",
     "larder_floor_1", "larder_floor_2", "larder_floor_3", "raised_bed_1",
     "raised_bed_2", "raised_bed_3", "turned_1", "turned_2", "turned_3", "turned_pelt", "ashed_1", "ashed_2",
@@ -32,8 +33,14 @@ FLAT = frozenset({
 })
 """Lie on the ground or are the backdrop: drawn first, in manifest order, under everything that stands."""
 
-OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "ash_drift", "smoke_plume", "wood_steam", "ash"})
-"""Not things in the scene (a layer with a blend is one too): drawn last, in manifest order."""
+OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "ash_drift", "smoke_plume", "wood_steam", "ash", "ridge_light"})
+"""Not things in the scene (an ungraded layer with a blend, a light, is one too): drawn last, in manifest order."""
+
+
+def unplaced_glows(entries: Sequence[Entry | Layer]) -> list[str]:
+    """Blended layers the page grades (`blend` without `ungraded`) named in neither FLAT nor OVERLAY. Such a glow is
+    either in the ground, under what stands, or over the whole scene, and nothing in the layer says which."""
+    return sorted(e["id"] for e in entries if e.get("blend") and not e.get("ungraded") and e["id"] not in FLAT | OVERLAY)
 
 BASE_OVERRIDE: Mapping[str, int] = {
     "figure_lying_apart": 204, "vigil_body": 204, "rim_haze": int(LIP), "wolf_gap": int(LIP) + 1,
@@ -77,6 +84,8 @@ def arrange(entries: Sequence[Entry], bottoms: Mapping[str, int]) -> list[Entry]
     stale = (FLAT | OVERLAY | BASE_OVERRIDE.keys() | PART_OF.keys() | set(PART_OF.values())) - ids
     if stale:
         raise ValueError(f"depth names layers the scene no longer has: {sorted(stale)}")
+    if loose := unplaced_glows(entries):
+        raise ValueError(f"graded glows named in neither depth.FLAT (in the ground) nor depth.OVERLAY: {loose}")
     flat = [e for e in entries if e["id"] in FLAT]
     over = [e for e in entries if is_overlay(e) and e["id"] not in FLAT]
     sorted_band = [e for e in entries if e["id"] not in FLAT and not is_overlay(e)]
