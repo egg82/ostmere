@@ -5,8 +5,8 @@ seconds only (CLAUDE.md, "Never spoil the owner")."""
 from collections.abc import Iterable
 
 from ashfall_app.engine import (
-    AtLeast, CardCount, CardId, InvalidVerbError, RunBy, RunKind, Rules, Save, SkillLevel, TapCard, View, advance,
-    decide, value_at, view,
+    AtLeast, CardCount, CardId, CardView, InvalidVerbError, RunBy, RunKind, Rules, Save, SkillLevel, TapCard, Unlock,
+    UnlockKind, Unlocked, View, advance, decide, value_at, view,
 )
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.engine.cards.cure_reading import puts_up
@@ -14,7 +14,8 @@ from tests.dayone.fights.cures import CURE_S, act
 
 
 def needs_met_blocked(views: Iterable[View]) -> tuple[int, list[str]]:
-    """(cards judged, those showing every need met whose blocker is not a skill level or a card's completions)."""
+    """(cards judged, those showing every need met whose blocker is not a skill level, a card's completions or the
+    answer to the open ask its face names (CardView.held_by))."""
     checked, broken = 0, set[str]()
     for v in views:
         for c in v.cards:
@@ -23,10 +24,16 @@ def needs_met_blocked(views: Iterable[View]) -> tuple[int, list[str]]:
             if all(value_at(n.segment, v.time) >= n.quantity for n in c.needs):
                 checked += 1
                 shown = c.blocker is not None and isinstance(c.blocker.condition, AtLeast) \
-                    and isinstance(c.blocker.condition.subject, SkillLevel | CardCount)
+                    and (isinstance(c.blocker.condition.subject, SkillLevel | CardCount) or _asked(c))
                 if c.blocker is not None and not shown:
                     broken.add(f"{c.card} at t={v.time}")
     return checked, sorted(broken)
+
+
+def _asked(c: CardView) -> bool:
+    """The card's blocker is the answer to the open dilemma holding it, which its face names (dilemma-holds.txt)."""
+    return c.held_by is not None and c.blocker is not None \
+        and c.blocker.condition == AtLeast(Unlocked(Unlock(UnlockKind.ANSWERED, c.held_by)), 1, 1)
 
 
 def tap_fails(save: Save, rules: Rules) -> list[str]:

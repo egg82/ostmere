@@ -33,6 +33,7 @@ from ..core.segments import Segment, reach_time
 from ..orders.sharelevels import read_levels
 from ..loop.cardsides import card_costs, card_makes
 from .coverage import all_covered, covered
+from .holdahead import landing
 from ..core.units import BP
 from ..core.state import Save
 from ..offers.answershifts import answer_shifts
@@ -198,7 +199,7 @@ def lane_bars(save: Save, rules: Rules) -> tuple[LaneBar, ...]:
             bars.append(LaneBar(ls.lane, None, None, own_split=mark))
             continue
         seg = work_segment(save, ls.card)
-        bars.append(LaneBar(ls.lane, ls.card, None if seg.limit is None else reach_time(seg, seg.limit),
+        bars.append(LaneBar(ls.lane, ls.card, landing(save, rules, ls.card, None if seg.limit is None else reach_time(seg, seg.limit)),
                             lane_order(save, rules, ls.lane), mark))
     return tuple(bars)
 
@@ -242,7 +243,7 @@ def _card_view(save: Save, rules: Rules, now: Running, mixed: dict[CardId, tuple
     gained = mix_gains(save, rules).get(c.id, ())
     return CardView(
         card=c.id, completions=completions(save, rules, c.id), cap=effective_cap(save, rules, c.id), bar=bar,
-        bar_total=total, by=by, completes_at=_completes_at(bar, by, total),
+        bar_total=total, by=by, completes_at=landing(save, rules, c.id, _completes_at(bar, by, total)),
         share_bp=share - sum(g.share_bp for g in gained), run=run,
         blocker=blocker(save, rules, c.id), tap_s=tap_seconds(save, rules, c.id), needs=_needs(save, rules, c),
         cuts_in=cuts_in(save, rules, c.id), speed=tap_work_speed(save, rules, c.id),
