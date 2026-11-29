@@ -32,11 +32,20 @@
  "j_wedged_yes": {
   "no dilemma tests the promise": 1
  },
+ "o_bark_cord": {
+  "answer is a one-off": 1
+ },
  "o_book_make": {
   "no dilemma tests the promise": 1
  },
  "o_cart_go": {
   "no dilemma tests the promise": 1
+ },
+ "o_ditch_bank": {
+  "answer is a one-off": 1
+ },
+ "o_footing_keep": {
+  "answer is a one-off": 1
  },
  "o_guard_n2": {
   "no dilemma tests the promise": 1
@@ -47,7 +56,28 @@
  "o_pelt_give": {
   "no dilemma tests the promise": 1
  },
+ "o_pot_trade": {
+  "answer is a one-off": 1
+ },
+ "o_rack_down": {
+  "answer is a one-off": 1
+ },
  "o_road_you": {
   "no dilemma tests the promise": 1
+ },
+ "o_sag_down": {
+  "answer is a one-off": 1
+ },
+ "o_shaft_plain": {
+  "answer is a one-off": 1
+ },
+ "o_skin_flaps": {
+  "answer is a one-off": 1
+ },
+ "o_spoil_stones": {
+  "answer is a one-off": 1
+ },
+ "o_wet_pave": {
+  "answer is a one-off": 1
  }
 }
