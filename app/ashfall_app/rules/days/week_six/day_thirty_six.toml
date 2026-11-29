@@ -77,8 +77,8 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 [triggers.outcome]
 doings = ["n14", "n15"]
 whereabouts = [
-  { person = "n14", no_scene = "wraps the fiddle at the fire, a pose the week's art adds; until then the line tells it" },
-  { person = "n15", no_scene = "takes the fiddle to keep at the fire, a pose the week's art adds; until then the line tells it" },
+  { person = "n14", layer = "figure_fire_wrap" },
+  { person = "n15", layer = "figure_fire_wrap" },
 ]
 line_keys = ["l_fiddle_wrapped"]
 

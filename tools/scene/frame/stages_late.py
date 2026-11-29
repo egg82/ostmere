@@ -1,0 +1,44 @@
+"""The previews' moments from week five on, added to frame/stages.py's STAGES in order, each week on the camp the week
+before left."""
+from __future__ import annotations
+
+from frame.conditions import State, built
+
+
+def week_five(s: dict[str, State]) -> None:
+    """Week five (app/ashfall_app/rules/days/day_twenty_nine.toml to day_thirty_three.toml; content/team/week-five.md,
+    Art), on the camp as week four left it, its stale night clocks still full: the Drift's grades have to win over them."""
+    w5 = s["71_names_night"].then({"feature:drift_two", "action:night_28"}, night_28=20, drift_clock=504, drift_left=336)
+    s["84_drift_two"] = w5.then(drift_clock=505)
+    s["84_ash_laden"] = w5.then({"chip:ash_laden"}, drift_clock=515)
+    s["84_fiddle"] = w5.then(drift_clock=509)
+    b22 = w5.then({"feature:run_done", "feature:outpost", "feature:tracker_n5"}, drift_clock=530)
+    s["90_pack_yard"] = b22.then({"feature:pack_yard", "action:night_30", "action:dawn_31"}, drift_clock=541, night_30=20, dawn_31=2)
+    s["90_dusk_30"] = b22.then({"feature:pack_yard", "action:night_30", "action:dawn_31"}, drift_clock=540, night_30=6)
+    s["92_call"] = s["90_pack_yard"].then({"running:call_pack"}, drift_clock=552, dawn_31=12)
+    s["92_ward"] = s["92_call"].then({"feature:pack_called", "action:call_clock", "running:ward_gate"},
+                                     {"running:call_pack"}, call_clock=1)
+    s["92_tracks"] = s["92_ward"].then(drop={"running:ward_gate"}, call_clock=1)
+    s["92_tracks_late"] = s["92_tracks"].then(call_clock=4)
+    b23 = s["92_tracks"].then(drop={"feature:pack_yard"}, drift_clock=560)
+    s["93_larder"] = b23.then({"feature:larder_raided", "running:iron_latch"}, call_clock=7)
+    s["93_scrape"] = b23.then({"feature:larder_raided", "feature:hill_walked", "feature:house_found"}, call_clock=15)
+    s["96_latch_cat"] = s["93_scrape"].then({"project:iron_latch"} | built("iron_latch", 4), call_clock=30)
+    b25 = s["96_latch_cat"].then({"feature:house_woken", "feature:ward_open", "feature:mark_kept", "action:ward_clock",
+                                  "action:mark_clock"}, drift_clock=660, ward_clock=50, mark_clock=7)
+    s["102_dusk_35"] = b25.then({"action:night_35"}, night_35=6)
+    s["102_night_35"] = b25.then({"action:night_35", "feature:week_five_end"}, night_35=20)
+
+
+def week_six(s: dict[str, State]) -> None:
+    """Day thirty-six (app/ashfall_app/rules/days/week_six/day_thirty_six.toml; content/team/week-six/week-six.md, Art),
+    on the camp as night 35 left it, its night clocks still full and the Drift's ash run out: the Clear's grade has to win
+    over them. The shaft and its build are off the scene, so their stages show what the camp shows meanwhile."""
+    x1 = s["102_night_35"].then({"feature:clear_two", "action:clear_back", "action:roofs_clear", "action:track_clear"},
+                                drift_left=0, clear_clock=504)
+    s["103_clear_two"] = x1
+    s["103_fire_wrap"] = x1.then(clear_clock=506)
+    s["104_cage"] = x1.then({"feature:cage_found"} | built("lift", 1), clear_clock=508)
+    s["105_drum"] = s["104_cage"].then(built("lift", 3), clear_clock=510)
+    s["106_lift_woken"] = s["105_drum"].then({"project:lift", "feature:lift_woken", "feature:ward_spent"} | built("lift", 6),
+                                             clear_clock=513)
