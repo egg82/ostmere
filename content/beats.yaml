@@ -143,8 +143,8 @@ beats:
   - {id: B25, region: R2, target_day: 35, weekly: false, gate: {all: [{project: A44}, {beat: B24}]},
      turn: up, outcome: "yes", advances: [C-promise-1, C-promise-2], pays: [C-promise-40], cost: none, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
   # week 6
-  - {id: B26, region: R3, target_day: 36, weekly: true, gate: {project: P6},
-     turn: up, outcome: "yes_but", advances: [C-promise-7], cost: option, moves: [PC], thread: {id: th-seams, at: start}, register: wonder}
+  - {id: B26, region: R3, target_day: 36, weekly: true, gate: {all: [{project: A45}, {beat: B25}, {beat: X1}]},
+     turn: up, outcome: "yes_but", advances: [C-promise-7], pays: [C-promise-42], cost: option, moves: [PC], thread: {id: th-seams, at: start}, register: wonder}
   - {id: B27, region: R3, target_day: 38, weekly: false, gate: {region_open: R3},
      turn: down, outcome: "no", opens: [C-promise-17], advances: [C-promise-3, C-promise-4, C-promise-11], cost: time, moves: [PC, N4], thread: {id: th-seams, at: middle}, register: wonder}
   - {id: B28, region: R3, target_day: 39, weekly: false, gate: {all: [{region_days: {region: R3, days: 2}}, {beat: B27}]},
@@ -644,6 +644,22 @@ day_thirty_five_night:
   - {id: Y15,  kind: beat,   region: R1, target_day: 35, weekly: false, visit: 35c, target_hour: 14, gate: {all: [{save_hours: 834}, {beat: Y14}]},
      turn: down, cost: none, pays: [C-promise-41], moves: [N5, PC], thread: {id: th-self, at: middle}, register: wry}
 
+# Day thirty-six: from the Clear's second turn (X1) through SL42, the cage in the shaft (X2, P6 shown) and X3 to A45 and
+# B26 (the week's star), which pays the day's near promise. Spec: content/team/week-six/week-six.md, "Day thirty-six".
+# Ids only. Kinds as day_two:. target_hour: game hours after B25 lands, typical route (week-six-numbers.md's estimate
+# until the week-six simulator measures it).
+day_thirty_six_near_promise: C-promise-42
+day_thirty_six:
+  - {id: B25,  kind: ref,    visit: 35a, target_hour: 0}
+  - {id: X1,   kind: beat,   region: R1, target_day: 36, weekly: false, visit: 36a, target_hour: 20, gate: {save_hours: 840},
+     turn: up, cost: none, moves: [PC], thread: {id: th-burn, at: middle}, register: wonder}
+  - {id: X2,   kind: beat,   region: R2, target_day: 36, weekly: false, visit: 36b, target_hour: 24, gate: {all: [{save_hours: 843}, {beat: X1}]},
+     turn: down, cost: none, opens: [C-promise-42], moves: [PC, N5], thread: {id: th-burn, at: middle}, register: dread}
+  - {id: X3,   kind: beat,   region: R2, target_day: 36, weekly: false, visit: 36c, target_hour: 27, gate: {all: [{completions: {card: lift, n: 3}}, {beat: X2}]},
+     turn: down, cost: none, advances: [C-promise-42], moves: [PC], thread: {id: th-burn, at: middle}, register: wry}
+  - {id: A45,  kind: action, visit: 36d, target_hour: 30, gate: {all: [{save_hours: 848}, {completions: {card: lift, n: 6}}]}}   # wake the lift
+  - {id: B26,  kind: ref,    visit: 36d, target_hour: 31}
+
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
 #   kind: find | trip | arc | comfort | thread;  offers: decision | spend | both
@@ -687,6 +703,7 @@ side_layer:
   - {id: SL39, kind: thread,  chapter: day_thirty, thread: th-faith, offers: decision, gate: {store_at_least: {store: line_clock, n: 18}}}
   - {id: SL40, kind: thread,  chapter: day_thirty_one, thread: th-town, offers: decision, gate: {hours_after: {beat: B23, hours: 14}}}
   - {id: SL41, kind: find,    chapter: day_thirty_one, thread: th-survive, offers: spend, gate: {save_hours: 758}}
+  - {id: SL42, kind: thread,  chapter: day_thirty_six, thread: th-town, offers: decision, gate: {save_hours: 841}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".

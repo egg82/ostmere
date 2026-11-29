@@ -1,0 +1,268 @@
+# Day thirty-six: from X1 (the Clear's second turn) through SL42, X2 and X3 to A45 and B26, week six's first chapter, as
+# data merged after day_thirty_three.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner.
+# Spec: content/team/week-six/week-six.md, "Day thirty-six"; numbers: content/team/week-six/week-six-numbers.md. Week
+# six's chapters sit in days/week_six/ because days/ is at its directory-width limit.
+version = 1
+end_feature = "lift_woken"
+
+# ---------- X1: the Clear's second turn ----------
+
+# X1 at 840 h. The Clear reads clear_clock, which has run since B13: 504 at the turn (D-236). The frost, the beds'
+# growing and the herd come back at week three's sizes within the hour, on a standing that draws a one-item pool rather
+# than as a grant (D-224's shape). Each of the Drift's two leftovers drains on its own one-item pool, so one running dry
+# never leaves the other standing (D-221). No rule is retired: a rule on either drained chip stays, unfired (D-236). The
+# frost's chip comes back on its own store, with its hint dot and no order card (D-237).
+[[triggers]]
+id = "t_x1"
+season = true
+when = { test = "after_time", value = 3024000 }
+[triggers.outcome]
+line_keys = ["l_x1_1", "l_x1_2", "l_x1_3"]
+stores = [
+  { store = "refill_left", items = 1 },
+  { store = "roofs_clear_left", items = 1 },
+  { store = "track_clear_left", items = 1 },
+]
+unlocks = [
+  { unlock_kind = "feature", id = "clear_two" },
+  { unlock_kind = "action", id = "clear_back" },
+  { unlock_kind = "action", id = "roofs_clear" },
+  { unlock_kind = "action", id = "track_clear" },
+]
+
+# Never drawn: the hour in which the frost, the beds' growing and the herd come back.
+[[stores]]
+id = "refill_left"
+label_key = "store_refill_left"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "clear_back"
+label_key = "action_clear_back"
+costs = [{ store = "refill_left", items_per_hour = 1 }]
+makes = [{ store = "frost_left", items_per_hour = 168 }, { store = "grow_left", items_per_hour = 168 }, { store = "deer_down", items_per_hour = 12 }]
+
+# Never drawn: the hour in which the cold wind takes the last ash off the roofs.
+[[stores]]
+id = "roofs_clear_left"
+label_key = "store_roofs_clear_left"
+cap_items = 1
+hidden = true
+
+# Never drawn: the hour in which it takes the last ash off the track.
+[[stores]]
+id = "track_clear_left"
+label_key = "store_track_clear_left"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "roofs_clear"
+label_key = "action_roofs_clear"
+costs = [{ store = "roofs_clear_left", items_per_hour = 1 }, { store = "roof_ash", items_per_hour = 48 }]
+
+[[standing]]
+id = "track_clear"
+label_key = "action_track_clear"
+costs = [{ store = "track_clear_left", items_per_hour = 1 }, { store = "road_ash", items_per_hour = 48 }]
+
+# ---------- SL42: the fiddle ----------
+
+# An hour into the cold wind.
+[[triggers]]
+id = "t_fiddle_wrapped"
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 505 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "clear_two", value = 1 }]
+[triggers.outcome]
+doings = ["n14", "n15"]
+whereabouts = [
+  { person = "n14", no_scene = "wraps the fiddle at the fire, a pose the week's art adds; until then the line tells it" },
+  { person = "n15", no_scene = "takes the fiddle to keep at the fire, a pose the week's art adds; until then the line tells it" },
+]
+line_keys = ["l_fiddle_wrapped"]
+
+# ---------- X2: the cage in the shaft, and P6 ----------
+
+# The morning's third hour (843 h), once the turn has come.
+[[triggers]]
+id = "t_x2"
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 507 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "clear_two", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "post_stores", value = 1 },
+]
+outcome = { line_keys = ["l_x2_1", "l_x2_2", "l_p6_shown"], unlocks = [{ unlock_kind = "feature", id = "cage_found" }, { unlock_kind = "card", id = "lift" }] }
+
+# P6: six stages from stores that sat at their caps at the end of week five (D-239), so the hands' time binds it and
+# A45's morning binds B26. Stage 3 is X3; the last shows A45 and lifts Camp 21. Run by its order card (D-119).
+[[cards]]
+id = "lift"
+site = { no_site = "the shaft is under the house on the far hill, off the scene" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_lift"
+upside_key = "up_lift"
+work_s = 2400
+cap = 6
+inputs = [
+  { store = "charwood", items = 6 },
+  { store = "stakes", items = 4 },
+  { store = "cord", items = 1 },
+  { store = "post_stores", items = 2 },
+]
+
+# "When charwood reaches 12, work on the lift": two stages' worth.
+[[order_cards]]
+store = "charwood"
+tap_card = "lift"
+when = { test = "at_least", subject_kind = "store", id = "charwood", value = 12, release = 12 }
+offered_after = { unlock_kind = "card", id = "lift" }
+
+# ---------- X3 ----------
+
+[[triggers]]
+id = "t_x3"
+when = { test = "at_least", subject_kind = "card_count", id = "lift", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "cage_found", value = 1 }]
+outcome = { doings = ["n2"], line_keys = ["l_x3"], whereabouts = [{ person = "n2", no_scene = "sits in the ash by the shaft's drum on the far hill, off the scene" }] }
+
+# ---------- A45 and B26 ----------
+
+# P6's last stage shows A45.
+[[triggers]]
+id = "t_lift_rigged"
+when = { test = "at_least", subject_kind = "card_count", id = "lift", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "cage_found", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "card", id = "wake_lift" }] }
+
+# A45: a story step on the hands, no odds, training arcana. Its one require is first light on day 36 (848 h), so its face
+# draws the countdown (face_checks.py) and B26 lands on that morning on every route that has rigged the cage (D-239).
+[[cards]]
+id = "wake_lift"
+site = { no_site = "the player lays both hands on the drum's stone at the shaft on the far hill, off the scene" }
+only_player = "magic"
+presentation = "action"
+label_key = "c_wake_lift"
+upside_key = "up_wake_lift"
+work_s = 600
+cap = 1
+glows = true
+skill = "arcana"
+xp_per_hour = 360
+requires = [{ test = "at_least", subject_kind = "store", id = "clear_clock", value = 512 }]
+
+# B26 at A45's finish. Its cost is the door, which nothing in play needs again (A44 is capped and done): it takes no
+# store. The region it opens comes with day thirty-seven, on this feature.
+[[triggers]]
+id = "t_b26"
+when = { test = "at_least", subject_kind = "card_count", id = "wake_lift", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "ward_open", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "clear_two", value = 1 },
+]
+outcome = { line_keys = ["l_b26_1", "l_b26_2", "l_b26_3", "l_b26_4"], unlocks = [{ unlock_kind = "feature", id = "lift_woken" }, { unlock_kind = "feature", id = "ward_spent" }] }
+
+# ---------- the Camp ----------
+
+# Day thirty-one's held marker filled in, lifted by P6's last stage: stones hold a third again, for P7.
+[[camp_levels]]
+at_items = 7200000
+pays_key = "camp_pays_21"
+pays_from = 18
+pays_to = 24
+held = true
+lifted_by = ["lift"]
+line_keys = ["l_camp_21"]
+modifiers = [{ target = "cap", id = "stones", kind = "mul_bp", amount_bp = 13334, source = "camp_21" }]
+
+# Held at a "?" past the chapter, a goal on screen.
+[[camp_levels]]
+at_items = 8400000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_lift"
+text_key = "aim_lift"
+after = { unlock_kind = "feature", id = "cage_found" }
+until = { unlock_kind = "feature", id = "lift_woken" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b26"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b26" }
+first = { keys = ["n_day_b26"] }
+catchup = { keys = ["j_b26_catchup"] }
+late = { keys = ["j_b26_late"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "clear_two"
+
+[[features]]
+id = "cage_found"
+
+[[features]]
+id = "lift_woken"
+
+[[features]]
+id = "ward_spent"
+
+# ---------- text ----------
+
+[beat_lines]
+X1 = ["l_x1_1"]
+X2 = ["l_x2_1"]
+X3 = ["l_x3"]
+B26 = ["l_b26_1"]
+
+[line_kinds]
+l_x1_1 = "story"
+l_x1_2 = "story"
+l_x1_3 = "story"
+l_fiddle_wrapped = "story"
+l_x2_1 = "story"
+l_x2_2 = "story"
+l_p6_shown = "story"
+l_x3 = "story"
+l_b26_1 = "story"
+l_b26_2 = "story"
+l_b26_3 = "story"
+l_b26_4 = "story"
+l_camp_21 = "level"
+
+[text]
+store_refill_left = "the season's hour"
+action_clear_back = "The cold coming back"
+store_roofs_clear_left = "the wind's hour"
+store_track_clear_left = "the wind's hour"
+action_roofs_clear = "Wind off the roofs"
+action_track_clear = "Wind on the track"
+l_x1_1 = "in your sleep the wind turns. it blows cold, toward the dark."
+l_x1_2 = "morning is thin and pale, with a low sun. the ash has shadows."
+l_x1_3 = "over the far hill, warm air from the shaft stands up white in the cold."
+l_fiddle_wrapped = "{n14} ties the fiddle back in its cloth for {n15} to keep. nobody asks him to play."
+l_x2_1 = "twenty fathoms down the shaft, the walkers' lamp stops on the roof of an iron cage."
+l_x2_2 = "the cage hangs on chains from a drum in the wall. its lever's grip is worn bright."
+l_p6_shown = "Lucy says the drum needs new rope and the cage a floor: charwood, stakes."
+c_lift = "Rig the cage"
+up_lift = "the cage in the shaft, rigged to run"
+l_x3 = "the drum turns a hand's width and the whole hill groans. it sticks. {n2} sits in the ash and stays."
+c_wake_lift = "Wake the lift"
+up_wake_lift = "what the cage does"
+l_b26_1 = "you lay both hands on the drum's stone and move the heat into it."
+l_b26_2 = "below, the lever lies over by itself. the chains take the weight."
+l_b26_3 = "the black door has gone cold. your wrist in the hollow does nothing, nor the tracker's charcoal."
+l_b26_4 = "the cage stops at a floor in the warm dark. past it, the rock is lit red."
+camp_pays_21 = "stones hold {to}, was {from}"
+l_camp_21 = "the stones get a heap of their own inside the wall."
+aim_lift = "get the cage moving."
+n_day_b26 = "warmed the stone on the drum and the cage went down by itself. the black door is cold now. my wrist does nothing to it"
+j_b26_catchup = "the cage in the shaft was woken"
+j_b26_late = "the cage in the shaft runs"

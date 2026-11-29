@@ -88,6 +88,7 @@ HIDDEN = {
     "still_end_left", "fish_end_left", "gifts_left", "run_town_left", "run_town",
     "track_left", "road_ash", "line_clock", "night_30", "call_clock", "larder_torn", "ward_clock",
     "mark_clock", "night_35",
+    "refill_left", "roofs_clear_left", "track_clear_left",
     "own_hands", "left_to_them", "work_food", "work_build", "bay2_mid", "hut_mid",
 }
 
