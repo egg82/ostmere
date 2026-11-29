@@ -88,8 +88,7 @@ SHARDS: dict[str, frozenset[str]] = {
     "makers-sharp": frozenset({"makers-sharp"}),
     "makers-whenever": frozenset({"makers-whenever"}),
 }
-NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
-                          "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
+NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentynine", "thirty", "thirtyone-sharp",
                           "thirtyone", "thirtythree-sharp", "thirtythree", "thirtythree-typical-b", "thirtythree-whenever-b",
                           "thirtysix-sharp", "thirtysix", "thirtysix-typical-b", "thirtysix-whenever-b",
                           "thirtyseven-sharp", "thirtyseven", "thirtyseven-typical-b", "thirtyseven-whenever-b",
@@ -103,10 +102,10 @@ another), not its slowest play or test, and with more loadgroups than the job's 
 slice keeps count (tests/weektwo/conftest.py `keep_slice` drops those reading a chapter's own saved end, readings or rebased save).
 Last measured (#540): day twenty-five's sharp, whose slice tests took 264 s when its build took 227 s and about 496 s when
 the same build took 435 s on another night's runner, against the ~334 s a slice job has after setup; its typical's, 261 s on
-the slower of two nights, fits and plays in the slice. Day twenty-seven's typical and sharp shards are here unmeasured, split as day twenty-five's were, since each plays
-on from the chapter before's end with the same tests; the first nightly to play them gives their wall time. Day
-twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the same, unmeasured, and their goals and inputs walks read the whole game's history. Day
-thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
+the slower of two nights, fits and plays in the slice. One night's measure (11-28's nightly, the slice's tests only: the build, which the first kept test's setup pays, plus the route readout's setup
+and the chip check): day twenty-seven's typical 164 s and sharp 97 s, day twenty-nine's sharp 131 s and day thirty's sharp 229 s play in the
+slice, under the 240 s that a 20% margin on one night leaves. Day twenty-nine's typical (271 s), day thirty's typical (464 s), day thirty-one's typical (about 320 s) and
+sharp (305 s) stay, as does day thirty-three's, unmeasured, and their goals and inputs walks read the whole game's history. Day thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
 on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling, so each -b shard starts with the goals walk, which pays the build alone. Day thirty-six's,
 thirty-seven's, thirty-eight's, thirty-nine's and forty-three's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
 written content. The nightly
