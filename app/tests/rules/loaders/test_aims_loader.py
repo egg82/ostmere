@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.schema import OPENING, load_opening
-from tests.rules.play.test_opening_loader import alone, broken
+from tests.rules.play.opening.test_opening_loader import alone, broken
 
 FIRST = '''[[aims]]
 id = "aim_fire"

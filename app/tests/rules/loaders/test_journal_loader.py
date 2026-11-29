@@ -1,4 +1,4 @@
-"""The journal's loader and unlocks (api/contract/town/journal.txt, "JOURNAL", acceptance 1 to 4), on fixtures/journal.toml merged onto
+"""The journal's loader and unlocks (api/contract/town/journal.txt, "JOURNAL", acceptance 1 to 4), on fixtures/town/journal.toml merged onto
 the opening alone, its own journal taken out (bookless.py). Each refusal is the fixture edited to break it, beside the unedited control that loads."""
 from collections.abc import Callable
 from pathlib import Path
@@ -10,9 +10,9 @@ from ashfall_app.engine import (
     new_save, rebase_logged, TriggerDef,
 )
 from ashfall_app.rules.schema import Opening, load_opening, to_rules
-from tests.rules.play.bookless import bookless_opening
+from tests.rules.play.variants.bookless import bookless_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "journal.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "journal.toml"
 TEXT = FIXTURE.read_text()
 PAGE_A, PAGE_B = EntryId("j_page_a"), EntryId("j_page_b")
 A1, A2, B1 = NoteId("j_note_a1"), NoteId("j_note_a2"), NoteId("j_note_b1")

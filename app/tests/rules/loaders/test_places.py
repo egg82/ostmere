@@ -1,4 +1,4 @@
-"""The world map's places (api/contract/town/map.txt, "MAP", acceptance 1 to 3), on fixtures/places.toml merged onto the opening
+"""The world map's places (api/contract/town/map.txt, "MAP", acceptance 1 to 3), on fixtures/town/places.toml merged onto the opening
 alone. Each refusal is the fixture edited to break it, beside the unedited control that loads."""
 from dataclasses import replace
 from pathlib import Path
@@ -14,7 +14,7 @@ from ashfall_app.rules.schema import OPENING, load_opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.shipped_ruleset import ShippedRuleset
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "places.toml"
 TEXT = FIXTURE.read_text()
 HAMLET_AT = "at = [2, -1]"
 TOWER_LABEL = 'labelled_after = { unlock_kind = "feature", id = "m_bridge" }'

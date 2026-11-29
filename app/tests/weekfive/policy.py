@@ -13,7 +13,7 @@ before as week four's `weekfour.py` does, by the same `Later` the moves read (da
 Ids come from the chapter (CLAUDE.md, "Never spoil the owner"). A chapter's moves file registers `later`'s result in
 tests/weektwo/routes.py DAYS and keys.py MOVES as the earlier weeks' do; nothing here is read by a play until it does."""
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from ashfall_app.engine import BP, AnswerId, CardId, CardShare, ChipId, Mix, OfferId, Order, Rules, Save, SaveMix, Unlock, View
 from ashfall_app.engine.mixes.mixes import flatten_shares
@@ -51,11 +51,13 @@ class RouteShare:
 @dataclass(frozen=True)
 class CastCard:
     """A town card on the cast lane of `role`, `pattern` as the content writes its id with {lane}, in the mix at a share
-    set by route once the cast has happened; a share of 0 keeps it off the line."""
+    set by route once the cast has happened; a share of 0 keeps it off the line. With `lanes`, the card is held instead
+    on the lane named by route from the visit it shows, before the role is cast (the counts a cast reads)."""
 
     role: str
     pattern: str
     bp: Mapping[str, int]
+    lanes: Mapping[str, str] = field(default_factory=dict[str, str])
 
     def card_on(self, lane: str) -> CardId:
         return CardId(self.pattern.replace("{lane}", lane))
@@ -91,6 +93,11 @@ class Week:
     """The input store's keep and the routes that make it; a route not named never does."""
 
 
+def held_lane(c: CastCard, save: Save, rules: Rules, route: str) -> str | None:
+    """The lane `c` is held on: the route's from `lanes`, else the lane its role was cast on (None before the cast)."""
+    return by_route(c.lanes, route) if c.lanes else cast_lane(save, rules, c.role)
+
+
 def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, Rules], Move | None]:
     """The first cast card not yet in the mix, put in at the route's share once its role is cast. A card on the hands goes
     in the hands' mix (chapter.Share's move); one on a person's lane in the running town mix, at that share of the
@@ -98,7 +105,7 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
     def move(v: View, save: Save, rules: Rules) -> Move | None:
         shown = {c.card for c in v.cards}
         for c in casts:
-            lane, bp = cast_lane(save, rules, c.role), by_route(c.bp, route)
+            lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
             if lane is None or bp <= 0 or c.card_on(lane) not in shown:
                 continue
             card = c.card_on(lane)
@@ -151,7 +158,7 @@ def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], r
     if not str(mix.id).startswith("town:"):
         return mix
     for c in casts:
-        lane, bp = cast_lane(save, rules, c.role), by_route(c.bp, route)
+        lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
         if lane is not None and bp > 0 and any(
                 isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)

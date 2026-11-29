@@ -1,4 +1,4 @@
-"""A region opened by a beat with a fighting trip (week-six-plan item 4), on fixtures/trips/fighting_trip.toml merged onto
+"""A region opened by a beat with a fighting trip (week-six-plan item 4), on fixtures/fights/trips/fighting_trip.toml merged onto
 the opening alone: the trip keeps its count as its fight's `fought`, its town twin does not fight and adds the same
 one, and the finite checks read the count as made by an uncapped maker. Each refusal is the fixture edited."""
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.engine import QUANTITY_SCALE as Q, CardId, InvalidRulesError, StoreId
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "trips" / "fighting_trip.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights" / "trips" / "fighting_trip.toml"
 TWIN_ADDS = 'outcome = { stores = [{ store = "t3_ore", items = 2 }, { store = "t3_trips", items = 1 }] }'
 DIG_MAKES = 'work_s = 7200\noutcome = { stores = [{ store = "t3_ore", items = 1 }] }'
 

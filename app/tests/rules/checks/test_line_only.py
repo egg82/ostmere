@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.schema import OPENING
-from tests.rules.play.test_opening_loader import alone
+from tests.rules.play.opening.test_opening_loader import alone
 
 TEXT = OPENING.read_text()
 SAYS = '[[triggers]]\nid = "t_says_once"\n{mark}when = {{ test = "at_least", subject_kind = "skill_level", id = "scavenging", value = 2 }}\noutcome = {{ {outcome} }}\n'

@@ -4,7 +4,7 @@ chapter's Week names for the policies. Ids only (CLAUDE.md, "Never spoil the own
 from ashfall_app.engine import AnswerId, CardId, OfferId
 from tests.daythree.play import content as c3
 from tests.daythree.play.chapter import Landings, Later
-from tests.weekfive.policy import RouteShare, Week, chip_cure, later
+from tests.weekfive.policy import CastCard, RouteShare, TwoAnswer, Week, chip_cure, later
 from tests.weektwo import weekfive as w5
 
 THIRTY_SIX = Landings(
@@ -104,3 +104,43 @@ def day_thirty_eight(route: str) -> Later:
     the route's answer (or the kind's rule), Lucy's third job answered when it shows and tapped once ready, and A47 queued
     When ready once shown, or tapped when ready."""
     return later(day_thirty_seven(route), week_thirty_eight(route), route)
+
+
+THIRTY_NINE = Landings(
+    {"SL45": ("t_burners_trade",), "X11": ("t_x11",), "X12": ("t_x12",), "SL46": ("t_starlight",), "X13": ("t_x13",),
+     "B29": ("t_b29",), "X14": ("t_x14",), "X15": ("t_x15",)},
+    {"A48": ("bind_forge",)}, {}, {"O-first-iron": OfferId("o_first_iron")})
+BIND_FORGE, CARRY_WATER = CardId("bind_forge"), CardId("carry_water")
+IRON_PINS, IRON_GATE = CardId("iron_pins"), CardId("iron_gate")
+MENDING = chip_cure("laid_up", "n3_dress_wound")
+"""The rule a route that takes rules writes on the laid-up chip, which has no order card: typical runs the cure, and a
+lazy route leaves it (week-six plan item 11)."""
+FIRST_IRON = TwoAnswer(OfferId("o_first_iron"), {"typical": AnswerId("o_first_iron_pins"),
+                                                 "sharp": AnswerId("o_first_iron_gate")})
+"""The forge's first iron, typical's the pins and sharp's the gate: both answers measured."""
+DIGGER = CastCard("smith", "{lane}_dig_ore", {"typical": 2500}, {"typical": "n3"})
+"""A lane on the digging at a quarter of its time from B28's visit, so B29's cast reads a count (D-248): with no lane
+digging every count is 0 and the role falls to the earliest declared lane. A cast reads only a named person who keeps
+their own split and holds no role; by B29 that is n1, n3 and the joining n26, so the routes put n3 on it."""
+WATER_NO = frozenset({"sharp"})
+"""Lucy's last job, answered no by the routes here and yes by the rest: both answers measured on the push routes."""
+
+
+def water(route: str) -> tuple[OfferId, AnswerId]:
+    return OfferId("j_tracker_water"), AnswerId(f"j_tracker_water_{'no' if route in WATER_NO else 'yes'}")
+
+
+def week_thirty_nine(route: str) -> Week:
+    """Day thirty-nine's ids for `route`: B28's visit to X15's, night 42 on the calendar."""
+    return Week(
+        start="B28", stop="X15", landed=THIRTY_NINE.of,
+        news=("SL45", "X11", "X12", "SL46", "X13", "A48", "B29", "O-first-iron", "X14", "X15"),
+        chips=(MENDING,), casts=(DIGGER,), two_answers=(FIRST_IRON,), asks=(water(route),),
+        steps=(CARRY_WATER, BIND_FORGE, IRON_PINS, IRON_GATE), queued=(BIND_FORGE,))
+
+
+def day_thirty_nine(route: str) -> Later:
+    """B28's visit to X15's, week six's last: day thirty-eight's moves carried on, the mending's rule written once its
+    chip is seen, Lucy's last job and the forge's first iron answered when they show and tapped once ready, and A48 queued
+    When ready once shown, or tapped when ready."""
+    return later(day_thirty_eight(route), week_thirty_nine(route), route)

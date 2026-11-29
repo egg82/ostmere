@@ -1,4 +1,4 @@
-"""How people's coming and going is written (rules/people.py, people_checks.py), on fixtures/people.toml merged onto
+"""How people's coming and going is written (rules/people.py, people_checks.py), on fixtures/town/people.toml merged onto
 the opening alone: a `line` person's joining writes the story line its outcome authors; two `mention` people joining
 together, and one of them leaving, each write a mention line with no text, at the second it happened, served with the
 lane and the way. The loader refuses a person with no `told`, `told` on a lane that is not a person, a `line` person
@@ -13,7 +13,7 @@ from ashfall_app.api.world.line_models import Mention
 from ashfall_app.engine import advance_logged, new_save
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "people.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "people.toml"
 COMES = 'outcome = { line_keys = ["t_l_comes"], unlocks'
 NO_LINE = 'outcome = { unlocks'
 Q1_SUBJECT = ('[[subjects]]\nid = "t_s_q1_joined"\nkind = "person"\n'

@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from ashfall_app.api.world.content_models import Content
 from ashfall_app.main import create_app
-from tests.rules.play.edited import edited
+from tests.rules.play.variants.edited import edited
 
 RETIRE = '{ unlock_kind = "retired", id = "gather_wood", replaced_by = "woodcutting" }'
 
