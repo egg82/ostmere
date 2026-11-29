@@ -30,7 +30,7 @@ _BY_RUN = {RunKind.PAUSED: BlockedBy.MIX_PAUSED, RunKind.SPENT: BlockedBy.MIX_SP
 
 
 def order_blocked(save: Save, rules: Rules) -> tuple[Blocked | None, ...]:
-    """order_blocked[i]: why save.orders[i], which is on, taps nothing: none of its actions can act, and the first
+    """order_blocked[i]: why save.orders[i], which is on, taps nothing: none of its actions runs or can act, and the first
     that is a card of the running mix held by a Pause names it. None otherwise. Presentation only: evaluation reads
     can_act, which refuses a card holding the same Pause."""
     now = running(save, rules)
@@ -39,7 +39,8 @@ def order_blocked(save: Save, rules: Rules) -> tuple[Blocked | None, ...]:
 
 def _blocked(save: Save, rules: Rules, now: Running, order: Order, latch: Latch) -> Blocked | None:
     taps = [a for a in order.actions if isinstance(a, TapCard)]
-    if not rule_on(latch) or len(taps) != len(order.actions) or any(can_act(save, rules, a) for a in taps):
+    tapping = {ls.card for ls in save.lanes}
+    if not rule_on(latch) or len(taps) != len(order.actions) or any(a.card in tapping or can_act(save, rules, a) for a in taps):
         return None
     for a in taps:
         run = now.runs.get(a.card)

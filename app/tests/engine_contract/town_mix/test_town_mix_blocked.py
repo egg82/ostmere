@@ -9,7 +9,7 @@ from ashfall_app.engine import (
     StoreId, StoreValue, TapCard, advance, decide, view,
 )
 from ashfall_app.engine.orders.blocked import Blocked, BlockedBy
-from town_mix_world import A1, ALWAYS, BIG, LA, Q, TM, WORK, joiner, lane_card, orders, start, stored, world
+from town_mix_world import A1, A2, ALWAYS, BIG, LA, Q, TM, WORK, joiner, lane_card, orders, start, stored, world
 
 F, WASH, MAKE = StoreId("f"), CardId("wash"), CardId("make")
 LEVEL = 3 * Q
@@ -48,4 +48,14 @@ def test_the_same_rule_on_a_card_the_mix_does_not_hold_taps_and_says_nothing():
     r, s = _scene(wash_in_mix=False)
     later = advance(s, r, 200)
     assert lane_card(later, LA) == WASH
+    assert view(later, r).order_blocked == (None, None, None)
+
+
+def test_a_rule_with_a_fallback_that_can_act_taps_it_and_says_nothing():
+    """The first action is paused in the mix but the second can act: the rule acts through it, so nothing blocks it."""
+    r, s = _scene(wash_in_mix=True)
+    fallback = Order(RULE.when, TapCard(WASH), or_else=(TapCard(A2),))
+    s = decide(s, r, 0, orders(*s.orders[:1], fallback, s.orders[2]))
+    later = advance(s, r, 200)
+    assert lane_card(later, LA) == A2
     assert view(later, r).order_blocked == (None, None, None)
