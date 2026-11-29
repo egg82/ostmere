@@ -15,7 +15,7 @@ from tests.rules.play.bookless import bookless_opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.game_client import GameClient
 
-FIXTURE = Path(__file__).resolve().parent.parent / "rules" / "fixtures" / "journal.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "journal.toml"
 
 
 def game_of(*chapters: Path) -> Game:

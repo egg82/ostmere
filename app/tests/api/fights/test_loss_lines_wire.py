@@ -10,8 +10,8 @@ from ashfall_app.rules.schema import OPENING, load_opening
 from ashfall_app.saves.journal import ComposedDay, Note
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent / "rules" / "fixtures" / "loss_lines.toml"
-SPEC = Path(__file__).resolve().parent.parents[1] / "client" / "generated" / "openapi.json"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "loss_lines.toml"
+SPEC = Path(__file__).resolve().parent.parent.parents[1] / "client" / "generated" / "openapi.json"
 
 
 @pytest.fixture(scope="module")
