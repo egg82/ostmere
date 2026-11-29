@@ -72,3 +72,35 @@ def day_thirty_seven(route: str) -> Later:
     is seen, the walks below, the digging, the torch and the working on the colony in the hands' mix once shown, and
     Lucy's jobs answered when they show and tapped once ready."""
     return later(day_thirty_six(route), week_thirty_seven(route), route)
+
+
+THIRTY_EIGHT = Landings(
+    {"X8": ("t_x8",), "X9": ("t_x9",), "SL44": ("t_bedesman_down",), "X10": ("t_x10",), "B28": ("t_b28",)},
+    {"A47": ("into_gallery",)}, {}, {"O-steam": OfferId("o_steam")})
+FORGE_PIPE, INTO_GALLERY, TRENCH = CardId("forge_pipe"), CardId("into_gallery"), CardId("trench")
+STEAM = {"typical": AnswerId("o_steam_food"), "sharp": AnswerId("o_steam_build")}
+"""Where the pair from the north work first, as each route answers (a route not named follows typical): both answers
+measured. The whenever player's kind rule, set in week three, answers it."""
+TRENCH_NO = frozenset({"typical"})
+"""Lucy's third job, answered no by the routes here and yes by the rest: both answers measured on the push routes."""
+
+
+def trench(route: str) -> tuple[OfferId, AnswerId]:
+    return OfferId("j_trench"), AnswerId(f"j_trench_{'no' if route in TRENCH_NO else 'yes'}")
+
+
+def week_thirty_eight(route: str) -> Week:
+    """Day thirty-eight's ids for `route`: B27's visit to B28's."""
+    return Week(
+        start="B27", stop="B28", landed=THIRTY_EIGHT.of, news=("X8", "X9", "SL44", "O-steam", "X10", "A47", "B28"),
+        order_cards=c3.order_cards(c3.opening3(), ("ore",)),
+        arrivals=((OfferId("o_steam"), STEAM.get(route, STEAM["typical"])),),
+        asks=(trench(route),),
+        steps=(TRENCH, INTO_GALLERY), queued=(INTO_GALLERY,))
+
+
+def day_thirty_eight(route: str) -> Later:
+    """B27's visit to B28's, week six's third: day thirty-seven's moves carried on, the pipe by its order card, O-steam by
+    the route's answer (or the kind's rule), Lucy's third job answered when it shows and tapped once ready, and A47 queued
+    When ready once shown, or tapped when ready."""
+    return later(day_thirty_seven(route), week_thirty_eight(route), route)

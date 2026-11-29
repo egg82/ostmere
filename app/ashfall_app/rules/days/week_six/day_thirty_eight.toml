@@ -1,0 +1,485 @@
+# Day thirty-eight: from B27 through X8 (P7 shown), X9, SL44, O-steam and X10 (A47 shown) to B28, week six's third
+# chapter, as data merged after day_thirty_seven.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to
+# the owner. Spec: content/team/week-six/week-six.md, "Day thirty-eight"; numbers: week-six-numbers.md. Its moments run
+# on pipe_clock (from B27), r3_clock (from B26) and the walks' count.
+version = 1
+end_feature = "keepers_met"
+
+# ---------- X8: the pipe in the rock, and P7 ----------
+
+[[triggers]]
+id = "t_x8"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 4 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_met", value = 1 }]
+outcome = { line_keys = ["l_x8_1", "l_x8_2", "l_p7_shown"], unlocks = [{ unlock_kind = "feature", id = "pipe_found" }, { unlock_kind = "card", id = "forge_pipe" }] }
+
+# P7: ten hands stages taking the region's ore and three town stores, every one with an uncapped maker (D-246), run by
+# its order card (D-119). Its last stage and what follows are day thirty-nine's.
+[[cards]]
+id = "forge_pipe"
+site = { no_site = "the pipe comes up from the galleries under the far hill, off the scene, until the forge's art draws it" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_forge_pipe"
+upside_key = "up_forge_pipe"
+work_s = 3600
+cap = 10
+inputs = [
+  { store = "stones", items = 4 },
+  { store = "ore", items = 2 },
+  { store = "charwood", items = 4 },
+  { store = "cleared", items = 2 },
+]
+
+# "When ore reaches 4, work on the pipe": two stages' worth of the store that binds it.
+[[order_cards]]
+store = "ore"
+tap_card = "forge_pipe"
+when = { test = "at_least", subject_kind = "store", id = "ore", value = 4, release = 4 }
+offered_after = { unlock_kind = "card", id = "forge_pipe" }
+
+# The pipe's last stage, read by the aim (and by day thirty-nine's step).
+[[triggers]]
+id = "t_pipe_laid"
+when = { test = "at_least", subject_kind = "card_count", id = "forge_pipe", value = 10 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_found", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "pipe_laid" }] }
+
+# ---------- X9 and SL44 ----------
+
+[[triggers]]
+id = "t_x9"
+when = { test = "at_least", subject_kind = "store", id = "r3_clock", value = 48 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_met", value = 1 }]
+outcome = { line_keys = ["l_x9_1", "l_x9_2"], unlocks = [{ unlock_kind = "feature", id = "keeper_seen" }] }
+
+# The next burning after the spring, eight hours on.
+[[triggers]]
+id = "t_bedesman_down"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 8 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_met", value = 1 }]
+[triggers.outcome]
+doings = ["n23"]
+line_keys = ["l_bedesman_down"]
+whereabouts = [{ person = "n23", no_scene = "says the names at the burning and goes home, a moment the line tells and no pose draws" }]
+
+# ---------- O-steam: a pair from the north ----------
+
+[[triggers]]
+id = "t_pipe_10h"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 10 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "pipe_10h" }] }
+
+# The tier's count at 560 meals, ten hours after the spring (D-250; sharp's meals stood under 620 to 985 h at 640). Both join on either answer, to the field's crew, their
+# first work by the answer (the kind's roles, day_eighteen.toml); what the answer keeps is D-147's size. The table feeds
+# two more.
+[[offers]]
+id = "o_steam"
+text_key = "o_steam"
+kind = "work"
+gate = { test = "at_least", subject_kind = "store", id = "meals", value = 560 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_10h", value = 1 }]
+line_keys = ["l_steam_1", "l_steam_2"]
+
+[[offers.answers]]
+id = "o_steam_food"
+label_key = "a_steam_food"
+cost_key = "a_steam_food_cost"
+role = "food"
+[offers.answers.outcome]
+line_keys = ["l_steam_food"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n27", mix = "town:camp", card = "g_field_reap", own_split = false },
+  { lane = "n28", mix = "town:camp", card = "g_field_reap", own_split = false },
+]
+whereabouts = [
+  { person = "n27", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
+  { person = "n28", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
+]
+modifiers = [
+  { target = "rate", id = "beds", flow = "make", store = "ripe", kind = "mul_bp", amount_bp = 11000, source = "o_steam_food" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_steam_food" },
+]
+
+[[offers.answers]]
+id = "o_steam_build"
+label_key = "a_steam_build"
+cost_key = "a_steam_build_cost"
+role = "build"
+[offers.answers.outcome]
+line_keys = ["l_steam_build"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n27", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
+  { lane = "n28", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
+]
+whereabouts = [
+  { person = "n27", no_scene = "digs ore in the galleries under the far hill, off the scene" },
+  { person = "n28", no_scene = "digs ore in the galleries under the far hill, off the scene" },
+]
+modifiers = [
+  { target = "work", id = "dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n1_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n2_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n3_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n5_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n6_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n7_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n8_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n9_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n10_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n12_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n13_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n14_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n15_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "n23_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "g_field_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "work", id = "g_road_dig_ore", kind = "mul_bp", amount_bp = 11000, source = "o_steam_build" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_steam_build" },
+]
+
+# What each answer keeps, said once the pair has settled in, six hours past the offer's earliest.
+[[triggers]]
+id = "t_kept_o_steam_food"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 16 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "answer", id = "o_steam_food", value = 1 }]
+line_only = true
+outcome = { line_keys = ["l_kept_o_steam_food"] }
+
+[[triggers]]
+id = "t_kept_o_steam_build"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 16 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "answer", id = "o_steam_build", value = 1 }]
+line_only = true
+outcome = { line_keys = ["l_kept_o_steam_build"] }
+
+[[lanes]]
+id = "n27"
+lodging = { build = "hall" }
+by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+label_key = "lane_n27"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "answered", id = "o_steam" }, label_key = "lane_n27_named" }]
+name_key = "name_n27"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n28"
+lodging = { build = "hall" }
+by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+label_key = "lane_n28"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "answered", id = "o_steam" }, label_key = "lane_n28_named" }]
+name_key = "name_n28"
+crews = ["g_field"]
+
+# ---------- X10 and A47 ----------
+
+# The sixth walk below, once the stone thing has been seen and the region is fifty-six hours old (eight past X9, so the
+# two land on different returns): A47 shows unready with its countdown. The design's eighth walk landed B28 past its
+# band on typical, whose walks wait on the post's store from day thirty-eight.
+[[triggers]]
+id = "t_r3_56h"
+when = { test = "at_least", subject_kind = "store", id = "r3_clock", value = 56 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "r3_56h" }] }
+
+[[triggers]]
+id = "t_x10"
+when = { test = "at_least", subject_kind = "store", id = "seam_trips", value = 6 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keeper_seen", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "r3_56h", value = 1 },
+]
+outcome = { line_keys = ["l_x10"], unlocks = [{ unlock_kind = "feature", id = "walker_set_down" }, { unlock_kind = "card", id = "into_gallery" }] }
+
+# A47: a story step, no FightDef and no roll (a beat's outcome never carries odds); its one require is the region's
+# sixty-fourth hour and it takes nothing, so its face draws the countdown (face_checks.py draws a hidden clock only as a
+# card's sole precondition) and B28 is held there on sharp (D-247).
+[[cards]]
+id = "into_gallery"
+site = { no_site = "the gallery is under the far hill, reached in the cage, off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_into_gallery"
+upside_key = "up_into_gallery"
+work_s = 1200
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "r3_clock", value = 64 }]
+
+# ---------- B28 ----------
+
+# B28 at A47's finish, told. What it costs the tracker is day thirty-nine's (week-six plan item 7), on this feature.
+[[triggers]]
+id = "t_b28"
+when = { test = "at_least", subject_kind = "card_count", id = "into_gallery", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "walker_set_down", value = 1 }]
+outcome = { line_keys = ["l_b28_1", "l_b28_2", "l_b28_3", "l_b28_4", "l_b28_5"], unlocks = [{ unlock_kind = "feature", id = "keepers_met" }] }
+
+[[entries]]
+id = "e_keeper"
+title_key = "e_keeper_title"
+section = "creatures"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_keeper_1"
+entry = "e_keeper"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }
+
+[[notes]]
+id = "n_keeper_2"
+entry = "e_keeper"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }
+
+# ---------- Lucy's third job ----------
+
+# After j_pit_cover, once the pipe is found, on the ask countdown. A yes shows a short hands job paying a one-off rather
+# than queuing it (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_trench"
+text_key = "o_j_trench"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_pit_cover", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_found", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_trench_yes"
+label_key = "a_j_trench_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_trench_yes"]
+unlocks = [{ unlock_kind = "card", id = "trench" }]
+
+[[offers.answers]]
+id = "j_trench_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_trench_no"
+modifier = { target = "work", id = "forge_pipe", kind = "mul_bp", amount_bp = 10300, source = "j_trench_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_trench_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "trench"
+site = { no_site = "the trench runs to the forge's yard, which the week's art adds; until then off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_trench"
+upside_key = "up_trench"
+work_s = 1200
+cap = 1
+outcome = { stores = [{ store = "stones", items = 3 }] }
+line_keys = ["l_trench"]
+
+# ---------- the pipe's hours: what the chapter's middle visits find ----------
+
+# Facts the finds below require, so each lands in this chapter's span and never in an earlier one (D-255).
+[[triggers]]
+id = "t_pipe_6h"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 6 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "pipe_6h" }] }
+
+[[triggers]]
+id = "t_pipe_12h"
+when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 12 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "pipe_12h" }] }
+
+# ---------- levels and finds ----------
+
+# Each on the next level past what typical held at the end of week five (week-six-numbers.md: Foraging 16,
+# Spellcraft 15), restating its row with a pays naming both.
+[[skill_levels]]
+skill = "foraging"
+levels = [{ level = 17, pays_key = "pays_for_17_reap" }]
+
+[[skill_levels]]
+skill = "spellcraft"
+levels = [{ level = 16, pays_key = "pays_spell_16_torch" }]
+
+# Reaping a quarter less time.
+[[triggers]]
+id = "t_for_17_reap"
+when = { test = "at_least", subject_kind = "skill_level", id = "foraging", value = 17 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "clear_two", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_6h", value = 1 },
+]
+outcome = { modifiers = [{ target = "work", id = "reap", kind = "mul_bp", amount_bp = 13333, source = "foraging_17_reap" }] }
+
+# The lift head holds a third more, torch or none.
+[[triggers]]
+id = "t_spell_16_torch"
+when = { test = "at_least", subject_kind = "skill_level", id = "spellcraft", value = 16 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "lamps_down", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_12h", value = 1 },
+]
+outcome = { modifiers = [{ target = "side", id = "lift", kind = "mul_bp", amount_bp = 13334, source = "spellcraft_16_torch" }] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_pipe"
+text_key = "aim_pipe"
+after = { unlock_kind = "feature", id = "pipe_found" }
+until = { unlock_kind = "feature", id = "pipe_laid" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b28"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b28" }
+first = { keys = ["n_day_b28"] }
+catchup = { keys = ["j_b28_catchup"] }
+late = { keys = ["j_b28_late"] }
+
+[[subjects]]
+id = "s_n27_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n27", way = "joined" }
+first = { keys = ["j_n27_first"] }
+catchup = { keys = ["j_n27_catchup"] }
+
+[[subjects]]
+id = "s_n28_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n28", way = "joined" }
+first = { keys = ["j_n28_first"] }
+catchup = { keys = ["j_n28_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "pipe_found"
+
+[[features]]
+id = "pipe_laid"
+
+[[features]]
+id = "keeper_seen"
+
+[[features]]
+id = "pipe_10h"
+
+[[features]]
+id = "walker_set_down"
+
+[[features]]
+id = "r3_56h"
+
+[[features]]
+id = "keepers_met"
+
+[[features]]
+id = "pipe_6h"
+
+[[features]]
+id = "pipe_12h"
+
+[[features]]
+id = "spellcraft_16_torch"
+label_key = "feature_spellcraft_16_torch"
+
+# ---------- text ----------
+
+[beat_lines]
+X8 = ["l_x8_1"]
+X9 = ["l_x9_1"]
+X10 = ["l_x10"]
+B28 = ["l_b28_1"]
+
+[line_kinds]
+l_x8_1 = "story"
+l_x8_2 = "story"
+l_p7_shown = "story"
+l_x9_1 = "story"
+l_x9_2 = "story"
+l_bedesman_down = "story"
+l_steam_1 = "story"
+l_steam_2 = "story"
+l_steam_food = "story"
+l_steam_build = "story"
+l_kept_o_steam_food = "story"
+l_kept_o_steam_build = "story"
+l_x10 = "story"
+l_b28_1 = "story"
+l_b28_2 = "story"
+l_b28_3 = "story"
+l_b28_4 = "story"
+l_b28_5 = "story"
+l_j_trench_yes = "story"
+l_j_trench_no = "story"
+l_echo_j_trench_no = "story"
+l_trench = "story"
+
+[text]
+l_x8_1 = "a warm glass pipe in the rock, thick as a thigh."
+l_x8_2 = "Lucy knocks the pipe. somebody has to dig a trench."
+l_p7_shown = "the trench wants stone, iron and charwood."
+c_forge_pipe = "Lay the pipe"
+up_forge_pipe = "the heat brought up to the yard"
+l_x9_1 = "a stone frame, bone-jointed, at a gallery mouth."
+l_x9_2 = "the frame's lantern head turns after a lamp."
+l_bedesman_down = "at the burning the bedesman stalls at the names, and doesn't eat."
+o_steam = "A woman and her husband have walked down from the north. Where do they work first?"
+a_steam_food = "To the food"
+a_steam_build = "To the building"
+a_steam_food_cost = "{pct} the beds, {pct_b} smoked at the table"
+a_steam_build_cost = "{pct} all digging, {pct_b} smoked at the table"
+l_steam_1 = "a woman and her husband, down from the north."
+l_steam_2 = "{n27} talks of the cold like a neighbour. {n28} holds her arm."
+l_steam_food = "{n27} and {n28} go to the beds."
+l_steam_build = "{n27} and {n28} go down to dig."
+l_kept_o_steam_food = "{n27} turns the beds like peat. the rows thicken."
+l_kept_o_steam_build = "{n28} digs by feel, in the dark or out of it."
+lane_n27 = "The peat-cutter's hands"
+lane_n27_named = "{n27}'s hands"
+name_n27 = "Sybil"
+lane_n28 = "The husband's hands"
+lane_n28_named = "{n28}'s hands"
+name_n28 = "Ralph"
+j_n27_first = "{n27} walked down from the north toward the steam. she cut peat there"
+j_n27_catchup = "{n27} came down from the north"
+j_n28_first = "{n28} walked down from the north with his wife, a hand on her shoulder"
+j_n28_catchup = "{n28} came down from the north with his wife"
+l_x10 = "the stone thing sets a walker back outside like a dropped tool."
+c_into_gallery = "Go into the gallery"
+up_into_gallery = "what's past the stone things"
+l_b28_1 = "into the gallery: you, {tracker}, two walkers."
+l_b28_2 = "the stone things go for all three."
+l_b28_3 = "the stone things step round you like a clerk round a docketed crate."
+l_b28_4 = "one scratches a mark on a slate each time."
+l_b28_5 = "{tracker} goes up in the cage over a walker's shoulder."
+e_keeper_title = "Stone things"
+n_keeper_1 = "a frame of dressed stone with bone at the joints and a lantern for a head. it stands at a gallery mouth"
+n_keeper_2 = "one carries a slate"
+o_j_trench = "Lucy says somebody has to dig the pipe's trench across the yard."
+a_j_trench_yes = "I'll dig it"
+l_j_trench_yes = "you take a spade out to the yard."
+l_j_trench_no = "Lucy goes looking for a digger."
+l_echo_j_trench_no = "someone dug the trench. the pipe goes faster."
+c_trench = "Dig the trench"
+up_trench = "the pipe's trench dug, and stones turned up digging it"
+l_trench = "a trench across the yard, stones heaped by it."
+pays_for_17_reap = "{pct} foraging speed, {pct_b} reaping speed"
+feature_spellcraft_16_torch = "Torches hung right"
+pays_spell_16_torch = "{pct} spellcraft speed, {pct_b} the lift head's strength"
+aim_pipe = "bring the heat up to the yard."
+n_day_b28 = "went into a gallery with the tracker. the stone things went for everyone but me. one marked a slate each time"
+j_b28_catchup = "the gallery was gone into"
+j_b28_late = "stone things stand in the galleries"

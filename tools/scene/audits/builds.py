@@ -76,11 +76,12 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "forge_pipe"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
-(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `bind_book` is a book handed to a person, which the journal shows, not
-the camp."""
+(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `forge_pipe` runs up from under the far hill,
+and the scene draws the forge it feeds, not the pipe (week-six.md, Art); `bind_book` is a book handed to a person, which
+the journal shows, not the camp."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
 """Builds with no scene state today, held so the check stays on for the rest: may only shrink."""
