@@ -37,10 +37,10 @@ compared (a chapter's own moves are closures, equal only to themselves)."""
 
 
 def engine_digest() -> str:
-    """A hex sha256 of the engine's source (it imports nothing but itself)."""
+    """A hex sha256 of the engine's source (it imports nothing but itself), in the form keys.py hashes it."""
     code = hashlib.sha256()
     for f in sorted((APP / "ashfall_app" / "engine").rglob("*.py")):
-        code.update(f.name.encode() + b"\0" + f.read_bytes())
+        code.update(f.name.encode() + b"\0" + keys.form(f))
     return code.hexdigest()
 
 

@@ -2,11 +2,14 @@
 route plays from S4's visit to B14's, the edge of written content; B13 lands on the calendar; away from the chapter's
 end no gathered store loses over half its making to its cap; every chip shown has a cure; the babysitter ends no
 further ahead than the whenever player from the visit before S4's to an hour past B14; and typical's save at day
-twelve's end, written under the rules without day fifteen, loads under today's and plays on with nobody deciding. The
+twelve's end, written under the rules without day fifteen, loads under today's and plays on with nobody deciding,
+keeping its chore rules past the turn, where they fire nothing once their chips are gone. The
 rhythm is the readouts' (test_weektwo_readouts.py). Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
-from ashfall_app.engine import CardId, Order, StoreId, TapCard, units
+from ashfall_app.engine import CardId, ChipId, Order, StoreId, TapCard, advance, units
+from ashfall_app.engine.loop.work import completions
+from ashfall_app.engine.unlocks.gates import shown_chips
 from ashfall_app.engine.loop.rates import store_value
 from tests.daythree.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
@@ -19,7 +22,10 @@ pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
 B13_S = 336 * 3600
 CHORES = {CardId(c) for c in ("clear_roofs", "n2_clear_roofs", "peg_flaps", "n1_peg_flaps")}
-"""The last season's chore cures, whose rules B13 retires."""
+"""The last season's chore cures, whose rules B13 keeps (D-259)."""
+CHIPS = (ChipId("ash_laden"), ChipId("draughty"))
+SETTLED_S = B13_S + 6 * 3600
+"""Past the hour B13's wind takes the roofs' ash, and the flaps' rule its last pegging."""
 
 
 def chore_rules(orders: tuple[Order, ...]) -> list[CardId]:
@@ -34,7 +40,11 @@ def test_a_save_from_day_twelves_end_loads_under_day_fifteen_and_plays_on(rebase
     assert fired(r.later, rules3(), "t_b13") and fired(r.later, rules3(), "t_frost"), "B13 and T1 land on the calendar"
     assert store_value(r.later, clock) >= units(18), "the season's clock runs from B13, past T2's"
     assert chore_rules(r.loaded.orders), "the save carried a chore rule into the turn"
-    assert chore_rules(r.later.orders) == [], "the turn retired the last season's chore rules"
+    assert chore_rules(r.later.orders) == chore_rules(r.loaded.orders), "the turn keeps the last season's chore rules"
+    settled = advance(r.loaded, rules3(), max(r.loaded.time, SETTLED_S))
+    on = advance(r.loaded, rules3(), max(r.later.time, SETTLED_S + 24 * 3600))
+    assert not set(CHIPS) & set(shown_chips(settled, rules3())), "the chores' chips are gone once the turn has settled"
+    assert [completions(on, rules3(), c) for c in sorted(CHORES)] == [completions(settled, rules3(), c) for c in sorted(CHORES)]
     assert not fired(r.later, rules3(), "t_walls"), "the hall waits for its order card"
 
 

@@ -3,11 +3,14 @@ route plays from T13's visit to B19's, week four's first chapter and the edge of
 at T13 and B18 lands at its first finish after the turn; B19 waits on its count and both its clocks; a route that takes
 rules writes the film's chip rule, which no order card offers; every chip shown has a cure; the babysitter ends level
 with the whenever player from the visit before T13's to an hour past B19; and typical's save at day nineteen's end,
-written under the rules without day twenty-two, loads under today's and plays on with nobody deciding. The rhythm is the
+written under the rules without day twenty-two, loads under today's and plays on with nobody deciding, keeping its frost
+rules past the turn, where they fire nothing once the rime is gone. The rhythm is the
 readouts' (test_weektwo_readouts.py). Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
-from ashfall_app.engine import CardId, ChipId, Order, TapCard
+from ashfall_app.engine import CardId, ChipId, Order, TapCard, advance
+from ashfall_app.engine.loop.work import completions
+from ashfall_app.engine.unlocks.gates import shown_chips
 from tests.daythree.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.player import DayTwoPlayer
@@ -23,6 +26,14 @@ B19_CLOCK_S = TURN_S + 30 * 3600
 PACE_S = 3 * 3600
 """B19's two clocks: the season's thirtieth hour, and three hours after I4."""
 TOOL_ROUTES = ("typical", "sharp", "whenever")
+FROST_CURES = {CardId(c) for c in ("cover_beds", "n3_cover_beds", "warm_beds")}
+"""The Clear's chore cures, whose rules I1 keeps (D-259)."""
+THAWED_S = TURN_S + 2 * 3600
+"""Past the hour I1's thaw takes the rime."""
+
+
+def frost_rules(orders: tuple[Order, ...]) -> list[CardId]:
+    return [o.then.card for o in orders if isinstance(o.then, TapCard) and o.then.card in FROST_CURES]
 
 
 def test_a_save_from_day_nineteens_end_loads_under_day_twenty_two_and_plays_on(rebased_nineteen: Rebased):
@@ -30,6 +41,13 @@ def test_a_save_from_day_nineteens_end_loads_under_day_twenty_two_and_plays_on(r
     assert fired(r.before, rules19(), "t_t13"), "the replay under day nineteen's rules reached T13"
     assert fired(r.loaded, rules3(), "t_walk_shown"), "the walk shows at the load, T13 behind it"
     assert fired(r.later, rules3(), "t_i1"), "the season turns a day on"
+    assert frost_rules(r.loaded.orders), "the save carried a frost rule into the turn"
+    assert frost_rules(r.later.orders) == frost_rules(r.loaded.orders), "the turn keeps the Clear's chore rules"
+    thawed = advance(r.loaded, rules3(), max(r.loaded.time, THAWED_S))
+    on = advance(r.loaded, rules3(), max(r.later.time, THAWED_S + 24 * 3600))
+    assert ChipId("frosted") not in shown_chips(thawed, rules3()), "the frost's chip is gone once the rime has thawed"
+    assert [completions(on, rules3(), c) for c in sorted(FROST_CURES)] == \
+        [completions(thawed, rules3(), c) for c in sorted(FROST_CURES)]
     assert not fired(r.later, rules3(), "t_b18"), "B18 waits on a walk, which nobody set out on"
 
 

@@ -316,7 +316,7 @@ def inputs(p: DayTwoPlayer, end: int, start: str | None) -> str:
     engine (which imports nothing but itself) and of the replay's own functions."""
     code = sha256(ends.engine_digest().encode())
     for fn in (replayed, as_then, known, checkpoint, written):
-        code.update(getsource(fn).encode())
+        code.update(keys.python_form(getsource(fn)).encode())
     log: list[Json] = [[at, verb_to_json(verb)] for at, _, verb in p.decisions if at <= end]
     begun = None if start is None else sha256(start.encode()).hexdigest()
     return sha256(canonical({"until": end, "decisions": log, "code": code.hexdigest(), "from": begun}).encode()).hexdigest()

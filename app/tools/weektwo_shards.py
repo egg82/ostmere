@@ -64,7 +64,9 @@ SHARDS: dict[str, frozenset[str]] = {
     "thirtysix": frozenset({"thirtysix"}),
     "thirtysix-typical-b": frozenset({"thirtysix-typical-b"}),
     "thirtysix-whenever-b": frozenset({"thirtysix-whenever-b"}),
-    "makers": frozenset({"makers"}),
+    "makers-typical": frozenset({"makers-typical"}),
+    "makers-sharp": frozenset({"makers-sharp"}),
+    "makers-whenever": frozenset({"makers-whenever"}),
 }
 NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
                           "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
@@ -84,14 +86,17 @@ shards are split the same way, unmeasured, since the goals walk and the pacing r
 written content. The nightly
 plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
-WHOLE_GAME = frozenset({"makers"})
+WHOLE_GAME = frozenset({"makers-typical", "makers-sharp", "makers-whenever"})
 """The shards whose readouts read the whole game, not one chapter: a pull request's smoke plan plays them from the start where
-the change is one every chapter reads (tools/pr_plan.py `whole_game`, CI's `playthrough-whole-game`), since no chapter's
-slice does. They play from the start because the base's saved ends are older than the change, so a play is its whole chain
-(week one to day twelve) plus its readout, and the job's wall time is its longest play's sum, not the saved-ends 136 s the
-nightly measures. Measured on main's pushes, a route's test call under three parallel plays: typical 265 s, sharp 256 s,
-whenever 181 s, a 306 s job when it passed and cut off at 6 minutes on half the runs. The job waits on `changes` alone,
-which leaves it 8 minutes in the 10-minute chain, where a `playthrough-slice` job after `slice` has 6."""
+the change is one every chapter reads (tools/pr_plan.py `whole_game`, CI's `playthrough-whole-game`, one job per shard),
+since no chapter's slice does. They play from the start because the base's saved ends are older than the change, so a play
+is its whole chain (week one to day twelve) plus its readout, and a job's wall time is its play's, not the saved-ends 136 s
+the nightly measures. One route per shard, since a route's test is one play that cannot be split: with the three routes
+in one job its test calls took 280-412 s (#586) and the job 7.5-8 minutes of its 8, three plays on a runner's four vCPUs;
+alone, a play ran about 1.5 times as fast as with the other two on four vCPUs of two cores, each test about 70% chain and
+30% readout.
+A job waits on `changes` alone, which leaves it 8 minutes in the 10-minute chain, where a `playthrough-slice` job after
+`slice` has 6."""
 ENV = "WEEKTWO_SHARD"
 SLICE = "WEEKTWO_SLICE"
 FILES = "WEEKTWO_FILES"
