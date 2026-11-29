@@ -29,11 +29,11 @@ one, or a base without keys, gets the smoke instead: the day-eight plays of the 
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
 `playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
 dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. A red
-nightly holds the next release (`release` fails while the last completed nightly on `main` failed), unless it is red
-only because readouts differ: each readout job records whether its tests passed and which readouts changed
-(`.github/actions/readout-verdict`), `ci-ok` turns those into `readouts_only` (`app/tools/nightly_verdict.py`; a job with
-no verdict or a failed test is a real failure), and the nightly's `refresh-readouts` job uploads the `nightly-verdict`
-`release` reads and opens one pull request with the pulled files from a branch named for the run
+nightly holds the next release: `release` holds only while the last completed nightly on `main` failed (a failed test
+or a failed refresh push). A readout that differs never fails a job on any event: each readout job records which
+readouts changed (`.github/actions/readout-verdict`), `ci-ok` turns those into `drift` (`app/tools/nightly_verdict.py`),
+and when the nightly's full run is green and `drift` is true, `refresh-readouts` pulls them and opens one pull request
+from a branch named for the run
 (`bot/readout-refresh-<run id>`), closing any older refresh pull request: GITHUB_TOKEN may not update a branch in a way
 that changes workflow files, so a force-push over an older branch fails once main's workflows have moved. That pull
 request is made with GITHUB_TOKEN, so it runs no CI until the orchestrator closes and reopens it. Otherwise dispatch Nightly on
@@ -79,8 +79,8 @@ calls a model.
 A readout that differs from its committed text is uploaded as a `readouts-new-*` artifact by the job that played it
 (`.github/actions/readout-differs`, `app/tools/nightly_verdict.py report`). On a pull request or a push to `main` the job
 stays green: the files and the pull command are listed in the job summary, and the orchestrator reads the diff before
-merging (a push that failed would hold the release until the nightly's refresh merged). In the nightly and a manual
-dispatch the same step fails the job, which is what starts the refresh pull request. A failed test fails the job on every event.
+merging. The step lists the readouts and
+never fails the job, on every event. A failed test fails the job on every event.
 `python -m tools.readouts_pull <run-id>` (from `app/`) copies a run's readouts into `app/tests/readouts/`.
 Pull requests do not commit readouts and nothing refreshes them locally: the nightly refreshes main's in its own pull
 request, so they lag by up to a day. A default pull request produces the readouts of the chapters it touches; tests that
