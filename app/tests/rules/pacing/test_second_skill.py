@@ -1,4 +1,4 @@
-"""A second magic skill opening on its first card (week-three-plan item 10), on fixtures/secondskill.toml merged after the
+"""A second magic skill opening on its first card (week-three-plan item 10), on fixtures/season/secondskill.toml merged after the
 shipped chapters with a level marker and its paying trigger per level added here. The skill arrives with a trigger's outcome
 and its first card is a hands card that cures a chip; the per-skill checks (tests/rules/pacing/test_level_pays.py,
 tests/dayone/pacing/growth.py) read the new row without any change to them, and two order cards on one chip load."""
@@ -10,10 +10,11 @@ import pytest
 from ashfall_app.engine import Rules, UnlockKind
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.pacing.growth import runaway
-from tests.rules.play.blank_levels import blank_lines, mixed_skills, top_level, unmarked_levels
+from tests.shipped_ruleset import ShippedRuleset
+from tests.rules.play.readouts.blank_levels import blank_lines, mixed_skills, top_level, unmarked_levels
 from tests.rules.pacing.test_level_pays import unpaid_markers
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "secondskill.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "secondskill.toml"
 LORE = "t_lore"
 
 
@@ -27,27 +28,27 @@ def rows(top: int, skip: int | None = None, unpaid: int | None = None) -> str:
     return "\n".join(out)
 
 
-def loaded(shipped: Opening, skip: int | None = None, unpaid: int | None = None, old: str = "", new: str = "") -> tuple[Opening, Rules]:
-    top = top_level(to_rules(shipped))
+def loaded(shipped: ShippedRuleset, skip: int | None = None, unpaid: int | None = None, old: str = "", new: str = "") -> tuple[Opening, Rules]:
+    top = top_level(shipped.rs.rules)
     text = FIXTURE.read_text().replace(old, new, 1) if old else FIXTURE.read_text()
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / FIXTURE.name
         path.write_text(text.replace("\n[text]\n", "\n" + rows(top, skip, unpaid) + "\n[text]\n", 1))
-        o = merge_chapters(shipped, (path,))
+        o = merge_chapters(shipped.opening, (path,))
     return o, to_rules(o)
 
 
 @pytest.fixture(scope="module")
-def variants(shipped_opening: Opening) -> dict[str, tuple[Opening, Rules]]:
+def variants(shipped_ruleset: ShippedRuleset) -> dict[str, tuple[Opening, Rules]]:
     """Each variant is merged once onto the session's shipped opening, in setup."""
-    return {"": loaded(shipped_opening), "skip": loaded(shipped_opening, skip=7), "unpaid": loaded(shipped_opening, unpaid=7)}
+    return {"": loaded(shipped_ruleset), "skip": loaded(shipped_ruleset, skip=7), "unpaid": loaded(shipped_ruleset, unpaid=7)}
 
 
 @pytest.fixture(scope="module")
-def refused(shipped_opening: Opening) -> str:
+def refused(shipped_ruleset: ShippedRuleset) -> str:
     """The loader's refusal of an order card naming a card that is not there."""
     try:
-        loaded(shipped_opening, old='tap_card = "t_charm"', new='tap_card = "t_missing"')
+        loaded(shipped_ruleset, old='tap_card = "t_charm"', new='tap_card = "t_missing"')
     except ValueError as e:
         return str(e)
     return ""

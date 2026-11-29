@@ -3,7 +3,7 @@ draw order: the ash back on the hall's roof, and the two moments the chapter's l
 clock. Every condition names an id from that chapter, so nothing here shows before day twenty-nine. The Drift's grade is
 in frame/grades.py; its falling ash is week two's layer, back on the store the turn refills.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from audits.builds import ROOFED

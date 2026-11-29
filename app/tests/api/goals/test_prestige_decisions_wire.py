@@ -14,7 +14,6 @@ from ashfall_app.api.player.save_routes import answered
 from ashfall_app.api.service import Game
 from ashfall_app.rules.prestige import NodeChangeEntry, NodeEntry
 from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
 from tests.engine.prestige.test_prestige_impl import A, GATHER, H, RULES, START
 from tests.shipped_ruleset import ShippedRuleset
 
@@ -40,8 +39,8 @@ def test_neither_is_an_order_or_queue_verb(verb: dict[str, str]):
         ORDER_VERB.validate_python(verb)
 
 
-def test_a_refused_prestige_is_422_invalid_decision_naming_why(shipped_opening: Opening):
-    game = Game(shipped_opening, ruleset(shipped_opening, "test", 1))
+def test_a_refused_prestige_is_422_invalid_decision_naming_why(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
+    game = shipped_ruleset.game_of(shipped_opening)
     with pytest.raises(GameError) as found:
         with answered(game):
             e.decide(START, RULES, H, e.Prestige(GATHER, A))

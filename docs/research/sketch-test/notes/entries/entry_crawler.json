@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "feeler", "required": true, "text": ["feeler tip,", "ringed, hairy"]},
+  {"kind": "study", "id": "foot", "required": true, "text": ["foot, hooked"]},
+  {"kind": "label", "anchor": [150, 358], "text": ["no eyes,", "pits only"]},
+  {"kind": "label", "anchor": [310, 290], "text": ["shell in 4 plates"]},
+  {"kind": "label", "anchor": [40, 410], "text": ["feelers held", "out ahead"]}
+]

@@ -3,7 +3,7 @@ order: Y8's morning at the hall (the bar that shut the larder's door leaning on 
 the latch's last stage, the cat on the hall's ridge (`ridge:cat`, Y11's visit), and SL40's n3 at the racks. Every
 condition names an id from that chapter, so nothing here shows before day thirty-one.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from day_four.dayfour_poses import N3

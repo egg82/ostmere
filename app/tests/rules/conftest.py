@@ -4,6 +4,7 @@ indirect=True)`; `an_after_end` likewise with after_end_plays()."""
 import pytest
 
 from tests.rules.play.afterend import AfterEnd, AfterEndPlayer
+from tests.rules.play.playthrough import opening_rules
 from tests.rules.play.routes import EagerForager, after_end, eager, route
 from tests.plays import mark_plays
 
@@ -13,6 +14,13 @@ PLAYS = frozenset({"typical", "by_hand", "fireback_first", "eager_forager", "a_r
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     mark_plays(items, PLAYS, None)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def the_opening_loaded() -> None:
+    """The content every play reads, loaded in a fixture of its own: the first playthrough to run pays the load, and
+    only a fixture that is not a play is guarded apart from the test (tests/time_gate.py)."""
+    opening_rules()
 
 
 @pytest.fixture(scope="session")

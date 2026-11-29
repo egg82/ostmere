@@ -6,18 +6,17 @@ import pytest
 from ashfall_app.api.world.content_models import Content, OfferInfo
 from ashfall_app.api.world.line_causes import line_infos
 from ashfall_app.api.world.line_models import WhenCause
-from ashfall_app.api.service import Game
 from ashfall_app.engine import new_save
 from ashfall_app.engine.offers.answershifts import answer_shifts
 from ashfall_app.rules.checks.cards.ask_checks import check_asks
 from ashfall_app.rules.entries.offer_entries import OfferEntry
 from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def served(shipped_opening: Opening) -> dict[str, OfferInfo]:
-    content: Content = Game(shipped_opening, ruleset(shipped_opening, "dev", 1)).content()
+def served(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> dict[str, OfferInfo]:
+    content: Content = shipped_ruleset.game_of(shipped_opening).content()
     return {x.offer: x for x in content.offer_infos}
 
 
@@ -87,11 +86,11 @@ def test_an_asker_named_twice_fails(shipped_opening: Opening) -> None:
         check_asks(planted(shipped_opening, askers=[lane, lane]))
 
 
-def test_an_answers_shifts_line_up_with_its_changes(shipped_opening: Opening) -> None:
+def test_an_answers_shifts_line_up_with_its_changes(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> None:
     """OfferAnswer.shifts has one entry per AnswerInfo.change_bp, which the page reads slot by slot."""
-    rs = ruleset(shipped_opening, "dev", 1)
+    rs = shipped_ruleset.rs
     r, save = rs.rules, new_save(rs.rules)
-    served = {a.answer: a for x in Game(shipped_opening, rs).content().offer_infos for a in x.answers}
+    served = {a.answer: a for x in shipped_ruleset.game_of(shipped_opening).content().offer_infos for a in x.answers}
     checked = 0
     for o in r.offers:
         for a in o.answers:

@@ -33,7 +33,7 @@ def rebase(text: str, rules: Rules) -> Save:
     """The save `text` holds, under `rules`: decode(text, rules) when it was written under them; otherwise upgraded,
     what these rules lack dropped, reshaped and its instant resolved with evaluation (engine/design/, "Rebase").
     StateFormatError for a text no encode gave."""
-    return _rebased(text, rules, ignore)[1]
+    return rebased(text, rules, ignore)[1]
 
 
 def rebase_logged(text: str, rules: Rules) -> Step:
@@ -41,11 +41,11 @@ def rebase_logged(text: str, rules: Rules) -> Step:
     order's latch that the instant turned, a rule an outcome installed included: design/people/townsfolk.txt, "Rebase" in part
     "TOWNSFOLK, INSTALLED RULES AND OFFERS") and how many ids of each kind it dropped."""
     lines, emit = recorder()
-    before, after, gone = _rebased(text, rules, emit)
+    before, after, gone = rebased(text, rules, emit)
     return Step(after, numbered(lines), rule_changes=rule_changes(before, after, rules), dropped=gone.counts())
 
 
-def _rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
+def rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
     """The save before step 6 (the reshaped save, or the decoded one), the result, and what was dropped."""
     envelope = _read(text)
     if envelope.get("format") == FORMAT and envelope.get("rules") == rules_digest(rules):

@@ -2,7 +2,7 @@
 wood) and the wolf that sits at the edge of the light. Pieces are Time Fantasy's: the shelves are day eight's (the cave
 plants'), the wolf week 1's Monsters wolf in its seated back view, a lighter grey than the pack. Drawn are the claw
 marks, which the kit has none of.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import random

@@ -151,7 +151,16 @@ def thirty_eight(in_b: dict[str, str]) -> list[ParameterSet]:
 
 
 THIRTY_EIGHT_ROUTES = thirty_eight({"whenever": "thirtyeight-whenever-b"})
-THIRTY_EIGHT_PACING = thirty_eight({"typical": "thirtyeight-typical-b", "whenever": "thirtyeight-whenever-b"})
+
+
+def thirty_nine(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day thirty-nine's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("thirtynine", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+THIRTY_NINE_ROUTES = thirty_nine({"whenever": "thirtynine-whenever-b"})
+THIRTY_NINE_PACING = thirty_nine({"typical": "thirtynine-typical-b", "whenever": "thirtynine-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -174,7 +183,12 @@ def test_a_day_thirty_eight_route_readout_is_reported(week_days: Days, name: str
     rs.check(f"weektwo-thirtyeight-{name}", report.route_text("thirtyeight", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", THIRTY_EIGHT_PACING, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", THIRTY_NINE_ROUTES, indirect=["week_days"])
+def test_a_day_thirty_nine_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-thirtynine-{name}", report.route_text("thirtynine", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", THIRTY_NINE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -288,3 +302,10 @@ def test_day_thirty_eights_visit_readout_is_reported(thirtyeight_counts: Counts,
     assert len(thirtyeight_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-thirtyeight", chapter_text("thirtyeight", thirtyeight_counts[1], thirtyeight_marks,
                                                  cap_lines(thirtyeight_counts[0], verdicts.CHAPTERS["thirtyeight"])))
+
+
+@pytest.mark.weektwo_shard("thirtynine-typical-b")
+def test_day_thirty_nines_visit_readout_is_reported(thirtynine_counts: Counts, thirtynine_marks: dict[str, str]):
+    assert len(thirtynine_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-thirtynine", chapter_text("thirtynine", thirtynine_counts[1], thirtynine_marks,
+                                                cap_lines(thirtynine_counts[0], verdicts.CHAPTERS["thirtynine"])))

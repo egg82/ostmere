@@ -260,6 +260,15 @@
       "wounds": []
     },
     {
+      "card": "n1_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_walk_seams",
       "makes": [
         "ore",
@@ -822,6 +831,15 @@
       "wounds": []
     },
     {
+      "card": "n2_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_walk_seams",
       "makes": [
         "ore",
@@ -1180,6 +1198,15 @@
       "wounds": []
     },
     {
+      "card": "g_field_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_walk_seams",
       "makes": [
         "ore",
@@ -1500,6 +1527,15 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -2379,6 +2415,15 @@
       "wounds": []
     },
     {
+      "card": "n5_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_walk_seams",
       "makes": [
         "ore",
@@ -2777,6 +2822,15 @@
       "wounds": []
     },
     {
+      "card": "n7_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_walk_seams",
       "makes": [
         "ore",
@@ -3149,6 +3203,15 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -4065,6 +4128,15 @@
       "wounds": []
     },
     {
+      "card": "n10_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_walk_seams",
       "makes": [
         "ore",
@@ -4421,6 +4493,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -4785,6 +4866,15 @@
       "wounds": []
     },
     {
+      "card": "n8_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_walk_seams",
       "makes": [
         "ore",
@@ -5141,6 +5231,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -5567,6 +5666,15 @@
       "wounds": []
     },
     {
+      "card": "n13_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_walk_seams",
       "makes": [
         "ore",
@@ -5766,6 +5874,15 @@
       "wounds": []
     },
     {
+      "card": "g_road_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_walk_seams",
       "makes": [
         "ore",
@@ -5918,6 +6035,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -6082,6 +6208,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -6290,6 +6425,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
       ],
       "wounds": []
     },
@@ -6718,6 +6862,47 @@
       ],
       "takes": [],
       "wounds": []
+    },
+    {
+      "card": "dress_wound",
+      "makes": [],
+      "takes": [
+        "roots",
+        "mend"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "bind_forge",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "iron_pins",
+      "makes": [],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "iron_gate",
+      "makes": [],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "carry_water",
+      "makes": [],
+      "takes": [
+        "mend"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -6871,6 +7056,20 @@
         },
         "value": 43200000,
         "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
+    },
+    {
+      "chip": "laid_up",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "mend"
+        },
+        "value": 3600000,
+        "release": 3600000,
         "value_of_cap": false,
         "release_of_cap": false
       }
@@ -7147,7 +7346,8 @@
     {
       "store": "arrivals",
       "made_by": [
-        "palisade"
+        "palisade",
+        "bind_forge"
       ]
     },
     {
@@ -8434,6 +8634,22 @@
       "made_by": []
     },
     {
+      "store": "mend",
+      "made_by": []
+    },
+    {
+      "store": "mend_clock",
+      "made_by": []
+    },
+    {
+      "store": "forge_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_42",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -8506,6 +8722,14 @@
       "made_by": []
     },
     {
+      "store": "echo_o_book_make_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_o_book_later_clock",
+      "made_by": []
+    },
+    {
       "store": "echo_j_drag_marks_no_clock",
       "made_by": []
     },
@@ -8555,6 +8779,10 @@
     },
     {
       "store": "echo_j_trench_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_tracker_water_no_clock",
       "made_by": []
     },
     {

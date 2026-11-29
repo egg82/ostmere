@@ -1,4 +1,4 @@
-"""A working's chain on the wire (api/contract/fights/spells.txt, "SPELLS"), on tests/rules/fixtures/chains.toml merged onto the
+"""A working's chain on the wire (api/contract/fights/spells.txt, "SPELLS"), on tests/rules/fixtures/fights/chains.toml merged onto the
 opening: the content's chain and group, the view's reach and chained tally, and one LogLine per link in the Step that
 carries the completion. The length itself is the engine's (tests/engine/combat/test_chains_impl.py)."""
 from dataclasses import replace
@@ -13,7 +13,7 @@ from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from ashfall_app.saves.interface import Played
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "chains.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "fights" / "chains.toml"
 JUMP, PROWL = e.CardId("t_jump"), e.ActionId("t_prowl")
 
 

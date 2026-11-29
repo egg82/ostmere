@@ -5,7 +5,7 @@ end's log ends, under its ridge beam, a band of its shingles and its eave, in th
 a course of the Ashlands' stones, as the hut does. The hearth shows as Farm and Fort's stone chimney through the hall's
 roof at its right end, the beds as Farm and Fort's wheat at three of its growth stages on her turned ground. Nothing is
 drawn.
-Story spoilers (content/team/week-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import random

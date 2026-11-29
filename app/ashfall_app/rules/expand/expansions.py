@@ -1,5 +1,5 @@
 """The loader's expansions of authored fields into ordinary entries, in the order they run. The one pipeline the loader
-and a test's own merge (tests/rules/play/edited.py) both call, so an expansion added here reaches both."""
+and a test's own merge (tests/rules/play/variants/edited.py) both call, so an expansion added here reaches both."""
 from typing import TYPE_CHECKING
 
 from ..casts import with_cast_picks

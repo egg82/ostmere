@@ -2,17 +2,16 @@
 its LaneInfo, and a text's slot naming a lane must name one with a name_key; a digit in a slot's name is not a number."""
 import pytest
 
-from ashfall_app.api.service import Game
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.text.name_checks import SLOT
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def everything() -> Opening:
-    """Every chapter, those in writing too, loaded once for the module: each chapter adds to the load."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def everything(shipped_opening: Opening) -> Opening:
+    """Every chapter, those in writing too: the session's shipped opening while none is in writing."""
+    return load_opening(chapters=(*CHAPTERS, *IN_WRITING)) if IN_WRITING else shipped_opening
 
 
 def with_text(o: Opening, **text: str) -> Opening:
@@ -22,7 +21,7 @@ def with_text(o: Opening, **text: str) -> Opening:
 def test_every_person_who_joins_has_a_name_and_their_named_label_is_theirs(everything: Opening):
     o = everything
     named = {x.id: x for x in o.lanes if x.name_key is not None}
-    assert set(named) == {"n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n27", "n28"}
+    assert set(named) == {"n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n26", "n27", "n28"}
     for lane in named.values():
         assert lane.name_key is not None and o.text[lane.name_key]
         assert o.text[lane.later_labels[-1].label_key] == "{%s}'s hands" % lane.id
@@ -52,9 +51,8 @@ def test_no_lane_label_shows_a_raw_slot(everything: Opening):
     assert [k for k in labels if raw(o.text[k])] == []
 
 
-def test_the_content_serves_each_lanes_name_key(shipped_opening: Opening):
-    o = shipped_opening
-    infos = {x.lane: x.name_key for x in Game(o, ruleset(o, "test", 1)).content().lane_infos}
+def test_the_content_serves_each_lanes_name_key(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
+    infos = {x.lane: x.name_key for x in shipped_ruleset.game_of(shipped_opening).content().lane_infos}
     assert infos["n2"] == "name_n2" and infos["hands"] is None and infos["n1"] == "name_n1"
 
 

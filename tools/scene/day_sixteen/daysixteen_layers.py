@@ -1,4 +1,4 @@
-"""Days sixteen to nineteen's layers (content/team/week-three.md, Art; ids from
+"""Days sixteen to nineteen's layers (content/team/designs/week-three.md, Art; ids from
 app/ashfall_app/opening/{day_sixteen,day_nineteen}.toml), in the group build.py splices into its draw order: past the
 walls, the road's four states by its stages, its two over the top, and the cloths on its markers; and, in a group of its
 own behind the palisade, two grey wolves sat outside the gate in the dark from the season's threat step (`t_pack_clear`

@@ -1,7 +1,7 @@
 # Day twenty-five: from B20 (the wake at the stone) through I8 and the boar hunt, I9 and O-walkers, SL35, the
 # post's door and Camp 19, I10, O-widowers and Lucy's next jobs to B21, as data merged after day_twenty_three.toml
-# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-four.md, "Day
-# twenty-five"; numbers: content/team/week-four-numbers.md.
+# (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/designs/week-four.md, "Day
+# twenty-five"; numbers: content/team/numbers/week-four-numbers.md.
 version = 1
 end_feature = "bedesman_home"
 
@@ -638,6 +638,16 @@ id = "n23_eating"
 label_key = "action_n23_eating"
 costs = [{ store = "roots", items_per_hour = 1 }]
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_1"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 96 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_1"] }
+
 # ---------- the journal ----------
 
 # I8's day carries the first forgetting from the boar's own pool, so the hunt's notes count it as their first draw.
@@ -748,6 +758,7 @@ line_keys = ["l_kept_o_widowers_build"]
 modifiers = [{ target = "lane", id = "hands", kind = "mul_bp", amount_bp = 10300, source = "o_widowers_build" }]
 
 [line_kinds]
+l_book_1 = "story"
 l_kept_o_walkers_food = "story"
 l_kept_o_walkers_build = "story"
 l_kept_o_widowers_food = "story"
@@ -928,3 +939,4 @@ j_walkers_first = "four came in out of the fog, walking toward the light"
 j_walkers_catchup = "four more at the table"
 j_n23_first = "the bedesman kneels at every warm stone in the valley"
 j_n23_catchup = "the bedesman came along the road"
+l_book_1 = "{n13}'s book: the people here are kind. they ask for nothing."

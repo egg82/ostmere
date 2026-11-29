@@ -1,4 +1,4 @@
-"""Journal note sketch `house_2`, drawn to its brief in content/team/week-five.md ("Journal sketches"). Run:
+"""Journal note sketch `house_2`, drawn to its brief in content/team/designs/week-five.md ("Journal sketches"). Run:
 bash render.sh note_house_2 -> note_house_2_ink.png
 
 A note's sketch, not an entry's: small, wider than tall, no layout furniture and no words, the weights twice an

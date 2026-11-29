@@ -1,5 +1,5 @@
 """The loader's fights (combat-plan item 5): sides, threats and a `fight` table on cards and standing actions, tally
-stores, and the ramp as triggers, on fixtures/fights.toml merged onto the opening alone. Each refusal is the fixture
+stores, and the ramp as triggers, on fixtures/fights/fights.toml merged onto the opening alone. Each refusal is the fixture
 edited to break it, beside a control that loads. The planted slots for item 6's content checks sit at the end."""
 import tomllib
 from pathlib import Path
@@ -12,9 +12,9 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.chapters import merge
 from ashfall_app.rules.schema import OPENING, Chapter, Opening, load_opening, to_rules
-from tests.rules.play.fight_plants import PLANTS, Plant
+from tests.rules.play.variants.fight_plants import PLANTS, Plant
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights" / "fights.toml"
 TEXT = FIXTURE.read_text()
 HUNT_FIGHT = 'fight = { side = "t_hands", threat = "t_rats", lost = "t_lost_hunt", loses'
 

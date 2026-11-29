@@ -1,5 +1,5 @@
 """The states each of day two's text keys shows in, on the played routes: the source of the line writers' brief
-(content/team/day-two.md, "Line moments"). A line key's states are where its line fired; a label's (a card's, her row's,
+(content/team/designs/day-two.md, "Line moments"). A line key's states are where its line fired; a label's (a card's, her row's,
 the offer's and its answers', an aim's, the end card's, a level's pay) where it was on screen during a visit. A state is
 the route, day two's visit, present or on return, the story's clock (afternoon, evening, night, day 3), the builds
 done, the answer given and her task. A key with no state was never shown on any route played. Ids only."""

@@ -1,5 +1,5 @@
 """An offer whose second answer leaves the one-off on the Tasks list (docs/design/weeks/week-four-plan.md, item 3), on
-fixtures/unqueued.toml merged onto the opening alone: one answer queues the capped hands card and unlocks it, the other
+fixtures/offers/unqueued.toml merged onto the opening alone: one answer queues the capped hands card and unlocks it, the other
 only unlocks it; tapped later, its finish lands the feature as the queued one does. `gates_read_feature` names the
 feature later gates read: a gate reading the offer's answers instead, or a feature the card's finish does not unlock,
 fails the load by name."""
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "unqueued.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "unqueued.toml"
 OFFER, JOB, HEAP = OfferId("t_help"), CardId("t_job"), StoreId("t_heap")
 FEATURE = Unlock(UnlockKind.FEATURE, "t_job_done")
 NOW, LATER = AnswerId("t_help_now"), AnswerId("t_help_later")
@@ -97,3 +97,18 @@ def test_the_shipped_book_offer_is_one():
     assert book.gates_read_feature == ["book_given"]
     assert [[u.id for u in a.outcome.unlocks] for a in book.answers] == [["bind_book"], ["bind_book"]]
     assert [a.outcome.queues for a in book.answers] == [["bind_book"], []]
+
+
+ECHO = ('[offers.answers.outcome]\nunlocks = [{ unlock_kind = "card", id = "t_job" }]\n\n[[cards]]',
+        '[offers.answers.echo]\nafter_h = 6\nline_key = "t_l_echo"\nmodifier = { target = "lane", id = "hands", kind = "mul_bp", '
+        'amount_bp = 10300, source = "t_help_later" }\n[offers.answers.outcome]\nunlocks = [{ unlock_kind = "card", id = "t_job" }]'
+        '\n\n[[cards]]')
+ECHO_TEXT = ('[text]\n', '[line_kinds]\nt_l_echo = "story"\n\n[text]\nt_l_echo = "an echo"\nstore_moment_clock = "a clock"\n'
+             'action_moment_clock = "a clock"\n')
+
+
+def test_an_answers_own_echo_reads_it_and_loads(tmp_path: Path):
+    """The echo's start trigger reads the answer; it lands a line and a modifier and gates nothing, so it is exempt."""
+    o = load_with(edited(tmp_path, ECHO, ECHO_TEXT))
+    start = next(t for t in o.triggers if t.id == "t_echo_t_help_later_start")
+    assert start.when.unlock_kind == "answer" and start.when.id == "t_help_later"

@@ -52,7 +52,7 @@ GRADES["night_7"] = {**GRADES["night"], "when": "feature:night_7"}
 standing dusk action): the same grades again, later in the list so each wins over the day it follows."""
 GRADES["drift"] = {"when": "feature:drift", "filter": "brightness(0.74) saturate(0.72) contrast(1.14)",
                    "overlay": "rgba(104,66,30,0.30)", "ease_s": 40}
-"""The Drift, from B8 (content/team/week-two.md, Art): brown at noon, warm and dark, ash falling heavy (the ash itself is
+"""The Drift, from B8 (content/team/designs/week-two.md, Art): brown at noon, warm and dark, ash falling heavy (the ash itself is
 a layer). It comes on slowly, as dusk does; later in the list than week 1's last night, so it wins over it."""
 GRADES["dusk_12"] = {**GRADES["dusk"], "when": "action:night_12"}
 GRADES["night_12"] = {**GRADES["night"], "when": "store:night_12@20"}
@@ -72,7 +72,7 @@ GRADES["day_16"] = {**GRADES["clear"], "when": "store:clear_clock@18"}
 GRADES["dusk_21"] = {**GRADES["dusk"], "when": "action:night_21"}
 GRADES["night_21"] = {**GRADES["night_15"], "when": "store:night_21@20"}
 GRADES["day_22"] = {**GRADES["clear"], "when": "store:dawn_22@12"}
-"""Week three's Clear (content/team/week-three.md, Art), from B13 (`clear`): pale sun, cool, clean and hard, ending
+"""Week three's Clear (content/team/designs/week-three.md, Art), from B13 (`clear`): pale sun, cool, clean and hard, ending
 night 14. Nights 15 and 21 are a starry night colder than the Drift's: dusk at each night's standing action, night once
 its hidden clock has run its hour (day_fifteen.toml `night_15`, day_nineteen.toml `night_21`); night 15 ends at
 morning 16 (`clear_clock` 18) and night 21 at dawn 22's twelfth hour."""
@@ -83,7 +83,7 @@ GRADES["night_24"] = {**GRADES["night"], "when": "store:night_24@20"}
 GRADES["day_25"] = {**GRADES["still"], "when": "store:dawn_25@12"}
 GRADES["dusk_28"] = {**GRADES["dusk"], "when": "action:night_28"}
 GRADES["night_28"] = {**GRADES["night"], "when": "store:night_28@20"}
-"""Week four's Still (content/team/week-four.md, Art), from I1 (`still`): flat grey light, cool and close. Nights 24
+"""Week four's Still (content/team/designs/week-four.md, Art), from I1 (`still`): flat grey light, cool and close. Nights 24
 and 28 are the night grade, each the same way (day_twenty_three.toml `night_24`, day_twenty_seven.toml `night_28`);
 night 24 ends at dawn 25's twelfth hour, night 28 at week five's Drift, next in the list."""
 GRADES["drift_2"] = {**GRADES["drift"], "when": "feature:drift_two"}
@@ -94,7 +94,7 @@ GRADES["night_30"] = {"when": "store:night_30@20", "filter": "brightness(0.56) s
 GRADES["day_31"] = {**GRADES["drift"], "when": "store:dawn_31@12"}
 GRADES["dusk_35"] = {**GRADES["dusk_30"], "when": "action:night_35"}
 GRADES["night_35"] = {**GRADES["night_30"], "when": "store:night_35@20"}
-"""Week five's Drift (content/team/week-five.md, Art): week two's brown light from Y1 (`drift_two`) to week six's turn,
+"""Week five's Drift (content/team/designs/week-five.md, Art): week two's brown light from Y1 (`drift_two`) to week six's turn,
 later in the list than every earlier night so it wins over them. Nights 30 and 35 are the Drift's own dusk and night,
 warm dark rather than week one's blue, so the hall's light and the fire are the only warm points: dusk at each night's
 standing action, night once its hidden clock has run its hour (day_thirty.toml `night_30`, day_thirty_three.toml
@@ -107,6 +107,10 @@ GRADES["night_37"] = {**GRADES["night_15"], "when": "store:night_37@20"}
 GRADES["day_38"] = {**GRADES["clear"], "when": "store:clear_clock@558"}
 """Night 37 (D-258) as week three's Clear nights, from X5's standing action (day_thirty_seven.toml `night_37`); morning 38
 (`clear_clock` 558) ends it."""
+GRADES["dusk_42"] = {**GRADES["dusk"], "when": "action:night_42"}
+GRADES["night_42"] = {**GRADES["night_15"], "when": "store:night_42@20"}
+"""Night 42 (D-258), the week's last, as night 37, from dusk's standing action (day_thirty_nine.toml `night_42`); week
+seven's turn ends it."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

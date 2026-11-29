@@ -2,7 +2,7 @@
 order: I13's night, the town sat round the fire while the bedesman stands and says the names (`fire:names`; the
 bedesman's own pose is people_layers.py's). Its condition names that chapter's card.
 
-Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from cast.people_moments import NAMES_NIGHT

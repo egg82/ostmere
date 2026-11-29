@@ -8,7 +8,7 @@ from ashfall_app.engine import BP, CardId, Rules, Save
 
 BEATS_YAML = Path(__file__).resolve().parents[4] / "content" / "beats.yaml"
 TRIGGERED = {"H1": "t_night", "H2": "t_morning", "H6": "t_first_smoke", "H7": "t_prints"}
-"""Story ids that land when a trigger fires. H1's step is the night's start at the end (content/team/day-one.md, H1's
+"""Story ids that land when a trigger fires. H1's step is the night's start at the end (content/team/designs/day-one.md, H1's
 row), where the end lines pose its promise; its own lines follow on t_h1."""
 STEPS = {"A11": "sit_up", "A12": "look_out", "H3": "look_out", "A13": "set_snare", "H4": "set_snare",
          "A14": "look_over_camp", "H5": "look_over_camp",
@@ -16,7 +16,7 @@ STEPS = {"A11": "sit_up", "A12": "look_out", "H3": "look_out", "A13": "set_snare
          "B3": "take_stock"}
 """Story ids that land at a card's first completion."""
 STORY = ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "B3")
-"""Day one's beats in their authored order (content/team/day-one.md)."""
+"""Day one's beats in their authored order (content/team/designs/day-one.md)."""
 
 
 def landed(save: Save, rules: Rules) -> set[str]:

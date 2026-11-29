@@ -17,7 +17,7 @@ outcome = { line_keys = ["l_x8_1", "l_x8_2", "l_p7_shown"], unlocks = [{ unlock_
 # its order card (D-119). Its last stage and what follows are day thirty-nine's.
 [[cards]]
 id = "forge_pipe"
-site = { no_site = "the pipe comes up from the galleries under the far hill, off the scene, until the forge's art draws it" }
+site = { layer = "pipe_trench" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_forge_pipe"
@@ -94,8 +94,8 @@ joins = [
   { lane = "n28", mix = "town:camp", card = "g_field_reap", own_split = false },
 ]
 whereabouts = [
-  { person = "n27", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
-  { person = "n28", no_scene = "reaps with the field's crew, a pair the week's art adds; until then the line tells it" },
+  { person = "n27", layer = "figure_n27_reaping" },
+  { person = "n28", layer = "figure_n28_reaping" },
 ]
 modifiers = [
   { target = "rate", id = "beds", flow = "make", store = "ripe", kind = "mul_bp", amount_bp = 11000, source = "o_steam_food" },
@@ -157,7 +157,7 @@ outcome = { line_keys = ["l_kept_o_steam_build"] }
 [[lanes]]
 id = "n27"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n27"
 ruled = true
 told = "line"
@@ -168,7 +168,7 @@ crews = ["g_field"]
 [[lanes]]
 id = "n28"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n28"
 ruled = true
 told = "line"
@@ -223,6 +223,7 @@ outcome = { line_keys = ["l_b28_1", "l_b28_2", "l_b28_3", "l_b28_4", "l_b28_5"],
 id = "e_keeper"
 title_key = "e_keeper_title"
 section = "creatures"
+sketch = "keeper"
 hand = "ink"
 runners = []
 
@@ -235,6 +236,19 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 id = "n_keeper_2"
 entry = "e_keeper"
 gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }
+
+[[entries]]
+id = "e_glass_pipe"
+title_key = "e_glass_pipe_title"
+section = "places"
+sketch = "glass_pipe"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_glass_pipe_1"
+entry = "e_glass_pipe"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_found", value = 1 }
 
 # ---------- Lucy's third job ----------
 
@@ -275,7 +289,7 @@ whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no
 
 [[cards]]
 id = "trench"
-site = { no_site = "the trench runs to the forge's yard, which the week's art adds; until then off the scene" }
+site = { layer = "pipe_trench" }
 only_player = "story"
 presentation = "action"
 label_key = "c_trench"
@@ -337,6 +351,16 @@ id = "aim_pipe"
 text_key = "aim_pipe"
 after = { unlock_kind = "feature", id = "pipe_found" }
 until = { unlock_kind = "feature", id = "pipe_laid" }
+
+# ---------- the book's pages (D-254) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_13"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 558 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_13"] }
 
 # ---------- the journal ----------
 
@@ -404,6 +428,7 @@ X10 = ["l_x10"]
 B28 = ["l_b28_1"]
 
 [line_kinds]
+l_book_13 = "story"
 l_x8_1 = "story"
 l_x8_2 = "story"
 l_p7_shown = "story"
@@ -468,6 +493,8 @@ l_b28_5 = "{tracker} goes up in the cage over a walker's shoulder."
 e_keeper_title = "Stone things"
 n_keeper_1 = "a frame of dressed stone with bone at the joints and a lantern for a head. it stands at a gallery mouth"
 n_keeper_2 = "one carries a slate"
+e_glass_pipe_title = "Glass pipe"
+n_glass_pipe_1 = "a run of glass pipe in a side gallery, thick as a thigh and warm to the hand. broken off at one end, and running back into the rock"
 o_j_trench = "Lucy says somebody has to dig the pipe's trench across the yard."
 a_j_trench_yes = "I'll dig it"
 l_j_trench_yes = "you take a spade out to the yard."
@@ -483,3 +510,4 @@ aim_pipe = "bring the heat up to the yard."
 n_day_b28 = "went into a gallery with the tracker. the stone things went for everyone but me. one marked a slate each time"
 j_b28_catchup = "the gallery was gone into"
 j_b28_late = "stone things stand in the galleries"
+l_book_13 = "{n13}'s book: i have no way to the water. someone carried it to me."
