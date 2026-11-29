@@ -38,8 +38,8 @@ def ledger(o: Opening) -> Ledger:
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return full()
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_every_player_card_has_a_town_twin_or_a_reason(content: Opening):

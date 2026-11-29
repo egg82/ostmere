@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.entries.lane_entries import LaneEntry, LodgingEntry
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 
 SCENE = Path(__file__).resolve().parent.parents[2] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
@@ -35,8 +35,8 @@ def retired_but_not_lodged(o: Opening, table: dict[str, tuple[str, ...]]) -> lis
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_every_person_says_where_they_sleep(content: Opening):

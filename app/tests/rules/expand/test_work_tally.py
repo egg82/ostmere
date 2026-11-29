@@ -8,15 +8,15 @@ import pytest
 
 from ashfall_app.engine import QUANTITY_SCALE as Q, Rules, Save, StoreId, Unlock, UnlockKind, encode, new_save, rebase
 from ashfall_app.rules.expand.convert import build_rules
-from ashfall_app.rules.schema import CHAPTERS, DAY_EIGHTEEN, DAY_TWENTY_THREE, IN_WRITING, OPENING, Opening, load_opening, to_rules
+from ashfall_app.rules.schema import CHAPTERS, DAY_EIGHTEEN, DAY_TWENTY_THREE, OPENING, Opening, load_opening, to_rules
 from ashfall_app.rules.expand.tally_convert import tally_triggers
 
 TALLY = {"food": "work_food", "build": "work_build"}
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 @pytest.fixture(scope="module")

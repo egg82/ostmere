@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, merge_chapters
+from ashfall_app.rules.schema import Opening, merge_chapters
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "askkinds.toml"
 DECLARED = '''[[offer_kinds]]
@@ -24,8 +24,8 @@ def variant(tmp_path: Path, *edits: tuple[str, str]) -> Path:
     return path
 
 
-def test_every_kind_of_offer_has_its_labels(shipped_opening: Opening):
-    full = load_opening(OPENING, (*CHAPTERS, *IN_WRITING))
+def test_every_kind_of_offer_has_its_labels(written_opening: Opening):
+    full = written_opening
     kinds = {x.kind for x in full.offers if x.kind is not None}
     assert kinds, "no kinded offer in the content: the check scans nothing"
     for kind in kinds:

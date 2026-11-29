@@ -5,12 +5,12 @@ import pytest
 
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.text.name_checks import SLOT
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 
 
 @pytest.fixture(scope="module")
-def opening() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def opening(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def with_text(o: Opening, key: str, text: str) -> Opening:
