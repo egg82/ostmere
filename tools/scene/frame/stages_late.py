@@ -124,3 +124,6 @@ def week_seven(s: dict[str, State]) -> None:
                                                "joined:n34", "joined:n35", "joined:n36", "joined:n37",
                                                "project:ask_old_man", "feature:holding_told"},
                                               still_clock=564, mend_clock=142, forge_clock=102, deep_clock=51, meals=700)
+    # Day forty-five's P8 finished (day_forty_five.toml): the dry room's window lit at the hall's west end. The stages
+    # between are the week's art item's.
+    s["p8_dry_room"] = s["125_chamber"].then({"project:scriptorium"} | built("scriptorium", 10))

@@ -114,6 +114,10 @@ seven's turn ends it."""
 GRADES["still_3"] = {**GRADES["still"], "when": "feature:still_three"}
 """Week seven's Still (content/team/week-seven/week-seven.md, Art; D-278): week four's flat grey from W1 (`still_three`),
 later in the list than night 42 so the turn's morning ends it."""
+GRADES["dusk_49"] = {**GRADES["dusk"], "when": "action:night_49"}
+GRADES["night_49"] = {**GRADES["night"], "when": "store:night_49@20"}
+"""Night 49, the week's last, as week four's Still nights, from dusk's standing action (day_forty_six.toml `night_49`);
+week eight's turn ends it."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

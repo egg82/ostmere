@@ -1,0 +1,451 @@
+# Day forty-five: from B31's outcome through W8, W9, SL49 and W10 to A51 and B32, week seven's third chapter, as data
+# merged after day_forty_four.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner.
+# Spec: content/team/week-seven/week-seven.md, "Day forty-five"; numbers: week-seven-numbers.md. Its moments run on
+# hold_clock (from B31) and still_clock. What B32 opens (the post's cold, its cures, W11 on) goes with day forty-six, on
+# seam_held, as the last job does.
+version = 1
+end_feature = "seam_held"
+
+# ---------- B31's outcome: held heat ----------
+
+# B31 sets holding_told alone (day_forty_four.toml); what it opens is here, so day forty-four's play is unchanged: the
+# held heat on the hands and on the old man's lane (D-267), and the clock W8 to W10 read.
+[[triggers]]
+id = "t_held_open"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "ruddle", value = 1 }]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "action", id = "hold_clock" },
+  { unlock_kind = "store", id = "warm_stones" },
+  { unlock_kind = "card", id = "bind_heat" },
+  { unlock_kind = "card", id = "n26_bind_heat" },
+]
+
+# Never drawn: game hours since B31.
+[[stores]]
+id = "hold_clock"
+label_key = "store_hold_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "hold_clock"
+label_key = "action_hold_clock"
+makes = [{ store = "hold_clock", items_per_hour = 1 }]
+
+# Stones that keep their heat: nothing draws them but the post's cure after B32 (day forty-six), so before it they bank.
+[[stores]]
+id = "warm_stones"
+label_key = "store_warm_stones"
+cap_items = 12
+
+[[cards]]
+id = "bind_heat"
+site = { layer = "forge_pit" }
+presentation = "action"
+label_key = "c_bind_heat"
+upside_key = "up_bind_heat"
+work_s = 900
+skill = "spellcraft"
+xp_per_hour = 360
+inputs = [{ store = "ruddle", items = 1 }, { store = "charwood", items = 1 }]
+outcome = { stores = [{ store = "warm_stones", items = 3 }] }
+
+# The old man holds heat for the town, slower than the player and on his lane alone: a fixed person, so his lane is
+# authored.
+[[cards]]
+id = "n26_bind_heat"
+site = { layer = "forge_pit" }
+twin_of = "bind_heat"
+lane = "n26"
+presentation = "action"
+label_key = "c_bind_heat"
+upside_key = "up_bind_heat"
+work_s = 2400
+inputs = [{ store = "ruddle", items = 1 }, { store = "charwood", items = 1 }]
+outcome = { stores = [{ store = "warm_stones", items = 3 }] }
+
+# ---------- W8: three in off the north road, and the dry room ----------
+
+# Four hours after B31: the three join with their own split (D-271's candidates), the table feeds three more, their card,
+# the dry room and its order card (D-272).
+[[triggers]]
+id = "t_w8"
+when = { test = "at_least", subject_kind = "store", id = "hold_clock", value = 4 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "pages", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "iron", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_w8_1", "l_w8_2", "l_w8_3", "l_p8_shown"]
+stores = [{ store = "arrivals", items = 3 }]
+unlocks = [
+  { unlock_kind = "feature", id = "books_came" },
+  { unlock_kind = "card", id = "n31_sort_pages" },
+  { unlock_kind = "card", id = "n32_sort_pages" },
+  { unlock_kind = "card", id = "n33_sort_pages" },
+  { unlock_kind = "card", id = "scriptorium" },
+  { unlock_kind = "store", id = "marks_learned" },
+]
+joins = [
+  { lane = "n31", mix = "town:camp", card = "n31_sort_pages", own_split = true },
+  { lane = "n32", mix = "town:camp", card = "n32_sort_pages", own_split = true },
+  { lane = "n33", mix = "town:camp", card = "n33_sort_pages", own_split = true },
+]
+whereabouts = [
+  { person = "n31", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
+  { person = "n32", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
+  { person = "n33", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
+]
+modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_w8" }]
+
+# Named from W8's last line. One of the three is cast at B33 (day forty-six), from their card's counts.
+[[lanes]]
+id = "n31"
+lodging = { build = "hall" }
+by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+label_key = "lane_n31"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "feature", id = "books_came" }, label_key = "lane_n31_named" }]
+name_key = "name_n31"
+
+[[lanes]]
+id = "n32"
+lodging = { build = "hall" }
+by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+label_key = "lane_n32"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "feature", id = "books_came" }, label_key = "lane_n32_named" }]
+name_key = "name_n32"
+
+[[lanes]]
+id = "n33"
+lodging = { build = "hall" }
+by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+label_key = "lane_n33"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "feature", id = "books_came" }, label_key = "lane_n33_named" }]
+name_key = "name_n33"
+
+# Each of the three puzzles at the deep pages, a page at a time, adding to the marks the town has learned; B33's cast reads
+# each lane's count.
+[[stores]]
+id = "marks_learned"
+label_key = "store_marks_learned"
+cap_items = 8760
+tally = true
+
+[[town_cards]]
+id = "{lane}_sort_pages"
+site = { layer = "hall_4" }
+lanes = ["n31", "n32", "n33"]
+kinds = []
+presentation = "action"
+label_key = "c_sort_pages"
+upside_key = "up_sort_pages"
+work_s = 2400
+inputs = [{ store = "pages", items = 1 }]
+outcome = { stores = [{ store = "marks_learned", items = 1 }] }
+
+# P8: ten stages, each from stores with an uncapped maker; iron, the forge's, binds it against the tyres. Its tenth stage
+# (Camp 24, A52) and its fifth (W12) are day forty-six's.
+[[cards]]
+id = "scriptorium"
+site = { layer = "hall_4" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_scriptorium"
+upside_key = "up_scriptorium"
+work_s = 3600
+cap = 10
+inputs = [
+  { store = "stones", items = 2 },
+  { store = "iron", items = 1 },
+  { store = "stakes", items = 2 },
+  { store = "cleared", items = 2 },
+]
+finished = { unlocks = [{ unlock_kind = "feature", id = "books_housed" }] }
+
+# "When iron reaches 1, work on the dry room": a stage's worth.
+[[order_cards]]
+store = "iron"
+tap_card = "scriptorium"
+when = { test = "at_least", subject_kind = "store", id = "iron", value = 1, release = 1 }
+offered_after = { unlock_kind = "card", id = "scriptorium" }
+
+# ---------- W9 and SL49 ----------
+
+[[triggers]]
+id = "t_w9"
+when = { test = "at_least", subject_kind = "store", id = "hold_clock", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }]
+outcome = { line_keys = ["l_w9_1", "l_w9_2"], unlocks = [{ unlock_kind = "feature", id = "floor_hot" }] }
+
+[[triggers]]
+id = "t_bedesman_floor"
+when = { test = "at_least", subject_kind = "store", id = "hold_clock", value = 14 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }]
+outcome = { line_keys = ["l_bedesman_floor"] }
+
+# ---------- W10, A51 and B32 ----------
+
+[[triggers]]
+id = "t_w10"
+when = { test = "at_least", subject_kind = "store", id = "hold_clock", value = 20 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "floor_hot", value = 1 }]
+outcome = { line_keys = ["l_w10_1", "l_w10_2", "l_w10_3"], unlocks = [{ unlock_kind = "card", id = "hold_shut" }] }
+
+# A51: a story step on the hands, no odds; its one require is first light on day 46 (1088 h), so its face draws the
+# countdown and B32 lands on that morning on every route (D-268).
+[[cards]]
+id = "hold_shut"
+site = { layer = "forge_pit" }
+only_player = "story"
+presentation = "action"
+label_key = "c_hold_shut"
+upside_key = "up_hold_shut"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "still_clock", value = 584 }]
+
+# B32 at A51's finish. Its "people" cost lands at W14, on its own clock; what it opens comes with day forty-six, on this
+# feature.
+[[triggers]]
+id = "t_b32"
+when = { test = "at_least", subject_kind = "card_count", id = "hold_shut", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }]
+outcome = { line_keys = ["l_b32_1", "l_b32_2", "l_b32_3", "l_b32_4", "l_b32_5"], unlocks = [{ unlock_kind = "feature", id = "seam_held" }] }
+
+# ---------- Lucy's third job ----------
+
+# After day forty-four's last, once the books have come, on its countdown after the last answer.
+[[offers]]
+id = "j_page_shelf"
+text_key = "o_j_page_shelf"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_forge_hood", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "books_came", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_page_shelf_yes"
+label_key = "a_j_page_shelf_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_page_shelf_yes"]
+unlocks = [{ unlock_kind = "card", id = "page_shelf" }]
+
+[[offers.answers]]
+id = "j_page_shelf_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_page_shelf_no"
+modifier = { target = "work", id = "scriptorium", kind = "mul_bp", amount_bp = 10300, source = "j_page_shelf_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_page_shelf_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "page_shelf"
+site = { layer = "hall_4" }
+only_player = "story"
+presentation = "action"
+label_key = "c_page_shelf"
+upside_key = "up_page_shelf"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "stakes", items = 2 }] }
+line_keys = ["l_page_shelf"]
+
+# ---------- the book's page (D-279) ----------
+
+# While the book is given, the morning of day 46 on the season's clock.
+[[triggers]]
+id = "t_book_20"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 584 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 },
+]
+outcome = { line_keys = ["l_book_20"] }
+
+# ---------- levels and finds ----------
+
+# On the next level past what typical held at the turn (week-seven-numbers.md: Spellcraft 17 on typical and whenever, 18
+# on sharp, every route in phase 1), restating its row with a pays naming both, on a fact of this chapter's clock
+# (D-276). A route already past the level gets it at the fact.
+[[skill_levels]]
+skill = "spellcraft"
+levels = [{ level = 18, pays_key = "pays_spell_18_bind" }]
+
+# Six hours after B31, a fact of the chapter's clock for the find below.
+[[triggers]]
+id = "t_hold_6h"
+when = { test = "at_least", subject_kind = "store", id = "hold_clock", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "hold_6h" }] }
+
+# Binding heat makes a third more warm stones.
+[[triggers]]
+id = "t_spell_18_bind"
+when = { test = "at_least", subject_kind = "skill_level", id = "spellcraft", value = 18 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "hold_6h", value = 1 }]
+outcome = { modifiers = [{ target = "rate", id = "bind_heat", flow = "make", store = "warm_stones", kind = "mul_bp", amount_bp = 13334, source = "spellcraft_18_bind" }] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_books"
+text_key = "aim_books"
+after = { unlock_kind = "feature", id = "books_came" }
+until = { unlock_kind = "feature", id = "books_housed" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b32"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b32" }
+first = { keys = ["n_day_b32"] }
+catchup = { keys = ["j_b32_catchup"] }
+late = { keys = ["j_b32_late"] }
+
+[[subjects]]
+id = "s_n31_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n31", way = "joined" }
+first = { keys = ["j_n31_first"] }
+catchup = { keys = ["j_n31_catchup"] }
+
+[[subjects]]
+id = "s_n32_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n32", way = "joined" }
+first = { keys = ["j_n32_first"] }
+catchup = { keys = ["j_n32_catchup"] }
+
+[[subjects]]
+id = "s_n33_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n33", way = "joined" }
+first = { keys = ["j_n33_first"] }
+catchup = { keys = ["j_n33_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "books_came"
+
+[[features]]
+id = "books_housed"
+
+[[features]]
+id = "floor_hot"
+
+[[features]]
+id = "seam_held"
+
+[[features]]
+id = "hold_6h"
+
+# ---------- text ----------
+
+[beat_lines]
+W8 = ["l_w8_1"]
+W9 = ["l_w9_1"]
+W10 = ["l_w10_1"]
+B32 = ["l_b32_1"]
+
+[line_kinds]
+l_w8_1 = "story"
+l_w8_2 = "story"
+l_w8_3 = "story"
+l_p8_shown = "story"
+l_w9_1 = "story"
+l_w9_2 = "story"
+l_bedesman_floor = "story"
+l_w10_1 = "story"
+l_w10_2 = "story"
+l_w10_3 = "story"
+l_b32_1 = "story"
+l_b32_2 = "story"
+l_b32_3 = "story"
+l_b32_4 = "story"
+l_b32_5 = "story"
+l_book_20 = "story"
+l_j_page_shelf_yes = "story"
+l_j_page_shelf_no = "story"
+l_echo_j_page_shelf_no = "story"
+l_page_shelf = "story"
+
+[text]
+store_hold_clock = "hours since the lesson"
+action_hold_clock = "Since the lesson"
+store_warm_stones = "warm stones"
+c_bind_heat = "Bind heat into stone"
+up_bind_heat = "warm stones that keep their heat"
+l_w8_1 = "three in off the north road, a box in oilcloth held between them."
+l_w8_2 = "none of the three can read the deep pages. the girl keeps looking."
+l_w8_3 = "Lucy tells {n31}, {n32} and {n33} the hall's far end is dry."
+l_p8_shown = "Lucy: a room at the hall's end, with light, shelves and a table."
+lane_n31 = "The inky woman's hands"
+lane_n31_named = "{n31}'s hands"
+lane_n32 = "The older man's hands"
+lane_n32_named = "{n32}'s hands"
+lane_n33 = "The girl's hands"
+lane_n33_named = "{n33}'s hands"
+name_n31 = "Agnes"
+name_n32 = "Simon"
+name_n33 = "Jane"
+c_sort_pages = "Puzzle at the marks"
+store_marks_learned = "marks puzzled out"
+up_sort_pages = "a deep page, gone over mark by mark"
+c_scriptorium = "Make the dry room"
+up_scriptorium = "a room for the books at the hall's end"
+l_w9_1 = "the forge floor is hot through a boot. thrown water hisses."
+l_w9_2 = "dry ash rings the anvil on the wet ground. {smith} won't stand still."
+l_bedesman_floor = "the bedesman lays his hands on the forge floor. he isn't at supper."
+l_w10_1 = "the forge fire goes white. a crack steams across the yard to the wall."
+l_w10_2 = "past the wall, the post's road runs on along the same line."
+l_w10_3 = "the old man at the crack: it can be held. he looks at you."
+c_hold_shut = "Hold it shut"
+up_hold_shut = "the crack across the yard"
+l_b32_1 = "you kneel at the crack's lip, hands on the hot stone."
+l_b32_2 = "you hold it, the way the old man said."
+l_b32_3 = "the crack closes along its length."
+l_b32_4 = "the steam stops. it stays closed."
+l_b32_5 = "by morning, dry ash lies in a line across the wet yard."
+o_j_page_shelf = "Lucy says somebody has to put up a shelf, so the box of books is off the floor."
+a_j_page_shelf_yes = "I'll put it up"
+l_j_page_shelf_yes = "you carry stakes to the hall's far end."
+l_j_page_shelf_no = "Lucy goes to find someone with a saw."
+l_echo_j_page_shelf_no = "someone put up a shelf. the box of books is off the floor."
+c_page_shelf = "Put up a shelf"
+up_page_shelf = "stakes left over, once the shelf is up"
+l_page_shelf = "a shelf at the hall's far end, and the box of books on it."
+l_book_20 = "{n13}'s book: no wind after all. i was wrong, or it stopped."
+pays_spell_18_bind = "{pct} spellcraft speed, {pct_b} warm stones from binding heat"
+aim_books = "give the books a dry room."
+n_day_b32 = "knelt at the crack in the yard and held it shut. by morning there was dry ash where it ran"
+j_b32_catchup = "the crack in the yard was held shut"
+j_b32_late = "the crack across the yard stays shut"
+j_n31_first = "{n31} came in off the north road with ink in her fingers"
+j_n31_catchup = "{n31} came with the books"
+j_n32_first = "{n32} carried the box of books in from the north road"
+j_n32_catchup = "{n32} came with the books"
+j_n33_first = "{n33} came with the books, and asks what every mark means"
+j_n33_catchup = "{n33} came with the books"

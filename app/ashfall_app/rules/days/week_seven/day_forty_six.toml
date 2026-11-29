@@ -1,0 +1,803 @@
+# Day forty-six: from B32's outcome through W11, SL50, W12, W13 and W14 to A52 and B33, then the night's list, O-fog,
+# W15 and W16 at dusk 49, week seven's last chapter, as data merged after day_forty_five.toml (schema.Chapter,
+# chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/week-seven/week-seven.md, "Day
+# forty-six"; numbers: week-seven-numbers.md. Its moments run on cold_clock (from B32), on P8's stages, on read_clock
+# (from B33) and on the calendar.
+version = 1
+end_feature = "week_seven_end"
+
+# ---------- B32's outcome: the post's cold (week-seven plan item 7) ----------
+
+# B32 sets seam_held alone (day_forty_five.toml); what it costs is here, so day forty-five's play is unchanged. The
+# post's cold on a pool a year long (lasting, not seasonal), and the hidden clock W11, W13 and W14 read: never the ice.
+[[triggers]]
+id = "t_cold_open"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }
+[triggers.outcome]
+stores = [{ store = "post_cold_left", items = 8760 }]
+unlocks = [
+  { unlock_kind = "action", id = "cold_clock" },
+  { unlock_kind = "action", id = "post_freeze" },
+]
+
+# Never drawn: game hours since B32.
+[[stores]]
+id = "cold_clock"
+label_key = "store_cold_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "cold_clock"
+label_key = "action_cold_clock"
+makes = [{ store = "cold_clock", items_per_hour = 1 }]
+
+# A pool B32 fills, which nothing progress needs reads: the post's cold, half an ice an hour for a year.
+[[stores]]
+id = "post_cold_left"
+label_key = "store_post_cold_left"
+cap_items = 8760
+hidden = true
+
+[[stores]]
+id = "post_ice"
+label_key = "store_post_ice"
+cap_items = 24
+hidden = true
+
+[[standing]]
+id = "post_freeze"
+label_key = "action_post_freeze"
+costs = [{ store = "post_cold_left", items_per_hour = 1 }]
+makes = [{ store = "post_ice", items_per_hour = 1, every_hours = 2 }]
+
+# The chip opens with its cures the first time it would show; its hint dot and no order card (row 43). Two cures take
+# charwood, whose makers never run out; the third takes the warm stones only binding heat makes.
+[[triggers]]
+id = "t_post_frozen"
+when = { test = "at_least", subject_kind = "store", id = "post_ice", value = 12 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "post_freeze", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "warm_stones", value = 1 },
+]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "chip", id = "post_frozen" },
+  { unlock_kind = "card", id = "warm_post" },
+  { unlock_kind = "card", id = "n1_warm_post" },
+  { unlock_kind = "card", id = "n2_warm_post" },
+  { unlock_kind = "card", id = "n3_warm_post" },
+  { unlock_kind = "card", id = "n5_warm_post" },
+  { unlock_kind = "card", id = "n6_warm_post" },
+  { unlock_kind = "card", id = "n7_warm_post" },
+  { unlock_kind = "card", id = "n8_warm_post" },
+  { unlock_kind = "card", id = "n9_warm_post" },
+  { unlock_kind = "card", id = "n10_warm_post" },
+  { unlock_kind = "card", id = "n12_warm_post" },
+  { unlock_kind = "card", id = "n13_warm_post" },
+  { unlock_kind = "card", id = "n14_warm_post" },
+  { unlock_kind = "card", id = "n15_warm_post" },
+  { unlock_kind = "card", id = "n23_warm_post" },
+  { unlock_kind = "card", id = "g_field_warm_post" },
+  { unlock_kind = "card", id = "g_road_warm_post" },
+  { unlock_kind = "card", id = "carry_irons" },
+]
+
+# The hill's walks make half their stones while the post is half frozen: P8's stones from the bank, never stopped.
+[[chips]]
+id = "post_frozen"
+label_key = "chip_post_frozen"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "post_ice", value = 12 }
+cost_key = "chip_post_frozen_cost"
+effects = [
+  { target = "rate", id = "walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n1_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n2_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n3_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n5_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n6_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n7_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n8_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n9_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n10_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n12_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n13_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n14_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n15_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "n23_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "g_field_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+  { target = "rate", id = "g_road_walk_hill", flow = "make", store = "stones", kind = "mul_bp", amount_bp = 5000, source = "post_frozen" },
+]
+
+# Stacking and lighting the post's fires is the woodcutter's.
+[[cards]]
+id = "warm_post"
+site = { no_site = "the post is out past the wall, which the scene does not draw" }
+presentation = "action"
+label_key = "c_warm_post"
+upside_key = "up_warm_post"
+work_s = 600
+skill = "woodcutting"
+xp_per_hour = 360
+inputs = [{ store = "charwood", items = 4 }]
+drains = [{ store = "post_ice", items = 12 }]
+
+[[town_cards]]
+id = "{lane}_warm_post"
+site = { no_site = "the post is out past the wall, which the scene does not draw" }
+twin_of = "warm_post"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_warm_post"
+upside_key = "up_warm_post"
+work_s = 2400
+inputs = [{ store = "charwood", items = 4 }]
+drains = [{ store = "post_ice", items = 12 }]
+
+# B31's lesson used: the stones bound with heat thaw twice what a fire does.
+[[cards]]
+id = "carry_irons"
+site = { no_site = "the post is out past the wall, which the scene does not draw" }
+only_player = "magic"
+presentation = "action"
+label_key = "c_carry_irons"
+upside_key = "up_carry_irons"
+work_s = 600
+skill = "spellcraft"
+xp_per_hour = 360
+inputs = [{ store = "warm_stones", items = 2 }]
+drains = [{ store = "post_ice", items = 24 }]
+
+# ---------- W11: the post's fire won't draw ----------
+
+[[triggers]]
+id = "t_w11"
+when = { test = "at_least", subject_kind = "store", id = "cold_clock", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }]
+outcome = { line_keys = ["l_w11"], unlocks = [{ unlock_kind = "feature", id = "post_smoke" }] }
+
+# ---------- SL50 ----------
+
+# Late on day 47 on the season's clock, once B32 has landed.
+[[triggers]]
+id = "t_cloths"
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 616 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }]
+outcome = { line_keys = ["l_cloths"] }
+
+# ---------- W12: a page beside the wrist ----------
+
+# On P8's fifth stage as designed, and on a mark of the hidden clock so it comes on its own return after W11 rather than
+# at B32's instant on a route whose fifth stage came first.
+[[triggers]]
+id = "t_cold_18h"
+when = { test = "at_least", subject_kind = "store", id = "cold_clock", value = 18 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "cold_18h" }] }
+
+[[triggers]]
+id = "t_w12"
+when = { test = "at_least", subject_kind = "card_count", id = "scriptorium", value = 5 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "books_came", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "cold_18h", value = 1 },
+]
+outcome = { line_keys = ["l_w12_1", "l_w12_2"], unlocks = [{ unlock_kind = "feature", id = "page_by_wrist" }] }
+
+# ---------- W13: the post's sacks frozen ----------
+
+# Up to twelve of the post's stores go in the hour, on a one-item pool (an outcome only adds); with the store empty, as
+# it mostly stands, the drain stops at once and the loss is the line.
+[[triggers]]
+id = "t_w13"
+when = { test = "at_least", subject_kind = "store", id = "cold_clock", value = 30 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "post_smoke", value = 1 }]
+outcome = { line_keys = ["l_w13"], stores = [{ store = "sacks_lost_left", items = 1 }], unlocks = [{ unlock_kind = "feature", id = "sacks_frozen" }, { unlock_kind = "action", id = "sacks_lost" }] }
+
+[[stores]]
+id = "sacks_lost_left"
+label_key = "store_sacks_lost_left"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "sacks_lost"
+label_key = "action_sacks_lost"
+costs = [{ store = "sacks_lost_left", items_per_hour = 1 }, { store = "post_stores", items_per_hour = 12 }]
+
+# ---------- W14: the burners' son ----------
+
+# B32's people cost, on its own clock, never on the ice (a death decided when he walked in, week five). His lane leaves
+# with nothing to stop: he ate at the post with the road crew.
+[[triggers]]
+id = "t_w14"
+when = { test = "at_least", subject_kind = "store", id = "cold_clock", value = 44 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "sacks_frozen", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_w14_1", "l_w14_2", "l_w14_3", "l_w14_4", "l_w14_5", "l_w14_6"]
+unlocks = [{ unlock_kind = "feature", id = "post_cold" }]
+leaves = [{ lane = "n25" }]
+whereabouts = [{ person = "n25", no_scene = "gone from the town for good; the scene never drew him, since he worked the post past the wall" }]
+
+# ---------- A52 and B33 ----------
+
+# P8's last stage shows A52, once W14 has landed: the step's face can draw one clock and nothing else, so the leave beat
+# it also waits on (week-seven plan item 9) holds its showing instead.
+[[triggers]]
+id = "t_mark_shown"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "books_housed", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "post_cold", value = 1 },
+]
+outcome = { unlocks = [{ unlock_kind = "card", id = "read_the_mark" }] }
+
+# A52: a story step on the hands, no odds; its one require is first light on day 48 (1136 h), so its face draws the
+# countdown and B33 lands on that morning on every route that has finished the dry room.
+[[cards]]
+id = "read_the_mark"
+site = { layer = "hall_4" }
+only_player = "story"
+presentation = "action"
+label_key = "c_read_the_mark"
+upside_key = "up_read_the_mark"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "still_clock", value = 632 }]
+
+# B33 at A52's finish: the tier, the scribe cast from the three by their count of pages (D-271), and the clock O-fog and
+# W15 read. Its cost is P8's stores, already spent.
+[[triggers]]
+id = "t_b33"
+when = { test = "at_least", subject_kind = "card_count", id = "read_the_mark", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_b33_1", "l_b33_2", "l_b33_3", "l_b33_4", "l_b33_5", "l_b33_6", "l_b33_7", "l_b33_8"]
+unlocks = [
+  { unlock_kind = "feature", id = "self_actualization" },
+  { unlock_kind = "feature", id = "script_read" },
+  { unlock_kind = "action", id = "read_clock" },
+]
+casts = [{ role = "scribe", label_key = "role_scribe", patterns = ["{lane}_sort_pages"], lanes = ["n31", "n32", "n33"] }]
+
+# Never drawn: game hours since B33. The kin, O-fog and W15 read it.
+[[stores]]
+id = "read_clock"
+label_key = "store_read_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "read_clock"
+label_key = "action_read_clock"
+makes = [{ store = "read_clock", items_per_hour = 1 }]
+
+# The scribes' kin, an hour after: three in a crew (week four's crews), told by line, so B33's own last line stays the
+# word.
+[[triggers]]
+id = "t_kin"
+when = { test = "at_least", subject_kind = "store", id = "read_clock", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_kin"]
+stores = [{ store = "arrivals", items = 3 }]
+joins = [
+  { lane = "n38", mix = "town:camp", card = "g_field_reap", own_split = false },
+  { lane = "n39", mix = "town:camp", card = "g_field_reap", own_split = false },
+  { lane = "n40", mix = "town:camp", card = "g_field_reap", own_split = false },
+]
+whereabouts = [
+  { person = "n38", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
+  { person = "n39", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
+  { person = "n40", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
+]
+
+[[lanes]]
+id = "n38"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the field crew's rows; the scene draws the figure art of a later item" }
+label_key = "lane_kin"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n39"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the field crew's rows; the scene draws the figure art of a later item" }
+label_key = "lane_kin"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n40"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the field crew's rows; the scene draws the figure art of a later item" }
+label_key = "lane_kin"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[entries]]
+id = "e_seal"
+title_key = "e_seal_title"
+section = "places"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_seal_1"
+entry = "e_seal"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }
+
+# ---------- the night's list: O-fog, W15 and W16 ----------
+
+# Three hours after B33 (week four's kind): each answer joins two to the road crew and keeps for good the fog fish a
+# tenth faster or the post's warming a quarter quicker. The table feeds two more.
+[[offers]]
+id = "o_fog"
+text_key = "o_fog"
+kind = "work"
+gate = { test = "at_least", subject_kind = "store", id = "read_clock", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }]
+line_keys = ["l_fog_road_1", "l_fog_road_2"]
+
+[[offers.answers]]
+id = "o_fog_food"
+label_key = "a_fog_food"
+cost_key = "a_fog_food_cost"
+role = "food"
+[offers.answers.outcome]
+line_keys = ["l_fog_food"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n41", mix = "town:camp", card = "g_road_fog_fish", own_split = false },
+  { lane = "n42", mix = "town:camp", card = "g_road_fog_fish", own_split = false },
+]
+whereabouts = [
+  { person = "n41", no_scene = "works the fog fish at the warm stream on the low ground, off the scene" },
+  { person = "n42", no_scene = "works the fog fish at the warm stream on the low ground, off the scene" },
+]
+modifiers = [
+  { target = "work", id = "fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n1_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n2_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n3_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n4_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n5_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n6_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n7_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n8_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n9_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n10_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n12_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n13_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n14_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n15_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "n23_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "g_field_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "work", id = "g_road_fog_fish", kind = "mul_bp", amount_bp = 11000, source = "o_fog_food" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_fog_food" },
+]
+
+[[offers.answers]]
+id = "o_fog_build"
+label_key = "a_fog_build"
+cost_key = "a_fog_build_cost"
+role = "build"
+[offers.answers.outcome]
+line_keys = ["l_fog_build"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n41", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+  { lane = "n42", mix = "town:camp", card = "g_road_walk_hill", own_split = false },
+]
+whereabouts = [
+  { person = "n41", no_scene = "walks the hill and back by way of the post, off the scene" },
+  { person = "n42", no_scene = "walks the hill and back by way of the post, off the scene" },
+]
+modifiers = [
+  { target = "work", id = "warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n1_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n2_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n3_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n5_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n6_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n7_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n8_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n9_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n10_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n12_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n13_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n14_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n15_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "n23_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "g_field_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "work", id = "g_road_warm_post", kind = "mul_bp", amount_bp = 13333, source = "o_fog_build" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_fog_build" },
+]
+
+# The two, told by line and never named.
+[[lanes]]
+id = "n41"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's fish and walks, off the scene; the scene draws the figure art of a later item" }
+label_key = "lane_fog"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[lanes]]
+id = "n42"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the road crew's fish and walks, off the scene; the scene draws the figure art of a later item" }
+label_key = "lane_fog"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[triggers]]
+id = "t_w15"
+when = { test = "at_least", subject_kind = "store", id = "read_clock", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }]
+outcome = { line_keys = ["l_w15_1", "l_w15_2"], unlocks = [{ unlock_kind = "feature", id = "fog_call" }] }
+
+# Dusk 49 at 1170 h on the calendar, a hidden clock the scene's night grade reads (day_thirty_nine.toml's night_42).
+[[stores]]
+id = "night_49"
+label_key = "store_night_49"
+cap_items = 20
+hidden = true
+clock = "night"
+
+[[standing]]
+id = "night_49"
+label_key = "action_night_49"
+makes = [{ store = "night_49", items_per_hour = 20 }]
+
+[[triggers]]
+id = "t_night_49"
+when = { test = "after_time", value = 4212000 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 }]
+outcome = { line_keys = ["l_night_49"], unlocks = [{ unlock_kind = "action", id = "night_49" }] }
+
+# W16 at dusk once W15 has landed: week seven's last beat, the chapter's end feature and the edge of written content. No
+# glowing step: the night arrives on its own.
+[[triggers]]
+id = "t_w16"
+when = { test = "after_time", value = 4212000 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "fog_call", value = 1 }]
+outcome = { line_keys = ["l_w16_1", "l_w16_2", "l_w16_3", "l_w16_4"], unlocks = [{ unlock_kind = "feature", id = "week_seven_end" }] }
+
+# ---------- the Camp ----------
+
+# Day forty-three's held marker filled in, lifted at P8's finish: charwood holds a third more, for the post's warming.
+[[camp_levels]]
+at_items = 10800000
+pays_key = "camp_pays_24"
+pays_from = 36
+pays_to = 48
+held = true
+lifted_by = ["scriptorium"]
+line_keys = ["l_camp_24"]
+modifiers = [{ target = "cap", id = "charwood", kind = "mul_bp", amount_bp = 13334, source = "camp_24" }]
+
+# Held at a "?" past week seven's content, a goal on screen.
+[[camp_levels]]
+at_items = 12000000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- Lucy's last job ----------
+
+# After j_page_shelf, once B32 has landed, on the ask countdown. A yes shows a short hands job that thaws the post a
+# little rather than queuing it (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_post_wall"
+text_key = "o_j_post_wall"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_page_shelf", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "post_freeze", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_post_wall_yes"
+label_key = "a_j_post_wall_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_post_wall_yes"]
+unlocks = [{ unlock_kind = "card", id = "post_wall" }]
+
+[[offers.answers]]
+id = "j_post_wall_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_post_wall_no"
+modifier = { target = "work", id = "warm_post", kind = "mul_bp", amount_bp = 10300, source = "j_post_wall_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_post_wall_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "post_wall"
+site = { no_site = "the post is out past the wall, which the scene does not draw" }
+only_player = "story"
+presentation = "action"
+label_key = "c_post_wall"
+upside_key = "up_post_wall"
+work_s = 1200
+cap = 1
+inputs = [{ store = "charwood", items = 4 }]
+drains = [{ store = "post_ice", items = 6 }]
+line_keys = ["l_post_wall"]
+
+# ---------- the book's pages (D-279) ----------
+
+# While the book is given, a page each morning of days 47 to 49 on the season's clock.
+[[triggers]]
+id = "t_book_21"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 608 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 },
+]
+outcome = { line_keys = ["l_book_21"] }
+
+[[triggers]]
+id = "t_book_22"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 632 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 },
+]
+outcome = { line_keys = ["l_book_22"] }
+
+[[triggers]]
+id = "t_book_23"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 656 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "seam_held", value = 1 },
+]
+outcome = { line_keys = ["l_book_23"] }
+
+# ---------- aims ----------
+
+# The post is kept for good: no step ends it.
+[[aims]]
+id = "aim_keep_post"
+text_key = "aim_keep_post"
+after = { unlock_kind = "feature", id = "post_smoke" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b33"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b33" }
+first = { keys = ["n_day_b33"] }
+catchup = { keys = ["j_b33_catchup"] }
+late = { keys = ["j_b33_late"] }
+
+[[subjects]]
+id = "s_n25_left"
+kind = "person"
+source = { source_kind = "lane", id = "n25", way = "left" }
+first = { keys = ["j_n25_left_first"] }
+catchup = { keys = ["j_n25_left_catchup"] }
+
+[[subjects]]
+id = "s_n38_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n38", way = "joined" }
+first = { keys = ["j_kin_first"] }
+catchup = { keys = ["j_kin_catchup"] }
+
+[[subjects]]
+id = "s_n39_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n39", way = "joined" }
+first = { keys = ["j_kin_first"] }
+catchup = { keys = ["j_kin_catchup"] }
+
+[[subjects]]
+id = "s_n40_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n40", way = "joined" }
+first = { keys = ["j_kin_first"] }
+catchup = { keys = ["j_kin_catchup"] }
+
+[[subjects]]
+id = "s_n41_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n41", way = "joined" }
+first = { keys = ["j_fog_first"] }
+catchup = { keys = ["j_fog_catchup"] }
+
+[[subjects]]
+id = "s_n42_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n42", way = "joined" }
+first = { keys = ["j_fog_first"] }
+catchup = { keys = ["j_fog_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "post_smoke"
+
+[[features]]
+id = "cold_18h"
+
+[[features]]
+id = "page_by_wrist"
+
+[[features]]
+id = "sacks_frozen"
+
+[[features]]
+id = "post_cold"
+
+[[features]]
+id = "self_actualization"
+
+[[features]]
+id = "script_read"
+
+[[features]]
+id = "fog_call"
+
+[[features]]
+id = "week_seven_end"
+
+# ---------- text ----------
+
+[beat_lines]
+W11 = ["l_w11"]
+W12 = ["l_w12_1"]
+W13 = ["l_w13"]
+W14 = ["l_w14_1"]
+B33 = ["l_b33_1"]
+W15 = ["l_w15_1"]
+W16 = ["l_w16_1"]
+
+[line_kinds]
+l_w11 = "story"
+l_cloths = "story"
+l_w12_1 = "story"
+l_w12_2 = "story"
+l_w13 = "story"
+l_w14_1 = "story"
+l_w14_2 = "story"
+l_w14_3 = "story"
+l_w14_4 = "story"
+l_w14_5 = "story"
+l_w14_6 = "story"
+l_b33_1 = "story"
+l_b33_2 = "story"
+l_b33_3 = "story"
+l_b33_4 = "story"
+l_b33_5 = "story"
+l_b33_6 = "story"
+l_b33_7 = "story"
+l_b33_8 = "story"
+l_kin = "story"
+l_fog_road_1 = "story"
+l_fog_road_2 = "story"
+l_fog_food = "story"
+l_fog_build = "story"
+l_w15_1 = "story"
+l_w15_2 = "story"
+l_night_49 = "story"
+l_w16_1 = "story"
+l_w16_2 = "story"
+l_w16_3 = "story"
+l_w16_4 = "story"
+l_camp_24 = "level"
+l_j_post_wall_yes = "story"
+l_j_post_wall_no = "story"
+l_echo_j_post_wall_no = "story"
+l_post_wall = "story"
+l_book_21 = "story"
+l_book_22 = "story"
+l_book_23 = "story"
+
+[text]
+store_cold_clock = "hours since the crack closed"
+action_cold_clock = "Since the crack closed"
+store_post_cold_left = "the post's cold hours"
+store_post_ice = "ice at the post"
+action_post_freeze = "The post freezing"
+chip_post_frozen = "the post half frozen"
+chip_post_frozen_cost = "{pct} stones from the hill's walks"
+c_warm_post = "Warm the post"
+up_warm_post = "stacks and lights the post's fires"
+c_carry_irons = "Carry warm stones to the post"
+up_carry_irons = "thaws the post twice as far as a fire"
+l_w11 = "{n24} banks the post's fire twice. the smoke lies flat."
+l_cloths = "the children wring clean water from the night's cloths, a cupful each."
+l_w12_1 = "the scribes lay a deep page flat beside your wrist."
+l_w12_2 = "three of its marks are on your wrist. {n33} touches each."
+l_w13 = "the carts bring the post's sacks back frozen stiff."
+store_sacks_lost_left = "the frozen sacks"
+action_sacks_lost = "Sacks frozen"
+l_w14_1 = "{n25} slept by the fire at the post, and didn't wake."
+l_w14_2 = "{n24} brings {n25} in on the cart."
+l_w14_3 = "the town sits up with {n25} through the night."
+l_w14_4 = "at first light, the town burns {n25}."
+l_w14_5 = "the bedesman says the words, and {n25}'s name."
+l_w14_6 = "you tell Lucy and the bedesman what you did at the crack. neither says anything."
+c_read_the_mark = "Have your wrist read"
+up_read_the_mark = "the marks on your wrist, read aloud"
+l_b33_1 = "the dry room has its roof, and a lamp lit."
+l_b33_2 = "the scribes read the deep pages now, slowly."
+l_b33_3 = "{scribe} reads your wrist aloud: \"the Hollow.\""
+l_b33_4 = "the next word {scribe} has to sound out: \"kee-el.\""
+l_b33_5 = "nobody in the room knows \"kee-el.\""
+l_b33_6 = "{n13} watches, then asks {scribe} for the old letters."
+l_b33_7 = "{n13} copies the marks off their own wrist."
+l_b33_8 = "{scribe} reads them: a place nobody knows, then \"kee-el.\""
+role_scribe = "The scribe"
+store_read_clock = "hours since the wrist was read"
+action_read_clock = "Since the wrist was read"
+l_kin = "three of the scribes' kin walk in off the north road."
+lane_kin = "One of the scribes' kin"
+o_fog = "Two from the fog road walked toward the forge's glow. Where do they work first?"
+a_fog_food = "To the food"
+a_fog_build = "To the building"
+a_fog_food_cost = "{pct} fog fish, {pct_b} smoked at the table"
+a_fog_build_cost = "{pct} warming the post, {pct_b} smoked at the table"
+l_fog_road_1 = "two walk out of the fog toward the lamps."
+l_fog_road_2 = "Lucy asks the two where they'd be most use."
+l_fog_food = "the two take nets down to the warm stream."
+l_fog_build = "the two go out to the post with the road crew."
+lane_fog = "One of the two from the fog road"
+l_w15_1 = "in the night, two low notes from under the fog."
+l_w15_2 = "the call comes again, nearer. the hunters stay in."
+store_night_49 = "night"
+action_night_49 = "Night"
+l_night_49 = "dusk. no stars; the forge burns red in the fog."
+l_w16_1 = "an owl the height of a man sits on the hall's ridge."
+l_w16_2 = "the owl's face is a dish, turned to the yard."
+l_w16_3 = "nobody moves. the owl lifts off without a sound."
+l_w16_4 = "in the morning, a mourner's bones on the line, picked clean."
+camp_pays_24 = "charwood holds {to}, was {from}"
+l_camp_24 = "the charwood gets a dry stack by the gate."
+o_j_post_wall = "Lucy says somebody has to daub the post's walls against the cold."
+a_j_post_wall_yes = "I'll daub them"
+l_j_post_wall_yes = "you carry charwood and mud out to the post."
+l_j_post_wall_no = "Lucy goes to find someone with a bucket."
+l_echo_j_post_wall_no = "someone daubed the post's walls."
+c_post_wall = "Daub the post's walls"
+up_post_wall = "the post's walls stopped against the cold"
+l_post_wall = "the post is daubed thick, every gap stopped."
+l_book_21 = "{n13}'s book: fog on the low ground. i can't see the stream."
+l_book_22 = "{n13}'s book: the fog stopped at the gate. i went out in it."
+l_book_23 = "{n13}'s book: fog all day. i stayed in. someone says i didn't."
+aim_keep_post = "keep the post going."
+e_seal_title = "The marks read"
+n_seal_1 = "the scribe read the marks on the wrist: the Hollow, then \"kee-el\", which nobody knew. {n13}'s wrist read a place nobody knew, then \"kee-el\""
+n_day_b33 = "had the marks on my wrist read in the new room. the Hollow, and a word nobody knows"
+j_b33_catchup = "the marks on my wrist were read"
+j_b33_late = "the room at the hall's end reads the old letters now"
+j_n25_left_first = "{n25} slept by the post's fire and didn't wake. the town burned him at first light"
+j_n25_left_catchup = "{n25} was burned at first light"
+j_kin_first = "three of the scribes' kin came in off the north road"
+j_kin_catchup = "three more at the table"
+j_fog_first = "two came in off the fog road, toward the forge's glow"
+j_fog_catchup = "two more at the table"

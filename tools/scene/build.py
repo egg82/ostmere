@@ -46,6 +46,7 @@ from cast.player_layers import AWAY, BUILDS, SNARE, player_layers
 from cast import people_day
 from cast import people_hall
 from cast import people_layers
+from frame.lights import day_lights
 from frame.output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_crowd, check_depth, check_footing, write_manifest, write_previews
 from draw.parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
                    rack, ruin, stones_heap, stool, wood_drying)
@@ -177,16 +178,7 @@ def light_layers() -> list[Layer]:
         Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="project:strike_fire", blend="screen", ungraded=True),
         Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback", blend="screen", ungraded=True),
         Layer(id="firelight_dusk", flicker=FLICKER, sound="evening", img=firelight(0.7), when="end:showing", until="feature:morning", blend="screen", ungraded=True),
-        *d2.light_layers(),
-        *d3.light_layers(),
-        *d4.light_layers(),
-        *d8.light_layers(),
-        *d11.light_layers(),
-        *d12.light_layers(),
-        *d30.light_layers(),
-        *d33.light_layers(),
-        *d37.light_layers(),
-        *d39.light_layers(),
+        *day_lights(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]

@@ -69,7 +69,7 @@ def test_every_lane_a_town_card_names_is_declared(everything: Opening):
     o = everything
     assert o.town_cards
     assert undeclared_lanes(o.town_cards, {x.id for x in o.lanes}) == []
-    assert undeclared_lanes(o.town_cards, set()) == ["n1", "n10", "n11", "n12", "n13", "n14", "n15", "n2", "n23", "n24", "n25", "n26", "n27", "n28", "n3", "n4", "n5", "n6", "n7",
+    assert undeclared_lanes(o.town_cards, set()) == ["n1", "n10", "n11", "n12", "n13", "n14", "n15", "n2", "n23", "n24", "n25", "n26", "n27", "n28", "n3", "n31", "n32", "n33", "n4", "n5", "n6", "n7",
                                                                  "n8", "n9"]
 
 
@@ -89,11 +89,11 @@ def test_a_crew_declared_after_a_card_takes_it(everything: Opening):
 def test_a_lane_gets_its_cards_together_in_the_entries_order():
     ids = [c.id for c in load_opening().cards]
     at = ids.index("n2_build_bay")
-    assert ids[at + 1:at + 40] == ["n2_go_down", "n2_fire_shaft", "n2_forge_iron", "n2_dress_wound", "n2_walk_seams", "n2_bank_post", "n2_dig_ore", "n2_hang_torch", "n2_clear_track", "n2_track", "n2_net_moths", "n2_dust_line", "n2_comb_pelts", "n2_run_cart", "n2_walk_hill", "n2_walk_ashwood", "n2_fog_fish", "n2_wash_meat", "n2_clear_road", "n2_pull_beams", "n2_reap", "n2_barley_stew", "n2_cover_beds",
+    assert ids[at + 1:at + 41] == ["n2_warm_post", "n2_go_down", "n2_fire_shaft", "n2_forge_iron", "n2_dress_wound", "n2_walk_seams", "n2_bank_post", "n2_dig_ore", "n2_hang_torch", "n2_clear_track", "n2_track", "n2_net_moths", "n2_dust_line", "n2_comb_pelts", "n2_run_cart", "n2_walk_hill", "n2_walk_ashwood", "n2_fog_fish", "n2_wash_meat", "n2_clear_road", "n2_pull_beams", "n2_reap", "n2_barley_stew", "n2_cover_beds",
                                    "n2_stack_cordwood", "n2_catch_broth", "n2_peg_flaps", "n2_stakes", "n2_cord", "n2_pick",
                                    "n2_fungus_stew", "n2_sew_wraps", "n2_build_windbreak", "n2_weave_wattle",
                                    *(f"n2_{g}" for g in GATHERED), "n2_dig_clay", "n2_stew"]
-    assert ids[ids.index("n3_build_bay") + 1:][:36] == ["n3_go_down", "n3_fire_shaft", "n3_forge_iron", "n3_dress_wound", "n3_walk_seams", "n3_bank_post", "n3_dig_ore", "n3_hang_torch", "n3_clear_track", "n3_track", "n3_net_moths", "n3_dust_line", "n3_comb_pelts", "n3_run_cart", "n3_walk_hill", "n3_walk_ashwood", "n3_fog_fish", "n3_wash_meat", "n3_clear_road", "n3_pull_beams", "n3_reap", "n3_barley_stew",
+    assert ids[ids.index("n3_build_bay") + 1:][:37] == ["n3_warm_post", "n3_go_down", "n3_fire_shaft", "n3_forge_iron", "n3_dress_wound", "n3_walk_seams", "n3_bank_post", "n3_dig_ore", "n3_hang_torch", "n3_clear_track", "n3_track", "n3_net_moths", "n3_dust_line", "n3_comb_pelts", "n3_run_cart", "n3_walk_hill", "n3_walk_ashwood", "n3_fog_fish", "n3_wash_meat", "n3_clear_road", "n3_pull_beams", "n3_reap", "n3_barley_stew",
                                                         "n3_stack_cordwood", "n3_catch_broth", "n3_peg_flaps", "n3_cord",
                                                         "n3_pick", "n3_fungus_stew", "n3_clear_roofs", "n3_sew_wraps",
                                                         "n3_weave_wattle", "n3_forage", "n3_gather", "n3_scavenge",
