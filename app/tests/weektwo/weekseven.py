@@ -90,3 +90,42 @@ def day_forty_four(route: str) -> Later:
     mix once shown, O-hammer by the route's answer, Lucy's jobs answered and tapped, the three tries and the tyres tapped
     once ready, and A50 queued When ready once shown, or tapped when ready."""
     return later(day_forty_three(route), week_forty_four(route), route)
+
+
+FORTY_FIVE = Landings(
+    {"W8": ("t_w8",), "W9": ("t_w9",), "SL49": ("t_bedesman_floor",), "W10": ("t_w10",), "B32": ("t_b32",)},
+    {"A51": ("hold_shut",)}, {}, {})
+BIND_HEAT, SCRIPTORIUM, HOLD_SHUT, PAGE_SHELF = CardId("bind_heat"), CardId("scriptorium"), CardId("hold_shut"), CardId("page_shelf")
+BIND_SHARE = {"typical": 500, "sharp": 500, "evenings": 0}
+"""The hands' share of binding heat from the visit it is shown (a route not named follows typical)."""
+HELD = CastCard("n26", "{lane}_bind_heat", {"typical": 2500, "evenings": 0}, {"typical": "n26"})
+"""The old man's lane at a quarter of its time on binding heat once shown: his lane is fixed, so every route holds it there."""
+SORTER = CastCard("scribe", "{lane}_sort_pages", {"typical": 2500}, {"typical": "n31", "sharp": "n32", "whenever": "n33"})
+"""One of the three on the deep pages at a quarter of its time once they join, a different one by route, so B33's cast
+(day forty-six) reads a different count on each."""
+SHELF_NO = {"sharp": "j_page_shelf"}
+"""Lucy's third job, answered yes when it shows but on the route here that declines it: both answers measured."""
+
+
+def scriptorium_order() -> tuple[Offer, ...]:
+    """The dry room's order card alone: the iron order cards before it, if any, are the earlier chapters' Weeks'."""
+    return tuple(o for o in c3.order_cards(c3.opening3(), ("iron",)) if str(o.after.id) == str(SCRIPTORIUM))
+
+
+def week_forty_five(route: str) -> Week:
+    """Day forty-five's ids for `route`: B31's visit to B32's."""
+    no = SHELF_NO.get(route)
+    return Week(
+        start="B31", stop="B32", landed=FORTY_FIVE.of, news=("W8", "W9", "SL49", "W10", "A51", "B32"),
+        shares=(RouteShare(BIND_HEAT, BIND_SHARE),),
+        casts=(HELD, SORTER),
+        order_cards=scriptorium_order(),
+        asks=((OfferId("j_page_shelf"), AnswerId(f"j_page_shelf_{'no' if no else 'yes'}")),),
+        steps=(PAGE_SHELF, HOLD_SHUT), queued=(HOLD_SHUT,))
+
+
+def day_forty_five(route: str) -> Later:
+    """B31's visit to B32's, week seven's third: day forty-four's moves carried on, binding heat in the hands' mix and on
+    the old man's lane, one of the three on the deep pages, the dry room run by its order card, Lucy's third job answered
+    and tapped, and A51 queued When ready once shown, or tapped when ready."""
+    return later(day_forty_four(route), week_forty_five(route), route)
