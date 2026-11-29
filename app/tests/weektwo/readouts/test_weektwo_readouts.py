@@ -205,7 +205,16 @@ def fifty(in_b: dict[str, str]) -> list[ParameterSet]:
 
 
 FIFTY_ROUTES = fifty({"whenever": "fifty-whenever-b"})
-FIFTY_PACING = fifty({"typical": "fifty-typical-b", "whenever": "fifty-whenever-b"})
+
+
+def fifty_one(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day fifty-one's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fiftyone", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FIFTY_ONE_ROUTES = fifty_one({"whenever": "fiftyone-whenever-b"})
+FIFTY_ONE_PACING = fifty_one({"typical": "fiftyone-typical-b", "whenever": "fiftyone-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -266,7 +275,12 @@ def test_a_day_fifty_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-fifty-{name}", report.route_text("fifty", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", FIFTY_PACING, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", FIFTY_ONE_ROUTES, indirect=["week_days"])
+def test_a_day_fifty_one_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fiftyone-{name}", report.route_text("fiftyone", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_ONE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -422,3 +436,10 @@ def test_day_fiftys_visit_readout_is_reported(fifty_counts: Counts, fifty_marks:
     assert len(fifty_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-fifty", chapter_text("fifty", fifty_counts[1], fifty_marks,
                                            cap_lines(fifty_counts[0], verdicts.CHAPTERS["fifty"])))
+
+
+@pytest.mark.weektwo_shard("fiftyone-typical-b")
+def test_day_fifty_ones_visit_readout_is_reported(fiftyone_counts: Counts, fiftyone_marks: dict[str, str]):
+    assert len(fiftyone_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fiftyone", chapter_text("fiftyone", fiftyone_counts[1], fiftyone_marks,
+                                              cap_lines(fiftyone_counts[0], verdicts.CHAPTERS["fiftyone"])))
