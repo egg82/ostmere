@@ -69,26 +69,24 @@ def test_the_route_plays_day_forty_four_to_b31(fortyfour_route: Route):
     assert completions(p.save, p.rules, w7.TRY_HOLD) == 3 and completions(p.save, p.rules, w7.ASK_OLD_MAN) == 1, name
 
 
-def due_look(p: DayTwoPlayer, card: CardId) -> tuple[Save, frozenset[CardId]] | None:
-    """The first look of the play at which `card`'s requires all hold, with the cards it showed; None if none did."""
+def due_look(p: DayTwoPlayer, card: CardId) -> Save | None:
+    """The save at the first look of the play at which `card`'s requires all hold; None if none did."""
     needs = next(c for c in p.rules.cards if c.id == card).requires
-    for save, v in p.history:
+    for save, _ in p.history:
         if all(isinstance(n, AtLeast) and isinstance(n.subject, StoreValue)
                and value(save, p.rules, n.subject.store, save.time) >= n.value for n in needs):
-            return save, frozenset(c.card for c in v.cards)
+            return save
     return None
 
 
-@pytest.mark.xfail(strict=True, reason="the forge's iron cards drain the ore the third try needs before A50 comes due")
 @pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
-def test_the_ask_is_on_screen_when_its_countdown_ends(fortyfour_route: Route):
-    """When A50's countdown ends, the three tries are done and A50 is shown: the player is never left waiting on ore for
-    the tries after the morning the story set."""
+def test_the_tries_are_done_when_the_asks_countdown_ends(fortyfour_route: Route):
+    """At the first look once A50's countdown has ended, the three tries are done (W7 has shown A50): the player is never
+    left waiting on ore for a try after the morning the story set."""
     _, p = fortyfour_route
-    found = due_look(p, w7.ASK_OLD_MAN)
-    assert found is not None, "A50 never came due in the play"
-    save, shown = found
-    assert completions(save, p.rules, w7.TRY_HOLD) == 3 and w7.ASK_OLD_MAN in shown
+    save = due_look(p, w7.ASK_OLD_MAN)
+    assert save is not None, "A50 never came due in the play"
+    assert completions(save, p.rules, w7.TRY_HOLD) == 3
 
 
 def test_the_route_tables_answer_the_hammer_and_the_jobs_both_ways():

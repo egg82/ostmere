@@ -306,11 +306,11 @@ breath, then goes black and cold all at once. The third time, the cold runs up t
 
 | Visit | The player does | What appears, and the step that opened it | Scene | Line moments |
 |---|---|---|---|---|
-| 43e (3-5 min) | reads W5; meets the forge's cards (the smith's lane and the hands') and **Try to hold the heat**; who goes, first look | W5 at B30 + 6 h: `forge_iron`, `{lane}_forge_iron` (the smith's), `iron`, `try_hold` | the smith at the forge (week six's transient `forge:first`) | l_w5_1, l_w5_2 (W5) |
+| 43e (3-5 min) | reads W5; meets **Try to hold the heat**; who goes, first look | W5 at B30 + 6 h: `try_hold` | the smith at the forge (week six's transient `forge:first`) | l_w5_1, l_w5_2 (W5) |
 | 44a (3-5 min) | reads W4; the deep walk's odds with and without company; who goes against their work | W4 at `deep_trips` ≥ 1: `e_salamander` | | l_w4_1, l_w4_2 (W4) |
-| 44b (3-5 min) | reads W6; the second try against the ore for iron | W6 at `try_hold` 1 | | l_w6 (W6) |
+| 44b (3-5 min) | reads W6; the second try | W6 at `try_hold` 1 | | l_w6 (W6) |
 | 44c (3-5 min) | answers **O-hammer**, or the kind's rule has; reads SL48; meets the seams' chip with its hint dot | O-hammer at `meals` ≥ 700 and `forge_clock` ≥ 72; SL48 at B30 + 20 h; `foul_air` at damp ≥ 12 (about B30 + 24 h) | four figures at the gate in the fog | l_hammer_1, l_hammer_2, l_stew_salt (SL48) |
-| 44d (3-5 min) | reads W7; meets **Ask the old man** (A50), shown unready with its countdown | W7 at `try_hold` 3, once W6: A50 shown | | l_w7_1, l_w7_2 (W7) |
+| 44d (3-5 min) | reads W7; meets **Ask the old man** (A50), shown unready with its countdown, and the forge's cards (the smith's lane and the hands') | W7 at `try_hold` 3, once W6: A50 shown; `forge_iron`, `{lane}_forge_iron` (the smith's), `iron`, `iron_tyres` (D-282) | | l_w7_1, l_w7_2 (W7) |
 | 44e-45a (3-5 min each) | the deep walks' share and who goes; the shaft's fire by hand, by rule or left; the forge's iron for the tyres or for later; a job | finds; `j_deep_rope`, `j_forge_hood` on the countdown | | find lines; l_j_deep_rope, l_j_forge_hood |
 | 45b (3-6 min) | taps or has queued A50; reads B31 | A50 ready at `still_clock` ≥ 560 (1064 h, first light of day 45); B31 at its finish: `bind_heat`, `n26_bind_heat`, `warm_stones`, `e_holding` | the old man and the player at the forge's fire (transient `forge:lesson`) | l_b31_1 to l_b31_6 |
 
@@ -377,9 +377,9 @@ card on every lane (the smith is one person); a choice offer (O-first-iron was w
 
 | Card | Lane | Opened by | Bar (s) | Takes | Makes | Skill |
 |---|---|---|---|---|---|---|
-| `forge_iron` | hands | W5 | 1800 | 2 ore, 1 charwood | 1 iron | Melee (the hammer) |
-| `{lane}_forge_iron` (town card) | the smith's lane only (`requires` `smith_{lane}` at least 1) | W5 | 3600 | 2 ore, 1 charwood | 1 iron | |
-| `iron_tyres` (one-off, cap 1) | hands | W5 | 1800 | 4 iron | for good: every cart card's work −25% (`run_cart` and its twins, sourced `iron_tyres`) | Melee |
+| `forge_iron` | hands | W7 | 1800 | 2 ore, 1 charwood | 1 iron | Melee (the hammer) |
+| `{lane}_forge_iron` (town card) | the smith's lane only (`requires` `smith_{lane}` at least 1) | W7 | 3600 | 2 ore, 1 charwood | 1 iron | |
+| `iron_tyres` (one-off, cap 1) | hands | W7 | 1800 | 4 iron | for good: every cart card's work −25% (`run_cart` and its twins, sourced `iron_tyres`) | Melee |
 | `try_hold` (one-off, cap 3) | hands | W5 | 1200 | 1 ore | 2 ash (the tithe) | Spellcraft |
 
 `iron` caps at 12. **Why Melee:** the player swings the hammer while the smith turns the iron; no skill smiths, and
