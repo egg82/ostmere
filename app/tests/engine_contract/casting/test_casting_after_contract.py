@@ -196,15 +196,15 @@ def test_an_answer_unlock_is_after_the_cast_only_when_its_offer_is_gated_after_i
     shows_before_cast(tmp_path, owner=owner, more=OFFER % LATE, plain=OFFER_TEXT)
 
 
-def aim(after: str) -> dict[str, str]:
-    """A chapter whose aim, shown from `after`, holds the slot (or, as the control, says it plain)."""
-    return dict(more=f'[[aims]]\nid = "t_aim"\ntext_key = "t_aim"\nafter = {{ unlock_kind = "feature", id = "{after}" }}\n\n')
+def aim(after: str) -> str:
+    """An aim shown from `after`, its text under t_aim."""
+    return f'[[aims]]\nid = "t_aim"\ntext_key = "t_aim"\nafter = {{ unlock_kind = "feature", id = "{after}" }}\n\n'
 
 
 @kills(29)
 def test_an_aim_shown_from_an_unlock_only_after_the_cast_may_hold_the_slot_and_one_from_a_loose_unlock_may_not(tmp_path: Path):
     plain, slot = 't_aim = "Wait."\n', 't_aim = "Wait for {lead}."\n'
-    opening_of(tmp_path, **after_d(slot=False, plain=slot, **aim("t_gift")))
-    opening_of(tmp_path, **after_d(slot=False, plain=plain, more=aim("t_open")["more"] + early("t_open")))
+    opening_of(tmp_path, **after_d(slot=False, plain=slot, more=aim("t_gift")))
+    opening_of(tmp_path, **after_d(slot=False, plain=plain, more=aim("t_open") + early("t_open")))
     with pytest.raises(ValueError, match=r"text t_aim: holds the slot \{lead\}"):
-        opening_of(tmp_path, **after_d(slot=False, plain=slot, more=aim("t_open")["more"] + early("t_open")))
+        opening_of(tmp_path, **after_d(slot=False, plain=slot, more=aim("t_open") + early("t_open")))
