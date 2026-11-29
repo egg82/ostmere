@@ -1,7 +1,7 @@
 # Day nineteen: from B16 (the empty place) through T10, T11, SL28 and B17 (the road over the top) to T13, the end of
 # story day 21 and of week three, as data merged after day_eighteen.toml (schema.Chapter, chapters.merge). Story
-# spoilers: never shown to the owner. Spec: content/team/week-three.md, "Day nineteen"; numbers:
-# content/team/week-three-numbers.md.
+# spoilers: never shown to the owner. Spec: content/team/designs/week-three.md, "Day nineteen"; numbers:
+# content/team/numbers/week-three-numbers.md.
 version = 1
 end_feature = "week_three_end"
 

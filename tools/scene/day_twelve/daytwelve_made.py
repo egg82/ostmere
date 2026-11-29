@@ -3,7 +3,7 @@ and the burning at the scrub's edge. Pieces are Time Fantasy's: the spoil is Far
 tool row's, the steps the Caves and Mines stair cut down inside its stone entrance, the doorway's timbers the ruined
 house sheet's boarded doorway, the lamps the mine sheet's hanging lanterns, the pyre the outside sheet's cut logs under
 the torch sheet's flames. Drawn are the pit's dark, which no sheet has at this size, and the pyre's smoke.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import random

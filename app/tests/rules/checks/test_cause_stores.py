@@ -7,15 +7,14 @@ from ashfall_app.api.world.content_models import Content
 from ashfall_app.api.goals.decision_models import AtLeast, AtMost, StoreValue
 from ashfall_app.api.world.line_causes import line_infos
 from ashfall_app.api.world.line_models import LineCause, WhenCause
-from ashfall_app.api.service import Game
 from ashfall_app.rules.checks.cards.face_checks import shown_stores, timed_stores
 from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def served(shipped_opening: Opening) -> Content:
-    return Game(shipped_opening, ruleset(shipped_opening, "dev", 1)).content()
+def served(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> Content:
+    return shipped_ruleset.game_of(shipped_opening).content()
 
 
 def named(content: Content) -> list[tuple[str, str]]:

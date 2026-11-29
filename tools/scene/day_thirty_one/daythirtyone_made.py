@@ -4,7 +4,7 @@ on the doorway's post (the hasp of Hometown's banded plank door, 1x, doubled to 
 cold iron grey); the cat on the hall's ridge (Animals' grey cat, its front view, at its own grain, in the world's cool
 grade). Nothing is drawn.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

@@ -1,7 +1,7 @@
 name: Readout verdict
 description: >-
   Record whether this job's tests passed (every step before this one succeeded) and which readouts changed, as the
-  artifact `readout-verdict-<job>-<index>`. ci.yml's ci-ok reads these to tell a readouts-only red from a real one.
+  artifact `readout-verdict-<job>-<index>`. ci.yml's ci-ok reads these to tell the nightly whether any readout differs.
   Put it after the upload of `readouts-new/` and before the step that fails on a difference, with `if: always()`.
 inputs:
   status:

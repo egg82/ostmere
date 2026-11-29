@@ -2,7 +2,7 @@
 # (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/day-two.md.
 # In schema.CHAPTERS: it ships. Its lines are checked written by tests/rules/content/loading/test_day_two.py.
 # Its numbers are set by the pacing simulator's day-two routes (tests/daytwo); its lines were written to the states
-# those routes give (content/team/day-two-lines-brief.md).
+# those routes give (content/team/briefs/day-two-lines-brief.md).
 version = 1
 end_feature = "cart_news"
 

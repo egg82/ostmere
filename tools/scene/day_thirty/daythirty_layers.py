@@ -4,7 +4,7 @@ run), the ward worked at the gate (`ward_gate`'s run), and B23's morning: the ya
 (`track:read`). Every condition names an id from that chapter, so nothing here shows before day thirty. The night's
 grade is in frame/grades.py.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from cast import roles

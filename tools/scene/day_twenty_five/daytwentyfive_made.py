@@ -1,7 +1,7 @@
 """Day twenty-five's built thing: the midden pit, dug on open ground near the hall. Time Fantasy's: the hole is the
 Hometown pack's dirt hole and the spoil its small mound (1x, doubled to the scene's grain), both graded to the world's
 dark soil. Nothing is drawn.
-Story spoilers (content/team/week-four.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-four.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image
