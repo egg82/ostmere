@@ -1045,6 +1045,8 @@ export interface components {
             journal: components["schemas"]["JournalInfo"] | null;
             /** Places */
             places: components["schemas"]["PlaceInfo"][];
+            /** Town Stamps */
+            town_stamps: components["schemas"]["StampChange"][];
             camp: components["schemas"]["CampInfo"] | null;
             people: components["schemas"]["PeopleInfo"] | null;
             first_mix: components["schemas"]["FirstMix"];
@@ -2482,7 +2484,7 @@ export interface components {
          * @description The kind of stamp a place is drawn with: each is art the page owns (/assets/art/map/manifest.json).
          * @enum {string}
          */
-        Stamp: "village" | "town" | "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" | "forest" | "tree";
+        Stamp: "village" | "town" | "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" | "forest" | "tree" | "abbey";
         /**
          * StampChange
          * @description A stamp a place takes on once view.unlocked holds `after`.
@@ -2490,6 +2492,8 @@ export interface components {
         StampChange: {
             kind: components["schemas"]["Stamp"];
             after: components["schemas"]["Unlock"];
+            /** Cold */
+            cold: boolean;
         };
         /**
          * StandingBar

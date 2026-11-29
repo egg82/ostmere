@@ -28,6 +28,8 @@ def check_places(o: "Opening") -> None:
         if u.unlock_kind != "entry" and (u.unlock_kind, u.id) not in added:
             fail(where, f"nothing unlocks its {field} {u.unlock_kind} {u.id}, so it would never happen")
 
+    for s in o.town_stamps:
+        check_unlock("the town", "stamps after", s.after)
     taken: dict[tuple[int, int], str] = {(0, 0): "the town"}
     for p in o.places:
         where = f"place {p.id}"

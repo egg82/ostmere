@@ -57,7 +57,7 @@ def test_the_fixture_is_served_in_content_order_with_each_field():
                   label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), stamps=[], over=None),
         PlaceInfo(place="m_ridge", stamp=Stamp.MOUNTAIN, east=-5, north=-3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
                   label_key="m_p_ridge", labelled_after=None,
-                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"))], over=None),
+                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), cold=False)], over=None),
         PlaceInfo(place="m_banner", stamp=Stamp.FORT, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
                   label_key=None, labelled_after=None, stamps=[], over="m_hamlet"),
     ]
@@ -140,7 +140,7 @@ def late_chapter(tmp_path: Path, row: str = LATE_ROW) -> Path:
 
 def test_a_later_chapters_stamp_is_served_on_the_earlier_chapters_place(tmp_path: Path):
     places = {p.place: p for p in game_of(FIXTURE, late_chapter(tmp_path)).content().places}
-    assert places["m_hamlet"].stamps == [StampChange(kind=Stamp.CITY, after=Unlock(category=UnlockKind.FEATURE, id="m_late"))]
+    assert places["m_hamlet"].stamps == [StampChange(kind=Stamp.CITY, after=Unlock(category=UnlockKind.FEATURE, id="m_late"), cold=False)]
     assert places["m_hamlet"].stamp == Stamp.VILLAGE and places["m_ridge"].stamps[0].kind == Stamp.RANGE
 
 
