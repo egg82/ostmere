@@ -95,3 +95,11 @@ def test_a_save_written_before_the_hold_loads_mid_dilemma_and_plays_on():
     assert completions(later, new, P) == 0 and work_value(later, P) == (SHOWS + 10) * BP
     kept = decide(later, new, 5_000, AnswerOffer(D, KEEP))
     assert completions(advance(decide(kept, new, 5_000, TapCard(P)), new, 6_000), new, P) == 1
+
+
+def test_the_view_names_the_open_offer_holding_a_card_until_it_is_answered():
+    r = world()
+    s = advance(decide(new_save(r), r, 0, TapCard(P)), r, 5_000)
+    assert card(r, s).held_by == D
+    assert card(r, advance(decide(new_save(r), r, 0, TapCard(P)), r, 5)).held_by is None
+    assert card(r, decide(s, r, 5_000, AnswerOffer(D, KEEP))).held_by is None

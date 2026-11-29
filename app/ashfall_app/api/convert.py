@@ -100,7 +100,7 @@ def _cards(cards: Iterable[e.CardView], sources: Mapping[tuple[str, str], Source
         run=None if c.run is None else w.RunKind(c.run.value), blocker=_blocker(c.blocker), tap_s=c.tap_s,
         needs=[_need(c.card, n, sources) for n in c.needs], cuts_in=c.cuts_in, speed=c.speed,
         spent_store=c.spent_store, gained=[w.SpentShare(card=g.card, share_bp=g.share_bp) for g in c.gained], crew=c.crew,
-        full_store=c.full_store)
+        full_store=c.full_store, held_by=c.held_by)
         for c in cards]
 
 

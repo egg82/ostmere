@@ -19,6 +19,7 @@
 // place and quiet: it starts again by itself as the store is drawn down (contract/cards/full-output.txt, "FULL OUTPUT"). A spent card
 // (Card.spent_store) says in the same place which store nothing makes now, unless that store's need row is drawn; and a
 // card running on a share while every store it makes is full says its work is wasted (game/cards/wasted.ts).
+// A card an open dilemma holds (Card.held_by) names the ask it waits on, quiet, beside whatever else is drawn (contract/cards/offers.txt).
 // Rebuilt only when what is needed changes; store needs are sampled every frame. A failed tap marks the row that shows
 // what its blocker names (shows()).
 import type { Card, Condition, LedgerLine, Need, View } from "../../api/types";
@@ -63,6 +64,7 @@ export class CardNeeds {
   private shape: string | null = null;
   private readonly reach = el("span", "card-need reach");
   private readonly noRoom = el("span", "card-need full");
+  private readonly held = el("span", "card-need waits");
   private nothing: HTMLElement | null = null;
   private reachLine: LedgerLine | null = null;
 
@@ -77,14 +79,14 @@ export class CardNeeds {
     const kind = (n: Need): string => { const k = needKind(catalog, view, n); return k === "store" ? "" : k; };
     this.needs = card.needs;
     this.nothing = takesNothing(catalog, this.id, card.needs);
-    const shape = card.needs.map((n) => `${n.store}:${n.quantity}:${kind(n)}:${JSON.stringify(n.gate)}`).join("|") + `|${card.full_store ?? ""}|${card.spent_store ?? ""}|${wastedOn(catalog, view, card) ?? ""}`;
+    const shape = card.needs.map((n) => `${n.store}:${n.quantity}:${kind(n)}:${JSON.stringify(n.gate)}`).join("|") + `|${card.full_store ?? ""}|${card.held_by ?? ""}|${card.spent_store ?? ""}|${wastedOn(catalog, view, card) ?? ""}`;
     if (shape !== this.shape) {
       this.shape = shape;
       this.stores = card.needs.map((n) => n.store);
       this.storeRows = card.needs.map((n, i) => this.storeRow(`card-need ${kind(n)}`.trim(), i));
       const skills = skillNeeds.map(() => el("span", "card-need skill"));
       const steps = stepNeeds.map(() => el("span", "card-need step"));
-      this.root.replaceChildren(...this.storeRows, ...skills, ...steps, ...(this.nothing ? [this.nothing] : []), ...(info?.reach ? [this.reach] : []), ...(card.full_store !== null || card.spent_store !== null || wastedOn(catalog, view, card) !== null ? [this.noRoom] : []));
+      this.root.replaceChildren(...this.storeRows, ...skills, ...steps, ...(this.nothing ? [this.nothing] : []), ...(info?.reach ? [this.reach] : []), ...(card.full_store !== null || card.spent_store !== null || wastedOn(catalog, view, card) !== null ? [this.noRoom] : []), ...(card.held_by !== null ? [this.held] : []));
     }
     card.needs.forEach((need, i) => {
       const row = this.storeRows[i];
@@ -113,7 +115,8 @@ export class CardNeeds {
     this.reachLine = store === undefined ? null : view.ledger.find((l) => l.store === store) ?? null;
     this.tickReach(view.at);
     this.drawNoRoom(card, view);
-    this.root.hidden = done || (this.nothing === null && rows.every((row) => row.hidden) && this.reach.hidden && this.noRoom.hidden);
+    this.drawHeld(card);
+    this.root.hidden = done || (this.nothing === null && rows.every((row) => row.hidden) && this.reach.hidden && this.noRoom.hidden && this.held.hidden);
   }
 
   /** The row drawn for what `condition` watches (a blocker's): its store's have/need, its skill level or its step;
@@ -160,6 +163,13 @@ export class CardNeeds {
     if (wasted !== null) setText(this.noRoom, catalog.text.fill(UI.cardWasted, { store: catalog.storeTitle(wasted) }));
     else if (full !== null) setText(this.noRoom, catalog.text.fill(UI.noRoom, { store: catalog.storeTitle(full) }));
     else if (spent !== null) setText(this.noRoom, catalog.text.fill(UI.cardSpentOn, { store: catalog.storeLabel(spent) }));
+  }
+
+  /** The ask an open dilemma holds the card on (Card.held_by), in a need's place and quiet: only its answer ends the wait. */
+  private drawHeld(card: Card): void {
+    const { catalog } = this.ctx;
+    this.held.hidden = card.held_by === null;
+    if (card.held_by !== null) setText(this.held, catalog.text.fill(UI.held, { ask: catalog.label(catalog.offers.get(card.held_by)?.text_key) }));
   }
 
   private tickReach(t: number): void {
