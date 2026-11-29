@@ -7,7 +7,7 @@ grade is in frame/grades.py.
 Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
-from cast import people_day, people_hall
+from cast import roles
 from day_thirty import daythirty_poses as poses
 from draw.parts import FLICKER, firelight
 from frame.output import Layer
@@ -25,10 +25,6 @@ READING = "feature:pack_called&store:call_clock@0..3"
 TRACKER_LANES = ("n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n23")
 """The lanes B22's cast can pick (a lane with `{lane}_walk_ashwood` or `{lane}_forage`, day_twenty_nine.toml `t_b22`):
 the cast unlocks `tracker_<lane>`, which is what takes that person from their other poses while the tracker reads."""
-OTHER_POSES: dict[str, tuple[str, ...]] = {
-    "n2": ("figure_n2_guarding",), "n13": ("figure_n13_outside_ring",), "n23": ("figure_n23_at_hall_door",),
-}
-"""Poses a candidate stands in by day that neither the fire's idle table nor the work table names."""
 
 
 def world_layers() -> list[Layer]:
@@ -49,16 +45,6 @@ def light_layers() -> list[Layer]:
                   when=f"action:night_30&{NIGHT_30}", blend="screen", ungraded=True)]
 
 
-def _tracker_poses() -> dict[str, tuple[str, ...]]:
-    out: dict[str, tuple[str, ...]] = {}
-    for lane in TRACKER_LANES:
-        poses_of = (*people_hall.IDLE.get(lane, ()), *OTHER_POSES.get(lane, ()),
-                    *((people_day.layer_id(lane),) if lane in people_day.AT_WORK else ()))
-        for layer_id in poses_of:
-            out[layer_id] = (*out.get(layer_id, ()), f"feature:tracker_{lane}&{READING}")
-    return out
-
-
 def _merged(*tables: dict[str, tuple[str, ...]]) -> dict[str, tuple[str, ...]]:
     out: dict[str, tuple[str, ...]] = {}
     for table in tables:
@@ -70,7 +56,7 @@ def _merged(*tables: dict[str, tuple[str, ...]]) -> dict[str, tuple[str, ...]]:
 STEP_ASIDE = _merged(
     {"figure_on_stool": (CALL, WARD), "figure_by_fire": (CALL, WARD), "figure_n23_at_hall_door": (CALL, PACK),
      "figure_n5_at_hall_door_dark": (PACK,), "figure_n6_at_hall_door_dark": (PACK,)},
-    _tracker_poses(),
+    roles.step_aside("tracker", TRACKER_LANES, (READING,)),
 )
 """The player's seat gives way to the call and the ward; the door's people go in while the pack sits facing it and the
 player stands in it; the cast tracker leaves their other poses while reading the tracks."""
