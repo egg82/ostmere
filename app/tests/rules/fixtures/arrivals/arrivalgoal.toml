@@ -1,0 +1,338 @@
+# A test chapter, merged onto the opening alone (tests/rules/loaders/test_arrival_goal.py): a beat joins three named lanes
+# with their own split, each with a town card of its own taking a store, on those three lanes only; an older single person
+# declared before them; a staged hands build run by an order card, taking four stores, whose last stage shows a glowing
+# step that waits on a morning clock and on a leave beat; and the beat at the step's finish, which opens a tier, a crew
+# join, the cast of a role from the three, the role's later label and a stamp on a place. Not story: the ids and words are
+# the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "t_tier"
+
+[[features]]
+id = "t_tier"
+
+[[features]]
+id = "t_left_on"
+
+# The three cards' store and the tally they add to, the build's four, and the hidden clock the step reads.
+[[stores]]
+id = "t_page"
+label_key = "t_s_page"
+cap_items = 100000
+initial_items = 100000
+
+[[stores]]
+id = "t_arrivals"
+label_key = "t_s_arrivals"
+cap_items = 100
+tally = true
+
+[[stores]]
+id = "t_learned"
+label_key = "t_s_learned"
+cap_items = 1000
+tally = true
+
+[[stores]]
+id = "t_a"
+label_key = "t_s_a"
+cap_items = 8
+initial_items = 8
+
+[[stores]]
+id = "t_b"
+label_key = "t_s_b"
+cap_items = 8
+initial_items = 8
+
+[[stores]]
+id = "t_c"
+label_key = "t_s_c"
+cap_items = 8
+initial_items = 8
+
+[[stores]]
+id = "t_d"
+label_key = "t_s_d"
+cap_items = 8
+initial_items = 8
+
+[[stores]]
+id = "t_clock"
+label_key = "t_s_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "t_clock"
+label_key = "t_a_clock"
+makes = [{ store = "t_clock", items_per_hour = 1 }]
+
+# People: an older single person declared first, then the three the beat brings, a leaver, and a crew with a member.
+[[lanes]]
+id = "t_old"
+label_key = "t_l_old"
+ruled = true
+told = "mention"
+name_key = "t_n_old"
+
+[[lanes]]
+id = "t_s1"
+label_key = "t_l_s1"
+ruled = true
+told = "mention"
+name_key = "t_n_s1"
+later_labels = [{ after = { unlock_kind = "feature", id = "scribe_t_s1" }, label_key = "t_l_s1_cast" }]
+
+[[lanes]]
+id = "t_s2"
+label_key = "t_l_s2"
+ruled = true
+told = "mention"
+name_key = "t_n_s2"
+later_labels = [{ after = { unlock_kind = "feature", id = "scribe_t_s2" }, label_key = "t_l_s2_cast" }]
+
+[[lanes]]
+id = "t_s3"
+label_key = "t_l_s3"
+ruled = true
+told = "mention"
+name_key = "t_n_s3"
+later_labels = [{ after = { unlock_kind = "feature", id = "scribe_t_s3" }, label_key = "t_l_s3_cast" }]
+
+[[lanes]]
+id = "t_gone"
+label_key = "t_l_gone"
+ruled = true
+told = "mention"
+name_key = "t_n_gone"
+
+[[lanes]]
+id = "t_crew"
+label_key = "t_l_crew"
+ruled = true
+pooled = true
+tied = "t_k1"
+
+[[lanes]]
+id = "t_k1"
+label_key = "t_l_k1"
+ruled = true
+told = "mention"
+name_key = "t_n_k1"
+group = "t_crew"
+
+# Each of the three sorts pages: the card the cast reads. Nobody else has it.
+[[town_cards]]
+id = "{lane}_sort"
+lanes = ["t_s1", "t_s2", "t_s3"]
+kinds = []
+presentation = "action"
+label_key = "t_c_sort"
+upside_key = "t_up"
+work_s = 10
+inputs = [{ store = "t_page", items = 1 }]
+outcome = { stores = [{ store = "t_learned", items = 1 }] }
+
+[[cards]]
+id = "t_old_work"
+lane = "t_old"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 10
+
+[[cards]]
+id = "t_gone_work"
+lane = "t_gone"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 10
+
+[[cards]]
+id = "t_crew_work"
+lane = "t_crew"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 10
+
+[[cards]]
+id = "t_k1_work"
+lane = "t_k1"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 10
+
+# The build: four stages, each taking all four stores, run by an order card.
+[[cards]]
+id = "t_hall"
+presentation = "craft"
+label_key = "t_c_hall"
+upside_key = "t_up_hall"
+work_s = 600
+cap = 4
+inputs = [
+  { store = "t_a", items = 2 },
+  { store = "t_b", items = 2 },
+  { store = "t_c", items = 2 },
+  { store = "t_d", items = 2 },
+]
+
+[[order_cards]]
+store = "t_a"
+tap_card = "t_hall"
+when = { test = "at_least", subject_kind = "store", id = "t_a", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "t_hall" }
+
+# The glowing step: shown at the last stage, it needs the morning on the clock and the leave beat.
+[[cards]]
+id = "t_read"
+presentation = "action"
+label_key = "t_c_read"
+upside_key = "t_up_read"
+work_s = 600
+cap = 1
+glows = true
+requires = [
+  { test = "at_least", subject_kind = "store", id = "t_clock", value = 40 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_left_on", value = 1 },
+]
+
+[[triggers]]
+id = "t_old_in"
+when = { test = "after_time", value = 50 }
+outcome = { line_keys = ["t_l_old_in"], stores = [{ store = "t_arrivals", items = 1 }], unlocks = [{ unlock_kind = "card", id = "t_old_work" }], joins = [{ lane = "t_old", mix = "town:main", card = "t_old_work", own_split = true }] }
+
+# The beat that joins the three, with their own split, and starts the build and the clock.
+[[triggers]]
+id = "t_arrive"
+when = { test = "after_time", value = 100 }
+[triggers.outcome]
+line_keys = ["t_l_arrive"]
+stores = [{ store = "t_arrivals", items = 4 }]
+unlocks = [
+  { unlock_kind = "card", id = "t_s1_sort" },
+  { unlock_kind = "card", id = "t_s2_sort" },
+  { unlock_kind = "card", id = "t_s3_sort" },
+  { unlock_kind = "card", id = "t_gone_work" },
+  { unlock_kind = "card", id = "t_hall" },
+  { unlock_kind = "store", id = "t_a" },
+  { unlock_kind = "store", id = "t_b" },
+  { unlock_kind = "store", id = "t_c" },
+  { unlock_kind = "store", id = "t_d" },
+  { unlock_kind = "action", id = "t_clock" },
+]
+joins = [
+  { lane = "t_s1", mix = "town:main", card = "t_s1_sort", own_split = true },
+  { lane = "t_s2", mix = "town:main", card = "t_s2_sort", own_split = true },
+  { lane = "t_s3", mix = "town:main", card = "t_s3_sort", own_split = true },
+  { lane = "t_gone", mix = "town:main", card = "t_gone_work", own_split = true },
+]
+
+[[triggers]]
+id = "t_step_shown"
+when = { test = "at_least", subject_kind = "card_count", id = "t_hall", value = 4 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_read" }] }
+
+[[triggers]]
+id = "t_leave"
+when = { test = "at_least", subject_kind = "store", id = "t_clock", value = 50 }
+outcome = { line_keys = ["t_l_leave"], unlocks = [{ unlock_kind = "feature", id = "t_left_on" }], leaves = [{ lane = "t_gone" }] }
+
+# The beat at the step's finish: the tier, a crew join, the cast, and a stamp on the place (below).
+[[triggers]]
+id = "t_beat"
+when = { test = "at_least", subject_kind = "card_count", id = "t_read", value = 1 }
+[triggers.outcome]
+line_keys = ["t_l_beat"]
+stores = [{ store = "t_arrivals", items = 1 }]
+unlocks = [
+  { unlock_kind = "feature", id = "t_tier" },
+  { unlock_kind = "card", id = "t_crew_work" },
+  { unlock_kind = "card", id = "t_k1_work" },
+]
+joins = [{ lane = "t_k1", mix = "town:main", card = "t_crew_work", own_split = false }]
+casts = [{ role = "scribe", label_key = "t_role", patterns = ["{lane}_sort"], lanes = ["t_s1", "t_s2", "t_s3"] }]
+
+# A line owned by what is gated on a feature of the role: it may name the cast.
+[[triggers]]
+id = "t_after_cast"
+when = { test = "after_time", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_t_s1", value = 1 }]
+outcome = { line_keys = ["t_l_after"] }
+
+[[places]]
+id = "t_town"
+stamp = "village"
+at = [0, 1]
+reveal = { unlock_kind = "card", id = "t_hall" }
+stamps = [{ kind = "town", after = { unlock_kind = "feature", id = "t_tier" } }]
+
+[[people.came]]
+at_least = 1
+keys = ["t_came_1", "t_came_2", "t_came_3", "t_came_4", "t_came_5", "t_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["t_went_1", "t_went_2", "t_went_3", "t_went_4", "t_went_5", "t_went_6"]
+
+[line_kinds]
+t_l_old_in = "story"
+t_l_arrive = "story"
+t_l_leave = "story"
+t_l_beat = "story"
+t_l_after = "story"
+
+[text]
+t_up = "what it is for"
+t_up_hall = "a hall raised"
+t_up_read = "the marks read"
+t_s_page = "Pages"
+t_s_arrivals = "Arrivals"
+t_s_learned = "Learned"
+t_s_a = "Alpha"
+t_s_b = "Bravo"
+t_s_c = "Charlie"
+t_s_d = "Delta"
+t_s_clock = "Clock"
+t_a_clock = "Clock"
+t_l_old = "Old"
+t_l_s1 = "First"
+t_l_s2 = "Second"
+t_l_s3 = "Third"
+t_l_gone = "Gone"
+t_l_crew = "Crew"
+t_l_k1 = "Kin"
+t_l_s1_cast = "{scribe} reads"
+t_l_s2_cast = "The scribe"
+t_l_s3_cast = "The scribe"
+t_n_old = "Oldname"
+t_n_s1 = "Firstname"
+t_n_s2 = "Secondname"
+t_n_s3 = "Thirdname"
+t_n_gone = "Gonename"
+t_n_k1 = "Kinname"
+t_role = "The scribe"
+t_c_work = "Work"
+t_c_sort = "Sort"
+t_c_hall = "Hall"
+t_c_read = "Read"
+t_l_old_in = "One is here."
+t_l_arrive = "Three come."
+t_l_leave = "One goes."
+t_l_beat = "{scribe} reads."
+t_l_after = "{scribe} looks up."
+t_came_1 = "One more, way one."
+t_went_1 = "One fewer, way one."
+t_came_2 = "One more, way two."
+t_went_2 = "One fewer, way two."
+t_came_3 = "One more, way three."
+t_went_3 = "One fewer, way three."
+t_came_4 = "One more, way four."
+t_went_4 = "One fewer, way four."
+t_came_5 = "One more, way five."
+t_went_5 = "One fewer, way five."
+t_came_6 = "One more, way six."
+t_went_6 = "One fewer, way six."
