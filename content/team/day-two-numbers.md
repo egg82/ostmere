@@ -1,7 +1,7 @@
 # Day two: applied numbers and measurements
 
 Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no lines. Measured with the day-two simulator
-(`python -m tests.daytwo.report`, from `app/`; its routes are day one's ten, continued past B3) on `day_two.toml` with the
+(`python -m tests.daytwo.readouts.report`, from `app/`; its routes are day one's ten, continued past B3) on `day_two.toml` with the
 numbers below applied, seed 0, with the simulator as of `e12d73c` (a visit ends once nothing is left to act on and
 nothing of the player's lands within the dead gap; the babysitter stays for the whole day). Targets are `day-two.md`'s. The B5/B6, W1 and
 lane sections below were measured on the earlier numbers and are unchanged.

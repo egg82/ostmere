@@ -1,4 +1,4 @@
-"""Week four's chapters as the routes play them (daythree/chapter.Later), played on from week three's end by the same
+"""Week four's chapters as the routes play them (daythree/play/chapter.Later), played on from week three's end by the same
 players as weeks two and three (content.py): which content step is which story id, read off a save, and what each
 chapter adds to the policies. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from collections.abc import Callable
@@ -6,7 +6,7 @@ from collections.abc import Callable
 from ashfall_app.engine import AnswerId, CardId, ChipId, OfferId, Rules, Save, StoreId, TapCard, View, units
 from ashfall_app.engine.loop.rates import store_value
 from ashfall_app.engine.loop.work import completions
-from tests.daythree.chapter import ChipRule, Landings, Later, Share
+from tests.daythree.play.chapter import ChipRule, Landings, Later, Share
 from tests.dayone.player.policy import Move, lane_free
 from tests.dayone.player.sinks import Chapter
 from tests.weektwo import content as w2

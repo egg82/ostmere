@@ -5,10 +5,10 @@ whenever player from B9's visit to an hour past B10; and typical's save at day e
 without day nine, loads under today's and plays on. The rhythm is the readouts' (test_weektwo_readouts.py)."""
 import pytest
 
-from tests.daythree import counters
-from tests.daythree.content import rules3
+from tests.daythree.counters import counters
+from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo.rebased import Rebased, fired, rules8
 from tests.weektwo.routes import NINE_PUSH_ROUTES

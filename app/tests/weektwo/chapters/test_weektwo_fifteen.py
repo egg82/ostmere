@@ -11,9 +11,9 @@ from ashfall_app.engine import CardId, ChipId, Order, StoreId, TapCard, advance,
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.engine.unlocks.gates import shown_chips
 from ashfall_app.engine.loop.rates import store_value
-from tests.daythree.content import rules3
+from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo.rebased import Rebased, fired, rules12
 from tests.weektwo.routes import FIFTEEN_PUSH_ROUTES

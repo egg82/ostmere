@@ -5,9 +5,9 @@ import pytest
 from ashfall_app.engine import Unlock, UnlockKind
 from ashfall_app.rules.entries.journal_entries import Section
 from ashfall_app.rules.schema import Opening
-from tests.daythree import content as c3
+from tests.daythree.play import content as c3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone.routes import PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]

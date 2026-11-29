@@ -13,7 +13,7 @@ from ashfall_app.engine.read.viewparts import CardView
 from ashfall_app.engine.loop.work import unmet_conditions
 from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]

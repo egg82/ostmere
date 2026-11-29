@@ -9,7 +9,7 @@ numbers only (CLAUDE.md, "Never spoil the owner").
 import sys
 
 from ashfall_app.rules.schema import Opening, load_opening
-from tests.daytwo.abs_band import Pace, load_pace
+from tests.daytwo.readouts.abs_band import Pace, load_pace
 
 NAMES = ("closecalls",)
 NONE_MARKED = "no content marks a close call yet"

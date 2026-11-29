@@ -89,33 +89,33 @@ Paths are under `app/tests/`. Where a test's name names content, the row gives i
 | D31 | `dayone/test_dayone_human.py`: `test_the_players_who_skip_the_tools_land_behind_the_typical_route` | `by_hand` and `lazy` each land some unlock later than typical by more than `unlock_margin_s` | babysit: skipping the taught tools must cost something, or the tools are not worth teaching | fails |
 | D32 | the human-paced player's day (`dayone/human_flags.py`) | sessions, dead gaps, bored leaves, earned and fixed-time unlocks | taste | readout |
 
-### Day two (job `playthrough-day-two`; `daytwo/verdicts.py`; readouts `daytwo/report.py`)
+### Day two (job `playthrough-day-two`; `daytwo/checks/verdicts.py`; readouts `daytwo/readouts/report.py`)
 
 | # | Where | What | Class | Now |
 |---|---|---|---|---|
-| T1 | each visit, with `daytwo/checks.py`, `marks` | day one's counters; the edge of written content and returns during a long wait marked | taste | readout |
+| T1 | each visit, with `daytwo/checks/checks.py`, `marks` | day one's counters; the edge of written content and returns during a long wait marked | taste | readout |
 | T2 | `checks.absences` | what each absence between visits opens | taste | readout |
 | T3 | `CHECKS["story_order"]` | day two's beats all land, in order | softlock + correct: story order | fails |
-| T4 | `daytwo/story.py`, `flatcheck2` | story-shape flags on the route | taste | readout |
+| T4 | `daytwo/checks/story.py`, `flatcheck2` | story-shape flags on the route | taste | readout |
 | T5-T6 | B4's hours after B3 | the typical band and the babysitter's floor are gone | taste | readout |
 | T7 | `CHECKS["b4_relative"]` | a tool user's B4 lags the babysitter's by its gaps | babysit | fails, on `TOOL_USERS` |
-| T8 | `daytwo/caps.py`, `lines_of` | what each store loses to its cap played and away 8, 24 and 72 h from day two's last decision, on day two's rules alone | taste | readout |
-| T9 | `daytwo/abs_band.py`, `summary` | each beat from B5 on, its day beside its `target_day` | taste | readout |
-| T10 | `daytwo/test_daytwo_two_am.py` | 2 AM across day two | babysit | fails (a strict xfail: held below) |
-| T11-T13 | `daytwo/test_daytwo_routes.py`, `daytwo/test_daytwo_repeat.py` | beats seen after landing, no repeats, the answered branch's lines, the player model's leave rule, the repeating lane | correct: story order (beats seen after landing) and contract (line keys) | fails |
-| T14 | `daytwo/caps.py`, `lines_of` | each store's share lost to caps as played and away | taste | readout |
+| T8 | `daytwo/absence/caps.py`, `lines_of` | what each store loses to its cap played and away 8, 24 and 72 h from day two's last decision, on day two's rules alone | taste | readout |
+| T9 | `daytwo/readouts/abs_band.py`, `summary` | each beat from B5 on, its day beside its `target_day` | taste | readout |
+| T10 | `daytwo/absence/test_daytwo_two_am.py` | 2 AM across day two | babysit | fails (a strict xfail: held below) |
+| T11-T13 | `daytwo/checks/test_daytwo_routes.py`, `daytwo/absence/test_daytwo_repeat.py` | beats seen after landing, no repeats, the answered branch's lines, the player model's leave rule, the repeating lane | correct: story order (beats seen after landing) and contract (line keys) | fails |
+| T14 | `daytwo/absence/caps.py`, `lines_of` | each store's share lost to caps as played and away | taste | readout |
 
-### Day three (job `playthrough`; `daythree/verdicts.py`; readouts `daythree/report.py`)
+### Day three (job `playthrough`; `daythree/checks/verdicts.py`; readouts `daythree/readouts/report.py`)
 
 | # | Where | What | Class | Now |
 |---|---|---|---|---|
-| H1 | `daythree/test_daythree_routes.py`: `test_the_route_plays_day_three_to_b5` | each push route reaches B5 | softlock | fails |
+| H1 | `daythree/checks/test_daythree_routes.py`: `test_the_route_plays_day_three_to_b5` | each push route reaches B5 | softlock | fails |
 | H2 | B5's day | beside its target day, on typical and sharp | taste | readout |
-| H3 | `daythree/counters.py` | spend and decide per visit, marked as T1 | taste | readout |
+| H3 | `daythree/counters/counters.py` | spend and decide per visit, marked as T1 | taste | readout |
 | H4 | cap loss from day three's end, as D30 | | taste | readout |
-| H5 | `daythree/plumbing.py` | a card shown ready starts; a tapped trip lands when drawn; a dry trip's maker is in reach | shown + softlock | fails |
+| H5 | `daythree/checks/plumbing.py` | a card shown ready starts; a tapped trip lands when drawn; a dry trip's maker is in reach | shown + softlock | fails |
 | H6 | 2 AM across day three | | babysit | fails (a strict xfail) |
-| H7 | `daythree/test_daythree_town.py` | keeping the join's split ends level with re-splitting by hand | babysit | fails |
+| H7 | `daythree/town/test_daythree_town.py` | keeping the join's split ends level with re-splitting by hand | babysit | fails |
 
 ### Week one (job `playthrough-week-one`; `weekone/verdicts.py`; readouts `weekone/report.py`)
 
