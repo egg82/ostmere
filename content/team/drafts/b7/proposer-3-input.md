@@ -13,7 +13,7 @@ A lens is a way into the line, not a topic; a line that cannot take it plainly i
 # B7's lines: the writers' brief
 
 Spoilers: under `content/`, never shown to the owner. The spec is `days-four-to-seven.md`; the data is
-`app/ashfall_app/rules/days/b7.toml`, where every key below reads "[day two: line to write]" (the marker's spelling is
+`app/ashfall_app/rules/days/week_one/b7.toml`, where every key below reads "[day two: line to write]" (the marker's spelling is
 the data file's; ignore it). The brief's design states are an expectation; the generated states below replace them.
 
 ## How the lines get written

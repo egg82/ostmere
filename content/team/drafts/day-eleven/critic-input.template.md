@@ -39,7 +39,7 @@ Notes:
 # Day eleven's lines: the writers' brief
 
 Spoilers: under `content/`, never shown to the owner. The spec is `week-two.md`; the data is
-`app/ashfall_app/rules/days/day_eleven.toml`, where every key below reads "[day two: line to write]" (the marker's spelling is
+`app/ashfall_app/rules/days/week_two/day_eleven.toml`, where every key below reads "[day two: line to write]" (the marker's spelling is
 the data file's; ignore it). The brief's design states are an expectation; the generated states below replace them.
 
 ## How the lines get written
