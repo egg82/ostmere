@@ -36,6 +36,7 @@ from day_thirty_nine import daythirtynine_layers as d39
 from day_forty_three import dayfortythree_layers as d43
 from day_forty_four import dayfortyfour_layers as d44
 from day_forty_five import dayfortyfive_layers as d45
+from day_forty_six import dayfortysix_layers as d46
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -102,6 +103,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d4.ground_light_layers(),
         Layer(id="prints", img=world.prints(world.PRINTS), when="feature:prints"),
         *d45.ground_layers(),
+        *d46.world_layers(),
         Layer(id="damp_wood_1", img=damp_heap(0), when="store:damp_wood"),
         Layer(id="damp_wood_2", img=damp_heap(1), when="store:damp_wood@4"),
         Layer(id="damp_wood_3", img=damp_heap(2), when="store:damp_wood@8"),

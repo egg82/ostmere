@@ -132,6 +132,29 @@ def week_seven(s: dict[str, State]) -> None:
     s["132_crack"] = s["131_floor_hot"].then(still_clock=582, mend_clock=160, forge_clock=120, deep_clock=69, hold_clock=20)
     s["133_held"] = s["132_crack"].then({"feature:seam_held"}, still_clock=584, mend_clock=162, forge_clock=122,
                                         deep_clock=71, hold_clock=22)
-    # Day forty-five's P8 finished (day_forty_five.toml): the dry room's window lit at the hall's west end. The stages
-    # between are the week's art item's.
-    s["p8_dry_room"] = s["125_chamber"].then({"project:scriptorium"} | built("scriptorium", 10))
+    week_seven_end(s)
+
+
+def week_seven_end(s: dict[str, State]) -> None:
+    """Day forty-six (app/ashfall_app/rules/days/week_seven/day_forty_six.toml) on `cold_clock` from B32, P8's stages and
+    `read_clock` from B33, then dusk 49 on the calendar: the post and the road are off the scene, so W11 to W13 and
+    W15 show the camp meanwhile."""
+    cold = s["133_held"].then({"action:cold_clock", "action:post_freeze", "feature:post_smoke"}, still_clock=596,
+                              mend_clock=174, forge_clock=134, deep_clock=83, hold_clock=34, cold_clock=12)
+    s["134_post_smoke"] = cold
+    s["135_page_wrist"] = cold.then({"feature:cold_18h", "feature:page_by_wrist"} | built("scriptorium", 5), still_clock=602,
+                                    cold_clock=18, hold_clock=40)
+    s["136_frozen_sacks"] = s["135_page_wrist"].then({"feature:sacks_frozen", "action:sacks_lost"}, still_clock=614,
+                                                     cold_clock=30, hold_clock=52)
+    s["137_burning"] = s["136_frozen_sacks"].then({"feature:post_cold", "left:n25"} | built("scriptorium", 9),
+                                                  still_clock=628, cold_clock=44, hold_clock=66)
+    s["138_seal"] = s["137_burning"].then({"project:scriptorium", "feature:books_housed", "project:read_the_mark",
+                                           "feature:self_actualization", "feature:script_read", "action:read_clock"}
+                                          | built("scriptorium", 10), still_clock=632, cold_clock=48, hold_clock=70)
+    s["139_fog_call"] = s["138_seal"].then({"joined:n38", "joined:n39", "joined:n40", "answered:o_fog", "answer:o_fog_food",
+                                            "joined:n41", "joined:n42", "feature:fog_call"}, still_clock=638, cold_clock=54,
+                                           hold_clock=76, read_clock=6)
+    dusk = s["139_fog_call"].then({"action:night_49", "feature:week_seven_end"}, still_clock=666, cold_clock=82,
+                                  hold_clock=104, read_clock=34)
+    s["140_owl"] = dusk
+    s["140_night_49"] = dusk.then(night_49=20)

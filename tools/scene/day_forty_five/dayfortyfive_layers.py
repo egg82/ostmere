@@ -1,8 +1,9 @@
 """Day forty-five's layers (app/ashfall_app/rules/days/week_seven/day_forty_five.toml), in the groups build.py splices into
 its draw order: the three at the hall door with the box from W8 (`door:box`, a window on `hold_clock`, B31's clock, until
 W9); the crack from the forge to the palisade from W10 until B32 closes it, then the seam of dry ash it leaves (a ground
-layer, cold grey); the dry room's lit window once P8's last stage is laid. W10's night is in frame/grades.py. W9 and SL49
-are lines; the held heat, the pages and the shelf are at the forge and the hall as they stand (each card's `site`).
+layer, cold grey); the dry room's lit window from B33, once P8's last stage is laid. W10's night is in frame/grades.py.
+W9 and SL49 are lines; the held heat, the pages and the shelf are at the forge and the hall as they stand (each card's
+`site`).
 
 Story spoilers (content/team/week-seven/week-seven.md, Art): never shown to the owner."""
 from __future__ import annotations
@@ -11,8 +12,8 @@ from day_forty_five import dayfortyfive_drawn as drawn
 from frame.output import Layer
 
 STAGES = 10
-ROOM_DONE = f"pushes:scriptorium@{STAGES}"
-"""P8's last stage: the dry room at the hall's west end is roofed, its window lit."""
+ROOM_DONE = f"pushes:scriptorium@{STAGES}&feature:script_read"
+"""P8's last stage laid, and B33 (day_forty_six.toml, after A52 at P8's finish): the dry room's lamp lit."""
 AT_DOOR = "feature:books_came&store:hold_clock@4..12"
 """W8 (`hold_clock` 4, hours since B31) until W9 at 12: the three at the hall door with the box."""
 CRACK_OPEN = "feature:floor_hot&store:hold_clock@20"

@@ -27,7 +27,7 @@ NOT_BUILDS = frozenset({
     "woodstack_ghost", "bay_ghost", "bay2_ghost", "hut_ghost", "hall_ghost", "lamp_1", "lamp_2", "lamps_lit", "vigil_body",
     "pyre_flames", "wolf_sitting", "wolf_edge_1", "wolf_edge_2", "rat_larder", "crows_roof", "crows_hang", "yard_tracks",
     "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam", "horizon_lid", "stars_37", "stars_42",
-    "yard_crack", "yard_seam",
+    "yard_crack", "yard_seam", "gate_cart", "owl_ridge",
 })
 """Layers that are not a build: the backdrop and the world beyond it, marks on the ground, the palisade, the lamps,
 a body, the beasts and birds, and the ghosts a build shows while it is being made."""
