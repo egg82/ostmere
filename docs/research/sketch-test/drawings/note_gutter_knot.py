@@ -37,7 +37,7 @@ for x, y in ((214, 84), (232, 108), (258, 92)):                                 
 
 name = os.environ.get("OUT", "note_gutter_knot")
 save(pen, name, PAGE_W, PAGE_H)
-svg = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".svg")
+svg = os.path.join(HERE, name + ".svg")
 text = open(svg).read()
 assert INK in text, "no ink colour in the svg to turn to pencil"
 open(svg, "w").write(text.replace(INK, PENCIL))
