@@ -234,6 +234,13 @@ outcome = { modifiers = [{ target = "work", id = "walk_ashwood", kind = "mul_bp"
 
 # ---------- I1: the season's turn ----------
 
+# The frost's two order cards are offered until the Still has turned, so the Clear's frost comes back with the chip's
+# hint dot alone (D-237). A trigger of its own, so a save already past the Still gets it at once.
+[[triggers]]
+id = "t_frost_offered"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "frost_offered" }] }
+
 # I1 at 504 h. What only the season brings draws a pool this turn fills (season_checks): the film's hours, the hour of
 # thaw that takes the last season's rime, the fish under the fog. No rate is raised. The Clear's chore rules go (D-154,
 # retire_checks), and the arrivals' count may run past 20 (D-164).

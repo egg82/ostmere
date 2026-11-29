@@ -481,13 +481,16 @@ unlocks = [
   { unlock_kind = "card", id = "g_hearth_cover_beds" },
 ]
 
-# "When frosted, {n3} covers the beds": its `when` the chip's.
+# "When frosted, {n3} covers the beds": its `when` the chip's. Offered for the Clear's first showing only: the frost comes
+# back with its hint dot alone (D-237). The feature that ends the offering is unlocked once the Still has turned
+# (day_twenty_two.toml).
 [[order_cards]]
 store = "rime"
 tap_card = "n3_cover_beds"
 chip = "frosted"
 when = { test = "at_least", subject_kind = "store", id = "rime", value = 12 }
 offered_after = { unlock_kind = "card", id = "n3_cover_beds" }
+offered_until = { unlock_kind = "feature", id = "frost_offered" }
 
 # ---------- T2: the deer ----------
 
@@ -838,6 +841,9 @@ held = true
 
 [[features]]
 id = "clear"
+
+[[features]]
+id = "frost_offered"
 
 [[features]]
 id = "belonging"
