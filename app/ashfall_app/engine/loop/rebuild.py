@@ -10,7 +10,7 @@ from ..cards.counts import card_state, effective_cap, repeating, unit
 from ..unlocks.gates import cap_reader, stack_inputs
 from ..core.ids import ActionId, CardId, Runner, SkillId, StoreId
 from ..core.index import index
-from ..cards.lumps import NO_TERMS, Terms, forgiven, lump_lines, lump_terms, motion, moving_lumps
+from ..cards.lumps import NO_TERMS, Terms, forgiven, lump_terms, motion, moving_lumps
 from ..core.memo import KeyedMemo
 from ..modifiers.modifiers import FlowKind, RateRef
 from .motion import keep_segments, store_segment
@@ -65,16 +65,25 @@ def rebuild(save: Save, rules: Rules) -> Save:
     return rebuilt
 
 
-def store_rate(save: Save, rules: Rules, store: StoreId) -> int | None:
-    """The rate rebuild(save, rules) gives `store`, read without rebuilding the rest; None when a lump line moves the
-    store, as its cards' work would need rebuilding too. Like rebuild it reads the save's values, never its rates."""
-    if lump_lines(rules, store):
-        return None
+def store_rate(save: Save, rules: Rules, store: StoreId) -> int:
+    """The rate rebuild(save, rules) gives `store`, read without rebuilding the rest: its flow lines, and its lump lines
+    moving by the work rebuild gives their cards (_card_work). It reads only what rebuild reads."""
+    now = running(save, rules)
     v = next(st.segment.start_value for st in save.stores if st.store == store)
-    flow = flow_net(save, rules, running(save, rules), store)
-    rest = Segment(save.time, 0, 0)
-    return _store_motion(save, rules, index(rules).stores[store], v, flow, NO_TERMS, lambda c: rest,
-                         cap_reader(save, rules)).rate
+    terms = lump_terms(save, rules).get(store, NO_TERMS)
+    return _store_motion(save, rules, index(rules).stores[store], v, flow_net(save, rules, now, store), terms,
+                         lambda c: _card_work(save, rules, now, c), cap_reader(save, rules)).rate
+
+
+def _card_work(save: Save, rules: Rules, now: Running, card: CardId) -> Segment:
+    """The work segment _card_states gives `card` under `now`."""
+    cs = card_state(save, card)
+    w = 0 if cs is None else cs.work.start_value
+    if card not in now.shares:
+        return Segment(save.time, w, 0)
+    speed = work_line(save, rules, card, now.shares[card], now.runs[card]).per_hour
+    bounded = card in tapped_cards(save, rules) and not repeating(save, rules, card)
+    return _work_segment(save, rules, index(rules).cards[card], w, bounded, speed)
 
 
 def _rates(save: Save, rules: Rules, now: Running) -> _Rates:
