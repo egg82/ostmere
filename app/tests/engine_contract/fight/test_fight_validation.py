@@ -10,7 +10,7 @@ from ashfall_app.engine import (
     InvalidVerbError, Modifier, ModifierKind, Outcome, RateRef, Rules, SideId, SourceId, StandingDef, StoreDef, StoreId, StoreValue,
     ThreatId, TriggerDef, TriggerId, new_save, validate_rules,
 )
-from fight_world import BAIT, FOUGHT, GRAIN, HAND, HUNT, LOOT, LOST, PELT, RLOST, STASH, WOLF, world
+from fight_world import BAIT, GRAIN, HAND, HUNT, LOOT, LOST, PELT, RLOST, STASH, WOLF, world
 
 SPARE = StoreId("spare")
 type Edit = Callable[[Rules], Rules]
@@ -43,7 +43,6 @@ BAD: dict[str, Edit] = {
     "unknown side": card_fight(side=SideId("x")),
     "unknown threat": standing_fight(threat=ThreatId("x")),
     "a card fight with per_hour": card_fight(per_hour=1_000),
-    "a card fight with fought": card_fight(fought=FOUGHT),
     "a standing fight without per_hour": standing_fight(per_hour=0),
     "a fight card with a cap": card_with(cap=3),
     "a loses store the runner already lists": card_fight(loses=(Amount(BAIT, Q),)),

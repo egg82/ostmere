@@ -1,0 +1,77 @@
+# A test chapter, merged onto the opening alone (test_fight_count_content_contract.py): a fighting trip whose fight keeps a
+# count, a town twin on a ruled lane adding to the same count, and the combat feature. Not story: the ids and words are the
+# tests' own.
+version = 1
+end_feature = "combat"
+
+[[sides]]
+id = "t_hands"
+label_key = "t_side_hands"
+base = 4
+
+[[threats]]
+id = "t_rats"
+label_key = "t_threat_rats"
+base = 3
+
+[[stores]]
+id = "t_lost_hunt"
+label_key = "t_s_lost_hunt"
+cap_items = 100000
+
+[[stores]]
+id = "t_trips"
+label_key = "t_s_trips"
+cap_items = 1000
+tally = true
+
+[[stores]]
+id = "t_other"
+label_key = "t_s_other"
+cap_items = 1000
+tally = true
+
+[[lanes]]
+id = "t_scout"
+label_key = "t_l_scout"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "t_trip"
+presentation = "action"
+label_key = "t_c_trip"
+upside_key = "t_up"
+work_s = 60
+makes = [{ store = "dry_wood", items_per_hour = 30 }]
+fight = { side = "t_hands", threat = "t_rats", lost = "t_lost_hunt", fought = "t_trips", loses = [{ store = "damp_wood", items = 1 }] }
+
+[[cards]]
+id = "t_scout_trip"
+lane = "t_scout"
+presentation = "action"
+label_key = "t_c_trip"
+upside_key = "t_up"
+work_s = 60
+outcome = { stores = [{ store = "t_trips", items = 1 }] }
+twin_of = "t_trip"
+
+[[features]]
+id = "combat"
+
+[[triggers]]
+id = "t_combat_on"
+when = { test = "at_least", subject_kind = "store", id = "damp_wood", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "combat" }, { unlock_kind = "card", id = "t_trip" }, { unlock_kind = "card", id = "t_scout_trip" }] }
+
+[line_kinds]
+
+[text]
+t_up = "what it is for"
+t_side_hands = "The town"
+t_threat_rats = "Rats"
+t_s_lost_hunt = "Trips lost"
+t_s_trips = "Trips"
+t_s_other = "Other"
+t_l_scout = "Scout"
+t_c_trip = "Trip"

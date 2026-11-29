@@ -26,7 +26,8 @@ class FightDef:
     """The Component that makes a card or a standing action a fight: work with odds on it (design/fights.txt, "FIGHTS").
 
     side and threat name the strengths whose ratio is the odds. lost: the tally store, one unit per lost fight.
-    fought: the tally of all fights (a standing fight only; a card counts its completions). per_hour: a standing fight's
+    fought: the tally of all fights; on a card, optional, its count (one unit per completion, won or lost), which cards
+    with no fight may add to in their outcome (design/fights.txt, "A fighting trip's count"). per_hour: a standing fight's
     fights per hour in rate units (RATE_SCALE per fight per hour), > 0 there and 0 on a card, whose rate is its
     completions. loses: per lost fight, taken from a store. wounds: per lost fight, added to a store. chained: the tally
     of the links chains resolved for this standing fight on a group threat (design/spells.txt, "SPELLS"; the codec leaves

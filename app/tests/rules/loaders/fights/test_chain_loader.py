@@ -11,7 +11,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chains.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chains.toml"
 TEXT = FIXTURE.read_text()
 CHAIN = 'chain = { runner = "t_prowl", reach = 2, link_line_keys = ["t_link_1", "t_link_next"] }'
 

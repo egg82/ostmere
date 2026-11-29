@@ -14,7 +14,7 @@ from ashfall_app.rules.chapters import merge
 from ashfall_app.rules.schema import OPENING, Chapter, Opening, load_opening, to_rules
 from tests.rules.play.fight_plants import PLANTS, Plant
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "fights.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights.toml"
 TEXT = FIXTURE.read_text()
 HUNT_FIGHT = 'fight = { side = "t_hands", threat = "t_rats", lost = "t_lost_hunt", loses'
 

@@ -56,7 +56,8 @@ class WhileRunningEntry(Entry):
 
 class FightEntry(Entry):
     """A card's or standing action's fight (engine FightDef): `lost` is the tally store of lost fights, `fought` that of
-    all fights (a standing fight only). fights_per_hour is a standing fight's rate in whole fights, required there and
+    all fights (on a card, optional: a trip's count, one per completion won or lost, which its town twins add to in their
+    outcome). fights_per_hour is a standing fight's rate in whole fights, required there and
     absent on a card. loses are taken, wounds added, per lost fight."""
 
     side: str
