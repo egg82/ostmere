@@ -11,8 +11,16 @@ under, and loads only under rules of the same shape (a store a later chapter add
 change that adds, removes or renames anything declared re-keys every chapter, while one that only changes a number in a
 later chapter's file leaves the earlier ends alone. A saved end is read under today's rules, so a later chapter's numbers
 reach an earlier play only where a later chapter's content shows inside an earlier span; the nightly run, which plays
-every chapter from the start, is where that is checked."""
+every chapter from the start, is where that is checked.
+
+A file is hashed in the form play reads it in (`form`), so an edit that cannot change play keeps every key: Python as its
+syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order (a table's
+key order can be a dict's order in the rules, so it counts). beats.yaml stays raw: the plays read it by regex over its text,
+where a blank line ends a section (tests/daytwo/abs_band.py)."""
+import ast
 import hashlib
+import json
+import tomllib
 from dataclasses import fields, is_dataclass
 from enum import Enum
 from functools import cache
@@ -50,10 +58,43 @@ def code_files(entry: str) -> list[Path]:
     return [f for f in found if not (f.name.startswith("test_") or f.name == "conftest.py")]
 
 
+class _Unsaid(ast.NodeTransformer):
+    """Drops every statement that is a lone string: a docstring, or one documenting the line above it."""
+
+    def visit_Expr(self, node: ast.Expr) -> ast.Expr | None:
+        return None if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str) else node
+
+
+def python_form(source: str) -> str:
+    """`source`'s syntax tree with no positions, comments or lone string statements: what running it can depend on (only
+    a docstring's `__doc__` reads one, and no play does)."""
+    return ast.dump(_Unsaid().visit(ast.parse(source)))
+
+
+def toml_form(source: str) -> str:
+    return json.dumps(tomllib.loads(source), default=repr)
+
+
+FORMS = {".py": python_form, ".toml": toml_form}
+_formed: dict[tuple[str, bytes], bytes] = {}
+"""Each form made, by kind and the sha256 of the bytes it was made from: parsing is the slow part of a key."""
+
+
+def form(f: Path) -> bytes:
+    raw = f.read_bytes()
+    make = FORMS.get(f.suffix)
+    if make is None:
+        return raw
+    seen = (f.suffix, hashlib.sha256(raw).digest())
+    if seen not in _formed:
+        _formed[seen] = make(raw.decode()).encode()
+    return _formed[seen]
+
+
 def digest(files: list[Path]) -> str:
     h = hashlib.sha256()
     for f in files:
-        h.update(str(f.relative_to(APP.parent)).encode() + b"\0" + f.read_bytes())
+        h.update(str(f.relative_to(APP.parent)).encode() + b"\0" + form(f))
     return h.hexdigest()
 
 

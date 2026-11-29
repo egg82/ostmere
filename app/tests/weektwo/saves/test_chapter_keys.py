@@ -1,16 +1,19 @@
 """A chapter's saved end is keyed by what its play reads (keys.py): a change to an earlier chapter re-keys every later one, a
 change to a later chapter leaves every earlier key alone, and a change to what every chapter reads re-keys them all. The
-tests change a copy of the files the keys read and compare keys, so a missed input is a key that stays equal."""
+tests change a copy of the files the keys read and compare keys, so a missed input is a key that stays equal; and an edit
+that cannot change play (a comment, a docstring, a toml's layout) changes no key."""
+import ast
 import dataclasses
+import re
 import shutil
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from pathlib import Path
 
 import pytest
 
 from ashfall_app.rules.schema import CHAPTERS as CHAPTER_FILES
 from tests.daythree.content import rules3
-from tests.weektwo import keys
+from tests.weektwo import ends, keys
 from tests.weektwo.routes import BEFORE, DAYS, SAVED
 
 ORDER = keys.ORDER
@@ -44,10 +47,17 @@ def all_keys() -> dict[str, str]:
     return {c: keys.key(c) for c in ORDER}
 
 
-def after_editing(tree: Path, entry: str) -> tuple[dict[str, str], dict[str, str]]:
+ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\n# edited\n"}
+"""An addition play can read, per kind (beats.yaml is hashed raw, so a comment counts there)."""
+
+
+def after_editing(tree: Path, entry: str, edit: Callable[[str], str] | None = None) -> tuple[dict[str, str], dict[str, str]]:
     before = all_keys()
     path = tree / entry if entry.startswith("content") else tree / "app" / entry
-    path.write_text(path.read_text() + "\n# edited\n")
+    text = path.read_text()
+    edited = edit(text) if edit else text + ADDED[path.suffix]
+    assert edited != text, "the edit changed nothing"
+    path.write_text(edited)
     return before, all_keys()
 
 
@@ -117,3 +127,124 @@ def test_shape_ignores_a_changed_number_and_sees_an_added_id():
     assert keys.masked(rules) == keys.masked(kept)
     assert keys.masked(rules) != keys.masked(added)
     assert rules.stores[0] != kept.stores[0], "the control changed something"
+
+
+def at(text: str, node: ast.expr, new: str) -> str:
+    """`text` with one-line `node`'s source replaced by `new`."""
+    lines = text.splitlines(keepends=True)
+    line = lines[node.lineno - 1]
+    lines[node.lineno - 1] = line[:node.col_offset] + new + line[node.end_col_offset:]
+    return "".join(lines)
+
+
+def first(text: str, keep: Callable[[ast.AST], bool]) -> ast.expr:
+    """The first one-line expression in `text` that `keep` takes."""
+    found = [n for n in ast.walk(ast.parse(text)) if isinstance(n, ast.expr) and n.lineno == n.end_lineno and keep(n)]
+    assert found, "nothing to edit"
+    return min(found, key=lambda n: (n.lineno, n.col_offset))
+
+
+def docstring(home: ast.AST) -> ast.Constant | None:
+    body = getattr(home, "body", None)
+    if isinstance(home, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and body \
+            and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+        return body[0].value
+    return None
+
+
+def reworded(text: str, doc: ast.Constant | None) -> str:
+    """`text` with a word added at the start of docstring `doc`."""
+    assert doc is not None, "no docstring there"
+    lines = text.splitlines(keepends=True)
+    line, col = lines[doc.lineno - 1], doc.col_offset + 3
+    assert line[doc.col_offset:col] in ('"""', "'''"), line
+    lines[doc.lineno - 1] = line[:col] + "Reworded. " + line[col:]
+    return "".join(lines)
+
+
+def module_doc(text: str) -> str:
+    return reworded(text, docstring(ast.parse(text)))
+
+
+def function_doc(text: str) -> str:
+    docs = [d for n in ast.walk(ast.parse(text)) if isinstance(n, ast.FunctionDef) and (d := docstring(n))]
+    return reworded(text, docs[0] if docs else None)
+
+
+def commented(text: str) -> str:
+    """`text` with a comment after the module's first statement past its docstring, and one closing the file."""
+    code = ast.parse(text).body[1]
+    lines = text.splitlines(keepends=True)
+    lines[code.lineno - 1] = lines[code.lineno - 1].rstrip("\n") + "  # a comment\n"
+    return "".join(lines) + "\n# a closing comment\n"
+
+
+def toml_commented(text: str) -> str:
+    return re.sub(r"^(\w+ = .*)$", r"\1  # a comment", text, count=1, flags=re.M) + "\n# a closing comment\n"
+
+
+def spaced(text: str) -> str:
+    return text.replace(" = ", "   =   ") + "\n# a comment\n"
+
+
+@pytest.mark.parametrize(("entry", "edit"), [
+    ("ashfall_app/engine/core/api.py", commented), ("ashfall_app/engine/core/api.py", module_doc),
+    ("ashfall_app/rules/schema.py", function_doc), ("tests/weektwo/content.py", commented),
+    ("tests/weektwo/weekfive.py", function_doc), ("tests/dayone/player/player.py", module_doc),
+    ("ashfall_app/rules/days/day_nine.toml", toml_commented),
+    ("ashfall_app/rules/opening.toml", spaced)])
+def test_an_edit_play_cannot_read_re_keys_nothing(tree: Path, entry: str, edit: Callable[[str], str]):
+    before, after = after_editing(tree, entry, edit)
+    assert changed(before, after) == [], entry
+
+
+def bumped(text: str) -> str:
+    n = first(text, lambda c: isinstance(c, ast.Constant) and type(c.value) is int)
+    assert isinstance(n, ast.Constant) and isinstance(n.value, int)
+    return at(text, n, str(n.value + 1))
+
+
+def flipped(text: str) -> str:
+    n = first(text, lambda c: isinstance(c, ast.Compare) and len(c.ops) == 1 and isinstance(c.ops[0], ast.Lt))
+    return at(text, n, ast.unparse(n).replace(" < ", " <= ", 1))
+
+
+def respelt(text: str) -> str:
+    """A string that is no lone statement (a docstring is one) spelt with one more letter."""
+    lone = {(s.value.lineno, s.value.col_offset) for s in ast.walk(ast.parse(text)) if isinstance(s, ast.Expr)}
+    n = first(text, lambda c: isinstance(c, ast.Constant) and isinstance(c.value, str) and bool(c.value)
+              and (c.lineno, c.col_offset) not in lone)
+    assert isinstance(n, ast.Constant) and isinstance(n.value, str)
+    return at(text, n, repr(n.value + "x"))
+
+
+def a_value_changed(text: str) -> str:
+    found = re.search(r"^\w+ = (\d+)$", text, re.M)
+    assert found is not None, "no number to change"
+    return text[:found.start(1)] + str(int(found.group(1)) + 1) + text[found.end(1):]
+
+
+@pytest.mark.parametrize(("entry", "edit"), [
+    ("ashfall_app/engine/core/api.py", bumped), ("ashfall_app/engine/core/rules.py", flipped),
+    ("ashfall_app/rules/schema.py", respelt), ("tests/weektwo/content.py", bumped), ("tests/weektwo/content.py", respelt),
+    ("ashfall_app/rules/opening.toml", a_value_changed), ("ashfall_app/rules/days/day_nine.toml", a_value_changed)])
+def test_a_one_token_change_play_can_read_re_keys(tree: Path, entry: str, edit: Callable[[str], str]):
+    before, after = after_editing(tree, entry, edit)
+    assert changed(before, after), entry
+
+
+def test_the_rebased_saves_stamp_reads_the_engine_as_the_keys_do(tree: Path, monkeypatch: pytest.MonkeyPatch):
+    """A comment in the engine keeps the keys, so it must keep the rebased saves' stamp too (rebased.inputs)."""
+    monkeypatch.setattr(ends, "APP", tree / "app")
+    path = tree / "app" / "ashfall_app/engine/core/api.py"
+    first_digest = ends.engine_digest()
+    path.write_text(commented(module_doc(path.read_text())))
+    assert ends.engine_digest() == first_digest
+    path.write_text(bumped(path.read_text()))
+    assert ends.engine_digest() != first_digest
+
+
+def test_a_tomls_key_order_counts():
+    """A table's keys load in file order, and a rules dict (while_running, lane_labels) keeps that order."""
+    assert keys.toml_form("[t]\na = 1\nb = 2\n") != keys.toml_form("[t]\nb = 2\na = 1\n")
+    assert keys.toml_form("[t]\na = 1 # x\nb  =  2\n") == keys.toml_form("[t]\na = 1\nb = 2\n")
