@@ -24,3 +24,18 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 20 slot anywhere       the slot is accepted in a text that belongs to no cast outcome, label or gated owner.
 21 cast_infos         cast_infos misses a role, lists lanes out of declared order, or lists a pooled lane or a station.
 22 feature unknown     `<role>_<lane>` is accepted for a lane that is no candidate, or a role nothing casts.
+23 d: one giver loose  an owner counted as gated after the cast when one giver of its unlock is not (a trigger gated on time, say).
+24 d: one hop only     no fixed point: only an unlock the casting outcome itself gives counts, not one given by an owner gated on it.
+25 d: opening start    an unlock the opening starts with counted as after the cast (an `unlocked` or a `card_count` on it).
+26 d: card_count       a `card_count` condition on a card whose unlock comes only after the cast is ignored (not counted).
+27 d: offer not gated  an `answered` unlock (or an unlock an answer gives) counted though its offer is not gated after the cast.
+28 d: store when       a `when` on a clock store counted as gated after the cast, as owner or as giver.
+29 d: refused outright an owner gated on an unlock only the casting outcome gives is refused (case (d) not allowed at all).
+30 d: nobody gives     an unlock nothing gives counted as after the cast (an empty set of givers passing "every").
+31 d: other role's cast an outcome that casts another role counted as the casting outcome of this one.
+32 d: card givers      a card's outcome or finish not read as a giver of its unlocks, or an ungated card counted as gated.
+33 d: running ignored  a `running` condition on a card whose unlock comes only after the cast is ignored.
+34 d: (c) owners       an owner gated on a feature of the role (case (c)) not counted as gated after the cast when it is a giver.
+35 d: value below one  an `unlocked` condition with a value of 0 or less counted as gated after the cast.
+36 d: answers unowned  an offer's text or its answers' texts refused though the offer is gated after the cast, or allowed though it is not.
+37 d: no one cast      a cast that picks no one (no candidate has joined) also withholds the same outcome's other unlocks.
