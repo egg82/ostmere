@@ -12,14 +12,14 @@ from tools import chapter_saves
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import ends, keys, rebased
-from tests.weektwo.routes import CHAPTERS, SAVED, laters, saved_end
+from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD, laters, saved_end
 
 CHECKED = [(chapter, name) for chapter, names in SAVED.items() if chapter != "week1" for name in names]
 
 
 def wanted(chapter: str) -> set[Path]:
     """Every file `chapter`'s directory holds: one reading to a file, numbered from its first heavy step with no gap."""
-    found = {ends.player_path(chapter, n) for n in SAVED.get(chapter, ())} | {ends.manifest(chapter)}
+    found = {ends.player_path(chapter, n) for n in (*SAVED.get(chapter, ()), *UNREAD.get(chapter, ()))} | {ends.manifest(chapter)}
     found |= {ends.rebased_path(c) for c in rebased.OLD if c == chapter}
     found |= {ends.readings_path(chapter, i) for i in range(len(ends.saved_readings(chapter)))}
     return found
