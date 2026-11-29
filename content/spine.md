@@ -52,7 +52,7 @@ Each runs once, says one log line and opens the next. Bare hands first; a skill 
 | A10 | B2 | Roast roots in the coals: the first cooking. Cooking's skill row opens later, with smoking on day one (D-61). |
 
 From the opening's end to B3, the night and story day 2 run on their own beats (H1–H7), steps (A11–A13) and P0's
-stages (P0.1–P0.4): `team/day-one.md`, data in `beats.yaml`'s `day_one:` list.
+stages (P0.1–P0.4): `team/designs/day-one.md`, data in `beats.yaml`'s `day_one:` list.
 
 ## Act II, the Ashwood (R2): the world is bigger, and you are odd (days 22–35)
 

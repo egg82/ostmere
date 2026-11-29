@@ -22,7 +22,7 @@ week labels carry parentheses (`W3(B13-T13)`), so they never read as a beat. Bea
 `44b` by the story day they start in. Side beats continue at SL47.
 
 **How this was written.** One lead, drafting alone, as weeks five and six. Four lenses were drawn by code
-(`python3 content/team/draw_lenses.py week-seven-design --writers 4`: the joke nobody laughs at; what gets written down,
+(`python3 content/team/tools/draw_lenses.py week-seven-design --writers 4`: the joke nobody laughs at; what gets written down,
 and what doesn't; what the animals already know; what it costs the people), and every beat and side beat was put through
 each before it was kept. The lines brief draws its own.
 
@@ -526,7 +526,7 @@ the cast is item 8's (below, B33).
 
 - **n31**, a woman of thirty with ink in the cracks of her fingers who reads everything twice. **n32**, a man of sixty who
   carried the box and won't say what was in the ones he left. **n33**, a girl of fifteen who asks what every mark means.
-  Names by code (`content/team/draw_names.py`, `LATER`, drawn on after n28 in the same stream): n31 Agnes, n32 Simon, n33
+  Names by code (`content/team/tools/draw_names.py`, `LATER`, drawn on after n28 in the same stream): n31 Agnes, n32 Simon, n33
   Jane. Light tier: one fact each, no backstory past the box. One of them is cast as N8 at B33 (`cast.md`: "a light-tier
   person who came for food and shelter and is sharp and curious"); which one is the save's.
 

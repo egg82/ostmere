@@ -1,7 +1,7 @@
 """Day three's fires: the clay hearth built up round the camp's fire in courses, the stew pot Time Fantasy's cooking
 frame carries, and the watch fire's ring at the gap (laid, then lit), its stones and flames the camp fire's own sprites
 at half size.
-Story spoilers (content/team/day-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import math

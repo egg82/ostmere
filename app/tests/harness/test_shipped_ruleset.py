@@ -31,3 +31,10 @@ def test_a_game_is_kept_per_build_and_names_its_build(shipped_ruleset: ShippedRu
     game_a, game_b = s.make_game(s.opening, a), s.make_game(s.opening, b)
     assert s.make_game(s.opening, a) is game_a and game_a is not game_b
     assert "contract-build-a" in game_a.content_tag and "contract-build-b" in game_b.content_tag
+
+
+def test_game_of_serves_the_shipped_opening_from_the_session_and_builds_any_other(shipped_ruleset: ShippedRuleset):
+    s = shipped_ruleset
+    assert s.game_of(s.opening) is s.game_of(s.opening)
+    other = s.opening.model_copy()
+    assert s.game_of(other) is not s.game_of(s.opening)

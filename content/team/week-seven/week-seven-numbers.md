@@ -338,7 +338,7 @@ the report names the visit.
 
 - **The flat check over the designed order.** A scratch copy of `content/beats.yaml` with this week's five lists as
   `week-seven.md` designs them, the four spine entries' gates and `pays`, and SL47 to SL50, run through
-  `content/team/flatcheck.py`: without D-277 it raised exactly the seven flags D-277 lists (near_untouched on 43a, 44a, 45c,
+  `content/team/tools/flatcheck.py`: without D-277 it raised exactly the seven flags D-277 lists (near_untouched on 43a, 44a, 45c,
   46c, 47c and 48b; thread_no_end for th-town at O-fog); with D-277 it reports 0 flags. Main's own run is unchanged (0 flags,
   24 accepted).
 - Nothing is played through week seven: the bands are targets for the simulator to measure.

@@ -2,17 +2,16 @@
 its LaneInfo, and a text's slot naming a lane must name one with a name_key; a digit in a slot's name is not a number."""
 import pytest
 
-from ashfall_app.api.service import Game
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.text.name_checks import SLOT
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def everything() -> Opening:
-    """Every chapter, those in writing too, loaded once for the module: each chapter adds to the load."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def everything(shipped_opening: Opening) -> Opening:
+    """Every chapter, those in writing too: the session's shipped opening while none is in writing."""
+    return load_opening(chapters=(*CHAPTERS, *IN_WRITING)) if IN_WRITING else shipped_opening
 
 
 def with_text(o: Opening, **text: str) -> Opening:
@@ -52,9 +51,8 @@ def test_no_lane_label_shows_a_raw_slot(everything: Opening):
     assert [k for k in labels if raw(o.text[k])] == []
 
 
-def test_the_content_serves_each_lanes_name_key(shipped_opening: Opening):
-    o = shipped_opening
-    infos = {x.lane: x.name_key for x in Game(o, ruleset(o, "test", 1)).content().lane_infos}
+def test_the_content_serves_each_lanes_name_key(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
+    infos = {x.lane: x.name_key for x in shipped_ruleset.game_of(shipped_opening).content().lane_infos}
     assert infos["n2"] == "name_n2" and infos["hands"] is None and infos["n1"] == "name_n1"
 
 

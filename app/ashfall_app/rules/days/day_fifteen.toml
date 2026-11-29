@@ -1,7 +1,7 @@
 # Day fifteen: week 2's last visit (the hall shown at S4), then B13, the season's turn at 336 h, through T1-T3, SL22 and
 # SL23 to B14 (the hall roofed), as data merged after day_twelve.toml (schema.Chapter, chapters.merge). Story spoilers:
-# never shown to the owner. Spec: content/team/week-three.md, "S4's visit" and "Day fifteen"; numbers:
-# content/team/week-three-numbers.md.
+# never shown to the owner. Spec: content/team/designs/week-three.md, "S4's visit" and "Day fifteen"; numbers:
+# content/team/numbers/week-three-numbers.md.
 version = 1
 end_feature = "belonging"
 

@@ -1,4 +1,4 @@
-"""The counters and checks on one played route (content/team/day-one.md, "Per visit"; the plan's section 3), each a
+"""The counters and checks on one played route (content/team/designs/day-one.md, "Per visit"; the plan's section 3), each a
 pure function of the player's records. The counters (`figures`, `absences`, `near_promise`) are what the readout prints
 (report.py), never held to a number; the checks (`story_order`, `boosts_shown_unready`) return their problems (empty:
 the check holds). Both name visits, minutes and content ids only (CLAUDE.md, "Never spoil the owner").

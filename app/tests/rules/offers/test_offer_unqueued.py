@@ -97,3 +97,18 @@ def test_the_shipped_book_offer_is_one():
     assert book.gates_read_feature == ["book_given"]
     assert [[u.id for u in a.outcome.unlocks] for a in book.answers] == [["bind_book"], ["bind_book"]]
     assert [a.outcome.queues for a in book.answers] == [["bind_book"], []]
+
+
+ECHO = ('[offers.answers.outcome]\nunlocks = [{ unlock_kind = "card", id = "t_job" }]\n\n[[cards]]',
+        '[offers.answers.echo]\nafter_h = 6\nline_key = "t_l_echo"\nmodifier = { target = "lane", id = "hands", kind = "mul_bp", '
+        'amount_bp = 10300, source = "t_help_later" }\n[offers.answers.outcome]\nunlocks = [{ unlock_kind = "card", id = "t_job" }]'
+        '\n\n[[cards]]')
+ECHO_TEXT = ('[text]\n', '[line_kinds]\nt_l_echo = "story"\n\n[text]\nt_l_echo = "an echo"\nstore_moment_clock = "a clock"\n'
+             'action_moment_clock = "a clock"\n')
+
+
+def test_an_answers_own_echo_reads_it_and_loads(tmp_path: Path):
+    """The echo's start trigger reads the answer; it lands a line and a modifier and gates nothing, so it is exempt."""
+    o = load_with(edited(tmp_path, ECHO, ECHO_TEXT))
+    start = next(t for t in o.triggers if t.id == "t_echo_t_help_later_start")
+    assert start.when.unlock_kind == "answer" and start.when.id == "t_help_later"

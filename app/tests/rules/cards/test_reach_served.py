@@ -3,20 +3,19 @@
 import pytest
 
 from ashfall_app.api.world.content_models import Content
-from ashfall_app.api.service import Game
-from ashfall_app.rules.schema import load_opening
-from ashfall_app.saves.ruleset import ruleset
+from ashfall_app.rules.schema import Opening
+from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def served() -> tuple[Content, dict[str, list[int]]]:
+def served(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> tuple[Content, dict[str, list[int]]]:
     """The content, and each store's at_least thresholds in triggers, in items, by store id."""
-    o = load_opening()
+    o = shipped_opening
     stops: dict[str, list[int]] = {}
     for t in o.triggers:
         if t.when.test == "at_least" and t.when.subject_kind == "store" and t.when.id is not None:
             stops.setdefault(t.when.id, []).append(t.when.value)
-    return Game(o, ruleset(o, "dev", 1)).content(), stops
+    return shipped_ruleset.game_of(o).content(), stops
 
 
 STAKES = {"field_track": "track_laid", "sew_wraps": "wraps_sewn", "build_windbreak": "windbreak",

@@ -1,4 +1,4 @@
-"""Days four to seven's layers (content/team/days-four-to-seven.md, Art, with combat-open.md C9 and banked-time-open.md
+"""Days four to seven's layers (content/team/designs/days-four-to-seven.md, Art, with combat-open.md C9 and banked-time-open.md
 BT3; ids from app/ashfall_app/opening/{day_four,day_five,b7,day_six}.toml), in the groups build.py splices into its draw
 order: the fog and the signs of the wolves, the camp's new builds, the figures, the beasts, and the nights' lights. Every
 condition names an id from those chapters, so nothing here shows before day four.

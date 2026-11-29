@@ -61,9 +61,15 @@ SINGERS: tuple[Who, ...] = ((SHEETS + "npc2.png", 3), (SHEETS + "npc2.png", 4), 
 ARRIVALS: dict[str, Who] = {"n11": (SHEETS + "npc3.png", 5), "n12": (SHEETS + "npc4.png", 4),
                             "n14": (SHEETS + "npc3.png", 4), "n15": (SHEETS + "npc4.png", 3),
                             "n16": (SHEETS + "npc1.png", 0), "n17": (SHEETS + "npc1.png", 5),
-                            "n18": (SHEETS + "npc2.png", 1), "n19": (SHEETS + "npc1.png", 3)}
+                            "n18": (SHEETS + "npc2.png", 1), "n19": (SHEETS + "npc1.png", 3),
+                            "n27": (SHEETS + "npc4.png", 2), "n28": (SHEETS + "npc3.png", 0),
+                            "n26": (SHEETS + "npc1.png", 1), "n29": (SHEETS + "npc3.png", 3),
+                            "n30": (SHEETS + "npc4.png", 5)}
 """A red-haired man in a grey coat and a woman in a red dress (n11, n12); a grey-haired man in a green coat and a
-fair woman in a pale blue dress (n14, n15); the four who walked in together (n16 to n19)."""
+fair woman in a pale blue dress (n14, n15); the four who walked in together (n16 to n19); a brown-haired woman in a grey
+dress and apron and a bald older man in a blue shirt, the pair from the north (n27, n28); a grey-bearded man in a dark
+coat, a brown-haired man in a red waistcoat and a dark-haired woman in a purple dress, the people from the road (n26, n29,
+n30)."""
 WALKERS = ("n16", "n17", "n18", "n19")
 GATE_AT = ((350, 160), (374, 161), (398, 160))
 """Where people who have come to the palisade's gate stand: just inside it, clear of the lamps either side of the gate."""

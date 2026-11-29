@@ -13,7 +13,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 17))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 41)), "entry_hush_moth", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 41)), "entries/entry_hush_moth", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 
 CX = 300
