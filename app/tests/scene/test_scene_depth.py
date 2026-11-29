@@ -8,7 +8,8 @@ import pytest
 
 SCENE = Path(__file__).resolve().parent.parents[2] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from audits import depth   # tools/scene, on the path from the line above
+import build   # tools/scene, on the path from the line above
+from audits import depth
 from frame.output import Entry
 
 
@@ -23,16 +24,51 @@ def camp() -> tuple[list[Entry], dict[str, int]]:
     ids = ["ruin", "cleared", "fireback", "figure_gathering", "bay", "pelt_in_bay_1", "firelight", "ash"]
     bottoms = {"ruin": 288, "cleared": 265, "fireback": 190, "figure_gathering": 171, "bay": 282, "pelt_in_bay_1": 280,
                "firelight": 288, "ash": 288}
-    return [entry(i, "screen" if i == "firelight" else "") for i in ids], bottoms
+    entries = [entry(i, "screen" if i == "firelight" else "") for i in ids]
+    entries[ids.index("firelight")]["ungraded"] = True
+    return entries, bottoms
 
 
-def arranged() -> list[Entry]:
+def arranged(glows: tuple[str, ...] = ()) -> list[Entry]:
+    """The camp and every name the tables hold, listed after it; `glows` among them as graded screen-blended layers."""
     entries, bottoms = camp()
     stale = depth.FLAT | depth.OVERLAY | depth.BASE_OVERRIDE.keys() | depth.PART_OF.keys() | set(depth.PART_OF.values())
-    for name in stale - set(bottoms):
-        entries.append(entry(name))
+    for name in sorted((stale | set(glows)) - set(bottoms)):
+        entries.append(entry(name, "screen" if name in glows else ""))
         bottoms[name] = 100
     return depth.arrange(entries, bottoms)
+
+
+GROUND_GLOWS = ("crack_glow", "warm_glow", "warm_glow_5", "warm_glow_6", "warm_glow_7", "warm_glow_12", "warm_glow_14")
+"""The warm ground's rings of light, each night they come back, and the slab's cracks: they lie in the ground."""
+
+
+def test_the_warm_grounds_glows_are_drawn_under_what_stands_every_night():
+    """Listed after the figures, as the nights' lights are, each glow is still drawn before every standing layer."""
+    order = [e["id"] for e in depth.draw_order(arranged(GROUND_GLOWS))]
+    first_standing = min(order.index(i) for i in ("fireback", "figure_gathering", "bay"))
+    assert [g for g in GROUND_GLOWS if order.index(g) > first_standing] == []
+
+
+def test_a_graded_glow_named_in_neither_table_fails_the_build():
+    """The planted failure: a new night's copy of the glow, named nowhere, would be drawn over the figures by default.
+    Controls: an ungraded glow (a light, the camp's firelight) needs no name, and the named glows pass."""
+    entries, bottoms = camp()
+    entries.append(entry("warm_glow_99", "screen"))
+    bottoms["warm_glow_99"] = 100
+    assert depth.unplaced_glows(entries) == ["warm_glow_99"]
+    assert depth.unplaced_glows(arranged(GROUND_GLOWS)) == []
+    full = arranged()
+    with pytest.raises(ValueError, match="warm_glow_99"):
+        depth.arrange([*full, entry("warm_glow_99", "screen")], {**{e["id"]: 100 for e in full}, "warm_glow_99": 100})
+
+
+def test_every_graded_glow_among_the_scenes_lights_is_placed():
+    """The nights' lights, where each night's copy of the glow is added: every graded glow there is named in a table.
+    Control: the lights hold graded glows to check."""
+    lights = build.light_layers()
+    assert [layer["id"] for layer in lights if layer.get("blend") and not layer.get("ungraded")], "no graded glow among the lights"
+    assert depth.unplaced_glows(lights) == []
 
 
 def test_flat_ground_comes_first_and_overlays_last_with_no_base():

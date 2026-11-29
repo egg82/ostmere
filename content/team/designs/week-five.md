@@ -20,7 +20,7 @@ Y15; visits are named `29a`, `30b` by the story day they start in. Side beats co
 
 **How this was written.** One lead, drafting alone: this pass ran as a single agent, so no blind proposers or critics
 were run on the design (`docs/research/writing/studio-team.md`). To keep one model's first idea from setting every
-beat, the lead drew four lenses by code (`python3 content/team/draw_lenses.py week-five-design --writers 4`: what it
+beat, the lead drew four lenses by code (`python3 content/team/tools/draw_lenses.py week-five-design --writers 4`: what it
 costs the people; the habit that outlived its reason; the smallest object in the room; what gets written down, and what
 doesn't) and put every beat and side beat through each before keeping it. The lines brief draws its own (below). The
 proposer-and-critic pass belongs to the lines, where it was measured to matter.
@@ -563,7 +563,7 @@ into:** Offers (the kind's rule answers it), Triggers, Stores (arrivals), People
 | O-burners (kind `work`) | `meals` ≥ 380, `call_clock` ≥ 12 | **To the food** / **To the building** | both join (n24, n25, arrivals +2); their first task by the answer (the carts and the smoke lane, or the latch's stakes and clearing); keeps for good the smoke lane's smoked ×1.10 or all clearing ×1.10; the table +1 an hour |
 
 - **n24**, a woman of fifty, black to the elbows, who does the talking and the bargaining. **n25**, her son, grown,
-  who carries. Names by code (`content/team/draw_names.py`, `LATER`): n24 Marian, n25 Nicholas. Light tier: no backstory
+  who carries. Names by code (`content/team/tools/draw_names.py`, `LATER`): n24 Marian, n25 Nicholas. Light tier: no backstory
   past the charcoal; they knew the house on the hill was there and never went in ("it's not ours").
 
 Arrivals read 28 after them (26 at B21, +2). B34 needs 45 by day 50; weeks six and seven carry the rest.

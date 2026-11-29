@@ -2,7 +2,7 @@
 a Time Fantasy NPC sheet, with a staff cut from the Farm and Fort spear (its head cut off); Lucy at the watch fire.
 The player's away pose is his back view (`figures.from_behind`) shrunk; the one thing placed by hand is the newcomer's
 staff in his front hand; everything else is a frame or a tool the kit has.
-Story spoilers (content/team/day-three.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-three.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageDraw, ImageOps

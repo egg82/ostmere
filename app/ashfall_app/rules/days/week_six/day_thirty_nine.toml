@@ -77,7 +77,7 @@ effects = [{ target = "side", id = "line", kind = "mul_bp", amount_bp = 5000, so
 # takes eight hours off the mending.
 [[cards]]
 id = "dress_wound"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 presentation = "action"
 label_key = "c_dress_wound"
 upside_key = "up_dress_wound"
@@ -89,7 +89,7 @@ drains = [{ store = "mend", items = 8 }]
 
 [[town_cards]]
 id = "{lane}_dress_wound"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 twin_of = "dress_wound"
 lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
 kinds = ["field", "road"]
@@ -152,6 +152,19 @@ requires = [
 ]
 outcome = { doings = ["n1"], line_keys = ["l_x13_1", "l_x13_2"], unlocks = [{ unlock_kind = "feature", id = "pot_back" }], whereabouts = [{ person = "n1", no_scene = "walks a pot out up the north road and back, off the scene" }] }
 
+[[entries]]
+id = "e_pot"
+title_key = "e_pot_title"
+section = "places"
+sketch = "pot"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_pot_1"
+entry = "e_pot"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pot_back", value = 1 }
+
 # ---------- SL46 ----------
 
 [[triggers]]
@@ -176,7 +189,7 @@ outcome = { unlocks = [{ unlock_kind = "card", id = "bind_forge" }] }
 # face draws the countdown (face_checks.py) and B29 lands on that morning on every route that has laid the pipe (D-246).
 [[cards]]
 id = "bind_forge"
-site = { no_site = "the forge's pit is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "magic"
 presentation = "action"
 label_key = "c_bind_forge"
@@ -209,9 +222,9 @@ joins = [
 ]
 casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"] }]
 whereabouts = [
-  { person = "n26", no_scene = "at the forge, which the week's art adds; until then the line tells it" },
-  { person = "n29", no_scene = "works with the field's crew, a figure the week's art adds" },
-  { person = "n30", no_scene = "works with the field's crew, a figure the week's art adds" },
+  { person = "n26", layer = "figure_n26_by_fire" },
+  { person = "n29", layer = "figure_n29_at_the_forge" },
+  { person = "n30", layer = "figure_n30_at_the_forge" },
 ]
 modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 7500, source = "t_b29" }]
 
@@ -237,7 +250,7 @@ outcome = { unlocks = [{ unlock_kind = "feature", id = "forge_2h" }] }
 [[lanes]]
 id = "n26"
 lodging = { build = "hall" }
-by_day = { off_scene = "works at the forge, which the week's art adds" }
+by_day = { at_fire = "waits at the camp fire: his work at the forge is week seven's" }
 label_key = "lane_n26"
 ruled = true
 told = "line"
@@ -248,7 +261,7 @@ name_key = "name_n26"
 [[lanes]]
 id = "n29"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n29"
 ruled = true
 told = "line"
@@ -257,7 +270,7 @@ crews = ["g_field"]
 [[lanes]]
 id = "n30"
 lodging = { build = "hall" }
-by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+by_day = { card = "g_field_reap" }
 label_key = "lane_n30"
 ruled = true
 told = "line"
@@ -292,7 +305,7 @@ unlocks = [{ unlock_kind = "card", id = "iron_gate" }]
 
 [[cards]]
 id = "iron_pins"
-site = { no_site = "the forge is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "story"
 presentation = "action"
 label_key = "c_iron_pins"
@@ -305,7 +318,7 @@ line_keys = ["l_iron_pins"]
 
 [[cards]]
 id = "iron_gate"
-site = { no_site = "the forge is the week's art; until then off the scene" }
+site = { layer = "forge_pit" }
 only_player = "story"
 presentation = "action"
 label_key = "c_iron_gate"
@@ -413,7 +426,7 @@ whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no
 
 [[cards]]
 id = "carry_water"
-site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+site = { layer = "figure_tracker_laid_up" }
 only_player = "story"
 presentation = "action"
 label_key = "c_carry_water"
@@ -448,6 +461,37 @@ id = "aim_mend"
 text_key = "aim_mend"
 after = { unlock_kind = "feature", id = "keepers_met" }
 until = { unlock_kind = "feature", id = "tracker_up" }
+
+# ---------- the book's pages (D-254) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_14"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 582 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_14"] }
+
+[[triggers]]
+id = "t_book_15"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 606 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_15"] }
+
+[[triggers]]
+id = "t_book_16"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 630 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_16"] }
+
+[[triggers]]
+id = "t_book_17"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 654 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_17"] }
 
 # ---------- the journal ----------
 
@@ -523,6 +567,10 @@ X14 = ["l_x14"]
 X15 = ["l_x15_1"]
 
 [line_kinds]
+l_book_14 = "story"
+l_book_15 = "story"
+l_book_16 = "story"
+l_book_17 = "story"
 l_laid_up = "body"
 l_burners_trade = "story"
 l_x11 = "story"
@@ -617,6 +665,8 @@ up_carry_water = "the tracker mends a little sooner"
 l_carry_water = "the tracker drinks, and sleeps."
 pays_arc_17_reach = "{pct} arcana speed, {pct_b} reach calling through the swarm"
 aim_mend = "get the tracker back on their feet."
+e_pot_title = "The pot"
+n_pot_1 = "a stew pot left out on the road came back to the gate post, scrubbed. a word is written in the soot on its bottom, in letters nobody reads"
 n_day_b29 = "lit the forge on the seam's heat. people came in off the road. an old man looked at my wrist"
 j_b29_catchup = "the forge was lit"
 j_b29_late = "the forge burns on the seam's heat"
@@ -624,3 +674,7 @@ j_n26_first = "an old man came in off the road and looked at my wrist"
 j_n26_catchup = "an old man came in off the road"
 j_skilled_first = "a glazier and a woman who works lead came in off the road, for the forge"
 j_skilled_catchup = "a glazier and a lead-worker came in off the road"
+l_book_14 = "{n13}'s book: the roof is warm by day. i leaned on the wall a long time."
+l_book_15 = "{n13}'s book: the wall is cold. nothing here is warm but the fire."
+l_book_16 = "{n13}'s book: rain on the roof all night. i have heard it before."
+l_book_17 = "{n13}'s book: no rain. the roof is quiet. i listened anyway."

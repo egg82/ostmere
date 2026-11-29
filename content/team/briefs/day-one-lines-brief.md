@@ -93,7 +93,7 @@ The day picks up from l_dusk_2: the player has seen that light and nothing else 
 - what is eaten, and who goes without
 - the rule someone keeps breaking
 
-**The draw:** `python3 content/team/draw_lenses.py <task id> --writers 3` prints one distinct lens per writer, seeded
+**The draw:** `python3 content/team/tools/draw_lenses.py <task id> --writers 3` prints one distinct lens per writer, seeded
 from the task id, so the same id always draws the same lenses and a reviewer can rerun it. Use the task id
 `day-one-lines` for the first pass and a new id for any redraw. A lens is a way into the line, not a topic: a line
 that cannot take it plainly ignores it.

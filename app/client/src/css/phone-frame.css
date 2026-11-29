@@ -25,6 +25,10 @@
   .asks-open { display: flex; position: absolute; z-index: 2; inset: 0; align-items: center; justify-content: flex-end; padding: 0 .75rem; background: transparent; border: 0; cursor: pointer; font-size: var(--t-meta); color: var(--ink-dim) !important; }
   .asks-open::after { content: "›"; margin-left: .3em; }
   .journal-sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; box-sizing: border-box; border-radius: 0; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  /* the Journal's row is two lines: Close and Contents, then Prev, the place and Next, so it fits whatever a neighbouring section's name is */
+  .journal-sheet .sheet-actions { display: grid; grid-template-columns: auto 1fr auto; row-gap: .4rem; }
+  .journal-sheet .sheet-actions > :is(.journal-toc, .journal-next) { grid-column: 3; }
+  .journal-sheet .sheet-actions > .journal-place { grid-column: 2; justify-self: center; }
   .selector-run { grid-template-columns: 1rem minmax(0, 1fr) minmax(3rem, 5rem); grid-template-areas: "dot name bar" "dot note note" ". key key"; }
   .selector-run > .selector-note:empty { display: none; }
   .game { padding-bottom: var(--end-h, 0px); }   /* a docked card's measured height (ui/story/featurecard.ts), so the last rows scroll clear of it */

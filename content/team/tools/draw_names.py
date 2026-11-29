@@ -39,7 +39,7 @@ NAMED_ELSEWHERE = {"Walter", "Edith"}
 """Names the chapters gave n14 and n15 without this draw; never drawn for anyone after them."""
 LATER = (("n24", WOMEN), ("n25", MEN), ("n27", WOMEN), ("n28", MEN), ("n31", WOMEN), ("n32", MEN), ("n33", WOMEN))
 """People named after NAMED_ELSEWHERE, drawn on after PEOPLE from the same stream, so PEOPLE's and earlier LATER names
-never change (team/week-five.md, "The burners"; team/week-six/week-six.md, "O-steam"; team/week-seven/week-seven.md,
+never change (team/designs/week-five.md, "The burners"; team/week-six/week-six.md, "O-steam"; team/week-seven/week-seven.md,
 "The scribes"). n26 is N6, a fixed person; n29 and n30 join in a crew and have no name."""
 
 

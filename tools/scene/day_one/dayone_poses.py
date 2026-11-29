@@ -1,6 +1,6 @@
 """Day one's poses: the player's jobs away from the fire (the snares, the gap, the builds, sitting up at night) and N1's
 two, from a walking-character sheet grimed the same way as the player.
-Story spoilers (content/team/day-one.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-one.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image, ImageEnhance, ImageFilter

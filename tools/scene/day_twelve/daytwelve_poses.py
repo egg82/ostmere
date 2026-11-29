@@ -1,6 +1,6 @@
 """Day twelve's one new pose: the player digging at the ruin's north wall, back to the camp, with the shovel.
 The wolf that sits at the light's edge is the found world's (`daytwelve_world`); the bear has no pose (off the scene).
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

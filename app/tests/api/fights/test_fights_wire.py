@@ -1,8 +1,8 @@
 """Fights on the wire (api/contract/fights/fights.txt, "FIGHTS"), on the real opening given one fight card and one standing fight:
 the content's side, threat and fight infos, and the view's fights after a tap and an advance, each a plain copy of
 the engine's FightView (the odds themselves are the engine's: tests/engine_contract/fight/test_fight_view.py)."""
+from collections.abc import Callable
 from dataclasses import replace
-from functools import cache
 
 import pytest
 
@@ -11,9 +11,9 @@ from ashfall_app.api.world import content_models as cm
 from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
 from ashfall_app.rules.entries.fight_entries import SideEntry, ThreatEntry
-from ashfall_app.rules.schema import Opening, load_opening, to_rules
+from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.interface import Ruleset
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 HAND, WOLF = e.SideId("hand"), e.ThreatId("wolf")
 HUNT, RAID = e.CardId("gather_wood"), e.ActionId("chill")
@@ -22,19 +22,14 @@ LOSES, WOUNDS = (e.Amount(e.StoreId("fullness"), 3 * Q),), (e.Amount(e.StoreId("
 GEAR = e.Modifier(e.SideStrength(HAND), e.ModifierKind.MUL_BP, 2 * e.BP, e.SourceId("gear"))
 
 
-@cache
-def shipped() -> Opening:
-    return load_opening()
+@pytest.fixture(scope="module")
+def shipped_rules(shipped_ruleset: ShippedRuleset) -> e.Rules:
+    return shipped_ruleset.rs.rules
 
 
-@cache
-def shipped_rules() -> e.Rules:
-    return to_rules(shipped())
-
-
-@cache
-def rules() -> e.Rules:
-    base = shipped_rules()
+@pytest.fixture(scope="module")
+def rules(shipped_rules: e.Rules) -> e.Rules:
+    base = shipped_rules
     lost, fought, raid_lost = (e.StoreId(s) for s in ("dry_wood", "damp_wood", "stones"))
     cards = tuple(replace(c, fight=e.FightDef(HAND, WOLF, lost, loses=LOSES, wounds=WOUNDS)) if c.id == HUNT else c
                   for c in base.cards)
@@ -46,33 +41,28 @@ def rules() -> e.Rules:
     return replace(base, cards=cards, standing=standing, opening=unlocked, sides=(*base.sides, e.SideDef(HAND, 300)), threats=(*base.threats, e.ThreatDef(WOLF, 100)))
 
 
-@cache
-def fought() -> tuple[Opening, Ruleset]:
-    """The shipped content with the test's side and threat, and its ruleset: built once for every game."""
-    o = shipped()
+@pytest.fixture(scope="module")
+def fought(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> tuple[Opening, Ruleset]:
+    """The shipped content with the test's side and threat, on the session's shipped ruleset (each game swaps its rules in)."""
+    o = shipped_opening
     o = o.model_copy(update={"sides": [*o.sides, SideEntry(id=HAND, label_key="side.hand", base=300)],
                              "threats": [*o.threats, ThreatEntry(id=WOLF, label_key="threat.wolf", base=100)]})
-    return o, ruleset(o, "test", 1)
+    return o, shipped_ruleset.rs
 
 
-def game_of(r: e.Rules) -> Game:
-    o, rs = fought()
-    return Game(o, replace(rs, rules=r))
+@pytest.fixture(scope="module")
+def game_of(fought: tuple[Opening, Ruleset]) -> Callable[[e.Rules], Game]:
+    o, rs = fought
+    return lambda r: Game(o, replace(rs, rules=r))
 
 
-@cache
-def game() -> Game:
-    return game_of(rules())
+@pytest.fixture(scope="module")
+def game(game_of: Callable[[e.Rules], Game], rules: e.Rules) -> Game:
+    return game_of(rules)
 
 
-@pytest.fixture(autouse=True, scope="module")
-def primed() -> None:
-    """Build the cached rules and game once for the module."""
-    game()
-
-
-def test_the_content_serves_the_sides_threats_and_each_runners_fight():
-    c = game().content()
+def test_the_content_serves_the_sides_threats_and_each_runners_fight(game: Game, shipped_rules: e.Rules):
+    c = game.content()
     assert [x for x in c.side_infos if x.side == "hand"] == [cm.SideInfo(side="hand", label_key="side.hand")]
     assert [x for x in c.threat_infos if x.threat == "wolf"] == [cm.ThreatInfo(threat="wolf", label_key="threat.wolf", members=1)]
     info = cm.FightInfo(side="hand", threat="wolf", loses=[cm.Amount(store="fullness", quantity=3 * Q)],
@@ -80,15 +70,15 @@ def test_the_content_serves_the_sides_threats_and_each_runners_fight():
                         loss_pool=None, loss_notes=None, on_loss_key=None)
     assert [x.card for x in c.card_infos if x.fight == info] == ["gather_wood"]
     assert [x.action for x in c.standing_infos if x.fight == info] == ["chill"]
-    base = shipped_rules()   # control: nothing else carries one, beyond what the content ships
+    base = shipped_rules   # control: nothing else carries one, beyond what the content ships
     real = sum(r.fight is not None for r in (*base.cards, *base.standing))
     assert sum(x.fight is not None for x in (*c.card_infos, *c.standing_infos)) == real + 2
 
 
-def test_a_tap_and_an_advance_serve_the_fights_with_their_strengths_and_the_kept_odds():
-    r = rules()
-    s = e.decide(e.new_save(r, (GEAR,)), r, 0, game().verb(w.TapCard(card=HUNT)))
-    wire = game().view(e.advance(s, r, 3600))
+def test_a_tap_and_an_advance_serve_the_fights_with_their_strengths_and_the_kept_odds(rules: e.Rules, game: Game):
+    r = rules
+    s = e.decide(e.new_save(r, (GEAR,)), r, 0, game.verb(w.TapCard(card=HUNT)))
+    wire = game.view(e.advance(s, r, 3600))
     assert w.View.model_validate(wire.model_dump()) == wire
     assert [(f.runner, f.side, f.threat) for f in wire.fights] == [("gather_wood", "hand", "wolf"), ("chill", "hand", "wolf")]
     f = wire.fights[0]
@@ -102,14 +92,15 @@ def test_a_tap_and_an_advance_serve_the_fights_with_their_strengths_and_the_kept
     assert 0 < chill.fought and chill.lost <= chill.fought   # control: the standing fight has run, so its tally is served
 
 
-def test_a_held_entry_is_served_under_its_card_with_the_share_and_a_permanent_one_of_that_card_without():
+def test_a_held_entry_is_served_under_its_card_with_the_share_and_a_permanent_one_of_that_card_without(
+        rules: e.Rules, game: Game, game_of: Callable[[e.Rules], Game]):
     """contract/fights/fights.txt, "FIGHTS": source the bare card id and share_bp set for what the card holds while it runs; null on
     every other entry, so the page tells a card's held entry from a permanent one it landed."""
-    r = rules()
+    r = rules
     held = replace(r, cards=tuple(replace(c, while_running=(e.WhileRunning(HAND, 5000),)) if c.id == HUNT else c
                                   for c in r.cards))
     permanent = e.Modifier(e.SideStrength(HAND), e.ModifierKind.ADD_BP, 1000, e.SourceId(HUNT))
-    s = e.decide(e.new_save(held, (permanent,)), held, 0, game().verb(w.TapCard(card=HUNT)))
+    s = e.decide(e.new_save(held, (permanent,)), held, 0, game.verb(w.TapCard(card=HUNT)))
     sources = game_of(held).view(s).fights[0].power.sources
     assert [(x.source, x.form, x.amount_bp, x.share_bp) for x in sources[1:]] == [
         (HUNT, w.StrengthKind.ADD_BP, 1000, None), (HUNT, w.StrengthKind.ADD_BP, 5000, e.BP)]

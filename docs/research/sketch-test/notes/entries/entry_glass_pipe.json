@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "end", "required": true, "text": ["broken end,", "square on"]},
+  {"kind": "study", "id": "section", "required": true, "text": ["wall, in section"]},
+  {"kind": "label", "anchor": [190, 340], "text": ["bore open,", "dark"]},
+  {"kind": "label", "anchor": [330, 240], "text": ["warm to the hand"]},
+  {"kind": "label", "anchor": [440, 330], "text": ["runs back", "into the rock"]}
+]

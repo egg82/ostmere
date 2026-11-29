@@ -311,6 +311,6 @@ player end week six with the same stores and tallies, or the report names the vi
 
 - **The flat check over the designed order.** A scratch copy of `content/beats.yaml` with this week's five lists as
   `week-six.md` designs them, the four spine entries' gates, `moves` and `pays` as designed, and SL42 to SL46, run through
-  `content/team/flatcheck.py`: the result is in the pull request's "Verified" (`week-six.md`, "The flat check, authored
+  `content/team/tools/flatcheck.py`: the result is in the pull request's "Verified" (`week-six.md`, "The flat check, authored
   order", names the flags expected).
 - Nothing is played through week six: the bands are targets for the simulator to measure.

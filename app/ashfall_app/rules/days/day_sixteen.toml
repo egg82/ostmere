@@ -1,6 +1,6 @@
 # Day sixteen: from B14 (the hall roofed) through T4-T6 and SL24-SL26 to B15 (the field stone), as data merged after
 # day_fifteen.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec:
-# content/team/week-three.md, "Day sixteen"; numbers: content/team/week-three-numbers.md.
+# content/team/designs/week-three.md, "Day sixteen"; numbers: content/team/numbers/week-three-numbers.md.
 version = 1
 end_feature = "spellcraft"
 

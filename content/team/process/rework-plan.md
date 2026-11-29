@@ -1,8 +1,8 @@
 # Story rework plan: the ending, and the beats that serve it
 
-What changes in the canon, and why, after the borrowed-beats pre-read (`team/borrowed-beats.jsonl`) and two
-adversarial checks of this plan (`team/ending-check.jsonl`, `team/ending-check-2.jsonl`). Phase 2 has applied it. Beats are named by id
-and people by N-id; other names are the current canon names (`team/names.jsonl`). Where this plan and an existing
+What changes in the canon, and why, after the borrowed-beats pre-read (`team/records/borrowed-beats.jsonl`) and two
+adversarial checks of this plan (`team/records/ending-check.jsonl`, `team/records/ending-check-2.jsonl`). Phase 2 has applied it. Beats are named by id
+and people by N-id; other names are the current canon names (`team/records/names.jsonl`). Where this plan and an existing
 canon file disagree, this plan wins once phase 2 has applied it.
 
 **The short version.** The old ending was the stock sacrifice cycle: one person holds the world together, the mentor
@@ -159,7 +159,7 @@ selection field reads, in effect, *present, no dependants*, and the tick beside 
 The yes was always yours. That keeps the owner's rule that the joke is only about choices the player made, and
 denies the BioShock reading.
 
-**The founding event is renamed the Essart** (was the Kindling; source in `team/names.jsonl`). An essart (English
+**The founding event is renamed the Essart** (was the Kindling; source in `team/records/names.jsonl`). An essart (English
 assart, which reads as a joke) was forest land grubbed up and burned for tillage, and its rents were reckoned at the
 Exchequer: the Chequer burned the Deep Account to farm warm ground. "kindle-iron" loses its tie and is now ruddle.
 
@@ -322,7 +322,7 @@ General rules for every line written from this plan:
   and it took them all", the irony that the town supplies the leave the Chequer could not get) are **design
   intent**. Never put them, or a paraphrase, in player text. Write the concrete act and stop before its meaning.
 - The word "sympathy" never appears, in canon or in text. Neither does "god", nor a sound from below.
-- Run `python content/team/flatcheck.py` and `--route` for sharp, typical and lazy after the `beats.yaml` edit.
+- Run `python content/team/tools/flatcheck.py` and `--route` for sharp, typical and lazy after the `beats.yaml` edit.
 - D-21: only the lead writes canon. Phase 2 acts as lead and records each decision below in `decisions.jsonl`.
 
 **`content/world.md`**
@@ -401,14 +401,14 @@ O-price, S-seam and SB-face; the Essart rename; the seal rule, the written names
 
 **`content/open-questions.md`**: the owner's answer on the ending's price is recorded; no further change.
 
-**`content/team/opening-v2.md`, `day-one.md`, `app/ashfall_app/rules/*.toml`**: no change. **`borrowed-beats.jsonl`**
+**`content/team/designs/opening-v2.md`, `day-one.md`, `app/ashfall_app/rules/*.toml`**: no change. **`borrowed-beats.jsonl`**
 and **`ending-check.jsonl`**: leave as records.
 
 ---
 
 ## Check findings
 
-How this plan answers each record in `team/ending-check.jsonl`.
+How this plan answers each record in `team/records/ending-check.jsonl`.
 
 | Record (as in the jsonl) | Verdict | What the plan now does |
 |---|---|---|
@@ -432,7 +432,7 @@ How this plan answers each record in `team/ending-check.jsonl`.
 
 ### The second check
 
-How this plan answers `team/ending-check-2.jsonl`.
+How this plan answers `team/records/ending-check-2.jsonl`.
 
 | Record (as in the jsonl) | Verdict | What the plan now does |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 Day three runs from B4 (day two's last beat) to B5, through chapter beats K1–K5, steps A20 and A22–A24, and a side
 layer of minor beats (SL1–SL6). It also adds one sink to day two, and sets the shape of the chapters from B5 to B7. Its
-design is in `content/` (`team/day-three.md` and `team/day-three-numbers.md`, never shown to the owner); this file holds only
+design is in `content/` (`team/designs/day-three.md` and `team/numbers/day-three-numbers.md`, never shown to the owner); this file holds only
 what the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or
 more.
 
@@ -45,7 +45,7 @@ Nothing in day three depends on combat items 1–7.
    Lazy is reported, not checked. Accept: planted fixture histories landing a beat early and late each go red; the
    verdict asserts it read `pace_scale` and at least one target day; a fixture with `pace_scale` changed moves the
    band (a control that the number is read, not copied).
-2. **The side layer in the tools** (**S**, tests and `content/team/flatcheck.py`). Read `beats.yaml`'s `side_layer:`
+2. **The side layer in the tools** (**S**, tests and `content/team/tools/flatcheck.py`). Read `beats.yaml`'s `side_layer:`
    list: validate its fields (kind, chapter, thread, `offers`), refuse a turn field on a side entry, refuse any spine or
    chapter gate that names a side id, and count side beats in the simulator's new things per visit and per week by
    kind. Accept: each refusal has a planted failing entry; the per-week report shows spine, chapter and side counts.
@@ -108,7 +108,7 @@ Nothing in day three depends on combat items 1–7.
    typical; the cap-loss check passes at day three's end without a held entry; the 2 AM test is level; the flat check
    raises nothing beyond the two flags `day-three.md` names (week 1's net until the B5–B7 chapters, a thread that ends
    in a later chapter).
-8. **Lines** (**M**, content). From the brief (`content/team/day-three-lines-brief.md`) once item 6's `--lines` exists:
+8. **Lines** (**M**, content). From the brief (`content/team/briefs/day-three-lines-brief.md`) once item 6's `--lines` exists:
    proposers, critic, lead, voice pass. Accept: every key filled; the code checks (length, must-not scan, echoes) pass.
 9. **Art** (**M**, after item 7's ids settle). The scene states and figures `day-three.md`, "Art" lists, picked from the
    packs first (`sprite-catalog`); stages 25–31 in `tools/scene`. Accept: composites at 390×844 and 3840×2160, looked at.
