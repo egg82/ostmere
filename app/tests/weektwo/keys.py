@@ -4,7 +4,7 @@ one chapter re-keys it and the chapters after it, and leaves the ones before it 
 key(c) = hash(SHARED, own(c), key(the chapter before c)). SHARED is what every chapter's play reads: the engine, the
 opening's loader and shared data, the code that plays every chapter, and SHAPE (below). own(c) is what only c's play
 adds: its chapter file (a day's toml) and its moves (the file its play code lives in); week one's own is its tomls and the
-players' code. Chaining the key before makes a later chapter's key cover every earlier chapter's inputs.
+players' code with the files it reads. Chaining the key before makes a later chapter's key cover every earlier chapter's inputs.
 
 SHAPE is the rules with every number masked, ids and structure kept. A save is a state shaped by the rules it was played
 under, and loads only under rules of the same shape (a store a later chapter adds is a KeyError in an earlier save), so a
@@ -36,7 +36,11 @@ OPENING = "ashfall_app/rules"
 DAYS = "days"
 BEATS = "content/beats.yaml"
 """The one story file the plays read (the pace and the level gates); the rest of content/ is read by tests that play nothing."""
-WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone")
+WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone", "tests/rules/play/playthrough.py",
+                 "tests/rules/play/routes.py", "tests/rules/play/afterend.py")
+WEEK_ONE_READS = ("tests/dayone/human/human_thresholds.toml", "client/src/game/story/arrivals.ts",
+                  "client/src/game/story/reading.ts", "client/src/game/book/chronicle.ts")
+"""What the players' code reads besides its own code: human.thresholds, and arrival_rules' regexes over the page's source."""
 WEEK_FIVE_CODE = "tests/weekfive"
 """The week-five policies every week-five chapter's moves read (tests/weektwo/weekfive.py)."""
 MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
@@ -146,7 +150,7 @@ def shared() -> str:
 def own_files(chapter: str) -> list[Path]:
     toml = [APP / OPENING / DAYS / f"{name}.toml" for name in DAY_FILES[chapter]]
     if chapter == "week1":
-        return [*toml, *(f for entry in WEEK_ONE_CODE for f in code_files(entry))]
+        return [*toml, *(f for entry in WEEK_ONE_CODE for f in code_files(entry)), *(APP / f for f in WEEK_ONE_READS)]
     return [*toml, APP / MOVES[chapter]]
 
 
