@@ -5,6 +5,8 @@ typical route's heavy-step readings (tools/saves_plan.py plans their parts).
     python tools/chapter_saves.py --write babysitter rebased-eight readings-eight-0   # only those parts, by name: a route's
                                                        # ends, typical's rebased saves (they read typical's saved ends) or readings
     python tools/chapter_saves.py --write sharp-2      # a link of a route's chain: reads the link before's ends
+    python tools/chapter_saves.py --write unread       # the newest chapter's ends, which no later chapter plays on from
+    python tools/chapter_saves.py --unread-files       # their paths, for the job that uploads them each night
     python tools/chapter_saves.py --prune    # delete the directories of keys no chapter has today
 
 A chapter's directory is named by its key (tests/weektwo/keys.py), so a change to what the chapter's play depends on is a
@@ -24,7 +26,7 @@ from pathlib import Path
 from tests.weektwo import counters, ends, keys, rebased, verdicts
 from tools import saves_plan
 from tests.daytwo.play.player import DayTwoPlayer
-from tests.weektwo.routes import BEFORE, SAVED, laters, play_on, played
+from tests.weektwo.routes import BEFORE, SAVED, UNREAD, laters, play_on, played
 
 PLAN = saves_plan.today()
 LINKS = {link.part: link for link in PLAN.links}
@@ -36,7 +38,10 @@ REBASED = {g.part: g.chapters for g in PLAN.rebased}
 """typical's rebased saves (ends.rebased_path), by part: each chapter's save, replayed from the decisions of typical's
 saved end at it, so a part needs typical's ends and not typical's play from the start."""
 READINGS = {r.part: r.spans for r in PLAN.readings}
-ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS)
+UNREAD_PART = "unread"
+"""The ends of the chapters no later chapter plays on from (routes.UNREAD), which no link writes: the newest chapter's,
+which the design reads. The part plays each on from the saved end of the chapter before it."""
+ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS) | {UNREAD_PART}
 """Every part `--write` takes by name."""
 
 
@@ -46,6 +51,7 @@ def chapters_of(parts: frozenset[str]) -> list[str]:
     found |= {c for n in parts & frozenset(LINKS) for c in link_chapters(n)}
     found |= {c for n in parts & frozenset(REBASED) for c in REBASED[n]}
     found |= {c for n in parts & frozenset(READINGS) for c, _, _ in READINGS[n]}
+    found |= set(UNREAD) if UNREAD_PART in parts else set()
     return [c for c in keys.ORDER if c in found]
 
 
@@ -83,6 +89,8 @@ def write(parts: frozenset[str] = ALL) -> int:
         write_rebased(name)
     for name in sorted(parts & frozenset(READINGS)):
         write_readings(name)
+    if UNREAD_PART in parts:
+        write_unread()
     for chapter in chapters_of(parts):
         put(ends.manifest(chapter), ends.manifest_json(chapter))
     print(f"event=chapter_saves.write chapters={','.join(chapters_of(parts))} root={ends.root()}")
@@ -133,6 +141,21 @@ def write_link(name: str) -> None:
                 p = frozen(ends.load(BEFORE[chapter], route, laters(BEFORE[chapter], route)))
             p = play_on(p, laters(chapter, route))
         write_end(chapter, route, p, started)
+
+
+def unread_files() -> list[Path]:
+    """The player files of the unread chapters' ends."""
+    return [ends.player_path(c, n) for c, names in UNREAD.items() for n in names]
+
+
+def write_unread() -> None:
+    """The ends of each unread chapter, each route played on from the saved end of the chapter before; one already saved
+    under today's key is kept."""
+    for chapter, names in UNREAD.items():
+        for name in (n for n in names if not present(ends.player_path(chapter, n))):
+            started = time.process_time()
+            before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
+            write_end(chapter, name, play_on(before, laters(chapter, name)), started)
 
 
 def write_rebased(name: str) -> None:
@@ -194,6 +217,9 @@ def main(argv: list[str]) -> int:
         os.execve(sys.executable, [sys.executable, *sys.argv], {**os.environ, "PYTHONHASHSEED": HASH_SEED})
     if argv == ["--prune"]:
         print(f"event=chapter_saves.prune removed={','.join(prune(ends.root())) or 'none'}")
+        return 0
+    if argv == ["--unread-files"]:
+        print("\n".join(str(f) for f in unread_files() if f.exists()))
         return 0
     if argv[:1] == ["--write"]:
         return write(frozenset(argv[1:]) or ALL)

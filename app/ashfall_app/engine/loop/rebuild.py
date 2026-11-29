@@ -31,10 +31,11 @@ class _Rates:
     work: dict[CardId, int]
 
 
-_RATES: KeyedMemo[_Rates] = KeyedMemo()
+_RATES: KeyedMemo[_Rates] = KeyedMemo(groups=64)
 """Kept while the stack's inputs are the same objects and the chips and the running set are equal: about half of an
 advance's rebuilds (a handler's after the instant's own, an instant that changed only values) run what the last one
-ran, and an advance where a rule's mix comes and goes runs the few running sets of its cycle again and again."""
+ran, and an advance where a rule's mix comes and goes runs the few running sets of its cycle again and again. 64 stacks' groups are kept: a stack seen again after a few others
+(the chips and rules of a day come and go) finds its group, where 8 had evicted it."""
 
 
 def rebuild(save: Save, rules: Rules) -> Save:
