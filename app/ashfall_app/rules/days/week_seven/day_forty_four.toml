@@ -481,7 +481,7 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 # ---------- W5: the smith's ask; the forge's cards (opened at W7) ----------
 
 # Six hours after B30: the three tries, each turning ore into ash and nothing else. The forge's iron opens at W7, so no
-# forge card draws the ore the tries take (D-282).
+# forge card draws the ore the tries take (D-306).
 [[triggers]]
 id = "t_w5"
 when = { test = "at_least", subject_kind = "store", id = "deep_clock", value = 6 }
@@ -582,7 +582,7 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 outcome = { line_keys = ["l_w6"], unlocks = [{ unlock_kind = "feature", id = "iron_red" }] }
 
 # The third try shows A50 and opens the forge's iron on the hands and on the smith's lane alone (D-270), and the tyres
-# for good (D-274): the ore for iron against P8 and the tyres comes after the tries (D-282).
+# for good (D-274): the ore for iron against P8 and the tyres comes after the tries (D-306).
 [[triggers]]
 id = "t_w7"
 when = { test = "at_least", subject_kind = "card_count", id = "try_hold", value = 3 }
