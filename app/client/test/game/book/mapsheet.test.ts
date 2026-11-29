@@ -3,14 +3,18 @@
 // the pool is used; on every fixed sheet no two stamps cross, every stamp lies inside the sheet, and no label crosses a
 // stamp, another label or the edge, a label with no clear spot being left off.
 import { crosses, frameOf, placeLabels, stampBoxes, type Box } from "../../../src/game/book/maplayout";
-import { HOME, stampPicks, type Place, type StampManifest } from "../../../src/game/book/mapsheet";
+import type { View } from "../../../src/api/types";
+import { fixtureContent } from "../../../fixtures/content";
+import { fixtureStep } from "../../../fixtures/steps";
+import { Catalog } from "../../../src/game/page/catalog";
+import { HOME, shownStamp, stampPicks, type Place, type StampManifest } from "../../../src/game/book/mapsheet";
 
 function expect(label: string, got: unknown, want: unknown): void {
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${label}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
 }
 
 const place = (id: string, stamp: Place["stamp"], east: number, north: number, label = true): Place =>
-  ({ place: id, stamp, east, north, reveal: { category: "feature", id }, label_key: label ? `k.${id}` : null, labelled_after: null, over: null });
+  ({ place: id, stamp, east, north, reveal: { category: "feature", id }, label_key: label ? `k.${id}` : null, labelled_after: null, over: null, stamps: [] });
 const arts = (kind: string, n: number, w: number, h: number) => Array.from({ length: n }, (_, i) => ({ src: `${kind}-${i + 1}.png`, w, h }));
 const MANIFEST: StampManifest = { village: arts("village", 5, 46, 43), fort: arts("fort", 3, 51, 44), range: arts("range", 4, 273, 133),
   forest: arts("forest", 4, 64, 82) };
@@ -32,6 +36,25 @@ const later = [...all, place("v_late", "village", 4, 4)];
 expect("a place keeps its art when another of its kind is added after it", villages.map((p) => stampPicks(7, later, MANIFEST).get(p.place)!.src),
   villages.map((p) => picks.get(p.place)!.src));
 expect("a kind with no art draws nothing", stampPicks(7, [place("t1", "tree", 1, 1)], MANIFEST).has("t1"), false);
+
+// ---------- 11: a later stamp ----------
+
+const catalog = new Catalog(fixtureContent);
+const holding = (...ids: string[]): View => ({ ...fixtureStep("covered", 100).view, unlocked: ids.map((id) => ({ category: "feature" as const, id })) });
+const grows: Place = { ...place("g", "village", 3, 3), stamps: [{ kind: "town", after: { category: "feature", id: "g_two" } }, { kind: "city", after: { category: "feature", id: "g_three" } }] };
+expect("a place shows its stamp before any later one's unlock", shownStamp(catalog, holding(), grows), "village");
+expect("a place shows a later stamp once its unlock is held", shownStamp(catalog, holding("g_two"), grows), "town");
+expect("the latest held later stamp wins, in the order listed", shownStamp(catalog, holding("g_two", "g_three"), grows), "city");
+expect("and a later one held alone still wins over the stamp", shownStamp(catalog, holding("g_three"), grows), "city");
+expect("a place with no later stamps shows its stamp", shownStamp(catalog, holding("g_two"), place("h", "fort", 0, 1)), "fort");
+const withGrows = [...all, grows, place("v_after", "village", 5, 5)];
+const artM: StampManifest = { ...MANIFEST, town: arts("town", 3, 60, 50), city: arts("city", 3, 70, 60) };
+const before = stampPicks(7, withGrows, artM), after = stampPicks(7, withGrows, artM, new Map([["g", "town" as const]]));
+expect("the drawn art is of the kind shown", [before.get("g")!.src.startsWith("village-"), after.get("g")!.src.startsWith("town-")], [true, true]);
+expect("a place changing kind leaves every other place's art as it was",
+  withGrows.filter((p) => p.place !== "g").map((p) => after.get(p.place)?.src), withGrows.filter((p) => p.place !== "g").map((p) => before.get(p.place)?.src));
+expect("and a kind added later in the content still leaves the earlier places' art", [...stampPicks(7, all, artM)].map(([k, a]) => [k, a.src]),
+  [...stampPicks(7, withGrows, artM)].filter(([k]) => k !== "g" && k !== "v_after").map(([k, a]) => [k, a.src]));
 
 // ---------- 6: the layout on fixed sheets ----------
 

@@ -6,7 +6,7 @@ MAP
   What stands where inside the town is not this section.
 
   In the chapter files:
-    [[places]]          id, stamp, at, reveal, label_key, labelled_after, over
+    [[places]]          id, stamp, at, reveal, label_key, labelled_after, stamps, over
       id                a PlaceId, a content id like any other, unique among places
       stamp             the kind of stamp drawn for it, a closed set the page owns art for: "village" | "town" |
                         "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" |
@@ -20,6 +20,10 @@ MAP
       label_key         optional: the place's name, a text key; absent for a place drawn unnamed (a forest, a range).
       labelled_after    optional, with a label_key: {unlock_kind, id}, a reveal's kinds. The place is drawn and listed
                         as soon as it is revealed but unnamed, and takes its label_key once this unlock is held.
+      stamps            optional, a list of {kind, after}: later stamps, kind as `stamp`, after a reveal's kinds. The place is
+                        drawn with the kind of the last entry whose `after` is held, else `stamp`. Served as
+                        PlaceInfo.stamps; the page picks the kind (shownStamp) and a place changing kind moves no other
+                        place's art.
       over              optional: the id of another place on the same cell. The place is drawn as a small stamp on that
                         place's stamp (one place over each at most); the only way two places hold one cell. Several
                         places may share a reveal, so one outcome reveals them together.
@@ -32,6 +36,8 @@ MAP
       `over` the other: refused, naming the place that came second.
     - a labelled_after with no label_key, of a kind outside a reveal's, naming an unknown id, or of a kind other than
       entry that nothing adds: refused, naming the place.
+    - a stamps entry of a kind outside the set, or whose `after` is of a kind outside a reveal's, names an unknown id,
+      or is of a kind other than entry that nothing adds: refused, naming the place.
     - an over naming no place, a place on another cell, a place that is itself over, or one a second place already sits
       on; a place cannot be over the town: refused, naming the place.
     - an at outside the reach: refused.
