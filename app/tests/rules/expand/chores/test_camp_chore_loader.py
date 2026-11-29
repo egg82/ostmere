@@ -19,7 +19,7 @@ from ashfall_app.rules.chores import chores
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "campchore.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chips" / "campchore.toml"
 CHIP = ChipId("t_choked")
 WHEN = 'when = { test = "at_least", subject_kind = "store", id = "t_ash", value = 12 }\n'
 CARD_FOR_CHIP = f'\n[[order_cards]]\nstore = "t_ash"\nchip = "t_choked"\n{WHEN}tap_card = "t_hang"\n'
