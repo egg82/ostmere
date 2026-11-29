@@ -1,0 +1,490 @@
+# A test chapter, merged onto the opening alone (tests/rules/offers/test_arrival_ask.py and test_arrival_jobs.py): a named
+# light-tier person told by line and handed to the road crew at their join; one arrival offer of a kind with two roles,
+# each answer joining two more told by line to a crew and keeping its own sourced modifier; and four offers of no kind
+# on the ask countdown, each yes queuing a hands one-off and each no keeping its own line and echo. Not story: the ids and
+# words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "t_news"
+
+[[features]]
+id = "t_news"
+
+[[stores]]
+id = "t_arrivals"
+label_key = "t_s_arrivals"
+cap_items = 100
+tally = true
+
+[[stores]]
+id = "t_pot"
+label_key = "t_s_pot"
+cap_items = 1000
+
+[[stores]]
+id = "t_stone"
+label_key = "t_s_stone"
+cap_items = 1000
+
+[[stores]]
+id = "t_goods"
+label_key = "t_s_goods"
+cap_items = 1000
+
+[[stores]]
+id = "t_haul"
+label_key = "t_s_haul"
+cap_items = 1000
+
+[[stores]]
+id = "t_work_food"
+label_key = "t_s_work_food"
+cap_items = 20
+tally = true
+hidden = true
+
+[[stores]]
+id = "t_work_build"
+label_key = "t_s_work_build"
+cap_items = 20
+tally = true
+hidden = true
+
+# The ask countdown: each answer fills it with 24 and it drains 2 an hour, so twelve hours.
+[[stores]]
+id = "t_wait"
+label_key = "t_s_wait"
+cap_items = 24
+hidden = true
+
+[[standing]]
+id = "t_wait"
+label_key = "t_a_wait"
+costs = [{ store = "t_wait", items_per_hour = 2 }]
+
+# Two crews and the lanes the offer's answers and the named arrival are handed to.
+[[lanes]]
+id = "t_road"
+label_key = "t_l_road"
+ruled = true
+pooled = true
+tied = "t_porter"
+
+[[lanes]]
+id = "t_field"
+label_key = "t_l_field"
+ruled = true
+pooled = true
+tied = "t_w1"
+
+[[lanes]]
+id = "t_porter"
+label_key = "t_l_person"
+ruled = true
+told = "line"
+crews = ["t_road"]
+
+[[lanes]]
+id = "t_w1"
+label_key = "t_l_person"
+ruled = true
+told = "line"
+crews = ["t_field"]
+
+[[lanes]]
+id = "t_w2"
+label_key = "t_l_person"
+ruled = true
+told = "line"
+crews = ["t_field"]
+
+[[lanes]]
+id = "t_b1"
+label_key = "t_l_person"
+ruled = true
+told = "line"
+crews = ["t_road"]
+
+[[lanes]]
+id = "t_b2"
+label_key = "t_l_person"
+ruled = true
+told = "line"
+crews = ["t_road"]
+
+[[cards]]
+id = "t_road_run"
+lane = "t_road"
+presentation = "action"
+label_key = "t_c_run"
+upside_key = "t_up"
+work_s = 60
+makes = [{ store = "t_goods", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_field_run"
+lane = "t_field"
+presentation = "action"
+label_key = "t_c_run"
+upside_key = "t_up"
+work_s = 60
+makes = [{ store = "t_goods", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_stew"
+presentation = "action"
+label_key = "t_c_stew"
+upside_key = "t_up"
+work_s = 60
+makes = [{ store = "t_pot", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_quarry"
+presentation = "action"
+label_key = "t_c_quarry"
+upside_key = "t_up"
+work_s = 60
+makes = [{ store = "t_stone", items_per_hour = 30 }]
+
+[[triggers]]
+id = "t_start"
+when = { test = "after_time", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_stew" }, { unlock_kind = "card", id = "t_quarry" }, { unlock_kind = "action", id = "t_wait" }] }
+
+# The named light-tier arrival, told by line and handed to the road crew.
+[[triggers]]
+id = "t_porter_in"
+when = { test = "after_time", value = 100 }
+outcome = { line_keys = ["t_l_porter_in"], stores = [{ store = "t_arrivals", items = 1 }], unlocks = [{ unlock_kind = "card", id = "t_road_run" }], joins = [{ lane = "t_porter", mix = "town:main", card = "t_road_run", own_split = false }] }
+
+[[triggers]]
+id = "t_news_in"
+when = { test = "after_time", value = 180000 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "t_news" }] }
+
+# The arrival offer of the work kind: two join a crew on either answer, each keeping its own sourced modifier.
+[[offers]]
+id = "t_o_split"
+text_key = "t_o_split"
+kind = "t_work"
+gate = { test = "after_time", value = 200 }
+line_keys = ["t_l_split"]
+
+[[offers.answers]]
+id = "t_o_food"
+label_key = "t_a_food"
+cost_key = "t_a_food_cost"
+role = "food"
+[offers.answers.outcome]
+line_keys = ["t_l_food"]
+stores = [{ store = "t_arrivals", items = 2 }]
+unlocks = [{ unlock_kind = "card", id = "t_field_run" }]
+joins = [
+  { lane = "t_w1", mix = "town:main", card = "t_field_run", own_split = false },
+  { lane = "t_w2", mix = "town:main", card = "t_field_run", own_split = false },
+]
+modifiers = [{ target = "rate", id = "t_stew", flow = "make", store = "t_pot", kind = "mul_bp", amount_bp = 11000, source = "t_o_food" }]
+
+[[offers.answers]]
+id = "t_o_build"
+label_key = "t_a_build"
+cost_key = "t_a_build_cost"
+role = "build"
+[offers.answers.outcome]
+line_keys = ["t_l_build"]
+stores = [{ store = "t_arrivals", items = 2 }]
+unlocks = [{ unlock_kind = "card", id = "t_road_run" }]
+joins = [
+  { lane = "t_b1", mix = "town:main", card = "t_road_run", own_split = false },
+  { lane = "t_b2", mix = "town:main", card = "t_road_run", own_split = false },
+]
+modifiers = [{ target = "rate", id = "t_quarry", flow = "make", store = "t_stone", kind = "mul_bp", amount_bp = 11000, source = "t_o_build" }]
+
+[[offer_kinds]]
+kind = "t_work"
+roles = [
+  { role = "food", label_key = "t_k_food", tally = "t_work_food" },
+  { role = "build", label_key = "t_k_build", tally = "t_work_build" },
+]
+
+[[offers]]
+id = "t_j1"
+text_key = "t_o_j1"
+gate = { test = "at_most", subject_kind = "store", id = "t_wait", value = 0 }
+
+[[offers.answers]]
+id = "t_j1_yes"
+label_key = "t_a_job_yes"
+cost_key = "t_a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j1_yes"]
+unlocks = [{ unlock_kind = "card", id = "t_job1" }]
+queues = ["t_job1"]
+
+[[offers.answers]]
+id = "t_j1_no"
+label_key = "t_a_job_no"
+cost_key = "t_a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "t_l_echo_j1"
+modifier = { target = "rate", id = "t_stew", flow = "make", store = "t_pot", kind = "mul_bp", amount_bp = 10300, source = "t_j1_no" }
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j1_no"]
+
+[[cards]]
+id = "t_job1"
+presentation = "action"
+label_key = "t_c_job1"
+upside_key = "t_up"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "t_haul", items = 1 }] }
+
+[[offers]]
+id = "t_j2"
+text_key = "t_o_j2"
+gate = { test = "at_most", subject_kind = "store", id = "t_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "t_j1", value = 1 },
+]
+
+[[offers.answers]]
+id = "t_j2_yes"
+label_key = "t_a_job_yes"
+cost_key = "t_a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j2_yes"]
+unlocks = [{ unlock_kind = "card", id = "t_job2" }]
+queues = ["t_job2"]
+
+[[offers.answers]]
+id = "t_j2_no"
+label_key = "t_a_job_no"
+cost_key = "t_a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "t_l_echo_j2"
+modifier = { target = "rate", id = "t_stew", flow = "make", store = "t_pot", kind = "mul_bp", amount_bp = 10300, source = "t_j2_no" }
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j2_no"]
+
+[[cards]]
+id = "t_job2"
+presentation = "action"
+label_key = "t_c_job2"
+upside_key = "t_up"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "t_haul", items = 2 }] }
+
+[[offers]]
+id = "t_j3"
+text_key = "t_o_j3"
+gate = { test = "at_most", subject_kind = "store", id = "t_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "t_j2", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_news", value = 1 },
+]
+
+[[offers.answers]]
+id = "t_j3_yes"
+label_key = "t_a_job_yes"
+cost_key = "t_a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j3_yes"]
+unlocks = [{ unlock_kind = "card", id = "t_job3" }]
+queues = ["t_job3"]
+
+[[offers.answers]]
+id = "t_j3_no"
+label_key = "t_a_job_no"
+cost_key = "t_a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "t_l_echo_j3"
+modifier = { target = "rate", id = "t_stew", flow = "make", store = "t_pot", kind = "mul_bp", amount_bp = 10300, source = "t_j3_no" }
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j3_no"]
+
+[[cards]]
+id = "t_job3"
+presentation = "action"
+label_key = "t_c_job3"
+upside_key = "t_up"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "t_haul", items = 3 }] }
+
+[[offers]]
+id = "t_j4"
+text_key = "t_o_j4"
+gate = { test = "at_most", subject_kind = "store", id = "t_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "t_j3", value = 1 },
+]
+
+[[offers.answers]]
+id = "t_j4_yes"
+label_key = "t_a_job_yes"
+cost_key = "t_a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j4_yes"]
+unlocks = [{ unlock_kind = "card", id = "t_job4" }]
+queues = ["t_job4"]
+
+[[offers.answers]]
+id = "t_j4_no"
+label_key = "t_a_job_no"
+cost_key = "t_a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "t_l_echo_j4"
+modifier = { target = "rate", id = "t_stew", flow = "make", store = "t_pot", kind = "mul_bp", amount_bp = 10300, source = "t_j4_no" }
+[offers.answers.outcome]
+stores = [{ store = "t_wait", items = 24 }]
+line_keys = ["t_l_j4_no"]
+
+[[cards]]
+id = "t_job4"
+presentation = "action"
+label_key = "t_c_job4"
+upside_key = "t_up"
+work_s = 900
+cap = 1
+outcome = { stores = [{ store = "t_haul", items = 4 }] }
+
+[[people.came]]
+at_least = 1
+keys = ["t_came_1", "t_came_2", "t_came_3", "t_came_4", "t_came_5", "t_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["t_went_1", "t_went_2", "t_went_3", "t_went_4", "t_went_5", "t_went_6"]
+
+[[subjects]]
+id = "t_s_t_porter"
+kind = "person"
+source = { source_kind = "lane", id = "t_porter", way = "joined" }
+first = { keys = ["t_j_came"] }
+catchup = { keys = ["t_j_came"] }
+
+[[subjects]]
+id = "t_s_t_w1"
+kind = "person"
+source = { source_kind = "lane", id = "t_w1", way = "joined" }
+first = { keys = ["t_j_came"] }
+catchup = { keys = ["t_j_came"] }
+
+[[subjects]]
+id = "t_s_t_w2"
+kind = "person"
+source = { source_kind = "lane", id = "t_w2", way = "joined" }
+first = { keys = ["t_j_came"] }
+catchup = { keys = ["t_j_came"] }
+
+[[subjects]]
+id = "t_s_t_b1"
+kind = "person"
+source = { source_kind = "lane", id = "t_b1", way = "joined" }
+first = { keys = ["t_j_came"] }
+catchup = { keys = ["t_j_came"] }
+
+[[subjects]]
+id = "t_s_t_b2"
+kind = "person"
+source = { source_kind = "lane", id = "t_b2", way = "joined" }
+first = { keys = ["t_j_came"] }
+catchup = { keys = ["t_j_came"] }
+
+[line_kinds]
+t_l_porter_in = "story"
+t_l_split = "story"
+t_l_food = "story"
+t_l_build = "story"
+t_l_j1_yes = "story"
+t_l_j1_no = "story"
+t_l_j2_yes = "story"
+t_l_j2_no = "story"
+t_l_j3_yes = "story"
+t_l_j3_no = "story"
+t_l_j4_yes = "story"
+t_l_j4_no = "story"
+t_l_echo_j1 = "story"
+t_l_echo_j2 = "story"
+t_l_echo_j3 = "story"
+t_l_echo_j4 = "story"
+
+[text]
+t_up = "what it is for"
+t_s_arrivals = "Arrivals"
+t_s_pot = "Pot"
+t_s_stone = "Stone"
+t_s_goods = "Goods"
+t_s_haul = "Haul"
+t_s_work_food = "Food answers"
+t_s_work_build = "Building answers"
+t_s_wait = "Wait"
+t_a_wait = "Wait"
+t_l_road = "Road crew"
+t_l_field = "Field crew"
+t_l_person = "Newcomer"
+t_c_run = "Run"
+t_c_stew = "Stew"
+t_c_quarry = "Quarry"
+t_o_split = "Two ask to stay."
+t_a_food = "To the food"
+t_a_build = "To the building"
+t_a_food_cost = "more stew"
+t_a_build_cost = "more stone"
+t_k_food = "You send them to the food"
+t_k_build = "You send them to the building"
+t_a_job_yes = "Yes"
+t_a_job_no = "No"
+t_a_job_yes_cost = "takes an hour"
+t_a_job_no_cost = "takes nothing"
+t_j_came = "Someone came."
+t_came_1 = "One more, way one."
+t_went_1 = "One fewer, way one."
+t_came_2 = "One more, way two."
+t_went_2 = "One fewer, way two."
+t_came_3 = "One more, way three."
+t_went_3 = "One fewer, way three."
+t_came_4 = "One more, way four."
+t_went_4 = "One fewer, way four."
+t_came_5 = "One more, way five."
+t_went_5 = "One fewer, way five."
+t_came_6 = "One more, way six."
+t_went_6 = "One fewer, way six."
+t_l_porter_in = "Porterwen takes a load up the road."
+t_l_split = "Two ask to stay."
+t_l_food = "Two go to the pot."
+t_l_build = "Two go to the quarry."
+t_o_j1 = "The first job: can it be done?"
+t_c_job1 = "The first job"
+t_l_j1_yes = "The first job is taken on."
+t_l_j1_no = "The first job is left."
+t_l_echo_j1 = "The first job was done by someone else."
+t_o_j2 = "The second job: can it be done?"
+t_c_job2 = "The second job"
+t_l_j2_yes = "The second job is taken on."
+t_l_j2_no = "The second job is left."
+t_l_echo_j2 = "The second job was done by someone else."
+t_o_j3 = "The third job: can it be done?"
+t_c_job3 = "The third job"
+t_l_j3_yes = "The third job is taken on."
+t_l_j3_no = "The third job is left."
+t_l_echo_j3 = "The third job was done by someone else."
+t_o_j4 = "The fourth job: can it be done?"
+t_c_job4 = "The fourth job"
+t_l_j4_yes = "The fourth job is taken on."
+t_l_j4_no = "The fourth job is left."
+t_l_echo_j4 = "The fourth job was done by someone else."
+store_moment_clock = "Clock"
+action_moment_clock = "Clock"

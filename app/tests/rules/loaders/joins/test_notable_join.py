@@ -11,7 +11,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals" / "notable.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "arrivals" / "notable.toml"
 TIER = Unlock(UnlockKind.FEATURE, "t_belonging")
 BEAT = 100
 
