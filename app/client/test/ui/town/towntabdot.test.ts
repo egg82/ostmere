@@ -3,7 +3,7 @@
 // the page of the person it is for has been opened, which keeps their tasks.
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

@@ -1,5 +1,5 @@
 // Share levels in a store rule (contract/wire/endpoints.txt, "Share levels"; game/condition/storerule.ts): each condition the editor writes
-// (fixtures/share_cases.json, which tests/api/cards/test_share_levels_wire.py sends through the engine) built from its rule and
+// (fixtures/cases/share_cases.json, which tests/api/cards/test_share_levels_wire.py sends through the engine) built from its rule and
 // read back to it; the words for each form on the rule's line, the strip and the why line; and the levels a store of
 // a given cap allows, read as the engine reads a share (the store's whole items against the exact share).
 import { readFileSync } from "node:fs";
@@ -14,7 +14,7 @@ function expect(label: string, got: unknown, want: unknown): void {
 
 const catalog = new Catalog(fixtureContent);
 type Case = { name: string; rule: Omit<StoreRule, "store">; when: Condition };
-const shareCases = JSON.parse(readFileSync("fixtures/share_cases.json", "utf8")) as { cap_items: number; cases: Case[] };
+const shareCases = JSON.parse(readFileSync("fixtures/cases/share_cases.json", "utf8")) as { cap_items: number; cases: Case[] };
 const cases = shareCases.cases;
 expect("the fixture's cap is the one its numbers assume", shareCases.cap_items, 12);
 expect("every case was read", cases.length, 5);

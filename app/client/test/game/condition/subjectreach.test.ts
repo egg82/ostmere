@@ -3,9 +3,9 @@
 // slider starts past where the count or level stands, save for the number a rule being changed already holds; the
 // Camp is not offered once no level a rule can name is left; and a person's copy of a task reads apart from the hands'.
 import { fixtureContent, Q } from "../../../fixtures/content";
-import { prestigeStep } from "../../../fixtures/prestige";
+import { prestigeStep } from "../../../fixtures/game/skills/prestige";
 import { fixtureStep } from "../../../fixtures/steps";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { install } from "../../fake-dom";
 import type { Content } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

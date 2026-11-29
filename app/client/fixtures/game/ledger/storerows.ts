@@ -1,7 +1,7 @@
 // #storerows (dev-main.ts): View.store_rows for the screenshot fixture, authored, not the engine's. Each card's flows are
 // made up: rest makes wood, tend costs wood and makes flint, look costs a little flint.
-import type { Mix, StoreRow, View } from "../src/api/types";
-import { BP, Q, R } from "./content";
+import type { Mix, StoreRow, View } from "../../../src/api/types";
+import { BP, Q, R } from "../../content";
 
 const FLOWS: Record<string, Record<string, number>> = {
   rest: { wood: 60 },

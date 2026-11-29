@@ -1,10 +1,10 @@
-// The rendered journal on the fixture pages (fixtures/journal.ts), shared by the journal tests: the Book's journal page on
+// The rendered journal on the fixture pages (fixtures/game/book/journal.ts), shared by the journal tests: the Book's journal page on
 // a real Screen (a phone's sheet unless `phone: false`, the desktop's view), the sent requests and the account writes.
 // NOTES_D stand for the fixture's written day: in `notes` they write DAY_D on the step instead of unlocking anything, and
 // in `read` they mean its day was turned to (the save's newest_day_read).
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { BOOK, DAY_D, journalStep, journalView, NOTE_B, NOTES_A, NOTES_D, withJournal } from "../../../fixtures/journal";
+import { BOOK, DAY_D, journalStep, journalView, NOTE_B, NOTES_A, NOTES_D, withJournal } from "../../../fixtures/game/book/journal";
 import type { JournalDay, Step } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { FIRST_MIX, FIRST_RULE, JOURNAL, JOURNAL_NUMBERS } from "../../../src/game/lessons/lessons";
