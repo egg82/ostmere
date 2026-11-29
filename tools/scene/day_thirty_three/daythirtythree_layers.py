@@ -24,6 +24,8 @@ from frame.output import Layer
 
 YARD_NIGHT = "feature:week_five_end"
 """Y15, at dusk 35 once Y14 has landed: the chapter's end feature. Night 35 has no morning in week 5, so it stays."""
+MORNING_36 = "feature:clear_two"
+"""Week six's turn (X1), the morning that ends night 35 (frame/grades.py `clear_2`)."""
 FIDDLER = (694, 280)
 """n14's feet in the middle of the open ground before the hall, in the ring's open middle."""
 CROWD: tuple[tuple[Who, str, tuple[float, float]], ...] = (
@@ -50,7 +52,7 @@ def figure_layers() -> list[Layer]:
 
 def light_layers() -> list[Layer]:
     return [Layer(id="firelight_dusk_35", flicker=FLICKER, sound="evening", img=firelight(0.7), when="action:night_35",
-                  blend="screen", ungraded=True)]
+                  until=MORNING_36, blend="screen", ungraded=True)]
 
 
 STEP_ASIDE: dict[str, tuple[str, ...]] = {

@@ -1,17 +1,18 @@
 """Week one's checks on a played route past B5 (docs/design/days-four-to-seven-plan.md, item 1; combat-plan.md, items 9
 and 10): night 7 before the season's turn, what each gathered store loses to its cap away from each chapter's end, the
 checks past the sinks over the route's saves, and the 2 AM test across days four to six with the fights running; and
-what the readout prints (report.py): each chapter's visit counts (daythree/counters.py) and each calendar day's
+what the readout prints (report.py): each chapter's visit counts (daythree/counters/counters.py) and each calendar day's
 arrivals. Ids and numbers only (CLAUDE.md, "Never spoil the owner")."""
 from collections import Counter
 from functools import cache
 
 from ashfall_app.engine import Save, Verb
-from tests.daythree import content as c3
-from tests.daythree import counters, plumbing, visits
-from tests.daythree.chapter import Later
-from tests.daytwo import abs_band
-from tests.daytwo.player import QUEUEABLE, DayTwoPlayer, visit_seen
+from tests.daythree.play import content as c3
+from tests.daythree.counters import counters, visits
+from tests.daythree.checks import plumbing
+from tests.daythree.play.chapter import Later
+from tests.daytwo.readouts import abs_band
+from tests.daytwo.play.player import QUEUEABLE, DayTwoPlayer, visit_seen
 from tests.dayone.absence import capcheck, daily
 from tests.dayone.pacing.parity import Measured, Present, babysat, replay
 from tests.weekone import content as w1

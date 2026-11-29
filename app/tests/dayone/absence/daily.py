@@ -1,5 +1,5 @@
 """A calendar day of play, counted by the absence ladder's own definition of a new thing (absence.counts): day n is the
-24 h from (n - 1) days after the save's start (the convention of daytwo/abs_band.py), its arrivals are what appeared
+24 h from (n - 1) days after the save's start (the convention of daytwo/readouts/abs_band.py), its arrivals are what appeared
 between the saves at its two boundaries, and its lines are the played run's lines stamped inside it. Shared by the
 week verdicts; `python -m tests.dayone.absence.daily` prints week one's typical route."""
 from collections import Counter

@@ -10,7 +10,7 @@ import pytest
 
 from tools import chapter_saves
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import ends, keys, rebased
 from tests.weektwo.routes import CHAPTERS, SAVED, laters, saved_end
 

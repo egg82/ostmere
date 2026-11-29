@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.engine import SECONDS_PER_HOUR, Unlock, UnlockKind, advance, encode, new_save, rebase
+from ashfall_app.engine import SECONDS_PER_HOUR, Rules, Unlock, UnlockKind, advance, encode, new_save, rebase
 from ashfall_app.rules.expand.clocks import with_moment_clocks
 from ashfall_app.rules.expand.echoes import with_answer_echoes
 from ashfall_app.rules.entries.offer_entries import AnswerEntry
-from ashfall_app.rules.schema import Opening, to_rules
+from ashfall_app.rules.schema import Opening, load_opening, to_rules
 
 
 def echoed(o: Opening) -> list[AnswerEntry]:
@@ -58,15 +58,21 @@ def test_an_echo_modifier_must_name_its_answer(shipped_opening: Opening):
         with_answer_echoes(o.model_copy(update={"offers": offers}))
 
 
-def test_the_echo_lands_after_its_hours_and_not_before_and_a_save_that_answered_before_gets_it(shipped_opening: Opening):
-    rules = to_rules(shipped_opening)
-    for a in echoed(shipped_opening):
-        e = a.echo
-        assert e is not None
-        s = new_save(rules)
-        s = rebase(encode(replace(s, unlocked=(*s.unlocked, Unlock(UnlockKind.ANSWER, a.id))), rules), rules)
-        start = s.time
-        def landed(t: int) -> bool:
-            return any(str(m.source) == a.id for m in advance(s, rules, t).modifiers)
-        assert not landed(start + e.after_h * SECONDS_PER_HOUR - 600), a.id
-        assert landed(start + e.after_h * SECONDS_PER_HOUR + SECONDS_PER_HOUR), a.id
+@pytest.fixture(scope="module")
+def shipped_rules(shipped_opening: Opening) -> Rules:
+    return to_rules(shipped_opening)
+
+
+@pytest.mark.parametrize("answer", [a.id for a in echoed(load_opening())])
+def test_the_echo_lands_after_its_hours_and_not_before_and_a_save_that_answered_before_gets_it(
+        shipped_opening: Opening, shipped_rules: Rules, answer: str):
+    a = next(a for a in echoed(shipped_opening) if a.id == answer)
+    e = a.echo
+    assert e is not None
+    s = new_save(shipped_rules)
+    s = rebase(encode(replace(s, unlocked=(*s.unlocked, Unlock(UnlockKind.ANSWER, a.id))), shipped_rules), shipped_rules)
+    start = s.time
+    before = advance(s, shipped_rules, start + e.after_h * SECONDS_PER_HOUR - 600)
+    assert not any(str(m.source) == a.id for m in before.modifiers), a.id
+    after = advance(before, shipped_rules, start + e.after_h * SECONDS_PER_HOUR + SECONDS_PER_HOUR)
+    assert any(str(m.source) == a.id for m in after.modifiers), a.id

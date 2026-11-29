@@ -145,8 +145,8 @@ beats:
   # week 6
   - {id: B26, region: R3, target_day: 36, weekly: true, gate: {all: [{project: A45}, {beat: B25}, {beat: X1}]},
      turn: up, outcome: "yes_but", advances: [C-promise-7], pays: [C-promise-42], cost: option, moves: [PC], thread: {id: th-seams, at: start}, register: wonder}
-  - {id: B27, region: R3, target_day: 38, weekly: false, gate: {region_open: R3},
-     turn: down, outcome: "no", opens: [C-promise-17], advances: [C-promise-3, C-promise-4, C-promise-11], cost: time, moves: [PC, N4], thread: {id: th-seams, at: middle}, register: wonder}
+  - {id: B27, region: R3, target_day: 38, weekly: false, gate: {all: [{store_at_least: {store: seam_trips, n: 5}}, {hours_after: {beat: B26, hours: 36}}, {beat: X7}, {beat: X5}]},
+     turn: down, outcome: "no", opens: [C-promise-17], advances: [C-promise-3, C-promise-4, C-promise-11], pays: [C-promise-43], cost: time, moves: [PC, N4], thread: {id: th-seams, at: middle}, register: wonder}
   - {id: B28, region: R3, target_day: 39, weekly: false, gate: {all: [{region_days: {region: R3, days: 2}}, {beat: B27}]},
      turn: down, outcome: "no_and", advances: [C-promise-1], cost: people, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
   - {id: B29, region: R1, target_day: 41, weekly: false, gate: {project: P7},
@@ -660,6 +660,22 @@ day_thirty_six:
   - {id: A45,  kind: action, visit: 36d, target_hour: 30, gate: {all: [{save_hours: 848}, {completions: {card: lift, n: 6}}]}}   # wake the lift
   - {id: B26,  kind: ref,    visit: 36d, target_hour: 31}
 
+# Day thirty-seven: from B26 through X4 (the first walk below), X6, X5 (night 37) and X7 to B27, which pays the day's near
+# promise. Spec: content/team/week-six/week-six.md, "Day thirty-seven". Ids only. Kinds as day_two:. target_hour: game
+# hours after B26 lands, typical route (a local probe of the routes; the week-six simulator's CI plays replace it).
+day_thirty_seven_near_promise: C-promise-43
+day_thirty_seven:
+  - {id: B26,  kind: ref,    visit: 36d, target_hour: 0}
+  - {id: X4,   kind: beat,   region: R3, target_day: 36, weekly: false, visit: 36e, target_hour: 11, gate: {all: [{store_at_least: {store: seam_trips, n: 1}}, {beat: B26}]},
+     turn: down, cost: none, moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
+  - {id: X6,   kind: beat,   region: R3, target_day: 37, weekly: false, visit: 37b, target_hour: 25, gate: {all: [{store_at_least: {store: seam_trips, n: 3}}, {beat: X4}]},
+     turn: up, cost: none, opens: [C-promise-43], moves: [PC], thread: {id: th-seams, at: middle}, register: wonder}
+  - {id: X5,   kind: beat,   region: R3, target_day: 37, weekly: false, visit: 37c, target_hour: 26, gate: {all: [{save_hours: 885}, {beat: B26}]},
+     turn: down, cost: stores, moves: [PC], thread: {id: th-seams, at: middle}, register: grim}
+  - {id: X7,   kind: beat,   region: R3, target_day: 37, weekly: false, visit: 37d, target_hour: 30, gate: {all: [{hours_after: {beat: B26, hours: 30}}, {beat: X6}]},
+     turn: up, cost: none, advances: [C-promise-43], moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
+  - {id: B27,  kind: ref,    visit: 38a, target_hour: 40}
+
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
 #   kind: find | trip | arc | comfort | thread;  offers: decision | spend | both
@@ -704,6 +720,7 @@ side_layer:
   - {id: SL40, kind: thread,  chapter: day_thirty_one, thread: th-town, offers: decision, gate: {hours_after: {beat: B23, hours: 14}}}
   - {id: SL41, kind: find,    chapter: day_thirty_one, thread: th-survive, offers: spend, gate: {save_hours: 758}}
   - {id: SL42, kind: thread,  chapter: day_thirty_six, thread: th-town, offers: decision, gate: {save_hours: 841}}
+  - {id: SL43, kind: find,    chapter: day_thirty_seven, thread: th-survive, offers: decision, gate: {save_hours: 876}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".

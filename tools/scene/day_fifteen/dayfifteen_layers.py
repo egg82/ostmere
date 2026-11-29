@@ -14,6 +14,8 @@ STATES = (2, 4, 6, 8)
 BUILDING = "running:hall|mix:hall"
 SOWN = (1, 3, 6)
 """The stages of her sowing each state of the beds shows from: sown, green, ripe (week-three.md, Art: three states)."""
+FROSTED = "chip:frosted"
+"""The beds' frost chip (day_fifteen.toml `frosted`, back from week six's turn): rime on whichever state of them shows."""
 
 
 def made_layers() -> list[Layer]:
@@ -28,4 +30,7 @@ def made_layers() -> list[Layer]:
         *[Layer(id=f"beds_{n}", img=made.beds(n), when=f"pushes:n3_sow@{at}", until=f"pushes:n3_sow@{until}")
           for n, (at, until) in enumerate(zip(SOWN, SOWN[1:]), start=1)],
         Layer(id=f"beds_{len(SOWN)}", img=made.beds(len(SOWN)), when=f"pushes:n3_sow@{SOWN[-1]}"),
+        *[Layer(id=f"beds_frost_{n}", img=made.beds_frost(n), when=f"{FROSTED}&pushes:n3_sow@{at}",
+                until=f"pushes:n3_sow@{until}") for n, (at, until) in enumerate(zip(SOWN, SOWN[1:]), start=1)],
+        Layer(id=f"beds_frost_{len(SOWN)}", img=made.beds_frost(len(SOWN)), when=f"{FROSTED}&pushes:n3_sow@{SOWN[-1]}"),
     ]

@@ -16,7 +16,7 @@ every chapter from the start, is where that is checked.
 A file is hashed in the form play reads it in (`form`), so an edit that cannot change play keeps every key: Python as its
 syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order (a table's
 key order can be a dict's order in the rules, so it counts). beats.yaml stays raw: the plays read it by regex over its text,
-where a blank line ends a section (tests/daytwo/abs_band.py)."""
+where a blank line ends a section (tests/daytwo/readouts/abs_band.py)."""
 import ast
 import hashlib
 import json
@@ -29,7 +29,7 @@ from typing import Any
 
 ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
          "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree",
-         "thirtysix")
+         "thirtysix", "thirtyseven")
 """Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
 OPENING = "ashfall_app/rules"
@@ -55,7 +55,8 @@ DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five"
              "twentyfive": ("day_twenty_five",), "twentyseven": ("day_twenty_seven",),
              "twentynine": ("day_twenty_nine",), "thirty": ("day_thirty",),
              "thirtyone": ("day_thirty_one",), "thirtythree": ("day_thirty_three",),
-             "thirtysix": ("week_six/day_thirty_six",)}
+             "thirtysix": ("week_six/day_thirty_six",),
+             "thirtyseven": ("week_six/day_thirty_seven",)}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 
@@ -127,7 +128,7 @@ def masked(obj: Any) -> Any:
 
 @cache
 def shape_digest() -> str:
-    from tests.daythree.content import rules3
+    from tests.daythree.play.content import rules3
     return hashlib.sha256(repr(masked(rules3())).encode()).hexdigest()
 
 

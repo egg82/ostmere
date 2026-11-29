@@ -260,6 +260,43 @@
       "wounds": []
     },
     {
+      "card": "n1_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n1_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_clear_track",
       "makes": [
         "cleared"
@@ -785,6 +822,43 @@
       "wounds": []
     },
     {
+      "card": "n2_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n2_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_clear_track",
       "makes": [
         "cleared"
@@ -1106,6 +1180,43 @@
       "wounds": []
     },
     {
+      "card": "g_field_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_clear_track",
       "makes": [
         "cleared"
@@ -1389,6 +1500,43 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n3_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -2231,6 +2379,43 @@
       "wounds": []
     },
     {
+      "card": "n5_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n5_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_clear_track",
       "makes": [
         "cleared"
@@ -2592,6 +2777,43 @@
       "wounds": []
     },
     {
+      "card": "n7_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n7_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_clear_track",
       "makes": [
         "cleared"
@@ -2927,6 +3149,43 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n6_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -3806,6 +4065,43 @@
       "wounds": []
     },
     {
+      "card": "n10_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n10_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_clear_track",
       "makes": [
         "cleared"
@@ -4125,6 +4421,43 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n12_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -4452,6 +4785,43 @@
       "wounds": []
     },
     {
+      "card": "n8_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n8_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_clear_track",
       "makes": [
         "cleared"
@@ -4771,6 +5141,43 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n9_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -5160,6 +5567,43 @@
       "wounds": []
     },
     {
+      "card": "n13_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n13_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_clear_track",
       "makes": [
         "cleared"
@@ -5322,6 +5766,43 @@
       "wounds": []
     },
     {
+      "card": "g_road_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_road_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_clear_track",
       "makes": [
         "cleared"
@@ -5437,6 +5918,43 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n14_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -5564,6 +6082,43 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n15_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -5735,6 +6290,43 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_walk_seams",
+      "makes": [
+        "ore",
+        "chitin",
+        "seam_trips"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n23_hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
       ],
       "wounds": []
     },
@@ -6039,6 +6631,68 @@
       "makes": [],
       "takes": [],
       "wounds": []
+    },
+    {
+      "card": "walk_seams",
+      "makes": [
+        "ore",
+        "chitin"
+      ],
+      "takes": [
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "bank_post",
+      "makes": [],
+      "takes": [
+        "cleared",
+        "post_rime"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "dig_ore",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "hang_torch",
+      "makes": [],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "lift_bell",
+      "makes": [
+        "ore"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "pit_cover",
+      "makes": [
+        "cleared"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "jump_colony",
+      "makes": [
+        "ash"
+      ],
+      "takes": [
+        "chitin"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -6181,6 +6835,20 @@
         "value_of_cap": false,
         "release_of_cap": false
       }
+    },
+    {
+      "chip": "rimed_post",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "post_rime"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
     }
   ],
   "stores": [
@@ -6269,7 +6937,9 @@
         "field_track",
         "pull_beams",
         "shovel_road",
-        "clear_track"
+        "clear_track",
+        "bank_post",
+        "dig_ore"
       ]
     },
     {
@@ -6333,7 +7003,9 @@
         "field_track",
         "pull_beams",
         "shovel_road",
-        "clear_track"
+        "clear_track",
+        "bank_post",
+        "dig_ore"
       ]
     },
     {
@@ -6889,7 +7561,8 @@
         "dig_midden",
         "ward_gate",
         "jump_pack",
-        "post_roof"
+        "post_roof",
+        "jump_colony"
       ]
     },
     {
@@ -7198,7 +7871,8 @@
         "n23_clear_track",
         "n23_clear_road",
         "clear_track",
-        "drag_elk"
+        "drag_elk",
+        "pit_cover"
       ]
     },
     {
@@ -7615,6 +8289,125 @@
       "made_by": []
     },
     {
+      "store": "r3_clock",
+      "made_by": []
+    },
+    {
+      "store": "seam_trips",
+      "made_by": [
+        "n1_walk_seams",
+        "n2_walk_seams",
+        "g_field_walk_seams",
+        "n3_walk_seams",
+        "n5_walk_seams",
+        "n7_walk_seams",
+        "n6_walk_seams",
+        "n10_walk_seams",
+        "n12_walk_seams",
+        "n8_walk_seams",
+        "n9_walk_seams",
+        "n13_walk_seams",
+        "g_road_walk_seams",
+        "n14_walk_seams",
+        "n15_walk_seams",
+        "n23_walk_seams"
+      ]
+    },
+    {
+      "store": "seams_lost",
+      "made_by": []
+    },
+    {
+      "store": "ore",
+      "made_by": [
+        "n1_walk_seams",
+        "n1_dig_ore",
+        "n2_walk_seams",
+        "n2_dig_ore",
+        "g_field_walk_seams",
+        "g_field_dig_ore",
+        "n3_walk_seams",
+        "n3_dig_ore",
+        "n5_walk_seams",
+        "n5_dig_ore",
+        "n7_walk_seams",
+        "n7_dig_ore",
+        "n6_walk_seams",
+        "n6_dig_ore",
+        "n10_walk_seams",
+        "n10_dig_ore",
+        "n12_walk_seams",
+        "n12_dig_ore",
+        "n8_walk_seams",
+        "n8_dig_ore",
+        "n9_walk_seams",
+        "n9_dig_ore",
+        "n13_walk_seams",
+        "n13_dig_ore",
+        "g_road_walk_seams",
+        "g_road_dig_ore",
+        "n14_walk_seams",
+        "n14_dig_ore",
+        "n15_walk_seams",
+        "n15_dig_ore",
+        "n23_walk_seams",
+        "n23_dig_ore",
+        "walk_seams",
+        "dig_ore",
+        "lift_bell"
+      ]
+    },
+    {
+      "store": "chitin",
+      "made_by": [
+        "n1_walk_seams",
+        "n2_walk_seams",
+        "g_field_walk_seams",
+        "n3_walk_seams",
+        "n5_walk_seams",
+        "n7_walk_seams",
+        "n6_walk_seams",
+        "n10_walk_seams",
+        "n12_walk_seams",
+        "n8_walk_seams",
+        "n9_walk_seams",
+        "n13_walk_seams",
+        "g_road_walk_seams",
+        "n14_walk_seams",
+        "n15_walk_seams",
+        "n23_walk_seams",
+        "walk_seams"
+      ]
+    },
+    {
+      "store": "post_frost_left",
+      "made_by": []
+    },
+    {
+      "store": "post_rime",
+      "made_by": []
+    },
+    {
+      "store": "night_37",
+      "made_by": []
+    },
+    {
+      "store": "lift_fought",
+      "made_by": []
+    },
+    {
+      "store": "lift_lost",
+      "made_by": []
+    },
+    {
+      "store": "colony_chained",
+      "made_by": []
+    },
+    {
+      "store": "pipe_clock",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -7724,6 +8517,14 @@
     },
     {
       "store": "echo_j_hill_stakes_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_lift_bell_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_pit_cover_no_clock",
       "made_by": []
     },
     {

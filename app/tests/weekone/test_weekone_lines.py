@@ -3,12 +3,12 @@ route, the ones that fired or showed have states, and a key no file carries is l
 are drawn by the page per fight, which the plays never roll, so they never have a state and are not counted."""
 import pytest
 
-from tests.daythree import content as c3
-from tests.daythree import lines
+from tests.daythree.play import content as c3
+from tests.daythree.checks import lines
 from ashfall_app.rules.checks.world.fight_refs import fights
 from ashfall_app.rules.schema import DAY_TWO
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import report
 from tests.weekone.routes import week1
 

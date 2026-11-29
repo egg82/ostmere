@@ -1,6 +1,6 @@
 """What a route does in week five's four chapters, as data a chapter fills in when it lands (docs/design/weeks/week-five-plan.md,
 item 9): a `Week` names one chapter's story ids and the ids each policy acts on, and `later` plays it on from the chapter
-before as week four's `weekfour.py` does, by the same `Later` the moves read (daythree/moves.py). The policies:
+before as week four's `weekfour.py` does, by the same `Later` the moves read (daythree/play/moves.py). The policies:
 
 - chip rules written at a chip's first showing, for a route that takes rules and none for a lazy one;
 - the filling card and the week's second trip in the mix at a route's share, a route not named following typical;
@@ -18,8 +18,8 @@ from dataclasses import dataclass, replace
 from ashfall_app.engine import BP, AnswerId, CardId, CardShare, ChipId, Mix, OfferId, Order, Rules, Save, SaveMix, Unlock, View
 from ashfall_app.engine.mixes.mixes import flatten_shares
 from ashfall_app.engine.mixes.mixruns import running_town_mix
-from tests.daythree import moves
-from tests.daythree.chapter import ChipRule, Keep, Later, Offer, Share
+from tests.daythree.play import moves
+from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane

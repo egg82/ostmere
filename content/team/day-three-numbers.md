@@ -88,7 +88,7 @@ decision and the spend on return, not the cap-loss figure.
 
 ## Sinks after measuring
 
-The decisions are `day-three.md`, "Sinks after measuring". Measured with `python -m tests.daythree.report` (from
+The decisions are `day-three.md`, "Sinks after measuring". Measured with `python -m tests.daythree.readouts.report` (from
 `app/`) on typical and sharp, seed 0, before and after.
 
 **What made the stores overflow** (typical, at day three's end, items an hour): the hands' woodcutting 1 250 damp wood
@@ -135,7 +135,7 @@ changes: K4 is `track_end` at Scavenging 16 (was run 540); O-stay comes with the
 `cure_hearth`'s count, capped at 4 (was the `cure_done` store); morning 4 opens the watch fire (was shown at A22 behind
 a flag); the buckle moves to Scavenging 17; `pot_shelf` opens at the third course (was the fourth; now the second, below); `rack_roof` takes 6 dry
 wood a stage (was 12: the dry wood rule lays only to 6); the bay takes 12 damp wood (was 18: a hold may keep damp wood
-at no more than its own cap, 12). Measured with `python -m tests.daythree.report`,
+at no more than its own cap, 12). Measured with `python -m tests.daythree.readouts.report`,
 seed 0, on the corrected engine:
 
 | Measured | Before (cure 37 500 s) | After (cure 30 000 s) |

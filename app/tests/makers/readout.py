@@ -23,7 +23,7 @@ from ashfall_app.engine.modifiers.modifiers import FlowKind, RateRef
 from ashfall_app.engine.loop.rates import exact_contribution, running, store_value
 from ashfall_app.engine.loop.sides import makes
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.ladder.readout import STEP_H, played_saves, sampled, timeline
 from tests.ladder.sources import BANDS, band_label
 from tests.makers.tally import Band, Made, at_cap_share, band_spans, made_by_band, merged

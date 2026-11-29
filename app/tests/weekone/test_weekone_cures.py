@@ -4,7 +4,7 @@ import pytest
 
 from ashfall_app.engine import Save
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.fights import cures
 from tests.weekone.routes import week1
 

@@ -20,7 +20,7 @@ import time
 from collections.abc import Callable
 
 from ashfall_app.engine import Save, advance
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.ladder.dominance import Dominance, dominance
 from tests.ladder.reach import reaches
 from tests.ladder.shares import DAY_S, day_averages, gone_quiet
