@@ -1,4 +1,4 @@
-"""The Camp's held levels and lifts (engine design/camp.txt, "THE CAMP") with day two merged, as test_day_two.py loads it:
+"""The Camp's held levels and lifts (engine design/cards/camp.txt, "THE CAMP") with day two merged, as test_day_two.py loads it:
 a save past day one's lift reaches day two's levels (invariant 72), no lift rounds past the next held level (69), and
 either of Camp 8's lifting cards lifts it, the same (71). Levels are named by number, cards by id."""
 from dataclasses import replace
@@ -14,7 +14,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine.unlocks.gates import store_cap
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.rules.schema import DAY_ONE, DAY_TWO, OPENING, Opening, load_opening, to_rules
-from tests.rules.content.test_day_two import with_day_two
+from tests.rules.content.loading.test_day_two import with_day_two
 
 CAMP = StoreId("camp")
 WALKS = ("walk_ridge", "n1_walk_ridge")

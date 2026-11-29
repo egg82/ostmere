@@ -1,5 +1,5 @@
 """Day three's content as the simulator reads it: the rules with the chapters in writing (IN_WRITING, day_three.toml)
-merged after the shipped ones, as tests/rules/content/test_day_two.py loads them; which content step is which of day three's
+merged after the shipped ones, as tests/rules/content/loading/test_day_two.py loads them; which content step is which of day three's
 story ids, read off a save; and the chapter as the routes play it (chapter.Later). Ids only (CLAUDE.md, "Never spoil
 the owner")."""
 from functools import cache

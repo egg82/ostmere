@@ -1,4 +1,4 @@
-"""The content file's offers (engine design/townsfolk.txt, "Offers"): an offer and its answers, as Type Objects. Beside
+"""The content file's offers (engine design/people/townsfolk.txt, "Offers"): an offer and its answers, as Type Objects. Beside
 entries.py, whose shapes they reuse."""
 from pydantic import Field
 
@@ -24,7 +24,7 @@ class AnswerEntry(Entry):
     outcome: OutcomeEntry = OutcomeEntry()
     role: str | None = None
     """What this answer means in its offer's kind: set exactly when the offer has a `kind`, and the same set of roles
-    in every offer of the kind (engine design/offer-kinds.txt, "OFFER KINDS")."""
+    in every offer of the kind (engine design/offers/offer-kinds.txt, "OFFER KINDS")."""
     echo: EchoEntry | None = None
     """A lasting part for an answer with none of its own (echoes.py)."""
     breaks: list[str] = []
@@ -52,7 +52,7 @@ class OfferKindEntry(Entry):
 
 class OfferEntry(Entry):
     """Someone asks the player something: shown once `gate` and every `requires` hold (a trigger the loader makes,
-    "offer_" + id), its line_keys written then; two or more answers; it never expires (engine design/townsfolk.txt, "Offers")."""
+    "offer_" + id), its line_keys written then; two or more answers; it never expires (engine design/people/townsfolk.txt, "Offers")."""
 
     id: str
     text_key: str

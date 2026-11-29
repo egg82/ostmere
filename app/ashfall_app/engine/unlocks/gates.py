@@ -1,4 +1,4 @@
-"""What the unlock set and the chips let through: who may run, be seen, or change a rate. Reads only; design/core.txt,
+"""What the unlock set and the chips let through: who may run, be seen, or change a rate. Reads only; design/core/core.txt,
 "Unlocks", "Chips" and "Store caps". work.py exposes the same functions to the rest of the engine."""
 from collections.abc import Callable
 from math import prod

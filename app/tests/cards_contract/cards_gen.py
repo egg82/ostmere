@@ -343,7 +343,7 @@ def timeline(save: Save, r: Rules, offsets: tuple[int, ...], events: int = 4) ->
 
 
 def rule_keys(r: Rules) -> set[str]:
-    """Every line key the rules can emit (design/core.txt, "Lines"; CardDef.lines, outcomes, chips)."""
+    """Every line key the rules can emit (design/core/core.txt, "Lines"; CardDef.lines, outcomes, chips)."""
     found: set[str] = set()
     for c in r.cards:
         found |= set(c.lines) | set(c.outcome.lines) | set(c.finished.lines)

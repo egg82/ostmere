@@ -1,4 +1,4 @@
-"""A card's chain (entries.CardEntry.chain; engine design/spells.txt, "SPELLS")."""
+"""A card's chain (entries.CardEntry.chain; engine design/combat/spells.txt, "SPELLS")."""
 from pydantic import Field
 
 from .entry_base import Entry

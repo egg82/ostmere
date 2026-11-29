@@ -1,4 +1,4 @@
-"""What makes pooled lanes, groups, marks and unmarked joins valid (design/groups.txt, "GROUPS (pooled lanes)", "Validation").
+"""What makes pooled lanes, groups, marks and unmarked joins valid (design/people/groups.txt, "GROUPS (pooled lanes)", "Validation").
 rules_check calls it for the lanes and for every outcome."""
 from typing import TYPE_CHECKING
 

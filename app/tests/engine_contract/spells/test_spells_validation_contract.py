@@ -1,4 +1,4 @@
-"""Validation of chains (engine/design/spells.txt, "SPELLS", "CHOICES (spells)": Validation; invariant 186), each refusal
+"""Validation of chains (engine/design/combat/spells.txt, "SPELLS", "CHOICES (spells)": Validation; invariant 186), each refusal
 paired with the valid control. Written blind from that part alone; messages are matched on the text the part gives."""
 import re
 from collections.abc import Callable

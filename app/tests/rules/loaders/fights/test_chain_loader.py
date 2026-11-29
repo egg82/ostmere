@@ -1,4 +1,4 @@
-"""The loader's chains (engine design/spells.txt, "SPELLS"; week-five-plan item 6): a threat's members, a fight's chained
+"""The loader's chains (engine design/combat/spells.txt, "SPELLS"; week-five-plan item 6): a threat's members, a fight's chained
 tally, a card's chain and a modifier aimed at its reach, on fixtures/fights/chains.toml merged onto the opening alone. Each
 refusal is the fixture edited to break it, beside the control that loads."""
 from pathlib import Path
