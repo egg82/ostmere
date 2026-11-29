@@ -18,7 +18,8 @@ from tests.weektwo.routes import BEFORE, DAYS, SAVED
 
 ORDER = keys.ORDER
 COPIED = ("ashfall_app/engine", "ashfall_app/rules", "tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone",
-          "tests/weektwo", "tests/weekfive", "tools/chapter_saves.py")
+          "tests/weektwo", "tests/weekfive", "tools/chapter_saves.py", "tests/rules/play", "client/src/game/story",
+          "client/src/game/book")
 
 
 @pytest.fixture
@@ -47,8 +48,8 @@ def all_keys() -> dict[str, str]:
     return {c: keys.key(c) for c in ORDER}
 
 
-ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\n# edited\n"}
-"""An addition play can read, per kind (beats.yaml is hashed raw, so a comment counts there)."""
+ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\n# edited\n", ".ts": "\n// edited\n"}
+"""An addition play can read, per kind (beats.yaml and the page's source are hashed raw, so a comment counts there)."""
 
 
 def after_editing(tree: Path, entry: str, edit: Callable[[str], str] | None = None) -> tuple[dict[str, str], dict[str, str]]:
@@ -77,6 +78,15 @@ def test_week_ones_chapter_files_and_players_re_key_everything(tree: Path):
     for entry in ("ashfall_app/rules/days/day_three.toml", "tests/dayone/player/player.py", "tests/weekone/routes.py"):
         before, after = after_editing(tree, entry)
         assert changed(before, after) == list(ORDER), entry
+
+
+@pytest.mark.parametrize("entry", ["tests/dayone/human/human_thresholds.toml", "client/src/game/story/arrivals.ts",
+                                   "client/src/game/story/reading.ts", "client/src/game/book/chronicle.ts",
+                                   "tests/rules/play/playthrough.py", "tests/rules/play/routes.py",
+                                   "tests/rules/play/afterend.py"])
+def test_what_the_players_read_beyond_their_directories_re_keys_everything(tree: Path, entry: str):
+    before, after = after_editing(tree, entry)
+    assert changed(before, after) == list(ORDER), entry
 
 
 def test_a_chapters_moves_re_key_the_chapters_that_file_holds_and_those_after(tree: Path):
