@@ -6693,6 +6693,31 @@
         "chitin"
       ],
       "wounds": []
+    },
+    {
+      "card": "forge_pipe",
+      "makes": [],
+      "takes": [
+        "stones",
+        "ore",
+        "charwood",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "into_gallery",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "trench",
+      "makes": [
+        "stones"
+      ],
+      "takes": [],
+      "wounds": []
     }
   ],
   "chips": [
@@ -6921,7 +6946,8 @@
         "pull_wall",
         "n23_walk_hill",
         "walk_hill",
-        "hill_stakes"
+        "hill_stakes",
+        "trench"
       ]
     },
     {
@@ -8525,6 +8551,10 @@
     },
     {
       "store": "echo_j_pit_cover_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_trench_no_clock",
       "made_by": []
     },
     {

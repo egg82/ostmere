@@ -28,12 +28,13 @@ DAY_THIRTY_ONE = Path(__file__).resolve().parent / "days" / "day_thirty_one.toml
 DAY_THIRTY_THREE = Path(__file__).resolve().parent / "days" / "day_thirty_three.toml"
 DAY_THIRTY_SIX = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_six.toml"
 DAY_THIRTY_SEVEN = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_seven.toml"
+DAY_THIRTY_EIGHT = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_eight.toml"
 PRESTIGE = Path(__file__).resolve().parent / "prestige.toml"
 PHASE_PAYS = Path(__file__).resolve().parent / "phase_pays.toml"
 CHAPTERS = (DAY_ONE, DAY_TWO, DAY_THREE, DAY_FOUR, DAY_FIVE, B7, DAY_SIX, DAY_EIGHT, DAY_NINE, DAY_ELEVEN,
             DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO,
             DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY,
-            DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, PRESTIGE, PHASE_PAYS)
+            DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, PRESTIGE, PHASE_PAYS)
 """The chapters after the opening, merged on in this order (Chapter): what ships. Prestige and its phase pays come
 last, since the phase pays expand over every skill row the chapters before them wrote."""
 IN_WRITING: tuple[Path, ...] = ()
