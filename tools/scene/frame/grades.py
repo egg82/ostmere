@@ -99,6 +99,9 @@ later in the list than every earlier night so it wins over them. Nights 30 and 3
 warm dark rather than week one's blue, so the hall's light and the fire are the only warm points: dusk at each night's
 standing action, night once its hidden clock has run its hour (day_thirty.toml `night_30`, day_thirty_three.toml
 `night_35`), and night 30 ends at dawn 31's twelfth hour. Night 35 has no morning in week 5."""
+GRADES["clear_2"] = {**GRADES["clear"], "when": "feature:clear_two"}
+"""Week six's Clear (content/team/week-six/week-six.md, Art): week three's light from X1 (`clear_two`), later in the list
+than night 35 so the turn's morning ends it."""
 
 
 def pick(holds: Callable[[str], bool]) -> str:

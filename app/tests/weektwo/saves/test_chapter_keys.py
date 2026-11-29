@@ -119,7 +119,9 @@ def test_the_keys_name_every_file_that_makes_a_chapter_and_every_chapter_has_fil
     assert len(keys.shared_files()) > 100
     assert all(keys.own_files(c) and all(f.is_file() for f in keys.own_files(c)) for c in ORDER)
     named = {f"{name}.toml" for names in keys.DAY_FILES.values() for name in names} | {"prestige.toml", "phase_pays.toml"}
-    assert named == {p.name for p in CHAPTER_FILES}, "a chapter file merged by schema.CHAPTERS that no chapter's key reads"
+    days = keys.APP / keys.OPENING / keys.DAYS
+    merged = {p.relative_to(days).as_posix() if days in p.parents else p.name for p in CHAPTER_FILES}
+    assert named == merged, "a chapter file merged by schema.CHAPTERS that no chapter's key reads"
 
 
 def test_the_chapters_the_keys_order_are_the_ones_the_plays_build_on():

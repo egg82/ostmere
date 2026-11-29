@@ -28,7 +28,8 @@ from pathlib import Path
 from typing import Any
 
 ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
-         "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree")
+         "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree",
+         "thirtysix")
 """Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
 OPENING = "ashfall_app/rules"
@@ -44,7 +45,8 @@ WEEK_FIVE_CODE = "tests/weekfive"
 """The week-five policies every week-five chapter's moves read (tests/weektwo/weekfive.py)."""
 MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
         {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
-        {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):]}
+        {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
+        {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):]}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
 DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five", "b7", "day_six"),
              "eight": ("day_eight",), "nine": ("day_nine",), "eleven": ("day_eleven",), "twelve": ("day_twelve",),
@@ -52,7 +54,8 @@ DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five"
              "nineteen": ("day_nineteen",), "twentytwo": ("day_twenty_two",), "twentythree": ("day_twenty_three",),
              "twentyfive": ("day_twenty_five",), "twentyseven": ("day_twenty_seven",),
              "twentynine": ("day_twenty_nine",), "thirty": ("day_thirty",),
-             "thirtyone": ("day_thirty_one",), "thirtythree": ("day_thirty_three",)}
+             "thirtyone": ("day_thirty_one",), "thirtythree": ("day_thirty_three",),
+             "thirtysix": ("week_six/day_thirty_six",)}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 

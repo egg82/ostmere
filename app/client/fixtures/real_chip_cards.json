@@ -6022,6 +6022,23 @@
         "stakes"
       ],
       "wounds": []
+    },
+    {
+      "card": "lift",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "stakes",
+        "cord",
+        "post_stores"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "wake_lift",
+      "makes": [],
+      "takes": [],
+      "wounds": []
     }
   ],
   "chips": [
@@ -7583,6 +7600,18 @@
     },
     {
       "store": "night_35",
+      "made_by": []
+    },
+    {
+      "store": "refill_left",
+      "made_by": []
+    },
+    {
+      "store": "roofs_clear_left",
+      "made_by": []
+    },
+    {
+      "store": "track_clear_left",
       "made_by": []
     },
     {
