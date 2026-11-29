@@ -5,7 +5,7 @@ from ashfall_app.api.world.scenestores import scene_stores
 from ashfall_app.engine import QUANTITY_SCALE as Q, StoreId
 from ashfall_app.engine import view as engine_view
 from tests.shipped_ruleset import ShippedRuleset
-from tests.rules.content.test_poultice_tap import HURT, in_hand, rules
+from tests.rules.content.hurt.test_poultice_tap import HURT, in_hand, rules
 
 
 def test_hurt_is_served_as_the_store_it_is():
