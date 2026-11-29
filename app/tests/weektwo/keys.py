@@ -48,13 +48,16 @@ MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")
         {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
         {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):]}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
-DAY_FILES = {"week1": ("day_one", "day_two", "day_three", "day_four", "day_five", "b7", "day_six"),
-             "eight": ("day_eight",), "nine": ("day_nine",), "eleven": ("day_eleven",), "twelve": ("day_twelve",),
-             "fifteen": ("day_fifteen",), "sixteen": ("day_sixteen",), "eighteen": ("day_eighteen",),
-             "nineteen": ("day_nineteen",), "twentytwo": ("day_twenty_two",), "twentythree": ("day_twenty_three",),
-             "twentyfive": ("day_twenty_five",), "twentyseven": ("day_twenty_seven",),
-             "twentynine": ("day_twenty_nine",), "thirty": ("day_thirty",),
-             "thirtyone": ("day_thirty_one",), "thirtythree": ("day_thirty_three",),
+DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_three", "week_one/day_four",
+                       "week_one/day_five", "week_one/b7", "week_one/day_six"),
+             "eight": ("week_two/day_eight",), "nine": ("week_two/day_nine",), "eleven": ("week_two/day_eleven",),
+             "twelve": ("week_two/day_twelve",),
+             "fifteen": ("week_three/day_fifteen",), "sixteen": ("week_three/day_sixteen",),
+             "eighteen": ("week_three/day_eighteen",), "nineteen": ("week_three/day_nineteen",),
+             "twentytwo": ("week_four/day_twenty_two",), "twentythree": ("week_four/day_twenty_three",),
+             "twentyfive": ("week_four/day_twenty_five",), "twentyseven": ("week_four/day_twenty_seven",),
+             "twentynine": ("week_five/day_twenty_nine",), "thirty": ("week_five/day_thirty",),
+             "thirtyone": ("week_five/day_thirty_one",), "thirtythree": ("week_five/day_thirty_three",),
              "thirtysix": ("week_six/day_thirty_six",),
              "thirtyseven": ("week_six/day_thirty_seven",),
              "thirtyeight": ("week_six/day_thirty_eight",),

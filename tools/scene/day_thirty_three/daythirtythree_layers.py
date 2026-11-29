@@ -1,4 +1,4 @@
-"""Day thirty-three's layers (app/ashfall_app/rules/days/day_thirty_three.toml), in the groups build.py splices into its
+"""Day thirty-three's layers (app/ashfall_app/rules/days/week_five/day_thirty_three.toml), in the groups build.py splices into its
 draw order: Y15's night, everyone out in the yard before the hall with n14 playing among them (`yard:night`), and night
 35's firelight. Every condition names an id from that chapter, so nothing here shows before day thirty-three. The
 night's grade is in frame/grades.py.

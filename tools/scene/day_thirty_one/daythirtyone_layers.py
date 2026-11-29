@@ -1,4 +1,4 @@
-"""Day thirty-one's layers (app/ashfall_app/rules/days/day_thirty_one.toml), in the groups build.py splices into its draw
+"""Day thirty-one's layers (app/ashfall_app/rules/days/week_five/day_thirty_one.toml), in the groups build.py splices into its draw
 order: Y8's morning at the hall (the bar that shut the larder's door leaning on the wall), the iron latch on the door from
 the latch's last stage, the cat on the hall's ridge (`ridge:cat`, Y11's visit), and SL40's n3 at the racks. Every
 condition names an id from that chapter, so nothing here shows before day thirty-one.

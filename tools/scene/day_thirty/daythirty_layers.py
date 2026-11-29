@@ -1,4 +1,4 @@
-"""Day thirty's layers (app/ashfall_app/rules/days/day_thirty.toml), in the groups build.py splices into its draw order:
+"""Day thirty's layers (app/ashfall_app/rules/days/week_five/day_thirty.toml), in the groups build.py splices into its draw order:
 the pack in the yard on night 30 (`yard:pack`), the player calling the heat out from the hall's door (`door:call`, A42's
 run), the ward worked at the gate (`ward_gate`'s run), and B23's morning: the yard's tracks and the tracker reading them
 (`track:read`). Every condition names an id from that chapter, so nothing here shows before day thirty. The night's
