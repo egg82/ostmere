@@ -6,7 +6,10 @@ answer itself, or on the card's completions or running), a modifier kept by a ca
 outcome or finish), and its role's tally. A difference of lane alone is none: two cards on different lanes that nothing
 reads differ by nothing.
 
-`check_tally_stores` runs in the loader. `unlasting_offers` and `untallied_kinds` are findings for the held gate
+A single answer leaves something too: a lasting part above, a join, or work it opens (a card or standing action). One
+that only changes stores or says a line is a one-off.
+
+`check_tally_stores` runs in the loader. `unlasting_offers`, `one_off_answers` and `untallied_kinds` are findings for the held gate
 (tests/rules/checks/test_answer_gate.py), which holds today's and lets the list only shrink."""
 from typing import TYPE_CHECKING
 
@@ -44,6 +47,21 @@ def unlasting_offers(o: "Opening") -> list[str]:
     kept = _kept(o)
     return [x.id for x in o.offers
             if len({_lasting(x, a, read, tallies) | _shown_keeps(a, kept) for a in x.answers}) == 1]
+
+
+def one_off_answers(o: "Opening") -> list[str]:
+    """The answers that leave nothing lasting and open no work: they change stores or say a line, however their
+    offer's other answers differ. A one-off never stands against a lasting answer (principles.md)."""
+    read = _read(o)
+    tallies = {(k.kind, r.role): r.tally for k in o.offer_kinds for r in k.roles}
+    kept = _kept(o)
+    return [a.id for x in o.offers for a in x.answers
+            if not (_lasting(x, a, read, tallies) or _shown_keeps(a, kept) or a.outcome.joins or _opens_work(a))]
+
+
+def _opens_work(a: "AnswerEntry") -> bool:
+    """The answer hands the player a card or a standing action to do: the work is what it leaves."""
+    return bool(a.outcome.queues) or any(u.unlock_kind in ("card", "action") for u in a.outcome.unlocks)
 
 
 def _kept(o: "Opening") -> dict[str, frozenset[str]]:
