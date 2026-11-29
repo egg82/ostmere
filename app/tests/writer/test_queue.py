@@ -7,12 +7,11 @@ from datetime import date, timedelta
 import pytest
 
 from ashfall_app.writer import budget as budgets
-from ashfall_app.writer.interface import Brief, Job
+from ashfall_app.writer.interface import Brief
 from ashfall_app.writer.queue import Queue
 from ashfall_app.writer.service import Registry, Writer
 from tests.kills import kills
-from tests.writer.fixture_kinds import ARRIVAL
-from tests.writer.fixture_kinds import job as fixture_job
+from tests.writer.fixture_kinds import ARRIVAL, ask
 
 KIND = ARRIVAL
 
@@ -39,17 +38,13 @@ def make(budget: budgets.Budget) -> tuple[Queue, Counting, Today]:
     return Queue(Writer(Registry((KIND,)), client), today, budget), client, today
 
 
-def job(save: str = "a") -> Job:
-    return fixture_job(save, stand_in="stand-in")
-
-
 def lines(caplog: pytest.LogCaptureFixture, event: str) -> list[dict[str, object]]:
     return [getattr(r, "fields") for r in caplog.records if r.getMessage() == event and hasattr(r, "fields")]
 
 
 def run(q: Queue, n: int, save: str = "a") -> list[str]:
     for _ in range(n):
-        assert q.enqueue(job(save))
+        assert ask(q, save)
     return [text for _, text in q.drain()]
 
 
@@ -79,7 +74,7 @@ def test_every_run_is_logged_without_the_save_id_or_the_stand_in(caplog: pytest.
     q, _, _ = make(budgets.DEFAULT)
     q.visit("a-save-id", 0)
     with caplog.at_level(logging.INFO, logger="ashfall.writer"):
-        q.enqueue(fixture_job("a-save-id", stand_in="the stand-in line"))
+        ask(q, "a-save-id", stand_in="the stand-in line")
         q.drain()
     [ran] = lines(caplog, "writer.job.run")
     assert ran["reason"] == "ok" and ran["global_spent"] == 1
@@ -114,7 +109,7 @@ def test_more_worlds_mean_smaller_shares() -> None:
 def test_a_world_whose_player_has_not_come_back_queues_nothing(caplog: pytest.LogCaptureFixture) -> None:
     q, client, _ = make(budgets.DEFAULT)
     with caplog.at_level(logging.INFO, logger="ashfall.writer"):
-        assert q.enqueue(job("gone")) is False
+        assert ask(q, "gone") is None
     assert q.drain() == [] and client.calls == 0
     [skip] = lines(caplog, "writer.job.skip")
     assert skip["reason"] == "abandoned"
@@ -125,6 +120,6 @@ def test_counts_start_over_the_next_day() -> None:
     q.visit("a", 0)
     assert run(q, 2) == ["written", "stand-in"]
     today.day += timedelta(days=1)
-    assert not q.enqueue(job()), "yesterday's visit does not carry over"
+    assert not ask(q), "yesterday's visit does not carry over"
     q.visit("a", 0)
     assert run(q, 1) == ["written"]

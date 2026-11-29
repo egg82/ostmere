@@ -14,6 +14,8 @@ Attrs = Mapping[str, str]
 """One fact as attributes, never a finished phrase: names are single lowercase words, since a key's wording reaches the
 line as surely as its value's."""
 _WORD = re.compile(r"[a-z]+")
+SHIPPED = Path(__file__).with_name("kinds.json")
+"""The game's kinds: their moments, pools and lenses are story content, read by code and never shown to the owner."""
 
 
 @dataclass(frozen=True)

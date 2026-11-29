@@ -15,6 +15,7 @@
           specs tools/mutants/journal_days/: the journal's write path; needs ASHFALL_TEST_PG
   queue   tests/writer/test_queue.py  tests/writer/MUTANTS_queue.txt  specs tools/mutants/queue/
   live    tests/writer/test_live.py  tests/writer/MUTANTS_live.txt  specs tools/mutants/live/
+  arrival tests/writer/test_arrival*.py  tests/writer/MUTANTS_arrival.txt  specs tools/mutants/arrival/; needs ASHFALL_TEST_PG
 A suite may also run other test files beside its own (`also`: the implementation's tests, and the sibling suite sharing
 its MUTANTS file); a claim is read from either, and a claim of a row outside the suite's rows is the sibling's.
 
