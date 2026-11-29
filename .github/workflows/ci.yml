@@ -873,7 +873,7 @@ jobs:
     steps: *chapter-saves-steps
 
   chapter-saves-link-20:
-    needs: [saves-plan, chapter-saves-link-21]
+    needs: [saves-plan, chapter-saves-link-19]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
