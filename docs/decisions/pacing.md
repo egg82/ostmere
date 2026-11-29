@@ -35,7 +35,7 @@ use that teaches it, and every number can show where it comes from (some of Orb'
     counting: a store's amount or a level can open the next thing, since a mix fills the one and trains the other while
     the player is away. How much a stretch leans on hand repetition is a "more or less" matter, so the pacing
     simulator's active-effort readout flags a heavy stretch and never fails. One hard check stays: no story gate needs
-    many taps of one card before mixes or rules can take them over (`app/tests/rules/play/tap_gates.py` defines "before"
+    many taps of one card before mixes or rules can take them over (`app/tests/rules/play/readouts/tap_gates.py` defines "before"
     and "many").
     Nor do stores need to grow until one training fits a single go: a mix trains a skill over several, and tuning
     store sizes toward that would bind them for no gain (owner, 2026-11-15).

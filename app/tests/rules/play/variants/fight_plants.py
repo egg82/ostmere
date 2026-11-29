@@ -1,4 +1,4 @@
-"""One planted failing variant of fixtures/fights.toml for each content check of combat-plan item 6, as edits of the
+"""One planted failing variant of fixtures/fights/fights.toml for each content check of combat-plan item 6, as edits of the
 good file: (old, new) pairs, each `old` unique in it. A plant is a valid chapter for the loader's shape and the
 engine's rules and breaks only its check; the failing id is what the check must name."""
 from dataclasses import dataclass

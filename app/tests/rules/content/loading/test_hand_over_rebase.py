@@ -1,7 +1,7 @@
 """A save already past day eighteen's joins, written before the hand-over to groups, gets the hand-over at its next load
 (docs/decisions/people.md, "The mark: who keeps their own split"): the four hand-over triggers and the two early
 companions' are true at the rebase, so they fire there, once, with their lines. The save is typical's at day eighteen's
-end, written under the rules shipped before the hand-over (fixtures/eighteen_typical_end_5bf8c553.txt.xz: its envelope's
+end, written under the rules shipped before the hand-over (fixtures/saves/eighteen_typical_end_5bf8c553.txt.xz: its envelope's
 rules digest begins 5bf8c553), with n8 to n12 joined, each on their own split, and one field crew."""
 import lzma
 from functools import cache
@@ -15,7 +15,7 @@ from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import Opening
 from tests.shipped_ruleset import ShippedRuleset
 
-SAVE = Path(__file__).parents[2] / "fixtures" / "eighteen_typical_end_5bf8c553.txt.xz"
+SAVE = Path(__file__).parents[2] / "fixtures" / "saves" / "eighteen_typical_end_5bf8c553.txt.xz"
 HANDED = ["n8", "n9", "n10", "n11", "n12"]
 HAND_OVERS = ("t_choir_groups_beds", "t_choir_groups_road", "t_cutter_groups_beds", "t_cutter_groups_road")
 PAIR = "t_pair_crews"

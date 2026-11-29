@@ -115,15 +115,15 @@ ore per stage, then the digging's bar, never A48's morning.
 | SL43 | `clear_clock` ≥ 540 | 876 | 876 |
 | X9 | `r3_clock` ≥ 48, B27 | 896 | 897-906 |
 | SL44 | `pipe_clock` ≥ 8 | 892-898 | 899-913 |
-| O-steam | `meals` ≥ 640, `pipe_clock` ≥ 10 | 894-920 (sharp's meals are lower) | 901-915 |
-| X10, A47 shown | `seam_trips` ≥ 8, X9 | 900-905 | 905-915 |
+| O-steam | `meals` ≥ 560, `pipe_clock` ≥ 10 | 894-927 (sharp's meals are lower) | 901-915 |
+| X10, A47 shown | `seam_trips` ≥ 6, `r3_clock` ≥ 56, X9 | 900-905 | 905-915 |
 | A47 → B28 | ready at `r3_clock` ≥ 64, 1200 s | 912-915 | 917-930 |
 | SL45 | `mend_clock` ≥ 12 | 924-927 | 929-942 |
-| X11 | `mend_clock` ≥ 30 | 942-945 | 947-960 |
-| X12 | P7 stage 5 | 925-935 | 930-940 |
+| X11 | `mend_clock` ≥ 24 | 936-939 | 947-950 (measured 949.6) |
+| X12 | P7 stage 5, `mend_clock` ≥ 30 (P7's middle stages land before B28) | 942-945 | 953-956 (measured 955.6) |
 | SL46 | `clear_clock` ≥ 610 | 946 | 946 |
-| Camp 22 | P7 stage 6 | 935-945 | 940-950 |
-| X13 | P7 stage 8 | 945-955 | 950-958 |
+| Camp 22 | P7's finish (stage 10: a camp level lifts at a card's cap) | 931-940 | 945-950 |
+| X13 | P7 stage 8, `mend_clock` ≥ 36 | 948-951 | 959-962 (measured 961.6) |
 | A48 → B29 | P7 stage 10; ready at `clear_clock` ≥ 630, 600 s | 966 | 966-978 |
 | O-first-iron | B29 + 2 h | 968 | 968-980 |
 | X14 | `forge_clock` ≥ 8 | 974 | 974-986 |
@@ -140,7 +140,7 @@ route has every stage's inputs at 840 h. Six stages × 2400 s = 4 h of hands at 
 at full whenever charwood ≥ 12, so typical finishes P6 inside its next two visits and B26 waits on A45's 848 h.
 
 **The post's store** (36 at cap, 58% of its making lost on an 8 h absence: measured). Draws from B26: the upkeep 0.1 an hour
-(D-232 cut it to a tenth), the hill's walks 0.26, the seam walks 0.26 (2 each at 0.13 an hour), P6 12 once, A47 2 once,
+(D-232 cut it to a tenth), the hill's walks 0.26, the seam walks 0.26 (2 each at 0.13 an hour), P6 12 once,
 the colony's raid from X5 (one fight an hour; unheld about one in two lost, 1 each: 0.5; held about one in five: 0.2), the
 post's chip +50% of the upkeep while it shows (0.05). Draws total 0.9-1.2 an hour against the carts' 0.7 at typical's share
 (D-232's probe) and up with the burners' half-again speed: the store leaves its cap for the first time since week five and
@@ -176,11 +176,11 @@ in five lost; halved, about one in three. Over 48 h at one raid an hour that is 
 with dressings: the visible price of not tending, and the reason tending is a decision.
 
 **Arrivals.** O-steam +2 (30), B29 +3 (33). Meals 468-564 at 840 h (measured), about 1.25 an hour on typical while fed
-(week five's rate): 640 near 900 h on typical, later on sharp's cellar.
+(week five's rate): 560 near 900 h on typical, later on sharp's cellar (at 640, sharp never saw the offer in day thirty-eight).
 
 **Camp.** The camp stands at the held 7 200 000 on every route (measured): Camp 21 lifts the moment P6's sixth stage lands.
 Camp 22's marker (8 400 000) is reached only if the camp bar fills 1 200 000 between B26 and P7's sixth stage; the
-simulator sets the marker so typical stands at it before P7 stage 6, never after.
+simulator sets the marker so typical stands at it before P7's finish (stage 10), never after.
 
 **The finite pools against what progress takes** (the owner's direction; issue #438's check reads it the same way):
 
@@ -189,7 +189,7 @@ simulator sets the marker so typical stands at it before P7 stage 6, never after
 | charwood | 76 (P6 36, P7 40) | the Ashwood walks, the upkeep line, uncapped | 36 banked; about 1.7 an hour |
 | stakes | 24 (P6) | the stakes cards, uncapped | 36 banked |
 | cord | 6 (P6) | `n4_cord`, the cord cards, uncapped | 10-11 banked |
-| post stores | 12 (P6), 10 (the five walks B27 waits on), 2 (A47) | the carts, uncapped, from smoked | 36 banked; 0.7 an hour or more |
+| post stores | 12 (P6), 10 (the five walks B27 waits on) | the carts, uncapped, from smoked | 36 banked; 0.7 an hour or more |
 | stones | 40 (P7) | the hill's walks, everyday cards, uncapped | 15.8-18 banked; about 0.5 an hour |
 | ore | 20 (P7) | `dig_ore` and its twin, the walks' won share, uncapped | about 0.58 an hour from X4 |
 | cleared | 20 (P7) | the clearing cards, uncapped | 72 banked |
@@ -231,7 +231,7 @@ The same targets as weeks one to five, held on typical from X1's visit to X15's.
 | 38d | O-steam | | the answer; their shares |
 | 39a | X10, A47 shown | | `j_trench`; the walks' share now the count is met |
 | 39b | B28 | | |
-| 39c | the mending, `j_tracker_water` | `dress_wound` (stew) | tend by hand, by rule or leave it; the job |
+| 39c | the mending, `j_tracker_water` | `dress_wound` (roots) | tend by hand, by rule or leave it; the job |
 | 39d-40a | P7, SL45 | P7's stages | the line without its tracker: dust and the carts against the digging |
 | 40b | X11 | | the tracker back on the line, or on their old work |
 | 40c | X12 | a P7 stage | the digging against the hill's stones |
@@ -258,7 +258,7 @@ A readout, never failed (owner, 2026-11-20: the threshold is ours). Expected, by
 |---|---|---|---|---|
 | charwood | P6 empties it | the torch | P7 | P7 done: the expected loss at the edge |
 | stakes | P6 takes 24 | (no taker: refills toward cap) | the same | the same: expected |
-| post stores | P6, the walks | the walks, the colony | the same, A47 | the same |
+| post stores | P6, the walks | the walks, the colony | the same | the same |
 | stones | | (no taker until X8) | P7 | P7 done: expected |
 | cleared | | the post's rime | P7, the rime | the rime |
 | ore | | P7 not yet shown (the expected failure) | P7 | P7 done; O-first-iron's 4 |
@@ -301,10 +301,10 @@ player end week six with the same stores and tallies, or the report names the vi
 | `dig_ore` (1800 s, 1 ore) | P7's tenth stage before 966 h on typical |
 | P7 (10 × 4 stones, 2 ore, 4 charwood, 2 cleared, 3600 s) | typical's tenth stage in day 40 |
 | A47 at `r3_clock` 64 | B28 inside 912-936 on typical |
-| `mend` 48, 1 an hour, 8 a dressing; X11 at `mend_clock` 30 | the chip about two days unaided, X11 in day 40 |
-| O-steam's meals (640) | they come in day 38 |
+| `mend` 48, 1 an hour, 8 a dressing; X11 at `mend_clock` 24 | the chip about two days unaided, X11 in day 40 |
+| O-steam's meals (560) | they come in day 38 |
 | `post_frost` 0.5 an hour, the chip at 12, upkeep +50% | unruled, the chip shows from about day 37 to the turn |
-| Camp 22 at 8 400 000, lifted at P7 stage 6 | typical stands at the marker before the stage |
+| Camp 22 at 8 400 000, lifted at P7's finish (stage 10) | typical stands at the marker before the stage |
 | Lucy's jobs' countdown (`ask_wait`) | each typical and sharp return with no other decision finds one |
 
 ## Verified

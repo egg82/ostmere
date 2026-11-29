@@ -1,5 +1,5 @@
 """Each finished stage of a staged card adds an entry on a standing's make rate (week-three-plan item 9), on
-fixtures/stagedrate.toml merged onto the opening alone: the standing takes the outcome modifier as a target, explain()
+fixtures/season/stagedrate.toml merged onto the opening alone: the standing takes the outcome modifier as a target, explain()
 lists one sourced entry per stage and the summed rate, the standing stops where its season pool ends with the entries
 kept, and runs at the same rate once the next turn refills it. Nothing in the loader or the engine needed to change;
 the season check passes with the standing on its own pool."""
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "stagedrate.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "stagedrate.toml"
 FORGE, STOCK, POOL = ActionId("t_forge"), StoreId("t_stock"), StoreId("t_pool")
 MAKE = RateRef(FORGE, FlowKind.MAKE, STOCK)
 STAGES_DONE_BY, TURN_1, POOL_EMPTY, TURN_2 = 200, 3600, 3600 + 4 * 3600, 36_000
