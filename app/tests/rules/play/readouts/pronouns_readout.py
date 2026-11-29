@@ -4,7 +4,7 @@ it, so a pronoun reads only against someone the text itself names: a person's {s
 ("the man"). Which one a pronoun means is the reader's call, so this flags and fails nothing. Keys and the pronoun
 only (CLAUDE.md, "Never spoil the owner").
 
-    python -m tests.rules.play.pronouns_readout     # from app/: print it
+    python -m tests.rules.play.readouts.pronouns_readout     # from app/: print it
 """
 import re
 import sys

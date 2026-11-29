@@ -1,4 +1,4 @@
-"""Offer kinds through the loader, on a test chapter (fixtures/askkinds.toml; engine design/offer-kinds.txt,
+"""Offer kinds through the loader, on a test chapter (fixtures/offers/askkinds.toml; engine design/offer-kinds.txt,
 part "OFFER KINDS"): the content's kind and roles reach the rules, a kind whose offers differ in roles fails the load,
 a rule for the kind answers both offers as each shows."""
 from pathlib import Path
@@ -11,7 +11,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "askkinds.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "askkinds.toml"
 RULE = Order(AfterTime(0), AnswerKind(KindId("q_ask"), RoleId("yes")))
 FIRST, SECOND = OfferId("q_first"), OfferId("q_second")
 

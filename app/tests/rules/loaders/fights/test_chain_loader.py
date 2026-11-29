@@ -1,5 +1,5 @@
 """The loader's chains (engine design/spells.txt, "SPELLS"; week-five-plan item 6): a threat's members, a fight's chained
-tally, a card's chain and a modifier aimed at its reach, on fixtures/chains.toml merged onto the opening alone. Each
+tally, a card's chain and a modifier aimed at its reach, on fixtures/fights/chains.toml merged onto the opening alone. Each
 refusal is the fixture edited to break it, beside the control that loads."""
 from pathlib import Path
 
@@ -11,7 +11,7 @@ from ashfall_app.engine import (
 )
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chains.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights" / "chains.toml"
 TEXT = FIXTURE.read_text()
 CHAIN = 'chain = { runner = "t_prowl", reach = 2, link_line_keys = ["t_link_1", "t_link_next"] }'
 

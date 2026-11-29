@@ -7,7 +7,7 @@ from collections.abc import Iterator
 import pytest
 
 from ashfall_app.rules.schema import Opening, load_opening
-from tests.rules.play.edited import edited
+from tests.rules.play.variants.edited import edited
 
 BAND_TAPS = 2
 """The narrowest shipped band on a hands card is three completions (the roots rule at the opening, the clay rule six);
