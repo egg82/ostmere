@@ -4,7 +4,7 @@
 // overwrite. Save as new already refuses a taken name. The view is the engine's own town over the day-two page.
 import { fakeDocument, type FakeEl, FakeEvent, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { View } from "../../../src/api/types";
 import { NewMarks } from "../../../src/game/lessons/marks";
 import { MixEditor } from "../../../src/ui/mixes/editor";

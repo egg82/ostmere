@@ -3,7 +3,7 @@
 // fold note's count is drawn beside its words on its own day.
 import { install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { fightsStep } from "../../../../fixtures/fights";
+import { fightsStep } from "../../../../fixtures/game/cards/fights";
 import { fixtureContent } from "../../../../fixtures/content";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { lostPool } from "../../../../src/game/ledger/fights";

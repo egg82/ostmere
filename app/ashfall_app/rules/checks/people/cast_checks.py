@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from typing import TYPE_CHECKING
 
 from ....engine import HANDS
-from ...casts import cast_outcomes, casts, role_features
+from ...casts import candidates, cast_outcomes, casts, role_features
 from ...entries.entries import UnlockEntry
 from ...refs import fail, outcomes
 from ..text.name_checks import SLOT
@@ -26,6 +26,7 @@ def check_casts(o: "Opening") -> None:
             fail(where, "only a trigger's or an answer's outcome casts a role")
     lanes = {HANDS, *(x.id for x in o.lanes)}
     town = {tc.id for tc in o.town_cards}
+    single = set(candidates(o))
     named: set[str] = set()
     for where, c in casts(o):
         if ROLE.fullmatch(c.role) is None:
@@ -42,6 +43,12 @@ def check_casts(o: "Opening") -> None:
                 fail(where, f"casts {c.role} by {pattern}, which is no town card's id pattern")
             if pattern in c.patterns[:i]:
                 fail(where, f"casts {c.role} by {pattern} twice")
+        listed = c.lanes or []
+        for i, lane in enumerate(listed):
+            if lane not in single:
+                fail(where, f"casts {c.role} on {lane}, which is no candidate lane (a single person: ruled, named, not pooled, not a station)")
+            if lane in listed[:i]:
+                fail(where, f"casts {c.role} on {lane} twice")
     features = [f for fs in role_features(o).values() for f in fs]
     if len(features) != len(set(features)):
         fail("casts", "two roles unlock the same feature")

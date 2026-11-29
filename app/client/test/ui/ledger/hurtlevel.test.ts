@@ -4,7 +4,7 @@
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
 import { Q, fixtureContent } from "../../../fixtures/content";
-import { fightsStep, withHurtChip } from "../../../fixtures/fights";
+import { fightsStep, withHurtChip } from "../../../fixtures/game/cards/fights";
 import { fixtureStep } from "../../../fixtures/steps";
 import type { Content, FightInfo, StoreLevel, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

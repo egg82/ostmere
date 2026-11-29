@@ -3,7 +3,7 @@
 // the player wrote.
 import { FakeEvent, fakeDocument, install, type FakeEl } from "../../fake-dom";
 import { testContext } from "../../context";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../fixtures/content";
 import { Catalog } from "../../../src/game/page/catalog";
 import { Keeps } from "../../../src/game/account/keeps";

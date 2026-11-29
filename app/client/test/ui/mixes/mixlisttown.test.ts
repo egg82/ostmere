@@ -1,10 +1,10 @@
 // The Mixes list holds the player's own mixes and never the town's (contract/town/the-towns-mix.txt, "The town's mix"): a town mix can't be
 // run by the player, and it is changed in the town's own editor, never the mix editor. The view is the engine's own
-// (fixtures/townwire.ts) over the day-two page, whose hands mixes stay listed.
+// (fixtures/game/town/townwire.ts) over the day-two page, whose hands mixes stay listed.
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { testContext } from "../../context";
 import { fixtureContent } from "../../../fixtures/content";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { PartContext } from "../../../src/ui/part";
 import { MixSelector } from "../../../src/ui/mixes/selector";
 

@@ -5,8 +5,8 @@
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { pageRig, type PageRig } from "../../town/personrig";
-import { fightsStep } from "../../../../fixtures/fights";
-import { townStep } from "../../../../fixtures/town";
+import { fightsStep } from "../../../../fixtures/game/cards/fights";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Content, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { Cards } from "../../../../src/ui/cards/cards";

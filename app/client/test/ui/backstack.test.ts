@@ -1,7 +1,7 @@
 // Back steps out of what the player opened, one layer at a time, and a rule's editor returns to whatever opened it:
 // the pot's (a person's) page, or the Rules tab. Back is the history's: every layer holds one entry (ui/back.ts).
 import { install } from "../fake-dom";
-import { dayTwoStep } from "../../fixtures/daytwo";
+import { dayTwoStep } from "../../fixtures/game/story/daytwo";
 import { fixtureContent } from "../../fixtures/content";
 import { Catalog } from "../../src/game/page/catalog";
 import { Keeps } from "../../src/game/account/keeps";

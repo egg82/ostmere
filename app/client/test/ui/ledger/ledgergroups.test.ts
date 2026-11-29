@@ -2,7 +2,7 @@
 // them under Threats, each label drawn only while its group has a row, and the labels in that order.
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { fightsStep } from "../../../fixtures/fights";
+import { fightsStep } from "../../../fixtures/game/cards/fights";
 import { fixtureStep } from "../../../fixtures/steps";
 import { Ledger } from "../../../src/ui/ledger/ledger";
 import { keepsOf, NEW_FLAT } from "../../kept";
