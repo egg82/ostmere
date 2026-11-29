@@ -60,7 +60,6 @@ def test_the_saved_screen_is_one_where_the_two_reads_part(at: tuple[Save, Rules]
     assert turned(trip_shares(applied(save, rules, m[1])), trip_shares(applied(save, rules, ridden)))
 
 
-@pytest.mark.xfail(strict=True, reason="ride_along re-reads the trips retune_trips just tuned, against the view before the edit")
 def test_a_retune_of_the_trips_settles_within_two_moves(at: tuple[Save, Rules]):
     save, rules = at
     v = view(save, rules)

@@ -271,7 +271,12 @@ def retune_trips(v: View, rules: Rules, save: Save, trips: list[Trip], marks: Ma
     if not verbs:
         return None
     final = next(m for m in now.mixes if m.id == now.active)
-    return "decision", ((SaveMix(final),) if now.active == save.active else (SaveMix(final), SwitchMix(final.id)))
+    return "decision", Tuned((SaveMix(final),) if now.active == save.active else (SaveMix(final), SwitchMix(final.id)))
+
+
+class Tuned(tuple[Verb, ...]):
+    """A retune of the trips (retune_trips): every trip's share is set in the edit, each turn read with the ones before
+    it applied, so nothing rides on it (ride_along)."""
 
 
 def near(a: Mix, b: Mix) -> bool:
@@ -294,7 +299,10 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     read is of the running mix, whose other cards' parts the edit may change), or its own share while its supply is full or arrives in bursts and no
     other trip takes it (spilling, bursty, shared), when that is
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
-    trip's share in the same save."""
+    trip's share in the same save. A retune of the trips (Tuned) is left as it is: each trip's read here is of the view
+    before the edit, so two trips drinking one falling store would each be cut for the whole fall."""
+    if isinstance(verbs, Tuned):
+        return verbs
     cards = {c.card: c for c in v.cards}
     out = list[Verb]()
     for verb in verbs:
