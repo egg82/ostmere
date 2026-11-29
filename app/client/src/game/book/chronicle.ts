@@ -2,7 +2,7 @@
 // has one filter, the story strip shows the story filter's kinds and nothing else, and the entries fall into stretches,
 // one per return after a long time away (Visit, kept by the page, game/page/session.ts), each running from the second the
 // player left to the second they next left. Pure; the sheet (ui/book/chroniclesheet.ts) draws them.
-import type { Content, Visit } from "../../api/types";
+import type { Content, JournalDay, Visit, WrittenLine } from "../../api/types";
 
 /** How a content line is set (rules/line_kinds.py), authored beside its text. */
 export type LineKind = Content["line_infos"][number]["kind"];
@@ -31,6 +31,14 @@ export function inStrip(kind: EntryKind): boolean {
 export interface Past {
   key: string;
   at: number;
+}
+
+/** What a screen redrawn for a deploy restores: the lines written so far, the journal's written days and the writer's
+ * lines the save opened with. */
+export interface Carried {
+  past: Past[];
+  days: JournalDay[];
+  written: WrittenLine[];
 }
 
 /** One entry: its words, the game second it landed at, its kind, and what caused it in words (null: nothing to say).

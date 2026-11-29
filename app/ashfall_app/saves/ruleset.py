@@ -5,6 +5,7 @@ import os
 from .. import engine as e
 from ..rules.expand.convert import camp_trigger_id
 from ..rules.line_kinds import line_keys
+from ..rules.people import arrival_keys
 from ..rules.schema import Opening, to_rules
 from .interface import Ruleset
 from .journal_rules import journal_rules
@@ -22,7 +23,7 @@ def ruleset(opening: Opening, build: str, release: int) -> Ruleset:
     return Ruleset(rules=rules, digest=e.rules_digest(rules), start_lines=tuple(e.LineKey(k) for k in opening.start_line_keys),
                    line_keys=frozenset(line_keys(opening)), build=build, release=release,
                    camp_triggers=camp_triggers(opening, rules), repeats=repeat_rules(opening),
-                   journal=journal_rules(opening))
+                   journal=journal_rules(opening), arrivals=arrival_keys(opening))
 
 
 def repeat_rules(opening: Opening) -> RepeatRules:

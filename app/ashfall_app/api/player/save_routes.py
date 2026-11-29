@@ -50,6 +50,7 @@ from .saves_models import (
     SaveId,
     SaveInfo,
     SavePresentation,
+    WrittenLine,
 )
 from .lessonlog import log_new_ends
 from ..limits import MAX_LIST
@@ -163,7 +164,8 @@ def add_save_routes(router: APIRouter, game: Game) -> None:
         return Opened(save=save_info(got.info), was=game.view(got.was),
                       history=[PastLine(n=p.n, at=p.at, key=p.key) for p in got.history],
                       presentation=save_presentation(got.presentation), journal_days=game.journal_days(got.days),
-                      step=game.step(got.played))
+                      step=game.step(got.played),
+                      written=[WrittenLine(kind=w.kind, day=w.day, count=w.count, text=w.text) for w in got.written])
 
     @router.post("/saves/{save_id}/advance", response_model=Step, operation_id="advance", responses=_SAVE_ERRORS)
     def advance(request: Request, save_id: SaveId) -> Step:

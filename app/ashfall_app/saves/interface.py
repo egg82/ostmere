@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Protocol
 
 from .. import engine as e
+from ..db.writer_jobs import WrittenRecord
 from .journal import ComposedDay
 from .journal_rules import JournalRules
 from .mixbest import Best
@@ -48,6 +49,9 @@ class Ruleset:
     mix_marks: Callable[[e.Save, e.MixId], tuple[tuple[str, int], ...]] | None = None
     """Each open goal a saved mix lands, as a goal key and the game time it lands (the api's: saves/mixbest.py keeps
     the best); None keeps none."""
+    arrivals: frozenset[str] = frozenset()
+    """The line keys that tell a mention person joining (rules/people.py `arrival_keys`): a return that brings one
+    queues the writer's arrival job for its day."""
 
 
 @dataclass(frozen=True)
@@ -122,6 +126,8 @@ class Opened:
     `played.days` has those the open's step added to, whole."""
     played: Played
     """It advanced to now, with what arrived while away."""
+    written: tuple[WrittenRecord, ...] = ()
+    """The lines the writer wrote for it, by kind and day, as stored before this open."""
 
 
 class SaveError(Exception):

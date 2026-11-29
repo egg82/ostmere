@@ -5644,6 +5644,13 @@
           },
           "step": {
             "$ref": "#/components/schemas/Step"
+          },
+          "written": {
+            "items": {
+              "$ref": "#/components/schemas/WrittenLine"
+            },
+            "type": "array",
+            "title": "Written"
           }
         },
         "type": "object",
@@ -5653,7 +5660,8 @@
           "history",
           "presentation",
           "journal_days",
-          "step"
+          "step",
+          "written"
         ],
         "title": "Opened"
       },
@@ -8163,6 +8171,37 @@
         ],
         "title": "WhenCause",
         "description": "What a story beat, an offer's arrival or a chip waited on, as the condition the content wrote for it."
+      },
+      "WrittenLine": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Day"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Count"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "day",
+          "count",
+          "text"
+        ],
+        "title": "WrittenLine",
+        "description": "A line the writer wrote for one game day of the save (api/contract/town/people.txt, \"PEOPLE\"): it stands in place\nof the line the page words that day by while the day counts `count`, the count it was written for."
       }
     }
   }

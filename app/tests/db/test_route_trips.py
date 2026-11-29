@@ -31,6 +31,7 @@ HELD = {
     "devices": 3,
     "advance, renewing the session": 10,
     "begin, no account": 23,
+    "keep a return": 6,
 }
 """Each route's trips, held as the structural gates' ledgers are (docs/engineering.md, "Structural gates"): a route over
 its count fails, and one under it fails until the count is lowered. Never raised."""
@@ -83,6 +84,8 @@ def test_each_route_takes_its_round_trips(game: GameClient, trips: list[int]):
         "decide": taken(lambda: game.decide(save, {"kind": "tap_card", "card": "stand_up"}, after)),
         "games": taken(lambda: client.get("/api/saves")),
         "devices": taken(lambda: client.get("/api/me/devices")),
+        "keep a return": taken(lambda: client.put(f"/api/saves/{save}/presentation",
+                                                  json={"visits": [{"left": 0, "back": 86400}]})),
     }
     game.clock.tick(days=2)
     counts["advance, renewing the session"] = taken(lambda: game.advance(save))
