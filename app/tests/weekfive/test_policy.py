@@ -3,8 +3,6 @@ cast notable's card put on the line by the casting contract's fixture world. Ids
 from collections.abc import Callable
 from pathlib import Path
 
-import pytest
-
 from ashfall_app.engine import (
     AfterTime, AnswerId, CardId, CardShare, ChipId, Mix, OfferId, Order, Rules, Save, SaveMix, StoreId, TapCard, Unlock, UnlockKind, decide,
     view,
@@ -128,7 +126,6 @@ def test_a_town_split_that_resets_the_cast_lane_keeps_the_cast_card_and_settles(
     assert now is not None and CardShare(CardId("t_b_haul"), 2500) in now.components
 
 
-@pytest.mark.xfail(strict=True, reason="keep_casts scales the cast lane again each time the town mix is saved again")
 def test_a_town_mix_saved_again_as_it_stands_leaves_the_cast_lane_alone(tmp_path: Path):
     """An earlier week's move that saves the running town mix again unchanged (its shares listed in another order), with
     the cast card already on: the cast lane's other shares were scaled once to leave the card its share, keeping the card
