@@ -46,7 +46,6 @@ def test_a_trip_shown_ready_but_held_by_an_unlisted_requirement_is_caught():
     assert found.judged > 0 and any(x.startswith(str(TRIP)) for x in found.problems)
 
 
-@pytest.mark.xfail(strict=True, reason="a dilemma's hold reads as a drawn landing not kept and as a hidden blocker")
 def test_a_dilemma_holding_tapped_work_breaks_nothing():
     """Week one's make_bay2 in small (engine design/offers/dilemma-holds.txt): P tapped, then the offer shows
     mid-run and holds it until answered. The tap's save draws no landing the hold stops, and the held card's face names

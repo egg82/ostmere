@@ -1,10 +1,8 @@
 """An open dilemma holds the work it names (engine design/offers/dilemma-holds.txt, "DILEMMA HOLDS", invariants 193 to
-195): a running tap stops where it is when the offer shows, a tap or a queue entry waits on the answer, a mix card is
-WAITING, keeping releases the card with the work it had, breaking retires it unfinished, and a save written before
-the hold existed loads and plays on held."""
+196): a running tap stops where it is when the offer shows, a tap or a queue entry waits on the answer, a mix card is
+WAITING, keeping releases the card with the work it had, breaking retires it unfinished, a save written before
+the hold existed loads and plays on held, and a tap the offer will stop draws no landing."""
 from dataclasses import replace
-
-import pytest
 
 from ashfall_app.engine import (
     BP, QUANTITY_SCALE as Q, AfterTime, AnswerDef, AnswerId, AnswerOffer, AtLeast, Blocker, CardCount, CardDef, CardId,
@@ -99,7 +97,6 @@ def test_a_save_written_before_the_hold_loads_mid_dilemma_and_plays_on():
     assert completions(advance(decide(kept, new, 5_000, TapCard(P)), new, 6_000), new, P) == 1
 
 
-@pytest.mark.xfail(strict=True, reason="the view draws a landing the hold will stop (weekone plumbing, make_bay2)")
 def test_a_tap_the_offer_will_hold_before_it_lands_draws_no_landing():
     """The offer shows SHOWS seconds into P's run, so the bar's end at 100 will not come true by itself; the page draws
     no landing, on the card or its lane. Control: with no hold the same tap draws 100 and lands then; and a tap after
