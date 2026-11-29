@@ -65,3 +65,4 @@ def test_every_chip_shown_in_day_twenty_five_has_a_cure(twentyfive_cures: list[s
 
 def test_the_babysitter_ends_level_across_day_twenty_five(two_am_twentyfive_run: tuple[Measured, Measured]):
     assert compare(*two_am_twentyfive_run) == []
+# measurement only: this PR is closed unmerged
