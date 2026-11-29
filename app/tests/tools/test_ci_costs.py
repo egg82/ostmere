@@ -55,7 +55,7 @@ class Stub:
             return text
         rows = [json.loads(line) for line in text.splitlines()]
         self.moved.update({r["id"] + run: r["id"] for r in rows})
-        cancelled = [{**r, "conclusion": "cancelled"} if self.cancel.get(run, "\0") in r["name"] else r for r in rows]
+        cancelled: list[dict[str, Any]] = [{**r,"conclusion": "cancelled"} if self.cancel.get(run, "\0") in r["name"] else r for r in rows]
         return "".join(json.dumps({**r, "id": r["id"] + run}) + "\n" for r in cancelled if self.drop.get(run, "\0") not in r["name"])
 
     def __call__(self, args: list[str]) -> str:
@@ -228,7 +228,6 @@ def test_a_run_missing_one_planned_save_job_is_not_full_whatever_it_logged(tmp_p
     assert saves_plan.load(path)["ends"]["typical"]["eight"] == json.loads(saves_plan.TABLE.read_text())["ends"]["typical"]["eight"]
 
 
-@pytest.mark.xfail(strict=True, reason="a run that is not full is not read, so its count never reaches the table")
 def test_a_part_past_its_limit_still_grows_its_chapters_row_and_the_plan(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     """Run 8e11, the newest, is the full run's job list with `readings-twentytwo-10` cancelled (a made-up run, to stand for a
     part that hit its limit after logging its count and two readings); 5e11 and 6e11 are the full run again, and the full
