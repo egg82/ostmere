@@ -3,7 +3,8 @@
 #   from the saved end of the one before it, the saves restored from the last nightly's cache and written where a chapter's
 #   key is new (tests/weektwo/keys.py); the run caches its saves for the pull requests' slices (ci.yml, `publish-ends`).
 #   Pull requests play only the chapters they touch (ci.yml, `slice`), unless labelled `playthroughs`. A red nightly holds
-#   the next release (ci.yml, `release`), unless it is red only for readouts (`refresh-readouts`): dispatch this workflow on main once it is fixed, then re-run the held job.
+#   the next release (ci.yml, `release`). A readout that differs from its committed text never turns a run red
+#   (`refresh-readouts` carries it): dispatch this workflow on main once a real failure is fixed, then re-run the held job.
 # - `tests-deep`: the deep Hypothesis profile (HYPOTHESIS_PROFILE=ci) over every engine contract suite, while pull
 #   requests and pushes run the fast default profile in ci.yml's `tests`. A new engine part's suite is added here when it
 #   lands. The same variable makes tests/rules play every route at seeds 0-2 and both kinds of player past the end
@@ -59,10 +60,10 @@ jobs:
           python -m pytest -q --timeout=600 tests/engine_contract tests/cards_contract tests/journal_contract tests/rules
           tests/saves tests/dayone tests/daytwo
 
-  # A nightly red only because readouts differ from their committed text (ci.yml's ci-ok decides, tools/nightly_verdict.py)
-  # refreshes them: one pull request from a fixed branch, updated each night. The verdict file it uploads first is what lets
-  # `release` pass for this run. The only job here that writes to the repository, and the pull request it opens runs no CI
-  # of its own (a GITHUB_TOKEN push starts no workflow): the orchestrator starts it before merging.
+  # A green nightly whose readouts differ from their committed text (ci.yml's ci-ok decides, tools/nightly_verdict.py)
+  # refreshes them: one pull request from a fixed branch, updated each night. The only job here that writes to the
+  # repository, and the pull request it opens runs no CI of its own (a GITHUB_TOKEN push starts no workflow): the
+  # orchestrator starts it before merging. A run red for a failed test refreshes no readouts; a failed push here fails the run.
   # The same pull request carries the chapter-save cost table (app/tools/ci_costs.json, refreshed from the last runs' logs by
   # tools/ci_costs.py) whenever it changed, so tests/tools/test_saves_plan.py reads the new costs on that pull request: a jump
   # that puts a planned job over its cap is a red pull request. A table refresh that fails measures nothing and holds nothing.
@@ -81,17 +82,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: decide
-        if: needs.full.result == 'failure'
+        if: needs.full.result == 'success'
         run: >
-          python3 app/tools/nightly_verdict.py decide --full-only "${{ needs.full.outputs.readouts_only }}"
-          --deep "${{ needs.tests-deep.result }}" --health "${{ needs.ci-health.result }}"
-          --run "$GITHUB_RUN_ID" --out "$RUNNER_TEMP/verdict" | tee -a "$GITHUB_OUTPUT"
-      - if: steps.decide.outputs.refresh == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: nightly-verdict
-          path: ${{ runner.temp }}/verdict
-          retention-days: 14
+          python3 app/tools/nightly_verdict.py decide --drift "${{ needs.full.outputs.drift }}"
+          --deep "${{ needs.tests-deep.result }}" --health "${{ needs.ci-health.result }}" | tee -a "$GITHUB_OUTPUT"
       - if: steps.decide.outputs.refresh == 'true'
         run: (cd app && python3 -m tools.readouts_pull "$GITHUB_RUN_ID")
       - name: Chapter-save costs, from the last runs' logs
