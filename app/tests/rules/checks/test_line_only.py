@@ -13,7 +13,7 @@ SAYS = '[[triggers]]\nid = "t_says_once"\n{mark}when = {{ test = "at_least", sub
 def loaded(tmp_path: Path, mark: str = "line_only = true\n", outcome: str = 'line_keys = ["l_flint"]', extra: str = ""):
     path = tmp_path / "opening.toml"
     path.write_text(TEXT + "\n" + SAYS.format(mark=mark, outcome=outcome) + extra)
-    return load_opening(path)
+    return load_opening(path, ())
 
 
 def test_a_line_only_trigger_that_tells_lines_loads(tmp_path: Path):

@@ -6,6 +6,7 @@ from pathlib import Path
 from ashfall_app.api.service import Game
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "chips" / "chorechip.toml"
 
@@ -31,12 +32,12 @@ def test_a_chip_whose_store_another_card_makes_is_no_chore(tmp_path: Path):
     assert served(load_opening(OPENING, (path,)))["t_ashed"] is False
 
 
-def test_every_shipped_chip_on_a_seasons_drift_is_served_as_a_chore():
+def test_every_shipped_chip_on_a_seasons_drift_is_served_as_a_chore(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
     """A chip watching a store only standing actions make, each drawing pools no runner makes (a pool a season or a beat
     filled once), is a chore wherever its standing was opened: the shipped ones are served as chores (the hint dot). A
     standing a season's turn opens to refill its pools within the hour (day_thirty_six.toml's `clear_back`) fills them
     for the season as the turn's own grant would, so it is no runner here."""
-    o = load_opening()
+    o = shipped_opening
     turns = {u.id for t in o.triggers if t.season for u in t.outcome.unlocks if u.unlock_kind == "action"}
     made = {f.store for a in o.standing if a.id not in turns for f in a.makes} | {f.store for c in o.cards for f in c.makes} \
         | {a.store for c in o.cards for a in c.outcome.stores}
@@ -49,5 +50,5 @@ def test_every_shipped_chip_on_a_seasons_drift_is_served_as_a_chore():
 
     drifting = {c.id for c in o.chips if c.when.subject_kind == "store" and c.when.id and drifts(c.when.id)}
     assert len(drifting) >= 5, "the probe sees the shipped seasons' chips"
-    chips = served(o)
+    chips = {c.chip: c.chore for c in shipped_ruleset.game_of(o).content().chip_infos}
     assert {c: chips[c] for c in drifting} == dict.fromkeys(drifting, True)

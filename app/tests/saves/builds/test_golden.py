@@ -15,8 +15,9 @@ from ashfall_app.engine import (
     BP, FORMAT, OLDEST_FORMAT, AfterTime, IdKind, Order, Rules, Save, Step, StoreId, StoreValue, TriggerId, Unlock,
     UnlockKind, advance, rebase, rebase_logged,
 )
-from ashfall_app.rules.schema import load_opening, to_rules
+from ashfall_app.rules.schema import to_rules
 from tests.saves.changes import RETUNED, changed_opening
+from tests.shipped_ruleset import ShippedRuleset
 
 GOLDEN = Path(__file__).resolve().parent.parent / "golden"
 SAVES = sorted(p for f in range(OLDEST_FORMAT, FORMAT + 1) for p in (GOLDEN / f"f{f}").glob("*.json"))
@@ -25,9 +26,9 @@ DAY_S = 86_400
 ROOTS = StoreId("roots")
 
 
-@cache
-def today() -> Rules:
-    return to_rules(load_opening())
+@pytest.fixture(scope="module")
+def todays(shipped_ruleset: ShippedRuleset) -> Rules:
+    return shipped_ruleset.rs.rules
 
 
 @cache
@@ -39,15 +40,15 @@ def text(path: Path) -> str:
     return path.read_text().strip()
 
 
-def loaded(path: Path) -> Save:
+def loaded(path: Path, rules: Rules) -> Save:
     """The golden save under today's opening: decoded if it is today's format and rules, else rebased."""
-    return rebase(text(path), today())
+    return rebase(text(path), rules)
 
 
 @pytest.fixture(scope="module")
-def all_loaded() -> dict[Path, Save]:
+def all_loaded(todays: Rules) -> dict[Path, Save]:
     """Every golden save under today's opening, built in setup so a test times only what it checks. Read-only."""
-    return {p: loaded(p) for p in SAVES}
+    return {p: loaded(p, todays) for p in SAVES}
 
 
 def test_the_golden_saves_cover_the_opening_and_every_readable_format(all_loaded: dict[Path, Save]):
@@ -60,14 +61,14 @@ def test_the_golden_saves_cover_the_opening_and_every_readable_format(all_loaded
 
 
 @pytest.fixture
-def under_todays_opening(path: Path) -> Save:
-    return rebase_logged(text(path), today()).save
+def under_todays_opening(path: Path, todays: Rules) -> Save:
+    return rebase_logged(text(path), todays).save
 
 
 @pytest.mark.parametrize("path", SAVES, ids=lambda p: p.stem)
-def test_a_golden_save_runs_on_under_todays_opening(path: Path, under_todays_opening: Save):
+def test_a_golden_save_runs_on_under_todays_opening(path: Path, under_todays_opening: Save, todays: Rules):
     save = under_todays_opening
-    advance(save, today(), save.time + DAYS * DAY_S)
+    advance(save, todays, save.time + DAYS * DAY_S)
 
 
 @pytest.fixture
@@ -76,12 +77,13 @@ def under_the_change(path: Path) -> Step:
 
 
 @pytest.mark.parametrize("path", SAVES, ids=lambda p: p.stem)
-def test_a_golden_save_survives_a_content_change(path: Path, all_loaded: dict[Path, Save], under_the_change: Step):
+def test_a_golden_save_survives_a_content_change(path: Path, all_loaded: dict[Path, Save], under_the_change: Step,
+                                                 todays: Rules):
     before = all_loaded[path]
     step = under_the_change
     after = step.save
-    _kept(before, after)
-    today_dropped = dict(rebase_logged(text(path), today()).dropped)   # what the save's own rules had and today's lack
+    _kept(before, after, todays)
+    today_dropped = dict(rebase_logged(text(path), todays).dropped)   # what the save's own rules had and today's lack
     assert dict(step.dropped) == {**today_dropped, IdKind.STORE: today_dropped.get(IdKind.STORE, 0) + 1}
     assert Unlock(UnlockKind.CARD, "gather_more") in after.unlocked
     assert after.fired[[t.id for t in changed().triggers].index(TriggerId("t_gather_more"))]
@@ -95,7 +97,7 @@ def test_a_golden_save_runs_on_under_a_content_change(path: Path, under_the_chan
     advance(after, changed(), after.time + DAYS * DAY_S)
 
 
-def _kept(before: Save, after: Save) -> None:
+def _kept(before: Save, after: Save, todays: Rules) -> None:
     """Invariants 49 and 51 for this change: nothing earned under an id both rules declare is taken back, the dropped
     store goes, and the retuned card's bar is rescaled."""
     assert after.time == before.time and after.ended_at == before.ended_at
@@ -115,7 +117,7 @@ def _kept(before: Save, after: Save) -> None:
         assert (work[cs.card].work.start_value, work[cs.card].raised) == (w, cs.raised), cs.card
     assert {u for u in before.unlocked if u != Unlock(UnlockKind.STORE, ROOTS)} <= set(after.unlocked)
     fired = dict(zip((t.id for t in changed().triggers), after.fired))
-    assert all(fired[t.id] for t, f in zip(today().triggers, before.fired) if f)
+    assert all(fired[t.id] for t, f in zip(todays.triggers, before.fired) if f)
     assert [m.id for m in after.mixes] == [m.id for m in before.mixes]
     assert after.orders == tuple(o for o in before.orders if ROOTS not in _stores(o))
 

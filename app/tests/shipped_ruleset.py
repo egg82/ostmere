@@ -27,6 +27,10 @@ class ShippedRuleset:
             return self._by_build[build]
         return ruleset(opening, build, release)
 
+    def game_of(self, opening: Opening, build: str = BUILD) -> Game:
+        """The Game for `opening` under `build`: the session's own when `opening` is the shipped object, else built."""
+        return self.make_game(opening, self.ruleset(opening, build, self.release))
+
     def make_game(self, opening: Opening, rs: Ruleset) -> Game:
         if opening is self.opening and self._by_build.get(rs.build) is rs:
             if rs.build not in self._games:
