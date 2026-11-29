@@ -10,7 +10,7 @@ from ..cards.counts import card_state, effective_cap, repeating, unit
 from ..unlocks.gates import cap_reader, stack_inputs
 from ..core.ids import ActionId, CardId, Runner, SkillId, StoreId
 from ..core.index import index
-from ..cards.lumps import NO_TERMS, Terms, forgiven, lump_terms, motion, moving_lumps
+from ..cards.lumps import NO_TERMS, Terms, forgiven, lump_stores, lump_terms, motion, moving_lumps
 from ..core.memo import KeyedMemo
 from ..modifiers.modifiers import FlowKind, RateRef
 from .motion import keep_segments, store_segment
@@ -52,9 +52,11 @@ def rebuild(save: Save, rules: Rules) -> Save:
     work = {cs.card: cs.work for cs in cards}
     rest = Segment(save.time, 0, 0)
     terms = lump_terms(save, rules)
+    moved = lump_stores(rules, (c for c, seg in work.items() if seg.rate > 0))
     cap = cap_reader(save, rules)
     motions = {d.id: _store_motion(save, rules, d, values[d.id], rates.flows[d.id],
-                                   terms.get(d.id, NO_TERMS), lambda c: work.get(c, rest), cap)
+                                   terms.get(d.id, NO_TERMS) if d.id in moved else NO_TERMS,
+                                   lambda c: work.get(c, rest), cap)
                for d in rules.stores}
     stores = tuple(StoreState(d.id, _plain(motions[d.id])) for d in rules.stores)
     skills = tuple(SkillState(st.skill, _xp_segment(save, rules, st, rates.xp.get(st.skill, 0)), st.phase)

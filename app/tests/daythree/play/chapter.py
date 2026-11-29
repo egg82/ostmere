@@ -5,6 +5,7 @@ plays one on top of day two's moves from the beat it starts at to the visit its 
 neither holds a trip nor queues comforts does both by hand (moves.py)."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from functools import cached_property
 from typing import NamedTuple
 
 from ashfall_app.engine import AnswerId, CardId, ChipId, OfferId, Order, Rules, Save, StoreId, Unlock, UnlockKind, View
@@ -26,9 +27,13 @@ class Landings:
     offers: Mapping[str, OfferId]
     """Story ids that land when the offer shows."""
 
+    @cached_property
+    def _triggers(self) -> tuple[tuple[str, frozenset[str]], ...]:
+        return tuple((b, frozenset(ts)) for b, ts in self.triggered.items())
+
     def of(self, save: Save, rules: Rules) -> set[str]:
         fired = fired_ids(save, rules)
-        found = {b for b, ts in self.triggered.items() if fired & set(ts)}
+        found = {b for b, ts in self._triggers if not fired.isdisjoint(ts)}
         found |= {b for b, cs in self.steps.items() if any(completions(save, rules, CardId(c)) > 0 for c in cs)}
         found |= {b for b, (c, n) in self.stages.items() if completions(save, rules, CardId(c)) >= n}
         found |= {b for b, o in self.offers.items() if Unlock(UnlockKind.OFFER, o) in save.unlocked}
