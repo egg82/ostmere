@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 from day_eleven import dayeleven_poses
+from day_fifteen import dayfifteen_made as made15
 from day_four import dayfour_poses
 from day_four import dayfour_world as world4
 from draw import kit
@@ -25,10 +26,11 @@ from day_four.dayfour_poses import N3, N4, sack
 from day_two.daytwo import cut
 from day_two.daytwo_poses import Who, person
 from draw.kit import FORT, T
+from draw.parts import FLICKER
 from audits.builds import ROOFED
 from frame.output import Layer
 from cast.people_hall import INDOORS
-from draw.place import BY_FIRE, SEAT, WATCH, canvas
+from draw.place import BY_FIRE, SEAT, WATCH
 from draw.tints import WOOD
 
 SHEETS = "timefantasy_characters/timefantasy_characters/sheets/"
@@ -66,19 +68,7 @@ AT_STONE: Spot = (STONE[0] + 22, STONE[1] - 4)
 """Kneeling at the camp stone from its far side, clear of whoever sits apart below it."""
 """Standing on the fire's near side, facing the town round it: night 28, after A40."""
 SINGING_AT: tuple[Spot, ...] = ((668, 240), (692, 246), (716, 240))
-HALL_GLOW: tuple[tuple[Spot, int], ...] = (((708, 205), 34), ((676, 176), 18), ((742, 176), 18))
-"""Where the hall's door and windows are, and how far each one's light reaches."""
 
-
-
-def _glow() -> Image.Image:
-    """The hall's door and windows lit from inside: warm discs, softened."""
-    img = canvas()
-    d = ImageDraw.Draw(img)
-    for (x, y), r in HALL_GLOW:
-        d.ellipse((x - r, y - r // 2, x + r, y + r // 2), fill=(255, 168, 70, 150))
-        d.ellipse((x - r // 3, y - r // 5, x + r // 3, y + r // 5), fill=(255, 214, 140, 230))
-    return img.filter(ImageFilter.GaussianBlur(5))
 
 
 def _hauled(walls: Image.Image) -> Image.Image:
@@ -110,7 +100,8 @@ def people_layers(walls: Image.Image) -> list[Layer]:
         Layer(id="figure_n3_pulled_rows", img=_carrying(BEDS_PATH), when="store:rows_black_left"),
         Layer(id="figure_n4_in_the_sun", img=person(N4, "up", SUN_EDGE), when=w["sun"]),
         Layer(id="figure_n2_at_warm_edge", img=person(N2, "right", WARM_EDGE), when=w["deer"]),
-        Layer(id="hall_lit", img=_glow(), when=f"action:table&{ROOFED}|{INDOORS}", blend="screen", ungraded=True),
+        Layer(id="hall_lit", flicker=FLICKER, img=made15.door_light(0.7), when=f"action:table&{ROOFED}|{INDOORS}",
+              blend="screen", ungraded=True),
         Layer(id="figure_n3_at_pot", img=person(N3, "left", POT_LEFT), when=w["pot"]),
         Layer(id="figure_n2_hauling_in", img=_hauled(walls), when="store:ashwood_trips", until="store:ashwood_trips@2"),
         Layer(id="figure_n3_at_racks", img=person(N3, "left", RACKS), when="running:n3_wash_meat|mix:n3_wash_meat"),

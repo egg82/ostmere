@@ -97,7 +97,7 @@ roof")."""
 
 FATES = ("taken_down", "indoors")
 """What becomes of an outgrown build: its poles and hides go to the hall, or what it was for (a bed, a shelter) moves
-inside and the scene shows the hall's lit window and nothing of it."""
+inside and the scene shows the hall's lit doorway and nothing of it."""
 
 RETIRED: Mapping[str, tuple[str, str]] = {
     "lean_to": (ROOFED, "taken_down"), "bay2": (ROOFED, "taken_down"), "hut": (ROOFED, "taken_down"),

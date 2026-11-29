@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import random
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit
 from draw import smoke
 from day_one.dayone import ghost
 from day_two.daytwo import footing
+from draw.parts import FIRELIGHT
 from draw.place import canvas, put
 from day_four.dayfour_made import TURNED, turned
 from day_three.daythree_world import FROST, WASH
@@ -29,6 +30,8 @@ WALL = (70, 89)
 """The log wall's lower courses (1x rows): the doorway's foot to the logs' ends; the eave hides where it is cut."""
 LEFT, RIGHT = (0, 52), (132, 144)
 """The columns kept (1x): the left end through the doorway, and the right end's log ends."""
+DOOR = (32, 66, 48, 87)
+"""The doorway's dark opening (1x, end exclusive): under the lintel to the threshold, inside the left columns kept."""
 HALL = (632, 222)
 """The hall's bottom-left: the open ground right of the gap fire, against the palisade."""
 STONES_H = 16
@@ -100,6 +103,31 @@ def hall(stage: int) -> Image.Image:
     out = ghost(_timber(4)) if stage == 0 else _timber(stage)
     out.alpha_composite(_stones())
     return out
+
+
+def _doorway() -> tuple[int, int, int, int]:
+    """The doorway's opening in the scene, where `_timber` stands the wall: the part of it below the wall's cut."""
+    x0, base = HALL
+    top = base - STONES_H // 2 - _band(*WALL).height
+    return (x0 + (DOOR[0] - LEFT[0]) * 2, top + max(0, DOOR[1] - WALL[0]) * 2,
+            x0 + (DOOR[2] - LEFT[0]) * 2, top + (DOOR[3] - WALL[0]) * 2)
+
+
+def door_light(strength: float) -> Image.Image:
+    """The hall lit from inside, for a screen blend: the doorway's opening filled with the fire's light, brightest at
+    the floor, and that light thrown out onto the ground before the wall, the camp fire's falloff at a smaller reach.
+    The kept wall has no window, so the doorway is all that shows it."""
+    x0, y0, x1, y1 = _doorway()
+    foot = ((x0 + x1) / 2, y1)
+    mask = kit.radial(canvas().size, foot, 2.0 * kit.T, int(255 * strength), 0, squash=0.6)
+    ImageDraw.Draw(mask).rectangle((0, 0, mask.width, HALL[1] - STONES_H // 2 - 1), fill=0)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.5))
+    inside = kit.radial(mask.size, foot, 1.4 * (y1 - y0), int(255 * min(1.0, strength * 1.5)), 40)
+    opening = Image.new("L", mask.size)
+    opening.paste(inside.crop((x0, y0, x1, y1)), (x0, y0))
+    light = Image.new("RGBA", mask.size, (*FIRELIGHT, 255))
+    light.putalpha(ImageChops.lighter(mask, opening))
+    return light
 
 
 def hall_hearth() -> Image.Image:
