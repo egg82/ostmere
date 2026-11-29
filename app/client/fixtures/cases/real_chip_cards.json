@@ -7704,6 +7704,39 @@
         "post_ice"
       ],
       "wounds": []
+    },
+    {
+      "card": "snare_line",
+      "makes": [],
+      "takes": [
+        "cord",
+        "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "walk_the_line",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "door_sacking",
+      "makes": [],
+      "takes": [
+        "wraps_sewn"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n43_snares",
+      "makes": [
+        "catch"
+      ],
+      "takes": [
+        "cord"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -8102,7 +8135,8 @@
         "n15_fog_fish",
         "hunt_boar",
         "n23_fog_fish",
-        "far_snares"
+        "far_snares",
+        "n43_snares"
       ]
     },
     {
@@ -8178,7 +8212,8 @@
       "store": "arrivals",
       "made_by": [
         "palisade",
-        "bind_forge"
+        "bind_forge",
+        "walk_the_line"
       ]
     },
     {
@@ -9606,6 +9641,30 @@
       "made_by": []
     },
     {
+      "store": "drift_refill_left",
+      "made_by": []
+    },
+    {
+      "store": "still_left_end_left",
+      "made_by": []
+    },
+    {
+      "store": "damp_left_end_left",
+      "made_by": []
+    },
+    {
+      "store": "fish_rising_end_left",
+      "made_by": []
+    },
+    {
+      "store": "film_end_left",
+      "made_by": []
+    },
+    {
+      "store": "damp_end_left",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -9803,6 +9862,10 @@
     },
     {
       "store": "echo_j_post_wall_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_door_sacking_no_clock",
       "made_by": []
     },
     {
