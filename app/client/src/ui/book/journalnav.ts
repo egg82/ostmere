@@ -16,11 +16,11 @@ export interface NavHandlers {
 
 export class JournalNav {
   readonly prev = el("button", "quiet");
-  readonly next = el("button", "quiet");
+  readonly next = el("button", "quiet journal-next");
   readonly place = el("span", "journal-place");
   /** One bookmark for each section that has a page written, in the book's order. */
   readonly marks = el("nav", "tabs journal-bookmarks");
-  readonly button = el("button", "quiet");
+  readonly button = el("button", "quiet journal-toc");
   /** The actions row's controls after Close. */
   readonly actions: readonly HTMLElement[] = [this.button, this.prev, this.place, this.next];
   /** The list of a section's pages, shown in place of the spread while `listed` names the section. */
