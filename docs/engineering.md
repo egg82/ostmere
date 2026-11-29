@@ -282,7 +282,10 @@ suite still runs in seconds.
   runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
-  wrote to the readers as artifacts they merge over the restored saves. A local `--write` is incremental the same way:
+  wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
+  on from, so `chapter-saves-unread` writes the rest: each push route's end of every chapter in `keys.ORDER` that no
+  later chapter reads (`routes.UNREAD`), uploaded on every full run as the artifact `chapter-saves-unread`, kept seven
+  days, for the design reads at a turn. A chapter added to the chain needs no edit there. A local `--write` is incremental the same way:
   after a change to one chapter, only it and the chapters after it replay. Week two's job runs one shard per chapter, day
   twelve's typical play in one of its own and the makers readouts in another (a test's `weektwo_shard` marker names its
   shard; `app/tools/weektwo_shards.py`), so a play's readers stay in one job; a test takes its play from a route
