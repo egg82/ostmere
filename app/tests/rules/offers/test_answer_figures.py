@@ -95,6 +95,7 @@ HIDDEN = {
     "cold_clock", "post_cold_left", "post_ice", "sacks_lost_left", "read_clock", "night_49",
     "drift_refill_left", "still_left_end_left", "damp_left_end_left", "fish_rising_end_left", "film_end_left", "damp_end_left",
     "knot_clock", "camp_ash_left", "camp_ash", "camp_clock",
+    "layers_clock", "r4_clock", "night_56",
     "own_hands", "left_to_them", "work_food", "work_build", "bay2_mid", "hut_mid",
 }
 

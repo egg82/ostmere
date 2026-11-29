@@ -274,7 +274,7 @@ requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", val
 [[places]]
 id = "p_mining_camp"
 stamp = "fort"
-at = [4, 8]
+at = [2, 8]
 reveal = { unlock_kind = "feature", id = "camp_built" }
 label_key = "place_mining_camp"
 

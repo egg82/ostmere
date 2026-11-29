@@ -177,7 +177,8 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
                                                              "p_ring_south", "p_ring_west")),
         ("p_marker_hill", Stamp.CROSSING, "marker_found", "place_marker_hill"),
         ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None),
-        ("p_mining_camp", Stamp.FORT, "camp_built", "place_mining_camp")]
+        ("p_mining_camp", Stamp.FORT, "camp_built", "place_mining_camp"),
+        ("p_causeway", Stamp.CROSSING, "far_side", "place_causeway")]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
     later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}
