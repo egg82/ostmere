@@ -145,16 +145,13 @@ def _pause_until_not_dry(save: Save, rules: Rules, store: StoreId, landing: froz
         pauses = tuple(sorted(save.pauses + (Pause(a, store, resume_at),), key=lambda p: ix.runner_pos[p.runner]))
         save, built = replace(save, pauses=pauses), False
         lane = _tapped_lane(save, rules, a)
-        rate = None if lane is not None else store_rate(save, rules, store)
-        if rate is None:
-            save, built = rebuild(save, rules), True
-            if lane is not None:
-                save, interrupted = interrupt(save, rules, lane), True
-                if lane == HANDS:
-                    save = requeued(save, rules, CardId(a))
+        if lane is not None:
+            save, built, interrupted = interrupt(save, rules, lane), True, True
+            if lane == HANDS:
+                save = requeued(save, rules, CardId(a))
             dry = _dry(save, store)
         else:
-            dry = store_value(save, store) == 0 and rate < 0
+            dry = store_value(save, store) == 0 and store_rate(save, rules, store) < 0
     return (save if built else rebuild(save, rules)), interrupted
 
 

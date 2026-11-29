@@ -2,7 +2,7 @@
 
 Combat opens at B7 (target day 6, the end of week 1). This slice is what week 1 needs: fights the player chooses, threats
 that come to the camp on their own, preparation that changes the odds, the region's ramp, and the log of wins and
-losses. Its design is in `content/` (`team/combat-open.md`, questions C1–C9, never shown to the owner); this file holds only
+losses. Its design is in `content/` (`team/designs/combat-open.md`, questions C1–C9, never shown to the owner); this file holds only
 what the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or
 more.
 

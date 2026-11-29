@@ -2,6 +2,7 @@
 offer says it expires while the engine cannot make it go, and what an offer's `gates_read_feature` promises holds."""
 from typing import TYPE_CHECKING
 
+from ...expand.echoes import echo_starts
 from ...refs import conditions, fail, need
 
 if TYPE_CHECKING:
@@ -25,8 +26,10 @@ def check_asks(o: "Opening") -> None:
 
 def check_gates_read_feature(o: "Opening") -> None:
     """Fails, naming the offer, for a listed feature that is unknown or not unlocked by the finish of a card every
-    answer unlocks; and, naming the entry, for a condition that reads such an offer as answered or one of its answers."""
+    answer unlocks; and, naming the entry, for a condition that reads such an offer as answered or one of its answers.
+    An answer's own echo reads it and is exempt: it lands a line and a modifier, which no gate waits on."""
     cards = {c.id: c for c in o.cards}
+    echoes = {f"trigger {t}" for t in echo_starts(o)}
     for x in o.offers:
         if not x.gates_read_feature:
             continue
@@ -39,6 +42,6 @@ def check_gates_read_feature(o: "Opening") -> None:
                 fail(where, f"feature {f} is not unlocked by the finish of a card every answer unlocks")
         answers = {a.id for a in x.answers}
         for at, c, _ in conditions(o):
-            if c.subject_kind == "unlocked" and (c.id in answers if c.unlock_kind == "answer" else
+            if at not in echoes and c.subject_kind == "unlocked" and (c.id in answers if c.unlock_kind == "answer" else
                                                   c.unlock_kind == "answered" and c.id == x.id):
                 fail(at, f"reads offer {x.id}'s answer; read {', '.join(x.gates_read_feature)} instead (gates_read_feature)")

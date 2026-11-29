@@ -11,7 +11,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 11))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", SEED)), "entry_wolf", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", SEED)), "entries/entry_wolf", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 HD = A(4, 12)                       # the head carried low: every head coordinate is wolf3's moved by this
 h = lambda x, y: A(x, y) + HD

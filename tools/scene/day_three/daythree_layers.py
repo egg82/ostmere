@@ -1,4 +1,4 @@
-"""Day three's layers (content/team/day-three.md, Art; ids from app/ashfall_app/opening/day_three.toml), in the groups
+"""Day three's layers (content/team/designs/day-three.md, Art; ids from app/ashfall_app/opening/day_three.toml), in the groups
 build.py splices into its draw order: the track and its field, the comforts and the bay, the hearth, the figures, and
 the evenings' lights. Every condition names a day-three id, so nothing here shows before day three.
 

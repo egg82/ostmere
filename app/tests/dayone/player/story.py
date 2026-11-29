@@ -1,4 +1,4 @@
-"""The story's shape on a played route, checked by the content team's own tool (content/team/flatcheck.py) fed the
+"""The story's shape on a played route, checked by the content team's own tool (content/team/tools/flatcheck.py) fed the
 route's hours and visits, and the rebase route: the opening's golden ended saves loaded into today's rules after time
 away. Both name story ids, hours and visits only."""
 import json
@@ -15,7 +15,7 @@ from tests.dayone.checks.checks import absence_unlocks, one_per_moment, opens
 from tests.dayone.player.player import DayOnePlayer
 from tests.rules.play.playthrough import opening_rules
 
-FLATCHECK = BEATS_YAML.parent / "team" / "flatcheck.py"
+FLATCHECK = BEATS_YAML.parent / "team" / "tools" / "flatcheck.py"
 GOLDEN = Path(__file__).resolve().parents[2] / "saves" / "golden"
 AWAY = {"1h": 3600, "8h": 8 * 3600, "3d": 3 * 86_400}
 """How long after its last write an ended save is loaded under day one's rules."""

@@ -3,7 +3,7 @@ the woman at the hut; the three at the fire once joined, the child beside the wo
 then covered; the guard at the gap with the spear; the husband walking the ring. The three adults and the man are day
 nine's picks (`dayeight_poses`); the child is the core pack's dark-haired boy, never posed working. Lying is the bed
 sprites' convention, as Lucy's sleep is.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

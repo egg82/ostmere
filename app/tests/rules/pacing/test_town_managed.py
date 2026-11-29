@@ -28,8 +28,15 @@ def test_the_committed_readouts_are_the_ones_the_town_writes():
     assert rs.stray("town", town_readout.NAMES) == ([], [])
 
 
-def test_the_town_readout_is_reported():
-    text = town_readout.readouts()["town"]
+@pytest.fixture(scope="module")
+def readout() -> str:
+    """The readout's walk over every chapter's end, built once in setup: it is a line per chapter by definition, so it
+    belongs to the fixture's own ceiling and not to the test's."""
+    return town_readout.readouts()["town"]
+
+
+def test_the_town_readout_is_reported(readout: str):
+    text = readout
     assert len(text.splitlines()) == len(town_readout.CHAPTERS) + 1
     rs.check("town", text)
 

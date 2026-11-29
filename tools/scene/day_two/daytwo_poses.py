@@ -2,7 +2,7 @@
 same walking-character frames as day one's N1 and grimed and outlined the same way; and the player stood aside while
 the stool changes hands. The kit has no working frames for her sheet, so a task is her frame plus what she carries,
 and sleep is the bed sprites' convention (the back of her head on the pillow, the blanket over the rest).
-Story spoilers (content/team/day-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/day-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable

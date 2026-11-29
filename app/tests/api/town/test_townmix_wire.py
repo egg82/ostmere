@@ -1,8 +1,8 @@
 """The town's mix on the wire (api/contract/town/the-towns-mix.txt, "The town's mix"): the view's running_town_mix_id and town_mix_order,
 the joined unlock category and the decisions' refusals, each a plain copy of the engine's, on one ruled lane whose
 person joins at second 100."""
+from collections.abc import Callable
 from dataclasses import replace
-from functools import cache
 
 import pytest
 
@@ -10,9 +10,8 @@ from ashfall_app import engine as e
 from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
 from ashfall_app.rules.refs import outcomes
-from ashfall_app.saves.interface import Ruleset
-from ashfall_app.saves.ruleset import ruleset
 from tests.rules.loaders.test_townsfolk_loader import loaded
+from tests.shipped_ruleset import ShippedRuleset
 
 pytestmark = pytest.mark.usefixtures("townsfolk_opening")
 
@@ -48,14 +47,11 @@ def joined_save() -> e.Save:
     return e.rebase(e.encode(saved_before_the_join(), old_rules()), new_rules())
 
 
-@cache
-def townsfolk_ruleset() -> Ruleset:
-    return ruleset(loaded(), "test", 1)
-
-
-def game(rules: e.Rules) -> Game:
-    """The townsfolk chapter's content over the fixture's rules: the wire reads only the rules and the save."""
-    return Game(loaded(), replace(townsfolk_ruleset(), rules=rules))
+@pytest.fixture(scope="module")
+def game(shipped_ruleset: ShippedRuleset) -> Callable[[e.Rules], Game]:
+    """The townsfolk chapter's content over the fixture's rules: the wire reads only the rules and the save, so the
+    session's shipped ruleset carries the rest."""
+    return lambda rules: Game(loaded(), replace(shipped_ruleset.rs, rules=rules))
 
 
 def town_mix(*shares: tuple[str, int]) -> w.SaveMix:
@@ -66,7 +62,7 @@ def decide(g: Game, save: e.Save, rules: e.Rules, decision: w.Decision) -> e.Sav
     return e.decide(save, rules, save.time, g.verb(decision))
 
 
-def test_the_view_serves_the_town_mix_before_and_after_the_join():
+def test_the_view_serves_the_town_mix_before_and_after_the_join(game: Callable[[e.Rules], Game]):
     before_rules, rules = old_rules(), new_rules()
     before = game(before_rules).view(saved_before_the_join())
     assert (before.running_town_mix_id, before.town_mix_order) == (None, None)
@@ -81,7 +77,7 @@ def test_the_view_serves_the_town_mix_before_and_after_the_join():
     assert [(m.id, [c.card for c in m.components if isinstance(c, w.CardShare)]) for m in wire.mixes if m.id == str(TOWN)] == [(str(TOWN), ["a"])]
 
 
-def test_a_town_mix_saved_over_the_wire_is_served_and_runs_at_once():
+def test_a_town_mix_saved_over_the_wire_is_served_and_runs_at_once(game: Callable[[e.Rules], Game]):
     rules, save = new_rules(), joined_save()
     g = game(rules)
     saved = decide(g, save, rules, town_mix(("a", 4000), ("b", 3000)))
@@ -96,20 +92,20 @@ def test_a_town_mix_saved_over_the_wire_is_served_and_runs_at_once():
     w.SwitchMix(mix_id=str(TOWN)),                                                          # set by rules
     w.SetQueue(entries=[w.QueueEntry(verb=w.SwitchMix(mix_id=str(TOWN)), until=w.AfterTime(at=5))]),   # the hands' plan
 ], ids=["over", "reserved", "switch", "queue"])
-def test_each_refusal_is_invalid_and_writes_nothing(decision: w.Decision):
+def test_each_refusal_is_invalid_and_writes_nothing(decision: w.Decision, game: Callable[[e.Rules], Game]):
     rules, save = new_rules(), joined_save()
     with pytest.raises(e.InvalidVerbError):
         decide(game(rules), save, rules, decision)
     assert e.encode(save, rules) == e.encode(joined_save(), rules)
 
 
-def test_set_orders_accepts_a_town_mix_as_the_towns_rule():
+def test_set_orders_accepts_a_town_mix_as_the_towns_rule(game: Callable[[e.Rules], Game]):
     rules, save = new_rules(), joined_save()
     order = w.Order(when=w.AfterTime(at=0), then=w.SwitchMix(mix_id=str(TOWN)))
     assert decide(game(rules), save, rules, w.SetOrders(orders=[order])).orders[0].then == e.SwitchMix(TOWN)
 
 
-def test_the_content_names_the_games_mixes_and_the_prefix_it_keeps():
+def test_the_content_names_the_games_mixes_and_the_prefix_it_keeps(game: Callable[[e.Rules], Game]):
     """The mixes the game makes are the content's joins' (Content.game_mix_ids): the page words them by the town's title
     and keeps them out of the player's list, with no reading of the id; a new id with the reserved prefix is refused."""
     content = game(new_rules()).content()
@@ -118,7 +114,7 @@ def test_the_content_names_the_games_mixes_and_the_prefix_it_keeps():
     assert content.limits.reserved_mix_prefix == e.TOWN_PREFIX
 
 
-def test_one_card_may_hold_a_persons_whole_time():
+def test_one_card_may_hold_a_persons_whole_time(game: Callable[[e.Rules], Game]):
     rules, save = new_rules(), joined_save()
     g = game(rules)
     saved = decide(g, save, rules, town_mix(("a", 10_000)))

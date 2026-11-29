@@ -2,7 +2,7 @@
 thins to, the kill and prints at the track's far end, the ring of prints at the scrub's edge, the grey shapes on the ridge,
 the eyes at the edge of the firelight, and the steam off the damp wood under the player's hand.
 Soft things are drawn at the art's 1x grain, blurred and snapped to a few alpha levels, as day one's fog is.
-Story spoilers (content/team/days-four-to-seven.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/days-four-to-seven.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import math

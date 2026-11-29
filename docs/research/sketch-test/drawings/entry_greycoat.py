@@ -1,4 +1,4 @@
-"""Journal entry `greycoat`, drawn to its brief in content/team/week-three.md. Run:
+"""Journal entry `greycoat`, drawn to its brief in content/team/designs/week-three.md. Run:
 bash render.sh entry_greycoat -> entry_greycoat_ink.png
 
 Body measured off a side-on photo of a grey wolf sitting (Commons, "Howlsnow.jpg" by Retron, released to the public
@@ -14,7 +14,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 7))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 19)), "entry_greycoat", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 19)), "entries/entry_greycoat", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 K = 0.47
 t = lambda x, y: A(560 - K * x, K * y + 90.4)          # photo (facing right) -> page (facing left)

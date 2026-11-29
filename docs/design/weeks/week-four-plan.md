@@ -1,7 +1,7 @@
 # Week four: what engineering builds
 
 Week 4, from the next season's turn at save time 504 h to the end of story day 28: four chapter files. Its design is in
-`content/` (`team/week-four.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what
+`content/` (`team/designs/week-four.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what
 the code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or more.
 Week 4's chapter beats are I1-I13 (one letter a week, as week 3's T).
 
@@ -120,7 +120,7 @@ first chapter.
     and the lock pass; the fight, chip and season checks pass; #438's finite-supply check passes with every week-4 pool
     listed as feeding nothing progress needs; item 7's band holds for the chapter's beat; density targets hold on
     typical; per absence at most two moments; a save rebased from each earlier chapter's end loads and plays on.
-11. **`beats.yaml` and the flat check** (**S**, content and `content/team/flatcheck.py`). The chapters' twin lists (week 4's
+11. **`beats.yaml` and the flat check** (**S**, content and `content/team/tools/flatcheck.py`). The chapters' twin lists (week 4's
     ids I1-I13), side entries SL29-SL36, the spine entries' changed gates (B18, B19, B20, B21) and their `pays`, and the
     accepted exceptions. Accept: the flat check on the authored order raises nothing for week 4 beyond the accepted
     exceptions; a planted entry with a third turn in a row is flagged.

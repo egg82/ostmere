@@ -56,6 +56,8 @@ class Stub:
 
     def __call__(self, args: list[str]) -> str:
         path = next((a for a in args if a.startswith("repos/")), "")
+        if path.endswith("/logs") and "--allow-escape-sequences" not in args:   # gh refuses a log that holds terminal escapes
+            raise AssertionError(f"{path} asked without --allow-escape-sequences")
         self.asked.append(path)
         if m := re.fullmatch(r"repos/o/r/actions/workflows/(\w+)\.yml/runs", path):
             ids = (FIXTURES / ("runs-ci.jsonl" if m[1] == "ci" else "runs-nightly.jsonl")).read_text()

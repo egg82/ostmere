@@ -1,6 +1,6 @@
 """Day one's made things, warm because the player made them: the lean-to, the larder, the smoke rack with its meat, the snares. Drawn at the packs' 1x grain in the Farm and Fort wood's palette (or built
 from its pieces) and scaled with NEAREST, so they sit in the art's pixels.
-Story spoilers (content/team/day-one.md, Art): never shown to the owner.
+Story spoilers (content/team/designs/day-one.md, Art): never shown to the owner.
 """
 from __future__ import annotations
 

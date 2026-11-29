@@ -12,7 +12,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-APP = Path(__file__).resolve().parents[2] / "app"
+APP = Path(__file__).resolve().parents[3] / "app"
 sys.path.insert(0, str(APP))
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, UNWRITTEN  # noqa: E402
 
