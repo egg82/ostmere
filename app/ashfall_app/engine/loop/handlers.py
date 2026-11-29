@@ -53,7 +53,7 @@ def handle(save: Save, rules: Rules, event: Event, emit: Emit = ignore,
         after, changed, links = _completed(save, rules, CardId(event.subject), emit, room)
     else:
         after, changed = _dispatch(save, rules, event, emit, landing)
-    after, changed = _stop_stalled(after, rules, changed)
+    after, changed = stop_stalled(after, rules, changed)
     return after, changed, links
 
 
@@ -71,7 +71,7 @@ def landing_cards(save: Save, rules: Rules, events: Iterable[Event]) -> frozense
     return frozenset(found)
 
 
-def _stop_stalled(save: Save, rules: Rules, changed: bool) -> tuple[Save, bool]:
+def stop_stalled(save: Save, rules: Rules, changed: bool) -> tuple[Save, bool]:
     """A tap holds the hands only while its card moves: one whose work rate is 0 ends, interrupted."""
     for ls in save.lanes:
         if ls.card is not None and ls.card in tapped_cards(save, rules) and work_segment(save, ls.card).rate <= 0:
@@ -145,16 +145,13 @@ def _pause_until_not_dry(save: Save, rules: Rules, store: StoreId, landing: froz
         pauses = tuple(sorted(save.pauses + (Pause(a, store, resume_at),), key=lambda p: ix.runner_pos[p.runner]))
         save, built = replace(save, pauses=pauses), False
         lane = _tapped_lane(save, rules, a)
-        rate = None if lane is not None else store_rate(save, rules, store)
-        if rate is None:
-            save, built = rebuild(save, rules), True
-            if lane is not None:
-                save, interrupted = interrupt(save, rules, lane), True
-                if lane == HANDS:
-                    save = requeued(save, rules, CardId(a))
+        if lane is not None:
+            save, built, interrupted = interrupt(save, rules, lane), True, True
+            if lane == HANDS:
+                save = requeued(save, rules, CardId(a))
             dry = _dry(save, store)
         else:
-            dry = store_value(save, store) == 0 and rate < 0
+            dry = store_value(save, store) == 0 and store_rate(save, rules, store) < 0
     return (save if built else rebuild(save, rules)), interrupted
 
 

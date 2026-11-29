@@ -3,7 +3,7 @@ roofs, fungus shelves on the dead birch, the pack at the gap, the line scored in
 smoke on the road beyond the ridge.
 Pieces are Time Fantasy's: the wolf is week 1's (dayfour_creatures), the shelves and caps the Caves and Mines cave
 plants. Drawn are the ash and the smoke, which the kit has no sprite for, at the art's 1x grain as day one's fog is.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import random

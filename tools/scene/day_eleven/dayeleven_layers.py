@@ -1,4 +1,4 @@
-"""Day eleven's layers (content/team/week-two.md, Art and the timeline's Scene column; ids from
+"""Day eleven's layers (content/team/designs/week-two.md, Art and the timeline's Scene column; ids from
 app/ashfall_app/opening/day_eleven.toml), in the groups build.py splices into its draw order: the hut and the board,
 then the figures. Every condition names an id from that chapter, so nothing here shows before day eleven.
 

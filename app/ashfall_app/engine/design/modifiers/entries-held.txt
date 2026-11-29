@@ -75,8 +75,9 @@ CHOICES (entries held while a card runs)
   runs, and the task's return when an order or the queue taps it again; a hand tap the cure sends to the queue's front
   holds nothing while it waits there.
 - Pause: a dry pause drops a mix card's entries at the instant it lands and they return at its RESUME. The dry rule
-  pauses one consumer at a time and rebuilds after each, so each net is read under the stack the pauses so far leave
-  (pausing a guard can raise a fight's losses on the very store that ran dry, and the next pick sees that). The order
+  pauses one consumer at a time and reads the store's net after each as a rebuild would give it, so each net is read
+  under the stack the pauses so far leave (pausing a guard can raise a fight's losses on the very store that ran dry,
+  and the next pick sees that). The order
   is rates.Running's read backwards, among the store's consumers not yet paused: taps on declared lanes (lanes in
   reverse rules order), then a HANDS tap, then the running town mix's cards last-in-mix first, then the hands' mix
   last-in-mix first, then standing actions in reverse rules order. So a guard (a share or a tap) and a standing raid

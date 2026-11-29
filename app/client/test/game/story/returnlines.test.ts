@@ -2,7 +2,7 @@
 // the story's clock"; docs/design/opening-screen/one-thing-at-a-time.md, "Coming back"): the return's lines lead as a live step's do, each
 // alone in the story strip for its reading time before what came with it.
 import { install } from "../../fake-dom";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../fixtures/content";
 import type { LogLine, Step } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

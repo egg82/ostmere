@@ -1,7 +1,7 @@
 # Week two: what engineering builds
 
 Week 2, from B8 (the season's turn at save time 168 h) to the end of story day 14: four chapter files. Its design is in
-`content/` (`team/week-two.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what the
+`content/` (`team/designs/week-two.md`, `-numbers.md` and `-lines-brief.md`, never shown to the owner); this file holds only what the
 code needs. Beats are named by id. Sizes: **S** under a day of agent work, **M** a few days, **L** a week or more.
 
 ## The chapters
@@ -113,7 +113,7 @@ Order: 4, 2-3 and 9 first (they change no content); 6-8 and 10 with `day_eight.t
     tried and reverted: with a fixed take no cure is tappable at every shown level and clears in one tap while hurts
     stack (`engine/design/`, "DRAINS", FIT PASS). The self-heal runs at the designed rate through the loader's
     `every_hours`, the chip reads at a quarter through `every`, and the cure drains the store rather than taking a whole
-    input; the store is never drawn: the chip is its face. Numbers: `content/team/week-two-numbers.md`. Retunes of
+    input; the store is never drawn: the chip is its face. Numbers: `content/team/numbers/week-two-numbers.md`. Retunes of
     released ids, Safe under the lock. Fits into: Cards (a drain is an input forgiven at 0), Chips. Accept: the chip
     and fight checks pass; week one's cures gate passes on typical and babysitter.
 11. **A group arrival of four** (**S**, content). An arrival offer whose room's completion joins three lanes and adds
@@ -128,7 +128,7 @@ Order: 4, 2-3 and 9 first (they change no content); 6-8 and 10 with `day_eight.t
     band holds for the chapter's beat; density targets hold on typical; the cap-loss check passes at the chapter's end or
     names the store that fails, with the content's lever applied before any sink is added; per absence at most two
     unlocks; a save rebased from each earlier chapter's end loads and plays on.
-14. **`beats.yaml` and the flat check** (**S**, content and `content/team/flatcheck.py`). The chapters' twin lists, side
+14. **`beats.yaml` and the flat check** (**S**, content and `content/team/tools/flatcheck.py`). The chapters' twin lists, side
     entries SL15-SL21, the spine entries' changed gates (B10, B11, B12) and their `pays`, and the accepted exceptions
     (D-123). Accept: the flat check on the authored order raises nothing for week 2 beyond the accepted exceptions; a
     planted entry with a third turn in a row is flagged.

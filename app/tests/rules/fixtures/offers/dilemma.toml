@@ -1,0 +1,96 @@
+# A test chapter, merged onto the opening alone (tests/rules/offers/test_dilemma_holds.py): an offer whose first answer
+# promises a capped hands build, and a dilemma that tests that promise a little into the build. Keeping it costs a rate;
+# breaking it retires the build, hands the work to another lane and costs that lane's speed. Not story: the ids and
+# words are the tests' own.
+version = 1
+
+[[stores]]
+id = "t_heap"
+label_key = "t_s_heap"
+cap_items = 20
+
+[[lanes]]
+id = "t_crew"
+label_key = "t_l_crew"
+
+[[offers]]
+id = "t_ask"
+text_key = "t_o_ask"
+gate = { test = "after_time", value = 100 }
+
+[[offers.answers]]
+id = "t_ask_mine"
+label_key = "t_a_mine"
+cost_key = "t_a_cost"
+[offers.answers.outcome]
+unlocks = [{ unlock_kind = "card", id = "t_build" }]
+queues = ["t_build"]
+
+[[offers.answers]]
+id = "t_ask_theirs"
+label_key = "t_a_theirs"
+cost_key = "t_a_cost"
+[offers.answers.outcome]
+unlocks = [{ unlock_kind = "card", id = "t_their_build" }]
+starts = ["t_their_build"]
+
+[[offers]]
+id = "t_test"
+text_key = "t_o_test"
+gate = { test = "after_time", value = 200 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answer", id = "t_ask_mine", value = 1 },
+  { test = "at_least", subject_kind = "running", id = "t_build", value = 1 },
+]
+tests = ["t_ask_mine"]
+
+[[offers.answers]]
+id = "t_test_keep"
+label_key = "t_a_keep"
+cost_key = "t_a_cost"
+[offers.answers.outcome]
+modifiers = [{ target = "lane", id = "t_crew", kind = "mul_bp", amount_bp = 9500, source = "t_test_keep" }]
+
+[[offers.answers]]
+id = "t_test_break"
+label_key = "t_a_break"
+cost_key = "t_a_cost"
+breaks = ["t_ask_mine"]
+[offers.answers.outcome]
+unlocks = [{ unlock_kind = "retired", id = "t_build" }, { unlock_kind = "card", id = "t_their_build" }]
+starts = ["t_their_build"]
+modifiers = [{ target = "lane", id = "t_crew", kind = "mul_bp", amount_bp = 9200, source = "t_test_break" }]
+
+[[cards]]
+id = "t_build"
+only_player = "story"
+presentation = "craft"
+label_key = "t_c_build"
+upside_key = "t_up"
+work_s = 600
+cap = 1
+outcome = { stores = [{ store = "t_heap", items = 1 }] }
+
+[[cards]]
+id = "t_their_build"
+lane = "t_crew"
+presentation = "craft"
+label_key = "t_c_their"
+upside_key = "t_up"
+work_s = 600
+cap = 1
+outcome = { stores = [{ store = "t_heap", items = 1 }] }
+
+[text]
+t_up = "what it is for"
+t_s_heap = "Heap"
+t_l_crew = "Crew"
+t_o_ask = "A question"
+t_o_test = "A harder question"
+t_a_mine = "Mine"
+t_a_theirs = "Theirs"
+t_a_keep = "Keep"
+t_a_break = "Break"
+t_a_cost = "takes a little"
+t_c_build = "The build"
+t_c_their = "Their build"

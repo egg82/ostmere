@@ -60,7 +60,7 @@ shipped lines in `day_two.toml` (B4's set especially, which day three follows di
 
 ## Lenses
 
-`python3 content/team/draw_lenses.py day-three-lines --writers 3`:
+`python3 content/team/tools/draw_lenses.py day-three-lines --writers 3`:
 
 | Writer | Lens |
 |---|---|

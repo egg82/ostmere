@@ -49,7 +49,7 @@ from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import daily
 from tests.weekone import verdicts as v1
 from tests.weekone.report import chapter_text, fought
-from tests.weektwo import pacing, verdicts
+from tests.weektwo import pacing, verdicts, weeksix_readout
 from tests.weektwo.routes import (
     NINE_PUSH_ROUTES, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
@@ -88,14 +88,17 @@ def store_units(p: DayTwoPlayer, chapter: Later, store: StoreId) -> float:
 
 def route_text(chapter: str, name: str, p: DayTwoPlayer, days: list[Counter[str]] | None) -> str:
     """A route's readout for one chapter: its spine beats beside their target days, what each absence between its
-    visits opens, each calendar day's arrivals after week one's (`days`, from day nine on), and on typical's day
-    twelve what the late store holds at the ends of days eleven and twelve."""
+    visits opens, each calendar day's arrivals after week one's (`days`, from day nine on), week six's rows
+    (weeksix_readout.py), and on typical's day twelve what the late store holds at the ends of days eleven and twelve."""
     later = verdicts.CHAPTERS[chapter]
     out = [abs_band.summary(name, verdicts.days(p, later), abs_band.load_pace())]
     out += [f"  away {label}: {len(opened)} {opened}" for label, opened in verdicts.absences(p, later)]
     if days is not None:
         out += [f"days after week one's {verdicts.WEEK_ONE_DAYS} with no arrival but lines: "
                 f"{[verdicts.WEEK_ONE_DAYS + d for d in daily.empty_days(days)]}", *daily.lines_of(days)]
+    if chapter in weeksix_readout.CHAPTERS:
+        names = list(verdicts.CHAPTERS)
+        out += weeksix_readout.rows(name, p, verdicts.CHAPTERS[names[names.index(chapter) - 1]], later)
     if chapter == "twelve" and name == "typical":
         out.append(f"{BLOOM} at the end of day eleven {store_units(p, verdicts.ELEVEN, BLOOM):.1f}, "
                    f"of day twelve {store_units(p, verdicts.TWELVE, BLOOM):.1f}")

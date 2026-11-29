@@ -2,7 +2,7 @@
 // card's upside sits on its face, filled from its change_bp, and a card with none shows none.
 import { install } from "../../fake-dom";
 import { pageRig } from "./personrig";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { Content } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { fixtureContent } from "../../../fixtures/content";

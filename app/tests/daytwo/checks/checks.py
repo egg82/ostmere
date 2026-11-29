@@ -1,4 +1,4 @@
-"""Day two's counters and checks on one played route (content/team/day-two.md, "Per visit", "Per absence"), each a
+"""Day two's counters and checks on one played route (content/team/designs/day-two.md, "Per visit", "Per absence"), each a
 pure function of the player's records. Day two's visits run from the one B3 is seen in (its V1, measured from B3's
 showing) to the one B4 is seen in; the readout prints each with day one's counters (tests/dayone/checks/checks.py), marks
 the visit at the edge of written content and each return during a long wait the player chose (long_waits), and lists

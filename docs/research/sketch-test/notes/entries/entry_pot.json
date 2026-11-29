@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "marks", "required": true, "text": ["the marks,", "copied larger"]},
+  {"kind": "study", "id": "rim", "required": true, "text": ["rim, rolled", "over"]},
+  {"kind": "label", "anchor": [320, 236], "text": ["soot, rubbed", "round the edge"]},
+  {"kind": "label", "anchor": [300, 420], "text": ["gate post"]},
+  {"kind": "label", "anchor": [350, 340], "text": ["dent"]}
+]

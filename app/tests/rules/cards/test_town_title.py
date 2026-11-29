@@ -2,22 +2,22 @@
 served on the content, and each names an unlock and a text key the content has."""
 import pytest
 
-from ashfall_app.api.service import Game
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.entries.entries import UnlockEntry
 from ashfall_app.rules.entries.lane_entries import LaneLabelEntry
 from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 
 
 def labelled(o: Opening, label: LaneLabelEntry) -> Opening:
     return o.model_copy(update={"town_later_labels": [*o.town_later_labels, label]})
 
 
-def test_the_town_is_named_once_the_first_families_have_come_and_the_content_serves_it(shipped_opening: Opening):
+def test_the_town_is_named_once_the_first_families_have_come_and_the_content_serves_it(shipped_opening: Opening,
+                                                                                       shipped_ruleset: ShippedRuleset):
     o = shipped_opening
     assert [(x.after.unlock_kind, x.after.id, o.text[x.label_key]) for x in o.town_later_labels] == [("feature", "family_joined", "Town")]
-    served = Game(o, ruleset(o, "test", 1)).content().town_later_labels
+    served = shipped_ruleset.game_of(o).content().town_later_labels
     assert [(x.after.id, x.label_key) for x in served] == [("family_joined", "town_title_town")]
 
 

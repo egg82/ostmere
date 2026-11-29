@@ -1,6 +1,6 @@
 """Day two's made things, warm because the camp made them: her shelter and the woodstack, put together from Farm and
 Fort and Time Fantasy pieces at the scene's 2x, and her bedroll for the nights she sleeps in the open.
-Story spoilers (content/team/day-two.md, Art): never shown to the owner.
+Story spoilers (content/team/designs/day-two.md, Art): never shown to the owner.
 """
 from __future__ import annotations
 

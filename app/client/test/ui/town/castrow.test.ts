@@ -3,7 +3,7 @@
 import { install } from "../../fake-dom";
 import { Catalog } from "../../../src/game/page/catalog";
 import { fixtureContent } from "../../../fixtures/content";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { pageRig } from "./personrig";
 
 install();

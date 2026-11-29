@@ -3,8 +3,8 @@
 // changed to another action drops a running subject that action no longer offers.
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { kindsView, withKinds } from "../../../fixtures/kinds";
-import { townStep } from "../../../fixtures/town";
+import { kindsView, withKinds } from "../../../fixtures/game/condition/kinds";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { CardInfo, Content, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { QUICK_RUNNING, quickRunning, subjectChoices } from "../../../src/game/condition/ruleoffers";

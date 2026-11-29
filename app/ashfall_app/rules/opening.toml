@@ -708,7 +708,7 @@ after_end = true
 when = { test = "at_most", subject_kind = "store", id = "energy", value = 3, release = 6 }
 
 # ---------- text ----------
-# Each line is true in every state it can fire in (content/team/opening-v2.md, "Line moments").
+# Each line is true in every state it can fire in (content/team/designs/opening-v2.md, "Line moments").
 
 [line_kinds]
 l_up_1 = "story"

@@ -1,5 +1,5 @@
 // The game API (app/ashfall_app/api/contract/) behind one narrow interface, so the page runs against the real
-// server or a fixture (fixtures/fixture-api.ts) without knowing which. The server holds the game; the browser's
+// server or a fixture (fixtures/api/fixture-api.ts) without knowing which. The server holds the game; the browser's
 // session cookie names the account, so nothing here carries a state.
 import { reportError, stepHeaders } from "../telemetry";
 import type {

@@ -40,6 +40,8 @@ import pytest
 from _pytest.runner import runtestprotocol
 from pluggy import Result
 
+from tests.plays import PLAY_FIXTURES
+
 CEILING_S = float(os.environ.get("TEST_CEILING_S", "4.0"))
 FIXTURE_CEILING_S = float(os.environ.get("FIXTURE_CEILING_S", str(max(10.0, CEILING_S))))
 HELD: frozenset[str] = frozenset()
@@ -70,6 +72,15 @@ def fixture_too_slow(name: str, wall_s: float) -> bool:
 def timed(item: pytest.Item | None) -> bool:
     """Every test but a whole-game simulation (the `playthrough` marker), which its CI job's timeout budgets."""
     return item is None or item.get_closest_marker("playthrough") is None
+
+
+def guards_fixture(item: pytest.Item | None, name: str) -> bool:
+    """A shared fixture's setup gets a guard of its own for every timed test, and for a playthrough under pytest.ini's
+    guard when the fixture is not a play (tests/plays.py): a play is the test's own cost, but the content a session
+    loads for the first reader is not, and which playthrough reads first changes with the selection."""
+    if timed(item):
+        return True
+    return item is not None and name not in PLAY_FIXTURES and item.get_closest_marker("timeout") is None
 
 
 def charge(item: pytest.Item, seconds: float) -> float:
@@ -114,7 +125,7 @@ def pytest_fixture_setup(fixturedef: pytest.FixtureDef[object]) -> Generator[Non
     if fixturedef.scope == "function":
         yield
         return
-    guarded = Shared.item if Shared.depth == 0 and timed(Shared.item) else None
+    guarded = Shared.item if Shared.depth == 0 and guards_fixture(Shared.item, fixturedef.argname) else None
     if guarded:
         rearm_hang_guard(guarded, FIXTURE_CEILING_S)
     Shared.depth += 1

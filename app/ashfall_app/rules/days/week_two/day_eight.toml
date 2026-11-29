@@ -1,7 +1,7 @@
 # Day eight: week 1's last visit (the long goal shown at G2) and B8, the season's turn at 168 h, through U1-U3, SL15
 # and SL16 to B9, as data merged after day_six.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to
-# the owner. Spec: content/team/week-two.md, "Week 1's last visit" and "Day eight"; numbers:
-# content/team/week-two-numbers.md.
+# the owner. Spec: content/team/designs/week-two.md, "Week 1's last visit" and "Day eight"; numbers:
+# content/team/numbers/week-two-numbers.md.
 version = 1
 end_feature = "b9"
 
@@ -856,7 +856,7 @@ e_ashrat_title = "rats"
 e_crow_title = "crows"
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-eight routes give each line its states and the writers'
-# pick lands (content/team/week-two-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any shipping
+# pick lands (content/team/briefs/week-two-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any shipping
 # release: replace each value, never the marker's spelling.
 l_ring_scored = "lucy drags a stick through the ash in a wide circle. no word."
 store_stakes = "stakes"

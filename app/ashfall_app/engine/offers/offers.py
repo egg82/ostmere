@@ -3,7 +3,7 @@ only-growing unlocks (shown, answered, which answer). Semantics: design/people/t
 from dataclasses import dataclass
 
 from ..cards.cards import Outcome
-from ..core.ids import AnswerId, KindId, OfferId, RoleId
+from ..core.ids import AnswerId, CardId, KindId, OfferId, RoleId
 
 
 @dataclass(frozen=True)
@@ -25,3 +25,6 @@ class OfferDef:
     answers: tuple[AnswerDef, ...]
     kind: KindId | None = None
     """The group of offers this one belongs to; every offer of a kind has the same roles."""
+    holds: tuple[CardId, ...] = ()
+    """The work a dilemma holds while it is open (shown, not answered): none of these cards' work moves and a tap of
+    one is not ready until the offer is answered (design/offers/dilemma-holds.txt, "DILEMMA HOLDS")."""

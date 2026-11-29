@@ -12,7 +12,7 @@ from .dropping import Gone, dropped_save
 from ..core.errors import StateFormatError
 from ..cards.full import is_full_pause
 from ..unlocks.gates import store_cap
-from ..loop.handlers import Emit, ignore
+from ..loop.handlers import Emit, ignore, stop_stalled
 from ..core.ids import CardId, IdKind, SkillId
 from ..core.index import index
 from ..loop.instant import resolve_instant
@@ -33,7 +33,7 @@ def rebase(text: str, rules: Rules) -> Save:
     """The save `text` holds, under `rules`: decode(text, rules) when it was written under them; otherwise upgraded,
     what these rules lack dropped, reshaped and its instant resolved with evaluation (engine/design/, "Rebase").
     StateFormatError for a text no encode gave."""
-    return _rebased(text, rules, ignore)[1]
+    return rebased(text, rules, ignore)[1]
 
 
 def rebase_logged(text: str, rules: Rules) -> Step:
@@ -41,11 +41,11 @@ def rebase_logged(text: str, rules: Rules) -> Step:
     order's latch that the instant turned, a rule an outcome installed included: design/people/townsfolk.txt, "Rebase" in part
     "TOWNSFOLK, INSTALLED RULES AND OFFERS") and how many ids of each kind it dropped."""
     lines, emit = recorder()
-    before, after, gone = _rebased(text, rules, emit)
+    before, after, gone = rebased(text, rules, emit)
     return Step(after, numbered(lines), rule_changes=rule_changes(before, after, rules), dropped=gone.counts())
 
 
-def _rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
+def rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
     """The save before step 6 (the reshaped save, or the decoded one), the result, and what was dropped."""
     envelope = _read(text)
     if envelope.get("format") == FORMAT and envelope.get("rules") == rules_digest(rules):
@@ -56,7 +56,8 @@ def _rebased(text: str, rules: Rules, emit: Emit) -> tuple[Save, Save, Gone]:
     work_s = {CardId(c.id): c.work_s for c in manifest.cards}
     shaped = _reshape(dropped_save(save, gone, rules), rules, dict(zip(manifest.chips, zip(save.chips, save.chips_seen))),
                       dict(zip(manifest.triggers, save.fired)), work_s)
-    return shaped, resolve_instant(rebuild(shaped, rules), rules, [], True, emit), gone
+    stalled, _ = stop_stalled(rebuild(shaped, rules), rules, False)
+    return shaped, resolve_instant(stalled, rules, [], True, emit), gone
 
 
 def _read(text: str) -> dict[str, Json]:

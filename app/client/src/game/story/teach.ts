@@ -1,4 +1,4 @@
-// Day one's teaching cues, taught by need (decisions.md, "Taught by need"; content/team/day-one.md, V2 and V3), read
+// Day one's teaching cues, taught by need (decisions.md, "Taught by need"; content/team/designs/day-one.md, V2 and V3), read
 // off the view and the content only:
 // - switching mixes: a build waits on a store nothing at work makes (its blocker has no ready time), and a saved mix
 //   that makes it could run instead (the strip's Mixes list), or else the running mix could take its maker (Edit); the

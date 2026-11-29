@@ -21,6 +21,7 @@ from ..modifiers.modifiers import (
 )
 from ..mixes.mixruns import mix_entries, mix_gains, town_entries
 from ..cards.requires import first_unmet
+from ..offers.holds import hold
 from ..core.rules import Rules, StandingDef
 from .sides import costs, makes, touching
 from ..core.state import Save
@@ -271,4 +272,6 @@ def _tap_run(save: Save, rules: Rules, card: CardId, paused_on: StoreId | None,
     if paused_on is not None:
         return Run(RunKind.PAUSED, 0, 1, paused_on, speed=speed)
     unmet = first_unmet(save, rules, index(rules).cards[card])
-    return Run(RunKind.FULL, speed=speed) if unmet is None else Run(RunKind.WAITING, 0, 1, None, unmet, speed=speed)
+    if unmet is None and hold(save, rules, card) is None:
+        return Run(RunKind.FULL, speed=speed)
+    return Run(RunKind.WAITING, 0, 1, None, unmet, speed=speed)

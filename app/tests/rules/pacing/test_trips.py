@@ -17,6 +17,7 @@ from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.people.player_checks import check_player_only
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.pacing.growth import runaway
+from tests.shipped_ruleset import ShippedRuleset
 from tests.rules.play.readouts.blank_levels import mixed_skills, top_level, unmarked_levels
 from tests.rules.pacing.test_level_pays import unpaid_markers
 from tests.rules.pacing.test_second_skill import rows
@@ -26,9 +27,9 @@ TRIP, TWIN, COUNT, ORE, RELIC = CardId("t_trip"), CardId("t_scout_trip"), StoreI
 H = 3600
 
 
-def loaded(shipped: Opening, old: str = "", new: str = "", count: int = 1,
+def loaded(shipped: ShippedRuleset, old: str = "", new: str = "", count: int = 1,
            more: tuple[tuple[str, str, int], ...] = ()) -> tuple[Opening, Rules]:
-    top = top_level(to_rules(shipped))
+    top = top_level(shipped.rs.rules)
     text = FIXTURE.read_text()
     for a, b, n in ((old, new, count), *more) if old else more:
         assert text.count(a) == n, f"anchor is not unique: {a!r}"
@@ -36,13 +37,13 @@ def loaded(shipped: Opening, old: str = "", new: str = "", count: int = 1,
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / FIXTURE.name
         path.write_text(text.replace("\n[text]\n", "\n" + rows(top) + "\n[text]\n", 1))
-        o = merge_chapters(shipped, (path,))
+        o = merge_chapters(shipped.opening, (path,))
     return o, to_rules(o)
 
 
 @pytest.fixture(scope="module")
-def shipped_plus(shipped_opening: Opening) -> tuple[Opening, Rules]:
-    return loaded(shipped_opening)
+def shipped_plus(shipped_ruleset: ShippedRuleset) -> tuple[Opening, Rules]:
+    return loaded(shipped_ruleset)
 
 
 def test_the_trip_its_twin_and_the_finds_on_the_count_load_and_pass_every_check(shipped_plus: tuple[Opening, Rules]):
@@ -57,9 +58,9 @@ def test_the_skill_checks_cover_the_new_row_from_the_trips_first_card(shipped_pl
     assert unpaid_markers(o, rules) == [] and runaway(rules) == [] and unmarked_levels(o, rules) == []
 
 
-def test_a_row_left_short_of_the_top_is_found_for_the_trips_skill(shipped_opening: Opening):
-    top = top_level(to_rules(shipped_opening))
-    o, rules = loaded(shipped_opening, old='t_pays_lore = "faster"', new='t_pays_lore = "faster"')
+def test_a_row_left_short_of_the_top_is_found_for_the_trips_skill(shipped_ruleset: ShippedRuleset):
+    top = top_level(shipped_ruleset.rs.rules)
+    o, rules = loaded(shipped_ruleset, old='t_pays_lore = "faster"', new='t_pays_lore = "faster"')
     short = o.model_copy(update={"skills": [s.model_copy(update={"levels": s.levels[:-1]}) if s.id == "t_lore" else s
                                             for s in o.skills]})
     assert unmarked_levels(o, rules) == [] and unmarked_levels(short, rules) == [f"t_lore {top}"]
@@ -71,16 +72,16 @@ def test_a_twin_adding_the_same_to_the_count_passes_the_player_only_check(shippe
     check_player_only(o)
 
 
-def test_a_twin_adding_something_else_to_the_count_fails_the_player_only_check(shipped_opening: Opening):
+def test_a_twin_adding_something_else_to_the_count_fails_the_player_only_check(shipped_ruleset: ShippedRuleset):
     twin = 'outcome = { stores = [{ store = "t_ore", items = 1 }, { store = "t_trips", items = 1 }] }\ntwin_of'
     with pytest.raises(ValueError, match="card t_scout_trip: adds to a tally store differently from its twin_of t_trip"):
-        loaded(shipped_opening, old=twin, new=twin.replace('"t_trips", items = 1', '"t_trips", items = 2'))
+        loaded(shipped_ruleset, old=twin, new=twin.replace('"t_trips", items = 1', '"t_trips", items = 2'))
 
 
-def test_a_twin_leaving_the_count_out_fails_the_player_only_check(shipped_opening: Opening):
+def test_a_twin_leaving_the_count_out_fails_the_player_only_check(shipped_ruleset: ShippedRuleset):
     twin = 'outcome = { stores = [{ store = "t_ore", items = 1 }, { store = "t_trips", items = 1 }] }\ntwin_of'
     with pytest.raises(ValueError, match="adds to a tally store differently"):
-        loaded(shipped_opening, old=twin, new=twin.replace(', { store = "t_trips", items = 1 }', ""))
+        loaded(shipped_ruleset, old=twin, new=twin.replace(', { store = "t_trips", items = 1 }', ""))
 
 
 NO_SCOUT = ("value = 100 }", "value = 999999 }")
@@ -98,9 +99,9 @@ def value(s: Save, store: StoreId) -> int:
 
 
 @pytest.fixture(scope="module")
-def without_scout(shipped_opening: Opening) -> Rules:
+def without_scout(shipped_ruleset: ShippedRuleset) -> Rules:
     """The same chapter with the scout arriving long after every probe below."""
-    return loaded(shipped_opening, *NO_SCOUT)[1]
+    return loaded(shipped_ruleset, *NO_SCOUT)[1]
 
 
 def count_segment(s: Save, r: Rules, at: int) -> Segment:
@@ -160,10 +161,10 @@ def test_a_trip_whose_materials_sit_at_their_caps_keeps_running_and_counting(shi
     assert value(s, ORE) == 5 * QUANTITY_SCALE, "the ore stayed at its cap"
 
 
-def test_without_a_count_store_the_same_trip_pauses_full(shipped_opening: Opening):
+def test_without_a_count_store_the_same_trip_pauses_full(shipped_ruleset: ShippedRuleset):
     """The control: the trip's outcome holds the ore alone, which is at its cap, so every output is full and it pauses."""
     count = ', { store = "t_trips", items = 1 }'
     finds = ('id = "t_trips", value =', 'id = "t_ore", value =', 2)
-    _, r = loaded(shipped_opening, old=count, new="", count=2, more=(finds,))
+    _, r = loaded(shipped_ruleset, old=count, new="", count=2, more=(finds,))
     s = advance(hands_trip(r, BP), r, 200 + 5 * 600)
     assert next(c for c in view(s, r).cards if c.card == TRIP).run == RunKind.PAUSED

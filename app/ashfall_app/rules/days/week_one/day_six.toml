@@ -1,6 +1,6 @@
 # Day six: from B7 through story day 7 (morning 7, the first hunts, the pelts, dusk 7 on the calendar) to night 7, the
 # end of week 1, as data merged after b7.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner.
-# Spec: content/team/days-four-to-seven.md, "Day six"; numbers: content/team/days-four-to-seven-numbers.md. In
+# Spec: content/team/designs/days-four-to-seven.md, "Day six"; numbers: content/team/numbers/days-four-to-seven-numbers.md. In
 # schema.IN_WRITING until its lines are written (days-four-to-seven plan, item 8).
 version = 1
 end_feature = "still_end"
@@ -410,7 +410,7 @@ l_camp_12 = "level"
 l_echo_o_pelt_keep = "the sacking has taken the damp, and the ground under it is dry."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-six routes give each line its states and the writers'
-# pick lands (content/team/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
+# pick lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
 # shipping release: replace each value, never the marker's spelling.
 store_dawn_7 = "dawn"
 action_dawn_7 = "Dawn"
