@@ -1,7 +1,7 @@
 """FORMAT 10: a chip's off lines take turns (engine design/core/core.txt, "Chips"). Save.chips_seen counts, 0 before the chip
 first shows and then 1 plus the off lines it has said; each hide says the next draw of a shuffle bag over off_lines,
 each line once a round and none twice in a row. UPGRADES[9] turns the flags into counts. The bag is the page's own
-draw (client/src/game/ledger/fights.ts, bagged): client/fixtures/bag_cases.json holds draws taken from it."""
+draw (client/src/game/ledger/fights.ts, bagged): client/fixtures/cases/bag_cases.json holds draws taken from it."""
 import json
 from pathlib import Path
 
@@ -17,7 +17,7 @@ from tests.format8 import as_format_9
 
 E, R, TIRED, DRAIN = StoreId("e"), CardId("rest"), ChipId("tired"), ActionId("drain")
 OFF = tuple(LineKey(f"tired.off{i}") for i in range(6))
-CASES = Path(__file__).resolve().parents[3] / "client" / "fixtures" / "bag_cases.json"
+CASES = Path(__file__).resolve().parents[3] / "client" / "fixtures" / "cases" / "bag_cases.json"
 
 
 def world(off: tuple[LineKey, ...] = OFF) -> Rules:

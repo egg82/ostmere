@@ -4,10 +4,10 @@
 // lessons setting turns them all off; on again, a save's lessons go on from what it keeps.
 import { fakeDocument, install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { journalView, NOTE_B, NOTES_A } from "../../../fixtures/journal";
-import { prestigeStep } from "../../../fixtures/prestige";
+import { journalView, NOTE_B, NOTES_A } from "../../../fixtures/game/book/journal";
+import { prestigeStep } from "../../../fixtures/game/skills/prestige";
 import { fixtureStep } from "../../../fixtures/steps";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { GameApi } from "../../../src/api/api";
 import type { NewSave, Opened, SavePresentation, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

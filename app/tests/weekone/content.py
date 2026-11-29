@@ -24,7 +24,7 @@ SIX = Landings(
     {"A27": ("b7_stand",), "A30": ("sit_fire_7",), "G2": ("sit_fire_7",)}, {"SL14": ("pelt_bedding", 6)},
     {"SL13": OfferId("o_pelt")})
 
-ANSWERS = (*c3.ANSWERS, (OfferId("o_pair"), AnswerId("o_pair_room")))
+ANSWERS = (*c3.ANSWERS, (OfferId("o_pair"), AnswerId("o_pair_room")), (OfferId("o_pair_pot"), AnswerId("o_pair_pot_bay")))
 """Each arrival offer and the answer a route that lets newcomers stay gives; the kind's rule takes the role of the first."""
 TRACK_STONES = Trip(c3.TRACK, STONES)
 STONE_DAMP = Trip(HAND_ON_STONE, c3.DAMP_WOOD, share_bp=2500, reserve_for=(c3.DRYING,))

@@ -1,5 +1,5 @@
 // A rule on a count or a level, written in the full condition editor and read back (docs/design/opening-screen/rules-tab.md,
-// "The condition editor"): each case of fixtures/subject_cases.json is picked under When, stepped and added; the set_orders it sends holds exactly the case's condition (the shape the engine accepts:
+// "The condition editor"): each case of fixtures/cases/subject_cases.json is picked under When, stepped and added; the set_orders it sends holds exactly the case's condition (the shape the engine accepts:
 // tests/api/cards/test_subject_rules_wire.py runs the same cases through the engine); the Rules tab then draws the rule in the
 // case's words, and Change opens it on the same subject and number.
 import { readFileSync } from "node:fs";
@@ -14,7 +14,7 @@ import { RulesTab } from "../../../../src/ui/rules/rules";
 install();
 
 interface Case { name: string; pick: string; steps: number; when: Condition; words: string }
-const { cases } = JSON.parse(readFileSync("fixtures/subject_cases.json", "utf8")) as { cases: Case[] };
+const { cases } = JSON.parse(readFileSync("fixtures/cases/subject_cases.json", "utf8")) as { cases: Case[] };
 if (cases.length < 3) throw new Error(`only ${cases.length} cases read`);
 
 function expect(label: string, got: unknown, want: unknown): void {

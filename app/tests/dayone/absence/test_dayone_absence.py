@@ -16,7 +16,7 @@ from tests.dayone.conftest import PLAY_TIMEOUT_S
 from tests.rules.play.playthrough import opening, opening_rules
 
 Run = list[absence.Point]
-CASES = Path(__file__).resolve().parents[3] / "client" / "fixtures" / "arrival_cases.json"
+CASES = Path(__file__).resolve().parents[3] / "client" / "fixtures" / "cases" / "arrival_cases.json"
 """The page's rules as cases, shared with client/test/game/book/arrivalcases.test.ts: either side drifting fails its own test."""
 
 

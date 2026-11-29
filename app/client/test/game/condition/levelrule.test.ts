@@ -5,7 +5,7 @@ import { fixtureContent, Q } from "../../../fixtures/content";
 import { buildRule, readRule, ruleWhen, valid, type StoreRule } from "../../../src/game/condition/storerule";
 import { conditionWords } from "../../../src/game/rules/orders";
 import { Catalog } from "../../../src/game/page/catalog";
-import { withHurtChip } from "../../../fixtures/fights";
+import { withHurtChip } from "../../../fixtures/game/cards/fights";
 import { fixtureStep } from "../../../fixtures/steps";
 
 function expect(label: string, got: unknown, want: unknown): void {

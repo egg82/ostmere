@@ -27,6 +27,8 @@ MAP
       over              optional: the id of another place on the same cell. The place is drawn as a small stamp on that
                         place's stamp (one place over each at most); the only way two places hold one cell. Several
                         places may share a reveal, so one outcome reveals them together.
+    [place_stamps]      optional, in a later chapter: by place id, a list of {kind, after} added after the stamps the
+                        place already has.
 
   The opening's checks (each naming the place, never text):
     - a place with no reveal, or a stamp outside the set: refused by the shape.
@@ -38,6 +40,7 @@ MAP
       entry that nothing adds: refused, naming the place.
     - a stamps entry of a kind outside the set, or whose `after` is of a kind outside a reveal's, names an unknown id,
       or is of a kind other than entry that nothing adds: refused, naming the place.
+    - a place_stamps entry naming no place, or a kind or after refused as a stamps entry is: refused, naming the place.
     - an over naming no place, a place on another cell, a place that is itself over, or one a second place already sits
       on; a place cannot be over the town: refused, naming the place.
     - an at outside the reach: refused.

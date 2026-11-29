@@ -1,8 +1,8 @@
 // The Journal (contract/town/journal.txt, "JOURNAL", acceptance 6 to 11), run against the Book's journal page on the fixture
-// journal (fixtures/journal.ts): its button in the Book and the dots, the numbers in the fight card's words, nothing sent until the
+// journal (fixtures/game/book/journal.ts): its button in the Book and the dots, the numbers in the fight card's words, nothing sent until the
 // sheet closes and then one presentation write, the seeded layout, and the journal's lesson.
 import { ALL, catalog, expect, fire, KEPT, requests, rig, stepWith, text } from "../book/journalrig";
-import { NOTE_B, NOTES_A } from "../../../fixtures/journal";
+import { NOTE_B, NOTES_A } from "../../../fixtures/game/book/journal";
 import { oddsOf } from "../../../src/game/ledger/fights";
 import { layoutOf } from "../../../src/game/book/journal";
 import { JOURNAL, JOURNAL_NUMBERS } from "../../../src/game/lessons/lessons";

@@ -3,7 +3,7 @@
 // itself gets no cue; and a tap of a short need two cards in play make lights both, the choice of what to smoke.
 import { install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { dayOneStep } from "../../../../fixtures/dayone";
+import { dayOneStep } from "../../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../../fixtures/content";
 import type { Card, Mix, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";

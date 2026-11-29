@@ -2,7 +2,7 @@
 // cards are offered only as that lane's tasks (its row's Change, the rule editor).
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { dayTwoStep } from "../../../fixtures/daytwo";
+import { dayTwoStep } from "../../../fixtures/game/story/daytwo";
 import { NewMarks } from "../../../src/game/lessons/marks";
 import { Cards } from "../../../src/ui/cards/cards";
 import { Completed } from "../../../src/ui/book/completed";

@@ -53,7 +53,7 @@ def handle(save: Save, rules: Rules, event: Event, emit: Emit = ignore,
         after, changed, links = _completed(save, rules, CardId(event.subject), emit, room)
     else:
         after, changed = _dispatch(save, rules, event, emit, landing)
-    after, changed = _stop_stalled(after, rules, changed)
+    after, changed = stop_stalled(after, rules, changed)
     return after, changed, links
 
 
@@ -71,7 +71,7 @@ def landing_cards(save: Save, rules: Rules, events: Iterable[Event]) -> frozense
     return frozenset(found)
 
 
-def _stop_stalled(save: Save, rules: Rules, changed: bool) -> tuple[Save, bool]:
+def stop_stalled(save: Save, rules: Rules, changed: bool) -> tuple[Save, bool]:
     """A tap holds the hands only while its card moves: one whose work rate is 0 ends, interrupted."""
     for ls in save.lanes:
         if ls.card is not None and ls.card in tapped_cards(save, rules) and work_segment(save, ls.card).rate <= 0:

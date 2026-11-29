@@ -3,7 +3,7 @@
 // have entries, Story first; under Story, the chapter's figures as rows and a stretch's counts of the other filters, each
 // opening its filter; each line over its cause.
 import { install } from "../../fake-dom";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureStep } from "../../../fixtures/steps";
 import { fixtureContent, Q } from "../../../fixtures/content";
 import type { Chapter, LogLine, Offer } from "../../../src/api/types";

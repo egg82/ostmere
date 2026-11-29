@@ -29,11 +29,11 @@ one, or a base without keys, gets the smoke instead: the day-eight plays of the 
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
 `playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
 dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. A red
-nightly holds the next release (`release` fails while the last completed nightly on `main` failed), unless it is red
-only because readouts differ: each readout job records whether its tests passed and which readouts changed
-(`.github/actions/readout-verdict`), `ci-ok` turns those into `readouts_only` (`app/tools/nightly_verdict.py`; a job with
-no verdict or a failed test is a real failure), and the nightly's `refresh-readouts` job uploads the `nightly-verdict`
-`release` reads and opens one pull request with the pulled files from a branch named for the run
+nightly holds the next release: `release` holds only while the last completed nightly on `main` failed (a failed test
+or a failed refresh push). A readout that differs never fails a job on any event: each readout job records which
+readouts changed (`.github/actions/readout-verdict`), `ci-ok` turns those into `drift` (`app/tools/nightly_verdict.py`),
+and when the nightly's full run is green and `drift` is true, `refresh-readouts` pulls them and opens one pull request
+from a branch named for the run
 (`bot/readout-refresh-<run id>`), closing any older refresh pull request: GITHUB_TOKEN may not update a branch in a way
 that changes workflow files, so a force-push over an older branch fails once main's workflows have moved. That pull
 request is made with GITHUB_TOKEN, so it runs no CI until the orchestrator closes and reopens it. Otherwise dispatch Nightly on
@@ -79,8 +79,8 @@ calls a model.
 A readout that differs from its committed text is uploaded as a `readouts-new-*` artifact by the job that played it
 (`.github/actions/readout-differs`, `app/tools/nightly_verdict.py report`). On a pull request or a push to `main` the job
 stays green: the files and the pull command are listed in the job summary, and the orchestrator reads the diff before
-merging (a push that failed would hold the release until the nightly's refresh merged). In the nightly and a manual
-dispatch the same step fails the job, which is what starts the refresh pull request. A failed test fails the job on every event.
+merging. The step lists the readouts and
+never fails the job, on every event. A failed test fails the job on every event.
 `python -m tools.readouts_pull <run-id>` (from `app/`) copies a run's readouts into `app/tests/readouts/`.
 Pull requests do not commit readouts and nothing refreshes them locally: the nightly refreshes main's in its own pull
 request, so they lag by up to a day. A default pull request produces the readouts of the chapters it touches; tests that
@@ -212,7 +212,10 @@ suite still runs in seconds.
   (class/module/package/session) fixture, timed on its own by name and taken out of the test's charge. HELD and
   HELD_FIXTURES start and stay empty. Wall clock, because setup and waiting are what a person waits on: the CPU-only gate
   it replaced timed the call alone, and speed commits moved cost into fixtures where nothing measured it. Tests marked
-  `playthrough`, and the plays they set up, are budgeted by their CI job's timeout instead. pytest.ini's `timeout = 6`
+  `playthrough`, and the plays they set up, are budgeted by their CI job's timeout instead. A shared fixture that is
+  not a play (not a name a conftest gives `mark_plays`) is still guarded on its own under the hang guard, as it is for a
+  timed test, so the content a session's first reader loads is not charged to that playthrough
+  (`app/tests/rules/conftest.py`, `the_opening_loaded`). pytest.ini's `timeout = 6`
   is the hang guard above the budget. A test over the 4 s ceiling is timed once more in the same worker
   (`pytest_runtest_protocol` in `time_gate.py`); it fails only if over again, otherwise it passes and the summary
   section "time gate: slow once" names it. Ceilings and held lists are unchanged; a first timing that trips the 6 s
@@ -220,6 +223,11 @@ suite still runs in seconds.
 - **Content loads once per test process** (`app/tests/content_cache.py`, installed by `app/tests/conftest.py`):
   `load_opening` is memoised on path, chapters and a digest of the files' bytes, and each caller gets a deep copy, so
   a test pays one load per distinct set per process, never one per test. The production loader is untouched.
+- **An edit test never re-merges every chapter over its edit.** A test that edits the opening loads it alone
+  (`alone`, `app/tests/rules/play/opening/test_opening_loader.py`): the loader checks the opening as a whole game, structure
+  and content, before any chapter merges. A plant that only adds entries is a test chapter of its own merged onto
+  `shipped_opening` (`merge_chapters`), so the whole content is checked with it once. A prefix of the shipped chapters
+  is not a whole game (a later chapter may hold what an earlier one's stake needs), so neither form truncates the chain.
 - **Time never comes from the wall in a test**: a timeout, lease or retry takes an injected clock
   (`app/tests/fake_clock.py`) or a tiny timeout, and an unreachable dependency is a fake that fails at once. The one
   real wait kept is db/test_failover's silent-host smoke test (libpq times the connect itself), at a 1 s URL timeout.
