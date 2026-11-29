@@ -1,5 +1,6 @@
 """A promise is broken only by a choice (decisions/principles.md, "A promise is broken only by a choice, never by a
-clock"). A promise is an answer that queues the player's own work. A dilemma is an offer that names it in `tests` and
+clock"). A promise is an answer the content marks `promise`, which queues the player's own work. A dilemma is an offer
+that names it in `tests` and
 sets it against something else the player values; its answers either keep it or, in `breaks`, give it up.
 
 `check_promises` runs in the loader. `unread_promises` is a finding for the held gate (tests/rules/checks/test_promise_gate.py),
@@ -15,8 +16,8 @@ if TYPE_CHECKING:
 
 
 def promises(o: "Opening") -> dict[str, list[str]]:
-    """Each answer that queues the player's own work, with the cards it queues."""
-    return {a.id: list(a.outcome.queues) for x in o.offers for a in x.answers if a.outcome.queues}
+    """Each answer marked `promise`, with the cards it queues."""
+    return {a.id: list(a.outcome.queues) for x in o.offers for a in x.answers if a.promise}
 
 
 def unread_promises(o: "Opening") -> list[str]:
@@ -31,11 +32,14 @@ def _has(conds: list[ConditionEntry], test: str, kind: str, id_: str, value: int
 
 
 def check_promises(o: "Opening") -> None:
-    """Fails, naming the offer, for a dilemma that tests what is no promise, does not require the
-    promise made and its work running, has no answer that keeps and one that breaks, prices an answer by nothing it
-    names, or breaks without retiring the queued work; and, naming the trigger, for a payoff of a promise that does not
-    also require it not broken."""
+    """Fails, naming the answer, for a promise that queues no work; naming the offer, for a dilemma that tests what is no
+    promise, does not require the promise made and its work running, has no answer that keeps and one that breaks,
+    prices an answer by nothing it names, or breaks without retiring the queued work; and, naming the trigger, for a
+    payoff of a promise that does not also require it not broken."""
     made = promises(o)
+    for p, cards in made.items():
+        if not cards:
+            fail(f"answer {p}", "is a promise but queues no work")
     for x in o.offers:
         where = f"offer {x.id}"
         for a in x.answers:
@@ -55,7 +59,7 @@ def check_promises(o: "Opening") -> None:
 def _check_dilemma(x: "OfferEntry", made: dict[str, list[str]], where: str) -> None:
     for p in x.tests:
         if p not in made:
-            fail(where, f"tests {p}, which is not an answer that queues work")
+            fail(where, f"tests {p}, which is not a promise")
         if not _has(x.requires, "at_least", "unlocked", p, 1, "answer"):
             fail(where, f"tests {p} but does not require it given")
         for card in made[p]:
