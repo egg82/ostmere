@@ -11,7 +11,7 @@ from ashfall_app.rules.checks.text.ui_keys import UI_KEYS
 from ashfall_app.rules.expand.camp_convert import camp_lands
 from ashfall_app.rules.expand.convert import camp_trigger_id
 from ashfall_app.rules.entries.chip_entries import ChipEntry
-from ashfall_app.rules.schema import OPENING, load_opening, to_rules
+from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from tests.rules.play.playthrough import opening, opening_rules
 
 TEXT = OPENING.read_text()
@@ -23,6 +23,13 @@ def broken(tmp_path: Path, old: str, new: str) -> Path:
     path = tmp_path / "opening.toml"
     path.write_text(TEXT.replace(old, new))
     return path
+
+
+def alone(path: Path) -> Opening:
+    """An edited opening, loaded by itself. The loader checks the opening alone as a whole game, structure and content,
+    before any chapter merges, so that is where a claim about the opening's own file is decided; re-merging every chapter
+    over the edit would cost a full load that grows with each one."""
+    return load_opening(path, ())
 
 
 def test_the_shipped_file_loads_and_its_rules_are_valid():
@@ -44,7 +51,7 @@ def test_the_same_file_gives_equal_rules_and_one_digest(two_loads: tuple[Rules, 
 
 def test_a_control_edit_still_loads(tmp_path: Path):
     """The harness can pass: a harmless change (a longer label) loads, so the failures below are the rule's doing."""
-    load_opening(broken(tmp_path, 'c_rest = "Rest"', 'c_rest = "Rest a while"'))
+    alone(broken(tmp_path, 'c_rest = "Rest"', 'c_rest = "Rest a while"'))
 
 
 def test_authoring_units_become_the_engines_fixed_point():
@@ -92,7 +99,7 @@ def test_every_hands_card_fills_the_camp_and_no_other_card_does(chapters: tuple[
 ])
 def test_an_unknown_field_fails_the_load(tmp_path: Path, old: str, new: str):
     with pytest.raises(ValueError, match="extra|bogus|colour|Extra"):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 @pytest.mark.parametrize("old,new", [
@@ -119,7 +126,7 @@ def test_an_unknown_field_fails_the_load(tmp_path: Path, old: str, new: str):
 ])
 def test_a_key_missing_from_text_fails_the_load(tmp_path: Path, old: str, new: str):
     with pytest.raises(ValueError, match="nope"):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 @pytest.mark.parametrize("old,new,why", [
@@ -132,7 +139,7 @@ def test_a_key_missing_from_text_fails_the_load(tmp_path: Path, old: str, new: s
 ])
 def test_an_order_offer_a_cap_modifier_and_a_held_level_are_checked(tmp_path: Path, old: str, new: str, why: str):
     with pytest.raises(ValueError, match=why):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 @pytest.mark.parametrize("old,new,why", [
@@ -144,12 +151,12 @@ def test_an_order_offer_a_cap_modifier_and_a_held_level_are_checked(tmp_path: Pa
 ])
 def test_a_chip_says_its_cost_and_is_drawn_while_it_costs(tmp_path: Path, old: str, new: str, why: str):
     with pytest.raises(ValueError, match=why):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 def test_a_template_holding_a_digit_fails_the_load(tmp_path: Path):
     with pytest.raises(ValueError, match="holds a digit"):
-        load_opening(broken(tmp_path, '"ui.rate.per_minute" = "{n}/min"', '"ui.rate.per_minute" = "{n}/1min"'))
+        alone(broken(tmp_path, '"ui.rate.per_minute" = "{n}/min"', '"ui.rate.per_minute" = "{n}/1min"'))
 
 
 @pytest.mark.parametrize("old,new,match", [
@@ -162,21 +169,21 @@ def test_an_order_card_not_watching_its_own_store_fails_the_load(tmp_path: Path,
     """The page words every order card as a level on its store, so `when` is on that store; an at_least card is the
     rule for a rising line and so must tap a card that takes the store (forage makes roots, so it cannot be)."""
     with pytest.raises(ValueError, match=match):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 @pytest.mark.parametrize("key", UI_KEYS)
 def test_a_missing_fixed_ui_key_fails_the_load(tmp_path: Path, key: str):
     line = next(ln for ln in TEXT.splitlines() if ln.startswith(f'"{key}" = '))
     with pytest.raises(ValueError, match="missing the fixed key"):
-        load_opening(broken(tmp_path, line + "\n", ""))
+        alone(broken(tmp_path, line + "\n", ""))
 
 
 def test_an_end_feature_nothing_unlocks_fails_the_load(tmp_path: Path):
     path = broken(tmp_path, '[[features]]\nid = "book"\n', '[[features]]\nid = "orphan"\n\n[[features]]\nid = "book"\n')
     path.write_text(path.read_text().replace('end_feature = "keeps_going"', 'end_feature = "orphan"'))
     with pytest.raises(ValueError, match="no card or trigger unlocks"):
-        load_opening(path)
+        alone(path)
 
 
 def test_the_first_mix_name_is_a_valid_mix_id():
@@ -191,7 +198,7 @@ def test_the_first_mix_name_is_a_valid_mix_id():
 ])
 def test_a_first_mix_that_cannot_be_a_mix_fails_the_load(tmp_path: Path, old: str, new: str, match: str):
     with pytest.raises(ValueError, match=match):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 @pytest.mark.parametrize("old,new,match", [
@@ -201,12 +208,12 @@ def test_a_first_mix_that_cannot_be_a_mix_fails_the_load(tmp_path: Path, old: st
 ])
 def test_a_camp_that_does_not_add_up_fails_the_load(tmp_path: Path, old: str, new: str, match: str):
     with pytest.raises(ValueError, match=match):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 def test_a_fraction_that_does_not_divide_exactly_fails_the_load(tmp_path: Path):
     with pytest.raises(ValueError, match="divide exactly"):
-        load_opening(broken(tmp_path, 'outcome = { stores = [{ store = "stones", items = 1 }] }',
+        alone(broken(tmp_path, 'outcome = { stores = [{ store = "stones", items = 1 }] }',
                             'outcome = { stores = [{ store = "stones", items = 1, every = 7 }] }'))
 
 
@@ -215,7 +222,7 @@ def fraction_rules(tmp_path_factory: pytest.TempPathFactory) -> Rules:
     """The file with scavenge's stone split in three, loaded and converted."""
     path = broken(tmp_path_factory.mktemp("fraction"), 'outcome = { stores = [{ store = "stones", items = 1 }] }',
                   'outcome = { stores = [{ store = "stones", items = 1, every = 3 }] }')
-    return to_rules(load_opening(path))
+    return to_rules(alone(path))
 
 
 def test_a_fraction_that_divides_exactly_loads(fraction_rules: Rules):
@@ -243,23 +250,23 @@ def test_a_fraction_that_divides_exactly_loads(fraction_rules: Rules):
 ])
 def test_a_dangling_or_malformed_reference_fails_the_load(tmp_path: Path, old: str, new: str, match: str):
     with pytest.raises(ValueError, match=match):
-        load_opening(broken(tmp_path, old, new))
+        alone(broken(tmp_path, old, new))
 
 
 def test_a_duplicate_id_fails_the_load(tmp_path: Path):
     with pytest.raises(ValueError, match="duplicate id"):
-        load_opening(broken(tmp_path, '[[stores]]\nid = "dry_wood"', '[[stores]]\nid = "damp_wood"'))
+        alone(broken(tmp_path, '[[stores]]\nid = "dry_wood"', '[[stores]]\nid = "damp_wood"'))
 
 
 def test_a_card_and_a_standing_action_sharing_an_id_fails_the_load(tmp_path: Path):
     """Cards and standing actions are one namespace of runners."""
     with pytest.raises(ValueError, match="duplicate id"):
-        load_opening(broken(tmp_path, '[[standing]]\nid = "eating"', '[[standing]]\nid = "rest"'))
+        alone(broken(tmp_path, '[[standing]]\nid = "eating"', '[[standing]]\nid = "rest"'))
 
 
 def test_a_chip_effect_not_sourced_by_its_chip_fails_the_engines_validation(tmp_path: Path):
     """The loader passes it; to_rules runs the engine's validation and refuses."""
-    o = load_opening(broken(tmp_path, 'amount_bp = 5000, source = "tired"', 'amount_bp = 5000, source = "other"'))
+    o = alone(broken(tmp_path, 'amount_bp = 5000, source = "tired"', 'amount_bp = 5000, source = "other"'))
     with pytest.raises(InvalidRulesError):
         to_rules(o)
 
@@ -277,21 +284,19 @@ def test_a_chip_order_card_that_does_not_match_its_chip_fails_the_load(tmp_path:
     """A chip's order card is worded as the chip, so its chip must exist, watch its store and share its `when`; only
     such a card waits for the end."""
     with pytest.raises(ValueError, match=match):
-        load_opening(broken(tmp_path, CHIP_CARD, new))
+        alone(broken(tmp_path, CHIP_CARD, new))
 
 
 def test_a_chip_with_an_order_card_and_an_off_line_fails_the_load(tmp_path: Path):
     """The rule clears such a chip every cycle, so its off line would repeat each time; the first cure is a trigger."""
     with pytest.raises(ValueError, match="chip tired: has an order card and off_line_keys"):
-        load_opening(broken(tmp_path, 'on_line_key = "l_tired"\n', 'on_line_key = "l_tired"\noff_line_keys = ["l_tired"]\n'))
+        alone(broken(tmp_path, 'on_line_key = "l_tired"\n', 'on_line_key = "l_tired"\noff_line_keys = ["l_tired"]\n'))
 
 
 def test_a_chip_order_card_without_after_end_still_loads(tmp_path: Path):
     """The control: the chip rules are what fail above, not the edit."""
-    o = load_opening(broken(tmp_path, CHIP_CARD, CHIP_CARD.replace("after_end = true", "after_end = false")))
-    assert [(c.chip, c.after_end) for c in o.order_cards if c.chip] == \
-        [("tired", False), ("hungry", True), ("ash_laden", False), ("draughty", False), ("frosted", False),
-         ("frosted", False)]
+    o = alone(broken(tmp_path, CHIP_CARD, CHIP_CARD.replace("after_end = true", "after_end = false")))
+    assert [(c.chip, c.after_end) for c in o.order_cards if c.chip] == [("tired", False)]
 
 
 def chips_with_tired_moved() -> list[ChipEntry]:
