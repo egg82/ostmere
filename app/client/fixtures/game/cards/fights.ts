@@ -6,9 +6,9 @@
 //            A poultice drains the hurt the hunt wounds, which is at 0: its tap starts all the same.
 //   fighthurt: the fight phase with 1.5 hurt (the chip and its level), under withHurtChip's content.
 //   fightlater: the same fights 5 and 1 fights later (a window the arrival queue writes entries for), then a long one.
-import type { Card, ChipInfo, Content, Fight, Need, Step, Strength, View } from "../src/api/types";
-import { Q } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { Card, ChipInfo, Content, Fight, Need, Step, Strength, View } from "../../../src/api/types";
+import { Q } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type FightsPhase = "fight" | "fightlater" | "fightmany" | "fightnew" | "fightfirst" | "fighthurt";
 export const FIGHTS: readonly FightsPhase[] = ["fight", "fightlater", "fightmany", "fightnew", "fightfirst", "fighthurt"];

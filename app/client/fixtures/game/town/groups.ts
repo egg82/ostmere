@@ -3,8 +3,8 @@
 // and scribe, and a pooled lane, crew ("Workers"), holds the split of its two members, nan and ole, whose marks are off:
 // dig 60% and sweep 30% of each member's time, served as totals over the crew of two. Each member also has a one-off of their own.
 // withGroups adds the lanes, cards and words to the content; groupsStep is the view.
-import type { Content, Step, View } from "../src/api/types";
-import { fixtureContent } from "./content";
+import type { Content, Step, View } from "../../../src/api/types";
+import { fixtureContent } from "../../content";
 import { townStep } from "./town";
 
 export type GroupsPhase = "groups";

@@ -4,9 +4,9 @@
 // section (stores up and down, two skills and the Camp up, two rules run, a find, a level, an ask); sinceshort one store
 // and one line; sincenone nothing at all; sincejoin one store, a line and a person's joining; sincemention the same with
 // the day's mention of two people in place of the joining (the people section, contract/town/people.txt, "PEOPLE").
-import type { Content, LedgerLine, LogLine, RuleRun, Step, View, Visit } from "../src/api/types";
-import { Q } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { Content, LedgerLine, LogLine, RuleRun, Step, View, Visit } from "../../../src/api/types";
+import { Q } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 const AWAY = { sincelong: 54 * 60, sinceshort: 40 * 60, sincenone: 35 * 60, sincejoin: 3 * 3600, sincemention: 5 * 3600, sincemany: 54 * 60 } as const;
 type Away = keyof typeof AWAY;

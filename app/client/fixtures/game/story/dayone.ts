@@ -6,9 +6,9 @@
 //              Take stock waiting on smoked and roots; night and morning: the night after the end (its first step, waiting on the night's clock,
 //              counting down; the clock lesson), then the morning (the scene's grades); returned: the morning before a planned moment, which lands while the page is shut
 //              or hidden (landed: its lines, played in turn on the return, and its feature).
-import type { Card, LedgerLine, LogLine, QueueEntry, Step, View } from "../src/api/types";
-import { BP, Q, R } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { Card, LedgerLine, LogLine, QueueEntry, Step, View } from "../../../src/api/types";
+import { BP, Q, R } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type DayOnePhase = "whenready" | "queued" | "rising" | "night" | "morning" | "returned" | "landed";
 export const DAY_ONE: readonly DayOnePhase[] = ["whenready", "queued", "rising", "night", "morning", "returned", "landed"];

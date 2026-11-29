@@ -39,3 +39,4 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 35 d: value below one  an `unlocked` condition with a value of 0 or less counted as gated after the cast.
 36 d: answers unowned  an offer's text or its answers' texts refused though the offer is gated after the cast, or allowed though it is not.
 37 d: no one cast      a cast that picks no one (no candidate has joined) also withholds the same outcome's other unlocks.
+38 (c): at_most lane     a town card's at_most require on a {lane} feature read on the wrong lane (every copy reads the same lane).

@@ -1,7 +1,7 @@
 // The chronicle follows the story while it is open: a line that lands joins it, in the band's form, and the view stays
 // where the player was: it opens at the top, newest first.
 import { install } from "../fake-dom";
-import { dayOneStep } from "../../fixtures/dayone";
+import { dayOneStep } from "../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../fixtures/content";
 import type { LogLine } from "../../src/api/types";
 import { Catalog } from "../../src/game/page/catalog";

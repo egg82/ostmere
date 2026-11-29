@@ -6,7 +6,7 @@ import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { fixtureContent } from "../../../../fixtures/content";
 import { fixtureStep } from "../../../../fixtures/steps";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Card, Order, QueueEntry, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { tapUntil } from "../../../../src/game/mixes/queue";

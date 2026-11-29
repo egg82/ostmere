@@ -17,19 +17,19 @@
 // askheld (the mix's first card held by the open "ask" offer: Card.held_by, waiting on that offer's answer).
 import type { Card, LedgerLine, LogLine, Mix, Need, Order, OrderState, QueueEntry, RuleRun, Step, View } from "../src/api/types";
 import { BP, fixtureContent, Q, R, TIRED } from "./content";
-import type { DayOnePhase } from "./dayone";
-import type { DayTwoPhase } from "./daytwo";
-import type { FightsPhase } from "./fights";
-import type { ChroniclePhase } from "./chronicle";
-import type { SincePhase } from "./since";
-import type { AsksPhase } from "./asks";
-import type { LedgerPhase } from "./ledgerrules";
-import type { GuardsPhase } from "./guards";
-import type { FeelPhase } from "./feel";
-import type { JournalPhase } from "./journal";
-import type { PrestigePhase } from "./prestige";
-import type { GroupsPhase } from "./groups";
-import type { TownPhase } from "./town";
+import type { DayOnePhase } from "./game/story/dayone";
+import type { DayTwoPhase } from "./game/story/daytwo";
+import type { FightsPhase } from "./game/cards/fights";
+import type { ChroniclePhase } from "./game/book/chronicle";
+import type { SincePhase } from "./game/book/since";
+import type { AsksPhase } from "./game/asks/asks";
+import type { LedgerPhase } from "./game/ledger/ledgerrules";
+import type { GuardsPhase } from "./game/rules/guards";
+import type { FeelPhase } from "./game/cards/feel";
+import type { JournalPhase } from "./game/book/journal";
+import type { PrestigePhase } from "./game/skills/prestige";
+import type { GroupsPhase } from "./game/town/groups";
+import type { TownPhase } from "./game/town/town";
 
 export type Phase = "start" | "standing" | "mid" | "covered" | "firstmix" | "greyed" | "full" | "capfull" | "orderlist" | "rulemix" | "written" | "redrule" | "away"
   | "restoffer" | "restrule" | "restaway" | "rulestab" | "ruleoffer" | "ruleon" | "repeattap" | "repeatswitch" | "alone" | "aloneDone" | "dry" | "drystore" | "fullpause" | "askheld" | "trip" | "tripmix" | "goals" | "goalsearly" | "held" | "heldstint" | "heldstaged" | DayOnePhase | DayTwoPhase | FightsPhase | JournalPhase | TownPhase | GroupsPhase | PrestigePhase | ChroniclePhase | SincePhase | AsksPhase | LedgerPhase | GuardsPhase | FeelPhase;

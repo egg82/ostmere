@@ -2,7 +2,7 @@
 // the When row lists the running cards as it lists Tasks: by section under each section's heading, each by name.
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { sectioned } from "../../../src/game/cards/cardsections";

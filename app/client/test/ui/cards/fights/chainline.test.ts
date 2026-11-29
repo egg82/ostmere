@@ -3,7 +3,7 @@
 // the chronicle only, live or on a return, one entry per line, read from ChainInfo and never from the text.
 import { install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { fightsStep } from "../../../../fixtures/fights";
+import { fightsStep } from "../../../../fixtures/game/cards/fights";
 import type { Content, LogLine, View } from "../../../../src/api/types";
 import { NewMarks } from "../../../../src/game/lessons/marks";
 import { awayLines, liveLines } from "../../../../src/game/book/awaylines";

@@ -1,7 +1,7 @@
 // FIXTURE, never shipped: a TransferCode for screenshots, its QR rows drawn by segno (ashfall_app/api/player/qr.py) from its
 // join_url once, so the fixture page shows a code a phone can read.
-import { ApiFailure } from "../src/api/api";
-import type { Device, Devices, TransferCode } from "../src/api/types";
+import { ApiFailure } from "../../src/api/api";
+import type { Device, Devices, TransferCode } from "../../src/api/types";
 
 export const FIXTURE_CODE: TransferCode = {
   transfer_code: "K7QM-4XRT", expires_in_s: 600, join_url: "https://ostmere.yggdrasil.pub/#join=K7QM-4XRT",

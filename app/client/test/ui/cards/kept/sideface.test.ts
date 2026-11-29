@@ -4,7 +4,7 @@
 // The strength sheet's row for it is the served entry, share beside amount (ui/cards/bonuslink.test.ts).
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { fightsStep } from "../../../../fixtures/fights";
+import { fightsStep } from "../../../../fixtures/game/cards/fights";
 import type { Content, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { NewMarks } from "../../../../src/game/lessons/marks";

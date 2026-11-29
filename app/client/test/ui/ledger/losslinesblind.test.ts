@@ -3,7 +3,7 @@
 // on-loss line.
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { fightsStep } from "../../../fixtures/fights";
+import { fightsStep } from "../../../fixtures/game/cards/fights";
 import type { Content, FightInfo, View } from "../../../src/api/types";
 import { lostPool } from "../../../src/game/ledger/fights";
 import { Catalog } from "../../../src/game/page/catalog";
