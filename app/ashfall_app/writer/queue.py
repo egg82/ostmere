@@ -4,22 +4,15 @@ cannot cover is answered with its stand-in, so the player never sees a cap."""
 import logging
 from collections import deque
 from collections.abc import Callable
-from dataclasses import dataclass
 from datetime import date
 
 from .. import logs
 from . import budget as budgets
 from .counts import DayCounts, MemoryCounts
+from .interface import Job
 from .service import Writer
 
 log = logging.getLogger("ashfall.writer")
-
-
-@dataclass(frozen=True)
-class Job:
-    save_id: str
-    kind: str
-    stand_in: str
 
 
 class Queue:
@@ -66,7 +59,7 @@ is answered by its stand-in, as a job over a cap is."""
                 continue
             self._spent[job.save_id] = self._spent.get(job.save_id, 0) + 1
             self.counts.spend(self._day, job.save_id)
-            text = self.writer.write(job.kind, job.stand_in)
+            text = self.writer.write(job)
             self._log("run", job, "ok")
             out.append((job, text))
         return out

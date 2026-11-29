@@ -2,5 +2,10 @@
   "models": {"default": "claude-sonnet-5-5"},
   "effort": "low",
   "max_tokens": 1024,
-  "timeout_s": 30
+  "timeout_s": 30,
+  "endings": {
+    "turn": "End on a turn the reader completes: imply it and never state it, and keep it plain.",
+    "record": "Write it as a plain record of what happened, with no turn at the end."
+  },
+  "length": "Keep it under {words} words."
 }

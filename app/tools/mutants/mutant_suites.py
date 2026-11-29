@@ -44,4 +44,5 @@ SUITES = {
         "tests/db/stored/test_save_journal_migrate.py", "tests/api/town/test_journal_days_wire.py"), home="tests/saves/journal"),
     "queue": Suite("MUTANTS_queue.txt", "test_queue.py", "mutants/queue", home="tests/writer"),
     "live": Suite("MUTANTS_live.txt", "test_live.py", "mutants/live", home="tests/writer"),
+    "brief": Suite("MUTANTS_brief.txt", "test_brief*.py", "mutants/brief", home="tests/writer"),
 }
