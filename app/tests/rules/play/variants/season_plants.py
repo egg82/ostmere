@@ -1,4 +1,4 @@
-"""One planted failing variant of fixtures/season.toml for each part of week-two-plan item 6's check, as edits of the
+"""One planted failing variant of fixtures/season/season.toml for each part of week-two-plan item 6's check, as edits of the
 good file: (old, new) pairs, each `old` unique in it. A plant is valid rules and breaks only its check; the failing id
 is what the check must name."""
 from dataclasses import dataclass

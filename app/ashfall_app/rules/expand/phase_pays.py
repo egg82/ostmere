@@ -11,7 +11,7 @@ chosen by how many finds the track has paid (`find_line`), so no line comes twic
 trigger under `find_id` that carries the speed as well.
 
 Checked (check_phase_pays): a later phase's work pay is an add, never a multiplier (docs/design/prestige-phases.md,
-"The loop", spiral 2), and speeds a card that exists (which skill's card is a readout, tests/rules/play/speed_reach.py); the find's store is one a card that stays available consumes (`staying_stores`)."""
+"The loop", spiral 2), and speeds a card that exists (which skill's card is a readout, tests/rules/play/readouts/speed_reach.py); the find's store is one a card that stays available consumes (`staying_stores`)."""
 from collections import Counter
 from typing import TYPE_CHECKING, Literal
 
@@ -181,7 +181,7 @@ def staying_stores(o: "Opening") -> set[str]:
 
 def longest_speed_only(named: set[int], top: int) -> int:
     """The longest run of levels not in `named`, the phase's levels 2..top read twice so a run across the click counts.
-    A readout's figure (tests/rules/play/report.py), never a check: how samey a stretch reads is taste."""
+    A readout's figure (tests/rules/play/readouts/report.py), never a check: how samey a stretch reads is taste."""
     run = longest = 0
     for lv in [*range(2, top + 1)] * 2:
         run = 0 if lv in named else run + 1

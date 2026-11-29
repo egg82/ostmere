@@ -1,4 +1,4 @@
-"""A season's second turn (week-five-plan item 1), on fixtures/seasonturn.toml merged onto the opening alone: the third
+"""A season's second turn (week-five-plan item 1), on fixtures/season/seasonturn.toml merged onto the opening alone: the third
 turn refills a new pool and drains the last season's chip store and its gift pool inside the hour with a one-item pool
 and a standing action (week four's thaw), retiring no rule. A rule the player wrote on the chip stays and fires nothing
 once the chip cannot show. The order card the earlier turn's retirement ended is served with the unlock that ends it."""
@@ -17,7 +17,7 @@ from ashfall_app.rules.checks import run as checks
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "seasonturn.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "seasonturn.toml"
 TURN_2, TURN_3, HOUR = 50_400, 64_800, 3_600
 HEAP, GIFT, CHIP, CLEAR = StoreId("t_heap"), StoreId("t_gift"), ChipId("t_heaped"), CardId("t_clear")
 
