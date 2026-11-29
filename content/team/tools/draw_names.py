@@ -37,10 +37,12 @@ PEOPLE = (("n2", MEN), ("n3", WOMEN), ("n4", MEN), ("n5", WOMEN), ("n6", MEN), (
 """Each light-tier person with a name_key, in the order they join, and the table their name comes from."""
 NAMED_ELSEWHERE = {"Walter", "Edith"}
 """Names the chapters gave n14 and n15 without this draw; never drawn for anyone after them."""
-LATER = (("n24", WOMEN), ("n25", MEN), ("n27", WOMEN), ("n28", MEN), ("n31", WOMEN), ("n32", MEN), ("n33", WOMEN))
+LATER = (("n24", WOMEN), ("n25", MEN), ("n27", WOMEN), ("n28", MEN), ("n31", WOMEN), ("n32", MEN), ("n33", WOMEN),
+         ("n44", MEN), ("n44_wife", WOMEN))
 """People named after NAMED_ELSEWHERE, drawn on after PEOPLE from the same stream, so PEOPLE's and earlier LATER names
 never change (team/designs/week-five.md, "The burners"; team/week-six/week-six.md, "O-steam"; team/week-seven/week-seven.md,
-"The scribes"). n26 is N6, a fixed person; n29 and n30 join in a crew and have no name."""
+"The scribes"; team/week-eight/week-eight.md, "The porter"). n26 is N6 and n43 is N9, fixed people; n29, n30 and n34 to
+n42 join in crews and have no name. n44_wife is no lane: the name n44 gives at B35."""
 
 
 def draw() -> list[tuple[str, str]]:
