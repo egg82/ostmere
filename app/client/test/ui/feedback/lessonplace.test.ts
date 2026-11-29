@@ -50,7 +50,7 @@ const wide = box(250, 300, 80, 30);
 expect("the tabs below, room on the left: beside", placed(wide, [{ cls: "tabs", rect: box(100, 350, 300, 30) }]), [42, 285]);
 // No spot is clear (no room above, a sibling chip on the left, the tabs a little too near below): the one covering least.
 const crowded = box(150, 20, 80, 30);
-expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: box(100, 70, 300, 30) }, { cls: "chip", rect: box(20, 10, 120, 50), sibling: true }]), [150, 58]);
+expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: box(100, 70, 300, 30) }, { cls: "chip", rect: box(20, 10, 120, 50), sibling: true }, { cls: "chip", rect: box(0, 100, 400, 700), sibling: true }]), [150, 58]);
 
 {  // No spot is clear: the note goes where it takes fewer taps from the player, though it covers more of a sibling
   fakeDocument.body.replaceChildren();
@@ -66,7 +66,7 @@ expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: bo
   row.append(offer, chip);
   const tabs = document.createElement("div");
   tabs.className = "tabs";
-  Object.assign(tabs, { rect: box(100, 340, 200, 40) });
+  Object.assign(tabs, { rect: box(0, 0, 400, 800) });   // the whole window is covered ground: no band is free anywhere
   const taps = [box(200, 240, 40, 30), box(250, 240, 40, 30)].map((rect) => Object.assign(document.createElement("button"), { rect }));
   document.body.append(row, tabs, ...taps);
   const rects = taps.map((t, i) => [t, [box(200, 240, 40, 30), box(250, 240, 40, 30)][i]!] as const);

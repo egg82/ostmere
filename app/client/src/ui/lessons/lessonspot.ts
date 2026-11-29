@@ -42,6 +42,6 @@ export function pickSpot({ target: r, card, w, h, vw, vh, covered, taps }: Surro
   const beside: Spot[] = [...covered, ...taps].flatMap((c) => [{ left: across, top: c.bottom + GAP_PX }, { left: across, top: c.top - GAP_PX - h }]);   // the free band between two controls, or past the last
   const away = (s: Spot): number => Math.hypot(s.left + w / 2 - r.left - r.width / 2, s.top + h / 2 - r.top - r.height / 2);
   const docks = [...corners, ...beside].filter((s) => fits(s) && !meets(s, r)).sort((a, b) => away(a) - away(b));
-  return room.find(clear) ?? (room.every((s) => pressed(s) > 0) ? docks.find(clear) : undefined) ?? room.find((s) => hidden(s) === 0)
+  return room.find(clear) ?? docks.find(clear) ?? room.find((s) => hidden(s) === 0)
     ?? room.sort((a, b) => pressed(a) - pressed(b) || hidden(a) - hidden(b))[0] ?? { left: across, top: Math.max(GUTTER_PX, r.top - GAP_PX - h) };
 }
