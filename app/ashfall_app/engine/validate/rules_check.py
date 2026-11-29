@@ -100,15 +100,19 @@ def check_parts(rules: "Rules") -> None:
 
 def _check_offers(rules: "Rules") -> None:
     """Offer ids unique, answer ids unique across every offer, two or more answers each, and each answer's outcome
-    valid as one that may install rules and queue one-offs (design/people/townsfolk.txt, "Offers")."""
+    valid as one that may install rules and queue one-offs (design/people/townsfolk.txt, "Offers"); every card an offer
+    holds is declared (design/offers/dilemma-holds.txt)."""
     offers = [o.id for o in rules.offers]
     answers = [a.id for o in rules.offers for a in o.answers]
+    cards = {c.id for c in rules.cards}
     _require(len(set(offers)) == len(offers), "duplicate offer id")
     _require(len(set(answers)) == len(answers), "duplicate answer id (answer ids are unique across offers)")
     for o in rules.offers:
         _require(len(o.answers) >= 2, f"offer {o.id}: needs two or more answers")
         for a in o.answers:
             _check_outcome(rules, a.outcome, f"answer {a.id}", installs=True, queues=True)
+        for card in o.holds:
+            _require(card in cards, f"offer {o.id}: holds unknown card {card}")
     _check_kinds(rules)
 
 

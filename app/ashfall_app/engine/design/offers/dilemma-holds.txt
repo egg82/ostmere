@@ -1,0 +1,49 @@
+DILEMMA HOLDS (an open dilemma holds the work it tests: issue #729). Where this part and an entry above disagree, this
+part holds; OfferDef.holds and offers/holds.py point here.
+
+FIT PASS
+- The need: a dilemma (an offer whose content `tests` a promise) is shown while the promised card runs and waits for
+  the player (docs/decisions/principles.md, "A promise is broken only by a choice, never by a clock"). Without a hold,
+  the card ran on to its finish while the player was away, and the breaking answer then retired finished work, started
+  the hand-over and landed its price. An instance of Requires: a card whose requires do not all hold does not run (a
+  tap is not ready, a running tap is interrupted keeping its work, a mix card is WAITING), and the hold is one more
+  unmet precondition. No new event kind, verb, Save field or RunKind: the hold is read off the unlock set, where an
+  offer's state already lives.
+
+CHOICES (dilemma holds)
+- Shape: OfferDef.holds, a tuple of CardIds, empty by default and left out of the codec while empty, so rules with no
+  dilemma keep their digest (FORMAT unchanged). The content's loader fills it with the cards that each promise named in
+  the offer's `tests` queued; the engine reads no `tests`. Validation: every held card is declared.
+- The hold: while an offer is shown and not answered, each card it holds has one more unmet precondition,
+  AtLeast(Unlocked(Unlock(ANSWERED, offer)), 1, 1), after its requires and before a dry pause (Blocker). So a tap of it
+  is not ready (the player's is a failed tap; the queue's head waits on it as on any unready head, and the entries
+  behind it wait too: NEXT'S ROW); a tap of it running when the offer shows stops at that instant and is interrupted,
+  keeping its work, as when a requires turns false; in a mix it is WAITING with condition_index None. Its blocker's
+  ready_at is None: only an answer ends it.
+- Release: the answer lifts the hold at its instant. A kept promise's queue entry, still queued until the card
+  completes ("Queued one-off"), taps the card again when it next controls, and the card runs on from the work it kept;
+  a breaking answer retires the card, so that entry is dead and pops.
+- Several open offers holding one card are one hold, read off the first in rules order.
+- Saves: nothing stored changes, so a save loads as before. In a save written before this part with a dilemma open and
+  its card still running, the card is held from the first instant the new build evaluates; one whose card had already
+  finished stays finished, and its dilemma stays answerable (KNOWN GAPS).
+
+INVARIANTS (dilemma holds; numbered on from 192)
+193. Held: while offer o is shown and not answered, no card in o.holds gains work and no tap of one starts.
+194. Released: from the instant o is answered the hold is gone; a card it held kept the work it had when o showed.
+195. No dilemma: rules whose offers hold nothing encode, evaluate and read exactly as before this part.
+
+KNOWN GAPS (dilemma holds)
+- A save from before this part whose held card finished while its dilemma was open keeps a dilemma about finished
+  work; nothing rewrites it.
+- The card face draws no words for a hold: the page words a blocker on a store, a skill or a step only. The open ask
+  is what the player sees waiting.
+
+REJECTED, AND WHY (dilemma holds)
+- Withdrawing the offer once the work finishes: being away would become a free third option (decisions, "A dilemma
+  left unanswered is allowed and is not a third, free option").
+- A requires condition the loader adds to the promised card: "shown and not answered" is an or of two unlock
+  conditions, which requires (all must hold) cannot say without a new subject kind, and it would write a dilemma's state
+  into a card's definition.
+- A new RunKind HELD: WAITING already means "runs again the instant its preconditions hold", and every reader of runs,
+  the wire's included, would need the new kind.
