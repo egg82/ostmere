@@ -18,10 +18,10 @@ from collections.abc import Generator
 
 import pytest
 
-from tests.daythree import counters
-from tests.daytwo import checks as checks2
+from tests.daythree.counters import counters
+from tests.daytwo.checks import checks as checks2
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured
 from tests.weektwo import ends, rebased, verdicts
 from tests.plays import mark_plays
@@ -206,7 +206,7 @@ def eight_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def eight_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(week2("typical"), first=1)
 
 
@@ -236,7 +236,7 @@ def nine_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def nine_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(nine("typical"), first=1)
 
 
@@ -273,7 +273,7 @@ def eleven_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def eleven_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(eleven("typical"), first=1)
 
 
@@ -308,7 +308,7 @@ def twelve_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twelve_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twelve("typical"), first=1)
 
 
@@ -365,7 +365,7 @@ def fifteen_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def fifteen_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(fifteen("typical"), first=1)
 
 
@@ -407,7 +407,7 @@ def sixteen_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def sixteen_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(sixteen("typical"), first=1)
 
 
@@ -442,7 +442,7 @@ def eighteen_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def eighteen_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(eighteen("typical"), first=1)
 
 
@@ -477,7 +477,7 @@ def nineteen_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def nineteen_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(nineteen("typical"), first=1)
 
 
@@ -512,7 +512,7 @@ def twentytwo_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twentytwo_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twentytwo("typical"), first=1)
 
 
@@ -547,7 +547,7 @@ def twentythree_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twentythree_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twentythree("typical"), first=1)
 
 
@@ -582,7 +582,7 @@ def twentyfive_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twentyfive_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twentyfive("typical"), first=1)
 
 
@@ -617,7 +617,7 @@ def twentyseven_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twentyseven_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twentyseven("typical"), first=1)
 
 
@@ -653,7 +653,7 @@ def twentynine_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def twentynine_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(twentynine("typical"), first=1)
 
 
@@ -688,7 +688,7 @@ def thirty_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def thirty_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(thirty("typical"), first=1)
 
 
@@ -723,7 +723,7 @@ def thirtyone_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def thirtyone_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(thirtyone("typical"), first=1)
 
 
@@ -758,7 +758,7 @@ def thirtythree_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def thirtythree_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(thirtythree("typical"), first=1)
 
 
@@ -793,7 +793,7 @@ def thirtysix_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def thirtysix_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(thirtysix("typical"), first=1)
 
 
@@ -828,7 +828,7 @@ def thirtyseven_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
 
 @pytest.fixture(scope="session")
 def thirtyseven_marks() -> dict[str, str]:
-    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    """The typical route's visits marked for the readout (daytwo/checks/checks.marks), read in setup."""
     return checks2.marks(thirtyseven("typical"), first=1)
 
 

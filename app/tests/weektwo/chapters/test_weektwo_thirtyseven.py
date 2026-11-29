@@ -12,9 +12,9 @@ import pytest
 from ashfall_app.engine import AnswerOffer, Save, StoreId, TriggerId, advance, units, value
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.rules.schema import load_opening
-from tests.daythree.content import rules3
+from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weekone import verdicts as v1
 from tests.weektwo import verdicts

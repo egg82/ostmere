@@ -6,7 +6,7 @@ import pytest
 from ashfall_app.api.world import content_models as cm
 from ashfall_app.api import models as w
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests import rule_subjects
 from tests.weektwo.routes import start
 

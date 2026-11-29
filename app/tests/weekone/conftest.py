@@ -2,17 +2,18 @@
 tests, which their CI job's timeout budgets): `week_route` takes its route by indirect parametrization, `week_part` one heavy step's reading of a
 chapter (verdicts.PARTS), `week_spends` and `week_counts` one chapter's typical-route spend and per-visit counts (also by indirect
 parametrization), `week_days` one route's arrivals per calendar day, `week_marks` the typical route's visits marked for the
-readout (daytwo/checks.marks), `two_am_week_run` the 2 AM replay pair. A test
+readout (daytwo/checks/checks.marks), `two_am_week_run` the 2 AM replay pair. A test
 reading one is marked playthrough."""
 from collections import Counter
 
 import pytest
 
 from ashfall_app.engine import Save
-from tests.daythree import counters, plumbing
-from tests.daytwo import checks as checks2
+from tests.daythree.counters import counters
+from tests.daythree.checks import plumbing
+from tests.daytwo.checks import checks as checks2
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
-from tests.daytwo.player import DayTwoPlayer
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured
 from tests.saves.catching_up.absence import advanced_counted
 from tests.weekone import fights, verdicts

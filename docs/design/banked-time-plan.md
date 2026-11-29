@@ -61,7 +61,7 @@ three's content; items 6–9 can follow it.
    rest are reported). Gathered: a store some card
    on a lane makes; not a tally store, and not the camp store (its levels pace the story by design). A chapter's end
    is read as a player has it, with the chapters after it merged: day two's from the visit B4 is seen in, where day
-   three's track is offered (`tests/daytwo/caps.py`, `shipped_end`); on day two's rules alone every gathered store
+   three's track is offered (`tests/daytwo/absence/caps.py`, `shipped_end`); on day two's rules alone every gathered store
    fails, which is the check's control. Accept: a planted fixture with a held trip passes, the same without the trip
    fails.
 3. **The trip shape on the engine** (**S**, tests, blind). Engine-contract tests for invariants 87–89

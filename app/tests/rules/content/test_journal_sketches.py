@@ -20,7 +20,7 @@ def sketch_ids(o: Opening) -> list[tuple[str, str | None]]:
 
 def undrawn(named: Iterable[tuple[str, str | None]], scripts: Path) -> list[str]:
     return [f"{where}: sketch {sketch!r} has no entry_{sketch}.py or note_{sketch}.py" for where, sketch in named
-            if sketch is not None and not any((scripts / f"{kind}_{sketch}.py").is_file() for kind in ("entry", "note"))]
+            if sketch is not None and not any((scripts / "drawings" / f"{kind}_{sketch}.py").is_file() for kind in ("entry", "note"))]
 
 
 def test_every_shipped_sketch_has_a_drawing_script(shipped_opening: Opening):

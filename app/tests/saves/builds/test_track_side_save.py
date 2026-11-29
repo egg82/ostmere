@@ -12,7 +12,7 @@ from ashfall_app.engine import (
     QUANTITY_SCALE as Q, CardId, Rules, Save, SideId, SideStrength, StoreId, Unlock, UnlockKind, advance,
     explain_strength, rebase, segment, view,
 )
-from tests.daythree.content import rules3
+from tests.daythree.play.content import rules3
 
 CAPTURED = Path(__file__).resolve().parent / "captured" / "f9-track-side.json"
 TRACK, LAID = CardId("field_track"), StoreId("track_laid")

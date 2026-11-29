@@ -15,12 +15,13 @@ from collections import Counter
 
 from ashfall_app.engine import view
 from ashfall_app.rules.schema import DAY_TWO
-from tests.daythree import content as c3
-from tests.daythree import counters, lines
-from tests.daythree.report import absence_line
-from tests.daytwo import abs_band
-from tests.daytwo import checks as checks2
-from tests.daytwo.player import DayTwoPlayer
+from tests.daythree.play import content as c3
+from tests.daythree.counters import counters
+from tests.daythree.checks import lines
+from tests.daythree.readouts.report import absence_line
+from tests.daytwo.readouts import abs_band
+from tests.daytwo.checks import checks as checks2
+from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import daily
 from tests.weekone import verdicts
 from tests.weekone.routes import week1

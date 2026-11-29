@@ -57,7 +57,7 @@ def opening() -> Opening:
 @cache
 def day_one() -> Opening:
     """The opening and day one alone: the order cards this player and day one's take. Day two's player takes day two's
-    by its own policy (tests/daytwo/policy.py)."""
+    by its own policy (tests/daytwo/play/policy.py)."""
     return load_opening(chapters=(DAY_ONE,))
 
 
@@ -122,7 +122,7 @@ class Player:
     decided: list[Save] = field(default_factory=lambda: [])
     """decided[i]: the save just after decisions[i] (`replay`)."""
     undecided: list[Save] = field(default_factory=lambda: [])
-    """undecided[i]: the save decisions[i] was made on (daythree/visits.py reads a step's save before it here)."""
+    """undecided[i]: the save decisions[i] was made on (daythree/counters/visits.py reads a step's save before it here)."""
 
     def __post_init__(self) -> None:
         self.save = new_save(self.rules)

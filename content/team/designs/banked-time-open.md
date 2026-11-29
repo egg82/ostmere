@@ -5,7 +5,7 @@ Spoilers: under `content/`, never shown to the owner. Ids and numbers only, no l
 
 ## Measured: production lost to caps
 
-Seed 0, `day_two.toml` at `5f2b4c1`, the day-two routes (`tests.daytwo.routes.day2`), each running store sampled
+Seed 0, `day_two.toml` at `5f2b4c1`, the day-two routes (`tests.daytwo.play.routes.day2`), each running store sampled
 every 15 game minutes; lost = the ledger's unclamped net while the store is at its cap. XP still trains at a cap
 (`engine/design/`, "Cap"), so this is materials only. Probe: a scratch script outside the repo; plan item 1 makes it a report column.
 
