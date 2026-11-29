@@ -4,7 +4,9 @@ import logging
 import time
 
 from .. import logs
-from .interface import Client, JobKind, NullClient
+from .brief import assemble
+from .interface import Brief, Client, Job, NullClient
+from .kinds import JobKind
 
 log = logging.getLogger("ashfall.writer")
 
@@ -36,19 +38,19 @@ class Writer:
         self.registry = registry or Registry()
         self.client = client or NullClient()
 
-    def write(self, kind_name: str, stand_in: str) -> str:
+    def write(self, job: Job) -> str:
         """The text for a job of a registered kind. A client failure is logged and answered with the stand-in, so
-        nothing the player sees ever errors. The line names the kind, outcome and duration, never the text."""
-        kind = self.registry.get(kind_name)
+        nothing the player sees ever errors. The line names the kind, lens, outcome and duration, never the text."""
+        brief = assemble(self.registry.get(job.kind), job)
         t0 = time.perf_counter()
         try:
-            text = self.client.write(kind, stand_in)
+            text = self.client.write(brief, job.stand_in)
         except Exception:
-            log.warning("writer.call", extra={"fields": self._fields(kind, "failed", t0)}, exc_info=True)
-            return stand_in
-        logs.info(log, "writer.call", **self._fields(kind, "ok", t0))
+            log.warning("writer.call", extra={"fields": self._fields(brief, "failed", t0)}, exc_info=True)
+            return job.stand_in
+        logs.info(log, "writer.call", **self._fields(brief, "ok", t0))
         return text
 
-    def _fields(self, kind: JobKind, outcome: str, t0: float) -> dict[str, object]:
-        return {"kind": kind.name, "outcome": outcome, "client": type(self.client).__name__,
-                "ms": int((time.perf_counter() - t0) * 1000)}
+    def _fields(self, brief: Brief, outcome: str, t0: float) -> dict[str, object]:
+        return {"kind": brief.kind.name, "lens": brief.lens.id, "outcome": outcome,
+                "client": type(self.client).__name__, "ms": int((time.perf_counter() - t0) * 1000)}

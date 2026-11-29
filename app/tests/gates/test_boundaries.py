@@ -32,7 +32,7 @@ ALLOWED: dict[str, set[str]] = {
     "rules": {"engine"},
     "saves": {"accounts", "clock", "db", "engine", "logs", "rules"},
     "services": {"accounts", "saves", "writer"},
-    "writer": {"logs"},
+    "writer": {"engine", "logs"},
     "web": {"build_header", "head", "logs", "old_host"},
 }
 

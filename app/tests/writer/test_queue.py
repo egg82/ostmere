@@ -7,19 +7,21 @@ from datetime import date, timedelta
 import pytest
 
 from ashfall_app.writer import budget as budgets
-from ashfall_app.writer.interface import JobKind
-from ashfall_app.writer.queue import Job, Queue
+from ashfall_app.writer.interface import Brief, Job
+from ashfall_app.writer.queue import Queue
 from ashfall_app.writer.service import Registry, Writer
 from tests.kills import kills
+from tests.writer.fixture_kinds import ARRIVAL
+from tests.writer.fixture_kinds import job as fixture_job
 
-KIND = JobKind("arrival")
+KIND = ARRIVAL
 
 
 class Counting:
     def __init__(self) -> None:
         self.calls = 0
 
-    def write(self, kind: JobKind, stand_in: str) -> str:
+    def write(self, brief: Brief, stand_in: str) -> str:
         self.calls += 1
         return "written"
 
@@ -38,7 +40,7 @@ def make(budget: budgets.Budget) -> tuple[Queue, Counting, Today]:
 
 
 def job(save: str = "a") -> Job:
-    return Job(save, "arrival", "stand-in")
+    return fixture_job(save, stand_in="stand-in")
 
 
 def lines(caplog: pytest.LogCaptureFixture, event: str) -> list[dict[str, object]]:
@@ -77,7 +79,7 @@ def test_every_run_is_logged_without_the_save_id_or_the_stand_in(caplog: pytest.
     q, _, _ = make(budgets.DEFAULT)
     q.visit("a-save-id", 0)
     with caplog.at_level(logging.INFO, logger="ashfall.writer"):
-        q.enqueue(Job("a-save-id", "arrival", "the stand-in line"))
+        q.enqueue(fixture_job("a-save-id", stand_in="the stand-in line"))
         q.drain()
     [ran] = lines(caplog, "writer.job.run")
     assert ran["reason"] == "ok" and ran["global_spent"] == 1

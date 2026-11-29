@@ -8,3 +8,4 @@ tools/mutate_suite.py's `live` suite (specs tools/mutants/live/): tests/writer/t
  5 live without a key    live.py: the live client is built when the key is missing
  6 key in the log        live.py: the success line carries the API key
  7 cut-off line played   live.py: a reply that stopped at max_tokens is returned as the line
+ 8 one ending           live.py: every call gets the turn instruction, whatever its lens's ending

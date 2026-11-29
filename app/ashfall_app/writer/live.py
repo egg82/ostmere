@@ -1,6 +1,7 @@
 """The live client: Claude answers a job through the Anthropic SDK. Any failure raises `LiveFailure`, so the Writer
-plays the authored stand-in. One logfmt line per call: kind, model, token counts, duration and outcome, never the key,
-the prompt or the text."""
+plays the authored stand-in. The prompt is the brief: the moment, each fact as one tag of attributes, and this call's
+lens with its ending. One logfmt line per call: kind, model, token counts, duration and outcome, never the key, the
+prompt or the text."""
 
 import json
 import logging
@@ -9,11 +10,13 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, NoReturn
+from xml.sax.saxutils import quoteattr
 
 import anthropic
 
 from .. import logs
-from .interface import Client, JobKind
+from .interface import Brief, Client
+from .kinds import Ending
 from .service import Writer
 
 log = logging.getLogger("ashfall.writer.live")
@@ -37,15 +40,30 @@ class LiveConfig:
     max_tokens: int
     timeout_s: float
     system: str
+    endings: Mapping[Ending, str]
+    """The instruction each lens ending adds to its call."""
+    length: str
+    """The length instruction; `{words}` is the kind's max_words."""
 
-    def model(self, kind: JobKind) -> str:
-        return self.models.get(kind.name) or self.models["default"]
+    def model(self, kind_name: str) -> str:
+        return self.models.get(kind_name) or self.models["default"]
 
 
 def load_config() -> LiveConfig:
     raw: dict[str, Any] = json.loads((_HERE / "live.json").read_text(encoding="utf-8"))
     system = (_HERE / "voice.txt").read_text(encoding="utf-8").strip()
-    return LiveConfig(raw["models"], raw["effort"], raw["max_tokens"], raw["timeout_s"], system)
+    return LiveConfig(raw["models"], raw["effort"], raw["max_tokens"], raw["timeout_s"], system, raw["endings"],
+                      raw["length"])
+
+
+def render(brief: Brief, config: LiveConfig) -> str:
+    """The user turn: the moment, the facts as attributes (no fact reaches the model as a finished phrase), and the
+    ask with its ending and length. The kind's id and the stand-in never appear."""
+    facts = "".join(f"<{name}{''.join(f' {a}={quoteattr(v)}' for a, v in attrs.items())}/>\n"
+                    for name, attrs in brief.facts)
+    ask = " ".join((brief.lens.ask, config.endings[brief.lens.ending],
+                    config.length.format(words=brief.kind.max_words)))
+    return f"<moment>{brief.kind.moment}</moment>\n<facts>\n{facts}</facts>\n<ask>{ask}</ask>"
 
 
 class LiveClient:
@@ -53,12 +71,13 @@ class LiveClient:
         self.sdk = sdk
         self.config = config
 
-    def write(self, kind: JobKind, stand_in: str) -> str:
-        model = self.config.model(kind)
+    def write(self, brief: Brief, stand_in: str) -> str:
+        kind = brief.kind
+        model = self.config.model(kind.name)
         t0 = time.perf_counter()
         fields: dict[str, object] = {"kind": kind.name, "model": model}
         try:
-            msg = self._call(kind, model, stand_in)
+            msg = self._call(brief, model)
         except anthropic.APITimeoutError as e:
             self._fail("timeout", fields, t0, e)
         except anthropic.APIStatusError as e:
@@ -75,12 +94,12 @@ class LiveClient:
         logs.info(log, "writer.live", outcome="ok", ms=_ms(t0), **fields)
         return text
 
-    def _call(self, kind: JobKind, model: str, stand_in: str) -> anthropic.types.Message:
+    def _call(self, brief: Brief, model: str) -> anthropic.types.Message:
         c = self.config
         return self.sdk.with_options(timeout=c.timeout_s, max_retries=0).messages.create(
             model=model, max_tokens=c.max_tokens, output_config={"effort": c.effort},
             system=[{"type": "text", "text": c.system, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": f"Kind of moment: {kind.name}\nLine: {stand_in}"}])
+            messages=[{"role": "user", "content": render(brief, c)}])
 
     def _fail(self, reason: str, fields: dict[str, object], t0: float, cause: Exception) -> NoReturn:
         raise self._failure(reason, fields, t0) from cause
