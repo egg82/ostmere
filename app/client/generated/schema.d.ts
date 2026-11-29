@@ -731,6 +731,11 @@ export interface components {
             release_of_cap: boolean;
         };
         /**
+         * BlockedBy
+         * @enum {string}
+         */
+        BlockedBy: "paused" | "spent";
+        /**
          * Blocker
          * @description The first unmet precondition, as the condition that would make it ready; ready_at null: not by itself.
          */
@@ -2151,6 +2156,14 @@ export interface components {
             /** Switches */
             switches: components["schemas"]["RepeatedSwitch"][];
         };
+        /** RuleBlocked */
+        RuleBlocked: {
+            why: components["schemas"]["BlockedBy"];
+            /** Store */
+            store: string;
+            /** Resume At */
+            resume_at: number;
+        };
         /**
          * RuleChange
          * @description A rule that came on (or, never coming on, let go) while the player was away, and how many times it came on
@@ -2814,6 +2827,8 @@ export interface components {
             order_guards: components["schemas"]["OrderGuard"][][];
             /** Order Doing */
             order_doing: (number | null)[];
+            /** Order Blocked */
+            order_blocked: (components["schemas"]["RuleBlocked"] | null)[];
             /** Order Dry */
             order_dry: (components["schemas"]["RuleDry"] | null)[];
             /** Runs Out At */

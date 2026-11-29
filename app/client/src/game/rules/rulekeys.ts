@@ -61,6 +61,8 @@ export const RULE_KEYS = {
   ruleStuck: "ui.rule.stuck", // "{n}{store}": a rule holding the hands whose release cannot be reached for want of a store
   ruleUnfed: "ui.rule.unfed", // "{store}{n}": a rule's mix consumes a store none of its cards makes, so it may stop short
   rulePassedOverAll: "ui.rule.passed_over_all", // a rule with fallbacks every one of whose actions is dead
+  ruleWaitsStore: "ui.rule.waits_store", // "{store}": a rule that is on whose card a dry pause holds, until its store builds back up
+  ruleWaitsSpent: "ui.rule.waits_spent", // "{store}": the same, and nothing in play makes the store
   ruleOrElse: "ui.rule.or_else", // "{a}{b}": a rule's actions, one fallback at a time (game/condition/guardwords.ts)
   ruleUnless: "ui.rule.unless", // "{rule}{when}": a rule's condition and its first guard
   ruleAndUnless: "ui.rule.and_unless", // "{rule}{when}": each further guard

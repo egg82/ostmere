@@ -9,7 +9,6 @@ from ..cards import counts
 from ..orders import discrete
 from ..unlocks import gates
 from ..cards.cards import Blocker, CapRaise, CardDef, CardState, Outcome
-from .cardsides import card_makes
 from ..orders.conditions import is_true, rise_time
 from ..core.errors import InvalidVerbError
 from ..unlocks.gates import shown_chips, store_cap, tap_speed
@@ -23,6 +22,7 @@ from ..people.marks import marked
 from ..offers.holds import hold
 from ..orders.plan import candidates
 from ..orders.lanes import TapCard
+from ..cards.full import refusing_pause
 from ..cards.inputs import input_rest
 from ..modifiers.modifiers import Modifier, RunKind
 from ..orders.orders import AtLeast, Condition, DiscreteSubject, StoreValue
@@ -55,8 +55,8 @@ def unmet_conditions(save: Save, rules: Rules, card: CardId) -> tuple[Condition,
     found += [cond for cond in c.requires if not is_true(save, rules, cond)]
     if (held := hold(save, rules, card)) is not None:
         found.append(held)
-    pause = next((p for p in save.pauses if p.runner == card), None)
-    if pause is not None and pause.store not in card_makes(c):   # a full pause holds no tap (design/cards/full-output.txt, "FULL OUTPUT")
+    pause = refusing_pause(save, rules, card)
+    if pause is not None:
         found.append(AtLeast(StoreValue(pause.store), pause.resume_at, pause.resume_at))
     return tuple(found)
 

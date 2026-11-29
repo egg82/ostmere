@@ -117,6 +117,8 @@ UI_KEYS: tuple[str, ...] = (
     "ui.rule.outranked",
     "ui.rule.passed_over",
     "ui.rule.passed_over_all",
+    "ui.rule.waits_store",
+    "ui.rule.waits_spent",
     "ui.rule.or_else",
     "ui.rule.unless",
     "ui.rule.and_unless",

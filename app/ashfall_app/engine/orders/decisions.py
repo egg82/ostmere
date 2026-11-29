@@ -92,12 +92,12 @@ def _tap_order_verb(save: Save, rules: Rules) -> TapCard | None:
     """The first TapCard that can act (ready, and its speed above 0) listed by an order that is on, orders in order and
     each order's actions in list order; taps that cannot act are skipped, never chosen (design/orders/or-else.txt, "OR ELSE")."""
     for _, verb, latch in listed(save.orders, save.latches):
-        if rule_on(latch) and isinstance(verb, TapCard) and _can_act(save, rules, verb):
+        if rule_on(latch) and isinstance(verb, TapCard) and can_act(save, rules, verb):
             return verb
     return None
 
 
-def _can_act(save: Save, rules: Rules, verb: TapCard) -> bool:
+def can_act(save: Save, rules: Rules, verb: TapCard) -> bool:
     """A tap of verb.card now by an order or the queue would start it: ready and its speed above 0 (tap_seconds not
     None)."""
     return ready(save, rules, verb.card) and tap_seconds(save, rules, verb.card) is not None
@@ -120,7 +120,7 @@ def _ready_queue_verb(save: Save, rules: Rules) -> TapCard | AnswerOffer | None:
     if running is not None and not save.orders[running].below_next:
         return None
     if isinstance(verb, TapCard):
-        return verb if _can_act(save, rules, verb) else None
+        return verb if can_act(save, rules, verb) else None
     return verb if isinstance(verb, AnswerOffer) and acting(save, rules, verb) is not None else None
 
 
@@ -154,7 +154,7 @@ def _glow_cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
     running = lane_state(save, HANDS).card
     if running is None or running == card:
         return False
-    return completions(save, rules, card) == 0 and _can_act(_freed(save, HANDS), rules, TapCard(card)) \
+    return completions(save, rules, card) == 0 and can_act(_freed(save, HANDS), rules, TapCard(card)) \
         and (holds(save, rules, HANDS, running) or _ordered(save, running))
 
 
@@ -176,7 +176,7 @@ def cure_cuts_in(save: Save, rules: Rules, card: CardId) -> bool:
     if running is None or running == card:
         return False
     return cures_shown(save, rules, card) and not cures_shown(save, rules, running) \
-        and _can_act(_freed(save, HANDS), rules, TapCard(card))
+        and can_act(_freed(save, HANDS), rules, TapCard(card))
 
 
 def cut_in(save: Save, rules: Rules) -> Save:
