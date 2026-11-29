@@ -43,6 +43,7 @@ id = "o_family_room"
 label_key = "a_family_room"
 cost_key = "a_family_room_cost"
 role = "self"
+promise = true
 [offers.answers.outcome]
 line_keys = ["l_hut_go"]
 unlocks = [{ unlock_kind = "card", id = "make_hut" }]

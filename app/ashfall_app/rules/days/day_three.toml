@@ -554,6 +554,7 @@ id = "o_stay_room"
 label_key = "a_make_room"
 cost_key = "a_make_room_cost"
 role = "self"
+promise = true
 [offers.answers.outcome]
 line_keys = ["l_bay_go"]
 unlocks = [{ unlock_kind = "card", id = "make_bay" }]

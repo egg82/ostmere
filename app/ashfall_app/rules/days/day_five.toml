@@ -390,6 +390,7 @@ id = "o_pair_room"
 label_key = "a_pair_room"
 cost_key = "a_pair_room_cost"
 role = "self"
+promise = true
 [offers.answers.outcome]
 line_keys = ["l_bay2_go"]
 unlocks = [{ unlock_kind = "card", id = "make_bay2" }]
