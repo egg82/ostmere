@@ -1,0 +1,94 @@
+# A test chapter, merged onto the opening alone (tests/rules/cards/test_held_store.py): a hands card and a twin on one
+# authored lane, each turning two stores into a third (two of each input in all, so the lane's card runs once and the hands' once), a store that is nobody's cost and so keeps its level, and beside it
+# a control store a standing action drains hour by hour. Not story: the ids and words are the tests' own. The planted
+# variants are edits of this file.
+version = 1
+
+[[stores]]
+id = "h_ruddle"
+label_key = "h_s_ruddle"
+cap_items = 100
+
+[[stores]]
+id = "h_char"
+label_key = "h_s_char"
+cap_items = 100
+
+[[stores]]
+id = "h_warm"
+label_key = "h_s_warm"
+cap_items = 12
+
+# The control: filled once, drained by a standing action, so it shows what a decaying store does over the same advance.
+[[stores]]
+id = "h_damp"
+label_key = "h_s_damp"
+cap_items = 12
+
+[[standing]]
+id = "h_dry"
+label_key = "h_a_dry"
+costs = [{ store = "h_damp", items_per_hour = 1 }]
+
+[[lanes]]
+id = "h_helper"
+label_key = "h_l_helper"
+ruled = true
+name_key = "h_n_helper"
+told = "mention"
+
+[[cards]]
+id = "h_bind"
+presentation = "action"
+label_key = "h_c_bind"
+upside_key = "h_up_bind"
+work_s = 900
+inputs = [{ store = "h_ruddle", items = 1 }, { store = "h_char", items = 1 }]
+outcome = { stores = [{ store = "h_warm", items = 3 }] }
+
+[[cards]]
+id = "h_helper_bind"
+twin_of = "h_bind"
+lane = "h_helper"
+presentation = "action"
+label_key = "h_c_bind"
+upside_key = "h_up_bind"
+work_s = 2400
+inputs = [{ store = "h_ruddle", items = 1 }, { store = "h_char", items = 1 }]
+outcome = { stores = [{ store = "h_warm", items = 3 }] }
+
+[[triggers]]
+id = "h_open"
+when = { test = "after_time", value = 0 }
+outcome = { stores = [{ store = "h_damp", items = 12 }, { store = "h_ruddle", items = 2 }, { store = "h_char", items = 2 }], joins = [{ lane = "h_helper", mix = "town:main", card = "h_helper_bind", own_split = true }], unlocks = [{ unlock_kind = "store", id = "h_ruddle" }, { unlock_kind = "store", id = "h_char" }, { unlock_kind = "store", id = "h_warm" }, { unlock_kind = "store", id = "h_damp" }, { unlock_kind = "action", id = "h_dry" }, { unlock_kind = "card", id = "h_bind" }, { unlock_kind = "card", id = "h_helper_bind" }] }
+
+[[people.came]]
+at_least = 1
+keys = ["h_came_1", "h_came_2", "h_came_3", "h_came_4", "h_came_5", "h_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["h_went_1", "h_went_2", "h_went_3", "h_went_4", "h_went_5", "h_went_6"]
+
+[text]
+h_s_ruddle = "Ruddle"
+h_s_char = "Charwood"
+h_s_warm = "Warm stones"
+h_s_damp = "Damp"
+h_a_dry = "Dry"
+h_l_helper = "Helper"
+h_n_helper = "Hname"
+h_c_bind = "Bind"
+h_up_bind = "two stores into one that keeps"
+h_came_1 = "One more, way one."
+h_came_2 = "One more, way two."
+h_came_3 = "One more, way three."
+h_came_4 = "One more, way four."
+h_came_5 = "One more, way five."
+h_came_6 = "One more, way six."
+h_went_1 = "One fewer, way one."
+h_went_2 = "One fewer, way two."
+h_went_3 = "One fewer, way three."
+h_went_4 = "One fewer, way four."
+h_went_5 = "One fewer, way five."
+h_went_6 = "One fewer, way six."
