@@ -229,10 +229,11 @@ def merge_chapters(opening: Opening, chapters: tuple[Path, ...]) -> Opening:
 
 
 def chapter_ends(opening: Opening, chapters: tuple[Path, ...]) -> list[Opening]:
-    """The state at each chapter's end as merge_chapters builds it, each checked for structure only."""
+    """The state at each chapter's end as merge_chapters builds it, unchecked: `load_opening` of the same chapters has
+    already checked every one of these states, and re-checking them all costs more than the rest of a walk together."""
     states = [opening]
     for chapter in chapters:
-        states.append(_merged(states[-1], chapter)[0])
+        states.append(_merged(states[-1], chapter, check=False)[0])
     return states[1:]
 
 
@@ -248,14 +249,15 @@ def _check_end_feature(ch: Chapter) -> None:
         raise ValueError(f"end_feature {ch.end_feature!r} is not one of the chapter's features")
 
 
-def _merged(opening: Opening, chapter: Path) -> tuple[Opening, str | None]:
+def _merged(opening: Opening, chapter: Path, check: bool = True) -> tuple[Opening, str | None]:
     with chapter.open("rb") as f:
         ch = Chapter.model_validate(tomllib.load(f))
     try:
         check_first_notes(ch.entries, ch.notes)
         _check_end_feature(ch)
         merged = merge(opening, ch)
-        check_structure(merged)
+        if check:
+            check_structure(merged)
     except ValueError as e:
         raise ValueError(f"{e} (in {chapter.name})") from e
     return merged, ch.end_feature

@@ -6,7 +6,6 @@ both rules declare, drop the old store, and run on (engine design/savefile/saves
 Pushes advance each save one game day (the per-test ceiling, tests/conftest.py); the nightly tests-deep run sets
 SAVES_DAYS=30."""
 import os
-from functools import cache
 from pathlib import Path
 
 import pytest
@@ -31,8 +30,10 @@ def todays(shipped_ruleset: ShippedRuleset) -> Rules:
     return shipped_ruleset.rs.rules
 
 
-@cache
+@pytest.fixture(scope="module")
 def changed() -> Rules:
+    """The change's Rules, built in setup: it re-parses and merges every content file, so it grows with each chapter and
+    belongs to the fixture's own ceiling and not to the first test that reads it."""
     return to_rules(changed_opening())
 
 
@@ -72,32 +73,32 @@ def test_a_golden_save_runs_on_under_todays_opening(path: Path, under_todays_ope
 
 
 @pytest.fixture
-def under_the_change(path: Path) -> Step:
-    return rebase_logged(text(path), changed())
+def under_the_change(path: Path, changed: Rules) -> Step:
+    return rebase_logged(text(path), changed)
 
 
 @pytest.mark.parametrize("path", SAVES, ids=lambda p: p.stem)
 def test_a_golden_save_survives_a_content_change(path: Path, all_loaded: dict[Path, Save], under_the_change: Step,
-                                                 todays: Rules):
+                                                 todays: Rules, changed: Rules):
     before = all_loaded[path]
     step = under_the_change
     after = step.save
-    _kept(before, after, todays)
+    _kept(before, after, todays, changed)
     today_dropped = dict(rebase_logged(text(path), todays).dropped)   # what the save's own rules had and today's lack
     assert dict(step.dropped) == {**today_dropped, IdKind.STORE: today_dropped.get(IdKind.STORE, 0) + 1}
     assert Unlock(UnlockKind.CARD, "gather_more") in after.unlocked
-    assert after.fired[[t.id for t in changed().triggers].index(TriggerId("t_gather_more"))]
-    assert changed().cards[0].lines[0] in [ln.key for ln in step.lines]
+    assert after.fired[[t.id for t in changed.triggers].index(TriggerId("t_gather_more"))]
+    assert changed.cards[0].lines[0] in [ln.key for ln in step.lines]
     assert all(ln.time == before.time for ln in step.lines)
 
 
 @pytest.mark.parametrize("path", SAVES, ids=lambda p: p.stem)
-def test_a_golden_save_runs_on_under_a_content_change(path: Path, under_the_change: Step):
+def test_a_golden_save_runs_on_under_a_content_change(path: Path, under_the_change: Step, changed: Rules):
     after = under_the_change.save
-    advance(after, changed(), after.time + DAYS * DAY_S)
+    advance(after, changed, after.time + DAYS * DAY_S)
 
 
-def _kept(before: Save, after: Save, todays: Rules) -> None:
+def _kept(before: Save, after: Save, todays: Rules, changed: Rules) -> None:
     """Invariants 49 and 51 for this change: nothing earned under an id both rules declare is taken back, the dropped
     store goes, and the retuned card's bar is rescaled."""
     assert after.time == before.time and after.ended_at == before.ended_at
@@ -116,7 +117,7 @@ def _kept(before: Save, after: Save, todays: Rules) -> None:
             w = n * 60 * BP + rem * 60 // 45
         assert (work[cs.card].work.start_value, work[cs.card].raised) == (w, cs.raised), cs.card
     assert {u for u in before.unlocked if u != Unlock(UnlockKind.STORE, ROOTS)} <= set(after.unlocked)
-    fired = dict(zip((t.id for t in changed().triggers), after.fired))
+    fired = dict(zip((t.id for t in changed.triggers), after.fired))
     assert all(fired[t.id] for t, f in zip(todays.triggers, before.fired) if f)
     assert [m.id for m in after.mixes] == [m.id for m in before.mixes]
     assert after.orders == tuple(o for o in before.orders if ROOTS not in _stores(o))
