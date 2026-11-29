@@ -29,6 +29,7 @@ from day_twenty_nine import daytwentynine_layers as d29
 from day_thirty import daythirty_layers as d30
 from day_thirty_one import daythirtyone_layers as d31
 from day_thirty_three import daythirtythree_layers as d33
+from day_thirty_six import daythirtysix_layers as d36
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -104,6 +105,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d16.world_layers(walls),
         *d25.world_layers(),
         *d30.world_layers(),
+        *d36.world_layers(),
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
         Layer(id="cleared", img=cleared(rng), when="pushes:clear_spot@2"),
@@ -204,6 +206,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d30.figure_layers(),
         *d31.figure_layers(),
         *d33.figure_layers(),
+        *d36.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),

@@ -77,8 +77,8 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 [triggers.outcome]
 doings = ["n14", "n15"]
 whereabouts = [
-  { person = "n14", no_scene = "wraps the fiddle at the fire, a pose the week's art adds; until then the line tells it" },
-  { person = "n15", no_scene = "takes the fiddle to keep at the fire, a pose the week's art adds; until then the line tells it" },
+  { person = "n14", layer = "figure_fire_wrap" },
+  { person = "n15", layer = "figure_fire_wrap" },
 ]
 line_keys = ["l_fiddle_wrapped"]
 
@@ -244,25 +244,25 @@ store_roofs_clear_left = "the wind's hour"
 store_track_clear_left = "the wind's hour"
 action_roofs_clear = "Wind off the roofs"
 action_track_clear = "Wind on the track"
-l_x1_1 = "the wind turns cold, toward the dark."
-l_x1_2 = "a low sun in a thin sky. shadows on the ash."
-l_x1_3 = "over the far hill, the shaft steams."
-l_fiddle_wrapped = "{n14} wraps the fiddle for {n15} to keep. nobody asks for a tune."
-l_x2_1 = "twenty fathoms down, the lamp stops on an iron cage."
-l_x2_2 = "a lever in the cage, its grip worn bright."
-l_p6_shown = "Lucy says the drum needs new rope, the cage a floor."
+l_x1_1 = "in your sleep the wind turns. it blows cold, toward the dark."
+l_x1_2 = "morning is thin and pale, with a low sun. the ash has shadows."
+l_x1_3 = "over the far hill, warm air from the shaft stands up white in the cold."
+l_fiddle_wrapped = "{n14} ties the fiddle back in its cloth for {n15} to keep. nobody asks him to play."
+l_x2_1 = "twenty fathoms down the shaft, the walkers' lamp stops on the roof of an iron cage."
+l_x2_2 = "the cage hangs on chains from a drum in the wall. its lever's grip is worn bright."
+l_p6_shown = "Lucy says the drum needs new rope and the cage a floor: charwood, stakes."
 c_lift = "Rig the cage"
 up_lift = "the cage in the shaft, rigged to run"
-l_x3 = "the drum turns a hand's width. {n2} sits down and stays."
+l_x3 = "the drum turns a hand's width and the whole hill groans. it sticks. {n2} sits in the ash and stays."
 c_wake_lift = "Wake the lift"
 up_wake_lift = "what the cage does"
-l_b26_1 = "you move the heat into the drum's stone."
-l_b26_2 = "the cage's lever lies over by itself."
-l_b26_3 = "the black door is cold. your wrist does nothing, nor {tracker}'s charcoal."
-l_b26_4 = "the cage stops at a floor. past it, the rock is lit red."
+l_b26_1 = "you lay both hands on the drum's stone and move the heat into it."
+l_b26_2 = "below, the lever lies over by itself. the chains take the weight."
+l_b26_3 = "the black door has gone cold. your wrist in the hollow does nothing, nor {tracker}'s charcoal."
+l_b26_4 = "the cage stops at a floor in the warm dark. past it, the rock is lit red."
 camp_pays_21 = "stones hold {to}, was {from}"
-l_camp_21 = "the stones get a heap of their own."
+l_camp_21 = "the stones get a heap of their own inside the wall."
 aim_lift = "get the cage moving."
-n_day_b26 = "warmed the drum's stone and the cage went down by itself. the black door is cold now. my wrist does nothing"
+n_day_b26 = "warmed the stone on the drum and the cage went down by itself. the black door is cold now. my wrist does nothing to it"
 j_b26_catchup = "the cage in the shaft was woken"
 j_b26_late = "the cage in the shaft runs"
