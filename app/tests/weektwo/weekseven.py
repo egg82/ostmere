@@ -129,3 +129,37 @@ def day_forty_five(route: str) -> Later:
     the old man's lane, one of the three on the deep pages, the dry room run by its order card, Lucy's third job answered
     and tapped, and A51 queued When ready once shown, or tapped when ready."""
     return later(day_forty_four(route), week_forty_five(route), route)
+
+
+FORTY_SIX = Landings(
+    {"W11": ("t_w11",), "SL50": ("t_cloths",), "W12": ("t_w12",), "W13": ("t_w13",), "W14": ("t_w14",), "B33": ("t_b33",),
+     "W15": ("t_w15",), "W16": ("t_w16",)},
+    {"A52": ("read_the_mark",)}, {}, {"O-fog": OfferId("o_fog")})
+READ_THE_MARK, POST_WALL, CARRY_IRONS = CardId("read_the_mark"), CardId("post_wall"), CardId("carry_irons")
+POST = {"typical": chip_cure("post_frozen", "n2_warm_post"), "sharp": chip_cure("post_frozen", "carry_irons")}
+"""The rule a route that takes rules writes on the post's chip, which has no order card (week-seven plan item 12): a
+lane warms the post on typical, and sharp carries the held heat out by hand (a route not named follows typical)."""
+FOG = {"typical": AnswerId("o_fog_food"), "sharp": AnswerId("o_fog_build")}
+"""Where the two from the fog road work first, as each route answers (a route not named follows typical): both answers
+measured."""
+WALL_NO = {"sharp": "j_post_wall"}
+"""Lucy's last job, answered yes when it shows but on the route here that declines it: both answers measured."""
+
+
+def week_forty_six(route: str) -> Week:
+    """Day forty-six's ids for `route`: B32's visit to W16's, dusk 49 on the calendar."""
+    no = WALL_NO.get(route)
+    return Week(
+        start="B32", stop="W16", landed=FORTY_SIX.of,
+        news=("W11", "SL50", "W12", "W13", "W14", "A52", "B33", "O-fog", "W15", "W16"),
+        chips=(POST.get(route, POST["typical"]),),
+        arrivals=((OfferId("o_fog"), FOG.get(route, FOG["typical"])),),
+        asks=((OfferId("j_post_wall"), AnswerId(f"j_post_wall_{'no' if no else 'yes'}")),),
+        steps=(POST_WALL, READ_THE_MARK), queued=(READ_THE_MARK,))
+
+
+def day_forty_six(route: str) -> Later:
+    """B32's visit to W16's, week seven's last: day forty-five's moves carried on, the post's rule written once its chip is
+    seen, O-fog by the route's answer, Lucy's last job answered and tapped, and A52 queued When ready once shown, or tapped
+    when ready."""
+    return later(day_forty_five(route), week_forty_six(route), route)
