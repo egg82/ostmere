@@ -1,7 +1,8 @@
 """Invariant 118, the wire half (api/contract/fights/fights.txt, "FIGHTS"; engine design/, "View"): Strength.sources carries each held
 entry once, source the card's id and share_bp = h(c) with amount_bp what that share gives, and share_bp null on every
-other entry, a permanent entry the same card's outcome landed included. Built on the real opening as
-tests/api/fights/test_fights_wire.py is, with the fight card gather_wood also holding 2500 on the hand."""
+other entry, a permanent entry the same card's outcome landed included. Built on the opening alone (its
+own Ruleset and Game, so the cost stays the same however many chapters ship; the wire reads one fight card, which the
+opening holds), with the fight card gather_wood also holding 2500 on the hand."""
 from dataclasses import replace
 
 import pytest
@@ -10,7 +11,7 @@ from ashfall_app import engine as e
 from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
 from ashfall_app.rules.entries.fight_entries import SideEntry, ThreatEntry
-from ashfall_app.rules.schema import Opening
+from ashfall_app.rules.schema import OPENING, Opening, load_opening
 from ashfall_app.saves.ruleset import Ruleset
 from tests.shipped_ruleset import ShippedRuleset
 from held_world import kills, wr
@@ -24,12 +25,12 @@ HELD_BP = 2500
 
 
 @pytest.fixture(scope="module")
-def world(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> tuple[Opening, Ruleset]:
-    """The shipped opening with the test's side and threat, on the session's shipped ruleset (the test swaps the rules in)."""
-    o = shipped_opening
+def world() -> tuple[Opening, Ruleset]:
+    """The opening alone with the test's side and threat, on its own Ruleset (the test swaps the rules in)."""
+    o = load_opening(OPENING, ())
     o = o.model_copy(update={"sides": [*o.sides, SideEntry(id=HAND, label_key="side.hand", base=300)],
                              "threats": [*o.threats, ThreatEntry(id=WOLF, label_key="threat.wolf", base=100)]})
-    return o, shipped_ruleset.rs
+    return o, ShippedRuleset(o).rs
 
 
 @pytest.fixture(scope="module")
