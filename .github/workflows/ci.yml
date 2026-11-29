@@ -28,9 +28,9 @@ on:
         type: boolean
         default: false
     outputs:
-      readouts_only:
-        description: "true when every red job failed only because readouts differ (ci-ok, tools/nightly_verdict.py)"
-        value: ${{ jobs.ci-ok.outputs.readouts_only }}
+      drift:
+        description: "true when any readout job uploaded a readout that differs from its committed text (ci-ok, tools/nightly_verdict.py)"
+        value: ${{ jobs.ci-ok.outputs.drift }}
 
 permissions:
   contents: read
@@ -232,7 +232,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
 
@@ -346,7 +346,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
 
@@ -414,7 +414,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
 
@@ -465,7 +465,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
 
@@ -972,7 +972,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
   # The saved chain's first link (tests/weekone_saved): week one's saved ends equal the plays week one's job made,
@@ -1027,7 +1027,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
   # Week two's plays (tests/weektwo/routes.py), each chapter played on from the saved end of the one before
@@ -1084,7 +1084,7 @@ jobs:
           status: ${{ job.status }}
           index: ${{ strategy.job-index }}
           total: ${{ strategy.job-total }}
-      - name: Fail when a readout differs from its committed text
+      - name: List the readouts that differ from their committed text
         if: always() && hashFiles('readouts-new/**') != ''
         uses: ./.github/actions/readout-differs
   # The nightly's saves, kept for the slices and the full runs after it: the last cache's ends with this run's written ones
@@ -1287,7 +1287,7 @@ jobs:
     if: always()
     timeout-minutes: 1
     outputs:
-      readouts_only: ${{ steps.readouts.outputs.only }}
+      drift: ${{ steps.readouts.outputs.drift }}
     needs:
       - changes
       - docs
@@ -1330,7 +1330,7 @@ jobs:
       - app-image
     runs-on: ubuntu-latest
     steps:
-      # The full run's verdict for the nightly: red only where a readout job's tests passed and a readout differs.
+      # The full run's verdict for the nightly: whether any readout differs, for the refresh pull request.
       - if: always() && inputs.full == true
         uses: actions/checkout@v4
         with:
@@ -1343,11 +1343,7 @@ jobs:
           merge-multiple: true
       - id: readouts
         if: always() && inputs.full == true
-        env:
-          NEEDS: ${{ toJSON(needs) }}
-        run: |
-          echo "$NEEDS" > "$RUNNER_TEMP/needs.json"
-          python3 app/tools/nightly_verdict.py readouts-only --needs "$RUNNER_TEMP/needs.json" --verdicts "$RUNNER_TEMP/verdicts" | tee -a "$GITHUB_OUTPUT"
+        run: python3 app/tools/nightly_verdict.py drift --verdicts "$RUNNER_TEMP/verdicts" | tee -a "$GITHUB_OUTPUT"
       - env:
           NEEDS: ${{ toJSON(needs) }}
           CODE: ${{ needs.changes.outputs.code }}
@@ -1409,9 +1405,7 @@ jobs:
             --json conclusion,databaseId,createdAt --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure")][0] // empty | "\(.conclusion) \(.databaseId) \(.createdAt)"')
           echo "last nightly: ${last:-none}"
           set -- $last
-          # A nightly red only because readouts differ leaves a verdict artifact (nightly.yml, refresh-readouts) and holds nothing.
-          gh run download "${2:-0}" --repo "$GITHUB_REPOSITORY" -n nightly-verdict -D "$RUNNER_TEMP/nightly-verdict" 2>/dev/null || true
-          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}" --run "${2:-}" --verdict "$RUNNER_TEMP/nightly-verdict"
+          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}"
 
       # Flux's ImagePolicy sorts tag strings, so the commit timestamp must not go backwards.
       - name: Name the tag
