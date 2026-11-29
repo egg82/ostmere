@@ -7,7 +7,7 @@
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
 import { fixtureContent } from "../../../fixtures/content";
-import { prestigeStep, withPrestige } from "../../../fixtures/prestige";
+import { prestigeStep, withPrestige } from "../../../fixtures/game/skills/prestige";
 import type { SkillBar, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { PRESTIGE } from "../../../src/game/lessons/lessons";

@@ -4,7 +4,7 @@
 // lesson: on the Map button's first showing, two steps, kept, never again.
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { placesView, withPlaces } from "../../../fixtures/places";
+import { placesView, withPlaces } from "../../../fixtures/game/book/places";
 import { fixtureStep } from "../../../fixtures/steps";
 import { Catalog } from "../../../src/game/page/catalog";
 import { FIRST_MIX, FIRST_RULE, JOURNAL, JOURNAL_NUMBERS, MAP } from "../../../src/game/lessons/lessons";

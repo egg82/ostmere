@@ -5,7 +5,7 @@
 // Nothing is chosen for the player: no decision is sent until an offer is tapped.
 import { install, type FakeEl } from "../../fake-dom";
 import { pageRig, savedMix } from "../../ui/town/personrig";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Card, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

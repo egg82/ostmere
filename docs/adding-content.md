@@ -61,7 +61,7 @@ check them.
 
 - A loader pass that expands an authored field goes in `app/ashfall_app/rules/expand/expansions.py::with_expansions`, so
   `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
-- Regenerate `app/client/fixtures/real_chip_cards.json` when a card, chip or store changes; its test
+- Regenerate `app/client/fixtures/cases/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
 - A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml` ids and
   `content/decisions/` rows. From week six a chapter's file sits in `days/week_<n>/`, since `days/` is at its

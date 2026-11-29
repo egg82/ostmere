@@ -6,8 +6,8 @@
 // never gone until answered; a tap sends answer_offer. An offer that arrives already answered draws nothing.
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { asksStep } from "../../../fixtures/asks";
-import { dayTwoStep } from "../../../fixtures/daytwo";
+import { asksStep } from "../../../fixtures/game/asks/asks";
+import { dayTwoStep } from "../../../fixtures/game/story/daytwo";
 import type { Decision, LogLine, View } from "../../../src/api/types";
 import { Asks } from "../../../src/ui/asks/asks";
 import { Reveal } from "../../../src/ui/feedback/reveal";

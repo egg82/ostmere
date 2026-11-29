@@ -2,11 +2,11 @@
 // backdrop gives its history entry back, so the next back is the player's, not a stale one; with nothing open back is not
 // held (ui/back.ts holds no entry).
 import { install } from "../../fake-dom";
-import { dayTwoStep } from "../../../fixtures/daytwo";
+import { dayTwoStep } from "../../../fixtures/game/story/daytwo";
 import { fixtureContent } from "../../../fixtures/content";
 import { Catalog } from "../../../src/game/page/catalog";
 import { Keeps } from "../../../src/game/account/keeps";
-import { fixtureGames } from "../../../fixtures/games";
+import { fixtureGames } from "../../../fixtures/api/games";
 import { Screen } from "../../../src/ui/screen";
 import { browserStraight } from "../../../src/app/straight";
 import { Text } from "../../../src/game/page/text";

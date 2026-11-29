@@ -3,7 +3,7 @@
 // at once, with no Save; the old -/+ step buttons are gone.
 import { type FakeEl, install, pointer } from "../../fake-dom";
 import { pageRig, savedMix, texts } from "./personrig";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 
 install();
 Object.assign(globalThis, { ResizeObserver: class { observe(): void { /* no layout here */ } } });

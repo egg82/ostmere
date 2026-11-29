@@ -3,7 +3,7 @@
 // the Mixes control, whose line says both in one mix run together. Never again once done or skipped, and it starts from
 // nothing else.
 import { install } from "../../fake-dom";
-import { fightsStep } from "../../../fixtures/fights";
+import { fightsStep } from "../../../fixtures/game/cards/fights";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, Decision, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

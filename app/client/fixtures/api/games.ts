@@ -1,8 +1,8 @@
 // FIXTURE, never shipped: an account's games for the Games sheet (fixture-api.ts), the game being played (save 1, as the
 // fixture's NewSave names it) and two others, with one deleted game held. Delete and restore move them between the
 // lists as the server would; the cap and the last live save answer as the contract says.
-import { ApiFailure } from "../src/api/api";
-import type { DeletedSave, Games, SaveInfo } from "../src/api/types";
+import { ApiFailure } from "../../src/api/api";
+import type { DeletedSave, Games, SaveInfo } from "../../src/api/types";
 
 const DAY_MS = 86_400_000;
 const MAX_SAVES = 5;

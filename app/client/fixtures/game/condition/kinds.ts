@@ -1,8 +1,8 @@
 // FIXTURE, never shipped: kinds of one card and one store, and a station lane with two tasks (#473), for screenshots.
 // #kinds: the two smoke cards are kinds of one card (a picker on the Tasks page), catch and smoked fold into one ledger
 // row, and "the pot" is a station whose always rule taps its first task.
-import type { Card, Content, LedgerLine, Order, View } from "../src/api/types";
-import { Q } from "./content";
+import type { Card, Content, LedgerLine, Order, View } from "../../../src/api/types";
+import { Q } from "../../content";
 
 export function withKinds(c: Content): Content {
   const pot = c.card_infos.find((x) => x.card === "gather");

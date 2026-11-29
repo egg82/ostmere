@@ -6,7 +6,7 @@ import { testContext } from "../../../context";
 import { pageRig } from "../../town/personrig";
 import { fixtureContent } from "../../../../fixtures/content";
 import { fixtureStep } from "../../../../fixtures/steps";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Card, Content, LedgerLine, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { wastedOn } from "../../../../src/game/cards/wasted";

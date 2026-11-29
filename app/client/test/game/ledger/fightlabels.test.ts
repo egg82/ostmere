@@ -3,7 +3,7 @@
 // labeller and on two planted ones, which it must reject: a draw that rolls fresh each call, and one that ignores the count.
 import { readFileSync } from "node:fs";
 import { bagged, entries, labels, oddsOf, poolLine, windows, type Window } from "../../../src/game/ledger/fights";
-import { fightsStep } from "../../../fixtures/fights";
+import { fightsStep } from "../../../fixtures/game/cards/fights";
 
 function expect(label: string, got: unknown, want: unknown): void {
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${label}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
@@ -71,7 +71,7 @@ if (orders.size < 3) throw new Error(`the save does not move the pool's order: $
 expect("a one-line pool is that line", poolLine(1, "hunt", "won", ["only"], 5), "only");
 
 // No line twice in a row, across a round's end too; a pool of two takes turns. The draws the engine's port is held to
-// (engine/cards/rotation.py, tests/engine/cards/test_format10_impl.py) are fixtures/bag_cases.json, taken from this function.
+// (engine/cards/rotation.py, tests/engine/cards/test_format10_impl.py) are fixtures/cases/bag_cases.json, taken from this function.
 for (const n of [3, 6, 7]) {
   const six = Array.from({ length: n }, (_, i) => `l${i}`);
   for (const key of ["hurt|off", "a|b", "pack|won"]) {
@@ -82,7 +82,7 @@ for (const n of [3, 6, 7]) {
 }
 const pair = (key: string) => [0, 1, 2, 3].map((k) => bagged(key, ["x", "y"], k));
 expect("a pool of two takes turns", ["a", "b", "c"].every((key) => pair(key)[0] !== pair(key)[1] && pair(key)[0] === pair(key)[2]), true);
-const bagCases = JSON.parse(readFileSync("fixtures/bag_cases.json", "utf8")) as { cases: Array<{ key: string; pool: string[]; draws: string[] }> };
+const bagCases = JSON.parse(readFileSync("fixtures/cases/bag_cases.json", "utf8")) as { cases: Array<{ key: string; pool: string[]; draws: string[] }> };
 for (const c of bagCases.cases) expect(`the recorded draws of ${c.key}`, c.draws.map((_, k) => bagged(c.key, c.pool, k)), c.draws);
 
 // Each entry's k counts the runner's wins and losses since it first ran: fought - lost before the window, then on.

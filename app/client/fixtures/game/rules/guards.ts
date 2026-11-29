@@ -2,9 +2,9 @@
 // page words it"), for screenshots. guards: the wood rule waits with a fallback mix; the warmth rule is paused, Smoked
 // full and its guard held; the tired rule's mix runs; the smoke lane's rule smokes the catch, or else roots, with a
 // guard that does not hold, and runs its fallback.
-import type { LedgerLine, Order, Step, View } from "../src/api/types";
-import { BP, Q } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { LedgerLine, Order, Step, View } from "../../../src/api/types";
+import { BP, Q } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type GuardsPhase = "guards";
 export const isGuards = (phase: string): phase is GuardsPhase => phase === "guards";

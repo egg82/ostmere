@@ -3,8 +3,8 @@
 // turns into a collapsed art (css/phoneroom.test.ts reads that rule); the speaker's seat, the head, stays. Story lines that
 // arrive meanwhile wait their turn in the arrival queue and show once.
 import { fakeDocument, type FakeEl, install } from "../fake-dom";
-import { townStep } from "../../fixtures/town";
-import { dayOneStep } from "../../fixtures/dayone";
+import { townStep } from "../../fixtures/game/town/town";
+import { dayOneStep } from "../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../fixtures/content";
 import type { Content, LogLine } from "../../src/api/types";
 import { Catalog } from "../../src/game/page/catalog";

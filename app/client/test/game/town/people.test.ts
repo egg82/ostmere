@@ -3,7 +3,7 @@
 // Step on the same day rewords it rather than adding a second; the "Since you left" chapter gathers the lines telling a
 // person's joining and the day's mentions into its people section, and has none when nobody came or went.
 import { install } from "../../fake-dom";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../fixtures/content";
 import type { LogLine } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

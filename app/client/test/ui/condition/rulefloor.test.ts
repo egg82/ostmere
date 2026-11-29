@@ -4,7 +4,7 @@
 // so a rule on it may let go where it came on. The quick add on hurt: ui/rules/hurtrule.test.ts.
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { fightsStep, withHurtChip } from "../../../fixtures/fights";
+import { fightsStep, withHurtChip } from "../../../fixtures/game/cards/fights";
 import type { View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { tryRule } from "../../../src/game/condition/storerule";

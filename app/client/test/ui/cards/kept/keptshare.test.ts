@@ -4,7 +4,7 @@
 import { type FakeEl, install, pointer } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { pageRig } from "../../town/personrig";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Content } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { Glow } from "../../../../src/ui/feedback/fresh";

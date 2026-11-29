@@ -1,7 +1,7 @@
 // On a phone the Book is a sheet over the tab the player was on: back closes it and the tab stays; its own Close or the
 // backdrop gives the entry back.
 import { install } from "../fake-dom";
-import { dayTwoStep } from "../../fixtures/daytwo";
+import { dayTwoStep } from "../../fixtures/game/story/daytwo";
 import { fixtureContent } from "../../fixtures/content";
 import { Catalog } from "../../src/game/page/catalog";
 import { Keeps } from "../../src/game/account/keeps";
