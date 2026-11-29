@@ -1,6 +1,6 @@
 """Week seven's arrival offer and first two jobs (docs/design/weeks/week-seven-plan.md, items 10 and 11), on the shipped
-rules and a save written to stand at the moment each is wanted: o_hammer shows only once the forge's hours and
-B30 all stand, each answer joins the same four and keeps its own sourced entries; the jobs ride the shared countdown in
+rules and a save written to stand at the moment each is wanted: o_hammer shows only once the forge's hours, the
+table's meals and B30 all stand, each answer joins the same four and keeps its own sourced entries; the jobs ride the shared countdown in
 order, a yes shows its one-off and a no keeps its echo. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from dataclasses import replace
 
@@ -16,6 +16,8 @@ HOUR = 3600
 FOUR = ("n34", "n35", "n36", "n37")
 B30 = Unlock(UnlockKind.FEATURE, "chamber_seen")
 WEEK_SIX_LAST = Unlock(UnlockKind.ANSWERED, "j_tracker_water")
+MEALS = Unlock(UnlockKind.FEATURE, "meals_700")
+"""The table's meals past O-hammer's mark, as day forty-four's t_meals_700 gives it."""
 COUNTDOWN = Unlock(UnlockKind.ACTION, "ask_wait")
 """The shared countdown (day nine's): each answer fills it with 24 and it drains 2 an hour, so twelve hours."""
 
@@ -25,7 +27,7 @@ def rules() -> Rules:
     return to_rules(load_opening())
 
 
-def stand(r: Rules, *, forge: int = 72, unlocks: tuple[Unlock, ...] = (B30, WEEK_SIX_LAST)) -> Save:
+def stand(r: Rules, *, forge: int = 72, unlocks: tuple[Unlock, ...] = (B30, WEEK_SIX_LAST, MEALS)) -> Save:
     """A fresh save holding `forge` hours on the forge's clock, the given unlocks, and an hour of play so the offers that stand are shown."""
     s = new_save(r)
     s = replace(s, unlocked=s.unlocked + unlocks + (COUNTDOWN,),
@@ -56,10 +58,11 @@ def targets(s: Save, source: str) -> set[str]:
             if m.source == source and isinstance(m.target, (WorkRef, RateRef))}
 
 
-def test_o_hammer_shows_only_with_the_forge_hours_and_b30(rules: Rules):
-    assert "o_hammer" in shown(stand(rules), rules), "control: it shows when both stand"
+def test_o_hammer_shows_only_with_the_forge_hours_the_meals_and_b30(rules: Rules):
+    assert "o_hammer" in shown(stand(rules), rules), "control: it shows when all three stand"
+    assert "o_hammer" not in shown(stand(rules, unlocks=(B30, WEEK_SIX_LAST)), rules)
     assert "o_hammer" not in shown(stand(rules, forge=71), rules)
-    assert "o_hammer" not in shown(stand(rules, unlocks=(WEEK_SIX_LAST,)), rules)
+    assert "o_hammer" not in shown(stand(rules, unlocks=(WEEK_SIX_LAST, MEALS)), rules)
 
 
 @pytest.mark.parametrize("which", ["o_hammer_food", "o_hammer_build"])

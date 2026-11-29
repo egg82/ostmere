@@ -260,6 +260,32 @@
       "wounds": []
     },
     {
+      "card": "n1_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n1_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_dress_wound",
       "makes": [],
       "takes": [
@@ -831,6 +857,32 @@
       "wounds": []
     },
     {
+      "card": "n2_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n2_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_dress_wound",
       "makes": [],
       "takes": [
@@ -1198,6 +1250,21 @@
       "wounds": []
     },
     {
+      "card": "g_field_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_dress_wound",
       "makes": [],
       "takes": [
@@ -1527,6 +1594,32 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n3_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -1875,6 +1968,17 @@
       "makes": [],
       "takes": [
         "dry_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n4_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -2415,6 +2519,32 @@
       "wounds": []
     },
     {
+      "card": "n5_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n5_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_dress_wound",
       "makes": [],
       "takes": [
@@ -2822,6 +2952,32 @@
       "wounds": []
     },
     {
+      "card": "n7_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n7_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_dress_wound",
       "makes": [],
       "takes": [
@@ -3203,6 +3359,32 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n6_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -3884,6 +4066,17 @@
       "wounds": []
     },
     {
+      "card": "n11_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n11_track",
       "makes": [
         "line_walks"
@@ -4124,6 +4317,32 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n10_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -4497,6 +4716,32 @@
       "wounds": []
     },
     {
+      "card": "n12_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n12_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n12_dress_wound",
       "makes": [],
       "takes": [
@@ -4866,6 +5111,32 @@
       "wounds": []
     },
     {
+      "card": "n8_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n8_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_dress_wound",
       "makes": [],
       "takes": [
@@ -5231,6 +5502,32 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n9_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -5666,6 +5963,32 @@
       "wounds": []
     },
     {
+      "card": "n13_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n13_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_dress_wound",
       "makes": [],
       "takes": [
@@ -5874,6 +6197,21 @@
       "wounds": []
     },
     {
+      "card": "g_road_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_road_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_dress_wound",
       "makes": [],
       "takes": [
@@ -6035,6 +6373,32 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n14_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -6208,6 +6572,32 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n15_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
       ],
       "wounds": []
     },
@@ -6425,6 +6815,21 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_go_down",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n23_fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
       ],
       "wounds": []
     },
@@ -6935,6 +7340,116 @@
       ],
       "takes": [],
       "wounds": []
+    },
+    {
+      "card": "walk_deep",
+      "makes": [
+        "ruddle",
+        "pages"
+      ],
+      "takes": [
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "fire_shaft",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "damp"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "iron_tyres",
+      "makes": [],
+      "takes": [
+        "iron"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "try_hold",
+      "makes": [
+        "ash"
+      ],
+      "takes": [
+        "ore"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "ask_old_man",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n24_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n25_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n26_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n27_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n28_forge_iron",
+      "makes": [
+        "iron"
+      ],
+      "takes": [
+        "ore",
+        "charwood"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -7105,6 +7620,20 @@
         "value_of_cap": false,
         "release_of_cap": false
       }
+    },
+    {
+      "chip": "foul_air",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "damp"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
     }
   ],
   "stores": [
@@ -7196,7 +7725,8 @@
         "shovel_road",
         "clear_track",
         "bank_post",
-        "dig_ore"
+        "dig_ore",
+        "fire_shaft"
       ]
     },
     {
@@ -7262,7 +7792,8 @@
         "shovel_road",
         "clear_track",
         "bank_post",
-        "dig_ore"
+        "dig_ore",
+        "fire_shaft"
       ]
     },
     {
@@ -7822,7 +8353,8 @@
         "ward_gate",
         "jump_pack",
         "post_roof",
-        "jump_colony"
+        "jump_colony",
+        "try_hold"
       ]
     },
     {
@@ -8702,6 +9234,64 @@
     {
       "store": "post_frost_end_left",
       "made_by": []
+    },
+    {
+      "store": "deep_clock",
+      "made_by": []
+    },
+    {
+      "store": "deep_trips",
+      "made_by": []
+    },
+    {
+      "store": "deep_lost",
+      "made_by": []
+    },
+    {
+      "store": "ruddle",
+      "made_by": [
+        "walk_deep"
+      ]
+    },
+    {
+      "store": "pages",
+      "made_by": [
+        "walk_deep"
+      ]
+    },
+    {
+      "store": "damp_left",
+      "made_by": []
+    },
+    {
+      "store": "damp",
+      "made_by": []
+    },
+    {
+      "store": "iron",
+      "made_by": [
+        "n1_forge_iron",
+        "n2_forge_iron",
+        "n3_forge_iron",
+        "n4_forge_iron",
+        "n5_forge_iron",
+        "n7_forge_iron",
+        "n6_forge_iron",
+        "n11_forge_iron",
+        "n10_forge_iron",
+        "n12_forge_iron",
+        "n8_forge_iron",
+        "n9_forge_iron",
+        "n13_forge_iron",
+        "n14_forge_iron",
+        "n15_forge_iron",
+        "forge_iron",
+        "n24_forge_iron",
+        "n25_forge_iron",
+        "n26_forge_iron",
+        "n27_forge_iron",
+        "n28_forge_iron"
+      ]
     },
     {
       "store": "his_watch_clock",
