@@ -1,4 +1,4 @@
-"""Fixture rules for the leaves contract tests (engine design/leaves.txt, "LEAVES", invariants 148-155), built from the engine's
+"""Fixture rules for the leaves contract tests (engine design/people/leaves.txt, "LEAVES", invariants 148-155), built from the engine's
 public names and the stated interface only. The names a leave adds (Leave, UnlockKind.LEFT, Ended) are reached through
 the functions below, at call time, so a module that tests them collects before they exist.
 

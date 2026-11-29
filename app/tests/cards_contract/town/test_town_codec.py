@@ -1,4 +1,4 @@
-"""The codec for day two (engine design/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS": "Codec"; invariant 65).
+"""The codec for day two (engine design/people/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS": "Codec"; invariant 65).
 FORMAT is 7; the manifest gains `offers`, [{"id", "answers"}] in rules order; UPGRADES[6] adds "offers": [] to a format
 6 manifest and changes nothing else; AnswerOffer round-trips in saves' orders and queue and in the decision log; the
 rules digest covers a lane's `ruled` and the offers."""

@@ -67,7 +67,7 @@ def town_entries(save: Save, rules: Rules) -> Entries:
 
 def mix_gains(save: Save, rules: Rules) -> Gains:
     """Each card of the running mixes receiving a paused or spent card's share, with what it receives from each, in the
-    mix order of the givers (design/spent.txt, "SPENT"); a card absent receives nothing."""
+    mix order of the givers (design/mixes/spent.txt, "SPENT"); a card absent receives nothing."""
     hands = _MIX.get(save, rules, lambda: _mix_entries(save, rules))[1]
     town = _TOWN.get(save, rules, lambda: _town_entries(save, rules))[1]
     return hands | town if town else hands
