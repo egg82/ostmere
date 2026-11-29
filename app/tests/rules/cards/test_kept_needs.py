@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.rules.checks.cards.keep_checks import check_kept_needs, kept_levels
 from ashfall_app.rules.schema import load_opening
-from tests.rules.play.edited import edited
+from tests.rules.play.variants.edited import edited
 
 STOCK_NEED = 'id = "roots", value = 12 },'
 

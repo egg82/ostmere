@@ -28,6 +28,7 @@ spoil the owner").
     python -m tests.weektwo.report typical --thirtysix  # through day thirty-six to B26, the same
     python -m tests.weektwo.report typical --thirtyseven  # through day thirty-seven to B27, the same
     python -m tests.weektwo.report typical --thirtyeight  # through day thirty-eight to B28, the same
+    python -m tests.weektwo.report typical --thirtynine  # through day thirty-nine to X15, the same
 """
 import sys
 import time
@@ -50,7 +51,7 @@ from tests.weekone import verdicts as v1
 from tests.weekone.report import chapter_text, fought
 from tests.weektwo import pacing, verdicts, weeksix_readout
 from tests.weektwo.routes import (
-    NINE_PUSH_ROUTES, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
+    NINE_PUSH_ROUTES, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
 
 HOURS = ("G2", "B8", "U1", "U2", "SL15", "SL16", "U3", "B9")
@@ -72,6 +73,7 @@ THIRTY_THREE_HOURS = ("B24", "Y12", "Y13", "A44", "B25", "Y14", "Y15")
 THIRTY_SIX_HOURS = ("Y15", "X1", "SL42", "X2", "X3", "A45", "B26")
 THIRTY_SEVEN_HOURS = ("B26", "X4", "X6", "SL43", "X5", "X7", "B27")
 THIRTY_EIGHT_HOURS = ("B27", "X8", "X9", "SL44", "O-steam", "X10", "A47", "B28")
+THIRTY_NINE_HOURS = ("B28", "SL45", "X11", "X12", "SL46", "X13", "A48", "B29", "O-first-iron", "X14", "X15")
 ROUTES = NINE_PUSH_ROUTES
 """The routes each chapter's readout lists."""
 PACING = tuple(f"weektwo-pacing-{r}" for r in ROUTES)
@@ -115,7 +117,7 @@ def readouts() -> dict[str, str]:
         texts[f"weektwo-{chapter}"] = chapter_text(chapter, found, checks2.marks(p, first=1),
                                                    v1.cap_lines(p, verdicts.CHAPTERS[chapter]))
     for name in ROUTES:
-        p = thirtyeight(name)
+        p = thirtynine(name)
         texts[f"weektwo-pacing-{name}"] = pacing.text(name, p, verdicts.calendar_days(p))
     return texts
 
@@ -135,7 +137,8 @@ def route_report(name: str, seed: int, p: DayTwoPlayer, chapter: Later = verdict
              verdicts.THIRTY_THREE.start: THIRTY_THREE_HOURS,
              verdicts.THIRTY_SIX.start: THIRTY_SIX_HOURS,
              verdicts.THIRTY_SEVEN.start: THIRTY_SEVEN_HOURS,
-             verdicts.THIRTY_EIGHT.start: THIRTY_EIGHT_HOURS}.get(chapter.start, TWELVE_HOURS)
+             verdicts.THIRTY_EIGHT.start: THIRTY_EIGHT_HOURS,
+             verdicts.THIRTY_NINE.start: THIRTY_NINE_HOURS}.get(chapter.start, TWELVE_HOURS)
     print(f"\n{name} seed {seed}: hours " + ", ".join(f"{b} {v1.hour(p, b)}" for b in hours))
     print(f"  fights: {fought(p)}")
     print(f"  {abs_band.summary(name, verdicts.days(p, chapter), abs_band.load_pace())}")
@@ -162,11 +165,13 @@ def main(argv: list[str]) -> int:
     to_twentytwo, to_twentythree, to_twentyfive = "--twentytwo" in argv, "--twentythree" in argv, "--twentyfive" in argv
     to_twentyseven, to_twentynine, to_thirty = "--twentyseven" in argv, "--twentynine" in argv, "--thirty" in argv
     to_thirtyone, to_thirtythree, to_thirtysix = "--thirtyone" in argv, "--thirtythree" in argv, "--thirtysix" in argv
-    to_thirtyseven, to_thirtyeight = "--thirtyseven" in argv, "--thirtyeight" in argv
+    to_thirtyseven, to_thirtyeight, to_thirtynine = "--thirtyseven" in argv, "--thirtyeight" in argv, "--thirtynine" in argv
     for seed in range(seeds):
         for name in names:
             t0 = time.process_time()
-            if to_thirtyeight:
+            if to_thirtynine:
+                route_report(name, seed, thirtynine(name, seed), verdicts.THIRTY_NINE)
+            elif to_thirtyeight:
                 route_report(name, seed, thirtyeight(name, seed), verdicts.THIRTY_EIGHT)
             elif to_thirtyseven:
                 route_report(name, seed, thirtyseven(name, seed), verdicts.THIRTY_SEVEN)

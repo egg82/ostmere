@@ -3,7 +3,7 @@ when it is the first of a node whose change no earlier node of the track made; e
 of the same node, or a node changing what an earlier one did). Taste, so it reports and fails nothing (docs/design/
 sim-invariants.md). Skills, node ids and counts only (CLAUDE.md, "Never spoil the owner").
 
-    python -m tests.rules.play.tracks_readout     # from app/: print it
+    python -m tests.rules.play.readouts.tracks_readout     # from app/: print it
 """
 import sys
 from collections import defaultdict

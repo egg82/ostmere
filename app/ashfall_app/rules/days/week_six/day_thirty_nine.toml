@@ -1,0 +1,626 @@
+# Day thirty-nine: from B28 through the mending, SL45, X11, X12, SL46, Camp 22 and X13 (A48 shown) to B29, then the
+# night's list, O-first-iron, X14 and X15 at dusk 42, week six's last chapter, as data merged after
+# day_thirty_eight.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec:
+# content/team/week-six/week-six.md, "Day thirty-nine"; numbers: week-six-numbers.md. Its moments run on mend_clock
+# (from B28), on P7's stages, on forge_clock (from B29) and on the calendar.
+version = 1
+end_feature = "week_six_end"
+
+# ---------- the tracker laid up (week-six plan item 7) ----------
+
+# B28 sets keepers_met alone; what it costs is here, so day thirty-eight's play is unchanged. The mending fills, its
+# chip shows with its cures, and the hidden clock the story after waits on starts (D-247): never the store.
+[[triggers]]
+id = "t_laid_up"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }
+[triggers.outcome]
+stores = [{ store = "mend", items = 48 }]
+unlocks = [
+  { unlock_kind = "store", id = "mend" },
+  { unlock_kind = "action", id = "mending" },
+  { unlock_kind = "action", id = "mend_clock" },
+  { unlock_kind = "chip", id = "laid_up" },
+  { unlock_kind = "card", id = "dress_wound" },
+  { unlock_kind = "card", id = "n1_dress_wound" },
+  { unlock_kind = "card", id = "n2_dress_wound" },
+  { unlock_kind = "card", id = "n3_dress_wound" },
+  { unlock_kind = "card", id = "n5_dress_wound" },
+  { unlock_kind = "card", id = "n6_dress_wound" },
+  { unlock_kind = "card", id = "n7_dress_wound" },
+  { unlock_kind = "card", id = "n8_dress_wound" },
+  { unlock_kind = "card", id = "n9_dress_wound" },
+  { unlock_kind = "card", id = "n10_dress_wound" },
+  { unlock_kind = "card", id = "n12_dress_wound" },
+  { unlock_kind = "card", id = "n13_dress_wound" },
+  { unlock_kind = "card", id = "n14_dress_wound" },
+  { unlock_kind = "card", id = "n15_dress_wound" },
+  { unlock_kind = "card", id = "n23_dress_wound" },
+  { unlock_kind = "card", id = "g_field_dress_wound" },
+  { unlock_kind = "card", id = "g_road_dress_wound" },
+]
+
+# A finite pool B28 fills, which nothing progress needs reads (week-six.md, "Finite pools").
+[[stores]]
+id = "mend"
+label_key = "store_mend"
+cap_items = 48
+
+# Never drawn: game hours since B28. X11, X12, X13 and SL45 read it.
+[[stores]]
+id = "mend_clock"
+label_key = "store_mend_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "mending"
+label_key = "action_mending"
+costs = [{ store = "mend", items_per_hour = 1 }]
+
+[[standing]]
+id = "mend_clock"
+label_key = "action_mend_clock"
+makes = [{ store = "mend_clock", items_per_hour = 1 }]
+
+# The line's side at half while the tracker is laid up; its hint dot and no order card (row 43).
+[[chips]]
+id = "laid_up"
+label_key = "chip_laid_up"
+tone = "hurt"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "mend", value = 1 }
+cost_key = "chip_laid_up_cost"
+on_line_key = "l_laid_up"
+effects = [{ target = "side", id = "line", kind = "mul_bp", amount_bp = 5000, source = "laid_up" }]
+
+# Each dressing takes roots (only a pot draws a stew store), whose making a long absence mostly lost all week five, and
+# takes eight hours off the mending.
+[[cards]]
+id = "dress_wound"
+site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+presentation = "action"
+label_key = "c_dress_wound"
+upside_key = "up_dress_wound"
+work_s = 600
+skill = "cooking"
+xp_per_hour = 360
+inputs = [{ store = "roots", items = 2 }]
+drains = [{ store = "mend", items = 8 }]
+
+[[town_cards]]
+id = "{lane}_dress_wound"
+site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+twin_of = "dress_wound"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_dress_wound"
+upside_key = "up_dress_wound"
+work_s = 2400
+inputs = [{ store = "roots", items = 2 }]
+drains = [{ store = "mend", items = 8 }]
+
+# ---------- SL45 and X11 ----------
+
+[[triggers]]
+id = "t_burners_trade"
+when = { test = "at_least", subject_kind = "store", id = "mend_clock", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+[triggers.outcome]
+doings = ["n24"]
+line_keys = ["l_burners_trade"]
+whereabouts = [{ person = "n24", no_scene = "carries charcoal down the shaft on the far hill, off the scene" }]
+
+# A day after B28 on the hidden clock, never on the mending, so the story never waits on the care (D-247).
+[[triggers]]
+id = "t_x11"
+when = { test = "at_least", subject_kind = "store", id = "mend_clock", value = 24 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+outcome = { line_keys = ["l_x11"], unlocks = [{ unlock_kind = "feature", id = "tracker_up" }] }
+
+# ---------- X12 and X13: the fire on the road ----------
+
+# On P7's stages as designed, after B28 (P7's middle stages land before it on every route), and each on a mark of the
+# hidden clock so the two come on their own returns after X11 rather than at B28's instant.
+[[triggers]]
+id = "t_mend_30h"
+when = { test = "at_least", subject_kind = "store", id = "mend_clock", value = 30 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "mend_30h" }] }
+
+[[triggers]]
+id = "t_mend_36h"
+when = { test = "at_least", subject_kind = "store", id = "mend_clock", value = 36 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "mend_36h" }] }
+
+[[triggers]]
+id = "t_x12"
+when = { test = "at_least", subject_kind = "card_count", id = "forge_pipe", value = 5 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "mend_30h", value = 1 },
+]
+outcome = { line_keys = ["l_x12_1", "l_x12_2"], unlocks = [{ unlock_kind = "feature", id = "road_fire" }] }
+
+[[triggers]]
+id = "t_x13"
+when = { test = "at_least", subject_kind = "card_count", id = "forge_pipe", value = 8 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_fire", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "mend_36h", value = 1 },
+]
+outcome = { doings = ["n1"], line_keys = ["l_x13_1", "l_x13_2"], unlocks = [{ unlock_kind = "feature", id = "pot_back" }], whereabouts = [{ person = "n1", no_scene = "walks a pot out up the north road and back, off the scene" }] }
+
+# ---------- SL46 ----------
+
+[[triggers]]
+id = "t_starlight"
+when = { test = "at_least", subject_kind = "store", id = "clear_clock", value = 610 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "clear_two", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 },
+]
+outcome = { line_keys = ["l_starlight"] }
+
+# ---------- A48 and B29 ----------
+
+# P7's last stage shows A48, once B28 has landed.
+[[triggers]]
+id = "t_forge_ready"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_laid", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "card", id = "bind_forge" }] }
+
+# A48: a story step on the hands, no odds, training spellcraft. Its one require is the morning of day 41 (966 h), so its
+# face draws the countdown (face_checks.py) and B29 lands on that morning on every route that has laid the pipe (D-246).
+[[cards]]
+id = "bind_forge"
+site = { no_site = "the forge's pit is the week's art; until then off the scene" }
+only_player = "magic"
+presentation = "action"
+label_key = "c_bind_forge"
+upside_key = "up_bind_forge"
+work_s = 600
+cap = 1
+glows = true
+skill = "spellcraft"
+xp_per_hour = 360
+requires = [{ test = "at_least", subject_kind = "store", id = "clear_clock", value = 630 }]
+
+# B29 at A48's finish: esteem tier, N6 and two of the skilled joining (arrivals +3, the table +3 a quarter-hour each), the
+# smith cast (D-248), and the forge's clock. Its cost is P7's stores, already spent.
+[[triggers]]
+id = "t_b29"
+when = { test = "at_least", subject_kind = "card_count", id = "bind_forge", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_b29_1", "l_b29_2", "l_b29_3", "l_b29_4", "l_b29_5", "l_b29_6", "l_b29_7"]
+stores = [{ store = "arrivals", items = 3 }]
+unlocks = [
+  { unlock_kind = "feature", id = "esteem" },
+  { unlock_kind = "feature", id = "forge_lit" },
+  { unlock_kind = "action", id = "forge_clock" },
+]
+joins = [
+  { lane = "n26", mix = "town:camp", own_split = true },
+  { lane = "n29", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
+  { lane = "n30", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
+]
+casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"] }]
+whereabouts = [
+  { person = "n26", no_scene = "at the forge, which the week's art adds; until then the line tells it" },
+  { person = "n29", no_scene = "works with the field's crew, a figure the week's art adds" },
+  { person = "n30", no_scene = "works with the field's crew, a figure the week's art adds" },
+]
+modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 7500, source = "t_b29" }]
+
+# Never drawn: game hours since B29. O-first-iron, the Arcana find and X14 read it.
+[[stores]]
+id = "forge_clock"
+label_key = "store_forge_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "forge_clock"
+label_key = "action_forge_clock"
+makes = [{ store = "forge_clock", items_per_hour = 1 }]
+
+[[triggers]]
+id = "t_forge_2h"
+when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "forge_2h" }] }
+
+# N6, fixed (cast.md): named in the town list once the forge's first iron is chosen.
+[[lanes]]
+id = "n26"
+lodging = { build = "hall" }
+by_day = { off_scene = "works at the forge, which the week's art adds" }
+label_key = "lane_n26"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "answered", id = "o_first_iron" }, label_key = "lane_n26_named" }]
+name_key = "name_n26"
+
+# Two of the skilled, told by B29's line, in the field's crew (week four's crews).
+[[lanes]]
+id = "n29"
+lodging = { build = "hall" }
+by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+label_key = "lane_n29"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n30"
+lodging = { build = "hall" }
+by_day = { off_scene = "works with the field's crew, a figure the week's art adds" }
+label_key = "lane_n30"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+# ---------- O-first-iron: the smith's first ask ----------
+
+# Two hours after B29, asked in the smith's slot. Each answer shows a hands one-off at the forge (D-176) whose
+# completion keeps a sourced entry on one side's strength for good (D-249): the line's or the lift head's.
+[[offers]]
+id = "o_first_iron"
+text_key = "o_first_iron"
+gate = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 }]
+line_keys = ["l_first_iron_ask"]
+
+[[offers.answers]]
+id = "o_first_iron_pins"
+label_key = "a_first_iron_pins"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+line_keys = ["l_first_iron_pins"]
+unlocks = [{ unlock_kind = "card", id = "iron_pins" }]
+
+[[offers.answers]]
+id = "o_first_iron_gate"
+label_key = "a_first_iron_gate"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+line_keys = ["l_first_iron_gate"]
+unlocks = [{ unlock_kind = "card", id = "iron_gate" }]
+
+[[cards]]
+id = "iron_pins"
+site = { no_site = "the forge is the week's art; until then off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_iron_pins"
+upside_key = "up_iron_pins"
+work_s = 3600
+cap = 1
+inputs = [{ store = "ore", items = 4 }, { store = "charwood", items = 4 }]
+outcome = { modifiers = [{ target = "side", id = "line", kind = "add_bp", amount_bp = 10000, source = "iron_pins" }] }
+line_keys = ["l_iron_pins"]
+
+[[cards]]
+id = "iron_gate"
+site = { no_site = "the forge is the week's art; until then off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_iron_gate"
+upside_key = "up_iron_gate"
+work_s = 3600
+cap = 1
+inputs = [{ store = "ore", items = 4 }, { store = "charwood", items = 4 }]
+outcome = { modifiers = [{ target = "side", id = "lift", kind = "add_bp", amount_bp = 10000, source = "iron_gate" }] }
+line_keys = ["l_iron_gate"]
+
+# ---------- night 42: X14 and X15, the night's own list ----------
+
+[[triggers]]
+id = "t_x14"
+when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 8 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 }]
+outcome = { line_keys = ["l_x14"], unlocks = [{ unlock_kind = "feature", id = "stool_taken" }] }
+
+# Dusk 42 at 1002 h on the calendar, a hidden clock the scene's night grade reads (day_thirty_three.toml's night_35).
+[[stores]]
+id = "night_42"
+label_key = "store_night_42"
+cap_items = 20
+hidden = true
+clock = "night"
+
+[[standing]]
+id = "night_42"
+label_key = "action_night_42"
+makes = [{ store = "night_42", items_per_hour = 20 }]
+
+[[triggers]]
+id = "t_night_42"
+when = { test = "after_time", value = 3607200 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 }]
+outcome = { line_keys = ["l_night_42"], unlocks = [{ unlock_kind = "action", id = "night_42" }] }
+
+# X15 at dusk once X14 has landed (D-252): week six's last beat, the chapter's end feature and the edge of written
+# content. No glowing step: the night arrives on its own.
+[[triggers]]
+id = "t_x15"
+when = { test = "after_time", value = 3607200 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "stool_taken", value = 1 },
+]
+outcome = { line_keys = ["l_x15_1", "l_x15_2"], unlocks = [{ unlock_kind = "feature", id = "week_six_end" }] }
+
+# ---------- the Camp ----------
+
+# Day thirty-six's held marker filled in, lifted at P7's finish (a camp level lifts at a card's cap): ore holds twice
+# as much, for the forge (D-253).
+[[camp_levels]]
+at_items = 8400000
+pays_key = "camp_pays_22"
+pays_from = 12
+pays_to = 24
+held = true
+lifted_by = ["forge_pipe"]
+line_keys = ["l_camp_22"]
+modifiers = [{ target = "cap", id = "ore", kind = "mul_bp", amount_bp = 20000, source = "camp_22" }]
+
+# Held at a "?" past week six's content, a goal on screen.
+[[camp_levels]]
+at_items = 9600000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- Lucy's last job ----------
+
+# After j_trench, once B28 has landed, on the ask countdown. A yes shows a short hands job that takes a dressing's worth
+# off the mending rather than queuing it (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_tracker_water"
+text_key = "o_j_tracker_water"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_trench", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "mend", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_tracker_water_yes"
+label_key = "a_j_tracker_water_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_tracker_water_yes"]
+unlocks = [{ unlock_kind = "card", id = "carry_water" }]
+
+[[offers.answers]]
+id = "j_tracker_water_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_tracker_water_no"
+modifier = { target = "work", id = "dress_wound", kind = "mul_bp", amount_bp = 10300, source = "j_tracker_water_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_tracker_water_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "carry_water"
+site = { no_site = "the tracker lies by the hall fire, a pose the week's art adds" }
+only_player = "story"
+presentation = "action"
+label_key = "c_carry_water"
+upside_key = "up_carry_water"
+work_s = 1200
+cap = 1
+drains = [{ store = "mend", items = 8 }]
+line_keys = ["l_carry_water"]
+
+# ---------- levels and finds ----------
+
+# On the next level past what typical held at the end of week five (week-six-numbers.md: Arcana 15; week five's find
+# took 16), restating its row with a pays naming both. Its fact is the forge's clock, so it lands in this chapter.
+[[skill_levels]]
+skill = "arcana"
+levels = [{ level = 17, pays_key = "pays_arc_17_reach" }]
+
+# The call through the swarm reaches one more: 3 x 1.3334 floors to 4 (engine design/combat/spells.txt, "Reach").
+[[triggers]]
+id = "t_arc_17_reach"
+when = { test = "at_least", subject_kind = "skill_level", id = "arcana", value = 17 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "jump_colony", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_2h", value = 1 },
+]
+outcome = { modifiers = [{ target = "chain", id = "jump_colony", kind = "add_bp", amount_bp = 3334, source = "arcana_17_reach" }] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_mend"
+text_key = "aim_mend"
+after = { unlock_kind = "feature", id = "keepers_met" }
+until = { unlock_kind = "feature", id = "tracker_up" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b29"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b29" }
+first = { keys = ["n_day_b29"] }
+catchup = { keys = ["j_b29_catchup"] }
+late = { keys = ["j_b29_late"] }
+
+[[subjects]]
+id = "s_n26_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n26", way = "joined" }
+first = { keys = ["j_n26_first"] }
+catchup = { keys = ["j_n26_catchup"] }
+
+[[subjects]]
+id = "s_n29_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n29", way = "joined" }
+first = { keys = ["j_skilled_first"] }
+catchup = { keys = ["j_skilled_catchup"] }
+
+[[subjects]]
+id = "s_n30_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n30", way = "joined" }
+first = { keys = ["j_skilled_first"] }
+catchup = { keys = ["j_skilled_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "tracker_up"
+
+[[features]]
+id = "mend_30h"
+
+[[features]]
+id = "mend_36h"
+
+[[features]]
+id = "road_fire"
+
+[[features]]
+id = "pot_back"
+
+[[features]]
+id = "esteem"
+
+[[features]]
+id = "forge_lit"
+
+[[features]]
+id = "forge_2h"
+
+[[features]]
+id = "stool_taken"
+
+[[features]]
+id = "week_six_end"
+
+# ---------- text ----------
+
+[beat_lines]
+X11 = ["l_x11"]
+X12 = ["l_x12_1"]
+X13 = ["l_x13_1"]
+B29 = ["l_b29_1"]
+X14 = ["l_x14"]
+X15 = ["l_x15_1"]
+
+[line_kinds]
+l_laid_up = "body"
+l_burners_trade = "story"
+l_x11 = "story"
+l_x12_1 = "story"
+l_x12_2 = "story"
+l_x13_1 = "story"
+l_x13_2 = "story"
+l_starlight = "story"
+l_camp_22 = "level"
+l_b29_1 = "story"
+l_b29_2 = "story"
+l_b29_3 = "story"
+l_b29_4 = "story"
+l_b29_5 = "story"
+l_b29_6 = "story"
+l_b29_7 = "story"
+l_first_iron_ask = "story"
+l_first_iron_pins = "story"
+l_first_iron_gate = "story"
+l_iron_pins = "story"
+l_iron_gate = "story"
+l_x14 = "story"
+l_night_42 = "story"
+l_x15_1 = "story"
+l_x15_2 = "story"
+l_j_tracker_water_yes = "story"
+l_j_tracker_water_no = "story"
+l_echo_j_tracker_water_no = "story"
+l_carry_water = "story"
+
+[text]
+store_mend = "mending"
+store_mend_clock = "hours since the gallery"
+action_mending = "Mending"
+action_mend_clock = "Since the gallery"
+chip_laid_up = "laid up"
+chip_laid_up_cost = "{pct} the line's strength"
+l_laid_up = "the tracker lies bandaged by the hall fire."
+c_dress_wound = "Dress the wound"
+up_dress_wound = "the tracker up sooner"
+l_burners_trade = "{n24} takes charcoal down, gets nothing, takes more."
+l_x11 = "{tracker} sits up: the line again, never the shaft."
+l_x12_1 = "a small fire up the north road, where nobody lives."
+l_x12_2 = "the next night, the road's fire is closer."
+l_x13_1 = "Lucy's stew pot comes back from the road fire, scrubbed."
+l_x13_2 = "a word in the pot's soot, in letters nobody reads."
+l_starlight = "the hunters come back by starlight, a deer each."
+c_bind_forge = "Bind the heat"
+up_bind_forge = "the forge lit on the seam's heat"
+l_b29_1 = "you bind the heat in. the forge comes up red."
+l_b29_2 = "in off the road: a glazier, a lead-worker, an old man."
+l_b29_3 = "anyone with the trick can tell the old man is better at it than you."
+l_b29_4 = "the old man looks at your wrist, says nothing."
+l_b29_5 = "the old man holds out a hand. {n13} doesn't take it."
+l_b29_6 = "Lucy looks the old man up and down."
+l_b29_7 = "{smith} takes the forge as if it were always theirs."
+role_smith = "Smith"
+store_forge_clock = "hours since the forge"
+action_forge_clock = "Since the forge"
+lane_n26 = "The old man's hands"
+lane_n26_named = "{n26}'s hands"
+name_n26 = "Thompson"
+lane_n29 = "The glazier's hands"
+lane_n30 = "The lead-worker's hands"
+o_first_iron = "{smith} has the forge hot. What should its first iron be?"
+a_first_iron_pins = "Pins for the carts"
+a_first_iron_gate = "A gate for the cage"
+l_first_iron_ask = "{smith} asks what the first iron should be."
+l_first_iron_pins = "{smith} heats the bar for cart pins."
+l_first_iron_gate = "{smith} heats the bar for the cage's gate."
+c_iron_pins = "Forge the pins"
+up_iron_pins = "{pct} the line's strength, for good"
+l_iron_pins = "the carts run on iron pins now."
+c_iron_gate = "Forge the gate"
+up_iron_gate = "{pct} the lift head's strength, for good"
+l_iron_gate = "an iron gate hangs on the cage."
+l_x14 = "{smith} says the short-legged stool will sit level by morning."
+store_night_42 = "night"
+action_night_42 = "Night"
+l_night_42 = "a clear night, rime on everything, all in by the fire."
+l_x15_1 = "the stool is back by the fire, iron-footed."
+l_x15_2 = "the stool rocks the other way. {smith} looks."
+camp_pays_22 = "ore holds {to}, was {from}"
+l_camp_22 = "the ore gets a bin, and room to spare."
+o_j_tracker_water = "Lucy wants water carried in for the tracker."
+a_j_tracker_water_yes = "I'll carry it"
+l_j_tracker_water_yes = "you take the buckets out."
+l_j_tracker_water_no = "Lucy goes looking for a carrier."
+l_echo_j_tracker_water_no = "someone kept the tracker's water fresh."
+c_carry_water = "Carry the water"
+up_carry_water = "the tracker mends a little sooner"
+l_carry_water = "the tracker drinks, and sleeps."
+pays_arc_17_reach = "{pct} arcana speed, {pct_b} reach calling through the swarm"
+aim_mend = "get the tracker back on their feet."
+n_day_b29 = "lit the forge on the seam's heat. people came in off the road. an old man looked at my wrist"
+j_b29_catchup = "the forge was lit"
+j_b29_late = "the forge burns on the seam's heat"
+j_n26_first = "an old man came in off the road and looked at my wrist"
+j_n26_catchup = "an old man came in off the road"
+j_skilled_first = "a glazier and a woman who works lead came in off the road, for the forge"
+j_skilled_catchup = "a glazier and a lead-worker came in off the road"

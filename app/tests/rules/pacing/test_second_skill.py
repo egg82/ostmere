@@ -1,4 +1,4 @@
-"""A second magic skill opening on its first card (week-three-plan item 10), on fixtures/secondskill.toml merged after the
+"""A second magic skill opening on its first card (week-three-plan item 10), on fixtures/season/secondskill.toml merged after the
 shipped chapters with a level marker and its paying trigger per level added here. The skill arrives with a trigger's outcome
 and its first card is a hands card that cures a chip; the per-skill checks (tests/rules/pacing/test_level_pays.py,
 tests/dayone/pacing/growth.py) read the new row without any change to them, and two order cards on one chip load."""
@@ -10,10 +10,10 @@ import pytest
 from ashfall_app.engine import Rules, UnlockKind
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.pacing.growth import runaway
-from tests.rules.play.blank_levels import blank_lines, mixed_skills, top_level, unmarked_levels
+from tests.rules.play.readouts.blank_levels import blank_lines, mixed_skills, top_level, unmarked_levels
 from tests.rules.pacing.test_level_pays import unpaid_markers
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "secondskill.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "secondskill.toml"
 LORE = "t_lore"
 
 

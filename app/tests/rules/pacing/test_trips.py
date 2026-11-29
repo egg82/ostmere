@@ -1,4 +1,4 @@
-"""An expedition's pieces on fixtures/trips.toml merged after the shipped chapters (week-four-plan item 5; engine design/cards/banked-time.txt
+"""An expedition's pieces on fixtures/fights/trips.toml merged after the shipped chapters (week-four-plan item 5; engine design/cards/banked-time.txt
 "BANKED TIME"): a hands trip and its town twin adding to one count, finds on that count, and a skill whose first card is the
 trip. What the loader and its checks accept, what the player-only check refuses, and the engine's reading: the nth find
 lands the instant the nth trip completes however the count is split, and a trip whose materials sit at their caps keeps
@@ -17,11 +17,11 @@ from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.people.player_checks import check_player_only
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.pacing.growth import runaway
-from tests.rules.play.blank_levels import mixed_skills, top_level, unmarked_levels
+from tests.rules.play.readouts.blank_levels import mixed_skills, top_level, unmarked_levels
 from tests.rules.pacing.test_level_pays import unpaid_markers
 from tests.rules.pacing.test_second_skill import rows
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "trips.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "fights" / "trips.toml"
 TRIP, TWIN, COUNT, ORE, RELIC = CardId("t_trip"), CardId("t_scout_trip"), StoreId("t_trips"), StoreId("t_ore"), StoreId("t_relics")
 H = 3600
 

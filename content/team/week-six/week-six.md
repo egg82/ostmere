@@ -456,8 +456,8 @@ mouth like a dropped tool, unhurt. A pair from the north come down to the town, 
 |---|---|---|---|---|
 | 38b (3-5 min) | reads X8; meets P7 (its order card under the stones line); the digging against the seam walks | X8 at `pipe_clock` ≥ 4, once B27: `forge_pipe` (P7), its order card, aim_pipe | (map stamp: a gallery) | l_x8_1, l_x8_2 (X8), l_p7_shown |
 | 38c (3-5 min) | reads X9; reads SL44; a P7 stage | X9 at `r3_clock` ≥ 48, once B27; SL44 at `pipe_clock` ≥ 8 | | l_x9_1, l_x9_2 (X9), l_bedesman_down (SL44) |
-| 38d (3-5 min) | answers **O-steam**, or the kind's rule has | O-steam at `meals` ≥ 640, `pipe_clock` ≥ 10 | two figures at the wall in the cold (map: the road) | l_steam_1, l_steam_2 |
-| 39a (3-5 min) | reads X10; meets **Go into the gallery** (A47), shown unready with its countdown | X10 at `seam_trips` ≥ 8, once X9: A47 shown | | l_x10 (X10) |
+| 38d (3-5 min) | answers **O-steam**, or the kind's rule has | O-steam at `meals` ≥ 560, `pipe_clock` ≥ 10 | two figures at the wall in the cold (map: the road) | l_steam_1, l_steam_2 |
+| 39a (3-5 min) | reads X10; meets **Go into the gallery** (A47), shown unready with its countdown | X10 at `seam_trips` ≥ 6, once X9 and `r3_clock` ≥ 56: A47 shown | | l_x10 (X10) |
 | 39b (3-6 min) | taps or has queued A47; reads B28; meets the tracker's mending | A47 ready at `r3_clock` ≥ 64; B28 at its finish: `mend`, `mending`, `laid_up`, `dress_wound` | night grade in the shaft's mouth only: the cage coming up, lamps (the scene's yard stays the day's) | l_b28_1 to l_b28_5 |
 
 ### The pipe (P7) (fit pass)
@@ -470,7 +470,7 @@ seven's to grow); P7's stages taking smoked (the forge feeds nobody); a level ro
 
 | Card | Lane | Opened by | Stages | Bar (s) | Takes (each stage) | Pays |
 |---|---|---|---|---|---|---|
-| `forge_pipe` (P7) | hands | X8 | 10 | 3600 | 4 stones, 2 ore, 4 charwood, 2 cleared | stage 5: X12; stage 6: Camp 22; stage 8: X13; stage 10: A48 shown |
+| `forge_pipe` (P7) | hands | X8 | 10 | 3600 | 4 stones, 2 ore, 4 charwood, 2 cleared | stage 5: X12 (with `mend_clock` 30); stage 8: X13 (with `mend_clock` 36); stage 10: Camp 22 lifted, A48 shown |
 | `bind_forge` (A48) | hands | shown at P7 stage 10 | | 600 | | B29 (glows; story, no odds) | Spellcraft |
 
 P7's order card: "when ore reaches 4, work on the pipe". Totals: 40 stones, 20 ore, 40 charwood, 20 cleared, 10 h of hands.
@@ -490,7 +490,7 @@ can enter (the gallery is B30's, week seven).
 
 | Card | Lane | Opened by | Bar (s) | Takes | Pays |
 |---|---|---|---|---|---|
-| `into_gallery` (A47) | hands | shown at X10, ready at `r3_clock` ≥ 64 | 1200 | 2 post stores | B28 (glows; story, no odds) |
+| `into_gallery` (A47) | hands | shown at X10, ready at `r3_clock` ≥ 64 | 1200 | nothing (so its face draws the countdown) | B28 (glows; story, no odds) |
 
 ### O-steam (fit pass)
 
@@ -501,7 +501,7 @@ engine work.
 
 | Offer | Shown | Answers | Each answer |
 |---|---|---|---|
-| O-steam (kind `work`) | `meals` ≥ 640, `pipe_clock` ≥ 10 | **To the food** / **To the building** | both join (n27, n28, arrivals +2); their first task by the answer (the beds and the reaping, or the digging and the pipe); keeps for good the beds ×1.10 or all digging (`dig_ore` and its twins) ×1.10; the table +1 an hour |
+| O-steam (kind `work`) | `meals` ≥ 560, `pipe_clock` ≥ 10 | **To the food** / **To the building** | both join (n27, n28, arrivals +2); their first task by the answer (the beds and the reaping, or the digging and the pipe); keeps for good the beds ×1.10 or all digging (`dig_ore` and its twins) ×1.10; the table +1 an hour |
 
 - **n27**, a woman of forty who cut peat in the north and talks about the cold as if it were a neighbour. **n28**, her
   husband, older, who walks with a hand on her shoulder in the dark and sees well enough by day. Names by code
@@ -514,7 +514,7 @@ engine work.
 |---|---|---|---|---|
 | X8 | 38b | `pipe_clock` ≥ 4, once B27 | In the rock of a side gallery, a run of glass pipe as thick as a thigh, warm to the hand, broken off at one end and running back into the rock. Lucy taps it with a knuckle and says that if heat comes up a shaft it can come up a pipe, and somebody has to dig the trench. | up · yes · wry · none · PC, N1 · none · th-seams middle |
 | X9 | 38c | `r3_clock` ≥ 48, once B27 | At the mouth of a side gallery stands a tall frame of dressed stone with bone at the joints and a lantern for a head, lit, not moving. As a walker passes with a lamp, the head turns and follows the lamp all the way past. | down · none · dread · none · PC · opens C-promise-44 · th-seams middle |
-| X10 | 39a | `seam_trips` ≥ 8, once X9 | A walker goes in past the stone thing to look. He comes back out backwards, lifted and set down outside the mouth on his feet like a dropped tool, and the stone thing goes back to standing. He says it didn't hurt at all. | up · none · wry · none · PC · advances C-promise-44 · th-seams middle |
+| X10 | 39a | `seam_trips` ≥ 6, once X9 and `r3_clock` ≥ 56 | A walker goes in past the stone thing to look. He comes back out backwards, lifted and set down outside the mouth on his feet like a dropped tool, and the stone thing goes back to standing. He says it didn't hurt at all. | up · none · wry · none · PC · advances C-promise-44 · th-seams middle |
 | B28 | 39b | A47 finished | As `spine.md`. The player goes into the gallery with the tracker and two of the walkers. The stone things come out of the dark and go for all three of them, and step round the player the way a clerk steps round a crate with a docket on it; one has a slate, and scratches a mark on it each time it steps round. They are driven out with the tracker over a walker's shoulder, and carried up the shaft in the cage. | as `beats.yaml` (down · no_and · dread · people · PC · advances C-promise-1 · th-self middle), moves gains N5, and pays C-promise-44 |
 
 **Mechanically:** X8 shows P7 and its order card. X9 and X10 are lines; X10 shows A47. B28's outcome writes `e_keeper` (a
@@ -565,10 +565,10 @@ and holds his hand out to Sorrel. The new smith picks up the short-legged stool 
 |---|---|---|---|---|
 | 39c (3-5 min) | meets the chip `laid_up`; tends by hand, writes a rule or leaves it; the line without its tracker; answers a job | B28's outcome; `j_tracker_water` on the countdown | the tracker by the hall fire (transient `fire:laid_up`) | (chip line), l_j_tracker_water |
 | 39d-40a (3-5 min each) | P7's stages against the digging and the seam walks; the torch against the raid; reads SL45 | SL45 at `mend_clock` ≥ 12 | | l_burners_trade (SL45); find lines |
-| 40b (3-5 min) | reads X11; the tracker back on the line or not | X11 at `mend_clock` ≥ 30 | the tracker on the hall step with a stick | l_x11 (X11) |
-| 40c (3-5 min) | reads X12; P7 against the post's store | X12 at P7 stage 5 | (lines only: the fire is not a map place) | l_x12_1, l_x12_2 (X12) |
-| 40d-41a (3-5 min each) | P7's stages; Camp 22; finds; reads SL46 | Camp 22 at P7 stage 6; SL46 at `clear_clock` ≥ 610, once X1 | | l_camp_22; l_starlight (SL46) |
-| 41b (3-5 min) | reads X13 | X13 at P7 stage 8 | the pot on the gate post, scrubbed (journal sketch, not the scene) | l_x13_1, l_x13_2 (X13) |
+| 40b (3-5 min) | reads X11; the tracker back on the line or not | X11 at `mend_clock` ≥ 24 | the tracker on the hall step with a stick | l_x11 (X11) |
+| 40c (3-5 min) | reads X12; P7 against the post's store | X12 at P7 stage 5 and `mend_clock` ≥ 30 | (lines only: the fire is not a map place) | l_x12_1, l_x12_2 (X12) |
+| 40d-41a (3-5 min each) | P7's stages; Camp 22; finds; reads SL46 | Camp 22 at P7's finish; SL46 at `clear_clock` ≥ 610, once X1 | | l_camp_22; l_starlight (SL46) |
+| 41b (3-5 min) | reads X13 | X13 at P7 stage 8 and `mend_clock` ≥ 36 | the pot on the gate post, scrubbed (journal sketch, not the scene) | l_x13_1, l_x13_2 (X13) |
 | 41c (3-6 min) | taps or has queued **Bind the heat** (A48), shown at P7's last stage; reads B29 | A48 ready at `clear_clock` ≥ 630 (966 h); B29 at its finish | the forge's glow in the yard; new figures at the fire | l_b29_1 to l_b29_6 |
 | 41d (3-5 min) | answers **O-first-iron** | O-first-iron at B29 + 2 h | the smith at the forge (transient `forge:first`) | l_first_iron_ask, each answer's line |
 | 42a (3-5 min) | reads X14 | X14 at B29 + 8 h | the smith carrying the stool across the yard | l_x14 (X14) |
@@ -593,15 +593,16 @@ whoever the save cast; the line is what the tracker's card holds, so the line is
 | Card / standing | Lane | Opened by | Bar (s) | Takes | Makes |
 |---|---|---|---|---|---|
 | `mending` (standing) | | B28 | | 1 `mend` an hour | |
-| `dress_wound` | hands | B28 | 600 | 1 stew; drains up to 8 `mend` | |
-| `{lane}_dress_wound` (town card) | every lane | B28 | 2400 | 1 stew; drains up to 8 `mend` | |
+| `dress_wound` | hands | B28 | 600 | 2 roots; drains up to 8 `mend` | |
+| `{lane}_dress_wound` (town card) | every lane | B28 | 2400 | 2 roots; drains up to 8 `mend` | |
 
 | Chip | Shows while | Cost (words) | Cure |
 |---|---|---|---|
 | `laid_up` | `mend` ≥ 1 | "nobody reads the tracks": the line's side −50% | `dress_wound`, `{lane}_dress_wound`; no order card; the hint dot |
 
-Unaided, the chip shows 48 h (B28 to about day 41); one dressing a day under a rule takes it to about 26 h. Stew is the
-spend: stew sat at 13 of 36 on every route at the end of week five (measured), so tending draws on a store with room. X11
+Unaided, the chip shows 48 h (B28 to about day 41); one dressing a day under a rule takes it to about 26 h. Roots are
+the spend (only a pot draws a stew store): roots lost most of their making on a long absence at the end of week five
+(measured), so tending draws on a store with room. X11
 waits on `mend_clock`, never on `mend`, so the story never waits on the care.
 
 ### The forge and esteem (fit pass)
@@ -621,7 +622,7 @@ Rejected: a fixed smith (on a route where that lane never dug, "the one who'd du
 
 | Offer | Shown | Answers | Each answer |
 |---|---|---|---|
-| O-first-iron (no kind; `{smith}` asks) | B29 + 2 h | **Pins for the carts** / **A gate for the cage** | queues a hands one-off at the forge, `iron_pins` or `iron_gate` (3600 s, 4 ore, 4 charwood; the player works the bellows for the smith), whose completion keeps for good `line` +100% (sourced `iron_pins`) or `lift` +100% (sourced `iron_gate`) |
+| O-first-iron (no kind; `{smith}` asks) | B29 + 2 h | **Pins for the carts** / **A gate for the cage** | shows a hands one-off at the forge, `iron_pins` or `iron_gate` (3600 s, 4 ore, 4 charwood; the player works the bellows for the smith), whose completion keeps for good `line` +100% (sourced `iron_pins`) or `lift` +100% (sourced `iron_gate`) |
 
 Both answers move one fight against another, and each keeps a sourced entry on the side's strength (`docs/adding-content.md`,
 item 4). The chronicle names the answer. Rejected: a forge card list opened at B29 (the forge's work is week seven's: P8's
@@ -631,9 +632,9 @@ inputs and N6's teaching), a choice of three (two is the shape every offer keeps
 
 | Id | Visit | Gate | What happens (the facts) | Turn · outcome · register · cost · moves · promise · thread |
 |---|---|---|---|---|
-| X11 | 40b | `mend_clock` ≥ 30 | The tracker sits up by the fire, bandaged to the shoulder, and asks how many carts the cats took while they were down. Told, the tracker says they'll walk the line again tomorrow, and that they won't go down the shaft again, and nobody argues. | up · none · warm · none · N5 · none · th-survive middle |
-| X12 | 40c | P7 stage 5 | In the clear cold, far up the north road where nobody lives, a small fire, a point of light. The next night it is there again, closer. | down · none · dread · none · PC, N1 · opens C-promise-45 · th-town middle |
-| X13 | 41b | P7 stage 8 | Lucy walks a pot of stew out to the fire and leaves it on a stone and comes back. In the morning the pot is on the gate post, scrubbed, and written in the soot on its bottom is a word, in letters nobody can read. | down · none · wry · none · N1 · advances C-promise-45 · th-town middle |
+| X11 | 40b | `mend_clock` ≥ 24 | The tracker sits up by the fire, bandaged to the shoulder, and asks how many carts the cats took while they were down. Told, the tracker says they'll walk the line again tomorrow, and that they won't go down the shaft again, and nobody argues. | up · none · warm · none · N5 · none · th-survive middle |
+| X12 | 40c | P7 stage 5, `mend_clock` ≥ 30 | In the clear cold, far up the north road where nobody lives, a small fire, a point of light. The next night it is there again, closer. | down · none · dread · none · PC, N1 · opens C-promise-45 · th-town middle |
+| X13 | 41b | P7 stage 8, `mend_clock` ≥ 36 | Lucy walks a pot of stew out to the fire and leaves it on a stone and comes back. In the morning the pot is on the gate post, scrubbed, and written in the soot on its bottom is a word, in letters nobody can read. | down · none · wry · none · N1 · advances C-promise-45 · th-town middle |
 | B29 | 41c | A48 finished | As `spine.md`. The player lays both hands on the glass where it comes up into the forge pit and binds the heat into the hearthstone, and the forge comes up red and stays red. That evening the people from the road walk in: a glazier, a woman who works lead, and an old man in a good coat gone thin, who is stronger at it than the player; anyone who has the trick can tell. He looks at the player's wrist and says nothing. He holds his hand out to Sorrel; Sorrel looks at it and doesn't take it, and he looks at Sorrel a while. Lucy looks him up and down. The one who dug the most iron stands at the forge as if they had always meant to. | as `beats.yaml` (up · yes_but · warm · stores · N6, N7, N1, N3, PC · opens C-promise-12, advances C-promise-1, C-promise-2, C-promise-10 · th-mentor start), and pays C-promise-45 |
 | X14 | 42a | B29 + 8 h | `{smith}` picks up the short-legged stool by the hall fire, turns it over, and says they'll have it level by morning. | up · none · wry · none · N7 · opens C-promise-46 · th-town middle |
 | X15 | 42d | dusk 42, once X14 | Night 42, the Clear's last, rime on everything and the stars out. The stool is back by the fire with an iron foot on its short leg, and it rocks the other way. `{smith}` stands looking at it. | down · none · wry · none · N7, PC · pays C-promise-46 · th-town middle |
@@ -683,7 +684,7 @@ No find names the Warm, a keeper, the old man, the forge's binding, or anything 
 | Level | At (camp items) | Pays |
 |---|---|---|
 | 21 | 7 200 000, held ("?") since week five (camp measured at 7 199 999.86 at the end of week five); lifted by P6 stage 6 | "Stones hold 24, was 18" (P7 takes 40) |
-| 22 | 8 400 000, held ("?") from day thirty-six; lifted by P7 stage 6 | "Ore holds 24, was 12" |
+| 22 | 8 400 000, held ("?") from day thirty-six; lifted by P7's finish (stage 10: a camp level lifts at a card's cap) | "Ore holds 24, was 12" |
 | 23 | 9 600 000, held ("?") past week six's content | (week seven) |
 
 ## Stated aims
@@ -820,10 +821,10 @@ man is, or what the word in the soot says. The crawler page's numbers are the we
    A48's morning, 966 h). If it lands early, raise the ore per stage before adding a stage.
 4. **The colony** (a group of 8, base 10, one fight an hour, 1 post store a loss) is set so an unheld lift head loses about
    half, a torch-held one about one in five, and the colony's losses cost the post's store less than the post's chip does.
-5. **O-steam's meals threshold** (640) is an estimate from week five's rates (meals 468-564 at the end of week five,
+5. **O-steam's meals threshold** (560; the design's 640 left sharp without the offer in the chapter) is an estimate from week five's rates (meals 468-564 at the end of week five,
    measured); the simulator sets it so they come in day 38.
 6. **The tracker's mending** (48, 1 an hour, 8 a dressing) is set so the chip shows about two days unaided and about one
-   with a dressing a day under a rule, and X11's `mend_clock` 30 lands in day 40.
+   with a dressing a day under a rule, and X11's `mend_clock` 24 lands in day 40 (30 left X12 and X13 too little room before B29's morning).
 7. **Week seven must decide:** the Still's turn at 1008 h (no rule retired; `post_rime` and `rime` drained so no Clear chip
    shows in the Still; the howlet in the Still, `regions.md` R2 13+); B30 (`r3_clock` 6 days + Wayfinding 35: Wayfinding
    stood at 19-20, so 35 is the same pre-calibration number B23's and B25's were, and B30's gate must be rebuilt); B31's

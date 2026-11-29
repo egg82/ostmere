@@ -4,7 +4,7 @@ previous one, and the change that followed ("NO CHANGE" when the entry names non
 nothing (docs/design/sim-invariants.md): how many is too many, and how far apart, are judged by reading it. Ids and
 numbers only (CLAUDE.md, "Never spoil the owner").
 
-    python -m tests.rules.play.close_calls_readout     # from app/: print it
+    python -m tests.rules.play.readouts.close_calls_readout     # from app/: print it
 """
 import sys
 

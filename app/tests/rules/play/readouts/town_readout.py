@@ -6,7 +6,7 @@ far apart the crews are: a crew card runs at its share times the crew's members,
 the size ("relatively even, within some percentage", owner, 2026-11-26; the spread is the largest crew's lead over the
 smallest, as a share of the largest). Ids only (CLAUDE.md, "Never spoil the owner").
 
-    python -m tests.rules.play.town_readout     # from app/: print it
+    python -m tests.rules.play.readouts.town_readout     # from app/: print it
 """
 import sys
 

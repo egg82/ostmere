@@ -1,4 +1,4 @@
-"""What the Town view asks the player to tune, reported per chapter end (tests/rules/play/town_readout.py) and never refused:
+"""What the Town view asks the player to tune, reported per chapter end (tests/rules/play/readouts/town_readout.py) and never refused:
 how many is a feel (docs/decisions/people.md, "The mark: who keeps their own split"). What is refused is structure: a card a
 crew member does with no kinds (rules/groups.py, check_crew_work). On the shipped chapters, with planted changes."""
 import pytest
@@ -7,8 +7,8 @@ from ashfall_app.rules.groups import check_groups, with_crews
 from ashfall_app.rules.entries.lane_entries import LaneEntry
 from ashfall_app.rules.schema import Opening
 from tests import readout_snapshot as rs
-from tests.rules.play import town_readout
-from tests.rules.play.town_readout import town_managed
+from tests.rules.play.readouts import town_readout
+from tests.rules.play.readouts.town_readout import town_managed
 
 
 def without_marks(o: Opening, *triggers: str) -> Opening:
@@ -36,7 +36,7 @@ def test_the_town_readout_is_reported():
 
 def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
-    assert own == ["n1", "n3", "n13", "n23"]
+    assert own == ["n1", "n3", "n13", "n23", "n26"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
     assert "n11" not in groups["g_field"]
 
