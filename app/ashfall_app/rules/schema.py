@@ -17,7 +17,7 @@ from ..engine import Rules, validate_rules
 from .chapters import merge
 from .entries.fight_entries import SideEntry, ThreatEntry
 from .entries.journal_entries import JournalDecl, JournalEntry, NoteEntry
-from .entries.map_entries import PlaceEntry
+from .entries.map_entries import PlaceEntry, StampChangeEntry
 from .entries.offer_entries import OfferEntry, OfferKindEntry
 from .expand.phase_pays import PhasePaysEntry
 from .prestige import NodeEntry, PrestigeEntry
@@ -184,6 +184,8 @@ class Chapter(Entry):
     """Later labels for a lane an earlier file declares, by lane id, after any it has: a joined person named later."""
     standing_labels: dict[str, list[LaneLabelEntry]] = {}
     """The same for a standing action an earlier file declares, by its id."""
+    place_stamps: dict[str, list[StampChangeEntry]] = {}
+    """Later stamps for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
     text: dict[str, str] = {}
     line_kinds: dict[str, LineKind] = {}
     line_doings: dict[str, LineDoingsEntry] = {}
