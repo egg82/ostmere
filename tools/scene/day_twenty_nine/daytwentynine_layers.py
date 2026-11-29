@@ -1,4 +1,4 @@
-"""Day twenty-nine's layers (app/ashfall_app/rules/days/day_twenty_nine.toml), in the groups build.py splices into its
+"""Day twenty-nine's layers (app/ashfall_app/rules/days/week_five/day_twenty_nine.toml), in the groups build.py splices into its
 draw order: the ash back on the hall's roof, and the two moments the chapter's lines tell, each a window on the Drift's
 clock. Every condition names an id from that chapter, so nothing here shows before day twenty-nine. The Drift's grade is
 in frame/grades.py; its falling ash is week two's layer, back on the store the turn refills.

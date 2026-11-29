@@ -75,7 +75,7 @@ def test_a_changed_chapter_file_re_keys_it_and_every_chapter_after_and_none_befo
 
 
 def test_week_ones_chapter_files_and_players_re_key_everything(tree: Path):
-    for entry in ("ashfall_app/rules/days/day_three.toml", "tests/dayone/player/player.py", "tests/weekone/routes.py"):
+    for entry in ("ashfall_app/rules/days/week_one/day_three.toml", "tests/dayone/player/player.py", "tests/weekone/routes.py"):
         before, after = after_editing(tree, entry)
         assert changed(before, after) == list(ORDER), entry
 
@@ -203,7 +203,7 @@ def spaced(text: str) -> str:
     ("ashfall_app/engine/core/api.py", commented), ("ashfall_app/engine/core/api.py", module_doc),
     ("ashfall_app/rules/schema.py", function_doc), ("tests/weektwo/content.py", commented),
     ("tests/weektwo/weekfive.py", function_doc), ("tests/dayone/player/player.py", module_doc),
-    ("ashfall_app/rules/days/day_nine.toml", toml_commented),
+    ("ashfall_app/rules/days/week_two/day_nine.toml", toml_commented),
     ("ashfall_app/rules/opening.toml", spaced)])
 def test_an_edit_play_cannot_read_re_keys_nothing(tree: Path, entry: str, edit: Callable[[str], str]):
     before, after = after_editing(tree, entry, edit)
@@ -239,7 +239,7 @@ def a_value_changed(text: str) -> str:
 @pytest.mark.parametrize(("entry", "edit"), [
     ("ashfall_app/engine/core/api.py", bumped), ("ashfall_app/engine/core/rules.py", flipped),
     ("ashfall_app/rules/schema.py", respelt), ("tests/weektwo/content.py", bumped), ("tests/weektwo/content.py", respelt),
-    ("ashfall_app/rules/opening.toml", a_value_changed), ("ashfall_app/rules/days/day_nine.toml", a_value_changed)])
+    ("ashfall_app/rules/opening.toml", a_value_changed), ("ashfall_app/rules/days/week_two/day_nine.toml", a_value_changed)])
 def test_a_one_token_change_play_can_read_re_keys(tree: Path, entry: str, edit: Callable[[str], str]):
     before, after = after_editing(tree, entry, edit)
     assert changed(before, after), entry
