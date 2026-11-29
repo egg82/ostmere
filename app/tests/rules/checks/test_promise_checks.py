@@ -1,5 +1,6 @@
-"""A dilemma offer sets a promise (an answer that queued the player's own work) against something else the player values
-(rules/checks/cards/promise_checks.py): each way it can be malformed fails the loader, and the shipped dilemmas pass."""
+"""A dilemma offer sets a promise (an answer the content marks `promise`, which queues the player's own work) against
+something else the player values (rules/checks/cards/promise_checks.py): each way it can be malformed fails the loader,
+and the shipped dilemmas pass."""
 from collections.abc import Callable
 
 import pytest
@@ -40,7 +41,7 @@ def test_each_malformed_dilemma_fails_by_name(shipped_opening: Opening):
     def keep(a: AnswerEntry) -> AnswerEntry:
         return a.model_copy(update={"breaks": []})
     cases: list[tuple[str, Opening]] = [
-        ("which is not an answer that queues work", edit_dilemma(o, lambda x: x.model_copy(update={"tests": ["o_pair_pot_pot"]}))),
+        ("which is not a promise", edit_dilemma(o, lambda x: x.model_copy(update={"tests": ["o_pair_pot_pot"]}))),
         ("does not require it given", edit_dilemma(o, lambda x: x.model_copy(update={"requires": [r for r in x.requires if r.unlock_kind != "answer"]}))),
         ("a promise kept is no dilemma", edit_dilemma(o, lambda x: x.model_copy(update={"requires": [r for r in x.requires if r.subject_kind != "running"]}))),
         ("one that breaks", edit_answers(o, keep)),
@@ -51,6 +52,19 @@ def test_each_malformed_dilemma_fails_by_name(shipped_opening: Opening):
     for match, bad in cases:
         with pytest.raises(ValueError, match=match):
             check_promises(bad)
+
+
+def test_an_answer_is_a_promise_by_its_field_never_by_what_it_queues(shipped_opening: Opening):
+    """An answer that queues work but is not marked is no promise a dilemma may test; one marked that queues nothing
+    fails by name."""
+    o = shipped_opening
+    short = next(a for x in o.offers for a in x.answers if a.outcome.queues and not a.promise)
+    with pytest.raises(ValueError, match=f"tests {short.id}, which is not a promise"):
+        check_promises(edit_dilemma(o, lambda x: x.model_copy(update={"tests": [short.id]})))
+    marked = o.model_copy(update={"offers": [x.model_copy(update={"answers": [
+        a.model_copy(update={"promise": True}) if a.id == "o_pair_pot_pot" else a for a in x.answers]}) for x in o.offers]})
+    with pytest.raises(ValueError, match="answer o_pair_pot_pot: is a promise but queues no work"):
+        check_promises(marked)
 
 
 def test_a_payoff_of_a_broken_promise_must_require_it_not_broken(shipped_opening: Opening):

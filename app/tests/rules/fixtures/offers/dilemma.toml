@@ -22,6 +22,7 @@ gate = { test = "after_time", value = 100 }
 id = "t_ask_mine"
 label_key = "t_a_mine"
 cost_key = "t_a_cost"
+promise = true
 [offers.answers.outcome]
 unlocks = [{ unlock_kind = "card", id = "t_build" }]
 queues = ["t_build"]
