@@ -6,64 +6,57 @@ import pytest
 
 from ashfall_app.engine import rules_digest
 from ashfall_app.rules.expand.convert import build_rules
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, merge_chapters, to_rules
+from ashfall_app.rules.schema import IN_WRITING, Opening, load_opening, merge_chapters
 from ashfall_app.rules.expand.town import TownCardEntry, undeclared_lanes
 from tests.rules.play.playthrough import opening
 
-DAY_THREE = CHAPTERS[2]
 GATHERED = ["forage", "gather", "cut", "scavenge"]
+ENTRY = ('version = 1\n\n[[town_cards]]\nid = "{lane}_%s"\nlanes = ["n2"]\npresentation = "action"\nlabel_key = "c_forage"\n'
+         'upside_key = "up_stool"\nwork_s = 5\nkinds = []\n')
 
 
-def planted(tmp_path: Path, old: str, new: str) -> Opening:
-    """The shipped chapters with day three's text edited: exactly one occurrence of `old` becomes `new`."""
-    text = DAY_THREE.read_text()
-    assert text.count(old) == 1, f"anchor is not unique: {old!r}"
-    path = tmp_path / DAY_THREE.name
-    path.write_text(text.replace(old, new))
-    return load_opening(OPENING, (*CHAPTERS[:2], path, *CHAPTERS[3:]))
-
-
-def digest(o: Opening) -> str:
-    return rules_digest(to_rules(o))
+def with_entry(shipped_opening: Opening, tmp_path: Path, name: str) -> Opening:
+    """The shipped content with one town card entry for n2, `{lane}_<name>`, in a test chapter of its own merged after
+    it: the whole content is checked with the expansion, and no shipped chapter is merged again."""
+    path = tmp_path / "town.toml"
+    path.write_text(ENTRY % name)
+    return merge_chapters(shipped_opening, (path,))
 
 
 @pytest.fixture(scope="module")
-def digests(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, str]:
-    """The digest of the chapters reloaded with an unedited copy of day three and of the cached shipped opening,
-    computed once."""
-    same = planted(tmp_path_factory.mktemp("town"), 'label_key = "c_woodcutting"', 'label_key = "c_woodcutting"')
-    return digest(same), digest(opening())
+def dropped_lane() -> tuple[Opening, Opening, str, str, str]:
+    """The cached shipped opening, the same without n3's gather card, and the digests of the rules built without the
+    checks from each and from an unchanged copy, computed once."""
+    o = opening()
+    dropped = o.model_copy(update={"cards": [c for c in o.cards if c.id != "n3_gather"]})
+    same = o.model_copy(update={"cards": list(o.cards)})
+    return o, dropped, rules_digest(build_rules(o)), rules_digest(build_rules(dropped)), rules_digest(build_rules(same))
 
 
-def test_an_unedited_reload_has_the_shipped_digest(digests: tuple[str, str]):
-    """The control for the dropped-lane test: the unedited chapters match the shipped digest, so a difference below
-    is the edit's."""
-    same, shipped = digests
+def test_an_unchanged_copy_has_the_shipped_digest(dropped_lane: tuple[Opening, Opening, str, str, str]):
+    """The control for the dropped-lane test: the cards copied unchanged give the shipped digest, so a difference below
+    is the drop's."""
+    _, _, shipped, _, same = dropped_lane
     assert same == shipped
 
 
-@pytest.fixture(scope="module")
-def dropped_lane() -> tuple[Opening, Opening, str, str]:
-    """The cached shipped opening, the same without n3's gather card, and the digests of the rules built from each
-    without the checks, computed once."""
-    o = opening()
-    dropped = o.model_copy(update={"cards": [c for c in o.cards if c.id != "n3_gather"]})
-    return o, dropped, rules_digest(build_rules(o)), rules_digest(build_rules(dropped))
-
-
-def test_an_expansion_that_drops_a_lane_changes_the_digest(dropped_lane: tuple[Opening, Opening, str, str]):
+def test_an_expansion_that_drops_a_lane_changes_the_digest(dropped_lane: tuple[Opening, Opening, str, str, str]):
     """The planted expansion loses n3's gather card. The loader would refuse the content (a trigger joins that card), so
     the rules are built without the checks: the digest alone has to see it."""
-    o, dropped, shipped, without = dropped_lane
+    o, dropped, shipped, without, _ = dropped_lane
     assert len(dropped.cards) == len(o.cards) - 1
     assert without != shipped
 
 
-def test_an_expansion_that_collides_with_an_id_fails_the_loader_naming_it(tmp_path: Path):
-    entry = '[[town_cards]]\nid = "{lane}_build_bay"\nlanes = ["n2"]\npresentation = "action"\nlabel_key = "c_forage"\nwork_s = 5\n'
+def test_an_expansion_that_collides_with_an_id_fails_the_loader_naming_it(shipped_opening: Opening, tmp_path: Path):
+    assert "n2_build_bay" in {c.id for c in shipped_opening.cards}
     with pytest.raises(ValueError, match="duplicate id n2_build_bay"):
-        planted(tmp_path, "[[town_cards]]\nid = \"{lane}_forage\"", entry + "\n[[town_cards]]\nid = \"{lane}_forage\"")
+        with_entry(shipped_opening, tmp_path, "build_bay")
 
+
+def test_the_same_entry_under_a_new_id_loads(shipped_opening: Opening, tmp_path: Path):
+    """The control: the collision is what fails above, not the entry."""
+    assert "n2_test_bay" in {c.id for c in with_entry(shipped_opening, tmp_path, "test_bay").cards}
 
 @pytest.fixture(scope="module")
 def everything(shipped_opening: Opening) -> Opening:
