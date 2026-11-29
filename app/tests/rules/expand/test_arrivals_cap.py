@@ -1,4 +1,4 @@
-"""A raised cap on a count store (docs/design/weeks/week-four-plan.md, item 9), on fixtures/arrivals_cap.toml merged onto the
+"""A raised cap on a count store (docs/design/weeks/week-four-plan.md, item 9), on fixtures/arrivals/arrivals_cap.toml merged onto the
 opening alone: a turn's outcome carries a sourced x2 cap entry on the arrivals' count, so an arrival past the base cap
 counts and a gate past it fires; the loader's cap reading (offer_caps.offer_cap) sees the raised cap once the turn is
 unlocked, and the count is never drawn. Each control is the fixture without the entry, or a reader of the base cap."""
@@ -9,7 +9,7 @@ from ashfall_app.rules.entries.entries import UnlockEntry
 from ashfall_app.rules.offer_caps import offer_cap
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals_cap.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals" / "arrivals_cap.toml"
 ARRIVALS, STORE = StoreId("t_arrivals"), "t_arrivals"
 FIVE = Unlock(UnlockKind.FEATURE, "t_five")
 TURNED = UnlockEntry(unlock_kind="feature", id="t_turned")

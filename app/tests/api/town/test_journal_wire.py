@@ -11,11 +11,11 @@ from ashfall_app.api.world import content_models as cm
 from ashfall_app.api.service import Game
 from ashfall_app.main import create_app
 from ashfall_app.rules.schema import load_opening
-from tests.rules.play.bookless import bookless_opening
+from tests.rules.play.variants.bookless import bookless_opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.game_client import GameClient
 
-FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "journal.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "town" / "journal.toml"
 
 
 def game_of(*chapters: Path) -> Game:

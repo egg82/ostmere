@@ -1,4 +1,4 @@
-"""Arrivals that join as a pooled group (docs/design/weeks/week-four-plan.md, item 6), on fixtures/group_arrivals.toml merged
+"""Arrivals that join as a pooled group (docs/design/weeks/week-four-plan.md, item 6), on fixtures/arrivals/group_arrivals.toml merged
 onto the opening alone: an offer of a two-role kind whose either answer joins four people, told by a mention, into one
 pooled lane's split, the answer picking the group's card; the kind's rule answers it with either role. A join whose card
 is on another group than the lane's fails the group checks, naming the answer."""
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 from ashfall_app.rules.people import mention_key
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "group_arrivals.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals" / "group_arrivals.toml"
 OFFER, KIND = OfferId("t_arrive"), KindId("t_work")
 MEMBERS = tuple(LaneId(f"t_m{i}") for i in range(1, 5))
 BP = 10_000

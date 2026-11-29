@@ -1,6 +1,6 @@
-"""The loader's day-two entries on a test chapter (fixtures/townsfolk.toml) merged after the shipped ones: a ruled lane
+"""The loader's day-two entries on a test chapter (fixtures/town/townsfolk.toml) merged after the shipped ones: a ruled lane
 with later labels, its cards filling the camp store, and each rule failing on a file built to break it (engine
-design/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS", "Content")."""
+design/people/townsfolk.txt, part "TOWNSFOLK, INSTALLED RULES AND OFFERS", "Content")."""
 from functools import cache
 from pathlib import Path
 
@@ -12,7 +12,7 @@ from ashfall_app.engine.core.index import index
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
 pytestmark = pytest.mark.usefixtures("townsfolk_opening")
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "townsfolk.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "townsfolk.toml"
 TEXT = FIXTURE.read_text()
 
 

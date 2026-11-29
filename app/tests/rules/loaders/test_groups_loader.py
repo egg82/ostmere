@@ -1,5 +1,5 @@
-"""Groups as authored (rules/groups.py, engine design/groups.txt, "GROUPS (pooled lanes)", "Content"), on
-fixtures/groups.toml merged onto the opening alone: a pooled lane, its member's unmarked join, a mark and an unmarking
+"""Groups as authored (rules/groups.py, engine design/people/groups.txt, "GROUPS (pooled lanes)", "Content"), on
+fixtures/arrivals/groups.toml merged onto the opening alone: a pooled lane, its member's unmarked join, a mark and an unmarking
 load into the engine's fields; an unmarked join or unmarking unlocks the group's cards; the loader refuses what it
 refuses beside the control that loads. Each refusal is the fixture edited."""
 from pathlib import Path
@@ -9,7 +9,7 @@ import pytest
 from ashfall_app.engine import CardId, LaneId, Mark, UnlockKind
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "groups.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals" / "groups.toml"
 CARD_CAP = ('[[cards]]\nid = "t_capped"\npresentation = "action"\nlabel_key = "t_c_work"\nupside_key = "t_up"\nwork_s = 60\ncap = 1\n'
             'outcome = { marks = [{ lane = "t_m1", own_split = true }] }\n\n[line_kinds]')
 

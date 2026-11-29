@@ -1,4 +1,4 @@
-"""An expedition's pieces on fixtures/trips.toml merged after the shipped chapters (week-four-plan item 5; engine design/banked-time.txt
+"""An expedition's pieces on fixtures/fights/trips.toml merged after the shipped chapters (week-four-plan item 5; engine design/cards/banked-time.txt
 "BANKED TIME"): a hands trip and its town twin adding to one count, finds on that count, and a skill whose first card is the
 trip. What the loader and its checks accept, what the player-only check refuses, and the engine's reading: the nth find
 lands the instant the nth trip completes however the count is split, and a trip whose materials sit at their caps keeps
@@ -17,11 +17,11 @@ from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.people.player_checks import check_player_only
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.pacing.growth import runaway
-from tests.rules.play.blank_levels import mixed_skills, top_level, unmarked_levels
+from tests.rules.play.readouts.blank_levels import mixed_skills, top_level, unmarked_levels
 from tests.rules.pacing.test_level_pays import unpaid_markers
 from tests.rules.pacing.test_second_skill import rows
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "trips.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "fights" / "trips.toml"
 TRIP, TWIN, COUNT, ORE, RELIC = CardId("t_trip"), CardId("t_scout_trip"), StoreId("t_trips"), StoreId("t_ore"), StoreId("t_relics")
 H = 3600
 
@@ -150,7 +150,7 @@ def test_the_count_is_the_sum_of_what_each_card_adds(shipped_plus: tuple[Opening
 
 
 def test_a_trip_whose_materials_sit_at_their_caps_keeps_running_and_counting(shipped_plus: tuple[Opening, Rules]):
-    """The ore is at its cap and nothing refills the pool, so the full rule (engine design/full-output.txt, "FULL OUTPUT") reads the trip:
+    """The ore is at its cap and nothing refills the pool, so the full rule (engine design/cards/full-output.txt, "FULL OUTPUT") reads the trip:
     its count store has room, so it is no fully-stopped card and its inputs go on paying for a count."""
     _, r = shipped_plus
     s = advance(hands_trip(r, BP), r, 200 + 5 * 600)

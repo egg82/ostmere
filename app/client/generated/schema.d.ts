@@ -679,7 +679,7 @@ export interface components {
         /**
          * AtLeast
          * @description value_of_cap, release_of_cap: that level is basis points (0..10000) of the watched store's cap now, not a
-         *     quantity; on a store_value, in orders and queue entries only (contract/wire/the-client-may.txt, "a store rule"; engine design/share-levels.txt,
+         *     quantity; on a store_value, in orders and queue entries only (contract/wire/the-client-may.txt, "a store rule"; engine design/orders/share-levels.txt,
          *     "SHARE LEVELS").
          */
         AtLeast: {

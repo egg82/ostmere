@@ -13,18 +13,18 @@ Run from app/: python -m tools.weektwo_shards --check   exits 1 unless each week
                                                         exactly one shard, so a chapter added to routes.CHAPTERS fails
                                                         CI until a shard names it; then prints `matrix=<json>`, the
                                                         shard names, which CI's `shards-cover` hands the week-two job.
-                                                        Each shard is a separate pytest collection, so they run in
-                                                        parallel: serially their sum grows with every shard.
+                                                        One collection places every test (`Placer`) by the same
+                                                        `shard_of` the conftest applies under WEEKTWO_SHARD, so the
+                                                        check's time does not grow with the shards.
 """
+import contextlib
+import io
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
-
-from tools.shards import collected
 
 NO_PLAY = "no-play"
 SHARDS: dict[str, frozenset[str]] = {
@@ -69,6 +69,16 @@ SHARDS: dict[str, frozenset[str]] = {
     "thirtyseven": frozenset({"thirtyseven"}),
     "thirtyseven-typical-b": frozenset({"thirtyseven-typical-b"}),
     "thirtyseven-whenever-b": frozenset({"thirtyseven-whenever-b"}),
+    "thirtyeight-sharp": frozenset({"thirtyeight-sharp"}),
+    "thirtyeight-whenever": frozenset({"thirtyeight-whenever"}),
+    "thirtyeight": frozenset({"thirtyeight"}),
+    "thirtyeight-typical-b": frozenset({"thirtyeight-typical-b"}),
+    "thirtyeight-whenever-b": frozenset({"thirtyeight-whenever-b"}),
+    "thirtynine-sharp": frozenset({"thirtynine-sharp"}),
+    "thirtynine-whenever": frozenset({"thirtynine-whenever"}),
+    "thirtynine": frozenset({"thirtynine"}),
+    "thirtynine-typical-b": frozenset({"thirtynine-typical-b"}),
+    "thirtynine-whenever-b": frozenset({"thirtynine-whenever-b"}),
     "makers-typical": frozenset({"makers-typical"}),
     "makers-sharp": frozenset({"makers-sharp"}),
     "makers-whenever": frozenset({"makers-whenever"}),
@@ -77,7 +87,9 @@ NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp",
                           "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
                           "thirtyone", "thirtythree-sharp", "thirtythree", "thirtythree-typical-b", "thirtythree-whenever-b",
                           "thirtysix-sharp", "thirtysix", "thirtysix-typical-b", "thirtysix-whenever-b",
-                          "thirtyseven-sharp", "thirtyseven", "thirtyseven-typical-b", "thirtyseven-whenever-b"})
+                          "thirtyseven-sharp", "thirtyseven", "thirtyseven-typical-b", "thirtyseven-whenever-b",
+                          "thirtyeight-sharp", "thirtyeight", "thirtyeight-typical-b", "thirtyeight-whenever-b",
+                          "thirtynine-sharp", "thirtynine", "thirtynine-typical-b", "thirtynine-whenever-b"})
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
@@ -87,8 +99,8 @@ setup. Day twenty-seven's typical and sharp shards are here unmeasured, split as
 on from the chapter before's end with the same tests; the first nightly to play them gives their wall time. Day
 twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the same, unmeasured, and their goals and inputs walks read the whole game's history. Day
 thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
-on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling, so each -b shard starts with the goals walk, which pays the build alone. Day thirty-six's and
-thirty-seven's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
+on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling, so each -b shard starts with the goals walk, which pays the build alone. Day thirty-six's,
+thirty-seven's, thirty-eight's and thirty-nine's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
 written content. The nightly
 plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
@@ -165,27 +177,51 @@ def in_week_two(item: pytest.Item) -> bool:
     return WEEK_TWO in item.path.parents
 
 
-def check() -> int:
-    env = {k: v for k, v in os.environ.items() if k != ENV}
-    with ThreadPoolExecutor(4) as pool:
-        whole_job = pool.submit(collected, ARGS, SELECT, env)
-        jobs = {name: pool.submit(collected, ARGS, SELECT, {**env, ENV: name}) for name in SHARDS}
-        whole, picked = whole_job.result(), {name: job.result() for name, job in jobs.items()}
-    print(f"week two: {len(whole)} tests; " + ", ".join(f"{name} {len(ids)}" for name, ids in picked.items()))
-    seen: dict[str, list[str]] = {}
-    for name, ids in picked.items():
-        for node in ids:
-            seen.setdefault(node, []).append(name)
-    missing = sorted(whole - set(seen))
-    twice = sorted(node for node, names in seen.items() if len(names) > 1)
-    extra = sorted(set(seen) - whole)
-    for label, nodes in (("in no shard", missing), ("in more than one shard", twice), ("only in a shard", extra)):
+class Placer:
+    """A pytest plugin: collects once and records the play and `weektwo_shard` marker each selected test reads, which
+    `shard_of` turns into a shard just as the conftest's `keep_shard` does, so the check agrees with a real shard run
+    without collecting once per shard."""
+
+    def __init__(self) -> None:
+        self.placed: dict[str, tuple[tuple[str, str] | None, str | None]] = {}
+
+    def pytest_collection_finish(self, session: pytest.Session) -> None:
+        week_two = next(p for p in session.config.pluginmanager.get_plugins() if hasattr(p, "play_of"))
+        for item in session.items:
+            if in_week_two(item):
+                self.placed[item.nodeid] = (week_two.play_of(item), week_two.named_shard(item))
+
+
+def placed() -> dict[str, tuple[tuple[str, str] | None, str | None]]:
+    """Each week-two playthrough test's (play, `weektwo_shard` marker), from one collection."""
+    for name in (ENV, SLICE, FILES):
+        os.environ.pop(name, None)
+    placer = Placer()
+    with contextlib.redirect_stdout(io.StringIO()) as listing:
+        code = pytest.main(["--collect-only", "-q", *SELECT, *ARGS], plugins=[placer])
+    if code != 0 or not placer.placed:
+        sys.exit(f"collection failed (exit {code}, {len(placer.placed)} tests):\n{listing.getvalue()[-2000:]}")
+    return placer.placed
+
+
+def check(reads: dict[str, tuple[tuple[str, str] | None, str | None]] | None = None) -> int:
+    picked = {node: shard_of(*read) for node, read in (placed() if reads is None else reads).items()}
+    held: dict[str, list[str]] = {}
+    for name, keys in SHARDS.items():
+        for key in keys:
+            held.setdefault(key, []).append(name)
+    counts = {name: sum(1 for shard in picked.values() if shard == name) for name in SHARDS}
+    print(f"week two: {len(picked)} tests; " + ", ".join(f"{name} {n}" for name, n in counts.items()))
+    missing = sorted(node for node, shard in picked.items() if shard is None)
+    twice = sorted(key for key, names in held.items() if len(names) > 1)
+    empty = sorted(name for name, n in counts.items() if n == 0)
+    for label, nodes in (("in no shard", missing), ("key held by more than one shard", twice), ("shard selects no test", empty)):
         for node in nodes[:10]:
-            print(f"{label}: {node} {seen.get(node, [])}")
+            print(f"{label}: {node} {held.get(node, [])}")
     unknown = sorted((NIGHTLY_ONLY | WHOLE_GAME) - set(SHARDS))
     for name in unknown:
         print(f"NIGHTLY_ONLY or WHOLE_GAME names no shard: {name}")
-    return 1 if missing or twice or extra or unknown else 0
+    return 1 if missing or twice or empty or unknown else 0
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""The simulator's offer policy on a kinded test chapter (fixtures/askkinds.toml; tests/dayone/player/sinks.py, answer_offers):
+"""The simulator's offer policy on a kinded test chapter (fixtures/offers/askkinds.toml; tests/dayone/player/sinks.py, answer_offers):
 it answers the kind's first offer by hand, and only then sets the kind's rule, with the role of the answer it gave; the
 rule answers the second offer; before the first offer is answered nothing is set ahead."""
 from pathlib import Path
@@ -12,7 +12,7 @@ from ashfall_app.engine import (
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.dayone.player.sinks import answer_offers
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "askkinds.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "askkinds.toml"
 ANSWERS = ((OfferId("q_first"), AnswerId("q_first_no")), (OfferId("q_second"), AnswerId("q_second_no")))
 
 

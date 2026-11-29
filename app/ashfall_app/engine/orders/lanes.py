@@ -11,7 +11,7 @@ from ..core.ids import CardId, LaneId
 @dataclass(frozen=True)
 class LaneDef:
     """A lane other than HANDS (declaring HANDS is invalid). It runs one tap at a time and never touches the player's
-    time; only a ruled lane has a mix, the town's, once its person has joined (design/towns-mix.txt, "THE TOWN'S MIX"). ruled: a
+    time; only a ruled lane has a mix, the town's, once its person has joined (design/mixes/towns-mix.txt, "THE TOWN'S MIX"). ruled: a
     townsperson's lane, whose task the player's rules set and which the player never taps by hand (engine/design/, "Ruled
     lane").
 

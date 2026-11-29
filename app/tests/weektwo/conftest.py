@@ -2,14 +2,15 @@
 tests, which their CI job's timeout budgets): `eight_route` takes its route by indirect parametrization, `eight_counts` the typical
 route's per-visit counts (its heavy steps read first, a part to a setup, `week_part`), `eight_marks` its visits marked for the readout, `two_am_eight_run` the 2 AM replay pair;
 the `nine_`, `eleven_`, `twelve_`, `fifteen_`, `sixteen_`, `eighteen_`, `nineteen_`, `twentytwo_`, `twentythree_` and
-`twentyfive_`, `twentyseven_`, `twentynine_`, `thirty_`, `thirtyone_`, `thirtythree_`, `thirtysix_` and `thirtyseven_` fixtures the same for days nine, eleven, twelve, fifteen, sixteen, eighteen, nineteen, twenty-two, twenty-three, twenty-five, twenty-seven, twenty-nine, thirty, thirty-one, thirty-three, thirty-six and thirty-seven, `twelve_cures`, `fifteen_cures`, `sixteen_cures`, `eighteen_cures`, `nineteen_cures`, `twentytwo_cures`, `twentythree_cures`, `twentyfive_cures`, `twentyseven_cures`, `twentynine_cures`, `thirty_cures`, `thirtyone_cures`, `thirtythree_cures`, `thirtysix_cures` and `thirtyseven_cures` the cures gate over typical's days twelve to thirty-seven, `twelve_ladder` a route's ladder readout, `fifteen_worth` and `fifteen_stints` typical's worth readouts, and `rebased_eight`, `rebased_nine`, `rebased_eleven`, `rebased_twelve`, `rebased_fifteen`, `rebased_sixteen`, `rebased_eighteen`, `rebased_nineteen`, `rebased_twentytwo`, `rebased_twentythree`, `rebased_twentyfive`, `rebased_twentyseven`, `rebased_twentynine`, `rebased_thirty`, `rebased_thirtyone`, `rebased_thirtythree` and `rebased_thirtysix` typical's
+`twentyfive_`, `twentyseven_`, `twentynine_`, `thirty_`, `thirtyone_`, `thirtythree_`, `thirtysix_`, `thirtyseven_`, `thirtyeight_` and `thirtynine_` fixtures the same for days nine, eleven, twelve, fifteen, sixteen, eighteen, nineteen, twenty-two, twenty-three, twenty-five, twenty-seven, twenty-nine, thirty, thirty-one, thirty-three, thirty-six, thirty-seven, thirty-eight and thirty-nine, `twelve_cures`, `fifteen_cures`, `sixteen_cures`, `eighteen_cures`, `nineteen_cures`, `twentytwo_cures`, `twentythree_cures`, `twentyfive_cures`, `twentyseven_cures`, `twentynine_cures`, `thirty_cures`, `thirtyone_cures`, `thirtythree_cures`, `thirtysix_cures`, `thirtyseven_cures`, `thirtyeight_cures` and `thirtynine_cures` the cures gate over typical's days twelve to thirty-nine, `twelve_ladder` a route's ladder readout, `fifteen_worth` and `fifteen_stints` typical's worth readouts, and `rebased_eight`, `rebased_nine`, `rebased_eleven`, `rebased_twelve`, `rebased_fifteen`, `rebased_sixteen`, `rebased_eighteen`, `rebased_nineteen`, `rebased_twentytwo`, `rebased_twentythree`, `rebased_twentyfive`, `rebased_twentyseven`, `rebased_twentynine`, `rebased_thirty`, `rebased_thirtyone`, `rebased_thirtythree`, `rebased_thirtysix`, `rebased_thirtyseven` and `rebased_thirtyeight` typical's
 saved day-eight end loaded under day nine, its day-nine end under day eleven, its day-eleven end under day twelve, its
 day-twelve end under day fifteen, its day-fifteen end under day sixteen, its day-sixteen end under day eighteen, its
 day-eighteen end under day nineteen, its day-nineteen end under day twenty-two, its day-twenty-two end under day
 twenty-three, its day-twenty-three end under day twenty-five, its day-twenty-five end under day twenty-seven, its
 day-twenty-seven end under day twenty-nine, its day-twenty-nine end under day thirty, its day-thirty end under
-day thirty-one, its day-thirty-one end under day thirty-three, its day-thirty-three end under day thirty-six and its
-day-thirty-six end under day thirty-seven;
+day thirty-one, its day-thirty-one end under day thirty-three, its day-thirty-three end under day thirty-six, its
+day-thirty-six end under day thirty-seven, its day-thirty-seven end under day thirty-eight and its
+day-thirty-eight end under day thirty-nine;
 `chapter_end` a chapter's play
 beside its saved end and `rebased_inputs` a saved rebased save's stamped inputs beside today's (ends.py). A test reading
 one is marked playthrough."""
@@ -33,7 +34,7 @@ from tests.worth import stints
 from tests.weektwo import routes
 from tests.weektwo.rebased import Rebased
 from tests.weektwo.routes import (
-    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, saved_end, sixteen, thirty, thirtyone, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
+    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, saved_end, sixteen, thirty, thirtyone, thirtyeight, thirtynine, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
 
 EIGHT_PLAYS = frozenset({"eight_route", "eight_counts", "week_part", "two_am_eight_run", "nine_route", "nine_counts",
@@ -63,14 +64,18 @@ EIGHT_PLAYS = frozenset({"eight_route", "eight_counts", "week_part", "two_am_eig
                          "thirtysix_route", "thirtysix_counts", "two_am_thirtysix_run", "thirtysix_cures",
                          "thirtysix_marks", "rebased_thirtythree",
                          "thirtyseven_route", "thirtyseven_counts", "two_am_thirtyseven_run", "thirtyseven_cures",
-                         "thirtyseven_marks", "rebased_thirtysix"})
+                         "thirtyseven_marks", "rebased_thirtysix",
+                         "thirtyeight_route", "thirtyeight_counts", "two_am_thirtyeight_run", "thirtyeight_cures",
+                         "thirtyeight_marks", "rebased_thirtyseven",
+                         "thirtynine_route", "thirtynine_counts", "two_am_thirtynine_run", "thirtynine_cures",
+                         "thirtynine_marks", "rebased_thirtyeight"})
 
 
 ROUTE_PLAYS = ("eight_route", "nine_route", "eleven_route", "twelve_route", "fifteen_route", "sixteen_route",
                "eighteen_route", "nineteen_route", "twentytwo_route",
                "twentythree_route", "twentyfive_route", "twentyseven_route", "twentynine_route", "thirty_route",
                "thirtyone_route", "thirtythree_route", "thirtysix_route",
-               "thirtyseven_route")
+               "thirtyseven_route", "thirtyeight_route", "thirtynine_route")
 """The route fixtures in the order their plays build on each other (each chapter's play is the one before it played on)."""
 
 
@@ -89,7 +94,9 @@ AFTER = {"rebased_eight": "nine", "rebased_nine": "eleven", "rebased_eleven": "t
          "rebased_twentyfive": "twentyseven", "rebased_twentyseven": "twentynine",
          "rebased_twentynine": "thirty", "rebased_thirty": "thirtyone",
          "rebased_thirtyone": "thirtythree", "rebased_thirtythree": "thirtysix",
-         "rebased_thirtysix": "thirtyseven"}
+         "rebased_thirtysix": "thirtyseven",
+         "rebased_thirtyseven": "thirtyeight",
+         "rebased_thirtyeight": "thirtynine"}
 """The chapter whose play each saved-end fixture's test plays on."""
 
 
@@ -847,3 +854,73 @@ def thirtyseven_cures() -> list[str]:
 @pytest.fixture(scope="session")
 def rebased_thirtysix() -> Rebased:
     return rebased.from_saved("thirtysix")
+
+
+@pytest.fixture(scope="session")
+def thirtyeight_route(request: pytest.FixtureRequest) -> tuple[str, DayTwoPlayer]:
+    name: str = request.param
+    return name, thirtyeight(name)
+
+
+@pytest.fixture(scope="session")
+def thirtyeight_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
+    p = thirtyeight("typical")
+    return p, verdicts.counts(p, verdicts.THIRTY_EIGHT, verdicts.typical_decided("thirtyeight"))
+
+
+@pytest.fixture(scope="session")
+def thirtyeight_marks() -> dict[str, str]:
+    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    return checks2.marks(thirtyeight("typical"), first=1)
+
+
+@pytest.fixture(scope="session")
+def two_am_thirtyeight_run() -> tuple[Measured, Measured]:
+    return verdicts.two_am(0, "thirtyeight")
+
+
+@pytest.fixture(scope="session")
+def thirtyeight_cures() -> list[str]:
+    """The cures gate over typical's play from B27's landing: every chip shown has a cure on offer."""
+    p = thirtyeight("typical")
+    return cures.uncured(p, p.landed_at["B27"])
+
+
+@pytest.fixture(scope="session")
+def rebased_thirtyseven() -> Rebased:
+    return rebased.from_saved("thirtyseven")
+
+
+@pytest.fixture(scope="session")
+def thirtynine_route(request: pytest.FixtureRequest) -> tuple[str, DayTwoPlayer]:
+    name: str = request.param
+    return name, thirtynine(name)
+
+
+@pytest.fixture(scope="session")
+def thirtynine_counts() -> tuple[DayTwoPlayer, list[counters.Counts]]:
+    p = thirtynine("typical")
+    return p, verdicts.counts(p, verdicts.THIRTY_NINE, verdicts.typical_decided("thirtynine"))
+
+
+@pytest.fixture(scope="session")
+def thirtynine_marks() -> dict[str, str]:
+    """The typical route's visits marked for the readout (daytwo/checks.marks), read in setup."""
+    return checks2.marks(thirtynine("typical"), first=1)
+
+
+@pytest.fixture(scope="session")
+def two_am_thirtynine_run() -> tuple[Measured, Measured]:
+    return verdicts.two_am(0, "thirtynine")
+
+
+@pytest.fixture(scope="session")
+def thirtynine_cures() -> list[str]:
+    """The cures gate over typical's play from B28's landing: every chip shown has a cure on offer."""
+    p = thirtynine("typical")
+    return cures.uncured(p, p.landed_at["B28"])
+
+
+@pytest.fixture(scope="session")
+def rebased_thirtyeight() -> Rebased:
+    return rebased.from_saved("thirtyeight")

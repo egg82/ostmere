@@ -1,4 +1,4 @@
-"""How long a chain is (engine/design/spells.txt, "SPELLS": Due, Resolving, invariants 184, 185, 187, 190), written blind from
+"""How long a chain is (engine/design/combat/spells.txt, "SPELLS": Due, Resolving, invariants 184, 185, 187, 190), written blind from
 that part and api/contract/fights/spells.txt alone. The flow runs a fight a second (per=3600) so floor(fought) at second t is t."""
 from hypothesis import given, strategies as st
 

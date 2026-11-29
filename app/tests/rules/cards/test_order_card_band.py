@@ -1,4 +1,4 @@
-"""An order card on the hands (a lane whose taps are never repeated, engine design/repeating-taps.txt "REPEATING TAPS", "Who may
+"""An order card on the hands (a lane whose taps are never repeated, engine design/orders/repeating-taps.txt "REPEATING TAPS", "Who may
 repeat") costs a latch turn and a landing every time its rule holds, so one hold has to cover more than one completion:
 its band, release over value, is at least BAND_TAPS times what one completion puts in the store. A one-item band on a
 one-item yield turned a rule on and off about once a minute while the roots drained, ~8,400 instants a game day."""
@@ -7,7 +7,7 @@ from collections.abc import Iterator
 import pytest
 
 from ashfall_app.rules.schema import Opening, load_opening
-from tests.rules.play.edited import edited
+from tests.rules.play.variants.edited import edited
 
 BAND_TAPS = 2
 """The narrowest shipped band on a hands card is three completions (the roots rule at the opening, the clay rule six);

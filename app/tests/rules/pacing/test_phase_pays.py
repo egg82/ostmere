@@ -14,9 +14,9 @@ from ashfall_app.rules.expand.phase_pays import (
 )
 from ashfall_app.rules.prestige import NodeEntry
 from ashfall_app.rules.schema import Opening, to_rules
-from tests.rules.play.blank_levels import blank_lines, level_pays, phase_blanks
-from tests.rules.play.report import samey_lines
-from tests.rules.play.speed_reach import reach_lines
+from tests.rules.play.readouts.blank_levels import blank_lines, level_pays, phase_blanks
+from tests.rules.play.readouts.report import samey_lines
+from tests.rules.play.readouts.speed_reach import reach_lines
 
 PREFIXES = ("t_pp_", "t_pf_")
 

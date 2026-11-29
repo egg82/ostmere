@@ -1,4 +1,4 @@
-"""A small world with one fight card and one standing fight, built from the engine's public types only (design/fights.txt,
+"""A small world with one fight card and one standing fight, built from the engine's public types only (design/combat/fights.txt,
 "FIGHTS"). Amounts are whole multiples of Q so every hand-written twin line below is exact."""
 from dataclasses import replace
 
