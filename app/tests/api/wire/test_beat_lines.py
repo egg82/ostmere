@@ -10,7 +10,7 @@ from ashfall_app.engine import Line, LineKey
 from ashfall_app.rules.schema import Opening
 from tests.shipped_ruleset import ShippedRuleset
 
-BEATS = Path(__file__).resolve().parent.parents[2] / "content" / "beats.yaml"
+BEATS = Path(__file__).resolve().parent.parent.parents[2] / "content" / "beats.yaml"
 
 
 @pytest.fixture(scope="module")

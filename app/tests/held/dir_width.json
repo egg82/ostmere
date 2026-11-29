@@ -14,9 +14,6 @@
  "app/client/test/ui/rules": {
   "files": 26
  },
- "app/tests/api": {
-  "files": 35
- },
  "app/tests/daythree": {
   "files": 25
  },

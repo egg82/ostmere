@@ -13,7 +13,7 @@ from ashfall_app.api.service import Game
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent / "rules" / "fixtures" / "groups_wire.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "groups_wire.toml"
 CREW_CARD = "t_crew_work"
 WORKED = 400   # after the third join (300): two members of the group, one marked person
 
