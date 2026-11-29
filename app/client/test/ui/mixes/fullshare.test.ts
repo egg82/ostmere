@@ -2,7 +2,7 @@
 // keeps 1% while it stays, and a person at 100% (no idle left) can drag down or add a task, which takes its slice from theirs.
 import { fakeDocument, type FakeEl, FakeEvent, install, pointer } from "../../fake-dom";
 import { pageRig } from "../town/personrig";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { Decision, Mix, View } from "../../../src/api/types";
 import { ShareBar } from "../../../src/ui/mixes/sharebar";
 

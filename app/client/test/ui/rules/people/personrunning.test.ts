@@ -4,7 +4,7 @@
 // watched card's own lane (contract/wire/endpoints.txt, "Decisions": the one Running shape set_orders takes).
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Decision } from "../../../../src/api/types";
 import { LaneRows } from "../../../../src/ui/town/lanerows";
 import { RulesTab } from "../../../../src/ui/rules/rules";

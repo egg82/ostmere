@@ -6,7 +6,7 @@
 //   an unnamed forest and range, and a fort at the map's reach. Then the week-five shapes: a place shown unnamed until the
 //   feature `pl_bridge` is held (#bridge adds it), a place drawn as a town once the same feature is held, and two places revealed together by `pl_dusk`, one of them a stamp
 //   drawn over the village's.
-import type { Content, View } from "../src/api/types";
+import type { Content, View } from "../../../src/api/types";
 
 type Place = Content["places"][number];
 const NO: Pick<Place, "labelled_after" | "over" | "stamps"> = { labelled_after: null, over: null, stamps: [] };

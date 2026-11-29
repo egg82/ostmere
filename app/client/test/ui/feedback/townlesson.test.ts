@@ -3,7 +3,7 @@
 // the account when done or skipped, never again. Run against the rendered strip and page, not stand-in controls.
 import { fakeDocument, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { View } from "../../../src/api/types";
 import { LESSONS, TOWN_MIX } from "../../../src/game/lessons/lessons";
 import { Glow } from "../../../src/ui/feedback/fresh";

@@ -1,6 +1,6 @@
-"""Row 42 of MUTANTS.txt: non candidate."""
+"""Row 42 of MUTANTS.txt: order."""
 EDITS: list[tuple[str, str, str]] = [
-    ('ashfall_app/rules/checks/people/cast_checks.py',
-     '            if lane not in single:\n',
-     '            if False:\n'),
+    ('ashfall_app/rules/casts.py',
+     '    return [x for x in candidates(o) if c.lanes is None or x in c.lanes]\n',
+     '    return [x for x in c.lanes if x in candidates(o)] if c.lanes else candidates(o)\n'),
 ]

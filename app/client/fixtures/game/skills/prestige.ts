@@ -7,9 +7,9 @@
 //   prestigeparked:  firecraft's only pick moved: phase 2, a rank parked on the second node, back in two pushes.
 //   prestigeaway:    firecraft still below its top; the next step (an advance) is `prestige`, firecraft having topped
 //                    out five hours before it: the return's line.
-import type { Content, MenuNode, SkillBar, SkillPrestige, Step } from "../src/api/types";
-import { BP, Q, R } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { Content, MenuNode, SkillBar, SkillPrestige, Step } from "../../../src/api/types";
+import { BP, Q, R } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type PrestigePhase = "prestige" | "prestigeclicked" | "prestigeowed" | "prestigeparked" | "prestigeaway";
 export const PRESTIGE_PHASES: readonly PrestigePhase[] = ["prestige", "prestigeclicked", "prestigeowed", "prestigeparked", "prestigeaway"];

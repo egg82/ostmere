@@ -1,7 +1,7 @@
-// The page's return rules against the cases shared with the simulator (fixtures/arrival_cases.json; the Python side is
+// The page's return rules against the cases shared with the simulator (fixtures/cases/arrival_cases.json; the Python side is
 // tests/dayone/absence/test_dayone_absence.py): where each line of a return goes, and when a batch's reveal is over.
 import { readFileSync } from "node:fs";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../fixtures/content";
 import type { LogLine, View } from "../../../src/api/types";
 import { ArrivalQueue } from "../../../src/game/story/arrivals";
@@ -15,7 +15,7 @@ interface AwayCase {
 }
 /** `rest`: every arrival that is not a line; of those, `ledger_ms` are ledger lines (their holds) and `behind` come after them. */
 interface ScheduleCase { name: string; holds_ms: number[]; rest: number; ledger_ms?: number[]; behind?: number; end_ms: number }
-const cases = JSON.parse(readFileSync("fixtures/arrival_cases.json", "utf8")) as { away_lines: AwayCase[]; schedule: ScheduleCase[] };
+const cases = JSON.parse(readFileSync("fixtures/cases/arrival_cases.json", "utf8")) as { away_lines: AwayCase[]; schedule: ScheduleCase[] };
 
 function expect(label: string, got: unknown, want: unknown): void {
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${label}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);

@@ -3,7 +3,7 @@
 // a job the player never holds as a card of their own (a card of a person's lane).
 import { install } from "../../fake-dom";
 import { pageRig } from "./personrig";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

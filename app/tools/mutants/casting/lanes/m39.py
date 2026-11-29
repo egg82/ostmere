@@ -1,6 +1,6 @@
-"""Row 39 of MUTANTS.txt: unlisted."""
+"""Row 39 of MUTANTS.txt: dropped."""
 EDITS: list[tuple[str, str, str]] = [
     ('ashfall_app/rules/casts.py',
-     '                                              for lane in cast_lanes(o, c)]})\n',
-     '                                              for lane in candidates(o)]})\n'),
+     'c.lanes is None or x in c.lanes]',
+     'c.lanes is None or x in c.lanes[:-1]]'),
 ]

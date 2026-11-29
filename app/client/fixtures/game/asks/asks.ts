@@ -2,9 +2,9 @@
 // bank offer open alone, with every optional field; asksmany: all three fixture offers open, the bare one shown first and
 // "2 more" behind it. An answer the page sends is kept (the ask leaves the list), and a dry run of one shows what it
 // moves: hers the wood's rate and Rest's time, his the wood's cap, keep Rest's time.
-import type { AnswerShift, Offer, Step, View } from "../src/api/types";
-import { dayTwoStep } from "./daytwo";
-import type { Kept } from "./steps";
+import type { AnswerShift, Offer, Step, View } from "../../../src/api/types";
+import { dayTwoStep } from "../story/daytwo";
+import type { Kept } from "../../steps";
 
 export type AsksPhase = "asksone" | "asksmany";
 export const isAsks = (phase: string): phase is AsksPhase => phase === "asksone" || phase === "asksmany";

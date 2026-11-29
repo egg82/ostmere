@@ -1,4 +1,4 @@
-"""The store rules with share levels the page's rule editor writes (client/fixtures/share_cases.json, which
+"""The store rules with share levels the page's rule editor writes (client/fixtures/cases/share_cases.json, which
 client/test/game/condition/sharelevels.test.ts proves the editor builds and reads back) are orders the engine accepts: each, in a
 set_orders and a set_queue through the wire models and the engine's decide on the shipped rules, becomes the save's,
 and the view serves it back unchanged, flags included. A share level on a skill, one over 10000 and a share band on
@@ -15,7 +15,7 @@ from ashfall_app.api import models as w
 from tests.shipped_ruleset import ShippedRuleset
 
 Json = dict[str, Any]
-CASES: list[Json] = json.loads((Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/share_cases.json").read_text())["cases"]
+CASES: list[Json] = json.loads((Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/cases/share_cases.json").read_text())["cases"]
 DECISION = TypeAdapter[w.Decision](w.Decision)
 
 

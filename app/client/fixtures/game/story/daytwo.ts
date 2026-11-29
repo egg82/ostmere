@@ -5,9 +5,9 @@
 //   offered:  the same lane free, and an offer shown in this step with its line (its row comes after the line);
 //   bank:     an offer whose answers install modifiers and put a store in, open (their costs state the amounts);
 //   answered: the offer answered ("wait"); answering again is refused (422) and the page asks again.
-import type { Card, LaneBar, Offer, Order, OrderState, Step, View } from "../src/api/types";
-import { BP, Q } from "./content";
-import { fixtureStep, type Kept } from "./steps";
+import type { Card, LaneBar, Offer, Order, OrderState, Step, View } from "../../../src/api/types";
+import { BP, Q } from "../../content";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type DayTwoPhase = "ruled" | "offered" | "bank" | "answered";
 export const DAY_TWO: readonly DayTwoPhase[] = ["ruled", "offered", "bank", "answered"];

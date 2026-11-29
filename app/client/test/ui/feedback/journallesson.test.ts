@@ -5,7 +5,7 @@
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
 import { catalog, expect, KEPT, rig, stepWith, text } from "../book/journalrig";
-import { NOTES_A, NOTES_D } from "../../../fixtures/journal";
+import { NOTES_A, NOTES_D } from "../../../fixtures/game/book/journal";
 import { fixtureStep } from "../../../fixtures/steps";
 import type { LedgerLine, View } from "../../../src/api/types";
 import { CLOCK, FIRST_MIX, FIRST_RULE, JOURNAL, JOURNAL_NUMBERS } from "../../../src/game/lessons/lessons";

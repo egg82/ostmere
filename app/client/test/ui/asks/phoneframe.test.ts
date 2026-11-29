@@ -6,7 +6,7 @@
 // controls scroll under them. (The desktop's rail: ui/railframe.test.ts.)
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { testContext } from "../../context";
-import { asksStep } from "../../../fixtures/asks";
+import { asksStep } from "../../../fixtures/game/asks/asks";
 import { fixtureContent } from "../../../fixtures/content";
 import { fixtureStep } from "../../../fixtures/steps";
 import { Catalog } from "../../../src/game/page/catalog";

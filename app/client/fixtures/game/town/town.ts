@@ -5,8 +5,8 @@
 //   towngrey: "town" with its card Haul retired: the engine's greyed shape applied to the captured view (the mix greyed, its
 //             rule passed over, nobody running shares, the card gone from the cards);
 //   townone:  the helper alone has joined; the mason's lane keeps its own row, run by its always rule.
-import type { Step, View } from "../src/api/types";
-import { fixtureStep, type Kept } from "./steps";
+import type { Step, View } from "../../../src/api/types";
+import { fixtureStep, type Kept } from "../../steps";
 import { TOWN_WIRE, type TownWire } from "./townwire";
 
 export type TownPhase = "town" | "townone" | "towngrey";

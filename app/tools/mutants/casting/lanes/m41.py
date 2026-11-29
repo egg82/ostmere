@@ -1,6 +1,9 @@
-"""Row 41 of MUTANTS.txt: order."""
+"""Row 41 of MUTANTS.txt: fallback."""
 EDITS: list[tuple[str, str, str]] = [
     ('ashfall_app/rules/casts.py',
-     '    return [x for x in candidates(o) if c.lanes is None or x in c.lanes]\n',
-     '    return [x for x in c.lanes if x in candidates(o)] if c.lanes else candidates(o)\n'),
+     '                                              for lane in cast_lanes(o, c)]})\n',
+     '                                              for lane in candidates(o)]})\n'),
+    ('ashfall_app/rules/casts.py',
+     'counted=[counted(p, lane) for p in c.patterns])',
+     'counted=[counted(p, lane) if c.lanes is None or lane in c.lanes else None for p in c.patterns])'),
 ]
