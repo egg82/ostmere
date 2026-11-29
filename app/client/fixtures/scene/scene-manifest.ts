@@ -1,7 +1,7 @@
 // FIXTURE, never shipped: a scene manifest of plain coloured rectangles in the real manifest's shape (layers with
 // when/until/blend, grades), standing in for the art until the assets volume serves /assets/art/scene/. One layer
 // per condition kind the scene maps.
-import type { SceneManifest } from "../src/scene/manifest";
+import type { SceneManifest } from "../../src/scene/manifest";
 
 function rect(w: number, h: number, fill: string): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${fill}"/></svg>`;

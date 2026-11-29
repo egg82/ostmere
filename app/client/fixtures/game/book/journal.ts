@@ -14,9 +14,9 @@
 //                  days are a short day, days that fill a page and break, a long gap then a day of catch-up notes, a
 //                  late addition, and a misremembering whose correction is pages later.
 //   journaltoday:  WEEKS' days 0 to 4, then day 5 still being written: its first note so far (TODAY), turned to day 4.
-import type { Content, JournalDay, Step, View } from "../src/api/types";
-import { fightsStep } from "./fights";
-import type { Kept } from "./steps";
+import type { Content, JournalDay, Step, View } from "../../../src/api/types";
+import { fightsStep } from "../cards/fights";
+import type { Kept } from "../../steps";
 
 //   journalbook:   a synthetic long book, far past anything shipped: LONG_DAYS days of placeholder notes (many days pages),
 //                  LONG_CREATURES creatures pages and LONG_PLACES places pages, some read: for the contents and the turns at length.

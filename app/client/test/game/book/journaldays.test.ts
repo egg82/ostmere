@@ -4,7 +4,7 @@
 // width; a day still being written growing on its page; the dot while a day after the save's newest day read is
 // written; the newest day turned to kept as the sheet closes.
 import { catalog, expect, rig, text } from "../../ui/book/journalrig";
-import { WEEKS } from "../../../fixtures/journal";
+import { WEEKS } from "../../../fixtures/game/book/journal";
 import type { JournalDay } from "../../../src/api/types";
 import { DAY_GAP, dayPages, dayRows, joinDays, noteRows, PAGE_ROWS, ROW_CHARS } from "../../../src/game/book/days";
 

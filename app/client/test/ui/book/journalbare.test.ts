@@ -1,7 +1,7 @@
 // A page with no sketch is laid out as text alone (contract/town/journal.txt, "JOURNAL", THE CLIENT MAY): no empty room for a
 // drawing, nothing loaded and nothing reported.
 import { expect, fire, requests, rig, text } from "./journalrig";
-import { NOTES_A, NOTES_D } from "../../../fixtures/journal";
+import { NOTES_A, NOTES_D } from "../../../fixtures/game/book/journal";
 
 const sketches = (root: HTMLElement): HTMLElement[] => [...root.querySelectorAll<HTMLElement>("img")].filter((i) => i.className.includes("journal-sketch"));
 

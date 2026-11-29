@@ -6,7 +6,7 @@ import { fakeDocument, FakeEl, install } from "../../../fake-dom";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { testContext } from "../../../context";
 import { fixtureContent } from "../../../../fixtures/content";
-import { guardsStep } from "../../../../fixtures/guards";
+import { guardsStep } from "../../../../fixtures/game/rules/guards";
 import { fixtureStep } from "../../../../fixtures/steps";
 import type { Decision, Order, OrderVerb, View } from "../../../../src/api/types";
 import { ruleExists } from "../../../../src/game/rules/orders";

@@ -5,7 +5,7 @@
 import { fakeDocument, FakeEvent, install } from "../../fake-dom";
 import { fixtureContent, Q } from "../../../fixtures/content";
 import { fixtureStep } from "../../../fixtures/steps";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import type { Card, Decision, Order, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { anySelfFedMix, dryCue } from "../../../src/game/hands/dryhint";

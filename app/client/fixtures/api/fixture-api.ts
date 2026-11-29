@@ -1,26 +1,26 @@
 // FIXTURE, never shipped: a GameApi that answers from fixtures/steps.ts, moving between phases on the decisions the
 // page sends, and logging each request so a screenshot run can see what the page asked for. Game time is the wall
 // seconds since Begin, as the server's is.
-import { FIRST_MIX, FIRST_RULE, JOURNAL } from "../src/game/lessons/lessons";
+import { FIRST_MIX, FIRST_RULE, JOURNAL } from "../../src/game/lessons/lessons";
 import { FIXTURE_CODE, fixtureDevices } from "./devices";
-import { ApiFailure, type GameApi } from "../src/api/api";
-import type { AccountPresentation, AccountSettings, Decision, GoalRow, Mix, SaveInfo, SavePresentation, Step } from "../src/api/types";
-import { fixtureContent } from "./content";
-import { CHRONICLE_VISITS, chronicleStep, isChronicle } from "./chronicle";
-import { dayOneStep, isDayOne } from "./dayone";
-import { dayTwoStep, isDayTwo } from "./daytwo";
-import { fightsStep, isFights } from "./fights";
+import { ApiFailure, type GameApi } from "../../src/api/api";
+import type { AccountPresentation, AccountSettings, Decision, GoalRow, Mix, SaveInfo, SavePresentation, Step } from "../../src/api/types";
+import { fixtureContent } from "../content";
+import { CHRONICLE_VISITS, chronicleStep, isChronicle } from "../game/book/chronicle";
+import { dayOneStep, isDayOne } from "../game/story/dayone";
+import { dayTwoStep, isDayTwo } from "../game/story/daytwo";
+import { fightsStep, isFights } from "../game/cards/fights";
 import { fixtureGames } from "./games";
-import { isJournal, journalStep, LONG_READ, LONG_READ_TO, READ_TO } from "./journal";
-import { isPrestige, prestigeStep } from "./prestige";
-import { isGroups, groupsStep } from "./groups";
-import { isTown, townStep } from "./town";
-import { fixtureStep, type Kept, type Phase } from "./steps";
-import { SINCE_VISITS, isSince, sinceBack, sinceStep } from "./since";
-import { asksStep, isAsks } from "./asks";
-import { isLedgerRules, ledgerRulesStep } from "./ledgerrules";
-import { feelStep, isFeel } from "./feel";
-import { guardsStep, isGuards } from "./guards";
+import { isJournal, journalStep, LONG_READ, LONG_READ_TO, READ_TO } from "../game/book/journal";
+import { isPrestige, prestigeStep } from "../game/skills/prestige";
+import { isGroups, groupsStep } from "../game/town/groups";
+import { isTown, townStep } from "../game/town/town";
+import { fixtureStep, type Kept, type Phase } from "../steps";
+import { SINCE_VISITS, isSince, sinceBack, sinceStep } from "../game/book/since";
+import { asksStep, isAsks } from "../game/asks/asks";
+import { isLedgerRules, ledgerRulesStep } from "../game/ledger/ledgerrules";
+import { feelStep, isFeel } from "../game/cards/feel";
+import { guardsStep, isGuards } from "../game/rules/guards";
 
 const stepOf = (phase: Phase, at: number, kept: Kept = {}, decisions = 0): Step =>
   (isFeel(phase) ? feelStep(at, kept, decisions) : isAsks(phase) ? asksStep(phase, at, kept, decisions) : isLedgerRules(phase) ? ledgerRulesStep(phase, at, kept, decisions) : isGuards(phase) ? guardsStep(phase, at, kept, decisions) : isChronicle(phase) ? chronicleStep(at, kept, decisions) : isSince(phase) ? sinceStep(phase, at, kept, decisions) : isFights(phase) ? fightsStep(phase, at, kept, decisions) : isJournal(phase) ? journalStep(phase, at, kept, decisions) : isDayOne(phase) ? dayOneStep(phase, at, kept, decisions) : isDayTwo(phase) ? dayTwoStep(phase, at, kept, decisions) : isTown(phase) ? townStep(phase, kept, decisions) : isGroups(phase) ? groupsStep() : isPrestige(phase) ? prestigeStep(phase, at, kept, decisions) : fixtureStep(phase, at, kept, decisions));

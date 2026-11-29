@@ -2,7 +2,7 @@
 // first turn, in place of the line the player left on, and the page opens at its top, so no card row hides under the
 // pinned strip.
 import { install } from "../fake-dom";
-import { dayOneStep } from "../../fixtures/dayone";
+import { dayOneStep } from "../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../fixtures/content";
 import { fixtureStep } from "../../fixtures/steps";
 import type { LogLine } from "../../src/api/types";

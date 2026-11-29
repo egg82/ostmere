@@ -1,7 +1,7 @@
 // FIXTURE, never shipped: wraps a GameApi so the first decision is answered as a long absence coming back in slices
 // (Step.catching_up_to), each later advance slow, so a screenshot can catch the page mid-catch-up (#catchup).
-import type { GameApi } from "../src/api/api";
-import type { Step } from "../src/api/types";
+import type { GameApi } from "../../src/api/api";
+import type { Step } from "../../src/api/types";
 
 const SLICES = 4;
 const SPAN = 4000;   // game seconds the absence covers

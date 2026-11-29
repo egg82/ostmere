@@ -1,4 +1,4 @@
-// Every shipped chip and card (fixtures/real_chip_cards.json, which tests/api/cards/test_rule_chip_cases_wire.py keeps equal to the
+// Every shipped chip and card (fixtures/cases/real_chip_cards.json, which tests/api/cards/test_rule_chip_cases_wire.py keeps equal to the
 // shipped content): the simple rule view offers a chip for a card when the chip falls on a store the card makes (tired
 // for rest) or rises on a store it takes (ash-laden for clearing the roofs, #277).
 import { fixtureContent } from "../../../fixtures/content";
@@ -8,7 +8,7 @@ import { Catalog } from "../../../src/game/page/catalog";
 import { chipStore, whenChoices } from "../../../src/game/condition/ruleoffers";
 import { readFileSync } from "node:fs";
 
-const real = JSON.parse(readFileSync("fixtures/real_chip_cards.json", "utf8")) as {
+const real = JSON.parse(readFileSync("fixtures/cases/real_chip_cards.json", "utf8")) as {
   cards: { card: string; makes: string[]; takes: string[]; wounds: string[] }[];
   chips: { chip: string; when: ChipInfo["when"] }[];
   stores: { store: string; made_by: string[] }[];

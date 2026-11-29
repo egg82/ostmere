@@ -3,7 +3,7 @@
 // the cap with the content's line; and the tab's game chosen from its address (begin.ts).
 import { FakeEvent, fakeDocument, install, type FakeEl } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { fixtureGames } from "../../../fixtures/games";
+import { fixtureGames } from "../../../fixtures/api/games";
 import { ApiFailure, type GameApi } from "../../../src/api/api";
 import type { NewSave, SaveInfo } from "../../../src/api/types";
 import { tabGame } from "../../../src/begin";

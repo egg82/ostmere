@@ -4,7 +4,7 @@
 // never comes again; lessons off, it never starts.
 import { fakeDocument, FakeEvent, install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import type { Decision, Mix, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import type { Keeps } from "../../../src/game/account/keeps";

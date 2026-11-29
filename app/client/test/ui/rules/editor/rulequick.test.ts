@@ -3,7 +3,7 @@
 // with those first.
 import { install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { dayOneStep } from "../../../../fixtures/dayone";
+import { dayOneStep } from "../../../../fixtures/game/story/dayone";
 import type { Decision, View } from "../../../../src/api/types";
 import { fixtureContent } from "../../../../fixtures/content";
 import { Catalog } from "../../../../src/game/page/catalog";

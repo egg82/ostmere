@@ -4,7 +4,7 @@
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { fixtureContent } from "../../../../fixtures/content";
-import { dayTwoStep } from "../../../../fixtures/daytwo";
+import { dayTwoStep } from "../../../../fixtures/game/story/daytwo";
 import type { View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { RulesTab } from "../../../../src/ui/rules/rules";

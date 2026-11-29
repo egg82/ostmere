@@ -1,7 +1,7 @@
 // FIXTURE, never shipped: a chronicle with every kind the fixture content has, each line's cause served, two stretches
 // (a return an hour after leaving) and rulestab's rule runs, for screenshots of the chronicle and its filters.
-import type { LogLine, Step, Visit } from "../src/api/types";
-import { fixtureStep, type Kept } from "./steps";
+import type { LogLine, Step, Visit } from "../../../src/api/types";
+import { fixtureStep, type Kept } from "../../steps";
 
 export type ChroniclePhase = "chronicle";
 export const isChronicle = (phase: string): phase is ChroniclePhase => phase === "chronicle";
