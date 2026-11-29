@@ -1,0 +1,121 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/test_dig_chip_loader.py): a beat (not a season's
+# turn) fills a finite pool and opens a standing that piles up damp from it; a chip marked `chore` shows while the damp is
+# high and lowers what the digging cards make, the hands' and a helper's twin; its first showing opens its cures, a hands
+# card and a helper's twin, each taking a store that sits at its cap and draining the damp, with no order card (row 43).
+# Not story: the ids and words are the tests' own. The planted variants are edits of this file.
+version = 1
+
+[[stores]]
+id = "d_left"
+label_key = "d_s_left"
+cap_items = 150
+hidden = true
+
+[[stores]]
+id = "d_damp"
+label_key = "d_s_damp"
+cap_items = 24
+hidden = true
+
+[[stores]]
+id = "d_ore"
+label_key = "d_s_ore"
+cap_items = 100000
+
+[[stores]]
+id = "d_wood"
+label_key = "d_s_wood"
+cap_items = 72
+
+[[standing]]
+id = "d_seep"
+label_key = "d_a_seep"
+costs = [{ store = "d_left", items_per_hour = 1 }]
+makes = [{ store = "d_damp", items_per_hour = 1, every_hours = 2 }]
+
+[[standing]]
+id = "d_woods"
+label_key = "d_a_woods"
+makes = [{ store = "d_wood", items_per_hour = 4 }]
+
+[[lanes]]
+id = "d_helper"
+label_key = "d_l_helper"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "d_dig"
+presentation = "action"
+label_key = "d_c_dig"
+upside_key = "d_up_dig"
+work_s = 1800
+outcome = { stores = [{ store = "d_ore", items = 4 }] }
+
+[[cards]]
+id = "d_helper_dig"
+twin_of = "d_dig"
+lane = "d_helper"
+presentation = "action"
+label_key = "d_c_dig"
+upside_key = "d_up_dig"
+work_s = 1800
+outcome = { stores = [{ store = "d_ore", items = 4 }] }
+
+[[cards]]
+id = "d_fire"
+presentation = "action"
+label_key = "d_c_fire"
+upside_key = "d_up_fire"
+work_s = 600
+inputs = [{ store = "d_wood", items = 4 }]
+drains = [{ store = "d_damp", items = 12 }]
+
+[[cards]]
+id = "d_helper_fire"
+twin_of = "d_fire"
+lane = "d_helper"
+presentation = "action"
+label_key = "d_c_fire"
+upside_key = "d_up_fire"
+work_s = 2400
+inputs = [{ store = "d_wood", items = 4 }]
+drains = [{ store = "d_damp", items = 12 }]
+
+[[chips]]
+id = "d_foul"
+label_key = "d_ch_foul"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "d_damp", value = 12 }
+effects = [
+  { target = "rate", id = "d_dig", flow = "make", store = "d_ore", kind = "mul_bp", amount_bp = 7500, source = "d_foul" },
+  { target = "rate", id = "d_helper_dig", flow = "make", store = "d_ore", kind = "mul_bp", amount_bp = 7500, source = "d_foul" },
+]
+cost_key = "d_ch_foul_cost"
+
+[[triggers]]
+id = "d_beat"
+when = { test = "after_time", value = 36000 }
+outcome = { stores = [{ store = "d_left", items = 150 }, { store = "d_wood", items = 72 }], unlocks = [{ unlock_kind = "action", id = "d_seep" }, { unlock_kind = "action", id = "d_woods" }, { unlock_kind = "store", id = "d_damp" }, { unlock_kind = "store", id = "d_ore" }, { unlock_kind = "store", id = "d_wood" }, { unlock_kind = "card", id = "d_dig" }, { unlock_kind = "card", id = "d_helper_dig" }] }
+
+[[triggers]]
+id = "d_first"
+when = { test = "at_least", subject_kind = "store", id = "d_damp", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "d_seep", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "chip", id = "d_foul" }, { unlock_kind = "card", id = "d_fire" }, { unlock_kind = "card", id = "d_helper_fire" }] }
+
+[text]
+d_s_left = "Damp left"
+d_s_damp = "Damp"
+d_s_ore = "Ore"
+d_s_wood = "Wood"
+d_a_seep = "Seep"
+d_a_woods = "Woods"
+d_l_helper = "Helper"
+d_c_dig = "Dig"
+d_c_fire = "Light the shaft"
+d_up_dig = "ore from the seam"
+d_up_fire = "draws the damp out"
+d_ch_foul = "Foul"
+d_ch_foul_cost = "the digging makes less"
