@@ -1923,6 +1923,8 @@ export interface components {
             /** Journal Days */
             journal_days: components["schemas"]["JournalDay"][];
             step: components["schemas"]["Step"];
+            /** Written */
+            written: components["schemas"]["WrittenLine"][];
         };
         /**
          * Order
@@ -2856,6 +2858,21 @@ export interface components {
              */
             kind: "when";
             when: components["schemas"]["Condition"];
+        };
+        /**
+         * WrittenLine
+         * @description A line the writer wrote for one game day of the save (api/contract/town/people.txt, "PEOPLE"): it stands in place
+         *     of the line the page words that day by while the day counts `count`, the count it was written for.
+         */
+        WrittenLine: {
+            /** Kind */
+            kind: string;
+            /** Day */
+            day: number;
+            /** Count */
+            count: number;
+            /** Text */
+            text: string;
         };
     };
     responses: never;

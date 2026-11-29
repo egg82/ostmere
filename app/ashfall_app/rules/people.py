@@ -73,6 +73,11 @@ def mention_keys(o: "Opening") -> dict[str, tuple[Way, str]]:
     return {mention_key(w, lane): (w, lane) for out in _outcomes(o) for w, lane in moves(out) if lane in mention}
 
 
+def arrival_keys(o: "Opening") -> frozenset[str]:
+    """The mention lines of people joining: those an arrival job counts."""
+    return frozenset(k for k, (way, _) in mention_keys(o).items() if way == "joined")
+
+
 def person_keys(o: "Opening") -> set[str]:
     """The story lines that tell a `line` person joining or leaving: those of the outcomes that move one."""
     line = told(o, "line")
