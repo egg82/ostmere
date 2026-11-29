@@ -98,3 +98,9 @@ def day_thirty_nine(s: dict[str, State]) -> None:
     dusk = s["120_stool"].then({"action:night_42", "feature:week_six_end"}, clear_clock=672, mend_clock=76, forge_clock=36)
     s["121_dusk_42"] = dusk.then(night_42=6)
     s["121_night_42"] = dusk.then(night_42=20)
+
+
+def week_seven(s: dict[str, State]) -> None:
+    """Week seven (content/team/week-seven/week-seven.md, Art), on the camp as night 42 left it. Only the dry room's window
+    is drawn so far (day_forty_five.toml's P8): its stage shows it lit at dusk, every stage laid."""
+    s["p8_dry_room"] = s["121_dusk_42"].then({"project:scriptorium"} | built("scriptorium", 10))

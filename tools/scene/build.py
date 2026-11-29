@@ -33,6 +33,7 @@ from day_thirty_six import daythirtysix_layers as d36
 from day_thirty_seven import daythirtyseven_layers as d37
 from day_thirty_eight import daythirtyeight_layers as d38
 from day_thirty_nine import daythirtynine_layers as d39
+from day_forty_five import dayfortyfive_layers as d45
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -241,6 +242,7 @@ def light_layers() -> list[Layer]:
         *d33.light_layers(),
         *d37.light_layers(),
         *d39.light_layers(),
+        *d45.light_layers(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),
         Layer(id="ash", img=specks(420, (196, 188, 176), SEED), when="always"),
     ]
