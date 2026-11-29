@@ -2345,6 +2345,17 @@
               }
             ],
             "title": "Full Store"
+          },
+          "held_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held By"
           }
         },
         "type": "object",
@@ -2366,7 +2377,8 @@
           "spent_store",
           "gained",
           "crew",
-          "full_store"
+          "full_store",
+          "held_by"
         ],
         "title": "Card",
         "description": "An unlocked card that is not completed: one entry of the card panel, the same whether tapped, mixed or idle.\nTappable iff blocker is null and its lane's LaneBar has no running_card or cuts_in is true."

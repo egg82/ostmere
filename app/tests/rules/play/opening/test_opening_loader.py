@@ -12,6 +12,7 @@ from ashfall_app.rules.expand.camp_convert import camp_lands
 from ashfall_app.rules.expand.convert import camp_trigger_id
 from ashfall_app.rules.entries.chip_entries import ChipEntry
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
+from tests import content_cache
 from tests.rules.play.playthrough import opening, opening_rules
 
 TEXT = OPENING.read_text()
@@ -40,8 +41,9 @@ def test_the_shipped_file_loads_and_its_rules_are_valid():
 
 @pytest.fixture(scope="module")
 def two_loads() -> tuple[Rules, Rules]:
-    """The shipped file loaded and converted twice, independently."""
-    return to_rules(load_opening()), to_rules(load_opening())
+    """The shipped file loaded and converted twice, independently: the second load bypasses tests/content_cache.py,
+    which would hand back a deep copy of the first."""
+    return to_rules(load_opening()), to_rules(content_cache.real_load_opening())
 
 
 def test_the_same_file_gives_equal_rules_and_one_digest(two_loads: tuple[Rules, Rules]):

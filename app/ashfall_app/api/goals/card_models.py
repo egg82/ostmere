@@ -75,6 +75,9 @@ class Card(BaseModel):
     full_store: str | None
     """The store a full pause stopped the card on: every store it fills is full, so it keeps its inputs until one has
     room (contract/cards/full-output.txt, "FULL OUTPUT"); null on any other card. Its run is paused."""
+    held_by: str | None
+    """The open dilemma (an offer's id) holding the card's work; null while none does. Draw ui.card.held {ask} on the card's
+    face (contract/cards/offers.txt, "Dilemma holds")."""
 
 
 class CompletedCard(BaseModel):

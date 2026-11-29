@@ -36,6 +36,7 @@ from .coverage import all_covered, covered
 from ..core.units import BP
 from ..core.state import Save
 from ..offers.answershifts import answer_shifts
+from ..offers.holds import held_by
 from ..offers.offers import OfferDef
 from ..offers.offerstate import answer_card, answer_given, is_shown
 from ..unlocks.unlocks import PRESENT_ONLY, Unlock, UnlockKind, unlock_key
@@ -246,7 +247,7 @@ def _card_view(save: Save, rules: Rules, now: Running, mixed: dict[CardId, tuple
         blocker=blocker(save, rules, c.id), tap_s=tap_seconds(save, rules, c.id), needs=_needs(save, rules, c),
         cuts_in=cuts_in(save, rules, c.id), speed=tap_work_speed(save, rules, c.id),
         spent_store=mixed[c.id][1].store if run is RunKind.SPENT else None, gained=gained, crew=group_crew(save, rules, c.lane),
-        full_store=_full_store(mixed, c, run))
+        full_store=_full_store(mixed, c, run), held_by=held_by(save, rules, c.id))
 
 
 def _full_store(mixed: dict[CardId, tuple[int, Run]], c: CardDef, run: RunKind | None) -> StoreId | None:

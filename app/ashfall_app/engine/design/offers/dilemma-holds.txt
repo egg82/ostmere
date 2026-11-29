@@ -30,6 +30,10 @@ CHOICES (dilemma holds)
   occupied by a frozen tap until something else happened). One whose card had already finished stays finished, and its
   dilemma stays answerable (KNOWN GAPS).
 
+READING (dilemma holds)
+- CardView.held_by is the first open offer holding the card (offers/holds.py held_by), None while none does; the card face
+  words it (api/contract/cards/offers.txt), since a hold is not always the blocker the view serves (the first unmet one).
+
 INVARIANTS (dilemma holds; numbered on from 192)
 193. Held: while offer o is shown and not answered, no card in o.holds gains work and no tap of one starts.
 194. Released: from the instant o is answered the hold is gone; a card it held kept the work it had when o showed.
@@ -38,8 +42,6 @@ INVARIANTS (dilemma holds; numbered on from 192)
 KNOWN GAPS (dilemma holds)
 - A save from before this part whose held card finished while its dilemma was open keeps a dilemma about finished
   work; nothing rewrites it.
-- The card face draws no words for a hold: the page words a blocker on a store, a skill or a step only. The open ask
-  is what the player sees waiting.
 
 REJECTED, AND WHY (dilemma holds)
 - Withdrawing the offer once the work finishes: being away would become a free third option (decisions, "A dilemma

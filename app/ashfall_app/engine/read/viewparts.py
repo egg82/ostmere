@@ -181,6 +181,9 @@ class CardView:
     full_store: StoreId | None = field(default=None, repr=False)
     """The store a full pause stopped the card on (design/cards/full-output.txt, "FULL OUTPUT"): its run is PAUSED on a store it makes;
     None on any other card. Left out of the repr as the fields above are."""
+    held_by: OfferId | None = field(default=None, repr=False)
+    """The open dilemma holding the card's work (design/offers/dilemma-holds.txt, "DILEMMA HOLDS"); None while none does. Left
+    out of the repr as the fields above are."""
 
 
 @dataclass(frozen=True)

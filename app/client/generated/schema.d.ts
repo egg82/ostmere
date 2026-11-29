@@ -820,6 +820,8 @@ export interface components {
             crew: number | null;
             /** Full Store */
             full_store: string | null;
+            /** Held By */
+            held_by: string | null;
         };
         /**
          * CardCount

@@ -346,6 +346,10 @@ modifiers = [{ target = "cap", id = "smoked", kind = "mul_bp", amount_bp = 12500
 id = "o_rack_down"
 label_key = "a_rack_down"
 cost_key = "a_rack_down_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_o_rack_down"
+modifier = { target = "rate", id = "smoke_catch", flow = "make", store = "smoked", kind = "mul_bp", amount_bp = 10300, source = "o_rack_down" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "smoked", items = 6 }]
 
@@ -398,6 +402,10 @@ modifiers = [{ target = "rate", id = "fire", flow = "cost", store = "dry_wood", 
 id = "o_bark_cord"
 label_key = "a_bark_cord"
 cost_key = "a_bark_cord_cost"
+[offers.answers.echo]
+after_h = 9
+line_key = "l_echo_o_bark_cord"
+modifier = { target = "rate", id = "lay_to_dry", flow = "make", store = "dry_wood", kind = "mul_bp", amount_bp = 10300, source = "o_bark_cord" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "cord", items = 4 }]
 
@@ -420,6 +428,10 @@ modifiers = [{ target = "rate", id = "rest", flow = "make", store = "energy", ki
 id = "o_footing_keep"
 label_key = "a_footing_keep"
 cost_key = "a_footing_keep_cost"
+[offers.answers.echo]
+after_h = 10
+line_key = "l_echo_o_footing_keep"
+modifier = { target = "rate", id = "chill", flow = "cost", store = "warmth", kind = "mul_bp", amount_bp = 9700, source = "o_footing_keep" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "stones", items = 6 }]
 
@@ -529,6 +541,10 @@ modifiers = [{ target = "side", id = "gap", kind = "add_bp", amount_bp = 1000, s
 id = "o_skin_flaps"
 label_key = "a_skin_flaps"
 cost_key = "a_skin_flaps_cost"
+[offers.answers.echo]
+after_h = 7
+line_key = "l_echo_o_skin_flaps"
+modifier = { target = "rate", id = "rest", flow = "make", store = "energy", kind = "mul_bp", amount_bp = 10300, source = "o_skin_flaps" }
 [offers.answers.outcome]
 stores = [{ store = "pelt", items = 1 }]
 
@@ -644,6 +660,10 @@ doings = ["n4"]
 whereabouts = [{ person = "n4", layer = "figure_n4_lashes_the_stretch" }]
 
 [line_kinds]
+l_echo_o_rack_down = "story"
+l_echo_o_bark_cord = "story"
+l_echo_o_footing_keep = "story"
+l_echo_o_skin_flaps = "story"
 l_echo_o_gate_road = "story"
 l_echo_o_lookout_wall = "story"
 l_echo_o_fed_pot = "story"
@@ -670,6 +690,10 @@ l_posts = "story"
 l_gate_road = "story"
 
 [text]
+l_echo_o_rack_down = "the rack is worn smooth where the scraps were smoked, and the next catch hangs quicker."
+l_echo_o_bark_cord = "the cord has bound the bark and kindling in bundles, and they dry a little faster."
+l_echo_o_footing_keep = "the pile of stones by the fire holds its heat long after the fire has died."
+l_echo_o_skin_flaps = "the skin on the flaps has stopped the draught, and sleep comes easier."
 l_echo_o_gate_road = "whoever stands at the gate sees the road a long way off, and the camp sleeps easier for it."
 l_echo_o_lookout_wall = "{n2} sits at the foot of the stakes and watches the road from there."
 l_echo_o_fed_pot = "the pot stays on the fire, and the stew is thick for it."

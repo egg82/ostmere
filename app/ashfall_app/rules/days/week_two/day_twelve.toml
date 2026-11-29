@@ -272,6 +272,10 @@ modifiers = [{ target = "side", id = "gap", kind = "add_bp", amount_bp = 1000, s
 id = "o_spoil_stones"
 label_key = "a_spoil_stones"
 cost_key = "a_spoil_stones_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_o_spoil_stones"
+modifier = { target = "rate", id = "chill", flow = "cost", store = "warmth", kind = "mul_bp", amount_bp = 10300, source = "o_spoil_stones" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "stones", items = 6 }]
 
@@ -321,6 +325,10 @@ modifiers = [{ target = "side", id = "hands", kind = "add_bp", amount_bp = 1000,
 id = "o_shaft_plain"
 label_key = "a_shaft_plain"
 cost_key = "a_shaft_plain_cost"
+[offers.answers.echo]
+after_h = 12
+line_key = "l_echo_o_shaft_plain"
+modifier = { target = "rate", id = "smoke_catch", flow = "make", store = "smoked", kind = "mul_bp", amount_bp = 9700, source = "o_shaft_plain" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "scrap", items = 4 }]
 
@@ -414,6 +422,10 @@ modifiers = [{ target = "rate", id = "rest", flow = "make", store = "energy", ki
 id = "o_wet_pave"
 label_key = "a_wet_pave"
 cost_key = "a_wet_pave_cost"
+[offers.answers.echo]
+after_h = 10
+line_key = "l_echo_o_wet_pave"
+modifier = { target = "rate", id = "rest", flow = "make", store = "energy", kind = "mul_bp", amount_bp = 9700, source = "o_wet_pave" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "stones", items = 6 }]
 
@@ -461,6 +473,10 @@ modifiers = [{ target = "rate", id = "rest", flow = "make", store = "energy", ki
 id = "o_sag_down"
 label_key = "a_sag_down"
 cost_key = "a_sag_down_cost"
+[offers.answers.echo]
+after_h = 6
+line_key = "l_echo_o_sag_down"
+modifier = { target = "rate", id = "chill", flow = "cost", store = "warmth", kind = "mul_bp", amount_bp = 9700, source = "o_sag_down" }
 [offers.answers.outcome]
 stores = [{ store = "ask_wait", items = 3 }, { store = "dry_wood", items = 6 }]
 
@@ -784,6 +800,10 @@ after = { unlock_kind = "feature", id = "cellar" }
 B12 = ["l_b12_1"]
 
 [line_kinds]
+l_echo_o_spoil_stones = "story"
+l_echo_o_shaft_plain = "story"
+l_echo_o_wet_pave = "story"
+l_echo_o_sag_down = "story"
 l_dig_open = "story"
 l_dig_stage_1 = "story"
 l_dig_stage_2 = "story"
@@ -825,6 +845,10 @@ l_camp_15 = "level"
 l_camp_16 = "level"
 
 [text]
+l_echo_o_spoil_stones = "the sieved earth lies in heaps by the wall, and the wind cuts through behind it."
+l_echo_o_shaft_plain = "the plain shaft turns the catch badly, and less comes home to smoke."
+l_echo_o_wet_pave = "the dug-out corner has taken the damp back, and sleep there is poor."
+l_echo_o_sag_down = "the roof sits lower now, and the heat stays under it."
 e_cellar_title = "the cellar"
 e_bear_title = "bear"
 # ---------- lines: [day two: line to write] ----------
