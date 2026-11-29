@@ -1,0 +1,244 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/test_banked_line.py and test_dig_build.py): two staged
+# hands builds, each `only_player = "story"` with one order card, each ending in a glowing step held to a morning on a
+# clock and a beat at the step's finish. The line takes two banked stores whose makers have no cap, and its beat waits on
+# an arrivals count and a feature; the dig tells a line at two of its stages. A town lane stands beside them for the
+# plants that give a build a twin. Not story: the ids and words are the tests' own. The planted variants are edits of this
+# file.
+version = 1
+end_feature = "t_b36"
+
+[[features]]
+id = "t_v1"
+
+[[features]]
+id = "t_b34"
+
+[[features]]
+id = "t_b36"
+
+# The banked stores: the line takes cord and stakes, the dig stakes and charwood. The arrivals count is a tally.
+[[stores]]
+id = "t_cord"
+label_key = "t_s_cord"
+cap_items = 12
+initial_items = 9
+
+[[stores]]
+id = "t_stakes"
+label_key = "t_s_stakes"
+cap_items = 20
+initial_items = 16
+
+[[stores]]
+id = "t_charwood"
+label_key = "t_s_charwood"
+cap_items = 8
+initial_items = 5
+
+[[stores]]
+id = "t_arrivals"
+label_key = "t_s_arrivals"
+cap_items = 100
+tally = true
+
+# Never drawn: game hours since the open beat, for both steps' mornings.
+[[stores]]
+id = "t_clock"
+label_key = "t_s_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "t_clock_run"
+label_key = "t_a_clock"
+makes = [{ store = "t_clock", items_per_hour = 1 }]
+
+[[lanes]]
+id = "t_w"
+label_key = "t_l_w"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "t_w_work"
+lane = "t_w"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 600
+
+# The makers: a hands card per store, no cap.
+[[cards]]
+id = "t_twist"
+presentation = "action"
+label_key = "t_c_twist"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_cord", items = 1 }] }
+
+[[cards]]
+id = "t_cut"
+presentation = "action"
+label_key = "t_c_cut"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_stakes", items = 1 }] }
+
+[[cards]]
+id = "t_burn"
+presentation = "action"
+label_key = "t_c_burn"
+upside_key = "t_up"
+work_s = 600
+outcome = { stores = [{ store = "t_charwood", items = 1 }] }
+
+# The line: three stages, each taking both stores, run by its order card.
+[[cards]]
+id = "t_line"
+only_player = "story"
+presentation = "craft"
+label_key = "t_c_line"
+upside_key = "t_up_line"
+work_s = 1800
+cap = 3
+inputs = [{ store = "t_cord", items = 3 }, { store = "t_stakes", items = 2 }]
+
+[[order_cards]]
+store = "t_cord"
+tap_card = "t_line"
+when = { test = "at_least", subject_kind = "store", id = "t_cord", value = 3, release = 3 }
+offered_after = { unlock_kind = "card", id = "t_line" }
+
+# The line's step: shown at its last stage, its one require the morning on the clock.
+[[cards]]
+id = "t_walk"
+presentation = "action"
+label_key = "t_c_walk"
+upside_key = "t_up_walk"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "t_clock", value = 30 }]
+
+# The dig: five stages, each taking both stores, run by its order card.
+[[cards]]
+id = "t_dig"
+only_player = "story"
+presentation = "craft"
+label_key = "t_c_dig"
+upside_key = "t_up_dig"
+work_s = 1200
+cap = 5
+inputs = [{ store = "t_stakes", items = 2 }, { store = "t_charwood", items = 1 }]
+
+[[order_cards]]
+store = "t_stakes"
+tap_card = "t_dig"
+when = { test = "at_least", subject_kind = "store", id = "t_stakes", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "t_dig" }
+
+[[cards]]
+id = "t_descend"
+presentation = "action"
+label_key = "t_c_descend"
+upside_key = "t_up_descend"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "t_clock", value = 54 }]
+
+[[triggers]]
+id = "t_open"
+when = { test = "after_time", value = 0 }
+[triggers.outcome]
+line_keys = ["t_l_v1"]
+unlocks = [
+  { unlock_kind = "feature", id = "t_v1" },
+  { unlock_kind = "store", id = "t_cord" },
+  { unlock_kind = "store", id = "t_stakes" },
+  { unlock_kind = "store", id = "t_charwood" },
+  { unlock_kind = "store", id = "t_arrivals" },
+  { unlock_kind = "action", id = "t_clock_run" },
+  { unlock_kind = "card", id = "t_twist" },
+  { unlock_kind = "card", id = "t_cut" },
+  { unlock_kind = "card", id = "t_burn" },
+  { unlock_kind = "card", id = "t_line" },
+  { unlock_kind = "card", id = "t_dig" },
+  { unlock_kind = "card", id = "t_w_work" },
+]
+
+# The arrivals count the line's beat reads, set alone so an edit moves nothing else.
+[[triggers]]
+id = "t_arrived"
+when = { test = "after_time", value = 0 }
+outcome = { stores = [{ store = "t_arrivals", items = 6 }] }
+
+[[triggers]]
+id = "t_line_shown"
+when = { test = "at_least", subject_kind = "card_count", id = "t_line", value = 3 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_walk" }] }
+
+# The line's beat, at the step's finish, once the arrivals count and the feature hold.
+[[triggers]]
+id = "t_beat_b34"
+when = { test = "at_least", subject_kind = "card_count", id = "t_walk", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "store", id = "t_arrivals", value = 6 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_v1", value = 1 },
+]
+outcome = { line_keys = ["t_l_b34"], unlocks = [{ unlock_kind = "feature", id = "t_b34" }] }
+
+# Lines on two of the dig's stages.
+[[triggers]]
+id = "t_dig_two"
+when = { test = "at_least", subject_kind = "card_count", id = "t_dig", value = 2 }
+outcome = { line_keys = ["t_l_dig_two"] }
+
+[[triggers]]
+id = "t_dig_four"
+when = { test = "at_least", subject_kind = "card_count", id = "t_dig", value = 4 }
+outcome = { line_keys = ["t_l_dig_four"] }
+
+[[triggers]]
+id = "t_dig_shown"
+when = { test = "at_least", subject_kind = "card_count", id = "t_dig", value = 5 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_descend" }] }
+
+[[triggers]]
+id = "t_beat_b36"
+when = { test = "at_least", subject_kind = "card_count", id = "t_descend", value = 1 }
+outcome = { line_keys = ["t_l_b36"], unlocks = [{ unlock_kind = "feature", id = "t_b36" }] }
+
+[line_kinds]
+t_l_v1 = "story"
+t_l_b34 = "story"
+t_l_dig_two = "story"
+t_l_dig_four = "story"
+t_l_b36 = "story"
+
+[text]
+t_up = "what it is for"
+t_up_line = "a line laid"
+t_up_walk = "the line walked"
+t_up_dig = "a dig sunk"
+t_up_descend = "the dig entered"
+t_s_cord = "Cord"
+t_s_stakes = "Stakes"
+t_s_charwood = "Charwood"
+t_s_arrivals = "Arrivals"
+t_s_clock = "Clock"
+t_a_clock = "Clock"
+t_l_w = "Worker"
+t_c_work = "Work"
+t_c_twist = "Twist"
+t_c_cut = "Cut"
+t_c_burn = "Burn"
+t_c_line = "Lay the line"
+t_c_walk = "Walk the line"
+t_c_dig = "Sink the dig"
+t_c_descend = "Enter the dig"
+t_l_v1 = "It begins."
+t_l_b34 = "The line is walked."
+t_l_dig_two = "The dig is two down."
+t_l_dig_four = "The dig is four down."
+t_l_b36 = "The dig is entered."

@@ -1,0 +1,180 @@
+# A test chapter, merged onto the opening alone (tests/rules/cards/test_cast_role_build.py): three people who may be cast as
+# a role and a fourth who may not, a hands card and a town twin on the cast lane only, a staged hands build, and a one-off
+# that keeps a lasting sourced entry on the build's work. Not story: the ids and words are the tests' own. The planted
+# variants are edits of this file.
+version = 1
+
+[[stores]]
+id = "t_page"
+label_key = "t_s_page"
+cap_items = 30
+initial_items = 20
+
+[[stores]]
+id = "t_chart"
+label_key = "t_s_chart"
+cap_items = 12
+initial_items = 3
+
+[[stores]]
+id = "t_stone"
+label_key = "t_s_stone"
+cap_items = 30
+initial_items = 20
+
+[[lanes]]
+id = "t_a"
+label_key = "t_l_a"
+ruled = true
+name_key = "t_n_a"
+told = "mention"
+
+[[lanes]]
+id = "t_b"
+label_key = "t_l_b"
+ruled = true
+name_key = "t_n_b"
+told = "mention"
+
+[[lanes]]
+id = "t_c"
+label_key = "t_l_c"
+ruled = true
+name_key = "t_n_c"
+told = "mention"
+
+[[lanes]]
+id = "t_d"
+label_key = "t_l_d"
+ruled = true
+name_key = "t_n_d"
+told = "mention"
+
+# The role's cards: the hands' and the cast lane's twin, each turning one page into one chart.
+[[cards]]
+id = "t_read"
+presentation = "action"
+label_key = "t_c_t_read"
+upside_key = "t_up_read"
+work_s = 1800
+inputs = [{ store = "t_page", items = 1 }]
+outcome = { stores = [{ store = "t_chart", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_t_read"
+lanes = ["t_a", "t_b", "t_c"]
+kinds = []
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_scribe_{lane}", value = 1 }]
+presentation = "action"
+label_key = "t_c_t_read"
+upside_key = "t_up_read"
+work_s = 3600
+inputs = [{ store = "t_page", items = 1 }]
+outcome = { stores = [{ store = "t_chart", items = 1 }] }
+
+# The fourth person's own work: a card of theirs, none of the role's.
+[[cards]]
+id = "t_d_work"
+lane = "t_d"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up_work"
+work_s = 600
+
+# The build: six stages on the hands, each taking stone.
+[[cards]]
+id = "t_way"
+only_player = "story"
+presentation = "craft"
+label_key = "t_c_way"
+upside_key = "t_up_way"
+work_s = 1000
+cap = 6
+inputs = [{ store = "t_stone", items = 2 }]
+
+# The one-off: three charts for good, the build's stages a quarter less time (a work entry of 13333 is a rate of a third more).
+[[cards]]
+id = "t_mark"
+presentation = "action"
+label_key = "t_c_mark"
+upside_key = "t_up_mark"
+work_s = 600
+cap = 1
+inputs = [{ store = "t_chart", items = 3 }]
+outcome = { modifiers = [{ target = "work", id = "t_way", kind = "mul_bp", amount_bp = 13333, source = "t_mark" }] }
+
+[[triggers]]
+id = "t_open"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [
+  { unlock_kind = "store", id = "t_page" }, { unlock_kind = "store", id = "t_chart" }, { unlock_kind = "store", id = "t_stone" },
+  { unlock_kind = "card", id = "t_read" }, { unlock_kind = "card", id = "t_way" }, { unlock_kind = "card", id = "t_mark" },
+] }
+
+[[triggers]]
+id = "t_join_t_a"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_a_t_read" }], joins = [{ lane = "t_a", mix = "town:main", card = "t_a_t_read", own_split = true }] }
+
+[[triggers]]
+id = "t_join_t_b"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_b_t_read" }], joins = [{ lane = "t_b", mix = "town:main", card = "t_b_t_read", own_split = true }] }
+
+[[triggers]]
+id = "t_join_t_c"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_c_t_read" }], joins = [{ lane = "t_c", mix = "town:main", card = "t_c_t_read", own_split = true }] }
+
+[[triggers]]
+id = "t_join_t_d"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_d_work" }], joins = [{ lane = "t_d", mix = "town:main", card = "t_d_work", own_split = true }] }
+
+# The role is cast on the three candidates alone; the fourth person is never one.
+[[triggers]]
+id = "t_cast"
+when = { test = "after_time", value = 1000 }
+outcome = { casts = [{ role = "t_scribe", label_key = "t_role", patterns = ["{lane}_t_read"], lanes = ["t_a", "t_b", "t_c"] }] }
+
+[[people.came]]
+at_least = 1
+keys = ["t_came_1", "t_came_2", "t_came_3", "t_came_4", "t_came_5", "t_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["t_went_1", "t_went_2", "t_went_3", "t_went_4", "t_went_5", "t_went_6"]
+
+[text]
+t_s_page = "Pages"
+t_s_chart = "Charts"
+t_s_stone = "Stone"
+t_role = "Scribe"
+t_c_t_read = "Read"
+t_c_way = "Lay the way"
+t_c_work = "Work"
+t_up_work = "a day's work"
+t_c_mark = "Mark"
+t_up_read = "pages into charts"
+t_up_way = "a way laid"
+t_up_mark = "the way goes quicker for good"
+t_l_a = "A"
+t_n_a = "Aname"
+t_l_b = "B"
+t_n_b = "Bname"
+t_l_c = "C"
+t_n_c = "Cname"
+t_l_d = "D"
+t_n_d = "Dname"
+t_came_1 = "One more, way one."
+t_went_1 = "One fewer, way one."
+t_came_2 = "One more, way two."
+t_went_2 = "One fewer, way two."
+t_came_3 = "One more, way three."
+t_went_3 = "One fewer, way three."
+t_came_4 = "One more, way four."
+t_went_4 = "One fewer, way four."
+t_came_5 = "One more, way five."
+t_went_5 = "One fewer, way five."
+t_came_6 = "One more, way six."
+t_went_6 = "One fewer, way six."

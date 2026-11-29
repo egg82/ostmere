@@ -1,7 +1,6 @@
 """Revision 0010 (lessons per save): a save and an account written by the build before it load under it. The save opens
 with nothing kept about its teaching, whatever lessons its account kept then, as does a new game of that account, and
 the account's lessons are on."""
-import shutil
 from pathlib import Path
 
 import psycopg
@@ -9,8 +8,9 @@ import pytest
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
-from ashfall_app.db.migrate import SCRIPTS, head, migrate
+from ashfall_app.db.migrate import head, migrate
 from tests.game_client import game_client
+from tests.pg import scripts_before
 
 OLD_ACCOUNT = {"rule_seen": True, "rules_opened": True, "lessons": ["first_mix", "first_rule"],
                "lesson_ends": [{"lesson": "first_mix", "skipped": False, "step": 6, "longest_wait_s": 4}]}
@@ -40,11 +40,7 @@ def copy_rows(source: str, target: str, table: str, columns: tuple[str, ...]) ->
 
 def test_a_save_from_before_lessons_were_per_save_opens_with_none_kept(pg_url: str, pg_empty: str, tmp_path: Path,
                                                                       monkeypatch: pytest.MonkeyPatch):
-    scripts = tmp_path / "alembic"
-    shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
-    for later in (scripts / "versions").glob("*.py"):
-        if later.name[:4].isdigit() and int(later.name[:4]) >= 10:
-            later.unlink()
+    scripts = scripts_before(tmp_path, 10)
     assert migrate(pg_empty, scripts) == "0009"
     with game_client(pg_url, monkeypatch) as made:   # a real save and session to stand for the build before's
         save_id = made.begin()["save"]["save_id"]

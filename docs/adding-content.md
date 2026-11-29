@@ -71,7 +71,9 @@ check them.
   under `days/`.
 - A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
-  `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`).
+  `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The
+  role's cast entry names those lanes in its own `lanes` field, which is what keeps another person from being cast.
+- A work entry is a rate: "a quarter less time" is `amount_bp = 13333`, never 7500 (7500 is a quarter slower).
 - A new working is a `[[workings]]` row in its chapter (its axes; a declared cost must equal the computed one); a new
   kind pair or link is a row in `app/ashfall_app/rules/working_rules.toml`, never a hand-priced card.
 - A new gate goes in `app/tools/gates.sh` **and** the "Structural gates" table in `docs/engineering.md` (via

@@ -1,0 +1,154 @@
+# A test chapter, merged onto the opening alone (tests/rules/cards/test_player_trade.py): a hands trade `only_player = "story"`
+# turning three stores at their caps into two, with no town twin; a hands light and its town twin on two lanes, each taking
+# one of the trade's stores and holding a side while it runs. Not story: the ids and words are the tests' own. The planted
+# variants are edits of this file.
+version = 1
+
+[[stores]]
+id = "t_wraps"
+label_key = "t_s_wraps"
+cap_items = 12
+initial_items = 12
+
+[[stores]]
+id = "t_roots"
+label_key = "t_s_roots"
+cap_items = 20
+initial_items = 20
+
+[[stores]]
+id = "t_clay"
+label_key = "t_s_clay"
+cap_items = 8
+initial_items = 8
+
+[[stores]]
+id = "t_oil"
+label_key = "t_s_oil"
+cap_items = 12
+
+[[stores]]
+id = "t_ruddle"
+label_key = "t_s_ruddle"
+cap_items = 12
+
+[[sides]]
+id = "t_camp"
+label_key = "t_side_camp"
+base = 10
+
+[[lanes]]
+id = "t_k1"
+label_key = "t_l_k1"
+ruled = true
+name_key = "t_n_k1"
+told = "mention"
+
+[[lanes]]
+id = "t_k2"
+label_key = "t_l_k2"
+ruled = true
+name_key = "t_n_k2"
+told = "mention"
+
+# The trade: the player's alone, so no town twin.
+[[cards]]
+id = "t_trade"
+only_player = "story"
+presentation = "action"
+label_key = "t_c_trade"
+upside_key = "t_up_trade"
+work_s = 1800
+inputs = [{ store = "t_wraps", items = 3 }, { store = "t_roots", items = 6 }, { store = "t_clay", items = 1 }]
+outcome = { stores = [{ store = "t_oil", items = 4 }, { store = "t_ruddle", items = 1 }] }
+
+# The lights: oil in, the side held while the card runs.
+[[cards]]
+id = "t_light"
+presentation = "action"
+label_key = "t_c_light"
+upside_key = "t_up_light"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "t_oil", items = 1 }]
+while_running = [{ side = "t_camp", amount_bp = 10000 }]
+
+[[cards]]
+id = "t_k1_light"
+twin_of = "t_light"
+lane = "t_k1"
+presentation = "action"
+label_key = "t_c_light"
+upside_key = "t_up_light"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "t_oil", items = 1 }]
+while_running = [{ side = "t_camp", amount_bp = 10000 }]
+
+[[cards]]
+id = "t_k2_light"
+twin_of = "t_light"
+lane = "t_k2"
+presentation = "action"
+label_key = "t_c_light"
+upside_key = "t_up_light"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "t_oil", items = 1 }]
+while_running = [{ side = "t_camp", amount_bp = 10000 }]
+
+[[triggers]]
+id = "t_open"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [
+  { unlock_kind = "store", id = "t_wraps" }, { unlock_kind = "store", id = "t_roots" }, { unlock_kind = "store", id = "t_clay" },
+  { unlock_kind = "store", id = "t_oil" }, { unlock_kind = "store", id = "t_ruddle" },
+  { unlock_kind = "card", id = "t_trade" }, { unlock_kind = "card", id = "t_light" },
+] }
+
+# The lanes join long after the trade and the hands' light, so each test reads the hands alone first.
+[[triggers]]
+id = "t_join_t_k1"
+when = { test = "after_time", value = 100000 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_k1_light" }], joins = [{ lane = "t_k1", mix = "town:main", card = "t_k1_light", own_split = true }] }
+
+[[triggers]]
+id = "t_join_t_k2"
+when = { test = "after_time", value = 100000 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_k2_light" }], joins = [{ lane = "t_k2", mix = "town:main", card = "t_k2_light", own_split = true }] }
+
+[[people.came]]
+at_least = 1
+keys = ["t_came_1", "t_came_2", "t_came_3", "t_came_4", "t_came_5", "t_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["t_went_1", "t_went_2", "t_went_3", "t_went_4", "t_went_5", "t_went_6"]
+
+[text]
+t_n_k1 = "Kone"
+t_n_k2 = "Ktwo"
+t_s_wraps = "Wraps"
+t_s_roots = "Roots"
+t_s_clay = "Clay"
+t_s_oil = "Oil"
+t_s_ruddle = "Ruddle"
+t_side_camp = "Camp"
+t_l_k1 = "K one"
+t_l_k2 = "K two"
+t_c_trade = "Trade"
+t_c_light = "Light"
+t_up_trade = "wraps, roots and clay into oil and ruddle"
+t_up_light = "{pct} the camp's strength while it runs"
+t_came_1 = "One more, way one."
+t_went_1 = "One fewer, way one."
+t_came_2 = "One more, way two."
+t_went_2 = "One fewer, way two."
+t_came_3 = "One more, way three."
+t_went_3 = "One fewer, way three."
+t_came_4 = "One more, way four."
+t_went_4 = "One fewer, way four."
+t_came_5 = "One more, way five."
+t_went_5 = "One fewer, way five."
+t_came_6 = "One more, way six."
+t_went_6 = "One fewer, way six."

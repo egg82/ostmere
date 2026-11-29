@@ -50,8 +50,8 @@ def bad_layers(o: Opening, layers: set[str]) -> list[str]:
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return full()
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_every_card_has_a_site_or_is_held(content: Opening):

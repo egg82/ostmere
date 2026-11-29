@@ -1,27 +1,23 @@
 """Revision 0019: a journal day the build before 0015 stored whole (`through` null) is closed at its day's end, its notes
 as stored; a day with a `through` keeps it; and the column takes no null after."""
-import shutil
 from pathlib import Path
 
 import psycopg
 import pytest
 from psycopg.types.json import Jsonb
 
-from ashfall_app.db.migrate import SCRIPTS, head, migrate
+from ashfall_app.db.migrate import head, migrate
 from ashfall_app.saves.journal import DAY_S
 from tests.db.stored.test_save_lessons_migrate import ACCOUNT_COLUMNS, SAVE_COLUMNS, SESSION_COLUMNS, copy_rows
 from tests.game_client import game_client
+from tests.pg import scripts_before
 
 NOTES = [{"subject": "s_b", "slot": "first", "key": "k.b"}, {"subject": "s_a", "slot": "first", "key": "k.a"}]
 
 
 def test_a_day_stored_whole_is_closed_at_its_end_and_through_takes_no_null(
         pg_url: str, pg_empty: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    scripts = tmp_path / "alembic"
-    shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
-    for later in (scripts / "versions").glob("*.py"):
-        if later.name[:4].isdigit() and int(later.name[:4]) >= 19:
-            later.unlink()
+    scripts = scripts_before(tmp_path, 19)
     assert migrate(pg_empty, scripts) == "0018"
     with game_client(pg_url, monkeypatch) as made:
         save_id = made.begin()["save"]["save_id"]

@@ -1045,6 +1045,8 @@ export interface components {
             journal: components["schemas"]["JournalInfo"] | null;
             /** Places */
             places: components["schemas"]["PlaceInfo"][];
+            /** Town Stamps */
+            town_stamps: components["schemas"]["StampChange"][];
             camp: components["schemas"]["CampInfo"] | null;
             people: components["schemas"]["PeopleInfo"] | null;
             first_mix: components["schemas"]["FirstMix"];
@@ -1921,6 +1923,8 @@ export interface components {
             /** Journal Days */
             journal_days: components["schemas"]["JournalDay"][];
             step: components["schemas"]["Step"];
+            /** Written */
+            written: components["schemas"]["WrittenLine"][];
         };
         /**
          * Order
@@ -2482,7 +2486,7 @@ export interface components {
          * @description The kind of stamp a place is drawn with: each is art the page owns (/assets/art/map/manifest.json).
          * @enum {string}
          */
-        Stamp: "village" | "town" | "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" | "forest" | "tree";
+        Stamp: "village" | "town" | "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" | "forest" | "tree" | "abbey";
         /**
          * StampChange
          * @description A stamp a place takes on once view.unlocked holds `after`.
@@ -2490,6 +2494,8 @@ export interface components {
         StampChange: {
             kind: components["schemas"]["Stamp"];
             after: components["schemas"]["Unlock"];
+            /** Cold */
+            cold: boolean;
         };
         /**
          * StandingBar
@@ -2852,6 +2858,21 @@ export interface components {
              */
             kind: "when";
             when: components["schemas"]["Condition"];
+        };
+        /**
+         * WrittenLine
+         * @description A line the writer wrote for one game day of the save (api/contract/town/people.txt, "PEOPLE"): it stands in place
+         *     of the line the page words that day by while the day counts `count`, the count it was written for.
+         */
+        WrittenLine: {
+            /** Kind */
+            kind: string;
+            /** Day */
+            day: number;
+            /** Count */
+            count: number;
+            /** Text */
+            text: string;
         };
     };
     responses: never;

@@ -3055,6 +3055,13 @@
             "type": "array",
             "title": "Places"
           },
+          "town_stamps": {
+            "items": {
+              "$ref": "#/components/schemas/StampChange"
+            },
+            "type": "array",
+            "title": "Town Stamps"
+          },
           "camp": {
             "anyOf": [
               {
@@ -3123,6 +3130,7 @@
           "aim_infos",
           "journal",
           "places",
+          "town_stamps",
           "camp",
           "people",
           "first_mix",
@@ -5636,6 +5644,13 @@
           },
           "step": {
             "$ref": "#/components/schemas/Step"
+          },
+          "written": {
+            "items": {
+              "$ref": "#/components/schemas/WrittenLine"
+            },
+            "type": "array",
+            "title": "Written"
           }
         },
         "type": "object",
@@ -5645,7 +5660,8 @@
           "history",
           "presentation",
           "journal_days",
-          "step"
+          "step",
+          "written"
         ],
         "title": "Opened"
       },
@@ -7041,7 +7057,8 @@
           "mountain",
           "range",
           "forest",
-          "tree"
+          "tree",
+          "abbey"
         ],
         "title": "Stamp",
         "description": "The kind of stamp a place is drawn with: each is art the page owns (/assets/art/map/manifest.json)."
@@ -7053,12 +7070,17 @@
           },
           "after": {
             "$ref": "#/components/schemas/Unlock"
+          },
+          "cold": {
+            "type": "boolean",
+            "title": "Cold"
           }
         },
         "type": "object",
         "required": [
           "kind",
-          "after"
+          "after",
+          "cold"
         ],
         "title": "StampChange",
         "description": "A stamp a place takes on once view.unlocked holds `after`."
@@ -8149,6 +8171,37 @@
         ],
         "title": "WhenCause",
         "description": "What a story beat, an offer's arrival or a chip waited on, as the condition the content wrote for it."
+      },
+      "WrittenLine": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Day"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Count"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "day",
+          "count",
+          "text"
+        ],
+        "title": "WrittenLine",
+        "description": "A line the writer wrote for one game day of the save (api/contract/town/people.txt, \"PEOPLE\"): it stands in place\nof the line the page words that day by while the day counts `count`, the count it was written for."
       }
     }
   }

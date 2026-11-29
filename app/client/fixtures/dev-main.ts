@@ -24,7 +24,7 @@ import { isJournal, withJournal, withLongBook } from "./game/book/journal";
 import { kindsView, withKinds } from "./game/condition/kinds";
 import { isPrestige, withPrestige } from "./game/skills/prestige";
 import { placesView, withPlaces } from "./game/book/places";
-import { isSince, MANY, withSince } from "./game/book/since";
+import { isSince, MANY, SINCE_WRITTEN, withSince } from "./game/book/since";
 import { runningMixOf, storeRowsFor } from "./game/ledger/storerows";
 import { fixtureApi } from "./api/fixture-api";
 import { catchingUpApi } from "./api/catchup";
@@ -58,7 +58,10 @@ if (hash.has("places")) Object.assign(fixtureContent, withPlaces(fixtureContent)
 if (hash.has("kinds")) Object.assign(fixtureContent, withKinds(fixtureContent));   // #kinds: kinds of one card and store, and a station (kinds.ts)
 MANY.n = Number(hash.get("stores") ?? 0);
 if (isSince(phase)) Object.assign(fixtureContent, withSince(fixtureContent));
-const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"));
+// #reopen (a since phase): the account has the save and Begin's Continue opens it after its return; #written serves the
+// writer's arrival line for its day (sincemention), shown in place of the band line.
+const reopen = hash.has("reopen") ? (hash.has("written") ? [SINCE_WRITTEN] : []) : null;
+const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"), reopen);
 const kept = (hash.get("kept") ?? "").split(",").filter((l) => l.length > 0);
 // #stuck stands in for the server's View.order_dry (contract/goals/dry-rules.txt, "Dry rules"; tested in tests/goals/test_rule_dry.py): the rule
 // holding the hands cannot let go, and a dry run says the rule being written may stop short.
@@ -86,8 +89,8 @@ const founded = (v: View): View => (hash.has("founded") ? { ...v, unlocked: [...
 // #storerows: the stores' rows of the running mix, and of an edit's dry run (storerows.ts), for the editor's store section.
 const rows = (v: View, mix = runningMixOf(v)): View => (hash.has("storerows") ? { ...v, store_rows: storeRowsFor(v, mix) } : v);
 // #places[=N]: the map's fixture places, the first N revealed (places.ts); #bridge also holds the feature a place is
-// named after
-const placed = (v: View): View => (hash.has("places") ? placesView(v, hash.get("places") ? Number(hash.get("places")) : undefined, hash.has("bridge") ? ["pl_bridge"] : []) : v);
+// named after (and the town's abbey), #chill the one that turns a place cold
+const placed = (v: View): View => (hash.has("places") ? placesView(v, hash.get("places") ? Number(hash.get("places")) : undefined, [...(hash.has("bridge") ? ["pl_bridge"] : []), ...(hash.has("chill") ? ["pl_chill"] : [])]) : v);
 // #newjob (with phase town): the helper is offered a new card (a copy of Haul) from the second Step on, for the story's
 // line about it and the quiet dot on Town and the helper's Change (game/town/newjobs.ts).
 const haulInfo = fixtureContent.card_infos.find((c) => c.card === "haul");

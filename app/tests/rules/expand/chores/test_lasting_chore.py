@@ -17,7 +17,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine.cards.cure_reading import cures_chip
 from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "lastingchore.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chips" / "lastingchore.toml"
 H = 3600
 START = H
 FIRST = START + 24 * H

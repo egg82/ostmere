@@ -180,11 +180,14 @@ def live_count(conn: Connection, account_id: int) -> int:
                             .where(saves.c.account_id == account_id, saves.c.deleted_at.is_(None))).scalar_one())
 
 
-def deleted_of(conn: Connection, account_id: int, since: datetime) -> list[Listed]:
-    """The account's saves deleted at or after `since` (still held), the most recently deleted first."""
-    rows = conn.execute(select(*LISTED).where(saves.c.account_id == account_id, saves.c.deleted_at >= since)
-                        .order_by(saves.c.deleted_at.desc(), saves.c.id.desc()))
-    return [as_listed(r) for r in rows]
+def games_of(conn: Connection, account_id: int, since: datetime) -> tuple[list[Listed], list[Listed]]:
+    """In one statement, the account's live saves as `saves_of` orders them, and those deleted at or after `since`
+    (still held), the most recently deleted first."""
+    found = [as_listed(r) for r in conn.execute(
+        select(*LISTED).where(saves.c.account_id == account_id,
+                              or_(saves.c.deleted_at.is_(None), saves.c.deleted_at >= since))
+        .order_by(func.coalesce(saves.c.deleted_at, saves.c.updated_at).desc(), saves.c.id.desc()))]
+    return [r for r in found if r.deleted_at is None], [r for r in found if r.deleted_at is not None]
 
 
 def deleted_save(conn: Connection, save_id: int, account_id: int, since: datetime) -> SaveRecord | None:

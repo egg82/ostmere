@@ -25,7 +25,8 @@ lines, art and numbers need no fit pass. `docs/engineering.md`, "Patterns", has 
 The owner plays this game, so story content must stay a surprise to them, as much as can reasonably be done. The owner gives
 direction at the level of a CEO (tone, vague ideas, what to feel); everything more specific is below the line.
 - Story specifics (beats, clues, twists, mini-stories, exact costs and numbers, the map past the next hill) live
-  under `content/`. Never quote, summarise or paraphrase them to the owner, and never put them in `docs/`.
+  under `content/`, or, where the game reads them at run time, in the shipped data beside the code that reads them
+  (chapter tomls, `writer/kinds.json`). Never quote, summarise or paraphrase them to the owner, and never put them in `docs/`.
 - Commit messages, PR text, reports and simulation output name beats by id or number ("beat 7 lands day 41"), never
   by what happens.
 - When content needs the owner's judgment, ask in spoiler-free terms ("is a betrayal by an ally fair game?") or say

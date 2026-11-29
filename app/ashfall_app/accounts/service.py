@@ -4,22 +4,23 @@ EMPTY_KEPT: the writer enforces its own retention, and an account with progress 
 codes go with their account."""
 
 import logging
+from collections.abc import Iterable
 from datetime import timedelta
 
-from sqlalchemy import Engine
+from sqlalchemy import CTE, Engine
 
 from .. import logs
 from ..clock import Clock
 from ..db import accounts as rows
 from ..db import reminders as reminder_rows
-from ..db import unit
+from ..db import unit, writer_jobs
 from ..db.accounts import SessionRecord
 from . import limits, sessions
 from .labels import UNKNOWN
 from .interface import (About, Device, Joined, Json, Limited, NewAccount, NewCode, PresentationKept, Seen,
                         Subscription)
 from .moving import Moving
-from .presentation import merge_presentation
+from .presentation import merge_presentation, returned, visits
 
 EMPTY_KEPT = timedelta(days=30)
 PRUNE_BATCH = 20
@@ -30,9 +31,11 @@ _log = logging.getLogger("ashfall.accounts")
 
 class PgAccounts:
     def __init__(self, engine: Engine, clock: Clock, rate_key: bytes | None, join_key: bytes | None = None, *,
-                 max_saves: int, moving: Moving | None = None) -> None:
-        """`max_saves`: the most live saves an account holds (the Saves system's), which a merge must keep."""
-        self._engine, self._clock, self._rate_key = engine, clock, rate_key
+                 max_saves: int, moving: Moving | None = None, arrivals: Iterable[str] = ()) -> None:
+        """`max_saves`: the most live saves an account holds (the Saves system's), which a merge must keep.
+        `arrivals`: the line keys of people joining (Ruleset.arrivals); a return that brings one queues the writer's
+        arrival job for its day."""
+        self._engine, self._clock, self._rate_key, self._arrivals = engine, clock, rate_key, sorted(arrivals)
         self._moving = moving or Moving(engine, clock, rate_key, join_key, max_saves=max_saves)
 
     def who(self, token: str | None) -> Seen | None:
@@ -92,8 +95,16 @@ class PgAccounts:
     def keep_save_presentation(self, account_id: int, save_id: int, sent: Json, cap: int) -> PresentationKept | None:
         with unit.begin(self._engine) as conn:
             found = rows.keep_save_presentation(conn, account_id, save_id,
-                                                lambda stored: merge_presentation(stored, sent, cap))
+                                                lambda stored: merge_presentation(stored, sent, cap),
+                                                lambda before, after: self._arrived(save_id, before, after))
         return None if found is None else PresentationKept(before=found[0], after=found[1])
+
+    def _arrived(self, save_id: int, before: Json, after: Json) -> CTE | None:
+        """The writer's arrival jobs for the days the write's new returns brought people on (db/writer_jobs.py)."""
+        back = returned(before, after)
+        if not back or not self._arrivals:
+            return None
+        return writer_jobs.queued(save_id, writer_jobs.ARRIVAL, self._arrivals, back, len(visits(before)))
 
     def make_code(self, account_id: int) -> NewCode | None:
         return self._moving.make_code(account_id)

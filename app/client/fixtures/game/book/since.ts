@@ -4,7 +4,7 @@
 // section (stores up and down, two skills and the Camp up, two rules run, a find, a level, an ask); sinceshort one store
 // and one line; sincenone nothing at all; sincejoin one store, a line and a person's joining; sincemention the same with
 // the day's mention of two people in place of the joining (the people section, contract/town/people.txt, "PEOPLE").
-import type { Content, LedgerLine, LogLine, RuleRun, Step, View, Visit } from "../../../src/api/types";
+import type { Content, LedgerLine, LogLine, Opened, RuleRun, SavePresentation, SaveInfo, Step, View, Visit, WrittenLine } from "../../../src/api/types";
 import { Q } from "../../content";
 import { fixtureStep, type Kept } from "../../steps";
 
@@ -99,4 +99,17 @@ export function sinceStep(phase: SincePhase, at: number, kept: Kept = {}, decisi
     ...base, view: viewAt(base.view, back, AFTER[which], long ? [4, 2] : [2, 1], long, which === "sincemany" ? 5 : 0), lines: said,
     rule_runs: long ? runs(base.view, left, back) : runs(base.view, left, null),
   };
+}
+
+/** The writer's arrival line a reopened sincemention save is served (#reopen&written): a placeholder, for the day its two
+ * people came on. */
+export const SINCE_WRITTEN: WrittenLine = { kind: "arrival", day: 0, count: 2, text: "[fixture] The writer's arrival line for this day." };
+
+/** The save opened again after `phase`'s return (#reopen): the view the return reached, its lines as the save's history,
+ * the return kept, and `written` as the writer's lines. */
+export function sinceOpened(phase: SincePhase, save: SaveInfo, kept: SavePresentation, written: WrittenLine[]): Opened {
+  const step = sinceStep(`${away(phase)}back`, 0);
+  const history = step.lines.map((l, n) => ({ n, at: l.at, key: l.key }));
+  const presentation = { ...kept, visits: [...SINCE_VISITS, { left: 0, back: AWAY[away(phase)] }] };
+  return { save, was: step.view, history, presentation, journal_days: [], written, step: { ...step, lines: [] } };
 }

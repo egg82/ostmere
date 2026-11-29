@@ -119,10 +119,10 @@ work_s = 600
 cap = 1
 inputs = [{ store = "cc_iron", items = 4 }]
 outcome = { modifiers = [
-  { target = "work", id = "cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
-  { target = "work", id = "cc_a_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
-  { target = "work", id = "cc_b_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
-  { target = "work", id = "cc_c_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
+  { target = "work", id = "cc_run", kind = "mul_bp", amount_bp = 13333, source = "cc_tyres" },
+  { target = "work", id = "cc_a_cc_run", kind = "mul_bp", amount_bp = 13333, source = "cc_tyres" },
+  { target = "work", id = "cc_b_cc_run", kind = "mul_bp", amount_bp = 13333, source = "cc_tyres" },
+  { target = "work", id = "cc_c_cc_run", kind = "mul_bp", amount_bp = 13333, source = "cc_tyres" },
 ] }
 
 # The tries: three of them, the third opens the step below.

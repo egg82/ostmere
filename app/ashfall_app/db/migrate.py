@@ -37,6 +37,7 @@ class WrongCollation(RuntimeError):
 def _config(conn: Connection, scripts: Path) -> Config:
     cfg = Config()
     cfg.set_main_option("script_location", str(scripts))
+    cfg.set_main_option("recursive_version_locations", "true")
     cfg.attributes["connection"] = conn
     return cfg
 
@@ -50,11 +51,17 @@ def _check_collation(conn: Connection) -> None:
 
 def ahead(revision: str, scripts: Path = SCRIPTS) -> bool:
     """A revision `scripts` does not hold: a newer build's, already applied."""
-    return revision not in {r.revision for r in ScriptDirectory(str(scripts)).walk_revisions()}
+    return revision not in {r.revision for r in _scripts(scripts).walk_revisions()}
 
 
 def head(scripts: Path = SCRIPTS) -> str | None:
-    return ScriptDirectory(str(scripts)).get_current_head()
+    return _scripts(scripts).get_current_head()
+
+
+def _scripts(scripts: Path) -> ScriptDirectory:
+    """The revisions under `scripts`, in subdirectories of versions/ too (one per subject, so no directory outgrows its
+    width cap)."""
+    return ScriptDirectory(str(scripts), recursive_version_locations=True)
 
 
 def migrate(url: str, scripts: Path = SCRIPTS, lock_timeout_s: float = LOCK_TIMEOUT_S) -> str:

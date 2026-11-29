@@ -73,7 +73,7 @@ def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
         raise RuntimeError("saves.check: a live save cannot be read")
     rs = registered(database.engine, rs)
     key = rate_key()
-    accounts = PgAccounts(database.engine, clock, key, join_key(os.environ), max_saves=MAX_SAVES)
+    accounts = PgAccounts(database.engine, clock, key, join_key(os.environ), max_saves=MAX_SAVES, arrivals=rs.arrivals)
     return Services(accounts=accounts, saves=PgSaves(database.engine, rs, clock), writer=build_writer(os.environ))
 
 

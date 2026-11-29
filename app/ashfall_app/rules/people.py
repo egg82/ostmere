@@ -4,11 +4,12 @@ requires. A `mention` person is written by no line of their own: the loader give
 one a mention line, keyed by the lane and the way, with no text and kind story, and the page counts a day's mentions
 into one line worded from the `[people]` bands (api/contract/town/people.txt, "People"). A mention is in the save's log like any
 line, so the chronicle places it at the second it happened."""
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from typing import TYPE_CHECKING, Literal
 
 from pydantic import Field
 
+from ..engine.cards.rotation import bagged
 from .entries.entries import Entry, OutcomeEntry
 
 if TYPE_CHECKING:
@@ -45,6 +46,23 @@ def moves(out: OutcomeEntry) -> Iterator[tuple[Way, str]]:
         yield "left", x.lane
 
 
+def day_key(people: PeopleEntry, save: int, way: Way, count: int, day: int) -> str | None:
+    """The key a day's mention of `count` lanes is worded by, as the page draws it (client/src/game/town/people.ts,
+    mentionKey): the band with the highest at_least not over the count, and of its keys the day's draw of a bag keyed
+    by the save, the way and the band. None when no band is that low."""
+    bands = [b for b in (people.came if way == "joined" else people.went) if b.at_least <= count]
+    return bagged(f"{save}|people|{way}|{bands[-1].at_least}", bands[-1].keys, day) if bands else None
+
+
+def arrival(o: "Opening", save: int, day: int, lanes: Sequence[str]) -> tuple[str, dict[str, dict[str, str]]]:
+    """What the writer's arrival kind (writer/kinds.json) is given for the mention people who came on one game day:
+    the line the page words that day by, as the stand-in, and the people fact."""
+    key = day_key(o.people, save, "joined", len(lanes), day) if o.people and lanes else None
+    if key is None or not set(lanes) <= told(o, "mention"):
+        raise ValueError(f"an arrival is one or more mention people of content with people bands, not {sorted(lanes)}")
+    return o.text[key], {"people": {"count": str(len(lanes))}}
+
+
 def told(o: "Opening", how: Literal["line", "mention"]) -> set[str]:
     return {x.id for x in o.lanes if x.told == how}
 
@@ -53,6 +71,11 @@ def mention_keys(o: "Opening") -> dict[str, tuple[Way, str]]:
     """Every mention line the content can write, to the way and the lane it counts."""
     mention = told(o, "mention")
     return {mention_key(w, lane): (w, lane) for out in _outcomes(o) for w, lane in moves(out) if lane in mention}
+
+
+def arrival_keys(o: "Opening") -> frozenset[str]:
+    """The mention lines of people joining: those an arrival job counts."""
+    return frozenset(k for k, (way, _) in mention_keys(o).items() if way == "joined")
 
 
 def person_keys(o: "Opening") -> set[str]:

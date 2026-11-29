@@ -28,6 +28,7 @@ from ..db.stored import journal as journal_rows
 from ..db import reminders as reminder_rows
 from ..db import saves as rows
 from ..db import unit
+from ..db import writer_jobs as writer_rows
 from ..db.stored.journal import Seen
 from . import ahead, journal_write, mixbest, write
 from . import games as held
@@ -124,12 +125,13 @@ class PgSaves:
                             for ln in (rows.last_lines(conn, save_id, HISTORY) if last is None else last)
                             if ln.key in known)
             days = journal_write.written(conn, save_id, seen)
+            lines = seen.written if seen is not None and seen.written is not None else writer_rows.written(conn, save_id)
             played, now_row = self._write(conn, row, seen, self._advanced(conn, row, loaded, now, stop), now)
         logs.info(_log, "save.opened", account=account_id, save=save_id, game_at=played.save.time,
                   away_s=int((now - row.updated_at).total_seconds()), lines=len(played.lines),
                   rebased=loaded.rebased, behind_s=_behind_s(played), ms=_ms(t0))
         return Opened(info=info(now_row), was=loaded.save, history=history, presentation=dict(row.presentation or {}),
-                      days=days, played=played)
+                      days=days, played=played, written=tuple(lines))
 
     def advance(self, account_id: int, save_id: int) -> Played:
         t0, now, stop = time.perf_counter(), self._clock(), self._stop_for()
