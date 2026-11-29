@@ -198,12 +198,53 @@ def test_a_playthroughs_shared_fixture_keeps_the_tests_own_guard(pytester: pytes
     """A playthrough's shared fixture is the play itself: it runs under the test's guard, never the shared-fixture one;
     the same fixture time on an ordinary test still trips the shared-fixture guard (the control)."""
     monkeypatch.setattr(gate, "FIXTURE_CEILING_S", 0.3)
+    monkeypatch.setattr(gate, "PLAY_FIXTURES", {"play"})
     pytester.makeini("[pytest]\ntimeout = 5\ntimeout_method = signal\nmarkers =\n    playthrough: a whole play\n")
     pytester.makeconftest("from tests import time_gate\n\n"
                           "def pytest_configure(config):\n    config.pluginmanager.register(time_gate, 'time_gate')\n")
     pytester.makepyfile(test_played=PLAYED)
     result = pytester.runpytest_inprocess("-p", "no:cacheprovider", "-p", "no:xdist", "-p", "no:randomly", "-rA")
     result.stdout.fnmatch_lines(["PASSED test_played.py::test_reads_the_play", "ERROR test_played.py::test_reads_a_slow_fixture*"])
+
+
+LOADED = """
+import time
+import pytest
+
+@pytest.fixture(scope="session")
+def content():
+    time.sleep(0.7)
+
+@pytest.fixture(scope="session")
+def play():
+    time.sleep(0.7)
+
+@pytest.fixture(scope="session")
+def second_play():
+    time.sleep(0.7)
+
+@pytest.mark.playthrough
+def test_reads_content_then_a_play(content, play):
+    pass
+
+@pytest.mark.playthrough
+def test_reads_two_plays(second_play, play):
+    time.sleep(0.5)
+"""
+
+
+def test_content_a_playthrough_loads_is_not_charged_to_its_guard(pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch):
+    """Under a 1 s hang guard a playthrough whose setup is 0.7 s of content and 0.7 s of play passes: the content fixture
+    is not a play, so it runs under a guard of its own. Plays are the test's own cost: a second play past the guard is
+    still stopped."""
+    monkeypatch.setattr(gate, "PLAY_FIXTURES", {"play", "second_play"})
+    pytester.makeini("[pytest]\ntimeout = 1\ntimeout_method = signal\nmarkers =\n    playthrough: a whole play\n")
+    pytester.makeconftest("from tests import time_gate\n\n"
+                          "def pytest_configure(config):\n    config.pluginmanager.register(time_gate, 'time_gate')\n")
+    pytester.makepyfile(test_loaded=LOADED)
+    result = pytester.runpytest_inprocess("-p", "no:cacheprovider", "-p", "no:xdist", "-p", "no:randomly", "-rA")
+    result.stdout.fnmatch_lines(["PASSED test_loaded.py::test_reads_content_then_a_play",
+                                 "FAILED test_loaded.py::test_reads_two_plays*Timeout*"])
 
 
 HANGS = """
