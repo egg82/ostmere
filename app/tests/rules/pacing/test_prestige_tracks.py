@@ -1,13 +1,13 @@
 """The shipped prestige tracks' nodes act beyond their skill by an ordinary rank amount, and the tracks' readout
-(tests/rules/play/tracks_readout.py) reports how many ranks bring something new. How many nodes a track holds and how many
+(tests/rules/play/readouts/tracks_readout.py) reports how many ranks bring something new. How many nodes a track holds and how many
 ranks a node has are taste: reported, never failed (the engine's nodechecks.py holds what must be true of a node). Read off
 the shipped content, with planted changes."""
 from collections import Counter
 
 from ashfall_app.rules.schema import Opening
 from tests import readout_snapshot as rs
-from tests.rules.play import tracks_readout
-from tests.rules.play.speed_reach import node_size_lines
+from tests.rules.play.readouts import tracks_readout
+from tests.rules.play.readouts.speed_reach import node_size_lines
 
 
 def test_node_sizes_are_reported_never_refused(shipped_opening: Opening):

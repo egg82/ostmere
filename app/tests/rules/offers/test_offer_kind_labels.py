@@ -7,7 +7,7 @@ import pytest
 
 from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening, merge_chapters
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "askkinds.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "offers" / "askkinds.toml"
 DECLARED = '''[[offer_kinds]]
 kind = "q_ask"
 roles = [{ role = "yes", label_key = "q_k_yes" }, { role = "no", label_key = "q_k_no" }]

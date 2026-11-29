@@ -1,4 +1,4 @@
-"""A chore whose chip raises a standing's draw (week-six-plan item 2), on fixtures/chores/upkeepchip.toml merged onto the
+"""A chore whose chip raises a standing's draw (week-six-plan item 2), on fixtures/chips/upkeepchip.toml merged onto the
 opening alone: a beat opens the standing that makes the chip's store, so the chip is a chore only by its `chore` mark;
 its effect aims at the upkeep standing's cost of the outpost's store; its two cures take a store and drain the chip's.
 The plants are the fixture edited, each refused by name."""
@@ -13,7 +13,7 @@ from ashfall_app.rules.chores import chores
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import OPENING, Opening, load_opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chores" / "upkeepchip.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chips" / "upkeepchip.toml"
 CHIP = ChipId("u_rimed")
 WHEN = 'when = { test = "at_least", subject_kind = "store", id = "u_rime", value = 12 }\n'
 CARD_FOR_CHIP = f'\n[[order_cards]]\nstore = "u_rime"\nchip = "u_rimed"\n{WHEN}tap_card = "u_bank"\n'

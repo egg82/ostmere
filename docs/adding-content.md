@@ -58,7 +58,7 @@ check them.
 ## Mechanical steps
 
 - A loader pass that expands an authored field goes in `app/ashfall_app/rules/expand/expansions.py::with_expansions`, so
-  `app/tests/rules/play/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
+  `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
 - Regenerate `app/client/fixtures/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
 - A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml` ids and

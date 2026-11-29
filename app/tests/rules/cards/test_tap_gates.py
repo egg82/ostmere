@@ -11,7 +11,7 @@ from ashfall_app.engine import (
 )
 from tests.rules.play.afterend import AfterEndPlayer
 from tests.rules.play.playthrough import opening, opening_rules
-from tests.rules.play.tap_gates import MANY_TAPS, reachable_before_automation, tap_heavy_gates
+from tests.rules.play.readouts.tap_gates import MANY_TAPS, reachable_before_automation, tap_heavy_gates
 
 MIX = opening().first_mix.feature
 AFTER_MIXES = AtLeast(Unlocked(Unlock(UnlockKind.FEATURE, MIX)), 1, 1)
