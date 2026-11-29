@@ -253,7 +253,9 @@ suite still runs in seconds.
   chapter's key (`app/tests/weektwo/keys.py`): a hash of the shared inputs (the engine, the opening's loader and shared
   data, the shape of the rules with its numbers masked, the code that plays every chapter), the chapter's own files and
   the key of the chapter before, so a change to one chapter re-keys it and the ones after it and leaves the ones before
-  alone. The typical route's heavy-step readings, minutes each on day twelve, are saved beside them, one file per heavy
+  alone. Each file is hashed in the form play reads it in, so an edit play cannot read re-keys nothing: Python as its
+  syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order;
+  `content/beats.yaml` stays raw, since the plays read it by regex over its text. The typical route's heavy-step readings, minutes each on day twelve, are saved beside them, one file per heavy
   step (`ends.readings_path`), so the counting tests read and do not compute them. CI's `chapter-saves` jobs write them in
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
