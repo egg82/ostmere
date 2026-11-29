@@ -26,7 +26,7 @@ const catalog = new Catalog(fixtureContent);
 const ended = fixtureStep("restoffer", 100).view;
 const lean: Card = {
   card: "lean_to", completions: 0, cap: 4, bar: { start: 100, start_value: 0, rate: 0, limit: null }, bar_total: 300, by: null, completes_at: null,
-  share_bp: 0, run: null, cuts_in: false, spent_store: null, full_store: null, gained: [], crew: null, tap_s: 300, speed: 1, blocker: null, needs: [],
+  share_bp: 0, run: null, cuts_in: false, spent_store: null, full_store: null, held_by: null, gained: [], crew: null, tap_s: 300, speed: 1, blocker: null, needs: [],
 };
 /** The hands running `card` (a tap: order null, or a rule's `order`), at `completions` of `cap`. */
 function running(card: Card, completions: number, cap: number | null, queue: QueueEntry[] = [], order: number | null = null): View {

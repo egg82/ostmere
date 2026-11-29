@@ -20,7 +20,7 @@ BY_KIND: dict[str, frozenset[str]] = {
 """The slots beyond a lane's and `{found}` that a text is filled with, by the kind of entry that names its key (the first
 word of the `where` in key_fields.key_fields)."""
 UI = frozenset({
-    "a", "after", "ago", "answer", "b", "before", "build", "cap", "card", "chip", "costs", "d", "days", "fought", "from", "goal", "h", "have",
+    "a", "after", "ago", "answer", "ask", "b", "before", "build", "cap", "card", "chip", "costs", "d", "days", "fought", "from", "goal", "h", "have",
     "level", "lost", "m", "max", "minutes", "mix", "n", "name", "need", "node", "number", "of", "pays", "pct", "percent", "person",
     "played", "power", "prefix", "rule", "runner", "s", "seen", "side_name", "skill", "started", "store", "store_b", "task", "test",
     "threat", "threat_name", "until", "when", "won",

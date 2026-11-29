@@ -50,6 +50,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 100,
     "needs": []
@@ -73,6 +74,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 50,
     "needs": []
@@ -96,6 +98,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 25,
     "needs": []
@@ -119,6 +122,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 10,
     "needs": []
@@ -244,6 +248,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 100,
     "needs": []
@@ -267,6 +272,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 50,
     "needs": []
@@ -290,6 +296,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 50,
     "needs": []
@@ -313,6 +320,7 @@ export const TOWN_WIRE: Record<"two" | "one", TownWire> = {
     "cuts_in": false,
     "spent_store": null,
     "full_store": null,
+    "held_by": null,
     "gained": [],
     "tap_s": 60,
     "needs": []

@@ -17,11 +17,16 @@ def _held_by(rules: Rules) -> dict[CardId, tuple[OfferId, ...]]:
     return found
 
 
-def hold(save: Save, rules: Rules, card: CardId) -> AtLeast | None:
-    """The answer `card` waits on: AtLeast(Unlocked(ANSWERED, o)) for the first offer o in rules order that holds it and
-    is shown and not answered; None while no open offer holds it."""
+def held_by(save: Save, rules: Rules, card: CardId) -> OfferId | None:
+    """The first offer in rules order that holds `card` and is shown and not answered; None while no open offer holds it."""
     for offer in derived(rules, "_dilemma_holds", _held_by).get(card, ()):
-        answered = Unlock(UnlockKind.ANSWERED, offer)
-        if is_unlocked(save, rules, Unlock(UnlockKind.OFFER, offer)) and not is_unlocked(save, rules, answered):
-            return AtLeast(Unlocked(answered), 1, 1)
+        if (is_unlocked(save, rules, Unlock(UnlockKind.OFFER, offer))
+                and not is_unlocked(save, rules, Unlock(UnlockKind.ANSWERED, offer))):
+            return offer
     return None
+
+
+def hold(save: Save, rules: Rules, card: CardId) -> AtLeast | None:
+    """The answer `card` waits on: AtLeast(Unlocked(ANSWERED, o)) for the offer held_by names; None while none."""
+    offer = held_by(save, rules, card)
+    return None if offer is None else AtLeast(Unlocked(Unlock(UnlockKind.ANSWERED, offer)), 1, 1)
