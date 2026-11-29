@@ -26,7 +26,7 @@ NOT_BUILDS = frozenset({
     "scored_line", "roof_posts", "lean_to_ghost", "larder_ghost", "smoke_rack_ghost", "n1_shelter_ghost",
     "woodstack_ghost", "bay_ghost", "bay2_ghost", "hut_ghost", "hall_ghost", "lamp_1", "lamp_2", "lamps_lit", "vigil_body",
     "pyre_flames", "wolf_sitting", "wolf_edge_1", "wolf_edge_2", "rat_larder", "crows_roof", "crows_hang", "yard_tracks",
-    "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam", "stars_37",
+    "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam", "stars_37", "stars_42",
 })
 """Layers that are not a build: the backdrop and the world beyond it, marks on the ground, the palisade, the lamps,
 a body, the beasts and birds, and the ghosts a build shows while it is being made."""
@@ -36,7 +36,7 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
         "ring", "fire_laid", "clay_hearth_1", "clay_hearth_2", "clay_hearth_3", "hearth_stones_1", "hearth_stones_2",
         "hearth_stones_3", "stones_1", "stones_2", "stones_3", "fireback", "clay_hearth_1_front",
         "clay_hearth_2_front", "clay_hearth_3_front", "stew_pot", "fire_lit", "stool", "pot_shelf_1", "pot_shelf_2",
-        "pot_shelf_3", "bowl_upturned",
+        "pot_shelf_3", "bowl_upturned", "stool_iron",
     ),
     "larder_floor": ("larder_floor_1", "larder_floor_2", "larder_floor_3", "wood_stack_1", "wood_stack_2", "wood_stack_3"),
     "raised_bed": ("raised_bed_1", "raised_bed_2", "raised_bed_3"),
@@ -74,14 +74,14 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "n6_posts": ("n6_posts",),
     "midden": ("midden_pit",),
     "road": ("road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2", "road_cloths"),
+    "pipe": ("pipe_trench", *(f"pipe_{n}" for n in range(1, 11)), "forge_pit", "forge_coals"),
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "forge_pipe"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
-(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `forge_pipe` runs up from under the far hill,
-and the scene draws the forge it feeds, not the pipe (week-six.md, Art); `bind_book` is a book handed to a person, which
+(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `bind_book` is a book handed to a person, which
 the journal shows, not the camp."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
@@ -109,6 +109,7 @@ PELTS = "the layer is the pelt store's stock (`store:pelt`), shown while the sto
 TALLY = "the town's tally board: the content reads it again in a later chapter (`B12`), so it is not outgrown"
 PIT = "a dug pit stays dug: nothing in the content fills it"
 SNARES = "the snare line is worked all game: day sixteen's `reset_snares` sets it again"
+PIPE = "the pipe carries the seam's heat up into the forge at its end (B29), which nothing in the content takes down"
 KEPT: Mapping[str, str] = {
     "tally_board": TALLY,
     "midden": PIT,
@@ -118,6 +119,7 @@ KEPT: Mapping[str, str] = {
     "snare_2": SNARES,
     "snare_3": SNARES,
     "snare_4": SNARES,
+    "pipe": PIPE,
 }
 """Builds that stay up, and why."""
 
