@@ -50,8 +50,10 @@ peer and bound no statement, so a long healthy query completes. `podman pause` d
 acknowledges); `app/tools/silent_vanish.sh` drops the packets inside the server's network namespace, locally only.
 A request runs on one pool checkout (`db/unit.py`, opened by the route class), since each checkout pays the read-only
 check and a BEGIN and a round trip from the second site is ~11 ms. A block that writes still commits where it ends, so
-what a replay can tell about a COMMIT is unchanged; plain reads (the session lookup, `/api/me`) join the transaction
-of the block after them. The daily session renewal runs after the write commits, in its own transaction on the same
+what a replay can tell about a COMMIT is unchanged. A block of plain reads (the session lookup, `/api/me`) runs in
+autocommit and sends no BEGIN or COMMIT: under READ COMMITTED each statement takes its own snapshot, so a transaction
+gives plain reads nothing. Each route's round trips are held in `app/tests/db/test_route_trips.py`, a count that may
+only fall. The daily session renewal runs after the write commits, in its own transaction on the same
 connection: inside the write's, a failed renewal would abort the applied write, and its account row lock, taken after
 the save's, could deadlock against the empty-account prune, which locks accounts and then deletes their saves. A
 forecast or dry run gives its connection back before its replay. A decision holds its save's row lock over four round

@@ -10,7 +10,7 @@ from ashfall_app.api.world.content_models import AnswerInfo, Content
 from ashfall_app.api.service import Game
 from ashfall_app.engine import QUANTITY_SCALE
 from ashfall_app.rules.expand.clocks import clock_ids
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, load_opening
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.shipped_ruleset import ShippedRuleset
 
@@ -111,9 +111,9 @@ def test_no_answer_gain_is_a_hidden_store(in_writing: Content):
     assert not hidden & set(gains)
 
 
-def test_no_hidden_store_is_unlocked_so_none_has_a_ledger_line():
+def test_no_hidden_store_is_unlocked_so_none_has_a_ledger_line(written_opening: Opening):
     """A store has a ledger line in the view only once something unlocks it as a store; the control is a store that is."""
-    text = load_opening(chapters=(*CHAPTERS, *IN_WRITING)).model_dump_json()
+    text = written_opening.model_dump_json()
     unlocked = set(re.findall(r'"unlock_kind":"store","id":"(\w+)"', text))
     assert unlocked
     assert not unlocked & HIDDEN
