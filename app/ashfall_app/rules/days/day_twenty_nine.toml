@@ -7,7 +7,7 @@ end_feature = "outpost"
 
 # ---------- the roofs' order card, offered once ----------
 
-# Week two's roofs order card is offered until the Clear has turned (its rule retired then), so the Drift's roofs come
+# Week two's roofs order card is offered until the Clear has turned, so the Drift's roofs come
 # back with the chip's hint dot alone (D-203). A trigger of its own, so a save already past the Clear gets it at once.
 [[triggers]]
 id = "t_roofs_offered"
