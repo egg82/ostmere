@@ -32,24 +32,6 @@
  "app/tests/rules/play": {
   "files": 21
  },
- "app/tools/mutants/casting": {
-  "files": 23
- },
- "app/tools/mutants/drains": {
-  "files": 24
- },
- "app/tools/mutants/held": {
-  "files": 22
- },
- "app/tools/mutants/or_else": {
-  "files": 28
- },
- "app/tools/mutants/retire": {
-  "files": 23
- },
- "app/tools/mutants/spent": {
-  "files": 24
- },
  "content/team": {
   "files": 41
  },
