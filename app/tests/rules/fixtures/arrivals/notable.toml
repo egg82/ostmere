@@ -1,0 +1,110 @@
+# A test chapter, merged onto the opening alone (tests/rules/loaders/test_notable_join.py): a beat joins a fixed notable,
+# told by line, in a lane of her own at the belonging tier, with one town card on that lane only; an earlier join of a
+# second told-by-line person with a card of their own; and the tier that opens once both are counted. Not story: the ids
+# and words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "t_belonging"
+
+[[features]]
+id = "t_belonging"
+
+[[stores]]
+id = "t_arrivals"
+label_key = "t_s_arrivals"
+cap_items = 100
+tally = true
+
+[[stores]]
+id = "t_cord"
+label_key = "t_s_cord"
+cap_items = 10
+initial_items = 10
+
+[[stores]]
+id = "t_catch"
+label_key = "t_s_catch"
+cap_items = 100
+
+[[lanes]]
+id = "t_other"
+label_key = "t_l_other"
+ruled = true
+told = "line"
+name_key = "t_n_other"
+
+[[lanes]]
+id = "t_nota"
+label_key = "t_l_nota"
+ruled = true
+told = "line"
+name_key = "t_n_nota"
+
+[[cards]]
+id = "t_other_work"
+lane = "t_other"
+presentation = "action"
+label_key = "t_c_work"
+upside_key = "t_up"
+work_s = 10
+
+# The notable's one card: a town card on her lane only, taking one store and making two.
+[[town_cards]]
+id = "{lane}_snares"
+lanes = ["t_nota"]
+kinds = []
+presentation = "action"
+label_key = "t_c_snares"
+upside_key = "t_up"
+work_s = 2400
+inputs = [{ store = "t_cord", items = 1 }]
+outcome = { stores = [{ store = "t_catch", items = 2 }] }
+
+[[triggers]]
+id = "t_other_in"
+when = { test = "after_time", value = 50 }
+outcome = { line_keys = ["t_l_other_in"], stores = [{ store = "t_arrivals", items = 1 }], unlocks = [{ unlock_kind = "card", id = "t_other_work" }], joins = [{ lane = "t_other", mix = "town:main", card = "t_other_work", own_split = true }] }
+
+# The beat that joins her with her own split and opens her card.
+[[triggers]]
+id = "t_beat"
+when = { test = "after_time", value = 100 }
+outcome = { line_keys = ["t_l_beat"], stores = [{ store = "t_arrivals", items = 1 }], unlocks = [{ unlock_kind = "card", id = "t_nota_snares" }], joins = [{ lane = "t_nota", mix = "town:main", card = "t_nota_snares", own_split = true }] }
+
+[[triggers]]
+id = "t_tier"
+when = { test = "at_least", subject_kind = "store", id = "t_arrivals", value = 2 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "t_belonging" }] }
+
+[[subjects]]
+id = "t_s_other_came"
+kind = "person"
+source = { source_kind = "lane", id = "t_other", way = "joined" }
+first = { keys = ["t_j_other"] }
+catchup = { keys = ["t_j_other"] }
+
+[[subjects]]
+id = "t_s_nota_came"
+kind = "person"
+source = { source_kind = "lane", id = "t_nota", way = "joined" }
+first = { keys = ["t_j_nota"] }
+catchup = { keys = ["t_j_nota"] }
+
+[line_kinds]
+t_l_other_in = "story"
+t_l_beat = "story"
+
+[text]
+t_up = "what it is for"
+t_s_arrivals = "Arrivals"
+t_s_cord = "Cord"
+t_s_catch = "Catch"
+t_l_other = "Other"
+t_l_nota = "Notable"
+t_n_other = "Otherwen"
+t_n_nota = "Notawen"
+t_c_work = "Work"
+t_c_snares = "Snares"
+t_l_other_in = "Otherwen is here."
+t_l_beat = "Notawen ties a snare back."
+t_j_other = "Otherwen came."
+t_j_nota = "Notawen came."
