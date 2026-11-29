@@ -205,14 +205,14 @@ line_keys = ["l_b34_1", "l_b34_2", "l_b34_3", "l_b34_4", "l_b34_5"]
 stores = [{ store = "arrivals", items = 1 }]
 unlocks = [{ unlock_kind = "feature", id = "knot_known" }, { unlock_kind = "card", id = "n43_snares" }]
 joins = [{ lane = "n43", mix = "town:camp", card = "n43_snares", own_split = true }]
-whereabouts = [{ person = "n43", no_scene = "works the near snare runs beside the player's line; the scene draws the figure art of a later item" }]
+whereabouts = [{ person = "n43", layer = "figure_n43_at_work" }]
 modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_b34" }]
 
 # Named from B34's last line.
 [[lanes]]
 id = "n43"
 lodging = { build = "hall" }
-by_day = { off_scene = "works the near snare runs beside the player's line; the scene draws the figure art of a later item" }
+by_day = { card = "n43_snares" }
 label_key = "lane_n43"
 ruled = true
 told = "line"

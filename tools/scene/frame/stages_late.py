@@ -158,3 +158,20 @@ def week_seven_end(s: dict[str, State]) -> None:
                                   hold_clock=104, read_clock=34)
     s["140_owl"] = dusk
     s["140_night_49"] = dusk.then(night_49=20)
+
+
+def week_eight(s: dict[str, State]) -> None:
+    """Day fifty (app/ashfall_app/rules/days/week_eight/day_fifty.toml) on `drift_clock`, which has run since week two: the
+    turn's morning ends night 49's grade, V2 tears the snares out, `snare_line` lays them again, A53 walks the line at first
+    light and B34 lands at its finish."""
+    turned = s["140_night_49"].then({"feature:drift_three", "action:drift_back", "action:still_left_ends",
+                                     "action:damp_left_ends", "action:fish_rising_ends", "chip:ash_laden"},
+                                    drift_clock=1009, drift_left=336)
+    s["141_drift_three"] = turned
+    s["142_snares_torn"] = turned.then({"feature:snares_torn"}, {"chip:ash_laden"}, drift_clock=1011, drift_left=332)
+    s["143_stick_tracks"] = s["142_snares_torn"].then({"running:snare_line"} | built("snare_line", 2), drift_clock=1013,
+                                                      drift_left=328)
+    s["144_walking"] = s["143_stick_tracks"].then({"running:walk_the_line"} | built("snare_line", 4),
+                                                  {"running:snare_line"}, drift_clock=1016, drift_left=322)
+    s["144_the_knot"] = s["144_walking"].then({"project:walk_the_line", "feature:knot_known", "joined:n43"},
+                                              {"running:walk_the_line"}, drift_clock=1017, drift_left=320)

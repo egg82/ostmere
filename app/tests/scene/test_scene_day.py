@@ -83,7 +83,7 @@ def test_the_scene_stands_people_at_the_site_the_content_names(content: Opening)
 
 def test_the_scene_layers_it_names_exist():
     layers = set(json.loads((SCENE / "audits" / "shown.json").read_text())["layers"])
-    names = [i for w in people_day.AT_WORK.values() for i in (w.layer, w.by_fire or w.crew)]
+    names = [i for w in people_day.AT_WORK.values() for i in (w.layer, w.by_fire or w.crew) if i is not None]
     names += [people_day.layer_id(p) for p in people_day.AT_WORK]
     assert [i for i in names if i not in layers] == []
 

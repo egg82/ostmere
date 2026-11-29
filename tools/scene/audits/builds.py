@@ -27,7 +27,7 @@ NOT_BUILDS = frozenset({
     "woodstack_ghost", "bay_ghost", "bay2_ghost", "hut_ghost", "hall_ghost", "lamp_1", "lamp_2", "lamps_lit", "vigil_body",
     "pyre_flames", "wolf_sitting", "wolf_edge_1", "wolf_edge_2", "rat_larder", "crows_roof", "crows_hang", "yard_tracks",
     "wolves_yard_pack", "cat_ridge", "wolves_gate", "wolves_gate_fog", "horizon_steam", "horizon_lid", "stars_37", "stars_42",
-    "yard_crack", "yard_seam", "gate_cart", "owl_ridge",
+    "yard_crack", "yard_seam", "gate_cart", "owl_ridge", "horizon_lean",
 })
 """Layers that are not a build: the backdrop and the world beyond it, marks on the ground, the palisade, the lamps,
 a body, the beasts and birds, and the ghosts a build shows while it is being made."""
@@ -62,13 +62,13 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "bay2": ("bay2", "pelt_in_bay_2", "roof_ash_bay2", "hide_flaps_2"),
     "stakes": ("stakes_1", "stakes_2"),
     "ash_heap": ("ash_heap",),
-    "snare_4": ("snare_4",),
+    "snare_4": ("snare_4", "snare_4_relaid"),
     "hut": ("hut",),
     "tally_board": ("tally_board",),
     "birch_log": ("birch_log", "birch_stump", "fungus_birch", "fungus_torn", "claw_marks"),
-    "snare_1": ("snare_1",),
-    "snare_2": ("snare_2",),
-    "snare_3": ("snare_3",),
+    "snare_1": ("snare_1", "snare_1_relaid"),
+    "snare_2": ("snare_2", "snare_2_relaid"),
+    "snare_3": ("snare_3", "snare_3_relaid"),
     "pyre": ("pyre",),
     "hall": ("hall_1", "hall_2", "hall_3", "hall_4", "hall_hearth", "hall_smoke", "roof_ash_hall", "larder_bar",
              "larder_latch"),
@@ -79,13 +79,12 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way", "snare_line"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "lamp_way"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
 (content/team/designs/week-four.md, week-five.md and week-six/week-six.md, Art); `lamp_way` runs through the galleries under
 the far hill, which no stamp kind fits (week-seven/week-seven.md, Art); `bind_book` is a book handed to a person, which
-the journal shows, not the camp; `snare_line` re-lays the snare runs the scene already draws (`snare_1` to `snare_4`), so
-no new thing stands."""
+the journal shows, not the camp."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
 """Builds with no scene state today, held so the check stays on for the rest: may only shrink."""
