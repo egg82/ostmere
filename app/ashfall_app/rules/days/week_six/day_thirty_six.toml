@@ -214,6 +214,11 @@ id = "lift_woken"
 [[features]]
 id = "ward_spent"
 
+# ---------- B26's stamp on an earlier place ----------
+
+[place_stamps]
+p_house = [{ kind = "stronghold", after = { unlock_kind = "feature", id = "lift_woken" } }]
+
 # ---------- text ----------
 
 [beat_lines]

@@ -179,6 +179,8 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None)]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
+    later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}
+    assert later_stamps == {"p_house": [(Stamp.STRONGHOLD, "lift_woken")]}
 
 
 def test_the_spec_names_the_maps_components():
