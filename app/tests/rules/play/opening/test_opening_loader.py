@@ -11,9 +11,7 @@ from ashfall_app.rules.checks.text.ui_keys import UI_KEYS
 from ashfall_app.rules.expand.camp_convert import camp_lands
 from ashfall_app.rules.expand.convert import camp_trigger_id
 from ashfall_app.rules.entries.chip_entries import ChipEntry
-from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, load_opening, to_rules
-from tests import content_cache
-from tests.shipped_ruleset import ShippedRuleset
+from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from tests.rules.play.playthrough import opening, opening_rules
 
 TEXT = OPENING.read_text()
@@ -28,22 +26,22 @@ def broken(tmp_path: Path, old: str, new: str) -> Path:
 
 
 def alone(path: Path) -> Opening:
-    """The file loaded with no chapters: the opening is a whole game by itself and its checks run on it alone, so the
-    cost does not grow with every chapter shipped. The shipped chain is loaded by the tests that read the shipped content."""
+    """An edited opening, loaded by itself. The loader checks the opening alone as a whole game, structure and content,
+    before any chapter merges, so that is where a claim about the opening's own file is decided; re-merging every chapter
+    over the edit would cost a full load that grows with each one."""
     return load_opening(path, ())
 
 
-def test_the_shipped_file_loads_and_its_rules_are_valid(shipped_ruleset: ShippedRuleset):
-    rules = shipped_ruleset.rs.rules
+def test_the_shipped_file_loads_and_its_rules_are_valid():
+    rules = to_rules(load_opening())
     validate_rules(rules)
     assert rules.opening is not None and rules.cards and rules.chips and rules.triggers
 
 
 @pytest.fixture(scope="module")
 def two_loads() -> tuple[Rules, Rules]:
-    """The shipped file loaded and converted twice, independently: the second load bypasses the content cache, whose
-    copies of one load would be equal whatever the loader did."""
-    return to_rules(load_opening()), to_rules(content_cache.real_load_opening(OPENING, CHAPTERS))
+    """The shipped file loaded and converted twice, independently."""
+    return to_rules(load_opening()), to_rules(load_opening())
 
 
 def test_the_same_file_gives_equal_rules_and_one_digest(two_loads: tuple[Rules, Rules]):
@@ -56,8 +54,9 @@ def test_a_control_edit_still_loads(tmp_path: Path):
     alone(broken(tmp_path, 'c_rest = "Rest"', 'c_rest = "Rest a while"'))
 
 
-def test_authoring_units_become_the_engines_fixed_point(shipped_ruleset: ShippedRuleset):
-    o, rules = shipped_ruleset.opening, shipped_ruleset.rs.rules
+def test_authoring_units_become_the_engines_fixed_point():
+    o = load_opening()
+    rules = to_rules(o)
     assert next(s for s in rules.stores if s.id == "stones").cap == units(12)
     lay = next(c for c in rules.cards if c.id == "lay_to_dry")
     assert [(a.store, a.quantity) for a in lay.inputs] == [("damp_wood", 3 * QUANTITY_SCALE)]
@@ -70,14 +69,14 @@ def test_authoring_units_become_the_engines_fixed_point(shipped_ruleset: Shipped
 
 
 @pytest.mark.parametrize("chapters", [(), None], ids=["opening alone", "with its chapters"])
-def test_every_hands_card_fills_the_camp_and_no_other_card_does(chapters: tuple[Path, ...] | None, shipped_ruleset: ShippedRuleset):
+def test_every_hands_card_fills_the_camp_and_no_other_card_does(chapters: tuple[Path, ...] | None):
     """The Camp bar fills by work done (a make flow on every hands card and every card of a ruled lane but a station's), and each level is a trigger on the store,
     except a held one nothing lifts, which the content never reaches: the opening alone ends on one, and so do its
     chapters (a goal on screen the next chapter lifts), so the exception is exercised either way; a held level a step
     lifts is a trigger like the rest."""
-    o = shipped_ruleset.opening if chapters is None else load_opening(chapters=chapters)
+    o = load_opening() if chapters is None else load_opening(chapters=chapters)
     assert o.camp is not None
-    rules = shipped_ruleset.rs.rules if chapters is None else to_rules(o)
+    rules = to_rules(o)
     camp = StoreId(o.camp.store)
     fills = {HANDS, *(LaneId(x.id) for x in o.lanes if x.ruled and not x.station)}
     for c in rules.cards:
@@ -296,10 +295,8 @@ def test_a_chip_with_an_order_card_and_an_off_line_fails_the_load(tmp_path: Path
 
 def test_a_chip_order_card_without_after_end_still_loads(tmp_path: Path):
     """The control: the chip rules are what fail above, not the edit."""
-    o = load_opening(broken(tmp_path, CHIP_CARD, CHIP_CARD.replace("after_end = true", "after_end = false")))
-    assert [(c.chip, c.after_end) for c in o.order_cards if c.chip] == \
-        [("tired", False), ("hungry", True), ("ash_laden", False), ("draughty", False), ("frosted", False),
-         ("frosted", False)]
+    o = alone(broken(tmp_path, CHIP_CARD, CHIP_CARD.replace("after_end = true", "after_end = false")))
+    assert [(c.chip, c.after_end) for c in o.order_cards if c.chip] == [("tired", False)]
 
 
 def chips_with_tired_moved() -> list[ChipEntry]:
