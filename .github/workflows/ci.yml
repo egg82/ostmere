@@ -354,12 +354,18 @@ jobs:
   # one's, the shards of `WHOLE_GAME` (tools/weektwo_shards.py) play from the start, since the base's saved ends are older
   # than the change and no chapter's slice reads their readouts. It decides for itself (tools/pr_plan.py, `whole_game`)
   # so that it waits on `changes` alone: a job after `slice` has 6 minutes (tests/tools/test_ci_budget.py), which the plays
-  # from the start overran on half the runs; beside `slice` it has 8, the same 10-minute chain.
+  # from the start overran on half the runs; beside `slice` it has 8, the same 10-minute chain. One job per shard, each a
+  # single route's play, since three plays on one runner reached the 8 minutes; the matrix is WHOLE_GAME
+  # (tests/tools/test_pr_plan.py holds them equal), and a job whose shard the plan does not name plays nothing.
   playthrough-whole-game:
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.full != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [makers-sharp, makers-typical, makers-whenever]
     env:
       READOUTS_OUT: ${{ github.workspace }}/readouts-new
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
@@ -378,6 +384,7 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
           BEFORE: ${{ github.event.before }}
+          SHARD: ${{ matrix.shard }}
         run: |
           if [ -n "$BASE_REF" ]; then BASE=$(git merge-base "origin/$BASE_REF" HEAD)
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then BASE=$BEFORE
@@ -385,21 +392,18 @@ jobs:
           git worktree add -q "$RUNNER_TEMP/base" "$BASE"
           cd app
           python -m tools.pr_plan --base-tree "$RUNNER_TEMP/base" > "$RUNNER_TEMP/plan.json"
-          jq -r '"shards=" + (.whole_game | join(","))' "$RUNNER_TEMP/plan.json" | tee -a "$GITHUB_OUTPUT"
-      - name: Playthrough (${{ steps.plan.outputs.shards }})
-        if: steps.plan.outputs.shards != ''
+          jq -r --arg s "$SHARD" '"play=" + (.whole_game | index($s) != null | tostring)' "$RUNNER_TEMP/plan.json" | tee -a "$GITHUB_OUTPUT"
+      - name: Playthrough (${{ matrix.shard }})
+        if: steps.plan.outputs.play == 'true'
         working-directory: app
         env:
-          SHARDS: ${{ steps.plan.outputs.shards }}
-        run: |
-          for shard in ${SHARDS//,/ }; do
-            WEEKTWO_SHARD=$shard python -m pytest -q -m playthrough tests/weektwo -n 4 --dist loadgroup --durations=15 --durations-min=1
-          done
+          WEEKTWO_SHARD: ${{ matrix.shard }}
+        run: python -m pytest -q -m playthrough tests/weektwo --durations=15 --durations-min=1
       - name: Upload changed readouts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: readouts-new-${{ github.job }}
+          name: readouts-new-${{ github.job }}-${{ strategy.job-index }}
           path: readouts-new/
           if-no-files-found: ignore
           retention-days: 7
