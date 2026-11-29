@@ -118,14 +118,22 @@ def after_the_tyres(tmp_path: Path, *edits: tuple[str, str]) -> tuple[Save, Rule
 def test_the_one_off_keeps_a_sourced_entry_on_every_run_cards_work_for_good(tmp_path: Path):
     s, r, before = after_the_tyres(tmp_path)
     assert work_entries(before, r) == {c: [] for c in (*RUNS, "cc_forge")}
-    assert work_entries(s, r) == {**{c: [("cc_tyres", 7500)] for c in RUNS}, "cc_forge": []}
+    assert work_entries(s, r) == {**{c: [("cc_tyres", 13333)] for c in RUNS}, "cc_forge": []}
     assert "cc_tyres" not in cards(s, r), "a cap of one: the card is gone and the entry stays"
 
 
+def test_the_one_off_makes_every_run_card_faster_not_slower(tmp_path: Path):
+    """A work entry is a rate: under 10000 slows the card. Same time, same rules, with and without the one-off."""
+    s, r, _ = after_the_tyres(tmp_path)
+    untouched = advance(new_save(r), r, 5000)
+    for c in RUNS:
+        assert explain_work(s, r, CardId(c)).per_hour > explain_work(untouched, r, CardId(c)).per_hour, c
+
+
 def test_a_planted_entry_left_off_one_run_card_turns_the_reading_red(tmp_path: Path):
-    dropped = '  { target = "work", id = "cc_c_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },\n'
+    dropped = '  { target = "work", id = "cc_c_cc_run", kind = "mul_bp", amount_bp = 13333, source = "cc_tyres" },\n'
     s, r, _ = after_the_tyres(tmp_path, (dropped, ""))
-    assert work_entries(s, r)["cc_c_cc_run"] == [] and work_entries(s, r)["cc_run"] == [("cc_tyres", 7500)]
+    assert work_entries(s, r)["cc_c_cc_run"] == [] and work_entries(s, r)["cc_run"] == [("cc_tyres", 13333)]
 
 
 def tries(r: Rules, count: int) -> tuple[Save, int]:
