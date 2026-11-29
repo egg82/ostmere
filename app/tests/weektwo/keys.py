@@ -75,12 +75,20 @@ def toml_form(source: str) -> str:
     return json.dumps(tomllib.loads(source), default=repr)
 
 
+FORMS = {".py": python_form, ".toml": toml_form}
+_formed: dict[tuple[str, bytes], bytes] = {}
+"""Each form made, by kind and the sha256 of the bytes it was made from: parsing is the slow part of a key."""
+
+
 def form(f: Path) -> bytes:
-    if f.suffix == ".py":
-        return python_form(f.read_text()).encode()
-    if f.suffix == ".toml":
-        return toml_form(f.read_text()).encode()
-    return f.read_bytes()
+    raw = f.read_bytes()
+    make = FORMS.get(f.suffix)
+    if make is None:
+        return raw
+    seen = (f.suffix, hashlib.sha256(raw).digest())
+    if seen not in _formed:
+        _formed[seen] = make(raw.decode()).encode()
+    return _formed[seen]
 
 
 def digest(files: list[Path]) -> str:
