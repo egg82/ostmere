@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from PIL import Image
 
+from day_forty_three.dayfortythree_layers import STILL_THREE
 from day_thirty.daythirty_layers import TRACKER_LANES
 from day_thirty_eight.daythirtyeight_made import STAGES
 from day_thirty_nine import daythirtynine_made as made
@@ -39,7 +40,7 @@ IRON_FOOT = "feature:week_six_end"
 NIGHT_42 = "action:night_42"
 """Dusk 42."""
 DARK_42 = "store:night_42@20"
-"""Night 42 once its hidden clock has run its hour, as its grade. Week seven's turn adds the morning that ends it."""
+"""Night 42 once its hidden clock has run its hour, as its grade. Week seven's turn (W1) is the morning that ends it, as it ends the grade."""
 SMITH_LANES = ("n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23")
 """The lanes B29's cast can pick (a lane with `{lane}_dig_ore` or `{lane}_walk_seams`, day_thirty_nine.toml `t_b29`):
 the cast unlocks `smith_<lane>`, which takes that person from their other poses while the smith's poses show."""
@@ -55,7 +56,7 @@ def made_layers() -> list[Layer]:
 
 
 def world_layers(backdrop: Image.Image) -> list[Layer]:
-    return [Layer(id="stars_42", img=world.stars(backdrop), when=DARK_42)]
+    return [Layer(id="stars_42", img=world.stars(backdrop), when=DARK_42, until=STILL_THREE)]
 
 
 def figure_layers() -> list[Layer]:
@@ -74,7 +75,7 @@ def light_layers() -> list[Layer]:
     return [
         Layer(id="forge_glow", flicker=FLICKER, img=made.glow(0.7), when=FORGE_LIT, blend="screen", ungraded=True),
         Layer(id="firelight_dusk_42", flicker=FLICKER, sound="evening", img=firelight(0.7), when=NIGHT_42,
-              blend="screen", ungraded=True),
+              until=STILL_THREE, blend="screen", ungraded=True),
     ]
 
 

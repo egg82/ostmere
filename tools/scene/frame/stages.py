@@ -272,3 +272,4 @@ STAGES["83_names_night"] = _B21.then({"project:sit_names", "action:night_28"}, b
 STAGES["69_before_the_join"] = _ALL.then({"running:g_field_reap", "running:g_hearth_reap", "running:g_road_fungus_stew"})
 stages_late.week_five(STAGES)
 stages_late.week_six(STAGES)
+stages_late.week_seven(STAGES)
