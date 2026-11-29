@@ -34,14 +34,17 @@ def log(job: str) -> str:
 
 class Stub:
     """`gh` over the captured files; a job with no captured log has an empty one. `alias` makes run B a copy of run A's job
-    list with every job id moved by B (its logs are A's, unless `logs` has the moved id), and `drop` removes the jobs
-    whose name has the word given for it (`drop`, by run). Records the paths it was asked for."""
+    list with every job id moved by B (its logs are A's, unless `logs` has the moved id), `drop` removes the jobs
+    whose name has the word given for it (`drop`, by run) and `cancel` marks them cancelled, as a job past its
+    `timeout-minutes` ends. Records the paths it was asked for."""
 
-    def __init__(self, logs: dict[str, str] | None = None, alias: dict[int, int] | None = None, drop: dict[int, str] | None = None) -> None:
+    def __init__(self, logs: dict[str, str] | None = None, alias: dict[int, int] | None = None, drop: dict[int, str] | None = None,
+                 cancel: dict[int, str] | None = None) -> None:
         self.asked: list[str] = []
         self.logs = logs or {}
         self.alias = alias or {}
         self.drop = drop or {}
+        self.cancel = cancel or {}
         self.moved: dict[int, int] = {}
 
     def jobs(self, run: int) -> str:
@@ -52,7 +55,8 @@ class Stub:
             return text
         rows = [json.loads(line) for line in text.splitlines()]
         self.moved.update({r["id"] + run: r["id"] for r in rows})
-        return "".join(json.dumps({**r, "id": r["id"] + run}) + "\n" for r in rows if self.drop.get(run, "\0") not in r["name"])
+        cancelled = [{**r, "conclusion": "cancelled"} if self.cancel.get(run, "\0") in r["name"] else r for r in rows]
+        return "".join(json.dumps({**r, "id": r["id"] + run}) + "\n" for r in cancelled if self.drop.get(run, "\0") not in r["name"])
 
     def __call__(self, args: list[str]) -> str:
         path = next((a for a in args if a.startswith("repos/")), "")
@@ -222,6 +226,35 @@ def test_a_run_missing_one_planned_save_job_is_not_full_whatever_it_logged(tmp_p
     assert f"run={7 * 10**11} full=false" in out and f"run={RUN} full=true" in out
     assert saves_plan.load(path)["source_runs"] == sorted([RUN, *COPIES])
     assert saves_plan.load(path)["ends"]["typical"]["eight"] == json.loads(saves_plan.TABLE.read_text())["ends"]["typical"]["eight"]
+
+
+@pytest.mark.xfail(strict=True, reason="a run that is not full is not read, so its count never reaches the table")
+def test_a_part_past_its_limit_still_grows_its_chapters_row_and_the_plan(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    """Run 8e11, the newest, is the full run's job list with `readings-twentytwo-10` cancelled (a made-up run, to stand for a
+    part that hit its limit after logging its count and two readings); 5e11 and 6e11 are the full run again, and the full
+    run's own `readings-twentytwo-10` logged the old count."""
+    path = table_copy(tmp_path)
+    old = saves_plan.load(path)
+    rows = len(old["readings"]["twentytwo"]["steps_s"])
+    big = rows + 40
+    late = 8 * 10**11
+    part = "140307617943"
+    timed_out = chapter_saves.span_line("readings-twentytwo-10", "twentytwo", big, rows - 1, big - rows + 1) + "\n" + "".join(
+        f"event=chapter_saves.reading part=readings-twentytwo-10 chapter=twentytwo index={i} step=V1:{i} cpu_s=9999.0\n"
+        for i in (rows - 1, rows))
+    stub = Stub({part: chapter_saves.span_line("readings-twentytwo-10", "twentytwo", rows, rows - 1, 1),
+                 str(int(part) + late): timed_out},
+                alias={late: RUN, **dict.fromkeys(COPIES, RUN)}, cancel={late: "readings-twentytwo-10"})
+    assert ci_costs.refresh(ci_costs.GitHub("o/r", stub), [], 40, path) == 0
+    out = capsys.readouterr().out
+    assert f"run={late} full=false" in out and f"event=ci_costs.resized readings=twentytwo:{rows}->{big}" in out
+    new = saves_plan.load(path)
+    assert new["source_runs"] == sorted([RUN, *COPIES]), "a run that is not full measures no cost"
+    assert len(new["readings"]["twentytwo"]["steps_s"]) == big and 9999 not in new["readings"]["twentytwo"]["steps_s"]
+    _, chains, reb, reads = today_inputs()
+    def parts(table: dict[str, Any]) -> int:
+        return sum(any(sp[0] == "twentytwo" for sp in r.spans) for r in saves_plan.plan(table, chains, reb, reads).readings)
+    assert parts(new) > parts(old)
 
 
 def test_a_key_only_some_of_the_full_runs_measured_takes_their_max_and_is_named_partial(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
