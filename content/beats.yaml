@@ -730,12 +730,12 @@ day_forty_three:
   - {id: B29,  kind: ref,    visit: 41c, target_hour: 0}
   - {id: W1,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43a, target_hour: 42, gate: {save_hours: 1008},
      turn: down, cost: none, moves: [PC], thread: {id: th-burn, at: middle}, register: dread}
-  - {id: W2,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43b, target_hour: 46, gate: {all: [{save_hours: 1011}, {beat: W1}]},
+  - {id: W2,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43b, target_hour: 45, gate: {all: [{save_hours: 1011}, {beat: W1}]},
      turn: up, cost: none, opens: [C-promise-47], moves: [PC, N1], thread: {id: th-self, at: middle}, register: wry}
   - {id: W3,   kind: beat,   region: R3, target_day: 43, weekly: false, visit: 43c, target_hour: 50, gate: {all: [{completions: {card: lamp_way, n: 3}}, {beat: W2}]},
      turn: up, cost: none, advances: [C-promise-47], moves: [PC], thread: {id: th-self, at: middle}, register: wry}
-  - {id: A49,  kind: action, visit: 43d, target_hour: 54, gate: {all: [{save_hours: 1016}, {completions: {card: lamp_way, n: 6}}]}}   # go in alone
-  - {id: B30,  kind: ref,    visit: 43d, target_hour: 56}
+  - {id: A49,  kind: action, visit: 43d, target_hour: 59, gate: {all: [{save_hours: 1016}, {completions: {card: lamp_way, n: 6}}]}}   # go in alone
+  - {id: B30,  kind: ref,    visit: 43d, target_hour: 59}
 
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
