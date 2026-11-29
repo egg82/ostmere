@@ -4,7 +4,7 @@ chapter's Week names for the policies. Ids only (CLAUDE.md, "Never spoil the own
 from ashfall_app.engine import AnswerId, CardId, OfferId
 from tests.daythree.play import content as c3
 from tests.daythree.play.chapter import Landings, Later, Offer
-from tests.weekfive.policy import CastCard, RouteShare, Week, later
+from tests.weekfive.policy import CastCard, RouteShare, Week, chip_cure, later
 from tests.weektwo import weekseven as w7
 
 FIFTY = Landings(
@@ -80,3 +80,58 @@ def day_fifty_one(route: str) -> Later:
     kept on the route's lanes once shown, the quarry in the hands' mix, Lucy's job answered and tapped, and A54 queued When
     ready once shown, or tapped when ready."""
     return later(day_fifty(route), week_fifty_one(route), route)
+
+
+FIFTY_TWO = Landings(
+    {"V8": ("t_v8",), "V9": ("t_v9",), "V10": ("t_v10",), "V11": ("t_v11",), "SL53": ("t_knot_children",), "V12": ("t_v12",),
+     "B36": ("t_b36",)},
+    {"A55": ("into_the_dig",)}, {}, {"O-split": OfferId("o_split")})
+DIG_HALL, CAUSEWAY, INTO_THE_DIG = CardId("dig_hall"), CardId("causeway"), CardId("into_the_dig")
+TRADE_WARM, LIGHT_CAMP, MARK_FLATS = CardId("trade_warm"), CardId("light_camp"), CardId("mark_flats")
+DIG_LADDER, FLATS_POLES = CardId("dig_ladder"), CardId("flats_poles")
+TRADE_SHARE = {"typical": 500, "evenings": 0}
+"""The hands' share of the trade from B35's visit on (week-eight plan item 14: the trade on at least one route, off on one)."""
+LIGHT_SHARE = {"typical": 500, "whenever": 0, "evenings": 0}
+"""The hands' share of the camp's lamps, burning the trade's eel oil (a route not named follows typical)."""
+READER = CastCard("scribe", "{lane}_read_pages", {"typical": 2500, "evenings": 0})
+"""The scribe's card on the lane the role was cast on, from V11's visit."""
+CAMP = {"typical": chip_cure("camp_choked", "n2_hang_cloths"), "sharp": chip_cure("camp_choked", "hang_cloths")}
+"""The rule a route that takes rules writes on the camp's chip, which has no order card (week-eight plan item 9): a lane
+hangs the cloths on typical, the hands on sharp (a route not named follows typical)."""
+SPLIT = {"typical": AnswerId("o_split_food"), "sharp": AnswerId("o_split_build")}
+"""Where the two at the gate work first, as each route answers (a route not named follows typical): both answers measured."""
+LADDER_NO = {"whenever": "j_dig_ladder"}
+POLES_NO = {"sharp": "j_flats_poles"}
+"""Lucy's third and fourth jobs of week eight, answered yes when they show but on the route here that declines each: both
+answers measured."""
+MARKS = frozenset({"typical"})
+"""The routes that mark the flats once three charts are in (the one-off on one route)."""
+
+
+def build_order(store: str, card: CardId) -> tuple[Offer, ...]:
+    """`card`'s order card alone: the order cards on `store` before it are the earlier chapters' Weeks'."""
+    return tuple(o for o in c3.order_cards(c3.opening3(), (store,)) if str(o.after.id) == str(card))
+
+
+def week_fifty_two(route: str) -> Week:
+    """Day fifty-two's ids for `route`: B35's visit to B36's."""
+    ladder, poles = LADDER_NO.get(route), POLES_NO.get(route)
+    return Week(
+        start="B35", stop="B36", landed=FIFTY_TWO.of,
+        news=("V8", "V9", "O-split", "V10", "V11", "SL53", "V12", "A55", "B36"),
+        chips=(CAMP.get(route, CAMP["typical"]),),
+        shares=(RouteShare(TRADE_WARM, TRADE_SHARE), RouteShare(LIGHT_CAMP, LIGHT_SHARE)),
+        casts=(READER,),
+        order_cards=(*build_order("stakes", DIG_HALL), *build_order("seam_stone", CAUSEWAY)),
+        arrivals=((OfferId("o_split"), SPLIT.get(route, SPLIT["typical"])),),
+        asks=((OfferId("j_dig_ladder"), AnswerId(f"j_dig_ladder_{'no' if ladder else 'yes'}")),
+              (OfferId("j_flats_poles"), AnswerId(f"j_flats_poles_{'no' if poles else 'yes'}"))),
+        steps=(DIG_LADDER, FLATS_POLES, *((MARK_FLATS,) if route in MARKS else ()), INTO_THE_DIG), queued=(INTO_THE_DIG,))
+
+
+def day_fifty_two(route: str) -> Later:
+    """B35's visit to B36's, week eight's third: day fifty-one's moves carried on, the camp's rule written once its chip is
+    seen, the trade and the lamps in the hands' mix, the scribe on the pages, the dig and the causeway run by their order
+    cards, O-split by the route's answer, Lucy's jobs answered and tapped, and A55 queued When ready once shown, or tapped
+    when ready."""
+    return later(day_fifty_one(route), week_fifty_two(route), route)
