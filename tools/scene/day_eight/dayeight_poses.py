@@ -2,7 +2,7 @@
 into her ground, the old man twisting cord, and the four who come to the gate at B10, picked from Time Fantasy's
 walking-character sheets (a woman in a green dress, a brown-haired man, a fair young man, and a hooded man who keeps
 his face in shadow). The cloth is Farm and Fort's hide, the caps the cave plants', the cord the fort's braided rope.
-Story spoilers (content/team/week-two.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-two.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 from PIL import Image

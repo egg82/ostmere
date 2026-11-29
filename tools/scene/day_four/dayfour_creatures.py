@@ -1,4 +1,4 @@
-"""The animals combat brings into the camp (content/team/combat-open.md, C9), each a Time Fantasy frame: the wolf is
+"""The animals combat brings into the camp (content/team/designs/combat-open.md, C9), each a Time Fantasy frame: the wolf is
 the Monsters pack's white wolf, darkened to a grey pelt, the fat rat its grey small animal, the crows the Animals 2 vulture's perched frame with
 its pink head and yellow beak turned to feather grey. Grimed to the world's cool tones, trimmed and stood on a spot.
 Story spoilers: never shown to the owner."""

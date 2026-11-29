@@ -4,7 +4,7 @@ crouched at the gate with a hand down (the battler's crouch), and the tracker cr
 back to the camp. The tracker is cast from whichever lane the save's history picks, so the pose is a hooded figure seen
 from behind, the same whoever it is: it keys on its own id, never a lane. Nothing is drawn but the prints.
 
-Story spoilers (content/team/week-five.md, Art): never shown to the owner."""
+Story spoilers (content/team/designs/week-five.md, Art): never shown to the owner."""
 from __future__ import annotations
 
 import math

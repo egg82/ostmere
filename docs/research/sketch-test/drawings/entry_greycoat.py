@@ -1,4 +1,4 @@
-"""Journal entry `greycoat`, drawn to its brief in content/team/week-three.md. Run:
+"""Journal entry `greycoat`, drawn to its brief in content/team/designs/week-three.md. Run:
 bash render.sh entry_greycoat -> entry_greycoat_ink.png
 
 Body measured off a side-on photo of a grey wolf sitting (Commons, "Howlsnow.jpg" by Retron, released to the public

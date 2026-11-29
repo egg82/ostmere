@@ -50,7 +50,7 @@ especially, which day four follows directly). Reuse no phrase from them.
 
 ## Lenses
 
-`python3 content/team/draw_lenses.py days-four-to-seven-lines --writers 3`:
+`python3 content/team/tools/draw_lenses.py days-four-to-seven-lines --writers 3`:
 
 | Writer | Lens |
 |---|---|

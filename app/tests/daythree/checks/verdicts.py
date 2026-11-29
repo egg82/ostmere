@@ -17,7 +17,7 @@ BOOSTS = (*QUEUEABLE, *c3.COMFORTS)
 AFTER_B5_S = 3600
 NOT_WAITS = ("cure_hearth",)
 """Work the hearth's chain needs, not a wait the player chose: a return during it is not marked as a long wait
-(content/team/day-three-numbers.md, "Targets: per visit")."""
+(content/team/numbers/day-three-numbers.md, "Targets: per visit")."""
 
 
 def b4_visit(p: DayTwoPlayer) -> int:

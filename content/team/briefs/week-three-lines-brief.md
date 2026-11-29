@@ -70,7 +70,7 @@ especially, which B13 follows). Reuse no phrase from them; three-word echoes are
 
 ## Lenses
 
-`python3 content/team/draw_lenses.py week-three-lines --writers 3`:
+`python3 content/team/tools/draw_lenses.py week-three-lines --writers 3`:
 
 | Writer | Lens |
 |---|---|

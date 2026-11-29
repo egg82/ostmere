@@ -1,4 +1,4 @@
-"""Day two's layers (content/team/day-two.md, Art; ids from app/ashfall_app/opening/day_two.toml), in the groups
+"""Day two's layers (content/team/designs/day-two.md, Art; ids from app/ashfall_app/opening/day_two.toml), in the groups
 build.py splices into its draw order: the ridge's second state, the two builds, the figures, and the evening's light.
 Every condition names a day-two id, so nothing here shows in day one.
 
