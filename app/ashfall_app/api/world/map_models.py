@@ -23,6 +23,13 @@ class Stamp(StrEnum):
     TREE = "tree"
 
 
+class StampChange(BaseModel):
+    """A stamp a place takes on once view.unlocked holds `after`."""
+
+    kind: Stamp
+    after: Unlock
+
+
 class PlaceInfo(BaseModel):
     """A place on the world map, in content order: drawn once view.unlocked holds `reveal`, at whole cells east and north
     of the town (which stands at 0, 0)."""
@@ -36,5 +43,7 @@ class PlaceInfo(BaseModel):
     """The place's name; null for a place drawn unnamed."""
     labelled_after: Unlock | None
     """When set, the name is shown only once view.unlocked holds this; null for a name shown as soon as the place is."""
+    stamps: list[StampChange]
+    """Later stamps in order: the place is drawn with the last whose `after` view.unlocked holds, else `stamp`; empty for a place whose stamp never changes."""
     over: str | None
     """The place whose cell this one shares, drawn as a stamp on that place's stamp; null for a place alone on its cell."""

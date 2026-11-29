@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from ashfall_app.api.world.map_models import PlaceInfo, Stamp
+from ashfall_app.api.world.map_models import PlaceInfo, Stamp, StampChange
 from ashfall_app.api.models import Unlock, UnlockKind
 from ashfall_app.api.service import Game
 from ashfall_app.main import create_app
@@ -18,6 +18,7 @@ FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places.toml"
 TEXT = FIXTURE.read_text()
 HAMLET_AT = "at = [2, -1]"
 TOWER_LABEL = 'labelled_after = { unlock_kind = "feature", id = "m_bridge" }'
+RIDGE_STAMPS = 'stamps = [{ kind = "range", after = { unlock_kind = "feature", id = "m_bridge" } }]'
 BANNER_OVER = 'over = "m_hamlet"'
 WOODS_REVEAL = 'reveal = { unlock_kind = "card", id = "m_scout" }'
 
@@ -49,15 +50,16 @@ def test_the_fixture_is_served_in_content_order_with_each_field():
     places = game_of(FIXTURE).content().places
     assert places == [
         PlaceInfo(place="m_hamlet", stamp=Stamp.VILLAGE, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_road"),
-                  label_key="m_p_hamlet", labelled_after=None, over=None),
+                  label_key="m_p_hamlet", labelled_after=None, stamps=[], over=None),
         PlaceInfo(place="m_woods", stamp=Stamp.FOREST, east=-3, north=4, reveal=Unlock(category=UnlockKind.CARD, id="m_scout"),
-                  label_key=None, labelled_after=None, over=None),
+                  label_key=None, labelled_after=None, stamps=[], over=None),
         PlaceInfo(place="m_tower", stamp=Stamp.FORT, east=4, north=3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_road"),
-                  label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), over=None),
+                  label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), stamps=[], over=None),
         PlaceInfo(place="m_ridge", stamp=Stamp.MOUNTAIN, east=-5, north=-3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
-                  label_key="m_p_ridge", labelled_after=None, over=None),
+                  label_key="m_p_ridge", labelled_after=None,
+                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"))], over=None),
         PlaceInfo(place="m_banner", stamp=Stamp.FORT, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
-                  label_key=None, labelled_after=None, over="m_hamlet"),
+                  label_key=None, labelled_after=None, stamps=[], over="m_hamlet"),
     ]
 
 
@@ -73,6 +75,11 @@ PLANTS = {
     "two places on one cell": (("at = [-3, 4]", HAMLET_AT),),
     "a place on the town's cell": (("at = [-3, 4]", "at = [0, 0]"),),
     "an at past the reach": (("at = [-3, 4]", "at = [-3, 9]"),),
+    "a later stamp outside the set": ((RIDGE_STAMPS, RIDGE_STAMPS.replace("range", "volcano")),),
+    "a later stamp unlocked by an offer": ((RIDGE_STAMPS, RIDGE_STAMPS.replace('"feature"', '"offer"')),),
+    "a later stamp unlocked by an unknown feature": ((RIDGE_STAMPS, RIDGE_STAMPS.replace("m_bridge", "m_nowhere")),),
+    "a later stamp unlocked by what nothing unlocks": ((RIDGE_STAMPS, RIDGE_STAMPS.replace("m_bridge", "m_never")),
+                                                      ('[[features]]\nid = "m_road"\n', '[[features]]\nid = "m_road"\n\n[[features]]\nid = "m_never"\n')),
     "a label_key not in text": ((WOODS_REVEAL, WOODS_REVEAL + '\nlabel_key = "m_p_unwritten"'),),
     "a labelled_after of kind offer": ((TOWER_LABEL, 'labelled_after = { unlock_kind = "offer", id = "m_scout" }'),),
     "a labelled_after of an unknown feature": ((TOWER_LABEL, 'labelled_after = { unlock_kind = "feature", id = "m_nowhere" }'),),
@@ -86,7 +93,9 @@ PLANTS = {
                             'reveal = { unlock_kind = "feature", id = "m_far" }\nover = "m_hamlet"'),),
     "a shared cell without over": ((BANNER_OVER + "\n", ""),),
 }
-NAMED = {"no reveal": "reveal", "a stamp outside the set": "stamp", "a labelled_after of kind offer": "place m_tower",
+NAMED = {"a later stamp outside the set": "stamps", "a later stamp unlocked by an offer": "place m_ridge",
+         "a later stamp unlocked by an unknown feature": "place m_ridge", "a later stamp unlocked by what nothing unlocks": "place m_ridge",
+         "no reveal": "reveal", "a stamp outside the set": "stamp", "a labelled_after of kind offer": "place m_tower",
          "a labelled_after of an unknown feature": "place m_tower", "a labelled_after nothing unlocks": "place m_tower",
          "a labelled_after with no label_key": "place m_tower", "an over naming no place": "place m_banner",
          "an over on another cell": "place m_banner", "an over naming a place that is itself over": "place m_banner",

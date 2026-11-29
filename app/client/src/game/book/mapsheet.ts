@@ -28,18 +28,30 @@ export function labelKey(catalog: Catalog, view: View, p: Place): string | null 
   return p.label_key !== null && (after === null || catalog.unlocked(view, after.category, after.id)) ? p.label_key : null;
 }
 
-/** Each place's art (HOME for the town), by place id; a kind the manifest has no art for draws nothing. Every place of
- * the content is walked, revealed or not: the i-th draw of a kind is its bag's (i mod n)-th, the bag shuffled afresh
- * each time it is used up. */
-export function stampPicks(saveId: number, places: readonly Place[], manifest: StampManifest): Map<string, StampArt> {
+/** The kind `p` is drawn with: the kind of the last of its later stamps whose unlock is held, else its stamp. */
+export function shownStamp(catalog: Catalog, view: View, p: Place): Stamp {
+  let kind = p.stamp;
+  for (const s of p.stamps) if (catalog.unlocked(view, s.after.category, s.after.id)) kind = s.kind;
+  return kind;
+}
+
+/** Each place's art (HOME for the town), by place id; a kind the manifest has no art for draws nothing. `shown` is the
+ * kind each place is drawn with (its stamp where absent). Every place of the content is walked, revealed or not, and
+ * draws from the bag of each kind it could ever show, so the i-th draw of a kind is its bag's (i mod n)-th, the bag shuffled
+ * afresh each time it is used up, and a place changing kind moves no other place's art. */
+export function stampPicks(saveId: number, places: readonly Place[], manifest: StampManifest, shown: ReadonlyMap<string, Stamp> = new Map()): Map<string, StampArt> {
   const picks = new Map<string, StampArt>();
   const drawn = new Map<Stamp, number>();
-  for (const [id, stamp] of [[HOME, HOME_STAMP] as const, ...places.map((p) => [p.place, p.stamp] as const)]) {
-    const art = manifest[stamp] ?? [];
-    if (art.length === 0) continue;
-    const i = drawn.get(stamp) ?? 0;
-    drawn.set(stamp, i + 1);
-    picks.set(id, art[bag(`map|${saveId}|${stamp}|${Math.floor(i / art.length)}`, art.length)[i % art.length]!]!);
+  const walk: [string, Stamp[], Stamp][] = [[HOME, [HOME_STAMP], HOME_STAMP],
+    ...places.map((p): [string, Stamp[], Stamp] => [p.place, [...new Set([p.stamp, ...p.stamps.map((s) => s.kind)])], shown.get(p.place) ?? p.stamp])];
+  for (const [id, kinds, now] of walk) {
+    for (const stamp of kinds) {
+      const art = manifest[stamp] ?? [];
+      if (art.length === 0) continue;
+      const i = drawn.get(stamp) ?? 0;
+      drawn.set(stamp, i + 1);
+      if (stamp === now) picks.set(id, art[bag(`map|${saveId}|${stamp}|${Math.floor(i / art.length)}`, art.length)[i % art.length]!]!);
+    }
   }
   return picks;
 }

@@ -5,7 +5,7 @@
 // when the sheet's size changes. Nothing here sends anything.
 import type { View } from "../../api/types";
 import { frameOf, placeLabels, stampBoxes, type Box, type Cell, type Frame } from "../../game/book/maplayout";
-import { HOME, labelKey, revealed, stampPicks, type StampArt, type StampManifest } from "../../game/book/mapsheet";
+import { HOME, labelKey, revealed, shownStamp, stampPicks, type Stamp, type StampArt, type StampManifest } from "../../game/book/mapsheet";
 import { UI } from "../../game/page/text";
 import { reportError } from "../../telemetry";
 import type { Book } from "./book";
@@ -22,7 +22,7 @@ const UNDRAWN: StampArt = { src: "", w: 24, h: 24 };
 const GAPS_EM = [0.3, 1, 2];
 
 /** One spot on the sheet: the town (id HOME) or a revealed place. */
-interface Spot { id: string; at: Cell; label: string; over: string | null }
+interface Spot { id: string; at: Cell; label: string; over: string | null; stamp: Stamp | null }
 
 export class MapPage implements Part {
   readonly id = "map";
@@ -64,8 +64,8 @@ export class MapPage implements Part {
     this.button.dataset["teach"] = "map";   // the map's lesson starts on it (game/lessons/lessons.ts)
     if (!this.loading) this.load();
     if (prev !== null && revealed(catalog, prev).length < shown.length) markNew(this.book.tab, () => undefined);
-    const spots = [{ id: HOME, at: { east: 0, north: 0 }, label: catalog.townTitle(view), over: null },
-      ...shown.map((p) => { const key = labelKey(catalog, view, p); return { id: p.place, at: { east: p.east, north: p.north }, label: key ? catalog.text.get(key) : "", over: p.over }; })];
+    const spots = [{ id: HOME, at: { east: 0, north: 0 }, label: catalog.townTitle(view), over: null, stamp: null },
+      ...shown.map((p) => { const key = labelKey(catalog, view, p); return { id: p.place, at: { east: p.east, north: p.north }, label: key ? catalog.text.get(key) : "", over: p.over, stamp: shownStamp(catalog, view, p) }; })];
     if (JSON.stringify(spots) === JSON.stringify(this.spots)) return;
     this.spots = spots;
     this.fillList();
@@ -139,7 +139,8 @@ export class MapPage implements Part {
    * beside: the stamp's, else a small square on its cell. */
   private drawStamps(frame: Frame): Map<string, Box> {
     const places = this.ctx.catalog.content.places;
-    const picks = this.manifest ? stampPicks(this.ctx.saveId(), places, this.manifest) : new Map();
+    const shown = new Map(this.spots.flatMap((s) => (s.stamp === null ? [] : [[s.id, s.stamp] as const])));
+    const picks = this.manifest ? stampPicks(this.ctx.saveId(), places, this.manifest, shown) : new Map();
     const boxes = stampBoxes(new Map(this.spots.map((s) => [s.id, { art: picks.get(s.id) ?? UNDRAWN, at: s.at, over: s.over }])), frame);
     const nodes: HTMLElement[] = [];
     for (const s of [...this.spots].sort((a, b) => Number(a.over !== null) - Number(b.over !== null))) {

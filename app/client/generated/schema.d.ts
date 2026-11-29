@@ -2031,6 +2031,8 @@ export interface components {
             /** Label Key */
             label_key: string | null;
             labelled_after: components["schemas"]["Unlock"] | null;
+            /** Stamps */
+            stamps: components["schemas"]["StampChange"][];
             /** Over */
             over: string | null;
         };
@@ -2479,6 +2481,14 @@ export interface components {
          * @enum {string}
          */
         Stamp: "village" | "town" | "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" | "forest" | "tree";
+        /**
+         * StampChange
+         * @description A stamp a place takes on once view.unlocked holds `after`.
+         */
+        StampChange: {
+            kind: components["schemas"]["Stamp"];
+            after: components["schemas"]["Unlock"];
+        };
         /**
          * StandingBar
          * @description An unlocked standing action, maker or consumer: full, or paused by a dry store.
