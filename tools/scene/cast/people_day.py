@@ -7,7 +7,7 @@ neither stands at their site by day from their join. app/tests/scene/test_scene_
 Story spoilers: never shown to the owner."""
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import NamedTuple
 
 from day_eight.dayeight_poses import BROTHER, HUSBAND
@@ -38,7 +38,8 @@ class Work(NamedTuple):
     feet: Spot
     crew: str | None = None
     """For a crew's member, their pose while the crew's card runs (`people_crews`): this one gives way to it."""
-    held: tuple[Held, ...] = ()
+    held: Callable[[], tuple[Held, ...]] = tuple
+    """What the person holds, cut when the layer is drawn: a source sheet is never read at import."""
 
 
 AT_WORK: dict[str, Work] = {
@@ -52,7 +53,7 @@ AT_WORK: dict[str, Work] = {
     "n15": Work("smoke_rack", None, None, ARRIVALS["n15"], "down", (150, 232), "figure_n15_at_the_pot"),
     **{n: Work("fire_lit", None, None, COOKS[n], COOK_AT[n][2], COOK_AT[n][:2], f"figure_{n}_at_the_pot")
        for n in ("n16", "n17", "n18", "n19", "n20", "n21", "n22")},
-    "n43": Work("snare_4", None, None, d50.MARGARET, "right", d50.AT_SNARE, held=(d50.stick_in_hand(),)),
+    "n43": Work("snare_4", None, None, d50.MARGARET, "right", d50.AT_SNARE, held=lambda: (d50.stick_in_hand(),)),
 }
 """Each person `by_day` sends to a card's site, by lane."""
 
@@ -83,7 +84,7 @@ def at_work(layers: Iterable[Layer]) -> list[Layer]:
     by_id = {layer["id"]: layer for layer in out}
     for person_id, work in AT_WORK.items():
         built = work.built or by_id[work.layer]["when"]
-        img = person(work.who, work.facing, work.feet, held=work.held)
+        img = person(work.who, work.facing, work.feet, held=work.held())
         if work.by_fire is None:
             gives_way = f"|{by_id[work.crew]['when']}" if work.crew else ""
             out.append(Layer(id=layer_id(person_id), img=img, when="|".join(_terms(f"joined:{person_id}", built)),
