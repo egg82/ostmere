@@ -4,7 +4,7 @@ import pytest
 
 from ashfall_app.engine import InvalidRulesError
 from ashfall_app.rules.schema import to_rules
-from tests.rules.play.edited import edited
+from tests.rules.play.variants.edited import edited
 
 CAMP = 'source = "camp_1"'
 

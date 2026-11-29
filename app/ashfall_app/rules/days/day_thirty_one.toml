@@ -488,6 +488,23 @@ id = "aim_house"
 text_key = "aim_house"
 after = { unlock_kind = "feature", id = "house_found" }
 
+# ---------- the book's pages (D-218) ----------
+
+# While the book is given, a page each morning on the season's clock.
+[[triggers]]
+id = "t_book_7"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 576 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_7"] }
+
+[[triggers]]
+id = "t_book_8"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 600 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 }]
+outcome = { line_keys = ["l_book_8"] }
+
 # ---------- the journal ----------
 
 [[entries]]
@@ -607,6 +624,8 @@ l_j_new_pins_yes = "story"
 l_j_new_pins_no = "story"
 l_echo_j_new_pins_no = "story"
 l_new_pins = "story"
+l_book_7 = "story"
+l_book_8 = "story"
 
 [text]
 l_y8_1 = "in the morning the hall's larder door stands open. the bar is out of its brackets, leaned neatly against the wall."
@@ -709,3 +728,5 @@ j_n25_catchup = "{n25} came in from the wood with his mother"
 n_day_b24 = "woke the house on the hill. the wall lit up with roads. one mark is where we are"
 j_b24_catchup = "the house on the hill was woken, and its wall lit"
 j_b24_late = "the house on the hill stands woken"
+l_book_7 = "{n13}'s book: the wind is warm. it always was."
+l_book_8 = "{n13}'s book: cold all day. nobody else felt it."

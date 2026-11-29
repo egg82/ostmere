@@ -10,7 +10,7 @@ from ashfall_app.api.service import Game
 from ashfall_app.rules.entries.entries import ModifierEntry
 from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
-from tests.rules.play.edited import Edit, edited
+from tests.rules.play.variants.edited import Edit, edited
 from tests.shipped_ruleset import ShippedRuleset
 
 SLOTS = ("{pct}", "{pct_b}")

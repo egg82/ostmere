@@ -11,6 +11,7 @@ from .expand.workings import expand as expand_workings
 
 if TYPE_CHECKING:
     from .entries.camp_entries import CampEntry, CampLevelEntry
+    from .entries.map_entries import PlaceEntry, StampChangeEntry
     from .entries.entries import CardEntry, LaneLabelEntry, LevelPaysEntry, SkillEntry, WhileRunningEntry
     from .schema import Chapter, Opening, SkillLevelsEntry
 
@@ -46,7 +47,7 @@ def merge(o: "Opening", ch: "Chapter") -> "Opening":
         "features": [*o.features, *ch.features], "order_cards": [*o.order_cards, *ch.order_cards],
         "offers": [*o.offers, *ch.offers], "offer_kinds": [*o.offer_kinds, *ch.offer_kinds],
         "journal": _once("journal", o.journal, ch.journal), "entries": [*o.entries, *ch.entries], "notes": [*o.notes, *ch.notes],
-        "subjects": [*o.subjects, *ch.subjects], "places": [*o.places, *ch.places],
+        "subjects": [*o.subjects, *ch.subjects], "places": [*_stamped(o.places, ch.place_stamps), *ch.places],
         "prestige": _once("prestige", o.prestige, ch.prestige), "nodes": [*o.nodes, *ch.nodes],
         "people": _once("people", o.people, ch.people), "close_calls": [*o.close_calls, *ch.close_calls],
         "camp": camp, "curve_items": [*o.curve_items, *ch.curve_items], "aims": [*o.aims, *ch.aims],
@@ -93,6 +94,15 @@ def _labelled[T: Labelled](items: list[T], added: "dict[str, list[LaneLabelEntry
     if unknown:
         raise ValueError(f"chapter {table}: unknown {what} {unknown}")
     return [x.model_copy(update={"later_labels": [*x.later_labels, *added[x.id]]}) if x.id in added else x for x in items]
+
+
+def _stamped(places: "list[PlaceEntry]", added: "dict[str, list[StampChangeEntry]]") -> "list[PlaceEntry]":
+    """Earlier places given later stamps (Chapter.place_stamps), after the ones they have. Their unlocks are checked on
+    the merged state, by check_places."""
+    unknown = sorted(set(added) - {p.id for p in places})
+    if unknown:
+        raise ValueError(f"chapter place_stamps: unknown places {unknown}")
+    return [p.model_copy(update={"stamps": [*p.stamps, *added[p.id]]}) if p.id in added else p for p in places]
 
 
 def _camp(camp: "CampEntry | None", added: "list[CampLevelEntry]") -> "CampEntry | None":

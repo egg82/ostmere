@@ -11,7 +11,7 @@ from ashfall_app.engine.core.index import index
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 from tests.rules.loaders.test_townsfolk_loader import shipped
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "townsfolk.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "townsfolk.toml"
 TEXT = FIXTURE.read_text()
 
 pytestmark = pytest.mark.usefixtures("townsfolk_opening")

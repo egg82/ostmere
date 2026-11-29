@@ -1,5 +1,5 @@
 """The simulated players offer an order card as the page does (game/ledger/cues.ts): not once its offered_until is
-unlocked. Read off the loaded card (fixtures/seasonturn.toml, edited to give it an offered_after too), never by id."""
+unlocked. Read off the loaded card (fixtures/season/seasonturn.toml, edited to give it an offered_after too), never by id."""
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
@@ -9,7 +9,7 @@ from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from tests.daythree.play import content, moves
 from tests.rules.play.playthrough import offering, opening
 
-FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "seasonturn.toml"
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "season" / "seasonturn.toml"
 AFTER, UNTIL = Unlock(UnlockKind.FEATURE, "t_open_f"), Unlock(UnlockKind.FEATURE, "t_turned")
 
 

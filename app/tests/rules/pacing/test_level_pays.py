@@ -10,7 +10,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine.orders.orders import AtLeast, SkillLevel
 from ashfall_app.rules.schema import Opening, load_opening, to_rules
 from tests.dayone.pacing.growth import climb_hours, fastest_rates, level_times, runaway
-from tests.rules.play.blank_levels import top_level
+from tests.rules.play.readouts.blank_levels import top_level
 
 
 @cache
@@ -71,7 +71,7 @@ def slowed(rules: Rules, skill: str, factor: float) -> Rules:
 
 
 def test_a_slowed_skill_reads_a_longer_climb_and_only_it():
-    """The climb the readout prints (tests/rules/play/report.py) reads each skill's own fastest runner: a skill whose cards
+    """The climb the readout prints (tests/rules/play/readouts/report.py) reads each skill's own fastest runner: a skill whose cards
     run at half the rate reads twice the hours, and every other skill reads as before."""
     rules = merged()[1]
     before = climb_hours(rules)

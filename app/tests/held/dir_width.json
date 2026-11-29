@@ -5,15 +5,6 @@
  "app/client/fixtures": {
   "files": 30
  },
- "app/tests/rules/content": {
-  "files": 21
- },
- "app/tests/rules/fixtures": {
-  "files": 26
- },
- "app/tests/rules/play": {
-  "files": 21
- },
  "content/team": {
   "files": 41
  }

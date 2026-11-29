@@ -1,5 +1,5 @@
 """A second group threat and a second chained working beside the shipped ones (week-six-plan item 5), on
-fixtures/chains/second_group.toml merged after the shipped chapters: the loader takes two chain rows on two group threats,
+fixtures/fights/chains/second_group.toml merged after the shipped chapters: the loader takes two chain rows on two group threats,
 the second working's tithe follows the same kind pair and link as the first's axes give it, its fight's losses take the
 outpost's store, and a card holds its side while it runs. Each refusal is the fixture edited, beside the control that
 loads."""
@@ -13,7 +13,7 @@ from ashfall_app.engine import (
 from ashfall_app.engine import QUANTITY_SCALE as Q
 from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "chains" / "second_group.toml"
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "fights" / "chains" / "second_group.toml"
 
 
 def edited(tmp_path: Path, *edits: tuple[str, str]) -> Path:

@@ -41,6 +41,6 @@ CHAPTERS = (DAY_ONE, DAY_TWO, DAY_THREE, DAY_FOUR, DAY_FIVE, B7, DAY_SIX, DAY_EI
 last, since the phase pays expand over every skill row the chapters before them wrote."""
 IN_WRITING: tuple[Path, ...] = ()
 """Chapters whose structure is in but whose lines are not, merged after CHAPTERS only by tests; each moves into
-CHAPTERS once no text of it is UNWRITTEN (tests/rules/content/test_day_two.py) and its pacing holds."""
+CHAPTERS once no text of it is UNWRITTEN (tests/rules/content/loading/test_day_two.py) and its pacing holds."""
 UNWRITTEN = "[day two: line to write]"
 """The text of a key whose line is still to write; no shipping release holds it."""
