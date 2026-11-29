@@ -23,19 +23,20 @@ SOURCE = Path("~/src/art/widman").expanduser()
 OUT = Path(os.environ.get("ASHFALL_ASSETS", "~/.local/share/ostmere/assets")).expanduser() / "art" / "map"
 
 FOLDERS = {
-    "village": "Settlements/Villages",
-    "town": "Settlements/Towns",
-    "city": "Settlements/Cities",
-    "fort": "Settlements/Forts",
-    "stronghold": "Settlements/Fortified Cities",
-    "hill_village": "Landforms/Unique Landforms/Hills with Villages",
-    "crossing": "Settlements/River Crossings/North South River",
-    "mountain": "Landforms/Mountains",
-    "range": "Landforms/Mountain Range",
-    "forest": "Trees/Forest",
-    "tree": "Trees/Individual Trees",
+    "village": "Settlements/Villages/*.png",
+    "town": "Settlements/Towns/*.png",
+    "city": "Settlements/Cities/*.png",
+    "fort": "Settlements/Forts/*.png",
+    "stronghold": "Settlements/Fortified Cities/*.png",
+    "hill_village": "Landforms/Unique Landforms/Hills with Villages/*.png",
+    "crossing": "Settlements/River Crossings/North South River/*.png",
+    "mountain": "Landforms/Mountains/*.png",
+    "range": "Landforms/Mountain Range/*.png",
+    "forest": "Trees/Forest/*.png",
+    "tree": "Trees/Individual Trees/*.png",
+    "abbey": "Landforms/Unique Landforms/Other/Village w_ Abbey*.png",
 }
-"""Each stamp kind (api/world/map_models.py, Stamp) and the pack's folder its variants come from."""
+"""Each stamp kind (api/world/map_models.py, Stamp) and the glob, under the pack, of the images its variants come from."""
 
 
 def made(src: Path) -> Image.Image:
@@ -51,10 +52,10 @@ def made(src: Path) -> Image.Image:
 def main(source: Path) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, list[dict[str, str | int]]] = {}
-    for kind, folder in FOLDERS.items():
-        files = sorted((source / folder).glob("*.png"))
+    for kind, pattern in FOLDERS.items():
+        files = sorted(source.glob(pattern))
         if not files:
-            raise SystemExit(f"tool=mapstamps event=failed kind={kind} reason=no_pngs folder={folder!r}")
+            raise SystemExit(f"tool=mapstamps event=failed kind={kind} reason=no_pngs pattern={pattern!r}")
         for n, src in enumerate(files, start=1):
             name = f"{kind}-{n}.png"
             img = made(src)

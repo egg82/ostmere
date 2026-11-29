@@ -4,14 +4,13 @@ import pytest
 
 from ashfall_app.rules.checks.run import check_opening
 from ashfall_app.rules.checks.text.name_checks import SLOT
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from tests.shipped_ruleset import ShippedRuleset
 
 
 @pytest.fixture(scope="module")
-def everything(shipped_opening: Opening) -> Opening:
-    """Every chapter, those in writing too: the session's shipped opening while none is in writing."""
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING)) if IN_WRITING else shipped_opening
+def everything(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def with_text(o: Opening, **text: str) -> Opening:

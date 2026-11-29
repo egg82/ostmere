@@ -1049,6 +1049,49 @@ jobs:
           path: ${{ steps.write.outputs.files }}
           retention-days: 7
 
+  # Week eight's turn figures (week-eight-plan.md, item 1; tools/turn_figures/eight.py) from `chapter-saves-unread`'s ends, in
+  # a job of their own: a few minutes a route must not weigh on the job that publishes the saves. Not in `publish-ends`' or
+  # `ci-ok`'s needs, so a failure here holds neither (nor, continue-on-error, the nightly). nightly.yml's `turn-figures` posts the artifact on issue 27.
+  turn-figures-eight:
+    needs: chapter-saves-unread
+    continue-on-error: true   # a called workflow's result is its jobs', so a failure here would turn the nightly red
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PYTHONHASHSEED: "0"   # the seed the ends were keyed under (tools/chapter_saves.py, HASH_SEED)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt -r app/requirements-dev.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: chapter-saves-unread
+          path: unread
+      - name: The ends, back under today's key
+        working-directory: app
+        run: |
+          dir=$(PYTHONPATH=. python -c 'from tests.weektwo import ends, keys; print(ends.golden(keys.ORDER[-1]))')
+          mkdir -p "$dir"
+          find "$GITHUB_WORKSPACE/unread" -name '*.pickle.xz' -exec cp -t "$dir" {} +
+          ls "$dir"
+      - name: The turn figures
+        working-directory: app
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/turn-figures"
+          PYTHONPATH=. python -m tools.turn_figures.eight > "$GITHUB_WORKSPACE/turn-figures/turn-figures.md"
+          cat "$GITHUB_WORKSPACE/turn-figures/turn-figures.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turn-figures
+          path: turn-figures/turn-figures.md
+          retention-days: 7
+
   # Full run only, like the jobs below that read the chapter saves (they are skipped with it). Week one's plays
   # (tests/weekone/routes.py, days three to six on one player) and the tests that read them. The push routes' plays are
   # left as an artifact (tests/weekone/test_weekone_export.py) for `playthrough-week-one-saved`.

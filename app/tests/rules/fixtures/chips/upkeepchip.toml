@@ -1,4 +1,4 @@
-# A test chapter, merged onto the opening alone (tests/rules/expand/test_upkeep_chip_loader.py): a beat (not a season's
+# A test chapter, merged onto the opening alone (tests/rules/expand/chores/test_upkeep_chip_loader.py): a beat (not a season's
 # turn) fills a finite pool and opens a standing that piles up rime from it; an outpost's upkeep standing draws the
 # outpost's store; a chip marked `chore` shows while the rime is high and raises what the upkeep draws; its first
 # showing opens its cures, a hands card and a helper's twin, each taking a store that sits at its cap and draining the

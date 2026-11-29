@@ -7,7 +7,7 @@ import type { View } from "../../../src/api/types";
 import { fixtureContent } from "../../../fixtures/content";
 import { fixtureStep } from "../../../fixtures/steps";
 import { Catalog } from "../../../src/game/page/catalog";
-import { HOME, shownStamp, stampPicks, type Place, type StampManifest } from "../../../src/game/book/mapsheet";
+import { HOME, lastHeld, shownStamp, stampPicks, townStamp, type Place, type StampManifest } from "../../../src/game/book/mapsheet";
 
 function expect(label: string, got: unknown, want: unknown): void {
   if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${label}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
@@ -41,7 +41,7 @@ expect("a kind with no art draws nothing", stampPicks(7, [place("t1", "tree", 1,
 
 const catalog = new Catalog(fixtureContent);
 const holding = (...ids: string[]): View => ({ ...fixtureStep("covered", 100).view, unlocked: ids.map((id) => ({ category: "feature" as const, id })) });
-const grows: Place = { ...place("g", "village", 3, 3), stamps: [{ kind: "town", after: { category: "feature", id: "g_two" } }, { kind: "city", after: { category: "feature", id: "g_three" } }] };
+const grows: Place = { ...place("g", "village", 3, 3), stamps: [{ kind: "town", after: { category: "feature", id: "g_two" }, cold: false }, { kind: "city", after: { category: "feature", id: "g_three" }, cold: false }] };
 expect("a place shows its stamp before any later one's unlock", shownStamp(catalog, holding(), grows), "village");
 expect("a place shows a later stamp once its unlock is held", shownStamp(catalog, holding("g_two"), grows), "town");
 expect("the latest held later stamp wins, in the order listed", shownStamp(catalog, holding("g_two", "g_three"), grows), "city");
@@ -55,6 +55,25 @@ expect("a place changing kind leaves every other place's art as it was",
   withGrows.filter((p) => p.place !== "g").map((p) => after.get(p.place)?.src), withGrows.filter((p) => p.place !== "g").map((p) => before.get(p.place)?.src));
 expect("and a kind added later in the content still leaves the earlier places' art", [...stampPicks(7, all, artM)].map(([k, a]) => [k, a.src]),
   [...stampPicks(7, withGrows, artM)].filter(([k]) => k !== "g" && k !== "v_after").map(([k, a]) => [k, a.src]));
+
+// ---------- 11, 12: the town's stamps and a cold change ----------
+
+type Change = Place["stamps"][number];
+const abbey: Change = { kind: "abbey", after: { category: "feature", id: "t_abbey" }, cold: false };
+const dusk: Change = { kind: "city", after: { category: "feature", id: "t_dusk" }, cold: true };
+const townWith = (...t: Change[]): Catalog => new Catalog({ ...fixtureContent, town_stamps: t });
+expect("the town is a village with no town stamps", townStamp(catalog, holding("t_abbey")), "village");
+expect("and before an entry's unlock is held", townStamp(townWith(abbey, dusk), holding()), "village");
+expect("it takes the kind of a held town stamp", townStamp(townWith(abbey, dusk), holding("t_abbey")), "abbey");
+expect("the last held entry wins, in the order listed", townStamp(townWith(abbey, dusk), holding("t_dusk", "t_abbey")), "city");
+expect("a later one held alone still wins over the village", townStamp(townWith(abbey, dusk), holding("t_dusk")), "city");
+expect("a held entry's cold flag is the last held one's", [holding("t_abbey"), holding("t_abbey", "t_dusk")].map((v) => lastHeld(catalog, v, [abbey, dusk])?.cold), [false, true]);
+expect("no entry held, no change", lastHeld(townWith(abbey, dusk), holding(), [abbey, dusk]), null);
+const townArt: StampManifest = { ...MANIFEST, abbey: arts("abbey", 1, 90, 70) };
+const atHome = stampPicks(7, all, townArt, new Map([[HOME, "abbey" as const]]), ["abbey"]);
+expect("the town draws the kind it shows", atHome.get(HOME)!.src, "abbey-1.png");
+expect("and no place's art moves for it", all.map((p) => atHome.get(p.place)?.src), all.map((p) => stampPicks(7, all, townArt).get(p.place)?.src));
+expect("the town draws a village while it is not changed, though it could show an abbey", stampPicks(7, all, townArt, new Map(), ["abbey"]).get(HOME)!.src.startsWith("village-"), true);
 
 // ---------- 6: the layout on fixed sheets ----------
 

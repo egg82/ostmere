@@ -34,8 +34,8 @@ def ledger(o: Opening) -> Ledger:
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return full()
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_every_answer_differs_by_a_lasting_part_and_every_role_is_counted(content: Opening):

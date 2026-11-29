@@ -4,7 +4,7 @@
 // by a screenshot run that made them with tools/mapstamps.py; without them the sheet draws its labels alone.
 //   The set: a named village beside the town, neighbours on adjacent cells with long names (labels that must find room),
 //   an unnamed forest and range, and a fort at the map's reach. Then the week-five shapes: a place shown unnamed until the
-//   feature `pl_bridge` is held (#bridge adds it), a place drawn as a town once the same feature is held, and two places revealed together by `pl_dusk`, one of them a stamp
+//   feature `pl_bridge` is held (#bridge adds it; it also gives the town an abbey), a place drawn as a town once the same feature is held, a place drawn cold once `pl_chill` is held (#chill adds it), and two places revealed together by `pl_dusk`, one of them a stamp
 //   drawn over the village's.
 import type { Content, View } from "../../../src/api/types";
 
@@ -21,7 +21,9 @@ const PLACES: Place[] = ([
 ] satisfies Omit<Place, "reveal" | "labelled_after" | "over" | "stamps">[]).map((p) => ({ ...p, ...NO, reveal: { category: "feature" as const, id: p.place } }));
 const DUSK = { category: "feature" as const, id: "pl_dusk" };
 PLACES[2] = { ...PLACES[2]!, labelled_after: { category: "feature", id: "pl_bridge" } };
-PLACES[0] = { ...PLACES[0]!, stamps: [{ kind: "town", after: { category: "feature", id: "pl_bridge" } }] };
+PLACES[0] = { ...PLACES[0]!, stamps: [{ kind: "town", after: { category: "feature", id: "pl_bridge" }, cold: false }] };
+PLACES[5] = { ...PLACES[5]!, stamps: [{ kind: "fort", after: { category: "feature", id: "pl_chill" }, cold: true }] };
+const TOWN_STAMPS: Content["town_stamps"] = [{ kind: "abbey", after: { category: "feature", id: "pl_bridge" }, cold: false }];
 PLACES.push(
   { place: "pl_beacon", stamp: "mountain", east: -4, north: -3, label_key: "pl.beacon", ...NO, reveal: DUSK },
   { place: "pl_cairn", stamp: "tree", east: 1, north: 1, label_key: null, ...NO, over: "pl_mill", reveal: DUSK },
@@ -36,6 +38,7 @@ export function withPlaces(content: Content): Content {
   return {
     ...content,
     places: PLACES,
+    town_stamps: TOWN_STAMPS,
     feature_infos: [...content.feature_infos, ...[...new Set(PLACES.map((p) => p.reveal.id))].map((feature) => ({ feature, hint_key: null, label_key: null, effect_key: null, change_bp: [], feature_card: null }))],
     text_entries: [...content.text_entries, ...Object.entries(NAMES).map(([key, text]) => ({ key, text }))],
   };

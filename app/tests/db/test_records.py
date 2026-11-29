@@ -250,14 +250,16 @@ def test_deleted_saves_are_held_and_purged_only_past_the_cutoff(conn: Connection
     s.set_deleted(conn, old, T0)
     s.set_deleted(conn, young, T0 + 10 * DAY)
     assert s.live_count(conn, acc) == 1
-    assert [r.id for r in s.deleted_of(conn, acc, T0)] == [young, old]
-    assert [r.id for r in s.deleted_of(conn, acc, T0 + DAY)] == [young]
+    assert [[r.id for r in part] for part in s.games_of(conn, acc, T0)] == [[live], [young, old]]
+    assert [[r.id for r in part] for part in s.games_of(conn, acc, T0 + DAY)] == [[live], [young]]
     assert s.deleted_save(conn, old, acc, T0 + DAY) is None and s.deleted_save(conn, live, acc, T0) is None
     assert s.purge_deleted(conn, T0 + 5 * DAY, 20) == 1
     assert {r.id for r in s.kept_saves(conn)} == {live, young}
     assert conn.execute(select(func.count()).select_from(save_lines).where(save_lines.c.save_id == old)).scalar_one() == 0
     s.set_deleted(conn, young, None)
-    assert s.live_count(conn, acc) == 2 and s.deleted_of(conn, acc, T0) == []
+    sw.write(conn, live, T0 + 20 * DAY, written())   # written after young's delete: first among the live
+    assert s.live_count(conn, acc) == 2 and s.games_of(conn, acc, T0) == (s.saves_of(conn, acc), [])
+    assert [r.id for r in s.saves_of(conn, acc)] == [live, young]
 
 
 def test_a_purge_takes_at_most_its_batch(conn: Connection):

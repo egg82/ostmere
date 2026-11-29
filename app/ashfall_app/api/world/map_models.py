@@ -21,6 +21,7 @@ class Stamp(StrEnum):
     RANGE = "range"
     FOREST = "forest"
     TREE = "tree"
+    ABBEY = "abbey"
 
 
 class StampChange(BaseModel):
@@ -28,6 +29,8 @@ class StampChange(BaseModel):
 
     kind: Stamp
     after: Unlock
+    cold: bool
+    """Drawn in the dimmed ink of a place gone cold."""
 
 
 class PlaceInfo(BaseModel):
