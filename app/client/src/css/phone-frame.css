@@ -63,7 +63,7 @@
   .hands .share-key { margin-top: .2rem; }
   .running-now.matched { display: none; }   /* the pinned strip gives the row's height back, so the cards keep their room to scroll */
   .hands-rows > .hands-meta { margin-top: .3rem; }   /* the mix's controls, under the pinned bar */
-  .panel-top:has(> .hands.held) ~ .hands-rows > .hands-meta { visibility: hidden; }   /* they arrive with the strip */
+  .panel-top:has(> .hands.held) ~ .hands-rows > :is(.hands-meta, .hands-then) { visibility: hidden; }   /* they arrive with the strip */
   .hands-bar-row :is(.hands-name, .hands-mix-name) { flex: 0 1 auto; max-width: 45%; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 2rem; }   /* "Main ▾" beside the bar: a long name truncates */
   .hands-bar-row .hands-name { min-height: 0; padding-block: .375rem; margin-block: -.375rem; }   /* its reach is 2.75rem tall (44 px) in a row 2rem tall */
   .panel-top .hands-label { display: none; }   /* the bar is the player's: the lanes in Town name their people */

@@ -22,3 +22,18 @@ const note = box(spot.left, spot.top, spot.left + W, spot.top + H);
 expect("the note covers no control of the editor", taps.filter((t) => meets(note, t)).length, 0);
 expect("nor the tab bar", meets(note, tabs), false);
 expect("and stays in the window", note.bottom <= 844 && note.top >= 0, true);
+
+// The first-mix offer step at 390x844 (the render's boxes): below the offer the cards' tap buttons, above it the names row,
+// and the note once lay over the top of both cards because that spot hid no sibling. A free band covers nothing.
+{
+  const names = box(16, 165, 260, 190);
+  const cards = [box(16, 267, 190, 370), box(200, 267, 374, 370)];
+  const rest = [box(0, 783, 98, 844), box(293, 783, 390, 844), box(41, 386, 117, 424), box(124, 386, 230, 424), box(236, 386, 299, 424), box(305, 386, 374, 424)];
+  const w = 335;
+  const h = 67;
+  const s = pickSpot({ target: box(16, 200, 131, 244), card: undefined, w, h, vw: 390, vh: 844, covered: [names, box(0, 782, 390, 844)], taps: [...cards, ...rest] });
+  const note = box(s.left, s.top, s.left + w, s.top + h);
+  expect("the note covers neither card", cards.filter((c) => meets(note, c)).length, 0);
+  expect("nor the names row", meets(note, names), false);
+  expect("nor a foot link", rest.filter((c) => meets(note, c)).length, 0);
+}
