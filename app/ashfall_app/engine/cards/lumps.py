@@ -3,7 +3,7 @@ form"; motion.store_segment puts them together).
 
 Below rates in the import order: it reads the rules, the effective stack and the cards' work, never what runs.
 """
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from math import lcm
 
 from .cards import Amount, CardDef
@@ -170,6 +170,20 @@ def forgiven(rules: Rules, store: StoreId, flow: int, terms: Terms, work: Callab
     others = flow * den + sum(num * work(c).rate for c, num in lines if c not in taken)
     drained = sum(num * work(c).rate for c, num in lines if c in taken)
     return others >= 0 > others + drained
+
+
+def lump_stores(rules: Rules, cards: Iterable[CardId]) -> set[StoreId]:
+    """The stores some one of `cards` has a lump line on: only those can be moved by their work."""
+    by_card = derived(rules, "_lump_stores", _all_lump_stores)
+    return {s for c in cards for s in by_card.get(c, ())}
+
+
+def _all_lump_stores(rules: Rules) -> dict[CardId, tuple[StoreId, ...]]:
+    out: dict[CardId, list[StoreId]] = {}
+    for store, lines in derived(rules, "_lump_lines", _all_lump_lines).items():
+        for card, _ in lines:
+            out.setdefault(card.id, []).append(store)
+    return {c: tuple(ss) for c, ss in out.items()}
 
 
 def lump_lines(rules: Rules, store: StoreId) -> tuple[tuple[CardDef, RateRef], ...]:
