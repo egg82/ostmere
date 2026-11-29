@@ -1,0 +1,250 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/test_season_third_turn.py): the previous season left two
+# chore pools (t_pa, t_pb) that feed chip stores (t_ca, t_cb) and a gift (t_pg); t_pa has run dry at the turn and t_pb
+# still feeds its chip store. The returning season's two chores (t_r1, t_r2 feeding t_rc1, t_rc2, each with a chip) and
+# two gifts sit empty until the turn. The turn refills them through a one-hour standing on a one-item pool, drains the
+# previous pools and gift each on its own one-item pool, raises one returning pool's cap with a sourced entry, and
+# retires no rule; a trigger on each previous pool at zero (after the turn) grants a one-item pool and starts the drain
+# of that pool's chip store. Not story: the ids and words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "t_turned"
+
+[[stores]]
+id = "t_pa"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_pb"
+label_key = "t_s_x"
+cap_items = 200
+
+[[stores]]
+id = "t_pg"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_ca"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_cb"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_r1"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_r2"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_g1"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_g2"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_rc1"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_rc2"
+label_key = "t_s_x"
+cap_items = 20
+
+[[stores]]
+id = "t_refill_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "t_da_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "t_db_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "t_dg_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "t_dca_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "t_dcb_left"
+label_key = "t_s_x"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "t_run_a"
+label_key = "t_a_x"
+costs = [{ store = "t_pa", items_per_hour = 1 }]
+makes = [{ store = "t_ca", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_run_b"
+label_key = "t_a_x"
+costs = [{ store = "t_pb", items_per_hour = 1 }]
+makes = [{ store = "t_cb", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_run_r1"
+label_key = "t_a_x"
+costs = [{ store = "t_r1", items_per_hour = 1 }]
+makes = [{ store = "t_rc1", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_run_r2"
+label_key = "t_a_x"
+costs = [{ store = "t_r2", items_per_hour = 1 }]
+makes = [{ store = "t_rc2", items_per_hour = 1 }]
+
+[[standing]]
+id = "t_refill"
+label_key = "t_a_x"
+costs = [{ store = "t_refill_left", items_per_hour = 1 }]
+makes = [{ store = "t_r1", items_per_hour = 6 }, { store = "t_r2", items_per_hour = 30 }, { store = "t_g1", items_per_hour = 4 }, { store = "t_g2", items_per_hour = 4 }]
+
+[[standing]]
+id = "t_drain_pa"
+label_key = "t_a_x"
+costs = [{ store = "t_da_left", items_per_hour = 1 }, { store = "t_pa", items_per_hour = 168 }]
+
+[[standing]]
+id = "t_drain_pb"
+label_key = "t_a_x"
+costs = [{ store = "t_db_left", items_per_hour = 1 }, { store = "t_pb", items_per_hour = 168 }]
+
+[[standing]]
+id = "t_drain_pg"
+label_key = "t_a_x"
+costs = [{ store = "t_dg_left", items_per_hour = 1 }, { store = "t_pg", items_per_hour = 24 }]
+
+[[standing]]
+id = "t_drain_ca"
+label_key = "t_a_x"
+costs = [{ store = "t_dca_left", items_per_hour = 1 }, { store = "t_ca", items_per_hour = 24 }]
+
+[[standing]]
+id = "t_drain_cb"
+label_key = "t_a_x"
+costs = [{ store = "t_dcb_left", items_per_hour = 1 }, { store = "t_cb", items_per_hour = 24 }]
+
+[[cards]]
+id = "t_cure_a"
+presentation = "action"
+label_key = "t_c_x"
+upside_key = "t_up"
+work_s = 60
+costs = [{ store = "t_ca", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_cure_b"
+presentation = "action"
+label_key = "t_c_x"
+upside_key = "t_up"
+work_s = 60
+costs = [{ store = "t_cb", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_cure_r1"
+presentation = "action"
+label_key = "t_c_x"
+upside_key = "t_up"
+work_s = 60
+costs = [{ store = "t_rc1", items_per_hour = 30 }]
+
+[[cards]]
+id = "t_cure_r2"
+presentation = "action"
+label_key = "t_c_x"
+upside_key = "t_up"
+work_s = 60
+costs = [{ store = "t_rc2", items_per_hour = 30 }]
+
+[[chips]]
+id = "t_chip_a"
+label_key = "t_ch_x"
+tone = "cold"
+when = { test = "at_least", subject_kind = "store", id = "t_ca", value = 3, release = 1 }
+
+[[chips]]
+id = "t_chip_b"
+label_key = "t_ch_x"
+tone = "cold"
+when = { test = "at_least", subject_kind = "store", id = "t_cb", value = 3, release = 1 }
+
+[[chips]]
+id = "t_chip_r1"
+label_key = "t_ch_x"
+tone = "cold"
+when = { test = "at_least", subject_kind = "store", id = "t_rc1", value = 3, release = 1 }
+
+[[chips]]
+id = "t_chip_r2"
+label_key = "t_ch_x"
+tone = "cold"
+when = { test = "at_least", subject_kind = "store", id = "t_rc2", value = 3, release = 1 }
+
+[[features]]
+id = "t_turned"
+
+[[triggers]]
+id = "t_open"
+when = { test = "after_time", value = 30000 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "t_cure_a" }, { unlock_kind = "card", id = "t_cure_b" }, { unlock_kind = "card", id = "t_cure_r1" }, { unlock_kind = "card", id = "t_cure_r2" }, { unlock_kind = "action", id = "t_run_r1" }, { unlock_kind = "action", id = "t_run_r2" }, { unlock_kind = "chip", id = "t_chip_r1" }, { unlock_kind = "chip", id = "t_chip_r2" }] }
+
+[[triggers]]
+id = "t_turn_1"
+season = true
+when = { test = "after_time", value = 36000 }
+outcome = { stores = [{ store = "t_pa", items = 4 }, { store = "t_pb", items = 150 }, { store = "t_pg", items = 4 }], unlocks = [{ unlock_kind = "action", id = "t_run_a" }, { unlock_kind = "action", id = "t_run_b" }, { unlock_kind = "chip", id = "t_chip_a" }, { unlock_kind = "chip", id = "t_chip_b" }] }
+
+[[triggers]]
+id = "t_turn_2"
+season = true
+when = { test = "after_time", value = 57600 }
+outcome = { stores = [{ store = "t_refill_left", items = 1 }, { store = "t_da_left", items = 1 }, { store = "t_db_left", items = 1 }, { store = "t_dg_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "t_refill" }, { unlock_kind = "action", id = "t_drain_pa" }, { unlock_kind = "action", id = "t_drain_pb" }, { unlock_kind = "action", id = "t_drain_pg" }, { unlock_kind = "feature", id = "t_turned" }], modifiers = [{ target = "cap", id = "t_r2", kind = "mul_bp", amount_bp = 20000, source = "t_turn_2" }] }
+
+[[triggers]]
+id = "t_pa_spent"
+when = { test = "at_most", subject_kind = "store", id = "t_pa", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_turned", value = 1 }]
+outcome = { stores = [{ store = "t_dca_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "t_drain_ca" }] }
+
+[[triggers]]
+id = "t_pb_spent"
+when = { test = "at_most", subject_kind = "store", id = "t_pb", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "t_turned", value = 1 }]
+outcome = { stores = [{ store = "t_dcb_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "t_drain_cb" }] }
+
+[text]
+t_up = "what it is for"
+t_s_x = "Stock"
+t_a_x = "Working"
+t_c_x = "Cure"
+t_ch_x = "Showing"
