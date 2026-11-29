@@ -13,7 +13,7 @@ from ashfall_app.rules.schema import OPENING, Opening, load_opening, to_rules
 from ashfall_app.saves.interface import Played
 from ashfall_app.saves.ruleset import ruleset
 
-FIXTURE = Path(__file__).resolve().parent.parent / "rules" / "fixtures" / "chains.toml"
+FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "chains.toml"
 JUMP, PROWL = e.CardId("t_jump"), e.ActionId("t_prowl")
 
 

@@ -16,7 +16,7 @@ from ashfall_app.api import models as w
 from tests.shipped_ruleset import ShippedRuleset
 
 Json = dict[str, Any]
-CASES_FILE = Path(__file__).resolve().parent.parents[1] / "client/fixtures/subject_cases.json"
+CASES_FILE = Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/subject_cases.json"
 CASES: list[Json] = json.loads(CASES_FILE.read_text())["cases"]
 DECISION = TypeAdapter[w.Decision](w.Decision)
 

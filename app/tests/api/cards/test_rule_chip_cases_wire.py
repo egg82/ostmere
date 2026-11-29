@@ -9,7 +9,7 @@ from tests.shipped_ruleset import ShippedRuleset
 
 Json = dict[str, Any]
 
-FILE = Path(__file__).resolve().parent.parents[1] / "client/fixtures/real_chip_cards.json"
+FILE = Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/real_chip_cards.json"
 
 
 def shipped_slice(game: ShippedRuleset) -> Json:
