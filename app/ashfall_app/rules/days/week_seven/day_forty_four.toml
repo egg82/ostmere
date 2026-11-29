@@ -1,8 +1,10 @@
-# Day forty-four's offers, merged after day_forty_three.toml (schema.Chapter, chapters.merge): O-hammer and Lucy's first two
-# jobs; the rest of the chapter is added to this file. Story spoilers: never shown to the owner. Spec:
-# content/team/week-seven/week-seven.md, "O-hammer" and "Lucy's jobs"; numbers: week-seven-numbers.md. The later two jobs
-# and O-fog go in the chapters that carry their gates (the third waits on W8, the last on B32, O-fog on B33).
+# Day forty-four: from B30's outcome through W5, W4, W6, SL48, O-hammer and W7 to A50 and B31, week seven's second chapter,
+# as data merged after day_forty_three.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner.
+# Spec: content/team/week-seven/week-seven.md, "Day forty-four"; numbers: week-seven-numbers.md. Its moments run on
+# deep_clock (from B30), the deep walks' count, the tries' count and still_clock. The later two jobs and O-fog go in the
+# chapters that carry their gates (the third waits on W8, the last on B32, O-fog on B33).
 version = 1
+end_feature = "holding_told"
 
 # ---------- O-hammer: four from the next valley ----------
 
@@ -15,7 +17,10 @@ id = "o_hammer"
 text_key = "o_hammer"
 kind = "work"
 gate = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 72 }
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "meals_700", value = 1 },
+]
 line_keys = ["l_hammer_1", "l_hammer_2"]
 
 [[offers.answers]]
@@ -227,7 +232,546 @@ cap = 1
 outcome = { stores = [{ store = "stakes", items = 3 }] }
 line_keys = ["l_forge_hood"]
 
+# ---------- B30's outcome: the deep walks, who goes, the seams' chore ----------
+
+# B30 sets chamber_seen alone (day_forty_three.toml); what it opens is here, so day forty-three's play is unchanged. The
+# deep walks and their count, the cards that send a lane along (D-265), the seams' damp on a 150-hour pool (D-262), and
+# the clock W5 and SL48 read.
+[[triggers]]
+id = "t_deep_open"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }
+[triggers.outcome]
+line_keys = ["l_go_down_shown"]
+stores = [{ store = "damp_left", items = 150 }]
+unlocks = [
+  { unlock_kind = "feature", id = "combat" },
+  { unlock_kind = "action", id = "deep_clock" },
+  { unlock_kind = "action", id = "seam_damp" },
+  { unlock_kind = "store", id = "ruddle" },
+  { unlock_kind = "store", id = "pages" },
+  { unlock_kind = "card", id = "walk_deep" },
+  { unlock_kind = "card", id = "n1_go_down" },
+  { unlock_kind = "card", id = "n2_go_down" },
+  { unlock_kind = "card", id = "n3_go_down" },
+  { unlock_kind = "card", id = "n5_go_down" },
+  { unlock_kind = "card", id = "n6_go_down" },
+  { unlock_kind = "card", id = "n7_go_down" },
+  { unlock_kind = "card", id = "n8_go_down" },
+  { unlock_kind = "card", id = "n9_go_down" },
+  { unlock_kind = "card", id = "n10_go_down" },
+  { unlock_kind = "card", id = "n12_go_down" },
+  { unlock_kind = "card", id = "n13_go_down" },
+  { unlock_kind = "card", id = "n14_go_down" },
+  { unlock_kind = "card", id = "n15_go_down" },
+  { unlock_kind = "card", id = "n23_go_down" },
+  { unlock_kind = "card", id = "g_field_go_down" },
+  { unlock_kind = "card", id = "g_road_go_down" },
+]
+
+# Never drawn: game hours since B30.
+[[stores]]
+id = "deep_clock"
+label_key = "store_deep_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "deep_clock"
+label_key = "action_deep_clock"
+makes = [{ store = "deep_clock", items_per_hour = 1 }]
+
+# Never drawn: every deep walk, won or lost (the fight's count, one a completion).
+[[stores]]
+id = "deep_trips"
+label_key = "store_deep_trips"
+cap_items = 8760
+tally = true
+
+[[stores]]
+id = "deep_lost"
+label_key = "store_deep_lost"
+cap_items = 20000
+
+# Heat-holding red ore and the deep galleries' pages, the won walks' share; nothing progress needs takes either.
+[[stores]]
+id = "ruddle"
+label_key = "store_ruddle"
+cap_items = 12
+
+[[stores]]
+id = "pages"
+label_key = "store_pages"
+cap_items = 12
+
+[[sides]]
+id = "party"
+label_key = "side_party"
+base = 20
+
+[[threats]]
+id = "salamander"
+label_key = "threat_salamander"
+base = 20
+
+# The player's walk, on a side made of who goes; a lost walk spends its charwood and brings nothing back, never a hurt.
+[[cards]]
+id = "walk_deep"
+site = { no_site = "the deep galleries are past the spring under the far hill, off the scene" }
+only_player = "fight"
+presentation = "action"
+label_key = "c_walk_deep"
+upside_key = "up_walk_deep"
+work_s = 3600
+skill = "wayfinding"
+xp_per_hour = 360
+inputs = [{ store = "charwood", items = 2 }]
+outcome = { stores = [{ store = "ruddle", items = 1 }, { store = "pages", items = 1 }] }
+fight = { side = "party", threat = "salamander", lost = "deep_lost", fought = "deep_trips", won_line_keys = ["l_fight_deep_won_1", "l_fight_deep_won_2", "l_fight_deep_won_3", "l_fight_deep_won_4", "l_fight_deep_won_5", "l_fight_deep_won_6"], lost_line_keys = ["l_fight_deep_lost_1", "l_fight_deep_lost_2", "l_fight_deep_lost_3", "l_fight_deep_lost_4", "l_fight_deep_lost_5", "l_fight_deep_lost_6"] }
+
+# Who goes: a lane sent along holds the walkers' side while its card runs, walk or no walk (its face says so). The
+# tracker will not go down the shaft again (C-cast-40), so a candidate's card is held back on the lane the tracker was
+# cast on, by its own lane's cast feature (casting.txt, "CASTING": at_most). The bedesman and the crews are never cast,
+# so their entry carries no such require.
+[[town_cards]]
+id = "{lane}_go_down"
+site = { no_site = "the deep galleries are past the spring under the far hill, off the scene" }
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+kinds = []
+requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
+presentation = "action"
+label_key = "c_go_down"
+upside_key = "up_go_down"
+work_s = 3600
+stake = "side"
+while_running = [{ side = "party", amount_bp = 10000 }]
+
+[[town_cards]]
+id = "{lane}_go_down"
+site = { no_site = "the deep galleries are past the spring under the far hill, off the scene" }
+lanes = ["n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_go_down"
+upside_key = "up_go_down"
+work_s = 3600
+stake = "side"
+while_running = [{ side = "party", amount_bp = 10000 }]
+
+# The seams' foul air, the Still's second chore (D-262): with no wind nothing draws the galleries' air, half a damp an
+# hour for 150 hours.
+[[stores]]
+id = "damp_left"
+label_key = "store_damp_left"
+cap_items = 150
+hidden = true
+
+[[stores]]
+id = "damp"
+label_key = "store_damp"
+cap_items = 24
+hidden = true
+
+[[standing]]
+id = "seam_damp"
+label_key = "action_seam_damp"
+costs = [{ store = "damp_left", items_per_hour = 1 }]
+makes = [{ store = "damp", items_per_hour = 1, every_hours = 2 }]
+
+# The chip opens with its cures the first time it would show; its hint dot and no order card (row 43). Each cure takes
+# charwood, which sat at its cap all week six.
+[[triggers]]
+id = "t_foul_air"
+when = { test = "at_least", subject_kind = "store", id = "damp", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "seam_damp", value = 1 }]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "chip", id = "foul_air" },
+  { unlock_kind = "card", id = "fire_shaft" },
+  { unlock_kind = "card", id = "n1_fire_shaft" },
+  { unlock_kind = "card", id = "n2_fire_shaft" },
+  { unlock_kind = "card", id = "n3_fire_shaft" },
+  { unlock_kind = "card", id = "n5_fire_shaft" },
+  { unlock_kind = "card", id = "n6_fire_shaft" },
+  { unlock_kind = "card", id = "n7_fire_shaft" },
+  { unlock_kind = "card", id = "n8_fire_shaft" },
+  { unlock_kind = "card", id = "n9_fire_shaft" },
+  { unlock_kind = "card", id = "n10_fire_shaft" },
+  { unlock_kind = "card", id = "n12_fire_shaft" },
+  { unlock_kind = "card", id = "n13_fire_shaft" },
+  { unlock_kind = "card", id = "n14_fire_shaft" },
+  { unlock_kind = "card", id = "n15_fire_shaft" },
+  { unlock_kind = "card", id = "n23_fire_shaft" },
+  { unlock_kind = "card", id = "g_field_fire_shaft" },
+  { unlock_kind = "card", id = "g_road_fire_shaft" },
+]
+
+# The digging makes a quarter less while the air is bad: the forge's iron later, never stopped.
+[[chips]]
+id = "foul_air"
+label_key = "chip_foul_air"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "damp", value = 12 }
+cost_key = "chip_foul_air_cost"
+effects = [
+  { target = "rate", id = "dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n1_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n2_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n3_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n5_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n6_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n7_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n8_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n9_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n10_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n12_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n13_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n14_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n15_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "n23_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "g_field_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+  { target = "rate", id = "g_road_dig_ore", flow = "make", store = "ore", kind = "mul_bp", amount_bp = 7500, source = "foul_air" },
+]
+
+[[cards]]
+id = "fire_shaft"
+site = { no_site = "the shaft's foot is under the far hill, off the scene" }
+presentation = "action"
+label_key = "c_fire_shaft"
+upside_key = "up_fire_shaft"
+work_s = 600
+skill = "scavenging"
+xp_per_hour = 360
+inputs = [{ store = "charwood", items = 4 }]
+drains = [{ store = "damp", items = 12 }]
+
+[[town_cards]]
+id = "{lane}_fire_shaft"
+site = { no_site = "the shaft's foot is under the far hill, off the scene" }
+twin_of = "fire_shaft"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_fire_shaft"
+upside_key = "up_fire_shaft"
+work_s = 2400
+inputs = [{ store = "charwood", items = 4 }]
+drains = [{ store = "damp", items = 12 }]
+
+# ---------- W4: the first deep walk ----------
+
+[[triggers]]
+id = "t_w4"
+when = { test = "at_least", subject_kind = "card_count", id = "walk_deep", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+outcome = { line_keys = ["l_w4_1", "l_w4_2"], unlocks = [{ unlock_kind = "feature", id = "salamanders_met" }] }
+
+[[entries]]
+id = "e_salamander"
+title_key = "e_salamander_title"
+section = "creatures"
+hand = "ink"
+runners = ["walk_deep"]
+
+[[notes]]
+id = "n_salamander_1"
+entry = "e_salamander"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "salamanders_met", value = 1 }
+
+# ---------- W5: the smith's ask, and the forge's cards ----------
+
+# Six hours after B30. The forge's iron on the hands and on the smith's lane alone (D-270), the tyres for good (D-274),
+# and the three tries, each turning ore into ash and nothing else.
+[[triggers]]
+id = "t_w5"
+when = { test = "at_least", subject_kind = "store", id = "deep_clock", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_w5_1", "l_w5_2"]
+unlocks = [
+  { unlock_kind = "feature", id = "forge_asked" },
+  { unlock_kind = "store", id = "iron" },
+  { unlock_kind = "card", id = "forge_iron" },
+  { unlock_kind = "card", id = "iron_tyres" },
+  { unlock_kind = "card", id = "try_hold" },
+  { unlock_kind = "card", id = "n1_forge_iron" },
+  { unlock_kind = "card", id = "n2_forge_iron" },
+  { unlock_kind = "card", id = "n3_forge_iron" },
+  { unlock_kind = "card", id = "n4_forge_iron" },
+  { unlock_kind = "card", id = "n5_forge_iron" },
+  { unlock_kind = "card", id = "n6_forge_iron" },
+  { unlock_kind = "card", id = "n7_forge_iron" },
+  { unlock_kind = "card", id = "n8_forge_iron" },
+  { unlock_kind = "card", id = "n9_forge_iron" },
+  { unlock_kind = "card", id = "n10_forge_iron" },
+  { unlock_kind = "card", id = "n11_forge_iron" },
+  { unlock_kind = "card", id = "n12_forge_iron" },
+  { unlock_kind = "card", id = "n13_forge_iron" },
+  { unlock_kind = "card", id = "n14_forge_iron" },
+  { unlock_kind = "card", id = "n15_forge_iron" },
+  { unlock_kind = "card", id = "n24_forge_iron" },
+  { unlock_kind = "card", id = "n25_forge_iron" },
+  { unlock_kind = "card", id = "n27_forge_iron" },
+  { unlock_kind = "card", id = "n28_forge_iron" },
+  { unlock_kind = "card", id = "n26_forge_iron" },
+]
+
+[[stores]]
+id = "iron"
+label_key = "store_iron"
+cap_items = 12
+
+# The player swings the hammer while the smith turns the iron: Melee, the skill that hits.
+[[cards]]
+id = "forge_iron"
+site = { layer = "forge_pit" }
+presentation = "action"
+label_key = "c_forge_iron"
+upside_key = "up_forge_iron"
+work_s = 1800
+skill = "melee"
+xp_per_hour = 360
+inputs = [{ store = "ore", items = 2 }, { store = "charwood", items = 1 }]
+outcome = { stores = [{ store = "iron", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_forge_iron"
+site = { layer = "forge_pit" }
+twin_of = "forge_iron"
+lanes = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n27", "n28", "n26"]
+kinds = []
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "smith_{lane}", value = 1 }]
+presentation = "action"
+label_key = "c_forge_iron"
+upside_key = "up_forge_iron"
+work_s = 3600
+inputs = [{ store = "ore", items = 2 }, { store = "charwood", items = 1 }]
+outcome = { stores = [{ store = "iron", items = 1 }] }
+
+# Iron into the carts' wheels: every cart card a quarter less time, for good, each named.
+[[cards]]
+id = "iron_tyres"
+site = { layer = "forge_pit" }
+only_player = "story"
+presentation = "action"
+label_key = "c_iron_tyres"
+upside_key = "up_iron_tyres"
+work_s = 1800
+cap = 1
+skill = "melee"
+xp_per_hour = 360
+inputs = [{ store = "iron", items = 4 }]
+outcome = { modifiers = [
+  { target = "work", id = "run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n1_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n2_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n3_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n5_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n6_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n7_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n8_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n9_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n10_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n12_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n13_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n14_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n15_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "n23_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "g_field_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+  { target = "work", id = "g_road_run_cart", kind = "mul_bp", amount_bp = 13333, source = "iron_tyres" },
+] }
+
+# The smith's ask made a card: three tries, its face saying the heat won't stay, so no ore is spent blind (D-266).
+[[cards]]
+id = "try_hold"
+site = { layer = "forge_pit" }
+only_player = "magic"
+presentation = "action"
+label_key = "c_try_hold"
+upside_key = "up_try_hold"
+work_s = 1200
+cap = 3
+skill = "spellcraft"
+xp_per_hour = 360
+inputs = [{ store = "ore", items = 1 }]
+outcome = { stores = [{ store = "ash", items = 2 }] }
+
+# ---------- W6 and W7 ----------
+
+[[triggers]]
+id = "t_w6"
+when = { test = "at_least", subject_kind = "card_count", id = "try_hold", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_asked", value = 1 }]
+outcome = { line_keys = ["l_w6"], unlocks = [{ unlock_kind = "feature", id = "iron_red" }] }
+
+[[triggers]]
+id = "t_w7"
+when = { test = "at_least", subject_kind = "card_count", id = "try_hold", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "iron_red", value = 1 }]
+outcome = { line_keys = ["l_w7_1", "l_w7_2"], unlocks = [{ unlock_kind = "card", id = "ask_old_man" }] }
+
+# ---------- A50 and B31 ----------
+
+# A50: a story step on the hands, no odds; its one require is first light on day 45 (1064 h), so its face draws the
+# countdown and B31 lands on that morning on every route that has tried three times (D-266).
+[[cards]]
+id = "ask_old_man"
+site = { layer = "forge_pit" }
+only_player = "story"
+presentation = "action"
+label_key = "c_ask_old_man"
+upside_key = "up_ask_old_man"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "still_clock", value = 560 }]
+
+# B31 at A50's finish. Its cost is trust. What it opens (the held heat, D-267) comes with day forty-five, on this feature.
+[[triggers]]
+id = "t_b31"
+when = { test = "at_least", subject_kind = "card_count", id = "ask_old_man", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+outcome = { line_keys = ["l_b31_1", "l_b31_2", "l_b31_3", "l_b31_4", "l_b31_5", "l_b31_6"], unlocks = [{ unlock_kind = "feature", id = "holding_told" }] }
+
+[[entries]]
+id = "e_holding"
+title_key = "e_holding_title"
+section = "places"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_holding_1"
+entry = "e_holding"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }
+
+[[notes]]
+id = "n_holding_2"
+entry = "e_holding"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "holding_told", value = 1 }
+
+# ---------- O-hammer's meals ----------
+
+# The design's second half of O-hammer's gate (an offer's gate holds one condition): the table's meals, read as a feature.
+[[triggers]]
+id = "t_meals_700"
+when = { test = "at_least", subject_kind = "store", id = "meals", value = 700 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "meals_700" }] }
+
+# ---------- SL48 ----------
+
+[[triggers]]
+id = "t_stew_salt"
+when = { test = "at_least", subject_kind = "store", id = "deep_clock", value = 20 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+outcome = { line_keys = ["l_stew_salt"] }
+
+# ---------- the book's pages (D-279) ----------
+
+# While the book is given, a page each morning on the season's clock: days 44 and 45 here.
+[[triggers]]
+id = "t_book_18"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 536 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
+]
+outcome = { line_keys = ["l_book_18"] }
+
+[[triggers]]
+id = "t_book_19"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 560 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
+]
+outcome = { line_keys = ["l_book_19"] }
+
+# ---------- levels and finds ----------
+
+# Each on the next level past what typical held at the turn (week-seven-numbers.md: Wayfinding 20, Cooking 20, every route
+# in phase 1), restating its row with a pays naming both, on a fact of this chapter (D-276). A route already past the
+# level gets it at the fact.
+[[skill_levels]]
+skill = "wayfinding"
+levels = [{ level = 21, pays_key = "pays_way_21_deep" }]
+
+[[skill_levels]]
+skill = "cooking"
+levels = [{ level = 21, pays_key = "pays_cook_21_wash" }]
+
+[[triggers]]
+id = "t_deep_walked"
+when = { test = "at_least", subject_kind = "card_count", id = "walk_deep", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "deep_walked" }] }
+
+# Walking the deep galleries a quarter less time.
+[[triggers]]
+id = "t_way_21_deep"
+when = { test = "at_least", subject_kind = "skill_level", id = "wayfinding", value = 21 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "deep_walked", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "walk_deep", kind = "mul_bp", amount_bp = 13333, source = "wayfinding_21_deep" }] }
+
+# Noon of day 44 (1044 h), a fact of the season's clock for the find below.
+[[triggers]]
+id = "t_still_36h"
+when = { test = "at_least", subject_kind = "store", id = "still_clock", value = 540 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_three", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "still_36h" }] }
+
+# Washing the meat a quarter less time.
+[[triggers]]
+id = "t_cook_21_wash"
+when = { test = "at_least", subject_kind = "skill_level", id = "cooking", value = 21 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "still_36h", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "wash_meat", kind = "mul_bp", amount_bp = 13333, source = "cooking_21_wash" }] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_deep"
+text_key = "aim_deep"
+after = { unlock_kind = "feature", id = "chamber_seen" }
+until = { unlock_kind = "feature", id = "salamanders_met" }
+
 # ---------- the journal ----------
+
+[[subjects]]
+id = "s_b31"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b31" }
+first = { keys = ["n_day_b31"] }
+catchup = { keys = ["j_b31_catchup"] }
+late = { keys = ["j_b31_late"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "forge_asked"
+
+[[features]]
+id = "salamanders_met"
+
+[[features]]
+id = "iron_red"
+
+[[features]]
+id = "holding_told"
+
+[[features]]
+id = "meals_700"
+
+[[features]]
+id = "deep_walked"
+
+[[features]]
+id = "still_36h"
+
+# ---------- the arrivals' journal ----------
 
 [[subjects]]
 id = "s_n34_joined"
@@ -259,7 +803,43 @@ catchup = { keys = ["j_hammer_catchup"] }
 
 # ---------- text ----------
 
+[beat_lines]
+W4 = ["l_w4_1"]
+W5 = ["l_w5_1"]
+W6 = ["l_w6"]
+W7 = ["l_w7_1"]
+B31 = ["l_b31_1"]
+
 [line_kinds]
+l_go_down_shown = "story"
+l_w4_1 = "story"
+l_w4_2 = "story"
+l_w5_1 = "story"
+l_w5_2 = "story"
+l_w6 = "story"
+l_w7_1 = "story"
+l_w7_2 = "story"
+l_stew_salt = "story"
+l_b31_1 = "story"
+l_b31_2 = "story"
+l_b31_3 = "story"
+l_b31_4 = "story"
+l_b31_5 = "story"
+l_b31_6 = "story"
+l_book_18 = "story"
+l_book_19 = "story"
+l_fight_deep_won_1 = "fight"
+l_fight_deep_won_2 = "fight"
+l_fight_deep_won_3 = "fight"
+l_fight_deep_lost_1 = "fight"
+l_fight_deep_lost_2 = "fight"
+l_fight_deep_lost_3 = "fight"
+l_fight_deep_won_4 = "fight"
+l_fight_deep_won_5 = "fight"
+l_fight_deep_won_6 = "fight"
+l_fight_deep_lost_4 = "fight"
+l_fight_deep_lost_5 = "fight"
+l_fight_deep_lost_6 = "fight"
 l_hammer_1 = "story"
 l_hammer_2 = "story"
 l_hammer_food = "story"
@@ -305,3 +885,71 @@ up_forge_hood = "stakes left over, once the hood is framed"
 l_forge_hood = "a hood over the forge, and the smoke goes up the yard."
 j_hammer_first = "four came from the next valley, walking toward the hammer"
 j_hammer_catchup = "four more at the table"
+l_go_down_shown = "Lucy: nobody walks past the spring alone."
+store_deep_clock = "hours since the way in"
+action_deep_clock = "Since the way in"
+store_deep_trips = "deep walks"
+store_deep_lost = "deep walks turned back"
+store_ruddle = "red ore"
+store_pages = "deep pages"
+side_party = "The walkers"
+threat_salamander = "Salamanders"
+c_walk_deep = "Walk the deep galleries"
+up_walk_deep = "red ore and a page from below, and a walk counted"
+c_go_down = "Go down with you"
+up_go_down = "{pct} the walkers' strength while it runs; wasted if nobody walks"
+l_fight_deep_won_1 = "back up the ladder with red ore and a page."
+l_fight_deep_won_2 = "wide of the vents, the lamps hold."
+l_fight_deep_won_3 = "red ore in the sack, and a page."
+l_fight_deep_lost_1 = "a lamp goes out cold. the walk turns back."
+l_fight_deep_lost_2 = "salamanders at every vent. back up empty."
+l_fight_deep_lost_3 = "the charcoal burned below, for nothing."
+l_fight_deep_won_4 = "the rock hot to lean on, and nothing stirs."
+l_fight_deep_won_5 = "by the vents and back, a page in hand."
+l_fight_deep_won_6 = "a long climb up with the sack heavy."
+l_fight_deep_lost_4 = "a bite, frost on the skin. everyone climbs."
+l_fight_deep_lost_5 = "the lamps fail one by one, and nobody stays."
+l_fight_deep_lost_6 = "the vents too bright to pass. the sack comes up empty."
+store_damp_left = "the still air's hours"
+store_damp = "bad air"
+action_seam_damp = "Air pooling below"
+chip_foul_air = "bad air below"
+chip_foul_air_cost = "{pct} ore from the digging"
+c_fire_shaft = "Light a fire at the shaft's foot"
+up_fire_shaft = "draws the bad air up and out"
+l_w4_1 = "in the hot vents, salamanders glow at the gills."
+l_w4_2 = "a walker's lamp dies cold, still full of oil."
+e_salamander_title = "Salamanders"
+n_salamander_1 = "glows at the gills, in the hot vents past the spring. a lamp near one goes out cold. the bite comes up white with frost"
+l_w5_1 = "{smith}: this forge eats charcoal like a horse eats hay."
+l_w5_2 = "{smith}: you heated the stone. why not iron?"
+store_iron = "iron"
+c_forge_iron = "Forge iron"
+up_forge_iron = "iron from the seam's ore"
+c_iron_tyres = "Iron the cart wheels"
+up_iron_tyres = "{pct} the carts' speed, for good"
+c_try_hold = "Try to hold the heat"
+up_try_hold = "the heat won't stay: ore to ash"
+l_w6 = "the bar stays red off the fire. {smith} whistles."
+l_w7_1 = "the third bar snaps back. your palm comes up white."
+l_w7_2 = "the old man turns your hand over. \"not like that.\""
+c_ask_old_man = "Ask the old man"
+up_ask_old_man = "how the heat could stay"
+l_b31_1 = "the old man sits you down by the forge, unwillingly."
+l_b31_2 = "what keeps going needs something to hold it."
+l_b31_3 = "what holds it carries the weight. stone holds small things."
+l_b31_4 = "only a mind holds the big ones."
+l_b31_5 = "what you remember is the dearest coin, the old man says."
+l_b31_6 = "you ask where it goes. the old man doesn't know. nobody does."
+e_holding_title = "Holding"
+n_holding_1 = "a thing that keeps going needs something to hold it, and what holds it carries the weight. stone holds small things, if fed. only a mind holds big ones"
+n_holding_2 = "the dearest coin is what is remembered. where it goes once spent, nobody knows"
+n_day_b31 = "sat by the forge while the old man told how a thing is held. he didn't want to"
+j_b31_catchup = "the old man taught at the forge"
+j_b31_late = "the old man has told how a thing is held"
+l_stew_salt = "the old man calls Lucy's stew too salty, then has seconds."
+l_book_18 = "{n13}'s book: no wind. the smoke goes straight up."
+l_book_19 = "{n13}'s book: i heard wind in the night. nobody else did."
+pays_way_21_deep = "{pct} wayfinding speed, {pct_b} walking the deep galleries"
+pays_cook_21_wash = "{pct} cooking speed, {pct_b} washing the meat"
+aim_deep = "see what's past the spring."

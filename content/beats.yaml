@@ -154,8 +154,8 @@ beats:
   # week 7
   - {id: B30, region: R3, target_day: 43, weekly: true, gate: {all: [{project: A49}, {beat: B29}, {beat: W1}]},
      turn: down, outcome: "yes_but", advances: [C-promise-1, C-promise-5, C-promise-11], pays: [C-promise-47], cost: time, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
-  - {id: B31, region: R1, target_day: 45, weekly: false, gate: {all: [{beat: B29}, {skill_level: {skill: arcana, level: 40}}]},
-     turn: up, outcome: "yes_but", advances: [C-promise-12], pays: [C-promise-1], cost: trust, moves: [N6, PC], thread: {id: th-self, at: end}, register: grim}
+  - {id: B31, region: R1, target_day: 45, weekly: false, gate: {all: [{project: A50}, {beat: B30}]},
+     turn: up, outcome: "yes_but", advances: [C-promise-12], pays: [C-promise-1, C-promise-48], cost: trust, moves: [N6, PC], thread: {id: th-self, at: end}, register: grim}
   - {id: B32, region: R3, target_day: 46, weekly: false, gate: {beat: B31},
      turn: down, outcome: "no_and", opens: [C-promise-13], advances: [C-promise-3, C-promise-4, C-promise-7], pays: [C-promise-11], cost: people, moves: [PC, N1, N4], thread: {id: th-burn, at: end}, register: grim}
   - {id: B33, region: R1, target_day: 48, weekly: false, gate: {project: P8},
@@ -737,6 +737,26 @@ day_forty_three:
   - {id: A49,  kind: action, visit: 43d, target_hour: 59, gate: {all: [{save_hours: 1016}, {completions: {card: lamp_way, n: 6}}]}}   # go in alone
   - {id: B30,  kind: ref,    visit: 43d, target_hour: 59}
 
+# Day forty-four: from B30 through W5 (the forge's cards and try_hold shown), W4, W6, O-hammer and W7 (A50 shown) to A50
+# and B31, which pays the day's near promise. Spec: content/team/week-seven/week-seven.md, "Day forty-four". Ids only.
+# Kinds as day_two:. target_hour: game hours after B30 lands, typical route (the design's chain; the week-seven
+# simulator's CI plays replace it).
+day_forty_four_near_promise: C-promise-48
+day_forty_four:
+  - {id: B30,  kind: ref,    visit: 43d, target_hour: 0}
+  - {id: W5,   kind: beat,   region: R1, target_day: 43, weekly: false, visit: 43e, target_hour: 6, gate: {all: [{hours_after: {beat: B30, hours: 6}}, {beat: B30}]},
+     turn: up, cost: none, opens: [C-promise-48], moves: [N7, PC], thread: {id: th-mentor, at: middle}, register: wry}
+  - {id: W4,   kind: beat,   region: R3, target_day: 44, weekly: false, visit: 44a, target_hour: 8, gate: {all: [{completions: {card: walk_deep, n: 1}}, {beat: B30}]},
+     turn: down, cost: none, moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
+  - {id: W6,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44b, target_hour: 10, gate: {all: [{completions: {card: try_hold, n: 1}}, {beat: W5}]},
+     turn: up, cost: none, advances: [C-promise-48], moves: [PC, N7], thread: {id: th-mentor, at: middle}, register: wonder}
+  - {id: O-hammer, kind: offer, target_day: 44, visit: 44c, target_hour: 13, gate: {all: [{store_at_least: {store: meals, n: 700}}, {hours_after: {beat: B29, hours: 72}}]},
+     moves: [PC], thread: {id: th-town, at: middle}}
+  - {id: W7,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44d, target_hour: 16, gate: {all: [{completions: {card: try_hold, n: 3}}, {beat: W6}]},
+     turn: down, cost: none, advances: [C-promise-48], moves: [PC, N6], thread: {id: th-mentor, at: middle}, register: grim}
+  - {id: A50,  kind: action, visit: 45b, target_hour: 39, gate: {all: [{save_hours: 1064}, {beat: W7}]}}   # ask the old man
+  - {id: B31,  kind: ref,    visit: 45b, target_hour: 39}
+
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/designs/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
 #   kind: find | trip | arc | comfort | thread;  offers: decision | spend | both
@@ -786,6 +806,7 @@ side_layer:
   - {id: SL45, kind: thread,  chapter: day_thirty_nine, thread: th-town, offers: decision, gate: {hours_after: {beat: B28, hours: 12}}}
   - {id: SL46, kind: find,    chapter: day_thirty_nine, thread: th-survive, offers: decision, gate: {save_hours: 946}}
   - {id: SL47, kind: find,    chapter: day_forty_three, thread: th-survive, offers: decision, gate: {save_hours: 1010}}
+  - {id: SL48, kind: thread,  chapter: day_forty_four, thread: th-town, offers: decision, gate: {hours_after: {beat: B30, hours: 20}}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".
