@@ -37,7 +37,8 @@ check them.
    not yet tested is held in `app/tests/held/answers.json`.
 6. **The next step is on screen with how far along it is.** Whatever holds the next beat, including a hidden store a
    trigger feeding the beat waits on, shows as the goal with its value (`app/tests/rules/content/loading/test_goal_defs.py`). An aim
-   whose step is done gives way.
+   whose step is done gives way. A beat waiting on a fight card's `fought` tally that no card outcome also makes is not
+   carried on screen: gate it on the card's `card_count` instead (`t_w4`, `t_deep_walked`).
 7. **Groups and twins.** A town card says its `kinds` (`[]` when it is not crew work): each crew of one of those kinds takes it, and a crew is never
    listed in `lanes` (`check_crew_work`). A new job of a kind needs no edit to the crews. A trip's town twin adds the
    same to a shared tally (`check_player_only`). Town view rows and crew sizes are a readout
@@ -63,9 +64,14 @@ check them.
   `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
 - Regenerate `app/client/fixtures/cases/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
-- A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml` ids and
-  `content/decisions/` rows. From week six a chapter's file sits in `days/week_<n>/`, since `days/` is at its
-  directory-width limit, and `tests/weektwo/keys.py` names it by its path under `days/`.
+- A new day goes on the end of `DAYS` (or in `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml`
+  ids and `content/decisions/` rows; `CHAPTERS` is `DAYS` then `CLOSING` (prestige and its pays), and every older
+  rebased rules build follows from that order (`tests/weektwo/rebased.through`). From week six a chapter's file sits in
+  `days/week_<n>/`, since `days/` is at its directory-width limit, and `tests/weektwo/keys.py` names it by its path
+  under `days/`.
+- A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
+  an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
+  `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`).
 - A new working is a `[[workings]]` row in its chapter (its axes; a declared cost must equal the computed one); a new
   kind pair or link is a row in `app/ashfall_app/rules/working_rules.toml`, never a hand-priced card.
 - A new gate goes in `app/tools/gates.sh` **and** the "Structural gates" table in `docs/engineering.md` (via
