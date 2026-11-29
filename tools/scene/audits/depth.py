@@ -29,11 +29,11 @@ FLAT = frozenset({
     "raised_bed_2", "raised_bed_3", "turned_1", "turned_2", "turned_3", "turned_pelt", "ashed_1", "ashed_2",
     "ashed_3", "pelt_pegged_1", "pelt_pegged_2", "gap_ring", "gap_ring_ghost", "watch_ring", "watch_ring_ghost",
     "cellar_1", "cellar_2", "cellar_3", "cellar_4", "road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2",
-    "road_cloths", "yard_tracks", "horizon_steam", "stars_37", "stars_42", "pipe_trench", *(f"pipe_{n}" for n in range(1, 11)),
+    "road_cloths", "yard_tracks", "horizon_steam", "horizon_lid", "stars_37", "stars_42", "pipe_trench", *(f"pipe_{n}" for n in range(1, 11)),
 })
 """Lie on the ground or are the backdrop: drawn first, in manifest order, under everything that stands."""
 
-OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "ash_drift", "smoke_plume", "wood_steam", "ash", "ridge_light"})
+OVERLAY = frozenset({"fog_dense", "fog_haze", "fog_still", "fog_still_3", "ash_drift", "smoke_plume", "wood_steam", "ash", "ridge_light"})
 """Not things in the scene (an ungraded layer with a blend, a light, is one too): drawn last, in manifest order."""
 
 

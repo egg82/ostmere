@@ -98,3 +98,18 @@ def day_thirty_nine(s: dict[str, State]) -> None:
     dusk = s["120_stool"].then({"action:night_42", "feature:week_six_end"}, clear_clock=672, mend_clock=76, forge_clock=36)
     s["121_dusk_42"] = dusk.then(night_42=6)
     s["121_night_42"] = dusk.then(night_42=20)
+
+
+def week_seven(s: dict[str, State]) -> None:
+    """Day forty-three (app/ashfall_app/rules/days/week_seven/day_forty_three.toml; content/team/week-seven/week-seven.md,
+    Art), on the camp as night 42 left it, its night clocks still full: the Still's grade has to win over them, and the
+    night's stars and fire end at the turn. The lamp line and the gallery are off the scene, so their stages show the
+    camp meanwhile."""
+    w1 = s["121_night_42"].then({"feature:still_three", "action:still_back", "action:frost_ends", "action:post_frost_ends"},
+                                still_clock=504, mend_clock=82, forge_clock=42)
+    s["122_still_three"] = w1
+    s["123_lamp_line"] = w1.then({"feature:way_begun"} | built("lamp_way", 1), still_clock=507, mend_clock=85, forge_clock=45)
+    s["124_lamp_moved"] = s["123_lamp_line"].then(built("lamp_way", 3), still_clock=510, mend_clock=88, forge_clock=48)
+    s["125_chamber"] = s["124_lamp_moved"].then({"project:lamp_way", "project:go_in_alone", "feature:still_8h",
+                                                 "feature:chamber_seen"} | built("lamp_way", 6),
+                                                still_clock=513, mend_clock=91, forge_clock=51)
