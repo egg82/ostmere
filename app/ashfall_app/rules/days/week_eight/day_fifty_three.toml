@@ -216,6 +216,19 @@ requires = [
 ]
 outcome = { line_keys = ["l_v16_1", "l_v16_2"], unlocks = [{ unlock_kind = "feature", id = "week_eight_end" }] }
 
+[[entries]]
+id = "e_wasp"
+title_key = "e_wasp_title"
+section = "creatures"
+sketch = "wasp"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_wasp_1"
+entry = "e_wasp"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "week_eight_end", value = 1 }
+
 # ---------- the book's pages (D-303) ----------
 
 # While the book is given, a page on the mornings of days 54, 55 and 56 on the season's clock, once B36 has landed.
@@ -362,6 +375,8 @@ action_night_56 = "Night"
 l_night_56 = "dusk. ash falling, a glow past the flats."
 l_v16_1 = "a paper wasp lands on {scribe}'s table."
 l_v16_2 = "in the wasp's jaws, grey paper with a line of the old letters."
+e_wasp_title = "The wasp"
+n_wasp_1 = "a paper wasp the length of a thumb came in at dusk with a scrap of grey paper in its jaws, and set it down"
 l_book_27 = "{n13}'s book: ash in the water. strained it."
 l_book_28 = "{n13}'s book: lost my spoon in the ash. found it in the pot."
 l_book_29 = "{n13}'s book: the wind dropped at dusk. the pot ticked."

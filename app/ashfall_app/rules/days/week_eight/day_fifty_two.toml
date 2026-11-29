@@ -293,6 +293,19 @@ when = { test = "at_least", subject_kind = "card_count", id = "causeway", value 
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_shown", value = 1 }]
 outcome = { unlocks = [{ unlock_kind = "feature", id = "causeway_laid" }] }
 
+[[entries]]
+id = "e_causeway"
+title_key = "e_causeway_title"
+section = "places"
+sketch = "causeway"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_causeway_1"
+entry = "e_causeway"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "causeway_laid", value = 1 }
+
 [[stores]]
 id = "charts"
 label_key = "store_charts"
@@ -395,6 +408,7 @@ outcome = { line_keys = ["l_b36_1", "l_b36_2", "l_b36_3", "l_b36_4", "l_b36_5", 
 id = "e_layers"
 title_key = "e_layers_title"
 section = "places"
+sketch = "stool"
 hand = "ink"
 runners = []
 
@@ -720,6 +734,8 @@ l_b36_5 = "the bedesman says the words over the layers."
 l_b36_6 = "Lucy stays at the edge, and doesn't come down."
 e_layers_title = "Under the ruin"
 n_layers_1 = "floors under floors by the ruin's stone. a stool in each, short on the same leg"
+e_causeway_title = "The causeway"
+n_causeway_1 = "the road of the camp's stone is laid across the flats. the grey either side takes what is dropped in it and gives nothing back"
 o_j_dig_ladder = "Lucy says somebody has to lash a ladder for the dig."
 a_j_dig_ladder_yes = "I'll lash it"
 l_j_dig_ladder_yes = "you lash stakes and cord into a ladder."
