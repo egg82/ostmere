@@ -10,7 +10,7 @@ from ashfall_app import engine as e
 from ashfall_app import main
 from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
-from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
+from ashfall_app.rules.schema import Opening, merge_chapters
 from ashfall_app.saves.ruleset import ruleset
 
 FIXTURE = Path(__file__).resolve().parent.parent.parent / "rules" / "fixtures" / "groups_wire.toml"
@@ -30,12 +30,24 @@ def opening() -> Opening:
     return merge_chapters(main.load_opening(), (FIXTURE,))
 
 
+@cache
+def built() -> tuple[Game, e.Rules]:
+    rs = ruleset(opening(), "test", 1)
+    return Game(opening(), rs), rs.rules
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _built(_shipped: None) -> None:
+    """The fixture chapter's game and rules, built in setup so no test's timed call pays for them."""
+    built()
+
+
 def game() -> Game:
-    return Game(opening(), ruleset(opening(), "test", 1))
+    return built()[0]
 
 
 def wire() -> w.View:
-    r = to_rules(opening())
+    r = built()[1]
     return game().view(e.advance(e.new_save(r), r, WORKED))
 
 
@@ -65,7 +77,7 @@ def test_the_view_serves_a_group_cards_crew():
 
 
 def test_a_group_card_is_not_tapped():
-    r = to_rules(opening())
+    r = built()[1]
     s = e.advance(e.new_save(r), r, WORKED)
     with pytest.raises(e.InvalidVerbError):
         e.decide(s, r, WORKED, game().verb(w.TapCard(card=CREW_CARD)))

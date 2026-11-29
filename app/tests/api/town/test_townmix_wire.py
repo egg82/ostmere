@@ -2,6 +2,7 @@
 the joined unlock category and the decisions' refusals, each a plain copy of the engine's, on one ruled lane whose
 person joins at second 100."""
 from dataclasses import replace
+from functools import cache
 
 import pytest
 
@@ -9,6 +10,7 @@ from ashfall_app import engine as e
 from ashfall_app.api import models as w
 from ashfall_app.api.service import Game
 from ashfall_app.rules.refs import outcomes
+from ashfall_app.saves.interface import Ruleset
 from ashfall_app.saves.ruleset import ruleset
 from tests.rules.loaders.test_townsfolk_loader import loaded
 
@@ -46,9 +48,14 @@ def joined_save() -> e.Save:
     return e.rebase(e.encode(saved_before_the_join(), old_rules()), new_rules())
 
 
+@cache
+def townsfolk_ruleset() -> Ruleset:
+    return ruleset(loaded(), "test", 1)
+
+
 def game(rules: e.Rules) -> Game:
     """The townsfolk chapter's content over the fixture's rules: the wire reads only the rules and the save."""
-    return Game(loaded(), replace(ruleset(loaded(), "test", 1), rules=rules))
+    return Game(loaded(), replace(townsfolk_ruleset(), rules=rules))
 
 
 def town_mix(*shares: tuple[str, int]) -> w.SaveMix:

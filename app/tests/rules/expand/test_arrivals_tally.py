@@ -2,7 +2,6 @@
 first arrival's trigger and each later join add one to; a save already past the first arrival gets 1 at rebase; no
 card takes a tally store. Built on fixtures/arrivals.toml merged after the shipped chapters."""
 from dataclasses import replace
-from functools import cache
 from pathlib import Path
 
 import pytest
@@ -11,7 +10,7 @@ from ashfall_app.engine import (
     QUANTITY_SCALE as Q, Rules, Save, StoreId, TriggerId, Unlock, UnlockKind, advance, encode, new_save, rebase,
 )
 from ashfall_app.engine.core.ids import FeatureId
-from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, load_opening, to_rules
+from ashfall_app.rules.schema import Opening, merge_chapters, to_rules
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "arrivals.toml"
 TEXT = FIXTURE.read_text()
@@ -19,20 +18,15 @@ ARRIVALS = StoreId("t_arrivals")
 TWO = Unlock(UnlockKind.FEATURE, FeatureId("t_two_here"))
 
 
-@cache
-def loaded() -> Opening:
-    return load_opening(OPENING, (*CHAPTERS, FIXTURE))
+def with_chapter(shipped: Opening, path: Path) -> Opening:
+    """The session's shipped opening with the chapter merged after it: only that chapter is parsed and checked."""
+    return merge_chapters(shipped, (path,))
 
 
-@cache
-def rules() -> Rules:
-    return to_rules(loaded())
-
-
-@pytest.fixture(scope="module", autouse=True)
-def built() -> Rules:
+@pytest.fixture(scope="module")
+def built(shipped_opening: Opening) -> Rules:
     """The fixture chapter's content and its rules, built in setup so no test's timed call pays for them."""
-    return rules()
+    return to_rules(with_chapter(shipped_opening, FIXTURE))
 
 
 def tally(s: Save) -> int:
@@ -50,19 +44,19 @@ def before_the_tally(new: Rules) -> Rules:
                    triggers=tuple(t for t in new.triggers if t.id not in gone))
 
 
-def test_the_first_arrival_sets_the_tally_to_one_and_each_join_adds_one():
-    r = rules()
+def test_the_first_arrival_sets_the_tally_to_one_and_each_join_adds_one(built: Rules):
+    r = built
     assert [tally(at(r, t)) for t in (50, 100, 299, 300, 499, 500)] == [0, 1, 1, 2, 2, 3]
 
 
-def test_a_gate_on_two_fires_at_the_second_join_and_not_before():
-    r = rules()
+def test_a_gate_on_two_fires_at_the_second_join_and_not_before(built: Rules):
+    r = built
     assert TWO not in at(r, 299).unlocked
     assert TWO in at(r, 300).unlocked
 
 
-def test_a_save_already_past_the_first_arrival_reads_one_after_a_rebase():
-    new = rules()
+def test_a_save_already_past_the_first_arrival_reads_one_after_a_rebase(built: Rules):
+    new = built
     old = before_the_tally(new)
     s = at(old, 200)
     assert Unlock(UnlockKind.FEATURE, FeatureId("t_first_here")) in s.unlocked
@@ -71,8 +65,8 @@ def test_a_save_already_past_the_first_arrival_reads_one_after_a_rebase():
     assert tally(advance(rebased, new, 300)) == 2
 
 
-def test_the_rebase_control_a_save_before_the_first_arrival_reads_zero():
-    new = rules()
+def test_the_rebase_control_a_save_before_the_first_arrival_reads_zero(built: Rules):
+    new = built
     old = before_the_tally(new)
     assert tally(rebase(encode(at(old, 50), old), new)) == 0
 
@@ -85,9 +79,9 @@ def broken(tmp_path: Path, old: str, new: str) -> Path:
 
 
 @pytest.fixture(scope="module")
-def control(tmp_path_factory: pytest.TempPathFactory) -> Opening:
+def control(shipped_opening: Opening, tmp_path_factory: pytest.TempPathFactory) -> Opening:
     """The harmless edit, loaded."""
-    return load_opening(OPENING, (*CHAPTERS, broken(tmp_path_factory.mktemp("control"), 't_c_work = "Work"', 't_c_work = "Toil"')))
+    return with_chapter(shipped_opening, broken(tmp_path_factory.mktemp("control"), 't_c_work = "Work"', 't_c_work = "Toil"'))
 
 
 def test_the_control_loads(control: Opening):
@@ -105,13 +99,14 @@ CARD = 'presentation = "action"\nlabel_key = "t_c_work"\nupside_key = "t_up"\nwo
      'outcome = { unlocks = [{ unlock_kind = "card", id = "t_p2_work" }]', "joins 1 not yet counted but adds 0"),
     ('card = "t_p2_work", own_split = true }', 'card = "t_p2_work", counted = true, own_split = true }', "joins 0 not yet counted but adds 1"),
 ])
-def test_the_content_check_refuses_a_taken_tally_and_a_join_that_does_not_count(tmp_path: Path, old: str, new: str, match: str):
+def test_the_content_check_refuses_a_taken_tally_and_a_join_that_does_not_count(
+        shipped_opening: Opening, tmp_path: Path, old: str, new: str, match: str):
     with pytest.raises(ValueError, match=match):
-        load_opening(OPENING, (*CHAPTERS, broken(tmp_path, old, new)))
+        with_chapter(shipped_opening, broken(tmp_path, old, new))
 
 
-def test_a_join_of_someone_counted_on_arrival_adds_nothing(tmp_path: Path):
+def test_a_join_of_someone_counted_on_arrival_adds_nothing(shipped_opening: Opening, tmp_path: Path):
     old = 'outcome = { stores = [{ store = "t_arrivals", items = 1 }], unlocks = [{ unlock_kind = "card", id = "t_p2_work" }], joins = [{ lane = "t_p2", mix = "town:main", card = "t_p2_work", own_split = true }] }'
     new = 'outcome = { unlocks = [{ unlock_kind = "card", id = "t_p2_work" }], joins = [{ lane = "t_p2", mix = "town:main", card = "t_p2_work", counted = true, own_split = true }] }'
-    assert load_opening(OPENING, (*CHAPTERS, broken(tmp_path, old, new))).cards
+    assert with_chapter(shipped_opening, broken(tmp_path, old, new)).cards
 

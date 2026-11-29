@@ -17,8 +17,9 @@ from ashfall_app.rules.checks.text.name_checks import without_slots
 from ashfall_app.rules.schema import (
     B7, CHAPTERS, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_FIVE, DAY_FOUR, DAY_NINETEEN, DAY_SIX, DAY_SIXTEEN, DAY_TWELVE,
     DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_TWENTY_FIVE, DAY_TWENTY_NINE, DAY_TWENTY_SEVEN, DAY_TWENTY_THREE, DAY_TWENTY_TWO,
+    Opening,
 )
-from ashfall_app.saves.ruleset import ruleset
+from tests.shipped_ruleset import ShippedRuleset
 from tests.rules.play.playthrough import Player, opening, opening_rules
 
 
@@ -33,9 +34,8 @@ def content(client: TestClient) -> Content:
 
 
 @pytest.fixture(scope="module")
-def game_wire() -> Game:
-    o = opening()
-    return Game(o, ruleset(o, "dev", 1))
+def game_wire(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> Game:
+    return shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs)
 
 
 def shipped(always: list[str], *later: tuple[Path, list[str]]) -> list[str]:

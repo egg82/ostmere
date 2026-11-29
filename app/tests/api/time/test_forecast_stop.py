@@ -8,12 +8,11 @@ from sqlalchemy import Engine
 from ashfall_app import engine as e
 from ashfall_app import main
 from ashfall_app.api.service import Game
-from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
 from ashfall_app.saves.service import PgSaves
 from ashfall_app.services import Services
 from tests.game_client import GameClient
 from tests.saves.catching_up.chunks import every, golden, never, todays_rules
+from tests.shipped_ruleset import ShippedRuleset
 
 HOURS_6 = 6 * 3600
 
@@ -47,13 +46,13 @@ def own_game(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_a_forecast_asked_over_the_api_is_cut_by_the_saves_stop(own_game: None, game: GameClient,
-                                                               shipped_opening: Opening):
+                                                               shipped_ruleset: ShippedRuleset):
     """The cut one is asked first: a forecast handed the path of an earlier one on the same save takes its instants
     without asking the stop (engine forecast.py, `kept`), so the whole one asked after it reaches past it."""
     save = game.begin()["save"]["save_id"]
     game.clock.tick(seconds=30)
     engine: Engine = game.app.state.db.engine
-    rs = ruleset(shipped_opening, "dev", 0)
+    rs = shipped_ruleset.rs
     old = game.app.state.services
     game.app.state.services = Services(accounts=old.accounts, saves=PgSaves(engine, rs, game.clock, stop_for=every(1)))
     cut = game.client.post(f"/api/saves/{save}/forecast").json()["forecast"]["horizon_at"]
@@ -62,11 +61,11 @@ def test_a_forecast_asked_over_the_api_is_cut_by_the_saves_stop(own_game: None, 
     assert cut < whole
 
 
-def test_a_forecast_request_spends_one_time_budget_on_the_read_and_the_replay(game: GameClient, shipped_opening: Opening):
+def test_a_forecast_request_spends_one_time_budget_on_the_read_and_the_replay(game: GameClient, shipped_ruleset: ShippedRuleset):
     save = game.begin()["save"]["save_id"]
     game.clock.tick(seconds=30)
     engine: Engine = game.app.state.db.engine
-    rs = ruleset(shipped_opening, "dev", 0)
+    rs = shipped_ruleset.rs
     made: list[int] = []
 
     def stop_for() -> Callable[[], bool]:
