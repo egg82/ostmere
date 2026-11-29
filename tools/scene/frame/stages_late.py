@@ -113,3 +113,14 @@ def week_seven(s: dict[str, State]) -> None:
     s["125_chamber"] = s["124_lamp_moved"].then({"project:lamp_way", "project:go_in_alone", "feature:still_8h",
                                                  "feature:chamber_seen"} | built("lamp_way", 6),
                                                 still_clock=513, mend_clock=91, forge_clock=51)
+    deep = s["125_chamber"].then({"action:deep_clock", "action:seam_damp", "feature:forge_asked", "project:walk_deep",
+                                  "feature:salamanders_met"},
+                                 still_clock=520, mend_clock=98, forge_clock=58, deep_clock=7, deep_trips=1)
+    s["126_salamanders"] = deep
+    s["127_iron_red"] = deep.then({"project:try_hold", "feature:iron_red"}, still_clock=522, mend_clock=100, forge_clock=60,
+                                  deep_clock=9)
+    s["128_snap_back"] = s["127_iron_red"].then(still_clock=526, mend_clock=104, forge_clock=64, deep_clock=13)
+    s["129_lesson"] = s["128_snap_back"].then({"feature:meals_700", "answered:o_hammer", "answer:o_hammer_food",
+                                               "joined:n34", "joined:n35", "joined:n36", "joined:n37",
+                                               "project:ask_old_man", "feature:holding_told"},
+                                              still_clock=564, mend_clock=142, forge_clock=102, deep_clock=51, meals=700)

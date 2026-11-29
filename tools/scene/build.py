@@ -34,6 +34,7 @@ from day_thirty_seven import daythirtyseven_layers as d37
 from day_thirty_eight import daythirtyeight_layers as d38
 from day_thirty_nine import daythirtynine_layers as d39
 from day_forty_three import dayfortythree_layers as d43
+from day_forty_four import dayfortyfour_layers as d44
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -162,6 +163,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d36.figure_layers(),
         *d38.figure_layers(),
         *d39.figure_layers(),
+        *d44.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),
