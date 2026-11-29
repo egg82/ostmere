@@ -1,5 +1,5 @@
 """Day two's content as the simulator reads it: the rules with day_two.toml merged after the shipped chapters (as
-tests/rules/content/test_day_two.py loads it while day two is in writing), and which content step is which of day two's story
+tests/rules/content/loading/test_day_two.py loads it while day two is in writing), and which content step is which of day two's story
 ids, read off a save. The simulator names story moments by these ids only (CLAUDE.md, "Never spoil the owner")."""
 from functools import cache
 
