@@ -12,7 +12,7 @@ OFFERS
   null for a gate the page cannot word (Line causes: a store never shown, a lane's rules), and an earlier answer the
   offer requires is never its cause. The offer's lines carry the same cause. The three *_key fields are text the content
   writes only where this offer differs from the usual, null otherwise: waiting_key, what waiting costs (usually
-  nothing: an open offer pauses only itself); expiry_key, when it goes (usually never; the content refuses one while
+  nothing: an open offer pauses only itself, and a dilemma the work it tests); expiry_key, when it goes (usually never; the content refuses one while
   the engine has no offer expiry); permanence_key, what the answer settles for good, for a choice to weigh. View: offers [Offer
   {offer, answer, answers: [OfferAnswer {answer, card, takes_s, shifts}]}], every offer shown so far, in content order:
   answer null while it is open, else the answer given; per answer, the card it sets running (null for none) and
@@ -25,7 +25,16 @@ OFFERS
   authored order, as LevelPays.change_bp; AnswerInfo.gains the stores its outcome puts in, one entry per authored
   store line in authored order, quantity in quantity units. Both are empty for an answer without any.
   Unlock categories gain offer (shown), answered (answered, by any answer; its id is the offer's) and answer (its id
-  is the answer given); gates read them as any unlock.
+  is the answer given); gates read them as any unlock. A dilemma holds the work it tests while it is open (engine
+  design/offers/dilemma-holds.txt): that card's blocker is at_least 1 on `answered` of the offer, ready_at null, its
+  work does not move, and a queue entry tapping it waits; the answer releases it at once. A promise is an answer the
+  content marks `promise` (the player's word, given over work long enough for a dilemma to show while it runs), never
+  any answer that queues a card; a dilemma's `tests` names only promises, and it holds the work each one queued. View:
+  Card gains held_by, the id of the first open offer holding the card (null while none does), set whatever else the
+  blocker names first.
+  THE CLIENT MUST, while held_by is set, draw ui.card.held {ask} (the offer's OfferInfo.text_key) on the card's face where its
+  needs sit, quiet and not short: only the answer ends it, so no countdown stands beside it.
+  Text keys (Content.text_entries): ui.card.held {ask}       why a held card waits
   POST /api/saves/{save_id}/decisions with answer_offer {offer, answer}: advance to now, then answer. The answer's
   lines are in Step.lines at once; what it starts or sets is in the view. 422 invalid_decision, nothing written, when
   the answer is not one of the offer's, the offer is not shown, or it is already answered (a rule may have answered it

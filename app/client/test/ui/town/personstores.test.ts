@@ -4,7 +4,7 @@
 // their cards touch, whose rate holds, is not listed.
 import { type FakeEl, fakeDocument, install, pointer } from "../../fake-dom";
 import { testContext } from "../../context";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, Decision, StoreRow, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

@@ -31,8 +31,10 @@ check them.
 4. **Every answer keeps a lasting consequence** (a sourced modifier, an unlock something reads, a tally or an `echo`),
    and a one-off store is never set against a lasting change (`docs/decisions/principles.md`). The first half is gated
    (`app/tests/held/answers.json`); the one-off-against-lasting half is not.
-5. **A promise is broken only by a choice, never by a clock** (`docs/decisions/principles.md`). Not gated beyond
-   "something reads it".
+5. **A promise is broken only by a choice, never by a clock** (`docs/decisions/principles.md`). An answer that gives
+   the player's word over work long enough for a dilemma to show while it runs is marked `promise = true`; a quick job
+   the answer queues is not one. Only a marked answer may be named in a dilemma's `tests`, and every marked answer
+   not yet tested is held in `app/tests/held/answers.json`.
 6. **The next step is on screen with how far along it is.** Whatever holds the next beat, including a hidden store a
    trigger feeding the beat waits on, shows as the goal with its value (`app/tests/rules/content/loading/test_goal_defs.py`). An aim
    whose step is done gives way.
@@ -59,7 +61,7 @@ check them.
 
 - A loader pass that expands an authored field goes in `app/ashfall_app/rules/expand/expansions.py::with_expansions`, so
   `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
-- Regenerate `app/client/fixtures/real_chip_cards.json` when a card, chip or store changes; its test
+- Regenerate `app/client/fixtures/cases/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
 - A new chapter goes in `CHAPTERS` (or `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml` ids and
   `content/decisions/` rows. From week six a chapter's file sits in `days/week_<n>/`, since `days/` is at its
@@ -74,6 +76,10 @@ check them.
 - A store granted by a trigger counts as used up only once every trigger granting it has fired (`api/goals/sources.py`),
   so a later `after_time` grant leaves the cards that need it with no shown source until then. Refill a store at a
   turn through a standing on a one-item pool instead.
+- A drain that costs a chip store stops for good once that store runs dry (D-221), even if the store fills again. So
+  when a season's pool still feeds its chip store at the turn, drain the pool first and start the chip store's drain
+  only once the pool is spent (a trigger on the pool at 0 grants the drain's one-item pool and unlocks it). Draining
+  both together leaves the chip store stuck above 0 (measured on day forty-three's turn).
 - Run the full unit shards (`python -m tools.shards a|b|c` from `app/`) and `app/tools/gates.sh`.
 - Readouts: never replay locally. A pull request plays the chapters it touches; pull its readouts with
   `python -m tools.readouts_pull <run-id>` and read the diff before committing.

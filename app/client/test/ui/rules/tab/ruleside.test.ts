@@ -1,11 +1,11 @@
 // The Rules page's Mine | Camp switch (docs/decisions/mixes.md, "Mine and Camp"; ui/rules/ruleswitch.ts, game/rules/ruleside.ts):
 // a rule is on the side of the lane its action runs on, the switch shows only once a second person has hands and keeps
 // its side per device, a new rule offers its side's tasks alone, and a rule the player saves lands on its own side.
-// The views are the engine's own town (fixtures/town.ts) over the day-two page.
+// The views are the engine's own town (fixtures/game/town/town.ts) over the day-two page.
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { fixtureStep } from "../../../../fixtures/steps";
-import { townStep } from "../../../../fixtures/town";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { View } from "../../../../src/api/types";
 import type { SideKept } from "../../../../src/app/ruleside";
 import { landedSide, ruleSideOf, type RuleSide } from "../../../../src/game/rules/ruleside";

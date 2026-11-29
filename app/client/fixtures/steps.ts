@@ -13,25 +13,26 @@
 // ruleoffer (mid, for the rule lesson: the first set_orders moves it to ruleon), ruleon (the rules the page set, all at work),
 // capfull (full with the bench's stone rule set, so this game's Rules tab is drawn: the cap rule's lesson may start),
 // drystore (a one-card mix of stool stopped on dry wood, gather in play and not in it: the dry store's lesson may start),
-// fullpause (dry's shape, but the mix's first card stopped because wood, which it fills, is full: Card.full_store).
+// fullpause (dry's shape, but the mix's first card stopped because wood, which it fills, is full: Card.full_store),
+// askheld (the mix's first card held by the open "ask" offer: Card.held_by, waiting on that offer's answer).
 import type { Card, LedgerLine, LogLine, Mix, Need, Order, OrderState, QueueEntry, RuleRun, Step, View } from "../src/api/types";
 import { BP, fixtureContent, Q, R, TIRED } from "./content";
-import type { DayOnePhase } from "./dayone";
-import type { DayTwoPhase } from "./daytwo";
-import type { FightsPhase } from "./fights";
-import type { ChroniclePhase } from "./chronicle";
-import type { SincePhase } from "./since";
-import type { AsksPhase } from "./asks";
-import type { LedgerPhase } from "./ledgerrules";
-import type { GuardsPhase } from "./guards";
-import type { FeelPhase } from "./feel";
-import type { JournalPhase } from "./journal";
-import type { PrestigePhase } from "./prestige";
-import type { GroupsPhase } from "./groups";
-import type { TownPhase } from "./town";
+import type { DayOnePhase } from "./game/story/dayone";
+import type { DayTwoPhase } from "./game/story/daytwo";
+import type { FightsPhase } from "./game/cards/fights";
+import type { ChroniclePhase } from "./game/book/chronicle";
+import type { SincePhase } from "./game/book/since";
+import type { AsksPhase } from "./game/asks/asks";
+import type { LedgerPhase } from "./game/ledger/ledgerrules";
+import type { GuardsPhase } from "./game/rules/guards";
+import type { FeelPhase } from "./game/cards/feel";
+import type { JournalPhase } from "./game/book/journal";
+import type { PrestigePhase } from "./game/skills/prestige";
+import type { GroupsPhase } from "./game/town/groups";
+import type { TownPhase } from "./game/town/town";
 
 export type Phase = "start" | "standing" | "mid" | "covered" | "firstmix" | "greyed" | "full" | "capfull" | "orderlist" | "rulemix" | "written" | "redrule" | "away"
-  | "restoffer" | "restrule" | "restaway" | "rulestab" | "ruleoffer" | "ruleon" | "repeattap" | "repeatswitch" | "alone" | "aloneDone" | "dry" | "drystore" | "fullpause" | "trip" | "tripmix" | "goals" | "goalsearly" | "held" | "heldstint" | "heldstaged" | DayOnePhase | DayTwoPhase | FightsPhase | JournalPhase | TownPhase | GroupsPhase | PrestigePhase | ChroniclePhase | SincePhase | AsksPhase | LedgerPhase | GuardsPhase | FeelPhase;
+  | "restoffer" | "restrule" | "restaway" | "rulestab" | "ruleoffer" | "ruleon" | "repeattap" | "repeatswitch" | "alone" | "aloneDone" | "dry" | "drystore" | "fullpause" | "askheld" | "trip" | "tripmix" | "goals" | "goalsearly" | "held" | "heldstint" | "heldstaged" | DayOnePhase | DayTwoPhase | FightsPhase | JournalPhase | TownPhase | GroupsPhase | PrestigePhase | ChroniclePhase | SincePhase | AsksPhase | LedgerPhase | GuardsPhase | FeelPhase;
 
 export const PHASES: readonly Phase[] = ["start", "standing", "mid", "covered", "firstmix", "greyed", "full", "capfull", "orderlist", "rulemix", "written", "redrule", "away",
   "restoffer", "restrule", "restaway", "rulestab", "ruleoffer", "ruleon", "repeattap", "repeatswitch", "alone", "aloneDone", "dry", "drystore"];
@@ -83,7 +84,7 @@ const still = (at: number, value = 0) => ({ start: at, start_value: value, rate:
 function card(at: number, id: string, over: Partial<Card> = {}): Card {
   return {
     card: id, completions: 0, cap: null, bar: still(at), bar_total: 5 * BP, by: null, completes_at: null, share_bp: 0, run: null,
-    blocker: null, cuts_in: false, spent_store: null, full_store: null, gained: [], crew: null, tap_s: 5, speed: BP, needs: [], ...over,
+    blocker: null, cuts_in: false, spent_store: null, full_store: null, held_by: null, gained: [], crew: null, tap_s: 5, speed: BP, needs: [], ...over,
   };
 }
 
@@ -294,6 +295,12 @@ function variant(phase: Phase, view: View, at: number): View {
       : rest.includes(c) ? { ...c, gained: stop ? [{ card: stop.card, share_bp: gain(c) }] : [] } : c)) };
   }
   if (phase === "drystore") return dryStore(view, at);
+  if (phase === "askheld") {
+    const stop = view.cards.find((c) => c.share_bp > 0);
+    const waits = { kind: "at_least" as const, watched: { kind: "unlocked" as const, unlock: { category: "answered" as const, id: "ask" } }, value: 1, release: 1, value_of_cap: false, release_of_cap: false };
+    return { ...view, offers: [{ offer: "ask", answer: null, answers: [{ answer: "wait", card: null, takes_s: null, shifts: [] }, { answer: "go", card: "haul", takes_s: 750, shifts: [] }] }],
+      cards: view.cards.map((c) => (c === stop ? { ...c, run: "waiting" as const, by: null, held_by: "ask", blocker: { condition: waits, ready_at: null } } : c)) };
+  }
   if (phase === "heldstaged") {
     const held = heldVariant(phase, view, at);
     return { ...held, ended_at: at - 600, cards: held.cards.map((c) => (c.card === "stool" ? { ...c, cap: 3 } : c)) };

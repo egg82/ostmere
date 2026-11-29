@@ -2,8 +2,8 @@
 // and the rules that run them. A ruled lane before the join and the town's people after it.
 import { fakeDocument, type FakeEl, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { dayTwoStep } from "../../../../fixtures/daytwo";
-import { townStep } from "../../../../fixtures/town";
+import { dayTwoStep } from "../../../../fixtures/game/story/daytwo";
+import { townStep } from "../../../../fixtures/game/town/town";
 import type { Decision, Mix, View } from "../../../../src/api/types";
 import { ruledLaneOf } from "../../../../src/game/town/lanes";
 import { taskRules } from "../../../../src/game/rules/orders";

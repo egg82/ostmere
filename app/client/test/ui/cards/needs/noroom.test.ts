@@ -30,7 +30,7 @@ function face(card: Card): { text: string; short: boolean; rootShown: boolean } 
 expect("a full-paused card names the store with no room", face(gather), { text: "Dead wood is full", short: false, rootShown: true });
 expect("beside its store needs", face({ ...gather, needs: [wood] }).text, "Dead wood is full");
 expect("a dry-paused card draws no such row", face({ ...gather, full_store: null }).text, "");
-expect("and a card stopped by nothing draws no face at all", face({ ...gather, full_store: null, run: null }).rootShown, false);
+expect("and a card stopped by nothing draws no face at all", face({ ...gather, full_store: null, held_by: null, run: null }).rootShown, false);
 expect("the row goes once the pause lifts", (() => {
   const needs = new CardNeeds(testContext(undefined, new Catalog(fixtureContent)).ctx, "gather");
   needs.draw(gather, { ...base, cards: [gather], completed: [] }, false);

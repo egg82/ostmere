@@ -1,0 +1,267 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/test_lasting_chore.py): a beat starts a hidden clock
+# store and a standing on a long pool that makes a store (the ice); a chore chip on the ice halves one walk's make while it
+# shows; its first showing opens three cures, two taking a store an uncapped maker fills (a hands card and a twin on
+# a ruled lane) and one taking a held store nothing makes or draws but the cure; there is no order card. Two beats read the
+# clock alone: one starts a standing that drains the post's store, one has the first person leave, stopping their eating
+# standing, and unlocks the feature a place's map stamp changes on. Not story: the ids and words are the tests' own. The
+# planted variants are edits of this file.
+version = 1
+end_feature = "k_cold"
+
+[[features]]
+id = "k_open"
+
+[[features]]
+id = "k_drained"
+
+[[features]]
+id = "k_cold"
+
+[[stores]]
+id = "k_clock"
+label_key = "k_s_clock"
+cap_items = 100
+hidden = true
+
+[[stores]]
+id = "k_left"
+label_key = "k_s_left"
+cap_items = 200
+hidden = true
+
+[[stores]]
+id = "k_ice"
+label_key = "k_s_ice"
+cap_items = 60
+hidden = true
+
+[[stores]]
+id = "k_drain_left"
+label_key = "k_s_drain_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "k_wood"
+label_key = "k_s_wood"
+cap_items = 100
+
+[[stores]]
+id = "k_held"
+label_key = "k_s_held"
+cap_items = 10
+
+[[stores]]
+id = "k_stone"
+label_key = "k_s_stone"
+cap_items = 100000
+
+[[stores]]
+id = "k_post"
+label_key = "k_s_post"
+cap_items = 20
+
+[[stores]]
+id = "k_larder"
+label_key = "k_s_larder"
+cap_items = 100
+
+[[stores]]
+id = "k_heap"
+label_key = "k_s_heap"
+cap_items = 100000
+
+[[standing]]
+id = "k_tick"
+label_key = "k_a_tick"
+makes = [{ store = "k_clock", items_per_hour = 1 }]
+
+[[standing]]
+id = "k_chop"
+label_key = "k_a_chop"
+makes = [{ store = "k_wood", items_per_hour = 4 }]
+
+[[standing]]
+id = "k_walk"
+label_key = "k_a_walk"
+makes = [{ store = "k_stone", items_per_hour = 2 }]
+
+[[standing]]
+id = "k_freeze"
+label_key = "k_a_freeze"
+costs = [{ store = "k_left", items_per_hour = 1 }]
+makes = [{ store = "k_ice", items_per_hour = 1, every_hours = 2 }]
+
+[[standing]]
+id = "k_drain"
+label_key = "k_a_drain"
+costs = [{ store = "k_drain_left", items_per_hour = 1 }, { store = "k_post", items_per_hour = 24 }]
+
+[[standing]]
+id = "k_p1_eats"
+label_key = "k_a_eats"
+costs = [{ store = "k_larder", items_per_hour = 1 }]
+
+[[standing]]
+id = "k_p2_eats"
+label_key = "k_a_eats"
+costs = [{ store = "k_larder", items_per_hour = 1 }]
+
+[[lanes]]
+id = "k_p1"
+label_key = "k_l_p1"
+ruled = true
+told = "line"
+
+[[lanes]]
+id = "k_p2"
+label_key = "k_l_p2"
+ruled = true
+told = "line"
+
+[[cards]]
+id = "k_p1_work"
+lane = "k_p1"
+presentation = "action"
+label_key = "k_c_work"
+upside_key = "k_up"
+work_s = 60
+makes = [{ store = "k_heap", items_per_hour = 30 }]
+
+[[cards]]
+id = "k_p2_work"
+lane = "k_p2"
+presentation = "action"
+label_key = "k_c_work"
+upside_key = "k_up"
+work_s = 60
+makes = [{ store = "k_heap", items_per_hour = 30 }]
+
+[[cards]]
+id = "k_warm"
+presentation = "action"
+label_key = "k_c_warm"
+upside_key = "k_up_warm"
+work_s = 600
+inputs = [{ store = "k_wood", items = 4 }]
+drains = [{ store = "k_ice", items = 12 }]
+
+[[cards]]
+id = "k_p2_warm"
+twin_of = "k_warm"
+lane = "k_p2"
+presentation = "action"
+label_key = "k_c_p2_warm"
+upside_key = "k_up_warm"
+work_s = 2400
+inputs = [{ store = "k_wood", items = 4 }]
+drains = [{ store = "k_ice", items = 12 }]
+
+[[cards]]
+id = "k_carry"
+presentation = "action"
+label_key = "k_c_carry"
+upside_key = "k_up_carry"
+work_s = 600
+inputs = [{ store = "k_held", items = 2 }]
+drains = [{ store = "k_ice", items = 24 }]
+
+[[chips]]
+id = "k_frozen"
+label_key = "k_ch_frozen"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "k_ice", value = 12 }
+effects = [{ target = "rate", id = "k_walk", flow = "make", store = "k_stone", kind = "mul_bp", amount_bp = 5000, source = "k_frozen" }]
+cost_key = "k_ch_frozen_cost"
+
+[[places]]
+id = "k_place"
+stamp = "hill_village"
+at = [1, 1]
+reveal = { unlock_kind = "feature", id = "k_open" }
+label_key = "k_p_place"
+stamps = [{ kind = "fort", after = { unlock_kind = "feature", id = "k_cold" } }]
+
+[[triggers]]
+id = "k_start"
+when = { test = "after_time", value = 3600 }
+outcome = { line_keys = ["k_l_start"], stores = [{ store = "k_left", items = 200 }, { store = "k_larder", items = 100 }, { store = "k_post", items = 20 }, { store = "k_held", items = 10 }], unlocks = [{ unlock_kind = "feature", id = "k_open" }, { unlock_kind = "action", id = "k_tick" }, { unlock_kind = "action", id = "k_chop" }, { unlock_kind = "action", id = "k_walk" }, { unlock_kind = "action", id = "k_freeze" }, { unlock_kind = "action", id = "k_p1_eats" }, { unlock_kind = "action", id = "k_p2_eats" }, { unlock_kind = "store", id = "k_wood" }, { unlock_kind = "store", id = "k_held" }, { unlock_kind = "store", id = "k_stone" }, { unlock_kind = "store", id = "k_post" }, { unlock_kind = "store", id = "k_larder" }, { unlock_kind = "store", id = "k_heap" }, { unlock_kind = "card", id = "k_p1_work" }, { unlock_kind = "card", id = "k_p2_work" }], joins = [{ lane = "k_p1", mix = "town:main", card = "k_p1_work", own_split = true }, { lane = "k_p2", mix = "town:main", card = "k_p2_work", own_split = true }] }
+
+[[triggers]]
+id = "k_first"
+when = { test = "at_least", subject_kind = "store", id = "k_ice", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "k_walk", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "chip", id = "k_frozen" }, { unlock_kind = "card", id = "k_warm" }, { unlock_kind = "card", id = "k_p2_warm" }, { unlock_kind = "card", id = "k_carry" }] }
+
+[[triggers]]
+id = "k_drain_beat"
+when = { test = "at_least", subject_kind = "store", id = "k_clock", value = 30 }
+outcome = { line_keys = ["k_l_drain"], stores = [{ store = "k_drain_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "k_drain" }, { unlock_kind = "feature", id = "k_drained" }] }
+
+[[triggers]]
+id = "k_leave_beat"
+when = { test = "at_least", subject_kind = "store", id = "k_clock", value = 44 }
+outcome = { line_keys = ["k_l_leave"], unlocks = [{ unlock_kind = "feature", id = "k_cold" }], leaves = [{ lane = "k_p1", stops = ["k_p1_eats"] }] }
+
+[[subjects]]
+id = "k_s_p1_joined"
+kind = "person"
+source = { source_kind = "lane", id = "k_p1", way = "joined" }
+first = { keys = ["k_j_p1_came"] }
+catchup = { keys = ["k_j_p1_came"] }
+
+[[subjects]]
+id = "k_s_p2_joined"
+kind = "person"
+source = { source_kind = "lane", id = "k_p2", way = "joined" }
+first = { keys = ["k_j_p2_came"] }
+catchup = { keys = ["k_j_p2_came"] }
+
+[[subjects]]
+id = "k_s_p1_left"
+kind = "person"
+source = { source_kind = "lane", id = "k_p1", way = "left" }
+first = { keys = ["k_j_p1_went"] }
+catchup = { keys = ["k_j_p1_went"] }
+
+[line_kinds]
+k_l_start = "story"
+k_l_drain = "story"
+k_l_leave = "story"
+
+[text]
+k_up = "what it is for"
+k_up_warm = "warms the place"
+k_up_carry = "carries what it held"
+k_j_p1_came = "the first came."
+k_j_p2_came = "the second came."
+k_j_p1_went = "the first went."
+k_l_start = "Two come."
+k_l_drain = "The stores go."
+k_l_leave = "One goes."
+k_s_clock = "Clock"
+k_s_left = "Left"
+k_s_ice = "Ice"
+k_s_drain_left = "Drain"
+k_s_wood = "Wood"
+k_s_held = "Held"
+k_s_stone = "Stones"
+k_s_post = "Post"
+k_s_larder = "Larder"
+k_s_heap = "Heap"
+k_a_tick = "Ticking"
+k_a_chop = "Chopping"
+k_a_walk = "Walking"
+k_a_freeze = "Freezing"
+k_a_drain = "Draining"
+k_a_eats = "Eating"
+k_l_p1 = "First"
+k_l_p2 = "Second"
+k_c_work = "Work"
+k_c_warm = "Warm"
+k_c_p2_warm = "Second warms"
+k_c_carry = "Carry"
+k_ch_frozen = "Frozen"
+k_ch_frozen_cost = "the walks make half"
+k_p_place = "A place"

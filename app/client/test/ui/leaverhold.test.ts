@@ -3,7 +3,7 @@
 // them. A moment with no line drops them at once.
 import { FakeEvent, fakeDocument, install } from "../fake-dom";
 import { fixtureContent } from "../../fixtures/content";
-import { townStep } from "../../fixtures/town";
+import { townStep } from "../../fixtures/game/town/town";
 import type { LogLine, Step } from "../../src/api/types";
 import { Catalog } from "../../src/game/page/catalog";
 import { Keeps } from "../../src/game/account/keeps";

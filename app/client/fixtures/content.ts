@@ -169,7 +169,7 @@ const text: Record<string, string> = {
   "ui.card.needs": "{store} {have}/{n}",
   "ui.card.reach": "{store} {have}, next reach at {n}",
   "ui.card.needs_spent": "{store} {have}/{n}, none left",
-  "ui.card.needs_skill": "{skill} level {have}/{n}", "ui.card.needs_step": "{card} {have}/{n}", "ui.card.opens_in": "Opens in {d}", "ui.card.takes_nothing": "Takes nothing", "ui.card.no_room": "{store} is full", "ui.card.levelled": "{skill} {n} · {before} → {after}",
+  "ui.card.needs_skill": "{skill} level {have}/{n}", "ui.card.needs_step": "{card} {have}/{n}", "ui.card.opens_in": "Opens in {d}", "ui.card.takes_nothing": "Takes nothing", "ui.card.no_room": "{store} is full", "ui.card.held": "Waits on your answer: {ask}", "ui.card.levelled": "{skill} {n} · {before} → {after}",
   "ui.chronicle.open": "Chronicle",
   "ui.chronicle.away": "Away {d}",
   "ui.chronicle.away_m": "{m}m",
@@ -529,6 +529,6 @@ export const fixtureContent: Content = {
   camp: { store: "camp", camp_levels: [{ at: 50 * Q, pays_key: "pays.wall", pays_from: 3 * Q, pays_to: 5 * Q, change_bp: [], held: false, lifted_by: [], names: [] }, { at: 200 * Q, pays_key: "pays.unknown", pays_from: null, pays_to: null, change_bp: [], held: true, lifted_by: [], names: [] }] },
   first_mix: { feature: "mix", card_ids: ["gather", "tend"] },
   town_later_labels: [],
-  game_mix_ids: ["town:main"],   // the town fixtures' mix (fixtures/townwire.ts), made by their joins
+  game_mix_ids: ["town:main"],   // the town fixtures' mix (fixtures/game/town/townwire.ts), made by their joins
   transfer_code_s: 600,
 };

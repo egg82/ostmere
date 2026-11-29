@@ -3,7 +3,7 @@
 import { fakeDocument, FakeEl, FakeEvent, install } from "../../../fake-dom";
 import { testContext } from "../../../context";
 import { fixtureContent, Q } from "../../../../fixtures/content";
-import { fightsStep, withHurtChip } from "../../../../fixtures/fights";
+import { fightsStep, withHurtChip } from "../../../../fixtures/game/cards/fights";
 import type { Decision, View } from "../../../../src/api/types";
 import { Catalog } from "../../../../src/game/page/catalog";
 import { RulesTab } from "../../../../src/ui/rules/rules";

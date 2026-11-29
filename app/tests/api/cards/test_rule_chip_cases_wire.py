@@ -1,4 +1,4 @@
-"""The shipped cards, chips and stores that client/fixtures/real_chip_cards.json mirrors (client/test/game/condition/rulechipsreal.test.ts runs
+"""The shipped cards, chips and stores that client/fixtures/cases/real_chip_cards.json mirrors (client/test/game/condition/rulechipsreal.test.ts runs
 the rule editor's simple view on every pair) are the shipped content's: a card or chip the content changes fails here until the
 fixture is regenerated: `shipped_slice` is what it holds, as JSON with two-space indent."""
 import json
@@ -9,7 +9,7 @@ from tests.shipped_ruleset import ShippedRuleset
 
 Json = dict[str, Any]
 
-FILE = Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/real_chip_cards.json"
+FILE = Path(__file__).resolve().parent.parent.parents[1] / "client/fixtures/cases/real_chip_cards.json"
 
 
 def shipped_slice(game: ShippedRuleset) -> Json:

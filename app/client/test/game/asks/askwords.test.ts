@@ -3,7 +3,7 @@
 // moves, read off a dry run against the view (rates, then caps, then card times, never the Camp's store).
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { asksStep } from "../../../fixtures/asks";
+import { asksStep } from "../../../fixtures/game/asks/asks";
 import type { Content, OfferInfo, View } from "../../../src/api/types";
 import { answerFigures, answerPcts, askCause, askedBy, openAsks } from "../../../src/game/asks/asks";
 import { Catalog } from "../../../src/game/page/catalog";

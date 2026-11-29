@@ -1,0 +1,229 @@
+# A test chapter, merged onto the opening alone (tests/rules/cards/test_cast_cards_loader.py): three people who may be cast
+# as a role, a forge card on the hands and a town twin on the cast lane only, a one-off that keeps a lasting entry on
+# every run card's work, and a one-off capped at three whose third completion shows a glowing step on a morning
+# countdown. Not story: the ids and words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "cc_stepped"
+
+[[stores]]
+id = "cc_ore"
+label_key = "cc_s_ore"
+cap_items = 100
+
+[[stores]]
+id = "cc_wood"
+label_key = "cc_s_wood"
+cap_items = 100
+
+[[stores]]
+id = "cc_iron"
+label_key = "cc_s_iron"
+cap_items = 12
+
+[[stores]]
+id = "cc_ash"
+label_key = "cc_s_ash"
+cap_items = 20
+
+[[stores]]
+id = "cc_load"
+label_key = "cc_s_load"
+cap_items = 100
+
+# Never drawn: game hours since the open beat, for the step's morning.
+[[stores]]
+id = "cc_clock"
+label_key = "cc_s_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "cc_clock"
+label_key = "cc_a_clock"
+makes = [{ store = "cc_clock", items_per_hour = 1 }]
+
+[[standing]]
+id = "cc_dig"
+label_key = "cc_a_dig"
+makes = [{ store = "cc_ore", items_per_hour = 4 }, { store = "cc_wood", items_per_hour = 4 }]
+
+[[lanes]]
+id = "cc_a"
+label_key = "cc_l_cc_a"
+ruled = true
+name_key = "cc_n_cc_a"
+told = "mention"
+
+[[lanes]]
+id = "cc_b"
+label_key = "cc_l_cc_b"
+ruled = true
+name_key = "cc_n_cc_b"
+told = "mention"
+
+[[lanes]]
+id = "cc_c"
+label_key = "cc_l_cc_c"
+ruled = true
+name_key = "cc_n_cc_c"
+told = "mention"
+
+# The role's cards: the hands' and the cast lane's twin, each turning two stores into one.
+[[cards]]
+id = "cc_forge"
+presentation = "action"
+label_key = "cc_c_forge"
+upside_key = "cc_up_forge"
+work_s = 600
+inputs = [{ store = "cc_ore", items = 2 }, { store = "cc_wood", items = 1 }]
+outcome = { stores = [{ store = "cc_iron", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_cc_forge"
+lanes = ["cc_a", "cc_b", "cc_c"]
+kinds = []
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "cc_hammer_{lane}", value = 1 }]
+presentation = "action"
+label_key = "cc_c_forge"
+upside_key = "cc_up_forge"
+work_s = 1200
+inputs = [{ store = "cc_ore", items = 2 }, { store = "cc_wood", items = 1 }]
+outcome = { stores = [{ store = "cc_iron", items = 1 }] }
+
+# The run cards: what the one-off's lasting entry is on.
+[[cards]]
+id = "cc_run"
+presentation = "action"
+label_key = "cc_c_run"
+upside_key = "cc_up_run"
+work_s = 1000
+outcome = { stores = [{ store = "cc_load", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_cc_run"
+lanes = ["cc_a", "cc_b", "cc_c"]
+kinds = []
+presentation = "action"
+label_key = "cc_c_run"
+upside_key = "cc_up_run"
+work_s = 2000
+outcome = { stores = [{ store = "cc_load", items = 1 }] }
+
+# The tyres: a one-off for good, taking four iron.
+[[cards]]
+id = "cc_tyres"
+presentation = "action"
+label_key = "cc_c_tyres"
+upside_key = "cc_up_tyres"
+work_s = 600
+cap = 1
+inputs = [{ store = "cc_iron", items = 4 }]
+outcome = { modifiers = [
+  { target = "work", id = "cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
+  { target = "work", id = "cc_a_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
+  { target = "work", id = "cc_b_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
+  { target = "work", id = "cc_c_cc_run", kind = "mul_bp", amount_bp = 7500, source = "cc_tyres" },
+] }
+
+# The tries: three of them, the third opens the step below.
+[[cards]]
+id = "cc_try"
+presentation = "action"
+label_key = "cc_c_try"
+upside_key = "cc_up_try"
+work_s = 60
+cap = 3
+inputs = [{ store = "cc_ore", items = 1 }]
+outcome = { stores = [{ store = "cc_ash", items = 2 }] }
+
+# The step: its one require is the morning, so its face draws the countdown.
+[[cards]]
+id = "cc_step"
+presentation = "action"
+label_key = "cc_c_step"
+upside_key = "cc_up_step"
+work_s = 60
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "cc_clock", value = 12 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "cc_stepped" }] }
+
+[[triggers]]
+id = "cc_join_cc_a"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "cc_a_cc_forge" }, { unlock_kind = "card", id = "cc_a_cc_run" }], joins = [{ lane = "cc_a", mix = "town:main", card = "cc_a_cc_run", own_split = true }] }
+
+[[triggers]]
+id = "cc_join_cc_b"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "cc_b_cc_forge" }, { unlock_kind = "card", id = "cc_b_cc_run" }], joins = [{ lane = "cc_b", mix = "town:main", card = "cc_b_cc_run", own_split = true }] }
+
+[[triggers]]
+id = "cc_join_cc_c"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "cc_c_cc_forge" }, { unlock_kind = "card", id = "cc_c_cc_run" }], joins = [{ lane = "cc_c", mix = "town:main", card = "cc_c_cc_run", own_split = true }] }
+
+[[triggers]]
+id = "cc_open"
+when = { test = "after_time", value = 0 }
+outcome = { stores = [{ store = "cc_ore", items = 40 }, { store = "cc_wood", items = 40 }, { store = "cc_iron", items = 8 }], unlocks = [{ unlock_kind = "store", id = "cc_ore" }, { unlock_kind = "store", id = "cc_wood" }, { unlock_kind = "store", id = "cc_iron" }, { unlock_kind = "store", id = "cc_ash" }, { unlock_kind = "store", id = "cc_load" }, { unlock_kind = "action", id = "cc_clock" }, { unlock_kind = "action", id = "cc_dig" }, { unlock_kind = "card", id = "cc_forge" }, { unlock_kind = "card", id = "cc_run" }, { unlock_kind = "card", id = "cc_tyres" }, { unlock_kind = "card", id = "cc_try" }] }
+
+[[triggers]]
+id = "cc_cast"
+when = { test = "after_time", value = 1000 }
+outcome = { casts = [{ role = "cc_hammer", label_key = "cc_role", patterns = ["{lane}_cc_forge"] }] }
+
+[[triggers]]
+id = "cc_third"
+when = { test = "at_least", subject_kind = "card_count", id = "cc_try", value = 3 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "cc_step" }] }
+
+[[features]]
+id = "cc_stepped"
+
+[[people.came]]
+at_least = 1
+keys = ["cc_came_1", "cc_came_2", "cc_came_3", "cc_came_4", "cc_came_5", "cc_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["cc_went_1", "cc_went_2", "cc_went_3", "cc_went_4", "cc_went_5", "cc_went_6"]
+
+[text]
+cc_s_ore = "Ore"
+cc_s_wood = "Wood"
+cc_s_iron = "Iron"
+cc_s_ash = "Ash"
+cc_s_load = "Load"
+cc_s_clock = "Clock"
+cc_a_clock = "Clock"
+cc_a_dig = "Dig"
+cc_role = "Hammer"
+cc_l_cc_a = "A"
+cc_l_cc_b = "B"
+cc_l_cc_c = "C"
+cc_n_cc_a = "Aname"
+cc_n_cc_b = "Bname"
+cc_n_cc_c = "Cname"
+cc_c_forge = "Forge"
+cc_c_run = "Run"
+cc_c_tyres = "Tyres"
+cc_c_try = "Try"
+cc_c_step = "Step"
+cc_up_forge = "two stores into iron"
+cc_up_run = "the load comes in"
+cc_up_tyres = "the runs go faster for good"
+cc_up_try = "ore into ash"
+cc_up_step = "waits for the morning"
+cc_came_1 = "One more, way one."
+cc_came_2 = "One more, way two."
+cc_came_3 = "One more, way three."
+cc_came_4 = "One more, way four."
+cc_came_5 = "One more, way five."
+cc_came_6 = "One more, way six."
+cc_went_1 = "One fewer, way one."
+cc_went_2 = "One fewer, way two."
+cc_went_3 = "One fewer, way three."
+cc_went_4 = "One fewer, way four."
+cc_went_5 = "One fewer, way five."
+cc_went_6 = "One fewer, way six."

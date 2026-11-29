@@ -3,7 +3,7 @@
 // this browser asking first and then starting the page again.
 import { fakeDocument, install, type FakeEl } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
-import { fixtureDevices } from "../../../fixtures/devices";
+import { fixtureDevices } from "../../../fixtures/api/devices";
 import { ApiFailure, type GameApi } from "../../../src/api/api";
 import { dateOf } from "../../../src/game/page/format";
 import { Text } from "../../../src/game/page/text";

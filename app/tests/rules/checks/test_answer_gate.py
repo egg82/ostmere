@@ -1,5 +1,5 @@
-"""Every answer keeps a consequence (rules/checks/cards/answer_checks.py): the answers of an offer differ by a lasting part, and
-each role of a kinded offer names a tally; and every promise, an answer that queues the player's own work, is tested by
+"""Every answer keeps a consequence (rules/checks/cards/answer_checks.py): the answers of an offer differ by a lasting part, no
+answer is a one-off beside them (it leaves a lasting part, a join or work it opens), and each role of a kinded offer names a tally; and every promise, an answer that queues the player's own work, is tested by
 a dilemma offer (rules/checks/cards/promise_checks.py). What fails in the shipped content is held in tests/held/answers.json, per
 offer, kind or promise, and the list only shrinks: `python -m tests.rules.checks.test_answer_gate --write` (from app/) lowers it
 once one is fixed; never run it to let a new one through."""
@@ -12,7 +12,7 @@ import pytest
 from ashfall_app.engine import (
     QUANTITY_SCALE as Q, Rules, Save, StoreId, Unlock, UnlockKind, encode, new_save, rebase,
 )
-from ashfall_app.rules.checks.cards.answer_checks import check_tally_stores, unlasting_offers, untallied_kinds
+from ashfall_app.rules.checks.cards.answer_checks import check_tally_stores, one_off_answers, unlasting_offers, untallied_kinds
 from ashfall_app.rules.entries.entries import ModifierEntry, OutcomeEntry, UnlockEntry
 from ashfall_app.rules.entries.offer_entries import KindRoleEntry
 from ashfall_app.rules.checks.cards.promise_checks import unread_promises
@@ -28,6 +28,7 @@ def full() -> Opening:
 
 def ledger(o: Opening) -> Ledger:
     return tally([*((x, "answers do not differ") for x in unlasting_offers(o)),
+                  *((a, "answer is a one-off") for a in one_off_answers(o)),
                   *((k, "role names no tally") for k in untallied_kinds(o)),
                   *((p, "no dilemma tests the promise") for p in unread_promises(o))])
 
@@ -40,7 +41,7 @@ def content() -> Opening:
 def test_every_answer_differs_by_a_lasting_part_and_every_role_is_counted(content: Opening):
     assert len(content.offers) > 40 and content.offer_kinds, "checked almost no offers: the check is blind"
     found = problems(ledger(content), load(HELD), "give the answers a sourced modifier, an unlock something reads, "
-                     "or a role tally (rules/checks/cards/answer_checks.py); set a promise against something else in a dilemma "
+                     "a join, work to do or a role tally (rules/checks/cards/answer_checks.py); set a promise against something else in a dilemma "
                      "offer that `tests` it (rules/checks/cards/promise_checks.py)", "python -m tests.rules.checks.test_answer_gate --write")
     assert not found, "\n".join(found)
 
@@ -69,6 +70,28 @@ def test_an_echo_is_what_keeps_a_plain_answer_off_the_held_list(content: Opening
     stripped = content.model_copy(update={"offers": bare, "triggers": [t for t in content.triggers if not t.id.startswith("t_echo_")]})
     assert {"j_steps", "o_pelt", "j_steam_hole", "o_book"} <= set(unlasting_offers(stripped))
     assert not {"j_steps", "o_pelt", "j_steam_hole", "o_book"} & set(unlasting_offers(content))
+
+
+def with_answer(o: Opening, answer: str, outcome: OutcomeEntry) -> Opening:
+    """`o` with the one answer given `outcome` and no echo."""
+    offers = [x.model_copy(update={"answers": [a.model_copy(update={"outcome": outcome, "echo": None}) if a.id == answer else a
+                                               for a in x.answers]}) for x in o.offers]
+    return o.model_copy(update={"offers": offers})
+
+
+def test_an_answer_that_only_changes_stores_or_says_a_line_is_found_and_each_lasting_kind_is_not(content: Opening):
+    answers = [a for x in content.offers for a in x.answers]
+    store = next(a for a in answers if a.id == "o_rack_down").outcome
+    assert store.stores and one_off_answers(content) == []
+    plant = next(x for x in content.offers if x.id == "o_bank").answers[0].id
+    assert plant not in one_off_answers(content)
+    for outcome in (store, OutcomeEntry(line_keys=["l_x"]), OutcomeEntry()):
+        assert plant in one_off_answers(with_answer(content, plant, outcome))
+    lasting = {"modifier": next(a for a in answers if a.outcome.modifiers and not a.outcome.unlocks),
+               "join": next(a for a in answers if a.outcome.joins), "work": next(a for a in answers if a.outcome.queues),
+               "action": next(a for a in answers if any(u.unlock_kind == "action" for u in a.outcome.unlocks))}
+    for kind, a in lasting.items():
+        assert plant not in one_off_answers(with_answer(content, plant, a.outcome)), kind
 
 
 def without_tally(o: Opening, kind: str) -> Opening:

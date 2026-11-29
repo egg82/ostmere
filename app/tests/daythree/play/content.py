@@ -34,7 +34,8 @@ lane: drunk dry, the wall stops and dry wood runs short under a tap that takes i
 COMFORTS = tuple(CardId(c) for c in ("larder_floor", "rack_roof", "watch_fire", "clay_hearth", "wood_stack",
                                           "pot_shelf"))
 """The comforts, queued When ready a stage at a time (the hearth's courses among them: each waits on the last cure)."""
-ANSWERS = ((OfferId("o_stay"), AnswerId("o_stay_room")), (OfferId("o_bank"), AnswerId("o_bank_hers")))
+ANSWERS = ((OfferId("o_stay"), AnswerId("o_stay_room")), (OfferId("o_bank"), AnswerId("o_bank_hers")),
+           (OfferId("o_stay_fire"), AnswerId("o_stay_fire_bay")))
 ORDER_STORES = ("clay",)
 """Stores whose order card a route that takes rules sets once offered."""
 KEPT = (("stew", "stew", 9), ("dig_clay", "clay", 0))
