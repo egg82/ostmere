@@ -74,14 +74,14 @@ BUILDS: Mapping[str, tuple[str, ...]] = {
     "n6_posts": ("n6_posts",),
     "midden": ("midden_pit",),
     "road": ("road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2", "road_cloths"),
+    "pipe": ("pipe_trench", *(f"pipe_{n}" for n in range(1, 11))),
 }
 """Each build and the layers that are it: its states, its parts, what it carries."""
 
-NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift", "forge_pipe"})
+NO_SCENE: frozenset[str] = frozenset({"post_door", "post", "bind_book", "waystation", "lift"})
 """Builds (craft cards with a cap, app/tests/scene/test_scene_shown.py) the player makes that stand nowhere in the scene:
 `post` and `post_door` are out in the wood, and `waystation` and `lift` on the far hill, map stamps and not scene stamps
-(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `forge_pipe` runs up from under the far hill,
-and the scene draws the forge it feeds, not the pipe (week-six.md, Art); `bind_book` is a book handed to a person, which
+(content/team/week-four.md, week-five.md and week-six/week-six.md, Art); `bind_book` is a book handed to a person, which
 the journal shows, not the camp."""
 
 HELD_UNSHOWN: frozenset[str] = frozenset({"screen_fire"})
@@ -109,6 +109,7 @@ PELTS = "the layer is the pelt store's stock (`store:pelt`), shown while the sto
 TALLY = "the town's tally board: the content reads it again in a later chapter (`B12`), so it is not outgrown"
 PIT = "a dug pit stays dug: nothing in the content fills it"
 SNARES = "the snare line is worked all game: day sixteen's `reset_snares` sets it again"
+PIPE = "the pipe carries the seam's heat to the forge (B29), which nothing in the content takes down"
 KEPT: Mapping[str, str] = {
     "tally_board": TALLY,
     "midden": PIT,
@@ -118,6 +119,7 @@ KEPT: Mapping[str, str] = {
     "snare_2": SNARES,
     "snare_3": SNARES,
     "snare_4": SNARES,
+    "pipe": PIPE,
 }
 """Builds that stay up, and why."""
 
