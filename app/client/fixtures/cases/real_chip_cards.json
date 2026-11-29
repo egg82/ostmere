@@ -260,6 +260,20 @@
       "wounds": []
     },
     {
+      "card": "n1_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n1_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_warm_post",
       "makes": [],
       "takes": [
@@ -866,6 +880,20 @@
       "wounds": []
     },
     {
+      "card": "n2_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n2_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_warm_post",
       "makes": [],
       "takes": [
@@ -1268,6 +1296,20 @@
       "wounds": []
     },
     {
+      "card": "g_field_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_warm_post",
       "makes": [],
       "takes": [
@@ -1621,6 +1663,20 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n3_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -2555,6 +2611,20 @@
       "wounds": []
     },
     {
+      "card": "n5_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n5_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_warm_post",
       "makes": [],
       "takes": [
@@ -2997,6 +3067,20 @@
       "wounds": []
     },
     {
+      "card": "n7_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n7_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_warm_post",
       "makes": [],
       "takes": [
@@ -3413,6 +3497,20 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n6_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -4384,6 +4482,20 @@
       "wounds": []
     },
     {
+      "card": "n10_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n10_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_warm_post",
       "makes": [],
       "takes": [
@@ -4784,6 +4896,20 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n12_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -5192,6 +5318,20 @@
       "wounds": []
     },
     {
+      "card": "n8_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n8_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_warm_post",
       "makes": [],
       "takes": [
@@ -5592,6 +5732,20 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n9_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -6062,6 +6216,20 @@
       "wounds": []
     },
     {
+      "card": "n13_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n13_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_warm_post",
       "makes": [],
       "takes": [
@@ -6305,6 +6473,30 @@
       "wounds": []
     },
     {
+      "card": "g_road_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_road_quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_warm_post",
       "makes": [],
       "takes": [
@@ -6490,6 +6682,20 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n14_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -6698,6 +6904,20 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n15_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -6950,6 +7170,20 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n23_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -7737,6 +7971,69 @@
         "cord"
       ],
       "wounds": []
+    },
+    {
+      "card": "mining_camp",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "iron",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "go_to_elder",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "camp_oven",
+      "makes": [],
+      "takes": [
+        "clay"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "trade_warm",
+      "makes": [
+        "eel_oil",
+        "ruddle"
+      ],
+      "takes": [
+        "wraps_sewn",
+        "roots",
+        "clay"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n44_quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -8027,7 +8324,8 @@
         "clear_track",
         "bank_post",
         "dig_ore",
-        "fire_shaft"
+        "fire_shaft",
+        "quarry"
       ]
     },
     {
@@ -8094,7 +8392,8 @@
         "clear_track",
         "bank_post",
         "dig_ore",
-        "fire_shaft"
+        "fire_shaft",
+        "quarry"
       ]
     },
     {
@@ -9554,7 +9853,8 @@
     {
       "store": "ruddle",
       "made_by": [
-        "walk_deep"
+        "walk_deep",
+        "trade_warm"
       ]
     },
     {
@@ -9662,6 +9962,46 @@
     },
     {
       "store": "damp_end_left",
+      "made_by": []
+    },
+    {
+      "store": "knot_clock",
+      "made_by": []
+    },
+    {
+      "store": "seam_stone",
+      "made_by": [
+        "g_road_quarry",
+        "quarry",
+        "n44_quarry"
+      ]
+    },
+    {
+      "store": "camp_fought",
+      "made_by": []
+    },
+    {
+      "store": "camp_lost",
+      "made_by": []
+    },
+    {
+      "store": "eel_oil",
+      "made_by": [
+        "trade_warm"
+      ]
+    },
+    {
+      "store": "camp_ash_left",
+      "made_by": [
+        "go_to_elder"
+      ]
+    },
+    {
+      "store": "camp_ash",
+      "made_by": []
+    },
+    {
+      "store": "camp_clock",
       "made_by": []
     },
     {
@@ -9866,6 +10206,10 @@
     },
     {
       "store": "echo_j_door_sacking_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_camp_oven_no_clock",
       "made_by": []
     },
     {
