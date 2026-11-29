@@ -237,3 +237,13 @@ writer_day = Table(
     Column("spent", Integer, nullable=False),
     PrimaryKeyConstraint("day", "save_id"),
 )
+
+# Each save's count of the writer's earlier jobs per kind (writer/counts.py Draws): the k its next job of that kind
+# draws its lens and pool items at. Goes with its save.
+writer_draws = Table(
+    "writer_draws", metadata,
+    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("jobs", Integer, nullable=False),
+    PrimaryKeyConstraint("save_id", "kind"),
+)
