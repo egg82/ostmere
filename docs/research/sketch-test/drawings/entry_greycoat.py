@@ -14,7 +14,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 7))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 19)), "entry_greycoat", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 19)), "entries/entry_greycoat", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 K = 0.47
 t = lambda x, y: A(560 - K * x, K * y + 90.4)          # photo (facing right) -> page (facing left)

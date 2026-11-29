@@ -12,7 +12,7 @@ from journal import *
 
 SEED = int(os.environ.get("SEED", 37))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 66)), "entry_keeper", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 66)), "entries/entry_keeper", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 
