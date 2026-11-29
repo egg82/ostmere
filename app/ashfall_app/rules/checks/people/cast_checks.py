@@ -7,10 +7,11 @@ from typing import TYPE_CHECKING
 
 from ....engine import HANDS
 from ...casts import cast_outcomes, casts, role_features
-from ...entries.entries import ConditionEntry, UnlockEntry
+from ...entries.entries import UnlockEntry
 from ...refs import fail, outcomes
 from ..text.name_checks import SLOT
 from ..text.slot_checks import fixed_slots
+from .cast_after import after_owners
 
 if TYPE_CHECKING:
     from ...schema import Opening
@@ -48,7 +49,7 @@ def check_casts(o: "Opening") -> None:
 
 def check_cast_text(o: "Opening", key_fields: Iterable[tuple[str, str]]) -> None:
     """A text holding `{<role>}` belongs only to what a cast of the role comes before: the lines of the outcome that
-    casts it, a later label or an owner gated on one of the role's features."""
+    casts it, a later label, or an owner gated on one of the role's features or after the cast (cast_after.py)."""
     roles = role_features(o)
     if not roles:
         return
@@ -58,11 +59,6 @@ def check_cast_text(o: "Opening", key_fields: Iterable[tuple[str, str]]) -> None
         for slot in SLOT.findall(o.text.get(key, "")):
             if slot in roles and (where, key) not in allowed[slot]:
                 fail(f"text {key}", f"holds the slot {{{slot}}}, which can show before {slot} is cast (in {where})")
-
-
-def _reads(c: ConditionEntry, features: set[str]) -> bool:
-    return (c.subject_kind == "unlocked" and c.unlock_kind == "feature" and c.id in features
-            and c.test == "at_least" and c.value >= 1)
 
 
 def _names(u: UnlockEntry, features: set[str]) -> bool:
@@ -78,15 +74,5 @@ def _allowed(o: "Opening", role: str, features: set[str], fields: list[tuple[str
     for x in o.lanes:
         out |= {(f"lane {x.id}", lb.label_key) for lb in x.later_labels if _names(lb.after, features)}
     out |= {("town title", lb.label_key) for lb in o.town_later_labels if _names(lb.after, features)}
-    return out | _gated(o, features, fields)
-
-
-def _gated(o: "Opening", features: set[str], fields: list[tuple[str, str]]) -> set[tuple[str, str]]:
-    """Every text of an owner that holds only once one of `features` is unlocked, as the owners' texts are named."""
-    owners: set[str] = {f"card {c.id}" for c in o.cards if any(_reads(x, features) for x in c.requires)}
-    owners |= {f"trigger {t.id}" for t in o.triggers if any(_reads(x, features) for x in (t.when, *t.requires))}
-    owners |= {f"aim {a.id}" for a in o.aims if a.after is not None and _names(a.after, features)}
-    for x in o.offers:
-        if any(_reads(c, features) for c in (x.gate, *x.requires)):
-            owners |= {f"offer {x.id}", *(f"answer {a.id}" for a in x.answers)}
-    return {(w, k) for w, k in fields if w in owners}
+    owners = after_owners(o, role, features)
+    return out | {(w, k) for w, k in fields if w in owners}
