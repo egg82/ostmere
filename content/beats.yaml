@@ -806,7 +806,7 @@ day_forty_nine_night:
 # Day fifty: from the Drift's third turn (V1) through SL51, the snare line (V2, snare_line shown) and V3 to A53 and B34
 # (the week's star), which pays the day's near promise. Spec: content/team/week-eight/week-eight.md, "Day fifty". Ids
 # only. Kinds as day_two:. target_hour: game hours after B33 lands, typical route (the design's chain; the week-eight
-# simulator's CI plays replace it). B34's gate leaves out the arrivals count (day_fifty.toml says why).
+# simulator's CI plays replace it). B34's gate leaves out the arrivals count (D-307).
 day_fifty_near_promise: C-promise-52
 day_fifty:
   - {id: B33,  kind: ref,    visit: 48c, target_hour: 0}

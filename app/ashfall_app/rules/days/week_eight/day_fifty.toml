@@ -194,9 +194,8 @@ glows = true
 requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", value = 1016 }]
 
 # B34 at A53's finish: N9 joins as n43 with her own split and one card (D-285), the table feeds one more. Its cost is
-# trust. D-284's arrivals count is left out of the gate: half the count comes from offers' answers, which the finite check
-# counts for nothing (an offer left unanswered would hold B34 for good), and the count is met before the turn on every
-# route that answers them.
+# trust. Its gate is A53 and V1 (D-307, amending D-284): the arrivals count is left out, since half of it comes from
+# offers' answers, which the finite check counts for nothing, and it is met before the turn on every route.
 [[triggers]]
 id = "t_b34"
 when = { test = "at_least", subject_kind = "card_count", id = "walk_the_line", value = 1 }

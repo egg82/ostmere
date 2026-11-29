@@ -88,7 +88,7 @@ side beat on a clock, an ending offer, a region opened, and the week's night.
 
 **What changed from `spine.md` and `beats.yaml`, and why:**
 
-1. **B34's gate is A53, the arrivals count and V1** (D-284), not "45 arrivals + B30" alone. Both halves are met before
+1. **B34's gate is A53 and V1** (D-284, amended by D-307: the arrivals count is not read), not "45 arrivals + B30" alone. Both halves are met before
    the week opens on every route (arrivals reach 45 at O-fog, night 49; B30 landed on day 43), so without a hold B34 would
    fire on night 49. It is held by a morning (A53 ready at 1184 h, first light of day 50) after a line built from banked
    stores, as B30 was.
@@ -116,7 +116,7 @@ at 0 (`docs/adding-content.md`: a chip store drained while its pool still feeds 
 forty-three). No rule is retired: the player's rules on `ashed` and `foul_air` stay, unfired, until the Still returns.
 The post's cold (`post_ice`) is lasting and carries on.
 
-**2. B34 (D-284).** See the change above. The arrivals count stands in the gate as the spine's, and the snare line is its
+**2. B34 (D-284, D-307).** See the change above. The arrivals count is met before the turn and not read, and the snare line is its
 play half.
 
 **3. B35's outpost and the region's human threat (D-286, D-287).** The mining camp, the Warm raiders on it, and the watch
@@ -268,7 +268,7 @@ player's knot holds, which is the beat; the town's own snares stay week one's ca
 | V1 | 50a | 1176 h (`after_time` 4 233 600 s) | In the night the wind comes back, warm, off the far hill. By morning the roofs are grey with ash again and the fog is gone in an hour; the far hill's steam stands up straight and bends with the wind. | down · none · grim · none · PC · none · th-survive middle |
 | V2 | 50b | `drift_clock` ≥ 1011, once V1 | The wind has torn up the near snare runs and buried them. Lucy hands the player a coil of cord: the snares were always the player's job, because nobody else's hold. | up · none · wry · none · PC, N1 · none · th-past middle |
 | V3 | 50c | `snare_line` stage 2, once V2 | At first light there are tracks in the new ash along the line: two feet and a stick, stopping at every snare, and going on. | down · none · dread · none · PC · opens C-promise-52 · th-past middle |
-| B34 ★ | 50d | A53 finished, arrivals ≥ 45, V1 | As `spine.md`. At the last snare an old woman is crouched with her stick across her knees, tying the snare back where the wind knocked it loose, in the player's knot. She looks at the knot, then at the player's face, a long time, and says nothing. At the fire she asks Lucy for a place, and a hall, and people; from then on she works near the player. | as `beats.yaml` (down · no · warm · trust · N9, PC · advances C-promise-2 · th-past middle), and pays C-promise-52 |
+| B34 ★ | 50d | A53 finished, V1 (D-307) | As `spine.md`. At the last snare an old woman is crouched with her stick across her knees, tying the snare back where the wind knocked it loose, in the player's knot. She looks at the knot, then at the player's face, a long time, and says nothing. At the fire she asks Lucy for a place, and a hall, and people; from then on she works near the player. | as `beats.yaml` (down · no · warm · trust · N9, PC · advances C-promise-2 · th-past middle), and pays C-promise-52 |
 
 **Mechanically:** V1 is a trigger at 4 233 600 s (`season = true`) whose outcome unlocks `drift_three`, `drift_back`, the
 three drains, adds their pools, the track's cap entry and `j_door_sacking` on the countdown; two triggers on `still_left`
