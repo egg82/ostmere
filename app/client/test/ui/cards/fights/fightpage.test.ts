@@ -3,7 +3,7 @@
 // fight entries in the chronicle, never the strip. All of it off while the `combat` feature is.
 import { install } from "../../../fake-dom";
 import { testContext } from "../../../context";
-import { fightsStep } from "../../../../fixtures/fights";
+import { fightsStep } from "../../../../fixtures/game/cards/fights";
 import type { View } from "../../../../src/api/types";
 import { NewMarks } from "../../../../src/game/lessons/marks";
 import { Cards } from "../../../../src/ui/cards/cards";

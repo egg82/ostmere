@@ -5,7 +5,7 @@
 import { Catalog } from "../../../src/game/page/catalog";
 import { contentsOf, pagesOf, placeOf, SECTIONS, turnOf, type Page, type Reading, type Section } from "../../../src/game/book/journal";
 import { fixtureContent } from "../../../fixtures/content";
-import { journalStep, LONG_CREATURES, LONG_DAYS, LONG_DAYS_N, LONG_PLACES, LONG_READ, LONG_READ_TO, NOTE_B, NOTE_C, NOTES_A, NOTES_D, withJournal, withLongBook } from "../../../fixtures/journal";
+import { journalStep, LONG_CREATURES, LONG_DAYS, LONG_DAYS_N, LONG_PLACES, LONG_READ, LONG_READ_TO, NOTE_B, NOTE_C, NOTES_A, NOTES_D, withJournal, withLongBook } from "../../../fixtures/game/book/journal";
 import { expect, fire, rig, text } from "../../ui/book/journalrig";
 
 const EVERY = [...NOTES_D, ...NOTES_A, NOTE_C, NOTE_B];

@@ -2,7 +2,7 @@
 // rule tapping a person's lane, every card of another lane in play, the hands' included, and none of its own lane; on a
 // hands tap, a mix switch or no action yet, none. Each offer builds the one Running shape and reads back as itself.
 import { fixtureContent } from "../../../fixtures/content";
-import { townStep } from "../../../fixtures/town";
+import { townStep } from "../../../fixtures/game/town/town";
 import { Catalog } from "../../../src/game/page/catalog";
 import { subjectChoices } from "../../../src/game/condition/ruleoffers";
 import { buildSubject, readSubject, subjectKey, subjectWords } from "../../../src/game/condition/subjectrule";

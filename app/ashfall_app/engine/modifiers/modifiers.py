@@ -143,8 +143,9 @@ class RunKind(Enum):
     YIELDED = "yielded"
     """A mix card while the hands run a tap: 0/1, its share kept and shown (design/core/core.txt, "Lanes")."""
     WAITING = "waiting"
-    """A mix card whose requires do not all hold: 0/1, `condition_index` names the first unmet one; it runs again the
-    instant they hold (design/cards/cards.txt, "Requires in the mix")."""
+    """A card whose requires do not all hold, or that an open dilemma holds: 0/1, `condition_index` names the first
+    unmet requires (None for a hold alone); it runs again the instant they hold (design/cards/cards.txt, "Requires in the
+    mix"; design/offers/dilemma-holds.txt)."""
     GREYED = "greyed"
     """Every card of the active mix while it holds a completed card: 0/1 (design/cards/cards.txt, "Greyed mix")."""
     SPENT = "spent"

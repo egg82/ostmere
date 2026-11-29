@@ -1,7 +1,7 @@
 // An editor never shows beside a tab it does not belong to: it takes the card area while open, and the tab row stays
 // live (a phone's bottom bar), so a tap on another tab leaves it closed (a person's page from Camp, the mix's from Tasks).
 import { FakeEl, fakeDocument, install } from "../fake-dom";
-import { townStep } from "../../fixtures/town";
+import { townStep } from "../../fixtures/game/town/town";
 import { Catalog } from "../../src/game/page/catalog";
 import { Keeps } from "../../src/game/account/keeps";
 import { fixtureContent } from "../../fixtures/content";

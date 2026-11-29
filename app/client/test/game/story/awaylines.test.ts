@@ -6,7 +6,7 @@
 // (run2, V4): beats H7 and B3 and Camp level 6 land after the tired chip's first showing. Keys are the content's; the
 // texts here are placeholders.
 import { FakeEvent, fakeDocument, install } from "../../fake-dom";
-import { dayOneStep } from "../../../fixtures/dayone";
+import { dayOneStep } from "../../../fixtures/game/story/dayone";
 import { fixtureContent } from "../../../fixtures/content";
 import type { Content, LogLine, Step } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";

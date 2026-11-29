@@ -2,7 +2,7 @@
 // lane task's lane, and a lane's Town row carries a quiet dot while a task of it has not been in front of the player.
 import { fakeDocument, type FakeEl, install } from "../../fake-dom";
 import { TAUGHT, testContext } from "../../context";
-import { dayTwoStep } from "../../../fixtures/daytwo";
+import { dayTwoStep } from "../../../fixtures/game/story/daytwo";
 import type { View } from "../../../src/api/types";
 import { keepsOf } from "../../kept";
 import { el } from "../../../src/ui/dom";
