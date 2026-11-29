@@ -1,7 +1,7 @@
 """Days four to six as the routes play them (daythree/play/chapter.Later): which content step is which story id, read off a
 save, and each chapter's sinks, steps, shares and cures, on the rules day three loads (all the chapters in writing
 merged). Ids only (CLAUDE.md, "Never spoil the owner")."""
-from ashfall_app.engine import AfterTime, AnswerId, CardId, OfferId, Order, StoreId, TapCard, Unlock, UnlockKind
+from ashfall_app.engine import AfterTime, AnswerId, CardId, OfferId, Order, Save, StoreId, TapCard, Unlock, UnlockKind, units
 from tests.daythree.play import content as c3
 from tests.daythree.play.chapter import Cure, Landings, Later, Offer, Share
 from tests.dayone.player.sinks import Chapter, Trip
@@ -11,6 +11,7 @@ WOODSHED, HEARTH_STONES = CardId("woodshed"), CardId("hearth_stones")
 SPEAR, BEDDING = CardId("make_spear"), CardId("pelt_bedding")
 HUNT, SEW = CardId("hunt_wolf"), CardId("sew_wraps")
 DIG_BED, WINDBREAK = CardId("n3_dig_bed"), CardId("build_windbreak")
+MOSS, MOSS_STORE, MOSS_CAP = CardId("gather_moss"), StoreId("moss"), 2500
 
 FOUR = Landings(
     {"L1": ("t_morning_5",), "L2": ("t_sign",), "L3": ("t_shed_stack",), "SL8": ("t_his_watch",)},
@@ -46,6 +47,15 @@ def windbreak_rule() -> tuple[tuple[Unlock, Order] | Offer, ...]:
     return tuple(x for x in c3.order_cards(c3.opening3(), ("stones",)) if x[1].then == TapCard(WINDBREAK))
 
 
+def moss_gathered(save: Save) -> bool:
+    """The moss's last reach is paid (b7.toml, moss): gathering more buys nothing."""
+    return any(st.store == MOSS_STORE and st.segment.start_value >= units(MOSS_CAP) for st in save.stores)
+
+
+MOSS_SHARE = Share(MOSS, 400, moss_gathered)
+"""The hands' moss at a twenty-fifth of the mix from B7 until its last reach: its reaches heal the hunts' hurt faster."""
+
+
 def day_four() -> Later:
     return Later(
         start="B5", stop="B6",
@@ -74,7 +84,7 @@ def day_six() -> Later:
         order_cards=(*c3.order_cards(c3.opening3()), BED_RULE, *windbreak_rule(), *sew_rule()), keeps=c3.keeps(),
         landed=SIX.of, news=("A27", "G1", "A30", "G2", "SL12", "SL13", "SL14"),
         answers=((OfferId("o_pelt"), AnswerId("o_pelt_give")),),
-        shares=(Share(CardId("hunt_wolf"), 1500),), cures=(Cure(CardId("poultice"), HURT),))
+        shares=(Share(CardId("hunt_wolf"), 1500), MOSS_SHARE), cures=(Cure(CardId("poultice"), HURT),))
 
 
 def chapters() -> tuple[Later, ...]:

@@ -19,7 +19,7 @@ def served(shipped_opening: Opening, shipped_ruleset: ShippedRuleset) -> tuple[C
 
 
 STAKES = {"field_track": "track_laid", "sew_wraps": "wraps_sewn", "build_windbreak": "windbreak",
-          "stack_cordwood": "cordwood"}
+          "stack_cordwood": "cordwood", "gather_moss": "moss"}
 """Each card with the stake reach, by its hands' id, and the store it fills (its town copies fill the same)."""
 
 
