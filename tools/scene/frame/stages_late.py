@@ -124,6 +124,14 @@ def week_seven(s: dict[str, State]) -> None:
                                                "joined:n34", "joined:n35", "joined:n36", "joined:n37",
                                                "project:ask_old_man", "feature:holding_told"},
                                               still_clock=564, mend_clock=142, forge_clock=102, deep_clock=51, meals=700)
+    w8 = s["129_lesson"].then({"action:hold_clock", "feature:books_came", "joined:n31", "joined:n32", "joined:n33"},
+                              still_clock=568, mend_clock=146, forge_clock=106, deep_clock=55, hold_clock=4)
+    s["130_scribes"] = w8
+    s["131_floor_hot"] = w8.then({"feature:floor_hot", "feature:hold_6h"} | built("scriptorium", 2), still_clock=576,
+                                 mend_clock=154, forge_clock=114, deep_clock=63, hold_clock=12)
+    s["132_crack"] = s["131_floor_hot"].then(still_clock=582, mend_clock=160, forge_clock=120, deep_clock=69, hold_clock=20)
+    s["133_held"] = s["132_crack"].then({"feature:seam_held"}, still_clock=584, mend_clock=162, forge_clock=122,
+                                        deep_clock=71, hold_clock=22)
     # Day forty-five's P8 finished (day_forty_five.toml): the dry room's window lit at the hall's west end. The stages
     # between are the week's art item's.
     s["p8_dry_room"] = s["125_chamber"].then({"project:scriptorium"} | built("scriptorium", 10))

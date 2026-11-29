@@ -14,8 +14,9 @@ from cast.people_moments import ARRIVALS
 from draw.figures import from_behind
 from frame.output import Layer
 
-LESSON = "feature:holding_told&day"
-"""B31, at A50's finish, by day. Day forty-five's clock from B31 adds the `until` that ends it."""
+LESSON = "feature:holding_told&day&store:hold_clock@0..4"
+"""B31, at A50's finish, by day, until W8 four hours on (day_forty_five.toml `hold_clock`, hours since B31): a window in
+`when`, not an `until`, so the poses that step aside for it come back with it."""
 PLAYER_AT = FORGING_AT
 """The player's feet before the forge's left side, back to the camp and facing its fire: the smith's spot as it was
 lit. The reapers' row is close below the anvil's front, and a step further left meets the cook above."""

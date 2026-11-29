@@ -54,6 +54,7 @@
   "arcana",
   "b11",
   "bedesman_home",
+  "books_came",
   "bowl_found",
   "clear",
   "clear_two",
@@ -63,6 +64,7 @@
   "drift_two",
   "dusk_2",
   "family_joined",
+  "floor_hot",
   "fog_5",
   "forge_lit",
   "holding_told",
@@ -95,6 +97,7 @@
   "ridge",
   "ring_closed",
   "safety",
+  "seam_held",
   "sitter",
   "smith_n1",
   "smith_n10",
@@ -333,6 +336,9 @@
   "figure_n30_at_the_forge",
   "figure_n30_at_work",
   "figure_n30_reaping",
+  "figure_n31_at_the_hall_door",
+  "figure_n32_at_the_hall_door",
+  "figure_n33_at_the_hall_door",
   "figure_n3_ashing",
   "figure_n3_at_edge",
   "figure_n3_at_pot",
@@ -605,6 +611,9 @@
   "woodshed_3",
   "woodstack",
   "woodstack_ghost",
+  "yard_crack",
+  "yard_crack_light",
+  "yard_seam",
   "yard_tracks"
  ]
 }

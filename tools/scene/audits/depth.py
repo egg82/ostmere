@@ -30,6 +30,7 @@ FLAT = frozenset({
     "ashed_3", "pelt_pegged_1", "pelt_pegged_2", "gap_ring", "gap_ring_ghost", "watch_ring", "watch_ring_ghost",
     "cellar_1", "cellar_2", "cellar_3", "cellar_4", "road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2",
     "road_cloths", "yard_tracks", "horizon_steam", "horizon_lid", "stars_37", "stars_42", "pipe_trench", *(f"pipe_{n}" for n in range(1, 11)),
+    "yard_crack", "yard_seam",
 })
 """Lie on the ground or are the backdrop: drawn first, in manifest order, under everything that stands."""
 

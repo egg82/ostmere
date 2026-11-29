@@ -95,9 +95,9 @@ joins = [
   { lane = "n33", mix = "town:camp", card = "n33_sort_pages", own_split = true },
 ]
 whereabouts = [
-  { person = "n31", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
-  { person = "n32", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
-  { person = "n33", no_scene = "inside the hall at its dry end with the box, which the scene draws from outside" },
+  { person = "n31", layer = "figure_n31_at_the_hall_door" },
+  { person = "n32", layer = "figure_n32_at_the_hall_door" },
+  { person = "n33", layer = "figure_n33_at_the_hall_door" },
 ]
 modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_w8" }]
 
