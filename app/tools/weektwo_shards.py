@@ -88,6 +88,7 @@ SHARDS: dict[str, frozenset[str]] = {
     "fortyfour-whenever": frozenset({"fortyfour-whenever"}),
     "fortyfour": frozenset({"fortyfour"}),
     "fortyfour-typical-b": frozenset({"fortyfour-typical-b"}),
+    "fortyfour-typical-c": frozenset({"fortyfour-typical-c"}),
     "fortyfour-whenever-b": frozenset({"fortyfour-whenever-b"}),
     "makers-typical": frozenset({"makers-typical"}),
     "makers-sharp": frozenset({"makers-sharp"}),
@@ -101,7 +102,8 @@ NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp",
                           "thirtyeight-sharp", "thirtyeight", "thirtyeight-typical-b", "thirtyeight-whenever-b",
                           "thirtynine-sharp", "thirtynine", "thirtynine-typical-b", "thirtynine-whenever-b",
                           "fortythree-sharp", "fortythree", "fortythree-typical-b", "fortythree-whenever-b",
-                          "fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-whenever-b"})
+                          "fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-typical-c",
+                          "fortyfour-whenever-b"})
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
@@ -113,7 +115,8 @@ twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the sam
 thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
 on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling; a full run reads each chapter's own saved end (tests/weektwo/routes.py `own_end`), so a -b shard's readouts pay no build. Day thirty-six's,
 thirty-seven's, thirty-eight's, thirty-nine's, forty-three's and forty-four's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
-written content. The nightly
+written content; day forty-four's typical play is built a third time, in `fortyfour-typical-c`, for its three-day
+edge check (about 21 minutes each on run 46402263396's figures, against 33 in one). The nightly
 plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
 WHOLE_GAME = frozenset({"makers-typical", "makers-sharp", "makers-whenever"})

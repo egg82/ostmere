@@ -2,12 +2,9 @@
 only its own ground, the planted moment lands in slice 2's, and slice 2 read alone is played on from slice 1's end, not
 from the start. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from dataclasses import replace
-from types import SimpleNamespace
-from typing import cast
 
 from ashfall_app.engine import Save, new_save
 from tests.daythree.play.content import rules3
-from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo.chapters.weekseven.pastedge import PastEdge
 from tests.weektwo.chapters.weekseven.test_weektwo_fortyfour import PAST_EDGE_S, told, told_between
 
@@ -28,7 +25,6 @@ def test_a_moment_planted_in_the_second_slice_is_told_there_and_slice_two_alone_
     edge = PastEdge(start, step, PAST_EDGE_S, 3)
     assert edge.end(2).time == start.time + 2 * DAY_S
     assert stepped == [(start.time, start.time + DAY_S), (start.time + DAY_S, start.time + 2 * DAY_S)]
-    p = cast(DayTwoPlayer, SimpleNamespace(rules=r))
-    found = [told_between(edge.end(k - 1), edge.end(k), p) for k in (1, 2, 3)]
+    found = [told_between(edge.end(k - 1), edge.end(k), r) for k in (1, 2, 3)]
     assert found == [set(), {str(r.triggers[planted].id)}, set()]
     assert len(stepped) == 3

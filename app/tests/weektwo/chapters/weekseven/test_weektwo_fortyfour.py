@@ -10,7 +10,7 @@ from functools import cache
 
 import pytest
 
-from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Save, StoreValue, TriggerId, advance, value, view
+from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Rules, Save, StoreValue, TriggerId, advance, value, view
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.rules.schema import load_opening
 from tests.daythree.play.content import rules3
@@ -40,14 +40,16 @@ def told() -> frozenset[TriggerId]:
     return frozenset(TriggerId(t.id) for t in o.triggers if any(o.line_kinds.get(k) == "story" for k in t.outcome.line_keys))
 
 
-def told_between(before: Save, after: Save, p: DayTwoPlayer) -> set[str]:
-    """The triggers that tell a moment, fired between two saves of one play."""
-    ids = [t.id for t in p.rules.triggers]
+def told_between(before: Save, after: Save, rules: Rules) -> set[str]:
+    """The triggers that tell a moment, fired between two saves of one play under `rules`."""
+    ids = [t.id for t in rules.triggers]
     return {str(i) for i, a, b in zip(ids, before.fired, after.fired) if b and not a and i in told()}
 
 
-EDGE_SLICES = 3
-"""The edge check's span in slices, one test each: the whole span in one test outran pytest's ceiling on CI."""
+EDGE_SLICES, EDGE_SHARD = 3, "fortyfour-typical-c"
+"""The edge check's span in slices, one test each (the whole span in one test outran pytest's ceiling on CI), in a shard
+of their own with typical's play built first there: beside the chapter's other typical tests they outran the job's 30
+minutes."""
 _edges: dict[int, tuple[DayTwoPlayer, PastEdge]] = {}
 
 
@@ -69,7 +71,8 @@ def test_a_save_from_day_forty_threes_end_loads_under_day_forty_four_and_plays_o
     assert not fired(r.later, rules3(), "t_b31"), "t_b31 waits on the tries and A50, which nobody tapped"
 
 
-@pytest.mark.parametrize("fortyfour_route", built_in_b("fortyfour", FORTY_FOUR_PUSH_ROUTES), indirect=True)
+@pytest.mark.parametrize("fortyfour_route", [*built_in_b("fortyfour", FORTY_FOUR_PUSH_ROUTES), pytest.param(
+    "typical", id="typical-c", marks=pytest.mark.weektwo_shard(EDGE_SHARD))], indirect=True)
 def test_the_route_plays_day_forty_four_to_b31(fortyfour_route: Route):
     name, p = fortyfour_route
     assert p.stop_beat() == "B31" and "B31" in p.seen_at, f"{name} saw B31"
@@ -138,6 +141,7 @@ def test_the_lanes_sent_walk_with_the_hands(fortyfour_route: Route):
     assert [lane for lane in sent if completions(p.save, p.rules, CardId(f"{lane}_go_down")) < 1] == [], name
 
 
+@pytest.mark.weektwo_shard(EDGE_SHARD)
 @pytest.mark.parametrize("edge_slice", range(1, EDGE_SLICES + 1))
 @pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
 def test_nothing_past_b31_tells_another_moment(fortyfour_route: Route, edge_slice: int):
@@ -146,8 +150,8 @@ def test_nothing_past_b31_tells_another_moment(fortyfour_route: Route, edge_slic
     no second play-on: between B30's visit and B31's the same reading tells day forty-four's moments."""
     _, p = fortyfour_route
     edge = past_edge(p)
-    assert told_between(edge.end(edge_slice - 1), edge.end(edge_slice), p) == set(), edge_slice
-    assert {"t_w5", "t_w7", "t_b31"} <= told_between(v1.exit_save(p, verdicts.FORTY_THREE), p.save, p)
+    assert told_between(edge.end(edge_slice - 1), edge.end(edge_slice), p.rules) == set(), edge_slice
+    assert {"t_w5", "t_w7", "t_b31"} <= told_between(v1.exit_save(p, verdicts.FORTY_THREE), p.save, p.rules)
 
 
 def test_every_chip_shown_in_day_forty_four_has_a_cure(fortyfour_cures: list[str]):
