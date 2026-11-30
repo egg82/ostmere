@@ -1,12 +1,12 @@
 beats whenever (pace_scale 1): B11 day 11.22, target_day 12
-  away V42->V43: 2 ['trigger offer_o_door', 'trigger offer_o_family_gap']
-  away V43->V44: 4 ['trigger t_family_joins', 'trigger t_family_cuts', 'trigger t_family_windbreak', 'trigger t_family_wraps']
+  away V42->V43: 1 ['trigger offer_o_family_gap']
+  away V43->V44: 2 ['trigger t_family_joins', 'trigger t_family_groups']
   away V44->V45: 1 ['trigger t_count']
   away V45->V46: 0 []
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      27      11       0       5       1      25       2     71
-  2      24       7       2       3       0      15       2     53
+  1      28      12       0       5       1      25       3     74
+  2      25       7       2       3       0      15       2     54
   3      12       0       0       0       0       2       4     18
   4       7       0       0       0       0       0       3     10
-  5      25       5       0       0       0      76       0    106
+  5      27       5       0       0       0      79       0    111

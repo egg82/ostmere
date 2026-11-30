@@ -1,16 +1,16 @@
 chapter twelve: 12 visits on typical
-   V50 gap   3.2 h  spend 63  decide  1
-   V51 gap   9.2 h  spend 51  decide  2  [wait, 9 lines]
-   V52 gap   4.2 h  spend 58  decide  1  [wait, 5 lines]
-   V53 gap   3.2 h  spend 31  decide  2  [wait, 1 lines]
-   V54 gap   9.2 h  spend 74  decide  3  [wait, 2 lines]
-   V55 gap   4.2 h  spend 58  decide  0
-   V56 gap   3.2 h  spend 58  decide  1  [wait, 1 lines]
-   V57 gap   9.2 h  spend 82  decide  2
-   V58 gap   4.2 h  spend 81  decide  0
-   V59 gap   3.2 h  spend 82  decide  1
-   V60 gap   9.1 h  spend 37  decide  2
-   V61 gap   4.2 h  spend 81  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 512, decide 6; 8h+: 4 returns, spend 244, decide 9
-  cap loss at the end, away 8 h: damp_wood 24%, dry_wood 57%, roots 91%, stones 65%
-  cap loss at the end, away 24 h: damp_wood 24%, dry_wood 57%, roots 91%, smoked 12%, stones 65%, wraps_sewn 17%
+   V50 gap   3.2 h  spend 65  decide  2
+   V51 gap   9.2 h  spend 67  decide  3  [wait, 9 lines]
+   V52 gap   4.2 h  spend 31  decide  1  [wait, 6 lines]
+   V53 gap   3.2 h  spend 30  decide  1  [wait, 0 lines]
+   V54 gap   9.2 h  spend 75  decide  3
+   V55 gap   4.2 h  spend 75  decide  0
+   V56 gap   3.2 h  spend 83  decide  1
+   V57 gap   9.2 h  spend 83  decide  2
+   V58 gap   4.2 h  spend 83  decide  0
+   V59 gap   3.2 h  spend 74  decide  1
+   V60 gap   9.2 h  spend 47  decide  2  [wait, 0 lines]
+   V61 gap   4.1 h  spend 83  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 524, decide 6; 8h+: 4 returns, spend 272, decide 10
+  cap loss at the end, away 8 h: damp_wood 18%, dry_wood 38%, roots 70%, stones 44%
+  cap loss at the end, away 24 h: damp_wood 18%, dry_wood 44%, roots 75%, smoked 11%, stones 45%
