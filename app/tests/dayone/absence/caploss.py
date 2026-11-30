@@ -12,7 +12,8 @@ event (STORE_LIMIT), and so is a card's work running out, so a short lump stops 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from ashfall_app.engine import LedgerLine, Rules, Save, advance, value_at, view
+from ashfall_app.engine import LedgerLine, Rules, Save, advance, next_event, value_at
+from ashfall_app.engine.read.view import ledger
 
 ABSENCE_H = (8, 24, 72)
 """The absences the reports and the check read, in hours."""
@@ -63,9 +64,9 @@ def stretch(ledger: Sequence[LedgerLine], now: int, end: int, tally: Tally) -> N
 def run(save: Save, rules: Rules, until: int, tally: Tally) -> Save:
     """The save advanced to `until` with nobody deciding, counted event to event; returns the save at `until`."""
     while save.time < until:
-        read = view(save, rules)
-        end = until if read.next_event is None else min(read.next_event.time, until)
-        stretch(read.ledger, save.time, end, tally)
+        due = next_event(save, rules)
+        end = until if due is None else min(due.time, until)
+        stretch(ledger(save, rules), save.time, end, tally)
         save = advance(save, rules, end)
     return save
 
