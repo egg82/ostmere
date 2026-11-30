@@ -1051,7 +1051,8 @@ jobs:
         working-directory: app
         run: |
           PYTHONPATH=. python tools/chapter_saves.py --write unread
-          { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo EOF; } >> "$GITHUB_OUTPUT"
+          echo unread > "$ASHFALL_SAVES_ROOT/part-unread.txt"
+          { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo "$ASHFALL_SAVES_ROOT/part-unread.txt"; echo EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: chapter-saves-unread

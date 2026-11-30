@@ -5,7 +5,6 @@ import copy
 from pathlib import Path
 from typing import Any
 
-import pytest
 import yaml
 
 from tests.tools.test_ci_budget import CI, needs
@@ -195,7 +194,6 @@ def rooted(run: str) -> bool:
     return wrote >= 0 and ("part-" in listed or ("-newer" in listed and wrote < run.find("files<<EOF")))
 
 
-@pytest.mark.xfail(strict=True, reason="the unread part uploads one key's files alone, so they land at the root")
 def test_every_saves_upload_carries_a_file_at_the_saves_root_so_its_keys_land_in_their_directories():
     """upload-artifact roots an artifact at its files' deepest common directory, and the jobs after merge every
     chapter-saves-* artifact into the saves root: one key's files uploaded alone land at the root, where no chapter looks."""
