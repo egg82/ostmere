@@ -5,6 +5,7 @@ import copy
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
 from tests.tools.test_ci_budget import CI, needs
@@ -185,6 +186,28 @@ def test_the_newest_chapters_readings_run_in_parts_of_their_own_after_the_unread
     after = {span[0] for part in today.readings_unread for span in part.spans}
     assert unread and after == unread
     assert not unread & {span[0] for part in today.readings for span in part.spans}
+
+
+def rooted(run: str) -> bool:
+    """Whether a write step's `run` writes a file at the saves root and lists it among the files it uploads."""
+    wrote = run.find('"$ASHFALL_SAVES_ROOT/part-')
+    listed = run[run.find("files<<EOF"):]
+    return wrote >= 0 and ("part-" in listed or ("-newer" in listed and wrote < run.find("files<<EOF")))
+
+
+@pytest.mark.xfail(strict=True, reason="the unread part uploads one key's files alone, so they land at the root")
+def test_every_saves_upload_carries_a_file_at_the_saves_root_so_its_keys_land_in_their_directories():
+    """upload-artifact roots an artifact at its files' deepest common directory, and the jobs after merge every
+    chapter-saves-* artifact into the saves root: one key's files uploaded alone land at the root, where no chapter looks."""
+    found = []
+    for name, job in jobs().items():
+        steps = job.get("steps", [])
+        for step in steps:
+            if str(step.get("uses", "")).startswith("actions/upload-artifact") and \
+                    str((step.get("with") or {}).get("name", "")).startswith("chapter-saves-"):
+                found.append((name, rooted(next(s for s in steps if s.get("id") == "write")["run"])))
+    assert len(found) >= 5 and [name for name, ok in found if not ok] == []
+    assert not rooted('{ echo "files<<EOF"; python tools/chapter_saves.py --unread-files; echo EOF; }')
 
 
 def test_an_idle_leg_skips_every_step_of_the_shared_steps_and_the_check_sees_one_that_does_not():
