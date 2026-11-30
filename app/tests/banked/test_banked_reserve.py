@@ -1,7 +1,5 @@
 """The reserve rule beside another rule of the player's on the same store (tests/dayone/player/sinks.py, reserve_rule), on
 the fixture chapter with fights: a rule that refills the store acts first, a rule that does not keeps the reserve above it."""
-import pytest
-
 from ashfall_app.engine import AtMost, Order, SetOrders, StoreValue, TapCard, decide, new_save, units, view
 from tests.banked.chapter import COMFORT, FIGHTING, GATHER, HOUR, WOOD, rules
 from tests.dayone.player.sinks import reserve_rule
@@ -15,7 +13,6 @@ def beside(other: Order) -> Order | None:
     return reserve_rule(view(s, r), r, s, TRIP)
 
 
-@pytest.mark.xfail(strict=True, reason="the reserve is raised above a refill rule, so every refill switches the mix twice")
 def test_a_rule_that_refills_the_store_acts_before_the_reserve():
     refill = Order(AtMost(StoreValue(WOOD), units(5), units(10)), TapCard(GATHER))
     rule = beside(refill)
