@@ -120,12 +120,14 @@ def test_only_the_trackers_lane_has_its_go_down_card_held_back(fortyfour_route: 
     assert held == {f"{tracker}_go_down"}, name
 
 
-@pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
+@pytest.mark.parametrize("fortyfour_route", ["typical", "sharp", "whenever"], indirect=True)
 def test_the_lanes_sent_walk_with_the_hands(fortyfour_route: Route):
-    """Typical sends two lanes: each of their go-down cards ran, and the deep walks were walked."""
-    _, p = fortyfour_route
-    assert completions(p.save, p.rules, w7.WALK_DEEP) >= 1
-    assert all(completions(p.save, p.rules, CardId(f"{lane}_go_down")) >= 1 for lane in ("n5", "n6"))
+    """Each lane the route sends ran its go-down card (a card on a crew member's own lane never runs), and the deep walks
+    were walked."""
+    name, p = fortyfour_route
+    sent = [lane for _, lanes in w7.SENT if (lane := lanes.get(name)) is not None]
+    assert sent and completions(p.save, p.rules, w7.WALK_DEEP) >= 1, name
+    assert [lane for lane in sent if completions(p.save, p.rules, CardId(f"{lane}_go_down")) < 1] == [], name
 
 
 @pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
