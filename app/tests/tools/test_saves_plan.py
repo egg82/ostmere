@@ -9,7 +9,7 @@ import yaml
 
 from tests.tools.test_ci_budget import CI, needs
 from tests.weektwo import keys, rebased
-from tests.weektwo.routes import CHAPTERS, SAVED
+from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD
 from tools import saves_plan
 from tools.saves_plan import Plan, plan, problems
 
@@ -146,7 +146,8 @@ def test_a_link_starts_from_the_link_before_and_every_rank_has_a_leg():
 def test_each_readings_part_covers_a_chapters_steps_once_from_its_first_with_the_last_span_open():
     table = saves_plan.load()
     seen: dict[str, list[int]] = {}
-    for part in saves_plan.today().readings:
+    today = saves_plan.today()
+    for part in (*today.readings, *today.readings_unread):
         for chapter, first, after in part.spans:
             stop = after if after is not None else saves_plan.heavy_count(table, chapter)
             seen.setdefault(chapter, []).extend(range(first, stop))
@@ -162,7 +163,7 @@ def test_the_workflow_has_the_jobs_the_plan_feeds_and_gives_each_the_cap_the_pla
     ranks = [f"chapter-saves-link-{k}" for k in range(1, saves_plan.RANKS + 1)]
     assert all(name in found for name in ranks)
     assert not [n for n in found if n.startswith("chapter-saves-link-") and n not in ranks]
-    for name in (*ranks, "chapter-saves-rebased", "chapter-saves-readings"):
+    for name in (*ranks, "chapter-saves-rebased", "chapter-saves-readings", "chapter-saves-readings-unread"):
         assert found[name]["timeout-minutes"] == saves_plan.CAP_MIN, name
     for k, name in enumerate(ranks, 1):
         assert needs(found[name]) == ["saves-plan", *([ranks[k - 2]] if k > 1 else [])], name
@@ -171,9 +172,19 @@ def test_the_workflow_has_the_jobs_the_plan_feeds_and_gives_each_the_cap_the_pla
     for name in ("chapter-saves-rebased", "chapter-saves-readings"):
         assert needs(found[name]) == ["saves-plan", ranks[-1]], name
         assert "fromJSON(needs.saves-plan.outputs" in found[name]["strategy"]["matrix"]["part"]
-    assert {"rebased", "readings"} <= set(found["saves-plan"]["outputs"])
+    assert needs(found["chapter-saves-readings-unread"]) == ["saves-plan", "chapter-saves-unread"]
+    assert "outputs.readings_unread)" in found["chapter-saves-readings-unread"]["strategy"]["matrix"]["part"]
+    assert {"rebased", "readings", "readings_unread"} <= set(found["saves-plan"]["outputs"])
     for name in ("playthrough-week-two", "playthrough-week-one-saved", "publish-ends"):
-        assert ranks[-1] in needs(found[name]), name
+        assert ranks[-1] in needs(found[name]) and "chapter-saves-readings-unread" in needs(found[name]), name
+
+
+def test_the_newest_chapters_readings_run_in_parts_of_their_own_after_the_unread_part():
+    today = saves_plan.today()
+    unread = {c for c, names in UNREAD.items() if "typical" in names}
+    after = {span[0] for part in today.readings_unread for span in part.spans}
+    assert unread and after == unread
+    assert not unread & {span[0] for part in today.readings for span in part.spans}
 
 
 def test_an_idle_leg_skips_every_step_of_the_shared_steps_and_the_check_sees_one_that_does_not():

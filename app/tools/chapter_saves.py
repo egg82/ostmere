@@ -37,7 +37,7 @@ ROUTES = frozenset(name for names in SAVED.values() for name in names) - LINKED
 REBASED = {g.part: g.chapters for g in PLAN.rebased}
 """typical's rebased saves (ends.rebased_path), by part: each chapter's save, replayed from the decisions of typical's
 saved end at it, so a part needs typical's ends and not typical's play from the start."""
-READINGS = {r.part: r.spans for r in PLAN.readings}
+READINGS = {r.part: r.spans for r in (*PLAN.readings, *PLAN.readings_unread)}
 UNREAD_PART = "unread"
 """The ends of the chapters no later chapter plays on from (routes.UNREAD), which no link writes: the newest chapter's,
 which the design reads. The part plays each on from the saved end of the chapter before it."""
@@ -169,9 +169,13 @@ def write_rebased(name: str) -> None:
 
 
 def typical_through(chapter: str) -> DayTwoPlayer:
-    """typical's play through `chapter` from its saved end, else (the last chapter's end is saved by no route) on from the
-    saved end of the chapter before: the play without replaying the chapters before."""
-    if "typical" in SAVED.get(chapter, ()):
+    """typical's play through `chapter` from its saved end: a link's, or the unread part's for the newest chapter (its
+    readings parts run after that part), else on from the saved end of the chapter before: the play without replaying
+    the chapters before."""
+    unread = "typical" in UNREAD.get(chapter, ()) and ends.player_path(chapter, "typical").exists()
+    print(f"event=chapter_saves.typical_end chapter={chapter} "
+          f"from={'saved' if 'typical' in SAVED.get(chapter, ()) else 'unread' if unread else 'played'}", flush=True)
+    if "typical" in SAVED.get(chapter, ()) or unread:
         return ends.load(chapter, "typical", laters(chapter, "typical"))
     before = frozen(ends.load(BEFORE[chapter], "typical", laters(BEFORE[chapter], "typical")))
     return play_on(before, laters(chapter, "typical"))
