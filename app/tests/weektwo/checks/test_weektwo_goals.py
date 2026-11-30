@@ -84,11 +84,15 @@ def _beat(found: list[Met], trigger: str) -> Met:
 @pytest.mark.parametrize("fortyfour_route", ["whenever"], indirect=True)
 def test_a_line_only_trigger_is_the_only_gate_the_walk_leaves_out(fortyfour_route: tuple[str, DayTwoPlayer],
                                                                   monkeypatch: pytest.MonkeyPatch):
-    """The control: unmarked, the same trigger is a gate the walk counts, and with no step starting it, unjudged."""
+    """The control: unmarked, the same trigger is a gate the walk counts, and with no step starting it, unjudged. Only a
+    trigger that fired in the play can be counted: one of a pair keyed to two answers fires on one route only."""
     _, p = fortyfour_route
     o = walk_module.content()
     marked = [t.id for t in o.triggers if t.line_only]
     assert marked and not {m.trigger for m in walk(p.history, p.rules)} & set(marked)
+    end = p.history[-1][0]
+    fired = {str(t.id) for t, on in zip(p.rules.triggers, end.fired) if on} & set(marked)
+    assert fired, "no marked trigger fired in the play: the control checks nothing"
     unmarked = o.model_copy(update={"triggers": [t.model_copy(update={"line_only": False}) for t in o.triggers]})
     monkeypatch.setattr(walk_module, "content", lambda: unmarked)
-    assert set(marked) <= {m.trigger for m in walk(p.history, p.rules)}
+    assert fired <= {m.trigger for m in walk(p.history, p.rules)}
