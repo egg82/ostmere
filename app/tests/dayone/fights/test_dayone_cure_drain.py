@@ -2,8 +2,6 @@
 that drains the store: tapped whenever ready, it starts within the window, and the chip is off within as many of its
 completions as the store's level at the check takes at its drain, the store's own fall counting. Each way the drain
 cannot get there fails."""
-import pytest
-
 from ashfall_app.engine import (
     ActionId, Amount, AtLeast, CardDef, CardId, ChipDef, ChipId, Flow, Outcome, PacingCurve, Rules, SkillDef, SkillId,
     StandingDef, StoreDef, StoreId, StoreValue, Unlock, UnlockKind, new_save, view,
@@ -41,7 +39,6 @@ def cured(rules: Rules) -> bool:
     return cures.cured(save, rules, v, HURT)
 
 
-@pytest.mark.xfail(strict=True, reason="the gate reads only a cure that clears the chip within its window")
 def test_a_card_draining_the_chips_store_cures_it_by_its_completions():
     assert cured(world())
 
@@ -54,7 +51,6 @@ def test_a_store_refilled_faster_than_the_drain_takes_it_is_not_cured():
     assert not cured(world(refill=60))
 
 
-@pytest.mark.xfail(strict=True, reason="the gate reads only a cure that clears the chip within its window")
 def test_a_drain_that_cannot_start_within_the_window_does_not_cure_the_chip():
     assert cured(world(dig_s=60))
     assert not cured(world(dig_s=1200))

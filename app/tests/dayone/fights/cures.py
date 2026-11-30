@@ -5,7 +5,11 @@ the save must see the chip clear within CURE_S, either with nobody acting (a rul
 or by one card on the panel that puts the chip's store up (its completion adds to it, its lines make it, or it unlocks
 a standing action that makes it): tapped whenever it is ready, with whatever ready card makes a store it is short of
 tapped while it is not. A capped card whose own completion count a trigger adds the store at cures by its stages
-instead: the fork starts its next stage within CURE_S and the chip is off by the completion that trigger counts. A chip whose content marks it no_cure (chip_entries.ChipEntry) is not checked.
+instead: the fork starts its next stage within CURE_S and the chip is off by the completion that trigger counts. A card
+that drains the store a chip shows while high cures by its draws: tapped whenever ready, the fork starts it within CURE_S
+and the chip is off within ceil(level / draw) of its completions, the level read at the check and the store's own fall
+counting toward it (docs/decisions/simulator.md, "Every bad state has a cure in reach": something to do about it).
+A chip whose content marks it no_cure (chip_entries.ChipEntry) is not checked.
 
 Problems name the chip, the minute of play and ids only (CLAUDE.md, "Never spoil the owner")."""
 from collections.abc import Callable, Iterator
@@ -56,6 +60,7 @@ def cured(save: Save, rules: Rules, v: View, chip: str) -> bool:
     deadline = save.time + CURE_S
     store = _store(rules, chip)
     return any(_clears(save, rules, chip, deadline, c.card) or _staged(save, rules, chip, deadline, c.card, store)
+               or _drawn(save, rules, chip, deadline, c.card, store)
                for c in v.cards if cures_chip(rules, c.card, ChipId(chip)) and tappable(rules, c.card)) \
         or _clears(save, rules, chip, deadline, None)
 
@@ -111,11 +116,28 @@ def _staged(save: Save, rules: Rules, chip: str, deadline: int, card: CardId, st
     count = count_stores(rules, _card(rules, card)).get(store)
     if _card(rules, card).cap is None or count is None:
         return False
+    return _plan(save, rules, chip, deadline, card, lambda s: completions(s, rules, card) >= count)
+
+
+def _drawn(save: Save, rules: Rules, chip: str, deadline: int, card: CardId, store: str) -> bool:
+    """A `card` draining `store`: tapped whenever ready, it is started by `deadline`, and the chip is off within as many of
+    its completions as the store's level now takes at its draw."""
+    draw = sum(a.quantity for a in _card(rules, card).drains if str(a.store) == store)
+    if draw <= 0:
+        return False
+    allowed = -(-value(save, rules, StoreId(store), save.time) // draw)
+    done = completions(save, rules, card)
+    return _plan(save, rules, chip, deadline, card, lambda s: completions(s, rules, card) - done >= allowed)
+
+
+def _plan(save: Save, rules: Rules, chip: str, deadline: int, card: CardId, spent: Callable[[Save], bool]) -> bool:
+    """Whether `chip` goes off playing on with `card` tapped whenever its lane is free, the card started by `deadline`,
+    before `spent` holds."""
     started = False
     for _ in range(STAGE_STEPS):
         if not _shown(save, rules, chip):
             return True
-        if completions(save, rules, card) >= count:
+        if spent(save):
             return False
         if not _running(save, card):
             save = act(save, rules, card)
