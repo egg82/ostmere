@@ -8,7 +8,9 @@ band checks'. The edge check is day forty-four's. Ids only (CLAUDE.md, "Never sp
 from dataclasses import replace
 import pytest
 
-from ashfall_app.engine import CardId, ChipId, Order, Save, Segment, StoreId, TapCard, advance, units, value
+from ashfall_app.engine import (
+    CardId, ChipId, Order, Save, Segment, StoreId, TapCard, advance, encode, rebase, units, value,
+)
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.engine.unlocks.gates import shown_chips, store_cap
 from tests.daythree.play.content import rules3
@@ -40,10 +42,14 @@ def drained_rules(s: Save) -> list[Order]:
     return [o for o in s.orders if isinstance(o.then, TapCard) and o.then.card in DRAINED_CURES]
 
 
-def banked(s: Save) -> Save:
-    """`s` with the four leftovers at their caps, as on a route that left the Clear's chores undone."""
-    return replace(s, stores=tuple(replace(x, segment=Segment(s.time, units(LEFTOVERS[x.store]), 0))
+def banked(r: Rebased) -> Save:
+    """The save at day thirty-nine's end with the four leftovers at their caps, as on a route that left the Clear's chores
+    undone, loaded under today's rules. Banked before the load: a save past the turn meets W1 at load, and banked after,
+    the leftovers would refill behind triggers that already saw them spent."""
+    s = r.before
+    full = replace(s, stores=tuple(replace(x, segment=Segment(s.time, units(LEFTOVERS[x.store]), 0))
                                    if x.store in LEFTOVERS else x for x in s.stores))
+    return rebase(encode(full, rules39()), rules3())
 
 
 def test_a_save_from_day_thirty_nines_end_loads_under_day_forty_three_and_plays_on(rebased_thirtynine: Rebased):
@@ -55,7 +61,7 @@ def test_a_save_from_day_thirty_nines_end_loads_under_day_forty_three_and_plays_
 
 def test_the_turn_drains_the_four_leftovers_inside_the_hour_and_neither_chip_shows_after(rebased_thirtynine: Rebased):
     r, rules = rebased_thirtynine, rules3()
-    full = banked(r.loaded)
+    full = banked(r)
     assert all(value(full, rules, store, full.time) == units(cap) for store, cap in LEFTOVERS.items())
     for at in (advance(full, rules, drained_by(full)), advance(full, rules, r.later.time)):
         for store in LEFTOVERS:
@@ -66,7 +72,7 @@ def test_the_turn_drains_the_four_leftovers_inside_the_hour_and_neither_chip_sho
 
 def test_the_rules_on_the_drained_chips_stay_and_fire_nothing(rebased_thirtynine: Rebased):
     r, rules = rebased_thirtynine, rules3()
-    full = banked(r.loaded)
+    full = banked(r)
     kept = drained_rules(full)
     assert kept, "typical wrote a rule on a drained chip in week six (the control)"
     drained = advance(full, rules, drained_by(full))

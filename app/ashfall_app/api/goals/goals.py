@@ -7,14 +7,15 @@ from ...rules.goals import GoalDef
 from .. import convert
 from . import goal_models as g
 
-_PAUSED = 2**62
-"""Sorts a clock with no time (a store it waits on is dry) after every clock with one."""
+_STOPPED = -1
+"""Stands for a stopped clock in `clocks`, sorting before every time."""
 
 
 def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) -> list[g.Goal]:
     """Every store, card and skill an open story beat waits on that is in play, at its lowest target, in content order;
-    a require on an unlock waits on what the earliest trigger giving it waits on. Then the soonest clock with a time,
-    else one stopped on a dry store it waits on, with the unlocked stores that keep each clock landing then moving.
+    a require on an unlock waits on what the earliest trigger giving it waits on. Then one clock: the first stopped one
+    (the player can start it: a dry store it waits on, or a store no standing action moves) ahead of any running
+    clock, else the soonest with a time, with the unlocked stores that keep each clock landing then moving.
     Open: unfired, with each require held or given by an unfired trigger (engine pending)."""
     pend = {str(p.trigger): p for p in e.pending(save, rules, defs.keys())}
     givers = _givers(rules, pend)
@@ -27,9 +28,9 @@ def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) 
         p = pend.get(t.id)
         if p is None:
             continue
-        for d, at in _parts(t, p, givers, defs):
+        for d, at, held in _parts(t, p, givers, defs):
             if d.kind == "clock":
-                clocks += [(at, d)] if at is not None else [(_PAUSED, d)] if stopped(save, rules, d) else []
+                clocks += [(at, d)] if at is not None else [(_STOPPED, d)] if stopped(save, rules, d, held) else []
             elif _shown(d, in_play, skills):
                 held = work.get((d.kind, d.subject))
                 work[(d.kind, d.subject)] = d if held is None or d.target < held.target else held
@@ -42,24 +43,25 @@ def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) 
     return out + [g.Goal(kind=g.GoalKind.CLOCK, store=None if counted is None else counted.count, card=None, skill=None,
                          target=0 if counted is None else counted.target,
                          value=None if counted is None else _segment(save, rules, str(counted.count)),
-                         at=None if at == _PAUSED else at, feeds=list(fed))]
+                         at=None if at == _STOPPED else at, feeds=list(fed), stopped=at == _STOPPED)]
 
 
 def _segment(save: e.Save, rules: e.Rules, store: str) -> g.Segment:
     return convert.segment(e.segment(save, rules, e.StoreId(store)))
 
 
-def stopped(save: e.Save, rules: e.Rules, d: GoalDef) -> bool:
-    """A clock with no time is stopped, not unstarted, when a store that keeps it moving is dry."""
-    return any(e.segment(save, rules, e.StoreId(s)).start_value == 0 for s in d.fed_by)
+def stopped(save: e.Save, rules: e.Rules, d: GoalDef, held: bool) -> bool:
+    """A clock with no time is stopped, not unstarted, when a store that keeps it moving is dry, or when it waits on a
+    store and nothing but that store stands in its way (`held`)."""
+    return (d.on_store and held) or any(e.segment(save, rules, e.StoreId(s)).start_value == 0 for s in d.fed_by)
 
 
 def _parts(t: e.TriggerDef, p: e.Pending, givers: Mapping[e.Unlock, list[e.Pending]],
-           defs: Mapping[str, GoalDef]) -> list[tuple[GoalDef, int | None]]:
+           defs: Mapping[str, GoalDef]) -> list[tuple[GoalDef, int | None, bool]]:
     """The beat's own condition, and for a require on an unlock it lacks, what the earliest open trigger giving that
     unlock waits on (one step: the giver's own condition)."""
     own = defs.get(t.id)
-    out: list[tuple[GoalDef, int | None]] = [] if own is None else [(own, p.at)]
+    out: list[tuple[GoalDef, int | None, bool]] = [] if own is None else [(own, p.at, p.held)]
     if p.held:
         return out
     for c in t.requires:
@@ -69,7 +71,7 @@ def _parts(t: e.TriggerDef, p: e.Pending, givers: Mapping[e.Unlock, list[e.Pendi
         if given:
             q = min(given, key=lambda x: x.at if x.at is not None else 2**62)
             d = defs.get(q.trigger)
-            out += [] if d is None else [(d, q.at)]
+            out += [] if d is None else [(d, q.at, q.held)]
     return out
 
 
@@ -96,13 +98,13 @@ def _goal(save: e.Save, rules: e.Rules, d: GoalDef) -> g.Goal:
     if d.kind == "store" and d.subject is not None:
         seg = convert.segment(e.segment(save, rules, e.StoreId(d.subject)))
         return g.Goal(kind=g.GoalKind.STORE, store=d.subject, card=None, skill=None, target=d.target, value=seg, at=None,
-                      feeds=[])
+                      feeds=[], stopped=False)
     if d.kind == "fight" and d.tally is not None:
         seg = convert.segment(e.segment(save, rules, e.StoreId(d.tally)))
         return g.Goal(kind=g.GoalKind.FIGHT, store=d.tally, card=d.subject, skill=None, target=d.target, value=seg, at=None,
-                      feeds=[])
+                      feeds=[], stopped=False)
     if d.kind == "level":
         return g.Goal(kind=g.GoalKind.LEVEL, store=None, card=None, skill=d.subject, target=d.target, value=None, at=None,
-                      feeds=[])
+                      feeds=[], stopped=False)
     return g.Goal(kind=g.GoalKind.CARD, store=None, card=d.subject, skill=None, target=d.target, value=None, at=None,
-                  feeds=[])
+                  feeds=[], stopped=False)
