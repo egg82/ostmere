@@ -12,8 +12,7 @@ day thirty-one, its day-thirty-one end under day thirty-three, its day-thirty-th
 day-thirty-six end under day thirty-seven, its day-thirty-seven end under day thirty-eight, its
 day-thirty-eight end under day thirty-nine, its day-thirty-nine end under day forty-three and its
 day-forty-three end under day forty-four;
-`chapter_end` a chapter's play
-beside its saved end and `rebased_inputs` a saved rebased save's stamped inputs beside today's (ends.py). A test reading
+`rebased_inputs` a saved rebased save's stamped inputs beside today's (ends.py). A test reading
 one is marked playthrough."""
 from collections import Counter
 from collections.abc import Generator
@@ -35,14 +34,14 @@ from tests.worth import stints
 from tests.weektwo import routes
 from tests.weektwo.rebased import Rebased
 from tests.weektwo.routes import (
-    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, replayed, saved_end, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
+    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
 
 EIGHT_PLAYS = frozenset({"eight_route", "eight_counts", "week_part", "two_am_eight_run", "nine_route", "nine_counts",
                          "nine_marks", "eight_marks", "two_am_nine_run", "week_days", "rebased_eight", "eleven_route",
                          "eleven_counts", "two_am_eleven_run", "rebased_nine", "twelve_route",
                          "twelve_counts", "two_am_twelve_run", "rebased_eleven", "rebased_twelve",
-                         "twelve_cures", "twelve_ladder", "eleven_marks", "twelve_marks", "chapter_end", "rebased_inputs",
+                         "twelve_cures", "twelve_ladder", "eleven_marks", "twelve_marks", "rebased_inputs",
                          "fifteen_route", "fifteen_counts", "two_am_fifteen_run", "fifteen_cures",
                          "fifteen_marks", "fifteen_worth", "fifteen_stints", "sixteen_route", "sixteen_counts", "two_am_sixteen_run",
                          "sixteen_cures", "sixteen_marks", "rebased_fifteen", "eighteen_route", "eighteen_counts",
@@ -116,7 +115,7 @@ def play_of(item: pytest.Item) -> tuple[str, str] | None:
         chapter = next((c for c in CHAPTERS if c in name.split("_")), None)
         if name in ROUTE_PLAYS or name == "twelve_ladder":
             return name.split("_")[0], params[name]
-        if name in ("week_days", "chapter_end"):
+        if name == "week_days":
             return params[name]
         if name == "week_part":
             return params[name][0], "typical"
@@ -170,7 +169,7 @@ def keep_shard(config: pytest.Config, items: list[pytest.Item]) -> None:
         items[:] = [i for i in items if id(i) not in gone]
 
 
-FULL_RUN_ONLY = frozenset({f"{c}_counts" for c in CHAPTERS} | {"week_part", "chapter_end", "rebased_inputs"} | set(AFTER))
+FULL_RUN_ONLY = frozenset({f"{c}_counts" for c in CHAPTERS} | {"week_part", "rebased_inputs"} | set(AFTER))
 """The fixtures that read what only the full run writes: a chapter's own saved end, its heavy-step readings and its
 rebased save, all under keys a changed chapter does not have yet."""
 
@@ -347,14 +346,6 @@ def twelve_cures() -> list[str]:
     """The cures gate over typical's play from B11's landing: every chip shown has a cure on offer."""
     p = twelve("typical")
     return cures.uncured(p, p.landed_at["B11"])
-
-
-@pytest.fixture(scope="session")
-def chapter_end(request: pytest.FixtureRequest) -> tuple[str, DayTwoPlayer, DayTwoPlayer]:
-    """(chapter, route): the chapter played on the route from the saved end before it, and its own saved end, loaded in
-    setup. The route's fixtures read that saved end (routes.from_saved), so this is the one play of the chapter."""
-    chapter, name = request.param
-    return f"{chapter} on {name}", replayed(chapter, name), saved_end(chapter, name)
 
 
 @pytest.fixture(scope="session")

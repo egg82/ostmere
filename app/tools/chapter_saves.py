@@ -11,7 +11,8 @@ typical route's heavy-step readings (tools/saves_plan.py plans their parts).
 
 A chapter's directory is named by its key (tests/weektwo/keys.py), so a change to what the chapter's play depends on is a
 new directory and no save outlives it, while a chapter before the change keeps its own.
-CI builds each part in a job of its own (it starts from the saves the last nightly cached, and writes only the chapters whose key is new), since no route's plays and no reading
+CI builds each part in a job of its own (it starts from the saves the last nightly cached, and writes only the chapters whose key is new; a link plays its kept
+ends again and fails on one that differs, so a cache hit costs what a write does), since no route's plays and no reading
 need another; the rebased parts read typical's saved ends, so they run once typical's part has, and a chain too long for
 one job is written in links, each after the one before. Which chapters make a link, a rebased group or a readings part is
 planned from each chapter's measured cost (tools/saves_plan.py). Locally, run it to make week two's job fast.
@@ -84,7 +85,8 @@ def write(parts: frozenset[str] = ALL) -> int:
         return 2
     write_ends(parts & ROUTES)
     for name in (n for n in LINKS if n in parts):
-        write_link(name)
+        if not write_link(name):
+            return 1
     for name in sorted(parts & frozenset(REBASED)):
         write_rebased(name)
     for name in sorted(parts & frozenset(READINGS)):
@@ -124,23 +126,42 @@ def frozen(p: DayTwoPlayer) -> DayTwoPlayer:
     return p
 
 
-def write_link(name: str) -> None:
+def write_link(name: str) -> bool:
     """Link `name`'s ends: played from the start for the first link, else on from the saved end before its first. An end
-    already saved under today's key is loaded, not played, so only the chapters after a change replay."""
+    already saved under today's key is played again and held to the play (`recheck`): the week-two tests read it as the
+    chapter's play (tests/weektwo/routes.py `own_end`), and the key covers only the inputs it names. False, with the
+    link stopped, at the first end that differs."""
     route = LINKS[name].route
     p: DayTwoPlayer | None = None
     for chapter in link_chapters(name):
         started = time.process_time()
-        if present(ends.player_path(chapter, route)):
-            p = ends.load(chapter, route, laters(chapter, route))
-            continue
+        kept = present(ends.player_path(chapter, route))
         if chapter == "week1":
-            p = played(chapter, route)
+            p = ends.load(chapter, route, laters(chapter, route)) if kept else played(chapter, route)
         else:
             if p is None:
                 p = frozen(ends.load(BEFORE[chapter], route, laters(BEFORE[chapter], route)))
             p = play_on(p, laters(chapter, route))
-        write_end(chapter, route, p, started)
+        if not kept:
+            write_end(chapter, route, p, started)
+        elif chapter != "week1" and not recheck(chapter, route, p, started, time.process_time() - started):
+            return False
+    return True
+
+
+def recheck(chapter: str, route: str, p: DayTwoPlayer, started: float, play_s: float) -> bool:
+    """Whether `p`, the chapter just played on the route (in `play_s`), is the end saved for it (ends.differs); logged
+    either way, `cpu_s` with the load and the comparison. That costs less than the write a fresh end pays instead (day
+    thirty-nine sharp's end, locally: 9 s to load and 4 s to compare, 20 s to dump), so the table's figure for a written
+    end (tools/ci_costs.py) covers a recheck, which counts as the same end. Week one's saved ends are held to week one's
+    own play elsewhere (tests/weekone_saved)."""
+    stale = ends.differs(p, ends.load(chapter, route, laters(chapter, route)))
+    print(f"event=chapter_saves.recheck chapter={chapter} route={route} cpu_s={time.process_time() - started:.1f} "
+          f"play_s={play_s:.1f} same={0 if stale else 1}", flush=True)
+    if stale:
+        print(f"event=chapter_saves.stale chapter={chapter} route={route} differs={','.join(stale)} rewrite={ends.REWRITE!r}",
+              file=sys.stderr, flush=True)
+    return not stale
 
 
 def unread_files() -> list[Path]:
