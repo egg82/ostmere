@@ -40,10 +40,11 @@ def test_the_shipped_file_loads_and_its_rules_are_valid():
 
 
 @pytest.fixture(scope="module")
-def two_loads() -> tuple[Rules, Rules]:
-    """The shipped file loaded and converted twice, independently: the second load bypasses tests/content_cache.py,
-    which would hand back a deep copy of the first."""
-    return to_rules(load_opening()), to_rules(content_cache.real_load_opening())
+def two_loads(shipped_opening: Opening) -> tuple[Rules, Rules]:
+    """The shipped file loaded and converted twice, independently: the session's load, and a second that bypasses
+    tests/content_cache.py, which would hand back a deep copy of the first. to_rules is pure, so the session's opening
+    needs no copy of its own."""
+    return to_rules(shipped_opening), to_rules(content_cache.real_load_opening())
 
 
 def test_the_same_file_gives_equal_rules_and_one_digest(two_loads: tuple[Rules, Rules]):

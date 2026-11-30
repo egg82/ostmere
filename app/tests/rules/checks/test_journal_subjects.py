@@ -49,6 +49,8 @@ PLANTS = (
      (('id = "t_dig" }', 'id = "t_rest" }'),)),
     ("a person subject for a mention person", "subject t_s_q1_came: its source, lane t_q2 joined, is not a cause",
      (('id = "t_q1", way = "joined"', 'id = "t_q2", way = "joined"'),)),
+    ("a person subject for a way the person never moves", "subject t_s_q1_went: its source, lane t_q1 left, is not a cause",
+     (('leaves = [{ lane = "t_q1" }]', 'leaves = []'),)),
     ("a crowd for a way no mention person moves", "subject t_s_came: its source, mentions left, is not a cause",
      (('source_kind = "mentions", way = "joined"', 'source_kind = "mentions", way = "left"'),)),
     ("a trigger source with a way", "subject t_s_storm: a trigger source names an id",

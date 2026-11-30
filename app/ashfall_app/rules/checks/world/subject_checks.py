@@ -29,8 +29,9 @@ CATCHUP_KINDS = frozenset({"beat", "person", "routine"})
 
 def check_subjects(o: "Opening") -> None:
     sources: dict[tuple[str, str | None, str | None], str] = {}
+    written = _Written(o)
     for s in o.subjects:
-        _check_source(o, s)
+        _check_source(o, s, written)
         key = (s.source.source_kind, s.source.id, s.source.way)
         if key in sources:
             fail(f"subject {s.id}", f"feeds from {_named(s.source)}, as subject {sources[key]} does")
@@ -39,14 +40,14 @@ def check_subjects(o: "Opening") -> None:
     _check_people(o, set(sources))
 
 
-def _check_source(o: "Opening", s: "SubjectEntry") -> None:
+def _check_source(o: "Opening", s: "SubjectEntry", written: "_Written") -> None:
     src, where = s.source, f"subject {s.id}"
     names_id, names_way, words = SHAPES[src.source_kind]
     if (src.id is not None, src.way is not None) != (names_id, names_way):
         fail(where, f"a {src.source_kind} source names {words}")
     if (s.kind == "person") != (src.source_kind == "lane") or (s.kind == "crowd") != (src.source_kind == "mentions"):
         fail(where, "only a person feeds from a lane's coming or going, and only a crowd from a way's mentions")
-    if not _writes(o, src):
+    if not written.writes(src):
         fail(where, f"its source, {_named(src)}, is not a cause the content writes {_kept_words(o, src)}")
 
 
@@ -54,17 +55,26 @@ def _named(src: "SourceEntry") -> str:
     return " ".join(x for x in (src.source_kind, src.id, src.way) if x is not None)
 
 
-def _writes(o: "Opening", src: "SourceEntry") -> bool:
-    """Whether the content writes a line the save keeps for this cause: an authored trigger or a card with lines of its
-    own (`engine.loop.work.written_by`: not its fight's won and lost lines, which the page draws), a `line` person moved that
-    way, a mention person moved that way."""
-    if src.source_kind == "trigger":
-        return any(t.id == src.id and t.outcome.line_keys for t in o.triggers)
-    if src.source_kind == "card":
-        return any(c.id == src.id and (c.line_keys or c.outcome.line_keys or c.finished.line_keys) for c in o.cards)
-    if src.source_kind == "lane":
-        return src.id in told(o, "line") and any(m == (src.way, src.id) for _, out in outcomes(o) for m in moves(out))
-    return any(way == src.way for way, _ in mention_keys(o).values())
+class _Written:
+    """The causes the content writes a line the save keeps for, gathered once per Opening: an authored trigger or a card
+    with lines of its own (`engine.loop.work.written_by`: not its fight's won and lost lines, which the page draws), a
+    `line` person moved that way, a mention person moved that way."""
+
+    def __init__(self, o: "Opening") -> None:
+        self.triggers = {t.id for t in o.triggers if t.outcome.line_keys}
+        self.cards = {c.id for c in o.cards if c.line_keys or c.outcome.line_keys or c.finished.line_keys}
+        line = told(o, "line")
+        self.lanes = {(way, lane) for _, out in outcomes(o) for way, lane in moves(out) if lane in line}
+        self.mention_ways = {way for way, _ in mention_keys(o).values()}
+
+    def writes(self, src: "SourceEntry") -> bool:
+        if src.source_kind == "trigger":
+            return src.id in self.triggers
+        if src.source_kind == "card":
+            return src.id in self.cards
+        if src.source_kind == "lane":
+            return (src.way, src.id) in self.lanes
+        return src.way in self.mention_ways
 
 
 def _kept_words(o: "Opening", src: "SourceEntry") -> str:

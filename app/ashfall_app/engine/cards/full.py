@@ -27,6 +27,13 @@ def is_full_pause(rules: Rules, pause: Pause) -> bool:
     return card is not None and pause.store in card_makes(card)
 
 
+def refusing_pause(save: Save, rules: Rules, card: CardId) -> Pause | None:
+    """The dry pause that refuses a tap of `card`: it holds the card until its store is back at resume_at. A full pause
+    holds no tap."""
+    pause = next((p for p in save.pauses if p.runner == card), None)
+    return pause if pause is not None and not is_full_pause(rules, pause) else None
+
+
 def resume_level(save: Save, rules: Rules, card: CardDef, store: StoreId) -> int:
     """The store's cap now less one completion of the card's outcome on it: a full pause lifts once that much is room."""
     return max(0, store_cap(save, rules, store) - lump_amount(save, rules, card, RateRef(card.id, FlowKind.MAKE, store)))

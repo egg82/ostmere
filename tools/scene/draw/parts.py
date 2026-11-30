@@ -213,10 +213,14 @@ FLICKER = 0.22
 """How far the fire's light dips as it flickers, as a share of its alpha (the page varies it; the art is steady)."""
 
 
+FIRELIGHT = (150, 78, 26)
+"""The fire's light, which a fire's glow and a room lit by one share."""
+
+
 def firelight(strength: float) -> Image.Image:
     """Warm light thrown by the fire, for a screen blend; the fireback's is a second, smaller one on top."""
     mask = kit.radial((W, H), FIRE, 4.2 * T, int(255 * strength), 0, squash=0.8)
-    light = Image.new("RGBA", (W, H), (150, 78, 26, 255))
+    light = Image.new("RGBA", (W, H), (*FIRELIGHT, 255))
     light.putalpha(mask)
     return light
 
