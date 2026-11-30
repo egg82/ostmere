@@ -13,7 +13,6 @@ from ashfall_app.engine import (
     CardView, LedgerLine, Mix, MixId, OfferId, Order, QueueEntry, Rules, Save, SaveMix, SetOrders, SetQueue, StoreId,
     HANDS, TOWN_PREFIX, RunBy, StoreValue, SwitchMix, TapCard, Verb, View, advance, decide, value_at, view,
 )
-from ashfall_app.engine.loop.sides import makes
 from ashfall_app.engine.read.view import lane_bars, ledger
 from tests.dayone.player.policy import Move, lane_free
 
@@ -463,17 +462,14 @@ def reserve_rule(v: View, rules: Rules, save: Save, trip: Trip) -> Order | None:
     """The rule the page builds for "Under n {supply}, until m" (client game/condition/storerule.ts, buildRule), running the
     trip's reserve mix. n is the most one of `reserve_for` takes of the supply a completion, in whole items rounded up,
     or an item over the highest level another rule of the player's comes on under the store, if higher: the reserve
-    keeps the store above it, so the two never fight over the store. A rule that taps a card making the supply is no
-    such rule: it refills the store, so the reserve stays under it and switches only when the refill falls behind,
-    not at every refill. m is the page's default, halfway from n to the line's cap. None while the line is too small
-    for a band above n."""
+    keeps the store above it, so the two never fight over the store. m is the page's default, halfway from n to the
+    line's cap. None while the line is too small for a band above n."""
     line = next((ln for ln in v.ledger if ln.store == trip.supply), None)
     asks = [a.quantity for c in rules.cards if c.id in trip.reserve_for for a in c.inputs if a.store == trip.supply]
     if line is None or not asks:
         return None
     others = [o.when.value // QUANTITY_SCALE + 1 for o in save.orders
-              if isinstance(o.when, AtMost) and o.when.subject == StoreValue(trip.supply) and o.then != SwitchMix(reserve_mix_id(trip))
-              and not (isinstance(o.then, TapCard) and trip.supply in makes(rules, o.then.card))]
+              if isinstance(o.when, AtMost) and o.when.subject == StoreValue(trip.supply) and o.then != SwitchMix(reserve_mix_id(trip))]
     n, cap = max([-(-max(asks) // QUANTITY_SCALE), *others]), line.cap // QUANTITY_SCALE
     if cap <= n:
         return None
