@@ -17,10 +17,13 @@ thirty-nine's day thirty-eight's copied at B28's, day forty-three's, week seven'
 X15's, and day forty-four's day forty-three's copied at B30's.
 Each chapter plays on from the saved end of the one before (ends.py) where the route's is saved and the saves are present, so a session plays each
 chapter once and week one not at all; where the chapter's own end is saved under today's key, the play is that end, read
-and not played (`own_end`), and test_weektwo_saved.py replays the chapter against it (`replayed`); `played` is the same
+and not played (`own_end`), and the chapter-saves link job that keeps it replays the chapter against it; `played` is the same
 chain from the start, which the saved ends are written from."""
 import copy
 from functools import cache
+
+import pytest
+from _pytest.mark import ParameterSet
 
 from tests.daythree.play.chapter import Later
 from tests.daytwo.play.player import DayTwoPlayer
@@ -77,6 +80,14 @@ FORTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 FORTY_FOUR_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-four's, the same."""
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
+
+
+def built_in_b(chapter: str, routes: tuple[str, ...]) -> list[str | ParameterSet]:
+    """`routes`, then typical and whenever again in the chapter's -b shards (tools/weektwo_shards.py), for a chapter that
+    is played, not read (`own_end`: the newest, UNREAD): a route's test there runs first (conftest `played_first`) and
+    pays the build alone, so no readout's setup carries it on top of its own under the 600 s ceiling."""
+    return [*routes, *(pytest.param(r, id=f"{r}-b", marks=pytest.mark.weektwo_shard(f"{chapter}-{r}-b"))
+                       for r in ("typical", "whenever"))]
 
 
 def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
@@ -175,14 +186,15 @@ def start(chapter: str, name: str, seed: int) -> DayTwoPlayer:
 
 @cache
 def replayed(chapter: str, name: str, seed: int = 0) -> DayTwoPlayer:
-    """`chapter` played on from `start`: what test_weektwo_saved.py holds the chapter's own saved end to."""
+    """`chapter` played on from `start`, as the link job that writes or rechecks its saved end plays it."""
     refuse_hidden_play(chapter, name)
     return play_on(start(chapter, name, seed), laters(chapter, name))
 
 
 def own_end(chapter: str, name: str, seed: int) -> bool:
     """Whether the play through `chapter` is its own saved end: seed 0, a route SAVED there, saved under today's key (not
-    a base's, ends.BASE_KEYS). test_weektwo_saved.py checks each such end against `replayed` in the full run."""
+    a base's, ends.BASE_KEYS). The link job that keeps such an end plays the chapter again and fails if they differ
+    (tools/chapter_saves.py `recheck`)."""
     return seed == 0 and name in SAVED.get(chapter, ()) and ends.key(chapter) == keys.key(chapter) \
         and ends.manifest(chapter).exists() and ends.player_path(chapter, name).exists()
 
