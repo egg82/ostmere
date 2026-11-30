@@ -22,6 +22,7 @@ from tests.weekfive.reads import cast_lane
 from tests.weekone import verdicts as v1
 from tests.weektwo import verdicts
 from tests.weektwo import weekseven as w7
+from tests.weektwo.chapters.weekseven.pastedge import PastEdge
 from tests.weektwo.rebased import Rebased, fired, rules43
 from tests.weektwo.routes import FORTY_FOUR_PUSH_ROUTES
 
@@ -45,9 +46,16 @@ def told_between(before: Save, after: Save, p: DayTwoPlayer) -> set[str]:
     return {str(i) for i, a, b in zip(ids, before.fired, after.fired) if b and not a and i in told()}
 
 
-def told_after(save: Save, p: DayTwoPlayer) -> set[str]:
-    """The triggers that tell a moment, fired in PAST_EDGE_S of `save` played on with nobody deciding."""
-    return told_between(save, advance(save, p.rules, save.time + PAST_EDGE_S), p)
+EDGE_SLICES = 3
+"""The edge check's span in slices, one test each: the whole span in one test outran pytest's ceiling on CI."""
+_edges: dict[int, tuple[DayTwoPlayer, PastEdge]] = {}
+
+
+def past_edge(p: DayTwoPlayer) -> PastEdge:
+    """`p`'s last save played on PAST_EDGE_S with nobody deciding, in EDGE_SLICES slices the slice tests of one play share."""
+    if id(p) not in _edges:
+        _edges[id(p)] = (p, PastEdge(p.save, lambda s, t: advance(s, p.rules, t), PAST_EDGE_S, EDGE_SLICES))
+    return _edges[id(p)][1]
 
 
 def answered(p: DayTwoPlayer, offer: str) -> str | None:
@@ -130,13 +138,15 @@ def test_the_lanes_sent_walk_with_the_hands(fortyfour_route: Route):
     assert [lane for lane in sent if completions(p.save, p.rules, CardId(f"{lane}_go_down")) < 1] == [], name
 
 
+@pytest.mark.parametrize("edge_slice", range(1, EDGE_SLICES + 1))
 @pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
-def test_nothing_past_b31_tells_another_moment(fortyfour_route: Route):
+def test_nothing_past_b31_tells_another_moment(fortyfour_route: Route, edge_slice: int):
     """Played on three days from B31's visit with nobody deciding, no trigger with a story line fires: the end card is the
-    last thing written. The control, read from the route's own play with no second play-on: between B30's visit and B31's
-    the same reading tells day forty-four's moments."""
+    last thing written. One slice of the three days a test (past_edge). The control, read from the route's own play with
+    no second play-on: between B30's visit and B31's the same reading tells day forty-four's moments."""
     _, p = fortyfour_route
-    assert told_after(p.save, p) == set()
+    edge = past_edge(p)
+    assert told_between(edge.end(edge_slice - 1), edge.end(edge_slice), p) == set(), edge_slice
     assert {"t_w5", "t_w7", "t_b31"} <= told_between(v1.exit_save(p, verdicts.FORTY_THREE), p.save, p)
 
 
