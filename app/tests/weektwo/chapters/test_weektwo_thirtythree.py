@@ -15,7 +15,7 @@ from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import weekfive as w5
 from tests.weektwo.rebased import Rebased, fired, rules31
-from tests.weektwo.routes import THIRTY_THREE_PUSH_ROUTES
+from tests.weektwo.routes import THIRTY_THREE_PUSH_ROUTES, built_in_b
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
@@ -28,7 +28,7 @@ def test_a_save_from_day_thirty_ones_end_loads_under_day_thirty_three_and_plays_
     assert not fired(r.later, rules3(), "t_b25"), "t_b25 waits on A44, which nobody tapped"
 
 
-@pytest.mark.parametrize("thirtythree_route", THIRTY_THREE_PUSH_ROUTES, indirect=True)
+@pytest.mark.parametrize("thirtythree_route", built_in_b("thirtythree", THIRTY_THREE_PUSH_ROUTES), indirect=True)
 def test_the_route_plays_day_thirty_three_to_y15(thirtythree_route: Route):
     name, p = thirtythree_route
     assert p.stop_beat() == "Y15" and "Y15" in p.seen_at, f"{name} saw Y15"
