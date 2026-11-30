@@ -1,6 +1,11 @@
 """A crew's copy of a town card unlocks with the card's person copies (rules/groups.py, with_crew_unlocks), not at the
 next join: an outcome that unlocks a person's copy of a town card also unlocks every crew copy of it that exists in its
 chapter, and a join hands a crew no copy before its person copies are unlocked."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 from ashfall_app.rules.entries.entries import OutcomeEntry
@@ -104,3 +109,17 @@ def test_a_join_hands_a_crew_the_copies_whose_person_copies_unlocked_before_it_w
                 if c not in cards_of(out):
                     missing.setdefault(where, []).append(c)
     assert checked and not missing, missing
+
+
+SCRIPT = ("from ashfall_app.engine.savefile.codec import rules_digest\n"
+          "from ashfall_app.rules.schema import load_opening, to_rules\n"
+          "print(rules_digest(to_rules(load_opening())))")
+
+
+def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed():
+    """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order."""
+    app = Path(__file__).resolve().parents[4]
+    runs = [subprocess.Popen([sys.executable, "-c", SCRIPT], cwd=app, stdout=subprocess.PIPE, text=True,
+                             env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))) for seed in ("1", "2", "3")]
+    digests = {r.communicate(timeout=120)[0].strip() for r in runs}
+    assert len(digests) == 1 and "" not in digests, digests

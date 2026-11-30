@@ -130,7 +130,7 @@ def with_crew_unlocks(o: "Opening", earlier: "Opening") -> "Opening":
         have = {u.id for u in x.unlocks if u.unlock_kind == "card"}
         groups = {group_of[m] for m in [j.lane for j in x.joins if not j.own_split] + [m.lane for m in x.marks if not m.own_split]
                   if m in group_of}
-        want = [c for p in have for c in crew_of.get(p, ())] + [c for c in sorted(reached) if lane_of[c] in groups]
+        want = [c for u in x.unlocks if u.unlock_kind == "card" for c in crew_of.get(u.id, ())] + [c for c in sorted(reached) if lane_of[c] in groups]
         added = [UnlockEntry(unlock_kind="card", id=c) for c in dict.fromkeys(want) if c not in have]
         return x.model_copy(update={"unlocks": [*x.unlocks, *added]}) if added else x
 
