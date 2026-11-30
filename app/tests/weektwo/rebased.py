@@ -2,7 +2,7 @@
 (docs/design/weeks/week-two-plan.md, item 13: "a save rebased from each earlier chapter's end loads and plays on"). The save is
 the route's own: its save at the end of the saved chapter before (CHECKPOINT) with what the rules without the next
 chapter lack dropped, then its decisions after that replayed under those rules to the end of the visit the chapter's
-last beat is seen in, each verb applied as it was (a verb that no longer fits fails the replay); the first chapter's
+last beat is seen in, each verb applied as it was (a tap the old rules refuse is skipped, counted and logged; any other verb that no longer fits fails the replay); the first chapter's
 decisions are replayed from the start. Each chapter's end is under the shipped chapters without the ones after it (day
 nineteen's without days twenty-two and twenty-three, day twenty-two's without day twenty-three). A replay so costs one
 chapter's decisions, however deep the chapter. Where content after the chapter acts before the checkpoint (a rule that
@@ -10,7 +10,7 @@ applies from early on), its effects on what the chapter's rules share stay in th
 is the old build's shape but not, there, a fresh old-build player's numbers. The replay is written once, by
 tools/chapter_saves.py, and the tests read it back (from_saved, ends.py). Ids only (CLAUDE.md, "Never spoil the
 owner")."""
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cache
 from hashlib import sha256
@@ -18,9 +18,10 @@ from inspect import getsource
 from pathlib import Path
 
 from ashfall_app.engine import (
-    AnswerOffer, AtLeast, AtMost, Order, Rules, Save, SetOrders, StateFormatError, StoreValue, TapCard, TriggerId, Verb,
+    AnswerOffer, AtLeast, AtMost, CardId, Order, Rules, Save, SetOrders, StateFormatError, StoreValue, TapCard, TriggerId, Verb,
     advance, decide, decode, encode, new_save, rebase, verb_to_json,
 )
+from ashfall_app.engine.loop.work import tappable
 from ashfall_app.engine.savefile.codec import Json, canonical
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import (
@@ -88,18 +89,32 @@ def as_then(verb: Verb, rules: Rules) -> Verb | None:
     return SetOrders(tuple(o for o in verb.orders if known(o, rules))) if isinstance(verb, SetOrders) else verb
 
 
-def replayed(p: DayTwoPlayer, until: int, rules: Rules, start: Save | None = None) -> Save:
-    """`p`'s decisions after `start` (from the start when None) applied at their times under `rules` (as_then), then
-    advanced to `until`."""
+@dataclass(frozen=True)
+class Replay:
+    save: Save
+    """The save after the decisions, advanced to the end."""
+    skipped: tuple[tuple[int, CardId], ...]
+    """The player taps the old rules refuse, as (time, card): skipped, as an old-build player's refused tap changes nothing."""
+
+
+def replayed(decisions: Sequence[tuple[int, object, Verb]], until: int, rules: Rules, start: Save | None = None) -> Replay:
+    """The decisions after `start` (from the start when None) applied at their times under `rules` (as_then), then
+    advanced to `until`. A tap `rules` refuse at its time (an order of theirs took the lane a moment before the full
+    rules' did) is skipped and returned in `skipped`."""
     s = new_save(rules) if start is None else start
-    for at, _, verb in p.decisions:
+    skipped: list[tuple[int, CardId]] = []
+    for at, _, verb in decisions:
         if at > until:
             break
         if start is not None and at <= start.time:
             continue
         if (then := as_then(verb, rules)) is not None:
-            s = decide(advance(s, rules, at), rules, at, then)
-    return advance(s, rules, until)
+            s = advance(s, rules, at)
+            if isinstance(then, TapCard) and not tappable(s, rules, then.card):
+                skipped.append((at, then.card))
+                continue
+            s = decide(s, rules, at, then)
+    return Replay(advance(s, rules, until), tuple(skipped))
 
 
 def loaded_on(before: Save, old: Rules) -> Rebased:
@@ -407,7 +422,11 @@ def written(chapter: str, p: DayTwoPlayer) -> ends.SavedRebased:
     end, old, at = ENDS[chapter](p), OLD[chapter](), checkpoint(chapter, p)
     text = None if at is None else encode(at, p.rules)
     start = None if text is None else rebase(text, old)
-    return ends.SavedRebased(inputs(p, end, text), encode(replayed(p, end, old, start), old))
+    replay = replayed(p.decisions, end, old, start)
+    for at, card in replay.skipped:
+        print(f"event=rebased.skipped chapter={chapter} card={card} t={at}", flush=True)
+    print(f"event=rebased.replayed chapter={chapter} skipped={len(replay.skipped)}", flush=True)
+    return ends.SavedRebased(inputs(p, end, text), encode(replay.save, old))
 
 
 def from_saved(chapter: str) -> Rebased:

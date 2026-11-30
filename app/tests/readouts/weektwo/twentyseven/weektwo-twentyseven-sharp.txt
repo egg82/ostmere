@@ -1,32 +1,32 @@
 beats sharp: no beat from B5 reached (pace_scale 1)
   away V242->V243: 0 []
-  away V243->V244: 1 ['trigger t_board']
+  away V243->V244: 2 ['trigger t_board', 'trigger t_y1']
   away V244->V245: 0 []
-  away V245->V246: 0 []
+  away V245->V246: 1 ['trigger t_post_prints']
   away V246->V247: 0 []
   away V247->V248: 0 []
-  away V248->V249: 1 ['trigger t_names_given']
-days after week one's 6 with no arrival but lines: []
+  away V248->V249: 3 ['trigger t_names_given', 'trigger t_pin', 'trigger offer_o_first_run']
+days after week one's 6 with no arrival but lines: [27]
 day    line feature    chip   store   skill    card   level  total
   1       9       7       0       4       0      18       3     41
-  2      30       5       2       2       0      12       2     53
-  3      33       4       0       0       0      76       2    115
-  4      19       5       0       0       0       4       3     31
-  5       0       2       1       2       0       1       1      7
-  6       3       1       0       0       0      10       1     15
-  7       2       0       0       0       0       0       2      4
-  8       9       3       0       2       0      10       0     24
-  9      14       1       0       3       0      31       3     52
- 10      20       3       2       2       0      25       1     53
- 11      24       2       1       0       0     118       2    147
- 12      11       2       0       0       0       2       2     17
- 13      11       2       0       0       0       2       3     18
- 14       2       0       0       0       0       0       2      4
- 15       8       2       0       1       0       1       2     14
+  2      30       5       2       2       0      12       3     54
+  3      34       4       0       0       0      79       2    119
+  4      20       5       0       0       0       4       4     33
+  5       0       2       0       2       0       1       0      5
+  6       4       1       1       0       0      10       2     18
+  7       1       0       0       0       0       0       1      2
+  8       9       4       0       2       0      10       0     25
+  9      14       1       1       4       0      39       4     63
+ 10      20       3       0       1       0      17       3     44
+ 11      25       2       0       0       0     118       1    146
+ 12      12       2       0       0       0       2       2     18
+ 13      11       2       0       0       0       2       1     16
+ 14       2       0       0       0       0       0       3      5
+ 15       8       3       0       1       0       1       1     14
  16      12       2       1       2       1      36       2     56
- 17      19       5       2       0       0      24       2     52
- 18      10       1       0       0       0       3       2     16
- 19      14       1       2       0       0       2       1     20
- 20       5       0       0       0       0       2       1      8
- 21       1       0       0       0       0       0       1      2
- 22      12       2       0       0       0       6       1     21
+ 17      19       5       2       0       0      24       3     53
+ 18      12       1       0       0       0       3       2     18
+ 19      15       2       0       0       0       2       0     19
+ 20       8       1       0       0       0       2       2     13
+ 21       1       0       0       0       0       0       0      1
+ 22      14       3       0       0       0       6       1     24

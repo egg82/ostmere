@@ -1,6 +1,7 @@
 """The saved ends week two's chapters play on from (ends.py) are today's: where a chapter's directory is present, it holds
-every end the chain needs of that chapter and nothing else; each chapter played on from the saved end before it ends where its own saved end says
-(week one's ends are checked against week one's play in `playthrough-week-one-saved`, tests/weekone_saved); each saved
+every end the chain needs of that chapter and nothing else (each kept end is held to the chapter played on from the end
+before it by the link job that keeps it, tools/chapter_saves.py `recheck`, and week one's to week one's play in
+`playthrough-week-one-saved`, tests/weekone_saved); each saved
 rebased save was written from today's play and code. A stale end fails, naming the command that rewrites them; the
 controls show the comparisons see a changed play."""
 import copy
@@ -14,7 +15,6 @@ from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import ends, keys, rebased
 from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD, laters, saved_end
 
-CHECKED = [(chapter, name) for chapter, names in SAVED.items() if chapter != "week1" for name in names]
 
 
 def wanted(chapter: str) -> set[Path]:
@@ -74,15 +74,6 @@ def test_missing_saves_are_not_used_and_under_the_require_variable_fail(
     monkeypatch.setenv(ends.REQUIRE, "1")
     with pytest.raises(AssertionError, match="no saved ends for eight"):
         ends.available("eight")
-
-
-@pytest.mark.playthrough
-@pytest.mark.timeout(PLAY_TIMEOUT_S)
-@pytest.mark.parametrize("chapter_end", CHECKED, indirect=True, ids=[f"{c}-{n}" for c, n in CHECKED])
-def test_a_chapter_played_on_from_the_saved_end_before_it_ends_at_its_own(
-        chapter_end: tuple[str, DayTwoPlayer, DayTwoPlayer]):
-    label, p, saved = chapter_end
-    assert ends.differs(p, saved) == [], f"the saved end of {label} is stale: {ends.REWRITE}"
 
 
 @pytest.mark.playthrough
