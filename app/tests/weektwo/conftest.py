@@ -35,7 +35,7 @@ from tests.worth import stints
 from tests.weektwo import routes
 from tests.weektwo.rebased import Rebased
 from tests.weektwo.routes import (
-    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, saved_end, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
+    CHAPTERS, eighteen, eleven, fifteen, nine, nineteen, replayed, saved_end, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
 
 EIGHT_PLAYS = frozenset({"eight_route", "eight_counts", "week_part", "two_am_eight_run", "nine_route", "nine_counts",
@@ -351,9 +351,10 @@ def twelve_cures() -> list[str]:
 
 @pytest.fixture(scope="session")
 def chapter_end(request: pytest.FixtureRequest) -> tuple[str, DayTwoPlayer, DayTwoPlayer]:
-    """(chapter, route): the session's play of the chapter on the route and its saved end, loaded in setup."""
+    """(chapter, route): the chapter played on the route from the saved end before it, and its own saved end, loaded in
+    setup. The route's fixtures read that saved end (routes.from_saved), so this is the one play of the chapter."""
     chapter, name = request.param
-    return f"{chapter} on {name}", verdicts.PLAYS[chapter](name), saved_end(chapter, name)
+    return f"{chapter} on {name}", replayed(chapter, name), saved_end(chapter, name)
 
 
 @pytest.fixture(scope="session")
