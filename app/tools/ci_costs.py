@@ -3,7 +3,8 @@
 
 Run from app/: python -m tools.ci_costs [run-id ...] [--repo OWNER/NAME] [--scan N] [--table PATH] [--dry-run]
 
-The chapter_saves jobs log `cpu_s` for each end, rebased save and heavy-step reading they play (tools/chapter_saves.py). With
+The chapter_saves jobs log `cpu_s` for each end, rebased save and heavy-step reading they play, a kept end a link plays
+again to recheck it counting as its end (tools/chapter_saves.py). With
 no run ids, the newest runs of ci.yml and nightly.yml are read, newest first, until three are full runs (fewer than three, and the table is left alone): every save job
 their `saves-plan` job planned ran and succeeded (the nightly's, or a pull request labelled `playthroughs`; a slice run's
 save jobs are skipped, and one that measures a few chapters on its own runner would lower a worse figure). --scan bounds how
@@ -34,7 +35,7 @@ WANTED = 3
 MEASURED = ("max over the last three full runs (every planned save job ran) of the per-chapter cpu_s the chapter_saves jobs "
             "log; refreshed by tools/ci_costs.py")
 PLANNED = re.compile(r"event=saves_plan\.job part=(\S+)")
-LINE = re.compile(r"event=chapter_saves\.(player|rebased|readings|reading)\s(.*)")
+LINE = re.compile(r"event=chapter_saves\.(player|recheck|rebased|readings|reading)\s(.*)")
 Key = tuple[Any, ...]
 """("ends", route, chapter), ("rebased", chapter) or ("readings", chapter, step index); ("heavy", chapter) holds the
 chapter's heavy-step count, not a cost."""
@@ -63,7 +64,7 @@ def parse(log: str) -> dict[Key, int]:
             continue
         if "cpu_s" not in fields:
             continue
-        if kind == "player":
+        if kind in ("player", "recheck"):
             key: Key = ("ends", fields["route"], fields["chapter"])
         elif kind == "rebased":
             key = ("rebased", fields["chapter"])

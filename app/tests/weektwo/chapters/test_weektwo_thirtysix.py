@@ -21,7 +21,7 @@ from tests.dayone.pacing.parity import Measured, compare
 from tests.rules.play.playthrough import offering
 from tests.weektwo import weeksix as w6
 from tests.weektwo.rebased import Rebased, fired, rules33
-from tests.weektwo.routes import THIRTY_SIX_PUSH_ROUTES, built_in_b
+from tests.weektwo.routes import THIRTY_SIX_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
@@ -90,7 +90,7 @@ def test_the_frosts_order_cards_are_not_offered_and_a_field_less_copy_is(rebased
     assert all(offering(c.model_copy(update={"offered_until": None}), held) for c in cards)
 
 
-@pytest.mark.parametrize("thirtysix_route", built_in_b("thirtysix", THIRTY_SIX_PUSH_ROUTES), indirect=True)
+@pytest.mark.parametrize("thirtysix_route", THIRTY_SIX_PUSH_ROUTES, indirect=True)
 def test_the_route_plays_day_thirty_six_to_b26(thirtysix_route: Route):
     name, p = thirtysix_route
     assert p.stop_beat() == "B26" and "B26" in p.seen_at, f"{name} saw B26"
