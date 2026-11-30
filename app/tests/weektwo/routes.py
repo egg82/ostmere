@@ -20,6 +20,9 @@ chapter once and week one not at all; `played` is the same chain from the start,
 import copy
 from functools import cache
 
+import pytest
+from _pytest.mark import ParameterSet
+
 from tests.daythree.play.chapter import Later
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import content as w1
@@ -75,6 +78,14 @@ FORTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 FORTY_FOUR_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-four's, the same."""
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
+
+
+def built_in_b(chapter: str, routes: tuple[str, ...]) -> list[str | ParameterSet]:
+    """`routes`, then typical and whenever again in the chapter's -b shards (tools/weektwo_shards.py): a route's test
+    there runs first (conftest `played_first`) and pays the play's build alone, so no readout's setup carries the build
+    on top of its own under the 600 s ceiling."""
+    return [*routes, *(pytest.param(r, id=f"{r}-b", marks=pytest.mark.weektwo_shard(f"{chapter}-{r}-b"))
+                       for r in ("typical", "whenever"))]
 
 
 def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
