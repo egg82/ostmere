@@ -19,7 +19,7 @@ kind = "work"
 gate = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 72 }
 requires = [
   { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 },
-  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "meals_700", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "hammer_meals", value = 1 },
 ]
 line_keys = ["l_hammer_1", "l_hammer_2"]
 
@@ -660,10 +660,10 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 
 # The design's second half of O-hammer's gate (an offer's gate holds one condition): the table's meals, read as a feature.
 [[triggers]]
-id = "t_meals_700"
-when = { test = "at_least", subject_kind = "store", id = "meals", value = 700 }
+id = "t_hammer_meals"
+when = { test = "at_least", subject_kind = "store", id = "meals", value = 680 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
-outcome = { unlocks = [{ unlock_kind = "feature", id = "meals_700" }] }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "hammer_meals" }] }
 
 # ---------- SL48 ----------
 
@@ -769,7 +769,7 @@ id = "iron_red"
 id = "holding_told"
 
 [[features]]
-id = "meals_700"
+id = "hammer_meals"
 
 [[features]]
 id = "deep_walked"

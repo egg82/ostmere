@@ -750,7 +750,7 @@ day_forty_four:
      turn: down, cost: none, moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
   - {id: W6,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44b, target_hour: 10, gate: {all: [{completions: {card: try_hold, n: 1}}, {beat: W5}]},
      turn: up, cost: none, advances: [C-promise-48], moves: [PC, N7], thread: {id: th-mentor, at: middle}, register: wonder}
-  - {id: O-hammer, kind: offer, target_day: 44, visit: 44c, target_hour: 13, gate: {all: [{store_at_least: {store: meals, n: 700}}, {hours_after: {beat: B29, hours: 72}}]},
+  - {id: O-hammer, kind: offer, target_day: 44, visit: 44c, target_hour: 13, gate: {all: [{store_at_least: {store: meals, n: 680}}, {hours_after: {beat: B29, hours: 72}}]},
      moves: [PC], thread: {id: th-town, at: middle}}
   - {id: W7,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44d, target_hour: 16, gate: {all: [{completions: {card: try_hold, n: 3}}, {beat: W6}]},
      turn: down, cost: none, advances: [C-promise-48], moves: [PC, N6], thread: {id: th-mentor, at: middle}, register: grim}

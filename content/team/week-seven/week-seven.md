@@ -309,7 +309,7 @@ breath, then goes black and cold all at once. The third time, the cold runs up t
 | 43e (3-5 min) | reads W5; meets **Try to hold the heat**; who goes, first look | W5 at B30 + 6 h: `try_hold` | the smith at the forge (week six's transient `forge:first`) | l_w5_1, l_w5_2 (W5) |
 | 44a (3-5 min) | reads W4; the deep walk's odds with and without company; who goes against their work | W4 at `deep_trips` ≥ 1: `e_salamander` | | l_w4_1, l_w4_2 (W4) |
 | 44b (3-5 min) | reads W6; the second try | W6 at `try_hold` 1 | | l_w6 (W6) |
-| 44c (3-5 min) | answers **O-hammer**, or the kind's rule has; reads SL48; meets the seams' chip with its hint dot | O-hammer at `meals` ≥ 700 and `forge_clock` ≥ 72; SL48 at B30 + 20 h; `foul_air` at damp ≥ 12 (about B30 + 24 h) | four figures at the gate in the fog | l_hammer_1, l_hammer_2, l_stew_salt (SL48) |
+| 44c (3-5 min) | answers **O-hammer**, or the kind's rule has; reads SL48; meets the seams' chip with its hint dot | O-hammer at `meals` ≥ 680 and `forge_clock` ≥ 72; SL48 at B30 + 20 h; `foul_air` at damp ≥ 12 (about B30 + 24 h) | four figures at the gate in the fog | l_hammer_1, l_hammer_2, l_stew_salt (SL48) |
 | 44d (3-5 min) | reads W7; meets **Ask the old man** (A50), shown unready with its countdown, and the forge's cards (the smith's lane and the hands') | W7 at `try_hold` 3, once W6: A50 shown; `forge_iron`, `{lane}_forge_iron` (the smith's), `iron`, `iron_tyres` (D-306) | | l_w7_1, l_w7_2 (W7) |
 | 44e-45a (3-5 min each) | the deep walks' share and who goes; the shaft's fire by hand, by rule or left; the forge's iron for the tyres or for later; a job | finds; `j_deep_rope`, `j_forge_hood` on the countdown | | find lines; l_j_deep_rope, l_j_forge_hood |
 | 45b (3-6 min) | taps or has queued A50; reads B31 | A50 ready at `still_clock` ≥ 560 (1064 h, first light of day 45); B31 at its finish: `bind_heat`, `n26_bind_heat`, `warm_stones`, `e_holding` | the old man and the player at the forge's fire (transient `forge:lesson`) | l_b31_1 to l_b31_6 |
@@ -429,7 +429,7 @@ line). No engine work.
 
 | Offer | Shown | Answers | Each answer |
 |---|---|---|---|
-| O-hammer (kind `work`) | `meals` ≥ 700, `forge_clock` ≥ 72 | **To the food** / **To the building** | four join in a crew (arrivals +4; the field crew's or the road crew's lanes, told by line, no names); keeps for good smoked ×1.10 (the smoke lane: the carts' store) or stones ×1.10 (the hill's walks and the everyday cards); the table +1 an hour |
+| O-hammer (kind `work`) | `meals` ≥ 680, `forge_clock` ≥ 72 | **To the food** / **To the building** | four join in a crew (arrivals +4; the field crew's or the road crew's lanes, told by line, no names); keeps for good smoked ×1.10 (the smoke lane: the carts' store) or stones ×1.10 (the hill's walks and the everyday cards); the table +1 an hour |
 
 Light tier, told by line: "four from the next valley". No names (a crew join, as week six's skilled).
 
@@ -884,8 +884,8 @@ The salamander page's numbers are the week's only figures.
    cost (halving the hill's stones) is the first look, never the stage's stones.
 4. **The seams' chore** (damp 0.5 an hour, chip at 12, the digging −25%) and **the post's cold** (post ice 0.5 an hour,
    chip at 12, the hill's stones −50%) are set so each shows about a day unaided and an hour or so under a rule.
-5. **O-hammer's meals threshold** (700) is an estimate from week six's rates (meals 641-772 at 1008 h, measured); the
-   simulator sets it so sharp sees the offer before B31.
+5. **O-hammer's meals threshold** (680) is set from sharp's play of day forty-four (meals 695.7 at B31's visit, about
+   one an hour, measured: D-307), so sharp sees the offer at a visit before B31.
 6. **Week eight must decide:** the Drift's turn at 1176 h (no rule retired; `damp`, `film` and `fish_rising` drained so no
    Still chip shows in the Drift); B34 (45 arrivals, met by night 49 on every route by this design, and B30); B35's P9 (the
    mining camp) and the Warm's trade, with the Warm raiders (R3 days 7-14) as the camp's threat; B36's "scavenging 50"
