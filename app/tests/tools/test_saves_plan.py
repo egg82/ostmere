@@ -197,12 +197,13 @@ def rooted(run: str) -> bool:
 def test_every_saves_upload_carries_a_file_at_the_saves_root_so_its_keys_land_in_their_directories():
     """upload-artifact roots an artifact at its files' deepest common directory, and the jobs after merge every
     chapter-saves-* artifact into the saves root: one key's files uploaded alone land at the root, where no chapter looks."""
-    found = []
+    found: list[tuple[str, bool]] = []
     for name, job in jobs().items():
-        steps = job.get("steps", [])
+        steps: list[dict[str, Any]] = job.get("steps", [])
         for step in steps:
+            given: dict[str, Any] = step.get("with") or {}
             if str(step.get("uses", "")).startswith("actions/upload-artifact") and \
-                    str((step.get("with") or {}).get("name", "")).startswith("chapter-saves-"):
+                    str(given.get("name", "")).startswith("chapter-saves-"):
                 found.append((name, rooted(next(s for s in steps if s.get("id") == "write")["run"])))
     assert len(found) >= 5 and [name for name, ok in found if not ok] == []
     assert not rooted('{ echo "files<<EOF"; python tools/chapter_saves.py --unread-files; echo EOF; }')
