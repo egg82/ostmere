@@ -1,6 +1,7 @@
 """When the goals on offer land with nobody deciding (counters.py, "decide"; shifts.py). A goal is a capped card on offer."""
-from ashfall_app.engine import CardId, Rules, Save, advance, next_event, view
+from ashfall_app.engine import CardId, Rules, Save, next_event, view
 from ashfall_app.engine.loop.work import completions
+from tests.daythree.counters.walks import walk
 
 HORIZON_S = 24 * 3600
 """How far ahead a goal's landing is looked for, in LOOK_S steps; a goal not landing by then lands last."""
@@ -19,13 +20,13 @@ def landings(save: Save, rules: Rules, cards: tuple[CardId, ...], left: int = 1)
     event to the first grid point at or after it (advance is path independent) rather than stepping every LOOK_S."""
     base = {c: completions(save, rules, c) for c in cards}
     found: dict[CardId, int | None] = {c: None for c in cards}
-    s, end = save, save.time + HORIZON_S
+    w, s, end = walk(save, rules), save, save.time + HORIZON_S
     while s.time < end and sum(t is None for t in found.values()) > left:
         nxt = next_event(s, rules)
         if nxt is None:
             break
         steps = -(-(nxt.time - save.time) // LOOK_S)
-        s = advance(s, rules, save.time + max(steps, 1) * LOOK_S)
+        s = w.at(save.time + max(steps, 1) * LOOK_S)
         if s.time > end:
             break
         for c in cards:
