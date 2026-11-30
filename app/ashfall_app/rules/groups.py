@@ -112,15 +112,26 @@ def crew_copies(o: "Opening") -> dict[str, list[str]]:
 def with_crew_unlocks(o: "Opening", earlier: "Opening") -> "Opening":
     """`o`, a chapter's merge onto `earlier`, with each outcome the chapter adds that unlocks a person's copy of a town card
     also unlocking the crews' copies of it that exist by then: a crew's job comes with the people's, not at its next join.
-    Run per chapter, so an outcome before a crew is declared leaves that crew's copy to its join."""
+    An outcome that joins a person to their group also unlocks the group's copies whose person copies an outcome of an
+    earlier chapter unlocks, bar a card that names a store some outcome unlocks and does not wait on it (the same chapter's are added where they unlock, and a later outcome unlocking another person's copy adds it again, harmlessly). Run per
+    chapter, so an outcome before a crew is declared leaves that crew's copy to its join."""
     crew_of = crew_copies(o)
     if not any(crew_of.values()):
         return o
+    group_of = {x.id: x.group for x in o.lanes if x.group is not None}
+    lane_of = {c.id: c.lane for c in o.cards}
+    gated = {u.id for _, x in outcomes(o) for u in x.unlocks if u.unlock_kind == "store"}
+    plain = {c.id for c in o.cards if not ({f.store for f in [*c.inputs, *c.drains, *c.costs]} & gated)
+             or all(any(r.id == f.store for r in c.requires) for f in [*c.inputs, *c.drains, *c.costs] if f.store in gated)}
+    reached = {c for _, x in outcomes(earlier) for u in x.unlocks if u.unlock_kind == "card"
+               for c in crew_of.get(u.id, ()) if c in plain}
 
     def out(x: OutcomeEntry) -> OutcomeEntry:
         have = {u.id for u in x.unlocks if u.unlock_kind == "card"}
-        added = [UnlockEntry(unlock_kind="card", id=c)
-                 for c in dict.fromkeys(c for p in have for c in crew_of.get(p, ())) if c not in have]
+        groups = {group_of[m] for m in [j.lane for j in x.joins if not j.own_split] + [m.lane for m in x.marks if not m.own_split]
+                  if m in group_of}
+        want = [c for p in have for c in crew_of.get(p, ())] + [c for c in sorted(reached) if lane_of[c] in groups]
+        added = [UnlockEntry(unlock_kind="card", id=c) for c in dict.fromkeys(want) if c not in have]
         return x.model_copy(update={"unlocks": [*x.unlocks, *added]}) if added else x
 
     cards, triggers = {c.id for c in earlier.cards}, {t.id for t in earlier.triggers}

@@ -68,3 +68,39 @@ def test_a_join_hands_a_crew_no_copy_before_its_person_copies_unlock(chapter_sta
             if firsts and min(firsts) > chapter_of[where]:
                 early.setdefault(where, []).append(c)
     assert chapter_of and not early, early
+
+
+def test_a_join_hands_a_crew_the_copies_whose_person_copies_unlocked_before_it_was_declared(
+    chapter_states: list[Opening], shipped_opening: Opening,
+):
+    """Person copy unlocked in chapter A, crew joined in B > A, another person's copy unlocked in C > B: the crew copy
+    is unlocked at B's join too, not left to C's outcome. A card naming a store some outcome unlocks waits for its own
+    outcome, which is gated on that store."""
+    by_person = crew_copies(shipped_opening)
+    stores = {u.id for _, o in outcomes(shipped_opening) for u in o.unlocks if u.unlock_kind == "store"}
+    ungated = {c.id for c in shipped_opening.cards if not {f.store for f in [*c.inputs, *c.drains, *c.costs]} & stores}
+    group_of = {x.id: x.group for x in shipped_opening.lanes if x.group is not None}
+    lane_of = {c.id: c.lane for c in shipped_opening.cards}
+    at: dict[str, int] = {}
+    unlocking: dict[str, list[int]] = {}
+    for k, _, where, o in arrivals(chapter_states):
+        at[where] = k
+        for p in cards_of(o) & by_person.keys():
+            unlocking.setdefault(p, []).append(k)
+    when: dict[str, list[int]] = {}
+    for p, crews in by_person.items():
+        for c in crews:
+            when.setdefault(c, []).extend(unlocking.get(p, []))
+    checked = 0
+    missing: dict[str, list[str]] = {}
+    for where, out in outcomes(shipped_opening):
+        lanes = [j.lane for j in out.joins if not j.own_split] + [m.lane for m in out.marks if not m.own_split]
+        if where not in at or not lanes:
+            continue
+        groups = {group_of[x] for x in lanes if x in group_of}
+        for c, ks in when.items():
+            if ks and lane_of[c] in groups and c in ungated and min(ks) < at[where] < max(ks):
+                checked += 1
+                if c not in cards_of(out):
+                    missing.setdefault(where, []).append(c)
+    assert checked and not missing, missing
