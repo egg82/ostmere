@@ -16,8 +16,8 @@ HOUR = 3600
 FOUR = ("n34", "n35", "n36", "n37")
 B30 = Unlock(UnlockKind.FEATURE, "chamber_seen")
 WEEK_SIX_LAST = Unlock(UnlockKind.ANSWERED, "j_tracker_water")
-MEALS = Unlock(UnlockKind.FEATURE, "hammer_meals")
-"""The table's meals past O-hammer's mark, as day forty-four's t_hammer_meals gives it."""
+MEALS = Unlock(UnlockKind.FEATURE, "meals_700")
+"""The table's meals past O-hammer's mark, as day forty-four's t_meals_700 gives it."""
 COUNTDOWN = Unlock(UnlockKind.ACTION, "ask_wait")
 """The shared countdown (day nine's): each answer fills it with 24 and it drains 2 an hour, so twelve hours."""
 
