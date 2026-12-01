@@ -1,6 +1,6 @@
 // Notifications for this device, a section of the Settings sheet (docs/design/reminders.md, "What the player sees"):
 // the kinds, each its own choice, off at first and any combination (the reminder after an absence with its length
-// choices, and the hands-free notice), sharing the browser's one subscription; then one "Notification times" window
+// choices, and the hands-free notice, and the story notice), sharing the browser's one subscription; then one "Notification times" window
 // (the slider and "Any time"), shown once any kind is on and applying to all of them. Turning the first kind on
 // asks the browser's permission with the purpose already on screen. A server from before reminders offers no row; one without a VAPID key, or a
 // browser that cannot push, says so and offers nothing. On open the row checks the browser's subscription against
@@ -60,10 +60,12 @@ export class ReminderRow {
   private readonly windowSaid = el("p", "reminders-window-said");
   private readonly awayBox = el("input");
   private readonly handsBox = el("input");
+  private readonly storyBox = el("input");
   private away = START_AWAY;
   private on: { sub: PushSubscription; keys: Subscribed } | null = null;   // the server holds a row for it
   private absence = false;
   private handsFree = false;
+  private story = false;
   private key = "";
   private timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -77,12 +79,15 @@ export class ReminderRow {
     any.append(this.anyTime, text.get(K.remindersAnyTime));
     this.windowBox.append(el("legend", "", text.get(K.remindersWindow)), this.slider.root, this.windowSaid, any);
     this.awayBox.type = "checkbox";
-    this.awayBox.addEventListener("change", () => void this.keep(this.awayBox.checked, this.handsFree));
+    this.awayBox.addEventListener("change", () => void this.keep(this.awayBox.checked, this.handsFree, this.story));
     this.handsBox.type = "checkbox";
-    this.handsBox.addEventListener("change", () => void this.keep(this.absence, this.handsBox.checked));
+    this.handsBox.addEventListener("change", () => void this.keep(this.absence, this.handsBox.checked, this.story));
+    this.storyBox.type = "checkbox";
+    this.storyBox.addEventListener("change", () => void this.keep(this.absence, this.handsFree, this.storyBox.checked));
     this.controls.append(
       kind(this.awayBox, text.get(K.remindersAwayKind), text.get(K.remindersAwayKindSaid), "reminders-away-kind", this.choices),
       kind(this.handsBox, text.get(K.remindersHandsFree), text.get(K.remindersHandsFreeSaid), "reminders-hands"),
+      kind(this.storyBox, text.get(K.remindersStory), text.get(K.remindersStorySaid), "reminders-story"),
       this.windowBox);
     this.root.append(el("h3", "part-heading", text.get(K.remindersHeading)), this.said, this.controls);
     this.root.hidden = true;
@@ -129,6 +134,7 @@ export class ReminderRow {
     this.on = held && stored ? held : null;
     this.absence = this.on !== null && stored?.after_hours != null;
     this.handsFree = Boolean(this.on && stored?.hands_free);
+    this.story = Boolean(this.on && stored?.story);
     if (this.on && stored) this.show(stored);
     this.drawState(false);
   }
@@ -150,16 +156,17 @@ export class ReminderRow {
     this.windowSaid.replaceChildren(...windowPhrase(this.text.get(K.remindersWindowSaid), this.slider.window));
   }
 
-  private choice(absence: boolean, handsFree: boolean): Reminder {
+  private choice(absence: boolean, handsFree: boolean, story: boolean): Reminder {
     const w = this.slider.window;
     return { after_hours: absence ? this.away : null, send_from_hour: w.from,
-      send_until_hour: this.anyTime.checked ? w.from : w.until, hands_free: handsFree };
+      send_until_hour: this.anyTime.checked ? w.from : w.until, hands_free: handsFree, story };
   }
 
   private drawState(changedNow: boolean): void {
-    const some = this.absence || this.handsFree;
+    const some = this.absence || this.handsFree || this.story;
     this.awayBox.checked = this.absence;
     this.handsBox.checked = this.handsFree;
+    this.storyBox.checked = this.story;
     this.choices.hidden = !this.absence;
     this.windowBox.hidden = !some;
     this.said.textContent = this.text.get(some ? K.remindersIsOn : changedNow ? K.remindersIsOff : K.remindersLead);
@@ -174,16 +181,16 @@ export class ReminderRow {
   private async send(): Promise<void> {
     if (!this.on) return;
     try {
-      await this.deps.api.put(this.on.keys, this.deps.zone(), this.choice(this.absence, this.handsFree));
+      await this.deps.api.put(this.on.keys, this.deps.zone(), this.choice(this.absence, this.handsFree, this.story));
     } catch {
       this.said.textContent = this.text.get(K.remindersFailed);
     }
   }
 
-  /** This browser with the absence reminder and the hands-free notice as given: subscribed first when neither was on,
-   * turned off and unsubscribed when neither is. */
-  private async keep(absence: boolean, handsFree: boolean): Promise<void> {
-    if (!absence && !handsFree) return this.turnOff();
+  /** This browser with the absence reminder, the hands-free notice and the story notice as given: subscribed first when
+   * none was on, turned off and unsubscribed when none is. */
+  private async keep(absence: boolean, handsFree: boolean, story: boolean): Promise<void> {
+    if (!absence && !handsFree && !story) return this.turnOff();
     const got = this.on ?? await this.deps.subscribe(this.key);
     if (!got) {
       this.drawState(false);
@@ -191,10 +198,11 @@ export class ReminderRow {
       return;
     }
     try {
-      await this.deps.api.put(got.keys, this.deps.zone(), this.choice(absence, handsFree));
+      await this.deps.api.put(got.keys, this.deps.zone(), this.choice(absence, handsFree, story));
       this.on = got;
       this.absence = absence;
       this.handsFree = handsFree;
+      this.story = story;
       this.drawState(true);
     } catch {
       this.drawState(false);
@@ -215,7 +223,7 @@ export class ReminderRow {
       await was.sub.unsubscribe().catch(() => false);
     }
     this.on = null;
-    this.absence = this.handsFree = false;
+    this.absence = this.handsFree = this.story = false;
     this.drawState(true);
   }
 }

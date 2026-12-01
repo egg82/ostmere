@@ -29,8 +29,11 @@ one, or a base without keys, gets the smoke instead: the day-eight plays of the 
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
 `playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
 dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. A red
-nightly holds the next release: `release` holds only while the last completed nightly on `main` failed (a failed test
-or a failed refresh push). A readout that differs never fails a job on any event: each readout job records which
+nightly holds the next release: `release` holds only while the last completed nightly on `main` failed or was cancelled
+(a failed test or a failed refresh push), and not only on time limits: it saves each failed or cancelled job's log and
+annotations, and `app/tools/nightly_verdict.py held` releases when every such job failed only on a pytest-timeout or the
+job execution limit. A failed assertion, a failure with no pytest summary, an unreadable log, or a failed run with no
+failed job still holds. A readout that differs never fails a job on any event: each readout job records which
 readouts changed (`.github/actions/readout-verdict`), `ci-ok` turns those into `drift` (`app/tools/nightly_verdict.py`),
 and when the nightly's full run is green and `drift` is true, `refresh-readouts` pulls them and opens one pull request
 from a branch named for the run
@@ -269,7 +272,10 @@ suite still runs in seconds.
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
   it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
-  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Chapters pack in order into a job until
+  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). The newest chapter (`routes.UNREAD`) has no
+  link-written end, so its readings are planned apart (`readings_unread`) and run in `chapter-saves-readings-unread`
+  after `chapter-saves-unread`, loading typical's end from that part's artifact instead of playing the chapter on in
+  every part. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
   re-splits the parts with no list to edit; a chapter with no row in the table is planned at its `unmeasured` figure and
   named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`

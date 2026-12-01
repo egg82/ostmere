@@ -1,6 +1,7 @@
 """The loader's checks on the world map's places (api/contract/town/map.txt, "MAP"), each naming the place: its reveal and its
 labelled_after are unlocks something in the content adds, and no two places share a cell, the town's included, unless one
-is declared `over` the other. A label's key is the text checks'. Raises ValueError naming the place."""
+is declared `over` the other. Each walk a place lists is a hands card, listed by one place only. A label's key is the
+text checks'. Raises ValueError naming the place."""
 from typing import TYPE_CHECKING
 
 from ...casts import cast_unlocks
@@ -31,9 +32,17 @@ def check_places(o: "Opening") -> None:
     for s in o.town_stamps:
         check_unlock("the town", "stamps after", s.after)
     taken: dict[tuple[int, int], str] = {(0, 0): "the town"}
+    lanes = {c.id: c.lane for c in o.cards}
+    walked: dict[str, str] = {}
     for p in o.places:
         where = f"place {p.id}"
         check_unlock(where, "reveal", p.reveal)
+        for card in p.walks:
+            if lanes.get(card) != "hands":
+                fail(where, f"walk {card} is no hands card")
+            if card in walked:
+                fail(where, f"walk {card} is already {walked[card]}'s")
+            walked[card] = where
         if p.labelled_after is not None:
             if p.label_key is None:
                 fail(where, "labelled_after on a place with no label_key labels nothing")

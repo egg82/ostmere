@@ -35,8 +35,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_dress_wound" },
   { unlock_kind = "card", id = "n15_dress_wound" },
   { unlock_kind = "card", id = "n23_dress_wound" },
-  { unlock_kind = "card", id = "g_field_dress_wound" },
-  { unlock_kind = "card", id = "g_road_dress_wound" },
 ]
 
 # A finite pool B28 fills, which nothing progress needs reads (week-six.md, "Finite pools").
@@ -436,6 +434,64 @@ cap = 1
 drains = [{ store = "mend", items = 8 }]
 line_keys = ["l_carry_water"]
 
+# ---------- the far steam's walk ----------
+
+# From B28 the far steam, found from the hilltop, is walked to from the post: the longest walk, the post's store and
+# charwood for a fire out there, stones and ore from the broken ground back, and twice the wayfinding of any other walk. No fight and no count:
+# no find reads it, and every walk below the hill has already been counted by B28.
+[[triggers]]
+id = "t_steam_walk"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "far_steam_found", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "keepers_met", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "post_stores", value = 1 },
+]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "card", id = "walk_steam" },
+  { unlock_kind = "card", id = "n1_walk_steam" },
+  { unlock_kind = "card", id = "n2_walk_steam" },
+  { unlock_kind = "card", id = "n3_walk_steam" },
+  { unlock_kind = "card", id = "n5_walk_steam" },
+  { unlock_kind = "card", id = "n6_walk_steam" },
+  { unlock_kind = "card", id = "n7_walk_steam" },
+  { unlock_kind = "card", id = "n8_walk_steam" },
+  { unlock_kind = "card", id = "n9_walk_steam" },
+  { unlock_kind = "card", id = "n10_walk_steam" },
+  { unlock_kind = "card", id = "n12_walk_steam" },
+  { unlock_kind = "card", id = "n13_walk_steam" },
+  { unlock_kind = "card", id = "n14_walk_steam" },
+  { unlock_kind = "card", id = "n15_walk_steam" },
+  { unlock_kind = "card", id = "n23_walk_steam" },
+  { unlock_kind = "card", id = "g_field_walk_steam" },
+  { unlock_kind = "card", id = "g_road_walk_steam" },
+]
+
+[[cards]]
+id = "walk_steam"
+site = { no_site = "the far steam is past the far hill, a long walk from the post, off the scene" }
+presentation = "action"
+label_key = "c_walk_steam"
+upside_key = "up_walk_steam"
+work_s = 10800
+skill = "wayfinding"
+xp_per_hour = 720
+inputs = [{ store = "post_stores", items = 2 }, { store = "charwood", items = 3 }]
+outcome = { stores = [{ store = "stones", items = 2 }, { store = "ore", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_walk_steam"
+site = { no_site = "the far steam is past the far hill, a long walk from the post, off the scene" }
+twin_of = "walk_steam"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_walk_steam"
+upside_key = "up_walk_steam"
+work_s = 43200
+inputs = [{ store = "post_stores", items = 2 }, { store = "charwood", items = 3 }]
+outcome = { stores = [{ store = "stones", items = 2 }, { store = "ore", items = 1 }] }
+
 # ---------- levels and finds ----------
 
 # On the next level past what typical held at the end of week five (week-six-numbers.md: Arcana 15; week five's find
@@ -556,6 +612,11 @@ id = "stool_taken"
 [[features]]
 id = "week_six_end"
 
+# ---------- the map ----------
+
+[place_walks]
+p_far_steam = ["walk_steam"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -603,6 +664,8 @@ l_carry_water = "story"
 
 [text]
 store_mend = "mending"
+c_walk_steam = "Walk toward the far steam"
+up_walk_steam = "twice the wayfinding of any other walk, stones and ore, a long way with no fight"
 store_mend_clock = "hours since the gallery"
 action_mending = "Mending"
 action_mend_clock = "Since the gallery"

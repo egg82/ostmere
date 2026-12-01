@@ -1,0 +1,1 @@
+2026-11-24T15:00:08.8785289Z ERROR tests/saves/test_answer_kind_api.py::test_a_declared_kind_and_role_is_stored_as_an_order - tests/saves/test_answer_kind_api.py::test_a_declared_kind_and_role_is_stored_as_an_order took 4.08s of wall clock with its setup and teardown (shared fixtures timed on their own), over the 4.0s per-test ceiling (tests/time_gate.py): speed it up or split it

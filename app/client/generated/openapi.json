@@ -5989,6 +5989,13 @@
               }
             ],
             "title": "Over"
+          },
+          "walks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Walks"
           }
         },
         "type": "object",
@@ -6001,7 +6008,8 @@
           "label_key",
           "labelled_after",
           "stamps",
-          "over"
+          "over",
+          "walks"
         ],
         "title": "PlaceInfo",
         "description": "A place on the world map, in content order: drawn once view.unlocked holds `reveal`, at whole cells east and north\nof the town (which stands at 0, 0)."
@@ -6113,6 +6121,10 @@
           "hands_free": {
             "type": "boolean",
             "title": "Hands Free"
+          },
+          "story": {
+            "type": "boolean",
+            "title": "Story"
           }
         },
         "type": "object",
@@ -6120,7 +6132,8 @@
           "after_hours",
           "send_from_hour",
           "send_until_hour",
-          "hands_free"
+          "hands_free",
+          "story"
         ],
         "title": "Reminder"
       },
@@ -6198,6 +6211,17 @@
               }
             ],
             "title": "Hands Free"
+          },
+          "story": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story"
           }
         },
         "additionalProperties": false,

@@ -100,8 +100,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_clear_road" },
   { unlock_kind = "card", id = "n6_clear_road" },
   { unlock_kind = "card", id = "n7_clear_road" },
-  { unlock_kind = "card", id = "g_field_clear_road" },
-  { unlock_kind = "card", id = "g_hearth_clear_road" },
 ]
 
 # The road's page, on SL24's condition (one moment with it), whoever walked it.

@@ -51,6 +51,8 @@ class ReminderOn(Request):
     when from is later than until; equal: any hour. Both or neither."""
     hands_free: bool | None = None
     """The hands-free notice on or off; null is off, unless this is a refresh."""
+    story: bool | None = None
+    """The story notice on or off; null is off, unless this is a refresh."""
 
     @model_validator(mode="after")
     def _shape(self) -> "ReminderOn":
@@ -58,7 +60,7 @@ class ReminderOn(Request):
             return self
         if self.send_from_hour is None or self.send_until_hour is None:
             raise ValueError("send_from_hour and send_until_hour go together, and with anything turned on")
-        if self.after_hours is None and not self.hands_free:
+        if self.after_hours is None and not self.hands_free and not self.story:
             raise ValueError("turn something on, or DELETE to turn this browser off")
         return self
 
@@ -66,7 +68,7 @@ class ReminderOn(Request):
     def refresh(self) -> bool:
         """Nothing sent: refresh a browser already on (keys, zone, its account) and answer what it has on."""
         return (self.after_hours is None and self.send_from_hour is None and self.send_until_hour is None
-                and self.hands_free is None)
+                and self.hands_free is None and self.story is None)
 
 
 class ReminderOff(Request):
@@ -75,7 +77,8 @@ class ReminderOff(Request):
 
 class Reminder(BaseModel):
     after_hours: int | None
-    """Null: the absence reminder is off (the hands-free notice is on)."""
+    """Null: the absence reminder is off (another kind is on)."""
     send_from_hour: int
     send_until_hour: int
     hands_free: bool
+    story: bool

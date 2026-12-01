@@ -37,3 +37,6 @@ class PlaceEntry(Entry):
     """Later stamps, each shown once its unlock is held, the latest held winning; `stamp` is the one before any. A reveal's kinds."""
     over: str | None = None
     """The id of the place whose cell this one shares, drawn as a stamp on its stamp: the only way two places hold one cell."""
+    walks: list[str] = []
+    """The hands' walk cards that go to this place, in the order the map lists them: each a card of the player's own with
+    no town lane (its town twins go with it). The map shows each once it is unlocked, with its time, inputs and odds."""
