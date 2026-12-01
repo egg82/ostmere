@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -116,24 +117,24 @@ over them, the shard names and any fixture a test reads that no conftest or modu
 
 
 @pytest.fixture(scope="module")
-def collected(added: tuple[Path, list[str]]) -> dict[str, object]:
+def collected(added: tuple[Path, list[str]]) -> dict[str, Any]:
     run = in_tree(added[0], "-c", COLLECT)
     assert run.returncode == 0, run.stderr[-2000:]
-    found: dict[str, object] = json.loads(run.stdout.splitlines()[-1])
+    found: dict[str, Any] = json.loads(run.stdout.splitlines()[-1])
     return found
 
 
 @pytest.fixture(scope="module")
-def reads(collected: dict[str, object]) -> Reads:
-    found: dict[str, list[object]] = collected["reads"]  # type: ignore[assignment]
-    return {node: (tuple(play) if isinstance(play, list) else None, named) for node, (play, named) in found.items()}  # type: ignore[misc]
+def reads(collected: dict[str, Any]) -> Reads:
+    found: dict[str, list[Any]] = collected["reads"]
+    return {str(node): ((str(play[0]), str(play[1])) if play else None, named) for node, (play, named) in found.items()}
 
 
 OWN = [f"{ADDED}-sharp", f"{ADDED}-whenever", f"{ADDED}", f"{ADDED}-typical-b", f"{ADDED}-whenever-b", f"{ADDED}-typical-c"]
 
 
 def test_adding_a_chapter_and_its_checks_changes_only_its_own_files(added: tuple[Path, list[str]], base: Snap, now: Snap,
-                                                                    collected: dict[str, object]):
+                                                                    collected: dict[str, Any]):
     _, files = added
     assert sorted(files) == sorted([f"app/ashfall_app/rules/days/week_eight/day_{ADDED}.toml",
                                     "app/ashfall_app/rules/days/order.toml", "app/tests/weektwo/weekeight.py",
@@ -144,7 +145,7 @@ def test_adding_a_chapter_and_its_checks_changes_only_its_own_files(added: tuple
     assert collected["shards"] == [*before[:-3], *OWN, *before[-3:]], "the old edge's own shard moves to the new edge"
 
 
-def test_the_shard_check_passes_and_the_new_chapters_tests_are_in_its_shards(collected: dict[str, object], reads: Reads):
+def test_the_shard_check_passes_and_the_new_chapters_tests_are_in_its_shards(collected: dict[str, Any], reads: Reads):
     assert collected["collected"] == 0 and collected["check"] == 0, collected["out"]
     assert collected["unresolved"] == [], "a fixture the new chapter's tests read is defined nowhere"
     mine = {node: read for node, read in reads.items() if node.startswith(MODULE_PATH)}
@@ -163,19 +164,19 @@ print(json.dumps(plan(base, False, files, placed=lambda changed: file_shards(cha
 
 
 @pytest.fixture(scope="module")
-def planned(base: Snap, added: tuple[Path, list[str]], collected: dict[str, object]) -> dict[str, object]:
+def planned(base: Snap, added: tuple[Path, list[str]], collected: dict[str, Any]) -> dict[str, Any]:
     tree, files = added
     run = in_tree(tree, "-c", PLAN, json.dumps(dataclasses.asdict(base)), json.dumps(files), json.dumps(collected["reads"]))
     assert run.returncode == 0, run.stderr[-2000:]
-    found: dict[str, object] = json.loads(run.stdout.splitlines()[-1])
+    found: dict[str, Any] = json.loads(run.stdout.splitlines()[-1])
     return found
 
 
-def test_the_plan_slices_only_the_added_chapters_shards(planned: dict[str, object]):
+def test_the_plan_slices_only_the_added_chapters_shards(planned: dict[str, Any]):
     got = planned
     assert (got["mode"], got["chapters"], got["files"]) == ("slice", [ADDED], [f"app/{MODULE_PATH}"])
     assert got["shards"] == [f"{ADDED}-whenever"]
-    assert sorted([*got["shards"], *got["left"]]) == sorted(OWN)  # type: ignore[misc]
+    assert sorted([*got["shards"], *got["left"]]) == sorted(OWN)
 
 
 def test_a_base_snapshot_reads_the_checks_table_of_its_own_tree(base_tree: Path, base: Snap):
