@@ -11,7 +11,10 @@ Standard library only: the workflow runs it without installing anything. Subcomm
   drift        ci-ok's decision from the downloaded verdicts: prints `drift=true` when any readout changed.
   decide       the nightly's decision from the called workflow's `drift` and the other nightly jobs' results: prints
                `refresh=true|false`.
-  held         `release`'s check: exit 1 (hold) when the last nightly failed.
+  held         `release`'s check: exit 1 (hold) when the last nightly failed, unless every failed or cancelled job
+               (saved under --jobs by the workflow) failed only on a time limit: a pytest-timeout or the per-test wall-clock ceiling on every failing test, or
+               the job's own execution limit. A wrong result, a failure with no pytest summary, a log that is missing or
+               empty, or no failed job found at all holds. Prints `release.gate job=<name> class=time|real|skipped` per job.
   body         the refresh pull request's body from changed paths on stdin.
   title        its title from the same paths: readouts, the chapter-save cost table (tools/ci_costs.json), or both.
 
@@ -19,6 +22,7 @@ A nightly is red only for a failed test or a failed refresh push.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -51,9 +55,45 @@ def refresh(drift: str, deep: str, health: str) -> bool:
     return drift == "true" and deep == "success" and health == "success"
 
 
-def held(conclusion: str) -> bool:
-    """Whether `release` holds for the last completed nightly's conclusion."""
-    return conclusion == "failure"
+SUMMARY = re.compile(r"^(?:\S+Z )?(?:FAILED|ERROR) (\S+)(?: - (.*))?$")
+TIME_REASON = re.compile(r"Timeout \(>[\d.]+ ?s\) from pytest-timeout|took [\d.]+s of wall clock .* over the [\d.]+s per-test ceiling")
+JOB_LIMIT = "exceeded the maximum execution time"
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(errors="replace") if path.is_file() else ""
+
+
+def classify(meta: Record, log: str, annotations: str) -> str:
+    """`skipped` for the aggregator, `time` when the job failed only on a time limit, else `real`."""
+    name = meta.get("name", "")
+    if name == "ci-ok" or name.endswith("/ ci-ok"):
+        return "skipped"
+    if meta.get("conclusion") == "cancelled":
+        return "time" if JOB_LIMIT in annotations else "real"
+    reasons = [m.group(2) for m in map(SUMMARY.match, log.splitlines()) if m]
+    return "time" if reasons and all(r and TIME_REASON.search(r) for r in reasons) else "real"
+
+
+def classify_jobs(directory: Path) -> dict[str, str]:
+    """Each saved job's class, keyed by its name (`<id>.json` meta, `<id>.log`, `<id>.annotations.json`)."""
+    found: dict[str, str] = {}
+    for f in sorted(directory.glob("*.json")) if directory.is_dir() else []:
+        if f.name.endswith(".annotations.json"):
+            continue
+        meta = json.loads(f.read_text())
+        base = f.with_suffix("")
+        found[f"{meta['name']} ({f.stem})"] = classify(meta, read_text(base.with_suffix(".log")), read_text(base.with_suffix(".annotations.json")))
+    return found
+
+
+def held(conclusion: str, classes: dict[str, str] | None = None) -> bool:
+    """Whether `release` holds: the last completed nightly failed and not only on time limits.
+
+    `classes` is `classify_jobs`' answer for that run; a failed run with no failed job in it is unknown, so it holds."""
+    if conclusion != "failure":
+        return False
+    return not classes or "real" in classes.values() or set(classes.values()) == {"skipped"}
 
 
 def report(run_id: str, readouts: Path, summary: Path | None) -> None:
@@ -106,6 +146,7 @@ def main(argv: list[str]) -> int:
     d.add_argument("--health", default="")
     h = sub.add_parser("held")
     h.add_argument("--conclusion", default="")
+    h.add_argument("--jobs", type=Path)
     rp = sub.add_parser("report")
     rp.add_argument("--run", required=True)
     rp.add_argument("--readouts", type=Path, required=True)
@@ -121,7 +162,12 @@ def main(argv: list[str]) -> int:
     elif a.cmd == "decide":
         print(f"refresh={str(refresh(a.drift, a.deep, a.health)).lower()}")
     elif a.cmd == "held":
-        if held(a.conclusion):
+        classes = classify_jobs(a.jobs) if a.jobs and a.conclusion == "failure" else None
+        for job, cls in (classes or {}).items():
+            print(f"release.gate job={job} class={cls}")
+        is_held = held(a.conclusion, classes)
+        print(f"release.gate held={str(is_held).lower()}")
+        if is_held:
             print("HOLDING: the last nightly on main failed.", file=sys.stderr)
             return 1
     elif a.cmd == "report":

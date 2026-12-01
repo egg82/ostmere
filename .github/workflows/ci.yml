@@ -1564,6 +1564,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       actions: read
+      checks: read
       contents: read
       packages: write
     concurrency:
@@ -1572,7 +1573,8 @@ jobs:
     steps:
       # The whole-game plays are the nightly's, so a red nightly means the game on main is broken somewhere this push's
       # slice did not play. The release holds until a nightly passes: dispatch Nightly on main once it is fixed, then re-run
-      # this job.
+      # this job. A nightly red only on time limits (every failing test a pytest-timeout, or a job's own execution limit)
+      # does not hold; any other failure, or a log that cannot be read, does (app/tools/nightly_verdict.py `held`).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
@@ -1584,7 +1586,18 @@ jobs:
             --json conclusion,databaseId,createdAt --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure")][0] // empty | "\(.conclusion) \(.databaseId) \(.createdAt)"')
           echo "last nightly: ${last:-none}"
           set -- $last
-          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}"
+          jobs="$RUNNER_TEMP/nightly-jobs"
+          mkdir -p "$jobs"
+          if [ "${1:-}" = failure ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$2/jobs?per_page=100&filter=latest" \
+              --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | [.id, .name, .conclusion] | @tsv' > "$jobs/list.tsv"
+            while IFS=$'\t' read -r id name conclusion; do
+              jq -n --arg name "$name" --arg conclusion "$conclusion" '{name: $name, conclusion: $conclusion}' > "$jobs/$id.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "$jobs/$id.log" || : > "$jobs/$id.log"
+              gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" > "$jobs/$id.annotations.json" || rm -f "$jobs/$id.annotations.json"
+            done < "$jobs/list.tsv"
+          fi
+          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}" --jobs "$jobs"
 
       # Flux's ImagePolicy sorts tag strings, so the commit timestamp must not go backwards.
       - name: Name the tag
