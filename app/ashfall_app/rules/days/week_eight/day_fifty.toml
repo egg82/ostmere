@@ -1,0 +1,397 @@
+# Day fifty: from V1 (the Drift's third turn) through SL51, V2 and V3 to A53 and B34, week eight's first chapter, as data
+# merged after week_seven/day_forty_six.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner.
+# Spec: content/team/week-eight/week-eight.md, "Day fifty"; numbers: content/team/week-eight/week-eight-numbers.md.
+version = 1
+end_feature = "knot_known"
+town_later_labels = [{ after = { unlock_kind = "feature", id = "knot_known" }, label_key = "town_title_village" }]
+
+# ---------- V1: the Drift's third turn (week-eight plan item 2) ----------
+
+# V1 at 1176 h. The Drift reads drift_clock, which has run since B8: no new clock. The roofs' ash, the track's ash, the
+# bloom and the bear's sign come back within the hour on a standing that draws a one-item pool (D-283), and week two's
+# ashfall and week five's track_drift, still unlocked, draw them again. The Still's three leftovers drain each on its
+# own one-item pool (D-221); its two chip stores drain only once the pool feeding each stands at 0, below. No rule is
+# retired.
+[[triggers]]
+id = "t_v1"
+season = true
+when = { test = "after_time", value = 4233600 }
+[triggers.outcome]
+line_keys = ["l_v1_1", "l_v1_2", "l_v1_3"]
+stores = [
+  { store = "drift_refill_left", items = 1 },
+  { store = "still_left_end_left", items = 1 },
+  { store = "damp_left_end_left", items = 1 },
+  { store = "fish_rising_end_left", items = 1 },
+]
+unlocks = [
+  { unlock_kind = "feature", id = "drift_three" },
+  { unlock_kind = "action", id = "drift_back" },
+  { unlock_kind = "action", id = "still_left_ends" },
+  { unlock_kind = "action", id = "damp_left_ends" },
+  { unlock_kind = "action", id = "fish_rising_ends" },
+]
+modifiers = [{ target = "cap", id = "track_left", kind = "mul_bp", amount_bp = 11667, source = "t_v1" }]
+
+# Never drawn: the hour in which the roofs' and the track's ash, the bloom and the bear's sign come back.
+[[stores]]
+id = "drift_refill_left"
+label_key = "store_drift_refill_left"
+cap_items = 1
+hidden = true
+
+[[standing]]
+id = "drift_back"
+label_key = "action_drift_back"
+costs = [{ store = "drift_refill_left", items_per_hour = 1 }]
+makes = [
+  { store = "drift_left", items_per_hour = 336 },
+  { store = "track_left", items_per_hour = 168 },
+  { store = "bloom", items_per_hour = 2000 },
+  { store = "bear_sign", items_per_hour = 6 },
+]
+
+# Never drawn: the hours in which the Still's two pools and its pale fish go, one pool each. The fish pool keeps week
+# five's fish_end_left, which a drain already drew dry, apart from this one.
+[[stores]]
+id = "still_left_end_left"
+label_key = "store_still_left_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "damp_left_end_left"
+label_key = "store_damp_left_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "fish_rising_end_left"
+label_key = "store_fish_rising_end_left"
+cap_items = 1
+hidden = true
+
+# Each pool at its cap over the hour: no more than the turns that filled it (the finite check).
+[[standing]]
+id = "still_left_ends"
+label_key = "action_still_left_ends"
+costs = [{ store = "still_left_end_left", items_per_hour = 1 }, { store = "still_left", items_per_hour = 168 }]
+
+[[standing]]
+id = "damp_left_ends"
+label_key = "action_damp_left_ends"
+costs = [{ store = "damp_left_end_left", items_per_hour = 1 }, { store = "damp_left", items_per_hour = 150 }]
+
+[[standing]]
+id = "fish_rising_ends"
+label_key = "action_fish_rising_ends"
+costs = [{ store = "fish_rising_end_left", items_per_hour = 1 }, { store = "fish_rising", items_per_hour = 24 }]
+
+# Each chip's store, once nothing can feed it again: a drain started while its pool still fed it would stop for good
+# above 0 (docs/adding-content.md). On a route whose pool ran dry before the turn, each fires at V1.
+[[stores]]
+id = "film_end_left"
+label_key = "store_film_end_left"
+cap_items = 1
+hidden = true
+
+[[stores]]
+id = "damp_end_left"
+label_key = "store_damp_end_left"
+cap_items = 1
+hidden = true
+
+[[triggers]]
+id = "t_still_left_spent"
+when = { test = "at_most", subject_kind = "store", id = "still_left", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 }]
+outcome = { stores = [{ store = "film_end_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "film_ends" }] }
+
+[[triggers]]
+id = "t_damp_left_spent"
+when = { test = "at_most", subject_kind = "store", id = "damp_left", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 }]
+outcome = { stores = [{ store = "damp_end_left", items = 1 }], unlocks = [{ unlock_kind = "action", id = "damp_ends" }] }
+
+[[standing]]
+id = "film_ends"
+label_key = "action_film_ends"
+costs = [{ store = "film_end_left", items_per_hour = 1 }, { store = "film", items_per_hour = 24 }]
+
+[[standing]]
+id = "damp_ends"
+label_key = "action_damp_ends"
+costs = [{ store = "damp_end_left", items_per_hour = 1 }, { store = "damp", items_per_hour = 24 }]
+
+# ---------- SL51: the bloom ----------
+
+# Two hours into the wind, once the turn has come.
+[[triggers]]
+id = "t_bloom_again"
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1010 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 }]
+outcome = { line_keys = ["l_bloom_again"] }
+
+# ---------- V2: the snare line (week-eight plan item 3) ----------
+
+# The morning's third hour (1179 h), once the turn has come.
+[[triggers]]
+id = "t_v2"
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1011 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 }]
+outcome = { line_keys = ["l_v2_1", "l_v2_2", "l_snare_line_shown"], unlocks = [{ unlock_kind = "feature", id = "snares_torn" }, { unlock_kind = "card", id = "snare_line" }] }
+
+# snare_line: four stages from cord and stakes, both with uncapped makers and banked at the turn (D-284), so the hands'
+# time binds it and A53's morning binds B34. Only the player's knot holds. Stage 2 is V3; the last shows A53. Run by its
+# order card (D-119).
+[[cards]]
+id = "snare_line"
+site = { layer = "snare_4" }
+only_player = "story"
+presentation = "craft"
+label_key = "c_snare_line"
+upside_key = "up_snare_line"
+work_s = 1800
+cap = 4
+inputs = [{ store = "cord", items = 2 }, { store = "stakes", items = 1 }]
+
+# "When cord reaches 2, work on the snare line": a stage's worth.
+[[order_cards]]
+store = "cord"
+tap_card = "snare_line"
+when = { test = "at_least", subject_kind = "store", id = "cord", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "snare_line" }
+
+# ---------- V3 ----------
+
+[[triggers]]
+id = "t_v3"
+when = { test = "at_least", subject_kind = "card_count", id = "snare_line", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "snares_torn", value = 1 }]
+outcome = { line_keys = ["l_v3"] }
+
+# ---------- A53 and B34 ----------
+
+# snare_line's last stage shows A53.
+[[triggers]]
+id = "t_line_laid"
+when = { test = "at_least", subject_kind = "card_count", id = "snare_line", value = 4 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "snares_torn", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "card", id = "walk_the_line" }] }
+
+# A53: a story step on the hands, no odds (a beat never rolls); its one require is first light on day 50 (1184 h), so its
+# face draws the countdown and B34 lands on that morning on every route that has laid the line.
+[[cards]]
+id = "walk_the_line"
+site = { layer = "snare_4" }
+only_player = "story"
+presentation = "action"
+label_key = "c_walk_the_line"
+upside_key = "up_walk_the_line"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", value = 1016 }]
+
+# B34 at A53's finish: N9 joins as n43 with her own split and one card (D-285), the table feeds one more. Its cost is
+# trust. Its gate is A53 and V1 (D-311, amending D-284): the arrivals count is left out, since half of it comes from
+# offers' answers, which the finite check counts for nothing, and it is met before the turn on every route.
+[[triggers]]
+id = "t_b34"
+when = { test = "at_least", subject_kind = "card_count", id = "walk_the_line", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_b34_1", "l_b34_2", "l_b34_3", "l_b34_4", "l_b34_5"]
+stores = [{ store = "arrivals", items = 1 }]
+unlocks = [{ unlock_kind = "feature", id = "knot_known" }, { unlock_kind = "card", id = "n43_snares" }]
+joins = [{ lane = "n43", mix = "town:camp", card = "n43_snares", own_split = true }]
+whereabouts = [{ person = "n43", layer = "figure_n43_at_work" }]
+modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_b34" }]
+
+# Named from B34's last line.
+[[lanes]]
+id = "n43"
+lodging = { build = "hall" }
+by_day = { card = "n43_snares" }
+label_key = "lane_n43"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "feature", id = "knot_known" }, label_key = "lane_n43_named" }]
+name_key = "name_n43"
+
+# Her one card: the near runs worked beside the player's, on her lane alone.
+[[town_cards]]
+id = "{lane}_snares"
+site = { layer = "snare_4" }
+lanes = ["n43"]
+kinds = []
+presentation = "action"
+label_key = "c_n43_snares"
+upside_key = "up_n43_snares"
+work_s = 2400
+inputs = [{ store = "cord", items = 1 }]
+outcome = { stores = [{ store = "catch", items = 2 }] }
+
+# ---------- Lucy's first job of week eight ----------
+
+# After week seven's last, once the turn has come, on the ask countdown. A yes shows a short hands job rather than
+# queuing it (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_door_sacking"
+text_key = "o_j_door_sacking"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_post_wall", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "drift_three", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "wraps_sewn", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_door_sacking_yes"
+label_key = "a_j_door_sacking_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_door_sacking_yes"]
+unlocks = [{ unlock_kind = "card", id = "door_sacking" }]
+
+[[offers.answers]]
+id = "j_door_sacking_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_door_sacking_no"
+modifier = { target = "work", id = "clear_roofs", kind = "mul_bp", amount_bp = 10300, source = "j_door_sacking_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_door_sacking_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "door_sacking"
+site = { layer = "hall_4" }
+only_player = "story"
+presentation = "action"
+label_key = "c_door_sacking"
+upside_key = "up_door_sacking"
+work_s = 900
+cap = 1
+inputs = [{ store = "wraps_sewn", items = 2 }]
+line_keys = ["l_door_sacking"]
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_snares"
+text_key = "aim_snares"
+after = { unlock_kind = "feature", id = "snares_torn" }
+until = { unlock_kind = "feature", id = "knot_known" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b34"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b34" }
+first = { keys = ["n_day_b34"] }
+catchup = { keys = ["j_b34_catchup"] }
+late = { keys = ["j_b34_late"] }
+
+[[subjects]]
+id = "s_n43_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n43", way = "joined" }
+first = { keys = ["j_n43_first"] }
+catchup = { keys = ["j_n43_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "drift_three"
+
+[[features]]
+id = "snares_torn"
+
+[[features]]
+id = "knot_known"
+
+# ---------- text ----------
+
+[beat_lines]
+V1 = ["l_v1_1"]
+V2 = ["l_v2_1"]
+V3 = ["l_v3"]
+B34 = ["l_b34_1"]
+
+[line_kinds]
+l_v1_1 = "story"
+l_v1_2 = "story"
+l_v1_3 = "story"
+l_bloom_again = "story"
+l_v2_1 = "story"
+l_v2_2 = "story"
+l_snare_line_shown = "story"
+l_v3 = "story"
+l_b34_1 = "story"
+l_b34_2 = "story"
+l_b34_3 = "story"
+l_b34_4 = "story"
+l_b34_5 = "story"
+l_j_door_sacking_yes = "story"
+l_j_door_sacking_no = "story"
+l_echo_j_door_sacking_no = "story"
+l_door_sacking = "story"
+
+[text]
+town_title_village = "Village"
+store_drift_refill_left = "the season's hour"
+action_drift_back = "The wind back"
+store_still_left_end_left = "the windy hour"
+store_damp_left_end_left = "the windy hour"
+store_fish_rising_end_left = "the windy hour"
+store_film_end_left = "the windy hour"
+store_damp_end_left = "the windy hour"
+action_still_left_ends = "The settling done"
+action_damp_left_ends = "The seams' damp done"
+action_fish_rising_ends = "The pale fish gone"
+action_film_ends = "Film off the meat"
+action_damp_ends = "The seams dried out"
+l_v1_1 = "a warm wind off the far hill, all night."
+l_v1_2 = "by morning the roofs are grey with ash."
+l_v1_3 = "the fog is gone. on the far hill, the steam leans."
+l_bloom_again = "shelf fungus out again. the children come in with armfuls."
+l_v2_1 = "the wind has torn up the near snares."
+l_v2_2 = "Lucy hands you the cord. nobody else's snares hold."
+l_snare_line_shown = "a line of pegs to drive, and a knot at each."
+c_snare_line = "Re-lay the snare line"
+up_snare_line = "the near snares pegged and tied"
+l_v3 = "at every snare, tracks: two feet and a stick."
+c_walk_the_line = "Walk the line"
+up_walk_the_line = "the snare line walked at first light"
+l_b34_1 = "an old woman crouches at the last snare, stick on her knees."
+l_b34_2 = "the old woman ties the snare back. your knot."
+l_b34_3 = "the old woman looks at the knot, then at your face, a long time."
+l_b34_4 = "at the fire the old woman asks Lucy, not you, for a place."
+l_b34_5 = "Lucy gives the old woman's name: {n43}."
+lane_n43 = "The old woman's hands"
+lane_n43_named = "{n43}'s hands"
+name_n43 = "Margaret"
+c_n43_snares = "Work the near snares"
+up_n43_snares = "catch from the runs beside yours"
+o_j_door_sacking = "Lucy says somebody has to hang wet sacking over the hall door, so the ash stays out."
+a_j_door_sacking_yes = "I'll hang it"
+l_j_door_sacking_yes = "you carry wet wraps to the hall door."
+l_j_door_sacking_no = "Lucy goes to find someone with a needle."
+l_echo_j_door_sacking_no = "someone hung sacking at the hall door. the roofs go quicker."
+c_door_sacking = "Hang sacking over the door"
+up_door_sacking = "wet sacking keeping the ash out of the hall"
+l_door_sacking = "wet sacking hangs over the hall door."
+aim_snares = "re-lay the near snares."
+n_day_b34 = "an old woman tied my snare back in my knot, and said nothing. Lucy gave her a place"
+j_b34_catchup = "an old woman came in off the snare line"
+j_b34_late = "{n43} works the snares beside mine"
+j_n43_first = "{n43} came to the fire and asked Lucy for a place"
+j_n43_catchup = "{n43} has a place at the fire"

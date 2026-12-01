@@ -6,11 +6,11 @@ MAP
   What stands where inside the town is not this section.
 
   In the chapter files:
-    [[places]]          id, stamp, at, reveal, label_key, labelled_after, stamps, over
+    [[places]]          id, stamp, at, reveal, label_key, labelled_after, stamps, over, walks
       id                a PlaceId, a content id like any other, unique among places
       stamp             the kind of stamp drawn for it, a closed set the page owns art for: "village" | "town" |
                         "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" |
-                        "forest" | "tree"
+                        "forest" | "tree" | "abbey"
       at                [east, north]: whole cells from the town, which stands at [0, 0], north up; each from
                         -MAP_REACH to MAP_REACH (8). Coarse on purpose: the content says roughly where, the page
                         places the art.
@@ -20,15 +20,27 @@ MAP
       label_key         optional: the place's name, a text key; absent for a place drawn unnamed (a forest, a range).
       labelled_after    optional, with a label_key: {unlock_kind, id}, a reveal's kinds. The place is drawn and listed
                         as soon as it is revealed but unnamed, and takes its label_key once this unlock is held.
-      stamps            optional, a list of {kind, after}: later stamps, kind as `stamp`, after a reveal's kinds. The place is
-                        drawn with the kind of the last entry whose `after` is held, else `stamp`. Served as
-                        PlaceInfo.stamps; the page picks the kind (shownStamp) and a place changing kind moves no other
+      stamps            optional, a list of {kind, after, cold}: later stamps, kind as `stamp`, after a reveal's kinds, cold
+                        optional (false). The place is drawn with the kind of the last entry whose `after` is held, else
+                        `stamp`, and in the dimmed ink of a place gone cold when that entry is `cold` (a cold entry may keep
+                        the kind it has: the same art, dimmed). Served as PlaceInfo.stamps; the page picks the kind (shownStamp) and a place changing kind moves no other
                         place's art.
       over              optional: the id of another place on the same cell. The place is drawn as a small stamp on that
                         place's stamp (one place over each at most); the only way two places hold one cell. Several
                         places may share a reveal, so one outcome reveals them together.
-    [place_stamps]      optional, in a later chapter: by place id, a list of {kind, after} added after the stamps the
+      walks             optional, a list of card ids: the hands' walk cards that go to this place, in the order the map
+                        lists them. Each is a card of the player's own (lane hands); its town twins go with it. Served as
+                        PlaceInfo.walks; the page lists each one the view holds under the place, with one whole walk's
+                        time at the card's speed, its inputs as its needs name them, and its odds (unknown until fought)
+                        or "no fight" (ui.map.walk_safe). A place nothing names but a walk goes to is listed by its walks.
+    [place_stamps]      optional, in a later chapter: by place id, a list of {kind, after, cold} added after the stamps the
                         place already has.
+    [place_walks]       optional, in a later chapter: by place id, a list of card ids added after the walks the place
+                        already has.
+    [[town_stamps]]     optional, in any chapter: the same {kind, after, cold}, for the town, which is not a place. The town is
+                        drawn as a village; once an entry's `after` is held it is drawn with the kind of the last such entry,
+                        in the town's warm ink, or the dimmed one when that entry is `cold`. Chapters' lists are joined in
+                        load order. Served as Content.town_stamps.
 
   The opening's checks (each naming the place, never text):
     - a place with no reveal, or a stamp outside the set: refused by the shape.
@@ -41,19 +53,25 @@ MAP
     - a stamps entry of a kind outside the set, or whose `after` is of a kind outside a reveal's, names an unknown id,
       or is of a kind other than entry that nothing adds: refused, naming the place.
     - a place_stamps entry naming no place, or a kind or after refused as a stamps entry is: refused, naming the place.
+    - a walk that is no hands card, or a card listed as a walk by two places: refused, naming the place.
+    - a place_walks entry naming no place: refused ("place_walks: unknown places").
+    - a town_stamps entry of a kind outside the set, or whose `after` is refused as a stamps entry's is: refused, naming the
+      town.
     - an over naming no place, a place on another cell, a place that is itself over, or one a second place already sits
       on; a place cannot be over the town: refused, naming the place.
     - an at outside the reach: refused.
     - a label_key that is not in text: refused by the text checks.
 
-  Content.places: [PlaceInfo {place, stamp, east, north, reveal: Unlock, label_key, labelled_after: Unlock | null, over: str | null}], every place in content order
+  Content.places: [PlaceInfo {place, stamp, east, north, reveal: Unlock, label_key, labelled_after: Unlock | null, stamps: [StampChange {kind, after: Unlock, cold: bool}], over: str | null, walks: [str]}], every place in content order
   (chapters in load order); empty when no chapter declares one. stamp is a closed enum, Stamp. label_key is null for
-  an unnamed place.
+  an unnamed place. Content.town_stamps: [StampChange], the town's, in load order; empty when none.
 
   The stamps: /assets/art/map/manifest.json, {stamp: [{src, w, h}]}, each image ink on transparent at
   /assets/art/map/<src>, w by h pixels at the sheet's base scale. Made by
   tools/mapstamps.py from the Widman 2.1 PNG pack (docs/research/art/art-sourcing.md, CC0, outside the repo) and seeded
   with the art kind (engineering.md, bulk assets); never in git or the image.
+
+  The abbey stamp: the Widman landform "Village w_ Abbey 001" (tools/mapstamps.py FOLDERS).
 
   THE CLIENT MAY:
   - offer the Map as the Book's last page, its button worded ui.book.map, while view.unlocked holds the reveal of at
@@ -62,10 +80,14 @@ MAP
     the town's shown name (THE TOWN'S MIX: ui.town.title or its later label); then each revealed place's stamp at its
     cell, in the cool ink of what was found. The frame holds every revealed cell and the town with a cell of margin,
     at least two cells each way from the town, widened along the longer side to fill the sheet.
+  - draw a stamp that is cold, a place's or the town's, in the cool, greyed ink of what was found, dimmed below it, so a
+    cold place is told from one found and the town's warm ink is given up; its label and list row are unchanged.
+  - draw the town with the kind of its last held town stamp (shownStamp's rule), not only as a village.
   - choose each place's art from its stamp kind's variants by a shuffle bag keyed by the save and the kind, walked
     over every place of the kind in content order, revealed or not, so a place keeps its art as others are revealed,
     and no variant repeats on a sheet until every variant of the kind is used. The town is a village: the first draw
-    of that bag is its art, the village places' after it.
+    of that bag is its art, the village places' after it; the town draws from the bag of each kind it could show, as a
+    place does.
   - draw a place with an `over` as a smaller stamp on the upper right of that place's stamp, on a patch of the sheet's
     ground that keeps the two engravings apart; the pair is the one crossing of stamp boxes allowed, and the stamp beneath
     is drawn no smaller for it. A place's label is its label_key only once its labelled_after, if any, is in
@@ -133,4 +155,11 @@ MAP
       nothing unlocks, with no label_key; an over naming no place, a place on another cell, a place itself over, a second
       place over one. A fixture outcome revealing several places at once, one over an existing place, serves and lays out
       all of them: the over stamp inside the sheet and on its place's stamp, the stamp beneath no smaller for it.
+  11. A fixture with a town_stamps entry loads and serves it on Content.town_stamps in order across two chapters, and a
+      fixture without one serves []. Planted, each fails the load naming the town: a kind outside the set, an after of
+      kind offer, of an unknown feature, of a feature nothing unlocks. The page draws the town as a village until the
+      entry's unlock is in view.unlocked, then with its kind (the abbey), the last held winning, and no place's art moves.
+  12. A stamps or place_stamps or town_stamps entry's `cold` is served as given (false when absent); the page draws a
+      cold entry in the dimmed ink and an entry without it in the ink as before, for a place and for the town. Render at
+      390x844 of a fixture holding a cold place and a town changed by a stamp, looked at.
 

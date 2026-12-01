@@ -40,7 +40,7 @@ check them.
    whose step is done gives way. A beat waiting on a fight card's `fought` tally that no card outcome also makes is not
    carried on screen: gate it on the card's `card_count` instead (`t_w4`, `t_deep_walked`).
 7. **Groups and twins.** A town card says its `kinds` (`[]` when it is not crew work): each crew of one of those kinds takes it, and a crew is never
-   listed in `lanes` (`check_crew_work`). A new job of a kind needs no edit to the crews. A trip's town twin adds the
+   listed in `lanes` (`check_crew_work`). A new job of a kind needs no edit to the crews: an outcome that unlocks a person's copy of the card also unlocks each crew's copy that exists in that chapter (`with_crew_unlocks`), so name only the person copies. A crew copy no outcome reaches comes with its crew's join. A trip's town twin adds the
    same to a shared tally (`check_player_only`). Town view rows and crew sizes are a readout
    (`app/tests/readouts/rules/town.txt`): read it. Moving people: rebase a copy of the owner's save under the branch and
    check the hand-over fires once and nothing goes negative (`app/tests/rules/content/loading/test_hand_over_rebase.py`).
@@ -71,7 +71,9 @@ check them.
   under `days/`.
 - A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
-  `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`).
+  `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The
+  role's cast entry names those lanes in its own `lanes` field, which is what keeps another person from being cast.
+- A work entry is a rate: "a quarter less time" is `amount_bp = 13333`, never 7500 (7500 is a quarter slower).
 - A new working is a `[[workings]]` row in its chapter (its axes; a declared cost must equal the computed one); a new
   kind pair or link is a row in `app/ashfall_app/rules/working_rules.toml`, never a hand-priced card.
 - A new gate goes in `app/tools/gates.sh` **and** the "Structural gates" table in `docs/engineering.md` (via

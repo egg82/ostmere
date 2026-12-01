@@ -1,0 +1,10 @@
+Wrong implementations of the writer's seeded choices and kind data (writer/brief.py, writer/kinds.py), each planted alone
+in a scratch copy by tools/mutate_suite.py's `brief` suite (specs tools/mutants/brief/): tests/writer/test_brief*.py.
+Each must go red.
+
+ 1 lens not drawn       brief.py: every call takes the lens bag's first slot
+ 2 weights ignored      brief.py: each lens sits in the bag once, whatever its weight
+ 3 pool not drawn       brief.py: every call draws the pool bag's first item
+ 4 save left out        brief.py: the bags are keyed by the kind alone, so every save draws in one order
+ 5 record anywhere      kinds.py: a record lens is accepted in a kind not marked log
+ 6 any name             kinds.py: a fact or attribute name that is not one lowercase word is accepted

@@ -3,6 +3,7 @@ rules_check calls it for the lanes and for every outcome."""
 from typing import TYPE_CHECKING
 
 from ..cards.cards import Join, Mark, Outcome
+from ..core.derived import derived
 from ..core.errors import InvalidRulesError
 from ..core.ids import TOWN_PREFIX, CardId
 
@@ -34,7 +35,7 @@ def check_group_outcome(rules: "Rules", o: Outcome, where: str, once_only: bool)
     """In any outcome: no start, install or queue taps a pooled lane's card. In a trigger's or an answer's (`once_only`)
     alone: marks, each of a declared person's lane, its card an uncapped one on that lane (on its group for an unmarking), an unmarking only for a
     lane with a group."""
-    pooled_cards = _pooled_cards(rules)
+    pooled_cards = derived(rules, "_pooled_cards", _pooled_cards)
     for card in (*o.starts, *(i.card for i in o.orders), *o.queues):
         if card in pooled_cards:
             raise InvalidRulesError(f"{where}: taps {card}, a card on a pooled lane")

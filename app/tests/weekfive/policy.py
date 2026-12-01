@@ -131,9 +131,14 @@ def town_share(save: Save, rules: Rules, card: CardId, lane: str, bp: int) -> Mo
 
 
 def with_share(mix: Mix, rules: Rules, card: CardId, lane: str, bp: int) -> Mix:
-    """`mix` (flat card shares) with `card` at `bp` of `lane`'s time, the lane's other shares scaled to leave it."""
+    """`mix` (flat card shares) with `card` at `bp` of `lane`'s time, the lane's other shares scaled to leave it; `mix`
+    itself when it already holds the card at `bp` within the lane's time, so keeping a card on never scales its lane
+    twice."""
     on_lane = {x.id for x in rules.cards if str(x.lane) == lane}
-    kept = [c for c in mix.components if isinstance(c, CardShare) and c.card != card]
+    shares = [c for c in mix.components if isinstance(c, CardShare)]
+    if CardShare(card, bp) in shares and sum(c.share_bp for c in shares if c.card in on_lane) <= BP:
+        return mix
+    kept = [c for c in shares if c.card != card]
     scaled = tuple(CardShare(c.card, c.share_bp * (BP - bp) // BP) if c.card in on_lane else c for c in kept)
     return Mix(mix.id, (*scaled, CardShare(card, bp)))
 
@@ -148,10 +153,15 @@ def keep_casts(prev: Callable[[View, Save, Rules], Move | None] | None, casts: t
         if found is not None:
             kind, verbs = found
             kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route)) if isinstance(x, SaveMix) else x for x in verbs)
-            if any(not isinstance(x, SaveMix) or x.mix not in save.mixes for x in kept):
+            if any(not isinstance(x, SaveMix) or not _saved(x.mix, save) for x in kept):
                 return kind, kept
         return cast_move(casts, route)(v, save, rules)
     return move
+
+
+def _saved(mix: Mix, save: Save) -> bool:
+    """`mix` is saved already: the same shares, in whatever order (the player sees the same mix and saves nothing)."""
+    return any(m.id == mix.id and m.layer == mix.layer and set(m.components) == set(mix.components) for m in save.mixes)
 
 
 def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str) -> Mix:

@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "gap", "required": true, "text": ["foot of the short leg,", "and the floor"]},
+  {"kind": "study", "id": "top", "required": true, "text": ["seat from above"]},
+  {"kind": "label", "anchor": [452, 430], "text": ["short leg"]},
+  {"kind": "label", "anchor": [300, 244], "text": ["seat, worn"]},
+  {"kind": "label", "anchor": [120, 520], "text": ["floor, cut edge"]}
+]

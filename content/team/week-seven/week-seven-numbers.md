@@ -164,7 +164,7 @@ the smith's card's make, then stones (the post's chip's cost), never A52's morni
 | W7, A50 shown | `try_hold` 3 | 1026-1030 | 1030-1044 |
 | SL48 | B30 + 20 h | 1036-1038 | 1038-1046 |
 | `foul_air` | damp ≥ 12 (0.5 an hour from B30) | 1040-1042 | 1042-1050 |
-| O-hammer | `meals` ≥ 700, `forge_clock` ≥ 72 | about 1064 (sharp's meals reach 700 about then: estimate) | 1038 |
+| O-hammer | `meals` ≥ 680, `forge_clock` ≥ 72 | about 1049 (sharp's meals reach 680 about 1048 h: measured, D-307) | 1038 |
 | A50 → B31 | ready at 1064 h, 600 s | 1064 | 1064-1072 |
 | W8, the scribes, P8 shown | B31 + 4 h | 1068 | 1068-1076 |
 | W9 | B31 + 12 h | 1076 | 1076-1084 |
@@ -350,7 +350,7 @@ the report names the visit.
 | `damp` 0.5 an hour, `foul_air` at 12, the digging −25% | unruled, the chip shows from about day 44 to the turn |
 | `post_ice` 0.5 an hour, `post_frozen` at 12, the hill's stones −50% | unruled, the chip shows from about day 47 for good |
 | `bind_heat` (900 s, 1 ruddle, 1 charwood → 3 warm stones), `carry_irons` (2 warm stones, 24 ice) | a stone carried every other day keeps the chip off |
-| O-hammer's meals (700) | sharp sees it before B31 |
+| O-hammer's meals (680) | sharp sees it before B31 |
 | Camp 24 at 10 800 000, lifted at P8's finish | typical stands at the marker before the stage |
 | Lucy's jobs' countdown (`ask_wait`) | each typical and sharp return with no other decision finds one |
 

@@ -128,7 +128,7 @@ the lever is the quarry's make, then the raid's base, never A56's morning.
 | the track's chip (`drifted`) | road ash ≥ 12 (1 an hour) | 1188 (the same) | 1188 |
 | snare line stage 2 → V3 | 2 × 1800 s from banked cord | 1180 | 1181-1185 |
 | snare line stage 4 → A53 shown | 4 × 1800 s | 1181 | 1183-1189 |
-| A53 → B34 | ready at 1184 h, 600 s; arrivals ≥ 45 | 1184-1186 | 1186-1192 |
+| A53 → B34 | ready at 1184 h, 600 s (D-311: the arrivals count is not read) | 1184-1186 | 1186-1192 |
 | V4 | B34 + 3 h | 1187 | 1189-1195 |
 | V5, P9 shown, n44 joins | B34 + 6 h | 1190 | 1192-1198 |
 | P9 stage 3 → the raid, the watch | 3 × 2400 s | 1193 | 1196-1203 |

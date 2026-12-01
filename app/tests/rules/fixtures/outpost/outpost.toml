@@ -1,0 +1,383 @@
+# A test chapter, merged onto the opening alone (tests/rules/expand/outpost/test_outpost_cards.py and test_standing_raid.py): a
+# staged hands build whose third stage unlocks a feature, a standing raid on a side and its watch town cards, and whose last
+# stage opens the outpost's cards, a glowing step on a morning clock and a map stamp. Three people may be cast as a role
+# the watch is left out on; a fourth is a named lane, a fifth the member of a crew of one kind. Not story: the ids and
+# words are the tests' own. The planted variants are edits of this file.
+version = 1
+end_feature = "o_stepped"
+
+[[sides]]
+id = "o_camp"
+label_key = "o_side"
+base = 10
+
+[[threats]]
+id = "o_raider"
+label_key = "o_threat"
+base = 10
+
+[[stores]]
+id = "o_stakes"
+label_key = "o_s_stakes"
+cap_items = 100
+
+[[stores]]
+id = "o_iron"
+label_key = "o_s_iron"
+cap_items = 100
+
+[[stores]]
+id = "o_cleared"
+label_key = "o_s_cleared"
+cap_items = 100
+
+[[stores]]
+id = "o_bread"
+label_key = "o_s_bread"
+cap_items = 100
+
+# The outpost's store: what the raid takes from.
+[[stores]]
+id = "o_seam"
+label_key = "o_s_seam"
+cap_items = 12
+
+# Tallies: made only by the raid's lines, never unlocked.
+[[stores]]
+id = "o_fought"
+label_key = "o_s_fought"
+cap_items = 20000
+
+[[stores]]
+id = "o_lost"
+label_key = "o_s_lost"
+cap_items = 20000
+
+# Never drawn: game hours since the open beat, for the step's morning.
+[[stores]]
+id = "o_clock"
+label_key = "o_s_clock"
+cap_items = 8760
+hidden = true
+
+# Never drawn: game hours since the build's third stage, the raid's own clock.
+[[stores]]
+id = "o_dusk"
+label_key = "o_s_dusk"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "o_clock_run"
+label_key = "o_a_clock"
+makes = [{ store = "o_clock", items_per_hour = 1 }]
+
+[[standing]]
+id = "o_dusk_run"
+label_key = "o_a_dusk"
+makes = [{ store = "o_dusk", items_per_hour = 1 }]
+
+[[standing]]
+id = "o_dig"
+label_key = "o_a_dig"
+makes = [{ store = "o_stakes", items_per_hour = 6 }, { store = "o_iron", items_per_hour = 2 }, { store = "o_cleared", items_per_hour = 6 }]
+
+[[standing]]
+id = "o_bake"
+label_key = "o_a_bake"
+makes = [{ store = "o_bread", items_per_hour = 4 }]
+
+# One fight an hour, the engine's least; a lost one takes one of the outpost's store, nothing when none is there.
+[[standing]]
+id = "o_raid"
+label_key = "o_a_raid"
+fight = { side = "o_camp", threat = "o_raider", lost = "o_lost", fought = "o_fought", fights_per_hour = 1, loses = [{ store = "o_seam", items = 1 }] }
+
+[[lanes]]
+id = "o_a"
+label_key = "o_l_a"
+ruled = true
+name_key = "o_n_a"
+told = "mention"
+
+[[lanes]]
+id = "o_b"
+label_key = "o_l_b"
+ruled = true
+name_key = "o_n_b"
+told = "mention"
+
+[[lanes]]
+id = "o_c"
+label_key = "o_l_c"
+ruled = true
+name_key = "o_n_c"
+told = "mention"
+
+# The named lane that makes the outpost's store from food.
+[[lanes]]
+id = "o_n"
+label_key = "o_l_n"
+ruled = true
+name_key = "o_n_n"
+told = "mention"
+
+[[lanes]]
+id = "o_crew"
+label_key = "o_l_crew"
+ruled = true
+pooled = true
+kind = "o_k"
+tied = "o_m"
+
+[[lanes]]
+id = "o_m"
+label_key = "o_l_m"
+ruled = true
+name_key = "o_n_m"
+told = "mention"
+group = "o_crew"
+
+# What each lane does before anything else: the card each person joins on.
+[[town_cards]]
+id = "{lane}_o_idle"
+lanes = ["o_a", "o_b", "o_c", "o_n", "o_m"]
+kinds = ["o_k"]
+presentation = "action"
+label_key = "o_c_idle"
+upside_key = "o_up_idle"
+work_s = 600
+
+# The build: six stages, each taking two stores of the three; its order card runs it as iron comes in.
+[[cards]]
+id = "o_camp"
+presentation = "craft"
+label_key = "o_c_camp"
+upside_key = "o_up_camp"
+work_s = 2400
+cap = 6
+inputs = [{ store = "o_stakes", items = 2 }, { store = "o_iron", items = 1 }, { store = "o_cleared", items = 2 }]
+
+[[order_cards]]
+store = "o_iron"
+tap_card = "o_camp"
+when = { test = "at_least", subject_kind = "store", id = "o_iron", value = 1, release = 1 }
+
+# What opens at the last stage: the hands' card, the crew's and the named lane's from food, and the glowing step.
+[[cards]]
+id = "o_quarry"
+presentation = "action"
+label_key = "o_c_quarry"
+upside_key = "o_up_quarry"
+work_s = 1800
+outcome = { stores = [{ store = "o_seam", items = 3 }] }
+
+[[town_cards]]
+id = "{lane}_o_quarry"
+lanes = ["o_n"]
+kinds = ["o_k"]
+presentation = "action"
+label_key = "o_c_quarry"
+upside_key = "o_up_quarry"
+work_s = 2400
+inputs = [{ store = "o_bread", items = 1 }]
+outcome = { stores = [{ store = "o_seam", items = 3 }] }
+
+[[cards]]
+id = "o_elder"
+presentation = "action"
+label_key = "o_c_elder"
+upside_key = "o_up_elder"
+work_s = 60
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "o_clock", value = 12 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "o_stepped" }] }
+
+# The watch: on every lane the raid reads, holding the side while it runs; the cast lane does not take it, a crew does.
+[[town_cards]]
+id = "{lane}_o_watch"
+lanes = ["o_a", "o_b", "o_c"]
+kinds = []
+requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "o_scout_{lane}", value = 0 }]
+presentation = "action"
+label_key = "o_c_watch"
+upside_key = "o_up_watch"
+work_s = 2400
+stake = "side"
+while_running = [{ side = "o_camp", amount_bp = 10000 }]
+
+[[town_cards]]
+id = "{lane}_o_watch"
+lanes = ["o_m"]
+kinds = ["o_k"]
+presentation = "action"
+label_key = "o_c_watch"
+upside_key = "o_up_watch"
+work_s = 2400
+stake = "side"
+while_running = [{ side = "o_camp", amount_bp = 10000 }]
+
+# The role's own card, so the cast has a pattern to give it to.
+[[town_cards]]
+id = "{lane}_o_scout"
+lanes = ["o_a", "o_b", "o_c"]
+kinds = []
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "o_scout_{lane}", value = 1 }]
+presentation = "action"
+label_key = "o_c_scout"
+upside_key = "o_up_scout"
+work_s = 1200
+
+[[triggers]]
+id = "o_open"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "store", id = "o_stakes" }, { unlock_kind = "store", id = "o_iron" }, { unlock_kind = "store", id = "o_cleared" }, { unlock_kind = "store", id = "o_bread" }, { unlock_kind = "action", id = "o_clock_run" }, { unlock_kind = "action", id = "o_dig" }, { unlock_kind = "action", id = "o_bake" }, { unlock_kind = "card", id = "o_camp" }] }
+
+[[triggers]]
+id = "o_join_o_a"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "o_a_o_idle" }, { unlock_kind = "card", id = "o_a_o_scout" }], joins = [{ lane = "o_a", mix = "town:main", card = "o_a_o_idle", own_split = true }] }
+
+[[triggers]]
+id = "o_join_o_b"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "o_b_o_idle" }, { unlock_kind = "card", id = "o_b_o_scout" }], joins = [{ lane = "o_b", mix = "town:main", card = "o_b_o_idle", own_split = true }] }
+
+[[triggers]]
+id = "o_join_o_c"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "o_c_o_idle" }, { unlock_kind = "card", id = "o_c_o_scout" }], joins = [{ lane = "o_c", mix = "town:main", card = "o_c_o_idle", own_split = true }] }
+
+[[triggers]]
+id = "o_join_o_n"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "o_n_o_idle" }], joins = [{ lane = "o_n", mix = "town:main", card = "o_n_o_idle", own_split = true }] }
+
+[[triggers]]
+id = "o_join_o_m"
+when = { test = "after_time", value = 0 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "o_m_o_idle" }, { unlock_kind = "card", id = "o_crew_o_idle" }], joins = [{ lane = "o_m", mix = "town:main", card = "o_m_o_idle", own_split = true }] }
+
+[[triggers]]
+id = "o_cast"
+when = { test = "after_time", value = 1000 }
+outcome = { casts = [{ role = "o_scout", label_key = "o_role", patterns = ["{lane}_o_scout"] }] }
+
+# The third stage: the feature the raid reads, the raid with a store to take from, the watch on every lane that may take it,
+# and the raid's clock.
+[[triggers]]
+id = "o_half"
+when = { test = "at_least", subject_kind = "card_count", id = "o_camp", value = 3 }
+outcome = { stores = [{ store = "o_seam", items = 12 }], unlocks = [{ unlock_kind = "feature", id = "o_camp_half" }, { unlock_kind = "feature", id = "combat" }, { unlock_kind = "store", id = "o_seam" }, { unlock_kind = "action", id = "o_raid" }, { unlock_kind = "action", id = "o_dusk_run" }, { unlock_kind = "card", id = "o_a_o_watch" }, { unlock_kind = "card", id = "o_b_o_watch" }, { unlock_kind = "card", id = "o_c_o_watch" }, { unlock_kind = "card", id = "o_m_o_watch" }, { unlock_kind = "card", id = "o_crew_o_watch" }] }
+
+# The raid's step: a clock, never the side.
+[[triggers]]
+id = "o_raid_step"
+when = { test = "at_least", subject_kind = "store", id = "o_dusk", value = 6 }
+outcome = { modifiers = [{ target = "threat", id = "o_raider", kind = "add_bp", amount_bp = 2500, source = "o_raid_step" }] }
+
+# The last stage: the outpost's cards, the glowing step on the morning, and the stamp.
+[[triggers]]
+id = "o_done"
+when = { test = "at_least", subject_kind = "card_count", id = "o_camp", value = 6 }
+outcome = { unlocks = [{ unlock_kind = "feature", id = "o_camp_built" }, { unlock_kind = "card", id = "o_quarry" }, { unlock_kind = "card", id = "o_n_o_quarry" }, { unlock_kind = "card", id = "o_crew_o_quarry" }, { unlock_kind = "card", id = "o_elder" }] }
+
+[[features]]
+id = "combat"
+
+[[features]]
+id = "o_camp_half"
+
+[[features]]
+id = "o_camp_built"
+
+[[features]]
+id = "o_stepped"
+
+[[places]]
+id = "o_outpost"
+stamp = "fort"
+at = [3, 2]
+reveal = { unlock_kind = "feature", id = "o_camp_built" }
+label_key = "o_p_outpost"
+
+[[entries]]
+id = "o_raiders"
+title_key = "o_e_raiders"
+section = "creatures"
+sketch = "o_sketch"
+hand = "ink"
+runners = ["o_raid"]
+
+[[notes]]
+id = "o_raiders_1"
+entry = "o_raiders"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "o_camp_half", value = 1 }
+
+[[people.came]]
+at_least = 1
+keys = ["o_came_1", "o_came_2", "o_came_3", "o_came_4", "o_came_5", "o_came_6"]
+
+[[people.went]]
+at_least = 1
+keys = ["o_went_1", "o_went_2", "o_went_3", "o_went_4", "o_went_5", "o_went_6"]
+
+[line_kinds]
+
+[text]
+o_side = "The camp"
+o_threat = "Raiders"
+o_s_stakes = "Stakes"
+o_s_iron = "Iron"
+o_s_cleared = "Cleared"
+o_s_bread = "Bread"
+o_s_seam = "Stone"
+o_s_fought = "Raids fought"
+o_s_lost = "Raids lost"
+o_s_clock = "Clock"
+o_s_dusk = "Dusk"
+o_a_clock = "Clock"
+o_a_dusk = "Dusk"
+o_a_dig = "Dig"
+o_a_bake = "Bake"
+o_a_raid = "Raids on the camp"
+o_role = "Scout"
+o_l_a = "A"
+o_l_b = "B"
+o_l_c = "C"
+o_l_n = "N"
+o_l_crew = "Crew"
+o_l_m = "M"
+o_n_a = "Aname"
+o_n_b = "Bname"
+o_n_c = "Cname"
+o_n_n = "Nname"
+o_n_m = "Mname"
+o_c_idle = "Idle"
+o_c_camp = "Camp"
+o_c_quarry = "Quarry"
+o_c_elder = "Elder"
+o_c_watch = "Watch"
+o_c_scout = "Scout"
+o_up_idle = "nothing yet"
+o_up_camp = "a camp raised"
+o_up_quarry = "stone out of the wall"
+o_up_elder = "waits for the morning"
+o_up_watch = "the camp's strength while it runs"
+o_up_scout = "the scout's own work"
+o_p_outpost = "The outpost"
+o_e_raiders = "Raiders"
+o_raiders_1 = "Faces smeared with ash."
+o_came_1 = "One more, way one."
+o_came_2 = "One more, way two."
+o_came_3 = "One more, way three."
+o_came_4 = "One more, way four."
+o_came_5 = "One more, way five."
+o_came_6 = "One more, way six."
+o_went_1 = "One fewer, way one."
+o_went_2 = "One fewer, way two."
+o_went_3 = "One fewer, way three."
+o_went_4 = "One fewer, way four."
+o_went_5 = "One fewer, way five."
+o_went_6 = "One fewer, way six."

@@ -44,7 +44,7 @@ async function opened(history: PastLine[]): Promise<{ band: number; chapter: num
   const api: GameApi = { mixRows: () => Promise.reject(new Error("not in these tests")),
     content: () => Promise.resolve(content),
     me: unused, begin: unused,
-    open: () => Promise.resolve({ save, was, history, presentation: { ...NEW_SAVE, visits: [RETURN] }, journal_days: [], step: now }),
+    open: () => Promise.resolve({ save, was, history, presentation: { ...NEW_SAVE, visits: [RETURN] }, journal_days: [], written: [], step: now }),
     advance: () => Promise.resolve(now),
     savedView: unused,
     forecast: () => Promise.resolve({ decisions: 0, forecast: { horizon_at: 6000, level_ups: [], tops_out: [], fills: [], empties: [] } }),

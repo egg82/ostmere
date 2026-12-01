@@ -29,8 +29,11 @@ one, or a base without keys, gets the smoke instead: the day-eight plays of the 
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
 `playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
 dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. A red
-nightly holds the next release: `release` holds only while the last completed nightly on `main` failed (a failed test
-or a failed refresh push). A readout that differs never fails a job on any event: each readout job records which
+nightly holds the next release: `release` holds only while the last completed nightly on `main` failed or was cancelled
+(a failed test or a failed refresh push), and not only on time limits: it saves each failed or cancelled job's log and
+annotations, and `app/tools/nightly_verdict.py held` releases when every such job failed only on a pytest-timeout or the
+job execution limit. A failed assertion, a failure with no pytest summary, an unreadable log, or a failed run with no
+failed job still holds. A readout that differs never fails a job on any event: each readout job records which
 readouts changed (`.github/actions/readout-verdict`), `ci-ok` turns those into `drift` (`app/tools/nightly_verdict.py`),
 and when the nightly's full run is green and `drift` is true, `refresh-readouts` pulls them and opens one pull request
 from a branch named for the run
@@ -269,7 +272,10 @@ suite still runs in seconds.
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
   it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
-  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Chapters pack in order into a job until
+  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). The newest chapter (`routes.UNREAD`) has no
+  link-written end, so its readings are planned apart (`readings_unread`) and run in `chapter-saves-readings-unread`
+  after `chapter-saves-unread`, loading typical's end from that part's artifact instead of playing the chapter on in
+  every part. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
   re-splits the parts with no list to edit; a chapter with no row in the table is planned at its `unmeasured` figure and
   named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
@@ -282,7 +288,14 @@ suite still runs in seconds.
   runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
-  wrote to the readers as artifacts they merge over the restored saves. A local `--write` is incremental the same way:
+  wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
+  on from, so `chapter-saves-unread` writes the rest: each push route's end of every chapter in `keys.ORDER` that no
+  later chapter reads (`routes.UNREAD`), uploaded on every full run as the artifact `chapter-saves-unread`, kept seven
+  days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
+  chapter's saved ends, `tools/turn_figures/eight.py`), which the nightly posts as one comment on issue 27, replaced
+  each night and never turning the nightly red. Code that reads a saved end but is not part of a chapter's play lives
+  outside `tests/weektwo` and `tools/chapter_saves.py`: every file there is in every saved end's key
+  (`tests/weektwo/keys.py`, `shared_files`), so an edit there rewrites them all. A chapter added to the chain needs no edit there. A local `--write` is incremental the same way:
   after a change to one chapter, only it and the chapters after it replay. Week two's job runs one shard per chapter, day
   twelve's typical play in one of its own and the makers readouts in another (a test's `weektwo_shard` marker names its
   shard; `app/tools/weektwo_shards.py`), so a play's readers stay in one job; a test takes its play from a route
@@ -344,8 +357,9 @@ an example, check which side it is on.
 - **Postgres from the first table**, Postgres 18 with C collation (seeded orders depend on byte sort). SQL lives only in
   `db/`, through SQLAlchemy Core into typed records; the first migration is an Alembic revision; tests run against a
   Postgres service, a database per test. habits began on SQLite and is still paying for raw SQL outside `db/`.
-- **The schema changes only by a new Alembic revision** in `app/ashfall_app/db/alembic/versions/`, never by editing one
-  that shipped; `app/ashfall_app/db/tables.py` is the same schema for queries, held equal by `tests/db/test_shape.py`.
+- **The schema changes only by a new Alembic revision** in `app/ashfall_app/db/alembic/versions/` or a subdirectory of
+  it by subject (migrate reads it recursively), never by editing one that shipped; a test that needs an older build's
+  schema uses `tests/pg.py`'s `scripts_before`; `app/ashfall_app/db/tables.py` is the same schema for queries, held equal by `tests/db/test_shape.py`.
   `python -m ashfall_app.db migrate` (the pod's migrate init container) runs every revision in one transaction under an
   advisory lock and refuses a database not in C collation; each revision waits at most 5 s for a table's lock. A
   database already past the build's revisions (a rollback) is left as it is (log `migrate.ahead`, exit 0), and the app
@@ -356,6 +370,7 @@ an example, check which side it is on.
   postgres:18.6 container and pass its URL as ASHFALL_TEST_PG. Without it those tests skip locally and fail in CI.
 - **The web process only answers requests.** Background loops are `python -m ashfall_app.jobs <name>` run by a worker
   Deployment or CronJobs; migrations are their own command in an init container. A job claims its work before doing it.
+  The `reminders` job's minute run also drains the writer's queued jobs (`jobs/writer.py`) before keeping saves ahead.
   Nothing that must be shared between pods lives in process memory.
 - **Typed and checked.** Pyright strict on every package (`ashfall_app`, `tests`, `tools`, `tools/scene`), gating CI, no
   held count; an ignore comment that is no longer needed is itself an error. The client is TypeScript from its

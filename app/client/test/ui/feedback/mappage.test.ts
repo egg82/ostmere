@@ -1,6 +1,7 @@
 // The Book's Map page on a real Screen (contract/town/map.txt, "MAP", acceptance 4 and 7): no button and nothing fetched until a
 // place is revealed; then the button, last in the Book's row, the stamps' manifest asked for, the Book's tab dotted for a
-// place revealed later, the named places listed with the town first, and a row's tap sending nothing. And the map's
+// place revealed later, the named places listed with the town first, an unnamed one a walk goes to listed by its walk, and
+// a row's tap sending nothing. And the map's
 // lesson: on the Map button's first showing, two steps, kept, never again.
 import { install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
@@ -52,7 +53,7 @@ function rig(lessons: string[]) {
   expect("no dot once the Book is opened", tabDot(), false);
   r.show(3);
   expect("a place revealed later dots the Book's tab", tabDot(), true);
-  const rows = (): string[] => [...r.screen.root.querySelectorAll<HTMLElement>(".map-row")].map((n) => n.textContent ?? "");
+  const rows = (): string[] => [...r.screen.root.querySelectorAll<HTMLElement>(".map-row .map-name")].map((n) => n.textContent ?? "");
   const town = catalog.townTitle(placesView(fixtureStep("town", 0).view, 0));
   expect("a place named after a later unlock is not named before it; the field-less one is", rows(), [town, "The Old Mill"]);
   r.show(3, ["pl_bridge"]);
@@ -61,6 +62,11 @@ function rig(lessons: string[]) {
   expect("and is unnamed again where the unlock is not held (the name follows the view)", rows(), [town, "The Old Mill"]);
   r.show(3, ["pl_dusk"]);
   expect("places revealed together: the named one is listed, the unnamed one over a stamp is not", rows(), [town, "The Old Mill", "The Beacon"]);
+  r.show(6);
+  const cold = (): string[] => [...r.screen.root.querySelectorAll<HTMLElement>(".map-row.cold")].map((n) => n.dataset["place"] ?? "");
+  expect("no row is cold while no cold change is held", cold(), []);
+  r.show(6, ["pl_chill"]);
+  expect("a place whose cold change is held has a cold row", cold(), ["pl_watch"]);
   r.show(3, ["pl_bridge"]);
   r.q('.book [data-page="map"]')!.click();
   const before = [requests.length, r.sent.length];
@@ -69,6 +75,10 @@ function rig(lessons: string[]) {
   expect("and sends nothing", [requests.length, r.sent.length], before);
   r.show(2);
   expect("an unrevealed place is not listed", rows().includes("Ford of the Long Shallows"), false);
+  const walks = (): string[][] => [...r.screen.root.querySelectorAll<HTMLElement>(".map-walk")].map((n) =>
+    [n.closest<HTMLElement>(".map-row")!.dataset["place"] ?? "", n.dataset["card"] ?? "", n.textContent ?? ""]);
+  expect("an unnamed place a walk goes to is listed by its walk alone", walks(), [["pl_woods", "gather", `${catalog.cardLabel("gather")}5 s · no fight`]]);
+  expect("and its row has no name", r.q('.map-row[data-place="pl_woods"] .map-name'), null);
 }
 
 {  // 7: the lesson on the Map button's first showing

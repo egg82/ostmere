@@ -5,11 +5,11 @@
 // samples it every frame. The one glow on a card is placed here (CardInfo.glows, the first time it is ready with its lane
 // free); the strip places its offers' glows, the Rules tab's label takes it once a rule has come on and let go until the
 // tab is opened, and a running lesson's step takes it (lessons.ts).
-import type { Decision, JournalDay, MixRows, Step, View } from "../api/types";
+import type { Decision, JournalDay, MixRows, Step, View, WrittenLine } from "../api/types";
 import type { Catalog } from "../game/page/catalog";
 import { NewMarks } from "../game/lessons/marks";
 import type { Keeps } from "../game/account/keeps";
-import type { Past } from "../game/book/chronicle";
+import type { Carried, Past } from "../game/book/chronicle";
 import { mixRules, ruleLetGo, ruleRunLetGo, rulesTabDrawn, taskRules } from "../game/rules/orders";
 import { readingMs } from "../game/story/reading";
 import { HandStreak } from "../game/cards/stall";
@@ -168,13 +168,14 @@ export class Screen {
     this.nav.showTab();
   }
 
-  /** The story's last lines and written days, drawn at once before the first view (a save opened, a screen redrawn). */
-  restore(past: Past[], days: readonly JournalDay[] = []): void {
-    this.story.restore(past, days);
+  /** The story's last lines, written days and the writer's lines, drawn at once before the first view (a save opened,
+   * a screen redrawn). */
+  restore(past: Past[], days: readonly JournalDay[] = [], written: readonly WrittenLine[] = []): void {
+    this.story.restore(past, days, written);
   }
 
   /** What a screen redrawn for a deploy restores (Story.carried). */
-  get carried(): { past: Past[]; days: JournalDay[] } {
+  get carried(): Carried {
     return this.story.carried;
   }
 

@@ -5,19 +5,19 @@ player is never shown is carried on screen, a wait on the clock by the wait line
 to exist, a store cards fill by a row of its own in the Camp bar's box with those cards marked (ui/story/goals.ts,
 game/story/story.ts). Trigger ids only."""
 from collections.abc import Callable
-from functools import cache
+
+import pytest
 
 from ashfall_app.engine import QUANTITY_SCALE, AtLeast, AtMost, Rules, StoreValue, TriggerDef, Unlock, UnlockKind, Unlocked
 from ashfall_app.rules.goals import GoalDef, goal_defs, moved_by, story
 from ashfall_app.rules.entries.entries import ConditionEntry, OutcomeEntry, TriggerEntry
 from ashfall_app.rules.refs import outcomes
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening, to_rules
+from ashfall_app.rules.schema import Opening, to_rules
 
 
-@cache
-def merged() -> tuple[Opening, Rules]:
-    o = load_opening(chapters=CHAPTERS + IN_WRITING)
-    return o, to_rules(o)
+@pytest.fixture(scope="module")
+def merged(written_opening: Opening) -> tuple[Opening, Rules]:
+    return written_opening, to_rules(written_opening)
 
 
 def never_shown(o: Opening, r: Rules) -> set[str]:
@@ -95,24 +95,24 @@ def _carried(o: Opening, d: GoalDef | None, stores: set[str], live: set[str]) ->
     return d.kind == "store" and stores == {d.subject} and bool(d.makers)
 
 
-def test_every_beat_on_a_store_never_shown_is_carried_on_screen():
-    o, r = merged()
+def test_every_beat_on_a_store_never_shown_is_carried_on_screen(merged: tuple[Opening, Rules]):
+    o, r = merged
     defs = goal_defs(o, r)
     hidden = never_shown(o, r)
     assert sum(1 for t in r.triggers if story(t.outcome) and reads(t) & hidden) > 20, "found too few: the probe is blind"
     assert on_unshown(o, r, defs) == []
 
 
-def test_the_check_fails_a_beat_whose_wait_nothing_carries():
-    o, r = merged()
+def test_the_check_fails_a_beat_whose_wait_nothing_carries(merged: tuple[Opening, Rules]):
+    o, r = merged
     defs = goal_defs(o, r)
     planted = {**defs, "t_prints": GoalDef("card", "smoke_catch", 1)}
     assert on_unshown(o, r, planted) == ["t_prints"]
 
 
-def test_the_check_fails_a_clock_nothing_moves():
+def test_the_check_fails_a_clock_nothing_moves(merged: tuple[Opening, Rules]):
     """t_prints' clock with the standing action that moves its store taken out: no countdown can be served."""
-    o, r = merged()
+    o, r = merged
     defs = goal_defs(o, r)
     still = o.model_copy(update={"standing": [a for a in o.standing if "h7_clock" not in moved_by(a)]})
     assert len(still.standing) < len(o.standing)
@@ -120,14 +120,14 @@ def test_the_check_fails_a_clock_nothing_moves():
     assert set(on_unshown(still, r, defs)) <= {t.id for t in r.triggers if "h7_clock" in reads(t)}
 
 
-def test_h7s_wait_names_the_store_that_keeps_it_moving():
-    o, r = merged()
-    assert goal_defs(o, r)["t_prints"] == GoalDef("clock", None, 0, fed_by=("roots",))
+def test_h7s_wait_names_the_store_that_keeps_it_moving(merged: tuple[Opening, Rules]):
+    o, r = merged
+    assert goal_defs(o, r)["t_prints"] == GoalDef("clock", None, 0, fed_by=("roots",), on_store=True)
 
 
-def with_lost_beat() -> tuple[Opening, Rules, str, str]:
+def with_lost_beat(merged: tuple[Opening, Rules]) -> tuple[Opening, Rules, str, str]:
     """The content with a story beat added that waits on a card fight's lost tally: a fixture, no content of its own."""
-    o, _ = merged()
+    o, _ = merged
     card = next(c for c in o.cards if c.fight is not None)
     assert card.fight is not None
     beat = TriggerEntry(id="t_fixture_lost", when=ConditionEntry(test="at_least", subject_kind="store", id=card.fight.lost, value=3),
@@ -136,31 +136,31 @@ def with_lost_beat() -> tuple[Opening, Rules, str, str]:
     return o2, to_rules(o2), card.id, card.fight.lost
 
 
-def test_a_wait_on_a_card_fights_lost_tally_is_carried_by_its_card():
-    o, r, card, tally = with_lost_beat()
+def test_a_wait_on_a_card_fights_lost_tally_is_carried_by_its_card(merged: tuple[Opening, Rules]):
+    o, r, card, tally = with_lost_beat(merged)
     defs = goal_defs(o, r)
     assert defs["t_fixture_lost"] == GoalDef("fight", card, 3 * QUANTITY_SCALE, tally=tally)
     assert tally in never_shown(o, r), "the tally is never a shown store: the probe is blind"
     assert on_unshown(o, r, defs) == []
 
 
-def test_the_check_fails_a_fight_wait_that_nothing_carries():
-    o, r, card, _ = with_lost_beat()
+def test_the_check_fails_a_fight_wait_that_nothing_carries(merged: tuple[Opening, Rules]):
+    o, r, card, _ = with_lost_beat(merged)
     planted = {**goal_defs(o, r), "t_fixture_lost": GoalDef("card", card, 1)}
     assert on_unshown(o, r, planted) == ["t_fixture_lost"]
 
 
-def test_a_beats_gate_is_followed_back_to_the_clock_that_has_to_start():
+def test_a_beats_gate_is_followed_back_to_the_clock_that_has_to_start(merged: tuple[Opening, Rules]):
     """t_b16 waits on a clock a standing action moves, that t_starer unlocks, which waits on meals, which t_b14's table
     makes: the chain reaches each, so what holds them is read too."""
-    o, r = merged()
+    o, r = merged
     chain = feeder(o, r)("t_b16")
     assert {"t_starer", "t_b14"} <= set(chain)
     assert feeder(o, r)("t_prints")[0] == "t_prints", "the walk starts at the beat"
 
 
-def test_a_clock_whose_standing_action_nothing_unlocks_is_not_carried():
-    o, r = merged()
+def test_a_clock_whose_standing_action_nothing_unlocks_is_not_carried(merged: tuple[Opening, Rules]):
+    o, r = merged
     defs = goal_defs(o, r)
     live = runnable(o, r)
     assert "walk_out" in live, "control: the standing action is unlocked by an answer"
@@ -168,14 +168,14 @@ def test_a_clock_whose_standing_action_nothing_unlocks_is_not_carried():
     assert not _carried(o, defs["t_walk_out"], {"walk_out"}, live - {"walk_out"})
 
 
-def test_meals_is_stated_and_its_clock_names_the_count():
-    o, r = merged()
+def test_meals_is_stated_and_its_clock_names_the_count(merged: tuple[Opening, Rules]):
+    o, r = merged
     d = goal_defs(o, r)["t_starer"]
     assert (d.kind, d.count, d.target) == ("clock", "meals", 56 * QUANTITY_SCALE)
     assert goal_defs(o, r)["t_prints"].count is None
 
 
-def test_the_check_fails_a_gate_feeding_a_beat_that_nothing_carries():
-    o, r = merged()
+def test_the_check_fails_a_gate_feeding_a_beat_that_nothing_carries(merged: tuple[Opening, Rules]):
+    o, r = merged
     planted = {k: v for k, v in goal_defs(o, r).items() if k != "t_starer"}
     assert "t_starer" in on_unshown(o, r, planted)

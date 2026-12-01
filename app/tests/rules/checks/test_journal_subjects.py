@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, OPENING, Opening, load_opening
+from ashfall_app.rules.schema import OPENING, Opening, load_opening
 from ashfall_app.rules.checks.world.subject_checks import AWAITING_SLOTS, CATCHUP_KINDS, check_subjects
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "town" / "subjects.toml"
@@ -49,6 +49,8 @@ PLANTS = (
      (('id = "t_dig" }', 'id = "t_rest" }'),)),
     ("a person subject for a mention person", "subject t_s_q1_came: its source, lane t_q2 joined, is not a cause",
      (('id = "t_q1", way = "joined"', 'id = "t_q2", way = "joined"'),)),
+    ("a person subject for a way the person never moves", "subject t_s_q1_went: its source, lane t_q1 left, is not a cause",
+     (('leaves = [{ lane = "t_q1" }]', 'leaves = []'),)),
     ("a crowd for a way no mention person moves", "subject t_s_came: its source, mentions left, is not a cause",
      (('source_kind = "mentions", way = "joined"', 'source_kind = "mentions", way = "left"'),)),
     ("a trigger source with a way", "subject t_s_storm: a trigger source names an id",
@@ -121,8 +123,8 @@ def awaiting_faults(o: Opening, held: frozenset[str]) -> list[str]:
     return sorted([f"stale: {i}" for i in held - missing] + [f"not held: {i}" for i in missing - held])
 
 
-def test_the_subjects_awaiting_their_slots_are_exactly_those_still_missing_one():
-    o = load_opening(OPENING, CHAPTERS + IN_WRITING)
+def test_the_subjects_awaiting_their_slots_are_exactly_those_still_missing_one(written_opening: Opening):
+    o = written_opening
     assert o.subjects, "the shipped content declares subjects"
     assert awaiting_faults(o, AWAITING_SLOTS) == []
 
@@ -136,8 +138,8 @@ def test_a_held_subject_with_its_slots_reads_stale_and_one_missing_a_slot_reads_
     assert awaiting_faults(bare, frozenset()) == ["not held: t_s_bare"]
 
 
-def test_a_subject_sourced_from_a_fight_only_card_is_refused_and_a_card_with_its_own_line_is_not():
-    o = load_opening(OPENING, CHAPTERS + IN_WRITING)
+def test_a_subject_sourced_from_a_fight_only_card_is_refused_and_a_card_with_its_own_line_is_not(written_opening: Opening):
+    o = written_opening
     hunt = next(c for c in o.cards if c.fight is not None and not (c.line_keys or c.outcome.line_keys
                                                                     or c.finished.line_keys))
     assert hunt.fight is not None and (hunt.fight.won_line_keys or hunt.fight.lost_line_keys)

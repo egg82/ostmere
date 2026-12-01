@@ -1,0 +1,40 @@
+beats typical (pace_scale 1): B26 day 35.81, target_day 36
+  away V153->V154: 1 ['trigger t_x2']
+  away V154->V155: 0 []
+  away V155->V156: 0 []
+  away V156->V157: 1 ['trigger t_b26']
+days after week one's 6 with no arrival but lines: []
+day    line feature    chip   store   skill    card   level  total
+  1      12       5       0       5       0      23       2     47
+  2      19       6       2       2       0      10       4     43
+  3      13       1       0       0       0       2       1     17
+  4       7       0       1       0       0       0       1      9
+  5      23       4       0       0       0      76       2    105
+  6      23       6       0       2       0       8       2     41
+  7       4       2       0       0       0      10       2     18
+  8       8       4       2       2       0      10       2     28
+  9      15       1       0       3       0      31       1     51
+ 10      12       3       0       1       0      14       1     31
+ 11      13       1       0       0       0       4       1     19
+ 12       4       0       0       0       0       0       2      6
+ 13      19       2       1       1       0     125       2    150
+ 14      22       3       0       0       0       5       2     32
+ 15       8       3       0       1       0       1       2     15
+ 16      12       1       1       2       1      36       3     56
+ 17      19       6       2       0       0      24       3     54
+ 18      12       1       0       0       0       4       1     18
+ 19      17       1       0       0       0       3       4     25
+ 20       5       2       0       0       0       2       2     11
+ 21      15       2       1       0       0       7       0     25
+ 22       8       2       0       0       0       1       2     13
+ 23      14       5       1       2       0      50       2     74
+ 24      11       2       0       2       0      69       1     85
+ 25      24       5       2       0       0       6       1     38
+ 26       6       0       0       0       0       1       1      8
+ 27      11       2       0       0       0       2       0     15
+ 28       3       3       0       0       0       1       1      8
+ 29       9       4       0       0       0       0       1     14
+walks below 0.0; post_stores under 1 item about 0.0 h of 20.8 h
+typical: tracker -> n13, smith -> none
+typical jump_pack: 1 casts chained, lengths [1]
+typical jump_colony: 0 casts chained, lengths []

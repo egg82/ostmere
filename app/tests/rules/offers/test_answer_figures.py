@@ -10,7 +10,7 @@ from ashfall_app.api.world.content_models import AnswerInfo, Content
 from ashfall_app.api.service import Game
 from ashfall_app.engine import QUANTITY_SCALE
 from ashfall_app.rules.expand.clocks import clock_ids
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, load_opening
+from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.shipped_ruleset import ShippedRuleset
 
@@ -91,7 +91,11 @@ HIDDEN = {
     "refill_left", "roofs_clear_left", "track_clear_left",
     "r3_clock", "post_frost_left", "post_rime", "night_37", "pipe_clock", "mend_clock", "forge_clock", "night_42",
     "still_refill_left", "rime_end_left", "frost_end_left", "post_rime_end_left", "post_frost_end_left",
-    "deep_clock", "damp_left", "damp",
+    "deep_clock", "damp_left", "damp", "hold_clock",
+    "cold_clock", "post_cold_left", "post_ice", "sacks_lost_left", "read_clock", "night_49",
+    "drift_refill_left", "still_left_end_left", "damp_left_end_left", "fish_rising_end_left", "film_end_left", "damp_end_left",
+    "knot_clock", "camp_ash_left", "camp_ash", "camp_clock",
+    "layers_clock", "r4_clock", "night_56",
     "own_hands", "left_to_them", "work_food", "work_build", "bay2_mid", "hut_mid",
 }
 
@@ -111,9 +115,9 @@ def test_no_answer_gain_is_a_hidden_store(in_writing: Content):
     assert not hidden & set(gains)
 
 
-def test_no_hidden_store_is_unlocked_so_none_has_a_ledger_line():
+def test_no_hidden_store_is_unlocked_so_none_has_a_ledger_line(written_opening: Opening):
     """A store has a ledger line in the view only once something unlocks it as a store; the control is a store that is."""
-    text = load_opening(chapters=(*CHAPTERS, *IN_WRITING)).model_dump_json()
+    text = written_opening.model_dump_json()
     unlocked = set(re.findall(r'"unlock_kind":"store","id":"(\w+)"', text))
     assert unlocked
     assert not unlocked & HIDDEN

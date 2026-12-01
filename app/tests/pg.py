@@ -4,7 +4,9 @@ The schema is migrated once per server and set of revisions into a template data
 its own copy (`CREATE DATABASE ... TEMPLATE`), so no two tests share rows and none pays for the migration."""
 
 import hashlib
+import shutil
 import uuid
+from pathlib import Path
 
 import psycopg
 from psycopg import sql
@@ -18,8 +20,21 @@ def with_db(url: str, name: str) -> str:
 
 
 def scripts_key() -> str:
-    files = sorted((SCRIPTS / "versions").glob("*.py"))
-    return hashlib.sha256(b"\0".join(f.name.encode() + b"\0" + f.read_bytes() for f in files)).hexdigest()[:12]
+    """The revisions' names and bytes, in versions/ and its subdirectories (migrate.py reads both)."""
+    versions = SCRIPTS / "versions"
+    files = sorted(versions.rglob("*.py"))
+    return hashlib.sha256(b"\0".join(f.relative_to(versions).as_posix().encode() + b"\0" + f.read_bytes()
+                                      for f in files)).hexdigest()[:12]
+
+
+def scripts_before(tmp: Path, first: int) -> Path:
+    """A copy of the revisions under `tmp` without revision `first` and every later one: an older build's schema."""
+    scripts = tmp / "alembic"
+    shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
+    for later in (scripts / "versions").rglob("*.py"):
+        if later.name[:4].isdigit() and int(later.name[:4]) >= first:
+            later.unlink()
+    return scripts
 
 
 def create(admin: str, template: str = "template0") -> str:

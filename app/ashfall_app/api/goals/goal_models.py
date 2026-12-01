@@ -20,7 +20,7 @@ class Goal(BaseModel):
     reaching `target` or the card running at target 0 (card), a skill's level reaching `target` (skill), a card's fight
     lost `target` times (fight: card, and its lost tally as store and value), or a wait on the clock landing at
     `at`, which states a store's amount against `target` (store, value) when the content says to. The page marks the store's line, the card or the skill's row; a store with no line yet, the fight and the
-    clock, it states as a line of their own, the clock's naming what keeps it moving."""
+    clock, it states as a line of their own, the clock's naming what keeps it moving, or that it is stopped."""
 
     kind: GoalKind
     store: str | None
@@ -37,6 +37,9 @@ class Goal(BaseModel):
     store of `feeds`. It holds until next_event_at."""
     feeds: list[str]
     """A clock's: the stores whose running dry pauses it, whose lines the page marks; empty otherwise."""
+    stopped: bool
+    """A clock with no time the player can start: a dry store of `feeds`, or a store no standing action moves. The wait
+    line serves it ahead of a running clock, which the player cannot shorten; false otherwise."""
 
 
 class GoalLimit(BaseModel):

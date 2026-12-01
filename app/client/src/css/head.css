@@ -52,7 +52,8 @@
 .camp-level { font: 400 var(--t-display)/1 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); white-space: nowrap; }
 .camp-next { color: var(--ink-dim); min-width: 0; }
 .camp-next::before { content: "▸ "; }
-.camp-track { display: block; height: 3px; margin-top: .35rem; background: var(--track); overflow: hidden; }
+.camp-track { display: block; height: 3px; margin-top: .35rem; background: var(--track); overflow: hidden; position: relative; }
+.camp-track.camp-held::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 3px; background: var(--ink-hi); }
 .camp-fill { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--ember); }
 .goal { margin-top: .3rem; }   /* a story beat's store with no line yet, under the Camp level (ui/story/goals.ts) */
 .camp-head:not([hidden]) ~ .goals .goal:first-child { margin-top: .4rem; }

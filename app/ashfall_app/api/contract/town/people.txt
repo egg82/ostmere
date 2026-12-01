@@ -9,10 +9,16 @@ PEOPLE (docs/decisions.md, "People, as built")
   mention lines (day: the line's game second over 86400) as one line per way: the band of the highest at_least not over
   how many lanes came (or went) that day, and of its keys the one a shuffle bag keyed by the save, the way and the band
   draws for that day.
+  Opened.written: the lines the writer wrote for the save, each WrittenLine {kind, day, count, text}. One of kind
+  arrival was written, after a return brought people that day, for a day's mention of people joining, for the count
+  the day had then. A return's lines are written after the open that brings it, so they come with a later open.
   THE CLIENT MAY:
   - draw a day's mention lines as that one line in the strip and the chronicle, at the second of the day's first,
     reworded when a later Step adds to the same day; and gather the person and mention lines of a return into the
     "Since you left" chapter's people section.
+  - word a day's joined mention by the arrival line Opened.written holds for its day instead, while the day counts
+    exactly that line's count, from the first drawing of the save the open answered.
   THE CLIENT MAY NOT:
-  - draw a mention line by itself, or name the person a mention counts.
+  - draw a mention line by itself, or name the person a mention counts; or swap a line already on screen for a written
+    one.
 

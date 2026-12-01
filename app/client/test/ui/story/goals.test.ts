@@ -22,7 +22,7 @@ function expect(label: string, got: unknown, want: unknown): void {
 const AT = 100;
 const catalog = new Catalog(fixtureContent);
 const mid = fixtureStep("mid", AT).view;
-const goal = (over: Partial<Goal>): Goal => ({ kind: "card", store: null, card: null, skill: null, target: 0, value: null, at: null, feeds: [], ...over });
+const goal = (over: Partial<Goal>): Goal => ({ kind: "card", store: null, card: null, skill: null, target: 0, value: null, at: null, feeds: [], stopped: false, ...over });
 const clock = goal({ kind: "clock", at: AT + 2 * 3600, feeds: ["wood"] });
 
 {
@@ -74,7 +74,8 @@ function wait(view: View): { hidden: boolean; tag: string; line: string; tabbabl
   expect("no clock: no wait line", wait({ ...mid, goals: [] }), { hidden: true, tag: "p", line: "", tabbable: 0 });
   expect("a clock: its time and what keeps it moving, plain text, nothing to tap", wait({ ...mid, goals: [clock] }),
     { hidden: false, tag: "p", line: `${head} · ${time} · ${t.fill(UI.goalWhile, { store: wood })}`, tabbable: 0 });
-  expect("stopped on a dry store: that store alone", wait({ ...mid, goals: [{ ...clock, at: null }] }).line, `${head} · ${t.fill(UI.goalPaused, { store: wood })}`);
+  expect("stopped on a dry store: that store alone", wait({ ...mid, goals: [{ ...clock, at: null, stopped: true }] }).line, `${head} · ${t.fill(UI.goalPaused, { store: wood })}`);
+  expect("stopped with no dry store: says so", wait({ ...mid, goals: [{ ...clock, at: null, feeds: [], stopped: true }] }).line, `${head} · ${t.get(UI.goalStopped)}`);
   expect("a clock nothing feeds: its time alone", wait({ ...mid, goals: [{ ...clock, feeds: [] }] }).line, `${head} · ${time}`);
   const fight = goal({ kind: "fight", store: "lost", card: "far_hunt", target: 3 * Q, value: { start: AT, start_value: Q, rate: 0, limit: null } });
   const lost = t.fill(UI.goalLost, { card: catalog.cardLabel("far_hunt"), n: f.amount(Q, 3 * Q) });

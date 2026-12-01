@@ -105,6 +105,11 @@ def test_a_chapter_played_twice_in_one_log_counts_its_costlier_play():
     assert ci_costs.parse(twice) == {("ends", "r", "a"): 9}
 
 
+def test_a_kept_end_played_again_to_recheck_it_counts_as_its_end():
+    line = "event=chapter_saves.recheck chapter=a route=r cpu_s=12.2 play_s=8.0 same=1\n"
+    assert ci_costs.parse(line) == {("ends", "r", "a"): 13}
+
+
 def test_the_cost_is_the_max_over_the_runs_not_the_last_or_the_mean():
     runs = [{("ends", "r", "a"): 10, ("rebased", "a"): 7}, {("ends", "r", "a"): 30}, {("ends", "r", "a"): 20, ("rebased", "a"): 9}]
     assert ci_costs.worst(runs) == {("ends", "r", "a"): 30, ("rebased", "a"): 9}

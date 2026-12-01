@@ -178,7 +178,61 @@ def forty_four(in_b: dict[str, str]) -> list[ParameterSet]:
 
 
 FORTY_FOUR_ROUTES = forty_four({"whenever": "fortyfour-whenever-b"})
-FORTY_FOUR_PACING = forty_four({"typical": "fortyfour-typical-b", "whenever": "fortyfour-whenever-b"})
+
+
+def forty_five(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day forty-five's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fortyfive", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FORTY_FIVE_ROUTES = forty_five({"whenever": "fortyfive-whenever-b"})
+
+
+def forty_six(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day forty-six's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fortysix", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FORTY_SIX_ROUTES = forty_six({"whenever": "fortysix-whenever-b"})
+
+
+def fifty(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day fifty's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fifty", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FIFTY_ROUTES = fifty({"whenever": "fifty-whenever-b"})
+
+
+def fifty_one(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day fifty-one's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fiftyone", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FIFTY_ONE_ROUTES = fifty_one({"whenever": "fiftyone-whenever-b"})
+
+
+def fifty_two(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day fifty-two's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fiftytwo", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FIFTY_TWO_ROUTES = fifty_two({"whenever": "fiftytwo-whenever-b"})
+
+
+def fifty_three(in_b: dict[str, str]) -> list[ParameterSet]:
+    """Day fifty-three's readout plays, placed as day thirty-six's (`thirty_six`)."""
+    return [pytest.param(("fiftythree", r), r, id=r, marks=[pytest.mark.weektwo_shard(in_b[r])] if r in in_b else [])
+            for r in report.ROUTES]
+
+
+FIFTY_THREE_ROUTES = fifty_three({"whenever": "fiftythree-whenever-b"})
+FIFTY_THREE_PACING = fifty_three({"typical": "fiftythree-typical-b", "whenever": "fiftythree-whenever-b"})
 
 
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
@@ -224,7 +278,37 @@ def test_a_day_forty_four_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-fortyfour-{name}", report.route_text("fortyfour", name, *week_days))
 
 
-@pytest.mark.parametrize("week_days, name", FORTY_FOUR_PACING, indirect=["week_days"])
+@pytest.mark.parametrize("week_days, name", FORTY_FIVE_ROUTES, indirect=["week_days"])
+def test_a_day_forty_five_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fortyfive-{name}", report.route_text("fortyfive", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FORTY_SIX_ROUTES, indirect=["week_days"])
+def test_a_day_forty_six_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fortysix-{name}", report.route_text("fortysix", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_ROUTES, indirect=["week_days"])
+def test_a_day_fifty_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fifty-{name}", report.route_text("fifty", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_ONE_ROUTES, indirect=["week_days"])
+def test_a_day_fifty_one_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fiftyone-{name}", report.route_text("fiftyone", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_TWO_ROUTES, indirect=["week_days"])
+def test_a_day_fifty_two_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fiftytwo-{name}", report.route_text("fiftytwo", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_THREE_ROUTES, indirect=["week_days"])
+def test_a_day_fifty_three_route_readout_is_reported(week_days: Days, name: str):
+    rs.check(f"weektwo-fiftythree-{name}", report.route_text("fiftythree", name, *week_days))
+
+
+@pytest.mark.parametrize("week_days, name", FIFTY_THREE_PACING, indirect=["week_days"])
 def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
     p, later = week_days
     rs.check(f"weektwo-pacing-{name}", pacing.text(name, p, later))
@@ -359,3 +443,45 @@ def test_day_forty_fours_visit_readout_is_reported(fortyfour_counts: Counts, for
     assert len(fortyfour_counts[1]) >= 3, "the chapter's visits were counted"
     rs.check("weektwo-fortyfour", chapter_text("fortyfour", fortyfour_counts[1], fortyfour_marks,
                                                cap_lines(fortyfour_counts[0], verdicts.CHAPTERS["fortyfour"])))
+
+
+@pytest.mark.weektwo_shard("fortyfive-typical-b")
+def test_day_forty_fives_visit_readout_is_reported(fortyfive_counts: Counts, fortyfive_marks: dict[str, str]):
+    assert len(fortyfive_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fortyfive", chapter_text("fortyfive", fortyfive_counts[1], fortyfive_marks,
+                                               cap_lines(fortyfive_counts[0], verdicts.CHAPTERS["fortyfive"])))
+
+
+@pytest.mark.weektwo_shard("fortysix-typical-b")
+def test_day_forty_sixs_visit_readout_is_reported(fortysix_counts: Counts, fortysix_marks: dict[str, str]):
+    assert len(fortysix_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fortysix", chapter_text("fortysix", fortysix_counts[1], fortysix_marks,
+                                              cap_lines(fortysix_counts[0], verdicts.CHAPTERS["fortysix"])))
+
+
+@pytest.mark.weektwo_shard("fifty-typical-b")
+def test_day_fiftys_visit_readout_is_reported(fifty_counts: Counts, fifty_marks: dict[str, str]):
+    assert len(fifty_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fifty", chapter_text("fifty", fifty_counts[1], fifty_marks,
+                                           cap_lines(fifty_counts[0], verdicts.CHAPTERS["fifty"])))
+
+
+@pytest.mark.weektwo_shard("fiftyone-typical-b")
+def test_day_fifty_ones_visit_readout_is_reported(fiftyone_counts: Counts, fiftyone_marks: dict[str, str]):
+    assert len(fiftyone_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fiftyone", chapter_text("fiftyone", fiftyone_counts[1], fiftyone_marks,
+                                              cap_lines(fiftyone_counts[0], verdicts.CHAPTERS["fiftyone"])))
+
+
+@pytest.mark.weektwo_shard("fiftytwo-typical-b")
+def test_day_fifty_twos_visit_readout_is_reported(fiftytwo_counts: Counts, fiftytwo_marks: dict[str, str]):
+    assert len(fiftytwo_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fiftytwo", chapter_text("fiftytwo", fiftytwo_counts[1], fiftytwo_marks,
+                                              cap_lines(fiftytwo_counts[0], verdicts.CHAPTERS["fiftytwo"])))
+
+
+@pytest.mark.weektwo_shard("fiftythree-typical-b")
+def test_day_fifty_threes_visit_readout_is_reported(fiftythree_counts: Counts, fiftythree_marks: dict[str, str]):
+    assert len(fiftythree_counts[1]) >= 3, "the chapter's visits were counted"
+    rs.check("weektwo-fiftythree", chapter_text("fiftythree", fiftythree_counts[1], fiftythree_marks,
+                                                cap_lines(fiftythree_counts[0], verdicts.CHAPTERS["fiftythree"])))

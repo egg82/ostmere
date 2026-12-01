@@ -156,19 +156,19 @@ beats:
      turn: down, outcome: "yes_but", advances: [C-promise-1, C-promise-5, C-promise-11], pays: [C-promise-47], cost: time, moves: [PC], thread: {id: th-self, at: middle}, register: dread}
   - {id: B31, region: R1, target_day: 45, weekly: false, gate: {all: [{project: A50}, {beat: B30}]},
      turn: up, outcome: "yes_but", advances: [C-promise-12], pays: [C-promise-1, C-promise-48], cost: trust, moves: [N6, PC], thread: {id: th-self, at: end}, register: grim}
-  - {id: B32, region: R3, target_day: 46, weekly: false, gate: {beat: B31},
-     turn: down, outcome: "no_and", opens: [C-promise-13], advances: [C-promise-3, C-promise-4, C-promise-7], pays: [C-promise-11], cost: people, moves: [PC, N1, N4], thread: {id: th-burn, at: end}, register: grim}
-  - {id: B33, region: R1, target_day: 48, weekly: false, gate: {project: P8},
-     turn: up, outcome: "yes", advances: [C-promise-3, C-promise-10], cost: stores, moves: [N8, N3], thread: {id: th-chequer, at: start}, register: warm}
+  - {id: B32, region: R3, target_day: 46, weekly: false, gate: {all: [{project: A51}, {beat: B31}]},
+     turn: down, outcome: "no_and", opens: [C-promise-13], advances: [C-promise-3, C-promise-4, C-promise-7], pays: [C-promise-11, C-promise-49], cost: people, moves: [PC, N1, N4], thread: {id: th-burn, at: end}, register: grim}
+  - {id: B33, region: R1, target_day: 48, weekly: false, gate: {all: [{project: A52}, {beat: B32}]},
+     turn: up, outcome: "yes", advances: [C-promise-3, C-promise-10], pays: [C-promise-50], cost: stores, moves: [N8, N3], thread: {id: th-chequer, at: start}, register: warm}
   # week 8
-  - {id: B34, region: R1, target_day: 50, weekly: true, gate: {all: [{arrivals: 45}, {beat: B30}]},
-     turn: down, outcome: "no", advances: [C-promise-2], cost: trust, moves: [N9, PC], thread: {id: th-past, at: middle}, register: warm}
-  - {id: B35, region: R3, target_day: 51, weekly: false, unlocks: {offer: O-price}, gate: {project: P9},
-     turn: up, outcome: "yes_but", advances: [C-promise-13, C-promise-17], cost: stores, moves: [PC], thread: {id: th-seams, at: end}, register: wry}
-  - {id: B36, region: R1, target_day: 53, weekly: false, gate: {all: [{beat: B34}, {skill_level: {skill: scavenging, level: 50}}]},
-     turn: down, outcome: "yes_but", advances: [C-promise-5], pays: [C-promise-2], cost: time, moves: [PC, N9, N1, N4], thread: {id: th-past, at: end}, register: dread}
-  - {id: B37, region: R3, target_day: 55, weekly: false, gate: {project: P10},
-     turn: up, outcome: "yes_but", advances: [C-promise-7, C-promise-10], cost: time, moves: [N3, N1], thread: {id: th-stranger, at: middle}, register: grim}
+  - {id: B34, region: R1, target_day: 50, weekly: true, gate: {all: [{project: A53}, {beat: V1}]},
+     turn: down, outcome: "no", advances: [C-promise-2], pays: [C-promise-52], cost: trust, moves: [N9, PC], thread: {id: th-past, at: middle}, register: warm}
+  - {id: B35, region: R3, target_day: 51, weekly: false, unlocks: {offer: O-price}, gate: {all: [{project: A54}, {beat: B34}]},
+     turn: up, outcome: "yes_but", advances: [C-promise-13, C-promise-17], pays: [C-promise-53], cost: stores, moves: [PC], thread: {id: th-seams, at: end}, register: wry}
+  - {id: B36, region: R1, target_day: 53, weekly: false, gate: {all: [{project: A55}, {beat: B34}]},
+     turn: down, outcome: "yes_but", advances: [C-promise-5], pays: [C-promise-2, C-promise-54], cost: time, moves: [PC, N9, N1, N4], thread: {id: th-past, at: end}, register: dread}
+  - {id: B37, region: R3, target_day: 55, weekly: false, gate: {all: [{project: A56}, {beat: B36}]},
+     turn: up, outcome: "yes_but", advances: [C-promise-7, C-promise-10], pays: [C-promise-55], cost: time, moves: [N3, N1], thread: {id: th-stranger, at: middle}, register: grim}
   # week 9
   - {id: B38, region: R4, target_day: 57, weekly: false, gate: {all: [{region_days: {region: R4, days: 1}}, {beat: B37}]},
      turn: down, outcome: "no_and", advances: [C-promise-3, C-promise-4], cost: people, moves: [PC, N4], thread: {id: th-chequer, at: middle}, register: dread}
@@ -750,12 +750,141 @@ day_forty_four:
      turn: down, cost: none, moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
   - {id: W6,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44b, target_hour: 10, gate: {all: [{completions: {card: try_hold, n: 1}}, {beat: W5}]},
      turn: up, cost: none, advances: [C-promise-48], moves: [PC, N7], thread: {id: th-mentor, at: middle}, register: wonder}
-  - {id: O-hammer, kind: offer, target_day: 44, visit: 44c, target_hour: 13, gate: {all: [{store_at_least: {store: meals, n: 700}}, {hours_after: {beat: B29, hours: 72}}]},
+  - {id: O-hammer, kind: offer, target_day: 44, visit: 44c, target_hour: 13, gate: {all: [{store_at_least: {store: meals, n: 680}}, {hours_after: {beat: B29, hours: 72}}]},
      moves: [PC], thread: {id: th-town, at: middle}}
   - {id: W7,   kind: beat,   region: R1, target_day: 44, weekly: false, visit: 44d, target_hour: 16, gate: {all: [{completions: {card: try_hold, n: 3}}, {beat: W6}]},
      turn: down, cost: none, advances: [C-promise-48], moves: [PC, N6], thread: {id: th-mentor, at: middle}, register: grim}
   - {id: A50,  kind: action, visit: 45b, target_hour: 39, gate: {all: [{save_hours: 1064}, {beat: W7}]}}   # ask the old man
   - {id: B31,  kind: ref,    visit: 45b, target_hour: 39}
+
+# Day forty-five: from B31 through W8 (P8 shown), W9 and W10 (A51 shown) to A51 and B32, which pays the day's near
+# promise. Spec: content/team/week-seven/week-seven.md, "Day forty-five". Ids only. Kinds as day_two:. target_hour: game
+# hours after B31 lands, typical route (the design's chain; the week-seven simulator's CI plays replace it).
+day_forty_five_near_promise: C-promise-49
+day_forty_five:
+  - {id: B31,  kind: ref,    visit: 45b, target_hour: 0}
+  - {id: W8,   kind: beat,   region: R1, target_day: 45, weekly: false, visit: 45c, target_hour: 4, gate: {all: [{hours_after: {beat: B31, hours: 4}}, {beat: B31}]},
+     turn: up, cost: none, moves: [N1], thread: {id: th-town, at: middle}, register: warm}
+  - {id: W9,   kind: beat,   region: R1, target_day: 45, weekly: false, visit: 45d, target_hour: 12, gate: {all: [{hours_after: {beat: B31, hours: 12}}, {beat: B31}]},
+     turn: down, cost: none, opens: [C-promise-49], moves: [N7], thread: {id: th-burn, at: middle}, register: dread}
+  - {id: W10,  kind: beat,   region: R1, target_day: 46, weekly: false, visit: 46a, target_hour: 20, gate: {all: [{hours_after: {beat: B31, hours: 20}}, {beat: W9}]},
+     turn: up, cost: none, advances: [C-promise-49], moves: [PC, N6], thread: {id: th-burn, at: middle}, register: dread}
+  - {id: A51,  kind: action, visit: 46b, target_hour: 24, gate: {all: [{save_hours: 1088}, {beat: W10}]}}   # hold it shut
+  - {id: B32,  kind: ref,    visit: 46b, target_hour: 24}
+
+# Day forty-six: from B32 through W11, W12, W13 and W14 to A52 (shown at P8's last stage, once W14) and B33, which pays
+# the day's near promise. Spec: content/team/week-seven/week-seven.md, "Day forty-six". Ids only. Kinds as day_two:.
+# target_hour: game hours after B32 lands, typical route (the design's chain; the week-seven simulator's CI plays replace
+# it).
+day_forty_six_near_promise: C-promise-50
+day_forty_six:
+  - {id: B32,  kind: ref,    visit: 46b, target_hour: 0}
+  - {id: W11,  kind: beat,   region: R1, target_day: 46, weekly: false, visit: 46c, target_hour: 12, gate: {all: [{hours_after: {beat: B32, hours: 12}}, {beat: B32}]},
+     turn: down, cost: none, moves: [PC], thread: {id: th-town, at: middle}, register: grim}
+  - {id: W12,  kind: beat,   region: R1, target_day: 47, weekly: false, visit: 47b, target_hour: 18, gate: {all: [{completions: {card: scriptorium, n: 5}}, {hours_after: {beat: B32, hours: 18}}, {beat: B32}]},
+     turn: up, cost: none, opens: [C-promise-50], moves: [PC], thread: {id: th-self, at: middle}, register: wonder}
+  - {id: W13,  kind: beat,   region: R1, target_day: 47, weekly: false, visit: 47c, target_hour: 30, gate: {all: [{hours_after: {beat: B32, hours: 30}}, {beat: W11}]},
+     turn: down, cost: stores, moves: [PC], thread: {id: th-town, at: middle}, register: grim}
+  - {id: W14,  kind: beat,   region: R1, target_day: 48, weekly: false, visit: 48b, target_hour: 44, gate: {all: [{hours_after: {beat: B32, hours: 44}}, {beat: W13}]},
+     turn: down, cost: people, moves: [PC, N1, N4], thread: {id: th-town, at: middle}, register: grim}
+  - {id: A52,  kind: action, visit: 48c, target_hour: 48, gate: {all: [{save_hours: 1136}, {completions: {card: scriptorium, n: 10}}, {beat: W14}]}}   # read the mark
+  - {id: B33,  kind: ref,    visit: 48c, target_hour: 48}
+
+# Night 49: from B33 through O-fog and W15 to W16 at dusk 49, week seven's last beat, which pays its own near promise (no
+# closing ref, as day_forty_two_night:). Spec: content/team/week-seven/week-seven.md, "Day forty-six". Ids only. Kinds as
+# day_two:. target_hour: game hours after B33 lands, typical route (the design's chain).
+day_forty_nine_night_near_promise: C-promise-51
+day_forty_nine_night:
+  - {id: B33,  kind: ref,    visit: 48c, target_hour: 0}
+  - {id: O-fog, kind: offer, target_day: 48, visit: 48d, target_hour: 3, gate: {all: [{hours_after: {beat: B33, hours: 3}}, {beat: B33}]},
+     moves: [PC], thread: {id: th-town, at: middle}}
+  - {id: W15,  kind: beat,   region: R1, target_day: 49, weekly: false, visit: 49a, target_hour: 6, gate: {all: [{hours_after: {beat: B33, hours: 6}}, {beat: B33}]},
+     turn: down, cost: none, opens: [C-promise-51], moves: [PC], thread: {id: th-survive, at: middle}, register: dread}
+  - {id: W16,  kind: beat,   region: R1, target_day: 49, weekly: false, visit: 49d, target_hour: 34, gate: {all: [{save_hours: 1170}, {beat: W15}]},
+     turn: up, cost: none, pays: [C-promise-51], moves: [PC], thread: {id: th-survive, at: middle}, register: wonder}
+
+# Day fifty: from the Drift's third turn (V1) through SL51, the snare line (V2, snare_line shown) and V3 to A53 and B34
+# (the week's star), which pays the day's near promise. Spec: content/team/week-eight/week-eight.md, "Day fifty". Ids
+# only. Kinds as day_two:. target_hour: game hours after B33 lands, typical route (the design's chain; the week-eight
+# simulator's CI plays replace it). B34's gate leaves out the arrivals count (D-311).
+day_fifty_near_promise: C-promise-52
+day_fifty:
+  - {id: B33,  kind: ref,    visit: 48c, target_hour: 0}
+  - {id: V1,   kind: beat,   region: R1, target_day: 50, weekly: false, visit: 50a, target_hour: 40, gate: {save_hours: 1176},
+     turn: down, cost: none, moves: [PC], thread: {id: th-survive, at: middle}, register: grim}
+  - {id: V2,   kind: beat,   region: R1, target_day: 50, weekly: false, visit: 50b, target_hour: 44, gate: {all: [{save_hours: 1179}, {beat: V1}]},
+     turn: up, cost: none, moves: [PC, N1], thread: {id: th-past, at: middle}, register: wry}
+  - {id: V3,   kind: beat,   region: R1, target_day: 50, weekly: false, visit: 50c, target_hour: 48, gate: {all: [{completions: {card: snare_line, n: 2}}, {beat: V2}]},
+     turn: down, cost: none, opens: [C-promise-52], moves: [PC], thread: {id: th-past, at: middle}, register: dread}
+  - {id: A53,  kind: action, visit: 50d, target_hour: 52, gate: {all: [{save_hours: 1184}, {completions: {card: snare_line, n: 4}}]}}   # walk the line
+  - {id: B34,  kind: ref,    visit: 50d, target_hour: 52}
+
+# Day fifty-one: from B34 through V4, V5 (the camp shown, n44 joins), V6 (the raid) and V7 to A54 and B35, which pays the
+# day's near promise. Spec: content/team/week-eight/week-eight.md, "Day fifty-one". Ids only. Kinds as day_two:.
+# target_hour: game hours after B34 lands, typical route (the design's chain; the week-eight simulator's CI plays replace
+# it). B35's gate is A54 and B34 (D-288).
+day_fifty_one_near_promise: C-promise-53
+day_fifty_one:
+  - {id: B34,  kind: ref,    visit: 50d, target_hour: 0}
+  - {id: V4,   kind: beat,   region: R1, target_day: 50, weekly: false, visit: 50e, target_hour: 3, gate: {hours_after: {beat: B34, hours: 3}},
+     turn: up, cost: none, moves: [N9], thread: {id: th-past, at: middle}, register: warm}
+  - {id: V5,   kind: beat,   region: R3, target_day: 50, weekly: false, visit: 50f, target_hour: 6, gate: {hours_after: {beat: B34, hours: 6}},
+     turn: up, cost: none, opens: [C-promise-53], moves: [N7, N1, PC], thread: {id: th-seams, at: middle}, register: wry}
+  - {id: V6,   kind: beat,   region: R3, target_day: 51, weekly: false, visit: 51b, target_hour: 14, gate: {all: [{completions: {card: mining_camp, n: 3}}, {hours_after: {beat: B34, hours: 14}}]},
+     turn: down, cost: none, advances: [C-promise-53], moves: [PC], thread: {id: th-seams, at: middle}, register: dread}
+  - {id: V7,   kind: beat,   region: R3, target_day: 51, weekly: false, visit: 51c, target_hour: 16, gate: {all: [{completions: {card: mining_camp, n: 6}}, {beat: V6}]},
+     turn: up, cost: none, advances: [C-promise-53], moves: [PC], thread: {id: th-seams, at: middle}, register: wry}
+  - {id: A54,  kind: action, visit: 51d, target_hour: 24, gate: {all: [{save_hours: 1208}, {beat: V7}]}}   # go down to the elder
+  - {id: B35,  kind: ref,    visit: 51d, target_hour: 24}
+
+# Day fifty-two: from B35 through V8 (the raider's step), V9 (the dig shown), O-split, V10, V11 (the causeway and the
+# scribe's cards shown) and V12 to A55 and B36, which pays the day's near promise. Spec: content/team/week-eight/
+# week-eight.md, "Day fifty-two". Ids only. Kinds as day_two:. target_hour: game hours after B35 lands, typical route (the
+# design's chain; the week-eight simulator's CI plays replace it). B36's gate is A55 and B34 (D-291).
+day_fifty_two_near_promise: C-promise-54
+day_fifty_two:
+  - {id: B35,  kind: ref,    visit: 51d, target_hour: 0}
+  - {id: V8,   kind: beat,   region: R3, target_day: 51, weekly: false, visit: 51e, target_hour: 6, gate: {hours_after: {beat: B35, hours: 6}},
+     turn: down, cost: none, moves: [PC], thread: {id: th-survive, at: middle}, register: dread}
+  - {id: V9,   kind: beat,   region: R1, target_day: 51, weekly: false, visit: 51f, target_hour: 10, gate: {all: [{hours_after: {beat: B35, hours: 10}}, {beat: V8}]},
+     turn: up, cost: none, opens: [C-promise-54], moves: [N9, PC], thread: {id: th-past, at: middle}, register: wry}
+  - {id: O-split, kind: offer, target_day: 52, visit: 52a, target_hour: 14, gate: {all: [{hours_after: {beat: B35, hours: 14}}, {beat: V8}]},
+     moves: [PC], thread: {id: th-town, at: middle}}
+  - {id: V10,  kind: beat,   region: R1, target_day: 52, weekly: false, visit: 52b, target_hour: 16, gate: {all: [{completions: {card: dig_hall, n: 2}}, {beat: V9}]},
+     turn: down, cost: none, advances: [C-promise-54], moves: [PC], thread: {id: th-past, at: middle}, register: dread}
+  - {id: V11,  kind: beat,   region: R3, target_day: 52, weekly: false, visit: 52c, target_hour: 20, gate: {all: [{hours_after: {beat: B35, hours: 20}}, {beat: V10}]},
+     turn: up, cost: none, moves: [N1], thread: {id: th-town, at: middle}, register: wonder}
+  - {id: V12,  kind: beat,   region: R1, target_day: 52, weekly: false, visit: 52e, target_hour: 30, gate: {all: [{completions: {card: dig_hall, n: 5}}, {beat: V10}]},
+     turn: down, cost: none, advances: [C-promise-54], moves: [N9, PC], thread: {id: th-past, at: middle}, register: grim}
+  - {id: A55,  kind: action, visit: 53a, target_hour: 48, gate: {all: [{save_hours: 1256}, {completions: {card: dig_hall, n: 6}}]}}   # into the dig
+  - {id: B36,  kind: ref,    visit: 53a, target_hour: 48}
+
+# Day fifty-three: from B36 through V13 (the causeway's first paces), SL54, V14 and O-price to A56 and B37, which pays the
+# day's near promise. Spec: content/team/week-eight/week-eight.md, "Day fifty-three". Ids only. Kinds as day_two:.
+# target_hour: game hours after B36 lands, typical route (the design's chain; the week-eight simulator's CI plays replace
+# it). B37's gate is A56 and B36 (D-295).
+day_fifty_three_near_promise: C-promise-55
+day_fifty_three:
+  - {id: B36,  kind: ref,    visit: 53a, target_hour: 0}
+  - {id: V13,  kind: beat,   region: R3, target_day: 53, weekly: false, visit: 53b, target_hour: 4, gate: {all: [{completions: {card: causeway, n: 3}}, {hours_after: {beat: B36, hours: 4}}]},
+     turn: up, cost: none, opens: [C-promise-55], moves: [N1], thread: {id: th-town, at: middle}, register: wry}
+  - {id: V14,  kind: beat,   region: R3, target_day: 54, weekly: false, visit: 54b, target_hour: 28, gate: {all: [{completions: {card: causeway, n: 9}}, {beat: V13}]},
+     turn: down, cost: none, advances: [C-promise-55], moves: [PC, N1], thread: {id: th-town, at: middle}, register: grim}
+  - {id: O-price, kind: offer, target_day: 55, visit: 55a, target_hour: 50, gate: {all: [{hours_after: {beat: B35, hours: 98}}, {beat: B35}]},
+     moves: [PC, N1], thread: {id: th-seams, at: middle}}
+  - {id: A56,  kind: action, visit: 55b, target_hour: 52, gate: {all: [{save_hours: 1304}, {completions: {card: causeway, n: 12}}]}}   # walk to the far end
+  - {id: B37,  kind: ref,    visit: 55b, target_hour: 52}
+
+# Night 56: from B37 through V15 to V16 at dusk 56, week eight's last beat, which pays its own near promise (no closing
+# ref, as day_forty_nine_night:). Spec: content/team/week-eight/week-eight.md, "The night (night 56)". Ids only. Kinds as
+# day_two:. target_hour: game hours after B37 lands, typical route (the design's chain).
+day_fifty_six_night_near_promise: C-promise-56
+day_fifty_six_night:
+  - {id: B37,  kind: ref,    visit: 55b, target_hour: 0}
+  - {id: V15,  kind: beat,   region: R3, target_day: 55, weekly: false, visit: 55c, target_hour: 6, gate: {all: [{hours_after: {beat: B37, hours: 6}}, {beat: B37}]},
+     turn: down, cost: none, opens: [C-promise-56], moves: [PC], thread: {id: th-chequer, at: middle}, register: dread}
+  - {id: V16,  kind: beat,   region: R1, target_day: 56, weekly: false, visit: 56d, target_hour: 30, gate: {all: [{save_hours: 1338}, {beat: V15}]},
+     turn: up, cost: none, pays: [C-promise-56], moves: [PC, N8], thread: {id: th-chequer, at: middle}, register: wonder}
 
 # The side layer: minor beats between spine beats, each with its own decision or spend (content/team/designs/day-three.md,
 # "Side layer"). No turn fields: the flat check reads the spine and the chapters only. Never a gate for a beat.
@@ -807,6 +936,12 @@ side_layer:
   - {id: SL46, kind: find,    chapter: day_thirty_nine, thread: th-survive, offers: decision, gate: {save_hours: 946}}
   - {id: SL47, kind: find,    chapter: day_forty_three, thread: th-survive, offers: decision, gate: {save_hours: 1010}}
   - {id: SL48, kind: thread,  chapter: day_forty_four, thread: th-town, offers: decision, gate: {hours_after: {beat: B30, hours: 20}}}
+  - {id: SL49, kind: thread,  chapter: day_forty_five, thread: th-faith, offers: decision, gate: {hours_after: {beat: B31, hours: 14}}}
+  - {id: SL50, kind: comfort, chapter: day_forty_six, thread: th-survive, offers: decision, gate: {save_hours: 1120}}
+  - {id: SL51, kind: find,    chapter: day_fifty, thread: th-survive, offers: decision, gate: {save_hours: 1178}}
+  - {id: SL52, kind: thread,  chapter: day_fifty_one, thread: th-town, offers: decision, gate: {hours_after: {beat: B34, hours: 10}}}
+  - {id: SL53, kind: comfort, chapter: day_fifty_two, thread: th-past, offers: decision, gate: {hours_after: {beat: B35, hours: 26}}}
+  - {id: SL54, kind: thread,  chapter: day_fifty_three, thread: th-faith, offers: decision, gate: {completions: {card: causeway, n: 6}}}
 
 # Side beats: building falls (a maxed building's prestige) and season-gated set pieces. Not on the critical path;
 # each fires once when eligible. The simulator counts them toward "new things per week".

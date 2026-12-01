@@ -264,8 +264,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_go_down" },
   { unlock_kind = "card", id = "n15_go_down" },
   { unlock_kind = "card", id = "n23_go_down" },
-  { unlock_kind = "card", id = "g_field_go_down" },
-  { unlock_kind = "card", id = "g_road_go_down" },
 ]
 
 # Never drawn: game hours since B30.
@@ -401,8 +399,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_fire_shaft" },
   { unlock_kind = "card", id = "n15_fire_shaft" },
   { unlock_kind = "card", id = "n23_fire_shaft" },
-  { unlock_kind = "card", id = "g_field_fire_shaft" },
-  { unlock_kind = "card", id = "g_road_fire_shaft" },
 ]
 
 # The digging makes a quarter less while the air is bad: the forge's iron later, never stopped.
@@ -470,6 +466,7 @@ outcome = { line_keys = ["l_w4_1", "l_w4_2"], unlocks = [{ unlock_kind = "featur
 id = "e_salamander"
 title_key = "e_salamander_title"
 section = "creatures"
+sketch = "salamander"
 hand = "ink"
 runners = ["walk_deep"]
 
@@ -478,10 +475,10 @@ id = "n_salamander_1"
 entry = "e_salamander"
 gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "salamanders_met", value = 1 }
 
-# ---------- W5: the smith's ask, and the forge's cards ----------
+# ---------- W5: the smith's ask; the forge's cards (opened at W7) ----------
 
-# Six hours after B30. The forge's iron on the hands and on the smith's lane alone (D-270), the tyres for good (D-274),
-# and the three tries, each turning ore into ash and nothing else.
+# Six hours after B30: the three tries, each turning ore into ash and nothing else. The forge's iron opens at W7, so no
+# forge card draws the ore the tries take (D-306).
 [[triggers]]
 id = "t_w5"
 when = { test = "at_least", subject_kind = "store", id = "deep_clock", value = 6 }
@@ -490,30 +487,7 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 line_keys = ["l_w5_1", "l_w5_2"]
 unlocks = [
   { unlock_kind = "feature", id = "forge_asked" },
-  { unlock_kind = "store", id = "iron" },
-  { unlock_kind = "card", id = "forge_iron" },
-  { unlock_kind = "card", id = "iron_tyres" },
   { unlock_kind = "card", id = "try_hold" },
-  { unlock_kind = "card", id = "n1_forge_iron" },
-  { unlock_kind = "card", id = "n2_forge_iron" },
-  { unlock_kind = "card", id = "n3_forge_iron" },
-  { unlock_kind = "card", id = "n4_forge_iron" },
-  { unlock_kind = "card", id = "n5_forge_iron" },
-  { unlock_kind = "card", id = "n6_forge_iron" },
-  { unlock_kind = "card", id = "n7_forge_iron" },
-  { unlock_kind = "card", id = "n8_forge_iron" },
-  { unlock_kind = "card", id = "n9_forge_iron" },
-  { unlock_kind = "card", id = "n10_forge_iron" },
-  { unlock_kind = "card", id = "n11_forge_iron" },
-  { unlock_kind = "card", id = "n12_forge_iron" },
-  { unlock_kind = "card", id = "n13_forge_iron" },
-  { unlock_kind = "card", id = "n14_forge_iron" },
-  { unlock_kind = "card", id = "n15_forge_iron" },
-  { unlock_kind = "card", id = "n24_forge_iron" },
-  { unlock_kind = "card", id = "n25_forge_iron" },
-  { unlock_kind = "card", id = "n27_forge_iron" },
-  { unlock_kind = "card", id = "n28_forge_iron" },
-  { unlock_kind = "card", id = "n26_forge_iron" },
 ]
 
 [[stores]]
@@ -604,11 +578,40 @@ when = { test = "at_least", subject_kind = "card_count", id = "try_hold", value 
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_asked", value = 1 }]
 outcome = { line_keys = ["l_w6"], unlocks = [{ unlock_kind = "feature", id = "iron_red" }] }
 
+# The third try shows A50 and opens the forge's iron on the hands and on the smith's lane alone (D-270), and the tyres
+# for good (D-274): the ore for iron against P8 and the tyres comes after the tries (D-306).
 [[triggers]]
 id = "t_w7"
 when = { test = "at_least", subject_kind = "card_count", id = "try_hold", value = 3 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "iron_red", value = 1 }]
-outcome = { line_keys = ["l_w7_1", "l_w7_2"], unlocks = [{ unlock_kind = "card", id = "ask_old_man" }] }
+[triggers.outcome]
+line_keys = ["l_w7_1", "l_w7_2"]
+unlocks = [
+  { unlock_kind = "card", id = "ask_old_man" },
+  { unlock_kind = "store", id = "iron" },
+  { unlock_kind = "card", id = "forge_iron" },
+  { unlock_kind = "card", id = "iron_tyres" },
+  { unlock_kind = "card", id = "n1_forge_iron" },
+  { unlock_kind = "card", id = "n2_forge_iron" },
+  { unlock_kind = "card", id = "n3_forge_iron" },
+  { unlock_kind = "card", id = "n4_forge_iron" },
+  { unlock_kind = "card", id = "n5_forge_iron" },
+  { unlock_kind = "card", id = "n6_forge_iron" },
+  { unlock_kind = "card", id = "n7_forge_iron" },
+  { unlock_kind = "card", id = "n8_forge_iron" },
+  { unlock_kind = "card", id = "n9_forge_iron" },
+  { unlock_kind = "card", id = "n10_forge_iron" },
+  { unlock_kind = "card", id = "n11_forge_iron" },
+  { unlock_kind = "card", id = "n12_forge_iron" },
+  { unlock_kind = "card", id = "n13_forge_iron" },
+  { unlock_kind = "card", id = "n14_forge_iron" },
+  { unlock_kind = "card", id = "n15_forge_iron" },
+  { unlock_kind = "card", id = "n24_forge_iron" },
+  { unlock_kind = "card", id = "n25_forge_iron" },
+  { unlock_kind = "card", id = "n27_forge_iron" },
+  { unlock_kind = "card", id = "n28_forge_iron" },
+  { unlock_kind = "card", id = "n26_forge_iron" },
+]
 
 # ---------- A50 and B31 ----------
 
@@ -655,7 +658,7 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 # The design's second half of O-hammer's gate (an offer's gate holds one condition): the table's meals, read as a feature.
 [[triggers]]
 id = "t_meals_700"
-when = { test = "at_least", subject_kind = "store", id = "meals", value = 700 }
+when = { test = "at_least", subject_kind = "store", id = "meals", value = 680 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "chamber_seen", value = 1 }]
 outcome = { unlocks = [{ unlock_kind = "feature", id = "meals_700" }] }
 
@@ -800,6 +803,11 @@ kind = "person"
 source = { source_kind = "lane", id = "n37", way = "joined" }
 first = { keys = ["j_hammer_first"] }
 catchup = { keys = ["j_hammer_catchup"] }
+
+# ---------- the map ----------
+
+[place_walks]
+p_house = ["walk_deep"]
 
 # ---------- text ----------
 

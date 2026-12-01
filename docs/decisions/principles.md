@@ -53,7 +53,9 @@ feeling they must babysit it, staying up at 2 AM for a timer to set up the next 
   early mention points at the setting, shown once whether or not it is taken (`design/reminders.md`). A **hands-free
   notice**, for a player steering by hand: one notification when a long task the player gave the hands is done
   and nothing they planned follows (owner, 2026-11-16), never mentioned or offered, only found in Settings. And a
-  digest of story moments. Never a daily one, a badge, or any other message that something is waiting.
+  **story notice**: one notification when the wait line's countdown reaches zero and the new thing lands, if it brings
+  a line or something the player sees while the player is away; none after it until they return; it names nothing
+  (`design/reminders.md`, "The story notice"). Never a daily one, a badge, or any other message that something is waiting.
 - **Make what is already there tappable before adding words.** A way to reach more (a breakdown, the total a bonus
   feeds, what a job does) is the existing figure or line made tappable and marked tappable the way the screen's
   other tappable words are, not a new line or label beside it. Something new goes on screen only when nothing
@@ -101,7 +103,7 @@ defect. **The next step is always on screen, with how far along it is** (no play
 days when the next bit of story comes, while a store sits half empty): whatever the next beat waits on (a
 store's amount, a level, a count) shows as the goal with its current value, so a store that holds the story up reads
 as what is next, not as a store like any other. A wait on a card fight's lost tally shows on the wait line as the
-fight's card and the count so far, and the card carries the story mark; the tally is never drawn as a store. A wait on the clock alone shows its countdown. A wait on a store the content marks `stated` shows its count beside the countdown on the wait line. A card shows every
+fight's card and the count so far, and the card carries the story mark; the tally is never drawn as a store. A wait on the clock alone shows its countdown. A wait the player can start (a clock stopped on a dry store, or on a store no standing action moves) shows on the wait line ahead of any running clock, which they cannot shorten; with no dry store to name it reads "not running". A wait on a store the content marks `stated` shows its count beside the countdown on the wait line. A card shows every
 requirement that can refuse its tap before the tap: a store as have/need, a level or a step as its row, a night or
 other part of the day as when it opens ("Opens after dark"), any other clock as its countdown; a card the content
 can show with a requirement its face cannot draw fails the build (`app/tests/rules/cards/test_requires_shown.py`, whose

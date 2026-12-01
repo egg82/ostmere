@@ -93,3 +93,20 @@ def merge_presentation(stored: Json, sent: Json, cap: int, max_bytes: int = MAX_
         else:
             merged[field] = value
     return merged
+
+
+
+def visits(p: Json) -> list[tuple[int, int]]:
+    """The visits a presentation keeps, as (left, back)."""
+    found = p.get("visits")
+    out: list[tuple[int, int]] = []
+    for v in found if _is_list(found) else []:
+        if _is_object(v) and isinstance(left := v.get("left"), int) and isinstance(back := v.get("back"), int):
+            out.append((left, back))
+    return out
+
+
+def returned(before: Json, after: Json) -> list[tuple[int, int]]:
+    """The visits that `after` keeps and `before` did not: the returns one write brought."""
+    had = {left for left, _ in visits(before)}
+    return [v for v in visits(after) if v[0] not in had]

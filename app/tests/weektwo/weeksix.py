@@ -111,7 +111,10 @@ THIRTY_NINE = Landings(
      "B29": ("t_b29",), "X14": ("t_x14",), "X15": ("t_x15",)},
     {"A48": ("bind_forge",)}, {}, {"O-first-iron": OfferId("o_first_iron")})
 BIND_FORGE, CARRY_WATER = CardId("bind_forge"), CardId("carry_water")
-IRON_PINS, IRON_GATE = CardId("iron_pins"), CardId("iron_gate")
+IRON_PINS, IRON_GATE, WALK_STEAM = CardId("iron_pins"), CardId("iron_gate"), CardId("walk_steam")
+STEAM_SHARE = {"typical": 1000, "sharp": 1500}
+"""The hands' share of the far steam's walk from the visit it is shown (B28's, or its find's), the rest of the mix scaled
+to leave it, so the walks from the post are split between places (a route not named follows typical)."""
 MENDING = chip_cure("laid_up", "n3_dress_wound")
 """The rule a route that takes rules writes on the laid-up chip, which has no order card: typical runs the cure, and a
 lazy route leaves it (week-six plan item 11)."""
@@ -136,11 +139,12 @@ def week_thirty_nine(route: str) -> Week:
         start="B28", stop="X15", landed=THIRTY_NINE.of,
         news=("SL45", "X11", "X12", "SL46", "X13", "A48", "B29", "O-first-iron", "X14", "X15"),
         chips=(MENDING,), casts=(DIGGER,), two_answers=(FIRST_IRON,), asks=(water(route),),
+        shares=(RouteShare(WALK_STEAM, STEAM_SHARE),),
         steps=(CARRY_WATER, BIND_FORGE, IRON_PINS, IRON_GATE), queued=(BIND_FORGE,))
 
 
 def day_thirty_nine(route: str) -> Later:
     """B28's visit to X15's, week six's last: day thirty-eight's moves carried on, the mending's rule written once its
-    chip is seen, Lucy's last job and the forge's first iron answered when they show and tapped once ready, and A48 queued
-    When ready once shown, or tapped when ready."""
+    chip is seen, Lucy's last job and the forge's first iron answered when they show and tapped once ready, the far
+    steam's walk in the hands' mix once shown, and A48 queued When ready once shown, or tapped when ready."""
     return later(day_thirty_eight(route), week_thirty_nine(route), route)

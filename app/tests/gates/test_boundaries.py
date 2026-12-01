@@ -22,7 +22,7 @@ ALLOWED: dict[str, set[str]] = {
     "client_errors": {"logs"},
     "db": {"logs"},
     "feedback": {"accounts", "api", "clock", "db", "logs"},
-    "jobs": {"clock", "db", "logs", "reminders", "rules", "saves"},
+    "jobs": {"clock", "db", "logs", "reminders", "rules", "saves", "writer"},
     "main": {
         "accounts", "api", "build_header", "client_errors", "clock", "db", "feedback", "head", "logs", "old_host",
         "page_config", "rules", "saves", "services", "web", "writer",
@@ -32,7 +32,7 @@ ALLOWED: dict[str, set[str]] = {
     "rules": {"engine"},
     "saves": {"accounts", "clock", "db", "engine", "logs", "rules"},
     "services": {"accounts", "saves", "writer"},
-    "writer": {"logs"},
+    "writer": {"engine", "logs"},
     "web": {"build_header", "head", "logs", "old_host"},
 }
 

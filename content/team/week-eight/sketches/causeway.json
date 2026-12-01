@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "block", "required": true, "text": ["stone of the road,", "one block"]},
+  {"kind": "study", "id": "rings", "required": true, "text": ["rings, a stone", "going in"]},
+  {"kind": "label", "anchor": [210, 500], "text": ["road, stone courses"]},
+  {"kind": "label", "anchor": [500, 442], "text": ["slurry, grey"]},
+  {"kind": "label", "anchor": [322, 232], "text": ["far side, low"]}
+]

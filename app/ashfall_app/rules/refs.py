@@ -1,7 +1,7 @@
 """The lookups every Opening check shares (ids by kind, a reference that must be known, every outcome), and the
 checks on references: each fraction exact, each condition, modifier and unlock naming something declared. Raises
 ValueError naming the entry. Imports the schema for types only."""
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from typing import TYPE_CHECKING, NoReturn
 
 from ..engine import HANDS, QUANTITY_SCALE, per_hour, units
@@ -16,6 +16,9 @@ if TYPE_CHECKING:
 
 def fail(where: str, message: str) -> NoReturn:
     raise ValueError(f"{where}: {message}")
+
+
+Known = dict[str, frozenset[str]]
 
 
 def ids_by_kind(o: "Opening") -> dict[str, list[str]]:
@@ -33,7 +36,7 @@ def ids_by_kind(o: "Opening") -> dict[str, list[str]]:
     }
 
 
-def need(where: str, kind: str, id_: str, known: list[str]) -> None:
+def need(where: str, kind: str, id_: str, known: Collection[str]) -> None:
     if id_ not in known:
         fail(where, f"unknown {kind} {id_}")
 
@@ -54,7 +57,7 @@ def _flows(o: "Opening") -> Iterator[tuple[str, "FlowEntry"]]:
         yield from ((f"action {a.id}", f) for f in (*a.makes, *a.costs))
 
 
-def _check_fractions(o: "Opening", ids: dict[str, list[str]]) -> None:
+def _check_fractions(o: "Opening", ids: Known) -> None:
     stores = ids["store"]
     for where, a in _amounts(o):
         need(where, "store", a.store, stores)
@@ -130,7 +133,7 @@ def _unlocks(o: "Opening") -> Iterator[tuple[str, "UnlockEntry"]]:
     yield from ((f"action {a.id}", lb.after) for a in o.standing for lb in a.later_labels)
 
 
-def _unlock_ids(ids: dict[str, list[str]], unlock_kind: str) -> list[str]:
+def _unlock_ids(ids: Known, unlock_kind: str) -> frozenset[str]:
     """The ids an unlock of this kind may name: a retirement names a card, an answered unlock an offer, a joined or left one a lane."""
     named = {"retired": "card", "answered": "offer", "joined": "lane", "left": "lane"}
     return ids[named.get(unlock_kind, unlock_kind)]
@@ -146,7 +149,7 @@ def _check_lane_rules(o: "Opening", where: str, c: "ConditionEntry", is_gate: bo
     need(where, "ruled lane", c.id, [x.id for x in o.lanes if x.ruled])
 
 
-def _check_condition(o: "Opening", ids: dict[str, list[str]], where: str, c: "ConditionEntry", is_gate: bool
+def _check_condition(o: "Opening", ids: Known, where: str, c: "ConditionEntry", is_gate: bool
                      ) -> None:
     _check_every(where, c)
     if c.test == "after_time":
@@ -180,7 +183,7 @@ def _rate_lines(o: "Opening") -> dict[str, set[tuple[str, str]]]:
     return lines
 
 
-def _check_modifier(ids: dict[str, list[str]], where: str, m: "ModifierEntry",
+def _check_modifier(ids: Known, where: str, m: "ModifierEntry",
                     lines: dict[str, set[tuple[str, str]]]) -> None:
     if m.target == "rate":
         need(where, "runner", m.id, ids["runner"])
@@ -206,7 +209,7 @@ def _check_modifier(ids: dict[str, list[str]], where: str, m: "ModifierEntry",
 
 def check_refs(o: "Opening") -> None:
     """Every fraction exact and its store known; every condition, modifier and unlock names something known."""
-    ids = ids_by_kind(o)
+    ids = {kind: frozenset(known) for kind, known in ids_by_kind(o).items()}
     _check_fractions(o, ids)
     for where, c, is_gate in conditions(o):
         _check_condition(o, ids, where, c, is_gate)

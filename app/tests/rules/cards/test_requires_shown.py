@@ -30,8 +30,8 @@ def wrong(o: Opening, held: Ledger) -> list[str]:
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return full()
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_every_tappable_card_draws_its_requires(content: Opening):
