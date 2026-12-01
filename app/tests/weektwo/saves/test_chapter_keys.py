@@ -115,6 +115,54 @@ def test_a_test_file_is_not_an_input(tree: Path):
     assert changed(before, after) == []
 
 
+def derived_and_checks() -> tuple[dict[str, str], str]:
+    keys.clear()
+    return {k: keys.derived(k) for k in keys.DERIVED}, keys.checks()
+
+
+CHECKS_ONLY = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
+               "tests/weektwo/report.py": set(), "tests/weektwo/pacing.py": set(),
+               "tests/weektwo/chapters/weekseven/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
+               "tests/daytwo/checks/checks.py": {"readings", "rebased"}, "tests/weekfive/spans.py": set()}
+"""A check or readout, and the derived files (keys.derived) it re-derives: the readings and the rebased saves are written
+by what verdicts.py imports, and the rebased replay also by rebased.py."""
+
+
+@pytest.mark.parametrize("entry", sorted(CHECKS_ONLY))
+def test_a_change_to_a_check_or_readout_re_keys_nothing_and_re_derives_only_what_reads_it(tree: Path, entry: str):
+    derived, checks = derived_and_checks()
+    before, after = after_editing(tree, entry)
+    now, checks_now = derived_and_checks()
+    assert changed(before, after) == [], entry
+    assert {k for k in derived if derived[k] != now[k]} == CHECKS_ONLY[entry], entry
+    assert checks_now != checks, "the pull request's plan reruns the checks (tools/pr_plan.py)"
+
+
+@pytest.mark.parametrize(("entry", "first"), [("tests/dayone/player/policy.py", "week1"), ("tests/daytwo/play/policy.py", "week1"),
+                                              ("tests/weekfive/policy.py", "week1"), ("tests/weekfive/reads.py", "week1"),
+                                              ("tests/weektwo/policy.py", "week1"), ("tests/weektwo/counters.py", "week1"),
+                                              ("tests/weektwo/weekseven.py", "fortythree")])
+def test_a_change_to_a_players_decisions_re_keys_from_the_first_chapter_it_plays(tree: Path, entry: str, first: str):
+    """A chapter's own moves re-key from it on; play code every chapter shares (week one's players, the policies the moves
+    are built from, the step counter a policy reads) re-keys every chapter."""
+    before, after = after_editing(tree, entry)
+    assert changed(before, after) == list(ORDER[ORDER.index(first):]), entry
+
+
+def test_a_check_the_play_starts_to_import_is_play_code(tree: Path):
+    """The play code is followed import by import, so a module joins the keys when play code first imports it."""
+    before, after = after_editing(tree, "tests/weektwo/pacing.py")
+    assert changed(before, after) == []
+    after_editing(tree, "tests/weektwo/weekseven.py", lambda text: text + "\nfrom tests.weektwo import pacing\n")
+    before, after = after_editing(tree, "tests/weektwo/pacing.py")
+    assert changed(before, after) == list(ORDER)
+
+
+def test_relative_imports_are_followed(tree: Path):
+    found = keys.imported(("ashfall_app/rules/schema.py",))
+    assert len(found) > 1 and all(keys.APP / "ashfall_app" in f.parents for f in found)
+
+
 def test_the_keys_name_every_file_that_makes_a_chapter_and_every_chapter_has_files():
     assert len(keys.shared_files()) > 100
     assert all(keys.own_files(c) and all(f.is_file() for f in keys.own_files(c)) for c in ORDER)

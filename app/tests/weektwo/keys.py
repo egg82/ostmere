@@ -2,9 +2,17 @@
 one chapter re-keys it and the chapters after it, and leaves the ones before it on the keys they had.
 
 key(c) = hash(SHARED, own(c), key(the chapter before c)). SHARED is what every chapter's play reads: the engine, the
-opening's loader and shared data, the code that plays every chapter, and SHAPE (below). own(c) is what only c's play
+opening's loader and shared data, the play code every chapter runs, and SHAPE (below). own(c) is what only c's play
 adds: its chapter file (a day's toml) and its moves (the file its play code lives in); week one's own is its tomls and the
 players' code with the files it reads. Chaining the key before makes a later chapter's key cover every earlier chapter's inputs.
+
+The play code is what PLAY imports, followed import by import (`imported`): tools/chapter_saves.py plays every saved end
+through tests/weektwo/routes.py, so a module nothing there imports cannot change a play. The checks and readouts that read
+a play (verdicts, counters of a chapter's steps, reports, the rebased replay) are imported only by tests and the readings, so
+editing one re-keys nothing; a module the play does import is play code, whatever its directory. `derived` is the second
+key the files written from a saved end carry in their names: the heavy-step readings and the rebased saves, re-derived
+from the kept end, never replayed, when only their own code changes. `checks` is what the week-two tests read, for CI's
+pull-request plan (tools/pr_plan.py), which reruns them on the saved ends when it changed and no key did.
 
 SHAPE is the rules with every number masked, ids and structure kept. A save is a state shaped by the rules it was played
 under, and loads only under rules of the same shape (a store a later chapter adds is a KeyError in an earlier save), so a
@@ -36,13 +44,22 @@ OPENING = "ashfall_app/rules"
 DAYS = "days"
 BEATS = "content/beats.yaml"
 """The one story file the plays read (the pace and the level gates); the rest of content/ is read by tests that play nothing."""
-WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone", "tests/rules/play/playthrough.py",
-                 "tests/rules/play/routes.py", "tests/rules/play/afterend.py")
+PLAY = ("tests/weektwo/routes.py",)
+"""Where every saved end's play starts (tools/chapter_saves.py plays through routes.played and routes.play_on)."""
+DRIVER = "tools/chapter_saves.py"
+"""How the saved ends are played and written (the hash seed, the order a link plays in): hashed as a file, not followed,
+since it also imports the readings' and the rebased saves' code."""
+DERIVED = {"readings": ("tests/weektwo/verdicts.py",), "rebased": ("tests/weektwo/rebased.py",)}
+"""What each kind of file written from a saved end is derived by, beside the play (tools/chapter_saves.py)."""
+CHECKS = "tests/weektwo"
+"""The week-two tests, whose imports `checks` follows."""
+PACKAGES = ("ashfall_app", "tests", "tools")
+"""The top-level packages under app/ an import is followed into; any other import is the standard library or a dependency."""
+WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekone", "tests/rules/play")
+"""Where week one's play code lives: the play code under these is week one's own (`own_files`), not SHARED."""
 WEEK_ONE_READS = ("tests/dayone/human/human_thresholds.toml", "client/src/game/story/arrivals.ts",
                   "client/src/game/story/reading.ts", "client/src/game/book/chronicle.ts")
 """What the players' code reads besides its own code: human.thresholds, and arrival_rules' regexes over the page's source."""
-WEEK_FIVE_CODE = "tests/weekfive"
-"""The week-five policies every week-five chapter's moves read (tests/weektwo/weekfive.py)."""
 MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
         {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
         {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
@@ -68,10 +85,62 @@ DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_thr
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 
-def code_files(entry: str) -> list[Path]:
-    """The play code under `entry` (a file or a directory), tests excluded: a test file reads a play, it does not make one."""
-    found = [APP / entry] if entry.endswith(".py") else sorted((APP / entry).rglob("*.py"))
-    return [f for f in found if not (f.name.startswith("test_") or f.name == "conftest.py")]
+_imports: dict[tuple[Path, bytes], tuple[str, ...]] = {}
+"""Each file's imported module names, by its path and the sha256 of its bytes: following imports parses a module once."""
+
+
+def imports_of(f: Path) -> tuple[str, ...]:
+    """The modules `f` imports, anywhere in it (a function's own import counts): `from a.b import c` names a.b and a.b.c,
+    since c may be a module."""
+    raw = f.read_bytes()
+    seen = (f, hashlib.sha256(raw).digest())
+    if seen not in _imports:
+        names: list[str] = []
+        for node in ast.walk(ast.parse(raw.decode())):
+            if isinstance(node, ast.Import):
+                names += [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                base = ".".join([*f.parents[node.level - 1].relative_to(APP).parts, *([node.module] if node.module else [])]) \
+                    if node.level else str(node.module)
+                names += [base, *(f"{base}.{a.name}" for a in node.names)]
+        _imports[seen] = tuple(names)
+    return _imports[seen]
+
+
+def module_file(name: str) -> Path | None:
+    """The file under APP that module `name` is, or None for a module outside PACKAGES or a name that is no module."""
+    if name.split(".")[0] not in PACKAGES:
+        return None
+    path = APP.joinpath(*name.split("."))
+    return next((f for f in (path.with_suffix(".py"), path / "__init__.py") if f.is_file()), None)
+
+
+def imported(entries: tuple[str, ...]) -> list[Path]:
+    """`entries` (files under APP) and every module under APP they import, followed through what those import, sorted."""
+    seen: set[Path] = set()
+    named: set[str] = set()
+    todo = [APP / e for e in entries]
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        for name in imports_of(f):
+            parts = name.split(".")
+            wanted = {".".join(parts[:i]) for i in range(1, len(parts) + 1)} - named
+            named |= wanted
+            todo += [m for n in wanted if (m := module_file(n))]
+    return sorted(seen)
+
+
+@cache
+def play_files() -> list[Path]:
+    """The play code: PLAY and what it imports."""
+    return imported(PLAY)
+
+
+def week_one_code(f: Path) -> bool:
+    return any(f == APP / e or APP / e in f.parents for e in WEEK_ONE_CODE)
 
 
 class _Unsaid(ast.NodeTransformer):
@@ -142,12 +211,12 @@ def shape_digest() -> str:
 
 def shared_files() -> list[Path]:
     own = {f"{APP / OPENING / DAYS / name}.toml" for names in DAY_FILES.values() for name in names}
+    engine = sorted((APP / "ashfall_app/engine").rglob("*.py"))
     opening = sorted(f for f in (APP / OPENING).rglob("*") if f.suffix in (".py", ".toml") and str(f) not in own)
     moves = {APP / m for m in set(MOVES.values())}
-    weektwo = [f for f in code_files("tests/weektwo") if f not in moves]
-    return [*sorted((APP / "ashfall_app/engine").rglob("*.py")), *opening, *weektwo, *code_files(WEEK_FIVE_CODE),
-            *code_files("tools/chapter_saves.py"),
-            APP.parent / BEATS]
+    whole = set(engine) | set(opening)
+    play = [f for f in play_files() if f not in moves and f not in whole and not week_one_code(f)]
+    return [*engine, *opening, *play, APP / DRIVER, APP.parent / BEATS]
 
 
 @cache
@@ -158,7 +227,7 @@ def shared() -> str:
 def own_files(chapter: str) -> list[Path]:
     toml = [APP / OPENING / DAYS / f"{name}.toml" for name in DAY_FILES[chapter]]
     if chapter == "week1":
-        return [*toml, *(f for entry in WEEK_ONE_CODE for f in code_files(entry)), *(APP / f for f in WEEK_ONE_READS)]
+        return [*toml, *(f for f in play_files() if week_one_code(f)), *(APP / f for f in WEEK_ONE_READS)]
     return [*toml, APP / MOVES[chapter]]
 
 
@@ -181,7 +250,22 @@ def key(chapter: str) -> str:
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()[:16]
 
 
-CACHED = (shape_digest, shared, own, key)
+@cache
+def derived(kind: str) -> str:
+    """12 hex: the code a `kind` of file written from a saved end is derived by (DERIVED, and the driver that writes it),
+    which a file of that kind carries in its name (ends.py)."""
+    return digest([*imported(DERIVED[kind]), APP / DRIVER])[:12]
+
+
+@cache
+def checks() -> str:
+    """What the week-two tests read: every module the files under CHECKS import, followed, and their conftest; not the
+    test files themselves, since a changed test file is sliced by name (tools/pr_plan.py `files`)."""
+    found = imported(tuple(str(f.relative_to(APP)) for f in sorted((APP / CHECKS).rglob("*.py"))))
+    return digest([f for f in found if not f.name.startswith("test_")])
+
+
+CACHED = (shape_digest, play_files, shared, own, key, derived, checks)
 
 
 def clear() -> None:
@@ -192,4 +276,5 @@ def clear() -> None:
 
 if __name__ == "__main__":
     import json
-    print(json.dumps({"shared": shared(), "own": {c: own(c) for c in ORDER}, "key": {c: key(c) for c in ORDER}}))
+    print(json.dumps({"shared": shared(), "own": {c: own(c) for c in ORDER}, "key": {c: key(c) for c in ORDER},
+                      "derived": {k: derived(k) for k in DERIVED}, "checks": checks()}))
