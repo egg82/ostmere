@@ -64,11 +64,16 @@ check them.
   `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
 - Regenerate `app/client/fixtures/cases/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
-- A new day goes on the end of `DAYS` (or in `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml`
-  ids and `content/decisions/` rows; `CHAPTERS` is `DAYS` then `CLOSING` (prestige and its pays), and every older
-  rebased rules build follows from that order (`tests/weektwo/rebased.through`). From week six a chapter's file sits in
-  `days/week_<n>/`, since `days/` is at its directory-width limit, and `tests/weektwo/keys.py` names it by its path
-  under `days/`.
+- A new day goes on the end of `rules/days/order.toml` (or in `IN_WRITING` in `rules/chapter_files.py`), with its
+  `content/beats.yaml` ids and `content/decisions/` rows; `CHAPTERS` is `DAYS` then `CLOSING` (prestige and its pays),
+  and every older rebased rules build follows from that order (`tests/weektwo/rebased.through`; name the new day with
+  `chapter_files.day`, not a new constant). A chapter's file sits in `days/week_<n>/`.
+- Its play is a row at the end of `tests/weektwo/chapters.toml` (its days, its `beats.yaml` blocks, its moves file and
+  function, its push routes), and its moves go in a file of their own. Nothing every chapter's play reads changes
+  (`routes.py`, `keys.py`, `chapter_files.py`), so every earlier chapter keeps its saved end and the pull request plays
+  only the new chapter (`tests/weektwo/saves/test_chapter_added.py`). Moves appended to a week's existing file re-key
+  that file's chapters; an edit the new day's toml makes to an earlier entity (a cast pick, a held entry) re-keys from
+  the chapter that entity is through.
 - A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
   `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The
