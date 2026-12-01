@@ -1,4 +1,4 @@
-pacing whenever: 26 whole days played
+pacing whenever: 45 whole days played
   B5 day  4.61 week 0.66
   B6 day  5.36 week 0.77
   B7 day  6.35 week 0.91
@@ -6,26 +6,26 @@ pacing whenever: 26 whole days played
   B9 day  7.96 week 1.14
  B10 day 10.23 week 1.46
  B11 day 11.22 week 1.60
- B12 day 11.70 week 1.67
+ B12 day 11.68 week 1.67
  B13 day 14.00 week 2.00
- B14 day 15.62 week 2.23
+ B14 day 15.30 week 2.19
  B15 day 16.43 week 2.35
- B16 day 18.29 week 2.61
- B17 day 18.90 week 2.70
- B18 day 21.10 week 3.01
+ B16 day 17.96 week 2.57
+ B17 day 18.65 week 2.66
+ B18 day 21.22 week 3.03
  B19 day 22.25 week 3.18
  B20 day 24.19 week 3.46
- B21 day 26.34 week 3.76
- B22 not reached
- B23 not reached
- B24 not reached
- B25 not reached
- B26 not reached
- B27 not reached
- B28 not reached
- B29 not reached
- B30 not reached
- B31 not reached
+ B21 day 25.97 week 3.71
+ B22 day 28.71 week 4.10
+ B23 day 30.01 week 4.29
+ B24 day 32.00 week 4.57
+ B25 day 33.83 week 4.83
+ B26 day 35.97 week 5.14
+ B27 day 37.74 week 5.39
+ B28 day 38.65 week 5.52
+ B29 day 40.26 week 5.75
+ B30 day 42.64 week 6.09
+ B31 day 44.68 week 6.38
  B32 not reached
  B33 not reached
  B34 not reached
@@ -49,7 +49,10 @@ pacing whenever: 26 whole days played
  B52 not reached
  B53 not reached
 week days     line feature    chip   store   skill    card   level  things
-   1   1-7     189      57       2      22       6     116      13     216
-   2  8-14      98      22       3       7       0     118      15     165
-   3 15-21      94      12       3       6       0     180      16     217
-   4 22-26      63       9       3       2       1      69       9      93
+   1   1-7     191      57       2      22       6     116      14     217
+   2  8-14     103      23       3       7       0     121      16     170
+   3 15-21      92      13       1       6       0     180      15     215
+   4 22-28      88      15       3       2       1      77      16     114
+   5 29-35      78      21       3       4       0     129       4     161
+   6 36-42      78      33       2       3       0      96       5     139
+   7 43-45      37      10       0       3       0      62       3      78

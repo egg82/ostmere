@@ -9,7 +9,7 @@ def test_put_turns_reminders_on_and_answers_the_window(game: GameClient):
     game.begin()
     r = game.client.put("/api/reminders", json=on())
     assert r.status_code == 200, r.text
-    assert r.json() == WINDOW | {"hands_free": False}
+    assert r.json() == WINDOW | {"hands_free": False, "story": False}
     assert r.headers["cache-control"] == "no-store"
     [row] = rows(game)
     assert (row["endpoint"], row["tz"], row["after_hours"], row["send_from_hour"], row["send_until_hour"]) == (
@@ -20,7 +20,7 @@ def test_a_second_put_changes_the_window_and_keeps_one_row(game: GameClient):
     game.begin()
     game.client.put("/api/reminders", json=on())
     wraps = {"after_hours": 168, "send_from_hour": 22, "send_until_hour": 7}
-    assert game.client.put("/api/reminders", json=on(window=wraps)).json() == wraps | {"hands_free": False}
+    assert game.client.put("/api/reminders", json=on(window=wraps)).json() == wraps | {"hands_free": False, "story": False}
     assert [(x["after_hours"], x["send_from_hour"], x["send_until_hour"]) for x in rows(game)] == [(168, 22, 7)]
 
 
@@ -30,7 +30,7 @@ def test_a_put_without_a_window_refreshes_keys_and_answers_the_stored_window(gam
     fresh = on(window=None, tz="America/New_York") | {"p256dh": "BNew-key"}
     r = game.client.put("/api/reminders", json=fresh)
     assert r.status_code == 200, r.text
-    assert r.json() == WINDOW | {"hands_free": False}
+    assert r.json() == WINDOW | {"hands_free": False, "story": False}
     [row] = rows(game)
     assert (row["p256dh"], row["tz"]) == ("BNew-key", "America/New_York")
 
@@ -109,22 +109,22 @@ def test_the_hands_free_notice_can_be_on_with_the_absence_reminder_off(game: Gam
     game.begin()
     r = game.client.put("/api/reminders", json=on(window=NOTICE_ONLY) | {"hands_free": True})
     assert r.status_code == 200, r.text
-    assert r.json() == NOTICE_ONLY | {"hands_free": True}
+    assert r.json() == NOTICE_ONLY | {"hands_free": True, "story": False}
     [row] = rows(game)
     assert (row["after_hours"], row["hands_free"], row["send_from_hour"], row["send_until_hour"]) == (None, True, 22, 7)
-    assert game.client.put("/api/reminders", json=on(window=None)).json() == NOTICE_ONLY | {"hands_free": True}
+    assert game.client.put("/api/reminders", json=on(window=None)).json() == NOTICE_ONLY | {"hands_free": True, "story": False}
 
 
 def test_one_window_serves_both_kinds_and_the_last_one_sent_stands(game: GameClient):
     game.begin()
     wraps = {"after_hours": 72, "send_from_hour": 22, "send_until_hour": 7}
     both = game.client.put("/api/reminders", json=on(window=wraps) | {"hands_free": True}).json()
-    assert both == wraps | {"hands_free": True}
+    assert both == wraps | {"hands_free": True, "story": False}
     later = NOTICE_ONLY | {"send_from_hour": 6, "send_until_hour": 6, "hands_free": True}
-    assert game.client.put("/api/reminders", json=on(window=later)).json() == later
+    assert game.client.put("/api/reminders", json=on(window=later)).json() == later | {"story": False}
     [row] = rows(game)
     assert (row["after_hours"], row["send_from_hour"], row["send_until_hour"]) == (None, 6, 6)
-    assert game.client.put("/api/reminders", json=on(window=wraps)).json() == wraps | {"hands_free": False}
+    assert game.client.put("/api/reminders", json=on(window=wraps)).json() == wraps | {"hands_free": False, "story": False}
 
 
 def test_a_put_that_names_hours_apart_or_turns_nothing_on_is_refused(game: GameClient):
@@ -139,3 +139,16 @@ def test_a_put_that_names_hours_apart_or_turns_nothing_on_is_refused(game: GameC
         r = game.client.put("/api/reminders", json=body)
         assert r.status_code == 422 and r.json()["code"] == "invalid_decision", (body, r.text)
     assert rows(game) == []
+
+
+def test_the_story_notice_can_be_on_alone_and_is_kept_with_the_other_kinds(game: GameClient):
+    game.begin()
+    only = {"send_from_hour": 8, "send_until_hour": 20}
+    r = game.client.put("/api/reminders", json=on(window=only | {"story": True}))
+    assert r.status_code == 200 and r.json() == only | {"after_hours": None, "hands_free": False, "story": True}
+    [row] = rows(game)
+    assert (row["after_hours"], row["hands_free"], row["story"]) == (None, False, True)
+    assert game.client.put("/api/reminders", json=on(window=None)).json()["story"] is True
+    both = game.client.put("/api/reminders", json=on(window=only | {"story": True, "hands_free": True})).json()
+    assert both["story"] is True and both["hands_free"] is True
+    assert game.client.put("/api/reminders", json=on(window=only | {"story": False})).status_code == 422

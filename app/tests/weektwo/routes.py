@@ -16,7 +16,9 @@ thirty-seven's day thirty-six's copied at B26's, day thirty-eight's day thirty-s
 thirty-nine's day thirty-eight's copied at B28's, day forty-three's, week seven's first, day thirty-nine's copied at
 X15's, and day forty-four's day forty-three's copied at B30's.
 Each chapter plays on from the saved end of the one before (ends.py) where the route's is saved and the saves are present, so a session plays each
-chapter once and week one not at all; `played` is the same chain from the start, which the saved ends are written from."""
+chapter once and week one not at all; where the chapter's own end is saved under today's key, the play is that end, read
+and not played (`own_end`), and the chapter-saves link job that keeps it replays the chapter against it; `played` is the same
+chain from the start, which the saved ends are written from."""
 import copy
 from functools import cache
 
@@ -172,9 +174,29 @@ def start(chapter: str, name: str, seed: int) -> DayTwoPlayer:
 
 
 @cache
-def from_saved(chapter: str, name: str, seed: int = 0) -> DayTwoPlayer:
+def replayed(chapter: str, name: str, seed: int = 0) -> DayTwoPlayer:
+    """`chapter` played on from `start`, as the link job that writes or rechecks its saved end plays it."""
     refuse_hidden_play(chapter, name)
     return play_on(start(chapter, name, seed), laters(chapter, name))
+
+
+def own_end(chapter: str, name: str, seed: int) -> bool:
+    """Whether the play through `chapter` is its own saved end: seed 0, a route saved there (SAVED, or UNREAD for the
+    newest chapter), saved under today's key (not a base's, ends.BASE_KEYS). The job that keeps such an end, a link or
+    the unread part, plays the chapter again and fails if they differ (tools/chapter_saves.py `recheck`); one it writes
+    is the play."""
+    return seed == 0 and name in (*SAVED.get(chapter, ()), *UNREAD.get(chapter, ())) \
+        and ends.key(chapter) == keys.key(chapter) \
+        and ends.manifest(chapter).exists() and ends.player_path(chapter, name).exists()
+
+
+@cache
+def from_saved(chapter: str, name: str, seed: int = 0) -> DayTwoPlayer:
+    """The play through `chapter`: its own saved end where `own_end`, else `replayed`."""
+    refuse_hidden_play(chapter, name)
+    own = own_end(chapter, name, seed)
+    print(f"event=weektwo.play chapter={chapter} route={name} seed={seed} from={'saved' if own else 'played'}", flush=True)
+    return saved_end(chapter, name) if own else replayed(chapter, name, seed)
 
 
 def week_one(name: str) -> DayTwoPlayer:

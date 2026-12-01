@@ -28,7 +28,7 @@ class DeviceRecord:
 
 @dataclass(frozen=True)
 class NewDevice:
-    """after_hours None: the absence reminder off, so `hands_free` must be on. The send hours are the device's window for
+    """after_hours None: the absence reminder off, so `hands_free` or `story` must be on. The send hours are the device's window for
     both kinds."""
 
     account_id: int
@@ -40,6 +40,7 @@ class NewDevice:
     send_from_hour: int
     send_until_hour: int
     hands_free: bool = False
+    story: bool = False
 
 
 def insert_device(conn: Connection, now: datetime, new: NewDevice) -> int:
@@ -47,18 +48,19 @@ def insert_device(conn: Connection, now: datetime, new: NewDevice) -> int:
     return int(conn.execute(insert(rd).values(
         account_id=new.account_id, endpoint=new.endpoint, p256dh=new.p256dh, auth=new.auth,
         after_hours=new.after_hours, tz=new.tz, send_from_hour=new.send_from_hour, send_until_hour=new.send_until_hour,
-        hands_free=new.hands_free, visited_at=now, created_at=now).returning(rd.c.id)).scalar_one())
+        hands_free=new.hands_free, story=new.story, visited_at=now, created_at=now).returning(rd.c.id)).scalar_one())
 
 
 @dataclass(frozen=True)
 class Choice:
-    """What the player picked for a device: the absence in hours (None: that reminder off), the hands-free notice, and
-    the hours any notification may arrive in. A row always has one kind on."""
+    """What the player picked for a device: the absence in hours (None: that reminder off), the hands-free notice, the
+    story notice, and the hours any notification may arrive in. A row always has one kind on."""
 
     after_hours: int | None
     send_from_hour: int
     send_until_hour: int
     hands_free: bool
+    story: bool
 
 
 VISIT_EVERY = timedelta(minutes=10)
@@ -72,11 +74,11 @@ def visit(account_id: int, now: datetime) -> CTE:
                             ).values(visited_at=now).returning(rd.c.id).cte("visited")
 
 
-_CHOICE = (rd.c.after_hours, rd.c.send_from_hour, rd.c.send_until_hour, rd.c.hands_free)
+_CHOICE = (rd.c.after_hours, rd.c.send_from_hour, rd.c.send_until_hour, rd.c.hands_free, rd.c.story)
 
 
 def _choice(row: Row[Any]) -> Choice:
-    return Choice(row.after_hours, row.send_from_hour, row.send_until_hour, row.hands_free)
+    return Choice(row.after_hours, row.send_from_hour, row.send_until_hour, row.hands_free, row.story)
 
 
 def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
@@ -84,7 +86,8 @@ def keep_device(conn: Connection, now: datetime, new: NewDevice) -> Choice:
     subscription, and it follows the browser's session)."""
     values: dict[str, object] = dict(account_id=new.account_id, p256dh=new.p256dh, auth=new.auth, tz=new.tz,
                                      after_hours=new.after_hours, send_from_hour=new.send_from_hour,
-                                     send_until_hour=new.send_until_hour, hands_free=new.hands_free, visited_at=now)
+                                     send_until_hour=new.send_until_hour, hands_free=new.hands_free, story=new.story,
+                                     visited_at=now)
     q = pg_insert(rd).values(endpoint=new.endpoint, created_at=now, **values).on_conflict_do_update(
         index_elements=[rd.c.endpoint], set_=values)
     return _choice(conn.execute(q.returning(*_CHOICE)).one())

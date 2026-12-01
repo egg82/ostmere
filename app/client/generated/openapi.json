@@ -4054,6 +4054,10 @@
             },
             "type": "array",
             "title": "Feeds"
+          },
+          "stopped": {
+            "type": "boolean",
+            "title": "Stopped"
           }
         },
         "type": "object",
@@ -4065,10 +4069,11 @@
           "target",
           "value",
           "at",
-          "feeds"
+          "feeds",
+          "stopped"
         ],
         "title": "Goal",
-        "description": "One thing an open story beat waits on: a store's amount reaching `target` (store, value), a card's completions\nreaching `target` or the card running at target 0 (card), a skill's level reaching `target` (skill), a card's fight\nlost `target` times (fight: card, and its lost tally as store and value), or a wait on the clock landing at\n`at`, which states a store's amount against `target` (store, value) when the content says to. The page marks the store's line, the card or the skill's row; a store with no line yet, the fight and the\nclock, it states as a line of their own, the clock's naming what keeps it moving."
+        "description": "One thing an open story beat waits on: a store's amount reaching `target` (store, value), a card's completions\nreaching `target` or the card running at target 0 (card), a skill's level reaching `target` (skill), a card's fight\nlost `target` times (fight: card, and its lost tally as store and value), or a wait on the clock landing at\n`at`, which states a store's amount against `target` (store, value) when the content says to. The page marks the store's line, the card or the skill's row; a store with no line yet, the fight and the\nclock, it states as a line of their own, the clock's naming what keeps it moving, or that it is stopped."
       },
       "GoalKind": {
         "type": "string",
@@ -6108,6 +6113,10 @@
           "hands_free": {
             "type": "boolean",
             "title": "Hands Free"
+          },
+          "story": {
+            "type": "boolean",
+            "title": "Story"
           }
         },
         "type": "object",
@@ -6115,7 +6124,8 @@
           "after_hours",
           "send_from_hour",
           "send_until_hour",
-          "hands_free"
+          "hands_free",
+          "story"
         ],
         "title": "Reminder"
       },
@@ -6193,6 +6203,17 @@
               }
             ],
             "title": "Hands Free"
+          },
+          "story": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story"
           }
         },
         "additionalProperties": false,

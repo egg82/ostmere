@@ -47,3 +47,13 @@ def notice_due(free_at: int | None, wall: datetime | None, written_at: int, sent
     if free_at is None or wall is None or sent == free_at:
         return False
     return wall <= now and written_at < free_at
+
+
+def story_sent(visited_at: datetime, sent_at: datetime | None) -> bool:
+    """Whether a story notice already went since the visit: nothing more goes in this absence, and a visit re-arms it."""
+    return sent_at is not None and sent_at >= visited_at
+
+
+def story_landed(visited_at: datetime, moment: datetime | None, now: datetime) -> bool:
+    """Whether a story moment landed unseen since the visit, by `now`."""
+    return moment is not None and visited_at < moment <= now

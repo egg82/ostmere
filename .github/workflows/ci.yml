@@ -510,6 +510,7 @@ jobs:
       rank19: ${{ steps.plan.outputs.rank19 }}
       rebased: ${{ steps.plan.outputs.rebased }}
       readings: ${{ steps.plan.outputs.readings }}
+      readings_unread: ${{ steps.plan.outputs.readings_unread }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -524,7 +525,7 @@ jobs:
         run: |
           PYTHONPATH=. python -m tools.saves_plan > "$RUNNER_TEMP/plan.json"
           jq -r '.ranks | to_entries[] | "rank\(.key + 1)=\(.value | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
-          jq -r '"rebased=\(.rebased | tojson)", "readings=\(.readings | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+          jq -r '"rebased=\(.rebased | tojson)", "readings=\(.readings | tojson)", "readings_unread=\(.readings_unread | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
 
   chapter-saves:
     needs: changes
@@ -960,6 +961,62 @@ jobs:
           path: ${{ steps.write.outputs.files }}
           retention-days: 1
 
+  # The newest chapter's readings (tools/saves_plan.py, readings_unread): as above, each part loading typical's end from
+  # `chapter-saves-unread`, which no link writes, instead of playing the chapter on in every part.
+  chapter-saves-readings-unread:
+    needs: [saves-plan, chapter-saves-unread]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.saves-plan.outputs.readings_unread) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt -r app/requirements-dev.txt
+      - name: The last nightly's saved ends
+        uses: actions/cache/restore@v4
+        with:
+          path: chapter-saves
+          key: chapter-ends-v1-none
+          restore-keys: chapter-ends-v1-
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chapter-saves-typical-*
+          merge-multiple: true
+          path: chapter-saves
+      - uses: actions/download-artifact@v4
+        with:
+          name: chapter-saves-unread
+          path: unread
+      - name: The unread part's ends, back under today's key
+        working-directory: app
+        run: |
+          dir=$(PYTHONHASHSEED=0 PYTHONPATH=. python -c 'from tests.weektwo import ends, keys; print(ends.golden(keys.ORDER[-1]))')
+          mkdir -p "$dir"
+          find "$GITHUB_WORKSPACE/unread" -name '*.pickle.xz' -exec cp -t "$dir" {} +
+      - name: Readings, written where today's key is new (${{ matrix.part }})
+        id: write
+        working-directory: app
+        run: |
+          touch "$RUNNER_TEMP/stamp"
+          PYTHONPATH=. python tools/chapter_saves.py --write ${{ matrix.part }}
+          echo "${{ matrix.part }}" > "$ASHFALL_SAVES_ROOT/part-${{ matrix.part }}.txt"
+          { echo "files<<EOF"; find "$ASHFALL_SAVES_ROOT" -type f -newer "$RUNNER_TEMP/stamp"; echo EOF; } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-saves-${{ matrix.part }}
+          path: ${{ steps.write.outputs.files }}
+          retention-days: 1
+
   # The newest chapter's ends, which no chapter plays on from and so no link writes (tools/chapter_saves.py, routes.UNREAD):
   # each push route played on from the saved end of the chapter before, kept as an artifact for a week for the design to
   # read. Uploaded whole every run, not only when written, so each nightly has them.
@@ -994,7 +1051,8 @@ jobs:
         working-directory: app
         run: |
           PYTHONPATH=. python tools/chapter_saves.py --write unread
-          { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo EOF; } >> "$GITHUB_OUTPUT"
+          echo unread > "$ASHFALL_SAVES_ROOT/part-unread.txt"
+          { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo "$ASHFALL_SAVES_ROOT/part-unread.txt"; echo EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: chapter-saves-unread
@@ -1094,7 +1152,7 @@ jobs:
   # The saved chain's first link (tests/weekone_saved): week one's saved ends equal the plays week one's job made,
   # compared on the same play, not a replay; plays nothing, so it runs the moment both jobs are done.
   playthrough-week-one-saved:
-    needs: [chapter-saves, chapter-saves-readings, chapter-saves-link-19, chapter-saves-rebased, playthrough-week-one]
+    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-19, chapter-saves-rebased, playthrough-week-one]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -1150,7 +1208,7 @@ jobs:
   # (tests/weektwo/ends.py), one job per shard (tools/weektwo_shards.py, the names from `shards-cover`): a play and its
   # readers are in one shard, and within it share one xdist worker (tests/weektwo/conftest.py, `group_by_play`).
   playthrough-week-two:
-    needs: [chapter-saves, chapter-saves-readings, chapter-saves-link-19, chapter-saves-rebased, shards-cover]
+    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-19, chapter-saves-rebased, shards-cover]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1208,7 +1266,7 @@ jobs:
   # is its own. The nightly saves on main, which is where every pull request restores from; a dispatch on a branch saves for
   # the pull requests based on it.
   publish-ends:
-    needs: [changes, chapter-saves, chapter-saves-readings, chapter-saves-link-19, chapter-saves-rebased, chapter-saves-unread]
+    needs: [changes, chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-19, chapter-saves-rebased, chapter-saves-unread]
     if: needs.changes.outputs.full == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -1419,6 +1477,7 @@ jobs:
       - saves-plan
       - chapter-saves
       - chapter-saves-readings
+      - chapter-saves-readings-unread
       - chapter-saves-link-1
       - chapter-saves-link-2
       - chapter-saves-link-3
@@ -1475,7 +1534,7 @@ jobs:
           echo "$NEEDS" | jq -e --arg code "$CODE" --arg full "$FULL" --arg matrix "$MATRIX" --arg ends "$ENDS" '
             ["tests", "shards-cover", "mutant-plants", "playthrough-smoke", "engine-bench", "pyright",
              "client", "app-image"] as $per_pr
-            | ["playthrough", "saves-plan", "chapter-saves", "chapter-saves-readings", "chapter-saves-link-1",
+            | ["playthrough", "saves-plan", "chapter-saves", "chapter-saves-readings", "chapter-saves-readings-unread", "chapter-saves-link-1",
                "chapter-saves-link-2", "chapter-saves-link-3", "chapter-saves-link-4", "chapter-saves-link-5",
                "chapter-saves-link-6", "chapter-saves-link-7", "chapter-saves-link-8",
                "chapter-saves-link-9", "chapter-saves-link-10", "chapter-saves-link-11",
@@ -1505,6 +1564,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       actions: read
+      checks: read
       contents: read
       packages: write
     concurrency:
@@ -1513,7 +1573,8 @@ jobs:
     steps:
       # The whole-game plays are the nightly's, so a red nightly means the game on main is broken somewhere this push's
       # slice did not play. The release holds until a nightly passes: dispatch Nightly on main once it is fixed, then re-run
-      # this job.
+      # this job. A nightly red only on time limits (every failing test a pytest-timeout, or a job's own execution limit)
+      # does not hold; any other failure, or a log that cannot be read, does (app/tools/nightly_verdict.py `held`).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
@@ -1525,7 +1586,18 @@ jobs:
             --json conclusion,databaseId,createdAt --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure")][0] // empty | "\(.conclusion) \(.databaseId) \(.createdAt)"')
           echo "last nightly: ${last:-none}"
           set -- $last
-          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}"
+          jobs="$RUNNER_TEMP/nightly-jobs"
+          mkdir -p "$jobs"
+          if [ "${1:-}" = failure ]; then
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$2/jobs?per_page=100&filter=latest" \
+              --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | [.id, .name, .conclusion] | @tsv' > "$jobs/list.tsv"
+            while IFS=$'\t' read -r id name conclusion; do
+              jq -n --arg name "$name" --arg conclusion "$conclusion" '{name: $name, conclusion: $conclusion}' > "$jobs/$id.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "$jobs/$id.log" || : > "$jobs/$id.log"
+              gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" > "$jobs/$id.annotations.json" || rm -f "$jobs/$id.annotations.json"
+            done < "$jobs/list.tsv"
+          fi
+          python3 app/tools/nightly_verdict.py held --conclusion "${1:-}" --jobs "$jobs"
 
       # Flux's ImagePolicy sorts tag strings, so the commit timestamp must not go backwards.
       - name: Name the tag

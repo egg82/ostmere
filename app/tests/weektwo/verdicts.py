@@ -181,7 +181,8 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     babysitter given the same reveals, to an hour past its last beat; the build's order, the hunt's mix and the
     standing fights run in both. A presence step (Later.queued) the whenever player queued When ready, the babysitter,
     who keeps no queue, taps the second it is ready, as it does the comforts; one the whenever player tapped on its
-    return it taps at that tap, as before."""
+    return it taps at that tap, as before. Any chapter's step counts: the replay opens in the chapter before, whose step
+    can still be queued there."""
     play, later = PLAYS[chapter], CHAPTERS[chapter]
     w = play("whenever", seed)
     first = v1.span(w, later)[0]
@@ -192,5 +193,6 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     present = Present.of(tuple((v.start, v.end) for v in w.visits), log)
     end = w.landed_at[w.stop_beat()] + AFTER_END_S
     queued = {e.verb.card for _, v in log if isinstance(v, SetQueue) for e in v.entries if isinstance(e.verb, TapCard)}
-    boosts = (*BOOSTS, *(str(c) for c in later.queued if c in queued))
+    steps = dict.fromkeys(c for ch in CHAPTERS.values() for c in ch.queued)
+    boosts = (*BOOSTS, *(str(c) for c in steps if c in queued))
     return replay_pair(w.rules, s0, log, end, present, boosts)

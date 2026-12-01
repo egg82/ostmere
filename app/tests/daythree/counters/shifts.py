@@ -4,9 +4,10 @@ store's level. One pass over each path reads all three (the engine's run-on is t
 into a yes or no with the thresholds in counters.py. Numbers and ids only (CLAUDE.md, "Never spoil the owner")."""
 from dataclasses import dataclass
 
-from ashfall_app.engine import CardId, Rules, Save, advance, value_at, view
+from ashfall_app.engine import CardId, Rules, Save, value_at, view
 from ashfall_app.engine.loop.work import completions
 from tests.daythree.counters.landings import HORIZON_S, goals
+from tests.daythree.counters.walks import walk
 
 GRID_S = 1800
 """The spacing a path is read at: odds and landings are read to this."""
@@ -54,10 +55,10 @@ def run_on(save: Save, rules: Rules, cards: tuple[CardId, ...], until: int) -> P
     base = {c: completions(save, rules, c) for c in cards}
     landed: dict[CardId, int] = {}
     loss: list[dict[str, int]] = []
-    s, end = save, max(until, save.time + HORIZON_S)
+    w, end = walk(save, rules), max(until, save.time + HORIZON_S)
     lv: dict[str, int] = {}
     for t in [*reads(save.time, until), *range(until + GRID_S, end, GRID_S)]:
-        s = advance(s, rules, t)
+        s = w.at(t)
         if t <= until:
             loss.append(loss_shares(s, rules))
         if t == until:

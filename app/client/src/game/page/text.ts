@@ -37,6 +37,7 @@ export const UI = {
   goalIn: "ui.goal.in", // "{d}": the time left on the wait line (ui/story/waitline.ts)
   goalWhile: "ui.goal.while", // "{store}": the wait line's clock runs while this store holds some
   goalPaused: "ui.goal.paused", // "{store}": the wait line's clock stopped on this dry store
+  goalStopped: "ui.goal.stopped", // the wait line's clock stopped, no dry store to name
   goalLost: "ui.goal.lost", // "{card}", "{n}": the wait line's count of a card's fights lost
   goalCount: "ui.goal.count", // "{store}", "{n}": the wait line's count of a store the clock waits on, as ui.store.amount words it
   needs: "ui.card.needs", // "{store} {have}/{n}": a card's need
@@ -136,6 +137,7 @@ export const UI = {
   cardLevelled: "ui.card.levelled", // "{skill}{n}{before}{after}": a level on the card it speeds up, its old and new time
   retired: "ui.card.retired",
   full: "ui.ledger.full",
+  campHeld: "ui.camp.held", // "{level}": a held Camp level whose lifting card is not unlocked yet; it says only that the level waits
   campLifted: "ui.camp.lifted", // "{level} {card}": a held Camp level the bar is filled to, and the unlocked card whose finish lifts it
   campPays: "ui.camp.pays", // "{level} {pays}": the next Camp level and its pays words, their own {from} and {to} filled
   starved: "ui.ledger.starved",

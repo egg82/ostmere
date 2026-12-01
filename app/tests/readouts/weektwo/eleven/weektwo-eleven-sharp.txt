@@ -1,13 +1,13 @@
 beats sharp (pace_scale 1): B11 day 9.55, target_day 12
-  away V76->V77: 2 ['trigger offer_o_door', 'trigger offer_o_family_gap']
-  away V77->V78: 4 ['trigger t_family_joins', 'trigger t_family_cuts', 'trigger t_family_windbreak', 'trigger t_family_wraps']
+  away V76->V77: 1 ['trigger offer_o_family_gap']
+  away V77->V78: 2 ['trigger t_family_joins', 'trigger t_family_groups']
   away V78->V79: 0 []
-  away V79->V80: 1 ['trigger offer_o_ditch']
+  away V79->V80: 0 []
   away V80->V81: 0 []
   away V81->V82: 0 []
   away V82->V83: 1 ['trigger t_count']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
   1       9       7       0       4       0      18       3     41
-  2      30       5       2       2       0      12       2     53
-  3      33       4       0       0       0      76       2    115
+  2      30       5       2       2       0      12       3     54
+  3      34       4       0       0       0      79       2    119

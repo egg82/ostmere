@@ -176,6 +176,28 @@ Tapping opens `/`.
 a few minutes, so the CronJob moves to every minute when this ships (cluster repo, `iss/ashfall/reminders.yaml` and
 the second site's).
 
+## The story notice
+
+The third opt-in `principles.md` allows ("No notifications unless the player asks"), asked for by the owner: a notification
+when the countdown the wait line shows ("something new in X") reaches zero and the new thing lands, while the player is away.
+
+**Fit pass.** The same shape as the absence reminder: a pure question about stored state (`story_sent`, `story_landed`,
+`reminders/due.py`), claimed once per absence on the device row (`story_sent_at` against `visited_at`, as `last_sent_at`
+is), sent over the same subscription by the same `Sender`, in the device's notification times, from a small words pool. The
+landing is not a new forecast kind: the job already advances every away save (`saves/ahead.py`) and keeps the result, so a
+trigger fired there and not in the save as written landed unseen. **Fits into:** Reminders (device row, job, claim, sender,
+words), Catch-up kept ahead (the state). New: two device columns, one pass, one pool.
+
+**What a moment is.** A trigger the goals call a clock wait (`rules/goals.py`: what the wait line counts down to) whose
+outcome tells a log line, of any kind, or unlocks a card, skill, feature, offer or person, fired in the kept catch-up and not
+in the save as written. A countdown that ends on an internal or time-of-day change with neither sends nothing. The time is how
+far the catch-up had got when the landing was found, so the notice goes on the job's next run after the landing, not at the
+second it lands. The displayed countdown time is not used to schedule: it holds only until the next event.
+
+**What the player sees.** A third kind in Settings' Notifications, off at first: "When something new happens", with the line
+saying it names nothing and that none follows until the player is back. The notification's words say that something new has
+happened, never what or where; title "Ostmere"; tapping opens `/`.
+
 ## Rejected, and why
 
 - **Email.** Accounts hold none, and asking for one breaks "a plain browser game" (`decisions.md`).

@@ -42,7 +42,7 @@ SHAPE: dict[str, list[tuple[str, str, bool]]] = {
                          ("p256dh", TEXT, False), ("auth", TEXT, False), ("after_hours", INT, True),
                          ("tz", TEXT, False), ("send_from_hour", INT, False), ("send_until_hour", INT, False),
                          ("visited_at", WHEN, False), ("last_sent_at", WHEN, True), ("created_at", WHEN, False),
-                         ("hands_free", BOOL, False)],
+                         ("hands_free", BOOL, False), ("story", BOOL, False), ("story_sent_at", WHEN, True)],
     "writer_day": [("day", "date", False), ("save_id", TEXT, False), ("weight", INT, False), ("spent", INT, False)],
     "writer_draws": [("save_id", BIG, False), ("kind", TEXT, False), ("jobs", INT, False)],
     "writer_jobs": [("id", BIG, False), ("save_id", BIG, False), ("kind", TEXT, False), ("day", INT, False),

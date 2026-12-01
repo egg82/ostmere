@@ -125,3 +125,22 @@ def test_a_town_split_that_resets_the_cast_lane_keeps_the_cast_card_and_settles(
     now = running_town_mix(s, r)
     assert now is not None and CardShare(CardId("t_b_haul"), 2500) in now.components
 
+
+def test_a_town_mix_saved_again_as_it_stands_leaves_the_cast_lane_alone(tmp_path: Path):
+    """An earlier week's move that saves the running town mix again unchanged (its shares listed in another order), with
+    the cast card already on: the cast lane's other shares were scaled once to leave the card its share, keeping the card
+    on scales nothing again, and the same shares in another order are no move."""
+    r, s = cast_scene(tmp_path, casting.CAST_AT + 5)
+    for verb in (own("typical")(view(s, r), s, r) or ("", ()))[1]:
+        s = decide(s, r, s.time, verb)
+    town = running_town_mix(s, r)
+    assert town is not None and CardShare(CardId("t_b_haul"), 2500) in town.components
+    settled = flatten_shares(s.mixes, town.id)
+
+    def saves_again(v: object, save: Save, rules: Rules) -> Move | None:
+        now = running_town_mix(save, rules)
+        return None if now is None else ("decision", (SaveMix(Mix(now.id, flatten_shares(save.mixes, now.id)[::-1])),))
+    found = policy.keep_casts(saves_again, (HAUL,), "typical")(view(s, r), s, r)
+    assert found is None, f"keeping the cast card on moved the town mix: {found}"
+    assert flatten_shares(s.mixes, town.id) == settled
+
