@@ -104,8 +104,9 @@ jobs:
       - working-directory: app
         run: python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_decision_citations.py tests/gates/test_gates_command.py tests/gates/test_household_names.py
 
-  # Three shards (app/tools/shards.py): a is tests/saves, accounts and api_contract; c is tests/rules; b is everything
-  # else, so a new test directory runs in b. `shards-cover` fails if the three together are not the whole suite.
+  # Four shards (app/tools/shards.py), dealt by measured time: a is tests/saves (less catching_up) and accounts; c is
+  # tests/rules and harness; d is catching_up, api_contract, reminders and db; b is everything else, so a new test directory runs in b.
+  # `shards-cover` fails if the four together are not the whole suite.
   tests:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -114,7 +115,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [a, b, c]
+        shard: [a, b, c, d]
     env:
       # app/tests/gates/test_household_names.py: the names, held only as this secret; unset (forks), it skips.
       OSTMERE_HOUSEHOLD_NAMES: ${{ secrets.OSTMERE_HOUSEHOLD_NAMES }}
@@ -140,7 +141,7 @@ jobs:
         working-directory: app
         run: python -m tools.shards "${{ matrix.shard }}" -q --durations=25 --durations-min=1
 
-  # Collection only (no database): the three shards of `tests` together collect exactly what one unsharded run does, and
+  # Collection only (no database): the four shards of `tests` together collect exactly what one unsharded run does, and
   # week two's shards (app/tools/weektwo_shards.py) select each week-two test exactly once; their names are handed to
   # `playthrough-week-two` as its matrix, so the shards checked are the shards run.
   shards-cover:
