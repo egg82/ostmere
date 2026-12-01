@@ -105,10 +105,11 @@ def chapters_of(shard: str) -> set[str]:
     return {k.split("-")[0] for k in SHARDS[shard] if k != NO_PLAY}
 
 
-def slice_shards(chapters: list[str], all_shards: bool) -> tuple[list[str], list[str]]:
-    """(the shards a slice plays, the ones it leaves to the nightly): those of each touched chapter, or every shard when a
-    week-two test file changed, since which shard a file's tests are in is known only by collecting."""
-    wanted = list(SHARDS) if all_shards else [n for c in chapters for n in shards_of_chapter(c)]
+def slice_shards(chapters: list[str], all_shards: bool, also: set[str] | None = None) -> tuple[list[str], list[str]]:
+    """(the shards a slice plays, the ones it leaves to the nightly), in SHARDS order: those of each touched chapter and
+    `also` (the ones holding a changed test file's tests, tools/pr_plan.py `file_shards`), or every shard."""
+    touched = {n for c in chapters for n in shards_of_chapter(c)} | (also or set())
+    wanted = list(SHARDS) if all_shards else [n for n in SHARDS if n in touched]
     return [n for n in wanted if n not in NIGHTLY_ONLY], [n for n in wanted if n in NIGHTLY_ONLY]
 
 

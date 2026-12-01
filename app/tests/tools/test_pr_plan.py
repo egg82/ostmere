@@ -5,11 +5,21 @@ from pathlib import Path
 
 import yaml
 
+import pytest
+
 from tests.weektwo import keys
-from tools.pr_plan import Snap, here, plan
+from tools import weektwo_shards
+from tools.pr_plan import Placed, Snap, file_shards, here, plan
 from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME
 
 BASE = here()
+
+
+@pytest.fixture(scope="module")
+def placed() -> Placed:
+    """file_shards over one collection of this checkout."""
+    reads = weektwo_shards.placed()
+    return lambda files: file_shards(files, reads)
 
 
 def changed(**edits: str) -> Snap:
@@ -45,10 +55,28 @@ def test_a_chapter_with_two_routes_plays_one_job_per_shard_and_a_long_shard_is_l
     assert plan(changed(fifteen="x"), False, [])["shards"] == ["fifteen"]
 
 
-def test_a_changed_week_two_test_file_is_sliced_with_no_chapter_touched():
-    got = plan(BASE, False, ["app/tests/weektwo/chapters/test_weektwo_twelve.py", "app/tests/weektwo/ends.py", "docs/x.md"])
-    assert (got["mode"], got["chapters"], got["files"]) == ("slice", [], ["app/tests/weektwo/chapters/test_weektwo_twelve.py"])
+def test_a_changed_week_two_test_file_plays_the_shards_its_tests_are_in_with_no_chapter_touched(placed: Placed):
+    twelve = "app/tests/weektwo/chapters/test_weektwo_twelve.py"
+    got = plan(BASE, False, [twelve, "app/tests/weektwo/ends.py", "docs/x.md"], placed=placed)
+    assert (got["mode"], got["chapters"], got["files"]) == ("slice", [], [twelve])
+    assert got["shards"] == ["twelve-typical", "twelve"] and got["left"] == []
+    both = plan(BASE, False, [twelve, "app/tests/weektwo/checks/test_weektwo_goals.py"], placed=placed)
+    assert both["shards"] == ["twelve-typical", "twelve", "fortyfour-whenever"]
+    assert both["left"] == ["fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-whenever-b"]
+
+
+def test_a_changed_conftest_plays_every_shard_and_a_test_file_with_no_play_none(placed: Placed):
+    got = plan(BASE, False, ["app/tests/weektwo/conftest.py"], placed=placed)
     assert got["shards"] == [n for n in SHARDS if n not in NIGHTLY_ONLY]
+    got = plan(BASE, False, ["app/tests/weektwo/saves/test_chapter_added.py"], placed=placed)
+    assert (got["mode"], got["shards"], got["left"]) == ("slice", [], [])
+
+
+def test_a_chapters_changed_row_of_the_checks_table_slices_that_chapter_alone():
+    got = plan(replace(BASE, checked={**BASE.checked, "twelve": "x"}), False, [])
+    assert (got["mode"], got["chapters"], got["shards"]) == ("slice", ["twelve"], ["twelve-typical", "twelve"])
+    older = plan(replace(BASE, checked={}), False, [])
+    assert older["chapters"] == list(keys.ORDER[1:]), "a base older than the table reruns every chapter's checks"
 
 
 def test_week_one_a_changed_shared_input_and_a_base_without_keys_are_the_smoke():
