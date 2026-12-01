@@ -479,7 +479,6 @@ work_s = 10800
 skill = "wayfinding"
 xp_per_hour = 720
 inputs = [{ store = "post_stores", items = 2 }, { store = "charwood", items = 3 }]
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "far_steam_found", value = 1 }]
 outcome = { stores = [{ store = "stones", items = 2 }, { store = "ore", items = 1 }] }
 
 [[town_cards]]
@@ -493,7 +492,6 @@ label_key = "c_walk_steam"
 upside_key = "up_walk_steam"
 work_s = 43200
 inputs = [{ store = "post_stores", items = 2 }, { store = "charwood", items = 3 }]
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "far_steam_found", value = 1 }]
 outcome = { stores = [{ store = "stones", items = 2 }, { store = "ore", items = 1 }] }
 
 # ---------- levels and finds ----------

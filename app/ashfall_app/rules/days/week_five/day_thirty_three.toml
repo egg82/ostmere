@@ -246,7 +246,6 @@ work_s = 3600
 skill = "wayfinding"
 xp_per_hour = 360
 inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "marker_found", value = 1 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "stones", items = 1 }, { store = "hill_trips", items = 1 }] }
 fight = { side = "hands", threat = "mourner", lost = "marker_lost" }
 
@@ -262,7 +261,6 @@ label_key = "c_walk_marker"
 upside_key = "up_walk_marker"
 work_s = 14400
 inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "marker_found", value = 1 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "stones", items = 1 }, { store = "hill_trips", items = 1 }] }
 
 # ---------- the map ----------
