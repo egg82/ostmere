@@ -91,8 +91,8 @@ def write(parts: frozenset[str] = ALL) -> int:
         write_rebased(name)
     for name in sorted(parts & frozenset(READINGS)):
         write_readings(name)
-    if UNREAD_PART in parts:
-        write_unread()
+    if UNREAD_PART in parts and not write_unread():
+        return 1
     for chapter in chapters_of(parts):
         put(ends.manifest(chapter), ends.manifest_json(chapter))
     print(f"event=chapter_saves.write chapters={','.join(chapters_of(parts))} root={ends.root()}")
@@ -169,14 +169,21 @@ def unread_files() -> list[Path]:
     return [ends.player_path(c, n) for c, names in UNREAD.items() for n in names]
 
 
-def write_unread() -> None:
+def write_unread() -> bool:
     """The ends of each unread chapter, each route played on from the saved end of the chapter before; one already saved
-    under today's key is kept."""
+    under today's key is played again and held to the play (`recheck`), as a link's is: the week-two tests read it as the
+    chapter's play (tests/weektwo/routes.py `own_end`). False at the first that differs."""
     for chapter, names in UNREAD.items():
-        for name in (n for n in names if not present(ends.player_path(chapter, n))):
+        for name in names:
             started = time.process_time()
+            kept = present(ends.player_path(chapter, name))
             before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
-            write_end(chapter, name, play_on(before, laters(chapter, name)), started)
+            p = play_on(before, laters(chapter, name))
+            if not kept:
+                write_end(chapter, name, p, started)
+            elif not recheck(chapter, name, p, started, time.process_time() - started):
+                return False
+    return True
 
 
 def write_rebased(name: str) -> None:
