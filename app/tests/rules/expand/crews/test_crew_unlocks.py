@@ -11,7 +11,8 @@ import pytest
 from ashfall_app.rules.entries.entries import OutcomeEntry
 from ashfall_app.rules.groups import crew_copies
 from ashfall_app.rules.refs import outcomes
-from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, chapter_ends, load_opening
+from ashfall_app.engine.savefile.codec import rules_digest
+from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, chapter_ends, load_opening, to_rules
 
 
 def cards_of(out: OutcomeEntry) -> set[str]:
@@ -116,10 +117,15 @@ SCRIPT = ("from ashfall_app.engine.savefile.codec import rules_digest\n"
           "print(rules_digest(to_rules(load_opening())))")
 
 
-def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed():
-    """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order."""
+@pytest.fixture(scope="module")
+def digest_under_another_seed() -> str:
+    """The shipped rules' digest from a cold process under another hash seed: setup, timed as a shared fixture."""
     app = Path(__file__).resolve().parents[4]
-    runs = [subprocess.Popen([sys.executable, "-c", SCRIPT], cwd=app, stdout=subprocess.PIPE, text=True,
-                             env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))) for seed in ("1", "2")]
-    digests = {r.communicate(timeout=120)[0].strip() for r in runs}
-    assert len(digests) == 1 and "" not in digests, digests
+    seed = "2" if os.environ.get("PYTHONHASHSEED") == "1" else "1"
+    return subprocess.run([sys.executable, "-c", SCRIPT], cwd=app, capture_output=True, text=True, timeout=120,
+                          env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))).stdout.strip()
+
+
+def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed(shipped_opening: Opening, digest_under_another_seed: str):
+    """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order."""
+    assert digest_under_another_seed == rules_digest(to_rules(shipped_opening)), digest_under_another_seed
