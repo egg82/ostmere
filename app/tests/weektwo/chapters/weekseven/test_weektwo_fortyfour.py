@@ -24,7 +24,7 @@ from tests.weektwo import verdicts
 from tests.weektwo import weekseven as w7
 from tests.weektwo.chapters.weekseven.pastedge import PastEdge
 from tests.weektwo.rebased import Rebased, fired, rules43
-from tests.weektwo.routes import FORTY_FOUR_PUSH_ROUTES, built_in_b
+from tests.weektwo.routes import FORTY_FOUR_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
@@ -48,8 +48,8 @@ def told_between(before: Save, after: Save, rules: Rules) -> set[str]:
 
 EDGE_SLICES, EDGE_SHARD = 3, "fortyfour-typical-c"
 """The edge check's span in slices, one test each (the whole span in one test outran pytest's ceiling on CI), in a shard
-of their own with typical's play built first there: beside the chapter's other typical tests they outran the job's 30
-minutes."""
+of their own: beside the chapter's other typical tests, about 19 minutes together on nightly 46532153480's figures,
+against the 12 a job is planned to (tools/saves_plan.py TARGET_S)."""
 _edges: dict[int, tuple[DayTwoPlayer, PastEdge]] = {}
 
 
@@ -71,8 +71,7 @@ def test_a_save_from_day_forty_threes_end_loads_under_day_forty_four_and_plays_o
     assert not fired(r.later, rules3(), "t_b31"), "t_b31 waits on the tries and A50, which nobody tapped"
 
 
-@pytest.mark.parametrize("fortyfour_route", [*built_in_b("fortyfour", FORTY_FOUR_PUSH_ROUTES), pytest.param(
-    "typical", id="typical-c", marks=pytest.mark.weektwo_shard(EDGE_SHARD))], indirect=True)
+@pytest.mark.parametrize("fortyfour_route", FORTY_FOUR_PUSH_ROUTES, indirect=True)
 def test_the_route_plays_day_forty_four_to_b31(fortyfour_route: Route):
     name, p = fortyfour_route
     assert p.stop_beat() == "B31" and "B31" in p.seen_at, f"{name} saw B31"

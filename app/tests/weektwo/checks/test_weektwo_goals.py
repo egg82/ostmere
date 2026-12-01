@@ -15,8 +15,8 @@ from tests.weektwo.routes import FORTY_FOUR_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 BUILDS_IN_B = [pytest.param(r, marks=[pytest.mark.weektwo_shard(f"fortyfour-{r}-b")] if r in ("typical", "whenever") else []) for r in FORTY_FOUR_PUSH_ROUTES]
-"""For typical and whenever the goals walk is in their second shard (tools/weektwo_shards.py), after the route's play test
-that builds day forty-four's play there (routes.built_in_b)."""
+"""For typical and whenever the goals walk is in their second shard (tools/weektwo_shards.py), on day forty-four's saved
+end (routes.own_end)."""
 
 
 @pytest.fixture
