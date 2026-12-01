@@ -117,11 +117,15 @@ SCRIPT = ("from ashfall_app.engine.savefile.codec import rules_digest\n"
           "print(rules_digest(to_rules(load_opening())))")
 
 
-def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed(shipped_opening: Opening):
-    """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order.
-    One process under another hash seed against this one's, so a single cold load is paid."""
+@pytest.fixture(scope="module")
+def digest_under_another_seed() -> str:
+    """The shipped rules' digest from a cold process under another hash seed: setup, timed as a shared fixture."""
     app = Path(__file__).resolve().parents[4]
     seed = "2" if os.environ.get("PYTHONHASHSEED") == "1" else "1"
-    other = subprocess.run([sys.executable, "-c", SCRIPT], cwd=app, capture_output=True, text=True, timeout=120,
-                           env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))).stdout.strip()
-    assert other == rules_digest(to_rules(shipped_opening)), other
+    return subprocess.run([sys.executable, "-c", SCRIPT], cwd=app, capture_output=True, text=True, timeout=120,
+                          env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))).stdout.strip()
+
+
+def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed(shipped_opening: Opening, digest_under_another_seed: str):
+    """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order."""
+    assert digest_under_another_seed == rules_digest(to_rules(shipped_opening)), digest_under_another_seed
