@@ -7,11 +7,13 @@ import os
 import sys
 import time
 from collections.abc import Callable, Mapping
+from datetime import datetime
 from functools import cache
 
 from sqlalchemy import Engine
 
 from .. import clock, logs
+from ..db import unit
 from ..db.engine import open_database
 from ..db.handsfree import Latest
 from ..rules.schema import Opening, load_opening
@@ -19,7 +21,9 @@ from ..reminders.config import load_config, min_busy_s
 from ..reminders.notices import run_notices
 from ..reminders.run import run
 from ..reminders.sender import WebPushSender
+from ..reminders.story import Moment, run_story
 from ..saves import ahead, handsfree
+from ..saves import story as story_moments
 from ..saves.interface import Ruleset
 from ..saves.ruleset import build_release, ruleset
 from ..saves.service import wall_budget
@@ -49,14 +53,16 @@ def main(env: Mapping[str, str] = os.environ) -> int:
     database = open_database(url)
     opening = cache(load_opening)
     rules = shipped(env.get("BUILD_VERSION", "dev"), opening)
+    sender = None if cfg is None else WebPushSender(cfg)
     try:
-        if cfg is not None:
-            sender = WebPushSender(cfg)
+        if sender is not None:
             run(database.engine, sender, clock.system)
             run_notices(database.engine, sender, clock.system, refresher(database.engine, rules))
         t0 = time.perf_counter()
         writer.drain(database.engine, build_writer(env), opening, lambda: clock.system().date())
         ahead.keep(database.engine, rules, clock.system, max(0.0, AHEAD_RUN_S - (time.perf_counter() - t0)))
+        if sender is not None:
+            run_story(database.engine, sender, clock.system, story_moment(database.engine, opening, rules))
     finally:
         database.close()
     return 0
@@ -72,6 +78,16 @@ def shipped(build: str, opening: Callable[[], Opening]) -> Callable[[], Ruleset]
             held.append(ruleset(opening(), build, build_release()))
         return held[0]
     return rules
+
+
+def story_moment(engine: Engine, opening: Callable[[], Opening], rules: Callable[[], Ruleset]) -> Moment:
+    """When a save's first unseen story moment landed (saves/story.py), under the rules this image ships."""
+    keys = cache(lambda: story_moments.moment_keys(opening(), rules().rules))
+
+    def moment(save_id: int, account_id: int) -> datetime | None:
+        with unit.read(engine) as conn:
+            return story_moments.first_moment(conn, save_id, account_id, keys())
+    return moment
 
 
 def refresher(engine: Engine, rules: Callable[[], Ruleset]) -> Callable[[Latest], bool]:

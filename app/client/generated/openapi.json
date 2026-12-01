@@ -6113,6 +6113,10 @@
           "hands_free": {
             "type": "boolean",
             "title": "Hands Free"
+          },
+          "story": {
+            "type": "boolean",
+            "title": "Story"
           }
         },
         "type": "object",
@@ -6120,7 +6124,8 @@
           "after_hours",
           "send_from_hour",
           "send_until_hour",
-          "hands_free"
+          "hands_free",
+          "story"
         ],
         "title": "Reminder"
       },
@@ -6198,6 +6203,17 @@
               }
             ],
             "title": "Hands Free"
+          },
+          "story": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story"
           }
         },
         "additionalProperties": false,

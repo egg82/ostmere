@@ -1,6 +1,7 @@
 """Whether a device is due its reminder now. Pure: everything it reads is an argument."""
 
 from datetime import datetime, timedelta
+from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -47,3 +48,16 @@ def notice_due(free_at: int | None, wall: datetime | None, written_at: int, sent
     if free_at is None or wall is None or sent == free_at:
         return False
     return wall <= now and written_at < free_at
+
+
+def story_state(visited_at: datetime, moment: datetime | None, sent_at: datetime | None,
+                now: datetime) -> Literal["none", "sent", "landed"]:
+    """Where a device stands on the story notice. `moment`: when the first story moment the player has not seen landed
+    (a save's kept catch-up holds it, so it is after the last write). `none`: no moment landed since the visit. `sent`:
+    one landed and a notice already went since the visit, so nothing more goes until a visit re-arms it. `landed`: the
+    notice is owed."""
+    if moment is None or not visited_at < moment <= now:
+        return "none"
+    if sent_at is not None and sent_at >= visited_at:
+        return "sent"
+    return "landed"

@@ -176,6 +176,28 @@ Tapping opens `/`.
 a few minutes, so the CronJob moves to every minute when this ships (cluster repo, `iss/ashfall/reminders.yaml` and
 the second site's).
 
+## The story notice
+
+The third opt-in `principles.md` allows ("No notifications unless the player asks"), asked for by the owner: a notification
+when the countdown the wait line shows ("something new in X") reaches zero and the new thing lands, while the player is away.
+
+**Fit pass.** The same shape as the absence reminder: a pure question about stored state (`story_state`, `reminders/due.py`),
+claimed once per absence on the device row (`story_sent_at` against `visited_at`, as `last_sent_at` is), sent over the same
+subscription by the same `Sender`, in the device's notification times, from a small words pool. The landing is not a new
+forecast kind: the job already advances every away save (`saves/ahead.py`) and keeps the lines it logged, so the first line of
+the countdown's trigger that tells a story line is the moment, at the engine time it landed. **Fits into:** Reminders (device
+row, job, claim, sender, words), Catch-up kept ahead (the lines). New: two device columns, one pass, one pool.
+
+**What a moment is.** A kept catch-up line, after the save's last write, whose key is a story line (`[line_kinds]`) of a trigger
+the goals call a clock wait (`rules/goals.py`): what the wait line counts down to. Not text matching: the key set is built from
+the trigger's outcome and the line's authored kind. A countdown that ends on an unlock or a time of day with no story line sends
+nothing. The displayed time is not used to schedule: it holds only until the next event, while the landing line carries the
+time the engine reached it.
+
+**What the player sees.** A third kind in Settings' Notifications, off at first: "When something new happens in town", with the
+line saying it names nothing and that none follows until the player is back. The notification's words say that something new
+has happened, never what; title "Ostmere"; tapping opens `/`.
+
 ## Rejected, and why
 
 - **Email.** Accounts hold none, and asking for one breaks "a plain browser game" (`decisions.md`).

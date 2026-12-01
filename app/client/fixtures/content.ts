@@ -90,6 +90,8 @@ const text: Record<string, string> = {
   "ui.reminders.away_kind_said": "One notification when you've been away that long. None after it until you're back.",
   "ui.reminders.hands_free": "When your hands are free",
   "ui.reminders.hands_free_said": "One notification when a long task you gave your hands is done and nothing you planned comes next.",
+  "ui.reminders.story": "When something new happens in town",
+  "ui.reminders.story_said": "One notification when something new happens while you're away, without saying what. None after it until you're back.",
   "ui.reminders.mention": "If you'd like a nudge to come back, there's a setting for it.",
   "ui.reminders.mention_open": "Open settings",
   "ui.devices.code_lead": "On your other device, open this site and enter the code, or scan the QR code.",
