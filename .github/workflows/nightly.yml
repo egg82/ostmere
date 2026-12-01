@@ -28,6 +28,7 @@ jobs:
     secrets: inherit
     permissions:
       actions: read
+      checks: read   # ci.yml's release reads the last nightly's job annotations (#832)
       contents: read
       packages: write
 
