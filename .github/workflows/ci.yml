@@ -1594,8 +1594,12 @@ jobs:
               --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | [.id, .name, .conclusion] | @tsv' > "$jobs/list.tsv"
             while IFS=$'\t' read -r id name conclusion; do
               jq -n --arg name "$name" --arg conclusion "$conclusion" '{name: $name, conclusion: $conclusion}' > "$jobs/$id.json"
-              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "$jobs/$id.log" || : > "$jobs/$id.log"
-              gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" > "$jobs/$id.annotations.json" || rm -f "$jobs/$id.annotations.json"
+              # curl, not `gh api`: newer gh refuses to print a log holding terminal escape sequences, which saved every
+              # log empty and held the release.
+              curl -sSfL -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" \
+                -o "$jobs/$id.log" < /dev/null || : > "$jobs/$id.log"
+              gh api "repos/$GITHUB_REPOSITORY/check-runs/$id/annotations" > "$jobs/$id.annotations.json" < /dev/null \
+                || rm -f "$jobs/$id.annotations.json"
             done < "$jobs/list.tsv"
           fi
           python3 app/tools/nightly_verdict.py held --conclusion "${1:-}" --jobs "$jobs"
