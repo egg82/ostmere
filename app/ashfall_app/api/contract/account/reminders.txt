@@ -1,13 +1,13 @@
 REMINDERS
   Off until the player turns them on. A browser with notifications on is one row, keyed by its Web Push endpoint. It holds
-  two choices, either on alone: the absence reminder, one notification once the browser has been away the hours it
-  picked, then none until it comes back; and the hands-free notice (below). Both routes are writes
+  three choices, any on alone: the absence reminder, one notification once the browser has been away the hours it
+  picked, then none until it comes back; the hands-free notice; and the story notice (both below). Both routes are writes
   (csrf.py's rules hold), carry the endpoint only in the body, and answer Cache-Control: no-store; without a database,
   503 save_unavailable.
   /page-config.json names `reminders`: {public_key, after_hours: [int]} when the server can send them, null when it
   cannot (the page says reminders are not available here). A page that finds no `reminders` key at all is on a build
   from before reminders and offers no setting.
-  ReminderOn {endpoint, p256dh, auth, tz, after_hours: int | null, send_from_hour: int | null, send_until_hour: int | null, hands_free: bool | null}
+  ReminderOn {endpoint, p256dh, auth, tz, after_hours: int | null, send_from_hour: int | null, send_until_hour: int | null, hands_free: bool | null, story: bool | null}
     endpoint, p256dh, auth  PushSubscription.toJSON()'s endpoint and keys. The endpoint must be https on a browser push
                    service (FCM, Mozilla, Apple, Windows), or 422.
     tz             the device's IANA time zone, or 422: the window's hours are local to it.
@@ -16,11 +16,12 @@ REMINDERS
                    the notification times, one window for every kind: local hours 0-23, from up to until, past
                    midnight when from is later, any hour when they are equal. Both or neither. Sent whichever kinds are
                    on; the last sent stands, so the hours are kept while a kind goes off.
-    hands_free     the hands-free notice on or off; null is off. Turning nothing on (no after_hours and no hands_free) is
-                   422 (DELETE turns the browser off), as is one hour without the other. All four null refreshes a
+    hands_free     the hands-free notice on or off; null is off.
+    story          the story notice on or off; null is off. Turning nothing on (no after_hours, hands_free or story) is
+                   422 (DELETE turns the browser off), as is one hour without the other. All five null refreshes a
                    browser already on (its keys and zone) and answers what it has on; 404 not_found when it is not on,
                    so the page shows the setting off.
-  PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, hands_free}: the browser's
+  PUT /api/reminders -> Reminder {after_hours: int | null, send_from_hour, send_until_hour, hands_free, story}: the browser's
     row, made or changed; it becomes this account's whichever account held it, and counts as a visit. after_hours null:
     the absence reminder is off.
   DELETE /api/reminders, ReminderOff {endpoint} -> 204, whether or not it was on; another account's row is untouched.
@@ -34,4 +35,15 @@ REMINDERS
   reminders/hands_free.json's min_busy_s game seconds before, or the save was written at or after that moment (a page
   left open showed it). One per moment. The job forecasts the save after each decision and whenever the last forecast's
   reach has passed; it names no task, store or number.
-
+  The story notice: one notification to each of the account's browsers with it on, when what a wait line's countdown
+  ("something new in X", contract/goals/goals.txt, "Goals") counts down to lands while the player is away and brings
+  something to read or see: a trigger whose wait is the clock alone (a clock goal) whose outcome tells a log line (of any
+  kind) or unlocks a card, skill, feature, offer or person. A countdown whose outcome brings neither (an internal or
+  time-of-day change) sends nothing. The job reads the landing from the catch-up it keeps ahead of an away save
+  (saves/story.py): a trigger fired in it and not in the save as written landed after the last write, which the player
+  has not seen. The wait is the account's latest save's (the most recently written, not deleted). At a local hour inside
+  the browser's notification times (a moment found outside them waits for the next run that finds them open). One per
+  absence: nothing more goes until the browser's next visit (`story_sent_at` before `visited_at`), and a moment that
+  landed before the visit is the player's own. It names nothing that happened (a pool in reminders/story_lines.json,
+  picked by a hash of the account and the visit). One logfmt line per send (story.sent) and per skip outside the times
+  (story.skip), and every number of a pass on story.run (devices, sent_before, outside_hours, sent, gone, failed).

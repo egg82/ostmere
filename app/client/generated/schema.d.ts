@@ -2101,6 +2101,8 @@ export interface components {
             send_until_hour: number;
             /** Hands Free */
             hands_free: boolean;
+            /** Story */
+            story: boolean;
         };
         /** ReminderOff */
         ReminderOff: {
@@ -2123,6 +2125,8 @@ export interface components {
             send_until_hour?: components["schemas"]["Hour"] | null;
             /** Hands Free */
             hands_free?: boolean | null;
+            /** Story */
+            story?: boolean | null;
         };
         /**
          * RepeatedSwitch
