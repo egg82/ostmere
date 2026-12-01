@@ -347,7 +347,6 @@
       "card": "n1_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -969,7 +968,6 @@
       "card": "n2_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -1376,7 +1374,6 @@
       "card": "g_field_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -1760,7 +1757,6 @@
       "card": "n3_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -2706,7 +2702,6 @@
       "card": "n5_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -3164,7 +3159,6 @@
       "card": "n7_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -3600,7 +3594,6 @@
       "card": "n6_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -4583,7 +4576,6 @@
       "card": "n10_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -5003,7 +4995,6 @@
       "card": "n12_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -5423,7 +5414,6 @@
       "card": "n8_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -5843,7 +5833,6 @@
       "card": "n9_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -6325,7 +6314,6 @@
       "card": "n13_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -6573,7 +6561,6 @@
       "card": "g_road_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -6789,7 +6776,6 @@
       "card": "n14_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -7013,7 +6999,6 @@
       "card": "n15_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -7270,7 +7255,6 @@
       "card": "n23_walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -7568,7 +7552,6 @@
       "card": "walk_marker",
       "makes": [
         "cleared",
-        "stones",
         "hill_trips"
       ],
       "takes": [
@@ -8102,69 +8085,52 @@
       "made_by": [
         "scavenge",
         "n1_walk_steam",
-        "n1_walk_marker",
         "n1_walk_hill",
         "n1_scavenge",
         "n2_walk_steam",
-        "n2_walk_marker",
         "n2_walk_hill",
         "n2_scavenge",
         "g_field_walk_steam",
-        "g_field_walk_marker",
         "g_field_walk_hill",
         "g_field_scavenge",
         "n3_walk_steam",
-        "n3_walk_marker",
         "n3_walk_hill",
         "n3_scavenge",
         "n5_walk_steam",
-        "n5_walk_marker",
         "n5_walk_hill",
         "n5_scavenge",
         "n7_walk_steam",
-        "n7_walk_marker",
         "n7_walk_hill",
         "n7_scavenge",
         "n6_walk_steam",
-        "n6_walk_marker",
         "n6_walk_hill",
         "n6_scavenge",
         "n11_scavenge",
         "n10_walk_steam",
-        "n10_walk_marker",
         "n10_walk_hill",
         "n10_scavenge",
         "n12_walk_steam",
-        "n12_walk_marker",
         "n12_walk_hill",
         "n12_scavenge",
         "n8_walk_steam",
-        "n8_walk_marker",
         "n8_walk_hill",
         "n8_scavenge",
         "n9_walk_steam",
-        "n9_walk_marker",
         "n9_walk_hill",
         "n9_scavenge",
         "n13_walk_steam",
-        "n13_walk_marker",
         "n13_walk_hill",
         "g_road_walk_steam",
-        "g_road_walk_marker",
         "g_road_walk_hill",
         "n14_walk_steam",
-        "n14_walk_marker",
         "n14_walk_hill",
         "n15_walk_steam",
-        "n15_walk_marker",
         "n15_walk_hill",
         "pull_wall",
         "n23_walk_steam",
-        "n23_walk_marker",
         "n23_walk_hill",
         "walk_hill",
         "hill_stakes",
-        "walk_marker",
         "trench",
         "walk_steam"
       ]
@@ -9559,10 +9525,6 @@
     },
     {
       "store": "night_35",
-      "made_by": []
-    },
-    {
-      "store": "marker_lost",
       "made_by": []
     },
     {

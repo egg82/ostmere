@@ -208,7 +208,6 @@ when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "post_stores", value = 1 }]
 [triggers.outcome]
 unlocks = [
-  { unlock_kind = "feature", id = "combat" },
   { unlock_kind = "card", id = "walk_marker" },
   { unlock_kind = "card", id = "n1_walk_marker" },
   { unlock_kind = "card", id = "n2_walk_marker" },
@@ -229,13 +228,7 @@ unlocks = [
 ]
 
 # A second place walked from the post, beside the hill: half the hill's walk, the post's store and stakes to mark the old
-# road out, cleared road and a stone back. It fights the mourners on the hands' side; a won walk counts in the hill's
-# walks (its outcome, under the odds), and a lost one spends its inputs and brings nothing back.
-[[stores]]
-id = "marker_lost"
-label_key = "store_marker_lost"
-cap_items = 20000
-
+# road out, cleared road back where the hill gives stones, and each walk counted in the hill's walks.
 [[cards]]
 id = "walk_marker"
 site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
@@ -246,10 +239,8 @@ work_s = 3600
 skill = "wayfinding"
 xp_per_hour = 360
 inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
-outcome = { stores = [{ store = "cleared", items = 2 }, { store = "stones", items = 1 }, { store = "hill_trips", items = 1 }] }
-fight = { side = "hands", threat = "mourner", lost = "marker_lost" }
+outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 
-# The town keeps to the road the walker has marked: no town card fights.
 [[town_cards]]
 id = "{lane}_walk_marker"
 site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
@@ -261,7 +252,7 @@ label_key = "c_walk_marker"
 upside_key = "up_walk_marker"
 work_s = 14400
 inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
-outcome = { stores = [{ store = "cleared", items = 2 }, { store = "stones", items = 1 }, { store = "hill_trips", items = 1 }] }
+outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 
 # ---------- the map ----------
 
@@ -454,8 +445,7 @@ l_hill_stakes = "a line of stakes runs up the far hill, pale in the ash."
 place_house = "The house on the hill"
 place_marker_hill = "The road marker"
 c_walk_marker = "Walk to the road marker"
-up_walk_marker = "road cleared and a stone, half the walk to the hill, with a fight on the way"
-store_marker_lost = "walks to the marker turned back"
+up_walk_marker = "road cleared on half the walk to the hill, each walk counted with the hill's"
 aim_shaft = "the way down."
 n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew it in charcoal, and it opened once for them"
 j_b25_catchup = "the black door at the back of the house was opened"
