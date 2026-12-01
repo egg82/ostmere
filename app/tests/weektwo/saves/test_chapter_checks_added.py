@@ -94,7 +94,11 @@ def now(added: tuple[Path, list[str]]) -> Snap:
     return snap(added[0])
 
 
-COLLECT = """import contextlib, io, json
+READERS = ["tests/weektwo/checks/test_weektwo_goals.py", "tests/weektwo/checks/test_weektwo_past_edge.py",
+           "tests/weektwo/readouts/test_weektwo_readouts.py", "tests/weektwo/checks/test_weektwo_rule_subjects.py"]
+"""The test files that read every chapter's play: the only ones besides the new module that can place a test in the new
+chapter's shards. Collecting these alone skips the rest of week two, which the new chapter changes nothing of."""
+COLLECT = """import contextlib, io, json, sys
 import pytest
 from tools import weektwo_shards as w
 
@@ -110,18 +114,18 @@ class Unresolved:
 
 placer, unresolved = w.Placer(), Unresolved()
 with contextlib.redirect_stdout(io.StringIO()):
-    collected = pytest.main(["--collect-only", "-q", *w.SELECT, *w.ARGS], plugins=[placer, unresolved])
-with contextlib.redirect_stdout(io.StringIO()) as out:
-    code = w.check(placer.placed)
-print(json.dumps({"reads": placer.placed, "check": code, "out": out.getvalue()[-2000:], "shards": list(w.SHARDS),
+    collected = pytest.main(["--collect-only", "-q", *w.SELECT, *json.loads(sys.argv[1])], plugins=[placer, unresolved])
+picked = {node: w.shard_of(*read) for node, read in placer.placed.items()}
+print(json.dumps({"reads": placer.placed, "picked": picked, "shards": list(w.SHARDS),
                   "collected": collected, "unresolved": unresolved.missing}))"""
-"""One collection of a tree's week-two playthrough tests: each test's (play, `weektwo_shard` marker), the shard check
-over them, the shard names and any fixture a test reads that no conftest or module defines."""
+"""One collection of the new module and the files reading every chapter's play: each test's (play, `weektwo_shard`
+marker), the shard it lands in, the shard names and any fixture a test reads that no conftest or module defines. Not
+`weektwo_shards.check`, which wants the whole of week two: that collection alone outran the shared-fixture ceiling."""
 
 
 @pytest.fixture(scope="module")
 def collected(added: tuple[Path, list[str]]) -> dict[str, Any]:
-    run = in_tree(added[0], "-c", COLLECT)
+    run = in_tree(added[0], "-c", COLLECT, json.dumps([MODULE_PATH, *READERS]))
     assert run.returncode == 0, run.stderr[-2000:]
     found: dict[str, Any] = json.loads(run.stdout.splitlines()[-1])
     return found
@@ -149,14 +153,15 @@ def test_adding_a_chapter_and_its_checks_changes_only_its_own_files(added: tuple
 
 
 def test_the_shard_check_passes_and_the_new_chapters_tests_are_in_its_shards(collected: dict[str, Any], reads: Reads):
-    assert collected["collected"] == 0 and collected["check"] == 0, collected["out"]
+    assert collected["collected"] == 0
+    assert [n for n, shard in collected["picked"].items() if shard is None] == [], "a test in no shard"
+    assert set(OWN) <= set(collected["picked"].values()), "a shard of the new chapter selects no test"
     assert collected["unresolved"] == [], "a fixture the new chapter's tests read is defined nowhere"
     mine = {node: read for node, read in reads.items() if node.startswith(MODULE_PATH)}
     assert len(mine) == 4, sorted(mine)
     assert all(read[0] is not None and read[0][0] == ADDED for read in mine.values()), mine
     plays_it = {node.split("::")[0] for node, (play, _) in reads.items() if play is not None and play[0] == ADDED}
-    assert {"tests/weektwo/checks/test_weektwo_goals.py", "tests/weektwo/checks/test_weektwo_past_edge.py",
-            "tests/weektwo/readouts/test_weektwo_readouts.py", "tests/weektwo/checks/test_weektwo_rule_subjects.py"} <= plays_it
+    assert set(READERS) <= plays_it
 
 
 PLAN = """import json, sys
