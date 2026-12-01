@@ -78,7 +78,10 @@ nothing, and a marker that would pay nothing is not drawn; the simulator checks 
 
 **Every bad state has a cure in reach.** A chip like hungry, cold or tired only shows when the player has something
 to do about it (a card they can afford, or a rule that will run it), unless the state is marked as having no cure on
-purpose. The day-one tests check every sampled moment.
+purpose. The day-one tests check every sampled moment. A cure counts when the chip goes off within ten minutes of play
+with it tapped whenever ready, or, for a cure that takes a share of a pool at a time (a build's stages, a dressing
+drawing down a store), when it can start within ten minutes and its draws clear the chip on their own count
+(`app/tests/dayone/fights/cures.py`).
 
 **A bad state costs something small and says what**. Every chip changes something while it shows, a cost the
 player feels but is not punished by, and draws that cost under its word in two or three plain words ("hands slower").
