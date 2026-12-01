@@ -111,14 +111,14 @@ def share(v: View, save: Save, later: Later) -> Move | None:
         if held and done:
             kept = [c for c in shares if c.card != sh.card]
             freed = sum(c.share_bp for c in shares if c.card == sh.card)
-            moved = _moved(kept, freed, sh.takes_from)
+            moved = moved_among(kept, freed, sh.takes_from)
             if moved is None:
                 total = sum(c.share_bp for c in kept) or 1
                 moved = tuple(CardShare(c.card, c.share_bp * BP // total) for c in kept)
             mix = Mix(MixId(f"{sh.card}_out"), moved)
             return "decision", (SaveMix(mix), SwitchMix(mix.id))
         if sh.card in shown and not held and not done:
-            scaled = _moved(shares, -sh.share_bp, sh.takes_from)
+            scaled = moved_among(shares, -sh.share_bp, sh.takes_from)
             if scaled is None:
                 scaled = tuple(CardShare(c.card, c.share_bp * (BP - sh.share_bp) // BP) for c in shares)
             mix = Mix(MixId(f"{sh.card}_in"), (*scaled, CardShare(sh.card, sh.share_bp)))
@@ -126,14 +126,14 @@ def share(v: View, save: Save, later: Later) -> Move | None:
     return None
 
 
-def _moved(shares: list[CardShare], bp: int, among: tuple[CardId, ...]) -> tuple[CardShare, ...] | None:
+def moved_among(shares: list[CardShare], bp: int, among: tuple[CardId, ...]) -> tuple[CardShare, ...] | None:
     """`shares` with `bp` added to (or, negative, taken from) the cards in `among`, in proportion to their shares, the
     last of them taking the rounding; None when `among` holds nothing in `shares` or too little to give `-bp`."""
     pool = [c for c in shares if c.card in among]
     held = sum(c.share_bp for c in pool)
     if held == 0 or held + bp < 0:
         return None
-    left, out = bp, {}
+    left, out = bp, dict[CardId, int]()
     for i, c in enumerate(pool):
         part = left if i == len(pool) - 1 else bp * c.share_bp // held
         out[c.card], left = c.share_bp + part, left - part
