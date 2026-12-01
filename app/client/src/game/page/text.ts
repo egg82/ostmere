@@ -137,6 +137,7 @@ export const UI = {
   cardLevelled: "ui.card.levelled", // "{skill}{n}{before}{after}": a level on the card it speeds up, its old and new time
   retired: "ui.card.retired",
   full: "ui.ledger.full",
+  campHeld: "ui.camp.held", // "{level}": a held Camp level whose lifting card is not unlocked yet; it says only that the level waits
   campLifted: "ui.camp.lifted", // "{level} {card}": a held Camp level the bar is filled to, and the unlocked card whose finish lifts it
   campPays: "ui.camp.pays", // "{level} {pays}": the next Camp level and its pays words, their own {from} and {to} filled
   starved: "ui.ledger.starved",

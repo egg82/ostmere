@@ -26,9 +26,15 @@ const lifted = (by: string[]): Catalog => new Catalog({
 } satisfies Content);
 const base = fixtureStep("restrule", AT).view;
 
-/** The view with the camp store at `items` (a still line, so the sample is exact) and `done` completed. */
+// The engine never lets the store reach a held level's `at`: camp_cap holds it one item under (rules/expand/camp_convert.py),
+// and LedgerLine.cap is that value. So the held level is "full" at the cap, whatever the level's `at` is.
+const HELD_AT = 200;
+const HELD_CAP = HELD_AT - 1;
+
+/** The view with the camp store at `items` (a still line, so the sample is exact) and `done` completed; the line's cap as the engine serves it
+ *  (a finished lifting step has raised it past the level). */
 function at(items: number, done: string[]): View {
-  const ledger = base.ledger.map((l) => (l.store === "camp" ? { ...l, segment: { start: AT, start_value: items * Q, rate: 0, limit: null }, cap: 1000 * Q } : l));
+  const ledger = base.ledger.map((l) => (l.store === "camp" ? { ...l, segment: { start: AT, start_value: items * Q, rate: 0, limit: null }, cap: (done.length ? 1000 : HELD_CAP) * Q } : l));
   return { ...base, ledger, completed: done.map((card) => ({ card, completions: 1 })) };
 }
 
@@ -48,24 +54,24 @@ const levelText = (catalog: Catalog, n: number): string =>
   const c = lifted(["take_stock"]);
   expect("below the held level", bar(c, at(150, ["take_stock"])).level, levelText(c, 1));
   const none = lifted([]);
-  const held = bar(none, at(200, []));
+  const held = bar(none, at(HELD_CAP, []));
   expect("a held level nothing lifts, filled to: still level 1", held.level, levelText(none, 1));
   expect("its marker still showing", held.next !== null, true);
-  expect("lifted by a step not yet finished: level 1", bar(c, at(200, [])).level, levelText(c, 1));
+  expect("lifted by a step not yet finished: level 1", bar(c, at(HELD_CAP, [])).level, levelText(c, 1));
 }
 
 check("a lifted held level counts once its step has finished", () => {
   const c = lifted(["take_stock"]);
-  const past = bar(c, at(200, ["take_stock"]));
+  const past = bar(c, at(HELD_AT, ["take_stock"]));
   expect("level 2", past.level, levelText(c, 2));
   expect("no marker past the last level", past.next, null);
 });
 
 check("a held level two steps can lift counts once either has finished", () => {
   const c = lifted(["walk_a", "walk_b"]);
-  expect("neither finished: level 1", bar(c, at(200, [])).level, levelText(c, 1));
-  expect("the first finished: level 2", bar(c, at(200, ["walk_a"])).level, levelText(c, 2));
-  expect("the second finished: level 2", bar(c, at(200, ["walk_b"])).level, levelText(c, 2));
+  expect("neither finished: level 1", bar(c, at(HELD_CAP, [])).level, levelText(c, 1));
+  expect("the first finished: level 2", bar(c, at(HELD_AT, ["walk_a"])).level, levelText(c, 2));
+  expect("the second finished: level 2", bar(c, at(HELD_AT, ["walk_b"])).level, levelText(c, 2));
 });
 
 // The marker is a sentence (decisions.md, "Two registers"): the level it names, then its pays words with their own
@@ -112,12 +118,27 @@ const withoutCard = (v: View, card: string): View => ({ ...v, unlocked: v.unlock
 check("a held level's marker names its lifting card once unlocked and the bar is held", () => {
   const c = lifted(["gather"]);
   const words = c.text.fill(UI.campLifted, { level: c.format.count(2), card: c.cardLabel("gather") });
-  expect("unlocked, bar held", bar(c, withCard(at(200, []), "gather")).next, words);
-  const locked = withoutCard(at(200, []), "gather");
-  expect("locked: as before", bar(c, locked).next, bar(lifted([]), locked).next);
-  expect("locked: still the marker's own words", bar(c, locked).next !== words, true);
+  expect("unlocked, bar held", bar(c, withCard(at(HELD_CAP, []), "gather")).next, words);
+  const locked = withoutCard(at(HELD_CAP, []), "gather");
+  const held = c.text.fill(UI.campHeld, { level: c.format.count(2) });
+  expect("locked: the level waits, naming nothing", bar(c, locked).next, held);
+  expect("locked: never the card's words", bar(c, locked).next !== words, true);
   expect("unlocked, bar not yet at it", bar(c, withCard(at(60, []), "gather")).next, "level 2: something new");
-  expect("no lifted_by: unchanged", bar(lifted([]), withCard(at(200, []), "gather")).next, bar(lifted([]), at(200, [])).next);
+  expect("no lifted_by: unchanged", bar(lifted([]), withCard(at(HELD_CAP, []), "gather")).next, bar(lifted([]), at(HELD_CAP, [])).next);
+});
+
+// Held, the bar draws full with a held mark, though the sample is a whole item under the level's `at`.
+check("a held bar is full and marked; below its cap it is neither", () => {
+  const c = lifted(["gather"]);
+  const mark = (view: View): { held: boolean; fill: string } => {
+    const { ctx } = testContext(undefined, c);
+    const b = new CampBar(ctx);
+    b.update(view);
+    b.tick(AT);
+    return { held: b.root.querySelector(".camp-track")!.classList.contains("camp-held"), fill: (b.root.querySelector(".camp-fill") as HTMLElement).style.transform };
+  };
+  expect("at the cap", mark(at(HELD_CAP, [])), { held: true, fill: "scaleX(1)" });
+  expect("a little under it", mark(at(HELD_CAP - 5, [])).held, false);
 });
 
 // The bar arrives at its first level: hidden while no level is reached, drawn from the first one on, already pointing
