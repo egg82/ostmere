@@ -277,7 +277,8 @@ suite still runs in seconds.
   after `chapter-saves-unread`, loading typical's end from that part's artifact instead of playing the chapter on in
   every part. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
-  re-splits the parts with no list to edit; a chapter with no row in the table is planned at its `unmeasured` figure and
+  re-splits the parts with no list to edit; a job of one chapter (or one reading span), which no packing can shrink, may pass that
+  by its own overhead and fails `saves-plan` only past half the cap (`LONE_MAX_S`); a chapter with no row in the table is planned at its `unmeasured` figure and
   named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
   and `tests/tools/test_saves_plan.py` until a `chapter-saves-link-k` job is copied from the last. The table holds the worst
   of the last three full runs' `cpu_s` per route and chapter, rebased chapter and reading step (a full run: every save

@@ -44,7 +44,7 @@ def with_measured_chapters(extra: int) -> Plan:
 
 
 def over_target(p: Plan) -> set[str]:
-    return {part for part, s in p.jobs() if s > saves_plan.TARGET_S}
+    return {part for part, s in p.jobs() if s > (saves_plan.LONE_MAX_S if part in p.lone() else saves_plan.TARGET_S)}
 
 
 def test_every_planned_job_is_predicted_within_its_cap_less_the_margin():
@@ -52,7 +52,9 @@ def test_every_planned_job_is_predicted_within_its_cap_less_the_margin():
     assert len(found.jobs()) > 10, "the plan holds the links, rebased groups and readings parts"
     assert problems(found) == []
     cap_s = saves_plan.CAP_MIN * 60
-    assert all(s <= saves_plan.TARGET_S < cap_s for _, s in found.jobs())
+    lone = found.lone()
+    assert lone, "the control: a chapter is planned alone"
+    assert all(s <= (saves_plan.LONE_MAX_S if part in lone else saves_plan.TARGET_S) < cap_s for part, s in found.jobs())
     assert saves_plan.TARGET_S <= cap_s - saves_plan.MARGIN_MIN * 60
 
 
@@ -60,7 +62,7 @@ def test_the_check_sees_a_job_over_the_target_and_chains_over_the_ranks():
     """A chapter dearer than a whole job cannot be split: it is reported, not hidden in a job that times out."""
     table, chains, reb, reads = today_inputs()
     dear = copy.deepcopy(table)
-    dear["ends"]["typical"]["eight"] = saves_plan.TARGET_S
+    dear["ends"]["typical"]["eight"] = saves_plan.LONE_MAX_S
     over = problems(plan(dear, chains, reb, reads))
     assert len(over) == 1 and over[0].startswith("typical-"), over
     longer = {r: [c for _ in range(saves_plan.RANKS * 4) for c in chs] for r, chs in chains.items()}
@@ -101,7 +103,7 @@ def test_a_job_a_chapter_with_no_row_pushes_over_the_target_is_reported_not_assu
     assert {line.split(" ")[0] for line in problems(found) if "target" in line} == over_target(found)
     table, chains, reb, reads = today_inputs()
     dear = copy.deepcopy(table)
-    dear["unmeasured"]["readings"]["steps_s"] = [saves_plan.TARGET_S]
+    dear["unmeasured"]["readings"]["steps_s"] = [saves_plan.LONE_MAX_S]
     planted = plan(dear, chains, reb, [*reads, f"{NEW}0"])
     mine = {r.part for r in planted.readings if any(span[0] == f"{NEW}0" for span in r.spans)}
     assert mine & over_target(planted), "the control: an unmeasured step as dear as a whole job"
