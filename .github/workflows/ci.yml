@@ -1573,8 +1573,9 @@ jobs:
     steps:
       # The whole-game plays are the nightly's, so a red nightly means the game on main is broken somewhere this push's
       # slice did not play. The release holds until a nightly passes: dispatch Nightly on main once it is fixed, then re-run
-      # this job. A nightly red only on time limits (every failing test a pytest-timeout, or a job's own execution limit)
-      # does not hold; any other failure, or a log that cannot be read, does (app/tools/nightly_verdict.py `held`).
+      # this job. A cancelled nightly (a job cancelled at its execution limit ends the run `cancelled`) is read like a
+      # failed one. A nightly red only on time limits (every failing test a pytest-timeout, or a job's own execution
+      # limit) does not hold; any other failure, or a log that cannot be read, does (app/tools/nightly_verdict.py `held`).
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
@@ -1583,12 +1584,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow nightly.yml --branch main --status completed --limit 10 \
-            --json conclusion,databaseId,createdAt --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure")][0] // empty | "\(.conclusion) \(.databaseId) \(.createdAt)"')
+            --json conclusion,databaseId,createdAt --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure" or .conclusion == "cancelled")][0] // empty | "\(.conclusion) \(.databaseId) \(.createdAt)"')
           echo "last nightly: ${last:-none}"
           set -- $last
           jobs="$RUNNER_TEMP/nightly-jobs"
           mkdir -p "$jobs"
-          if [ "${1:-}" = failure ]; then
+          if [ "${1:-}" = failure ] || [ "${1:-}" = cancelled ]; then
             gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$2/jobs?per_page=100&filter=latest" \
               --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled") | [.id, .name, .conclusion] | @tsv' > "$jobs/list.tsv"
             while IFS=$'\t' read -r id name conclusion; do

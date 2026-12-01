@@ -223,6 +223,14 @@ def test_a_failed_run_with_no_failed_job_holds(tmp_path: Path):
     assert gate(tmp_path)
 
 
+def test_a_cancelled_run_is_read_like_a_failed_one(tmp_path: Path):
+    save_job(tmp_path, 1, "full / turn-figures-eight", "cancelled", None, LIMIT)
+    assert not nv.held("cancelled", nv.classify_jobs(tmp_path))
+    save_job(tmp_path, 2, "full / playthrough-week-one", "failure", REAL_LOG)
+    assert nv.held("cancelled", nv.classify_jobs(tmp_path))
+    assert nv.held("cancelled", None)
+
+
 def test_a_run_that_did_not_fail_never_holds(tmp_path: Path):
     assert not nv.held("success", {"x (1)": "real"})
 
