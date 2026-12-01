@@ -572,6 +572,8 @@ jobs:
         id: write
         if: env.NAMES != ''
         working-directory: app
+        env:
+          ASHFALL_RECHECK: ${{ github.event_name != 'pull_request' && '1' || '' }}   # kept ends replayed on the nightly only (chapter_saves.RECHECK)
         run: |
           touch "$RUNNER_TEMP/stamp"
           PYTHONPATH=. python tools/chapter_saves.py --write $NAMES
@@ -1049,6 +1051,8 @@ jobs:
       - name: The unread chapters' ends, written where today's key is new
         id: write
         working-directory: app
+        env:
+          ASHFALL_RECHECK: ${{ github.event_name != 'pull_request' && '1' || '' }}
         run: |
           PYTHONPATH=. python tools/chapter_saves.py --write unread
           echo unread > "$ASHFALL_SAVES_ROOT/part-unread.txt"

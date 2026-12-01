@@ -18,6 +18,19 @@ def test_prune_removes_a_directory_no_chapter_keys_and_keeps_todays(tmp_path: Pa
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted([ends.key("eight"), "stray.txt"])
 
 
+def test_prune_removes_readings_and_rebased_saves_derived_by_other_code_and_keeps_todays(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """A change to the checks keeps every key (keys.derived): the files derived from a kept end by the code before it go,
+    and the end itself, its manifest and today's derived files stay."""
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    kept = [ends.player_path("eight", "typical"), ends.manifest("eight"), ends.readings_path("eight", 0), ends.rebased_path("eight")]
+    old = [ends.golden("eight") / "readings-eight-0.json", ends.golden("eight") / "rebased-0123456789ab-eight.json"]
+    for f in (*kept, *old):
+        chapter_saves.put(f, "x")
+    assert chapter_saves.prune(tmp_path) == [f"{ends.key('eight')}/{f.name}" for f in sorted(old)]
+    assert sorted(ends.golden("eight").iterdir()) == sorted(kept)
+
+
 def test_a_file_under_todays_key_is_present_and_one_under_another_key_is_not(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
     here = ends.player_path("nine", "typical")
@@ -63,7 +76,7 @@ def test_a_readings_part_writes_one_file_per_heavy_step_and_a_rerun_reads_nothin
     monkeypatch.setitem(chapter_saves.READINGS, "readings-test", (("eight", 1, 3), ("eight", 3, None)))
     chapter_saves.write_readings("readings-test")
     assert read == heavy[1:] and ends.saved_readings("eight") == {key: True for key in heavy[1:]}
-    assert sorted(f.name for f in ends.golden("eight").iterdir()) == [f"readings-eight-{i}.json" for i in (1, 2, 3)]
+    assert sorted(ends.golden("eight").iterdir()) == [ends.readings_path("eight", i) for i in (1, 2, 3)]
     read.clear()
     chapter_saves.write_readings("readings-test")
     assert read == []
@@ -88,8 +101,9 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """A planted chapter after the last, with no chapter playing on from it: the part still plays each route's end from the
     end before and saves it, which the links (written from SAVED) never do; a rerun plays each again, compares it with the
-    end kept and rewrites nothing."""
+    end kept and rewrites nothing (under RECHECK, as the nightly runs)."""
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    monkeypatch.setenv(chapter_saves.RECHECK, "1")
     planted = "planted"
     monkeypatch.setattr(chapter_saves, "UNREAD", unread((*keys.ORDER, planted), BEFORE | {planted: "fortyfour"},
                                                         SAVED | {"fortyfour": ("typical", "sharp")}))

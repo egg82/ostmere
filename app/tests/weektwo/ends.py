@@ -87,19 +87,22 @@ def player_path(chapter: str, name: str) -> Path:
 
 
 def rebased_path(chapter: str) -> Path:
-    return golden(chapter) / f"rebased-{chapter}.json"
+    """Under the rebased replay's code digest (keys.derived) as well as the chapter's key: a change to the replay alone
+    rewrites the save from the kept end, and never reads one written by other code."""
+    return golden(chapter) / f"rebased-{keys.derived('rebased')}-{chapter}.json"
 
 
 def readings_path(chapter: str, step: int) -> Path:
     """The reading of `chapter`'s heavy step number `step` (verdicts.heavy_steps), a file of its own so that how the steps
-    are grouped into jobs (tools/saves_plan.py) never changes which files exist."""
-    return golden(chapter) / f"readings-{chapter}-{step}.json"
+    are grouped into jobs (tools/saves_plan.py) never changes which files exist. Under the readings' code digest
+    (keys.derived) as well as the chapter's key, as a rebased save is."""
+    return golden(chapter) / f"readings-{keys.derived('readings')}-{chapter}-{step}.json"
 
 
 def saved_readings(chapter: str) -> dict[tuple[str, int], bool]:
     """Every saved reading of `chapter`'s heavy steps, by (visit label, step index)."""
     found: dict[tuple[str, int], bool] = {}
-    for f in sorted(golden(chapter).glob(f"readings-{chapter}-*.json")):
+    for f in sorted(golden(chapter).glob(f"readings-{keys.derived('readings')}-{chapter}-*.json")):
         for label, i, decides in json.loads(f.read_text())["readings"]:
             found[str(label), int(i)] = bool(decides)
     return found

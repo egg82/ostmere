@@ -11,8 +11,9 @@ typical route's heavy-step readings (tools/saves_plan.py plans their parts).
 
 A chapter's directory is named by its key (tests/weektwo/keys.py), so a change to what the chapter's play depends on is a
 new directory and no save outlives it, while a chapter before the change keeps its own.
-CI builds each part in a job of its own (it starts from the saves the last nightly cached, and writes only the chapters whose key is new; a link plays its kept
-ends again and fails on one that differs, so a cache hit costs what a write does), since no route's plays and no reading
+CI builds each part in a job of its own (it starts from the saves the last nightly cached, and writes only the chapters whose key is new; on the nightly a link
+plays its kept ends again and fails on one that differs (RECHECK), so there a cache hit costs what a write does, while a
+pull request's full run only loads a kept end it plays on from), since no route's plays and no reading
 need another; the rebased parts read typical's saved ends, so they run once typical's part has, and a chain too long for
 one job is written in links, each after the one before. Which chapters make a link, a rebased group or a readings part is
 planned from each chapter's measured cost (tools/saves_plan.py). Locally, run it to make week two's job fast.
@@ -56,6 +57,17 @@ def chapters_of(parts: frozenset[str]) -> list[str]:
     return [c for c in keys.ORDER if c in found]
 
 
+RECHECK = "ASHFALL_RECHECK"
+"""Set (CI sets it on the nightly and a manual dispatch, not on a pull request's full run): a link or the unread part plays
+each end it keeps again and holds it to the saved one (`recheck`), which costs what writing it does. Unset, a kept end is
+trusted to its key and only loaded where the next chapter plays on from it, so a run pays only for the chapters whose key
+is new. The recheck guards the keys and the harness, not the game: a module the key wrongly leaves out shows there."""
+
+
+def rechecking() -> bool:
+    return bool(os.environ.get(RECHECK))
+
+
 def present(path: Path) -> bool:
     """Whether `path` was written under today's key (its directory is named by it) and need not be written again."""
     if path.exists():
@@ -64,12 +76,18 @@ def present(path: Path) -> bool:
 
 
 def prune(root: Path) -> list[str]:
-    """Delete the directories under `root` that no chapter's key names today; the names removed."""
+    """Delete the directories under `root` that no chapter's key names today, and in the ones kept the readings and
+    rebased saves derived by other code than today's (keys.derived); the names removed."""
     wanted = {ends.key(c) for c in keys.ORDER}
     gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in wanted) if root.is_dir() else []
     for name in gone:
         shutil.rmtree(root / name)
-    return gone
+    current = tuple(f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
+    stale = sorted(f for name in wanted if (root / name).is_dir() for f in (root / name).iterdir()
+                   if f.name.startswith(tuple(f"{kind}-" for kind in keys.DERIVED)) and not f.name.startswith(current))
+    for f in stale:
+        f.unlink()
+    return gone + [f"{f.parent.name}/{f.name}" for f in stale]
 
 
 def put(path: Path, data: bytes | str) -> None:
@@ -128,14 +146,18 @@ def frozen(p: DayTwoPlayer) -> DayTwoPlayer:
 
 def write_link(name: str) -> bool:
     """Link `name`'s ends: played from the start for the first link, else on from the saved end before its first. An end
-    already saved under today's key is played again and held to the play (`recheck`): the week-two tests read it as the
-    chapter's play (tests/weektwo/routes.py `own_end`), and the key covers only the inputs it names. False, with the
-    link stopped, at the first end that differs."""
+    already saved under today's key is played again and held to the play (`recheck`) when RECHECK is set: the week-two
+    tests read it as the chapter's play (tests/weektwo/routes.py `own_end`), and the key covers only the inputs it names;
+    unset, it is skipped and the next chapter plays on from it loaded. False, with the link stopped, at the first end
+    that differs."""
     route = LINKS[name].route
     p: DayTwoPlayer | None = None
     for chapter in link_chapters(name):
         started = time.process_time()
         kept = present(ends.player_path(chapter, route))
+        if kept and not rechecking():
+            p = None
+            continue
         if chapter == "week1":
             p = ends.load(chapter, route, laters(chapter, route)) if kept else played(chapter, route)
         else:
@@ -171,12 +193,14 @@ def unread_files() -> list[Path]:
 
 def write_unread() -> bool:
     """The ends of each unread chapter, each route played on from the saved end of the chapter before; one already saved
-    under today's key is played again and held to the play (`recheck`), as a link's is: the week-two tests read it as the
-    chapter's play (tests/weektwo/routes.py `own_end`). False at the first that differs."""
+    under today's key is played again and held to the play (`recheck`) under RECHECK, as a link's is: the week-two tests
+    read it as the chapter's play (tests/weektwo/routes.py `own_end`). False at the first that differs."""
     for chapter, names in UNREAD.items():
         for name in names:
             started = time.process_time()
             kept = present(ends.player_path(chapter, name))
+            if kept and not rechecking():
+                continue
             before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
             p = play_on(before, laters(chapter, name))
             if not kept:
