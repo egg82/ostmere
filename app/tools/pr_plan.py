@@ -13,10 +13,13 @@ in that tree and in this one: a chapter whose own inputs differ is touched.
                 their own: their readouts read the whole game through day twelve and no other job of the pull request
                 reads them
   mode `slice`  only chapters' own files changed: each touched chapter's tests, from the base's saved end of the one before;
-                the smoke instead where the last nightly holds no saved end of the chapter before one it would play (`why`)
+                the smoke instead where the last nightly holds no saved end of the chapter before one it would play (`why`).
+                Where what the week-two tests read changed (keys.checks: a check, a counter, a readout), every chapter is in
+                the slice and every shard plays: a chapter whose key did not move reads its own saved end, which the base's
+                key still names, so only the chapters a touched one re-keys are played, each on from the one before
   mode `none`   no chapter's inputs changed: nothing of week two plays
-`chapters` are the touched chapters, `files` the week-two test files changed, `base_keys` the keys the base's saves are under.
-`shards` are the week-two shards the slice plays, one job each (a touched chapter's, or all of them when a test file changed),
+`chapters` are the chapters sliced (the touched ones, or every one where the checks changed), `files` the week-two test files changed, `base_keys` the keys the base's saves are under.
+`shards` are the week-two shards the slice plays, one job each (a touched chapter's, or all of them when a test file or the checks changed),
 and `left` the ones in tools/weektwo_shards.py NIGHTLY_ONLY, which the nightly plays; `smoke` has "smoke", and `whole_game` the WHOLE_GAME shards where the change is one every chapter reads or week one's.
 """
 import json
@@ -38,10 +41,12 @@ class Snap:
     shared: str
     own: dict[str, str]
     key: dict[str, str]
+    checks: str = ""
+    """keys.checks; empty for a base older than it, which counts as changed."""
 
 
 def here() -> Snap:
-    return Snap(keys.shared(), {c: keys.own(c) for c in keys.ORDER}, {c: keys.key(c) for c in keys.ORDER})
+    return Snap(keys.shared(), {c: keys.own(c) for c in keys.ORDER}, {c: keys.key(c) for c in keys.ORDER}, keys.checks())
 
 
 def snapshot(tree: Path) -> Snap | None:
@@ -53,7 +58,7 @@ def snapshot(tree: Path) -> Snap | None:
         return None
     found = json.loads(run.stdout)
     return Snap(str(found["shared"]), {str(c): str(d) for c, d in found["own"].items()},
-                {str(c): str(k) for c, k in found["key"].items()})
+                {str(c): str(k) for c, k in found["key"].items()}, str(found.get("checks", "")))
 
 
 def changed_files(base_tree: Path) -> list[str]:
@@ -82,8 +87,11 @@ def plan(base: Snap | None, full: bool, changed: list[str], saved: Saved = lambd
     touched = [c for c in keys.ORDER if base.own.get(c) != now.own[c]]
     if "week1" in touched:
         return out | {"mode": "smoke", "shards": [SMOKE], "whole_game": sorted(WHOLE_GAME), "why": "week one changed"}
+    checks = base.checks != now.checks
+    if checks:
+        touched = list(keys.ORDER[1:])
     if touched or files:
-        played, left = slice_shards(touched, bool(files))
+        played, left = slice_shards(touched, bool(files) or checks)
         absent = sorted({c for n in played for c in chapters_of(n) if c in keys.ORDER and (b := keys.before(c)) and not saved(base.key[b])})
         if absent:
             return out | {"mode": "smoke", "shards": ["smoke"], "left": [],

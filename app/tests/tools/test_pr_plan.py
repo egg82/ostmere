@@ -5,6 +5,7 @@ from pathlib import Path
 
 import yaml
 
+from tests.weektwo import keys
 from tools.pr_plan import Snap, here, plan
 from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME
 
@@ -83,3 +84,11 @@ def test_a_slice_whose_chapter_before_has_no_saved_end_in_the_last_nightly_plays
     held = {BASE.key["twelve"], BASE.key["eleven"]}
     assert plan(changed(fifteen="x", twelve="y"), False, [], lambda key: key in held)["mode"] == "slice"
     assert plan(changed(eighteen="x"), False, [], lambda key: False)["mode"] == "smoke"
+
+
+def test_a_change_only_the_checks_read_plays_every_chapters_tests_on_its_saved_end():
+    got = plan(replace(BASE, checks="another"), False, [])
+    assert (got["mode"], got["chapters"], got["base_keys"]) == ("slice", list(keys.ORDER[1:]), BASE.key)
+    assert got["shards"] == [n for n in SHARDS if n not in NIGHTLY_ONLY]
+    assert plan(replace(BASE, checks=""), False, [])["mode"] == "slice", "a base older than the checks digest"
+    assert plan(replace(changed(twelve="x"), checks="another"), False, [])["chapters"] == list(keys.ORDER[1:])
