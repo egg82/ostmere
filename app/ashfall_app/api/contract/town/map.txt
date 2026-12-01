@@ -6,7 +6,7 @@ MAP
   What stands where inside the town is not this section.
 
   In the chapter files:
-    [[places]]          id, stamp, at, reveal, label_key, labelled_after, stamps, over
+    [[places]]          id, stamp, at, reveal, label_key, labelled_after, stamps, over, walks
       id                a PlaceId, a content id like any other, unique among places
       stamp             the kind of stamp drawn for it, a closed set the page owns art for: "village" | "town" |
                         "city" | "fort" | "stronghold" | "hill_village" | "crossing" | "mountain" | "range" |
@@ -28,8 +28,15 @@ MAP
       over              optional: the id of another place on the same cell. The place is drawn as a small stamp on that
                         place's stamp (one place over each at most); the only way two places hold one cell. Several
                         places may share a reveal, so one outcome reveals them together.
+      walks             optional, a list of card ids: the hands' walk cards that go to this place, in the order the map
+                        lists them. Each is a card of the player's own (lane hands); its town twins go with it. Served as
+                        PlaceInfo.walks; the page lists each one the view holds under the place, with one whole walk's
+                        time at the card's speed, its inputs as its needs name them, and its odds (unknown until fought)
+                        or "no fight" (ui.map.walk_safe). A place nothing names but a walk goes to is listed by its walks.
     [place_stamps]      optional, in a later chapter: by place id, a list of {kind, after, cold} added after the stamps the
                         place already has.
+    [place_walks]       optional, in a later chapter: by place id, a list of card ids added after the walks the place
+                        already has.
     [[town_stamps]]     optional, in any chapter: the same {kind, after, cold}, for the town, which is not a place. The town is
                         drawn as a village; once an entry's `after` is held it is drawn with the kind of the last such entry,
                         in the town's warm ink, or the dimmed one when that entry is `cold`. Chapters' lists are joined in
@@ -46,6 +53,8 @@ MAP
     - a stamps entry of a kind outside the set, or whose `after` is of a kind outside a reveal's, names an unknown id,
       or is of a kind other than entry that nothing adds: refused, naming the place.
     - a place_stamps entry naming no place, or a kind or after refused as a stamps entry is: refused, naming the place.
+    - a walk that is no hands card, or a card listed as a walk by two places: refused, naming the place.
+    - a place_walks entry naming no place: refused ("place_walks: unknown places").
     - a town_stamps entry of a kind outside the set, or whose `after` is refused as a stamps entry's is: refused, naming the
       town.
     - an over naming no place, a place on another cell, a place that is itself over, or one a second place already sits
@@ -53,7 +62,7 @@ MAP
     - an at outside the reach: refused.
     - a label_key that is not in text: refused by the text checks.
 
-  Content.places: [PlaceInfo {place, stamp, east, north, reveal: Unlock, label_key, labelled_after: Unlock | null, stamps: [StampChange {kind, after: Unlock, cold: bool}], over: str | null}], every place in content order
+  Content.places: [PlaceInfo {place, stamp, east, north, reveal: Unlock, label_key, labelled_after: Unlock | null, stamps: [StampChange {kind, after: Unlock, cold: bool}], over: str | null, walks: [str]}], every place in content order
   (chapters in load order); empty when no chapter declares one. stamp is a closed enum, Stamp. label_key is null for
   an unnamed place. Content.town_stamps: [StampChange], the town's, in load order; empty when none.
 

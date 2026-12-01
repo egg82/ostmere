@@ -144,7 +144,9 @@ each group with its members, by id, and beside each crew its size, its multiplie
 largest and the smallest, a readout like the rows, never a check. Notables keep their own split: the story is written around them as individuals. A
 newcomer the story does not single out is handed to a group at the moment they join, by the join or by a trigger of
 their arrival's answer that clears the mark and writes the line that says why, so a save already past the join gets the
-same change at its next load.
+same change at its next load. A crew's copy of a town card unlocks with the card's person copies: the chapter merge adds it
+to any outcome that unlocks a person copy, for the crews that chapter declares (`rules/groups.py`, `with_crew_unlocks`);
+the join fallback (`with_group_unlocks`) hands a crew only the copies no outcome unlocks.
 
 **Groups follow the kind of work** (#337, #569; owner, 2026-11-27). A crew does one kind of work and holds every job of that kind. There are
 two crews from the first family's day, split by kind so two different jobs run at once, each under its own split: the
