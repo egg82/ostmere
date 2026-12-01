@@ -245,3 +245,10 @@ def test_the_held_command_prints_a_line_per_job_and_the_verdict(tmp_path: Path, 
     shutil.copy(GATE / "assertion.log", jobs / "1.log")
     assert nv.main(["held", "--conclusion", "failure", "--jobs", str(jobs)]) == 1
     assert "release.gate held=true" in capsys.readouterr().out
+
+
+def test_the_held_command_classifies_a_cancelled_run(tmp_path: Path, capsys: Any):
+    save_job(tmp_path, 1, "full / turn-figures-eight", "cancelled", None, LIMIT)
+    save_job(tmp_path, 2, "full / a", "failure", TIME_LOG)
+    assert nv.main(["held", "--conclusion", "cancelled", "--jobs", str(tmp_path)]) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == "release.gate held=false"

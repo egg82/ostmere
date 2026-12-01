@@ -162,7 +162,7 @@ def main(argv: list[str]) -> int:
     elif a.cmd == "decide":
         print(f"refresh={str(refresh(a.drift, a.deep, a.health)).lower()}")
     elif a.cmd == "held":
-        classes = classify_jobs(a.jobs) if a.jobs and a.conclusion == "failure" else None
+        classes = classify_jobs(a.jobs) if a.jobs else None
         for job, cls in (classes or {}).items():
             print(f"release.gate job={job} class={cls}")
         is_held = held(a.conclusion, classes)
