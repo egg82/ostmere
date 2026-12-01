@@ -199,6 +199,7 @@ outcome = { line_keys = ["l_v6_1", "l_v6_2"], unlocks = [{ unlock_kind = "featur
 id = "e_raiders"
 title_key = "e_raiders_title"
 section = "creatures"
+sketch = "raider"
 hand = "ink"
 runners = ["raid_camp"]
 
