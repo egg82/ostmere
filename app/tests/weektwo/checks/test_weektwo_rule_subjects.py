@@ -1,4 +1,4 @@
-"""Every subject the page has shown in a chapter of week two and days fifteen to forty-six is one the full condition editor offers
+"""Every subject the page has shown in a chapter of week two and days fifteen to fifty-three is one the full condition editor offers
 (tests/rule_subjects.py; week one's own is test_weekone_rule_subjects.py). Each chapter's typical play is read from
 the save it starts on, so a chapter costs its own play alone. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
@@ -266,3 +266,43 @@ def fortysix_views(fortysix_route: Route) -> list[w.View]:
 @pytest.mark.parametrize("fortysix_route", TYPICAL, indirect=True)
 def test_every_subject_shown_on_day_forty_six_is_offered(content: cm.Content, fortysix_views: list[w.View]):
     assert rule_subjects.unoffered(content, fortysix_views) == []
+
+
+@pytest.fixture(scope="session")
+def fifty_views(fifty_route: Route) -> list[w.View]:
+    return chapter_views("fifty", fifty_route)
+
+
+@pytest.mark.parametrize("fifty_route", TYPICAL, indirect=True)
+def test_every_subject_shown_on_day_fifty_is_offered(content: cm.Content, fifty_views: list[w.View]):
+    assert rule_subjects.unoffered(content, fifty_views) == []
+
+
+@pytest.fixture(scope="session")
+def fiftyone_views(fiftyone_route: Route) -> list[w.View]:
+    return chapter_views("fiftyone", fiftyone_route)
+
+
+@pytest.mark.parametrize("fiftyone_route", TYPICAL, indirect=True)
+def test_every_subject_shown_on_day_fifty_one_is_offered(content: cm.Content, fiftyone_views: list[w.View]):
+    assert rule_subjects.unoffered(content, fiftyone_views) == []
+
+
+@pytest.fixture(scope="session")
+def fiftytwo_views(fiftytwo_route: Route) -> list[w.View]:
+    return chapter_views("fiftytwo", fiftytwo_route)
+
+
+@pytest.mark.parametrize("fiftytwo_route", TYPICAL, indirect=True)
+def test_every_subject_shown_on_day_fifty_two_is_offered(content: cm.Content, fiftytwo_views: list[w.View]):
+    assert rule_subjects.unoffered(content, fiftytwo_views) == []
+
+
+@pytest.fixture(scope="session")
+def fiftythree_views(fiftythree_route: Route) -> list[w.View]:
+    return chapter_views("fiftythree", fiftythree_route)
+
+
+@pytest.mark.parametrize("fiftythree_route", TYPICAL, indirect=True)
+def test_every_subject_shown_on_day_fifty_three_is_offered(content: cm.Content, fiftythree_views: list[w.View]):
+    assert rule_subjects.unoffered(content, fiftythree_views) == []

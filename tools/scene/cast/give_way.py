@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 
+from day_fifty_two import dayfiftytwo_layers as d52
 from day_forty_four import dayfortyfour_layers as d44
 from day_thirty import daythirty_layers as d30
 from day_thirty_one import daythirtyone_layers as d31
@@ -19,7 +20,7 @@ from day_twenty_seven import daytwentyseven_layers as d27
 from frame.output import Layer
 
 TABLES: tuple[Mapping[str, tuple[str, ...]], ...] = (d25.STEP_ASIDE, d27.STEP_ASIDE, d29.STEP_ASIDE, d30.STEP_ASIDE, d31.STEP_ASIDE, d33.STEP_ASIDE, d36.STEP_ASIDE,
-                                                       d39.STEP_ASIDE, d44.STEP_ASIDE)
+                                                       d39.STEP_ASIDE, d44.STEP_ASIDE, d52.STEP_ASIDE)
 """Each chapter's poses and the moments that take the person from them."""
 
 

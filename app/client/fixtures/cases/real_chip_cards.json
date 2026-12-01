@@ -260,6 +260,29 @@
       "wounds": []
     },
     {
+      "card": "n1_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n1_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_warm_post",
       "makes": [],
       "takes": [
@@ -890,6 +913,29 @@
       "wounds": []
     },
     {
+      "card": "n2_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n2_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_warm_post",
       "makes": [],
       "takes": [
@@ -1316,6 +1362,29 @@
       "wounds": []
     },
     {
+      "card": "g_field_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_field_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_warm_post",
       "makes": [],
       "takes": [
@@ -1693,6 +1762,29 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n3_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -2651,6 +2743,29 @@
       "wounds": []
     },
     {
+      "card": "n5_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n5_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_warm_post",
       "makes": [],
       "takes": [
@@ -3117,6 +3232,29 @@
       "wounds": []
     },
     {
+      "card": "n7_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n7_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_warm_post",
       "makes": [],
       "takes": [
@@ -3557,6 +3695,29 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n6_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -4552,6 +4713,29 @@
       "wounds": []
     },
     {
+      "card": "n10_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n10_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_warm_post",
       "makes": [],
       "takes": [
@@ -4976,6 +5160,29 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n12_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -5408,6 +5615,29 @@
       "wounds": []
     },
     {
+      "card": "n8_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n8_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_warm_post",
       "makes": [],
       "takes": [
@@ -5832,6 +6062,29 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n9_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -6326,6 +6579,29 @@
       "wounds": []
     },
     {
+      "card": "n13_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n13_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_warm_post",
       "makes": [],
       "takes": [
@@ -6593,6 +6869,39 @@
       "wounds": []
     },
     {
+      "card": "g_road_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "g_road_quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_warm_post",
       "makes": [],
       "takes": [
@@ -6802,6 +7111,29 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n14_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -7034,6 +7366,29 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n15_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -7310,6 +7665,29 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_keep_camp",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n23_light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
       ],
       "wounds": []
     },
@@ -8061,6 +8439,16 @@
       "wounds": []
     },
     {
+      "card": "n31_read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n32_sort_pages",
       "makes": [
         "marks_learned"
@@ -8071,9 +8459,29 @@
       "wounds": []
     },
     {
+      "card": "n32_read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n33_sort_pages",
       "makes": [
         "marks_learned"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n33_read_pages",
+      "makes": [
+        "charts"
       ],
       "takes": [
         "pages"
@@ -8111,6 +8519,177 @@
         "charwood",
         "post_ice"
       ],
+      "wounds": []
+    },
+    {
+      "card": "snare_line",
+      "makes": [],
+      "takes": [
+        "cord",
+        "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "walk_the_line",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "door_sacking",
+      "makes": [],
+      "takes": [
+        "wraps_sewn"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n43_snares",
+      "makes": [
+        "catch"
+      ],
+      "takes": [
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "mining_camp",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "iron",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "go_to_elder",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "camp_oven",
+      "makes": [],
+      "takes": [
+        "clay"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "trade_warm",
+      "makes": [
+        "eel_oil",
+        "ruddle"
+      ],
+      "takes": [
+        "wraps_sewn",
+        "roots",
+        "clay"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "light_camp",
+      "makes": [],
+      "takes": [
+        "eel_oil"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n44_quarry",
+      "makes": [
+        "seam_stone"
+      ],
+      "takes": [
+        "smoked"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "dig_hall",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "hang_cloths",
+      "makes": [],
+      "takes": [
+        "wraps_sewn",
+        "camp_ash"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "causeway",
+      "makes": [],
+      "takes": [
+        "seam_stone",
+        "stakes",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "read_pages",
+      "makes": [
+        "charts"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "mark_flats",
+      "makes": [],
+      "takes": [
+        "charts"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "into_the_dig",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "dig_ladder",
+      "makes": [],
+      "takes": [
+        "stakes",
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "flats_poles",
+      "makes": [],
+      "takes": [
+        "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "far_end",
+      "makes": [],
+      "takes": [],
       "wounds": []
     }
   ],
@@ -8310,6 +8889,20 @@
         "value_of_cap": false,
         "release_of_cap": false
       }
+    },
+    {
+      "chip": "camp_choked",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "camp_ash"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
     }
   ],
   "stores": [
@@ -8419,7 +9012,9 @@
         "clear_track",
         "bank_post",
         "dig_ore",
-        "fire_shaft"
+        "fire_shaft",
+        "quarry",
+        "dig_hall"
       ]
     },
     {
@@ -8486,7 +9081,9 @@
         "clear_track",
         "bank_post",
         "dig_ore",
-        "fire_shaft"
+        "fire_shaft",
+        "quarry",
+        "dig_hall"
       ]
     },
     {
@@ -8497,7 +9094,8 @@
         "pick_fungus",
         "reap",
         "fog_fish",
-        "net_moths"
+        "net_moths",
+        "hang_cloths"
       ]
     },
     {
@@ -8527,7 +9125,8 @@
         "n15_fog_fish",
         "hunt_boar",
         "n23_fog_fish",
-        "far_snares"
+        "far_snares",
+        "n43_snares"
       ]
     },
     {
@@ -8603,7 +9202,8 @@
       "store": "arrivals",
       "made_by": [
         "palisade",
-        "bind_forge"
+        "bind_forge",
+        "walk_the_line"
       ]
     },
     {
@@ -9999,7 +10599,8 @@
     {
       "store": "ruddle",
       "made_by": [
-        "walk_deep"
+        "walk_deep",
+        "trade_warm"
       ]
     },
     {
@@ -10083,6 +10684,91 @@
     },
     {
       "store": "night_49",
+      "made_by": []
+    },
+    {
+      "store": "drift_refill_left",
+      "made_by": []
+    },
+    {
+      "store": "still_left_end_left",
+      "made_by": []
+    },
+    {
+      "store": "damp_left_end_left",
+      "made_by": []
+    },
+    {
+      "store": "fish_rising_end_left",
+      "made_by": []
+    },
+    {
+      "store": "film_end_left",
+      "made_by": []
+    },
+    {
+      "store": "damp_end_left",
+      "made_by": []
+    },
+    {
+      "store": "knot_clock",
+      "made_by": []
+    },
+    {
+      "store": "seam_stone",
+      "made_by": [
+        "g_road_quarry",
+        "quarry",
+        "n44_quarry"
+      ]
+    },
+    {
+      "store": "camp_fought",
+      "made_by": []
+    },
+    {
+      "store": "camp_lost",
+      "made_by": []
+    },
+    {
+      "store": "eel_oil",
+      "made_by": [
+        "trade_warm"
+      ]
+    },
+    {
+      "store": "camp_ash_left",
+      "made_by": [
+        "go_to_elder"
+      ]
+    },
+    {
+      "store": "camp_ash",
+      "made_by": []
+    },
+    {
+      "store": "camp_clock",
+      "made_by": []
+    },
+    {
+      "store": "charts",
+      "made_by": [
+        "n31_read_pages",
+        "n32_read_pages",
+        "n33_read_pages",
+        "read_pages"
+      ]
+    },
+    {
+      "store": "layers_clock",
+      "made_by": []
+    },
+    {
+      "store": "r4_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_56",
       "made_by": []
     },
     {
@@ -10283,6 +10969,26 @@
     },
     {
       "store": "echo_j_post_wall_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_door_sacking_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_camp_oven_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_dig_ladder_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_flats_poles_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_o_price_stand_clock",
       "made_by": []
     },
     {
