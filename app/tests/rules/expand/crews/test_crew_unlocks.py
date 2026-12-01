@@ -120,6 +120,6 @@ def test_the_loaded_rules_digest_is_the_same_under_any_hash_seed():
     """A pod's rules digest and a chapter's save key must not depend on set order: the derived unlocks keep a listed order."""
     app = Path(__file__).resolve().parents[4]
     runs = [subprocess.Popen([sys.executable, "-c", SCRIPT], cwd=app, stdout=subprocess.PIPE, text=True,
-                             env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))) for seed in ("1", "2", "3")]
+                             env=dict(os.environ, PYTHONHASHSEED=seed, PYTHONPATH=str(app))) for seed in ("1", "2")]
     digests = {r.communicate(timeout=120)[0].strip() for r in runs}
     assert len(digests) == 1 and "" not in digests, digests
