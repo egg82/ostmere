@@ -28,6 +28,7 @@ def test_an_entry_aimed_at_the_line_changes_the_amount():
 def test_a_stack_changing_on_another_line_does_not_work_the_amount_out_again(monkeypatch: pytest.MonkeyPatch):
     r = world(lump(7, items=3))
     first = new_save(r, (aimed(ModifierKind.MUL_BP, 3 * BP // 2, WorkRef(A)),))
+    assert lumps.lump_amount(first, r, r.cards[0], LINE) == 3 * Q   # worked out once, under the first stack
     worked: list[RateRef] = []
     real = lumps.modified_rate
 
