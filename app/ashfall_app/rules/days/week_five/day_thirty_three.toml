@@ -199,6 +199,61 @@ inputs = [{ store = "stakes", items = 6 }]
 outcome = { stores = [{ store = "stones", items = 3 }] }
 line_keys = ["l_hill_stakes"]
 
+# ---------- the road marker's walk ----------
+
+# The marker found opens its walk from the post.
+[[triggers]]
+id = "t_marker_walk"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "marker_found", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "post_stores", value = 1 }]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "card", id = "walk_marker" },
+  { unlock_kind = "card", id = "n1_walk_marker" },
+  { unlock_kind = "card", id = "n2_walk_marker" },
+  { unlock_kind = "card", id = "n3_walk_marker" },
+  { unlock_kind = "card", id = "n5_walk_marker" },
+  { unlock_kind = "card", id = "n6_walk_marker" },
+  { unlock_kind = "card", id = "n7_walk_marker" },
+  { unlock_kind = "card", id = "n8_walk_marker" },
+  { unlock_kind = "card", id = "n9_walk_marker" },
+  { unlock_kind = "card", id = "n10_walk_marker" },
+  { unlock_kind = "card", id = "n12_walk_marker" },
+  { unlock_kind = "card", id = "n13_walk_marker" },
+  { unlock_kind = "card", id = "n14_walk_marker" },
+  { unlock_kind = "card", id = "n15_walk_marker" },
+  { unlock_kind = "card", id = "n23_walk_marker" },
+  { unlock_kind = "card", id = "g_field_walk_marker" },
+  { unlock_kind = "card", id = "g_road_walk_marker" },
+]
+
+# A second place walked from the post, beside the hill: half the hill's walk, the post's store and stakes to mark the old
+# road out, cleared road back where the hill gives stones, and each walk counted in the hill's walks.
+[[cards]]
+id = "walk_marker"
+site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
+presentation = "action"
+label_key = "c_walk_marker"
+upside_key = "up_walk_marker"
+work_s = 3600
+skill = "wayfinding"
+xp_per_hour = 360
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
+
+[[town_cards]]
+id = "{lane}_walk_marker"
+site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
+twin_of = "walk_marker"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_walk_marker"
+upside_key = "up_walk_marker"
+work_s = 14400
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
+
 # ---------- the map ----------
 
 # The house on the hill, a stamp on the hill's (D-220): drawn from the first walk up it, named at Y9.
@@ -257,6 +312,7 @@ stamp = "crossing"
 at = [2, 6]
 reveal = { unlock_kind = "feature", id = "marker_found" }
 label_key = "place_marker_hill"
+walks = ["walk_marker"]
 
 # ---------- aims ----------
 
@@ -388,6 +444,8 @@ up_hill_stakes = "the path marked, and stones dug up setting it"
 l_hill_stakes = "a line of stakes runs up the far hill, pale in the ash."
 place_house = "The house on the hill"
 place_marker_hill = "The road marker"
+c_walk_marker = "Walk to the road marker"
+up_walk_marker = "road cleared on half the walk to the hill, each walk counted with the hill's"
 aim_shaft = "the way down."
 n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew it in charcoal, and it opened once for them"
 j_b25_catchup = "the black door at the back of the house was opened"

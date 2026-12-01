@@ -50,3 +50,6 @@ class PlaceInfo(BaseModel):
     """Later stamps in order: the place is drawn with the last whose `after` view.unlocked holds, else `stamp`; empty for a place whose stamp never changes."""
     over: str | None
     """The place whose cell this one shares, drawn as a stamp on that place's stamp; null for a place alone on its cell."""
+    walks: list[str]
+    """The hands' cards that walk to this place, in the order the map lists them, each shown once view.unlocked holds it
+    with its time, inputs and odds; empty for a place nothing walks to."""

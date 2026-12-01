@@ -15,4 +15,4 @@ def place_infos(o: Opening) -> list[PlaceInfo]:
                       reveal=convert.unlock(authored.unlock(p.reveal)), label_key=p.label_key,
                       labelled_after=None if p.labelled_after is None else convert.unlock(authored.unlock(p.labelled_after)),
                       stamps=stamp_changes(p.stamps),
-                      over=p.over) for p in o.places]
+                      over=p.over, walks=p.walks) for p in o.places]

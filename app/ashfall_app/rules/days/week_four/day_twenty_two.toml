@@ -589,6 +589,7 @@ stamp = "forest"
 at = [1, 3]
 reveal = { unlock_kind = "feature", id = "ashwood" }
 label_key = "place_ashwood"
+walks = ["walk_ashwood"]
 
 [[places]]
 id = "p_square_hill"
