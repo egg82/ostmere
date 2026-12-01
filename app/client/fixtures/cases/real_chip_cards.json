@@ -9528,6 +9528,10 @@
       "made_by": []
     },
     {
+      "store": "marker_lost",
+      "made_by": []
+    },
+    {
       "store": "refill_left",
       "made_by": []
     },

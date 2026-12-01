@@ -208,6 +208,7 @@ when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", 
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "post_stores", value = 1 }]
 [triggers.outcome]
 unlocks = [
+  { unlock_kind = "feature", id = "combat" },
   { unlock_kind = "card", id = "walk_marker" },
   { unlock_kind = "card", id = "n1_walk_marker" },
   { unlock_kind = "card", id = "n2_walk_marker" },
@@ -228,7 +229,14 @@ unlocks = [
 ]
 
 # A second place walked from the post, beside the hill: half the hill's walk, the post's store and stakes to mark the old
-# road out, cleared road back where the hill gives stones, and each walk counted in the hill's walks.
+# road out, cleared road back where the hill gives stones. It fights the mourners on the hands' side; a won walk counts in
+# the hill's walks (its outcome, under the odds), and a lost one spends its inputs and brings nothing back. hill_trips is
+# unlocked by day twenty-nine's trigger, so it cannot be the fight's own fought tally.
+[[stores]]
+id = "marker_lost"
+label_key = "store_marker_lost"
+cap_items = 20000
+
 [[cards]]
 id = "walk_marker"
 site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
@@ -240,7 +248,9 @@ skill = "wayfinding"
 xp_per_hour = 360
 inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
+fight = { side = "hands", threat = "mourner", lost = "marker_lost", won_line_keys = ["l_fight_marker_won_1", "l_fight_marker_won_2", "l_fight_marker_won_3", "l_fight_marker_won_4", "l_fight_marker_won_5", "l_fight_marker_won_6"], lost_line_keys = ["l_fight_marker_lost_1", "l_fight_marker_lost_2", "l_fight_marker_lost_3", "l_fight_marker_lost_4", "l_fight_marker_lost_5", "l_fight_marker_lost_6"] }
 
+# The town keeps to the road the walker has marked: no town card fights.
 [[town_cards]]
 id = "{lane}_walk_marker"
 site = { no_site = "the road marker is on the path up the far hill, a walk from the post, off the scene" }
@@ -409,6 +419,18 @@ l_hill_stakes = "story"
 l_book_9 = "story"
 l_book_10 = "story"
 l_book_11 = "story"
+l_fight_marker_won_1 = "fight"
+l_fight_marker_won_2 = "fight"
+l_fight_marker_won_3 = "fight"
+l_fight_marker_won_4 = "fight"
+l_fight_marker_won_5 = "fight"
+l_fight_marker_won_6 = "fight"
+l_fight_marker_lost_1 = "fight"
+l_fight_marker_lost_2 = "fight"
+l_fight_marker_lost_3 = "fight"
+l_fight_marker_lost_4 = "fight"
+l_fight_marker_lost_5 = "fight"
+l_fight_marker_lost_6 = "fight"
 
 [text]
 l_y12_1 = "clearing the last ash from the back of the house, the walkers find a second door, black stone, set flush."
@@ -445,7 +467,20 @@ l_hill_stakes = "a line of stakes runs up the far hill, pale in the ash."
 place_house = "The house on the hill"
 place_marker_hill = "The road marker"
 c_walk_marker = "Walk to the road marker"
-up_walk_marker = "road cleared on half the walk to the hill, each walk counted with the hill's"
+up_walk_marker = "road cleared on half the walk to the hill, with a fight on the way"
+store_marker_lost = "walks to the marker turned back"
+l_fight_marker_won_1 = "stakes set out to the road marker, and the old road found under the ash."
+l_fight_marker_won_2 = "a mourner watches from the rocks and lets the walk go by."
+l_fight_marker_won_3 = "prints all along the cleared road, and none of them close."
+l_fight_marker_won_4 = "back from the road marker with every stake in the ground."
+l_fight_marker_won_5 = "a mourner follows the walk to the road marker and no further."
+l_fight_marker_won_6 = "the road marker's cut letters, and new road below it."
+l_fight_marker_lost_1 = "a mourner sits on the road marker. the walk turns back."
+l_fight_marker_lost_2 = "the stakes pulled up behind the walk, one by one."
+l_fight_marker_lost_3 = "mourners on the hill path. back to the post with nothing done."
+l_fight_marker_lost_4 = "a mourner drops from the rocks, and the stakes go everywhere."
+l_fight_marker_lost_5 = "eyes above the road marker, and nobody walks the last stretch."
+l_fight_marker_lost_6 = "the post's store dropped on the hill path. nobody goes back for it."
 aim_shaft = "the way down."
 n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew it in charcoal, and it opened once for them"
 j_b25_catchup = "the black door at the back of the house was opened"
