@@ -120,7 +120,7 @@ def derived_and_checks() -> tuple[dict[str, str], str]:
     return {k: keys.derived(k) for k in keys.DERIVED}, keys.checks()
 
 
-CHECKS_ONLY = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
+CHECKS_ONLY: dict[str, set[str]] = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
                "tests/weektwo/report.py": set(), "tests/weektwo/pacing.py": set(),
                "tests/weektwo/chapters/weekseven/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
                "tests/daytwo/checks/checks.py": {"readings", "rebased"}, "tests/weekfive/spans.py": set()}

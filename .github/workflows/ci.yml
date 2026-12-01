@@ -237,8 +237,9 @@ jobs:
         uses: ./.github/actions/readout-differs
 
   # What of the whole game this pull request plays (tools/pr_plan.py): its chapters' own files compared with the base's,
-  # chapter by chapter. `matrix` is the touched chapters, `smoke` where every chapter's key moved or week one changed, and
-  # empty where no chapter's inputs did. The base's saves are the last nightly's (`publish-ends`), under the keys the base
+  # chapter by chapter. `matrix` is the touched chapters (every chapter, each read from its own saved end, where only what
+  # the week-two tests read changed), `smoke` where every chapter's key moved or week one changed, and empty where neither
+  # did. The base's saves are the last nightly's (`publish-ends`), under the keys the base
   # computes, which `base_keys` hands the play.
   slice:
     needs: changes
@@ -472,7 +473,8 @@ jobs:
   # The saved ends week two's chapters play on (app/tests/weektwo/ends.py), written by tools/chapter_saves.py, one
   # directory per chapter under that chapter's key (tests/weektwo/keys.py). Each job starts from the last nightly's saves
   # (`publish-ends`) and writes only the chapters whose key is new, so a change to one chapter replays that chapter and the
-  # ones after it, not the chain from day one. No route's chain reads another's and no heavy-step reading needs another, so
+  # ones after it, not the chain from day one. A kept end is played again and held to its save only off a pull request
+  # (ASHFALL_RECHECK, tools/chapter_saves.py): the nightly guards the keys, a labelled pull request trusts them. No route's chain reads another's and no heavy-step reading needs another, so
   # each part writes its routes' ends, a rebased group or a readings part, uploads what it wrote, and the readers restore the
   # cache and merge the parts' artifacts over it; test_weektwo_saved.py fails if a saved file is in no part. The jobs that
   # read the saves fail, not replay, when they are missing (ASHFALL_REQUIRE_SAVED).

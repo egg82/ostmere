@@ -89,7 +89,7 @@ def plan(base: Snap | None, full: bool, changed: list[str], saved: Saved = lambd
         return out | {"mode": "smoke", "shards": [SMOKE], "whole_game": sorted(WHOLE_GAME), "why": "week one changed"}
     checks = base.checks != now.checks
     if checks:
-        touched = list(keys.ORDER[1:])
+        touched = [str(c) for c in keys.ORDER[1:]]
     if touched or files:
         played, left = slice_shards(touched, bool(files) or checks)
         absent = sorted({c for n in played for c in chapters_of(n) if c in keys.ORDER and (b := keys.before(c)) and not saved(base.key[b])})
