@@ -82,11 +82,11 @@ def shipped(build: str, opening: Callable[[], Opening]) -> Callable[[], Ruleset]
 
 def story_moment(engine: Engine, opening: Callable[[], Opening], rules: Callable[[], Ruleset]) -> Moment:
     """When a save's first unseen story moment landed (saves/story.py), under the rules this image ships."""
-    keys = cache(lambda: story_moments.moment_keys(opening(), rules().rules))
+    triggers = cache(lambda: story_moments.moment_triggers(opening(), rules().rules))
 
     def moment(save_id: int, account_id: int) -> datetime | None:
         with unit.read(engine) as conn:
-            return story_moments.first_moment(conn, save_id, account_id, keys())
+            return story_moments.first_moment(conn, save_id, account_id, rules(), triggers())
     return moment
 
 

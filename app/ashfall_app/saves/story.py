@@ -1,14 +1,13 @@
 """When the first story moment the player has not seen landed (docs/design/reminders.md, "The story notice").
 
-A story moment is the landing of what the wait line's countdown counts down to ("something new in X") when it tells a
-story line: a trigger whose wait is the clock alone (rules/goals.py, kind `clock`) and whose outcome carries a line the
-content authors as kind `story` (`[line_kinds]`). Some such countdowns end on an unlock or a time of day with no line;
-those are not moments. While the player is away the reminders job keeps their save's catch-up ahead (saves/ahead.py), with
-the lines it logged; those are after the last write, so the player has not seen them. A kept catch-up that no longer
-fits the row (a decision or write since) says nothing."""
+A story moment is the landing of what the wait line's countdown counts down to ("something new in X") when that brings
+the player something to read or see: a trigger whose wait is the clock alone (rules/goals.py, kind `clock`) and whose
+outcome tells a log line or unlocks a card, skill, feature, offer or person. Some countdowns end on an internal or
+time-of-day change with neither; those are not moments. While the player is away the reminders job keeps their save's
+catch-up ahead (saves/ahead.py); a trigger fired in it and not in the save as written landed after the last write, so the
+player has not seen it. A kept catch-up that no longer fits the row (a decision or write since) says nothing."""
 
 import logging
-from collections.abc import Collection
 from datetime import datetime, timedelta
 
 from sqlalchemy import Connection
@@ -16,30 +15,42 @@ from sqlalchemy import Connection
 from .. import engine as e
 from .. import logs
 from ..db import saves as rows
+from ..db.stored import ahead as kept_rows
 from ..rules.goals import goal_defs
 from ..rules.schema import Opening
-from ..db.stored import ahead as kept_rows
-from .ahead import base_of, lines_from_json
+from .ahead import base_of
+from .builds.load import load
+from .interface import Ruleset, Unavailable
 
 _log = logging.getLogger("ashfall.saves")
 
+SHOWN = frozenset({e.UnlockKind.CARD, e.UnlockKind.SKILL, e.UnlockKind.FEATURE, e.UnlockKind.OFFER,
+                   e.UnlockKind.JOINED})
+"""The unlock kinds that put something on the player's screen; the others (a standing action, a store, a chip, a journal
+page) are the game's own bookkeeping."""
 
-def first_moment(conn: Connection, save_id: int, account_id: int, keys: Collection[str]) -> datetime | None:
-    """The wall time of the earliest line of `keys` (moment_keys) in the save's kept catch-up, or None when it holds none."""
+
+def moment_triggers(o: Opening, rules: e.Rules) -> frozenset[int]:
+    """The positions in `rules.triggers` of the clock-goal triggers whose landing shows the player something."""
+    defs = goal_defs(o, rules)
+    return frozenset(i for i, t in enumerate(rules.triggers)
+                     if (d := defs.get(str(t.id))) is not None and d.kind == "clock"
+                     and (t.outcome.lines or any(u.kind in SHOWN for u in t.outcome.unlocks)))
+
+
+def first_moment(conn: Connection, save_id: int, account_id: int, rs: Ruleset,
+                 triggers: frozenset[int]) -> datetime | None:
+    """When the save's kept catch-up reached a moment trigger that the save as written has not fired, or None. The time
+    is how far the catch-up had got, which is when the landing was found."""
     row, rec = rows.save(conn, save_id, account_id), kept_rows.kept(conn, save_id)
-    if row is None or rec is None or rec.base != base_of(row) or rec.game_time <= row.game_time:
+    if (row is None or rec is None or rec.base != base_of(row) or rec.game_time <= row.game_time
+            or rec.rules_digest != rs.digest):
         return None
     try:
-        logged = lines_from_json(rec.lines)
-    except e.StateFormatError:
+        before, after = load(row, rs).save.fired, e.decode(rec.state, rs.rules).fired
+    except (Unavailable, e.StateFormatError):
         logs.warning(_log, "story.ahead_unreadable", save=save_id)
         return None
-    times = [ln.time for ln in logged if ln.time > row.game_time and str(ln.key) in keys]
-    return row.started_at + timedelta(seconds=min(times)) if times else None
-
-
-def moment_keys(o: Opening, rules: e.Rules) -> frozenset[str]:
-    """The story lines of the triggers a wait line's countdown counts down to: what landing them tells."""
-    defs = goal_defs(o, rules)
-    return frozenset(str(k) for t in rules.triggers if (d := defs.get(str(t.id))) is not None and d.kind == "clock"
-                     for k in t.outcome.lines if o.line_kinds.get(str(k)) == "story")
+    if any(i < len(after) and after[i] and not (i < len(before) and before[i]) for i in triggers):
+        return row.started_at + timedelta(seconds=rec.game_time)
+    return None

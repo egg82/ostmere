@@ -16,7 +16,7 @@ from .. import logs
 from ..clock import Clock
 from ..db import story as store
 from .deliver import deliver
-from .due import open_now, story_state
+from .due import open_now, story_landed, story_sent
 from .sender import Sender
 from .words import story_payload
 
@@ -46,13 +46,12 @@ def run_story(engine: Engine, sender: Sender, clock: Clock, moment: Moment) -> S
     for d in found:
         if d.save_id is None:
             continue
+        if story_sent(d.visited_at, d.sent_at):
+            sent_before += 1
+            continue
         if d.account_id not in moments:
             moments[d.account_id] = moment(d.save_id, d.account_id)
-        state = story_state(d.visited_at, moments[d.account_id], d.sent_at, now)
-        if state == "none":
-            continue
-        if state == "sent":
-            sent_before += 1
+        if not story_landed(d.visited_at, moments[d.account_id], now):
             continue
         if not open_now(now, d.tz, d.send_from_hour, d.send_until_hour):
             outside += 1

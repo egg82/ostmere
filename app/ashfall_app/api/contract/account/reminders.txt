@@ -36,14 +36,14 @@ REMINDERS
   left open showed it). One per moment. The job forecasts the save after each decision and whenever the last forecast's
   reach has passed; it names no task, store or number.
   The story notice: one notification to each of the account's browsers with it on, when what a wait line's countdown
-  ("something new in X", contract/goals/goals.txt, "Goals") counts down to lands while the player is away and tells a
-  story line: a trigger whose wait is the clock alone (a clock goal) with a line authored kind `story` in its outcome.
-  Some countdowns end on an unlock or a time of day with no such line and send nothing. The job reads the landing from
-  the lines the catch-up it keeps ahead of an away save logged (saves/story.py): lines after the save's last write,
-  which the player has not seen. The wait is the account's latest save's (the most recently written, not deleted). At a
-  local hour inside the browser's notification times (a moment found outside them waits for the next run that finds them
-  open). One per absence: nothing more goes until the browser's next visit (`story_sent_at` before `visited_at`), and a
-  moment that landed before the visit is the player's own. It names nothing that happened (a pool in reminders/
-  story_lines.json, picked by a hash of the account and the visit). One logfmt line per send (story.sent) and per skip
-  outside the times (story.skip), and every number of a pass on story.run (devices, sent_before, outside_hours, sent,
-  gone, failed).
+  ("something new in X", contract/goals/goals.txt, "Goals") counts down to lands while the player is away and brings
+  something to read or see: a trigger whose wait is the clock alone (a clock goal) whose outcome tells a log line (of any
+  kind) or unlocks a card, skill, feature, offer or person. A countdown whose outcome brings neither (an internal or
+  time-of-day change) sends nothing. The job reads the landing from the catch-up it keeps ahead of an away save
+  (saves/story.py): a trigger fired in it and not in the save as written landed after the last write, which the player
+  has not seen. The wait is the account's latest save's (the most recently written, not deleted). At a local hour inside
+  the browser's notification times (a moment found outside them waits for the next run that finds them open). One per
+  absence: nothing more goes until the browser's next visit (`story_sent_at` before `visited_at`), and a moment that
+  landed before the visit is the player's own. It names nothing that happened (a pool in reminders/story_lines.json,
+  picked by a hash of the account and the visit). One logfmt line per send (story.sent) and per skip outside the times
+  (story.skip), and every number of a pass on story.run (devices, sent_before, outside_hours, sent, gone, failed).
