@@ -4,8 +4,9 @@
 // past the opening: the bar fills to it and holds, its marker still showing, and it is not counted as reached until the
 // step that lifts it (one of lifted_by) has finished, when the bar fills on to it and passes. A marker words its pays only
 // once what that names is unlocked (CampLevel.names), so it never names a store or card the player has not met; until
-// then it reads UI.nextUnnamed, so the bar still shows there is a next thing to reach. Held and filled to, the marker
-// names the lifting card once that is unlocked (UI.campLifted), so the wait has a lead-in; a locked one is not named. Warm,
+// then it reads UI.nextUnnamed, so the bar still shows there is a next thing to reach. Held, the sample at its served cap
+// (LedgerLine.cap: the engine holds the store just under the marker, never at its `at`), the bar draws full with a held
+// mark and the marker names the lifting card once that is unlocked (UI.campLifted), else says the level waits (UI.campHeld). Warm,
 // because it is the player's; not a control, so it does not look like one. It arrives at its first level, its burst
 // with it, already pointing at the next; a level landing bursts on it (ui/feedback/ladder.ts). Under the level, a story beat's
 // store with no line yet (ui/story/goals.ts): the box shows for one alone before the first level.
@@ -61,12 +62,15 @@ export class CampBar implements Part {
     const reached = levels.filter((l) => (!l.held || this.lifted(l)) && v >= l.at).length;
     const from = levels[reached - 1]?.at ?? 0;
     const to = levels[reached]?.at ?? null;
-    this.fill.style.transform = `scaleX(${to === null ? 1 : Math.min(1, Math.max(0, (v - from) / (to - from)))})`;
     const next = levels[reached];
+    const held = next !== undefined && next.held && !this.lifted(next) && v >= this.line.cap;
+    this.fill.style.transform = `scaleX(${to === null || held ? 1 : Math.min(1, Math.max(0, (v - from) / (to - from)))})`;
+    this.track.classList.toggle("held", held);
     this.next.hidden = !next;
     const { catalog } = this.ctx;
-    const lifts = next && next.held && v >= next.at ? this.lifting(next) : null;
+    const lifts = held ? this.lifting(next) : null;
     if (next && lifts) setText(this.next, catalog.text.fill(UI.campLifted, { level: catalog.format.count(reached + 1), card: catalog.cardLabel(lifts) }));
+    else if (held) setText(this.next, catalog.text.fill(UI.campHeld, { level: catalog.format.count(reached + 1) }));
     else if (next && !this.named(next)) setText(this.next, catalog.text.get(UI.nextUnnamed));   // there is a next; what it is waits
     else if (next) setText(this.next, this.pays(next, reached + 1));
     this.show(reached);
@@ -98,7 +102,7 @@ export class CampBar implements Part {
     return view !== null && level.names.every((u) => this.ctx.catalog.unlocked(view, u.category, u.id));
   }
 
-  /** The card to name on a held level the bar is filled to: the first that lifts it and is unlocked; null names nothing. */
+  /** The card to name on a held level the bar is held at: the first that lifts it and is unlocked; null names nothing. */
   private lifting(level: CampLevel): string | null {
     const view = this.view;
     return view === null ? null : level.lifted_by.find((card) => this.ctx.catalog.unlocked(view, "card", card)) ?? null;
