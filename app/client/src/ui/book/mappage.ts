@@ -1,11 +1,14 @@
 // The Book's Map page (contract/town/map.txt, "MAP"; docs/decisions.md, "A world map"): the town and the places found so far on
 // one sheet, north up, each an engraved stamp (the town's warm, the rest cool) with its name in clear space beside it, and
-// the named places listed beside the sheet (under it on a phone), so no name needs a hover. Offered only once a place is
+// the named places listed beside the sheet (under it on a phone), so no name needs a hover. A place a walk goes to lists
+// each walk the player has under its name, with its time, what it takes and its odds (game/book/mapwalks.ts), an unnamed
+// one by its walks alone. Offered only once a place is
 // revealed. The stamps' manifest is fetched when the page is first offered; the layout is game/book/maplayout.ts's, redrawn
 // when the sheet's size changes. Nothing here sends anything.
 import type { View } from "../../api/types";
 import { frameOf, placeLabels, stampBoxes, type Box, type Cell, type Frame } from "../../game/book/maplayout";
 import { HOME, labelKey, lastHeld, revealed, shownStamp, stampPicks, townStamp, type Stamp, type StampArt, type StampManifest } from "../../game/book/mapsheet";
+import { walkLines, type WalkLine } from "../../game/book/mapwalks";
 import { UI } from "../../game/page/text";
 import { reportError } from "../../telemetry";
 import type { Book } from "./book";
@@ -38,6 +41,8 @@ export class MapPage implements Part {
   private reported = false;
   private readonly loaded = new Set<string>();
   private spots: Spot[] = [];
+  /** Each revealed place's walks the player has, by place id. */
+  private walks = new Map<string, WalkLine[]>();
   private marked: string | null = null;
   /** The ring round the marked place, and each spot's box from the last draw. */
   private readonly ring = el("i", "map-ring");
@@ -67,10 +72,13 @@ export class MapPage implements Part {
     const cold = (changes: Parameters<typeof lastHeld>[2]): boolean => lastHeld(catalog, view, changes)?.cold ?? false;
     const spots: Spot[] = [{ id: HOME, at: { east: 0, north: 0 }, label: catalog.townTitle(view), over: null, stamp: townStamp(catalog, view), cold: cold(catalog.content.town_stamps) },
       ...shown.map((p) => { const key = labelKey(catalog, view, p); return { id: p.place, at: { east: p.east, north: p.north }, label: key ? catalog.text.get(key) : "", over: p.over, stamp: shownStamp(catalog, view, p), cold: cold(p.stamps) }; })];
-    if (JSON.stringify(spots) === JSON.stringify(this.spots)) return;
+    const walks = new Map(shown.map((p) => [p.place, walkLines(catalog, view, p)] as const).filter(([, w]) => w.length > 0));
+    const same = JSON.stringify(spots) === JSON.stringify(this.spots);
+    if (same && JSON.stringify([...walks]) === JSON.stringify([...this.walks])) return;
     this.spots = spots;
+    this.walks = walks;
     this.fillList();
-    this.draw();
+    if (!same) this.draw();
   }
 
   tick(): void {}
@@ -97,11 +105,20 @@ export class MapPage implements Part {
     reportError("error", message, "map");
   }
 
-  /** The named spots, the town first, each a row whose tap marks its place on the sheet. */
+  /** The named spots and those a walk goes to, the town first, each a row whose tap marks its place on the sheet. */
   private fillList(): void {
-    this.list.replaceChildren(...this.spots.filter((s) => s.label).map((s) => {
+    this.list.replaceChildren(...this.spots.filter((s) => s.label || this.walks.has(s.id)).map((s) => {
       const row = el("li");
-      const pick = el("button", `map-row${s.id === HOME ? " home" : ""}${s.cold ? " cold" : ""}`, s.label);
+      const pick = el("button", `map-row${s.id === HOME ? " home" : ""}${s.cold ? " cold" : ""}`);
+      const body = el("span", "map-row-body");
+      if (s.label) body.append(el("span", "map-name", s.label));
+      for (const w of this.walks.get(s.id) ?? []) {
+        const line = el("span", "map-walk");
+        line.dataset["card"] = w.card;
+        line.append(el("span", "map-walk-name", w.label), el("span", "map-walk-terms", [w.time, w.takes, w.risk].filter((x) => x).join(" · ")));
+        body.append(line);
+      }
+      pick.append(body);
       pick.type = "button";
       pick.dataset["place"] = s.id;
       pick.addEventListener("click", () => this.mark(this.marked === s.id ? null : s.id));

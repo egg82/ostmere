@@ -1,0 +1,699 @@
+# Day fifty-one: from B34 through V4, V5 (the camp and its carrier), SL52, V6 (the raid) and V7 to A54 and B35, week eight's
+# second chapter, as data merged after week_eight/day_fifty.toml (schema.Chapter, chapters.merge). Story spoilers: never
+# shown to the owner. Spec: content/team/week-eight/week-eight.md, "Day fifty-one"; numbers: week-eight-numbers.md.
+version = 1
+end_feature = "warm_trade"
+
+# ---------- the chapter's clock ----------
+
+# Never drawn: game hours since B34. V4, V5, SL52 and V6 read it. Started on its own trigger, so an edit to B34 moves
+# nothing here.
+[[stores]]
+id = "knot_clock"
+label_key = "store_knot_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "knot_clock"
+label_key = "action_knot_clock"
+makes = [{ store = "knot_clock", items_per_hour = 1 }]
+
+[[triggers]]
+id = "t_knot_clock"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "action", id = "knot_clock" }] }
+
+# ---------- V4 ----------
+
+[[triggers]]
+id = "t_v4"
+when = { test = "at_least", subject_kind = "store", id = "knot_clock", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 }]
+outcome = { line_keys = ["l_v4"] }
+
+# ---------- V5: the camp and its carrier (week-eight plan items 5 and 10) ----------
+
+# Six hours after B34: the camp shown with its order card, and n44 joins the road crew told by line (D-290), the table
+# feeding one more. The smith speaks first, so it waits on the forge lit as well (B29, whose outcome casts the smith).
+[[triggers]]
+id = "t_v5"
+when = { test = "at_least", subject_kind = "store", id = "knot_clock", value = 6 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "iron", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_v5_1", "l_v5_2", "l_v5_3", "l_camp_shown"]
+stores = [{ store = "arrivals", items = 1 }]
+unlocks = [{ unlock_kind = "feature", id = "camp_laid" }, { unlock_kind = "card", id = "mining_camp" }]
+joins = [{ lane = "n44", mix = "town:camp", card = "g_road_run_cart", own_split = false }]
+whereabouts = [{ person = "n44", layer = "figure_n44_at_the_gate" }]
+modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "t_v5" }]
+
+# Named from V5's last line.
+[[lanes]]
+id = "n44"
+lodging = { build = "hall" }
+by_day = { off_scene = "carries for the camp at the spring under the far hill, off the scene" }
+label_key = "lane_n44"
+ruled = true
+told = "line"
+later_labels = [{ after = { unlock_kind = "feature", id = "camp_laid" }, label_key = "lane_n44_named" }]
+name_key = "name_n44"
+crews = ["g_road"]
+
+# P9: six stages from stakes, iron and cleared, each with an uncapped maker (D-286), on one order card that runs it as
+# iron comes in (D-119). Its third stage starts the raid; its sixth lifts Camp 25 and, once V6 has landed, V7.
+[[cards]]
+id = "mining_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_mining_camp"
+upside_key = "up_mining_camp"
+work_s = 2400
+cap = 6
+inputs = [{ store = "stakes", items = 2 }, { store = "iron", items = 1 }, { store = "cleared", items = 2 }]
+
+# "When iron reaches 1, work on the camp": a stage's worth.
+[[order_cards]]
+store = "iron"
+tap_card = "mining_camp"
+when = { test = "at_least", subject_kind = "store", id = "iron", value = 1, release = 1 }
+offered_after = { unlock_kind = "card", id = "mining_camp" }
+
+# ---------- SL52: the bread ----------
+
+[[triggers]]
+id = "t_bread"
+when = { test = "at_least", subject_kind = "store", id = "knot_clock", value = 10 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_laid", value = 1 }]
+outcome = { line_keys = ["l_bread"] }
+
+# ---------- the raid (week-eight plan item 6) ----------
+
+# P9's third stage: the raid and the watch arrive together with Lucy's line, before any raid is fought (D-287). The camp
+# holds a dozen seam stone broken out laying it, so the raid has something to take from its first night; the quarry
+# makes more from the sixth stage.
+[[triggers]]
+id = "t_camp_half"
+when = { test = "at_least", subject_kind = "card_count", id = "mining_camp", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_laid", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_keep_camp_shown"]
+stores = [{ store = "seam_stone", items = 12 }]
+unlocks = [
+  { unlock_kind = "feature", id = "camp_half" },
+  { unlock_kind = "feature", id = "combat" },
+  { unlock_kind = "store", id = "seam_stone" },
+  { unlock_kind = "action", id = "raid_camp" },
+  { unlock_kind = "card", id = "n1_keep_camp" },
+  { unlock_kind = "card", id = "n2_keep_camp" },
+  { unlock_kind = "card", id = "n3_keep_camp" },
+  { unlock_kind = "card", id = "n5_keep_camp" },
+  { unlock_kind = "card", id = "n6_keep_camp" },
+  { unlock_kind = "card", id = "n7_keep_camp" },
+  { unlock_kind = "card", id = "n8_keep_camp" },
+  { unlock_kind = "card", id = "n9_keep_camp" },
+  { unlock_kind = "card", id = "n10_keep_camp" },
+  { unlock_kind = "card", id = "n12_keep_camp" },
+  { unlock_kind = "card", id = "n13_keep_camp" },
+  { unlock_kind = "card", id = "n14_keep_camp" },
+  { unlock_kind = "card", id = "n15_keep_camp" },
+  { unlock_kind = "card", id = "n23_keep_camp" },
+  { unlock_kind = "card", id = "g_field_keep_camp" },
+  { unlock_kind = "card", id = "g_road_keep_camp" },
+]
+
+[[sides]]
+id = "camp"
+label_key = "side_camp"
+base = 10
+
+[[threats]]
+id = "raider"
+label_key = "threat_raider"
+base = 10
+
+# The camp's store: what the quarry makes, the causeway will take, and the raid takes from. Camp 26 raises it.
+[[stores]]
+id = "seam_stone"
+label_key = "store_seam_stone"
+cap_items = 12
+
+# Tallies: made only by the fight's lines, never unlocked.
+[[stores]]
+id = "camp_fought"
+label_key = "store_camp_fought"
+cap_items = 20000
+
+[[stores]]
+id = "camp_lost"
+label_key = "store_camp_lost"
+cap_items = 20000
+
+# One fight an hour, the engine's least; a lost one takes one seam stone, nothing when none is there, never a hurt.
+[[standing]]
+id = "raid_camp"
+label_key = "action_raid_camp"
+fight = { side = "camp", threat = "raider", lost = "camp_lost", fought = "camp_fought", fights_per_hour = 1, loses = [{ store = "seam_stone", items = 1 }], won_line_keys = ["l_fight_camp_won_1", "l_fight_camp_won_2", "l_fight_camp_won_3", "l_fight_camp_won_4", "l_fight_camp_won_5", "l_fight_camp_won_6"], lost_line_keys = ["l_fight_camp_lost_1", "l_fight_camp_lost_2", "l_fight_camp_lost_3", "l_fight_camp_lost_4", "l_fight_camp_lost_5", "l_fight_camp_lost_6"] }
+
+# The watch: on every lane {lane}_go_down runs on, holding the camp while it runs, the tracker's lane left out by its
+# cast (the require lists only the role's candidates); the oil-maker and the crews take it by kind.
+[[town_cards]]
+id = "{lane}_keep_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+kinds = []
+requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
+presentation = "action"
+label_key = "c_keep_camp"
+upside_key = "up_keep_camp"
+work_s = 2400
+stake = "side"
+while_running = [{ side = "camp", amount_bp = 10000 }]
+
+[[town_cards]]
+id = "{lane}_keep_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+lanes = ["n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_keep_camp"
+upside_key = "up_keep_camp"
+work_s = 2400
+stake = "side"
+while_running = [{ side = "camp", amount_bp = 10000 }]
+
+# ---------- V6: on a clock, never on a raid lost (D-298) ----------
+
+[[triggers]]
+id = "t_v6"
+when = { test = "at_least", subject_kind = "store", id = "knot_clock", value = 14 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_half", value = 1 }]
+outcome = { line_keys = ["l_v6_1", "l_v6_2"], unlocks = [{ unlock_kind = "feature", id = "raiders_seen" }] }
+
+[[entries]]
+id = "e_raiders"
+title_key = "e_raiders_title"
+section = "creatures"
+sketch = "raider"
+hand = "ink"
+runners = ["raid_camp"]
+
+[[notes]]
+id = "n_raiders_1"
+entry = "e_raiders"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "raiders_seen", value = 1 }
+
+# ---------- P9's sixth stage, V7 and A54 ----------
+
+# The camp built: Camp 25 lifts on the card (below), the map stamp shows and the quarry's find has its fact.
+[[triggers]]
+id = "t_camp_built"
+when = { test = "at_least", subject_kind = "card_count", id = "mining_camp", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_laid", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "camp_built" }] }
+
+# V7 once the camp is built and V6 has landed (D-297): the camp's cards and A54 come with the elder's word.
+[[triggers]]
+id = "t_v7"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_built", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "raiders_seen", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_v7_1", "l_v7_2"]
+unlocks = [
+  { unlock_kind = "feature", id = "elder_word" },
+  { unlock_kind = "card", id = "quarry" },
+  { unlock_kind = "card", id = "n44_quarry" },
+  { unlock_kind = "card", id = "g_road_quarry" },
+  { unlock_kind = "card", id = "go_to_elder" },
+]
+
+# The hands break seam stone out of the gallery wall: Scavenging, the digging skill.
+[[cards]]
+id = "quarry"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+presentation = "action"
+label_key = "c_quarry"
+upside_key = "up_quarry"
+work_s = 1800
+skill = "scavenging"
+xp_per_hour = 360
+outcome = { stores = [{ store = "seam_stone", items = 3 }] }
+
+# The road crew and the carrier quarry from the town's food: food out, stone back (D-286).
+[[town_cards]]
+id = "{lane}_quarry"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+twin_of = "quarry"
+lanes = ["n44"]
+kinds = ["road"]
+presentation = "action"
+label_key = "c_quarry"
+upside_key = "up_quarry"
+work_s = 2400
+inputs = [{ store = "smoked", items = 1 }]
+outcome = { stores = [{ store = "seam_stone", items = 3 }] }
+
+# A54: a story step on the hands, no odds (a beat never rolls); its one require is first light on day 51 (1208 h), so its
+# face draws the countdown.
+[[cards]]
+id = "go_to_elder"
+site = { no_site = "the elder is down in the Warm's gallery by the spring, off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_go_to_elder"
+upside_key = "up_go_to_elder"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", value = 1040 }]
+
+[[places]]
+id = "p_mining_camp"
+stamp = "fort"
+at = [2, 8]
+reveal = { unlock_kind = "feature", id = "camp_built" }
+label_key = "place_mining_camp"
+
+# ---------- Lucy's second job of week eight ----------
+
+# After j_door_sacking, once V7 has landed, on the ask countdown. A yes shows a short hands job rather than queuing it
+# (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_camp_oven"
+text_key = "o_j_camp_oven"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_door_sacking", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "elder_word", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "clay", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_camp_oven_yes"
+label_key = "a_j_camp_oven_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_camp_oven_yes"]
+unlocks = [{ unlock_kind = "card", id = "camp_oven" }]
+
+[[offers.answers]]
+id = "j_camp_oven_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_camp_oven_no"
+modifier = { target = "work", id = "quarry", kind = "mul_bp", amount_bp = 10300, source = "j_camp_oven_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_camp_oven_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "camp_oven"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_camp_oven"
+upside_key = "up_camp_oven"
+work_s = 1200
+cap = 1
+inputs = [{ store = "clay", items = 3 }]
+line_keys = ["l_camp_oven"]
+
+# ---------- B35 ----------
+
+# B35 at A54's finish, once B34 (D-288): the elder's trade, which only the player may run, the lights it feeds, the
+# camp's chore pool and its standing, and the hidden clock day fifty-two's beats read. Its cost is the price.
+[[triggers]]
+id = "t_b35"
+when = { test = "at_least", subject_kind = "card_count", id = "go_to_elder", value = 1 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "wraps_sewn", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "clay", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "ruddle", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_b35_1", "l_b35_2", "l_b35_3", "l_b35_4", "l_b35_5", "l_b35_6"]
+stores = [{ store = "camp_ash_left", items = 130 }]
+unlocks = [
+  { unlock_kind = "feature", id = "warm_trade" },
+  { unlock_kind = "store", id = "eel_oil" },
+  { unlock_kind = "action", id = "vent_breath" },
+  { unlock_kind = "card", id = "trade_warm" },
+  { unlock_kind = "card", id = "light_camp" },
+  { unlock_kind = "card", id = "n1_light_camp" },
+  { unlock_kind = "card", id = "n2_light_camp" },
+  { unlock_kind = "card", id = "n3_light_camp" },
+  { unlock_kind = "card", id = "n5_light_camp" },
+  { unlock_kind = "card", id = "n6_light_camp" },
+  { unlock_kind = "card", id = "n7_light_camp" },
+  { unlock_kind = "card", id = "n8_light_camp" },
+  { unlock_kind = "card", id = "n9_light_camp" },
+  { unlock_kind = "card", id = "n10_light_camp" },
+  { unlock_kind = "card", id = "n12_light_camp" },
+  { unlock_kind = "card", id = "n13_light_camp" },
+  { unlock_kind = "card", id = "n14_light_camp" },
+  { unlock_kind = "card", id = "n15_light_camp" },
+  { unlock_kind = "card", id = "n23_light_camp" },
+  { unlock_kind = "card", id = "g_field_light_camp" },
+  { unlock_kind = "card", id = "g_road_light_camp" },
+]
+
+# The elder deals only with the player, so the trade has no town twin. Weighing her salt, eel and oil is the cook's eye.
+[[cards]]
+id = "trade_warm"
+site = { no_site = "the trade is made down in the Warm's gallery by the spring, off the scene" }
+only_player = "story"
+presentation = "action"
+label_key = "c_trade_warm"
+upside_key = "up_trade_warm"
+work_s = 1800
+skill = "cooking"
+xp_per_hour = 360
+inputs = [{ store = "wraps_sewn", items = 3 }, { store = "roots", items = 6 }, { store = "clay", items = 1 }]
+outcome = { stores = [{ store = "eel_oil", items = 4 }, { store = "ruddle", items = 1 }] }
+
+[[stores]]
+id = "eel_oil"
+label_key = "store_eel_oil"
+cap_items = 12
+
+# Clean-burning lamps round the camp at night: the side held while they burn.
+[[cards]]
+id = "light_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+presentation = "action"
+label_key = "c_light_camp"
+upside_key = "up_light_camp"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "eel_oil", items = 1 }]
+while_running = [{ side = "camp", amount_bp = 10000 }]
+
+[[town_cards]]
+id = "{lane}_light_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+twin_of = "light_camp"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+kinds = []
+requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
+presentation = "action"
+label_key = "c_light_camp"
+upside_key = "up_light_camp"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "eel_oil", items = 1 }]
+while_running = [{ side = "camp", amount_bp = 10000 }]
+
+[[town_cards]]
+id = "{lane}_light_camp"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+twin_of = "light_camp"
+lanes = ["n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_light_camp"
+upside_key = "up_light_camp"
+work_s = 2400
+stake = "side"
+inputs = [{ store = "eel_oil", items = 1 }]
+while_running = [{ side = "camp", amount_bp = 10000 }]
+
+# The Drift's third chore, at the camp (D-289): the gallery breathes ash for the season's last days. Its chip and cures
+# show with the chip, past B35, in day fifty-two.
+[[stores]]
+id = "camp_ash_left"
+label_key = "store_camp_ash_left"
+cap_items = 130
+hidden = true
+
+[[stores]]
+id = "camp_ash"
+label_key = "store_camp_ash"
+cap_items = 24
+hidden = true
+
+[[standing]]
+id = "vent_breath"
+label_key = "action_vent_breath"
+costs = [{ store = "camp_ash_left", items_per_hour = 1 }]
+makes = [{ store = "camp_ash", items_per_hour = 1, every_hours = 2 }]
+
+# Never drawn: game hours since B35. Day fifty-two's beats read it; fight-free and costless. Started on its own trigger.
+[[stores]]
+id = "camp_clock"
+label_key = "store_camp_clock"
+cap_items = 8760
+hidden = true
+
+[[standing]]
+id = "camp_clock"
+label_key = "action_camp_clock"
+makes = [{ store = "camp_clock", items_per_hour = 1 }]
+
+[[triggers]]
+id = "t_camp_clock"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "action", id = "camp_clock" }] }
+
+# ---------- the Camp (D-300) ----------
+
+# Held at a "?" since week seven, lifted by the camp's sixth stage: stakes hold a third more, for the dig and the road.
+[[camp_levels]]
+at_items = 12000000
+pays_key = "camp_pays_25"
+pays_from = 36
+pays_to = 48
+held = true
+lifted_by = ["mining_camp"]
+line_keys = ["l_camp_25"]
+modifiers = [{ target = "cap", id = "stakes", kind = "mul_bp", amount_bp = 13334, source = "camp_25" }]
+
+# Held at a "?" past the chapter, a goal on screen; the road's finish fills it in.
+[[camp_levels]]
+at_items = 13200000
+pays_key = "pays_unknown"
+held = true
+
+# ---------- levels and finds (D-299) ----------
+
+# On the next speed-only level past what typical held at the turn (Scavenging 21 on every route, phase 2), restating
+# its row with a pays naming both, on the camp's sixth stage. A route already past the level gets it at the fact.
+[[skill_levels]]
+skill = "scavenging"
+levels = [{ level = 22, pays_key = "pays_scav_22_quarry" }]
+
+# Breaking seam stone a quarter less time.
+[[triggers]]
+id = "t_scav_22_quarry"
+when = { test = "at_least", subject_kind = "skill_level", id = "scavenging", value = 22 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "camp_built", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "quarry", kind = "mul_bp", amount_bp = 13333, source = "scavenging_22_quarry" }] }
+
+# ---------- the book's pages (D-303) ----------
+
+# While the book is given, a page on the morning of day 51 on the season's clock.
+[[triggers]]
+id = "t_book_24"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1040 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+]
+outcome = { line_keys = ["l_book_24"] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_camp"
+text_key = "aim_camp"
+after = { unlock_kind = "feature", id = "camp_laid" }
+until = { unlock_kind = "feature", id = "camp_built" }
+
+# ---------- the journal ----------
+
+# The Warm's page (day thirty-seven's) gains the elder's terms and the guest's question.
+[[notes]]
+id = "n_warm_2"
+entry = "e_warm"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 }
+
+[[notes]]
+id = "n_warm_3"
+entry = "e_warm"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 }
+
+[[subjects]]
+id = "s_b35"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b35" }
+first = { keys = ["n_day_b35"] }
+catchup = { keys = ["j_b35_catchup"] }
+late = { keys = ["j_b35_late"] }
+
+[[subjects]]
+id = "s_n44_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n44", way = "joined" }
+first = { keys = ["j_n44_first"] }
+catchup = { keys = ["j_n44_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "camp_laid"
+
+[[features]]
+id = "camp_half"
+
+[[features]]
+id = "raiders_seen"
+
+[[features]]
+id = "camp_built"
+
+[[features]]
+id = "elder_word"
+
+[[features]]
+id = "warm_trade"
+
+# ---------- text ----------
+
+[beat_lines]
+V4 = ["l_v4"]
+V5 = ["l_v5_1"]
+V6 = ["l_v6_1"]
+V7 = ["l_v7_1"]
+B35 = ["l_b35_1"]
+
+[line_kinds]
+l_v4 = "story"
+l_v5_1 = "story"
+l_v5_2 = "story"
+l_v5_3 = "story"
+l_camp_shown = "story"
+l_bread = "story"
+l_keep_camp_shown = "story"
+l_fight_camp_won_1 = "fight"
+l_fight_camp_won_2 = "fight"
+l_fight_camp_won_3 = "fight"
+l_fight_camp_won_4 = "fight"
+l_fight_camp_won_5 = "fight"
+l_fight_camp_won_6 = "fight"
+l_fight_camp_lost_1 = "fight"
+l_fight_camp_lost_2 = "fight"
+l_fight_camp_lost_3 = "fight"
+l_fight_camp_lost_4 = "fight"
+l_fight_camp_lost_5 = "fight"
+l_fight_camp_lost_6 = "fight"
+l_v6_1 = "story"
+l_v6_2 = "story"
+l_v7_1 = "story"
+l_v7_2 = "story"
+l_j_camp_oven_yes = "story"
+l_j_camp_oven_no = "story"
+l_echo_j_camp_oven_no = "story"
+l_camp_oven = "story"
+l_b35_1 = "story"
+l_b35_2 = "story"
+l_b35_3 = "story"
+l_b35_4 = "story"
+l_b35_5 = "story"
+l_b35_6 = "story"
+l_camp_25 = "level"
+l_book_24 = "story"
+
+[text]
+store_knot_clock = "Hours since the knot"
+action_knot_clock = "Hours since the knot"
+l_v4 = "{n43} ties your knot without looking. the children watch her hands."
+l_v5_1 = "{smith}: the forge eats ore faster than we dig it."
+l_v5_2 = "the best seam is at the Warm's spring. Lucy pegs out a camp there."
+l_v5_3 = "an old carrier off the road says he'll carry for the camp: {n44}."
+l_camp_shown = "huts and a hoist to raise at the spring."
+lane_n44 = "The old carrier's hands"
+lane_n44_named = "{n44}'s hands"
+name_n44 = "William"
+c_mining_camp = "Build the camp at the spring"
+up_mining_camp = "huts and a hoist over the seam"
+aim_camp = "build a camp at the spring."
+l_bread = "{n44}'s wife slapped each loaf to hear it. the carriers make him say it twice."
+l_keep_camp_shown = "Lucy: someone sleeps at the camp from now on."
+side_camp = "The camp"
+threat_raider = "Ash-faced men"
+store_seam_stone = "seam stone"
+store_camp_fought = "Raids on the camp"
+store_camp_lost = "Raids lost"
+action_raid_camp = "Raids on the camp"
+c_keep_camp = "Sleep at the camp"
+up_keep_camp = "{pct} the camp's strength while it runs"
+l_fight_camp_won_1 = "a torch, a shout, and they're gone."
+l_fight_camp_won_2 = "footprints round the camp, going away."
+l_fight_camp_won_3 = "a shout from the huts. nobody comes closer."
+l_fight_camp_won_4 = "the stone's all there in the morning."
+l_fight_camp_won_5 = "bare feet running off into the dark."
+l_fight_camp_won_6 = "the stone stands as it was left."
+l_fight_camp_lost_1 = "a sack of the camp's stone gone in the night."
+l_fight_camp_lost_2 = "the stone pile is lower by a sack."
+l_fight_camp_lost_3 = "tracks in to the stone, and out deeper."
+l_fight_camp_lost_4 = "one sack of stone short at the camp."
+l_fight_camp_lost_5 = "bare feet in the night, and a sack gone."
+l_fight_camp_lost_6 = "the hoist rope hangs loose. a sack is gone."
+l_v6_1 = "in the dark, men with ash on their faces come round the half-built camp."
+l_v6_2 = "by morning, bare footprints all round the camp. the Warm, or were."
+e_raiders_title = "Men in the dark"
+n_raiders_1 = "ash smeared on their faces. they come in the dark and take what they can carry. the Warm, or were"
+l_v7_1 = "a boy from the Warm comes up to the camp with word from the elder."
+l_v7_2 = "the elder trades only with one of the Hold's. the boy points at you."
+c_quarry = "Break seam stone"
+up_quarry = "seam stone out of the gallery wall"
+c_go_to_elder = "Go down to the elder"
+up_go_to_elder = "the elder's terms, heard at the spring"
+place_mining_camp = "The spring camp"
+o_j_camp_oven = "Lucy says somebody has to daub an oven at the camp, so the quarrymen eat hot."
+a_j_camp_oven_yes = "I'll daub it"
+l_j_camp_oven_yes = "you carry clay up to the camp."
+l_j_camp_oven_no = "Lucy goes to find someone with clay hands."
+l_echo_j_camp_oven_no = "someone daubed an oven at the camp. the quarry goes quicker."
+c_camp_oven = "Daub an oven at the camp"
+up_camp_oven = "a clay oven, so the camp eats hot"
+l_camp_oven = "a clay oven smokes at the camp."
+l_b35_1 = "the elder will deal with you and nobody else."
+l_b35_2 = "the elder's price is wraps, roots and clay, and a lot of each."
+l_b35_3 = "nobody argues. the goods are counted out."
+l_b35_4 = "the elder asks {n44} whose he is, as every guest is asked."
+l_b35_5 = "{n44} gives his late wife's name: Christiana."
+l_b35_6 = "before anyone moves, the elder scratches the name on the crack's lip and says it in."
+c_trade_warm = "Trade with the Warm"
+up_trade_warm = "eel oil and ruddle, for wraps, roots and clay"
+store_eel_oil = "eel oil"
+c_light_camp = "Light the camp"
+up_light_camp = "{pct} the camp's strength while the lamps burn"
+store_camp_ash_left = "the gallery's breath"
+store_camp_ash = "ash in the gallery"
+action_vent_breath = "The gallery breathing"
+store_camp_clock = "Hours since the trade"
+action_camp_clock = "Hours since the trade"
+camp_pays_25 = "stakes hold {to}, was {from}"
+l_camp_25 = "the stakes get a second rack by the hall."
+pays_scav_22_quarry = "{pct} scavenging speed, {pct_b} breaking seam stone"
+l_book_24 = "{n13}'s book: ash on my blanket this morning. warm, like sand."
+n_warm_2 = "the elder trades with one of the Hold's and nobody else, for a price in goods"
+n_warm_3 = "a guest is asked whose they are. the name given is scratched on the crack's lip and said into it"
+n_day_b35 = "the elder dealt with me alone, and said {n44}'s wife's name into the crack"
+j_b35_catchup = "the elder dealt with me, at the elder's price"
+j_b35_late = "the Warm trade with me, and nobody else"
+j_n44_first = "{n44} came up the road behind the carts, and carries for the camp"
+j_n44_catchup = "{n44} carries for the camp"

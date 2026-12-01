@@ -19,8 +19,16 @@ from ashfall_app.rules.schema import (
     DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_TWENTY_FIVE, DAY_TWENTY_NINE, DAY_TWENTY_SEVEN, DAY_TWENTY_THREE, DAY_TWENTY_TWO,
     Opening,
 )
+from ashfall_app.rules.chapter_files import day
 from tests.shipped_ruleset import ShippedRuleset
 from tests.rules.play.playthrough import Player, opening, opening_rules
+
+DAY_FORTY_FIVE = day("week_seven/day_forty_five")
+DAY_FORTY_SIX = day("week_seven/day_forty_six")
+DAY_FIFTY = day("week_eight/day_fifty")
+DAY_FIFTY_ONE = day("week_eight/day_fifty_one")
+DAY_FIFTY_TWO = day("week_eight/day_fifty_two")
+DAY_FIFTY_THREE = day("week_eight/day_fifty_three")
 
 
 @pytest.fixture(scope="module")
@@ -121,7 +129,10 @@ def test_a_short_need_can_name_the_card_that_makes_it(content: Content):
     hill = [c for c in made["stones"] if c.endswith("walk_hill")]   # a town card's copies sit beside each lane's own cards
     assert hill == shipped([], (DAY_TWENTY_NINE, [*(f"{x}_walk_hill" for x in ("n1", "n2", "g_field", "n3", "n5", "n7", "n6",
                                                  "n10", "n12", "n8", "n9", "n13", "g_road", "n14", "n15", "n23")), "walk_hill"]))
-    assert [c for c in made["stones"] if c not in hill] == shipped(["scavenge", "n1_scavenge", "n2_scavenge", "g_field_scavenge"], (DAY_FIVE, ["n3_scavenge"]),
+    lanes = ("n1", "n2", "g_field", "n3", "n5", "n7", "n6", "n10", "n12", "n8", "n9", "n13", "g_road", "n14", "n15", "n23")
+    assert [c for c in made["stones"] if c.endswith("walk_steam")] == shipped([], (DAY_THIRTY_NINE, [*(f"{x}_walk_steam" for x in lanes), "walk_steam"]))
+    walks = ("walk_hill", "walk_steam")
+    assert [c for c in made["stones"] if not c.endswith(walks)] == shipped(["scavenge", "n1_scavenge", "n2_scavenge", "g_field_scavenge"], (DAY_FIVE, ["n3_scavenge"]),
                                      (DAY_ELEVEN, ["n5_scavenge", "n7_scavenge", "n6_scavenge"]),
                                      (DAY_EIGHTEEN, ["n11_scavenge", "n10_scavenge", "n12_scavenge", "n8_scavenge", "n9_scavenge"]),
                                      (DAY_TWENTY_FIVE, ["pull_wall"]), (DAY_THIRTY_THREE, ["hill_stakes"]),
@@ -138,7 +149,8 @@ def test_a_short_need_can_name_the_card_that_makes_it(content: Content):
                                         (DAY_EIGHTEEN, ["n11_first_out", "n11_cut", "n10_cut", "n12_cut", "n8_cut", "n9_cut"]),
                                         (DAY_NINETEEN, ["n11_first_over"]))
     assert made["flint"] == shipped(["scavenge", "field_track"], (DAY_FIFTEEN, ["pull_beams"]), (DAY_SIXTEEN, ["shovel_road"]),
-                                   (DAY_THIRTY, ["clear_track"]), (DAY_THIRTY_SEVEN, ["bank_post", "dig_ore"]), (DAY_FORTY_FOUR, ["fire_shaft"]))
+                                   (DAY_THIRTY, ["clear_track"]), (DAY_THIRTY_SEVEN, ["bank_post", "dig_ore"]), (DAY_FORTY_FOUR, ["fire_shaft"]),
+                                   (DAY_FIFTY_ONE, ["quarry"]), (DAY_FIFTY_TWO, ["dig_hall"]))
     assert made["nails"] == ["scavenge"]
     assert made["warmth"] == []
 
@@ -170,7 +182,7 @@ def test_step_needs_glows_order_offers_and_carried_things_are_served(content: Co
         (DAY_TWELVE, ["sit_last_night"]), (DAY_SIXTEEN, ["try_stone"]), (DAY_NINETEEN, ["sit_road_end"]),
         (DAY_TWENTY_THREE, ["go_wallow"]), (DAY_TWENTY_FIVE, ["post_door"]), (DAY_TWENTY_SEVEN, ["sit_names"]), (DAY_TWENTY_NINE, ["first_run"]),
         (DAY_THIRTY, ["call_pack"]), (DAY_THIRTY_ONE, ["wake_ward"]), (DAY_THIRTY_THREE, ["open_ward"]), (DAY_THIRTY_SIX, ["wake_lift"]),
-        (DAY_THIRTY_EIGHT, ["into_gallery"]), (DAY_THIRTY_NINE, ["bind_forge"]), (DAY_FORTY_THREE, ["go_in_alone"]), (DAY_FORTY_FOUR, ["ask_old_man"]))
+        (DAY_THIRTY_EIGHT, ["into_gallery"]), (DAY_THIRTY_NINE, ["bind_forge"]), (DAY_FORTY_THREE, ["go_in_alone"]), (DAY_FORTY_FOUR, ["ask_old_man"]), (DAY_FORTY_FIVE, ["hold_shut"]), (DAY_FORTY_SIX, ["read_the_mark"]), (DAY_FIFTY, ["walk_the_line"]), (DAY_FIFTY_ONE, ["go_to_elder"]), (DAY_FIFTY_TWO, ["into_the_dig"]), (DAY_FIFTY_THREE, ["far_end"]))
     roots = next(c for c in content.order_cards if c.store == "roots")
     assert roots.offered_after is not None and (roots.offered_after.category, roots.offered_after.id) == ("action", "eating")
     assert next(c for c in content.order_cards if c.store == "dry_wood").offered_after is None
@@ -180,7 +192,7 @@ def test_step_needs_glows_order_offers_and_carried_things_are_served(content: Co
         (DAY_TWELVE, ["spoil_ring", "shaft_bound", "meat_below", "rack_kept", "crows_off", "crows_kept"]),
         (DAY_FIFTEEN, ["rack_sunned"]), (DAY_SIXTEEN, ["t_pack_clear"]), (DAY_TWENTY_TWO, ["t_still_step"]),
         (DAY_TWENTY_FIVE, ["t_boar_sounders"]), (DAY_THIRTY, ["t_mourner_step"]),
-        (DAY_THIRTY_SEVEN, ["t_crawler_step"]), (DAY_THIRTY_EIGHT, ["spellcraft_16_torch"]))
+        (DAY_THIRTY_SEVEN, ["t_crawler_step"]), (DAY_THIRTY_EIGHT, ["spellcraft_16_torch"]), (DAY_FIFTY_TWO, ["t_v8"]))
     authored = opening().camp
     assert content.camp is not None and authored is not None
     assert [lv.held for lv in content.camp.camp_levels] == [lv.held for lv in authored.levels]

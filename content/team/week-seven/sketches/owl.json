@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "face", "required": true, "text": ["the face,", "two discs"]},
+  {"kind": "study", "id": "foot", "required": true, "text": ["foot,", "from below"]},
+  {"kind": "label", "anchor": [300, 212], "text": ["face a dish"]},
+  {"kind": "label", "anchor": [372, 380], "text": ["wings folded,", "long"]},
+  {"kind": "label", "anchor": [300, 470], "text": ["ridge timber"]}
+]

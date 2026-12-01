@@ -139,6 +139,14 @@ const texts = (root: FakeEl | null | undefined, selector: string) => root?.query
   asks.update({ ...one, ledger: one.ledger.map((l) => ({ ...l, net_per_hour: l.net_per_hour * 2 })) });
   await settle();
   expect("asked again once a rate moved", ran.length, 4);
+  expect("the new run has landed: the figures stand undimmed", texts(root, ".ask-figures.stale"), []);
+  let land: (v: View) => void = () => undefined;
+  ctx.actions.dryRun = () => new Promise<View>((done) => { land = done; });   // one answer's run at a time: each lands in turn
+  asks.update({ ...one, ledger: one.ledger.map((l) => ({ ...l, net_per_hour: l.net_per_hour * 3 })) });
+  await settle();
+  expect("a rate moved and the run is pending: the old figures stand, dimmed", [texts(root, '[data-answer="hers"] .ask-figure').length > 0, root.querySelectorAll(".ask-figures.stale").length], [true, 2]);
+  for (let i = 0; i < 2; i++) { land(asksStep("asksone", 100).view); await settle(); }
+  expect("cleared once the run lands", root.querySelectorAll(".ask-figures.stale").length, 0);
   const bare = testContext();
   const none: Decision[][] = [];
   bare.ctx.actions.dryRun = (ds) => { none.push(ds); return Promise.resolve(null); };

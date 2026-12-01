@@ -1,11 +1,10 @@
 """Day forty-four's checks on its played routes (docs/design/weeks/week-seven-plan.md, items 2, 4, 5, 10, 11 and 12;
-verdicts.py): each push route plays from B30's visit to B31's, week seven's second chapter and the edge of written
-content; W5, W4, W6, W7 and A50 land before B31, with the three tries done; O-hammer and Lucy's two jobs are answered
-both ways across the routes; the tracker's lane is the one lane whose go-down card is held back; every chip shown has a
-cure; the babysitter ends level with the whenever player; and
-typical's save at day forty-three's end, written under the rules without day forty-four, loads under today's and plays on
-with nobody deciding. The bands and the rhythm are the readouts' and the shared band checks'. Ids only (CLAUDE.md,
-"Never spoil the owner")."""
+verdicts.py): each push route plays from B30's visit to B31's, week seven's second chapter; W5, W4, W6, W7 and A50 land
+before B31, with the three tries done; O-hammer and Lucy's two jobs are answered both ways across the routes; the
+tracker's lane is the one lane whose go-down card is held back; every chip shown has a cure; the babysitter ends level
+with the whenever player; and typical's save at day forty-three's end, written under the rules without day forty-four,
+loads under today's and plays on with nobody deciding. The bands and the rhythm are the readouts' and the shared band
+checks'. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
 from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Save, StoreValue, value, view

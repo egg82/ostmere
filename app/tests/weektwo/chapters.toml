@@ -187,3 +187,51 @@ beats = ["day_forty_four"]
 moves = "tests/weektwo/weekseven.py"
 play = "day_forty_four"
 push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fortyfive"
+days = ["week_seven/day_forty_five"]
+beats = ["day_forty_five"]
+moves = "tests/weektwo/weekseven.py"
+play = "day_forty_five"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fortysix"
+days = ["week_seven/day_forty_six"]
+beats = ["day_forty_six", "day_forty_nine_night"]
+moves = "tests/weektwo/weekseven.py"
+play = "day_forty_six"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fifty"
+days = ["week_eight/day_fifty"]
+beats = ["day_fifty"]
+moves = "tests/weektwo/weekeight.py"
+play = "day_fifty"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fiftyone"
+days = ["week_eight/day_fifty_one"]
+beats = ["day_fifty_one"]
+moves = "tests/weektwo/weekeight.py"
+play = "day_fifty_one"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fiftytwo"
+days = ["week_eight/day_fifty_two"]
+beats = ["day_fifty_two"]
+moves = "tests/weektwo/weekeight.py"
+play = "day_fifty_two"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fiftythree"
+days = ["week_eight/day_fifty_three"]
+beats = ["day_fifty_three", "day_fifty_six_night"]
+moves = "tests/weektwo/weekeight.py"
+play = "day_fifty_three"
+push = ["typical", "sharp", "whenever"]

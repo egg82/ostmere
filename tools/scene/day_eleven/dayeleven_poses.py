@@ -45,19 +45,24 @@ SPEAR = kit.Grade(sat=0.3, mul=(1.0, 1.0, 1.0), bright=1.6, contrast=1.2)
 """The spear lifted pale, so the shaft holds against the palisade's wood behind it at phone width."""
 
 
-def _child(facing: str, drop: int = 0) -> Image.Image:
+def _child(facing: str, drop: int = 0, who: int = CHILD) -> Image.Image:
     """One frame of the children's sheet (16 x 32 cells, eight children in a 4 x 2 block), upscaled; `drop` rows cut
     off the bottom with the rest moved down, as `kit.walker` sits a frame."""
-    x = (CHILD % 4) * 48 + 16
-    y = (CHILD // 4) * 128 + kit.SHEET_FACING[facing] * 32
+    x = (who % 4) * 48 + 16
+    y = (who // 4) * 128 + kit.SHEET_FACING[facing] * 32
     frame = kit.load(CHILDREN).crop((x, y, x + 16, y + 32 - drop))
     out = Image.new("RGBA", (16, 32))
     out.alpha_composite(frame, (0, drop))
     return kit.up(out)
 
 
+def kid(who: int, facing: str, feet: tuple[float, float], drop: int = 0) -> Image.Image:
+    """The children's sheet's child `who`, grimed and outlined as the camp's people are, on a spot."""
+    return outlined(drab(stand(_child(facing, drop, who), feet)))
+
+
 def _kid(facing: str, feet: tuple[float, float], drop: int = 0) -> Image.Image:
-    return outlined(drab(stand(_child(facing, drop), feet)))
+    return kid(CHILD, facing, feet, drop)
 
 
 def at_gate(who: str) -> Image.Image:

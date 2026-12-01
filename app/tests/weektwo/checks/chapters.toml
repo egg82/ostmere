@@ -190,3 +190,65 @@ nightly_only = ["fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfou
 readouts_in = { whenever = "fortyfour-whenever-b" }
 visits_in = "fortyfour-typical-b"
 edge_told = ["t_w5", "t_w7", "t_b31"]
+
+[[chapter]]
+name = "fortyfive"
+lands = ["B32"]
+hours = ["B31", "W8", "W9", "SL49", "W10", "A51", "B32"]
+cures_from = "B31"
+shards = ["fortyfive-sharp", "fortyfive-whenever", "fortyfive", "fortyfive-typical-b", "fortyfive-whenever-b"]
+nightly_only = ["fortyfive-sharp", "fortyfive", "fortyfive-typical-b", "fortyfive-whenever-b"]
+readouts_in = { whenever = "fortyfive-whenever-b" }
+visits_in = "fortyfive-typical-b"
+
+[[chapter]]
+name = "fortysix"
+lands = ["B33"]
+hours = ["B32", "W11", "SL50", "W12", "W13", "W14", "A52", "B33", "O-fog", "W15", "W16"]
+cures_from = "B32"
+shards = ["fortysix-sharp", "fortysix-whenever", "fortysix", "fortysix-typical-b", "fortysix-whenever-b"]
+nightly_only = ["fortysix-sharp", "fortysix", "fortysix-typical-b", "fortysix-whenever-b"]
+readouts_in = { whenever = "fortysix-whenever-b" }
+visits_in = "fortysix-typical-b"
+edge_told = ["t_w11", "t_b33", "t_w16"]
+
+[[chapter]]
+name = "fifty"
+lands = ["B34"]
+hours = ["W16", "V1", "SL51", "V2", "V3", "A53", "B34"]
+cures_from = "W16"
+shards = ["fifty-sharp", "fifty-whenever", "fifty", "fifty-typical-b", "fifty-whenever-b"]
+nightly_only = ["fifty-sharp", "fifty", "fifty-typical-b", "fifty-whenever-b"]
+readouts_in = { whenever = "fifty-whenever-b" }
+visits_in = "fifty-typical-b"
+
+[[chapter]]
+name = "fiftyone"
+lands = ["B35"]
+hours = ["B34", "V4", "V5", "SL52", "V6", "V7", "A54", "B35"]
+cures_from = "B34"
+shards = ["fiftyone-sharp", "fiftyone-whenever", "fiftyone", "fiftyone-typical-b", "fiftyone-whenever-b"]
+nightly_only = ["fiftyone-sharp", "fiftyone", "fiftyone-typical-b", "fiftyone-whenever-b"]
+readouts_in = { whenever = "fiftyone-whenever-b" }
+visits_in = "fiftyone-typical-b"
+
+[[chapter]]
+name = "fiftytwo"
+lands = ["B36"]
+hours = ["B35", "V8", "V9", "O-split", "V10", "V11", "SL53", "V12", "A55", "B36"]
+cures_from = "B35"
+shards = ["fiftytwo-sharp", "fiftytwo-whenever", "fiftytwo", "fiftytwo-typical-b", "fiftytwo-whenever-b"]
+nightly_only = ["fiftytwo-sharp", "fiftytwo", "fiftytwo-typical-b", "fiftytwo-whenever-b"]
+readouts_in = { whenever = "fiftytwo-whenever-b" }
+visits_in = "fiftytwo-typical-b"
+
+[[chapter]]
+name = "fiftythree"
+lands = ["B37"]
+hours = ["B36", "V13", "SL54", "V14", "SB-face", "O-price", "A56", "B37", "V15", "V16"]
+cures_from = "B36"
+shards = ["fiftythree-sharp", "fiftythree-whenever", "fiftythree", "fiftythree-typical-b", "fiftythree-whenever-b"]
+nightly_only = ["fiftythree-sharp", "fiftythree", "fiftythree-typical-b", "fiftythree-whenever-b"]
+readouts_in = { whenever = "fiftythree-whenever-b" }
+visits_in = "fiftythree-typical-b"
+edge_told = ["t_v13", "t_b37", "t_v16"]

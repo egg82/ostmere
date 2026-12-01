@@ -8,5 +8,6 @@ days = [
   "week_four/day_twenty_two", "week_four/day_twenty_three", "week_four/day_twenty_five", "week_four/day_twenty_seven",
   "week_five/day_twenty_nine", "week_five/day_thirty", "week_five/day_thirty_one", "week_five/day_thirty_three",
   "week_six/day_thirty_six", "week_six/day_thirty_seven", "week_six/day_thirty_eight", "week_six/day_thirty_nine",
-  "week_seven/day_forty_three", "week_seven/day_forty_four",
+  "week_seven/day_forty_three", "week_seven/day_forty_four", "week_seven/day_forty_five", "week_seven/day_forty_six",
+  "week_eight/day_fifty", "week_eight/day_fifty_one", "week_eight/day_fifty_two", "week_eight/day_fifty_three",
 ]

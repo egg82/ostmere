@@ -88,6 +88,11 @@ export class Asks implements Part {
     if (this.ctx.lines().some((l) => keys.has(l.key))) this.ctx.arrivals.arrive(this.slot, "chip", `offer:${offer}`);
   }
 
+  private shown(view: View, offer: string): [ReadonlyMap<string, string[]>, boolean] {
+    const { figures, stale } = this.runs.figures(view, offer);
+    return [figures, stale];
+  }
+
   private drawFront(view: View, offer: string | null): void {
     if (this.front?.offer !== offer) {
       this.front?.glow.used();
@@ -100,7 +105,7 @@ export class Asks implements Part {
         this.front.glow.update(true);   // after the arrival has held the slot: the glow comes when it shows
       }
     }
-    if (this.front) this.front.ask.refresh(view, this.runs.figures(view, this.front.offer));
+    if (this.front) this.front.ask.refresh(view, ...this.shown(view, this.front.offer));
   }
 
   private openList(): void {
@@ -114,7 +119,7 @@ export class Asks implements Part {
     for (const id of open) next.set(id, this.listed.get(id) ?? askNode(this.ctx, id));
     this.listed = next;
     this.sheetList.replaceChildren(...[...next.values()].map((a) => a.node));
-    for (const [id, ask] of next) ask.refresh(view, this.runs.figures(view, id));
+    for (const [id, ask] of next) ask.refresh(view, ...this.shown(view, id));
     if (open.length === 0) this.sheet.close();
   }
 }

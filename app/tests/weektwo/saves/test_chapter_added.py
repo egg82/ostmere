@@ -26,7 +26,10 @@ REPO = keys.APP.parent
 COPIED = ("app/ashfall_app", "app/tests", "app/tools", "app/client/src/game", "content/beats.yaml")
 SKIPPED = shutil.ignore_patterns("__pycache__", "captured", "build", "node_modules")
 ADDED = "zz"
-ADDED_DAY = "week_eight/day_zz"
+ADDED_DAY = "week_zz/day_zz"
+ADDED_MOVES_FILE = "tests/weektwo/weekzz.py"
+LAST = keys.ROWS[-1]
+"""The last chapter today, which ADDED follows."""
 ADDED_TOML = """version = 1
 end_feature = "zz_end"
 
@@ -51,7 +54,8 @@ store_zz_clock = "x"
 """
 """A chapter far past every play: a hidden store, a trigger and its end feature, all new ids, placed before the closing
 chapters, so the trigger and store lists of the shipped rules gain an entry in the middle."""
-ADDED_MOVES = "from tests.weektwo.weekseven import day_forty_four\n\n\ndef day_zz(name: str):\n    return day_forty_four(name)\n"
+ADDED_MOVES = (f"from {str(LAST['moves']).removesuffix('.py').replace('/', '.')} import {LAST['play']}\n\n\n"
+               f"def day_zz(name: str):\n    return {LAST['play']}(name)\n")
 
 
 def rewrite(path: Path, old: str, new: str) -> None:
@@ -74,20 +78,21 @@ def add_chapter(tree: Path) -> list[str]:
     days = app / "ashfall_app/rules/days"
     (days / ADDED_DAY).parent.mkdir()
     (days / f"{ADDED_DAY}.toml").write_text(ADDED_TOML)
-    rewrite(days / "order.toml", '"week_seven/day_forty_four",\n]', f'"week_seven/day_forty_four",\n  "{ADDED_DAY}",\n]')
-    (app / "tests/weektwo/weekeight.py").write_text(ADDED_MOVES)
+    last_day = LAST["days"][-1]
+    rewrite(days / "order.toml", f'"{last_day}",\n]', f'"{last_day}",\n  "{ADDED_DAY}",\n]')
+    (app / ADDED_MOVES_FILE).write_text(ADDED_MOVES)
     with (app / keys.REGISTRY).open("a") as f:
         f.write(f'\n[[chapter]]\nname = "{ADDED}"\ndays = ["{ADDED_DAY}"]\nbeats = ["day_zz"]\n'
-                f'moves = "tests/weektwo/weekeight.py"\nplay = "day_zz"\npush = ["typical", "sharp", "whenever"]\n')
+                f'moves = "{ADDED_MOVES_FILE}"\nplay = "day_zz"\npush = ["typical", "sharp", "whenever"]\n')
     beats = tree / keys.BEATS
     rewrite(beats, "\n# The side layer:", "\nday_zz:\n  - {id: ZZ1, kind: beat, region: R1, target_day: 47, visit: 47a}\n"
             "\n# The side layer:")
     rewrite(beats, "gate: {hours_after: {beat: B30, hours: 20}}}\n",
             "gate: {hours_after: {beat: B30, hours: 20}}}\n  - {id: SL99, kind: find, chapter: day_zz, thread: th-town}\n")
-    rewrite(beats, "{id: B32, region: R3, target_day: 46, weekly: false, gate: {beat: B31},",
-            "{id: B32, region: R3, target_day: 46, weekly: false, gate: {beat: ZZ1},")
+    rewrite(beats, "{id: B38, region: R4, target_day: 57, weekly: false, gate: {all: [{region_days: {region: R4, days: 1}}, {beat: B37}]},",
+            "{id: B38, region: R4, target_day: 57, weekly: false, gate: {all: [{region_days: {region: R4, days: 1}}, {beat: ZZ1}]},")
     return [f"app/ashfall_app/rules/days/{ADDED_DAY}.toml", "app/ashfall_app/rules/days/order.toml",
-            "app/tests/weektwo/weekeight.py", f"app/{keys.REGISTRY}", keys.BEATS]
+            f"app/{ADDED_MOVES_FILE}", f"app/{keys.REGISTRY}", keys.BEATS]
 
 
 def snap(tree: Path) -> Snap:
@@ -137,7 +142,7 @@ def test_a_chapter_added_at_the_end_leaves_every_earlier_key_alone(base: Snap, a
 
 
 def test_editing_a_chapter_re_keys_it_and_every_one_after(base: Snap, added_and_edited: Snap):
-    assert moved(base, added_and_edited) == ["fortythree", "fortyfour", ADDED]
+    assert moved(base, added_and_edited) == [*keys.ORDER[keys.ORDER.index("fortythree"):], ADDED]
 
 
 def test_the_plan_plays_only_the_added_chapter(base: Snap, added: tuple[Snap, list[str]], added_and_edited: Snap):
@@ -186,7 +191,7 @@ PLAYED_S = 40 * 60
 
 @pytest.fixture(scope="module")
 def plays() -> tuple[Rules, Player, Player]:
-    """The opening's player under the rules without day forty-four and under today's, the same span."""
+    """The opening's player under the rules without the last day and under today's, the same span."""
     old = to_rules(load_opening(OPENING, (*DAYS[:-1], *CLOSING)))
     before, now = Player(old), Player(rules3())
     before.play(PLAYED_S)

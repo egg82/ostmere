@@ -10,8 +10,8 @@ import type { PartContext } from "../part";
 export interface AskNode {
   readonly node: HTMLElement;
   /** Draw what changes while the ask waits: who asks (a label that moves on), each answer's cost from the view, and
-   * the figures each answer moves (undefined while its dry run has not answered). */
-  refresh(view: View, figures: ReadonlyMap<string, string[]>): void;
+   * the figures each answer moves (undefined while its dry run has not answered), dimmed while `stale`. */
+  refresh(view: View, figures: ReadonlyMap<string, string[]>, stale: boolean): void;
 }
 
 /** A person's face: the first letter of the name, in the lane's hue (an ask's, and the Town view's rows). */
@@ -46,7 +46,7 @@ export function askNode(ctx: PartContext, offer: string): AskNode {
   for (const key of [info?.waiting_key, info?.expiry_key, info?.permanence_key]) if (key) facts.append(el("span", "ask-fact", catalog.label(key)));
   facts.hidden = facts.childElementCount === 0;
   node.append(who, el("p", "ask-text", catalog.label(info?.text_key)), cause, answers, facts);
-  const refresh = (view: View, figures: ReadonlyMap<string, string[]>): void => {
+  const refresh = (view: View, figures: ReadonlyMap<string, string[]>, stale: boolean): void => {
     if (info) drawWho(ctx, who, view, info);
     const led = info ? askCause(catalog, info) : null;
     setText(cause, led ?? "");
@@ -58,6 +58,7 @@ export function askNode(ctx: PartContext, offer: string): AskNode {
       const moved = figures.get(answer) ?? [];
       row.figures.replaceChildren(...moved.map((f) => el("span", "ask-figure", f)));
       row.figures.hidden = moved.length === 0;
+      row.figures.classList.toggle("stale", stale);
     }
   };
   return { node, refresh };

@@ -74,7 +74,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_pull_beams" },
   { unlock_kind = "card", id = "n6_pull_beams" },
   { unlock_kind = "card", id = "n7_pull_beams" },
-  { unlock_kind = "card", id = "g_field_pull_beams" },
 ]
 
 # P2, the week's joint project on the hands: eight stages, each the same take (a card's inputs are one per stage), so
@@ -239,8 +238,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_reap" },
   { unlock_kind = "card", id = "n6_reap" },
   { unlock_kind = "card", id = "n7_reap" },
-  { unlock_kind = "card", id = "g_field_reap" },
-  { unlock_kind = "card", id = "g_hearth_reap" },
   { unlock_kind = "card", id = "barley_stew" },
 ]
 
@@ -378,7 +375,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_barley_stew" },
   { unlock_kind = "card", id = "n6_barley_stew" },
   { unlock_kind = "card", id = "n7_barley_stew" },
-  { unlock_kind = "card", id = "g_hearth_barley_stew" },
 ]
 
 # ---------- T1: night 15, the frost ----------
@@ -477,7 +473,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_cover_beds" },
   { unlock_kind = "card", id = "n6_cover_beds" },
   { unlock_kind = "card", id = "n7_cover_beds" },
-  { unlock_kind = "card", id = "g_hearth_cover_beds" },
 ]
 
 # "When frosted, {n3} covers the beds": its `when` the chip's. Offered for the Clear's first showing only: the frost comes
@@ -741,7 +736,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_stack_cordwood" },
   { unlock_kind = "card", id = "n6_stack_cordwood" },
   { unlock_kind = "card", id = "n7_stack_cordwood" },
-  { unlock_kind = "card", id = "g_field_stack_cordwood" },
 ]
 
 # Its cap is the last reach.

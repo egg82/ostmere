@@ -17,23 +17,26 @@ import pytest
 
 from tests.weektwo import keys
 from tests.weektwo.checks import chapter_checks
-from tests.weektwo.saves.test_chapter_added import ADDED, add_chapter, copy_tree, snap
+from tests.weektwo.saves.test_chapter_added import ADDED, ADDED_DAY, ADDED_MOVES_FILE, add_chapter, copy_tree, snap
 from tools import weektwo_shards
 from tools.pr_plan import Snap
 
+LAST = keys.ORDER[-1]
+LAST_STOP = str(chapter_checks.row(LAST)["hours"][-1])
+"""The last chapter today and the beat it stops at."""
 ROW = f"""
 [[chapter]]
 name = "{ADDED}"
 lands = ["ZZ1"]
-hours = ["B31", "ZZ1"]
-cures_from = "B31"
+hours = ["{LAST_STOP}", "ZZ1"]
+cures_from = "{LAST_STOP}"
 shards = ["{ADDED}-sharp", "{ADDED}-whenever", "{ADDED}", "{ADDED}-typical-b", "{ADDED}-whenever-b"]
 nightly_only = ["{ADDED}-sharp", "{ADDED}", "{ADDED}-typical-b", "{ADDED}-whenever-b"]
 readouts_in = {{ whenever = "{ADDED}-whenever-b" }}
 visits_in = "{ADDED}-typical-b"
 edge_told = ["t_zz"]
 """
-MODULE_PATH = f"tests/weektwo/chapters/weekeight/test_weektwo_{ADDED}.py"
+MODULE_PATH = f"tests/weektwo/chapters/weekzz/test_weektwo_{ADDED}.py"
 MODULE = f'''import pytest
 
 from tests.weektwo.verdicts import PUSH
@@ -46,7 +49,7 @@ def test_the_route_plays_it({ADDED}_route):
     assert {ADDED}_route
 
 
-def test_its_cures(rebased_fortyfour, {ADDED}_cures, two_am_{ADDED}_run, {ADDED}_counts):
+def test_its_cures(rebased_{LAST}, {ADDED}_cures, two_am_{ADDED}_run, {ADDED}_counts):
     assert {ADDED}_cures == []
 '''
 """What a chapter's own test module reads: its route, cures, 2 AM pair and counts fixtures, and the chapter before's
@@ -136,8 +139,8 @@ OWN = [f"{ADDED}-sharp", f"{ADDED}-whenever", f"{ADDED}", f"{ADDED}-typical-b", 
 def test_adding_a_chapter_and_its_checks_changes_only_its_own_files(added: tuple[Path, list[str]], base: Snap, now: Snap,
                                                                     collected: dict[str, Any]):
     _, files = added
-    assert sorted(files) == sorted([f"app/ashfall_app/rules/days/week_eight/day_{ADDED}.toml",
-                                    "app/ashfall_app/rules/days/order.toml", "app/tests/weektwo/weekeight.py",
+    assert sorted(files) == sorted([f"app/ashfall_app/rules/days/{ADDED_DAY}.toml",
+                                    "app/ashfall_app/rules/days/order.toml", f"app/{ADDED_MOVES_FILE}",
                                     f"app/{keys.REGISTRY}", keys.BEATS, chapter_checks.TABLE_PATH, f"app/{MODULE_PATH}"])
     assert now.checks == base.checks, "a module the week-two tests import changed"
     assert [c for c in now.checked if base.checked.get(c) != now.checked[c]] == [ADDED]

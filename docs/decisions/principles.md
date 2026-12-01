@@ -53,7 +53,9 @@ feeling they must babysit it, staying up at 2 AM for a timer to set up the next 
   early mention points at the setting, shown once whether or not it is taken (`design/reminders.md`). A **hands-free
   notice**, for a player steering by hand: one notification when a long task the player gave the hands is done
   and nothing they planned follows (owner, 2026-11-16), never mentioned or offered, only found in Settings. And a
-  digest of story moments. Never a daily one, a badge, or any other message that something is waiting.
+  **story notice**: one notification when the wait line's countdown reaches zero and the new thing lands, if it brings
+  a line or something the player sees while the player is away; none after it until they return; it names nothing
+  (`design/reminders.md`, "The story notice"). Never a daily one, a badge, or any other message that something is waiting.
 - **Make what is already there tappable before adding words.** A way to reach more (a breakdown, the total a bonus
   feeds, what a job does) is the existing figure or line made tappable and marked tappable the way the screen's
   other tappable words are, not a new line or label beside it. Something new goes on screen only when nothing

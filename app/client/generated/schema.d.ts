@@ -2048,6 +2048,8 @@ export interface components {
             stamps: components["schemas"]["StampChange"][];
             /** Over */
             over: string | null;
+            /** Walks */
+            walks: string[];
         };
         /**
          * Prestige
