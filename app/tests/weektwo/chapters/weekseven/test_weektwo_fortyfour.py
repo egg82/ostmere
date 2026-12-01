@@ -2,62 +2,27 @@
 verdicts.py): each push route plays from B30's visit to B31's, week seven's second chapter and the edge of written
 content; W5, W4, W6, W7 and A50 land before B31, with the three tries done; O-hammer and Lucy's two jobs are answered
 both ways across the routes; the tracker's lane is the one lane whose go-down card is held back; every chip shown has a
-cure; the babysitter ends level with the whenever player; past B31 nothing in the content tells another moment; and
+cure; the babysitter ends level with the whenever player; and
 typical's save at day forty-three's end, written under the rules without day forty-four, loads under today's and plays on
 with nobody deciding. The bands and the rhythm are the readouts' and the shared band checks'. Ids only (CLAUDE.md,
 "Never spoil the owner")."""
-from functools import cache
-
 import pytest
 
-from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Rules, Save, StoreValue, TriggerId, advance, value, view
+from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Save, StoreValue, value, view
 from ashfall_app.engine.loop.work import completions
-from ashfall_app.rules.schema import load_opening
 from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.dayone.player.policy import cards
 from tests.weekfive.reads import cast_lane
-from tests.weekone import verdicts as v1
-from tests.weektwo import verdicts
 from tests.weektwo import weekseven as w7
-from tests.weektwo.chapters.weekseven.pastedge import PastEdge
 from tests.weektwo.rebased import Rebased, fired, rules43
 from tests.weektwo.routes import FORTY_FOUR_PUSH_ROUTES
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Route = tuple[str, DayTwoPlayer]
-PAST_EDGE_S = 3 * 24 * 3600
-"""How long past a save the edge check plays on with nobody deciding: short of the next season's turn at 1176 h."""
 ONE_OFFS = {"j_deep_rope_yes": w7.DEEP_ROPE, "j_forge_hood_yes": w7.FORGE_HOOD}
-
-
-@cache
-def told() -> frozenset[TriggerId]:
-    """The content's triggers whose outcome tells a moment (a story line)."""
-    o = load_opening()
-    return frozenset(TriggerId(t.id) for t in o.triggers if any(o.line_kinds.get(k) == "story" for k in t.outcome.line_keys))
-
-
-def told_between(before: Save, after: Save, rules: Rules) -> set[str]:
-    """The triggers that tell a moment, fired between two saves of one play under `rules`."""
-    ids = [t.id for t in rules.triggers]
-    return {str(i) for i, a, b in zip(ids, before.fired, after.fired) if b and not a and i in told()}
-
-
-EDGE_SLICES, EDGE_SHARD = 3, "fortyfour-typical-c"
-"""The edge check's span in slices, one test each (the whole span in one test outran pytest's ceiling on CI), in a shard
-of their own: beside the chapter's other typical tests, about 19 minutes together on nightly 46532153480's figures,
-against the 12 a job is planned to (tools/saves_plan.py TARGET_S)."""
-_edges: dict[int, tuple[DayTwoPlayer, PastEdge]] = {}
-
-
-def past_edge(p: DayTwoPlayer) -> PastEdge:
-    """`p`'s last save played on PAST_EDGE_S with nobody deciding, in EDGE_SLICES slices the slice tests of one play share."""
-    if id(p) not in _edges:
-        _edges[id(p)] = (p, PastEdge(p.save, lambda s, t: advance(s, p.rules, t), PAST_EDGE_S, EDGE_SLICES))
-    return _edges[id(p)][1]
 
 
 def answered(p: DayTwoPlayer, offer: str) -> str | None:
@@ -138,19 +103,6 @@ def test_the_lanes_sent_walk_with_the_hands(fortyfour_route: Route):
     sent = [lane for _, lanes in w7.SENT if (lane := lanes.get(name)) is not None]
     assert sent and completions(p.save, p.rules, w7.WALK_DEEP) >= 1, name
     assert [lane for lane in sent if completions(p.save, p.rules, CardId(f"{lane}_go_down")) < 1] == [], name
-
-
-@pytest.mark.weektwo_shard(EDGE_SHARD)
-@pytest.mark.parametrize("edge_slice", range(1, EDGE_SLICES + 1))
-@pytest.mark.parametrize("fortyfour_route", ["typical"], indirect=True)
-def test_nothing_past_b31_tells_another_moment(fortyfour_route: Route, edge_slice: int):
-    """Played on three days from B31's visit with nobody deciding, no trigger with a story line fires: the end card is the
-    last thing written. One slice of the three days a test (past_edge). The control, read from the route's own play with
-    no second play-on: between B30's visit and B31's the same reading tells day forty-four's moments."""
-    _, p = fortyfour_route
-    edge = past_edge(p)
-    assert told_between(edge.end(edge_slice - 1), edge.end(edge_slice), p.rules) == set(), edge_slice
-    assert {"t_w5", "t_w7", "t_b31"} <= told_between(v1.exit_save(p, verdicts.FORTY_THREE), p.save, p.rules)
 
 
 def test_every_chip_shown_in_day_forty_four_has_a_cure(fortyfour_cures: list[str]):

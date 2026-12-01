@@ -11,7 +11,8 @@ or rebased save, which only the full run writes. WEEKTWO_SLICE=smoke runs the te
 WEEKTWO_FILES=<repo-relative path>[,...] adds every test of those week-two test files to a slice.
 Run from app/: python -m tools.weektwo_shards --check   exits 1 unless each week-two playthrough test is selected by
                                                         exactly one shard, so a chapter added to routes.CHAPTERS fails
-                                                        CI until a shard names it; then prints `matrix=<json>`, the
+                                                        CI until its row of tests/weektwo/checks/chapters.toml
+                                                        names its shards; then prints `matrix=<json>`, the
                                                         shard names, which CI's `shards-cover` hands the week-two job.
                                                         One collection places every test (`Placer`) by the same
                                                         `shard_of` the conftest applies under WEEKTWO_SHARD, so the
@@ -26,84 +27,25 @@ from pathlib import Path
 
 import pytest
 
+from tests.weektwo.checks import chapter_checks
+from tests.weektwo.checks.chapter_checks import EDGE, EDGE_C
+from tests.weektwo.keys import ORDER
+
 NO_PLAY = "no-play"
-SHARDS: dict[str, frozenset[str]] = {
-    "eight": frozenset({"eight", NO_PLAY}),
-    "nine": frozenset({"nine"}),
-    "eleven": frozenset({"eleven"}),
-    "twelve-typical": frozenset({"twelve-typical"}),
-    "twelve": frozenset({"twelve"}),
-    "fifteen": frozenset({"fifteen"}),
-    "sixteen": frozenset({"sixteen"}),
-    "eighteen": frozenset({"eighteen"}),
-    "nineteen": frozenset({"nineteen"}),
-    "twentytwo": frozenset({"twentytwo"}),
-    "twentythree": frozenset({"twentythree"}),
-    "twentyfive-sharp": frozenset({"twentyfive-sharp"}),
-    "twentyfive-whenever": frozenset({"twentyfive-whenever"}),
-    "twentyfive": frozenset({"twentyfive"}),
-    "twentyseven-sharp": frozenset({"twentyseven-sharp"}),
-    "twentyseven-whenever": frozenset({"twentyseven-whenever"}),
-    "twentyseven": frozenset({"twentyseven"}),
-    "twentynine-sharp": frozenset({"twentynine-sharp"}),
-    "twentynine-whenever": frozenset({"twentynine-whenever"}),
-    "twentynine": frozenset({"twentynine"}),
-    "thirty-sharp": frozenset({"thirty-sharp"}),
-    "thirty-whenever": frozenset({"thirty-whenever"}),
-    "thirty": frozenset({"thirty"}),
-    "thirtyone-sharp": frozenset({"thirtyone-sharp"}),
-    "thirtyone-whenever": frozenset({"thirtyone-whenever"}),
-    "thirtyone": frozenset({"thirtyone"}),
-    "thirtythree-sharp": frozenset({"thirtythree-sharp"}),
-    "thirtythree-whenever": frozenset({"thirtythree-whenever"}),
-    "thirtythree": frozenset({"thirtythree"}),
-    "thirtythree-typical-b": frozenset({"thirtythree-typical-b"}),
-    "thirtythree-whenever-b": frozenset({"thirtythree-whenever-b"}),
-    "thirtysix-sharp": frozenset({"thirtysix-sharp"}),
-    "thirtysix-whenever": frozenset({"thirtysix-whenever"}),
-    "thirtysix": frozenset({"thirtysix"}),
-    "thirtysix-typical-b": frozenset({"thirtysix-typical-b"}),
-    "thirtysix-whenever-b": frozenset({"thirtysix-whenever-b"}),
-    "thirtyseven-sharp": frozenset({"thirtyseven-sharp"}),
-    "thirtyseven-whenever": frozenset({"thirtyseven-whenever"}),
-    "thirtyseven": frozenset({"thirtyseven"}),
-    "thirtyseven-typical-b": frozenset({"thirtyseven-typical-b"}),
-    "thirtyseven-whenever-b": frozenset({"thirtyseven-whenever-b"}),
-    "thirtyeight-sharp": frozenset({"thirtyeight-sharp"}),
-    "thirtyeight-whenever": frozenset({"thirtyeight-whenever"}),
-    "thirtyeight": frozenset({"thirtyeight"}),
-    "thirtyeight-typical-b": frozenset({"thirtyeight-typical-b"}),
-    "thirtyeight-whenever-b": frozenset({"thirtyeight-whenever-b"}),
-    "thirtynine-sharp": frozenset({"thirtynine-sharp"}),
-    "thirtynine-whenever": frozenset({"thirtynine-whenever"}),
-    "thirtynine": frozenset({"thirtynine"}),
-    "thirtynine-typical-b": frozenset({"thirtynine-typical-b"}),
-    "thirtynine-whenever-b": frozenset({"thirtynine-whenever-b"}),
-    "fortythree-sharp": frozenset({"fortythree-sharp"}),
-    "fortythree-whenever": frozenset({"fortythree-whenever"}),
-    "fortythree": frozenset({"fortythree"}),
-    "fortythree-typical-b": frozenset({"fortythree-typical-b"}),
-    "fortythree-whenever-b": frozenset({"fortythree-whenever-b"}),
-    "fortyfour-sharp": frozenset({"fortyfour-sharp"}),
-    "fortyfour-whenever": frozenset({"fortyfour-whenever"}),
-    "fortyfour": frozenset({"fortyfour"}),
-    "fortyfour-typical-b": frozenset({"fortyfour-typical-b"}),
-    "fortyfour-typical-c": frozenset({"fortyfour-typical-c"}),
-    "fortyfour-whenever-b": frozenset({"fortyfour-whenever-b"}),
-    "makers-typical": frozenset({"makers-typical"}),
-    "makers-sharp": frozenset({"makers-sharp"}),
-    "makers-whenever": frozenset({"makers-whenever"}),
-}
-NIGHTLY_ONLY = frozenset({"twentyfive-sharp", "twentyfive", "twentyseven-sharp", "twentyseven", "twentynine-sharp",
-                          "twentynine", "thirty-sharp", "thirty", "thirtyone-sharp",
-                          "thirtyone", "thirtythree-sharp", "thirtythree", "thirtythree-typical-b", "thirtythree-whenever-b",
-                          "thirtysix-sharp", "thirtysix", "thirtysix-typical-b", "thirtysix-whenever-b",
-                          "thirtyseven-sharp", "thirtyseven", "thirtyseven-typical-b", "thirtyseven-whenever-b",
-                          "thirtyeight-sharp", "thirtyeight", "thirtyeight-typical-b", "thirtyeight-whenever-b",
-                          "thirtynine-sharp", "thirtynine", "thirtynine-typical-b", "thirtynine-whenever-b",
-                          "fortythree-sharp", "fortythree", "fortythree-typical-b", "fortythree-whenever-b",
-                          "fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-typical-c",
-                          "fortyfour-whenever-b"})
+WHOLE_GAME_SHARDS = ("makers-typical", "makers-sharp", "makers-whenever")
+NO_PLAY_SHARD = "eight"
+"""The shard that also runs the week-two tests reading no play."""
+
+
+def chapter_shards() -> dict[str, frozenset[str]]:
+    """Each chapter's shards from its row of tests/weektwo/checks/chapters.toml, each holding its own name, and the edge
+    chapter's EDGE_C, in chapter order."""
+    names = [s for c in ORDER[1:] for s in (*chapter_checks.row(c)["shards"], *([EDGE_C] if c == EDGE else []))]
+    return {s: frozenset({s, NO_PLAY} if s == NO_PLAY_SHARD else {s}) for s in names}
+
+
+SHARDS: dict[str, frozenset[str]] = {**chapter_shards(), **{s: frozenset({s}) for s in WHOLE_GAME_SHARDS}}
+NIGHTLY_ONLY = frozenset({EDGE_C, *(str(s) for c in ORDER[1:] for s in chapter_checks.row(c).get("nightly_only", ()))})
 """The shards a pull request's slice does not play: the shard's wall time, as the last nightly measured it, plus the slice
 job's 26 s of setup and 10% margin, is over `playthrough-slice`'s 6 minutes. A shard's wall time is the SUM of the builds
 and heavy calls of its longest xdist loadgroup (`--dist loadgroup` puts every test of one play in one worker, one after
@@ -115,11 +57,11 @@ twenty-nine's, day thirty's, day thirty-one's and day thirty-three's are the sam
 thirty-three's typical shard took 1598 s (the day-thirty-three checks 538 s, the three readouts about 850 s, each play built once at about 335 s) and timed out at 30 minutes
 on a slow runner, so its goals walk, which builds the play, and its pacing and visit readouts are in `thirtythree-typical-b`; its whenever shard took 1165 s, its goals walk and readouts in `thirtythree-whenever-b`. A test's setup counts toward pytest's 600 s ceiling; a full run reads each chapter's own saved end (tests/weektwo/routes.py `own_end`), so a -b shard's readouts pay no build. Day thirty-six's,
 thirty-seven's, thirty-eight's, thirty-nine's, forty-three's and forty-four's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
-written content; day forty-four's three-day edge check has `fortyfour-typical-c` to itself (about 8 minutes on nightly
-46532153480's figures, against 19 beside the chapter's other typical tests). The nightly
+written content; the edge chapter's three-day past-edge check has EDGE_C to itself (day forty-four's took about 8 minutes on
+nightly 46532153480's figures, against 19 beside the chapter's other typical tests). The nightly
 plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
-WHOLE_GAME = frozenset({"makers-typical", "makers-sharp", "makers-whenever"})
+WHOLE_GAME = frozenset(WHOLE_GAME_SHARDS)
 """The shards whose readouts read the whole game, not one chapter: a pull request's smoke plan plays them from the start where
 the change is one every chapter reads (tools/pr_plan.py `whole_game`, CI's `playthrough-whole-game`, one job per shard),
 since no chapter's slice does. They play from the start because the base's saved ends are older than the change, so a play

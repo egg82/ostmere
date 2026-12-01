@@ -120,7 +120,7 @@ def derived_and_checks() -> tuple[dict[str, str], str]:
 
 CHECKS_ONLY: dict[str, set[str]] = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
                "tests/weektwo/report.py": set(), "tests/weektwo/pacing.py": set(),
-               "tests/weektwo/chapters/weekseven/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
+               "tests/weektwo/checks/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
                "tests/daytwo/checks/checks.py": {"readings", "rebased"}, "tests/weekfive/spans.py": set()}
 """A check or readout, and the derived files (keys.derived) it re-derives: the readings and the rebased saves are written
 by what verdicts.py imports, and the rebased replay also by rebased.py."""

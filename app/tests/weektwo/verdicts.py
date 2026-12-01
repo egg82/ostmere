@@ -7,7 +7,8 @@ week three's first, which plays on from day twelve's end. Each takes day eight u
 and numbers only (CLAUDE.md, "Never spoil the owner")."""
 import os
 from collections import Counter
-from functools import cache
+from collections.abc import Callable
+from functools import cache, partial
 
 from ashfall_app.engine import Save, SetQueue, TapCard, Verb
 from tests.daythree.play import content as c3
@@ -22,45 +23,24 @@ from tests.dayone.absence import daily
 from tests.dayone.pacing.parity import Measured, Present, replay_pair
 from tests.weekone import verdicts as v1
 from tests.weektwo import content as w2
-from tests.weektwo import counters, ends
-from tests.weektwo import weekfive as w5
-from tests.weektwo import weekfour as w4
-from tests.weektwo import weeksix as w6
-from tests.weektwo import weekseven as w7
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
+from tests.weektwo import counters, ends, keys, routes
+from tests.weektwo.checks import chapter_checks
 
-EIGHT = w2.day_eight("typical")
-"""The chapter's span: its start and stop beats are the same on every route."""
-NINE = w2.day_nine("typical")
-ELEVEN = w2.day_eleven("typical")
-TWELVE = w2.day_twelve("typical")
-FIFTEEN = w2.day_fifteen("typical")
-SIXTEEN = w2.day_sixteen("typical")
-EIGHTEEN = w2.day_eighteen("typical")
-NINETEEN = w2.day_nineteen("typical")
-TWENTYTWO = w4.day_twenty_two("typical")
-TWENTYTHREE = w4.day_twenty_three("typical")
-TWENTYFIVE = w4.day_twenty_five("typical")
-TWENTYSEVEN = w4.day_twenty_seven("typical")
-TWENTYNINE = w5.day_twenty_nine("typical")
-THIRTY = w5.day_thirty("typical")
-THIRTY_ONE = w5.day_thirty_one("typical")
-THIRTY_THREE = w5.day_thirty_three("typical")
-THIRTY_SIX = w6.day_thirty_six("typical")
-THIRTY_SEVEN = w6.day_thirty_seven("typical")
-THIRTY_EIGHT = w6.day_thirty_eight("typical")
-THIRTY_NINE = w6.day_thirty_nine("typical")
-FORTY_THREE = w7.day_forty_three("typical")
-FORTY_FOUR = w7.day_forty_four("typical")
-BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",), TWELVE.start: ("B12",),
-         FIFTEEN.start: ("B14",), SIXTEEN.start: ("B15",), EIGHTEEN.start: ("B16",),
-         NINETEEN.start: ("B17",), TWENTYTWO.start: ("B18", "B19"),
-         TWENTYTHREE.start: ("B20",), TWENTYFIVE.start: ("B21",), TWENTYSEVEN.start: (),
-         TWENTYNINE.start: ("B22",), THIRTY.start: ("B23",), THIRTY_ONE.start: ("B24",),
-         THIRTY_THREE.start: ("B25",), THIRTY_SIX.start: ("B26",),
-         THIRTY_SEVEN.start: ("B27",), THIRTY_EIGHT.start: ("B28",),
-         THIRTY_NINE.start: ("B29",), FORTY_THREE.start: ("B30",), FORTY_FOUR.start: ("B31",)}
-"""The spine beats each chapter lands, by the beat it starts at, each held to its band."""
+CHAPTERS: dict[str, Later] = {c: routes.DAYS[c]("typical") for c in routes.CHAPTERS}
+"""Each chapter's span: its start and stop beats are the same on every route."""
+PLAYS: dict[str, Callable[..., DayTwoPlayer]] = {c: partial(routes.from_saved, c) for c in routes.CHAPTERS}
+"""Each chapter's play by route (and seed); the typical one is the one its counting reads."""
+PUSH = {str(r["name"]): tuple(str(x) for x in r["push"]) for r in keys.ROWS[1:]}
+"""The routes each chapter plays on a push (tests/weektwo/chapters.toml)."""
+BEATS = {CHAPTERS[c].start: chapter_checks.lands(c) for c in CHAPTERS}
+"""The spine beats each chapter lands, by the beat it starts at, each held to its band (checks/chapters.toml `lands`)."""
+EIGHT, NINE, ELEVEN, TWELVE = (CHAPTERS[c] for c in ("eight", "nine", "eleven", "twelve"))
+FIFTEEN, SIXTEEN, EIGHTEEN, NINETEEN = (CHAPTERS[c] for c in ("fifteen", "sixteen", "eighteen", "nineteen"))
+TWENTYTWO, TWENTYTHREE, TWENTYFIVE, TWENTYSEVEN = (CHAPTERS[c] for c in ("twentytwo", "twentythree", "twentyfive", "twentyseven"))
+TWENTYNINE, THIRTY, THIRTY_ONE, THIRTY_THREE = (CHAPTERS[c] for c in ("twentynine", "thirty", "thirtyone", "thirtythree"))
+THIRTY_SIX, THIRTY_SEVEN, THIRTY_EIGHT, THIRTY_NINE = (CHAPTERS[c] for c in ("thirtysix", "thirtyseven", "thirtyeight", "thirtynine"))
+FORTY_THREE, FORTY_FOUR = (CHAPTERS[c] for c in ("fortythree", "fortyfour"))
+"""The chapters' spans by the names their tests were written with; a later chapter's tests read CHAPTERS."""
 BOOSTS = (*v1.BOOSTS, str(w2.HIDE_FLAPS))
 """What the babysitter taps the second it can: week one's and the chapter's comfort. The build is its order's in both."""
 AFTER_END_S = 3600
@@ -72,21 +52,6 @@ def days(p: DayTwoPlayer, chapter: Later = EIGHT) -> dict[str, float]:
     return {b: d for b, d in found.items() if b in BEATS[chapter.start]}
 
 
-CHAPTERS = {"eight": EIGHT, "nine": NINE, "eleven": ELEVEN, "twelve": TWELVE, "fifteen": FIFTEEN, "sixteen": SIXTEEN,
-            "eighteen": EIGHTEEN, "nineteen": NINETEEN, "twentytwo": TWENTYTWO,
-            "twentythree": TWENTYTHREE, "twentyfive": TWENTYFIVE, "twentyseven": TWENTYSEVEN,
-            "twentynine": TWENTYNINE, "thirty": THIRTY, "thirtyone": THIRTY_ONE,
-            "thirtythree": THIRTY_THREE, "thirtysix": THIRTY_SIX, "thirtyseven": THIRTY_SEVEN,
-            "thirtyeight": THIRTY_EIGHT, "thirtynine": THIRTY_NINE, "fortythree": FORTY_THREE,
-            "fortyfour": FORTY_FOUR}
-PLAYS = {"eight": week2, "nine": nine, "eleven": eleven, "twelve": twelve, "fifteen": fifteen, "sixteen": sixteen,
-         "eighteen": eighteen, "nineteen": nineteen, "twentytwo": twentytwo,
-         "twentythree": twentythree, "twentyfive": twentyfive, "twentyseven": twentyseven,
-         "twentynine": twentynine, "thirty": thirty, "thirtyone": thirtyone,
-         "thirtythree": thirtythree, "thirtysix": thirtysix, "thirtyseven": thirtyseven,
-         "thirtyeight": thirtyeight, "thirtynine": thirtynine, "fortythree": fortythree,
-         "fortyfour": fortyfour}
-"""Each chapter's typical play is the one its counting reads."""
 PART_STEPS = 1
 ALL = -1
 """The one part of a chapter whose readings are not saved: every heavy step, read by playing on (a run with no saved
