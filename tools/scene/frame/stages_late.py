@@ -113,3 +113,124 @@ def week_seven(s: dict[str, State]) -> None:
     s["125_chamber"] = s["124_lamp_moved"].then({"project:lamp_way", "project:go_in_alone", "feature:still_8h",
                                                  "feature:chamber_seen"} | built("lamp_way", 6),
                                                 still_clock=513, mend_clock=91, forge_clock=51)
+    deep = s["125_chamber"].then({"action:deep_clock", "action:seam_damp", "feature:forge_asked", "project:walk_deep",
+                                  "feature:salamanders_met"},
+                                 still_clock=520, mend_clock=98, forge_clock=58, deep_clock=7, deep_trips=1)
+    s["126_salamanders"] = deep
+    s["127_iron_red"] = deep.then({"project:try_hold", "feature:iron_red"}, still_clock=522, mend_clock=100, forge_clock=60,
+                                  deep_clock=9)
+    s["128_snap_back"] = s["127_iron_red"].then(still_clock=526, mend_clock=104, forge_clock=64, deep_clock=13)
+    s["129_lesson"] = s["128_snap_back"].then({"feature:meals_700", "answered:o_hammer", "answer:o_hammer_food",
+                                               "joined:n34", "joined:n35", "joined:n36", "joined:n37",
+                                               "project:ask_old_man", "feature:holding_told"},
+                                              still_clock=564, mend_clock=142, forge_clock=102, deep_clock=51, meals=700)
+    w8 = s["129_lesson"].then({"action:hold_clock", "feature:books_came", "joined:n31", "joined:n32", "joined:n33"},
+                              still_clock=568, mend_clock=146, forge_clock=106, deep_clock=55, hold_clock=4)
+    s["130_scribes"] = w8
+    s["131_floor_hot"] = w8.then({"feature:floor_hot", "feature:hold_6h"} | built("scriptorium", 2), still_clock=576,
+                                 mend_clock=154, forge_clock=114, deep_clock=63, hold_clock=12)
+    s["132_crack"] = s["131_floor_hot"].then(still_clock=582, mend_clock=160, forge_clock=120, deep_clock=69, hold_clock=20)
+    s["133_held"] = s["132_crack"].then({"feature:seam_held"}, still_clock=584, mend_clock=162, forge_clock=122,
+                                        deep_clock=71, hold_clock=22)
+    week_seven_end(s)
+
+
+def week_seven_end(s: dict[str, State]) -> None:
+    """Day forty-six (app/ashfall_app/rules/days/week_seven/day_forty_six.toml) on `cold_clock` from B32, P8's stages and
+    `read_clock` from B33, then dusk 49 on the calendar: the post and the road are off the scene, so W11 to W13 and
+    W15 show the camp meanwhile."""
+    cold = s["133_held"].then({"action:cold_clock", "action:post_freeze", "feature:post_smoke"}, still_clock=596,
+                              mend_clock=174, forge_clock=134, deep_clock=83, hold_clock=34, cold_clock=12)
+    s["134_post_smoke"] = cold
+    s["135_page_wrist"] = cold.then({"feature:cold_18h", "feature:page_by_wrist"} | built("scriptorium", 5), still_clock=602,
+                                    cold_clock=18, hold_clock=40)
+    s["136_frozen_sacks"] = s["135_page_wrist"].then({"feature:sacks_frozen", "action:sacks_lost"}, still_clock=614,
+                                                     cold_clock=30, hold_clock=52)
+    s["137_burning"] = s["136_frozen_sacks"].then({"feature:post_cold", "left:n25"} | built("scriptorium", 9),
+                                                  still_clock=628, cold_clock=44, hold_clock=66)
+    s["138_seal"] = s["137_burning"].then({"project:scriptorium", "feature:books_housed", "project:read_the_mark",
+                                           "feature:self_actualization", "feature:script_read", "action:read_clock"}
+                                          | built("scriptorium", 10), still_clock=632, cold_clock=48, hold_clock=70)
+    s["139_fog_call"] = s["138_seal"].then({"joined:n38", "joined:n39", "joined:n40", "answered:o_fog", "answer:o_fog_food",
+                                            "joined:n41", "joined:n42", "feature:fog_call"}, still_clock=638, cold_clock=54,
+                                           hold_clock=76, read_clock=6)
+    dusk = s["139_fog_call"].then({"action:night_49", "feature:week_seven_end"}, still_clock=666, cold_clock=82,
+                                  hold_clock=104, read_clock=34)
+    s["140_owl"] = dusk
+    s["140_night_49"] = dusk.then(night_49=20)
+
+
+def week_eight(s: dict[str, State]) -> None:
+    """Day fifty (app/ashfall_app/rules/days/week_eight/day_fifty.toml) on `drift_clock`, which has run since week two: the
+    turn's morning ends night 49's grade, V2 tears the snares out, `snare_line` lays them again, A53 walks the line at first
+    light and B34 lands at its finish."""
+    turned = s["140_night_49"].then({"feature:drift_three", "action:drift_back", "action:still_left_ends",
+                                     "action:damp_left_ends", "action:fish_rising_ends", "chip:ash_laden"},
+                                    drift_clock=1009, drift_left=336)
+    s["141_drift_three"] = turned
+    s["142_snares_torn"] = turned.then({"feature:snares_torn"}, {"chip:ash_laden"}, drift_clock=1011, drift_left=332)
+    s["143_stick_tracks"] = s["142_snares_torn"].then({"running:snare_line"} | built("snare_line", 2), drift_clock=1013,
+                                                      drift_left=328)
+    s["144_walking"] = s["143_stick_tracks"].then({"running:walk_the_line"} | built("snare_line", 4),
+                                                  {"running:snare_line"}, drift_clock=1016, drift_left=322)
+    s["144_the_knot"] = s["144_walking"].then({"project:walk_the_line", "feature:knot_known", "joined:n43"},
+                                              {"running:walk_the_line"}, drift_clock=1017, drift_left=320)
+    week_eight_camp(s)
+
+
+def week_eight_camp(s: dict[str, State]) -> None:
+    """Day fifty-one (app/ashfall_app/rules/days/week_eight/day_fifty_one.toml) on `knot_clock` from B34: V5 lays the camp
+    out and n44 joins, P9's third stage starts the raid before V6, its sixth brings V7, and B35 lands at A54's finish. The
+    camp is off the scene, so the stages past V5 show the town meanwhile."""
+    laid = s["144_the_knot"].then({"action:knot_clock", "feature:camp_laid", "joined:n44"}, drift_clock=1023, drift_left=308,
+                                  knot_clock=6)
+    s["145_camp_laid"] = laid
+    s["146_raid_dark"] = laid.then({"feature:camp_half", "feature:combat", "action:raid_camp", "feature:raiders_seen"},
+                                   drift_clock=1031, drift_left=292, knot_clock=14)
+    s["147_elder_word"] = s["146_raid_dark"].then({"feature:camp_built", "feature:elder_word"}, drift_clock=1037,
+                                                  drift_left=280, knot_clock=20)
+    s["148_the_trade"] = s["147_elder_word"].then({"project:go_to_elder", "feature:warm_trade", "action:vent_breath",
+                                                   "action:camp_clock"}, drift_clock=1041, drift_left=272, knot_clock=24)
+    week_eight_dig(s)
+
+
+def week_eight_dig(s: dict[str, State]) -> None:
+    """Day fifty-two (app/ashfall_app/rules/days/week_eight/day_fifty_two.toml) on `camp_clock` from B35: V9 marks the hall
+    and shows the dig, O-split asks at the gate and is answered, `dig_hall`'s second stage brings V10, V11 shows the road
+    and Lucy's ladder is lashed, the fifth stage brings V12, and B36 lands at A55's finish on the morning of day 53."""
+    marked = s["148_the_trade"].then({"feature:split_back", "feature:hall_marked"}, drift_clock=1051, drift_left=252,
+                                     camp_clock=10)
+    s["149_hall_stood_here"] = marked
+    s["149_split_asks"] = marked.then(built("dig_hall", 1), drift_clock=1055, drift_left=244, camp_clock=14)
+    s["150_first_floor"] = s["149_split_asks"].then({"answered:o_split", "answer:o_split_food", "joined:n45", "joined:n46",
+                                                     "feature:first_floor"} | built("dig_hall", 2), drift_clock=1059,
+                                                    drift_left=236, camp_clock=18)
+    s["151_flats"] = s["150_first_floor"].then({"feature:road_shown", "project:dig_ladder"} | built("dig_hall", 3),
+                                               drift_clock=1063, drift_left=228, camp_clock=22)
+    s["152_second_floor"] = s["151_flats"].then({"chip:camp_choked"} | built("dig_hall", 5), drift_clock=1073, drift_left=208,
+                                                camp_clock=32)
+    s["153_layers"] = s["152_second_floor"].then({"feature:dig_done", "project:into_the_dig", "feature:layers_seen",
+                                                  "action:layers_clock"} | built("dig_hall", 6), drift_clock=1089,
+                                                 drift_left=176, camp_clock=48)
+    week_eight_road(s)
+
+
+def week_eight_road(s: dict[str, State]) -> None:
+    """Day fifty-three (app/ashfall_app/rules/days/week_eight/day_fifty_three.toml) on `layers_clock` from B36 and
+    `camp_clock`: the causeway's third stage brings V13, its ninth V14, SB-face comes on `camp_clock`, B37 lands at A56's
+    finish, V15 six hours on `r4_clock`, and V16 at dusk 56, which night 56 follows."""
+    s["154_first_paces"] = s["153_layers"].then({"feature:causeway_third", "feature:paces_held"} | built("causeway", 3),
+                                                drift_clock=1093, drift_left=168, camp_clock=52, layers_clock=4)
+    s["155_sunk"] = s["154_first_paces"].then({"feature:stones_sunk", "project:flats_poles"} | built("causeway", 9),
+                                              drift_clock=1115, drift_left=124, camp_clock=74, layers_clock=26)
+    s["156_no_face"] = s["155_sunk"].then({"feature:face_told"}, drift_clock=1138, drift_left=78, camp_clock=97,
+                                          layers_clock=49)
+    s["157_far_side"] = s["156_no_face"].then({"feature:causeway_laid", "project:far_end", "feature:far_side",
+                                               "feature:n13_stays", "action:r4_clock"} | built("causeway", 12),
+                                              drift_clock=1141, drift_left=72, camp_clock=100, layers_clock=52)
+    s["158_far_lights"] = s["157_far_side"].then({"feature:far_lights"}, drift_clock=1147, drift_left=60, camp_clock=106,
+                                                 layers_clock=58, r4_clock=6)
+    s["159_wasp"] = s["158_far_lights"].then({"action:night_56", "feature:week_eight_end"}, drift_clock=1170, drift_left=14,
+                                             camp_clock=129, layers_clock=81, r4_clock=29)
+    s["159_night_56"] = s["159_wasp"].then(drift_clock=1171, drift_left=12, camp_clock=130, layers_clock=82, r4_clock=30,
+                                           night_56=20)

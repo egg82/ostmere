@@ -33,11 +33,11 @@ def test_a_misspelt_kind_would_fail_the_manifest_check():
 
 
 def test_the_scene_hides_its_seated_figure_for_every_trip(monkeypatch: pytest.MonkeyPatch):
-    import build
-    importlib.reload(build)
-    assert "||" not in build.ELSEWHERE and not build.ELSEWHERE.endswith("|")
+    from cast import player_layers as player
+    importlib.reload(player)
+    assert "||" not in player.ELSEWHERE and not player.ELSEWHERE.endswith("|")
     monkeypatch.setattr(trips, "TRIPS", ("far_hunt",))
-    importlib.reload(build)
-    assert "running:far_hunt" in build.ELSEWHERE and "mix:far_hunt" in build.ELSEWHERE
+    importlib.reload(player)
+    assert "running:far_hunt" in player.ELSEWHERE and "mix:far_hunt" in player.ELSEWHERE
     monkeypatch.undo()
-    importlib.reload(build)
+    importlib.reload(player)

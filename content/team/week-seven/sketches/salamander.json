@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "gill", "required": true, "text": ["gill, branched", "and fringed"]},
+  {"kind": "study", "id": "foot", "required": true, "text": ["hind foot,", "five toes"]},
+  {"kind": "label", "anchor": [214, 280], "text": ["gills, glow"]},
+  {"kind": "label", "anchor": [330, 372], "text": ["grooves", "across the flank"]},
+  {"kind": "label", "anchor": [520, 392], "text": ["tail, barred"]}
+]

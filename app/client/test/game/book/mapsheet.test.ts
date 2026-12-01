@@ -14,7 +14,7 @@ function expect(label: string, got: unknown, want: unknown): void {
 }
 
 const place = (id: string, stamp: Place["stamp"], east: number, north: number, label = true): Place =>
-  ({ place: id, stamp, east, north, reveal: { category: "feature", id }, label_key: label ? `k.${id}` : null, labelled_after: null, over: null, stamps: [] });
+  ({ place: id, stamp, east, north, reveal: { category: "feature", id }, label_key: label ? `k.${id}` : null, labelled_after: null, over: null, stamps: [], walks: [] });
 const arts = (kind: string, n: number, w: number, h: number) => Array.from({ length: n }, (_, i) => ({ src: `${kind}-${i + 1}.png`, w, h }));
 const MANIFEST: StampManifest = { village: arts("village", 5, 46, 43), fort: arts("fort", 3, 51, 44), range: arts("range", 4, 273, 133),
   forest: arts("forest", 4, 64, 82) };

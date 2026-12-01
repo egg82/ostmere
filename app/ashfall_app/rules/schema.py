@@ -53,7 +53,8 @@ from .chapter_files import (
     DAY_TWENTY_NINE as DAY_TWENTY_NINE, DAY_THIRTY as DAY_THIRTY, DAY_THIRTY_ONE as DAY_THIRTY_ONE,
     DAY_THIRTY_THREE as DAY_THIRTY_THREE, DAY_THIRTY_SIX as DAY_THIRTY_SIX, DAY_THIRTY_SEVEN as DAY_THIRTY_SEVEN,
     DAY_THIRTY_EIGHT as DAY_THIRTY_EIGHT, DAY_THIRTY_NINE as DAY_THIRTY_NINE,
-    DAY_FORTY_THREE as DAY_FORTY_THREE, DAY_FORTY_FOUR as DAY_FORTY_FOUR,
+    DAY_FORTY_THREE as DAY_FORTY_THREE, DAY_FORTY_FOUR as DAY_FORTY_FOUR, DAY_FORTY_FIVE as DAY_FORTY_FIVE,
+    DAY_FORTY_SIX as DAY_FORTY_SIX, DAY_FIFTY as DAY_FIFTY, DAY_FIFTY_ONE as DAY_FIFTY_ONE, DAY_FIFTY_TWO as DAY_FIFTY_TWO, DAY_FIFTY_THREE as DAY_FIFTY_THREE,
     PRESTIGE as PRESTIGE, PHASE_PAYS as PHASE_PAYS, CHAPTERS as CHAPTERS, DAYS as DAYS, CLOSING as CLOSING, IN_WRITING as IN_WRITING,
     UNWRITTEN as UNWRITTEN,
 )
@@ -191,6 +192,8 @@ class Chapter(Entry):
     """Stamps the town takes on, appended after the content's so far, as `stamps` of a place."""
     place_stamps: dict[str, list[StampChangeEntry]] = {}
     """Later stamps for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
+    place_walks: dict[str, list[str]] = {}
+    """Walk cards for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
     text: dict[str, str] = {}
     line_kinds: dict[str, LineKind] = {}
     line_doings: dict[str, LineDoingsEntry] = {}

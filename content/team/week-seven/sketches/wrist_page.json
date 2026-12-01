@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "marks", "required": true, "text": ["the three marks,", "copied larger"]},
+  {"kind": "study", "id": "row", "required": true, "text": ["same three on", "the page"]},
+  {"kind": "label", "anchor": [440, 370], "text": ["marks, inner wrist"]},
+  {"kind": "label", "anchor": [370, 190], "text": ["page, flat"]},
+  {"kind": "label", "anchor": [262, 404], "text": ["palm up"]}
+]

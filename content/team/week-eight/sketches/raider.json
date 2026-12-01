@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "eye", "required": true, "text": ["eye, under", "the lid"]},
+  {"kind": "study", "id": "streaks", "required": true, "text": ["drag marks,", "one hand"]},
+  {"kind": "label", "anchor": [300, 190], "text": ["ash on the brow"]},
+  {"kind": "label", "anchor": [230, 290], "text": ["ash, cheek"]},
+  {"kind": "label", "anchor": [392, 340], "text": ["hood, grey"]}
+]

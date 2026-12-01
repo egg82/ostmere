@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "head", "required": true, "text": ["head, from the front"]},
+  {"kind": "study", "id": "wing", "required": true, "text": ["wing, laid flat"]},
+  {"kind": "label", "anchor": [330, 262], "text": ["waist a stalk"]},
+  {"kind": "label", "anchor": [130, 284], "text": ["grey paper, torn"]},
+  {"kind": "label", "anchor": [330, 214], "text": ["wings swept back,", "about 0.7 of the body"]}
+]

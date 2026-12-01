@@ -90,9 +90,9 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
     end before and saves it, which the links (written from SAVED) never do; a rerun plays each again, compares it with the
     end kept and rewrites nothing."""
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
-    planted = "planted"
-    monkeypatch.setattr(chapter_saves, "UNREAD", unread((*keys.ORDER, planted), BEFORE | {planted: "fortyfour"},
-                                                        SAVED | {"fortyfour": ("typical", "sharp")}))
+    planted, last = "planted", keys.ORDER[-1]
+    monkeypatch.setattr(chapter_saves, "UNREAD", unread((*keys.ORDER, planted), BEFORE | {planted: last},
+                                                        SAVED | {last: ("typical", "sharp")}))
 
     def key(chapter: str) -> str:
         return chapter
@@ -101,7 +101,7 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
         return ()
 
     monkeypatch.setattr(ends, "key", key)
-    monkeypatch.setitem(BEFORE, planted, "fortyfour")
+    monkeypatch.setitem(BEFORE, planted, last)
     monkeypatch.setattr(chapter_saves, "laters", laters)
     played: list[tuple[str, str]] = []
 
@@ -119,10 +119,10 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
 
     monkeypatch.setattr(chapter_saves.ends, "dump", dump)
     assert chapter_saves.write_unread()
-    assert played == [("fortyfour", "typical"), ("fortyfour", "sharp")]
+    assert played == [(last, "typical"), (last, "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
     assert {f.name for f in chapter_saves.unread_files()} == {f"{planted}-typical.pickle.xz", f"{planted}-sharp.pickle.xz"}
     played.clear()
     assert chapter_saves.write_unread()
-    assert played == [("fortyfour", "typical"), (planted, "typical"), ("fortyfour", "sharp"), (planted, "sharp")]
+    assert played == [(last, "typical"), (planted, "typical"), (last, "sharp"), (planted, "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]

@@ -27,7 +27,8 @@ from tests.weektwo import weekfive as w5
 from tests.weektwo import weekfour as w4
 from tests.weektwo import weeksix as w6
 from tests.weektwo import weekseven as w7
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
+from tests.weektwo import weekeight as w8
+from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, fortyfive, fortysix, fifty, fiftyone, fiftytwo, fiftythree, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
 
 EIGHT = w2.day_eight("typical")
 """The chapter's span: its start and stop beats are the same on every route."""
@@ -52,6 +53,12 @@ THIRTY_EIGHT = w6.day_thirty_eight("typical")
 THIRTY_NINE = w6.day_thirty_nine("typical")
 FORTY_THREE = w7.day_forty_three("typical")
 FORTY_FOUR = w7.day_forty_four("typical")
+FORTY_FIVE = w7.day_forty_five("typical")
+FORTY_SIX = w7.day_forty_six("typical")
+FIFTY = w8.day_fifty("typical")
+FIFTY_ONE = w8.day_fifty_one("typical")
+FIFTY_TWO = w8.day_fifty_two("typical")
+FIFTY_THREE = w8.day_fifty_three("typical")
 BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",), TWELVE.start: ("B12",),
          FIFTEEN.start: ("B14",), SIXTEEN.start: ("B15",), EIGHTEEN.start: ("B16",),
          NINETEEN.start: ("B17",), TWENTYTWO.start: ("B18", "B19"),
@@ -59,7 +66,9 @@ BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",)
          TWENTYNINE.start: ("B22",), THIRTY.start: ("B23",), THIRTY_ONE.start: ("B24",),
          THIRTY_THREE.start: ("B25",), THIRTY_SIX.start: ("B26",),
          THIRTY_SEVEN.start: ("B27",), THIRTY_EIGHT.start: ("B28",),
-         THIRTY_NINE.start: ("B29",), FORTY_THREE.start: ("B30",), FORTY_FOUR.start: ("B31",)}
+         THIRTY_NINE.start: ("B29",), FORTY_THREE.start: ("B30",), FORTY_FOUR.start: ("B31",),
+         FORTY_FIVE.start: ("B32",), FORTY_SIX.start: ("B33",), FIFTY.start: ("B34",), FIFTY_ONE.start: ("B35",),
+         FIFTY_TWO.start: ("B36",), FIFTY_THREE.start: ("B37",)}
 """The spine beats each chapter lands, by the beat it starts at, each held to its band."""
 BOOSTS = (*v1.BOOSTS, str(w2.HIDE_FLAPS))
 """What the babysitter taps the second it can: week one's and the chapter's comfort. The build is its order's in both."""
@@ -78,14 +87,16 @@ CHAPTERS = {"eight": EIGHT, "nine": NINE, "eleven": ELEVEN, "twelve": TWELVE, "f
             "twentynine": TWENTYNINE, "thirty": THIRTY, "thirtyone": THIRTY_ONE,
             "thirtythree": THIRTY_THREE, "thirtysix": THIRTY_SIX, "thirtyseven": THIRTY_SEVEN,
             "thirtyeight": THIRTY_EIGHT, "thirtynine": THIRTY_NINE, "fortythree": FORTY_THREE,
-            "fortyfour": FORTY_FOUR}
+            "fortyfour": FORTY_FOUR, "fortyfive": FORTY_FIVE, "fortysix": FORTY_SIX, "fifty": FIFTY,
+            "fiftyone": FIFTY_ONE, "fiftytwo": FIFTY_TWO, "fiftythree": FIFTY_THREE}
 PLAYS = {"eight": week2, "nine": nine, "eleven": eleven, "twelve": twelve, "fifteen": fifteen, "sixteen": sixteen,
          "eighteen": eighteen, "nineteen": nineteen, "twentytwo": twentytwo,
          "twentythree": twentythree, "twentyfive": twentyfive, "twentyseven": twentyseven,
          "twentynine": twentynine, "thirty": thirty, "thirtyone": thirtyone,
          "thirtythree": thirtythree, "thirtysix": thirtysix, "thirtyseven": thirtyseven,
          "thirtyeight": thirtyeight, "thirtynine": thirtynine, "fortythree": fortythree,
-         "fortyfour": fortyfour}
+         "fortyfour": fortyfour, "fortyfive": fortyfive, "fortysix": fortysix, "fifty": fifty,
+         "fiftyone": fiftyone, "fiftytwo": fiftytwo, "fiftythree": fiftythree}
 """Each chapter's typical play is the one its counting reads."""
 PART_STEPS = 1
 ALL = -1

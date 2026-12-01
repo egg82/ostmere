@@ -21,6 +21,7 @@ TOWER_LABEL = 'labelled_after = { unlock_kind = "feature", id = "m_bridge" }'
 RIDGE_STAMPS = 'stamps = [{ kind = "range", after = { unlock_kind = "feature", id = "m_bridge" } }]'
 BANNER_OVER = 'over = "m_hamlet"'
 WOODS_REVEAL = 'reveal = { unlock_kind = "card", id = "m_scout" }'
+WOODS_WALKS = 'walks = ["m_scout"]'
 
 
 def edited(tmp_path: Path, *edits: tuple[str, str]) -> Path:
@@ -50,16 +51,16 @@ def test_the_fixture_is_served_in_content_order_with_each_field():
     places = game_of(FIXTURE).content().places
     assert places == [
         PlaceInfo(place="m_hamlet", stamp=Stamp.VILLAGE, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_road"),
-                  label_key="m_p_hamlet", labelled_after=None, stamps=[], over=None),
+                  label_key="m_p_hamlet", labelled_after=None, stamps=[], over=None, walks=[]),
         PlaceInfo(place="m_woods", stamp=Stamp.FOREST, east=-3, north=4, reveal=Unlock(category=UnlockKind.CARD, id="m_scout"),
-                  label_key=None, labelled_after=None, stamps=[], over=None),
+                  label_key=None, labelled_after=None, stamps=[], over=None, walks=["m_scout"]),
         PlaceInfo(place="m_tower", stamp=Stamp.FORT, east=4, north=3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_road"),
-                  label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), stamps=[], over=None),
+                  label_key="m_p_tower", labelled_after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), stamps=[], over=None, walks=[]),
         PlaceInfo(place="m_ridge", stamp=Stamp.MOUNTAIN, east=-5, north=-3, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
                   label_key="m_p_ridge", labelled_after=None,
-                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), cold=False)], over=None),
+                  stamps=[StampChange(kind=Stamp.RANGE, after=Unlock(category=UnlockKind.FEATURE, id="m_bridge"), cold=False)], over=None, walks=[]),
         PlaceInfo(place="m_banner", stamp=Stamp.FORT, east=2, north=-1, reveal=Unlock(category=UnlockKind.FEATURE, id="m_far"),
-                  label_key=None, labelled_after=None, stamps=[], over="m_hamlet"),
+                  label_key=None, labelled_after=None, stamps=[], over="m_hamlet", walks=[]),
     ]
 
 
@@ -92,6 +93,8 @@ PLANTS = {
     "two places over one": ((BANNER_OVER, BANNER_OVER + '\n[[places]]\nid = "m_flag"\nstamp = "tree"\nat = [2, -1]\n'
                             'reveal = { unlock_kind = "feature", id = "m_far" }\nover = "m_hamlet"'),),
     "a shared cell without over": ((BANNER_OVER + "\n", ""),),
+    "a walk that is no card": ((WOODS_WALKS, 'walks = ["m_nowhere"]'),),
+    "a walk listed by two places": ((RIDGE_STAMPS, RIDGE_STAMPS + "\n" + WOODS_WALKS),),
 }
 NAMED = {"a later stamp outside the set": "stamps", "a later stamp unlocked by an offer": "place m_ridge",
          "a later stamp unlocked by an unknown feature": "place m_ridge", "a later stamp unlocked by what nothing unlocks": "place m_ridge",
@@ -99,7 +102,8 @@ NAMED = {"a later stamp outside the set": "stamps", "a later stamp unlocked by a
          "a labelled_after of an unknown feature": "place m_tower", "a labelled_after nothing unlocks": "place m_tower",
          "a labelled_after with no label_key": "place m_tower", "an over naming no place": "place m_banner",
          "an over on another cell": "place m_banner", "an over naming a place that is itself over": "place m_banner",
-         "two places over one": "place m_flag", "a shared cell without over": "place m_banner"}
+         "two places over one": "place m_flag", "a shared cell without over": "place m_banner",
+         "a walk listed by two places": "place m_ridge"}
 
 
 @pytest.mark.parametrize("plant", PLANTS)
@@ -165,6 +169,19 @@ def test_each_bad_later_stamp_fails_the_load_naming_the_key(tmp_path: Path, plan
     assert key in str(e.value), str(e.value)
 
 
+def test_a_later_chapters_walk_follows_the_place_s_own(tmp_path: Path):
+    scout = 'version = 1\n[[cards]]\nid = "m_scout_far"\npresentation = "action"\nlabel_key = "m_c_scout"\nupside_key = "t_up_far"\nwork_s = 60\n'
+    row = later(tmp_path, scout[len("version = 1\n"):] + '[place_walks]\nm_woods = ["m_scout_far"]\n[text]\nt_up_far = "what it is for"\n')
+    woods = next(p for p in game_of(FIXTURE, row).content().places if p.place == "m_woods")
+    assert woods.walks == ["m_scout", "m_scout_far"]
+
+
+def test_a_later_walk_for_an_unknown_place_fails_the_load_naming_the_key(tmp_path: Path):
+    with pytest.raises(ValueError) as e:
+        load_opening(OPENING, (FIXTURE, later(tmp_path, '[place_walks]\nm_nowhere = ["m_scout"]\n')))
+    assert "place_walks: unknown places ['m_nowhere']" in str(e.value), str(e.value)
+
+
 # ---------- 3: the shipped content's places ----------
 
 def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset: ShippedRuleset):
@@ -176,11 +193,16 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         *((p, Stamp.VILLAGE, "house_woken", None) for p in ("p_mark_ridge", "p_mark_west", "p_ring_north", "p_ring_east",
                                                              "p_ring_south", "p_ring_west")),
         ("p_marker_hill", Stamp.CROSSING, "marker_found", "place_marker_hill"),
-        ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None)]
+        ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None),
+        ("p_mining_camp", Stamp.FORT, "camp_built", "place_mining_camp"),
+        ("p_causeway", Stamp.CROSSING, "far_side", "place_causeway")]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
     later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}
     assert later_stamps == {"p_house": [(Stamp.STRONGHOLD, "lift_woken")]}
+    walks = {p.place: p.walks for p in places if p.walks}
+    assert walks == {"p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill"], "p_house": ["walk_seams", "walk_deep"],
+                     "p_marker_hill": ["walk_marker"], "p_far_steam": ["walk_steam"]}
 
 
 def test_the_spec_names_the_maps_components():

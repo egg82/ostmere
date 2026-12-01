@@ -35,8 +35,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_walk_seams" },
   { unlock_kind = "card", id = "n15_walk_seams" },
   { unlock_kind = "card", id = "n23_walk_seams" },
-  { unlock_kind = "card", id = "g_field_walk_seams" },
-  { unlock_kind = "card", id = "g_road_walk_seams" },
 ]
 
 # Never drawn: game hours since B26, R3's clock (D-138's region clocks).
@@ -160,8 +158,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_bank_post" },
   { unlock_kind = "card", id = "n15_bank_post" },
   { unlock_kind = "card", id = "n23_bank_post" },
-  { unlock_kind = "card", id = "g_field_bank_post" },
-  { unlock_kind = "card", id = "g_road_bank_post" },
 ]
 
 # The crew at the post burn half again as much of its store while the rime shows: the walks later, never stopped.
@@ -225,8 +221,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_dig_ore" },
   { unlock_kind = "card", id = "n15_dig_ore" },
   { unlock_kind = "card", id = "n23_dig_ore" },
-  { unlock_kind = "card", id = "g_field_dig_ore" },
-  { unlock_kind = "card", id = "g_road_dig_ore" },
 ]
 
 # Digging is a method of Scavenging, the skill that already digs (D-243).
@@ -323,8 +317,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_hang_torch" },
   { unlock_kind = "card", id = "n15_hang_torch" },
   { unlock_kind = "card", id = "n23_hang_torch" },
-  { unlock_kind = "card", id = "g_field_hang_torch" },
-  { unlock_kind = "card", id = "g_road_hang_torch" },
 ]
 
 # Night 37, a hidden clock the scene's night grade reads (day_thirty_three.toml's night_35); morning 38 ends it
@@ -676,6 +668,11 @@ id = "warm_met"
 [[features]]
 id = "t_crawler_step"
 label_key = "feature_t_crawler_step"
+
+# ---------- the map ----------
+
+[place_walks]
+p_house = ["walk_seams"]
 
 # ---------- text ----------
 

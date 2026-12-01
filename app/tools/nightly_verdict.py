@@ -11,7 +11,7 @@ Standard library only: the workflow runs it without installing anything. Subcomm
   drift        ci-ok's decision from the downloaded verdicts: prints `drift=true` when any readout changed.
   decide       the nightly's decision from the called workflow's `drift` and the other nightly jobs' results: prints
                `refresh=true|false`.
-  held         `release`'s check: exit 1 (hold) when the last nightly failed, unless every failed or cancelled job
+  held         `release`'s check: exit 1 (hold) when the last nightly failed or was cancelled, unless every failed or cancelled job
                (saved under --jobs by the workflow) failed only on a time limit: a pytest-timeout or the per-test wall-clock ceiling on every failing test, or
                the job's own execution limit. A wrong result, a failure with no pytest summary, a log that is missing or
                empty, or no failed job found at all holds. Prints `release.gate job=<name> class=time|real|skipped` per job.
@@ -88,10 +88,10 @@ def classify_jobs(directory: Path) -> dict[str, str]:
 
 
 def held(conclusion: str, classes: dict[str, str] | None = None) -> bool:
-    """Whether `release` holds: the last completed nightly failed and not only on time limits.
+    """Whether `release` holds: the last completed nightly failed or was cancelled, and not only on time limits.
 
     `classes` is `classify_jobs`' answer for that run; a failed run with no failed job in it is unknown, so it holds."""
-    if conclusion != "failure":
+    if conclusion not in ("failure", "cancelled"):
         return False
     return not classes or "real" in classes.values() or set(classes.values()) == {"skipped"}
 
@@ -162,7 +162,7 @@ def main(argv: list[str]) -> int:
     elif a.cmd == "decide":
         print(f"refresh={str(refresh(a.drift, a.deep, a.health)).lower()}")
     elif a.cmd == "held":
-        classes = classify_jobs(a.jobs) if a.jobs and a.conclusion == "failure" else None
+        classes = classify_jobs(a.jobs) if a.jobs else None
         for job, cls in (classes or {}).items():
             print(f"release.gate job={job} class={cls}")
         is_held = held(a.conclusion, classes)

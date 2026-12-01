@@ -1,19 +1,14 @@
-"""Journal entry `glass_pipe` (places): a run of thick glass pipe coming out of a rock face, broken off at its near end,
-the bore open and dark. Run: bash render.sh entry_glass_pipe -> entry_glass_pipe_ink.png
+"""Journal entry `glass_pipe`. Run: bash render.sh entry_glass_pipe -> entry_glass_pipe_ink.png
 
-A place with one object in it, so no animal to measure: the pipe is as thick as a man's thigh (outer diameter D ~0.35 m),
-the wall ~0.14 D, the bore ~0.72 D. Seen from a little above and to one side, so its far end runs back into the rock
-and its broken end faces the viewer as a ring: a circle on the broken face draws as an ellipse 0.55 as wide as it is
-tall. The break is jagged, not square. Glass is drawn with long smooth contours, few hatch strokes and two bright
-streaks left white along the lit side; the rock is hatched and broken-edged, and a few lines of rising air stand
-above the pipe where it is warm.
+Ratios, outer diameter D ~0.35 m: wall ~0.14 D, bore ~0.72 D; a circle on the broken face draws as an ellipse 0.55 as wide as tall.
+Description and the words on the page: content/team/week-six/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 43))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 75)), "entries/entry_glass_pipe", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 75)), "../../../../content/team/week-six/sketches/glass_pipe", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 

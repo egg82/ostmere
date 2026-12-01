@@ -1,19 +1,14 @@
-"""Journal entry `pot`: a cooking pot turned bottom up on the top of a gate post, a row of unreadable marks across its
-base. Run: bash render.sh entry_pot -> entry_pot_ink.png
+"""Journal entry `pot`. Run: bash render.sh entry_pot -> entry_pot_ink.png
 
-A place's object, so measured off a household pot and a fence post, pot diameter P: height ~0.7 P, wall straight and
-tapering ~8 percent to the base, the rim rolled and ~1.1 P across, one bail on lugs a third of the way down each side
-and hanging to one side. The post is ~0.35 P square and stands ~2.2 P; the pot overhangs it all round. The page is
-seen from a little above, so the base draws as an ellipse 0.4 as deep as it is wide, and the marks on it are
-foreshortened the same way. The marks are no script: each is a few strokes (a stem, a hook, a dot, a bar) put together
-differently, in one hand, so they read as writing without being any.
+Ratios, vessel diameter P: height ~0.7 P, wall tapering ~8 percent to the base, rim ~1.1 P across; support ~0.35 P square and ~2.2 P high; the base draws as an ellipse 0.4 as deep as wide.
+Description and the words on the page: content/team/week-six/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 47))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 84)), "entries/entry_pot", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 84)), "../../../../content/team/week-six/sketches/pot", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 
