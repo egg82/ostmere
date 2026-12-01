@@ -650,6 +650,16 @@ source = { source_kind = "lane", id = "n42", way = "joined" }
 first = { keys = ["j_fog_first"] }
 catchup = { keys = ["j_fog_catchup"] }
 
+# ---------- the map ----------
+
+# W14 turns the post's stamp cold (it keeps its kind, dimmed); B33 gives the town a stamp.
+[place_stamps]
+p_warm_patch = [{ kind = "fort", after = { unlock_kind = "feature", id = "post_cold" }, cold = true }]
+
+[[town_stamps]]
+kind = "abbey"
+after = { unlock_kind = "feature", id = "script_read" }
+
 # ---------- features ----------
 
 [[features]]
