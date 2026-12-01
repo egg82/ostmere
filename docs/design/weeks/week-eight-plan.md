@@ -50,7 +50,8 @@ Order: 1 first (the design read the newest saved ends, week 7's first chapter's)
    enough to read, and the figures the design reads at the turn are posted on the issue: every store and its cap, levels
    with their phases, the camp's marker, the arrivals count. The design's projections give the expected values. Fits
    into: Simulator. Accept: the last week 7 chapter's ends are an artifact of the nightly; a planted chapter with no
-   later reader still has its ends saved.
+   later reader still has its ends saved. The nightly's `turn-figures` job posts the figures; once week 8's turn is built,
+   delete it (`nightly.yml`), the `ci.yml` steps after `chapter-saves-unread`'s upload, and `tools/turn_figures/`.
 2. **The season's turn** (**S**, opening, tests). (a) An `after_time` turn whose outcome starts a one-hour standing on a
    one-item pool that refills the season's two chore pools and its two gifts. (b) Three standings, each on its own
    one-item pool, that drain the previous season's two chore pools and its gift within the hour; two triggers, each on a

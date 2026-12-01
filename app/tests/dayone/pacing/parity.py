@@ -16,6 +16,7 @@ each store lost at its cap (its net while full, integrated)."""
 from dataclasses import dataclass, field
 from math import floor
 from multiprocessing import get_context
+import pickle
 
 from ashfall_app.engine import (
     AtLeast, CardId, InvalidVerbError, Rules, Save, SetOrders, SetQueue, TapCard, Verb, advance, decide, next_event,
@@ -110,9 +111,17 @@ def replay_pair(rules: Rules, start: Save, log: list[tuple[int, Verb]], until: i
     """(W, B): `log` replayed as it was and as a babysitter, the babysitter's in a child process while this one plays
     the whenever player's. The two share nothing past the first few game hours, so this halves the wall clock of a
     long chapter's pair on a machine with a core to spare."""
+    # The child's arguments are pickled here, before this process starts playing: the pool pickles on a handler thread,
+    # and a save loaded from disk fills its caches as it plays, so pickling alongside the play races them.
+    args = pickle.dumps((rules, start, babysat(log), until, True, present, boosts))
     with get_context("spawn").Pool(1) as pool:   # leaving it terminates the child, so a timeout here is not held up
-        b = pool.apply_async(replay, (rules, start, babysat(log), until, True, present, boosts))
+        b = pool.apply_async(_replay_pickled, (args,))
         return replay(rules, start, log, until, False, boosts=boosts), b.get()
+
+
+def _replay_pickled(args: bytes) -> Measured:
+    """`replay` on arguments pickled by `replay_pair`."""
+    return replay(*pickle.loads(args))
 
 
 def _try(s: Save, rules: Rules, verb: Verb) -> Save:

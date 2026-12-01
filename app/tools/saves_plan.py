@@ -7,7 +7,8 @@ The three kinds of job (tools/chapter_saves.py writes each by its part's name):
   links     a route's chain of saved ends, in chain order, cut into links; link k of every route runs in rank k, after
             rank k-1 (a link starts from the ends the link before uploaded)
   rebased   typical's rebased saves, one group of chapters per job
-  readings  typical's heavy-step readings, groups of (chapter, first step, after) spans, one job each
+  readings  typical's heavy-step readings, groups of (chapter, first step, after) spans, one job each; the newest
+            chapters' (routes.UNREAD) in parts of their own, run after the unread part, whose typical end they load
 Chapters pack in order into a job until its predicted time would pass TARGET_S, the job's cap less a margin. A chapter or
 step with no row in the table is planned at the table's `unmeasured` figure and named in `estimated`.
 """
@@ -24,7 +25,7 @@ MARGIN_MIN = 18
 """What a job is kept short of its cap: measured runs of one job differ by up to 2.5 times, and the table holds the worst of
 three."""
 TARGET_S = (CAP_MIN - MARGIN_MIN) * 60
-RANKS = 19
+RANKS = 25
 """The links of a route the workflow has jobs for (one `chapter-saves-link-k` job each)."""
 LINK_LOAD_S = 20
 """A link after the first first loads the saved end before it; a table figure measured mid-link does not include that."""
@@ -66,10 +67,12 @@ class Plan:
     readings: tuple[Reading, ...]
     estimated: tuple[str, ...] = field(default=())
     """What was planned at the table's `unmeasured` figure: "ends:route:chapter", "rebased:chapter", "readings:chapter"."""
+    readings_unread: tuple[Reading, ...] = ()
+    """The readings parts of the chapters whose typical end the unread part writes: they run after it."""
 
     def jobs(self) -> list[tuple[str, int]]:
         """(part, predicted seconds) of every job planned."""
-        return [(j.part, j.predicted_s) for j in (*self.links, *self.rebased, *self.readings)]
+        return [(j.part, j.predicted_s) for j in (*self.links, *self.rebased, *self.readings, *self.readings_unread)]
 
     def ranks(self) -> int:
         return max((link.rank for link in self.links), default=0)
@@ -94,9 +97,11 @@ def pack(items: list[tuple[str, int]], start: int, later: int | None = None, tar
     return runs
 
 
-def plan(table: dict[str, Any], chains: dict[str, list[str]], rebased: list[str], readings: list[str]) -> Plan:
+def plan(table: dict[str, Any], chains: dict[str, list[str]], rebased: list[str], readings: list[str],
+         unread: frozenset[str] = frozenset()) -> Plan:
     """The jobs for `chains` (route -> its chapters with a saved end, in order), the chapters with a rebased save and those
-    with readings, each in order."""
+    with readings, each in order; the readings of `unread`, whose typical end the unread part writes, in parts of their
+    own."""
     over = int(table["job_overhead_s"])
     estimated: list[str] = []
     links: list[Link] = []
@@ -120,7 +125,9 @@ def plan(table: dict[str, Any], chains: dict[str, list[str]], rebased: list[str]
         costs.append((c, int(table["rebased"].get(c, table["unmeasured"]["rebased"]))))
     groups = [Group(f"rebased-{run[0][0]}", tuple(c for c, _ in run), over + sum(s for _, s in run))
               for run in pack(costs, over)]
-    return Plan(tuple(links), tuple(groups), tuple(plan_readings(table, readings, estimated)), tuple(estimated))
+    read = plan_readings(table, [c for c in readings if c not in unread], estimated)
+    after = plan_readings(table, [c for c in readings if c in unread], estimated)
+    return Plan(tuple(links), tuple(groups), tuple(read), tuple(estimated), tuple(after))
 
 
 def steps_of(table: dict[str, Any], chapter: str) -> dict[str, Any]:
@@ -164,10 +171,11 @@ def plan_readings(table: dict[str, Any], chapters: list[str], estimated: list[st
 def today() -> Plan:
     """The plan for the chapters and routes the code has now."""
     from tests.weektwo import keys, rebased
-    from tests.weektwo.routes import CHAPTERS, SAVED
+    from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD
     table = load()
     chains = {route: [c for c, names in SAVED.items() if route in names] for route in table["ends"]}
-    return plan(table, chains, [c for c in keys.ORDER if c in rebased.OLD], list(CHAPTERS))
+    unread = frozenset(c for c, names in UNREAD.items() if "typical" in names)
+    return plan(table, chains, [c for c in keys.ORDER if c in rebased.OLD], list(CHAPTERS), unread)
 
 
 def matrix(p: Plan) -> dict[str, Any]:
@@ -178,6 +186,7 @@ def matrix(p: Plan) -> dict[str, Any]:
         legs = [{"part": link.part, "names": link.part, "after": link.after} for link in p.links if link.rank == k]
         ranks.append(legs or [{"part": "idle", "names": "", "after": ""}])
     return {"ranks": ranks, "rebased": [g.part for g in p.rebased], "readings": [r.part for r in p.readings],
+            "readings_unread": [r.part for r in p.readings_unread],
             "estimated": list(p.estimated)}
 
 

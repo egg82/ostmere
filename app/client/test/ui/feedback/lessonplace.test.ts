@@ -50,7 +50,7 @@ const wide = box(250, 300, 80, 30);
 expect("the tabs below, room on the left: beside", placed(wide, [{ cls: "tabs", rect: box(100, 350, 300, 30) }]), [42, 285]);
 // No spot is clear (no room above, a sibling chip on the left, the tabs a little too near below): the one covering least.
 const crowded = box(150, 20, 80, 30);
-expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: box(100, 70, 300, 30) }, { cls: "chip", rect: box(20, 10, 120, 50), sibling: true }]), [150, 58]);
+expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: box(100, 70, 300, 30) }, { cls: "chip", rect: box(20, 10, 120, 50), sibling: true }, { cls: "chip", rect: box(0, 100, 400, 700), sibling: true }]), [150, 58]);
 
 {  // No spot is clear: the note goes where it takes fewer taps from the player, though it covers more of a sibling
   fakeDocument.body.replaceChildren();
@@ -66,7 +66,7 @@ expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: bo
   row.append(offer, chip);
   const tabs = document.createElement("div");
   tabs.className = "tabs";
-  Object.assign(tabs, { rect: box(100, 340, 200, 40) });
+  Object.assign(tabs, { rect: box(0, 0, 400, 800) });   // the whole window is covered ground: no band is free anywhere
   const taps = [box(200, 240, 40, 30), box(250, 240, 40, 30)].map((rect) => Object.assign(document.createElement("button"), { rect }));
   document.body.append(row, tabs, ...taps);
   const rects = taps.map((t, i) => [t, [box(200, 240, 40, 30), box(250, 240, 40, 30)][i]!] as const);
@@ -123,10 +123,10 @@ expect("none clear: the least covered", placed(crowded, [{ cls: "tabs", rect: bo
 
   const editor = rows(100, 215, 275, 330);   // the editor's name row above the bar, its rows below it
   const note = docked(editor);
-  expect("below and above the control each cover a control: the note docks above the editor's first row", [note.left, note.top], [16, 8]);
+  expect("below and above the control each cover a control: the note docks in the band just above the editor's first row", [note.left, note.top], [16, 32]);
   expect("and covers none of the editor's controls", editor.some((t) => meets(note, t)), false);
-  const nearer = docked([...rows(8), ...rows(100, 215, 275)]);   // the top band holds a control now: the bottom corner is the one left
-  expect("the top band taken: the bottom corner", [nearer.left, nearer.top], [16, 432]);
+  const nearer = docked([...rows(8), ...rows(100, 215, 275)]);   // the top band holds a control now: the band under the rows is the one left
+  expect("the top band taken: the free band under the last row, nearer than the bottom corner", [nearer.left, nearer.top], [16, 327]);
   expect("and covers none of the controls", [...rows(8), ...rows(100, 215, 275)].some((t) => meets(nearer, t)), false);
   const free = docked(rows(100));   // below the bar is clear: the note stays beside its control, no dock
   expect("a clear spot near the control: not docked", [free.left, free.top], [16, 208]);

@@ -1,0 +1,46 @@
+beats sharp (pace_scale 1): B26 day 35.72, target_day 36
+  away V302->V303: 0 []
+  away V303->V304: 0 []
+  away V304->V305: 0 []
+  away V305->V306: 0 []
+  away V306->V307: 1 ['trigger t_x2']
+  away V307->V308: 0 []
+  away V308->V309: 0 []
+  away V309->V310: 0 []
+  away V310->V311: 0 []
+  away V311->V312: 1 ['trigger t_b26']
+days after week one's 6 with no arrival but lines: [27]
+day    line feature    chip   store   skill    card   level  total
+  1       9       7       0       4       0      18       3     41
+  2      30       5       2       2       0      12       3     54
+  3      34       4       0       0       0      79       2    119
+  4      20       5       0       0       0       4       4     33
+  5       0       2       0       2       0       1       0      5
+  6       4       1       1       0       0      10       2     18
+  7       1       0       0       0       0       0       1      2
+  8       9       4       0       2       0      10       0     25
+  9      14       1       1       4       0      39       4     63
+ 10      20       3       0       1       0      17       3     44
+ 11      25       2       0       0       0     118       1    146
+ 12      12       2       0       0       0       2       2     18
+ 13      11       2       0       0       0       2       1     16
+ 14       2       0       0       0       0       0       3      5
+ 15       8       3       0       1       0       1       1     14
+ 16      12       2       1       2       1      36       2     56
+ 17      19       5       2       0       0      24       3     53
+ 18      12       1       0       0       0       3       2     18
+ 19      15       2       0       0       0       2       0     19
+ 20       8       1       0       0       0       2       2     13
+ 21       1       0       0       0       0       0       0      1
+ 22      14       3       0       0       0       6       1     24
+ 23      22       6       2       2       0      50       3     85
+ 24      11       3       0       2       0      69       1     86
+ 25      20       4       0       0       0       5       0     29
+ 26      10       0       0       0       0       1       1     12
+ 27      11       2       0       0       0       1       1     15
+ 28       3       3       0       0       0       1       1      8
+ 29       9       4       0       0       0       0       0     13
+walks below 0.0; post_stores under 1 item about 0.0 h of 25.0 h
+sharp: tracker -> n13, smith -> none
+sharp jump_pack: 2 casts chained, lengths [2, 1]
+sharp jump_colony: 0 casts chained, lengths []

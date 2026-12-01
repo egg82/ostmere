@@ -217,6 +217,17 @@ class PastLine(BaseModel):
     key: str
 
 
+class WrittenLine(BaseModel):
+    """A line the writer wrote for one game day of the save (api/contract/town/people.txt, "PEOPLE"): it stands in place
+    of the line the page words that day by while the day counts `count`, the count it was written for."""
+
+    kind: str
+    """The writer's kind of line (writer/kinds.json): `arrival` for a day's mention of people joining."""
+    day: int = Field(ge=0)
+    count: int = Field(ge=1)
+    text: str
+
+
 class Opened(BaseModel):
     save: SaveInfo
     was: View
@@ -229,6 +240,9 @@ class Opened(BaseModel):
     """Every written journal day stored before this open, oldest first; `step.journal_days` has those it composed."""
     step: Step
     """The save advanced to now, with the lines that arrived while away."""
+    written: list[WrittenLine]
+    """The writer's lines for the save as stored before this open, by kind and day; the lines of a return are written
+    after it, so its own chapter shows the page's lines until a later open."""
 
 
 class DecisionRequest(Request):

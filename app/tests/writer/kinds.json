@@ -1,0 +1,22 @@
+{
+  "arrival": {
+    "moment": "fixture moment a",
+    "log": true,
+    "max_words": 20,
+    "facts": ["who"],
+    "pools": {
+      "carried": [{"thing": "t0"}, {"thing": "t1"}, {"thing": "t2"}, {"thing": "t3"}, {"thing": "t4"},
+                  {"thing": "t5", "state": "s5"}, {"thing": "t6"}],
+      "lure": [{"what": "l0"}, {"what": "l1"}, {"what": "l2"}]
+    },
+    "lenses": [
+      {"id": "plain", "ask": "fixture ask plain", "ending": "record", "weight": 2},
+      {"id": "object", "ask": "fixture ask object", "ending": "turn"},
+      {"id": "quoted", "ask": "fixture ask quoted", "ending": "turn", "weight": 3}
+    ]
+  },
+  "quest.emergent": {
+    "moment": "fixture moment b",
+    "lenses": [{"id": "only", "ask": "fixture ask only", "ending": "turn"}]
+  }
+}

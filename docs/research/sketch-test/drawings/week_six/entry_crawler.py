@@ -1,19 +1,14 @@
-"""Journal entry `crawler`: a pale blind many-legged grazer the size of a cat, side on, head low. Run:
-bash render.sh entry_crawler -> entry_crawler_ink.png
+"""Journal entry `crawler`. Run: bash render.sh entry_crawler -> entry_crawler_ink.png
 
-Measured off a ground beetle and a large woodlouse, body length B from the head's front to the shell's rear: shell ~0.85 B,
-low and domed, height ~0.3 B, built of four overlapping plates with the rear one the smallest; head ~0.2 B, small, flat
-in front and eyeless, with two feelers ~0.9 B that sweep forward and down and are held out ahead like a blind man's
-hands. Six legs in three pairs, each in three joints with the knee higher than the back of the shell's edge, the foot
-a short hooked point; the rear pair angles back. Pale, so the shading stays light: the hand bothered only along the
-shell's far edge and under the body.
+Ratios, body length B from the head's front to the rear: shell ~0.85 B, height ~0.3 B, four overlapping plates; head ~0.2 B; two feelers ~0.9 B; three pairs of legs, each in three joints.
+Description and the words on the page: content/team/week-six/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 29))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 53)), "entries/entry_crawler", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 53)), "../../../../content/team/week-six/sketches/crawler", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 
 GROUND = 474

@@ -22,12 +22,12 @@ EAT2, MK = CardId("eat2"), CardId("mk")
 
 def store_goal(store: StoreId, target: int) -> g.Goal:
     return g.Goal(kind=g.GoalKind.STORE, store=str(store), card=None, skill=None, target=target, value=None, at=None,
-                  feeds=[])
+                  feeds=[], stopped=False)
 
 
 def level_goal(skill: SkillId, target: int) -> g.Goal:
     return g.Goal(kind=g.GoalKind.LEVEL, store=None, card=None, skill=str(skill), target=target, value=None, at=None,
-                  feeds=[])
+                  feeds=[], stopped=False)
 
 
 def rows_at(save: Save, rules: Rules, t: int, goals: list[g.Goal]) -> tuple[View, list[g.GoalRow]]:
@@ -134,8 +134,8 @@ def test_lands_at_rounds_up_to_the_second():
 
 def test_card_and_clock_goals_are_never_rows():
     r, s = standard()
-    card = g.Goal(kind=g.GoalKind.CARD, store=None, card=str(R1), skill=None, target=3, value=None, at=None, feeds=[])
-    clock = g.Goal(kind=g.GoalKind.CLOCK, store=None, card=None, skill=None, target=0, value=None, at=900, feeds=[])
+    card = g.Goal(kind=g.GoalKind.CARD, store=None, card=str(R1), skill=None, target=3, value=None, at=None, feeds=[], stopped=False)
+    clock = g.Goal(kind=g.GoalKind.CLOCK, store=None, card=None, skill=None, target=0, value=None, at=900, feeds=[], stopped=False)
     _, rows = rows_at(s, r, 200, [card, clock, store_goal(Z, 1000 * Q)])
     assert [(x.kind, x.store) for x in rows if x.kind != g.GoalKind.LEVEL] == [(g.GoalKind.STORE, str(Z))]
 

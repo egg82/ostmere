@@ -24,7 +24,7 @@ import { isJournal, withJournal, withLongBook } from "./game/book/journal";
 import { kindsView, withKinds } from "./game/condition/kinds";
 import { isPrestige, withPrestige } from "./game/skills/prestige";
 import { placesView, withPlaces } from "./game/book/places";
-import { isSince, MANY, withSince } from "./game/book/since";
+import { isSince, MANY, SINCE_WRITTEN, withSince } from "./game/book/since";
 import { runningMixOf, storeRowsFor } from "./game/ledger/storerows";
 import { fixtureApi } from "./api/fixture-api";
 import { catchingUpApi } from "./api/catchup";
@@ -58,12 +58,19 @@ if (hash.has("places")) Object.assign(fixtureContent, withPlaces(fixtureContent)
 if (hash.has("kinds")) Object.assign(fixtureContent, withKinds(fixtureContent));   // #kinds: kinds of one card and store, and a station (kinds.ts)
 MANY.n = Number(hash.get("stores") ?? 0);
 if (isSince(phase)) Object.assign(fixtureContent, withSince(fixtureContent));
-const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"));
+// #reopen (a since phase): the account has the save and Begin's Continue opens it after its return; #written serves the
+// writer's arrival line for its day (sincemention), shown in place of the band line.
+const reopen = hash.has("reopen") ? (hash.has("written") ? [SINCE_WRITTEN] : []) : null;
+const fixture = fixtureApi(phase, hash.has("stale"), hash.has("seen"), hash.has("limited"), hash.has("due"), reopen);
 const kept = (hash.get("kept") ?? "").split(",").filter((l) => l.length > 0);
 // #stuck stands in for the server's View.order_dry (contract/goals/dry-rules.txt, "Dry rules"; tested in tests/goals/test_rule_dry.py): the rule
 // holding the hands cannot let go, and a dry run says the rule being written may stop short.
 const dryOf = (v: View, holding: boolean): View => ({ ...v, order_dry: v.orders.map((o, i) => (!holding || v.order_states[i] === "on" ? (o.then.kind === "switch_mix" ? { store: "stone", holding } : null) : null)) });
 const stuck = hash.has("stuck");
+// #blocked stands in for the server's View.order_blocked (contract/cards/rule-blocked.txt, "Rule blocked"; tested in
+// tests/engine_contract/town_mix/test_town_mix_blocked.py): each task rule that is on has its card held by a dry pause, #blocked=spent for good.
+const blockedOf = (v: View): View => ({ ...v, order_blocked: v.orders.map((o, i) => (v.order_states[i] === "on" && o.then.kind === "tap_card"
+  ? { why: hash.get("blocked") === "spent" ? "spent" : "paused", store: "stone", resume_at: 5 * Q } : null)) });
 // #manydone: every card of the content finished, for the Book's Done page at its fullest.
 const manyDone = (v: View): View => (hash.has("manydone") ? { ...v, completed: fixtureContent.card_infos.map((c) => ({ card: c.card, completions: 3 })) } : v);
 // #shares: the first rule's levels as shares of the cap (down to a quarter, until three quarters), the second's until
@@ -98,7 +105,7 @@ const offered = (v: View): View => {
   return hash.has("newjob") && haul && stepsSeen++ > 0 ? { ...v, cards: [...v.cards, { ...haul, card: "mend", share_bp: 0, run: null }] } : v;
 };
 const kinded = (v: View): View => (hash.has("kinds") ? kindsView(v) : v);
-const asStep = (s: Step): Step => ({ ...s, view: kinded(plannedQueue(offered(placed(rows(founded(nextRow(woodGoal(shared(manyDone(stuck ? dryOf(s.view, true) : s.view)))))))))) });
+const asStep = (s: Step): Step => ({ ...s, view: kinded(plannedQueue(offered(placed(rows(founded(nextRow(woodGoal(shared(manyDone(hash.has("blocked") ? blockedOf(s.view) : stuck ? dryOf(s.view, true) : s.view)))))))))) });
 const withKept = { ...fixture, begin: () => fixture.begin().then((n) => { n.presentation.lessons.push(...kept); return n; }) };
 const api = { ...withKept, begin: () => withKept.begin().then((n) => ({ ...n, step: asStep(n.step) })), advance: (id: number) => withKept.advance(id).then(asStep), decide: (id: number, d: Decision, after: number) => { if (d.kind === "set_queue") planned = d.entries; return withKept.decide(id, d, after).then(asStep); }, dryRun: (id: number, ds: Decision[]) => withKept.dryRun(id, ds).then((v) => { const saved = ds.find((d) => d.kind === "save_mix"); if (saved?.kind === "save_mix") v = rows({ ...woodGoal(v), goal_rows: woodGoal(v).goal_rows.map((g) => ({ ...g, lands_at: g.lands_at === null || !hash.has("storerows") ? g.lands_at : g.lands_at - 1800 })) }, saved.mix); const set = ds.find((d) => d.kind === "set_orders"); return stuck && set?.kind === "set_orders" ? dryOf({ ...v, orders: set.orders }, false) : v; }) };
 wireBegin(hash.has("catchup") ? catchingUpApi(api) : api,

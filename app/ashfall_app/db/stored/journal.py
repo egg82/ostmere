@@ -12,6 +12,7 @@ from sqlalchemy.dialects.postgresql import aggregate_order_by
 
 from ..saves import LineRecord, SaveRecord, save_and
 from ..tables import save_journal, save_lines, saves
+from ..writer_jobs import WRITTEN, WrittenRecord, from_json
 
 DAY_S = 86400
 
@@ -41,19 +42,24 @@ class Seen:
     """The save's lines, (game second, key), carrying one of the keys asked, in the order stored."""
     history: list[LineRecord] | None = None
     """The save's last lines, oldest first, when `locked` was asked for them; None when it was not."""
+    written: list[WrittenRecord] | None = None
+    """The writer's lines for the save (db/writer_jobs.py), read with `history`; None when it was not asked for."""
 
 
 def locked(conn: Connection, save_id: int, account_id: int, visit: CTE | None, keys: Sequence[str],
            history: int | None = None) -> tuple[SaveRecord, Seen] | None:
-    """The save's row, locked (saves.save), and what its journal holds; with `history`, its last that many lines too,
-    read in the same statement (so, like the days, they may lack a write the lock waited on: check `fresh`)."""
-    extra = _SEEN if history is None else [*_SEEN, _HISTORY]
+    """The save's row, locked (saves.save), and what its journal holds; with `history`, its last that many lines and
+    its written lines too, read in the same statement (so, like the days, they may lack a write the lock waited on:
+    check `fresh`)."""
+    extra = _SEEN if history is None else [*_SEEN, _HISTORY, WRITTEN]
     found = save_and(conn, save_id, account_id, True, visit, extra, {"j_keys": list(keys), "j_history": history})
     if found is None:
         return None
     record, r = found
     last = None if history is None else [LineRecord(*line) for line in reversed(r.j_history)]
-    return record, Seen(r.j_fresh, [DayRecord(*d) for d in r.j_days], [(at, key) for at, key in r.j_lines], last)
+    written = None if history is None else from_json(r.w_written)
+    return record, Seen(r.j_fresh, [DayRecord(*d) for d in r.j_days], [(at, key) for at, key in r.j_lines], last,
+                        written)
 
 
 def _seen_columns() -> list[Label[Any]]:

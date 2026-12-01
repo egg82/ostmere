@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import ColumnElement, Connection, Row, and_, delete, exists, insert, select, update
+from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, exists, insert, select, update
 from sqlalchemy.exc import IntegrityError
 
 from .tables import accounts, saves, sessions
@@ -113,16 +113,20 @@ def _live_save(account_id: int, save_id: int) -> ColumnElement[bool]:
     return and_(saves.c.id == save_id, saves.c.account_id == account_id, saves.c.deleted_at.is_(None))
 
 
-def keep_save_presentation(conn: Connection, account_id: int, save_id: int,
-                           merge: Callable[[Json], Json]) -> tuple[Json, Json] | None:
+def keep_save_presentation(conn: Connection, account_id: int, save_id: int, merge: Callable[[Json], Json],
+                           also: Callable[[Json, Json], CTE | None] = lambda _before, _after: None
+                           ) -> tuple[Json, Json] | None:
     """keep_presentation for the account's live save `save_id`, the save's row held from the read to the write; None
-    when it has no such save."""
+    when it has no such save. `also`: a write the change from the stored to the merged presentation calls for, run in
+    the update's own statement."""
     stored = conn.execute(select(saves.c.presentation).where(_live_save(account_id, save_id))
                           .with_for_update()).scalar_one_or_none()
     if stored is None:
         return None
     merged = merge(dict(stored))
-    conn.execute(update(saves).where(saves.c.id == save_id).values(presentation=merged))
+    write = update(saves).where(saves.c.id == save_id).values(presentation=merged)
+    extra = also(dict(stored), merged)
+    conn.execute(write if extra is None else write.add_cte(extra))
     return dict(stored), merged
 
 

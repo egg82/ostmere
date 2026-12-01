@@ -1,18 +1,20 @@
-"""One pool checkout per request, and one transaction where its writes allow (docs/decisions.md, "A database failover is
-replayed once, or answered 503"). The route class opens a unit around each request (api/route.py); every `begin` or
-`read` inside it runs on the unit's connection, taken from the pool at the first and held to the end. Outside a unit (startup, tools,
-tests) each is a plain `engine.begin()`, its own checkout and transaction.
+"""One pool checkout per request (docs/decisions.md, "A database failover is replayed once, or answered 503"). The
+route class opens a unit around each request (api/route.py); every `begin` or `read` inside it runs on the unit's
+connection, taken from the pool at the first and held to the end. Outside a unit (startup, tools, tests) each is a
+plain `engine.begin()`, its own checkout and transaction.
 
 A `begin` block commits when it ends and rolls back when it raises, as `engine.begin()` does, so every write commits
 where it did with a transaction of its own: a replay's test of whether a write reached COMMIT (failover.py) reads the
-same. Its transaction also holds the `read` blocks before it. A `read` block runs only plain reads (no lock, no write)
-and leaves its transaction open for the next block; `settle` ends one still open when the handler is done, and
-`release` before a long computation that should hold no connection. Blocks do not nest."""
+same. A `read` block runs only plain reads (no lock, no write), and in a unit runs them in autocommit, outside any
+transaction: a BEGIN and a COMMIT are a round trip each, and under READ COMMITTED a transaction gives plain reads
+nothing, since each statement takes its own snapshot. `release` gives the connection back before a long computation
+that should hold none. Blocks do not nest."""
 from collections.abc import Generator
-from contextlib import AbstractContextManager, contextmanager
+from contextlib import AbstractContextManager, contextmanager, suppress
 from contextvars import ContextVar
 from dataclasses import dataclass
 
+import psycopg
 from sqlalchemy import Connection, Engine
 
 
@@ -39,17 +41,17 @@ def scope() -> Generator[None]:
 def begin(engine: Engine) -> AbstractContextManager[Connection]:
     """A connection in a transaction that commits when the block ends: the unit's, or `engine.begin()` outside one."""
     found = _current.get()
-    return engine.begin() if found is None else _joined(found, engine, commit=True)
+    return engine.begin() if found is None else _joined(found, engine)
 
 
 def read(engine: Engine) -> AbstractContextManager[Connection]:
-    """`begin` for a block of plain reads: in a unit, its transaction stays open for the request's next block."""
+    """`begin` for a block of plain reads: in a unit, its connection in autocommit, sending no BEGIN or COMMIT."""
     found = _current.get()
-    return engine.begin() if found is None else _joined(found, engine, commit=False)
+    return engine.begin() if found is None else _untransacted(found, engine)
 
 
 def settle() -> None:
-    """Commits the unit's open transaction, which holds only reads; does nothing outside a unit or with none open."""
+    """Commits a transaction the unit still holds open; does nothing outside a unit or with none open."""
     found = _current.get()
     if found is not None and found.conn is not None and found.conn.in_transaction():
         found.conn.commit()
@@ -70,7 +72,7 @@ def discard() -> None:
 
 
 @contextmanager
-def _joined(found: _Unit, engine: Engine, commit: bool) -> Generator[Connection]:
+def _joined(found: _Unit, engine: Engine) -> Generator[Connection]:
     if found.conn is None:
         found.conn = engine.connect()
     conn = found.conn
@@ -80,8 +82,23 @@ def _joined(found: _Unit, engine: Engine, commit: bool) -> Generator[Connection]
         if conn.in_transaction():
             conn.rollback()
         raise
-    if commit:
-        conn.commit()
+    conn.commit()
+
+
+@contextmanager
+def _untransacted(found: _Unit, engine: Engine) -> Generator[Connection]:
+    """The unit's connection with psycopg in autocommit for the block. SQLAlchemy still opens and ends its own
+    transaction around it, its events firing as for any block, but psycopg, idle on the server, sends nothing for
+    either. Autocommit is set back before the block ends: the pool lends a connection as it was given back."""
+    with _joined(found, engine) as conn:
+        driver = conn.connection.driver_connection
+        assert isinstance(driver, psycopg.Connection)
+        driver.autocommit = True
+        try:
+            yield conn
+        finally:
+            with suppress(psycopg.Error):   # a broken connection refuses the change, and the pool discards it
+                driver.autocommit = False
 
 
 def _close(found: _Unit) -> None:

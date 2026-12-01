@@ -1,0 +1,52 @@
+beats sharp (pace_scale 1): B28 day 38.4, target_day 39
+  away V324->V325: 0 []
+  away V325->V326: 1 ['trigger t_x8']
+  away V326->V327: 0 []
+  away V327->V328: 1 ['trigger t_x9']
+  away V328->V329: 0 []
+  away V329->V330: 0 []
+  away V330->V331: 1 ['trigger t_x10']
+  away V331->V332: 0 []
+  away V332->V333: 0 []
+  away V333->V334: 0 []
+  away V334->V335: 2 ['trigger t_b28', 'trigger offer_o_steam']
+days after week one's 6 with no arrival but lines: [27]
+day    line feature    chip   store   skill    card   level  total
+  1       9       7       0       4       0      18       3     41
+  2      30       5       2       2       0      12       3     54
+  3      34       4       0       0       0      79       2    119
+  4      20       5       0       0       0       4       4     33
+  5       0       2       0       2       0       1       0      5
+  6       4       1       1       0       0      10       2     18
+  7       1       0       0       0       0       0       1      2
+  8       9       4       0       2       0      10       0     25
+  9      14       1       1       4       0      39       4     63
+ 10      20       3       0       1       0      17       3     44
+ 11      25       2       0       0       0     118       1    146
+ 12      12       2       0       0       0       2       2     18
+ 13      11       2       0       0       0       2       1     16
+ 14       2       0       0       0       0       0       3      5
+ 15       8       3       0       1       0       1       1     14
+ 16      12       2       1       2       1      36       2     56
+ 17      19       5       2       0       0      24       3     53
+ 18      12       1       0       0       0       3       2     18
+ 19      15       2       0       0       0       2       0     19
+ 20       8       1       0       0       0       2       2     13
+ 21       1       0       0       0       0       0       0      1
+ 22      14       3       0       0       0       6       1     24
+ 23      22       6       2       2       0      50       3     85
+ 24      11       3       0       2       0      69       1     86
+ 25      20       4       0       0       0       5       0     29
+ 26      10       0       0       0       0       1       1     12
+ 27      11       2       0       0       0       1       1     15
+ 28       3       3       0       0       0       1       1      8
+ 29       9       4       0       0       0       0       0     13
+ 30      15       4       0       2       0      36       0     57
+ 31      10       6       1       0       0      36       1     54
+ 32      16       7       0       0       0       2       0     25
+walks below 2.7; post_stores under 1 item about 9.4 h of 33.2 h
+entrance colony_lift: 31.3 fought, 12.8 lost (41%); with its hold running 29.5 fought, 12.0 lost (40%); without 1.7 fought, 0.9 lost (50%)
+line raid_line: 31.3 fought, 8.6 lost (27%); with laid_up shown 6.4 fought, 2.3 lost (36%); without 25.0 fought, 6.2 lost (25%); no cure rule
+sharp: tracker -> n13, smith -> none
+sharp jump_pack: 2 casts chained, lengths [4, 4]
+sharp jump_colony: 5 casts chained, lengths [3, 3, 3, 3, 3]

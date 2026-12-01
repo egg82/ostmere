@@ -44,21 +44,22 @@ function rowIn(world: World): ReminderRow {
   return row;
 }
 
-const box = (kind: "away" | "hands") => fakeDocument.querySelector(`.reminders-${kind === "away" ? "away-kind" : "hands"} input`)!;
+type Kind = "away" | "hands" | "story";
+const box = (kind: Kind) => fakeDocument.querySelector(`.reminders-${kind === "away" ? "away-kind" : kind} input`)!;
 const shown = (cls: string) => !fakeDocument.querySelector(cls)!.hidden;
 const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
-const toggle = async (kind: "away" | "hands", on: boolean) => {
+const toggle = async (kind: Kind, on: boolean) => {
   box(kind).checked = on;
   box(kind).dispatchEvent(new FakeEvent("change"));
   await settle();
 };
-const put = (r: Reminder) => `put ${JSON.stringify(r)}`;
-const state = () => ({ away: box("away").checked, hands: box("hands").checked, lengths: shown(".reminders-away"), times: shown(".reminders-window") });
+const put = (r: Omit<Reminder, "story"> & { story?: boolean }) => `put ${JSON.stringify({ ...r, story: r.story ?? false })}`;
+const state = () => ({ away: box("away").checked, hands: box("hands").checked, story: box("story").checked, lengths: shown(".reminders-away"), times: shown(".reminders-window") });
 
 {  // none on at first: both kinds off with their words on screen, no lengths and no times until a kind is on
   const world: World = { calls: [], stored: null, held: false };
   await rowIn(world).open();
-  expect("drawn off", state(), { away: false, hands: false, lengths: false, times: false });
+  expect("drawn off", state(), { away: false, hands: false, story: false, lengths: false, times: false });
   expect("their words", [fakeDocument.querySelector(".reminders-hands span")!.textContent, fakeDocument.querySelector(".reminders-away-kind span")!.textContent],
     [text.get("ui.reminders.hands_free"), text.get("ui.reminders.away_kind")]);
   expect("the lead says what it is for", fakeDocument.querySelector(".reminders-said")!.textContent, text.get("ui.reminders.lead"));
@@ -69,11 +70,11 @@ const state = () => ({ away: box("away").checked, hands: box("hands").checked, l
   await rowIn(world).open();
   await toggle("hands", true);
   expect("on alone", world.calls, ["subscribe", put({ ...NOTICE, hands_free: true })]);
-  expect("states", state(), { away: false, hands: true, lengths: false, times: true });
+  expect("states", state(), { away: false, hands: true, story: false, lengths: false, times: true });
   world.calls = [];
   await toggle("hands", false);
   expect("off with nothing else on drops the browser", world.calls, ["off", "unsubscribe"]);
-  expect("states after", state(), { away: false, hands: false, lengths: false, times: false });
+  expect("states after", state(), { away: false, hands: false, story: false, lengths: false, times: false });
   expect("says so", fakeDocument.querySelector(".reminders-said")!.textContent, text.get("ui.reminders.is_off"));
 }
 
@@ -82,7 +83,7 @@ const state = () => ({ away: box("away").checked, hands: box("hands").checked, l
   await rowIn(world).open();
   await toggle("away", true);
   expect("on alone", world.calls, ["subscribe", put({ ...AWAY, hands_free: false })]);
-  expect("states", state(), { away: true, hands: false, lengths: true, times: true });
+  expect("states", state(), { away: true, hands: false, story: false, lengths: true, times: true });
 }
 
 {  // both ride one subscription; turning either off keeps the other and the times
@@ -91,11 +92,11 @@ const state = () => ({ away: box("away").checked, hands: box("hands").checked, l
   await toggle("away", true);
   await toggle("hands", true);
   expect("one subscription for both", world.calls, ["subscribe", put({ ...AWAY, hands_free: false }), put({ ...AWAY, hands_free: true })]);
-  expect("states", state(), { away: true, hands: true, lengths: true, times: true });
+  expect("states", state(), { away: true, hands: true, story: false, lengths: true, times: true });
   world.calls = [];
   await toggle("away", false);
   expect("the absence reminder off keeps the notice", world.calls, [put({ ...NOTICE, hands_free: true })]);
-  expect("and the times stay", state(), { away: false, hands: true, lengths: false, times: true });
+  expect("and the times stay", state(), { away: false, hands: true, story: false, lengths: false, times: true });
   world.calls = [];
   await toggle("away", true);
   await toggle("hands", false);
@@ -115,16 +116,31 @@ const state = () => ({ away: box("away").checked, hands: box("hands").checked, l
 }
 
 {  // opening shows what the server holds for this browser, the times included
-  const world: World = { calls: [], stored: { after_hours: null, send_from_hour: 22, send_until_hour: 7, hands_free: true }, held: true };
+  const world: World = { calls: [], stored: { after_hours: null, send_from_hour: 22, send_until_hour: 7, hands_free: true, story: false }, held: true };
   await rowIn(world).open();
-  expect("the notice shows on, the reminder off", state(), { away: false, hands: true, lengths: false, times: true });
+  expect("the notice shows on, the reminder off", state(), { away: false, hands: true, story: false, lengths: false, times: true });
   expect("with its times", fakeDocument.querySelector(".reminders-window-said")!.textContent.replace(/\s+/g, " ").trim().includes("22:00"), true);
+}
+
+{  // the story notice alone: its words on screen, the times shown, off again drops the browser; it rides the one subscription with the others
+  const world: World = { calls: [], stored: null, held: false };
+  await rowIn(world).open();
+  expect("its words", fakeDocument.querySelector(".reminders-story span")!.textContent, text.get("ui.reminders.story"));
+  await toggle("story", true);
+  expect("on alone", world.calls, ["subscribe", put({ ...NOTICE, hands_free: false, story: true })]);
+  expect("states", state(), { away: false, hands: false, story: true, lengths: false, times: true });
+  await toggle("hands", true);
+  expect("kept with another kind", world.calls.at(-1), put({ ...NOTICE, hands_free: true, story: true }));
+  world.calls = [];
+  await toggle("hands", false);
+  await toggle("story", false);
+  expect("off with nothing else on drops the browser", world.calls.at(-2), "off");
 }
 
 {  // control: the checks above can fail (a notice-only world drawn as none on reads differently)
   const world: World = { calls: [], stored: null, held: false };
   await rowIn(world).open();
   let failed = false;
-  try { expect("control", state(), { away: false, hands: true, lengths: false, times: true }); } catch { failed = true; }
+  try { expect("control", state(), { away: false, hands: true, story: false, lengths: false, times: true }); } catch { failed = true; }
   expect("the state check fails on a wrong state", failed, true);
 }

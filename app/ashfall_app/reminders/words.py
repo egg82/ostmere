@@ -1,5 +1,5 @@
 """What a notification says: never how long the player has been away, what finished, or anything else about the game.
-Each kind has a small pool (`lines.json` for the absence reminder, `hands_free_lines.json` for the hands-free notice); a
+Each kind has a small pool (`lines.json` for the absence reminder, `hands_free_lines.json` for the hands-free notice, `story_lines.json` for the story notice); a
 line is picked by a hash of the account and the moment it is for, so the job needs no counter and a device is sent the
 same line however often it is asked."""
 
@@ -27,6 +27,11 @@ def _picked(pool: list[str], seed: str) -> dict[str, str]:
 def payload(account_id: int, visited_at: datetime) -> dict[str, str]:
     """The absence reminder for the visit `visited_at`."""
     return _picked(lines(), f"{account_id}|{visited_at.isoformat()}")
+
+
+def story_payload(account_id: int, visited_at: datetime) -> dict[str, str]:
+    """The story notice for the absence that began at the visit `visited_at`: it names nothing that happened."""
+    return _picked(lines("story_lines.json"), f"{account_id}|story|{visited_at.isoformat()}")
 
 
 def notice_payload(account_id: int, free_at: int) -> dict[str, str]:

@@ -6,13 +6,13 @@ import pytest
 
 from ashfall_app.rules.entries.entries import UnlockEntry
 from ashfall_app.rules.offer_caps import Chain
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from ashfall_app.rules.checks.cards.unlock_order_checks import sealed, unordered
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def named(o: Opening) -> set[str]:

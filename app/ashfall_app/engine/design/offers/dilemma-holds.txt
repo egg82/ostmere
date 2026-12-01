@@ -33,11 +33,16 @@ CHOICES (dilemma holds)
 READING (dilemma holds)
 - CardView.held_by is the first open offer holding the card (offers/holds.py held_by), None while none does; the card face
   words it (api/contract/cards/offers.txt), since a hold is not always the blocker the view serves (the first unmet one).
+- Drawn landings: a tap's landing (CardView.completes_at, LaneBar.completes_at) is None while the trigger that shows
+  an offer holding its card is scheduled at or before it (read/holdahead.py): the hold would stop the tap there, and the
+  page draws no landing that does not come true by itself (docs/decisions.md, "Leaving and coming back always pays").
+  Once the offer is answered its trigger has fired, so a later tap draws its landing as before.
 
 INVARIANTS (dilemma holds; numbered on from 192)
 193. Held: while offer o is shown and not answered, no card in o.holds gains work and no tap of one starts.
 194. Released: from the instant o is answered the hold is gone; a card it held kept the work it had when o showed.
 195. No dilemma: rules whose offers hold nothing encode, evaluate and read exactly as before this part.
+196. Drawn: a tap's landing is drawn only when no offer holding its card is due to show at or before it.
 
 KNOWN GAPS (dilemma holds)
 - A save from before this part whose held card finished while its dilemma was open keeps a dilemma about finished

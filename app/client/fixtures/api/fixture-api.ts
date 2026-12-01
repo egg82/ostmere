@@ -4,7 +4,7 @@
 import { FIRST_MIX, FIRST_RULE, JOURNAL } from "../../src/game/lessons/lessons";
 import { FIXTURE_CODE, fixtureDevices } from "./devices";
 import { ApiFailure, type GameApi } from "../../src/api/api";
-import type { AccountPresentation, AccountSettings, Decision, GoalRow, Mix, SaveInfo, SavePresentation, Step } from "../../src/api/types";
+import type { AccountPresentation, AccountSettings, Decision, GoalRow, Mix, SaveInfo, SavePresentation, Step, WrittenLine } from "../../src/api/types";
 import { fixtureContent } from "../content";
 import { CHRONICLE_VISITS, chronicleStep, isChronicle } from "../game/book/chronicle";
 import { dayOneStep, isDayOne } from "../game/story/dayone";
@@ -16,7 +16,7 @@ import { isPrestige, prestigeStep } from "../game/skills/prestige";
 import { isGroups, groupsStep } from "../game/town/groups";
 import { isTown, townStep } from "../game/town/town";
 import { fixtureStep, type Kept, type Phase } from "../steps";
-import { SINCE_VISITS, isSince, sinceBack, sinceStep } from "../game/book/since";
+import { SINCE_VISITS, isSince, sinceBack, sinceOpened, sinceStep } from "../game/book/since";
 import { asksStep, isAsks } from "../game/asks/asks";
 import { isLedgerRules, ledgerRulesStep } from "../game/ledger/ledgerrules";
 import { feelStep, isFeel } from "../game/cards/feel";
@@ -27,8 +27,9 @@ const stepOf = (phase: Phase, at: number, kept: Kept = {}, decisions = 0): Step 
 
 /** `unavailable`: every step after Begin answers 503 (the page's reconnecting state). `seen`: the player has seen a
  * rule come on and let go (writing rules is open). `limited`: a send of feedback answers 429. `due`: recovery words
- * are due. */
-export function fixtureApi(first: Phase, unavailable = false, seen = false, limited = false, due = false): GameApi {
+ * are due. `reopen` (a since phase): the account has the save, and opening it answers the save after its return, with
+ * these writer's lines. */
+export function fixtureApi(first: Phase, unavailable = false, seen = false, limited = false, due = false, reopen: WrittenLine[] | null = null): GameApi {
   const kept: Kept = {};
   const games = fixtureGames();
   let phase = first;
@@ -90,14 +91,18 @@ export function fixtureApi(first: Phase, unavailable = false, seen = false, limi
   };
   return {
     content: () => Promise.resolve(fixtureContent),
-    me: () => Promise.resolve({ account: { presentation: player, settings, has_words: false, words_due: due }, saves: [], max_saves: 5, kept_days: 30 }),
+    me: () => Promise.resolve({ account: { presentation: player, settings, has_words: false, words_due: due }, saves: reopen ? [info()] : [], max_saves: 5, kept_days: 30 }),
     begin: () => {
       began = Date.now();
       phase = first;
       decisions = 0;
       return Promise.resolve({ save: info(), presentation: structuredClone(taughtSave), step: stepOf(first, 0) });
     },
-    open: () => Promise.reject(new ApiFailure("not_found", "fixture: no saves to open")),
+    open: () => {
+      if (reopen === null || !isSince(first)) return Promise.reject(new ApiFailure("not_found", "fixture: no saves to open"));
+      phase = sinceBack(first) ?? first;
+      return Promise.resolve(sinceOpened(first, info(), structuredClone(taughtSave), reopen));
+    },
     advance: () => step(null),
     savedView: () => Promise.reject(new ApiFailure("not_found", "fixture: no saves to show")),
     mixRows: () => step(null).then(({ view }) => {   // authored, not the engine's: each mix a little slower than the one before

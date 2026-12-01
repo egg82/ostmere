@@ -731,6 +731,11 @@ export interface components {
             release_of_cap: boolean;
         };
         /**
+         * BlockedBy
+         * @enum {string}
+         */
+        BlockedBy: "paused" | "spent";
+        /**
          * Blocker
          * @description The first unmet precondition, as the condition that would make it ready; ready_at null: not by itself.
          */
@@ -1351,7 +1356,7 @@ export interface components {
          *     reaching `target` or the card running at target 0 (card), a skill's level reaching `target` (skill), a card's fight
          *     lost `target` times (fight: card, and its lost tally as store and value), or a wait on the clock landing at
          *     `at`, which states a store's amount against `target` (store, value) when the content says to. The page marks the store's line, the card or the skill's row; a store with no line yet, the fight and the
-         *     clock, it states as a line of their own, the clock's naming what keeps it moving.
+         *     clock, it states as a line of their own, the clock's naming what keeps it moving, or that it is stopped.
          */
         Goal: {
             kind: components["schemas"]["GoalKind"];
@@ -1368,6 +1373,8 @@ export interface components {
             at: number | null;
             /** Feeds */
             feeds: string[];
+            /** Stopped */
+            stopped: boolean;
         };
         /**
          * GoalKind
@@ -1923,6 +1930,8 @@ export interface components {
             /** Journal Days */
             journal_days: components["schemas"]["JournalDay"][];
             step: components["schemas"]["Step"];
+            /** Written */
+            written: components["schemas"]["WrittenLine"][];
         };
         /**
          * Order
@@ -2039,6 +2048,8 @@ export interface components {
             stamps: components["schemas"]["StampChange"][];
             /** Over */
             over: string | null;
+            /** Walks */
+            walks: string[];
         };
         /**
          * Prestige
@@ -2092,6 +2103,8 @@ export interface components {
             send_until_hour: number;
             /** Hands Free */
             hands_free: boolean;
+            /** Story */
+            story: boolean;
         };
         /** ReminderOff */
         ReminderOff: {
@@ -2114,6 +2127,8 @@ export interface components {
             send_until_hour?: components["schemas"]["Hour"] | null;
             /** Hands Free */
             hands_free?: boolean | null;
+            /** Story */
+            story?: boolean | null;
         };
         /**
          * RepeatedSwitch
@@ -2148,6 +2163,14 @@ export interface components {
             taps: components["schemas"]["RepeatedTap"][];
             /** Switches */
             switches: components["schemas"]["RepeatedSwitch"][];
+        };
+        /** RuleBlocked */
+        RuleBlocked: {
+            why: components["schemas"]["BlockedBy"];
+            /** Store */
+            store: string;
+            /** Resume At */
+            resume_at: number;
         };
         /**
          * RuleChange
@@ -2812,6 +2835,8 @@ export interface components {
             order_guards: components["schemas"]["OrderGuard"][][];
             /** Order Doing */
             order_doing: (number | null)[];
+            /** Order Blocked */
+            order_blocked: (components["schemas"]["RuleBlocked"] | null)[];
             /** Order Dry */
             order_dry: (components["schemas"]["RuleDry"] | null)[];
             /** Runs Out At */
@@ -2856,6 +2881,21 @@ export interface components {
              */
             kind: "when";
             when: components["schemas"]["Condition"];
+        };
+        /**
+         * WrittenLine
+         * @description A line the writer wrote for one game day of the save (api/contract/town/people.txt, "PEOPLE"): it stands in place
+         *     of the line the page words that day by while the day counts `count`, the count it was written for.
+         */
+        WrittenLine: {
+            /** Kind */
+            kind: string;
+            /** Day */
+            day: number;
+            /** Count */
+            count: number;
+            /** Text */
+            text: string;
         };
     };
     responses: never;

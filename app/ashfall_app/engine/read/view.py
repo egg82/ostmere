@@ -10,6 +10,7 @@ from ..cards.cards import CardDef
 from ..cards.counts import is_completed, work_segment
 from ..core.events import Event
 from .fightview import FightView, fight_views
+from .guardviews import order_guards
 from ..unlocks.gates import is_unlocked, shown_chips, store_cap
 from ..people.gone import is_left
 from ..modifiers.heldentries import held_views
@@ -18,9 +19,10 @@ from ..core.index import index
 from ..loop.motion import store_segment
 from ..mixes.mixes import flatten_shares
 from ..modifiers.modifiers import Run, RunKind
-from ..orders.orders import AfterTime, Condition, StoreValue, guard_latches, when_latch
+from ..orders.orders import when_latch
 from ..cards.needs import store_need
 from .phaseview import skill_bar
+from ..orders.blocked import Blocked, order_blocked
 from ..orders.plan import (
     OrderState, lane_order, mix_order, order_doing, order_states, running_mix_id, running_town_mix_id, town_mix_order,
 )
@@ -30,9 +32,9 @@ from ..loop.rates import Running, contributions, lane_state, running, unlocked_s
 from ..core.rules import Rules
 from ..validate.unlock_known import features
 from ..core.segments import Segment, reach_time
-from ..orders.sharelevels import read_levels
 from ..loop.cardsides import card_costs, card_makes
 from .coverage import all_covered, covered
+from .holdahead import landing
 from ..core.units import BP
 from ..core.state import Save
 from ..offers.answershifts import answer_shifts
@@ -108,6 +110,8 @@ class View:
     order_doing: tuple[int | None, ...] = field(default=(), repr=False)
     """order_doing[i]: the index in orders[i].actions of the action it runs now, else None (plan.order_doing;
     design/orders/or-else.txt, "OR ELSE"). Left out of the repr, like order_guards."""
+    order_blocked: tuple[Blocked | None, ...] = field(default=(), repr=False)
+    """order_blocked[i]: why orders[i], on now, taps nothing (orders/blocked.py). Left out of the repr, like order_guards."""
 
 
 def view(save: Save, rules: Rules) -> View:
@@ -131,19 +135,10 @@ def view(save: Save, rules: Rules) -> View:
         all_covered=all_covered(save, rules), ended_at=save.ended_at,
         running_mix=running_mix_id(save, rules), mix_order=mix_order(save, rules), orders_on=tuple(when_latch(on) for on in save.latches),
         order_states=order_states(save, rules), offers=_offers(save, rules),
-        fights=fight_views(save, rules),
+        fights=fight_views(save, rules), order_blocked=order_blocked(save, rules),
         running_town_mix=running_town_mix_id(save, rules), town_mix_order=town_mix_order(save, rules),
-        held=held_views(save, rules), order_guards=_order_guards(save, rules), order_doing=order_doing(save, rules),
+        held=held_views(save, rules), order_guards=order_guards(save, rules), order_doing=order_doing(save, rules),
     )
-
-
-def _order_guards(save: Save, rules: Rules) -> tuple[tuple[GuardView, ...], ...]:
-    def lets_go(cond: Condition) -> int | None:
-        if isinstance(cond, AfterTime) or not isinstance(cond.subject, StoreValue):
-            return None
-        return read_levels(save, rules, cond).release
-    return tuple(tuple(GuardView(on, lets_go(g)) for g, on in zip(o.unless, guard_latches(latch)))
-                 for o, latch in zip(save.orders, save.latches))
 
 
 def ledger(save: Save, rules: Rules) -> tuple[LedgerLine, ...]:
@@ -198,7 +193,7 @@ def lane_bars(save: Save, rules: Rules) -> tuple[LaneBar, ...]:
             bars.append(LaneBar(ls.lane, None, None, own_split=mark))
             continue
         seg = work_segment(save, ls.card)
-        bars.append(LaneBar(ls.lane, ls.card, None if seg.limit is None else reach_time(seg, seg.limit),
+        bars.append(LaneBar(ls.lane, ls.card, landing(save, rules, ls.card, None if seg.limit is None else reach_time(seg, seg.limit)),
                             lane_order(save, rules, ls.lane), mark))
     return tuple(bars)
 
@@ -242,7 +237,7 @@ def _card_view(save: Save, rules: Rules, now: Running, mixed: dict[CardId, tuple
     gained = mix_gains(save, rules).get(c.id, ())
     return CardView(
         card=c.id, completions=completions(save, rules, c.id), cap=effective_cap(save, rules, c.id), bar=bar,
-        bar_total=total, by=by, completes_at=_completes_at(bar, by, total),
+        bar_total=total, by=by, completes_at=landing(save, rules, c.id, _completes_at(bar, by, total)),
         share_bp=share - sum(g.share_bp for g in gained), run=run,
         blocker=blocker(save, rules, c.id), tap_s=tap_seconds(save, rules, c.id), needs=_needs(save, rules, c),
         cuts_in=cuts_in(save, rules, c.id), speed=tap_work_speed(save, rules, c.id),

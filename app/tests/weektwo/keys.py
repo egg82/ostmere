@@ -29,7 +29,8 @@ from typing import Any
 
 ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
          "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree",
-         "thirtysix", "thirtyseven", "thirtyeight", "thirtynine", "fortythree", "fortyfour")
+         "thirtysix", "thirtyseven", "thirtyeight", "thirtynine", "fortythree", "fortyfour", "fortyfive",
+         "fortysix", "fifty", "fiftyone", "fiftytwo", "fiftythree")
 """Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
 OPENING = "ashfall_app/rules"
@@ -47,7 +48,8 @@ MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")
         {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
         {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
         {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):ORDER.index("fortythree")]} | \
-        {c: "tests/weektwo/weekseven.py" for c in ORDER[ORDER.index("fortythree"):]}
+        {c: "tests/weektwo/weekseven.py" for c in ORDER[ORDER.index("fortythree"):ORDER.index("fifty")]} | \
+        {c: "tests/weektwo/weekeight.py" for c in ORDER[ORDER.index("fifty"):]}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
 DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_three", "week_one/day_four",
                        "week_one/day_five", "week_one/b7", "week_one/day_six"),
@@ -64,7 +66,13 @@ DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_thr
              "thirtyeight": ("week_six/day_thirty_eight",),
              "thirtynine": ("week_six/day_thirty_nine",),
              "fortythree": ("week_seven/day_forty_three",),
-             "fortyfour": ("week_seven/day_forty_four",)}
+             "fortyfour": ("week_seven/day_forty_four",),
+             "fortyfive": ("week_seven/day_forty_five",),
+             "fortysix": ("week_seven/day_forty_six",),
+             "fifty": ("week_eight/day_fifty",),
+             "fiftyone": ("week_eight/day_fifty_one",),
+             "fiftytwo": ("week_eight/day_fifty_two",),
+             "fiftythree": ("week_eight/day_fifty_three",)}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 

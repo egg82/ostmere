@@ -96,10 +96,60 @@ def check_crew_work(o: "Opening") -> None:
             fail(f"town card {tc.id}", "is done by a crew member and has no `kinds`: name its kinds, or `kinds = []` if it is not crew work")
 
 
+def crew_copies(o: "Opening") -> dict[str, list[str]]:
+    """Each town card's person copies' ids mapped to its crew copies' ids: the copies of the crews whose `kind` is one of
+    the card's `kinds`, those the card has (a crew's copies are made when both are declared)."""
+    cards = {c.id for c in o.cards}
+    crews = [x for x in o.lanes if x.pooled and x.kind is not None]
+    out: dict[str, list[str]] = {}
+    for tc in o.town_cards:
+        mine = [i for c in crews if c.kind in (tc.kinds or ()) and (i := tc.id.replace("{lane}", c.id)) in cards]
+        for lane in tc.lanes:
+            out.setdefault(tc.id.replace("{lane}", lane), []).extend(mine)
+    return out
+
+
+def with_crew_unlocks(o: "Opening", earlier: "Opening") -> "Opening":
+    """`o`, a chapter's merge onto `earlier`, with each outcome the chapter adds that unlocks a person's copy of a town card
+    also unlocking the crews' copies of it that exist by then: a crew's job comes with the people's, not at its next join.
+    An outcome that joins a person to their group also unlocks the group's copies whose person copies an outcome of an
+    earlier chapter unlocks, bar a card that names a store some outcome unlocks and does not wait on it (the same chapter's are added where they unlock, and a later outcome unlocking another person's copy adds it again, harmlessly). Run per
+    chapter, so an outcome before a crew is declared leaves that crew's copy to its join."""
+    crew_of = crew_copies(o)
+    if not any(crew_of.values()):
+        return o
+    group_of = {x.id: x.group for x in o.lanes if x.group is not None}
+    lane_of = {c.id: c.lane for c in o.cards}
+    gated = {u.id for _, x in outcomes(o) for u in x.unlocks if u.unlock_kind == "store"}
+    plain = {c.id for c in o.cards if not ({f.store for f in [*c.inputs, *c.drains, *c.costs]} & gated)
+             or all(any(r.id == f.store for r in c.requires) for f in [*c.inputs, *c.drains, *c.costs] if f.store in gated)}
+    reached = {c for _, x in outcomes(earlier) for u in x.unlocks if u.unlock_kind == "card"
+               for c in crew_of.get(u.id, ()) if c in plain}
+
+    def out(x: OutcomeEntry) -> OutcomeEntry:
+        have = {u.id for u in x.unlocks if u.unlock_kind == "card"}
+        groups = {group_of[m] for m in [j.lane for j in x.joins if not j.own_split] + [m.lane for m in x.marks if not m.own_split]
+                  if m in group_of}
+        want = [c for u in x.unlocks if u.unlock_kind == "card" for c in crew_of.get(u.id, ())] + [c for c in sorted(reached) if lane_of[c] in groups]
+        added = [UnlockEntry(unlock_kind="card", id=c) for c in dict.fromkeys(want) if c not in have]
+        return x.model_copy(update={"unlocks": [*x.unlocks, *added]}) if added else x
+
+    cards, triggers = {c.id for c in earlier.cards}, {t.id for t in earlier.triggers}
+    offers = {x.id for x in earlier.offers}
+    return o.model_copy(update={
+        "cards": [c if c.id in cards else c.model_copy(update={"outcome": out(c.outcome), "finished": out(c.finished)})
+                  for c in o.cards],
+        "triggers": [t if t.id in triggers else t.model_copy(update={"outcome": out(t.outcome)}) for t in o.triggers],
+        "offers": [x if x.id in offers else x.model_copy(update={"answers": [a.model_copy(update={"outcome": out(a.outcome)})
+                                                                              for a in x.answers]}) for x in o.offers],
+    })
+
+
 def with_group_unlocks(o: "Opening") -> "Opening":
     """`o` with each outcome that hands a person to their group (an unmarked join, an unmarking) also unlocking the
-    group's cards: unlocks only grow, so a second member's copy is a no-op. A group card some outcome unlocks by name is
-    left to that outcome: a later chapter's job reaches the group with the hands' card, not at a join before it."""
+    group's cards: unlocks only grow, so a second member's copy is a no-op. A group card some outcome unlocks, by name or
+    with its person copies (with_crew_unlocks), is left to that outcome: a later chapter's job reaches the group with
+    the hands' card, not at a join before it."""
     group_of = {x.id: x.group for x in o.lanes if x.group is not None}
     if not group_of:
         return o

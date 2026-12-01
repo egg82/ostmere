@@ -365,7 +365,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_scavenge" },
   { unlock_kind = "card", id = "n6_scavenge" },
   { unlock_kind = "card", id = "n7_scavenge" },
-  { unlock_kind = "card", id = "g_field_scavenge" },
 ]
 
 [[triggers]]
@@ -377,7 +376,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_clear_roofs" },
   { unlock_kind = "card", id = "n6_clear_roofs" },
   { unlock_kind = "card", id = "n7_clear_roofs" },
-  { unlock_kind = "card", id = "g_field_clear_roofs" },
 ]
 
 [[triggers]]
@@ -389,7 +387,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_cord" },
   { unlock_kind = "card", id = "n6_cord" },
   { unlock_kind = "card", id = "n7_cord" },
-  { unlock_kind = "card", id = "g_field_cord" },
 ]
 
 [[triggers]]
@@ -401,7 +398,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_peg_flaps" },
   { unlock_kind = "card", id = "n6_peg_flaps" },
   { unlock_kind = "card", id = "n7_peg_flaps" },
-  { unlock_kind = "card", id = "g_hearth_peg_flaps" },
 ]
 
 # The windbreak and the wraps on the family's lanes and their group, once the hands have each.
@@ -414,7 +410,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_build_windbreak" },
   { unlock_kind = "card", id = "n6_build_windbreak" },
   { unlock_kind = "card", id = "n7_build_windbreak" },
-  { unlock_kind = "card", id = "g_field_build_windbreak" },
 ]
 
 [[triggers]]
@@ -426,7 +421,6 @@ unlocks = [
   { unlock_kind = "card", id = "n5_sew_wraps" },
   { unlock_kind = "card", id = "n6_sew_wraps" },
   { unlock_kind = "card", id = "n7_sew_wraps" },
-  { unlock_kind = "card", id = "g_hearth_sew_wraps" },
 ]
 
 # Their everyday jobs from the join: the weaving, clay and both pots.

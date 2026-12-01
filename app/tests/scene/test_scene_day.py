@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.entries.lane_entries import ByDayEntry
-from ashfall_app.rules.schema import CHAPTERS, IN_WRITING, Opening, load_opening
+from ashfall_app.rules.schema import Opening
 from tests.scene.test_scene_lodging import person_lanes
 
 SCENE = Path(__file__).resolve().parent.parents[2] / "tools" / "scene"
@@ -54,8 +54,8 @@ def scene_disagrees(o: Opening, table: dict[str, "people_day.Work"]) -> list[str
 
 
 @pytest.fixture(scope="module")
-def content() -> Opening:
-    return load_opening(chapters=(*CHAPTERS, *IN_WRITING))
+def content(written_opening: Opening) -> Opening:
+    return written_opening
 
 
 def test_a_lane_without_by_day_is_held_and_only_it(content: Opening):
@@ -83,7 +83,7 @@ def test_the_scene_stands_people_at_the_site_the_content_names(content: Opening)
 
 def test_the_scene_layers_it_names_exist():
     layers = set(json.loads((SCENE / "audits" / "shown.json").read_text())["layers"])
-    names = [i for w in people_day.AT_WORK.values() for i in (w.layer, w.by_fire or w.crew)]
+    names = [i for w in people_day.AT_WORK.values() for i in (w.layer, w.by_fire or w.crew) if i is not None]
     names += [people_day.layer_id(p) for p in people_day.AT_WORK]
     assert [i for i in names if i not in layers] == []
 

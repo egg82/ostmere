@@ -9,7 +9,7 @@
 // goes to the chronicle (ui/book/chroniclesheet.ts) with its game second, kind and cause. Lines arrive in (at, seq) order with
 // each Step; their text is the content's. The aim (ui/story/aim.ts) is the story's too. ui/story/headseat.ts seats the head, the
 // aim and the strip.
-import type { JournalDay, LogLine, Mention, View } from "../../api/types";
+import type { JournalDay, LogLine, Mention, View, WrittenLine } from "../../api/types";
 import { DayMentions } from "../../game/town/people";
 import { awayLines, liveLines, pastLines, type Placement } from "../../game/book/awaylines";
 import { entries, lostPool, poolLine, type Window } from "../../game/ledger/fights";
@@ -32,7 +32,7 @@ import { chipHints } from "../../game/hands/hints";
 import { markNew, unmark } from "../feedback/fresh";
 import { fitting } from "./stripfit";
 import type { Part, PartContext } from "../part";
-import { inStrip, type EntryKind, type Past } from "../../game/book/chronicle";
+import { inStrip, type Carried, type EntryKind, type Past } from "../../game/book/chronicle";
 import { causeWords } from "../../game/book/chronwords";
 import { ruleEntries } from "../../game/rules/rulerows";
 
@@ -109,9 +109,9 @@ export class Story implements Part {
     this.journal.written(days);
   }
 
-  /** The lines written so far and the journal's written days, oldest first: what a redrawn screen restores. */
-  get carried(): { past: Past[]; days: JournalDay[] } {
-    return { past: [...this.keys], days: this.journal.writtenDays };
+  /** The lines written so far, the journal's written days and the writer's lines: what a redrawn screen restores. */
+  get carried(): Carried {
+    return { past: [...this.keys], days: this.journal.writtenDays, written: this.mentions.written };
   }
 
   update(view: View, prev: View | null): void {
@@ -221,8 +221,10 @@ export class Story implements Part {
   }
 
   /** Lines drawn still before the first view, each at the second it landed at (a kept return's placed as it was,
-   * game/book/awaylines.ts pastLines), and the written days a redrawn screen carries (a save opened, a screen redrawn). */
-  restore(past: Past[], days: readonly JournalDay[]): void {
+   * game/book/awaylines.ts pastLines), the written days a redrawn screen carries, and the writer's lines the save
+   * opened with, which word their days from the first line drawn (a save opened, a screen redrawn). */
+  restore(past: Past[], days: readonly JournalDay[], written: readonly WrittenLine[] = []): void {
+    for (const t of this.mentions.use(written)) this.roomCell.append(el("span", "", t));
     this.journal.written(days);
     this.place(past.map((p) => p.key), false, false, pastLines(this.ctx.catalog, past, this.ctx.keeps.visits()), past.map((p) => p.at));
   }

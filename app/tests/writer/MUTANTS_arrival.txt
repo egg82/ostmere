@@ -1,0 +1,17 @@
+Wrong implementations of the arrival kind, its caller and each save's draw count (writer/kinds.json, live.json,
+live.py, rules/people.py, writer/counts.py, writer/queue.py, db/writer_counts.py and its revision), each planted alone
+in a scratch copy by tools/mutate_suite.py's `arrival` suite (specs tools/mutants/arrival/): tests/writer/test_arrival*.py,
+whose draw tests need ASHFALL_TEST_PG. Each must go red.
+
+ 1 not a third          kinds.json: a plain lens weighs 4, so plain records are not a third of the lens slots
+ 2 count ignored        people.py: the day line comes from the first band whatever the count
+ 3 other way            people.py: an arrival's day line reads the leaving bands
+ 4 count not sent       people.py: the people fact says 1 whatever the count
+ 5 draw never rises     counts.py: every job of a save and kind draws 0
+ 6 one count            counts.py: a save's kinds share one count
+ 7 skip takes a draw    queue.py: a job for a save not played today still takes a draw
+ 8 not read back        writer_counts.py: the stored count is written but every take returns 0
+ 9 outlives the save    0021_writer_draws.py: the count rows have no ON DELETE CASCADE
+10 own count            queue.py: the queue keeps a count in memory whatever store it is given
+11 no kinds             live.py: the locator's writer knows no kind
+12 no model             live.json: the arrival kind has no model entry of its own

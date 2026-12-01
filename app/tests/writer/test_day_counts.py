@@ -10,11 +10,12 @@ from ashfall_app.db.engine import open_database
 from ashfall_app.db.tables import writer_day
 from ashfall_app.db.writer_counts import PgCounts
 from ashfall_app.writer import budget as budgets
-from ashfall_app.writer.interface import JobKind
-from ashfall_app.writer.queue import Job, Queue
+from ashfall_app.writer.interface import Brief
+from ashfall_app.writer.queue import Queue
 from ashfall_app.writer.service import Registry, Writer
+from tests.writer.fixture_kinds import ARRIVAL, ask
 
-KIND = JobKind("arrival")
+KIND = ARRIVAL
 BUDGET = budgets.Budget(global_daily=100, per_save_daily=2, weight_cap=8)
 DAY = date(2026, 11, 16)
 
@@ -23,7 +24,7 @@ class Counting:
     def __init__(self) -> None:
         self.calls = 0
 
-    def write(self, kind: JobKind, stand_in: str) -> str:
+    def write(self, brief: Brief, stand_in: str) -> str:
         self.calls += 1
         return "written"
 
@@ -43,7 +44,7 @@ def boot(engine: Engine, day: date = DAY) -> tuple[Queue, Counting]:
 
 def run(q: Queue, n: int, save: str = "a") -> list[str]:
     for _ in range(n):
-        assert q.enqueue(Job(save, "arrival", "stand-in"))
+        assert ask(q, save)
     return [text for _, text in q.drain()]
 
 
@@ -57,8 +58,8 @@ def test_a_restart_keeps_the_days_visits_and_spent_calls(engine: Engine) -> None
     first.visit("a", 0)
     assert run(first, 2) == ["written", "written"]
     second, client = boot(engine)
-    assert second.enqueue(Job("a", "arrival", "stand-in")), "the visit survived the restart"
-    assert second.drain() == [(Job("a", "arrival", "stand-in"), "stand-in")], "the spent calls did too"
+    assert ask(second), "the visit survived the restart"
+    assert [text for _, text in second.drain()] == ["stand-in"], "the spent calls did too"
     assert client.calls == 0
 
 
@@ -77,7 +78,7 @@ def test_a_new_day_starts_empty(engine: Engine) -> None:
     first.visit("a", 0)
     run(first, 2)
     tomorrow, _ = boot(engine, DAY + timedelta(days=1))
-    assert not tomorrow.enqueue(Job("a", "arrival", "stand-in")), "yesterday's visit does not carry over"
+    assert not ask(tomorrow), "yesterday's visit does not carry over"
     tomorrow.visit("a", 0)
     assert run(tomorrow, 1) == ["written"]
 

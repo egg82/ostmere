@@ -7,9 +7,9 @@ Where a chapter's saved end is absent, its play starts from the start (`availabl
 sets, makes a missing one a failure instead. A key that is today's means today's inputs to that chapter's play are the ones
 it was written from, so a stale end is a missing one; two checks look past the key, each failing with the command that
 rewrites them (REWRITE):
-- a chapter played on from the saved end before it ends where its own saved end says (test_weektwo_saved.py, and
-  tests/weekone_saved for week one's ends, compared with the plays week one's job exports): the chain is checked link by
-  link, each link at the cost of the chapter it plays;
+- a chapter played on from the saved end before it ends where its own saved end says (tools/chapter_saves.py `recheck`,
+  in the link job that keeps the end, and tests/weekone_saved for week one's ends, compared with the plays week one's job
+  exports): the chain is checked link by link, each link at the cost of the chapter it plays;
 - a saved rebased save decodes only under the rules it was written under (the envelope's rules digest), and its
   stamped inputs (rebased.inputs: the replayed decisions, the engine's source and the replay's, and the save its replay
   started from) are today's."""

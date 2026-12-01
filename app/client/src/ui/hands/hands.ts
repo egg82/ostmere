@@ -120,7 +120,7 @@ export class Hands implements Part {
       b.dataset.teach = "rule-running";
       b.addEventListener("click", () => { tapFeedback(); this.ctx.actions.openRules(null); });
     }
-    this.meta.append(this.name, this.nameText, this.runs, this.until, this.then, this.status, this.edit);
+    this.meta.append(this.name, this.nameText, this.runs, this.until, this.status, this.edit);
     this.barRow.append(this.bar.root);
     this.mixRow.append(this.barRow, this.meta);
     this.handsRow.append(this.text, this.taskRule, this.plan);
@@ -134,7 +134,7 @@ export class Hands implements Part {
     const seat = (): void => {
       if (phone.matches) this.barRow.append(this.nameText, this.name);
       else this.meta.prepend(this.name, this.nameText);
-      (phone.matches ? this.rows : this.mixRow).append(this.meta);
+      (phone.matches ? this.rows : this.mixRow).append(this.meta, this.then);
       (phone.matches ? this.rows : body).append(this.ruleOffer.root);
       if (this.mix) this.drawName(this.mix.id);
     };
@@ -161,6 +161,7 @@ export class Hands implements Part {
     setText(this.plan, `${this.ctx.catalog.text.get(view.mixes.length > 0 ? UI.mixesHeading : UI.ordersHeading)} ▾`);
     this.offer.hidden = offer === null;
     this.mixRow.hidden = this.meta.hidden = mix === null;
+    if (mix === null) this.then.hidden = true;
     this.root.dataset.state = mix ? "mix" : offer ? "offer" : "hands";
     if (offer) this.drawOffer(offer);
     const switchEdit = markSwitch(this.ctx, view, mix !== null, { name: this.name, plan: this.plan, edit: this.edit });
@@ -185,8 +186,7 @@ export class Hands implements Part {
     markStopped(this.ctx, mix, view, greyed, this.edit);
     setText(this.status, tapped ? "" : greyed ? this.stopped(mix, view) : spentNote(this.ctx.catalog, view));
     setText(this.then, tapped ? "" : thenWords(this.ctx, view, this.holder));
-    this.then.title = this.then.textContent ?? "";
-    this.then.hidden = this.then.title === "";
+    this.then.hidden = this.then.textContent === "";
     this.drawName(mix.id);
   }
 

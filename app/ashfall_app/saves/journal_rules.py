@@ -76,7 +76,7 @@ def _source(s: SourceEntry) -> Source:
 
 
 def _keys(o: Opening, s: SourceEntry) -> Iterator[str]:
-    """The line keys the content writes for this source (subject_checks.py `_writes` holds that there are some)."""
+    """The line keys the content writes for this source (subject_checks.py `_Written` holds that there are some)."""
     if s.source_kind == "trigger":
         yield from (k for t in o.triggers if t.id == s.id for k in t.outcome.line_keys)
     elif s.source_kind == "card":

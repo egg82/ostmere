@@ -1,4 +1,4 @@
-# The nightly run on main, the lane the whole-game simulations live in. Two jobs:
+# The nightly run on main, the lane the whole-game simulations live in. Three jobs (`turn-figures`, below, posts week eight's figures):
 # - `full`: ci.yml with full, so the playthroughs and the chapter saves run beside the per-PR set. Each chapter is played
 #   from the saved end of the one before it, the saves restored from the last nightly's cache and written where a chapter's
 #   key is new (tests/weektwo/keys.py); the run caches its saves for the pull requests' slices (ci.yml, `publish-ends`).
@@ -28,6 +28,7 @@ jobs:
     secrets: inherit
     permissions:
       actions: read
+      checks: read   # ci.yml's release reads the last nightly's job annotations (#832)
       contents: read
       packages: write
 
@@ -108,6 +109,37 @@ jobs:
           gh pr list --state open --json number,headRefName \
             --jq ".[] | select(.headRefName | startswith(\"bot/readout-refresh\")) | select(.headRefName != \"$BRANCH\") | .number" |
             while read -r old; do gh pr close "$old" --delete-branch --comment "Superseded by nightly $GITHUB_RUN_ID."; done
+
+  # Week eight's turn figures (week-eight-plan.md, item 1), read from the newest chapter's saved ends by ci.yml's
+  # `turn-figures-eight`: one comment on issue 27, found by its marker and replaced each night. A job that cannot post
+  # (no artifact, no write) never turns the run red; the figures are also the run's `turn-figures` artifact and summary.
+  turn-figures:
+    needs: [full]
+    if: needs.full.result == 'success'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE: "27"
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: turn-figures
+      - run: |
+          marker='<!-- turn-figures-eight -->'
+          { echo "$marker"; cat turn-figures.md; echo; echo "Nightly run $GITHUB_RUN_ID ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."; } > body.md
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | sed -n 1p)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@body.md --silent
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -F body=@body.md --silent
+          fi
+          echo "event=turn_figures.post issue=$ISSUE comment=${id:-new}"
 
   # The last week of pull-request CI against its budget, and the runs that failed a test job and passed on a rerun
   # (app/tools/ci_health.py): one open issue per problem, updated each night, or one log line.

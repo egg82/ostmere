@@ -1,0 +1,13 @@
+chapter thirtyseven: 9 visits on typical
+  V157 gap   4.1 h  spend 133  decide  1  [wait, 4 lines]
+  V158 gap   3.2 h  spend 64  decide  0
+  V159 gap   9.2 h  spend 19  decide  3  [wait, 8 lines]
+  V160 gap   4.2 h  spend 30  decide  0  [wait, 2 lines]
+  V161 gap   3.2 h  spend 19  decide  0
+  V162 gap   9.2 h  spend 53  decide  3
+  V163 gap   4.2 h  spend 52  decide  1
+  V164 gap   3.2 h  spend 52  decide  0
+  V165 gap   9.2 h  spend 54  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 350, decide 2; 8h+: 3 returns, spend 126, decide 6
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 76%, cleared 100%, ore 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 75%, cleared 96%, cordwood 100%, damp_wood 0%, ore 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
