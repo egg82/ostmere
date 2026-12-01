@@ -5989,6 +5989,13 @@
               }
             ],
             "title": "Over"
+          },
+          "walks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Walks"
           }
         },
         "type": "object",
@@ -6001,7 +6008,8 @@
           "label_key",
           "labelled_after",
           "stamps",
-          "over"
+          "over",
+          "walks"
         ],
         "title": "PlaceInfo",
         "description": "A place on the world map, in content order: drawn once view.unlocked holds `reveal`, at whole cells east and north\nof the town (which stands at 0, 0)."
