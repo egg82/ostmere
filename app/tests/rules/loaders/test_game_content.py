@@ -121,7 +121,11 @@ def test_a_short_need_can_name_the_card_that_makes_it(content: Content):
     hill = [c for c in made["stones"] if c.endswith("walk_hill")]   # a town card's copies sit beside each lane's own cards
     assert hill == shipped([], (DAY_TWENTY_NINE, [*(f"{x}_walk_hill" for x in ("n1", "n2", "g_field", "n3", "n5", "n7", "n6",
                                                  "n10", "n12", "n8", "n9", "n13", "g_road", "n14", "n15", "n23")), "walk_hill"]))
-    assert [c for c in made["stones"] if c not in hill] == shipped(["scavenge", "n1_scavenge", "n2_scavenge", "g_field_scavenge"], (DAY_FIVE, ["n3_scavenge"]),
+    lanes = ("n1", "n2", "g_field", "n3", "n5", "n7", "n6", "n10", "n12", "n8", "n9", "n13", "g_road", "n14", "n15", "n23")
+    for walk, chapter in (("walk_marker", DAY_THIRTY_THREE), ("walk_steam", DAY_THIRTY_NINE)):
+        assert [c for c in made["stones"] if c.endswith(walk)] == shipped([], (chapter, [*(f"{x}_{walk}" for x in lanes), walk]))
+    walks = ("walk_hill", "walk_marker", "walk_steam")
+    assert [c for c in made["stones"] if not c.endswith(walks)] == shipped(["scavenge", "n1_scavenge", "n2_scavenge", "g_field_scavenge"], (DAY_FIVE, ["n3_scavenge"]),
                                      (DAY_ELEVEN, ["n5_scavenge", "n7_scavenge", "n6_scavenge"]),
                                      (DAY_EIGHTEEN, ["n11_scavenge", "n10_scavenge", "n12_scavenge", "n8_scavenge", "n9_scavenge"]),
                                      (DAY_TWENTY_FIVE, ["pull_wall"]), (DAY_THIRTY_THREE, ["hill_stakes"]),

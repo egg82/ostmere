@@ -295,6 +295,18 @@
       "wounds": []
     },
     {
+      "card": "n1_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_walk_seams",
       "makes": [
         "ore",
@@ -328,6 +340,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n1_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -892,6 +917,18 @@
       "wounds": []
     },
     {
+      "card": "n2_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_walk_seams",
       "makes": [
         "ore",
@@ -925,6 +962,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n2_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -1274,6 +1324,18 @@
       "wounds": []
     },
     {
+      "card": "g_field_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_walk_seams",
       "makes": [
         "ore",
@@ -1307,6 +1369,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_field_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -1633,6 +1708,18 @@
       "wounds": []
     },
     {
+      "card": "n3_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n3_walk_seams",
       "makes": [
         "ore",
@@ -1666,6 +1753,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -2554,6 +2654,18 @@
       "wounds": []
     },
     {
+      "card": "n5_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_walk_seams",
       "makes": [
         "ore",
@@ -2587,6 +2699,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n5_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -2987,6 +3112,18 @@
       "wounds": []
     },
     {
+      "card": "n7_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_walk_seams",
       "makes": [
         "ore",
@@ -3020,6 +3157,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n7_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -3398,6 +3548,18 @@
       "wounds": []
     },
     {
+      "card": "n6_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n6_walk_seams",
       "makes": [
         "ore",
@@ -3431,6 +3593,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -4356,6 +4531,18 @@
       "wounds": []
     },
     {
+      "card": "n10_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_walk_seams",
       "makes": [
         "ore",
@@ -4389,6 +4576,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n10_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -4751,6 +4951,18 @@
       "wounds": []
     },
     {
+      "card": "n12_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n12_walk_seams",
       "makes": [
         "ore",
@@ -4784,6 +4996,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -5146,6 +5371,18 @@
       "wounds": []
     },
     {
+      "card": "n8_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_walk_seams",
       "makes": [
         "ore",
@@ -5179,6 +5416,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n8_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -5541,6 +5791,18 @@
       "wounds": []
     },
     {
+      "card": "n9_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n9_walk_seams",
       "makes": [
         "ore",
@@ -5574,6 +5836,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -5998,6 +6273,18 @@
       "wounds": []
     },
     {
+      "card": "n13_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_walk_seams",
       "makes": [
         "ore",
@@ -6031,6 +6318,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n13_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -6221,6 +6521,18 @@
       "wounds": []
     },
     {
+      "card": "g_road_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_walk_seams",
       "makes": [
         "ore",
@@ -6254,6 +6566,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "g_road_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -6412,6 +6737,18 @@
       "wounds": []
     },
     {
+      "card": "n14_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n14_walk_seams",
       "makes": [
         "ore",
@@ -6445,6 +6782,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -6611,6 +6961,18 @@
       "wounds": []
     },
     {
+      "card": "n15_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n15_walk_seams",
       "makes": [
         "ore",
@@ -6644,6 +7006,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -6843,6 +7218,18 @@
       "wounds": []
     },
     {
+      "card": "n23_walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n23_walk_seams",
       "makes": [
         "ore",
@@ -6876,6 +7263,19 @@
       "makes": [],
       "takes": [
         "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
       ],
       "wounds": []
     },
@@ -7165,6 +7565,19 @@
       "wounds": []
     },
     {
+      "card": "walk_marker",
+      "makes": [
+        "cleared",
+        "stones",
+        "hill_trips"
+      ],
+      "takes": [
+        "post_stores",
+        "stakes"
+      ],
+      "wounds": []
+    },
+    {
       "card": "lift",
       "makes": [],
       "takes": [
@@ -7306,6 +7719,18 @@
       "makes": [],
       "takes": [
         "mend"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "walk_steam",
+      "makes": [
+        "stones",
+        "ore"
+      ],
+      "takes": [
+        "post_stores",
+        "charwood"
       ],
       "wounds": []
     },
@@ -7676,38 +8101,72 @@
       "store": "stones",
       "made_by": [
         "scavenge",
+        "n1_walk_steam",
+        "n1_walk_marker",
         "n1_walk_hill",
         "n1_scavenge",
+        "n2_walk_steam",
+        "n2_walk_marker",
         "n2_walk_hill",
         "n2_scavenge",
+        "g_field_walk_steam",
+        "g_field_walk_marker",
         "g_field_walk_hill",
         "g_field_scavenge",
+        "n3_walk_steam",
+        "n3_walk_marker",
         "n3_walk_hill",
         "n3_scavenge",
+        "n5_walk_steam",
+        "n5_walk_marker",
         "n5_walk_hill",
         "n5_scavenge",
+        "n7_walk_steam",
+        "n7_walk_marker",
         "n7_walk_hill",
         "n7_scavenge",
+        "n6_walk_steam",
+        "n6_walk_marker",
         "n6_walk_hill",
         "n6_scavenge",
         "n11_scavenge",
+        "n10_walk_steam",
+        "n10_walk_marker",
         "n10_walk_hill",
         "n10_scavenge",
+        "n12_walk_steam",
+        "n12_walk_marker",
         "n12_walk_hill",
         "n12_scavenge",
+        "n8_walk_steam",
+        "n8_walk_marker",
         "n8_walk_hill",
         "n8_scavenge",
+        "n9_walk_steam",
+        "n9_walk_marker",
         "n9_walk_hill",
         "n9_scavenge",
+        "n13_walk_steam",
+        "n13_walk_marker",
         "n13_walk_hill",
+        "g_road_walk_steam",
+        "g_road_walk_marker",
         "g_road_walk_hill",
+        "n14_walk_steam",
+        "n14_walk_marker",
         "n14_walk_hill",
+        "n15_walk_steam",
+        "n15_walk_marker",
         "n15_walk_hill",
         "pull_wall",
+        "n23_walk_steam",
+        "n23_walk_marker",
         "n23_walk_hill",
         "walk_hill",
         "hill_stakes",
-        "trench"
+        "walk_marker",
+        "trench",
+        "walk_steam"
       ]
     },
     {
@@ -8625,45 +9084,62 @@
     {
       "store": "cleared",
       "made_by": [
+        "n1_walk_marker",
         "n1_clear_track",
         "n1_clear_road",
+        "n2_walk_marker",
         "n2_clear_track",
         "n2_clear_road",
+        "g_field_walk_marker",
         "g_field_clear_track",
         "g_field_clear_road",
+        "n3_walk_marker",
         "n3_clear_track",
         "n3_clear_road",
         "n4_clear_road",
         "g_hearth_clear_road",
+        "n5_walk_marker",
         "n5_clear_track",
         "n5_clear_road",
+        "n7_walk_marker",
         "n7_clear_track",
         "n7_clear_road",
+        "n6_walk_marker",
         "n6_clear_track",
         "n6_clear_road",
         "shovel_road",
         "n11_first_out",
         "n11_clear_road",
+        "n10_walk_marker",
         "n10_clear_track",
         "n10_clear_road",
+        "n12_walk_marker",
         "n12_clear_track",
         "n12_clear_road",
+        "n8_walk_marker",
         "n8_clear_track",
         "n8_clear_road",
+        "n9_walk_marker",
         "n9_clear_track",
         "n9_clear_road",
         "n11_first_over",
+        "n13_walk_marker",
         "n13_clear_track",
+        "g_road_walk_marker",
         "g_road_clear_track",
         "g_road_clear_road",
+        "n14_walk_marker",
         "n14_clear_track",
         "n14_clear_road",
+        "n15_walk_marker",
         "n15_clear_track",
         "n15_clear_road",
+        "n23_walk_marker",
         "n23_clear_track",
         "n23_clear_road",
         "clear_track",
         "drag_elk",
+        "walk_marker",
         "pit_cover"
       ]
     },
@@ -8925,23 +9401,40 @@
     {
       "store": "hill_trips",
       "made_by": [
+        "n1_walk_marker",
         "n1_walk_hill",
+        "n2_walk_marker",
         "n2_walk_hill",
+        "g_field_walk_marker",
         "g_field_walk_hill",
+        "n3_walk_marker",
         "n3_walk_hill",
+        "n5_walk_marker",
         "n5_walk_hill",
+        "n7_walk_marker",
         "n7_walk_hill",
+        "n6_walk_marker",
         "n6_walk_hill",
+        "n10_walk_marker",
         "n10_walk_hill",
+        "n12_walk_marker",
         "n12_walk_hill",
+        "n8_walk_marker",
         "n8_walk_hill",
+        "n9_walk_marker",
         "n9_walk_hill",
+        "n13_walk_marker",
         "n13_walk_hill",
+        "g_road_walk_marker",
         "g_road_walk_hill",
+        "n14_walk_marker",
         "n14_walk_hill",
+        "n15_walk_marker",
         "n15_walk_hill",
+        "n23_walk_marker",
         "n23_walk_hill",
-        "walk_hill"
+        "walk_hill",
+        "walk_marker"
       ]
     },
     {
@@ -9069,6 +9562,10 @@
       "made_by": []
     },
     {
+      "store": "marker_lost",
+      "made_by": []
+    },
+    {
       "store": "refill_left",
       "made_by": []
     },
@@ -9112,41 +9609,58 @@
     {
       "store": "ore",
       "made_by": [
+        "n1_walk_steam",
         "n1_walk_seams",
         "n1_dig_ore",
+        "n2_walk_steam",
         "n2_walk_seams",
         "n2_dig_ore",
+        "g_field_walk_steam",
         "g_field_walk_seams",
         "g_field_dig_ore",
+        "n3_walk_steam",
         "n3_walk_seams",
         "n3_dig_ore",
+        "n5_walk_steam",
         "n5_walk_seams",
         "n5_dig_ore",
+        "n7_walk_steam",
         "n7_walk_seams",
         "n7_dig_ore",
+        "n6_walk_steam",
         "n6_walk_seams",
         "n6_dig_ore",
+        "n10_walk_steam",
         "n10_walk_seams",
         "n10_dig_ore",
+        "n12_walk_steam",
         "n12_walk_seams",
         "n12_dig_ore",
+        "n8_walk_steam",
         "n8_walk_seams",
         "n8_dig_ore",
+        "n9_walk_steam",
         "n9_walk_seams",
         "n9_dig_ore",
+        "n13_walk_steam",
         "n13_walk_seams",
         "n13_dig_ore",
+        "g_road_walk_steam",
         "g_road_walk_seams",
         "g_road_dig_ore",
+        "n14_walk_steam",
         "n14_walk_seams",
         "n14_dig_ore",
+        "n15_walk_steam",
         "n15_walk_seams",
         "n15_dig_ore",
+        "n23_walk_steam",
         "n23_walk_seams",
         "n23_dig_ore",
         "walk_seams",
         "dig_ore",
-        "lift_bell"
+        "lift_bell",
+        "walk_steam"
       ]
     },
     {

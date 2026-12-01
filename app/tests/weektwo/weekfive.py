@@ -112,7 +112,10 @@ def day_thirty_one(route: str) -> Later:
 THIRTY_THREE = Landings(
     {"Y12": ("t_y12",), "Y13": ("t_y13",), "B25": ("t_b25",), "Y14": ("t_y14",), "Y15": ("t_y15",)},
     {"A44": ("open_ward",)}, {}, {})
-OPEN_WARD, HILL_STAKES = CardId("open_ward"), CardId("hill_stakes")
+OPEN_WARD, HILL_STAKES, WALK_MARKER = CardId("open_ward"), CardId("hill_stakes"), CardId("walk_marker")
+MARKER_SHARE = {"typical": 500, "sharp": 1000}
+"""The hands' share of the road marker's walk from the visit it is shown (its find), the rest of the mix scaled to leave
+it, so the hill's walks are split between the two places (a route not named follows typical)."""
 LAST_JOB = "j_hill_stakes"
 LAST_JOB_NO = {"sharp": LAST_JOB}
 """Lucy's last job, from B24, answered yes when it shows but on the route here that declines it: both answers measured."""
@@ -124,10 +127,12 @@ def week_thirty_three(route: str) -> Week:
     return Week(
         start="B24", stop="Y15", landed=THIRTY_THREE.of, news=("Y12", "Y13", "A44", "B25", "Y14", "Y15"),
         asks=((OfferId(LAST_JOB), AnswerId(f"{LAST_JOB}_{'no' if no else 'yes'}")),),
+        shares=(RouteShare(WALK_MARKER, MARKER_SHARE),),
         steps=(HILL_STAKES, OPEN_WARD), queued=(OPEN_WARD,))
 
 
 def day_thirty_three(route: str) -> Later:
     """B24's visit to Y15's, week five's last: day thirty-one's moves carried on, Lucy's last job answered when it shows
-    and tapped once ready, and A44 queued When ready once shown, or tapped when ready."""
+    and tapped once ready, the road marker's walk in the hands' mix once shown, and A44 queued When ready once shown, or
+    tapped when ready."""
     return later(day_thirty_one(route), week_thirty_three(route), route)
