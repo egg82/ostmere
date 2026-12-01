@@ -230,8 +230,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_run_cart" },
   { unlock_kind = "card", id = "n15_run_cart" },
   { unlock_kind = "card", id = "n23_run_cart" },
-  { unlock_kind = "card", id = "g_field_run_cart" },
-  { unlock_kind = "card", id = "g_road_run_cart" },
   { unlock_kind = "card", id = "n1_walk_hill" },
   { unlock_kind = "card", id = "n2_walk_hill" },
   { unlock_kind = "card", id = "n3_walk_hill" },
@@ -246,8 +244,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_walk_hill" },
   { unlock_kind = "card", id = "n15_walk_hill" },
   { unlock_kind = "card", id = "n23_walk_hill" },
-  { unlock_kind = "card", id = "g_field_walk_hill" },
-  { unlock_kind = "card", id = "g_road_walk_hill" },
 ]
 
 # What is in the post's shut store: the carts fill it; the crew out there, the hill's walks and later chapters draw it.

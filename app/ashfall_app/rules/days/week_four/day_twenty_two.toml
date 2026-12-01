@@ -347,7 +347,6 @@ unlocks = [
   { unlock_kind = "card", id = "n9_walk_ashwood" },
   { unlock_kind = "card", id = "n10_walk_ashwood" },
   { unlock_kind = "card", id = "n12_walk_ashwood" },
-  { unlock_kind = "card", id = "g_field_walk_ashwood" },
 ]
 
 # The wood's page, on B18's condition (one moment with it).

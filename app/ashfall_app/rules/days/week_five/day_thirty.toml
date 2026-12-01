@@ -56,8 +56,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_clear_track" },
   { unlock_kind = "card", id = "n15_clear_track" },
   { unlock_kind = "card", id = "n23_clear_track" },
-  { unlock_kind = "card", id = "g_field_clear_track" },
-  { unlock_kind = "card", id = "g_road_clear_track" },
 ]
 
 # Every cart a third slower while the track is drifted over: the post and the hill's walks later, never stopped.
@@ -266,8 +264,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_net_moths" },
   { unlock_kind = "card", id = "n15_net_moths" },
   { unlock_kind = "card", id = "n23_net_moths" },
-  { unlock_kind = "card", id = "g_field_net_moths" },
-  { unlock_kind = "card", id = "g_road_net_moths" },
   { unlock_kind = "card", id = "n1_dust_line" },
   { unlock_kind = "card", id = "n2_dust_line" },
   { unlock_kind = "card", id = "n3_dust_line" },
@@ -282,8 +278,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_dust_line" },
   { unlock_kind = "card", id = "n15_dust_line" },
   { unlock_kind = "card", id = "n23_dust_line" },
-  { unlock_kind = "card", id = "g_field_dust_line" },
-  { unlock_kind = "card", id = "g_road_dust_line" },
 ]
 
 # A finite pool nothing refills; nothing progress needs reads it.
@@ -396,8 +390,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_comb_pelts" },
   { unlock_kind = "card", id = "n15_comb_pelts" },
   { unlock_kind = "card", id = "n23_comb_pelts" },
-  { unlock_kind = "card", id = "g_field_comb_pelts" },
-  { unlock_kind = "card", id = "g_road_comb_pelts" },
 ]
 
 # Night 30 on the season's clock, a hidden clock the scene's night grade reads (day_twenty_seven.toml's night_28).

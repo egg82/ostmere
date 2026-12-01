@@ -1,0 +1,2 @@
+2026-11-30T15:44:59.2956336Z =========================== short test summary info ============================
+2026-11-30T15:44:59.2957420Z FAILED tests/weekone/test_weekone_routes.py::test_the_checks_past_the_sinks_hold_over_the_week - AssertionError: assert (1778 > 0 and ('make_bay2 a...89, not kept') == ()

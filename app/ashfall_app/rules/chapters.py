@@ -4,7 +4,7 @@ overwrite rather than add. Ids are checked unique afterwards, by check_opening o
 from typing import TYPE_CHECKING, Protocol, Self
 
 from .expand.camp_convert import camp_cap
-from .groups import with_crews
+from .groups import with_crew_unlocks, with_crews
 from .expand.phase_pays import expanded
 from .expand.town import expand
 from .expand.workings import expand as expand_workings
@@ -34,7 +34,7 @@ def merge(o: "Opening", ch: "Chapter") -> "Opening":
     stores = [*o.stores, *ch.stores]
     if camp is not None:
         stores = [s.model_copy(update={"cap_items": camp_cap(camp)}) if s.id == camp.store else s for s in stores]
-    return expanded(o.model_copy(update={
+    merged = expanded(o.model_copy(update={
         "stores": stores,
         "skills": [*_skills(o.skills, ch.skill_levels), *ch.skills],
         "standing": [*_labelled(o.standing, ch.standing_labels, "standing_labels", "actions"), *ch.standing],
@@ -56,6 +56,7 @@ def merge(o: "Opening", ch: "Chapter") -> "Opening":
         "text": {**o.text, **ch.text}, "line_kinds": {**o.line_kinds, **ch.line_kinds},
         "line_doings": {**o.line_doings, **ch.line_doings}, "beat_lines": {**o.beat_lines, **ch.beat_lines},
     }))
+    return with_crew_unlocks(merged, o)
 
 
 def _once[T](name: str, old: T | None, new: T | None) -> T | None:

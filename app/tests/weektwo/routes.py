@@ -22,9 +22,6 @@ chain from the start, which the saved ends are written from."""
 import copy
 from functools import cache
 
-import pytest
-from _pytest.mark import ParameterSet
-
 from tests.daythree.play.chapter import Later
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import content as w1
@@ -80,14 +77,6 @@ FORTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 FORTY_FOUR_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-four's, the same."""
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
-
-
-def built_in_b(chapter: str, routes: tuple[str, ...]) -> list[str | ParameterSet]:
-    """`routes`, then typical and whenever again in the chapter's -b shards (tools/weektwo_shards.py), for a chapter that
-    is played, not read (`own_end`: the newest, UNREAD): a route's test there runs first (conftest `played_first`) and
-    pays the build alone, so no readout's setup carries it on top of its own under the 600 s ceiling."""
-    return [*routes, *(pytest.param(r, id=f"{r}-b", marks=pytest.mark.weektwo_shard(f"{chapter}-{r}-b"))
-                       for r in ("typical", "whenever"))]
 
 
 def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
@@ -192,10 +181,12 @@ def replayed(chapter: str, name: str, seed: int = 0) -> DayTwoPlayer:
 
 
 def own_end(chapter: str, name: str, seed: int) -> bool:
-    """Whether the play through `chapter` is its own saved end: seed 0, a route SAVED there, saved under today's key (not
-    a base's, ends.BASE_KEYS). The link job that keeps such an end plays the chapter again and fails if they differ
-    (tools/chapter_saves.py `recheck`)."""
-    return seed == 0 and name in SAVED.get(chapter, ()) and ends.key(chapter) == keys.key(chapter) \
+    """Whether the play through `chapter` is its own saved end: seed 0, a route saved there (SAVED, or UNREAD for the
+    newest chapter), saved under today's key (not a base's, ends.BASE_KEYS). The job that keeps such an end, a link or
+    the unread part, plays the chapter again and fails if they differ (tools/chapter_saves.py `recheck`); one it writes
+    is the play."""
+    return seed == 0 and name in (*SAVED.get(chapter, ()), *UNREAD.get(chapter, ())) \
+        and ends.key(chapter) == keys.key(chapter) \
         and ends.manifest(chapter).exists() and ends.player_path(chapter, name).exists()
 
 

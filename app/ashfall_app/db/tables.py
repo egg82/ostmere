@@ -220,9 +220,11 @@ reminder_devices = Table(
     _when("last_sent_at", nullable=True),
     _when("created_at"),
     Column("hands_free", Boolean, nullable=False, server_default=text("false")),
+    Column("story", Boolean, nullable=False, server_default=text("false")),
+    _when("story_sent_at", nullable=True),
     CheckConstraint("send_from_hour BETWEEN 0 AND 23 AND send_until_hour BETWEEN 0 AND 23",
                     name="ck_reminder_devices_send_hours"),
-    CheckConstraint("after_hours IS NOT NULL OR hands_free", name="ck_reminder_devices_something_on"),
+    CheckConstraint("after_hours IS NOT NULL OR hands_free OR story", name="ck_reminder_devices_something_on"),
     Index("ix_reminder_devices_account_id", "account_id"),
     Index("ix_reminder_devices_visited_at", "visited_at"),
 )

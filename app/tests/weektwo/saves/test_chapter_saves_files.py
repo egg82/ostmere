@@ -77,10 +77,18 @@ def test_a_chapter_no_later_chapter_plays_on_from_is_unread_and_takes_the_routes
     assert chapter_saves.chapters_of(frozenset({chapter_saves.UNREAD_PART})) == [last]
 
 
-def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and_a_rerun_keeps_them(
+class _End:
+    """A stand-in saved end: equal to any other, as the same play's end is (ends.differs)."""
+
+    def __init__(self) -> None:
+        self.landed = 1
+
+
+def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and_a_rerun_rechecks_them(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """A planted chapter after the last, with no chapter playing on from it: the part still plays each route's end from the
-    end before and saves it, which the links (written from SAVED) never do."""
+    end before and saves it, which the links (written from SAVED) never do; a rerun plays each again, compares it with the
+    end kept and rewrites nothing."""
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
     planted = "planted"
     monkeypatch.setattr(chapter_saves, "UNREAD", unread((*keys.ORDER, planted), BEFORE | {planted: "fortyfour"},
@@ -99,7 +107,7 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
 
     def load(chapter: str, name: str, later: object) -> object:
         played.append((chapter, name))
-        return object()
+        return _End()
 
     def play_on(p: object, later: object) -> object:
         return p
@@ -110,10 +118,11 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
         return b"end"
 
     monkeypatch.setattr(chapter_saves.ends, "dump", dump)
-    chapter_saves.write_unread()
+    assert chapter_saves.write_unread()
     assert played == [("fortyfour", "typical"), ("fortyfour", "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
     assert {f.name for f in chapter_saves.unread_files()} == {f"{planted}-typical.pickle.xz", f"{planted}-sharp.pickle.xz"}
     played.clear()
-    chapter_saves.write_unread()
-    assert played == []
+    assert chapter_saves.write_unread()
+    assert played == [("fortyfour", "typical"), (planted, "typical"), ("fortyfour", "sharp"), (planted, "sharp")]
+    assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]

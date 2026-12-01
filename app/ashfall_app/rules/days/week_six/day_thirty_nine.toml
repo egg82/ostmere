@@ -35,8 +35,6 @@ unlocks = [
   { unlock_kind = "card", id = "n14_dress_wound" },
   { unlock_kind = "card", id = "n15_dress_wound" },
   { unlock_kind = "card", id = "n23_dress_wound" },
-  { unlock_kind = "card", id = "g_field_dress_wound" },
-  { unlock_kind = "card", id = "g_road_dress_wound" },
 ]
 
 # A finite pool B28 fills, which nothing progress needs reads (week-six.md, "Finite pools").

@@ -68,9 +68,15 @@ def test_an_end_under_a_bases_key_is_played_on_not_read(saves: Path, monkeypatch
     assert play("thirtynine", "sharp") is REPLAYED
 
 
-def test_the_newest_chapters_unread_end_is_played_on(saves: Path):
-    """Its unread end is not held to a replay (test_weektwo_saved.py checks SAVED's), so it is never read as the play."""
+def test_the_newest_chapters_unread_end_is_read_under_todays_key_and_played_without_one(
+        saves: Path, monkeypatch: pytest.MonkeyPatch):
+    """The unread part writes it or holds a kept one to its play (tools/chapter_saves.py `recheck`), as a link does."""
     newest = keys.ORDER[-1]
     name = routes.UNREAD[newest][0]
+    assert play(newest, name) is REPLAYED
     save(newest, name)
+    assert play(newest, name) is SAVED_END
+    base = saves / "base-keys.json"
+    base.write_text(json.dumps({newest: "0" * 16}))
+    monkeypatch.setenv(ends.BASE_KEYS, str(base))
     assert play(newest, name) is REPLAYED

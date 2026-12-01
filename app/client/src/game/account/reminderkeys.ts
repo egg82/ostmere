@@ -23,6 +23,8 @@ export const REMINDER_KEYS = {
   remindersAwayKindSaid: "ui.reminders.away_kind_said",   // the line under it: what it sends
   remindersHandsFree: "ui.reminders.hands_free",   // the hands-free notice's choice
   remindersHandsFreeSaid: "ui.reminders.hands_free_said",   // the line under it: what it sends
+  remindersStory: "ui.reminders.story",   // the story notice's choice
+  remindersStorySaid: "ui.reminders.story_said",   // the line under it: what it sends
   remindersMention: "ui.reminders.mention",
   remindersMentionOpen: "ui.reminders.mention_open",
 } as const;

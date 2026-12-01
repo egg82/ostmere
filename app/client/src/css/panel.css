@@ -66,6 +66,7 @@
 .ask-answer:hover, .ask-answer:focus-visible { background: var(--press); outline: none; }
 .ask-label { color: var(--ink-hi); font-weight: 500; }
 .ask-cost { font-size: var(--t-meta); }
+.ask-figures.stale { opacity: .62; }   /* the card's busy dim: read against the last rates until the new run lands */
 .ask-figures { display: flex; flex-direction: column; font-size: var(--t-meta); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .ask-facts { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: .6rem 0 0; font-size: var(--t-meta); color: var(--ink); }
 .asks-all { display: flex; flex-direction: column; gap: .75rem; padding-top: .4rem; }
