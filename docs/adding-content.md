@@ -25,6 +25,9 @@ check them.
    - **Any change that adds or moves a scene layer renders the whole composite** at the affected chapter ends, by day and
      night, and looks at it as a player would: crowding, builds the camp has outgrown, props away from their purpose, idle
      people. The new layer alone looking right has shipped a scene that did not make sense as a whole. Not gated.
+   - `front` does not lift a layer over screen-blended lights: `output.composite` stacks the glows over the front pass
+     too. A speck that must read dark on a lit window goes in the ungraded pass, after the light, and in `depth.OVERLAY`
+     (`tools/scene/audits/depth.py`).
 3. **Read the readouts for the chapter you touched** once CI has played it: the largest absence, decide counts, cap
    loss and beat landings in `app/tests/readouts/`. These are readouts that never fail, so only a reader catches a
    week with nothing to decide or four beats landing together (nine past misses).
@@ -69,6 +72,28 @@ check them.
   rebased rules build follows from that order (`tests/weektwo/rebased.through`). From week six a chapter's file sits in
   `days/week_<n>/`, since `days/` is at its directory-width limit, and `tests/weektwo/keys.py` names it by its path
   under `days/`.
+  - Each new day also adds a `chapter-saves-link-<n>` job to `.github/workflows/ci.yml` (its `rank<n>` output, the job,
+    and the `needs` and full-run lists that name the last link) and raises `RANKS` in `tools/saves_plan.py` by one:
+    `tests/tools/test_saves_plan.py` plans six chapters more than ship, so the plan fails one rank short even while
+    today's chains fit.
+  - The newest chapter carries the edge check, so a new day moves it: `PAST_EDGE_S`, `told`, `told_between`,
+    `EDGE_SLICES`, `EDGE_SHARD`, `past_edge` and the sliced `test_nothing_past_...` test go from the old newest chapter's
+    `tests/weektwo/chapters/week<n>/test_weektwo_<day>.py` to the new one's, `pastedge.py` and `test_pastedge.py` move to
+    the new chapter's week directory, and `tools/weektwo_shards.py` renames the `<day>-typical-c` shard (`SHARDS` and
+    `NIGHTLY_ONLY`).
+  - `tests/weektwo/saves/test_chapter_saves_files.py`'s unread test plants its chapter after the newest one: move its
+    `BEFORE`/`SAVED` plant to the new day.
+  - A new day's readings row in `tools/ci_costs.json` copies the newest measured or rewritten row, and
+    `estimated.basis` says which.
+- A trigger that opens a card taking a store some other trigger unlocks must require that store's unlock
+  (`subject_kind = "unlocked"`, `unlock_kind = "store"`), even when both triggers wait on the same feature: the
+  unlock-order check (`rules/checks/cards/unlock_order_checks.py`) follows a trigger's own waits, not a sibling's.
+- An uncapped card that takes a store and is meant to make nothing (a count a later cast reads) is refused as a bare
+  sink (`stake_checks.py`) unless its outcome pays something: give it a tally store it adds to, rather than a stake it
+  does not have.
+- A card's face draws a clock require only as the card's only precondition (`rules/checks/cards/face_checks.py`). When
+  the card also waits on a beat, put that beat's feature in the `requires` of the trigger that shows the card, not on
+  the card.
 - A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
   `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The
@@ -88,6 +113,6 @@ check them.
   when a season's pool still feeds its chip store at the turn, drain the pool first and start the chip store's drain
   only once the pool is spent (a trigger on the pool at 0 grants the drain's one-item pool and unlocks it). Draining
   both together leaves the chip store stuck above 0 (measured on day forty-three's turn).
-- Run the full unit shards (`python -m tools.shards a|b|c` from `app/`) and `app/tools/gates.sh`.
+- Run the full unit shards (`python -m tools.shards a|b|c|d` from `app/`) and `app/tools/gates.sh`.
 - Readouts: never replay locally. A pull request plays the chapters it touches; pull its readouts with
   `python -m tools.readouts_pull <run-id>` and read the diff before committing.

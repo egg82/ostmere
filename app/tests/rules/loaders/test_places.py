@@ -198,8 +198,11 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         ("p_causeway", Stamp.CROSSING, "far_side", "place_causeway")]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
     assert over == {"p_house": ("p_square_hill", "house_found"), "p_mark_ridge": ("p_ridge", None)}
-    later_stamps = {p.place: [(c.kind, c.after.id) for c in p.stamps] for p in places if p.stamps}
-    assert later_stamps == {"p_house": [(Stamp.STRONGHOLD, "lift_woken")]}
+    later_stamps = {p.place: [(c.kind, c.after.id, c.cold) for c in p.stamps] for p in places if p.stamps}
+    assert later_stamps == {"p_house": [(Stamp.STRONGHOLD, "lift_woken", False)],
+                            "p_warm_patch": [(Stamp.FORT, "post_cold", True)]}
+    town = shipped_ruleset.make_game(shipped_ruleset.opening, shipped_ruleset.rs).content().town_stamps
+    assert [(c.kind, c.after.id, c.cold) for c in town] == [(Stamp.ABBEY, "script_read", False)]
     walks = {p.place: p.walks for p in places if p.walks}
     assert walks == {"p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill"], "p_house": ["walk_seams", "walk_deep"],
                      "p_marker_hill": ["walk_marker"], "p_far_steam": ["walk_steam"]}

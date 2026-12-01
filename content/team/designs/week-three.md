@@ -540,7 +540,7 @@ orders, Catalogue (`{lane}_clear_road` defined once), Modifiers. No engine work 
 | `{lane}_clear_road` (town card) | n1-n10, n12 | SL24 | none | 1800 | | 1 cleared |
 | `n11_clear_road` | n11 | O-cutter | none | 1800 | | 1 cleared (his always rule) |
 
-`cleared` (ash shovelled off the old road), cap 24. The order card under the cleared line, offered once cleared first
+`cleared` (ash shovelled off the old road), cap 60 (five stretches, so a night or a workday away banks them). The order card under the cleared line, offered once cleared first
 reaches 12: "when cleared reaches 12, lay the road". Totals: 120 cleared, 60 stones, 40 stakes, 4 beams, 6.7 h of hands.
 **Why 10 stages of 12 cleared:** the road runs from SL24 (about 380 h on typical) to B17 (468), about 88 h, and the
 town's split (clearing against stakes, reaping and the watch) is what moves it; stones are the shared input with the

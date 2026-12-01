@@ -197,7 +197,7 @@ def problems_of(table: dict[str, Any], chains: dict[str, list[str]], reb: list[s
 
 def test_a_cost_jump_in_the_table_is_what_saves_plans_check_reports(tmp_path: Path):
     path = table_copy(tmp_path)
-    log_text = f"event=chapter_saves.player chapter=eight route=typical cpu_s={saves_plan.TARGET_S + 100}.0\n"
+    log_text = f"event=chapter_saves.player chapter=eight route=typical cpu_s={saves_plan.LONE_MAX_S + 100}.0\n"
     assert ci_costs.refresh(ci_costs.GitHub("o/r", Stub({LINK1: log_text})), [RUN], 40, path) == 0
     _, chains, reb, reads = today_inputs()
     found = problems_of(saves_plan.load(path), chains, reb, reads)
