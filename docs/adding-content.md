@@ -74,6 +74,16 @@ check them.
   only the new chapter (`tests/weektwo/saves/test_chapter_added.py`). Moves appended to a week's existing file re-key
   that file's chapters; an edit the new day's toml makes to an earlier entity (a cast pick, a held entry) re-keys from
   the chapter that entity is through.
+- Its checks are a row at the end of `tests/weektwo/checks/chapters.toml` (the beats it lands, the report's hours, the
+  cures beat, its shards and which of them are nightly-only, where its readouts run, and `edge_told`, the triggers the
+  past-edge check reads as its control while the chapter is the last), and its tests are a module of its own under
+  `tests/weektwo/chapters/`. That module reads the fixtures every chapter gets (`<chapter>_route`, `<chapter>_counts`,
+  `<chapter>_cures`, `two_am_<chapter>_run`, `rebased_<chapter before>`) and takes its routes from `verdicts.PUSH`, its
+  span from `verdicts.CHAPTERS`, the rules before it from `rebased.old_rules` and its play from `routes.from_saved`. Add
+  nothing to the conftest, `verdicts.py`, `rebased.py`, `report.py`, `routes.py`, the readouts, the rule-subject walk or
+  `tools/weektwo_shards.py`, and leave the chapter before's module alone: the goals, inputs, pacing and past-edge checks
+  move to the new last chapter by themselves. The pull request then plays only the new chapter's shards
+  (`tests/weektwo/saves/test_chapter_checks_added.py`).
 - A town card whose `requires` names a cast feature with `{lane}` may list only that role's candidate lanes: a crew or
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
   `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The

@@ -8,9 +8,10 @@ import yaml
 import pytest
 
 from tests.weektwo import keys
+from tests.weektwo.checks.chapter_checks import EDGE, EDGE_C
 from tools import weektwo_shards
 from tools.pr_plan import Placed, Snap, file_shards, here, plan
-from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME
+from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME, shards_of_chapter
 
 BASE = here()
 
@@ -61,8 +62,9 @@ def test_a_changed_week_two_test_file_plays_the_shards_its_tests_are_in_with_no_
     assert (got["mode"], got["chapters"], got["files"]) == ("slice", [], [twelve])
     assert got["shards"] == ["twelve-typical", "twelve"] and got["left"] == []
     both = plan(BASE, False, [twelve, "app/tests/weektwo/checks/test_weektwo_goals.py"], placed=placed)
-    assert both["shards"] == ["twelve-typical", "twelve", "fortyfour-whenever"]
-    assert both["left"] == ["fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-whenever-b"]
+    edge = [n for n in shards_of_chapter(EDGE) if n != EDGE_C]
+    assert both["shards"] == ["twelve-typical", "twelve", *(n for n in edge if n not in NIGHTLY_ONLY)]
+    assert both["left"] == [n for n in edge if n in NIGHTLY_ONLY] and both["left"], "the goals walk is the edge chapter's"
 
 
 def test_a_changed_conftest_plays_every_shard_and_a_test_file_with_no_play_none(placed: Placed):
