@@ -142,6 +142,7 @@ def save_job(tmp: Path, job_id: int, name: str, conclusion: str, log: str | None
 
 TIME_LOG = (GATE / "time_only.log").read_text()
 REAL_LOG = (GATE / "assertion.log").read_text()
+WALL_LOG = (GATE / "wall_clock.log").read_text()
 LIMIT = (GATE / "limit.annotations.json").read_text()
 
 
@@ -153,6 +154,17 @@ def test_a_job_that_failed_only_on_pytest_timeouts_does_not_hold(tmp_path: Path)
     save_job(tmp_path, 1, "full / playthrough-week-two (fortyfour)", "failure", TIME_LOG)
     assert nv.classify_jobs(tmp_path) == {"full / playthrough-week-two (fortyfour) (1)": "time"}
     assert not gate(tmp_path)
+
+
+def test_the_per_test_wall_clock_ceiling_is_a_time_limit(tmp_path: Path):
+    save_job(tmp_path, 1, "full / tests (a)", "failure", WALL_LOG)
+    assert nv.classify_jobs(tmp_path) == {"full / tests (a) (1)": "time"}
+    assert not gate(tmp_path)
+
+
+def test_a_wall_clock_failure_beside_an_assertion_in_one_job_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / tests (a)", "failure", WALL_LOG + REAL_LOG)
+    assert gate(tmp_path)
 
 
 def test_a_failed_assertion_holds(tmp_path: Path):

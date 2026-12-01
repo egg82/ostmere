@@ -12,7 +12,7 @@ Standard library only: the workflow runs it without installing anything. Subcomm
   decide       the nightly's decision from the called workflow's `drift` and the other nightly jobs' results: prints
                `refresh=true|false`.
   held         `release`'s check: exit 1 (hold) when the last nightly failed, unless every failed or cancelled job
-               (saved under --jobs by the workflow) failed only on a time limit: a pytest-timeout on every failing test, or
+               (saved under --jobs by the workflow) failed only on a time limit: a pytest-timeout or the per-test wall-clock ceiling on every failing test, or
                the job's own execution limit. A wrong result, a failure with no pytest summary, a log that is missing or
                empty, or no failed job found at all holds. Prints `release.gate job=<name> class=time|real|skipped` per job.
   body         the refresh pull request's body from changed paths on stdin.
@@ -56,7 +56,7 @@ def refresh(drift: str, deep: str, health: str) -> bool:
 
 
 SUMMARY = re.compile(r"^(?:\S+Z )?(?:FAILED|ERROR) (\S+)(?: - (.*))?$")
-PYTEST_TIMEOUT = re.compile(r"Timeout \(>[\d.]+ ?s\) from pytest-timeout")
+TIME_REASON = re.compile(r"Timeout \(>[\d.]+ ?s\) from pytest-timeout|took [\d.]+s of wall clock .* over the [\d.]+s per-test ceiling")
 JOB_LIMIT = "exceeded the maximum execution time"
 
 
@@ -72,7 +72,7 @@ def classify(meta: Record, log: str, annotations: str) -> str:
     if meta.get("conclusion") == "cancelled":
         return "time" if JOB_LIMIT in annotations else "real"
     reasons = [m.group(2) for m in map(SUMMARY.match, log.splitlines()) if m]
-    return "time" if reasons and all(r and PYTEST_TIMEOUT.search(r) for r in reasons) else "real"
+    return "time" if reasons and all(r and TIME_REASON.search(r) for r in reasons) else "real"
 
 
 def classify_jobs(directory: Path) -> dict[str, str]:
