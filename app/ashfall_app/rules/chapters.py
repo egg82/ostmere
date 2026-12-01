@@ -48,7 +48,7 @@ def merge(o: "Opening", ch: "Chapter") -> "Opening":
         "features": [*o.features, *ch.features], "order_cards": [*o.order_cards, *ch.order_cards],
         "offers": [*o.offers, *ch.offers], "offer_kinds": [*o.offer_kinds, *ch.offer_kinds],
         "journal": _once("journal", o.journal, ch.journal), "entries": [*o.entries, *ch.entries], "notes": [*o.notes, *ch.notes],
-        "subjects": [*o.subjects, *ch.subjects], "places": [*_stamped(o.places, ch.place_stamps), *ch.places],
+        "subjects": [*o.subjects, *ch.subjects], "places": [*_placed(o.places, ch.place_stamps, ch.place_walks), *ch.places],
         "prestige": _once("prestige", o.prestige, ch.prestige), "nodes": [*o.nodes, *ch.nodes],
         "people": _once("people", o.people, ch.people), "close_calls": [*o.close_calls, *ch.close_calls],
         "camp": camp, "curve_items": [*o.curve_items, *ch.curve_items], "aims": [*o.aims, *ch.aims],
@@ -97,13 +97,16 @@ def _labelled[T: Labelled](items: list[T], added: "dict[str, list[LaneLabelEntry
     return [x.model_copy(update={"later_labels": [*x.later_labels, *added[x.id]]}) if x.id in added else x for x in items]
 
 
-def _stamped(places: "list[PlaceEntry]", added: "dict[str, list[StampChangeEntry]]") -> "list[PlaceEntry]":
-    """Earlier places given later stamps (Chapter.place_stamps), after the ones they have. Their unlocks are checked on
-    the merged state, by check_places."""
-    unknown = sorted(set(added) - {p.id for p in places})
-    if unknown:
-        raise ValueError(f"chapter place_stamps: unknown places {unknown}")
-    return [p.model_copy(update={"stamps": [*p.stamps, *added[p.id]]}) if p.id in added else p for p in places]
+def _placed(places: "list[PlaceEntry]", stamps: "dict[str, list[StampChangeEntry]]", walks: "dict[str, list[str]]") -> "list[PlaceEntry]":
+    """Earlier places given later stamps (Chapter.place_stamps) and walks (Chapter.place_walks), after the ones they have.
+    Their unlocks and cards are checked on the merged state, by check_places."""
+    ids = {p.id for p in places}
+    for table, added in (("place_stamps", stamps), ("place_walks", walks)):
+        unknown = sorted(set(added) - ids)
+        if unknown:
+            raise ValueError(f"chapter {table}: unknown places {unknown}")
+    return [p.model_copy(update={"stamps": [*p.stamps, *stamps.get(p.id, [])], "walks": [*p.walks, *walks.get(p.id, [])]})
+            if p.id in stamps or p.id in walks else p for p in places]
 
 
 def _camp(camp: "CampEntry | None", added: "list[CampLevelEntry]") -> "CampEntry | None":

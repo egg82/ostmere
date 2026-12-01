@@ -807,6 +807,11 @@ source = { source_kind = "lane", id = "n37", way = "joined" }
 first = { keys = ["j_hammer_first"] }
 catchup = { keys = ["j_hammer_catchup"] }
 
+# ---------- the map ----------
+
+[place_walks]
+p_house = ["walk_deep"]
+
 # ---------- text ----------
 
 [beat_lines]

@@ -372,6 +372,11 @@ id = "run_done"
 [[features]]
 id = "outpost"
 
+# ---------- the map ----------
+
+[place_walks]
+p_square_hill = ["walk_hill"]
+
 # ---------- text ----------
 
 [beat_lines]

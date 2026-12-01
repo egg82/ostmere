@@ -191,6 +191,8 @@ class Chapter(Entry):
     """Stamps the town takes on, appended after the content's so far, as `stamps` of a place."""
     place_stamps: dict[str, list[StampChangeEntry]] = {}
     """Later stamps for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
+    place_walks: dict[str, list[str]] = {}
+    """Walk cards for a place an earlier file declares, by place id, after any it has: the same checks as its own."""
     text: dict[str, str] = {}
     line_kinds: dict[str, LineKind] = {}
     line_doings: dict[str, LineDoingsEntry] = {}

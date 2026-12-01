@@ -677,6 +677,11 @@ id = "warm_met"
 id = "t_crawler_step"
 label_key = "feature_t_crawler_step"
 
+# ---------- the map ----------
+
+[place_walks]
+p_house = ["walk_seams"]
+
 # ---------- text ----------
 
 [beat_lines]
