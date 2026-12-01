@@ -47,13 +47,21 @@ def windbreak_rule() -> tuple[tuple[Unlock, Order] | Offer, ...]:
     return tuple(x for x in c3.order_cards(c3.opening3(), ("stones",)) if x[1].then == TapCard(WINDBREAK))
 
 
+MOSS_DONE = Unlock(UnlockKind.FEATURE, "clear")
+"""B13's turn (day_fifteen.toml, t_b13): the hands' work turns to what the season brings."""
+
+
 def moss_gathered(save: Save) -> bool:
-    """The moss's last reach is paid (b7.toml, moss): gathering more buys nothing."""
-    return any(st.store == MOSS_STORE and st.segment.start_value >= units(MOSS_CAP) for st in save.stores)
+    """The moss's last reach is paid (b7.toml, moss), or B13 has turned the season: either way the route stops
+    gathering it."""
+    return MOSS_DONE in set(save.unlocked) or any(
+        st.store == MOSS_STORE and st.segment.start_value >= units(MOSS_CAP) for st in save.stores)
 
 
 MOSS_SHARE = Share(MOSS, 400, moss_gathered)
-"""The hands' moss at a twenty-fifth of the mix from B7 until its last reach: its reaches heal the hunts' hurt faster."""
+"""The hands' moss at a twenty-fifth of the mix from B7 until its last reach or B13, whichever is first: its reaches
+heal the hunts' hurt faster. Every week-two chapter inherits it from day eight's shares, so without the B13 drop it
+rides the mix for the rest of the routes; B13 lies past the foraging ladder's edge."""
 
 
 def day_four() -> Later:
