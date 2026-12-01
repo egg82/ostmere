@@ -1,6 +1,8 @@
 """tools/nightly_verdict.py: a readout that differs never turns a run red and the nightly's refresh carries it, while a
 failed nightly still holds `release`. The cases build verdicts the way the readout jobs do (`write_verdict`) and decide with
 the functions the workflow calls."""
+import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +10,7 @@ import yaml
 
 from tools import nightly_verdict as nv
 
+GATE = Path(__file__).resolve().parent / "nightly_gate"
 WORKFLOWS = Path(__file__).resolve().parent.parents[2] / ".github" / "workflows"
 
 
@@ -126,3 +129,99 @@ def test_a_test_failure_still_fails_a_pull_request_job():
             continue
         tests = [s for s in steps if "pytest" in str(s.get("run", ""))]
         assert tests and all("continue-on-error" not in s and "|| true" not in s["run"] for s in tests), name
+
+
+def save_job(tmp: Path, job_id: int, name: str, conclusion: str, log: str | None = None, annotations: str | None = None) -> None:
+    """One job the way the workflow saves it; a None log or annotations is a fetch that failed (no file)."""
+    (tmp / f"{job_id}.json").write_text(json.dumps({"name": name, "conclusion": conclusion}))
+    if log is not None:
+        (tmp / f"{job_id}.log").write_text(log)
+    if annotations is not None:
+        (tmp / f"{job_id}.annotations.json").write_text(annotations)
+
+
+TIME_LOG = (GATE / "time_only.log").read_text()
+REAL_LOG = (GATE / "assertion.log").read_text()
+LIMIT = (GATE / "limit.annotations.json").read_text()
+
+
+def gate(tmp: Path) -> bool:
+    return nv.held("failure", nv.classify_jobs(tmp))
+
+
+def test_a_job_that_failed_only_on_pytest_timeouts_does_not_hold(tmp_path: Path):
+    save_job(tmp_path, 1, "full / playthrough-week-two (fortyfour)", "failure", TIME_LOG)
+    assert nv.classify_jobs(tmp_path) == {"full / playthrough-week-two (fortyfour) (1)": "time"}
+    assert not gate(tmp_path)
+
+
+def test_a_failed_assertion_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / playthrough-week-one", "failure", REAL_LOG)
+    assert gate(tmp_path)
+
+
+def test_one_real_job_holds_among_time_only_ones(tmp_path: Path):
+    save_job(tmp_path, 1, "full / a", "failure", TIME_LOG)
+    save_job(tmp_path, 2, "full / b", "failure", REAL_LOG)
+    assert gate(tmp_path)
+
+
+def test_a_timeout_beside_an_assertion_in_one_job_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / a", "failure", TIME_LOG + REAL_LOG)
+    assert gate(tmp_path)
+
+
+def test_a_cancelled_job_with_the_execution_limit_annotation_is_time_only(tmp_path: Path):
+    save_job(tmp_path, 1, "full / chapter-saves-unread", "cancelled", None, LIMIT)
+    assert nv.classify_jobs(tmp_path) == {"full / chapter-saves-unread (1)": "time"}
+    assert not gate(tmp_path)
+
+
+def test_a_cancelled_job_without_the_limit_annotation_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / x", "cancelled", None, "[]")
+    assert gate(tmp_path)
+    save_job(tmp_path, 2, "full / y", "cancelled")
+    assert gate(tmp_path)
+
+
+def test_a_failed_job_with_no_pytest_summary_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / ci-health", "failure", "2026-11-30T15:00:00.0000000Z ##[error]Process completed with exit code 1.\n")
+    assert gate(tmp_path)
+
+
+def test_an_unreadable_or_empty_log_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / a", "failure", "")
+    assert gate(tmp_path)
+    save_job(tmp_path, 2, "full / b", "failure", None)
+    assert gate(tmp_path)
+
+
+def test_ci_ok_is_skipped_and_does_not_decide(tmp_path: Path):
+    save_job(tmp_path, 1, "full / playthrough-week-two (fortyfour)", "failure", TIME_LOG)
+    save_job(tmp_path, 2, "full / ci-ok", "failure", "##[error]Process completed with exit code 1.\n")
+    save_job(tmp_path, 3, "ci-ok", "failure", "")
+    assert sorted(nv.classify_jobs(tmp_path).values()) == ["skipped", "skipped", "time"]
+    assert not gate(tmp_path)
+
+
+def test_a_failed_run_with_no_failed_job_holds(tmp_path: Path):
+    assert gate(tmp_path)
+    assert nv.held("failure", None)
+    save_job(tmp_path, 1, "ci-ok", "failure", "")
+    assert gate(tmp_path)
+
+
+def test_a_run_that_did_not_fail_never_holds(tmp_path: Path):
+    assert not nv.held("success", {"x (1)": "real"})
+
+
+def test_the_held_command_prints_a_line_per_job_and_the_verdict(tmp_path: Path, capsys: Any):
+    jobs = tmp_path / "jobs"
+    jobs.mkdir()
+    save_job(jobs, 1, "full / a", "failure", TIME_LOG)
+    save_job(jobs, 2, "full / ci-ok", "failure", "")
+    assert nv.main(["held", "--conclusion", "failure", "--jobs", str(jobs)]) == 0
+    assert capsys.readouterr().out.splitlines() == ["release.gate job=full / a (1) class=time", "release.gate job=full / ci-ok (2) class=skipped", "release.gate held=false"]
+    shutil.copy(GATE / "assertion.log", jobs / "1.log")
+    assert nv.main(["held", "--conclusion", "failure", "--jobs", str(jobs)]) == 1
+    assert "release.gate held=true" in capsys.readouterr().out
