@@ -27,7 +27,7 @@ from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.schema import (
     CLOSING, DAY_EIGHT, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_NINE, DAY_NINETEEN, DAY_SIXTEEN, DAY_TWELVE,
     DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX,
-    DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE,
+    DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE, DAY_FORTY_SIX, DAY_FIFTY, DAY_FIFTY_ONE, DAY_FIFTY_TWO,
     DAY_TWENTY_THREE, DAY_TWENTY_TWO, DAYS, OPENING,
     load_opening,
 )
@@ -37,7 +37,7 @@ from tests.weekone import verdicts as v1
 from tests.weektwo import ends, keys
 from tests.weektwo.routes import played
 from tests.weektwo.verdicts import (
-    EIGHT, EIGHTEEN, ELEVEN, FIFTEEN, NINE, NINETEEN, SIXTEEN, THIRTY, THIRTY_EIGHT, THIRTY_NINE, FORTY_THREE, FORTY_FOUR, FORTY_FIVE, THIRTY_ONE, THIRTY_SEVEN, THIRTY_SIX, THIRTY_THREE, TWELVE, TWENTYFIVE, TWENTYNINE, TWENTYSEVEN, TWENTYTHREE, TWENTYTWO,
+    EIGHT, EIGHTEEN, ELEVEN, FIFTEEN, NINE, NINETEEN, SIXTEEN, THIRTY, THIRTY_EIGHT, THIRTY_NINE, FORTY_THREE, FORTY_FOUR, FORTY_FIVE, FORTY_SIX, FIFTY, FIFTY_ONE, FIFTY_TWO, THIRTY_ONE, THIRTY_SEVEN, THIRTY_SIX, THIRTY_THREE, TWELVE, TWENTYFIVE, TWENTYNINE, TWENTYSEVEN, TWENTYTHREE, TWENTYTWO,
 )
 
 PLAYED_ON_S = 24 * 3600
@@ -385,6 +385,50 @@ def fortyfive_end(p: DayTwoPlayer) -> int:
     return v1.exit_save(p, FORTY_FIVE).time
 
 
+@cache
+def rules46() -> Rules:
+    """The rules through day forty-six: the shipped chapters without day fifty, day forty-six the last of them."""
+    return build_rules(load_opening(OPENING, through(DAY_FORTY_SIX)))
+
+
+def fortysix_end(p: DayTwoPlayer) -> int:
+    """The end of the visit W16 is seen in."""
+    return v1.exit_save(p, FORTY_SIX).time
+
+
+@cache
+def rules50() -> Rules:
+    """The rules through day fifty: the shipped chapters without day fifty-one, day fifty the last of them."""
+    return build_rules(load_opening(OPENING, through(DAY_FIFTY)))
+
+
+def fifty_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B34 is seen in."""
+    return v1.exit_save(p, FIFTY).time
+
+
+@cache
+def rules51() -> Rules:
+    """The rules through day fifty-one: the shipped chapters without day fifty-two, day fifty-one the last of them."""
+    return build_rules(load_opening(OPENING, through(DAY_FIFTY_ONE)))
+
+
+def fiftyone_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B35 is seen in."""
+    return v1.exit_save(p, FIFTY_ONE).time
+
+
+@cache
+def rules52() -> Rules:
+    """The rules through day fifty-two: the shipped chapters without day fifty-three, day fifty-two the last of them."""
+    return build_rules(load_opening(OPENING, through(DAY_FIFTY_TWO)))
+
+
+def fiftytwo_end(p: DayTwoPlayer) -> int:
+    """The end of the visit B36 is seen in."""
+    return v1.exit_save(p, FIFTY_TWO).time
+
+
 ENDS: dict[str, Callable[[DayTwoPlayer], int]] = {"eight": eight_end, "nine": nine_end, "eleven": eleven_end,
                                                   "twelve": twelve_end, "fifteen": fifteen_end, "sixteen": sixteen_end,
                                                   "eighteen": eighteen_end, "nineteen": nineteen_end,
@@ -395,7 +439,9 @@ ENDS: dict[str, Callable[[DayTwoPlayer], int]] = {"eight": eight_end, "nine": ni
                                                   "thirtythree": thirtythree_end, "thirtysix": thirtysix_end,
                                                   "thirtyseven": thirtyseven_end, "thirtyeight": thirtyeight_end,
                                                   "thirtynine": thirtynine_end, "fortythree": fortythree_end,
-                                                  "fortyfour": fortyfour_end, "fortyfive": fortyfive_end}
+                                                  "fortyfour": fortyfour_end, "fortyfive": fortyfive_end,
+                                                  "fortysix": fortysix_end, "fifty": fifty_end,
+                                                  "fiftyone": fiftyone_end, "fiftytwo": fiftytwo_end}
 OLD: dict[str, Callable[[], Rules]] = {"eight": rules8, "nine": rules9, "eleven": rules11, "twelve": rules12,
                                        "fifteen": rules15, "sixteen": rules16, "eighteen": rules18,
                                        "nineteen": rules19, "twentytwo": rules22, "twentythree": rules23,
@@ -403,7 +449,8 @@ OLD: dict[str, Callable[[], Rules]] = {"eight": rules8, "nine": rules9, "eleven"
                                        "thirty": rules30, "thirtyone": rules31, "thirtythree": rules33,
                                        "thirtysix": rules36, "thirtyseven": rules37, "thirtyeight": rules38,
                                        "thirtynine": rules39, "fortythree": rules43, "fortyfour": rules44,
-                                       "fortyfive": rules45}
+                                       "fortyfive": rules45, "fortysix": rules46,
+                                       "fifty": rules50, "fiftyone": rules51, "fiftytwo": rules52}
 """Each saved chapter's end and the rules its save is written under: the shipped chapters without the ones after it."""
 _order = [c for c in keys.ORDER if c in OLD]
 CHECKPOINT: dict[str, str | None] = dict(zip(_order, [None, *_order]))

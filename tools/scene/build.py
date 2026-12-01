@@ -37,6 +37,10 @@ from day_forty_three import dayfortythree_layers as d43
 from day_forty_four import dayfortyfour_layers as d44
 from day_forty_five import dayfortyfive_layers as d45
 from day_forty_six import dayfortysix_layers as d46
+from day_fifty import dayfifty_layers as d50
+from day_fifty_one import dayfiftyone_layers as d51
+from day_fifty_two import dayfiftytwo_layers as d52
+from day_fifty_three import dayfiftythree_layers as d53
 from day_twelve import daytwelve_layers as d12
 from day_four import dayfour_layers as d4
 from day_three import daythree_layers as d3
@@ -67,7 +71,7 @@ def layers(rng: random.Random) -> list[Layer]:
     walls = ruin().getchannel("A")
     every = people_layers.step_aside([*_ground_layers(rng, walls), *player_layers(), *_people_layers(walls),
                                       *people_layers.people_layers(walls), *light_layers()])
-    return builds.retire(people_hall.at_home(give_way.step_aside_late(people_day.at_work(every))))
+    return d50.end_the_still(builds.retire(people_hall.at_home(give_way.step_aside_late(people_day.at_work(every)))))
 
 
 def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
@@ -95,6 +99,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d39.world_layers(backdrop),
         *d36.world_layers(),
         *d43.world_layers(walls),
+        *d50.world_layers(),
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
         Layer(id="cleared", img=cleared(rng), when="pushes:clear_spot@2"),
@@ -137,6 +142,8 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         *d31.made_layers(),
         *d38.made_layers(),
         *d39.made_layers(),
+        *d52.made_layers(),
+        *d53.made_layers(),
         *d4.hang_layers(dayone.meat_on_rack()),
         *d22.world_layers(),
     ]
@@ -152,6 +159,7 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d8.birch_layers(birch(0), birch(1), BIRCH),
         *d12.birch_layers(birch(0), birch(1), BIRCH),
         *[Layer(id=f"snare_{i + 1}", img=dayone.snare(i), when=f"pushes:set_snare@{i + 1}") for i in range(3)],
+        *d50.snare_layers(),
         Layer(id="figure_snaring", img=dayone_poses.snaring(), when=SNARE, until=AWAY),
         *d2.figure_layers(AWAY, f"{d3.N1_JOBS}|{d4.N1_FAR}"),
         *d3.figure_layers(AWAY),
@@ -170,6 +178,10 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
         *d39.figure_layers(),
         *d44.figure_layers(),
         *d45.figure_layers(),
+        *d50.figure_layers(),
+        *d51.figure_layers(),
+        *d52.figure_layers(),
+        *d53.figure_layers(),
         *d4.creature_layers(),
         *d4.fog_layers(walls),
         *d22.fog_layers(walls),

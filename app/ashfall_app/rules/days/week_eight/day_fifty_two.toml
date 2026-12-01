@@ -1,0 +1,751 @@
+# Day fifty-two: from B35 through V8 (the split back), V9 (the dig shown), O-split, the camp's chip, V10, V11 (the causeway
+# and the scribe's cards shown), SL53 and V12 to A55 and B36, week eight's third chapter, as data merged after
+# week_eight/day_fifty_one.toml (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec:
+# content/team/week-eight/week-eight.md, "Day fifty-two"; numbers: week-eight-numbers.md.
+version = 1
+end_feature = "layers_seen"
+
+# ---------- V8: the raider's step, on the trade's clock (D-287) ----------
+
+# A story time step on the threat, never on the camp's watch or a raid's tally (threats ramp by time, never by defences).
+[[triggers]]
+id = "t_v8"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_v8"]
+unlocks = [{ unlock_kind = "feature", id = "split_back" }]
+modifiers = [{ target = "threat", id = "raider", kind = "add_bp", amount_bp = 2500, source = "t_v8" }]
+
+# ---------- V9: the dig shown (week-eight plan item 8) ----------
+
+# Once V8 has landed (D-297).
+[[triggers]]
+id = "t_v9"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 10 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "split_back", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_v9_1", "l_v9_2", "l_dig_shown"]
+unlocks = [{ unlock_kind = "feature", id = "hall_marked" }, { unlock_kind = "card", id = "dig_hall" }]
+doings = ["n43"]
+whereabouts = [{ person = "n43", layer = "figure_n43_at_the_ruin" }]
+
+# dig_hall: six stages from stakes and charwood, both with uncapped makers (D-291); tallow and scrap are left out, having
+# none. The player's hands on the walls, so no twin. Stage 2 is V10, stage 5 V12, the last shows A55. Run by its order
+# card (D-119).
+[[cards]]
+id = "dig_hall"
+site = { layer = "ruin" }
+only_player = "story"
+presentation = "craft"
+label_key = "c_dig_hall"
+upside_key = "up_dig_hall"
+work_s = 2400
+cap = 6
+skill = "scavenging"
+xp_per_hour = 360
+inputs = [{ store = "stakes", items = 2 }, { store = "charwood", items = 1 }]
+
+# "When stakes reach 2, work on the dig": a stage's worth.
+[[order_cards]]
+store = "stakes"
+tap_card = "dig_hall"
+when = { test = "at_least", subject_kind = "store", id = "stakes", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "dig_hall" }
+
+# ---------- the camp's chip (week-eight plan item 9, D-289) ----------
+
+# The chip opens with its cures the first time it would show, about a day after B35; its hint dot and no order card
+# (row 43). Both cures take wraps, which sat at their cap for two weeks.
+[[triggers]]
+id = "t_camp_choked"
+when = { test = "at_least", subject_kind = "store", id = "camp_ash", value = 12 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "action", id = "vent_breath", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "wraps_sewn", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_camp_choked"]
+unlocks = [
+  { unlock_kind = "chip", id = "camp_choked" },
+  { unlock_kind = "card", id = "hang_cloths" },
+  { unlock_kind = "card", id = "n1_hang_cloths" },
+  { unlock_kind = "card", id = "n2_hang_cloths" },
+  { unlock_kind = "card", id = "n3_hang_cloths" },
+  { unlock_kind = "card", id = "n5_hang_cloths" },
+  { unlock_kind = "card", id = "n6_hang_cloths" },
+  { unlock_kind = "card", id = "n7_hang_cloths" },
+  { unlock_kind = "card", id = "n8_hang_cloths" },
+  { unlock_kind = "card", id = "n9_hang_cloths" },
+  { unlock_kind = "card", id = "n10_hang_cloths" },
+  { unlock_kind = "card", id = "n12_hang_cloths" },
+  { unlock_kind = "card", id = "n13_hang_cloths" },
+  { unlock_kind = "card", id = "n14_hang_cloths" },
+  { unlock_kind = "card", id = "n15_hang_cloths" },
+  { unlock_kind = "card", id = "n23_hang_cloths" },
+  { unlock_kind = "card", id = "g_field_hang_cloths" },
+  { unlock_kind = "card", id = "g_road_hang_cloths" },
+]
+
+# The quarry and each of its twins break half their seam stone while the gallery is choked: the causeway later, never
+# stopped (a halved hands quarry still out-makes the worst raid).
+[[chips]]
+id = "camp_choked"
+label_key = "chip_camp_choked"
+tone = "cold"
+chore = true
+when = { test = "at_least", subject_kind = "store", id = "camp_ash", value = 12 }
+cost_key = "chip_camp_choked_cost"
+effects = [
+  { target = "rate", id = "quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 5000, source = "camp_choked" },
+  { target = "rate", id = "n44_quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 5000, source = "camp_choked" },
+  { target = "rate", id = "g_road_quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 5000, source = "camp_choked" },
+]
+
+# Wetting cloth at the spring is the forager's.
+[[cards]]
+id = "hang_cloths"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+presentation = "action"
+label_key = "c_hang_cloths"
+upside_key = "up_hang_cloths"
+work_s = 600
+skill = "foraging"
+xp_per_hour = 360
+inputs = [{ store = "wraps_sewn", items = 2 }]
+drains = [{ store = "camp_ash", items = 12 }]
+
+[[town_cards]]
+id = "{lane}_hang_cloths"
+site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
+twin_of = "hang_cloths"
+lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
+kinds = ["field", "road"]
+presentation = "action"
+label_key = "c_hang_cloths"
+upside_key = "up_hang_cloths"
+work_s = 2400
+inputs = [{ store = "wraps_sewn", items = 2 }]
+drains = [{ store = "camp_ash", items = 12 }]
+
+# ---------- O-split (week-eight plan item 10, D-293) ----------
+
+# Fourteen hours after B35 (week four's kind): two of the Warm who would not raid join a crew, the field crew's on the
+# food answer and the road crew's on the building one, keeping for good the stew a tenth more or the quarry's seam stone
+# a tenth more. The table feeds two more on either.
+[[offers]]
+id = "o_split"
+text_key = "o_split"
+kind = "work"
+gate = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 14 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "split_back", value = 1 }]
+line_keys = ["l_split_1", "l_split_2"]
+
+[[offers.answers]]
+id = "o_split_food"
+label_key = "a_split_food"
+cost_key = "a_split_food_cost"
+role = "food"
+[offers.answers.outcome]
+line_keys = ["l_split_food"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n45", mix = "town:camp", card = "g_field_reap", own_split = false },
+  { lane = "n46", mix = "town:camp", card = "g_field_reap", own_split = false },
+]
+whereabouts = [
+  { person = "n45", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
+  { person = "n46", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
+]
+modifiers = [
+  { target = "rate", id = "stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n1_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n2_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n3_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n4_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n5_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n6_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n7_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n8_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n9_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n10_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n11_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "n12_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "g_hearth_stew", flow = "make", store = "stew", kind = "mul_bp", amount_bp = 11000, source = "o_split_food" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_split_food" },
+]
+
+[[offers.answers]]
+id = "o_split_build"
+label_key = "a_split_build"
+cost_key = "a_split_build_cost"
+role = "build"
+[offers.answers.outcome]
+line_keys = ["l_split_build"]
+stores = [{ store = "arrivals", items = 2 }]
+joins = [
+  { lane = "n47", mix = "town:camp", card = "g_road_quarry", own_split = false },
+  { lane = "n48", mix = "town:camp", card = "g_road_quarry", own_split = false },
+]
+whereabouts = [
+  { person = "n47", no_scene = "breaks seam stone at the camp with the road crew, off the scene" },
+  { person = "n48", no_scene = "breaks seam stone at the camp with the road crew, off the scene" },
+]
+modifiers = [
+  { target = "rate", id = "quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 11000, source = "o_split_build" },
+  { target = "rate", id = "n44_quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 11000, source = "o_split_build" },
+  { target = "rate", id = "g_road_quarry", flow = "make", store = "seam_stone", kind = "mul_bp", amount_bp = 11000, source = "o_split_build" },
+  { target = "rate", id = "table", flow = "cost", store = "smoked", kind = "add_bp", amount_bp = 5000, source = "o_split_build" },
+]
+
+# The two on either answer, told by line and never named: the field crew's pair or the road crew's.
+[[lanes]]
+id = "n45"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" }
+label_key = "lane_split"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n46"
+lodging = { build = "hall" }
+by_day = { off_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" }
+label_key = "lane_split"
+ruled = true
+told = "line"
+crews = ["g_field"]
+
+[[lanes]]
+id = "n47"
+lodging = { build = "hall" }
+by_day = { off_scene = "breaks seam stone at the camp with the road crew, off the scene" }
+label_key = "lane_split"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+[[lanes]]
+id = "n48"
+lodging = { build = "hall" }
+by_day = { off_scene = "breaks seam stone at the camp with the road crew, off the scene" }
+label_key = "lane_split"
+ruled = true
+told = "line"
+crews = ["g_road"]
+
+# ---------- V10 ----------
+
+[[triggers]]
+id = "t_v10"
+when = { test = "at_least", subject_kind = "card_count", id = "dig_hall", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "hall_marked", value = 1 }]
+outcome = { line_keys = ["l_v10"], unlocks = [{ unlock_kind = "feature", id = "first_floor" }] }
+
+# ---------- V11: the causeway and the scribe's cards shown (week-eight plan items 11 and 12) ----------
+
+# Once V10 has landed (D-297), so a route slow at the dig never lands the dig's downs three in a row with B36.
+[[triggers]]
+id = "t_v11"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 20 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "first_floor", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "seam_stone", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "store", id = "pages", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_v11_1", "l_v11_2", "l_causeway_shown"]
+unlocks = [
+  { unlock_kind = "feature", id = "road_shown" },
+  { unlock_kind = "store", id = "charts" },
+  { unlock_kind = "card", id = "causeway" },
+  { unlock_kind = "card", id = "read_pages" },
+  { unlock_kind = "card", id = "n31_read_pages" },
+  { unlock_kind = "card", id = "n32_read_pages" },
+  { unlock_kind = "card", id = "n33_read_pages" },
+  { unlock_kind = "card", id = "mark_flats" },
+]
+
+# P10: twelve stages from seam stone, stakes and cleared, each with an uncapped maker (D-295), on one order card that
+# lays a stage as stone comes in (D-119). Its stages' beats and its step are day fifty-three's.
+[[cards]]
+id = "causeway"
+site = { layer = "causeway_1" }
+only_player = "project"
+presentation = "craft"
+label_key = "c_causeway"
+upside_key = "up_causeway"
+work_s = 2400
+cap = 12
+inputs = [{ store = "seam_stone", items = 2 }, { store = "stakes", items = 1 }, { store = "cleared", items = 3 }]
+
+# "When seam stone reaches 2, work on the causeway": a stage's worth.
+[[order_cards]]
+store = "seam_stone"
+tap_card = "causeway"
+when = { test = "at_least", subject_kind = "store", id = "seam_stone", value = 2, release = 2 }
+offered_after = { unlock_kind = "card", id = "causeway" }
+
+# The causeway laid: its aim gives way.
+[[triggers]]
+id = "t_causeway_laid"
+when = { test = "at_least", subject_kind = "card_count", id = "causeway", value = 12 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_shown", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "causeway_laid" }] }
+
+[[stores]]
+id = "charts"
+label_key = "store_charts"
+cap_items = 12
+
+# The scribe reads slowly and never tires, on the cast lane alone (D-294): the require lists only the role's candidates.
+[[town_cards]]
+id = "{lane}_read_pages"
+site = { layer = "hall_4" }
+twin_of = "read_pages"
+lanes = ["n31", "n32", "n33"]
+kinds = []
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_{lane}", value = 1 }]
+presentation = "action"
+label_key = "c_read_pages"
+upside_key = "up_read_pages"
+work_s = 3600
+inputs = [{ store = "pages", items = 1 }]
+outcome = { stores = [{ store = "charts", items = 1 }] }
+
+# The player at the table reads twice as fast, the old letters: Arcana.
+[[cards]]
+id = "read_pages"
+site = { layer = "hall_4" }
+presentation = "action"
+label_key = "c_read_pages"
+upside_key = "up_read_pages"
+work_s = 1800
+skill = "arcana"
+xp_per_hour = 360
+inputs = [{ store = "pages", items = 1 }]
+outcome = { stores = [{ store = "charts", items = 1 }] }
+
+# Three charts for good: every causeway stage a quarter less time (a work entry of 13333 is a rate of a third more).
+[[cards]]
+id = "mark_flats"
+site = { layer = "causeway_1" }
+only_player = "story"
+presentation = "action"
+label_key = "c_mark_flats"
+upside_key = "up_mark_flats"
+work_s = 1800
+cap = 1
+skill = "wayfinding"
+xp_per_hour = 360
+inputs = [{ store = "charts", items = 3 }]
+outcome = { modifiers = [{ target = "work", id = "causeway", kind = "mul_bp", amount_bp = 13333, source = "mark_flats" }] }
+
+# ---------- SL53 ----------
+
+[[triggers]]
+id = "t_knot_children"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 26 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+]
+outcome = { line_keys = ["l_knot_children"] }
+
+# ---------- V12, A55 and B36 ----------
+
+[[triggers]]
+id = "t_v12"
+when = { test = "at_least", subject_kind = "card_count", id = "dig_hall", value = 5 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "first_floor", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+]
+outcome = { line_keys = ["l_v12_1", "l_v12_2"] }
+
+# dig_hall's last stage shows A55; its aim gives way.
+[[triggers]]
+id = "t_dig_done"
+when = { test = "at_least", subject_kind = "card_count", id = "dig_hall", value = 6 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "hall_marked", value = 1 }]
+outcome = { unlocks = [{ unlock_kind = "feature", id = "dig_done" }, { unlock_kind = "card", id = "into_the_dig" }] }
+
+# A55: a story step on the hands, no odds (a beat never rolls); its one require is first light on day 53 (1256 h), so its
+# face draws the countdown and B36 lands on that morning on every route that has dug the hall.
+[[cards]]
+id = "into_the_dig"
+site = { layer = "ruin" }
+only_player = "story"
+presentation = "action"
+label_key = "c_into_the_dig"
+upside_key = "up_into_the_dig"
+work_s = 600
+cap = 1
+glows = true
+requires = [{ test = "at_least", subject_kind = "store", id = "drift_clock", value = 1088 }]
+
+# B36 at A55's finish, once B34 (D-291, not the spine's skill level). Its cost is time.
+[[triggers]]
+id = "t_b36"
+when = { test = "at_least", subject_kind = "card_count", id = "into_the_dig", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 }]
+outcome = { line_keys = ["l_b36_1", "l_b36_2", "l_b36_3", "l_b36_4", "l_b36_5", "l_b36_6"], unlocks = [{ unlock_kind = "feature", id = "layers_seen" }] }
+
+[[entries]]
+id = "e_layers"
+title_key = "e_layers_title"
+section = "places"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_layers_1"
+entry = "e_layers"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "layers_seen", value = 1 }
+
+# ---------- Lucy's third and fourth jobs of week eight ----------
+
+# After j_camp_oven, once V9 has landed, on the ask countdown. A yes shows a short hands job rather than queuing it
+# (D-176); a no costs nothing and comes back as someone else's work (D-251).
+[[offers]]
+id = "j_dig_ladder"
+text_key = "o_j_dig_ladder"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_camp_oven", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "hall_marked", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_dig_ladder_yes"
+label_key = "a_j_dig_ladder_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_dig_ladder_yes"]
+unlocks = [{ unlock_kind = "card", id = "dig_ladder" }]
+
+[[offers.answers]]
+id = "j_dig_ladder_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_dig_ladder_no"
+modifier = { target = "work", id = "dig_hall", kind = "mul_bp", amount_bp = 10300, source = "j_dig_ladder_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_dig_ladder_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "dig_ladder"
+site = { layer = "ruin" }
+only_player = "story"
+presentation = "action"
+label_key = "c_dig_ladder"
+upside_key = "up_dig_ladder"
+work_s = 900
+cap = 1
+inputs = [{ store = "stakes", items = 2 }, { store = "cord", items = 1 }]
+line_keys = ["l_dig_ladder"]
+
+# The last of the week's jobs, after j_dig_ladder, once V11 has landed.
+[[offers]]
+id = "j_flats_poles"
+text_key = "o_j_flats_poles"
+askers = ["n1"]
+gate = { test = "at_most", subject_kind = "store", id = "ask_wait", value = 0 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "j_dig_ladder", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_shown", value = 1 },
+]
+
+[[offers.answers]]
+id = "j_flats_poles_yes"
+label_key = "a_j_flats_poles_yes"
+cost_key = "a_job_yes_cost"
+[offers.answers.outcome]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_flats_poles_yes"]
+unlocks = [{ unlock_kind = "card", id = "flats_poles" }]
+
+[[offers.answers]]
+id = "j_flats_poles_no"
+label_key = "a_job_no"
+cost_key = "a_job_no_cost"
+[offers.answers.echo]
+after_h = 8
+line_key = "l_echo_j_flats_poles_no"
+modifier = { target = "work", id = "causeway", kind = "mul_bp", amount_bp = 10300, source = "j_flats_poles_no" }
+[offers.answers.outcome]
+doings = ["n1"]
+stores = [{ store = "ask_wait", items = 24 }]
+line_keys = ["l_j_flats_poles_no"]
+whereabouts = [{ person = "n1", no_scene = "goes off to ask someone else, for no stated time and to no stated place: the only clock is the ask countdown, which a yes fills too, so no fact of the page ends it" }]
+
+[[cards]]
+id = "flats_poles"
+site = { layer = "flats_poles" }
+only_player = "story"
+presentation = "action"
+label_key = "c_flats_poles"
+upside_key = "up_flats_poles"
+work_s = 1200
+cap = 1
+inputs = [{ store = "stakes", items = 3 }]
+line_keys = ["l_flats_poles"]
+
+# ---------- levels and finds (D-299) ----------
+
+# On the next speed-only levels past what typical held at the turn (Cooking 20, Arcana 14, both phase 1 on every route),
+# each restating its row with a pays naming both, on a fact of this chapter. A route already past a level gets it at
+# the fact.
+[[skill_levels]]
+skill = "cooking"
+levels = [{ level = 22, pays_key = "pays_cook_22_trade" }]
+
+[[skill_levels]]
+skill = "arcana"
+levels = [{ level = 15, pays_key = "pays_arc_15_pages" }]
+
+# Trading with the Warm a quarter less time, once the split is back (camp_clock 6).
+[[triggers]]
+id = "t_cook_22_trade"
+when = { test = "at_least", subject_kind = "skill_level", id = "cooking", value = 22 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "split_back", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "trade_warm", kind = "mul_bp", amount_bp = 13333, source = "cooking_22_trade" }] }
+
+# Reading the deep pages a quarter less time, once V11 has shown them.
+[[triggers]]
+id = "t_arc_15_pages"
+when = { test = "at_least", subject_kind = "skill_level", id = "arcana", value = 15 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_shown", value = 1 }]
+outcome = { modifiers = [{ target = "work", id = "read_pages", kind = "mul_bp", amount_bp = 13333, source = "arcana_15_pages" }] }
+
+# ---------- the book's pages (D-303) ----------
+
+# While the book is given, a page on the mornings of days 52 and 53 on the season's clock.
+[[triggers]]
+id = "t_book_25"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1064 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 },
+]
+outcome = { line_keys = ["l_book_25"] }
+
+[[triggers]]
+id = "t_book_26"
+line_only = true
+when = { test = "at_least", subject_kind = "store", id = "drift_clock", value = 1088 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "book_given", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 },
+]
+outcome = { line_keys = ["l_book_26"] }
+
+# ---------- aims ----------
+
+[[aims]]
+id = "aim_dig"
+text_key = "aim_dig"
+after = { unlock_kind = "feature", id = "hall_marked" }
+until = { unlock_kind = "feature", id = "dig_done" }
+
+[[aims]]
+id = "aim_causeway"
+text_key = "aim_causeway"
+after = { unlock_kind = "feature", id = "road_shown" }
+until = { unlock_kind = "feature", id = "causeway_laid" }
+
+# ---------- the journal ----------
+
+[[subjects]]
+id = "s_b36"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_b36" }
+first = { keys = ["n_day_b36"] }
+catchup = { keys = ["j_b36_catchup"] }
+late = { keys = ["j_b36_late"] }
+
+[[subjects]]
+id = "s_n45_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n45", way = "joined" }
+first = { keys = ["j_split_first"] }
+catchup = { keys = ["j_split_catchup"] }
+
+[[subjects]]
+id = "s_n46_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n46", way = "joined" }
+first = { keys = ["j_split_first"] }
+catchup = { keys = ["j_split_catchup"] }
+
+[[subjects]]
+id = "s_n47_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n47", way = "joined" }
+first = { keys = ["j_split_first"] }
+catchup = { keys = ["j_split_catchup"] }
+
+[[subjects]]
+id = "s_n48_joined"
+kind = "person"
+source = { source_kind = "lane", id = "n48", way = "joined" }
+first = { keys = ["j_split_first"] }
+catchup = { keys = ["j_split_catchup"] }
+
+# ---------- features ----------
+
+[[features]]
+id = "split_back"
+
+[[features]]
+id = "t_v8"
+label_key = "feature_t_v8"
+
+[[features]]
+id = "hall_marked"
+
+[[features]]
+id = "first_floor"
+
+[[features]]
+id = "road_shown"
+
+[[features]]
+id = "causeway_laid"
+
+[[features]]
+id = "dig_done"
+
+[[features]]
+id = "layers_seen"
+
+# ---------- text ----------
+
+[beat_lines]
+V8 = ["l_v8"]
+V9 = ["l_v9_1"]
+V10 = ["l_v10"]
+V11 = ["l_v11_1"]
+V12 = ["l_v12_1"]
+B36 = ["l_b36_1"]
+
+[line_kinds]
+l_v8 = "story"
+l_v9_1 = "story"
+l_v9_2 = "story"
+l_dig_shown = "story"
+l_camp_choked = "story"
+l_split_1 = "story"
+l_split_2 = "story"
+l_split_food = "story"
+l_split_build = "story"
+l_v10 = "story"
+l_v11_1 = "story"
+l_v11_2 = "story"
+l_causeway_shown = "story"
+l_knot_children = "story"
+l_v12_1 = "story"
+l_v12_2 = "story"
+l_b36_1 = "story"
+l_b36_2 = "story"
+l_b36_3 = "story"
+l_b36_4 = "story"
+l_b36_5 = "story"
+l_b36_6 = "story"
+l_j_dig_ladder_yes = "story"
+l_j_dig_ladder_no = "story"
+l_echo_j_dig_ladder_no = "story"
+l_dig_ladder = "story"
+l_j_flats_poles_yes = "story"
+l_j_flats_poles_no = "story"
+l_echo_j_flats_poles_no = "story"
+l_flats_poles = "story"
+l_book_25 = "story"
+l_book_26 = "story"
+
+[text]
+feature_t_v8 = "More of the split come at night"
+l_v8 = "more of the split come at night. the carriers catch one word: Hold."
+l_v9_1 = "{n43} walks you out to the ruin you woke in."
+l_v9_2 = "{n43} counts paces from the stone, and stamps: the hall stood here."
+l_dig_shown = "a pit to sink where the stick came down."
+c_dig_hall = "Dig where the hall stood"
+up_dig_hall = "a pit by the ruin's stone, shored with stakes"
+aim_dig = "dig where the hall stood."
+l_camp_choked = "warm wind blows ash up the gallery. nobody can see the face."
+chip_camp_choked = "ash in the camp's gallery"
+chip_camp_choked_cost = "{pct} seam stone from the quarry"
+c_hang_cloths = "Hang wet cloths in the gallery"
+up_hang_cloths = "wet cloth across the gallery's mouth, catching the ash"
+o_split = "Two of the Warm who would not raid wait at the gate, asking to stay. Where do they work first?"
+l_split_1 = "two of the Warm at the gate, faces washed."
+l_split_2 = "the two would not go with the split."
+a_split_food = "To the food"
+a_split_build = "To the building"
+a_split_food_cost = "{pct} stew, {pct_b} smoked at the table"
+a_split_build_cost = "{pct} seam stone, {pct_b} smoked at the table"
+l_split_food = "the two join the field crew. the pot tastes saltier."
+l_split_build = "the two go up to the camp with the road crew."
+lane_split = "One of the two from the gate"
+l_v10 = "the spade rings on charred boards. a stool lies on them, one leg short."
+l_v11_1 = "Lucy at the flats' edge, a block of camp stone at her feet."
+l_v11_2 = "towers on a hill past the slurry. Lucy: the stone will take a road."
+l_causeway_shown = "a road of camp stone, out across the slurry."
+c_causeway = "Lay the causeway"
+up_causeway = "the camp's stone laid out over the slurry"
+aim_causeway = "lay a road across the flats."
+store_charts = "charts"
+c_read_pages = "Read the deep pages"
+up_read_pages = "the old way across, off the pages"
+c_mark_flats = "Mark the way across the flats"
+up_mark_flats = "{pct} the causeway's speed, for good"
+l_knot_children = "{n43} ties the knot for the children, slowly, till the smallest can."
+l_v12_1 = "under the charred floor, an older one, gone to black dust. another stool."
+l_v12_2 = "{n43} stops coming to the dig."
+c_into_the_dig = "Go down into the dig"
+up_into_the_dig = "down into the dig with a torch"
+l_b36_1 = "you go down into the dig with a torch."
+l_b36_2 = "hands on the walls, all the way down."
+l_b36_3 = "floor under floor, as far as the torch shows."
+l_b36_4 = "a stool in every layer, each short on the same leg."
+l_b36_5 = "the bedesman says the words over the layers."
+l_b36_6 = "Lucy stays at the edge, and doesn't come down."
+e_layers_title = "Under the ruin"
+n_layers_1 = "floors under floors by the ruin's stone. a stool in each, short on the same leg"
+o_j_dig_ladder = "Lucy says somebody has to lash a ladder for the dig."
+a_j_dig_ladder_yes = "I'll lash it"
+l_j_dig_ladder_yes = "you lash stakes and cord into a ladder."
+l_j_dig_ladder_no = "Lucy goes to find someone handy with cord."
+l_echo_j_dig_ladder_no = "someone lashed the dig a ladder. it goes quicker."
+c_dig_ladder = "Lash a ladder for the dig"
+up_dig_ladder = "a ladder down into the dig"
+l_dig_ladder = "a ladder leans in the dig."
+o_j_flats_poles = "Lucy says somebody has to pole the flats' edge, so nobody walks into the slurry in the dark."
+a_j_flats_poles_yes = "I'll pole it"
+l_j_flats_poles_yes = "you carry stakes down to the flats' edge."
+l_j_flats_poles_no = "Lucy goes to find someone with stakes."
+l_echo_j_flats_poles_no = "someone poled the flats. the road goes quicker."
+c_flats_poles = "Pole the flats' edge"
+up_flats_poles = "poles along the slurry's edge, for the dark"
+l_flats_poles = "poles stand along the flats' edge."
+pays_cook_22_trade = "{pct} cooking speed, {pct_b} trading with the Warm"
+pays_arc_15_pages = "{pct} arcana speed, {pct_b} reading the deep pages"
+l_book_25 = "{n13}'s book: swept the roof. by noon the ash was back."
+l_book_26 = "{n13}'s book: warm wind all night. my blanket smells of smoke."
+n_day_b36 = "under the ruin, floor under floor, and a stool short on the same leg in each"
+j_b36_catchup = "i went down into the dig by the ruin with a torch"
+j_b36_late = "the dig by the ruin goes down floor under floor"
+j_split_first = "two of the Warm came to the gate with their faces washed, and stayed"
+j_split_catchup = "two more at the table"
