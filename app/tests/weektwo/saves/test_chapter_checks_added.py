@@ -91,13 +91,28 @@ def now(added: tuple[Path, list[str]]) -> Snap:
 
 
 COLLECT = """import contextlib, io, json
+import pytest
 from tools import weektwo_shards as w
-reads = w.placed()
+
+
+class Unresolved:
+    missing: list[str] = []
+
+    def pytest_collection_finish(self, session):
+        for item in session.items:
+            info = item._fixtureinfo
+            self.missing += [f"{item.nodeid} {n}" for n in info.names_closure if n not in info.name2fixturedefs and n != "request"]
+
+
+placer, unresolved = w.Placer(), Unresolved()
+with contextlib.redirect_stdout(io.StringIO()):
+    collected = pytest.main(["--collect-only", "-q", *w.SELECT, *w.ARGS], plugins=[placer, unresolved])
 with contextlib.redirect_stdout(io.StringIO()) as out:
-    code = w.check(reads)
-print(json.dumps({"reads": reads, "check": code, "out": out.getvalue()[-2000:], "shards": list(w.SHARDS)}))"""
+    code = w.check(placer.placed)
+print(json.dumps({"reads": placer.placed, "check": code, "out": out.getvalue()[-2000:], "shards": list(w.SHARDS),
+                  "collected": collected, "unresolved": unresolved.missing}))"""
 """One collection of a tree's week-two playthrough tests: each test's (play, `weektwo_shard` marker), the shard check
-over them and the shard names."""
+over them, the shard names and any fixture a test reads that no conftest or module defines."""
 
 
 @pytest.fixture(scope="module")
@@ -130,7 +145,8 @@ def test_adding_a_chapter_and_its_checks_changes_only_its_own_files(added: tuple
 
 
 def test_the_shard_check_passes_and_the_new_chapters_tests_are_in_its_shards(collected: dict[str, object], reads: Reads):
-    assert collected["check"] == 0, collected["out"]
+    assert collected["collected"] == 0 and collected["check"] == 0, collected["out"]
+    assert collected["unresolved"] == [], "a fixture the new chapter's tests read is defined nowhere"
     mine = {node: read for node, read in reads.items() if node.startswith(MODULE_PATH)}
     assert len(mine) == 4, sorted(mine)
     assert all(read[0] is not None and read[0][0] == ADDED for read in mine.values()), mine
