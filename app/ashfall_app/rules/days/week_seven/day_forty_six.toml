@@ -327,6 +327,7 @@ crews = ["g_field"]
 id = "e_seal"
 title_key = "e_seal_title"
 section = "places"
+sketch = "wrist_page"
 hand = "ink"
 runners = []
 
@@ -334,6 +335,19 @@ runners = []
 id = "n_seal_1"
 entry = "e_seal"
 gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }
+
+[[entries]]
+id = "e_owl"
+title_key = "e_owl_title"
+section = "creatures"
+sketch = "owl"
+hand = "ink"
+runners = []
+
+[[notes]]
+id = "n_owl_1"
+entry = "e_owl"
+gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "week_seven_end", value = 1 }
 
 # ---------- the night's list: O-fog, W15 and W16 ----------
 
@@ -792,6 +806,8 @@ l_book_23 = "{n13}'s book: fog all day. i stayed in. someone says i didn't."
 aim_keep_post = "keep the post going."
 e_seal_title = "The marks read"
 n_seal_1 = "the scribe read the marks on the wrist: the Hollow, then \"kee-el\", which nobody knew. {n13}'s wrist read a place nobody knew, then \"kee-el\""
+e_owl_title = "The owl"
+n_owl_1 = "an owl the height of a man sat on the hall's ridge at dusk, its face a dish turned to the yard. it left without a sound"
 n_day_b33 = "had the marks on my wrist read in the new room. the Hollow, and a word nobody knows"
 j_b33_catchup = "the marks on my wrist were read"
 j_b33_late = "the room at the hall's end reads the old letters now"

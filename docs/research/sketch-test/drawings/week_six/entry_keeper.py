@@ -1,18 +1,14 @@
-"""Journal entry `keeper`: a tall figure built of dressed stone with bone at every joint and a lantern for a head,
-standing square to the viewer, one hand holding a slate. Run: bash render.sh entry_keeper -> entry_keeper_ink.png
+"""Journal entry `keeper`. Run: bash render.sh entry_keeper -> entry_keeper_ink.png
 
-Proportioned off a standing man, height H from the soles to the top of the head: here ~1.25 times a man's, head ~0.16 H
-(a box with a pitched cap and a ring on top, the glass on its front), neck a single short bone, shoulders ~0.33 H across,
-torso ~0.28 H, thighs and shins ~0.2 H each, arms reaching to mid-thigh. Every limb is a block ~0.4 as wide as it is
-long, squared at the corners and never rounded; each joint is a bone knuckle ~0.5 of the block's width, lighter than the
-stone. The stone is drawn with its courses, two or three per block. The slate is a flat block held up at the chest.
+Ratios, height H from soles to crown: head ~0.16 H; neck one short segment; shoulders ~0.33 H across; torso ~0.28 H; thighs and shins ~0.2 H each; arms to mid-thigh; limb blocks ~0.4 as wide as long.
+Description and the words on the page: content/team/week-six/sketches/.
 """
 import os
 from journal import *
 
 SEED = int(os.environ.get("SEED", 37))
 pen = JournalPen(SEED)
-L = Layout(int(os.environ.get("LAYOUT_SEED", 66)), "entries/entry_keeper", text_scale=1.3)
+L = Layout(int(os.environ.get("LAYOUT_SEED", 66)), "../../../../content/team/week-six/sketches/keeper", text_scale=1.3)
 A = lambda *p: np.array(p, float)
 rng = np.random.default_rng(SEED)
 
