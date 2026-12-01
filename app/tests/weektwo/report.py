@@ -31,6 +31,8 @@ spoil the owner").
     python -m tests.weektwo.report typical --thirtynine  # through day thirty-nine to X15, the same
     python -m tests.weektwo.report typical --fortythree  # through day forty-three to B30, the same
     python -m tests.weektwo.report typical --fortyfour  # through day forty-four to B31, the same
+    python -m tests.weektwo.report typical --fortyfive  # through day forty-five to B32, the same
+    python -m tests.weektwo.report typical --fortysix  # through day forty-six to W16, the same
 """
 import sys
 import time
@@ -53,7 +55,7 @@ from tests.weekone import verdicts as v1
 from tests.weekone.report import chapter_text, fought
 from tests.weektwo import pacing, turn_figures, verdicts, weeksix_readout
 from tests.weektwo.routes import (
-    NINE_PUSH_ROUTES, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
+    NINE_PUSH_ROUTES, eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, fortyfive, fortysix, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2,
 )
 
 HOURS = ("G2", "B8", "U1", "U2", "SL15", "SL16", "U3", "B9")
@@ -78,6 +80,8 @@ THIRTY_EIGHT_HOURS = ("B27", "X8", "X9", "SL44", "O-steam", "X10", "A47", "B28")
 THIRTY_NINE_HOURS = ("B28", "SL45", "X11", "X12", "SL46", "X13", "A48", "B29", "O-first-iron", "X14", "X15")
 FORTY_THREE_HOURS = ("X15", "W1", "SL47", "W2", "W3", "A49", "B30")
 FORTY_FOUR_HOURS = ("B30", "W5", "W4", "W6", "SL48", "O-hammer", "W7", "A50", "B31")
+FORTY_FIVE_HOURS = ("B31", "W8", "W9", "SL49", "W10", "A51", "B32")
+FORTY_SIX_HOURS = ("B32", "W11", "SL50", "W12", "W13", "W14", "A52", "B33", "O-fog", "W15", "W16")
 ROUTES = NINE_PUSH_ROUTES
 """The routes each chapter's readout lists."""
 PACING = tuple(f"weektwo-pacing-{r}" for r in ROUTES)
@@ -123,7 +127,7 @@ def readouts() -> dict[str, str]:
         texts[f"weektwo-{chapter}"] = chapter_text(chapter, found, checks2.marks(p, first=1),
                                                    v1.cap_lines(p, verdicts.CHAPTERS[chapter]))
     for name in ROUTES:
-        p = fortyfour(name)
+        p = fortysix(name)
         texts[f"weektwo-pacing-{name}"] = pacing.text(name, p, verdicts.calendar_days(p))
     for name in ROUTES:
         texts[f"weektwo-turnseven-{name}"] = turn_figures.text(name, thirtynine(name))
@@ -148,7 +152,9 @@ def route_report(name: str, seed: int, p: DayTwoPlayer, chapter: Later = verdict
              verdicts.THIRTY_EIGHT.start: THIRTY_EIGHT_HOURS,
              verdicts.THIRTY_NINE.start: THIRTY_NINE_HOURS,
              verdicts.FORTY_THREE.start: FORTY_THREE_HOURS,
-             verdicts.FORTY_FOUR.start: FORTY_FOUR_HOURS}.get(chapter.start, TWELVE_HOURS)
+             verdicts.FORTY_FOUR.start: FORTY_FOUR_HOURS,
+             verdicts.FORTY_FIVE.start: FORTY_FIVE_HOURS,
+             verdicts.FORTY_SIX.start: FORTY_SIX_HOURS}.get(chapter.start, TWELVE_HOURS)
     print(f"\n{name} seed {seed}: hours " + ", ".join(f"{b} {v1.hour(p, b)}" for b in hours))
     print(f"  fights: {fought(p)}")
     print(f"  {abs_band.summary(name, verdicts.days(p, chapter), abs_band.load_pace())}")
@@ -176,11 +182,16 @@ def main(argv: list[str]) -> int:
     to_twentyseven, to_twentynine, to_thirty = "--twentyseven" in argv, "--twentynine" in argv, "--thirty" in argv
     to_thirtyone, to_thirtythree, to_thirtysix = "--thirtyone" in argv, "--thirtythree" in argv, "--thirtysix" in argv
     to_thirtyseven, to_thirtyeight, to_thirtynine = "--thirtyseven" in argv, "--thirtyeight" in argv, "--thirtynine" in argv
-    to_fortythree, to_fortyfour = "--fortythree" in argv, "--fortyfour" in argv
+    to_fortythree, to_fortyfour, to_fortyfive = "--fortythree" in argv, "--fortyfour" in argv, "--fortyfive" in argv
+    to_fortysix = "--fortysix" in argv
     for seed in range(seeds):
         for name in names:
             t0 = time.process_time()
-            if to_fortyfour:
+            if to_fortysix:
+                route_report(name, seed, fortysix(name, seed), verdicts.FORTY_SIX)
+            elif to_fortyfive:
+                route_report(name, seed, fortyfive(name, seed), verdicts.FORTY_FIVE)
+            elif to_fortyfour:
                 route_report(name, seed, fortyfour(name, seed), verdicts.FORTY_FOUR)
             elif to_fortythree:
                 route_report(name, seed, fortythree(name, seed), verdicts.FORTY_THREE)

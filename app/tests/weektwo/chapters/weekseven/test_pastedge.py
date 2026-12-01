@@ -6,7 +6,7 @@ from dataclasses import replace
 from ashfall_app.engine import Save, new_save
 from tests.daythree.play.content import rules3
 from tests.weektwo.chapters.weekseven.pastedge import PastEdge
-from tests.weektwo.chapters.weekseven.test_weektwo_fortyfour import PAST_EDGE_S, told, told_between
+from tests.weektwo.chapters.weekseven.test_weektwo_fortysix import PAST_EDGE_S, told, told_between
 
 DAY_S = 24 * 3600
 
