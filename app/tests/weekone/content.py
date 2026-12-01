@@ -58,9 +58,10 @@ def moss_gathered(save: Save) -> bool:
         st.store == MOSS_STORE and st.segment.start_value >= units(MOSS_CAP) for st in save.stores)
 
 
-MOSS_SHARE = Share(MOSS, 400, moss_gathered)
+MOSS_SHARE = Share(MOSS, 400, moss_gathered, takes_from=(CardId("rest"), CardId("scavenge")))
 """The hands' moss at a twenty-fifth of the mix from B7 until its last reach or B13, whichever is first: its reaches
-heal the hunts' hurt faster. Every week-two chapter inherits it from day eight's shares, so without the B13 drop it
+heal the hunts' hurt faster. It comes out of rest and scavenging, so the hands' arcana keeps its hours (arcana L13
+gates B15). Every week-two chapter inherits it from day eight's shares, so without the B13 drop it
 rides the mix for the rest of the routes; B13 lies past the foraging ladder's edge."""
 
 

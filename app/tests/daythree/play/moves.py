@@ -6,7 +6,7 @@ set once offered and a chip rule once its chip has shown (a route that takes rul
 hand, and, for a route that does not use the queue or the trip's hold, a comfort tapped once ready and the trip tapped
 until its first run lands. Ids come from the chapter (CLAUDE.md, "Never spoil the owner")."""
 from ashfall_app.engine import (
-    BP, AtLeast, CardShare, Mix, MixId, Order, Rules, Save, SaveMix, SetOrders, StoreId, StoreValue, SwitchMix, TapCard, View,
+    BP, AtLeast, CardId, CardShare, Mix, MixId, Order, Rules, Save, SaveMix, SetOrders, StoreId, StoreValue, SwitchMix, TapCard, View,
     units, value_at,
 )
 from tests.daythree.play.chapter import Later, Offer
@@ -110,14 +110,34 @@ def share(v: View, save: Save, later: Later) -> Move | None:
         held, done = any(c.card == sh.card for c in shares), sh.until is not None and sh.until(save)
         if held and done:
             kept = [c for c in shares if c.card != sh.card]
-            total = sum(c.share_bp for c in kept) or 1
-            mix = Mix(MixId(f"{sh.card}_out"), tuple(CardShare(c.card, c.share_bp * BP // total) for c in kept))
+            freed = sum(c.share_bp for c in shares if c.card == sh.card)
+            moved = _moved(kept, freed, sh.takes_from)
+            if moved is None:
+                total = sum(c.share_bp for c in kept) or 1
+                moved = tuple(CardShare(c.card, c.share_bp * BP // total) for c in kept)
+            mix = Mix(MixId(f"{sh.card}_out"), moved)
             return "decision", (SaveMix(mix), SwitchMix(mix.id))
         if sh.card in shown and not held and not done:
-            scaled = tuple(CardShare(c.card, c.share_bp * (BP - sh.share_bp) // BP) for c in shares)
+            scaled = _moved(shares, -sh.share_bp, sh.takes_from)
+            if scaled is None:
+                scaled = tuple(CardShare(c.card, c.share_bp * (BP - sh.share_bp) // BP) for c in shares)
             mix = Mix(MixId(f"{sh.card}_in"), (*scaled, CardShare(sh.card, sh.share_bp)))
             return "decision", (SaveMix(mix), SwitchMix(mix.id))
     return None
+
+
+def _moved(shares: list[CardShare], bp: int, among: tuple[CardId, ...]) -> tuple[CardShare, ...] | None:
+    """`shares` with `bp` added to (or, negative, taken from) the cards in `among`, in proportion to their shares, the
+    last of them taking the rounding; None when `among` holds nothing in `shares` or too little to give `-bp`."""
+    pool = [c for c in shares if c.card in among]
+    held = sum(c.share_bp for c in pool)
+    if held == 0 or held + bp < 0:
+        return None
+    left, out = bp, {}
+    for i, c in enumerate(pool):
+        part = left if i == len(pool) - 1 else bp * c.share_bp // held
+        out[c.card], left = c.share_bp + part, left - part
+    return tuple(CardShare(c.card, out.get(c.card, c.share_bp)) for c in shares)
 
 
 def cure(v: View, save: Save, later: Later) -> Move | None:
