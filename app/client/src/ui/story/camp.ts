@@ -65,7 +65,7 @@ export class CampBar implements Part {
     const next = levels[reached];
     const held = next !== undefined && next.held && !this.lifted(next) && v >= this.line.cap;
     this.fill.style.transform = `scaleX(${to === null || held ? 1 : Math.min(1, Math.max(0, (v - from) / (to - from)))})`;
-    this.track.classList.toggle("held", held);
+    this.track.classList.toggle("camp-held", held);
     this.next.hidden = !next;
     const { catalog } = this.ctx;
     const lifts = held ? this.lifting(next) : null;

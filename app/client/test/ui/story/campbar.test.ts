@@ -135,7 +135,7 @@ check("a held bar is full and marked; below its cap it is neither", () => {
     const b = new CampBar(ctx);
     b.update(view);
     b.tick(AT);
-    return { held: b.root.querySelector(".camp-track")!.classList.contains("held"), fill: (b.root.querySelector(".camp-fill") as HTMLElement).style.transform };
+    return { held: b.root.querySelector(".camp-track")!.classList.contains("camp-held"), fill: (b.root.querySelector(".camp-fill") as HTMLElement).style.transform };
   };
   expect("at the cap", mark(at(HELD_CAP, [])), { held: true, fill: "scaleX(1)" });
   expect("a little under it", mark(at(HELD_CAP - 5, [])).held, false);
