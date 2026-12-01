@@ -247,8 +247,8 @@ outcome = { doings = ["n12"], line_keys = ["l_t13_1", "l_t13_2", "l_t13_3", "l_t
 [[camp_levels]]
 at_items = 4200000
 pays_key = "camp_pays_18"
-pays_from = 48
-pays_to = 72
+pays_from = 120
+pays_to = 180
 held = true
 lifted_by = ["cut_over"]
 line_keys = ["l_camp_18"]
