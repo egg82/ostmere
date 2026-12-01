@@ -23,10 +23,12 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
+from ashfall_app.engine import Rules
 from tests.daythree.play.chapter import Later
 from tests.daythree.play.content import rules3
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import keys
+from tests.weektwo.widen import shape_from, shape_of, widening
 
 APP = Path(__file__).resolve().parents[2]
 REWRITE = "PYTHONPATH=. python tools/chapter_saves.py --write   # from app/"
@@ -113,39 +115,61 @@ def readings_json(found: dict[tuple[str, int], bool]) -> str:
 
 
 class _Out(pickle.Pickler):
-    def __init__(self, f: io.BytesIO, p: DayTwoPlayer) -> None:
+    def __init__(self, f: io.BytesIO, rules: Rules, laters: object) -> None:
         super().__init__(f, protocol=5)
-        self.rules, self.laters = p.rules, p.laters
+        self.rules, self.laters = rules, laters
 
     def persistent_id(self, obj: object) -> str | None:
-        return "rules" if obj is self.rules else "laters" if obj is self.laters else None
+        return "rules" if obj is self.rules else "laters" if obj is self.laters and obj is not None else None
 
 
 class _In(pickle.Unpickler):
-    def __init__(self, f: io.BytesIO, laters: tuple[Later, ...]) -> None:
+    def __init__(self, f: io.BytesIO, laters: tuple[Later, ...], rules: Rules) -> None:
         super().__init__(f)
-        self.laters = laters
+        self.laters, self.rules = laters, rules
+        self.instead: dict[type, type] = {}
 
     def persistent_load(self, pid: object) -> object:
         if pid == "rules":
-            return rules3()
+            return self.rules
         if pid == "laters":
             return self.laters
         raise pickle.UnpicklingError(f"unknown reference {pid!r}")
 
+    def find_class(self, module: str, name: str) -> type:
+        found: type = super().find_class(module, name)
+        return self.instead.get(found, found)
+
+
+def dump_of(p: object, rules: Rules) -> bytes:
+    """`p` pickled with `rules` and its chapters by reference, after the ids its Saves are aligned to (widen.Shape),
+    compressed at lzma's preset 1, not its default 6: on a late chapter's end that is about 17 times faster and no
+    larger."""
+    f = io.BytesIO()
+    out = _Out(f, rules, getattr(p, "laters", None))
+    out.dump(shape_of(rules).as_json())
+    out.dump(p)
+    return lzma.compress(f.getvalue(), preset=1)
+
 
 def dump(p: DayTwoPlayer) -> bytes:
-    """The player pickled with its rules and chapters by reference, compressed at lzma's preset 1, not its default 6:
-    on a late chapter's end that is about 17 times faster and no larger."""
     assert p.rules is rules3(), "a saved end plays on today's content"
-    f = io.BytesIO()
-    _Out(f, p).dump(p)
-    return lzma.compress(f.getvalue(), preset=1)
+    return dump_of(p, p.rules)
+
+
+def load_of(data: bytes, laters: tuple[Later, ...], rules: Rules) -> object:
+    """What `dump_of` wrote, on `rules` and given `laters`: each Save widened to `rules` where they add ids to the ones
+    it was written under (widen.py)."""
+    found = _In(io.BytesIO(lzma.decompress(data)), laters, rules)
+    old = shape_from(found.load())
+    if old != shape_of(rules):
+        found.instead = widening(old, rules)
+    return found.load()
 
 
 def load_from(path: Path, laters: tuple[Later, ...]) -> DayTwoPlayer:
     """The player pickled at `path`, on today's rules and given `laters` (today's chapters)."""
-    p = _In(io.BytesIO(lzma.decompress(path.read_bytes())), laters).load()
+    p = load_of(path.read_bytes(), laters, rules3())
     assert isinstance(p, DayTwoPlayer)
     return p
 
@@ -162,7 +186,7 @@ def exported_path(name: str) -> Path:
     return base / key("week1") / f"week1-{name}.pickle.xz"
 
 
-def differs(a: DayTwoPlayer, b: DayTwoPlayer, skip: frozenset[str] = frozenset()) -> list[str]:
+def differs(a: object, b: object, skip: frozenset[str] = frozenset()) -> list[str]:
     """The attributes, by name, on which two players' plays differ: every attribute but CONFIG and `skip`, a random
     generator by its state (it draws the play's later glances)."""
     va, vb = vars(a), vars(b)

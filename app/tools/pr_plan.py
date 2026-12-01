@@ -72,8 +72,11 @@ Saved = Callable[[str], bool]
 """Whether the base's saved end under this key is held."""
 
 
-def plan(base: Snap | None, full: bool, changed: list[str], saved: Saved = lambda key: True) -> dict[str, object]:
-    now = here()
+def plan(base: Snap | None, full: bool, changed: list[str], saved: Saved = lambda key: True,
+         now: Snap | None = None) -> dict[str, object]:
+    """The plan for a change from `base` to `now` (this checkout's keys when None)."""
+    now = here() if now is None else now
+    order = list(now.key)
     files = sorted(f for f in changed if f.startswith(TESTS) and (Path(f).name.startswith("test_") or Path(f).name == "conftest.py"))
     out: dict[str, object] = {"mode": "none", "chapters": [], "files": files, "base_keys": {},
                              "shards": [], "left": [], "whole_game": []}
@@ -84,15 +87,16 @@ def plan(base: Snap | None, full: bool, changed: list[str], saved: Saved = lambd
     out["base_keys"] = base.key
     if base.shared != now.shared:
         return out | {"mode": "smoke", "shards": [SMOKE], "whole_game": sorted(WHOLE_GAME), "why": "what every chapter reads changed"}
-    touched = [c for c in keys.ORDER if base.own.get(c) != now.own[c]]
+    touched = [c for c in order if base.own.get(c) != now.own[c]]
     if "week1" in touched:
         return out | {"mode": "smoke", "shards": [SMOKE], "whole_game": sorted(WHOLE_GAME), "why": "week one changed"}
     checks = base.checks != now.checks
     if checks:
-        touched = [str(c) for c in keys.ORDER[1:]]
+        touched = order[1:]
     if touched or files:
         played, left = slice_shards(touched, bool(files) or checks)
-        absent = sorted({c for n in played for c in chapters_of(n) if c in keys.ORDER and (b := keys.before(c)) and not saved(base.key[b])})
+        before = dict(zip(order[1:], order))
+        absent = sorted({c for n in played for c in chapters_of(n) if c in before and not saved(base.key[before[c]])})
         if absent:
             return out | {"mode": "smoke", "shards": ["smoke"], "left": [],
                           "why": f"the last nightly holds no saved end of the chapter before {', '.join(absent)}"}

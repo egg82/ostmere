@@ -3,7 +3,6 @@ change to a later chapter leaves every earlier key alone, and a change to what e
 tests change a copy of the files the keys read and compare keys, so a missed input is a key that stays equal; and an edit
 that cannot change play (a comment, a docstring, a toml's layout) changes no key."""
 import ast
-import dataclasses
 import re
 import shutil
 from collections.abc import Callable, Generator
@@ -12,7 +11,6 @@ from pathlib import Path
 import pytest
 
 from ashfall_app.rules.schema import CHAPTERS as CHAPTER_FILES
-from tests.daythree.play.content import rules3
 from tests.weektwo import ends, keys
 from tests.weektwo.routes import BEFORE, DAYS, SAVED
 
@@ -24,7 +22,7 @@ COPIED = ("ashfall_app/engine", "ashfall_app/rules", "tests/dayone", "tests/dayt
 
 @pytest.fixture
 def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
-    """The files the keys read, copied; the keys are read from the copy, with SHAPE held fixed (its own test is below)."""
+    """The files the keys read, copied; the keys are read from the copy, with the shapes held fixed (test_chapter_added)."""
     app = tmp_path / "app"
     (tmp_path / "content").mkdir()
     shutil.copy(keys.APP.parent / keys.BEATS, tmp_path / keys.BEATS)
@@ -37,7 +35,7 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, Non
         else:
             shutil.copy(src, dst)
     monkeypatch.setattr(keys, "APP", app)
-    monkeypatch.setattr(keys, "shape_digest", lambda: "shape")
+    monkeypatch.setattr(keys, "shapes", lambda: {c: "shape" for c in ORDER})
     keys.clear()
     yield tmp_path
     keys.clear()
@@ -48,8 +46,8 @@ def all_keys() -> dict[str, str]:
     return {c: keys.key(c) for c in ORDER}
 
 
-ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\n# edited\n", ".ts": "\n// edited\n"}
-"""An addition play can read, per kind (beats.yaml and the page's source are hashed raw, so a comment counts there)."""
+ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\nedited:\n  - {id: ZZ1, target_day: 1}\n", ".ts": "\n// edited\n"}
+"""An addition play can read, per kind (the page's source is hashed raw, so a comment counts there; beats.yaml by its readers)."""
 
 
 def after_editing(tree: Path, entry: str, edit: Callable[[str], str] | None = None) -> tuple[dict[str, str], dict[str, str]]:
@@ -106,7 +104,7 @@ def test_what_every_chapter_reads_re_keys_every_chapter(tree: Path, entry: str):
 
 def test_a_changed_shape_re_keys_every_chapter(tree: Path, monkeypatch: pytest.MonkeyPatch):
     before = all_keys()
-    monkeypatch.setattr(keys, "shape_digest", lambda: "another shape")
+    monkeypatch.setattr(keys, "shapes", lambda: {c: "another shape" for c in ORDER})
     assert changed(before, all_keys()) == list(ORDER)
 
 
@@ -177,16 +175,6 @@ def test_the_chapters_the_keys_order_are_the_ones_the_plays_build_on():
     assert set(SAVED) <= set(ORDER) and set(DAYS) == set(ORDER[1:])
     for chapter, play in DAYS.items():
         assert play.__code__.co_filename.endswith(keys.MOVES[chapter]), chapter
-
-
-def test_shape_ignores_a_changed_number_and_sees_an_added_id():
-    rules = rules3()
-    first = rules.stores[0]
-    kept = dataclasses.replace(rules, stores=(dataclasses.replace(first, cap=first.cap + 1), *rules.stores[1:]))
-    added = dataclasses.replace(rules, stores=(*rules.stores, dataclasses.replace(first, id="zz_probe")))
-    assert keys.masked(rules) == keys.masked(kept)
-    assert keys.masked(rules) != keys.masked(added)
-    assert rules.stores[0] != kept.stores[0], "the control changed something"
 
 
 def at(text: str, node: ast.expr, new: str) -> str:

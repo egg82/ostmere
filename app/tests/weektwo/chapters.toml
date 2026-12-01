@@ -1,0 +1,189 @@
+# Every chapter with a saved end, in the order their plays build on each other (tests/weektwo/keys.py reads it). A
+# chapter is one row, so adding one at the end changes no earlier chapter's inputs: each row is in its own
+# chapter's key, never in what every chapter reads.
+#   days: its files in the opening (ashfall_app/rules/days/order.toml lists the same, in the same order)
+#   beats: its blocks in content/beats.yaml, whose target days its play may read
+#   moves, play: the file its moves live in and the function giving its chapter (tests/weektwo/routes.py DAYS);
+#     a new chapter's moves go in a file of their own, since a moves file is in the key of every chapter it holds
+#   push: the routes it plays on a push, whose end of the chapter before is saved (routes.SAVED)
+
+[[chapter]]
+name = "week1"
+days = ["week_one/day_one", "week_one/day_two", "week_one/day_three", "week_one/day_four", "week_one/day_five", "week_one/b7", "week_one/day_six"]
+beats = ["day_one", "day_two", "day_three", "day_four", "day_five", "day_six"]
+
+[[chapter]]
+name = "eight"
+days = ["week_two/day_eight"]
+beats = ["day_eight"]
+moves = "tests/weektwo/content.py"
+play = "day_eight"
+push = ["typical", "sharp", "babysitter", "whenever"]
+
+[[chapter]]
+name = "nine"
+days = ["week_two/day_nine"]
+beats = ["day_nine"]
+moves = "tests/weektwo/content.py"
+play = "day_nine"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "eleven"
+days = ["week_two/day_eleven"]
+beats = ["day_eleven"]
+moves = "tests/weektwo/content.py"
+play = "day_eleven"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twelve"
+days = ["week_two/day_twelve"]
+beats = ["day_twelve", "day_twelve_night"]
+moves = "tests/weektwo/content.py"
+play = "day_twelve"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fifteen"
+days = ["week_three/day_fifteen"]
+beats = ["day_fifteen"]
+moves = "tests/weektwo/content.py"
+play = "day_fifteen"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "sixteen"
+days = ["week_three/day_sixteen"]
+beats = ["day_sixteen"]
+moves = "tests/weektwo/content.py"
+play = "day_sixteen"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "eighteen"
+days = ["week_three/day_eighteen"]
+beats = ["day_eighteen"]
+moves = "tests/weektwo/content.py"
+play = "day_eighteen"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "nineteen"
+days = ["week_three/day_nineteen"]
+beats = ["day_nineteen", "day_nineteen_night"]
+moves = "tests/weektwo/content.py"
+play = "day_nineteen"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twentytwo"
+days = ["week_four/day_twenty_two"]
+beats = ["day_twenty_two"]
+moves = "tests/weektwo/weekfour.py"
+play = "day_twenty_two"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twentythree"
+days = ["week_four/day_twenty_three"]
+beats = ["day_twenty_three"]
+moves = "tests/weektwo/weekfour.py"
+play = "day_twenty_three"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twentyfive"
+days = ["week_four/day_twenty_five"]
+beats = ["day_twenty_five"]
+moves = "tests/weektwo/weekfour.py"
+play = "day_twenty_five"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twentyseven"
+days = ["week_four/day_twenty_seven"]
+beats = ["day_twenty_seven"]
+moves = "tests/weektwo/weekfour.py"
+play = "day_twenty_seven"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "twentynine"
+days = ["week_five/day_twenty_nine"]
+beats = ["day_twenty_nine"]
+moves = "tests/weektwo/weekfive.py"
+play = "day_twenty_nine"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirty"
+days = ["week_five/day_thirty"]
+beats = ["day_thirty"]
+moves = "tests/weektwo/weekfive.py"
+play = "day_thirty"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtyone"
+days = ["week_five/day_thirty_one"]
+beats = ["day_thirty_one"]
+moves = "tests/weektwo/weekfive.py"
+play = "day_thirty_one"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtythree"
+days = ["week_five/day_thirty_three"]
+beats = ["day_thirty_three", "day_thirty_five_night"]
+moves = "tests/weektwo/weekfive.py"
+play = "day_thirty_three"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtysix"
+days = ["week_six/day_thirty_six"]
+beats = ["day_thirty_six"]
+moves = "tests/weektwo/weeksix.py"
+play = "day_thirty_six"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtyseven"
+days = ["week_six/day_thirty_seven"]
+beats = ["day_thirty_seven"]
+moves = "tests/weektwo/weeksix.py"
+play = "day_thirty_seven"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtyeight"
+days = ["week_six/day_thirty_eight"]
+beats = ["day_thirty_eight"]
+moves = "tests/weektwo/weeksix.py"
+play = "day_thirty_eight"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "thirtynine"
+days = ["week_six/day_thirty_nine"]
+beats = ["day_thirty_nine", "day_forty_two_night"]
+moves = "tests/weektwo/weeksix.py"
+play = "day_thirty_nine"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fortythree"
+days = ["week_seven/day_forty_three"]
+beats = ["day_forty_three"]
+moves = "tests/weektwo/weekseven.py"
+play = "day_forty_three"
+push = ["typical", "sharp", "whenever"]
+
+[[chapter]]
+name = "fortyfour"
+days = ["week_seven/day_forty_four"]
+beats = ["day_forty_four"]
+moves = "tests/weektwo/weekseven.py"
+play = "day_forty_four"
+push = ["typical", "sharp", "whenever"]

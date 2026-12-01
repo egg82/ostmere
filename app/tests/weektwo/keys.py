@@ -1,47 +1,53 @@
 """The key each chapter's saved end is stored under (ends.py): a hash of what that chapter's play reads, so a change to
-one chapter re-keys it and the chapters after it, and leaves the ones before it on the keys they had.
+one chapter re-keys it and the chapters after it, and leaves the ones before it on the keys they had; a chapter added at
+the end leaves every earlier key alone.
 
 key(c) = hash(SHARED, own(c), key(the chapter before c)). SHARED is what every chapter's play reads: the engine, the
-opening's loader and shared data, the play code every chapter runs, and SHAPE (below). own(c) is what only c's play
-adds: its chapter file (a day's toml) and its moves (the file its play code lives in); week one's own is its tomls and the
-players' code with the files it reads. Chaining the key before makes a later chapter's key cover every earlier chapter's inputs.
+opening's loader and shared data, the play code every chapter runs and the part of beats.yaml no chapter owns. own(c) is
+what only c's play adds: its row of REGISTRY, its chapter files (a day's toml), its moves (the file its play code lives
+in), the target days its blocks of beats.yaml give and its share of the rules' shape (below); week one's own is its tomls
+and the players' code with the files it reads. Chaining the key before makes a later chapter's key cover every earlier
+chapter's inputs. The chapters' order is data (REGISTRY here, ashfall_app/rules/days/order.toml for the loader), so a new
+chapter is a row in each and edits no file every chapter reads.
 
-The play code is what PLAY imports, followed import by import (`imported`): tools/chapter_saves.py plays every saved end
-through tests/weektwo/routes.py, so a module nothing there imports cannot change a play. The checks and readouts that read
-a play (verdicts, counters of a chapter's steps, reports, the rebased replay) are imported only by tests and the readings, so
-editing one re-keys nothing; a module the play does import is play code, whatever its directory. `derived` is the second
-key the files written from a saved end carry in their names: the heavy-step readings and the rebased saves, re-derived
-from the kept end, never replayed, when only their own code changes. `checks` is what the week-two tests read, for CI's
-pull-request plan (tools/pr_plan.py), which reruns them on the saved ends when it changed and no key did.
+The play code is what PLAY and the moves import, followed import by import (`imported`): tools/chapter_saves.py plays every
+saved end through tests/weektwo/routes.py, which reads each chapter's moves from REGISTRY, so a module nothing there imports
+cannot change a play. The checks and readouts that read a play (verdicts, counters of a chapter's steps, reports, the rebased
+replay) are imported only by tests and the readings, so editing one re-keys nothing; a module the play does import is play
+code, whatever its directory. `derived` is the second key the files written from a saved end carry in their names: the
+heavy-step readings and the rebased saves, re-derived from the kept end, never replayed, when only their own code changes.
+`checks` is what the week-two tests read, for CI's pull-request plan (tools/pr_plan.py), which reruns them on the saved
+ends when it changed and no key did.
 
-SHAPE is the rules with every number masked, ids and structure kept. A save is a state shaped by the rules it was played
-under, and loads only under rules of the same shape (a store a later chapter adds is a KeyError in an earlier save), so a
-change that adds, removes or renames anything declared re-keys every chapter, while one that only changes a number in a
-later chapter's file leaves the earlier ends alone. A saved end is read under today's rules, so a later chapter's numbers
-reach an earlier play only where a later chapter's content shows inside an earlier span; the nightly run, which plays
-every chapter from the start, is where that is checked.
+A chapter's share of the shape is the rules with every number masked, ids and structure kept, less the ids later chapters
+add (keying/shape.py). A saved end loads under rules that add ids (widen.py), so an id a later chapter adds re-keys no
+earlier chapter, and a later chapter that changes the structure of an earlier entity re-keys from the chapter it is through.
+A saved end is read under today's rules, so a later chapter's numbers and new ids reach an earlier play only where a later
+chapter's content shows inside an earlier span; a full run with an empty cache, which plays every chapter from the start,
+is where that is checked.
 
 A file is hashed in the form play reads it in (`form`), so an edit that cannot change play keeps every key: Python as its
 syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order (a table's
-key order can be a dict's order in the rules, so it counts). beats.yaml stays raw: the plays read it by regex over its text,
-where a blank line ends a section (tests/daytwo/readouts/abs_band.py)."""
+key order can be a dict's order in the rules, so it counts), beats.yaml as what its readers return (keying/beats.py)."""
 import ast
 import hashlib
 import json
 import tomllib
-from dataclasses import fields, is_dataclass
-from enum import Enum
 from functools import cache
 from pathlib import Path
 from typing import Any
 
-ORDER = ("week1", "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen", "twentytwo",
-         "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree",
-         "thirtysix", "thirtyseven", "thirtyeight", "thirtynine", "fortythree", "fortyfour")
-"""Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 APP = Path(__file__).resolve().parents[2]
+REGISTRY = "tests/weektwo/chapters.toml"
+ROWS: tuple[dict[str, Any], ...] = tuple(tomllib.loads((APP / REGISTRY).read_text())["chapter"])
+"""One row per chapter with a saved end, in the order their plays build on each other (chapters.toml says what each holds)."""
+ORDER = tuple(str(r["name"]) for r in ROWS)
+"""Every chapter with a saved end, in the order their plays build on each other ("week1" is week one's)."""
 OPENING = "ashfall_app/rules"
 DAYS = "days"
+LOADER_ORDER = "ashfall_app/rules/days/order.toml"
+"""The loader's list of day files: the rows' `days` in order (tests/weektwo/saves/test_chapter_added.py), so each
+chapter's own covers its part and no shared digest holds it."""
 BEATS = "content/beats.yaml"
 """The one story file the plays read (the pace and the level gates); the rest of content/ is read by tests that play nothing."""
 PLAY = ("tests/weektwo/routes.py",)
@@ -60,28 +66,9 @@ WEEK_ONE_CODE = ("tests/dayone", "tests/daytwo", "tests/daythree", "tests/weekon
 WEEK_ONE_READS = ("tests/dayone/human/human_thresholds.toml", "client/src/game/story/arrivals.ts",
                   "client/src/game/story/reading.ts", "client/src/game/book/chronicle.ts")
 """What the players' code reads besides its own code: human.thresholds, and arrival_rules' regexes over the page's source."""
-MOVES = {c: "tests/weektwo/content.py" for c in ORDER[1:ORDER.index("twentytwo")]} | \
-        {c: "tests/weektwo/weekfour.py" for c in ORDER[ORDER.index("twentytwo"):ORDER.index("twentynine")]} | \
-        {c: "tests/weektwo/weekfive.py" for c in ORDER[ORDER.index("twentynine"):ORDER.index("thirtysix")]} | \
-        {c: "tests/weektwo/weeksix.py" for c in ORDER[ORDER.index("thirtysix"):ORDER.index("fortythree")]} | \
-        {c: "tests/weektwo/weekseven.py" for c in ORDER[ORDER.index("fortythree"):]}
+MOVES = {str(r["name"]): str(r["moves"]) for r in ROWS if "moves" in r}
 """The file each chapter's moves live in (tests/weektwo/routes.py DAYS)."""
-DAY_FILES = {"week1": ("week_one/day_one", "week_one/day_two", "week_one/day_three", "week_one/day_four",
-                       "week_one/day_five", "week_one/b7", "week_one/day_six"),
-             "eight": ("week_two/day_eight",), "nine": ("week_two/day_nine",), "eleven": ("week_two/day_eleven",),
-             "twelve": ("week_two/day_twelve",),
-             "fifteen": ("week_three/day_fifteen",), "sixteen": ("week_three/day_sixteen",),
-             "eighteen": ("week_three/day_eighteen",), "nineteen": ("week_three/day_nineteen",),
-             "twentytwo": ("week_four/day_twenty_two",), "twentythree": ("week_four/day_twenty_three",),
-             "twentyfive": ("week_four/day_twenty_five",), "twentyseven": ("week_four/day_twenty_seven",),
-             "twentynine": ("week_five/day_twenty_nine",), "thirty": ("week_five/day_thirty",),
-             "thirtyone": ("week_five/day_thirty_one",), "thirtythree": ("week_five/day_thirty_three",),
-             "thirtysix": ("week_six/day_thirty_six",),
-             "thirtyseven": ("week_six/day_thirty_seven",),
-             "thirtyeight": ("week_six/day_thirty_eight",),
-             "thirtynine": ("week_six/day_thirty_nine",),
-             "fortythree": ("week_seven/day_forty_three",),
-             "fortyfour": ("week_seven/day_forty_four",)}
+DAY_FILES = {str(r["name"]): tuple(str(d) for d in r["days"]) for r in ROWS}
 """Each chapter's toml files in the opening (schema.CHAPTERS)."""
 
 
@@ -135,8 +122,8 @@ def imported(entries: tuple[str, ...]) -> list[Path]:
 
 @cache
 def play_files() -> list[Path]:
-    """The play code: PLAY and what it imports."""
-    return imported(PLAY)
+    """The play code: PLAY, every chapter's moves and what they import."""
+    return imported((*PLAY, *sorted(set(MOVES.values()))))
 
 
 def week_one_code(f: Path) -> bool:
@@ -183,58 +170,65 @@ def digest(files: list[Path]) -> str:
     return h.hexdigest()
 
 
-def listed(items: Any) -> list[Any]:
-    return list(items)
-
-
-def masked(obj: Any) -> Any:
-    """`obj` as nested lists with every number and flag replaced by its type's name: the rules' structure and ids."""
-    if isinstance(obj, (bool, int, float)):
-        return type(obj).__name__
-    if isinstance(obj, Enum):
-        return obj.name
-    if is_dataclass(obj) and not isinstance(obj, type):
-        return [type(obj).__name__, [[f.name, masked(getattr(obj, f.name))] for f in fields(obj)]]
-    if isinstance(obj, dict):
-        return sorted(([repr(k), masked(v)] for k, v in listed(obj.items())), key=repr)
-    if isinstance(obj, (set, frozenset, tuple, list)):
-        found = [masked(x) for x in listed(obj)]
-        return found if isinstance(obj, (tuple, list)) else sorted(found, key=repr)
-    return obj if obj is None or isinstance(obj, str) else repr(obj)
-
-
 @cache
-def shape_digest() -> str:
-    from tests.daythree.play.content import rules3
-    return hashlib.sha256(repr(masked(rules3())).encode()).hexdigest()
+def shapes() -> dict[str, str]:
+    """Each chapter's share of the rules' shape (keying/shape.py), by the last day file it is through."""
+    from tests.weektwo.keying.shape import shapes as of_rules
+    return of_rules({c: APP / OPENING / DAYS / f"{DAY_FILES[c][-1]}.toml" for c in ORDER})
+
+
+def beats_text() -> str:
+    return (APP.parent / BEATS).read_text()
+
+
+def owned_blocks() -> set[str]:
+    return {str(b) for r in ROWS for b in r.get("beats", ())}
+
+
+def moves_files() -> set[Path]:
+    return {APP / m for m in set(MOVES.values())}
 
 
 def shared_files() -> list[Path]:
-    own = {f"{APP / OPENING / DAYS / name}.toml" for names in DAY_FILES.values() for name in names}
+    own = {f"{APP / OPENING / DAYS / name}.toml" for names in DAY_FILES.values() for name in names} | {str(APP / LOADER_ORDER)}
     engine = sorted((APP / "ashfall_app/engine").rglob("*.py"))
     opening = sorted(f for f in (APP / OPENING).rglob("*") if f.suffix in (".py", ".toml") and str(f) not in own)
-    moves = {APP / m for m in set(MOVES.values())}
     whole = set(engine) | set(opening)
-    play = [f for f in play_files() if f not in moves and f not in whole and not week_one_code(f)]
-    return [*engine, *opening, *play, APP / DRIVER, APP.parent / BEATS]
+    play = [f for f in play_files() if f not in moves_files() and f not in whole and not week_one_code(f)]
+    return [*engine, *opening, *play, APP / DRIVER]
 
 
 @cache
 def shared() -> str:
-    return hashlib.sha256((digest(shared_files()) + shape_digest()).encode()).hexdigest()
+    from tests.weektwo.keying.beats import shared_form
+    beats = shared_form(beats_text(), owned_blocks())
+    return hashlib.sha256((digest(shared_files()) + beats).encode()).hexdigest()
 
 
 def own_files(chapter: str) -> list[Path]:
+    """`chapter`'s tomls and moves, with any other chapter's moves file its moves import (that file's chapter covers it
+    only from there on)."""
     toml = [APP / OPENING / DAYS / f"{name}.toml" for name in DAY_FILES[chapter]]
     if chapter == "week1":
         return [*toml, *(f for f in play_files() if week_one_code(f)), *(APP / f for f in WEEK_ONE_READS)]
-    return [*toml, APP / MOVES[chapter]]
+    moves = APP / MOVES[chapter]
+    return [*toml, moves, *(f for f in moves_imported(MOVES[chapter]) if f != moves)]
+
+
+@cache
+def moves_imported(moves: str) -> list[Path]:
+    """The moves files `moves` imports, itself included."""
+    return [f for f in imported((moves,)) if f in moves_files()]
 
 
 @cache
 def own(chapter: str) -> str:
-    """What only `chapter`'s play adds to the shared inputs: its files' hash."""
-    return digest(own_files(chapter))
+    """What only `chapter`'s play adds to the shared inputs: its row, its files, its target days and its shape."""
+    from tests.weektwo.keying.beats import chapter_form
+    row = next(r for r in ROWS if r["name"] == chapter)
+    beats = chapter_form(beats_text(), [str(b) for b in row.get("beats", ())])
+    parts = (json.dumps(row, sort_keys=True), digest(own_files(chapter)), beats, shapes()[chapter])
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 
 def before(chapter: str) -> str | None:
@@ -260,12 +254,13 @@ def derived(kind: str) -> str:
 @cache
 def checks() -> str:
     """What the week-two tests read: every module the files under CHECKS import, followed, and their conftest; not the
-    test files themselves, since a changed test file is sliced by name (tools/pr_plan.py `files`)."""
+    test files themselves, since a changed test file is sliced by name (tools/pr_plan.py `files`), nor a chapter's moves,
+    which its own chapter's key covers (a new chapter's moves file is no change to the checks)."""
     found = imported(tuple(str(f.relative_to(APP)) for f in sorted((APP / CHECKS).rglob("*.py"))))
-    return digest([f for f in found if not f.name.startswith("test_")])
+    return digest([f for f in found if not f.name.startswith("test_") and f not in moves_files()])
 
 
-CACHED = (shape_digest, play_files, shared, own, key, derived, checks)
+CACHED = (shapes, play_files, moves_imported, shared, own, key, derived, checks)
 
 
 def clear() -> None:

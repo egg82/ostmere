@@ -20,18 +20,15 @@ chapter once and week one not at all; where the chapter's own end is saved under
 and not played (`own_end`), and the chapter-saves link job that keeps it replays the chapter against it; `played` is the same
 chain from the start, which the saved ends are written from."""
 import copy
+from collections.abc import Callable
 from functools import cache
+from importlib import import_module
 
 from tests.daythree.play.chapter import Later
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import content as w1
 from tests.weekone.routes import week1
-from tests.weektwo import content as w2
 from tests.weektwo import ends, keys
-from tests.weektwo import weekfive as w5
-from tests.weektwo import weeksix as w6
-from tests.weektwo import weekseven as w7
-from tests.weektwo import weekfour as w4
 
 PUSH_ROUTES = ("typical", "sharp", "babysitter", "whenever")
 NINE_PUSH_ROUTES = ("typical", "sharp", "whenever")
@@ -93,23 +90,8 @@ def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
 CHAPTERS = keys.ORDER[1:]
 """Week two's chapters, week three's four, week four's four and week five's four and week six's four, in the order their plays build on
 each other."""
-BEFORE = {"eight": "week1", "nine": "eight", "eleven": "nine", "twelve": "eleven", "fifteen": "twelve",
-          "sixteen": "fifteen", "eighteen": "sixteen", "nineteen": "eighteen", "twentytwo": "nineteen",
-          "twentythree": "twentytwo", "twentyfive": "twentythree", "twentyseven": "twentyfive",
-          "twentynine": "twentyseven", "thirty": "twentynine", "thirtyone": "thirty",
-          "thirtythree": "thirtyone", "thirtysix": "thirtythree", "thirtyseven": "thirtysix",
-          "thirtyeight": "thirtyseven", "thirtynine": "thirtyeight",
-          "fortythree": "thirtynine", "fortyfour": "fortythree"}
-SAVED: dict[str, tuple[str, ...]] = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_ROUTES, "eleven": TWELVE_PUSH_ROUTES,
-         "twelve": FIFTEEN_PUSH_ROUTES, "fifteen": SIXTEEN_PUSH_ROUTES, "sixteen": EIGHTEEN_PUSH_ROUTES,
-         "eighteen": NINETEEN_PUSH_ROUTES, "nineteen": TWENTYTWO_PUSH_ROUTES,
-         "twentytwo": TWENTYTHREE_PUSH_ROUTES, "twentythree": TWENTYFIVE_PUSH_ROUTES,
-         "twentyfive": TWENTYSEVEN_PUSH_ROUTES, "twentyseven": TWENTYNINE_PUSH_ROUTES,
-         "twentynine": THIRTY_PUSH_ROUTES, "thirty": THIRTY_ONE_PUSH_ROUTES,
-         "thirtyone": THIRTY_THREE_PUSH_ROUTES, "thirtythree": THIRTY_SIX_PUSH_ROUTES,
-         "thirtysix": THIRTY_SEVEN_PUSH_ROUTES, "thirtyseven": THIRTY_EIGHT_PUSH_ROUTES,
-         "thirtyeight": THIRTY_NINE_PUSH_ROUTES, "thirtynine": FORTY_THREE_PUSH_ROUTES,
-         "fortythree": FORTY_FOUR_PUSH_ROUTES}
+BEFORE = {c: str(keys.before(c)) for c in CHAPTERS}
+SAVED: dict[str, tuple[str, ...]] = {str(keys.before(str(r["name"]))): tuple(r["push"]) for r in keys.ROWS[1:]}
 """The routes whose end of each chapter is saved (ends.py): the ones the next chapter plays on a push, seed 0."""
 
 
@@ -120,15 +102,17 @@ def unread(order: tuple[str, ...], before: dict[str, str], saved: dict[str, tupl
 
 
 UNREAD = unread(keys.ORDER, BEFORE, SAVED)
-DAYS = {"eight": w2.day_eight, "nine": w2.day_nine, "eleven": w2.day_eleven, "twelve": w2.day_twelve,
-        "fifteen": w2.day_fifteen, "sixteen": w2.day_sixteen, "eighteen": w2.day_eighteen,
-        "nineteen": w2.day_nineteen, "twentytwo": w4.day_twenty_two,
-        "twentythree": w4.day_twenty_three, "twentyfive": w4.day_twenty_five, "twentyseven": w4.day_twenty_seven,
-        "twentynine": w5.day_twenty_nine, "thirty": w5.day_thirty,
-        "thirtyone": w5.day_thirty_one, "thirtythree": w5.day_thirty_three,
-        "thirtysix": w6.day_thirty_six, "thirtyseven": w6.day_thirty_seven,
-        "thirtyeight": w6.day_thirty_eight, "thirtynine": w6.day_thirty_nine,
-        "fortythree": w7.day_forty_three, "fortyfour": w7.day_forty_four}
+
+
+def moves(row: dict[str, object]) -> Callable[[str], Later]:
+    """The function giving a chapter on a route, named by its row of keys.REGISTRY."""
+    module = import_module(str(row["moves"]).removesuffix(".py").replace("/", "."))
+    found: Callable[[str], Later] = getattr(module, str(row["play"]))
+    return found
+
+
+DAYS = {str(r["name"]): moves(r) for r in keys.ROWS[1:]}
+"""Each chapter's moves (keys.REGISTRY `moves` and `play`): read from the registry, so a new chapter edits no file here."""
 
 
 def laters(chapter: str, name: str) -> tuple[Later, ...]:
