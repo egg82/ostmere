@@ -30,6 +30,7 @@ FLAT = frozenset({
     "ashed_3", "pelt_pegged_1", "pelt_pegged_2", "gap_ring", "gap_ring_ghost", "watch_ring", "watch_ring_ghost",
     "cellar_1", "cellar_2", "cellar_3", "cellar_4", "road_1", "road_2", "road_3", "road_4", "road_over_1", "road_over_2",
     "road_cloths", "yard_tracks", "horizon_steam", "horizon_lid", "stars_37", "stars_42", "pipe_trench", *(f"pipe_{n}" for n in range(1, 11)),
+    "yard_crack", "yard_seam",
 })
 """Lie on the ground or are the backdrop: drawn first, in manifest order, under everything that stands."""
 
@@ -44,13 +45,13 @@ def unplaced_glows(entries: Sequence[Entry | Layer]) -> list[str]:
 
 BASE_OVERRIDE: Mapping[str, int] = {
     "figure_lying_apart": 204, "vigil_body": 204, "rim_haze": int(LIP), "wolf_gap": int(LIP) + 1,
-    "figure_n2_shovels_the_hall_roof": 223, "cat_ridge": 223,
+    "figure_n2_shovels_the_hall_roof": 223, "cat_ridge": 223, "owl_ridge": 223,
     **{f"valley_fog_{i + 1}": fog_ground(band) for i, band in enumerate(FOG_BANDS)},
     **{f"stream_steam_{i + 1}": steam_ground(spot) for i, spot in enumerate(STEAM)},
 }
 """Layers whose depth is not their lowest pixel: a body lying by the larder stays in front of it (the larder's base);
 the haze rising at the rim lies at the camp floor's lip, in front of everything out on the low ground, and the wolves in
-the gap stand on the rim in front of it; a man and a cat up on the hall's roof are in front of the hall (its base 222); each band of fog
+the gap stand on the rim in front of it; a man, a cat and an owl up on the hall's roof are in front of the hall (its base 222); each band of fog
 and column of steam lies where it touches the low ground, not where its blur ends, so a figure on the track is behind
 the haze nearer than its feet and in front of the haze beyond them."""
 

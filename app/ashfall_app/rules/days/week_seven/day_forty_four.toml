@@ -466,6 +466,7 @@ outcome = { line_keys = ["l_w4_1", "l_w4_2"], unlocks = [{ unlock_kind = "featur
 id = "e_salamander"
 title_key = "e_salamander_title"
 section = "creatures"
+sketch = "salamander"
 hand = "ink"
 runners = ["walk_deep"]
 

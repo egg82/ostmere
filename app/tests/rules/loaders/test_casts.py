@@ -65,11 +65,11 @@ def test_a_group_or_a_station_is_never_a_candidate_whatever_it_is_named(shipped_
 def test_the_content_serves_each_role_with_its_lanes_in_join_order(shipped_opening: Opening, shipped_ruleset: ShippedRuleset):
     o = casting(shipped_opening)
     infos = Game(o, ruleset(o, "test", 1)).content().cast_infos
-    assert [i.role for i in infos] == ["tracker", "smith", "scout"]
-    assert [(x.lane, x.feature) for x in infos[2].lanes][:2] == [("n1", "scout_n1"), ("n2", "scout_n2")]
-    assert infos[2].label_key == LABEL
+    assert [i.role for i in infos] == ["tracker", "smith", "scribe", "scout"]
+    assert [(x.lane, x.feature) for x in infos[3].lanes][:2] == [("n1", "scout_n1"), ("n2", "scout_n2")]
+    assert infos[3].label_key == LABEL
     shipped_game = shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs)
-    assert [i.role for i in shipped_game.content().cast_infos] == ["tracker", "smith"]
+    assert [i.role for i in shipped_game.content().cast_infos] == ["tracker", "smith", "scribe"]
 
 
 def test_the_part_declares_the_features_a_condition_or_a_label_may_name(shipped_opening: Opening):

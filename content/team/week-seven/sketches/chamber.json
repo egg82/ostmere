@@ -1,0 +1,8 @@
+[
+  {"kind": "crossed", "required": true, "text": []},
+  {"kind": "study", "id": "sign", "required": true, "text": ["sign over the door,", "copied larger"]},
+  {"kind": "study", "id": "cup", "required": true, "text": ["cup, from above"]},
+  {"kind": "label", "anchor": [148, 262], "text": ["marks in fives"]},
+  {"kind": "label", "anchor": [200, 392], "text": ["cot, about 1.9 m"]},
+  {"kind": "label", "anchor": [452, 340], "text": ["door, low"]}
+]

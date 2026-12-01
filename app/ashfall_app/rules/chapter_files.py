@@ -32,13 +32,16 @@ DAY_THIRTY_EIGHT = Path(__file__).resolve().parent / "days" / "week_six" / "day_
 DAY_THIRTY_NINE = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_nine.toml"
 DAY_FORTY_THREE = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_three.toml"
 DAY_FORTY_FOUR = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_four.toml"
+DAY_FORTY_FIVE = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_five.toml"
+DAY_FORTY_SIX = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_six.toml"
 PRESTIGE = Path(__file__).resolve().parent / "prestige.toml"
 PHASE_PAYS = Path(__file__).resolve().parent / "phase_pays.toml"
 DAYS = (DAY_ONE, DAY_TWO, DAY_THREE, DAY_FOUR, DAY_FIVE, B7, DAY_SIX, DAY_EIGHT, DAY_NINE, DAY_ELEVEN,
             DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO,
             DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY,
             DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT,
-            DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR)
+            DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE,
+            DAY_FORTY_SIX)
 """The day chapters after the opening, in story order: a new day goes on the end."""
 CLOSING = (PRESTIGE, PHASE_PAYS)
 """Prestige and its phase pays come after every day, since the phase pays expand over every skill row the days before

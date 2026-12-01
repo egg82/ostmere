@@ -260,6 +260,15 @@
       "wounds": []
     },
     {
+      "card": "n1_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n1_go_down",
       "makes": [],
       "takes": [],
@@ -881,6 +890,15 @@
       "wounds": []
     },
     {
+      "card": "n2_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n2_go_down",
       "makes": [],
       "takes": [],
@@ -1298,6 +1316,15 @@
       "wounds": []
     },
     {
+      "card": "g_field_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_go_down",
       "makes": [],
       "takes": [],
@@ -1666,6 +1693,15 @@
       "takes": [
         "damp_wood",
         "stones"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n3_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -2615,6 +2651,15 @@
       "wounds": []
     },
     {
+      "card": "n5_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n5_go_down",
       "makes": [],
       "takes": [],
@@ -3072,6 +3117,15 @@
       "wounds": []
     },
     {
+      "card": "n7_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n7_go_down",
       "makes": [],
       "takes": [],
@@ -3503,6 +3557,15 @@
       "makes": [],
       "takes": [
         "stakes"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n6_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -4489,6 +4552,15 @@
       "wounds": []
     },
     {
+      "card": "n10_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n10_go_down",
       "makes": [],
       "takes": [],
@@ -4904,6 +4976,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n12_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -5327,6 +5408,15 @@
       "wounds": []
     },
     {
+      "card": "n8_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n8_go_down",
       "makes": [],
       "takes": [],
@@ -5742,6 +5832,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n9_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -6227,6 +6326,15 @@
       "wounds": []
     },
     {
+      "card": "n13_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "n13_go_down",
       "makes": [],
       "takes": [],
@@ -6485,6 +6593,15 @@
       "wounds": []
     },
     {
+      "card": "g_road_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_road_go_down",
       "makes": [],
       "takes": [],
@@ -6685,6 +6802,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n14_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -6908,6 +7034,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n15_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -7175,6 +7310,15 @@
       ],
       "takes": [
         "damp_wood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n23_warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
       ],
       "wounds": []
     },
@@ -7858,6 +8002,116 @@
         "charwood"
       ],
       "wounds": []
+    },
+    {
+      "card": "bind_heat",
+      "makes": [
+        "warm_stones"
+      ],
+      "takes": [
+        "ruddle",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n26_bind_heat",
+      "makes": [
+        "warm_stones"
+      ],
+      "takes": [
+        "ruddle",
+        "charwood"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "scriptorium",
+      "makes": [],
+      "takes": [
+        "stones",
+        "iron",
+        "stakes",
+        "cleared"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "hold_shut",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "page_shelf",
+      "makes": [
+        "stakes"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "n31_sort_pages",
+      "makes": [
+        "marks_learned"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n32_sort_pages",
+      "makes": [
+        "marks_learned"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "n33_sort_pages",
+      "makes": [
+        "marks_learned"
+      ],
+      "takes": [
+        "pages"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "warm_post",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "carry_irons",
+      "makes": [],
+      "takes": [
+        "warm_stones",
+        "post_ice"
+      ],
+      "wounds": []
+    },
+    {
+      "card": "read_the_mark",
+      "makes": [],
+      "takes": [],
+      "wounds": []
+    },
+    {
+      "card": "post_wall",
+      "makes": [],
+      "takes": [
+        "charwood",
+        "post_ice"
+      ],
+      "wounds": []
     }
   ],
   "chips": [
@@ -8036,6 +8290,20 @@
         "watched": {
           "kind": "store_value",
           "store": "damp"
+        },
+        "value": 43200000,
+        "release": 43200000,
+        "value_of_cap": false,
+        "release_of_cap": false
+      }
+    },
+    {
+      "chip": "post_frozen",
+      "when": {
+        "kind": "at_least",
+        "watched": {
+          "kind": "store_value",
+          "store": "post_ice"
         },
         "value": 43200000,
         "release": 43200000,
@@ -8633,7 +8901,8 @@
         "n14_stakes",
         "n15_stakes",
         "n23_stakes",
-        "forge_hood"
+        "forge_hood",
+        "page_shelf"
       ]
     },
     {
@@ -9774,6 +10043,49 @@
       ]
     },
     {
+      "store": "hold_clock",
+      "made_by": []
+    },
+    {
+      "store": "warm_stones",
+      "made_by": [
+        "bind_heat",
+        "n26_bind_heat"
+      ]
+    },
+    {
+      "store": "marks_learned",
+      "made_by": [
+        "n31_sort_pages",
+        "n32_sort_pages",
+        "n33_sort_pages"
+      ]
+    },
+    {
+      "store": "cold_clock",
+      "made_by": []
+    },
+    {
+      "store": "post_cold_left",
+      "made_by": []
+    },
+    {
+      "store": "post_ice",
+      "made_by": []
+    },
+    {
+      "store": "sacks_lost_left",
+      "made_by": []
+    },
+    {
+      "store": "read_clock",
+      "made_by": []
+    },
+    {
+      "store": "night_49",
+      "made_by": []
+    },
+    {
       "store": "his_watch_clock",
       "made_by": []
     },
@@ -9963,6 +10275,14 @@
     },
     {
       "store": "echo_j_forge_hood_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_page_shelf_no_clock",
+      "made_by": []
+    },
+    {
+      "store": "echo_j_post_wall_no_clock",
       "made_by": []
     },
     {
