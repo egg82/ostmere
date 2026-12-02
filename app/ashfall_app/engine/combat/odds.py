@@ -71,8 +71,11 @@ def kept_speeds(save: Save, rules: Rules) -> tuple[object, ...]:
     """What `_kept` reads of the lanes, as parts for a PartsMemo: per fight runner, in rules order, the speed tuple its
     HANDS tap holds (the very object, so it is the same until the tap ends) or None. A lane change that touches none of
     them leaves the odds entries, and so the stack, as they were."""
-    return tuple(next((ls.speed for ls in save.lanes if ls.card == CardId(runner) and ls.speed is not None), None)
-                 for runner, *_ in derived(rules, "_fighters", _fighters))
+    held: dict[CardId, tuple[Modifier, ...]] = {}
+    for ls in save.lanes:
+        if ls.card is not None and ls.speed is not None:
+            held.setdefault(ls.card, ls.speed)
+    return tuple(held.get(CardId(runner)) for runner, *_ in derived(rules, "_fighters", _fighters))
 
 
 def kept_loss_bp(save: Save, runner: Runner, fight: FightDef) -> int | None:
