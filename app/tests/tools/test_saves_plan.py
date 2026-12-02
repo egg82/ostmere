@@ -119,6 +119,14 @@ def test_today_every_chapter_is_measured_and_the_table_names_no_chapter_the_code
     assert set(table["ends"]) == set(chains) and set(table["rebased"]) == set(reb) and set(table["readings"]) == set(reads)
 
 
+def test_no_link_is_planned_for_a_route_the_workflows_own_job_writes():
+    table = saves_plan.load()
+    assert not set(saves_plan.FIXED_ROUTES) & (set(table["ends"]) | set(table["unmeasured"]["ends"]))
+    parts = {part for part, _ in saves_plan.today().jobs()}
+    assert not {p for p in parts if p.split("-")[0] in saves_plan.FIXED_ROUTES}
+    assert any(r["part"] in saves_plan.FIXED_ROUTES for r in yaml.safe_load(CI.read_text())["jobs"]["chapter-saves"]["strategy"]["matrix"]["include"])
+
+
 def test_no_measured_cost_is_zero_and_an_unmeasured_one_is_over_every_measured():
     table = saves_plan.load()
     ends = [s for by in table["ends"].values() for s in by.values()]

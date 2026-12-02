@@ -32,6 +32,9 @@ LINK_LOAD_S = 20
 LONE_MAX_S = CAP_MIN * 60 // 2
 """A job of one chapter (or one reading span) cannot be packed smaller, so it may pass TARGET_S by what its own overhead adds,
 up to half the cap: the worst-of-three table already stands for a bad run, and a chapter this dear is the thing to speed up."""
+FIXED_ROUTES = ("babysitter",)
+"""Routes the workflow's own `chapter-saves` job writes (its matrix names the part): they have no row in the table, so no link is
+planned for them (tools/ci_costs.py leaves their logged costs out)."""
 TABLE = Path(__file__).with_name("ci_costs.json")
 
 Span = tuple[str, int, int | None]
