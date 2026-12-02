@@ -107,6 +107,7 @@ cap_items = 1
 id = "flint"
 label_key = "store_flint"
 cap_items = 2
+one_time = false
 
 [[stores]]
 id = "roots"

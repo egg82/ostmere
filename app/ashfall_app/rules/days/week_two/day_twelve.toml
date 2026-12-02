@@ -158,6 +158,7 @@ unlocks = [
 id = "bear_sign"
 label_key = "store_bear_sign"
 cap_items = 6
+one_time = false
 
 [[stores]]
 id = "tallow"

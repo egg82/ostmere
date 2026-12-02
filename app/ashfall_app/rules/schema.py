@@ -27,6 +27,7 @@ from .people import PeopleEntry
 from .expand.expansions import with_expansions
 from .entries.close_call_entries import CloseCallEntry
 from .checks.run import check_content, check_opening, check_structure
+from .checks.world.once_checks import check_one_time_stated
 from .line_kinds import LineKind
 from .checks.world.journal_checks import check_first_notes
 from .expand.convert import build_rules
@@ -210,7 +211,10 @@ def load_opening(path: Path = OPENING, chapters: tuple[Path, ...] = CHAPTERS) ->
         raise ValueError("the opening's file holds no town_cards: they expand in a chapter's merge")
     check_first_notes(opening.entries, opening.notes)
     check_opening(opening)
-    return merge_chapters(opening, chapters)
+    merged = merge_chapters(opening, chapters)
+    if chapters == CHAPTERS:
+        check_one_time_stated(merged)  # only the whole game knows which cards make a pool: a prefix of it cannot say
+    return merged
 
 
 def merge_chapters(opening: Opening, chapters: tuple[Path, ...]) -> Opening:
