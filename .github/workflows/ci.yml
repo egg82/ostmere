@@ -518,6 +518,7 @@ jobs:
       rebased: ${{ steps.plan.outputs.rebased }}
       readings: ${{ steps.plan.outputs.readings }}
       readings_unread: ${{ steps.plan.outputs.readings_unread }}
+      unread: ${{ steps.plan.outputs.unread }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -532,7 +533,7 @@ jobs:
         run: |
           PYTHONPATH=. python -m tools.saves_plan > "$RUNNER_TEMP/plan.json"
           jq -r '.ranks | to_entries[] | "rank\(.key + 1)=\(.value | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
-          jq -r '"rebased=\(.rebased | tojson)", "readings=\(.readings | tojson)", "readings_unread=\(.readings_unread | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
+          jq -r '"rebased=\(.rebased | tojson)", "readings=\(.readings | tojson)", "readings_unread=\(.readings_unread | tojson)", "unread=\(.unread | tojson)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_OUTPUT"
 
   chapter-saves:
     needs: changes
@@ -1115,12 +1116,16 @@ jobs:
           retention-days: 1
 
   # The newest chapter's ends, which no chapter plays on from and so no link writes (tools/chapter_saves.py, routes.UNREAD):
-  # each push route played on from the saved end of the chapter before, kept as an artifact for a week for the design to
-  # read. Uploaded whole every run, not only when written, so each nightly has them.
-  chapter-saves-unread:
+  # each push route played on from the saved end of the chapter before, in parts `saves-plan` packs from each end's measured
+  # cost (one end per part when each is dear). Each part uploads its ends whole every run, not only when written.
+  chapter-saves-unread-part:
     needs: [saves-plan, chapter-saves-link-25]
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.saves-plan.outputs.unread) }}
     env:
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
     steps:
@@ -1143,11 +1148,45 @@ jobs:
           pattern: chapter-saves-*
           merge-multiple: true
           path: chapter-saves
-      - name: The unread chapters' ends, written where today's key is new
+      - name: The unread ends, written where today's key is new (${{ matrix.part }})
         id: write
         working-directory: app
         run: |
-          PYTHONPATH=. python tools/chapter_saves.py --write unread
+          PYTHONPATH=. python tools/chapter_saves.py --write ${{ matrix.part }}
+          echo "${{ matrix.part }}" > "$ASHFALL_SAVES_ROOT/part-${{ matrix.part }}.txt"
+          { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files ${{ matrix.part }}; echo "$ASHFALL_SAVES_ROOT/part-${{ matrix.part }}.txt"; echo EOF; } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-saves-${{ matrix.part }}
+          path: ${{ steps.write.outputs.files }}
+          retention-days: 1
+
+  # The unread parts' ends as one artifact, `chapter-saves-unread`, kept a week for the design to read and for the jobs
+  # after it; fails if any unread end is missing.
+  chapter-saves-unread:
+    needs: [chapter-saves-unread-part]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - name: Install dependencies
+        run: pip install -r app/requirements.txt -r app/requirements-dev.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chapter-saves-unread-*
+          merge-multiple: true
+          path: chapter-saves
+      - name: Every unread end, from its part
+        id: write
+        working-directory: app
+        run: |
           echo unread > "$ASHFALL_SAVES_ROOT/part-unread.txt"
           { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo "$ASHFALL_SAVES_ROOT/part-unread.txt"; echo EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -1601,6 +1640,7 @@ jobs:
       - chapter-saves-link-24
       - chapter-saves-link-25
       - chapter-saves-rebased
+      - chapter-saves-unread-part
       - chapter-saves-unread
       - playthrough-week-one
       - playthrough-week-one-saved
@@ -1644,7 +1684,7 @@ jobs:
                "chapter-saves-link-12", "chapter-saves-link-13", "chapter-saves-link-14",
                "chapter-saves-link-15", "chapter-saves-link-16", "chapter-saves-link-17",
                "chapter-saves-link-18", "chapter-saves-link-19", "chapter-saves-link-20",
-               "chapter-saves-link-21", "chapter-saves-link-22", "chapter-saves-link-23", "chapter-saves-link-24", "chapter-saves-link-25", "chapter-saves-rebased", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
+               "chapter-saves-link-21", "chapter-saves-link-22", "chapter-saves-link-23", "chapter-saves-link-24", "chapter-saves-link-25", "chapter-saves-rebased", "chapter-saves-unread-part", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
                "playthrough-week-two"] as $full_run
             | (["changes"] + (if $code == "true" then $per_pr else ["docs"] end)
                + (if $code == "true" and $full != "true" then ["slice", "playthrough-whole-game"] else [] end)

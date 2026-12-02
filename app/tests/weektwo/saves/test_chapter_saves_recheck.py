@@ -1,4 +1,4 @@
-"""A link of a route's chain, and the unread part, play each end they keep again and hold it to the end saved
+"""A link of a route's chain, and an unread part, play each end they keep again and hold it to the end saved
 (tools/chapter_saves.py `recheck`): the week-two tests read a kept end as the chapter's play (tests/weektwo/routes.py
 `own_end`). A difference fails the part where it is, logged `same=0`; an end written fresh is not compared. Players and plays are stand-ins:
 the comparison and the path taken are the subject."""
@@ -86,13 +86,13 @@ def test_a_stale_end_fails_the_write(link: dict[str, Any], monkeypatch: pytest.M
 def test_the_unread_part_holds_its_kept_ends_to_their_play_and_writes_the_rest(
         link: dict[str, Any], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
     """The newest chapter's ends, which the week-two tests read as its play too (routes.own_end)."""
-    monkeypatch.setattr(chapter_saves, "UNREAD", {"nine": ("sharp", "typical")})
-    assert chapter_saves.write_unread()
+    monkeypatch.setattr(chapter_saves, "UNREAD_PARTS", {"unread-nine": (("nine", "sharp"), ("nine", "typical"))})
+    assert chapter_saves.write_unread("unread-nine")
     out = capsys.readouterr().out
     assert out.count("event=chapter_saves.recheck chapter=nine") == 2 and out.count("same=1") == 2
     link["off"] = {"nine"}
-    assert not chapter_saves.write_unread()
+    assert not chapter_saves.write_unread("unread-nine")
     assert "chapter=nine route=sharp" in capsys.readouterr().out
     link["fresh"] = {"nine"}
-    assert chapter_saves.write_unread()
+    assert chapter_saves.write_unread("unread-nine")
     assert link["written"] == ["nine", "nine"] and "recheck" not in capsys.readouterr().out

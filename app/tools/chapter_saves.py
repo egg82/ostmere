@@ -5,8 +5,9 @@ typical route's heavy-step readings (tools/saves_plan.py plans their parts).
     python tools/chapter_saves.py --write babysitter rebased-eight readings-eight-0   # only those parts, by name: a route's
                                                        # ends, typical's rebased saves (they read typical's saved ends) or readings
     python tools/chapter_saves.py --write sharp-2      # a link of a route's chain: reads the link before's ends
-    python tools/chapter_saves.py --write unread       # the newest chapter's ends, which no later chapter plays on from
-    python tools/chapter_saves.py --unread-files       # their paths, for the job that uploads them each night
+    python tools/chapter_saves.py --write unread-fiftythree-typical   # an unread part: ends no later chapter plays on from
+    python tools/chapter_saves.py --unread-files [PART ...]   # their paths (every unread part's by default), for the
+                                                       # jobs that upload them; exits 1 if one is missing
     python tools/chapter_saves.py --prune    # delete the directories of keys no chapter has today
 
 A chapter's directory is named by its key (tests/weektwo/keys.py), so a change to what the chapter's play depends on is a
@@ -39,10 +40,12 @@ REBASED = {g.part: g.chapters for g in PLAN.rebased}
 """typical's rebased saves (ends.rebased_path), by part: each chapter's save, replayed from the decisions of typical's
 saved end at it, so a part needs typical's ends and not typical's play from the start."""
 READINGS = {r.part: r.spans for r in (*PLAN.readings, *PLAN.readings_unread)}
-UNREAD_PART = "unread"
+PREDICTED = {r.part: r.predicted_s for r in (*PLAN.readings, *PLAN.readings_unread)}
+"""Each readings part's predicted seconds, which its open span may grow by only up to saves_plan.LONE_MAX_S."""
+UNREAD_PARTS = {u.part: u.ends for u in PLAN.unread}
 """The ends of the chapters no later chapter plays on from (routes.UNREAD), which no link writes: the newest chapter's,
-which the design reads. The part plays each on from the saved end of the chapter before it."""
-ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS) | {UNREAD_PART}
+which the design reads. Each (chapter, route) end is played on from the saved end of the chapter before it."""
+ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS) | frozenset(UNREAD_PARTS)
 """Every part `--write` takes by name."""
 
 
@@ -52,7 +55,7 @@ def chapters_of(parts: frozenset[str]) -> list[str]:
     found |= {c for n in parts & frozenset(LINKS) for c in link_chapters(n)}
     found |= {c for n in parts & frozenset(REBASED) for c in REBASED[n]}
     found |= {c for n in parts & frozenset(READINGS) for c, _, _ in READINGS[n]}
-    found |= set(UNREAD) if UNREAD_PART in parts else set()
+    found |= {c for n in parts & frozenset(UNREAD_PARTS) for c, _ in UNREAD_PARTS[n]}
     return [c for c in keys.ORDER if c in found]
 
 
@@ -90,9 +93,11 @@ def write(parts: frozenset[str] = ALL) -> int:
     for name in sorted(parts & frozenset(REBASED)):
         write_rebased(name)
     for name in sorted(parts & frozenset(READINGS)):
-        write_readings(name)
-    if UNREAD_PART in parts and not write_unread():
-        return 1
+        if not write_readings(name):
+            return 1
+    for name in (n for n in UNREAD_PARTS if n in parts):
+        if not write_unread(name):
+            return 1
     for chapter in chapters_of(parts):
         put(ends.manifest(chapter), ends.manifest_json(chapter))
     print(f"event=chapter_saves.write chapters={','.join(chapters_of(parts))} root={ends.root()}")
@@ -164,25 +169,24 @@ def recheck(chapter: str, route: str, p: DayTwoPlayer, started: float, play_s: f
     return not stale
 
 
-def unread_files() -> list[Path]:
-    """The player files of the unread chapters' ends."""
-    return [ends.player_path(c, n) for c, names in UNREAD.items() for n in names]
+def unread_files(parts: frozenset[str] | None = None) -> list[Path]:
+    """The player files of the ends of the unread `parts` (all of them by default)."""
+    return [ends.player_path(c, n) for part, pairs in UNREAD_PARTS.items() if parts is None or part in parts for c, n in pairs]
 
 
-def write_unread() -> bool:
-    """The ends of each unread chapter, each route played on from the saved end of the chapter before; one already saved
+def write_unread(part: str) -> bool:
+    """The ends of unread `part`, each played on from its route's saved end of the chapter before; one already saved
     under today's key is played again and held to the play (`recheck`), as a link's is: the week-two tests read it as the
     chapter's play (tests/weektwo/routes.py `own_end`). False at the first that differs."""
-    for chapter, names in UNREAD.items():
-        for name in names:
-            started = time.process_time()
-            kept = present(ends.player_path(chapter, name))
-            before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
-            p = play_on(before, laters(chapter, name))
-            if not kept:
-                write_end(chapter, name, p, started)
-            elif not recheck(chapter, name, p, started, time.process_time() - started):
-                return False
+    for chapter, name in UNREAD_PARTS[part]:
+        started = time.process_time()
+        kept = present(ends.player_path(chapter, name))
+        before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
+        p = play_on(before, laters(chapter, name))
+        if not kept:
+            write_end(chapter, name, p, started)
+        elif not recheck(chapter, name, p, started, time.process_time() - started):
+            return False
     return True
 
 
@@ -197,7 +201,7 @@ def write_rebased(name: str) -> None:
 
 
 def typical_through(chapter: str) -> DayTwoPlayer:
-    """typical's play through `chapter` from its saved end: a link's, or the unread part's for the newest chapter (its
+    """typical's play through `chapter` from its saved end: a link's, or an unread part's for the newest chapter (its
     readings parts run after that part), else on from the saved end of the chapter before: the play without replaying
     the chapters before."""
     unread = "typical" in UNREAD.get(chapter, ()) and ends.player_path(chapter, "typical").exists()
@@ -209,11 +213,12 @@ def typical_through(chapter: str) -> DayTwoPlayer:
     return play_on(before, laters(chapter, "typical"))
 
 
-def write_readings(name: str) -> None:
+def write_readings(name: str) -> bool:
     """The readings part `name`: each span's heavy steps of typical's play through its chapter, read one by one, each
     reading in a file of its own, so a part split differently later leaves no file behind. Each span logs the chapter's
     heavy-step count and how many of them fall in it (`steps=0` when the table counts more than the play has); the table
-    is resized from that count (tools/ci_costs.py)."""
+    is resized from that count (tools/ci_costs.py). False, before reading, when an open span's steps past the table's count
+    would carry the part past saves_plan.LONE_MAX_S: the chapter's row then needs that count, so the planner splits it."""
     table = saves_plan.load()
     for chapter, first, after in READINGS[name]:
         wanted = range(first, after if after is not None else saves_plan.heavy_count(table, chapter))
@@ -223,6 +228,11 @@ def write_readings(name: str) -> None:
         steps = {v.label: v.steps for v in verdicts.chapter_visits(p, later)}
         heavy = verdicts.heavy_steps(p, later)
         print(span_line(name, chapter, len(heavy), first, len(heavy[first:after])), flush=True)
+        if after is None and saves_plan.open_span_s(table, PREDICTED.get(name, 0), chapter, len(heavy)) > saves_plan.LONE_MAX_S:
+            print(f"event=chapter_saves.undercounted part={name} chapter={chapter} table={saves_plan.heavy_count(table, chapter)} "
+                  f"heavy={len(heavy)} fix=set the chapter's readings row in tools/ci_costs.json to heavy= steps",
+                  file=sys.stderr, flush=True)
+            return False
         frozen(p)
         for i, (label, k) in enumerate(heavy[first:after], first):
             if ends.readings_path(chapter, i).exists():
@@ -232,6 +242,7 @@ def write_readings(name: str) -> None:
             put(ends.readings_path(chapter, i), ends.readings_json({(label, k): decides}))
             print(f"event=chapter_saves.reading part={name} chapter={chapter} index={i} step={label}:{k} "
                   f"cpu_s={time.process_time() - started:.1f}", flush=True)
+    return True
 
 
 def span_line(part: str, chapter: str, heavy: int, first: int, steps: int) -> str:
@@ -250,9 +261,17 @@ def main(argv: list[str]) -> int:
     if argv == ["--prune"]:
         print(f"event=chapter_saves.prune removed={','.join(prune(ends.root())) or 'none'}")
         return 0
-    if argv == ["--unread-files"]:
-        print("\n".join(str(f) for f in unread_files() if f.exists()))
-        return 0
+    if argv[:1] == ["--unread-files"]:
+        unknown = set(argv[1:]) - set(UNREAD_PARTS)
+        if unknown:
+            print(f"no unread part {sorted(unknown)}: {sorted(UNREAD_PARTS)}", file=sys.stderr)
+            return 2
+        files = unread_files(frozenset(argv[1:]) or None)
+        missing = [f.name for f in files if not f.exists()]
+        print("\n".join(str(f) for f in files if f.exists()))
+        if missing:
+            print(f"event=chapter_saves.unread_missing files={','.join(missing)}", file=sys.stderr)
+        return 1 if missing else 0
     if argv[:1] == ["--write"]:
         return write(frozenset(argv[1:]) or ALL)
     print(__doc__, file=sys.stderr)

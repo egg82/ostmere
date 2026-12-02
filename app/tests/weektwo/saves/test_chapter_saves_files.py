@@ -35,6 +35,46 @@ def test_each_part_names_chapters_and_together_the_parts_name_every_chapter():
     assert named == set(keys.ORDER) and chapter_saves.chapters_of(frozenset()) == []
 
 
+def test_an_open_span_whose_play_has_far_more_steps_than_the_table_fails_before_reading(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    """The last span of a chapter is open, so it reads the steps content added past the table's count; when those would carry
+    the part past what one job may take, the part stops at once and names the count the table's row needs, instead of
+    reading on until the job's limit cancels it."""
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    table = chapter_saves.saves_plan.load()
+    known = chapter_saves.saves_plan.heavy_count(table, "eight")
+    dear = max(table["readings"]["eight"]["steps_s"])
+    read: list[object] = []
+
+    def run(heavy: int) -> bool:
+        def through(chapter: str) -> object:
+            return type("P", (), {"rules": None})()
+
+        def visits(p: object, later: object) -> list[object]:
+            return [type("V", (), {"label": "V1", "steps": list(range(heavy))})()]
+
+        def steps(p: object, later: object) -> list[tuple[str, int]]:
+            return [("V1", i) for i in range(heavy)]
+
+        def decides(step: object, rules: object) -> bool:
+            read.append(step)
+            return True
+
+        monkeypatch.setattr(chapter_saves, "typical_through", through)
+        monkeypatch.setattr(chapter_saves.verdicts, "chapter_visits", visits)
+        monkeypatch.setattr(chapter_saves.verdicts, "heavy_steps", steps)
+        monkeypatch.setattr(chapter_saves.counters, "decides", decides)
+        return chapter_saves.write_readings("readings-test")
+
+    monkeypatch.setitem(chapter_saves.READINGS, "readings-test", (("eight", known - 1, None),))
+    monkeypatch.setitem(chapter_saves.PREDICTED, "readings-test", chapter_saves.saves_plan.LONE_MAX_S - 2 * dear)
+    assert run(known + 2) and len(read) == 3, "the control: steps added that still fit are read"
+    read.clear()
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path / "fresh"))
+    assert not run(known + 3) and read == []
+    assert f"event=chapter_saves.undercounted part=readings-test chapter=eight table={known} heavy={known + 3}" in capsys.readouterr().err
+
+
 def test_a_readings_part_writes_one_file_per_heavy_step_and_a_rerun_reads_nothing(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """Whatever way the steps are grouped into parts, each reading is the file for its step number, so a part split
@@ -74,7 +114,8 @@ def test_a_chapter_no_later_chapter_plays_on_from_is_unread_and_takes_the_routes
     assert unread(("week1", "one", "two"), {"one": "week1", "two": "one"}, saved) == {"two": ("a", "b")}
     last = keys.ORDER[-1]
     assert UNREAD == {last: SAVED[BEFORE[last]]} and last not in SAVED, "today the newest chapter's ends are the unread ones"
-    assert chapter_saves.chapters_of(frozenset({chapter_saves.UNREAD_PART})) == [last]
+    assert chapter_saves.UNREAD_PARTS and all(chapter_saves.chapters_of(frozenset({part})) == [last]
+                                              for part in chapter_saves.UNREAD_PARTS)
 
 
 class _End:
@@ -91,8 +132,8 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
     end kept and rewrites nothing."""
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
     planted, last = "planted", keys.ORDER[-1]
-    monkeypatch.setattr(chapter_saves, "UNREAD", unread((*keys.ORDER, planted), BEFORE | {planted: last},
-                                                        SAVED | {last: ("typical", "sharp")}))
+    found = unread((*keys.ORDER, planted), BEFORE | {planted: last}, SAVED | {last: ("typical", "sharp")})
+    monkeypatch.setattr(chapter_saves, "UNREAD_PARTS", {"unread-test": tuple((c, r) for c, names in found.items() for r in names)})
 
     def key(chapter: str) -> str:
         return chapter
@@ -118,11 +159,11 @@ def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and
         return b"end"
 
     monkeypatch.setattr(chapter_saves.ends, "dump", dump)
-    assert chapter_saves.write_unread()
+    assert chapter_saves.write_unread("unread-test")
     assert played == [(last, "typical"), (last, "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
     assert {f.name for f in chapter_saves.unread_files()} == {f"{planted}-typical.pickle.xz", f"{planted}-sharp.pickle.xz"}
     played.clear()
-    assert chapter_saves.write_unread()
+    assert chapter_saves.write_unread("unread-test")
     assert played == [(last, "typical"), (planted, "typical"), (last, "sharp"), (planted, "sharp")]
     assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]

@@ -140,6 +140,32 @@ def test_no_measured_cost_is_zero_and_an_unmeasured_one_is_over_every_measured()
     assert max(table["unmeasured"]["readings"]["steps_s"]) > max(steps)
 
 
+def test_the_unread_ends_are_planned_in_parts_from_the_table_each_end_once():
+    """The ends no link writes (routes.UNREAD) are packed by measured cost like the links: one route's end per part when each
+    is dear, several to a part when they are cheap."""
+    table, chains, reb, reads = today_inputs()
+    wanted = [(c, r) for c, names in UNREAD.items() for r in names]
+    today = saves_plan.today()
+    assert wanted and [e for part in today.unread for e in part.ends] == wanted
+    assert saves_plan.matrix(today)["unread"] == [part.part for part in today.unread]
+    cheap, dear = copy.deepcopy(table), copy.deepcopy(table)
+    for c, r in wanted:
+        cheap["ends"][r][c] = 1
+        dear["ends"][r][c] = saves_plan.TARGET_S
+    assert len(plan(cheap, chains, reb, reads, UNREAD).unread) == 1
+    split = plan(dear, chains, reb, reads, UNREAD)
+    assert [len(part.ends) for part in split.unread] == [1] * len(wanted), "the control: each dear end alone"
+    assert {part.part for part in split.unread} <= split.lone()
+    assert all(part.part.startswith("unread-") for part in split.unread)
+
+
+def test_an_unread_end_with_no_row_is_planned_at_the_unmeasured_figure_and_named():
+    table, chains, reb, reads = today_inputs()
+    found = plan(table, chains, reb, reads, {f"{NEW}0": ("typical",)})
+    assert found.estimated == (f"ends:typical:{NEW}0",)
+    assert found.unread[0].predicted_s == table["job_overhead_s"] + table["unmeasured"]["ends"]["typical"]
+
+
 def test_a_link_starts_from_the_link_before_and_every_rank_has_a_leg():
     found = saves_plan.matrix(saves_plan.today())
     assert len(found["ranks"]) == saves_plan.RANKS and all(found["ranks"])
@@ -173,18 +199,21 @@ def test_the_workflow_has_the_jobs_the_plan_feeds_and_gives_each_the_cap_the_pla
     ranks = [f"chapter-saves-link-{k}" for k in range(1, saves_plan.RANKS + 1)]
     assert all(name in found for name in ranks)
     assert not [n for n in found if n.startswith("chapter-saves-link-") and n not in ranks]
-    for name in (*ranks, "chapter-saves-rebased", "chapter-saves-readings", "chapter-saves-readings-unread"):
+    for name in (*ranks, "chapter-saves-rebased", "chapter-saves-readings", "chapter-saves-readings-unread",
+                 "chapter-saves-unread-part"):
         assert found[name]["timeout-minutes"] == saves_plan.CAP_MIN, name
     for k, name in enumerate(ranks, 1):
         assert needs(found[name]) == ["saves-plan", *([ranks[k - 2]] if k > 1 else [])], name
         assert f"outputs.rank{k})" in found[name]["strategy"]["matrix"]["include"]
         assert f"rank{k}" in found["saves-plan"]["outputs"]
-    for name in ("chapter-saves-rebased", "chapter-saves-readings"):
+    for name in ("chapter-saves-rebased", "chapter-saves-readings", "chapter-saves-unread-part"):
         assert needs(found[name]) == ["saves-plan", ranks[-1]], name
         assert "fromJSON(needs.saves-plan.outputs" in found[name]["strategy"]["matrix"]["part"]
     assert needs(found["chapter-saves-readings-unread"]) == ["saves-plan", "chapter-saves-unread"]
     assert "outputs.readings_unread)" in found["chapter-saves-readings-unread"]["strategy"]["matrix"]["part"]
-    assert {"rebased", "readings", "readings_unread"} <= set(found["saves-plan"]["outputs"])
+    assert "outputs.unread)" in found["chapter-saves-unread-part"]["strategy"]["matrix"]["part"]
+    assert needs(found["chapter-saves-unread"]) == ["chapter-saves-unread-part"]
+    assert {"rebased", "readings", "readings_unread", "unread"} <= set(found["saves-plan"]["outputs"])
     for name in ("playthrough-week-two", "playthrough-week-one-saved", "publish-ends"):
         assert ranks[-1] in needs(found[name]) and "chapter-saves-readings-unread" in needs(found[name]), name
 
