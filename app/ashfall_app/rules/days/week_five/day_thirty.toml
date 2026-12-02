@@ -247,6 +247,7 @@ when = { test = "at_least", subject_kind = "store", id = "line_clock", value = 1
 line_keys = ["l_moths_1", "l_moths_2"]
 stores = [{ store = "moths_up", items = 24 }]
 unlocks = [
+  { unlock_kind = "store", id = "moths_up" },
   { unlock_kind = "store", id = "dust" },
   { unlock_kind = "card", id = "net_moths" },
   { unlock_kind = "card", id = "dust_line" },
@@ -315,6 +316,33 @@ upside_key = "up_net_moths"
 work_s = 3600
 inputs = [{ store = "moths_up", items = 1 }]
 outcome = { stores = [{ store = "dust", items = 1 }] }
+
+# The moths all netted, net_moths and its copies are out of play (a pool nothing refills). A level, so a save whose pool is
+# already empty gets it too.
+[[triggers]]
+id = "t_moths_spent"
+when = { test = "at_most", subject_kind = "store", id = "moths_up", value = 0 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "net_moths", value = 1 }]
+[triggers.outcome]
+unlocks = [
+  { unlock_kind = "retired", id = "net_moths" },
+  { unlock_kind = "retired", id = "n1_net_moths" },
+  { unlock_kind = "retired", id = "n2_net_moths" },
+  { unlock_kind = "retired", id = "n3_net_moths" },
+  { unlock_kind = "retired", id = "n5_net_moths" },
+  { unlock_kind = "retired", id = "n6_net_moths" },
+  { unlock_kind = "retired", id = "n7_net_moths" },
+  { unlock_kind = "retired", id = "n8_net_moths" },
+  { unlock_kind = "retired", id = "n9_net_moths" },
+  { unlock_kind = "retired", id = "n10_net_moths" },
+  { unlock_kind = "retired", id = "n12_net_moths" },
+  { unlock_kind = "retired", id = "n13_net_moths" },
+  { unlock_kind = "retired", id = "n14_net_moths" },
+  { unlock_kind = "retired", id = "n15_net_moths" },
+  { unlock_kind = "retired", id = "n23_net_moths" },
+  { unlock_kind = "retired", id = "g_field_net_moths" },
+  { unlock_kind = "retired", id = "g_road_net_moths" },
+]
 
 # The carts' wheels and the post's hasp dusted: nothing hears them while it runs.
 [[cards]]
