@@ -29,8 +29,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from tools.ci_pieces import fold, pieces_rows
-from tools.saves_plan import FIXED_ROUTES
+from tools.saves_plan import FIXED_ROUTES, fold, pieces_rows
 
 TABLE = Path(__file__).with_name("ci_costs.json")
 WORKFLOWS = ("ci.yml", "nightly.yml")
