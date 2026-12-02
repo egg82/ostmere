@@ -83,7 +83,7 @@ def flatten_shares(mixes: tuple[Mix, ...], mix: MixId) -> tuple[CardShare, ...]:
     """
     kept_mixes, kept = _flat_kept
     if kept_mixes is not mixes:
-        kept = {}
+        kept = dict[MixId, tuple[CardShare, ...]]()
         _keep_flat(mixes, kept)
     found = kept.get(mix)
     if found is None:
