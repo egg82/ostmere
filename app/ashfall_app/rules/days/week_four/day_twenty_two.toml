@@ -282,12 +282,14 @@ id = "film"
 label_key = "store_film"
 cap_items = 24
 hidden = true
+one_time = false
 
 # The pale fish under the fog: a pool nothing refills (the deer's shape); nothing waits on it.
 [[stores]]
 id = "fish_rising"
 label_key = "store_fish_rising"
 cap_items = 24
+one_time = false
 
 [[standing]]
 id = "settle"

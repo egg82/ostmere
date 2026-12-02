@@ -368,6 +368,7 @@ id = "damp"
 label_key = "store_damp"
 cap_items = 24
 hidden = true
+one_time = false
 
 [[standing]]
 id = "seam_damp"

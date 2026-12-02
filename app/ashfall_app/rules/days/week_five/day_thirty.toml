@@ -27,6 +27,7 @@ id = "road_ash"
 label_key = "store_road_ash"
 cap_items = 48
 hidden = true
+one_time = false
 
 [[standing]]
 id = "track_drift"

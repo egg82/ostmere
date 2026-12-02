@@ -42,6 +42,7 @@ unlocks = [
 id = "mend"
 label_key = "store_mend"
 cap_items = 48
+one_time = true
 
 # Never drawn: game hours since B28. X11, X12, X13 and SL45 read it.
 [[stores]]

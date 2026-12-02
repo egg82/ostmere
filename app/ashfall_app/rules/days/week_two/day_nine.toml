@@ -170,6 +170,7 @@ hidden = true
 id = "wind_torn"
 label_key = "store_wind_torn"
 cap_items = 18
+one_time = false
 
 [[standing]]
 id = "wind"
