@@ -285,6 +285,7 @@ unlocks = [
 id = "moths_up"
 label_key = "store_moths_up"
 cap_items = 24
+one_time = true
 
 [[stores]]
 id = "dust"

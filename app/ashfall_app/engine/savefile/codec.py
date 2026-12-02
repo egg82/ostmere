@@ -64,7 +64,7 @@ def rules_digest(rules: Rules) -> str:
 
 def _enc_rules(rules: Rules) -> Json:
     """_enc(rules), leaving out sides, threats and nodes while empty, prestige while None, a runner's `fight` while None and a card's `glows` while
-    False and `while_running` and `drains` while empty, so rules that declare none keep the digest they had before those existed and the saves under them decode
+    False and `while_running` and `drains` while empty, and a store's `one_time` while False, so rules that declare none keep the digest they had before those existed and the saves under them decode
     without a rebase."""
     out = _enc(rules)
     assert isinstance(out, dict)
@@ -84,6 +84,12 @@ def _enc_rules(rules: Rules) -> Json:
                 del runner["while_running"]
             if runner.get("drains") == []:
                 del runner["drains"]
+    stores = out["stores"]
+    assert isinstance(stores, list)
+    for store in stores:
+        assert isinstance(store, dict)
+        if store["one_time"] is False:
+            del store["one_time"]
     return out
 
 
