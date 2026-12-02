@@ -143,7 +143,7 @@ def _content(o: Opening, rules: e.Rules, digest: str) -> cm.Content:
                         for a in o.standing],
         card_infos=[cm.CardInfo(
             card=c.id, lane=c.lane, presentation=cm.CardPresentation(c.presentation), label_key=c.label_key,
-            upside_key=c.upside_key, change_bp=[v for v, _ in _card_slots(c, o)], work_s=c.work_s, variant_of=c.variant_of,
+            upside_key=c.upside_key, change_bp=[v for v, _ in card_slots(c, o)], work_s=c.work_s, variant_of=c.variant_of,
             kept=_kept_infos(c, o),
             inputs=[cm.Amount(store=i.store, quantity=authored.amount(i).quantity) for i in c.inputs],
             makes=card_makes(c), takes=card_takes(c), reach=_reach(o, c),
@@ -219,11 +219,11 @@ def _journal(o: Opening) -> cm.JournalInfo | None:
 
 
 def _kept_infos(c: CardEntry, o: Opening) -> list[cm.KeptInfo]:
-    slots = _card_slots(c, o)
+    slots = card_slots(c, o)
     return [cm.KeptInfo(side=w.side, lane=w.lane, amount_bp=w.amount_bp, slot=slots.index((w.amount_bp, True))) for w in c.while_running]
 
 
-def _card_slots(c: CardEntry, o: Opening) -> list[tuple[int, bool]]:
+def card_slots(c: CardEntry, o: Opening) -> list[tuple[int, bool]]:
     """Its outcome's and finish's changes, then its while_running entries' (each an add_bp on a side or a lane's speed
     at the full share, which the View scales by the card's share now), then those of the standing action it names as
     upside_of, each with whether it is held by the card itself, then, for a reach stake, those its reach pays. A
