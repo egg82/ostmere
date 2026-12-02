@@ -8,7 +8,7 @@ globalThis.fetch = ((_url: unknown, init?: RequestInit) => {
 }) as typeof fetch;
 const warn = console.warn;
 console.warn = () => {};
-const scene = await Scene.load({} as HTMLCanvasElement, "/assets/art/scene/manifest.json", 1);
+const scene = await Scene.load({} as HTMLCanvasElement, "/assets/art/scene/manifest.json", 1, new Map());
 console.warn = warn;
 
 if (scene !== null) throw new Error("a non-manifest should load no scene");

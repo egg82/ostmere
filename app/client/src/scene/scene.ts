@@ -54,8 +54,9 @@ export class Scene {
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly manifest: SceneManifest, base: string, private readonly quantityPerItem: number,
+    laneOf: ReadonlyMap<string, string>,
   ) {
-    this.facts = new SceneFacts();
+    this.facts = new SceneFacts(laneOf);
     const [w, h] = this.view = pickView(manifest, () => false);
     const arrived: Promise<void>[] = [];
     this.layers = depthOrder(manifest.layers).map((layer) => {
@@ -102,9 +103,9 @@ export class Scene {
   }
 
   /** The manifest at `url`, or null when it cannot be fetched or is not one (the game plays without a scene). */
-  static async load(canvas: HTMLCanvasElement, url: string, quantityPerItem: number): Promise<Scene | null> {
+  static async load(canvas: HTMLCanvasElement, url: string, quantityPerItem: number, laneOf: ReadonlyMap<string, string>): Promise<Scene | null> {
     const found = await Scene.manifest(url);
-    return found ? new Scene(canvas, found.manifest, found.base, quantityPerItem) : null;
+    return found ? new Scene(canvas, found.manifest, found.base, quantityPerItem, laneOf) : null;
   }
 
   /** A manifest fetched once, for any number of scenes drawn from it (the front page's pictures). */
