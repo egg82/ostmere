@@ -179,7 +179,7 @@ A rule reads as it does today, what it does and then when, with two additions.
 | on, nothing can start | "on now · nothing it lists can start yet" |
 | passed over, with fallbacks | "passed over · every task it lists is done" |
 | editor, over the guards | "Unless" · "Pauses the rule while this holds." |
-| editor, over the actions | "Or else" · "Does the first one it can start." |
+| editor, over the actions | "Or else" · "Does the first thing on this list it can start." |
 
 - **"Or else" stays with the action.** Put after the guard ("…unless smoked is full; or else smoke roots") it reads
   as what happens when the guard blocks, which is the one thing a fallback never does.

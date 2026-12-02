@@ -10,6 +10,7 @@ from typing import NamedTuple
 
 from ashfall_app.engine import AnswerId, CardId, ChipId, OfferId, Order, Rules, Save, StoreId, Unlock, UnlockKind, View
 from ashfall_app.engine.loop.work import completions
+from tests.dayone.player.beats import held_unlocks
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import Chapter
 
@@ -31,12 +32,17 @@ class Landings:
     def _triggers(self) -> tuple[tuple[str, frozenset[str]], ...]:
         return tuple((b, frozenset(ts)) for b, ts in self.triggered.items())
 
+    @cached_property
+    def _offers(self) -> tuple[tuple[str, Unlock], ...]:
+        return tuple((b, Unlock(UnlockKind.OFFER, o)) for b, o in self.offers.items())
+
     def of(self, save: Save, rules: Rules) -> set[str]:
         fired = fired_ids(save, rules)
         found = {b for b, ts in self._triggers if not fired.isdisjoint(ts)}
         found |= {b for b, cs in self.steps.items() if any(completions(save, rules, CardId(c)) > 0 for c in cs)}
         found |= {b for b, (c, n) in self.stages.items() if completions(save, rules, CardId(c)) >= n}
-        found |= {b for b, o in self.offers.items() if Unlock(UnlockKind.OFFER, o) in save.unlocked}
+        held = held_unlocks(save)
+        found |= {b for b, u in self._offers if u in held}
         return found
 
 

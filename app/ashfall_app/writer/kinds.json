@@ -71,7 +71,7 @@
       ]
     },
     "lenses": [
-      {"id": "ledger", "ask": "Tell it as a plain ledger entry: who came and what they brought, in as few words as will do.", "ending": "record", "weight": 5},
+      {"id": "ledger", "ask": "Tell it as a plain ledger entry: who came and what they brought, in plain whole sentences.", "ending": "record", "weight": 5},
       {"id": "watch", "ask": "Tell it as the night watch would log it: when they came in, and in what state.", "ending": "record", "weight": 5},
       {"id": "object", "ask": "Tell it only through the one thing they carried.", "ending": "turn", "weight": 4},
       {"id": "spoken", "ask": "Tell it as one thing one of them said on arriving, quoted, and nothing else.", "ending": "turn", "weight": 4},

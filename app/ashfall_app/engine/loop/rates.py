@@ -91,7 +91,7 @@ def _by_target(save: Save, rules: Rules) -> dict[object, list[tuple[int, Modifie
     return _BY_TARGET.get(save, rules, build)
 
 
-_LINES: PartsMemo[dict[tuple[RateRef | CardId, int, Run], Explanation]] = PartsMemo(8)
+_LINES: PartsMemo[dict[tuple[RateRef | CardId, int, Run], Explanation]] = PartsMemo(64)
 _MAX_LINES = 4096
 """Lines kept under one stack before they are dropped."""
 

@@ -20,6 +20,7 @@ chapter once and week one not at all; where the chapter's own end is saved under
 and not played (`own_end`), and the chapter-saves link job that keeps it replays the chapter against it; `played` is the same
 chain from the start, which the saved ends are written from."""
 import copy
+import gc
 from collections.abc import Callable
 from functools import cache
 from importlib import import_module
@@ -83,7 +84,15 @@ def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
     kept = [p.rules, *p.lines, *p.decided, *(x for moment in p.history for x in moment)]
     q = copy.deepcopy(p, {id(x): x for x in kept})
     q.laters = laters
-    q.play_on()
+    # A play makes no reference cycles (the collector found none in whenever's fortythree or thirtynine), so its
+    # passes over the play's young saves are all cost: about a tenth of a late chapter.
+    collecting = gc.isenabled()
+    gc.disable()
+    try:
+        q.play_on()
+    finally:
+        if collecting:
+            gc.enable()
     return q
 
 

@@ -68,7 +68,7 @@ def _fought(a: StandingDef, ref: RateRef) -> int:
     return sum(x.quantity for x in amounts if x.store == ref.store) * a.fight.per_hour
 
 
-_AIMED: PartsMemo[dict[Target, tuple[Modifier, ...]]] = PartsMemo(8)
+_AIMED: PartsMemo[dict[Target, tuple[Modifier, ...]]] = PartsMemo(64)
 """The effective stack's entries by what they aim at, in stack order: a function of the stack alone."""
 _AMOUNTS: PartsMemo[dict[tuple[RateRef, tuple[Modifier, ...]], int]] = PartsMemo()
 """A lump's amount by its line and the entries aimed at it, kept while the rules are the same: a stack that changes
@@ -147,7 +147,7 @@ class LumpTerms:
         return found
 
 
-_TERMS: PartsMemo[LumpTerms] = PartsMemo(8)
+_TERMS: PartsMemo[LumpTerms] = PartsMemo(64)
 
 
 def lump_terms(save: Save, rules: Rules) -> LumpTerms:
