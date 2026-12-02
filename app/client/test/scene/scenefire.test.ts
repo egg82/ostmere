@@ -27,7 +27,7 @@ const manifest: SceneManifest = {
   layers: [{ id: "firelight", src: "f.png", x: 0, y: 0, when: "always", blend: "screen", ungraded: true, flicker: 0.3 }],
 };
 const visible = fakeCanvas(true);
-const scene = new Scene(visible, manifest, "http://x/", 1);
+const scene = new Scene(visible, manifest, "http://x/", 1, new Map());
 await scene.loaded;
 
 function run(seconds: number): { alphas: number[]; presents: number } {

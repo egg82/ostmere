@@ -50,6 +50,7 @@ from draw import night
 from cast import give_way
 from cast.player_layers import AWAY, BUILDS, SNARE, player_layers
 from cast import people_day
+from cast import player_away
 from cast import people_hall
 from cast import people_layers
 from frame.lights import day_lights
@@ -71,7 +72,7 @@ def layers(rng: random.Random) -> list[Layer]:
     walls = ruin().getchannel("A")
     every = people_layers.step_aside([*_ground_layers(rng, walls), *player_layers(), *_people_layers(walls),
                                       *people_layers.people_layers(walls), *light_layers()])
-    return d50.end_the_still(builds.retire(people_hall.at_home(give_way.step_aside_late(people_day.at_work(every)))))
+    return player_away.step_away(d50.end_the_still(builds.retire(people_hall.at_home(give_way.step_aside_late(people_day.at_work(every))))))
 
 
 def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
