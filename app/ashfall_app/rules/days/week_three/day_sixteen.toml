@@ -116,11 +116,12 @@ id = "n_road_found"
 entry = "e_old_road"
 gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "road_marked", value = 1 }
 
-# The road's bed cleared of ash, ahead of the stretches laid on it.
+# The road's bed cleared of ash, ahead of the stretches laid on it. It holds five stretches, so a night or a workday
+# away banks stretches to lay on the return instead of losing the clearing at the cap.
 [[stores]]
 id = "cleared"
 label_key = "store_cleared"
-cap_items = 24
+cap_items = 60
 
 [[cards]]
 id = "shovel_road"

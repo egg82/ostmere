@@ -29,6 +29,8 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from tools.saves_plan import FIXED_ROUTES
+
 TABLE = Path(__file__).with_name("ci_costs.json")
 WORKFLOWS = ("ci.yml", "nightly.yml")
 WANTED = 3
@@ -51,7 +53,8 @@ def gh_cli(args: list[str]) -> str:
 
 def parse(log: str) -> dict[Key, int]:
     """The cost of each end, rebased save and reading a job's log reports, in whole seconds rounded up (the highest if a key
-    repeats), and each chapter's heavy-step count its readings spans report. A reading line with no `index=` (logged before
+    repeats), and each chapter's heavy-step count its readings spans report. An end of a route in `FIXED_ROUTES` is left out,
+    since the table plans no link for it. A reading line with no `index=` (logged before
     it was) is not placed in the table and is left out."""
     found: dict[Key, int] = {}
     for line in log.splitlines():
@@ -65,6 +68,8 @@ def parse(log: str) -> dict[Key, int]:
         if "cpu_s" not in fields:
             continue
         if kind in ("player", "recheck"):
+            if fields["route"] in FIXED_ROUTES:
+                continue
             key: Key = ("ends", fields["route"], fields["chapter"])
         elif kind == "rebased":
             key = ("rebased", fields["chapter"])
