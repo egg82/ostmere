@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from tools.ci_pieces import fold, pieces_rows
 from tools.saves_plan import FIXED_ROUTES
 
 TABLE = Path(__file__).with_name("ci_costs.json")
@@ -37,10 +38,10 @@ WANTED = 3
 MEASURED = ("max over the last three full runs (every planned save job ran) of the per-chapter cpu_s the chapter_saves jobs "
             "log; refreshed by tools/ci_costs.py")
 PLANNED = re.compile(r"event=saves_plan\.job part=(\S+)")
-LINE = re.compile(r"event=chapter_saves\.(player|recheck|rebased|readings|reading)\s(.*)")
+LINE = re.compile(r"event=chapter_saves\.(player|recheck|rebased|readings|reading|piece)\s(.*)")
 Key = tuple[Any, ...]
-"""("ends", route, chapter), ("rebased", chapter) or ("readings", chapter, step index); ("heavy", chapter) holds the
-chapter's heavy-step count, not a cost."""
+"""("ends", route, chapter), ("rebased", chapter), ("readings", chapter, step index) or ("pieces", route, chapter, i, n),
+a piece but the last of an end played in pieces; ("heavy", chapter) holds the chapter's heavy-step count, not a cost."""
 Gh = Callable[[list[str]], str]
 
 
@@ -67,10 +68,12 @@ def parse(log: str) -> dict[Key, int]:
             continue
         if "cpu_s" not in fields:
             continue
-        if kind in ("player", "recheck"):
+        if kind == "piece":
+            key: Key = ("pieces", fields["route"], fields["chapter"], int(fields["piece"]), int(fields["of"]))
+        elif kind in ("player", "recheck"):
             if fields["route"] in FIXED_ROUTES:
                 continue
-            key: Key = ("ends", fields["route"], fields["chapter"])
+            key = ("ends", fields["route"], fields["chapter"])
         elif kind == "rebased":
             key = ("rebased", fields["chapter"])
         elif "index" in fields:
@@ -110,7 +113,7 @@ def table_keys(table: dict[str, Any]) -> list[Key]:
 
 def names(keys: list[Key]) -> str:
     """`keys` as logfmt text: ends and rebased saves one by one, a chapter's reading steps as index runs ("readings:eight:0-13")."""
-    out = [":".join(k) for k in keys if k[0] != "readings"]
+    out = [":".join(map(str, k)) for k in keys if k[0] != "readings"]
     steps: dict[str, list[int]] = {}
     for _, chapter, i in (k for k in keys if k[0] == "readings"):
         steps.setdefault(chapter, []).append(i)
@@ -157,10 +160,14 @@ def merge(table: dict[str, Any], measured: dict[Key, int], runs: list[int],
             new["ends"].setdefault(key[1], {})[key[2]] = seconds
         elif key[0] == "rebased":
             new["rebased"][key[1]] = seconds
+        elif key[0] == "pieces":
+            continue
         elif key[1] in new["readings"] and key[2] < len(new["readings"][key[1]]["steps_s"]):
             new["readings"][key[1]]["steps_s"][key[2]] = seconds
         else:
             unplaced.append(key)
+    for route, by in pieces_rows(measured).items():
+        new.setdefault("pieces", {}).setdefault(route, {}).update(by)
     new["measured"] = MEASURED
     new["source_runs"] = sorted(runs)
     new["unmeasured"] = unmeasured_row(new, table["unmeasured"]["basis"])
@@ -208,7 +215,7 @@ class GitHub:
 
 def read_run(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:
     """The worst cost of each key the run's successful chapter-save jobs log."""
-    return worst([parse(forge.log(j["id"])) for j in jobs if "chapter-saves" in j["name"] and j["conclusion"] == "success"])
+    return fold(worst([parse(forge.log(j["id"])) for j in jobs if "chapter-saves" in j["name"] and j["conclusion"] == "success"]))
 
 
 def collect(forge: GitHub, ids: list[int], scan: int) -> tuple[list[int], list[dict[Key, int]]]:
@@ -263,6 +270,8 @@ def lookup(table: dict[str, Any], key: Key) -> int | None:
         return table["ends"].get(key[1], {}).get(key[2])
     if key[0] == "rebased":
         return table["rebased"].get(key[1])
+    if key[0] == "pieces":
+        return None
     steps = table["readings"].get(key[1], {}).get("steps_s", [])
     return steps[key[2]] if key[2] < len(steps) else None
 

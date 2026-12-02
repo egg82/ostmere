@@ -15,7 +15,6 @@ PULL_REQUEST = {"changes", "docs", "slice", "playthrough-slice", "playthrough-wh
                 "engine-bench", "pyright", "client", "app-image", "ci-ok"}
 FULL_RUN = {"playthrough", "playthrough-week-one", "playthrough-week-one-saved", "playthrough-week-two", "saves-plan",
             "chapter-saves", "chapter-saves-readings", "chapter-saves-readings-unread", "chapter-saves-rebased", "chapter-saves-unread",
-            "chapter-saves-unread-part",
             "turn-figures-eight", "publish-ends"} | {
     f"chapter-saves-link-{rank}" for rank in range(1, saves_plan.RANKS + 1)}
 MAIN_ONLY = {"release", "scene-art-drift"}

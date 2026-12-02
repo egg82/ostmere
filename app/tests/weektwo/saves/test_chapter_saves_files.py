@@ -114,56 +114,16 @@ def test_a_chapter_no_later_chapter_plays_on_from_is_unread_and_takes_the_routes
     assert unread(("week1", "one", "two"), {"one": "week1", "two": "one"}, saved) == {"two": ("a", "b")}
     last = keys.ORDER[-1]
     assert UNREAD == {last: SAVED[BEFORE[last]]} and last not in SAVED, "today the newest chapter's ends are the unread ones"
-    assert chapter_saves.UNREAD_PARTS and all(chapter_saves.chapters_of(frozenset({part})) == [last]
-                                              for part in chapter_saves.UNREAD_PARTS)
+    assert any(last in chapter_saves.chapters_of(frozenset({part})) for part in chapter_saves.LINKS), "a link writes it"
+    assert {f.name for f in chapter_saves.unread_files()} == {f"{last}-{n}.pickle.xz" for n in UNREAD[last]}
 
 
-class _End:
-    """A stand-in saved end: equal to any other, as the same play's end is (ends.differs)."""
-
-    def __init__(self) -> None:
-        self.landed = 1
-
-
-def test_the_unread_part_writes_the_ends_of_a_chapter_no_later_chapter_reads_and_a_rerun_rechecks_them(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """A planted chapter after the last, with no chapter playing on from it: the part still plays each route's end from the
-    end before and saves it, which the links (written from SAVED) never do; a rerun plays each again, compares it with the
-    end kept and rewrites nothing."""
+def test_prune_keeps_the_pieces_a_link_hands_to_the_next(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """A chapter played in pieces leaves its state under pieces/ for the next link; --prune runs between the write and the
+    upload, so it keeps that directory (publish-ends removes it before the cache is saved)."""
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
-    planted, last = "planted", keys.ORDER[-1]
-    found = unread((*keys.ORDER, planted), BEFORE | {planted: last}, SAVED | {last: ("typical", "sharp")})
-    monkeypatch.setattr(chapter_saves, "UNREAD_PARTS", {"unread-test": tuple((c, r) for c, names in found.items() for r in names)})
-
-    def key(chapter: str) -> str:
-        return chapter
-
-    def laters(chapter: str, name: str) -> tuple[()]:
-        return ()
-
-    monkeypatch.setattr(ends, "key", key)
-    monkeypatch.setitem(BEFORE, planted, last)
-    monkeypatch.setattr(chapter_saves, "laters", laters)
-    played: list[tuple[str, str]] = []
-
-    def load(chapter: str, name: str, later: object) -> object:
-        played.append((chapter, name))
-        return _End()
-
-    def play_on(p: object, later: object) -> object:
-        return p
-
-    monkeypatch.setattr(chapter_saves.ends, "load", load)
-    monkeypatch.setattr(chapter_saves, "play_on", play_on)
-    def dump(p: object) -> bytes:
-        return b"end"
-
-    monkeypatch.setattr(chapter_saves.ends, "dump", dump)
-    assert chapter_saves.write_unread("unread-test")
-    assert played == [(last, "typical"), (last, "sharp")]
-    assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
-    assert {f.name for f in chapter_saves.unread_files()} == {f"{planted}-typical.pickle.xz", f"{planted}-sharp.pickle.xz"}
-    played.clear()
-    assert chapter_saves.write_unread("unread-test")
-    assert played == [(last, "typical"), (planted, "typical"), (last, "sharp"), (planted, "sharp")]
-    assert [f.read_bytes() for f in chapter_saves.unread_files()] == [b"end", b"end"]
+    piece = chapter_saves.piece_path("eight", "typical", 1, 2)
+    chapter_saves.put(piece, b"x")
+    assert piece.parent.parent == tmp_path and piece.parent.name == chapter_saves.PIECES
+    assert ends.key("eight") in piece.name and piece.name.endswith("-1of2.pickle.xz")
+    assert chapter_saves.prune(tmp_path) == [] and piece.exists()
