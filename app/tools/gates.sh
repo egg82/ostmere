@@ -33,6 +33,7 @@ PYTEST_GATES=(
   app/tests/scene/test_scene_people.py
   app/tests/scene/test_scene_sites.py
   app/tests/scene/test_scene_day.py
+  app/tests/scene/test_scene_player_away.py
   app/tests/scene/test_scene_lodging.py
   app/tests/tools/test_ci_budget.py
 )

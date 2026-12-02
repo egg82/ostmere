@@ -19,6 +19,8 @@ check them.
    - A person's lane carries `by_day`: the card of theirs or their crew's whose site they stand at while idle by day,
      or `at_fire` or `off_scene` and why (gated: `app/tests/scene/test_scene_day.py`; a lane with none fails). A card named there needs a layer `site`, and the scene's table (`tools/scene/cast/people_day.py`) names the same
      layer.
+   - A hands card worked anywhere but at the camp fire is listed in `AWAY` in `tools/scene/cast/player_away.py`, so the player leaves the fire
+     while it runs (gated: `app/tests/scene/test_scene_player_away.py`).
    - **Not gated:** when you remove or rename a card, store or group id, grep `tools/scene/` (poses, layers,
      conditions), lessons, journal subjects and aims for it. A folded crew's card stayed in a pose condition once.
    - Render new scene states headless by day and night and look at them.
