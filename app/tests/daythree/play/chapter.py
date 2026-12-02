@@ -10,6 +10,7 @@ from typing import NamedTuple
 
 from ashfall_app.engine import AnswerId, CardId, ChipId, OfferId, Order, Rules, Save, StoreId, Unlock, UnlockKind, View
 from ashfall_app.engine.loop.work import completions
+from tests.dayone.player.beats import held_unlocks
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import Chapter
 
@@ -55,18 +56,6 @@ def fired_ids(save: Save, rules: Rules) -> frozenset[str]:
         return _FIRED[0][2]
     found = frozenset(t.id for t, f in zip(rules.triggers, save.fired) if f)
     _FIRED[:] = [(save.fired, rules, found)]
-    return found
-
-
-_HELD: list[tuple[tuple[Unlock, ...], frozenset[Unlock]]] = []
-
-
-def held_unlocks(save: Save) -> frozenset[Unlock]:
-    """save.unlocked as a set, kept while it is the same tuple: every chapter's Landings reads it off each save."""
-    if _HELD and _HELD[0][0] is save.unlocked:
-        return _HELD[0][1]
-    found = frozenset(save.unlocked)
-    _HELD[:] = [(save.unlocked, found)]
     return found
 
 

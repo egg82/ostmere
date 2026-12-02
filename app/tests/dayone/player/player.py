@@ -44,6 +44,10 @@ class VisitRecord:
 Stage = tuple[CardId, int]
 """A card and the number of the completion that finished one of its stages."""
 
+_SEEN: list[tuple[tuple[Unlock, ...], dict[Unlock, int]]] = []
+"""The unlock tuple a player's unlocked_at last took in, with that dict: an absence's saves mostly carry the same tuple,
+and every unlock in it is already there."""
+
 
 @dataclass
 class DayOnePlayer(AfterEndPlayer):
@@ -165,8 +169,10 @@ class DayOnePlayer(AfterEndPlayer):
     # ---------- recording ----------
 
     def _landings(self, save: Save) -> None:
-        for u in save.unlocked:
-            self.unlocked_at.setdefault(u, save.time)
+        if not (_SEEN and _SEEN[0][0] is save.unlocked and _SEEN[0][1] is self.unlocked_at):
+            for u in save.unlocked:
+                self.unlocked_at.setdefault(u, save.time)
+            _SEEN[:] = [(save.unlocked, self.unlocked_at)]
         for card, cap in self._staged:
             for n in range(1, min(completions(save, self.rules, card), cap) + 1):
                 self.stage_at.setdefault((card, n), save.time)

@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from ashfall_app.engine import BP, CardId, Rules, Save
+from ashfall_app.engine import BP, CardId, Rules, Save, Unlock
 
 BEATS_YAML = Path(__file__).resolve().parents[4] / "content" / "beats.yaml"
 TRIGGERED = {"H1": "t_night", "H2": "t_morning", "H6": "t_first_smoke", "H7": "t_prints"}
@@ -25,6 +25,18 @@ def landed(save: Save, rules: Rules) -> set[str]:
     work = {c.card: c.work.start_value for c in save.cards}
     done = {c for c in set(STEPS.values()) if CardId(c) in work and work[CardId(c)] >= _unit(rules, CardId(c))}
     return {b for b, t in TRIGGERED.items() if t in fired} | {b for b, c in STEPS.items() if c in done}
+
+
+_HELD: list[tuple[tuple[Unlock, ...], frozenset[Unlock]]] = []
+
+
+def held_unlocks(save: Save) -> frozenset[Unlock]:
+    """save.unlocked as a set, kept while it is the same tuple: every chapter's landings read it off each save."""
+    if _HELD and _HELD[0][0] is save.unlocked:
+        return _HELD[0][1]
+    found = frozenset(save.unlocked)
+    _HELD[:] = [(save.unlocked, found)]
+    return found
 
 
 def _unit(rules: Rules, card: CardId) -> int:

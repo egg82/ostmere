@@ -6,7 +6,7 @@ from functools import cache
 from ashfall_app.engine import CardId, OfferId, Rules, Save, Unlock, UnlockKind
 from ashfall_app.engine.loop.work import completions
 from ashfall_app.rules.schema import DAY_ONE, DAY_TWO, OPENING, Opening, load_opening, to_rules
-from tests.dayone.player.beats import STORY as DAY_ONE_STORY, landed as day_one_landed
+from tests.dayone.player.beats import STORY as DAY_ONE_STORY, held_unlocks, landed as day_one_landed
 from tests.dayone.player.sinks import Chapter
 
 TRIGGERED = {"J2": ("t_night_2",), "J3": ("t_morning_3",), "B4": ("t_b4_went", "t_b4_she_went")}
@@ -52,7 +52,8 @@ def landed(save: Save, rules: Rules) -> set[str]:
     found = day_one_landed(save, rules)
     found |= {b for b, ts in TRIGGERED.items() if fired & set(ts)}
     found |= {b for b, cs in STEPS.items() if any(completions(save, rules, CardId(c)) > 0 for c in cs)}
-    found |= {b for b, o in OFFERS.items() if Unlock(UnlockKind.OFFER, o) in save.unlocked}
+    held = held_unlocks(save)
+    found |= {b for b, o in OFFERS.items() if Unlock(UnlockKind.OFFER, o) in held}
     return found
 
 
