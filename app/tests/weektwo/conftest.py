@@ -1,6 +1,6 @@
 """Week two's plays (routes.py) and what the verdicts read off them, built once per session in a fixture's setup (playthrough
 tests, which their CI job's timeout budgets): `eight_route` takes its route by indirect parametrization, `eight_counts` the typical
-route's per-visit counts (its heavy steps read first, a part to a setup, `week_part`), `eight_marks` its visits marked for the readout, `two_am_eight_run` the 2 AM replay pair;
+route's per-visit counts (its heavy steps read first, a part to a setup, `week_part`), `week_days_part` a part of a route's calendar days (counted ahead of the readouts, a part to a setup), `two_am_part` a part of a long 2 AM replay, `eight_marks` its visits marked for the readout, `two_am_eight_run` the 2 AM replay pair;
 the `nine_`, `eleven_`, `twelve_`, `fifteen_`, `sixteen_`, `eighteen_`, `nineteen_`, `twentytwo_`, `twentythree_` and
 `twentyfive_`, `twentyseven_`, `twentynine_`, `thirty_`, `thirtyone_`, `thirtythree_`, `thirtysix_`, `thirtyseven_`, `thirtyeight_`, `thirtynine_`, `fortythree_`, `fortyfour_`, `fortyfive_`, `fortysix_`, `fifty_`, `fiftyone_`, `fiftytwo_` and `fiftythree_` fixtures the same for days nine, eleven, twelve, fifteen, sixteen, eighteen, nineteen, twenty-two, twenty-three, twenty-five, twenty-seven, twenty-nine, thirty, thirty-one, thirty-three, thirty-six, thirty-seven, thirty-eight, thirty-nine, forty-three, forty-four, forty-five, forty-six, fifty, fifty-one, fifty-two and fifty-three, `twelve_cures`, `fifteen_cures`, `sixteen_cures`, `eighteen_cures`, `nineteen_cures`, `twentytwo_cures`, `twentythree_cures`, `twentyfive_cures`, `twentyseven_cures`, `twentynine_cures`, `thirty_cures`, `thirtyone_cures`, `thirtythree_cures`, `thirtysix_cures`, `thirtyseven_cures`, `thirtyeight_cures`, `thirtynine_cures`, `fortythree_cures`, `fortyfour_cures`, `fortyfive_cures`, `fortysix_cures`, `fifty_cures`, `fiftyone_cures`, `fiftytwo_cures` and `fiftythree_cures` the cures gate over typical's days twelve to fifty-three, `twelve_ladder` a route's ladder readout, `fifteen_worth` and `fifteen_stints` typical's worth readouts, and `rebased_eight`, `rebased_nine`, `rebased_eleven`, `rebased_twelve`, `rebased_fifteen`, `rebased_sixteen`, `rebased_eighteen`, `rebased_nineteen`, `rebased_twentytwo`, `rebased_twentythree`, `rebased_twentyfive`, `rebased_twentyseven`, `rebased_twentynine`, `rebased_thirty`, `rebased_thirtyone`, `rebased_thirtythree`, `rebased_thirtysix`, `rebased_thirtyseven`, `rebased_thirtyeight`, `rebased_thirtynine`, `rebased_fortythree`, `rebased_fortyfour`, `rebased_fortyfive`, `rebased_fortysix`, `rebased_fifty`, `rebased_fiftyone` and `rebased_fiftytwo` typical's
 saved day-eight end loaded under day nine, its day-nine end under day eleven, its day-eleven end under day twelve, its
@@ -41,7 +41,7 @@ from tests.weektwo.routes import (
 )
 
 EIGHT_PLAYS = frozenset({"eight_route", "eight_counts", "week_part", "two_am_eight_run", "nine_route", "nine_counts",
-                         "nine_marks", "eight_marks", "two_am_nine_run", "week_days", "rebased_eight", "eleven_route",
+                         "nine_marks", "eight_marks", "two_am_nine_run", "week_days", "week_days_part", "two_am_part", "rebased_eight", "eleven_route",
                          "eleven_counts", "two_am_eleven_run", "rebased_nine", "twelve_route",
                          "twelve_counts", "two_am_twelve_run", "rebased_eleven", "rebased_twelve",
                          "twelve_cures", "twelve_ladder", "eleven_marks", "twelve_marks", "rebased_inputs",
@@ -105,7 +105,7 @@ def played_first(item: pytest.Item) -> tuple[int, int]:
     part's setup is paid by a test of its own and not by whichever readout or cap-loss test happens to come first."""
     names = getattr(item, "fixturenames", ())
     uses = [i for i, fixture in enumerate(ROUTE_PLAYS) if fixture in names]
-    return (0, min(uses)) if uses else (1, 0) if "week_part" in names else (2, 0)
+    return (0, min(uses)) if uses else (1, 0) if {"week_part", "week_days_part", "two_am_part"} & set(names) else (2, 0)
 
 
 AFTER = {"rebased_eight": "nine", "rebased_nine": "eleven", "rebased_eleven": "twelve", "rebased_twelve": "twelve",
@@ -139,6 +139,10 @@ def play_of(item: pytest.Item) -> tuple[str, str] | None:
             return name.split("_")[0], params[name]
         if name == "week_days":
             return params[name]
+        if name == "week_days_part":
+            return params[name][:2]
+        if name == "two_am_part":
+            return params[name][0], "whenever"
         if name == "week_part":
             return params[name][0], "typical"
         if name == "rebased_inputs":
@@ -288,6 +292,21 @@ def week_days(request: pytest.FixtureRequest) -> tuple[DayTwoPlayer, list[Counte
     chapter, route = request.param
     p = verdicts.PLAYS[chapter](route)
     return p, verdicts.calendar_days(p)
+
+
+@pytest.fixture(scope="session")
+def week_days_part(request: pytest.FixtureRequest) -> int:
+    """How many days part k of one chapter's route's calendar days holds (verdicts.calendar_part), counted in setup
+    before the readouts that read them."""
+    chapter, route, k = request.param
+    return len(verdicts.calendar_part(verdicts.PLAYS[chapter](route), k))
+
+
+@pytest.fixture(scope="session")
+def two_am_part(request: pytest.FixtureRequest) -> tuple[Measured, Measured]:
+    """Part k of a chapter's 2 AM replay pair (verdicts.two_am_part), played in setup before the babysitter's check."""
+    chapter, k = request.param
+    return verdicts.two_am_part(chapter, k)
 
 
 @pytest.fixture(scope="session")
