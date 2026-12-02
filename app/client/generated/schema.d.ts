@@ -994,7 +994,8 @@ export interface components {
         };
         /**
          * CompletedCard
-         * @description An unlocked card at its cap: the Completed tab. It returns to View.cards if a cap is raised.
+         * @description An unlocked card at its cap, retired, or taking an empty one-time pool: the Completed tab. It returns to
+         *     View.cards if a cap is raised. A mix holding a card here for its pool alone is not greyed: its share goes to the rest.
          */
         CompletedCard: {
             /** Card */

@@ -32,6 +32,7 @@ from .world.finite_checks import check_finite_supply
 from .text.name_checks import check_names, without_slots
 from ..expand.phase_pays import check_phase_pays
 from ..prestige import check_phase_spans
+from .world.once_checks import check_one_time
 from .cards.order_checks import check_order_cards
 from ..refs import check_refs, fail, ids_by_kind, need, outcomes
 from ..groups import check_groups
@@ -84,6 +85,7 @@ def check_structure(o: "Opening") -> None:
     check_promises(o)
     check_fights(o)
     check_tallies(o)
+    check_one_time(o)
     check_stakes(o)
     check_upsides(o)
     check_clocks(o)

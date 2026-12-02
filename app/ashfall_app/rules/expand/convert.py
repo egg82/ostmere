@@ -33,7 +33,7 @@ def build_rules(o: "Opening") -> Rules:
     lifts = lifts_by_card(o.camp)
     promised = {a.id: a.outcome.queues for x in o.offers for a in x.answers}
     return Rules(
-        stores=tuple(StoreDef(StoreId(s.id), units(s.cap_items), units(s.initial_items)) for s in o.stores),
+        stores=tuple(StoreDef(StoreId(s.id), units(s.cap_items), units(s.initial_items), s.one_time) for s in o.stores),
         skills=tuple(SkillDef(SkillId(s.id)) for s in o.skills),
         standing=tuple(_standing(a) for a in o.standing),
         sides=tuple(SideDef(SideId(s.id), s.base) for s in o.sides),
