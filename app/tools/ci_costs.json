@@ -96,9 +96,6 @@
    "fifty": 597,
    "fiftyone": 597,
    "fiftytwo": 597
-  },
-  "babysitter": {
-   "week1": 163
   }
  },
  "rebased": {
@@ -552,8 +549,7 @@
   "ends": {
    "sharp": 489,
    "typical": 828,
-   "whenever": 898,
-   "babysitter": 204
+   "whenever": 898
   },
   "rebased": 723,
   "readings": {
