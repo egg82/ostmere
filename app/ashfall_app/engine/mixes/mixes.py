@@ -7,16 +7,15 @@ as a source (design/mixes/spent.txt, "SPENT"). A mix holding a completed card is
 "Greyed mix").
 """
 from dataclasses import dataclass
-from enum import Enum
 
 from ..core.errors import InvalidVerbError
-from ..core.ids import CardId, MixId
+from ..core.ids import CardId, Kind, MixId
 from ..core.units import BP
 
 MAX_MIXES = 64   # saved mixes in a save: SaveMix past it is InvalidVerbError (checks.check_mixes)
 
 
-class MixLayer(Enum):
+class MixLayer(Kind):
     """Whose time a mix's shares are shares of: the player's (HANDS) or each person's own, the person being the lane a
     card is on (TOWN). Read from a mix's cards, and for a mix with none from Mix.layer or the joins that make it
     (plan.mix_layer; design/mixes/towns-mix.txt, "THE TOWN'S MIX")."""

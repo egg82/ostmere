@@ -46,6 +46,14 @@ TOWN_PREFIX = "town:"
 """A MixId beginning so is the game's: only a join creates one (design/mixes/towns-mix.txt, "THE TOWN'S MIX", "Reserved ids")."""
 
 
+class Kind(Enum):
+    """An Enum hashed by identity, in C, which agrees with its equality since a member is a singleton. Enum's own
+    __hash__ is a Python call hashing the member's name, and these kinds sit in the keys of the engine's hottest dicts
+    (a line's RateRef and Run, an Unlock)."""
+
+    __hash__ = object.__hash__
+
+
 class IdKind(Enum):
     """The kinds of id a save's manifest declares (design/savefile/saves-across-releases.txt, "Manifest"); rebase drops each one the new rules lack.
     STANDING is a standing action's id (ActionId)."""
