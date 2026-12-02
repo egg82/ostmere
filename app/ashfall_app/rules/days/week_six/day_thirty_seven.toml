@@ -127,6 +127,7 @@ id = "post_rime"
 label_key = "store_post_rime"
 cap_items = 24
 hidden = true
+one_time = false
 
 [[standing]]
 id = "post_frost"

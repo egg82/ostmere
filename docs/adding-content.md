@@ -100,6 +100,11 @@ check them.
   an uncast lane has no `<role>_<lane>` feature, and the loader refuses it as unknown. Put those lanes in a second
   `[[town_cards]]` entry with the same id pattern and no such require (`{lane}_go_down` in `day_forty_four.toml`). The
   role's cast entry names those lanes in its own `lanes` field, which is what keeps another person from being cast.
+- A pool a card takes and no card makes (one a trigger, a standing action or a fight fills) states `one_time = true` or
+  `one_time = false` on its `[[stores]]` entry, and the loader refuses it unset; decide it from what fills it, never
+  by default. A pool filled once and never again is `true`: its cards move to Completed
+  once it is empty while mixes holding them run on. Never retire such a card by a trigger: a retired card greys every
+  hands mix holding it (`app/ashfall_app/rules/checks/world/once_checks.py`).
 - A work entry is a rate: "a quarter less time" is `amount_bp = 13333`, never 7500 (7500 is a quarter slower).
 - A new working is a `[[workings]]` row in its chapter (its axes; a declared cost must equal the computed one); a new
   kind pair or link is a row in `app/ashfall_app/rules/working_rules.toml`, never a hand-priced card.

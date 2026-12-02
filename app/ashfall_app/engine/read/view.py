@@ -28,6 +28,7 @@ from ..orders.plan import (
 )
 from ..mixes.groups import group_crew
 from ..mixes.mixruns import mix_entries, mix_gains, town_entries
+from ..mixes.spent import drawn_out
 from ..loop.rates import Running, contributions, lane_state, running, unlocked_standing
 from ..core.rules import Rules
 from ..validate.unlock_known import features
@@ -122,13 +123,13 @@ def view(save: Save, rules: Rules) -> View:
     unlocked_cards = [c for c in rules.cards
                       if is_unlocked(save, rules, Unlock(UnlockKind.CARD, c.id)) and not is_left(save, c.lane)]
     mixed = _mixed(save, rules)
+    drawn = drawn_out(save, rules)
+    done = {c.id for c in unlocked_cards if c.id in drawn or is_completed(save, rules, c.id)}
     return View(
         time=save.time, next_event=next_event(save, rules), ledger=ledger, skills=_skills(save, rules),
         standing=_standing(save, rules, now), lanes=lane_bars(save, rules),
-        cards=tuple(_card_view(save, rules, now, mixed, c) for c in unlocked_cards
-                    if not is_completed(save, rules, c.id)),
-        completed=tuple(CompletedCard(c.id, completions(save, rules, c.id)) for c in unlocked_cards
-                        if is_completed(save, rules, c.id)),
+        cards=tuple(_card_view(save, rules, now, mixed, c) for c in unlocked_cards if c.id not in done),
+        completed=tuple(CompletedCard(c.id, completions(save, rules, c.id)) for c in unlocked_cards if c.id in done),
         greyed_mixes=tuple(m.id for m in save.mixes if greyed(save, rules, m.id)),
         chips=shown_chips(save, rules), chips_seen=tuple(c.id for c, seen in zip(rules.chips, save.chips_seen) if seen),
         unlocked=_unlocked(save, rules), runs_out_at=_runs_out_at(save, rules, ledger),
