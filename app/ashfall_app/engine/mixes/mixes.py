@@ -81,7 +81,24 @@ def flatten_shares(mixes: tuple[Mix, ...], mix: MixId) -> tuple[CardShare, ...]:
 
     Compositional (design/core/core.txt, "Nested mix share"). Raises InvalidVerbError on an unknown mix id or a nesting cycle.
     """
-    return tuple(CardShare(a, s) for a, s in _flat({m.id: m for m in mixes}, mix, (), {}).items())
+    kept_mixes, kept = _flat_kept
+    if kept_mixes is not mixes:
+        kept = {}
+        _keep_flat(mixes, kept)
+    found = kept.get(mix)
+    if found is None:
+        found = kept[mix] = tuple(CardShare(a, s) for a, s in _flat({m.id: m for m in mixes}, mix, (), {}).items())
+    return found
+
+
+_flat_kept: tuple[tuple[Mix, ...] | None, dict[MixId, tuple[CardShare, ...]]] = (None, {})
+"""Each mix's flattening, kept while the save's mixes are the same tuple (the instants of an advance leave them so).
+core.memo's memos import the save, which imports this module, so the memo is this one pair, swapped whole."""
+
+
+def _keep_flat(mixes: tuple[Mix, ...], kept: dict[MixId, tuple[CardShare, ...]]) -> None:
+    global _flat_kept
+    _flat_kept = (mixes, kept)
 
 
 def _flat(by_id: dict[MixId, Mix], mix: MixId, path: tuple[MixId, ...],
