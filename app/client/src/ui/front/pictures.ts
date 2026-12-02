@@ -7,12 +7,13 @@ import { Scene, SCENE_MANIFEST } from "../../scene/scene";
 import { el } from "../dom";
 
 export class Pictures {
-  private constructor(private readonly found: { manifest: SceneManifest; base: string }, readonly quantityPerItem: number) {}
+  private constructor(private readonly found: { manifest: SceneManifest; base: string }, readonly quantityPerItem: number,
+    private readonly laneOf: ReadonlyMap<string, string>) {}
 
   /** Null when the scene art cannot be had: the front page then has dark frames where pictures would be. */
-  static async open(quantityPerItem: number): Promise<Pictures | null> {
+  static async open(quantityPerItem: number, laneOf: ReadonlyMap<string, string>): Promise<Pictures | null> {
     const found = await Scene.manifest(SCENE_MANIFEST);
-    return found ? new Pictures(found, quantityPerItem) : null;
+    return found ? new Pictures(found, quantityPerItem, laneOf) : null;
   }
 
   /** The game's Scene in `box`, which clips it: the caller crops it and hands it Views. */
@@ -21,7 +22,7 @@ export class Pictures {
     const canvas = el("canvas", "pic-art");
     inner.append(canvas);
     box.append(inner);
-    const scene = new Scene(canvas, this.found.manifest, this.found.base, this.quantityPerItem);
+    const scene = new Scene(canvas, this.found.manifest, this.found.base, this.quantityPerItem, this.laneOf);
     scene.setLight(daylight(hoursNow()));
     return scene;
   }

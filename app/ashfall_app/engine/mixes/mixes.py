@@ -7,16 +7,15 @@ as a source (design/mixes/spent.txt, "SPENT"). A mix holding a completed card is
 "Greyed mix").
 """
 from dataclasses import dataclass
-from enum import Enum
 
 from ..core.errors import InvalidVerbError
-from ..core.ids import CardId, MixId
+from ..core.ids import CardId, Kind, MixId
 from ..core.units import BP
 
 MAX_MIXES = 64   # saved mixes in a save: SaveMix past it is InvalidVerbError (checks.check_mixes)
 
 
-class MixLayer(Enum):
+class MixLayer(Kind):
     """Whose time a mix's shares are shares of: the player's (HANDS) or each person's own, the person being the lane a
     card is on (TOWN). Read from a mix's cards, and for a mix with none from Mix.layer or the joins that make it
     (plan.mix_layer; design/mixes/towns-mix.txt, "THE TOWN'S MIX")."""
@@ -82,7 +81,24 @@ def flatten_shares(mixes: tuple[Mix, ...], mix: MixId) -> tuple[CardShare, ...]:
 
     Compositional (design/core/core.txt, "Nested mix share"). Raises InvalidVerbError on an unknown mix id or a nesting cycle.
     """
-    return tuple(CardShare(a, s) for a, s in _flat({m.id: m for m in mixes}, mix, (), {}).items())
+    kept_mixes, kept = _flat_kept
+    if kept_mixes is not mixes:
+        kept = dict[MixId, tuple[CardShare, ...]]()
+        _keep_flat(mixes, kept)
+    found = kept.get(mix)
+    if found is None:
+        found = kept[mix] = tuple(CardShare(a, s) for a, s in _flat({m.id: m for m in mixes}, mix, (), {}).items())
+    return found
+
+
+_flat_kept: tuple[tuple[Mix, ...] | None, dict[MixId, tuple[CardShare, ...]]] = (None, {})
+"""Each mix's flattening, kept while the save's mixes are the same tuple (the instants of an advance leave them so).
+core.memo's memos import the save, which imports this module, so the memo is this one pair, swapped whole."""
+
+
+def _keep_flat(mixes: tuple[Mix, ...], kept: dict[MixId, tuple[CardShare, ...]]) -> None:
+    global _flat_kept
+    _flat_kept = (mixes, kept)
 
 
 def _flat(by_id: dict[MixId, Mix], mix: MixId, path: tuple[MixId, ...],
