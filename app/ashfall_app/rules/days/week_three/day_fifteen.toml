@@ -62,23 +62,6 @@ work_s = 1200
 inputs = [{ store = "ruin_beams", items = 1 }]
 outcome = { stores = [{ store = "beams", items = 1 }] }
 
-# The ruin empty, pull_beams and its copies are out of play (a pool nothing refills). A level, not a step: a save whose pool
-# is already empty gets it too.
-[[triggers]]
-id = "t_beams_spent"
-when = { test = "at_most", subject_kind = "store", id = "ruin_beams", value = 0 }
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "pull_beams", value = 1 }]
-[triggers.outcome]
-unlocks = [
-  { unlock_kind = "retired", id = "pull_beams" },
-  { unlock_kind = "retired", id = "n1_pull_beams" },
-  { unlock_kind = "retired", id = "n2_pull_beams" },
-  { unlock_kind = "retired", id = "n3_pull_beams" },
-  { unlock_kind = "retired", id = "n5_pull_beams" },
-  { unlock_kind = "retired", id = "n6_pull_beams" },
-  { unlock_kind = "retired", id = "n7_pull_beams" },
-]
-
 [[triggers]]
 id = "t_town_beams"
 when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "pull_beams", value = 1 }

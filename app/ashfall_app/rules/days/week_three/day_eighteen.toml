@@ -438,21 +438,6 @@ when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered",
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "peg_flaps", value = 1 }]
 outcome = { unlocks = [{ unlock_kind = "card", id = "n8_peg_flaps" }, { unlock_kind = "card", id = "n9_peg_flaps" }, { unlock_kind = "card", id = "n10_peg_flaps" }] }
 
-# The ruin empty, the copies this chapter brings are out of play with pull_beams (day_fifteen.toml, t_beams_spent).
-[[triggers]]
-id = "t_beams_spent_more"
-when = { test = "at_most", subject_kind = "store", id = "ruin_beams", value = 0 }
-requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "pull_beams", value = 1 }]
-[triggers.outcome]
-unlocks = [
-  { unlock_kind = "retired", id = "n8_pull_beams" },
-  { unlock_kind = "retired", id = "n9_pull_beams" },
-  { unlock_kind = "retired", id = "n10_pull_beams" },
-  { unlock_kind = "retired", id = "n11_pull_beams" },
-  { unlock_kind = "retired", id = "n12_pull_beams" },
-  { unlock_kind = "retired", id = "g_field_pull_beams" },
-]
-
 [[triggers]]
 id = "t_choir_pull_beams"
 when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "answered", id = "o_choir", value = 1 }
