@@ -83,6 +83,13 @@ def test_a_links_log_gives_each_end_by_route_and_chapter_rounded_up():
                      [("week1", 49), ("eight", 19), ("nine", 17), ("eleven", 17), ("twelve", 106), ("fifteen", 63), ("sixteen", 61)]}
 
 
+def test_an_end_of_a_route_the_workflows_own_job_writes_is_not_measured():
+    """The chapter-saves job's babysitter play logs its week-one end as a link's would, but the table plans no link for it."""
+    line = "2026-11-26T17:37:00.2178711Z event=chapter_saves.player chapter=week1 route=babysitter bytes=1 cpu_s=162.1"
+    assert saves_plan.FIXED_ROUTES == ("babysitter",)
+    assert ci_costs.parse(line) == {} and ci_costs.parse(line.replace("babysitter", "sharp")) == {("ends", "sharp", "week1"): 163}
+
+
 def test_a_rebased_log_gives_each_chapter():
     assert ci_costs.parse(log(REBASED)) == {("rebased", "eight"): 19, ("rebased", "nine"): 31, ("rebased", "eleven"): 37,
                                             ("rebased", "twelve"): 60}
@@ -197,7 +204,7 @@ def problems_of(table: dict[str, Any], chains: dict[str, list[str]], reb: list[s
 
 def test_a_cost_jump_in_the_table_is_what_saves_plans_check_reports(tmp_path: Path):
     path = table_copy(tmp_path)
-    log_text = f"event=chapter_saves.player chapter=eight route=typical cpu_s={saves_plan.TARGET_S + 100}.0\n"
+    log_text = f"event=chapter_saves.player chapter=eight route=typical cpu_s={saves_plan.LONE_MAX_S + 100}.0\n"
     assert ci_costs.refresh(ci_costs.GitHub("o/r", Stub({LINK1: log_text})), [RUN], 40, path) == 0
     _, chains, reb, reads = today_inputs()
     found = problems_of(saves_plan.load(path), chains, reb, reads)

@@ -650,6 +650,16 @@ source = { source_kind = "lane", id = "n42", way = "joined" }
 first = { keys = ["j_fog_first"] }
 catchup = { keys = ["j_fog_catchup"] }
 
+# ---------- the map ----------
+
+# W14 turns the post's stamp cold (it keeps its kind, dimmed); B33 gives the town a stamp.
+[place_stamps]
+p_warm_patch = [{ kind = "fort", after = { unlock_kind = "feature", id = "post_cold" }, cold = true }]
+
+[[town_stamps]]
+kind = "abbey"
+after = { unlock_kind = "feature", id = "script_read" }
+
 # ---------- features ----------
 
 [[features]]
@@ -798,14 +808,14 @@ l_j_post_wall_yes = "you carry charwood and mud out to the post."
 l_j_post_wall_no = "Lucy goes to find someone with a bucket."
 l_echo_j_post_wall_no = "someone daubed the post's walls."
 c_post_wall = "Daub the post's walls"
-up_post_wall = "the post's walls stopped against the cold"
+up_post_wall = "the post's walls sealed against the cold"
 l_post_wall = "the post is daubed thick, every gap stopped."
 l_book_21 = "{n13}'s book: fog on the low ground. i can't see the stream."
 l_book_22 = "{n13}'s book: the fog stopped at the gate. i went out in it."
 l_book_23 = "{n13}'s book: fog all day. i stayed in. someone says i didn't."
 aim_keep_post = "keep the post going."
 e_seal_title = "The marks read"
-n_seal_1 = "the scribe read the marks on the wrist: the Hollow, then \"kee-el\", which nobody knew. {n13}'s wrist read a place nobody knew, then \"kee-el\""
+n_seal_1 = "the scribe read the marks on my wrist: the Hollow, then \"kee-el\", which nobody knew. {n13}'s wrist read a place nobody knew, then \"kee-el\""
 e_owl_title = "The owl"
 n_owl_1 = "an owl the height of a man sat on the hall's ridge at dusk, its face a dish turned to the yard. it left without a sound"
 n_day_b33 = "had the marks on my wrist read in the new room. the Hollow, and a word nobody knows"

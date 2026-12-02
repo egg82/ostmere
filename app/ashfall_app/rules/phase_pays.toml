@@ -152,7 +152,7 @@ pays_pf_arc = "a steadier hand, {pct} arcana speed"
 l_pf_arc_a = "your hand sits steady on the stone. less is burned, and the wood lasts."
 l_pf_arc_b = "you learn how the stone takes heat. you spend less wood on it."
 l_pf_arc_c = "the stone answers sooner now. you set a little wood by."
-l_pf_arc_d = "you stop forcing it. the work uses less, and you keep the rest."
+l_pf_arc_d = "you stop forcing the stone. the work uses less wood, and you keep the rest."
 
 pays_pf_melee = "a quicker strike, {pct} hunting speed"
 l_pf_melee_a = "your strike lands where you meant it. the meat is clean to smoke."

@@ -29,6 +29,12 @@ RANKS = 25
 """The links of a route the workflow has jobs for (one `chapter-saves-link-k` job each)."""
 LINK_LOAD_S = 20
 """A link after the first first loads the saved end before it; a table figure measured mid-link does not include that."""
+LONE_MAX_S = CAP_MIN * 60 // 2
+"""A job of one chapter (or one reading span) cannot be packed smaller, so it may pass TARGET_S by what its own overhead adds,
+up to half the cap: the worst-of-three table already stands for a bad run, and a chapter this dear is the thing to speed up."""
+FIXED_ROUTES = ("babysitter",)
+"""Routes the workflow's own `chapter-saves` job writes (its matrix names the part): they have no row in the table, so no link is
+planned for them (tools/ci_costs.py leaves their logged costs out)."""
 TABLE = Path(__file__).with_name("ci_costs.json")
 
 Span = tuple[str, int, int | None]
@@ -76,6 +82,11 @@ class Plan:
 
     def ranks(self) -> int:
         return max((link.rank for link in self.links), default=0)
+
+    def lone(self) -> set[str]:
+        """The parts that hold one chapter or one reading span: a plan cannot cut them smaller."""
+        return {j.part for j in (*self.links, *self.rebased) if len(j.chapters) == 1} | \
+            {r.part for r in (*self.readings, *self.readings_unread) if len(r.spans) == 1}
 
 
 def load(path: Path = TABLE) -> dict[str, Any]:
@@ -191,7 +202,9 @@ def matrix(p: Plan) -> dict[str, Any]:
 
 
 def problems(p: Plan) -> list[str]:
-    found = [f"{part} is predicted {math.ceil(s / 60)} min, over the {TARGET_S // 60} min target" for part, s in p.jobs() if s > TARGET_S]
+    lone = p.lone()
+    found = [f"{part} is predicted {math.ceil(s / 60)} min, over the {TARGET_S // 60} min target" for part, s in p.jobs()
+             if s > (LONE_MAX_S if part in lone else TARGET_S)]
     if p.ranks() > RANKS:
         found.append(f"the chains need {p.ranks()} links, the workflow has {RANKS} ranks: add a chapter-saves-link job")
     return found
