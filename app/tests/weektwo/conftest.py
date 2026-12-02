@@ -20,7 +20,7 @@ from tests.daytwo.checks import checks as checks2
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured
-from tests.weektwo import ends, rebased, verdicts
+from tests.weektwo import ends, keys, rebased, verdicts
 from tests.plays import mark_plays
 from tools import weektwo_shards as shards
 from tests.dayone.fights import cures
@@ -209,6 +209,14 @@ def pytest_runtest_call(item: pytest.Item) -> Generator[None, None, None]:
         return (yield)
     finally:
         routes.hidden_play_in = None
+
+
+@pytest.fixture(scope="session", autouse=True)
+def chapter_keys_hashed() -> None:
+    """Every chapter's key hashed in a fixture of its own (it builds the rules through each chapter's last day, keys.shapes):
+    the first test to read a key is not charged it, and only a fixture that is not a play is guarded apart from the test
+    (tests/time_gate.py)."""
+    keys.key(keys.ORDER[-1])
 
 
 @pytest.fixture(scope="session")
