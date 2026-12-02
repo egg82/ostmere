@@ -31,12 +31,17 @@ class Landings:
     def _triggers(self) -> tuple[tuple[str, frozenset[str]], ...]:
         return tuple((b, frozenset(ts)) for b, ts in self.triggered.items())
 
+    @cached_property
+    def _offers(self) -> tuple[tuple[str, Unlock], ...]:
+        return tuple((b, Unlock(UnlockKind.OFFER, o)) for b, o in self.offers.items())
+
     def of(self, save: Save, rules: Rules) -> set[str]:
         fired = fired_ids(save, rules)
         found = {b for b, ts in self._triggers if not fired.isdisjoint(ts)}
         found |= {b for b, cs in self.steps.items() if any(completions(save, rules, CardId(c)) > 0 for c in cs)}
         found |= {b for b, (c, n) in self.stages.items() if completions(save, rules, CardId(c)) >= n}
-        found |= {b for b, o in self.offers.items() if Unlock(UnlockKind.OFFER, o) in save.unlocked}
+        held = held_unlocks(save)
+        found |= {b for b, u in self._offers if u in held}
         return found
 
 
@@ -50,6 +55,18 @@ def fired_ids(save: Save, rules: Rules) -> frozenset[str]:
         return _FIRED[0][2]
     found = frozenset(t.id for t, f in zip(rules.triggers, save.fired) if f)
     _FIRED[:] = [(save.fired, rules, found)]
+    return found
+
+
+_HELD: list[tuple[tuple[Unlock, ...], frozenset[Unlock]]] = []
+
+
+def held_unlocks(save: Save) -> frozenset[Unlock]:
+    """save.unlocked as a set, kept while it is the same tuple: every chapter's Landings reads it off each save."""
+    if _HELD and _HELD[0][0] is save.unlocked:
+        return _HELD[0][1]
+    found = frozenset(save.unlocked)
+    _HELD[:] = [(save.unlocked, found)]
     return found
 
 
