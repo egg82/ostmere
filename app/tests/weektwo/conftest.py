@@ -11,18 +11,21 @@ route's calendar days (counted ahead of the readouts, a part to a setup) and `tw
 `twelve_ladder` a route's ladder readout,
 `fifteen_worth` and `fifteen_stints` typical's worth readouts, `rebased_inputs` a saved rebased save's stamped inputs
 beside today's (ends.py). A test reading one is marked playthrough."""
+import os
 from collections import Counter
 from collections.abc import Callable, Generator
 from functools import cache
 
 import pytest
 
+from tests import memo
 from tests.daythree.counters import counters
 from tests.daytwo.checks import checks as checks2
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured
 from tests.weektwo import ends, keys, rebased, verdicts
+from tests.weektwo.keying import snapshot
 from tests.plays import mark_plays
 from tools import weektwo_shards as shards
 from tests.dayone.fights import cures
@@ -218,11 +221,18 @@ def pytest_runtest_call(item: pytest.Item) -> Generator[None, None, None]:
 
 
 @pytest.fixture(scope="session", autouse=True)
-def chapter_keys_hashed() -> None:
+def chapter_keys_hashed(tmp_path_factory: pytest.TempPathFactory) -> Generator[None, None, None]:
     """Every chapter's key hashed in a fixture of its own (it builds the rules through each chapter's last day, keys.shapes):
     the first test to read a key is not charged it, and only a fixture that is not a play is guarded apart from the test
-    (tests/time_gate.py)."""
-    keys.key(keys.ORDER[-1])
+    (tests/time_gate.py). What it hashes and loads is kept for the processes a test starts in a copy of the tree, which
+    would hash the same files and build the same rules again (tests/weektwo/keying/snapshot.py)."""
+    os.environ[memo.MEMO_ENV] = str(tmp_path_factory.mktemp("memo"))
+    keys.clear()
+    with snapshot.remembering():
+        keys.key(keys.ORDER[-1])
+        keys.checks()
+    yield
+    del os.environ[memo.MEMO_ENV]
 
 
 @pytest.fixture(scope="session")
