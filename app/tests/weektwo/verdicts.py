@@ -6,7 +6,6 @@ between its visits opens, and each calendar day's arrivals; the same for days ni
 week three's first, which plays on from day twelve's end. Each takes day eight unless given another chapter. Ids
 and numbers only (CLAUDE.md, "Never spoil the owner")."""
 import os
-from math import isqrt
 from collections import Counter
 from collections.abc import Callable
 from functools import cache, partial
@@ -132,34 +131,10 @@ WEEK_ONE_DAYS = 6
 """The whole calendar days week one's plays end inside (they end at about 6.93 days); week one's verdict holds those."""
 
 
-DAY_PARTS = 4
-"""How many parts a route's calendar days are counted in (`calendar_part`): a late chapter's whole count is past one
-test's timeout, so a part is paid by a setup of its own (tests/weektwo/conftest.py `week_days_part`)."""
-_parts: dict[tuple[int, int], tuple[DayTwoPlayer, list[Counter[str]]]] = {}
-"""Each part counted, by the player's identity (the session's plays are cached, so one play is one object) and part."""
-
-
-def calendar_part(p: DayTwoPlayer, k: int) -> list[Counter[str]]:
-    """Part `k` of `calendar_days`, counted once per play: each day is counted from the play's saves at its two edges
-    alone (daily.day_counts), so the parts are independent and together are the whole count. A later day costs more
-    (a late save advances through more events), so part k ends at sqrt((k + 1) / DAY_PARTS) of the days: on day
-    fifty-two's whenever play an even split left two thirds of the cost in the last part."""
-    if (id(p), k) not in _parts:
-        days = daily.whole_days(p, p.visits[-1].end) - WEEK_ONE_DAYS
-        a, b = (WEEK_ONE_DAYS + isqrt(days * days * i // DAY_PARTS) for i in (k, k + 1))
-        _parts[id(p), k] = p, daily.day_counts(p.rules, p.history, p.lines, p.history[0][0].time + a * daily.DAY_S, b - a,
-                                               c3.opening3())
-    return _parts[id(p), k][1]
-
-
-def calendar_days(p: DayTwoPlayer) -> list[Counter[str]]:
-    """The arrivals by kind of each whole calendar day after week one's the route was played through (dayone/daily.py)."""
-    return [day for k in range(DAY_PARTS) for day in calendar_part(p, k)]
-
-
 def chapter_days(chapter: str, name: str, p: DayTwoPlayer) -> list[Counter[str]]:
-    """calendar_days of `p`, route `name`'s play through `chapter`, with the days settled at the saved end it played on
-    from read from beside that end (ends.saved_days), not counted again: a chapter counts only the days its own play adds."""
+    """The arrivals by kind of each whole calendar day after week one's that `p`, route `name`'s play through `chapter`,
+    was played through (dayone/daily.py), with the days settled at the saved end it played on from read from beside that
+    end (ends.saved_days), not counted again: a chapter counts only the days its own play adds."""
     before = routes.BEFORE[chapter]
     have = ends.saved_days(before, name) if name in routes.SAVED[before] else []
     return counted_days(p, daily.whole_days(p, p.visits[-1].end), have)[WEEK_ONE_DAYS:]
