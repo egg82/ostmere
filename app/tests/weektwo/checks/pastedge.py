@@ -3,8 +3,28 @@ its own: slice k's end is played on from slice k-1's, which is played first when
 read alone covers the same ground and never starts from the save."""
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import cache
 
-from ashfall_app.engine import Save
+from ashfall_app.engine import Rules, Save, TriggerId
+from ashfall_app.rules.schema import load_opening
+
+PAST_EDGE_S = 3 * 24 * 3600
+"""How long past the edge chapter's end the edge check plays on with nobody deciding."""
+EDGE_SLICES = 3
+"""The edge check's span in slices, one test each: the whole span in one test outran pytest's ceiling on CI."""
+
+
+@cache
+def told() -> frozenset[TriggerId]:
+    """The content's triggers whose outcome tells a moment (a story line)."""
+    o = load_opening()
+    return frozenset(TriggerId(t.id) for t in o.triggers if any(o.line_kinds.get(k) == "story" for k in t.outcome.line_keys))
+
+
+def told_between(before: Save, after: Save, rules: Rules) -> set[str]:
+    """The triggers that tell a moment, fired between two saves of one play under `rules`."""
+    ids = [t.id for t in rules.triggers]
+    return {str(i) for i, a, b in zip(ids, before.fired, after.fired) if b and not a and i in told()}
 
 
 @dataclass

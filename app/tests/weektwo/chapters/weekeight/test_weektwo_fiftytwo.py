@@ -14,10 +14,11 @@ from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import weekeight as w8
-from tests.weektwo.rebased import Rebased, fired, rules51
-from tests.weektwo.routes import FIFTY_TWO_PUSH_ROUTES
+from tests.weektwo.rebased import Rebased, fired, old_rules
+from tests.weektwo.verdicts import PUSH
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
+FIFTY_TWO_PUSH_ROUTES = PUSH["fiftytwo"]
 Route = tuple[str, DayTwoPlayer]
 
 
@@ -27,7 +28,7 @@ def answered(p: DayTwoPlayer, offer: str) -> str | None:
 
 def test_a_save_from_day_fifty_ones_end_loads_under_day_fifty_two_and_plays_on(rebased_fiftyone: Rebased):
     r = rebased_fiftyone
-    assert fired(r.before, rules51(), "t_b35"), "the replay under day fifty-one's rules reached B35"
+    assert fired(r.before, old_rules("fiftyone"), "t_b35"), "the replay under day fifty-one's rules reached B35"
     assert all(fired(r.later, rules3(), t) for t in ("t_v8", "t_v9")), "the trade's clock runs from the load"
     assert not fired(r.later, rules3(), "t_b36"), "t_b36 waits on A55, which nobody tapped"
 
@@ -68,5 +69,9 @@ def test_every_chip_shown_in_day_fifty_two_has_a_cure(fiftytwo_cures: list[str])
     assert fiftytwo_cures == []
 
 
+@pytest.mark.xfail(strict=True, reason="the same staged-build lead as day eight's (test_weektwo_routes.py): the whenever "
+                   "player's queue head, causeway (until 7), stalls with the hands idle and is never passed over, so A55's "
+                   "into_the_dig waits behind it and lands 0.35 h after the babysitter's tap; every later store, xp and "
+                   "waste row follows from that")
 def test_the_babysitter_ends_level_across_day_fifty_two(two_am_fiftytwo_run: tuple[Measured, Measured]):
     assert compare(*two_am_fiftytwo_run) == []

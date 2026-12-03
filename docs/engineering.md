@@ -10,7 +10,7 @@ Every change reaches `main` through a pull request (`gh pr create`), and branch 
 which fails unless every job the run was meant to run passed. `.github/workflows/ci.yml` runs on every pull request
 and every push to `main`. Its `changes` job sorts the run: a pull request that changes only `docs/`, top-level
 Markdown or `LICENSE` runs `docs` (the citation tests and the household-names guard), and anything else runs the
-per-PR set: `tests` (three shards, on a `postgres:18.6` container, production's version), `shards-cover`,
+per-PR set: `tests` (four shards, on a `postgres:18.6` container, production's version), `shards-cover`,
 `playthrough-smoke` (the opening's representative routes), `engine-bench`, strict `pyright` and
 `client`, while `app-image` builds `app/Containerfile` beside them. A pull request also plays the chapters it touches (`slice` decides, `app/tools/pr_plan.py`;
 `playthrough-slice` plays): a chapter is touched when its own files changed from the base's (its day toml, the file its
@@ -178,7 +178,8 @@ for the Python-run gates, `app/client/gates/held/` for the client's. `app/tools/
 | `app/tests/scene/test_scene_people.py` (the field is `whereabouts` on an outcome, `entries.WhereaboutsEntry`; `doings` is `entries.OutcomeEntry.doings`; layer ids come from `layers` in the committed `tools/scene/audits/shown.json`) | every outcome that joins or leaves a person, or lists them in `doings` (an authored list of people the lines show doing something besides joining or leaving; marked in the data, never read off the lines), or is a line no outcome carries and is marked under its key in `[line_doings]` (a chapter file's table, `entries.LineDoingsEntry`: the same `doings` and `whereabouts`, owner `line:<key>`), names, per person, a scene layer that shows it or a `no_scene` reason; every named layer and person exists; fails when a held case gains its entry or names no outcome, and when a scene module names an offer, answer or lane the content lacks (the page reads `answered:<offer>`, `answer:<answer>`, `joined:<lane>` and `left:<lane>` off `view.unlocked`) | `HELD_UNPLACED` and `HELD_LINE_ONLY` in `tools/scene/cast/people.py` (empty) |
 | `app/tests/scene/test_scene_lodging.py` (the field is `lodging` on a lane, `lane_entries.LodgingEntry`) | every person's lane says where they sleep: a `build` naming a card, or `elsewhere` and why; the scene sends home at dusk and night (`tools/scene/cast/people_hall.py`) only people the content lodges in the hall; fails when a lodging names neither or both, or the scene's table names a person lodged elsewhere | none |
 | `app/tests/scene/test_scene_sites.py` (the field is `site` on a card, `site_entries.SiteEntry`; layer ids from `layers` in the committed `tools/scene/audits/shown.json`) | every card names in `site` the scene layer its work is done at, or `no_site` and why; a site's layer exists; a card and its `twin_of` name the same site (`site_checks.check_sites`); fails too when almost no card has a site | `card_sites.json` (cards without a site, per chapter file; `python -m tests.test_scene_sites --write` from `app/`) |
-| `app/tests/scene/test_scene_day.py` (the field is `by_day` on a lane, `lane_entries.ByDayEntry`; the scene is `tools/scene/cast/people_day.py`) | a person's `by_day` names a card of their own lane or their crew's whose `site` is a scene layer, or `at_fire` or `off_scene` and why (exactly one); a crew's member stands at their site by day from their join, giving way to their crew pose; the scene draws by day at a site exactly the people the content sends there, at the layer that card names; fails when the two disagree, when a lane gained a `by_day` or lost its one without the held set following, and when a card is not the lane's own or has no layer site | `people_day.HELD_UNDECIDED` (person lanes with no `by_day`; empty, only shrinks) |
+| `app/tests/scene/test_scene_day.py` (the field is `by_day` on a lane, `lane_entries.ByDayEntry`; the scene is `tools/scene/cast/people_day.py`) | a person's `by_day` names a card of their own lane or their crew's whose `site` is a scene layer, or `at_fire` or `off_scene` and why (exactly one); a crew's member stands at their site by day from their join, giving way to their crew pose; a person with neither an idle pose at the fire nor a crew stands at their site by day from their join, giving way to nothing but the dark; the scene draws by day at a site exactly the people the content sends there, at the layer that card names; fails when the two disagree, when a lane gained a `by_day` or lost its one without the held set following, and when a card is not the lane's own or has no layer site | `people_day.HELD_UNDECIDED` (person lanes with no `by_day`; empty, only shrinks) |
+| `app/tests/scene/test_scene_player_away.py` (the scene is `tools/scene/cast/player_away.py`) | the player's idle poses at the camp fire give way while the hands run, tapped or mixed, any card whose `site` is not the fire's (`AT_FIRE`) or that has none: `AWAY` names exactly those hands cards, so a new one fails until it is listed | none |
 | `app/tests/rules/checks/test_pool_checks.py` (`app/ashfall_app/rules/checks/text/pool_checks.py`) | a line a source says again and again (a chip's off lines, a fight's won and lost lines, a people band's lines) draws from at least `MIN_POOL` (6) different keys, and an uncapped card says no line; counts keys, never reads them | none |
 | `app/tests/gates/test_canon_ids.py` | every `C-<area>-<n>` and `D-<n>` id cited in the repo's text is a row of `content/canon/` or `content/decisions/` (one file per hundred ids); canon rows keep their fields, a status of canon or tentative, and a source (`file#heading`) that resolves; decision rows keep their fields, status, date and by | none |
 | `app/tests/tools/test_ci_budget.py` | every job in `ci.yml` is classed pull-request, full-run or main-only, and the longest chain of pull-request jobs at their `timeout-minutes` is at most 10 minutes | none |
@@ -272,13 +273,26 @@ suite still runs in seconds.
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
   it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
-  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). The newest chapter (`routes.UNREAD`) has no
-  link-written end, so its readings are planned apart (`readings_unread`) and run in `chapter-saves-readings-unread`
-  after `chapter-saves-unread`, loading typical's end from that part's artifact instead of playing the chapter on in
-  every part. Chapters pack in order into a job until
+  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Each chain ends with the newest
+  chapter (`routes.UNREAD`), whose ends no later chapter plays on from; its readings are planned apart
+  (`readings_unread`) and run in `chapter-saves-readings-unread` after `chapter-saves-unread`, loading typical's end
+  from that job's artifact instead of playing the chapter on in every part. An end whose cost, grown by `GROWTH` (1.5,
+  about what one sim change has cost), would pass `LONE_MAX_S` is played in pieces over consecutive links
+  (`saves_plan.piece_costs`): a piece stops before the first visit at or past its share of the chapter's game time
+  (`chapter_saves.boundary`, from the target days of the chapter's first and stop beats), leaves its state under
+  `pieces/` for the next link, and the next goes on from that state without re-entering a visit (`play_rest`). The end
+  equals the chapter played whole by value (`ends.differs`, what a recheck compares), not byte for byte: equal objects
+  the whole play shares are separate copies after the state's round trip. The pieces are split evenly until a full run
+  measures them (`pieces` in the table), then by their measured cost; `publish-ends` drops `pieces/` before the cache
+  is saved. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
-  re-splits the parts with no list to edit; a chapter with no row in the table is planned at its `unmeasured` figure and
-  named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
+  re-splits the parts with no list to edit; a job of one chapter (or one reading span), which no packing can shrink, may pass that
+  by its own overhead and fails `saves-plan` only past half the cap (`LONE_MAX_S`), which only a rebased save or a
+  reading step can now; a chapter with no row in the table is planned at its `unmeasured` figure and
+  named in the plan's `estimated`. A chapter's last readings span is open, so it reads the steps content added past the
+  table's count; when those would carry its part past `LONE_MAX_S`, the part fails before reading
+  (`event=chapter_saves.undercounted`) and names the count the chapter's row needs, instead of reading on until the cap
+  cancels it. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
   and `tests/tools/test_saves_plan.py` until a `chapter-saves-link-k` job is copied from the last. The table holds the worst
   of the last three full runs' `cpu_s` per route and chapter, rebased chapter and reading step (a full run: every save
   job `saves-plan` planned succeeded, judged by the job list, so a slice run is never read). The nightly refreshes it
@@ -288,10 +302,9 @@ suite still runs in seconds.
   runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
-  wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
-  on from, so `chapter-saves-unread` writes the rest: each push route's end of every chapter in `keys.ORDER` that no
-  later chapter reads (`routes.UNREAD`), uploaded on every full run as the artifact `chapter-saves-unread`, kept seven
-  days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
+  wrote to the readers as artifacts they merge over the restored saves. `chapter-saves-unread` gathers the ends no
+  later chapter reads (`routes.UNREAD`), written or kept by the chains' last links, into the artifact
+  `chapter-saves-unread`, uploaded on every full run and kept seven days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
   chapter's saved ends, `tools/turn_figures/eight.py`), which the nightly posts as one comment on issue 27, replaced
   each night and never turning the nightly red. Code that reads a saved end but is not part of a chapter's play lives
   outside `tests/weektwo` and `tools/chapter_saves.py`: every file there is in every saved end's key
@@ -314,9 +327,12 @@ suite still runs in seconds.
   about 115 ms (create its database 26 ms, drop it 38 ms, boot the app 85 ms). Tried and left out: caching the opening per
   session (7-8%, inside the box's ~20% run-to-run noise) and one reused database truncated between tests (no gain, and
   three tests rename a table).
-- **`tests` runs as three parallel shards** (`app/tools/shards.py`): shard a is `tests/saves`, `tests/accounts` and
-  `tests/api_contract`; shard c is `tests/rules`; shard b is everything else, as an `--ignore` of those paths, so a
-  new test directory lands in b. The `shards-cover` job fails unless the three collect exactly what one run does.
+- **`tests` runs as four parallel shards** (`app/tools/shards.py`), dealt by measured time so each takes about the same:
+  shard a is `tests/saves` less `tests/saves/catching_up`, and `tests/accounts`; shard c is `tests/rules` and
+  `tests/harness`; shard d is `tests/saves/catching_up`, `tests/api_contract`, `tests/reminders` and `tests/db`; shard b
+  is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
+  unless the four collect exactly what one run does. Each job's pytest should stay under about 5 minutes on a slow runner
+  (runner speed varies about 1.65x).
 - **Test jobs install from pip's cache**, keyed on `requirements*.txt`, so a job spends seconds, not minutes, on
   `pip install`.
 - **The engine's speed gets a budget in CI, as a diff against the merge-base.** `app/tools/bench_ab.py` runs `reading`

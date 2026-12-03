@@ -12,7 +12,7 @@ tools/chapter_saves.py, and the tests read it back (from_saved, ends.py). Ids on
 owner")."""
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, partial
 from hashlib import sha256
 from inspect import getsource
 from pathlib import Path
@@ -22,23 +22,17 @@ from ashfall_app.engine import (
     advance, decide, decode, encode, new_save, rebase, verb_to_json,
 )
 from ashfall_app.engine.loop.work import tappable
+from ashfall_app.engine.orders.decisions import cut_in, cuts_in
 from ashfall_app.engine.savefile.codec import Json, canonical
 from ashfall_app.rules.expand.convert import build_rules
-from ashfall_app.rules.schema import (
-    CLOSING, DAY_EIGHT, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_NINE, DAY_NINETEEN, DAY_SIXTEEN, DAY_TWELVE,
-    DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX,
-    DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE, DAY_FORTY_SIX, DAY_FIFTY, DAY_FIFTY_ONE, DAY_FIFTY_TWO,
-    DAY_TWENTY_THREE, DAY_TWENTY_TWO, DAYS, OPENING,
-    load_opening,
-)
+from ashfall_app.rules.chapter_files import day
+from ashfall_app.rules.schema import CLOSING, DAYS, OPENING, load_opening
 from tests.daythree.play.content import rules3
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import verdicts as v1
-from tests.weektwo import ends, keys
+from tests.weektwo import ends, keys, routes
 from tests.weektwo.routes import played
-from tests.weektwo.verdicts import (
-    EIGHT, EIGHTEEN, ELEVEN, FIFTEEN, NINE, NINETEEN, SIXTEEN, THIRTY, THIRTY_EIGHT, THIRTY_NINE, FORTY_THREE, FORTY_FOUR, FORTY_FIVE, FORTY_SIX, FIFTY, FIFTY_ONE, FIFTY_TWO, THIRTY_ONE, THIRTY_SEVEN, THIRTY_SIX, THIRTY_THREE, TWELVE, TWENTYFIVE, TWENTYNINE, TWENTYSEVEN, TWENTYTHREE, TWENTYTWO,
-)
+from tests.weektwo.verdicts import CHAPTERS
 
 PLAYED_ON_S = 24 * 3600
 
@@ -57,18 +51,6 @@ def through(day: Path, days: tuple[Path, ...] = DAYS) -> tuple[Path, ...]:
     """The shipped chapters up to and including `day` in story order, then the closing ones (prestige and its pays): a
     chapter added after `day` changes nothing here."""
     return (*days[:days.index(day) + 1], *CLOSING)
-
-
-@cache
-def rules8() -> Rules:
-    """The rules through day eight: the shipped chapters without days nine to nineteen, day eight the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_EIGHT)))
-
-
-@cache
-def rules9() -> Rules:
-    """The rules through day nine: the shipped chapters without days eleven to nineteen, day nine the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_NINE)))
 
 
 def known(order: Order, rules: Rules) -> bool:
@@ -100,7 +82,7 @@ class Replay:
 def replayed(decisions: Sequence[tuple[int, object, Verb]], until: int, rules: Rules, start: Save | None = None) -> Replay:
     """The decisions after `start` (from the start when None) applied at their times under `rules` (as_then), then
     advanced to `until`. A tap `rules` refuse at its time (an order of theirs took the lane a moment before the full
-    rules' did) is skipped and returned in `skipped`."""
+    rules' did) is skipped and returned in `skipped`; one that cuts in on the hands' task is taken, as the player's is."""
     s = new_save(rules) if start is None else start
     skipped: list[tuple[int, CardId]] = []
     for at, _, verb in decisions:
@@ -110,7 +92,7 @@ def replayed(decisions: Sequence[tuple[int, object, Verb]], until: int, rules: R
             continue
         if (then := as_then(verb, rules)) is not None:
             s = advance(s, rules, at)
-            if isinstance(then, TapCard) and not tappable(s, rules, then.card):
+            if isinstance(then, TapCard) and not tappable(cut_in(s, rules) if cuts_in(s, rules, then.card) else s, rules, then.card):
                 skipped.append((at, then.card))
                 continue
             s = decide(s, rules, at, then)
@@ -127,331 +109,28 @@ def fired(save: Save, rules: Rules, trigger: str) -> bool:
     return dict(zip((t.id for t in rules.triggers), save.fired))[TriggerId(trigger)]
 
 
-def eight_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B9 is seen in."""
-    return v1.exit_save(p, EIGHT).time
-
-
-def nine_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B10 is seen in."""
-    return v1.exit_save(p, NINE).time
+def end_of(chapter: str) -> Callable[[DayTwoPlayer], int]:
+    """The end of the visit `chapter`'s last beat is seen in, on a play."""
+    def end(p: DayTwoPlayer) -> int:
+        return v1.exit_save(p, CHAPTERS[chapter]).time
+    return end
 
 
 @cache
-def rules11() -> Rules:
-    """The rules through day eleven: the shipped chapters without days twelve to nineteen, day eleven the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_ELEVEN)))
+def old_rules(chapter: str) -> Rules:
+    """The rules through `chapter`: the shipped chapters without the ones after it, its last day file the last of them."""
+    return build_rules(load_opening(OPENING, through(day(keys.DAY_FILES[chapter][-1]))))
 
 
-def eleven_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B11 is seen in."""
-    return v1.exit_save(p, ELEVEN).time
-
-
-@cache
-def rules12() -> Rules:
-    """The rules through day twelve: the shipped chapters without days fifteen to nineteen, day twelve the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWELVE)))
-
-
-def twelve_end(p: DayTwoPlayer) -> int:
-    """The end of the visit S4 is seen in."""
-    return v1.exit_save(p, TWELVE).time
-
-
-@cache
-def rules15() -> Rules:
-    """The rules through day fifteen: the shipped chapters without days sixteen to nineteen, day fifteen the last of
-    them."""
-    return build_rules(load_opening(OPENING, through(DAY_FIFTEEN)))
-
-
-def fifteen_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B14 is seen in."""
-    return v1.exit_save(p, FIFTEEN).time
-
-
-@cache
-def rules16() -> Rules:
-    """The rules through day sixteen: the shipped chapters without days eighteen and nineteen, day sixteen the last of
-    them."""
-    return build_rules(load_opening(OPENING, through(DAY_SIXTEEN)))
-
-
-def sixteen_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B15 is seen in."""
-    return v1.exit_save(p, SIXTEEN).time
-
-
-@cache
-def rules18() -> Rules:
-    """The rules through day eighteen: the shipped chapters without days nineteen and twenty-two, day eighteen the last
-    of them."""
-    return build_rules(load_opening(OPENING, through(DAY_EIGHTEEN)))
-
-
-def eighteen_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B16 is seen in."""
-    return v1.exit_save(p, EIGHTEEN).time
-
-
-@cache
-def rules19() -> Rules:
-    """The rules through day nineteen: the shipped chapters without days twenty-two and twenty-three, day nineteen the
-    last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_NINETEEN)))
-
-
-def nineteen_end(p: DayTwoPlayer) -> int:
-    """The end of the visit T13 is seen in."""
-    return v1.exit_save(p, NINETEEN).time
-
-
-@cache
-def rules22() -> Rules:
-    """The rules through day twenty-two: the shipped chapters without days twenty-three and twenty-five, day twenty-two
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWENTY_TWO)))
-
-
-def twentytwo_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B19 is seen in."""
-    return v1.exit_save(p, TWENTYTWO).time
-
-
-@cache
-def rules23() -> Rules:
-    """The rules through day twenty-three: the shipped chapters without days twenty-five and twenty-seven, day
-    twenty-three the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWENTY_THREE)))
-
-
-def twentythree_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B20 is seen in."""
-    return v1.exit_save(p, TWENTYTHREE).time
-
-
-@cache
-def rules25() -> Rules:
-    """The rules through day twenty-five: the shipped chapters without days twenty-seven and twenty-nine, day twenty-five
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWENTY_FIVE)))
-
-
-def twentyfive_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B21 is seen in."""
-    return v1.exit_save(p, TWENTYFIVE).time
-
-
-@cache
-def rules27() -> Rules:
-    """The rules through day twenty-seven: the shipped chapters without days twenty-nine to thirty-three, day twenty-seven
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWENTY_SEVEN)))
-
-
-def twentyseven_end(p: DayTwoPlayer) -> int:
-    """The end of the visit I13 is seen in."""
-    return v1.exit_save(p, TWENTYSEVEN).time
-
-
-@cache
-def rules29() -> Rules:
-    """The rules through day twenty-nine: the shipped chapters without days thirty to thirty-three, day twenty-nine the
-    last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_TWENTY_NINE)))
-
-
-def twentynine_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B22 is seen in."""
-    return v1.exit_save(p, TWENTYNINE).time
-
-
-@cache
-def rules30() -> Rules:
-    """The rules through day thirty: the shipped chapters without days thirty-one to thirty-six, day thirty the last of
-    them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY)))
-
-
-def thirty_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B23 is seen in."""
-    return v1.exit_save(p, THIRTY).time
-
-
-@cache
-def rules31() -> Rules:
-    """The rules through day thirty-one: the shipped chapters without days thirty-three and thirty-six, day thirty-one the
-    last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_ONE)))
-
-
-def thirtyone_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B24 is seen in."""
-    return v1.exit_save(p, THIRTY_ONE).time
-
-
-@cache
-def rules33() -> Rules:
-    """The rules through day thirty-three: the shipped chapters without days thirty-six to forty-three, day thirty-three
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_THREE)))
-
-
-def thirtythree_end(p: DayTwoPlayer) -> int:
-    """The end of the visit Y15 is seen in."""
-    return v1.exit_save(p, THIRTY_THREE).time
-
-
-@cache
-def rules36() -> Rules:
-    """The rules through day thirty-six: the shipped chapters without days thirty-seven to forty-three, day thirty-six
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_SIX)))
-
-
-def thirtysix_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B26 is seen in."""
-    return v1.exit_save(p, THIRTY_SIX).time
-
-
-@cache
-def rules37() -> Rules:
-    """The rules through day thirty-seven: the shipped chapters without days thirty-eight to forty-three, day
-    thirty-seven the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_SEVEN)))
-
-
-def thirtyseven_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B27 is seen in."""
-    return v1.exit_save(p, THIRTY_SEVEN).time
-
-
-@cache
-def rules38() -> Rules:
-    """The rules through day thirty-eight: the shipped chapters without days thirty-nine and forty-three, day
-    thirty-eight the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_EIGHT)))
-
-
-def thirtyeight_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B28 is seen in."""
-    return v1.exit_save(p, THIRTY_EIGHT).time
-
-
-@cache
-def rules39() -> Rules:
-    """The rules through day thirty-nine: the shipped chapters without days forty-three and forty-four, day thirty-nine
-    the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_THIRTY_NINE)))
-
-
-def thirtynine_end(p: DayTwoPlayer) -> int:
-    """The end of the visit X15 is seen in."""
-    return v1.exit_save(p, THIRTY_NINE).time
-
-
-@cache
-def rules43() -> Rules:
-    """The rules through day forty-three: the shipped chapters without day forty-four, day forty-three the last of
-    them."""
-    return build_rules(load_opening(OPENING, through(DAY_FORTY_THREE)))
-
-
-def fortythree_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B30 is seen in."""
-    return v1.exit_save(p, FORTY_THREE).time
-
-
-@cache
-def rules44() -> Rules:
-    """The rules through day forty-four: the shipped chapters without day forty-five, day forty-four the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FORTY_FOUR)))
-
-
-def fortyfour_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B31 is seen in."""
-    return v1.exit_save(p, FORTY_FOUR).time
-
-
-@cache
-def rules45() -> Rules:
-    """The rules through day forty-five: the shipped chapters without day forty-six, day forty-five the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FORTY_FIVE)))
-
-
-def fortyfive_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B32 is seen in."""
-    return v1.exit_save(p, FORTY_FIVE).time
-
-
-@cache
-def rules46() -> Rules:
-    """The rules through day forty-six: the shipped chapters without day fifty, day forty-six the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FORTY_SIX)))
-
-
-def fortysix_end(p: DayTwoPlayer) -> int:
-    """The end of the visit W16 is seen in."""
-    return v1.exit_save(p, FORTY_SIX).time
-
-
-@cache
-def rules50() -> Rules:
-    """The rules through day fifty: the shipped chapters without day fifty-one, day fifty the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FIFTY)))
-
-
-def fifty_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B34 is seen in."""
-    return v1.exit_save(p, FIFTY).time
-
-
-@cache
-def rules51() -> Rules:
-    """The rules through day fifty-one: the shipped chapters without day fifty-two, day fifty-one the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FIFTY_ONE)))
-
-
-def fiftyone_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B35 is seen in."""
-    return v1.exit_save(p, FIFTY_ONE).time
-
-
-@cache
-def rules52() -> Rules:
-    """The rules through day fifty-two: the shipped chapters without day fifty-three, day fifty-two the last of them."""
-    return build_rules(load_opening(OPENING, through(DAY_FIFTY_TWO)))
-
-
-def fiftytwo_end(p: DayTwoPlayer) -> int:
-    """The end of the visit B36 is seen in."""
-    return v1.exit_save(p, FIFTY_TWO).time
-
-
-ENDS: dict[str, Callable[[DayTwoPlayer], int]] = {"eight": eight_end, "nine": nine_end, "eleven": eleven_end,
-                                                  "twelve": twelve_end, "fifteen": fifteen_end, "sixteen": sixteen_end,
-                                                  "eighteen": eighteen_end, "nineteen": nineteen_end,
-                                                  "twentytwo": twentytwo_end, "twentythree": twentythree_end,
-                                                  "twentyfive": twentyfive_end, "twentyseven": twentyseven_end,
-                                                  "twentynine": twentynine_end,
-                                                  "thirty": thirty_end, "thirtyone": thirtyone_end,
-                                                  "thirtythree": thirtythree_end, "thirtysix": thirtysix_end,
-                                                  "thirtyseven": thirtyseven_end, "thirtyeight": thirtyeight_end,
-                                                  "thirtynine": thirtynine_end, "fortythree": fortythree_end,
-                                                  "fortyfour": fortyfour_end, "fortyfive": fortyfive_end,
-                                                  "fortysix": fortysix_end, "fifty": fifty_end,
-                                                  "fiftyone": fiftyone_end, "fiftytwo": fiftytwo_end}
-OLD: dict[str, Callable[[], Rules]] = {"eight": rules8, "nine": rules9, "eleven": rules11, "twelve": rules12,
-                                       "fifteen": rules15, "sixteen": rules16, "eighteen": rules18,
-                                       "nineteen": rules19, "twentytwo": rules22, "twentythree": rules23,
-                                       "twentyfive": rules25, "twentyseven": rules27, "twentynine": rules29,
-                                       "thirty": rules30, "thirtyone": rules31, "thirtythree": rules33,
-                                       "thirtysix": rules36, "thirtyseven": rules37, "thirtyeight": rules38,
-                                       "thirtynine": rules39, "fortythree": rules43, "fortyfour": rules44,
-                                       "fortyfive": rules45, "fortysix": rules46,
-                                       "fifty": rules50, "fiftyone": rules51, "fiftytwo": rules52}
+ENDS: dict[str, Callable[[DayTwoPlayer], int]] = {c: end_of(c) for c in routes.CHAPTERS[:-1]}
+OLD: dict[str, Callable[[], Rules]] = {c: partial(old_rules, c) for c in routes.CHAPTERS[:-1]}
 """Each saved chapter's end and the rules its save is written under: the shipped chapters without the ones after it."""
+rules8, rules9, rules11, rules12, rules15, rules16, rules18, rules19 = (OLD[c] for c in (
+    "eight", "nine", "eleven", "twelve", "fifteen", "sixteen", "eighteen", "nineteen"))
+rules22, rules23, rules25, rules27, rules29, rules30, rules31, rules33 = (OLD[c] for c in (
+    "twentytwo", "twentythree", "twentyfive", "twentyseven", "twentynine", "thirty", "thirtyone", "thirtythree"))
+rules36, rules37, rules38, rules39, rules43 = (OLD[c] for c in ("thirtysix", "thirtyseven", "thirtyeight", "thirtynine", "fortythree"))
+"""The old rules by the names their chapters' tests were written with; a later chapter's tests call old_rules."""
 _order = [c for c in keys.ORDER if c in OLD]
 CHECKPOINT: dict[str, str | None] = dict(zip(_order, [None, *_order]))
 """The saved chapter at whose end each chapter's replay starts: the one before it, None for the first."""

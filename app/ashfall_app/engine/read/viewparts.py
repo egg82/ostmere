@@ -199,7 +199,8 @@ class HeldView:
 
 @dataclass(frozen=True)
 class CompletedCard:
-    """An unlocked card at its cap: the Completed tab. Never tappable or mixable until a cap raise returns it."""
+    """An unlocked card at its cap, retired, or taking an empty one-time pool: the Completed tab. Never offered to tap
+    or mix until a cap raise returns it (design/mixes/spent.txt, "ONE-TIME POOLS")."""
 
     card: CardId
     completions: int

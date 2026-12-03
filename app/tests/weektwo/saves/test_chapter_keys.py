@@ -3,16 +3,15 @@ change to a later chapter leaves every earlier key alone, and a change to what e
 tests change a copy of the files the keys read and compare keys, so a missed input is a key that stays equal; and an edit
 that cannot change play (a comment, a docstring, a toml's layout) changes no key."""
 import ast
-import dataclasses
 import re
 import shutil
 from collections.abc import Callable, Generator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from ashfall_app.rules.schema import CHAPTERS as CHAPTER_FILES
-from tests.daythree.play.content import rules3
 from tests.weektwo import ends, keys
 from tests.weektwo.routes import BEFORE, DAYS, SAVED
 
@@ -22,12 +21,13 @@ COPIED = ("ashfall_app/engine", "ashfall_app/rules", "tests/dayone", "tests/dayt
           "client/src/game/book")
 
 
-@pytest.fixture
-def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
-    """The files the keys read, copied; the keys are read from the copy, with SHAPE held fixed (its own test is below)."""
-    app = tmp_path / "app"
-    (tmp_path / "content").mkdir()
-    shutil.copy(keys.APP.parent / keys.BEATS, tmp_path / keys.BEATS)
+@pytest.fixture(scope="module")
+def copied(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The files the keys read, copied once; a test that edits one puts it back (`tree`)."""
+    root = tmp_path_factory.mktemp("keyed")
+    app = root / "app"
+    (root / "content").mkdir()
+    shutil.copy(keys.APP.parent / keys.BEATS, root / keys.BEATS)
     for entry in COPIED:
         src = keys.APP / entry
         dst = app / entry
@@ -36,11 +36,34 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, Non
             shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "captured"))
         else:
             shutil.copy(src, dst)
-    monkeypatch.setattr(keys, "APP", app)
-    monkeypatch.setattr(keys, "shape_digest", lambda: "shape")
+    return root
+
+
+@pytest.fixture
+def tree(copied: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
+    """The copy, with the keys read from it and the shapes held fixed (test_chapter_added); an edit a test makes is undone
+    at its end."""
+    monkeypatch.setattr(keys, "APP", copied / "app")
+    monkeypatch.setattr(keys, "shapes", lambda: {c: "shape" for c in ORDER})
     keys.clear()
-    yield tmp_path
+    yield copied
+    for path, text in EDITED.items():
+        path.write_bytes(text)
+        assert path.read_bytes() == text
+    EDITED.clear()
     keys.clear()
+
+
+EDITED: dict[Path, bytes] = {}
+"""The files this test has edited, as they were: put back when it ends."""
+PRISTINE: dict[str, Any] = {}
+"""The keys, and the derived and checks keys, of the copied files before any edit: the same for every test (a key names a file
+by its path under the tree), so the first test to ask computes them and the rest read them."""
+
+
+def put(path: Path, text: str) -> None:
+    EDITED.setdefault(path, path.read_bytes())
+    path.write_text(text)
 
 
 def all_keys() -> dict[str, str]:
@@ -48,17 +71,26 @@ def all_keys() -> dict[str, str]:
     return {c: keys.key(c) for c in ORDER}
 
 
-ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\n# edited\n", ".ts": "\n// edited\n"}
-"""An addition play can read, per kind (beats.yaml and the page's source are hashed raw, so a comment counts there)."""
+def keys_before(tree: Path) -> dict[str, str]:
+    """`tree`'s keys: those of the files as copied, shared, until the test edits `tree`."""
+    if EDITED:
+        return all_keys()
+    if "keys" not in PRISTINE:
+        PRISTINE["keys"] = all_keys()
+    return dict(PRISTINE["keys"])
+
+
+ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\nedited:\n  - {id: ZZ1, target_day: 1}\n", ".ts": "\n// edited\n"}
+"""An addition play can read, per kind (the page's source is hashed raw, so a comment counts there; beats.yaml by its readers)."""
 
 
 def after_editing(tree: Path, entry: str, edit: Callable[[str], str] | None = None) -> tuple[dict[str, str], dict[str, str]]:
-    before = all_keys()
+    before = keys_before(tree)
     path = tree / entry if entry.startswith("content") else tree / "app" / entry
     text = path.read_text()
     edited = edit(text) if edit else text + ADDED[path.suffix]
     assert edited != text, "the edit changed nothing"
-    path.write_text(edited)
+    put(path, edited)
     return before, all_keys()
 
 
@@ -106,13 +138,71 @@ def test_what_every_chapter_reads_re_keys_every_chapter(tree: Path, entry: str):
 
 def test_a_changed_shape_re_keys_every_chapter(tree: Path, monkeypatch: pytest.MonkeyPatch):
     before = all_keys()
-    monkeypatch.setattr(keys, "shape_digest", lambda: "another shape")
+    monkeypatch.setattr(keys, "shapes", lambda: {c: "another shape" for c in ORDER})
     assert changed(before, all_keys()) == list(ORDER)
 
 
 def test_a_test_file_is_not_an_input(tree: Path):
     before, after = after_editing(tree, "tests/weektwo/saves/test_weektwo_saved.py")
     assert changed(before, after) == []
+
+
+def derived_and_checks() -> tuple[dict[str, str], str]:
+    keys.clear()
+    return {k: keys.derived(k) for k in keys.DERIVED}, keys.checks()
+
+
+def derived_and_checks_before(tree: Path) -> tuple[dict[str, str], str]:
+    """`tree`'s derived and checks keys: those of the files as copied, shared, until the test edits `tree`."""
+    if EDITED:
+        return derived_and_checks()
+    if "derived" not in PRISTINE:
+        PRISTINE["derived"] = derived_and_checks()
+    derived, checks = PRISTINE["derived"]
+    return dict(derived), checks
+
+
+CHECKS_ONLY: dict[str, set[str]] = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
+               "tests/weektwo/report.py": set(), "tests/weektwo/pacing.py": set(),
+               "tests/weektwo/checks/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
+               "tests/daytwo/checks/checks.py": {"readings", "rebased"}, "tests/weekfive/spans.py": set()}
+"""A check or readout, and the derived files (keys.derived) it re-derives: the readings and the rebased saves are written
+by what verdicts.py imports, and the rebased replay also by rebased.py."""
+
+
+@pytest.mark.parametrize("entry", sorted(CHECKS_ONLY))
+def test_a_change_to_a_check_or_readout_re_keys_nothing_and_re_derives_only_what_reads_it(tree: Path, entry: str):
+    derived, checks = derived_and_checks_before(tree)
+    before, after = after_editing(tree, entry)
+    now, checks_now = derived_and_checks()
+    assert changed(before, after) == [], entry
+    assert {k for k in derived if derived[k] != now[k]} == CHECKS_ONLY[entry], entry
+    assert checks_now != checks, "the pull request's plan reruns the checks (tools/pr_plan.py)"
+
+
+@pytest.mark.parametrize(("entry", "first"), [("tests/dayone/player/policy.py", "week1"), ("tests/daytwo/play/policy.py", "week1"),
+                                              ("tests/weekfive/policy.py", "week1"), ("tests/weekfive/reads.py", "week1"),
+                                              ("tests/weektwo/policy.py", "week1"), ("tests/weektwo/counters.py", "week1"),
+                                              ("tests/weektwo/weekseven.py", "fortythree")])
+def test_a_change_to_a_players_decisions_re_keys_from_the_first_chapter_it_plays(tree: Path, entry: str, first: str):
+    """A chapter's own moves re-key from it on; play code every chapter shares (week one's players, the policies the moves
+    are built from, the step counter a policy reads) re-keys every chapter."""
+    before, after = after_editing(tree, entry)
+    assert changed(before, after) == list(ORDER[ORDER.index(first):]), entry
+
+
+def test_a_check_the_play_starts_to_import_is_play_code(tree: Path):
+    """The play code is followed import by import, so a module joins the keys when play code first imports it."""
+    before, after = after_editing(tree, "tests/weektwo/pacing.py")
+    assert changed(before, after) == []
+    after_editing(tree, "tests/weektwo/weekseven.py", lambda text: text + "\nfrom tests.weektwo import pacing\n")
+    before, after = after_editing(tree, "tests/weektwo/pacing.py")
+    assert changed(before, after) == list(ORDER)
+
+
+def test_relative_imports_are_followed(tree: Path):
+    found = keys.imported(("ashfall_app/rules/schema.py",))
+    assert len(found) > 1 and all(keys.APP / "ashfall_app" in f.parents for f in found)
 
 
 def test_the_keys_name_every_file_that_makes_a_chapter_and_every_chapter_has_files():
@@ -129,16 +219,6 @@ def test_the_chapters_the_keys_order_are_the_ones_the_plays_build_on():
     assert set(SAVED) <= set(ORDER) and set(DAYS) == set(ORDER[1:])
     for chapter, play in DAYS.items():
         assert play.__code__.co_filename.endswith(keys.MOVES[chapter]), chapter
-
-
-def test_shape_ignores_a_changed_number_and_sees_an_added_id():
-    rules = rules3()
-    first = rules.stores[0]
-    kept = dataclasses.replace(rules, stores=(dataclasses.replace(first, cap=first.cap + 1), *rules.stores[1:]))
-    added = dataclasses.replace(rules, stores=(*rules.stores, dataclasses.replace(first, id="zz_probe")))
-    assert keys.masked(rules) == keys.masked(kept)
-    assert keys.masked(rules) != keys.masked(added)
-    assert rules.stores[0] != kept.stores[0], "the control changed something"
 
 
 def at(text: str, node: ast.expr, new: str) -> str:
@@ -250,9 +330,9 @@ def test_the_rebased_saves_stamp_reads_the_engine_as_the_keys_do(tree: Path, mon
     monkeypatch.setattr(ends, "APP", tree / "app")
     path = tree / "app" / "ashfall_app/engine/core/api.py"
     first_digest = ends.engine_digest()
-    path.write_text(commented(module_doc(path.read_text())))
+    put(path, commented(module_doc(path.read_text())))
     assert ends.engine_digest() == first_digest
-    path.write_text(bumped(path.read_text()))
+    put(path, bumped(path.read_text()))
     assert ends.engine_digest() != first_digest
 
 

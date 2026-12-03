@@ -13,7 +13,7 @@ from tools import chapter_saves
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weektwo import ends, keys, rebased
-from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD, laters, saved_end
+from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD, laters, play_on, saved_end
 
 
 
@@ -45,13 +45,14 @@ def test_every_saved_file_is_written_by_a_part():
 
 
 def test_a_linked_routes_links_write_each_of_its_saved_ends_once_in_order():
-    """The links run from the route's first saved end with no gap and the last open, so a chapter added to SAVED is
-    written by the last link; each link after the first reads the end the link before wrote last."""
+    """The links run from the route's first saved end with no gap, through the ends no later chapter plays on from, so a
+    chapter added is written by the last link; each link after the first reads the end (or a piece's state) the link
+    before wrote last, and a chapter in pieces is finished once, by its last piece."""
     assert chapter_saves.LINKED and not chapter_saves.LINKED & chapter_saves.ROUTES
     for route in chapter_saves.LINKED:
         links = [link for link in chapter_saves.LINKS.values() if link.route == route]
-        written = [c for link in links for c in chapter_saves.link_chapters(link.part)]
-        assert written == [c for c, names in SAVED.items() if route in names], route
+        written = [c for link in links for c, (i, n) in link.items() if i == n]
+        assert written == [c for c in keys.ORDER if route in SAVED.get(c, ()) or route in UNREAD.get(c, ())], route
         assert [link.after for link in links] == ["", *(link.part for link in links[:-1])], route
 
 
@@ -116,3 +117,22 @@ def test_the_rebased_inputs_see_one_decision_more_or_less(two_loads: tuple[DayTw
     assert rebased.inputs(p, last, None) != rebased.inputs(p, last - 1, None)
     assert rebased.inputs(p, last, None) == rebased.inputs(p, last, None)
     assert len({rebased.inputs(p, last, start) for start in ("a", "b", None)}) == 3, "a different checkpoint is stale"
+
+
+@pytest.mark.playthrough
+@pytest.mark.timeout(PLAY_TIMEOUT_S)
+def test_a_chapter_played_in_two_pieces_through_a_saved_state_is_the_chapter_played_whole(
+        two_loads: tuple[DayTwoPlayer, DayTwoPlayer], tmp_path: Path):
+    """tools/chapter_saves.py's pieces: the first stops at its boundary, its state is saved and loaded as the next link
+    loads it, and the second goes on from there (resume). The end equals the whole play by value (ends.differs, the
+    comparison a link's recheck makes); its bytes differ, since equal objects the whole play shares are separate copies
+    after the state's round trip."""
+    start, _ = two_loads
+    later = laters("eight", "typical")
+    whole = play_on(start, later)
+    first = play_on(start, later, until=chapter_saves.boundary(start, later, 1, 2))
+    assert len(first.visits) < len(whole.visits) and later[-1].stop not in first.seen_at, "the control: it stopped early"
+    path = tmp_path / "piece.pickle.xz"
+    path.write_bytes(ends.dump(first))
+    assert ends.differs(first, whole) != [], "the control: the comparison sees the piece is not the whole"
+    assert ends.differs(play_on(ends.load_from(path, later), later, resume=True), whole) == []

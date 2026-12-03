@@ -11,6 +11,7 @@ import { emptyView } from "./camp-views";
 import { DELETE_WORDS, START_OVER_WORDS, deleteParts } from "./gamedelete";
 import { savedLine } from "./gamenames";
 import { glimpse } from "./glimpse";
+import { cardLanes } from "../../scene/conditions";
 import { Pictures } from "./pictures";
 import { Places } from "./places";
 import { straightChoice } from "./straightchoice";
@@ -44,7 +45,7 @@ export function dress(d: DressIn): void {
   const chip = byId("ledger");
   const sub = byId("sub");
   if (!stageBox || !chip || !sub) return;
-  const pictures = Pictures.open(d.content.scales.quantity_per_item);
+  const pictures = Pictures.open(d.content.scales.quantity_per_item, cardLanes(d.content));
   const stage = pictures.then((p) => glimpse(stageBox, chip, p, text, d.content));
   const main = byId("begin");
   if (main) main.textContent = text.get(UI.frontBegin);

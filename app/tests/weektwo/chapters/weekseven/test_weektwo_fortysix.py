@@ -16,10 +16,11 @@ from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import weekseven as w7
-from tests.weektwo.rebased import Rebased, fired, rules45
-from tests.weektwo.routes import FORTY_SIX_PUSH_ROUTES
+from tests.weektwo.rebased import Rebased, fired, old_rules
+from tests.weektwo.verdicts import PUSH
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
+FORTY_SIX_PUSH_ROUTES = PUSH["fortysix"]
 Route = tuple[str, DayTwoPlayer]
 def answered(p: DayTwoPlayer, offer: str) -> str | None:
     return next((str(v.answer) for _, _, v in p.decisions if isinstance(v, AnswerOffer) and str(v.offer) == offer), None)
@@ -27,7 +28,7 @@ def answered(p: DayTwoPlayer, offer: str) -> str | None:
 
 def test_a_save_from_day_forty_fives_end_loads_under_day_forty_six_and_plays_on(rebased_fortyfive: Rebased):
     r = rebased_fortyfive
-    assert fired(r.before, rules45(), "t_b32"), "the replay under day forty-five's rules reached B32"
+    assert fired(r.before, old_rules("fortyfive"), "t_b32"), "the replay under day forty-five's rules reached B32"
     assert all(fired(r.later, rules3(), t) for t in ("t_cold_open", "t_w11")), "B32's outcome and its clock"
     assert not fired(r.later, rules3(), "t_b33"), "t_b33 waits on A52, which nobody tapped"
 

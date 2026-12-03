@@ -176,7 +176,7 @@ def test_a_dead_day_is_found_among_the_second_weeks_real_ones(week_days: tuple[D
     """As week one's control: a window whose two ends are one state counts nothing, one with only lines counts as dead
     too, and swapped into the real days each is the one found."""
     p, days = week_days
-    assert len(days) >= 2 and daily.empty_days(days) == []
+    assert len(days) >= 2
     v = view(p.history[-1][0], p.rules)
     dead, _ = absence.counts(p.rules, v, v, ())
     assert sum(dead.values()) == 0

@@ -42,6 +42,7 @@ unlocks = [
 id = "mend"
 label_key = "store_mend"
 cap_items = 48
+one_time = true
 
 # Never drawn: game hours since B28. X11, X12, X13 and SL45 read it.
 [[stores]]
@@ -674,18 +675,18 @@ chip_laid_up_cost = "{pct} the line's strength"
 l_laid_up = "the tracker lies bandaged by the hall fire."
 c_dress_wound = "Dress the wound"
 up_dress_wound = "the tracker up sooner"
-l_burners_trade = "{n24} takes charcoal down, gets nothing, takes more."
-l_x11 = "{tracker} sits up: the line again, never the shaft."
+l_burners_trade = "{n24} takes charcoal down to the spring, gets nothing, takes more."
+l_x11 = "{tracker} sits up. back on the line, they say, never the shaft."
 l_x12_1 = "a small fire up the north road, where nobody lives."
 l_x12_2 = "the next night, the road's fire is closer."
 l_x13_1 = "Lucy's stew pot comes back from the road fire, scrubbed."
-l_x13_2 = "a word in the pot's soot, in letters nobody reads."
+l_x13_2 = "a word is written in the pot's soot, in letters nobody here can read."
 l_starlight = "the hunters come back by starlight, a deer each."
 c_bind_forge = "Bind the heat"
 up_bind_forge = "the forge lit on the seam's heat"
 l_b29_1 = "you bind the heat in. the forge comes up red."
-l_b29_2 = "in off the road: a glazier, a lead-worker, an old man."
-l_b29_3 = "anyone with the trick can tell the old man is better at it than you."
+l_b29_2 = "in off the road come a glazier, a lead-worker and an old man."
+l_b29_3 = "anyone who can work heat can tell the old man is better at it than you."
 l_b29_4 = "the old man looks at your wrist, says nothing."
 l_b29_5 = "the old man holds out a hand. {n13} doesn't take it."
 l_b29_6 = "Lucy looks the old man up and down."

@@ -7,6 +7,7 @@ import { Catalog } from "./game/page/catalog";
 import { onLost } from "./game/page/lost";
 import type { Keeps } from "./game/account/keeps";
 import { Session } from "./game/page/session";
+import { cardLanes } from "./scene/conditions";
 import { Scene, SCENE_MANIFEST } from "./scene/scene";
 import { SelfUpdate } from "./app/selfupdate";
 import { browserStraight, type Straight } from "./app/straight";
@@ -80,7 +81,7 @@ export function play(api: GameApi, host: HTMLElement, what: Play, sceneManifest 
       screen.show(step);
       const { sceneBox, sceneCanvas } = screen;
       sceneBox.classList.add("loading");
-      void Scene.load(sceneCanvas, sceneManifest, content.scales.quantity_per_item).then((s) => {
+      void Scene.load(sceneCanvas, sceneManifest, content.scales.quantity_per_item, cardLanes(content)).then((s) => {
         scene = s;
         sceneBox.classList.remove("loading");
         sceneBox.classList.toggle("no-art", s === null);

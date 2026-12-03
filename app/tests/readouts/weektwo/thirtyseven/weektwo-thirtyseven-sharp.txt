@@ -2,8 +2,8 @@ beats sharp (pace_scale 1): B27 day 37.22, target_day 38
   away V312->V313: 0 []
   away V313->V314: 1 ['trigger t_x4']
   away V314->V315: 1 ['trigger t_find_way_20']
-  away V315->V316: 1 ['trigger t_x6']
-  away V316->V317: 0 []
+  away V315->V316: 0 []
+  away V316->V317: 1 ['trigger t_x6']
   away V317->V318: 0 []
   away V318->V319: 0 []
   away V319->V320: 0 []
@@ -13,12 +13,12 @@ beats sharp (pace_scale 1): B27 day 37.22, target_day 38
   away V323->V324: 1 ['trigger t_b27']
 days after week one's 6 with no arrival but lines: [27]
 day    line feature    chip   store   skill    card   level  total
-  1       9       7       0       4       0      18       3     41
-  2      30       5       2       2       0      12       3     54
-  3      34       4       0       0       0      79       2    119
+  1       9       7       0       4       0      23       3     46
+  2      30       5       2       2       0      14       3     56
+  3      34       4       0       0       0      59       2     99
   4      20       5       0       0       0       4       4     33
   5       0       2       0       2       0       1       0      5
-  6       4       1       1       0       0      10       2     18
+  6       4       1       1       0       0      11       2     19
   7       1       0       0       0       0       0       1      2
   8       9       4       0       2       0      10       0     25
   9      14       1       1       4       0      39       4     63
@@ -28,7 +28,7 @@ day    line feature    chip   store   skill    card   level  total
  13      11       2       0       0       0       2       1     16
  14       2       0       0       0       0       0       3      5
  15       8       3       0       1       0       1       1     14
- 16      12       2       1       2       1      36       2     56
+ 16      12       2       1       2       1      38       2     58
  17      19       5       2       0       0      24       3     53
  18      12       1       0       0       0       3       2     18
  19      15       2       0       0       0       2       0     19
@@ -40,12 +40,12 @@ day    line feature    chip   store   skill    card   level  total
  25      20       4       0       0       0       5       0     29
  26      10       0       0       0       0       1       1     12
  27      11       2       0       0       0       1       1     15
- 28       3       3       0       0       0       1       1      8
+ 28       3       3       0       0       0      18       1     25
  29       9       4       0       0       0       0       0     13
  30      15       4       0       2       0      36       0     57
  31      10       6       1       0       0      36       1     54
 walks below 7.1; post_stores under 1 item about 0.0 h of 34.9 h
 entrance colony_lift: 9.3 fought, 4.3 lost (46%); with its hold running 5.6 fought, 2.5 lost (44%); without 3.7 fought, 1.8 lost (50%)
 sharp: tracker -> n13, smith -> none
-sharp jump_pack: 3 casts chained, lengths [4, 2, 1]
+sharp jump_pack: 2 casts chained, lengths [4, 1]
 sharp jump_colony: 0 casts chained, lengths []

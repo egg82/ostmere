@@ -44,6 +44,10 @@ class VisitRecord:
 Stage = tuple[CardId, int]
 """A card and the number of the completion that finished one of its stages."""
 
+_SEEN: list[tuple[tuple[Unlock, ...], dict[Unlock, int]]] = []
+"""The unlock tuple a player's unlocked_at last took in, with that dict: an absence's saves mostly carry the same tuple,
+and every unlock in it is already there."""
+
 
 @dataclass
 class DayOnePlayer(AfterEndPlayer):
@@ -93,11 +97,13 @@ class DayOnePlayer(AfterEndPlayer):
         self.after = AfterEnd(end_at=end, read_at=end + END_READ_S)
         self.play_visits(end, 0)
 
-    def play_visits(self, end: int, first: int) -> None:
+    def play_visits(self, end: int, first: int, until: int | None = None) -> None:
         """The schedule's visits from index `first` (0-based) in turn, `end` being the opening's end, until the visit
-        stop_beat() is seen in has ended."""
+        stop_beat() is seen in has ended, or before the first visit starting at or after `until`."""
         for i, v in enumerate(self.schedule.visits[first:], start=first):
             start, stop = end + v.start, end + v.start + v.length
+            if until is not None and start >= until:
+                return
             gap = start - self.save.time if i else 0
             if gap > 0:
                 self._away(start)
@@ -125,16 +131,24 @@ class DayOnePlayer(AfterEndPlayer):
                 if offer is not None and again[1] == self.accept_rest_before:
                     offer.accepted_at = self.save.time
 
-    def play_on(self) -> None:
+    def play_on(self, until: int | None = None) -> None:
         """The last visit re-entered at the moment it was left, then the schedule's later visits in turn, until the visit
-        stop_beat() is seen in has ended: a copy given more content plays on from where the play stopped."""
+        stop_beat() is seen in has ended: a copy given more content plays on from where the play stopped. With `until`,
+        it stops before the first visit starting at or after it, and `play_rest` goes on from there."""
         assert self.after is not None
         end, left = self.after.end_at, self.visits.pop()
         v = self.schedule.visits[left.index - 1]
         self._visit(end + v.start + v.length)
         self.visits.append(VisitRecord(left.index, left.start, self.save.time, left.gap, self.save, left.came))
         if self.stop_beat() not in self.seen_at:
-            self.play_visits(end, left.index)
+            self.play_visits(end, left.index, until)
+
+    def play_rest(self, until: int | None = None) -> None:
+        """The visits after the last one recorded, as `play_on`'s loop reaches them, no visit re-entered: a play stopped by
+        `until` goes on as if it had never stopped."""
+        assert self.after is not None
+        if self.stop_beat() not in self.seen_at:
+            self.play_visits(self.after.end_at, self.visits[-1].index, until)
 
     def leaves(self) -> bool:
         """With nothing to act on, whether the player leaves now; a route stays to the end of its visit."""
@@ -165,8 +179,10 @@ class DayOnePlayer(AfterEndPlayer):
     # ---------- recording ----------
 
     def _landings(self, save: Save) -> None:
-        for u in save.unlocked:
-            self.unlocked_at.setdefault(u, save.time)
+        if not (_SEEN and _SEEN[0][0] is save.unlocked and _SEEN[0][1] is self.unlocked_at):
+            for u in save.unlocked:
+                self.unlocked_at.setdefault(u, save.time)
+            _SEEN[:] = [(save.unlocked, self.unlocked_at)]
         for card, cap in self._staged:
             for n in range(1, min(completions(save, self.rules, card), cap) + 1):
                 self.stage_at.setdefault((card, n), save.time)

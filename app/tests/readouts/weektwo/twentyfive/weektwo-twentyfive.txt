@@ -1,16 +1,16 @@
 chapter twentyfive: 12 visits on typical
-  V106 gap   4.2 h  spend 54  decide  0
-  V107 gap   3.2 h  spend 55  decide  1  [wait, 2 lines]
-  V108 gap   9.2 h  spend 42  decide  1  [wait, 7 lines]
-  V109 gap   4.2 h  spend 99  decide  1  [wait, 2 lines]
-  V110 gap   3.2 h  spend 86  decide  2
-  V111 gap   9.2 h  spend 85  decide  2
-  V112 gap   4.2 h  spend 31  decide  0  [wait, 2 lines]
-  V113 gap   3.2 h  spend 86  decide  0  [wait, 0 lines]
-  V114 gap   9.2 h  spend 41  decide  2
-  V115 gap   4.2 h  spend 42  decide  0
-  V116 gap   3.2 h  spend 54  decide  0
-  V117 gap   9.2 h  spend 42  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 507, decide 4; 8h+: 4 returns, spend 210, decide 5
-  cap loss at the end, away 8 h: charwood 17%, cleared 100%, dry_wood 0%, roots 73%, stakes 100%, stones 1%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 72%, cleared 100%, dry_wood 0%, roots 73%, stakes 100%, stones 1%, windbreak 100%, wraps_sewn 100%
+  V106 gap   4.2 h  spend 41  decide  0  [wait, 6 lines]
+  V107 gap   3.1 h  spend 55  decide  1  [wait, 1 lines]
+  V108 gap   9.2 h  spend 55  decide  3  [wait, 8 lines]
+  V109 gap   4.2 h  spend 54  decide  1
+  V110 gap   3.2 h  spend 42  decide  0
+  V111 gap   9.2 h  spend 29  decide  2
+  V112 gap   4.2 h  spend 42  decide  0
+  V113 gap   3.2 h  spend 55  decide  0  [wait, 0 lines]
+  V114 gap   9.2 h  spend 99  decide  2  [wait, 8 lines]
+  V115 gap   4.2 h  spend 54  decide  0
+  V116 gap   3.2 h  spend 41  decide  0
+  V117 gap   9.2 h  spend 54  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 384, decide 2; 8h+: 4 returns, spend 237, decide 7
+  cap loss at the end, away 8 h: cleared 29%, dry_wood 8%, roots 79%, stakes 100%, stones 4%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 60%, cleared 76%, dry_wood 8%, roots 79%, stakes 100%, stones 4%, windbreak 100%, wraps_sewn 100%
