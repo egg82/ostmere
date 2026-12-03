@@ -85,7 +85,8 @@ check them.
   the chapter that entity is through.
 - Its checks are a row at the end of `tests/weektwo/checks/chapters.toml` (the beats it lands, the report's hours, the
   cures beat, its shards and which of them are nightly-only, where its readouts run, and `edge_told`, the triggers the
-  past-edge check reads as its control while the chapter is the last), and its tests are a module of its own under
+  past-edge check reads as its control while the chapter is the last; `day_parts` and `two_am_parts` where its calendar
+  count or its 2 AM replay is past one test's timeout whole), and its tests are a module of its own under
   `tests/weektwo/chapters/`. That module reads the fixtures every chapter gets (`<chapter>_route`, `<chapter>_counts`,
   `<chapter>_cures`, `two_am_<chapter>_run`, `rebased_<chapter before>`) and takes its routes from `verdicts.PUSH`, its
   span from `verdicts.CHAPTERS`, the rules before it from `rebased.old_rules` and its play from `routes.from_saved`. Add
