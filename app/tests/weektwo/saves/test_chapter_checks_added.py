@@ -95,6 +95,10 @@ READERS = ["tests/weektwo/checks/test_weektwo_goals.py", "tests/weektwo/checks/t
 """The test files that read every chapter's play: the only ones besides the new module that can place a test in the new
 chapter's shards. Collecting these alone skips the rest of week two, which the new chapter changes nothing of."""
 COLLECT = """import contextlib, io, json, sys
+from ashfall_app.rules import schema
+
+for check in ("check_opening", "check_structure", "check_content", "check_one_time_stated"):
+    setattr(schema, check, lambda *args: None)
 import pytest
 from tools import weektwo_shards as w
 
@@ -114,9 +118,10 @@ with contextlib.redirect_stdout(io.StringIO()):
 picked = {node: w.shard_of(*read) for node, read in placer.placed.items()}
 print(json.dumps({"reads": placer.placed, "picked": picked, "shards": list(w.SHARDS),
                   "collected": collected, "unresolved": unresolved.missing}))"""
-"""One collection of the new module and the files reading every chapter's play: each test's (play, `weektwo_shard`
-marker), the shard it lands in, the shard names and any fixture a test reads that no conftest or module defines. Not
-`weektwo_shards.check`, which wants the whole of week two: that collection alone outran the shared-fixture ceiling."""
+"""One collection, with the opening's checks off (the test modules' import-time plays load it, and its checks are 2 s a tree
+and no part of what is collected), of the new module and the files reading every chapter's play: each test's (play,
+`weektwo_shard` marker), the shard it lands in, the shard names and any fixture a test reads that no conftest or module
+defines. Not `weektwo_shards.check`, which wants the whole of week two: that collection alone outran the shared-fixture ceiling."""
 
 
 def collect(tree: Path) -> dict[str, Any]:
@@ -171,15 +176,17 @@ def test_the_shard_check_passes_and_the_new_chapters_tests_are_in_its_shards(col
 
 PLAN = """import json, sys
 from tools.pr_plan import Snap, file_shards, plan
-base, files, reads = Snap(**json.loads(sys.argv[1])), json.loads(sys.argv[2]), json.loads(sys.argv[3])
-print(json.dumps(plan(base, False, files, placed=lambda changed: file_shards(changed, reads))))"""
-"""The plan tools/pr_plan.py makes in a tree for `files` changed from the base's snapshot, its shards placed by `reads`."""
+base, now, files, reads = Snap(**json.loads(sys.argv[1])), Snap(**json.loads(sys.argv[2])), json.loads(sys.argv[3]), json.loads(sys.argv[4])
+print(json.dumps(plan(base, False, files, now=now, placed=lambda changed: file_shards(changed, reads))))"""
+"""The plan tools/pr_plan.py makes in a tree for `files` changed from the base's snapshot to its own (`now`: the tree's keys
+are the `now` fixture's, which a plan would otherwise compute again), its shards placed by `reads`."""
 
 
 @pytest.fixture(scope="module")
-def planned(base: Snap, added: tuple[Path, list[str]], collected: dict[str, Any]) -> dict[str, Any]:
+def planned(base: Snap, now: Snap, added: tuple[Path, list[str]], collected: dict[str, Any]) -> dict[str, Any]:
     tree, files = added
-    run = in_tree(tree, "-c", PLAN, json.dumps(dataclasses.asdict(base)), json.dumps(files), json.dumps(collected["reads"]))
+    run = in_tree(tree, "-c", PLAN, json.dumps(dataclasses.asdict(base)), json.dumps(dataclasses.asdict(now)), json.dumps(files),
+                  json.dumps(collected["reads"]))
     assert run.returncode == 0, run.stderr[-2000:]
     found: dict[str, Any] = json.loads(run.stdout.splitlines()[-1])
     return found

@@ -62,9 +62,10 @@ def checked_in(tree: Path) -> dict[str, str]:
     return chapter_checks.digests(table.read_text()) if table.exists() else {}
 
 
-def snapshot(tree: Path) -> Snap | None:
-    """The shared digest, each chapter's own digest and key, as `tree` computes them; None where it has no chapter keys."""
-    run = subprocess.run([sys.executable, "-m", "tests.weektwo.keys"], cwd=tree / "app", capture_output=True, text=True,
+def snapshot(tree: Path, module: str = "tests.weektwo.keys") -> Snap | None:
+    """The shared digest, each chapter's own digest and key, as `tree` computes them (`module` prints them: keys.py, or what
+    prints the same through a test session's memo); None where it has no chapter keys."""
+    run = subprocess.run([sys.executable, "-m", module], cwd=tree / "app", capture_output=True, text=True,
                          check=False, env={**os.environ, "PYTHONPATH": "."})
     if run.returncode != 0:
         print(f"the base has no chapter keys: {run.stderr.strip().splitlines()[-1:]}", file=sys.stderr)

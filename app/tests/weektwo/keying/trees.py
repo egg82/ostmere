@@ -6,6 +6,8 @@ from pathlib import Path
 
 from tools.pr_plan import Snap, snapshot
 
+MODULE = "tests.weektwo.keying.snapshot"
+
 SNAPS: dict[str, Snap] = {}
 """Each snapshot made, by the digest of the files it was made from: a tree's keys are a function of its files alone, so a
 tree another module copied the same way is not computed twice."""
@@ -20,10 +22,11 @@ def tree_digest(tree: Path) -> str:
 
 
 def snap(tree: Path) -> Snap:
-    """`tree`'s keys, computed as tools/pr_plan.py computes a base's: in a process of their own, which takes seconds."""
+    """`tree`'s keys, computed as tools/pr_plan.py computes a base's: in a process of their own, through the session's memo
+    (tests/weektwo/keying/snapshot.py), which takes about a second."""
     digest = tree_digest(tree)
     if digest not in SNAPS:
-        found = snapshot(tree)
+        found = snapshot(tree, MODULE)
         assert found is not None, "the copied tree computes no keys"
         SNAPS[digest] = found
     return SNAPS[digest]
