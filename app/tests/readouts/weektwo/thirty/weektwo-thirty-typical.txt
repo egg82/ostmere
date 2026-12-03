@@ -1,18 +1,19 @@
 beats typical (pace_scale 1): B23 day 30.01, target_day 31
-  away V127->V128: 0 []
-  away V128->V129: 3 ['trigger t_y4', 'trigger t_moths', 'trigger t_pack_yard']
-  away V129->V130: 0 []
-  away V130->V131: 1 ['trigger t_hair_warm']
+  away V126->V127: 0 []
+  away V127->V128: 2 ['trigger t_y4', 'trigger t_moths']
+  away V128->V129: 1 ['trigger t_pack_yard']
+  away V129->V130: 1 ['trigger t_hair_warm']
+  away V130->V131: 0 []
   away V131->V132: 2 ['trigger t_b23', 'trigger t_y8']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      12       5       0       5       0      23       2     47
-  2      19       6       2       2       0      10       4     43
+  1      12       5       0       5       0      29       2     53
+  2      19       6       2       2       0      12       4     45
   3      13       1       0       0       0       2       1     17
   4       7       0       1       0       0       0       1      9
-  5      23       4       0       0       0      76       2    105
+  5      23       4       0       0       0      56       2     85
   6      23       6       0       2       0       8       2     41
-  7       4       2       0       0       0      10       2     18
+  7       4       2       0       0       0      11       2     19
   8       8       4       2       2       0      10       2     28
   9      15       1       0       3       0      31       1     51
  10      12       3       0       1       0      14       1     31
@@ -21,12 +22,12 @@ day    line feature    chip   store   skill    card   level  total
  13      19       2       1       1       0     125       2    150
  14      22       3       0       0       0       5       2     32
  15       8       3       0       1       0       1       2     15
- 16      12       1       1       2       1      36       3     56
+ 16      12       1       1       2       1      38       3     58
  17      19       6       2       0       0      24       3     54
  18      12       1       0       0       0       4       1     18
  19      17       1       0       0       0       3       4     25
- 20       5       2       0       0       0       2       2     11
- 21      15       2       1       0       0       7       0     25
+ 20       5       1       1       0       0       2       2     11
+ 21      15       3       1       0       0       7       0     26
  22       8       2       0       0       0       1       2     13
- 23      14       5       1       2       0      50       2     74
- 24      11       2       0       2       0      69       1     85
+ 23      15       5       1       2       0      50       2     75
+ 24      10       2       0       2       0      69       1     84

@@ -1,15 +1,15 @@
 typical: 10 visits from V6
-  V6       gap   9.2h  active  0.2m  new  15  bigger  6  first    0s  decisions  3  actions   4  idle    4s  run 1  effort  2  |  spend  6  decide  2
-  V7       gap   4.2h  active  1.4m  new  17  bigger 10  first    0s  decisions  4  actions   4  idle   64s  run 0  effort  4  |  spend  2  decide  3
-  V8       gap   3.2h  active  1.7m  new   5  bigger  2  first    0s  decisions  2  actions   7  idle   24s  run 5  effort  5  |  spend 10  decide  2
+  V6       gap   9.2h  active  0.2m  new  16  bigger  7  first    0s  decisions  3  actions   4  idle    4s  run 1  effort  2  |  spend  6  decide  2
+  V7       gap   4.2h  active  1.4m  new  18  bigger 11  first    0s  decisions  4  actions   4  idle   64s  run 0  effort  4  |  spend  2  decide  3
+  V8       gap   3.2h  active  1.7m  new   5  bigger  2  first    0s  decisions  2  actions   7  idle   24s  run 5  effort  5  |  spend 11  decide  2
   V9       gap   9.2h  active  0.2m  new   3  bigger  1  first    0s  decisions  3  actions   3  idle    4s  run 0  effort  3  |  spend  9  decide  2  [wait, 7 lines]
   V10      gap   4.2h  active  0.0m  new   0  bigger  0  first    -s  decisions  0  actions   0  idle    0s  run 0  effort  0  |  spend  9  decide  0  [wait, 1 lines]
-  V11      gap   3.2h  active  0.1m  new  16  bigger 14  first    0s  decisions  0  actions   1  idle    5s  run 1  effort  1  |  spend 14  decide  1
-  V12      gap   9.2h  active  1.7m  new   4  bigger  3  first    0s  decisions  2  actions   7  idle   24s  run 5  effort  7  |  spend 18  decide  2
-  V13      gap   4.2h  active  0.0m  new   2  bigger  0  first    0s  decisions  0  actions   0  idle    0s  run 0  effort  0  |  spend 18  decide  0  [wait, 2 lines]
+  V11      gap   3.2h  active  0.1m  new  19  bigger 17  first    0s  decisions  0  actions   1  idle    5s  run 1  effort  1  |  spend 15  decide  1
+  V12      gap   9.2h  active  1.7m  new   4  bigger  3  first    0s  decisions  2  actions   7  idle   24s  run 5  effort  7  |  spend 19  decide  2
+  V13      gap   4.2h  active  0.0m  new   2  bigger  0  first    0s  decisions  0  actions   0  idle    0s  run 0  effort  0  |  spend 19  decide  0  [wait, 2 lines]
   V14      gap   3.2h  active  0.0m  new   5  bigger  3  first    0s  decisions  0  actions   0  idle    0s  run 0  effort  0  |  spend  9  decide  0  [wait, 6 lines]
-  V15      gap   9.2h  active  0.1m  new   7  bigger  4  first    0s  decisions  1  actions   2  idle    4s  run 1  effort  2  |  spend 14  decide  2  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 62, decide 6; 8h+: 4 returns, spend 47, decide 8
+  V15      gap   9.2h  active  0.1m  new   7  bigger  4  first    0s  decisions  1  actions   2  idle    4s  run 1  effort  2  |  spend 15  decide  2  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 65, decide 6; 8h+: 4 returns, spend 49, decide 8
   beats typical (pace_scale 1): B5 day 3.29, target_day 4
   lost to caps: played 51%, away 8 h 8%, away 24 h 8%, away 72 h 41%
   cap loss at the end, away 8 h: damp_wood 17%, roots 57%, stones 25%

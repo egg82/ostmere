@@ -9,13 +9,13 @@ beats typical (pace_scale 1): B20 day 24.08, target_day 25
   away V105->V106: 1 ['trigger t_b20']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      12       5       0       5       0      23       2     47
-  2      19       6       2       2       0      10       4     43
+  1      12       5       0       5       0      29       2     53
+  2      19       6       2       2       0      12       4     45
   3      13       1       0       0       0       2       1     17
   4       7       0       1       0       0       0       1      9
-  5      23       4       0       0       0      76       2    105
+  5      23       4       0       0       0      56       2     85
   6      23       6       0       2       0       8       2     41
-  7       4       2       0       0       0      10       2     18
+  7       4       2       0       0       0      11       2     19
   8       8       4       2       2       0      10       2     28
   9      15       1       0       3       0      31       1     51
  10      12       3       0       1       0      14       1     31
@@ -24,6 +24,6 @@ day    line feature    chip   store   skill    card   level  total
  13      19       2       1       1       0     125       2    150
  14      22       3       0       0       0       5       2     32
  15       8       3       0       1       0       1       2     15
- 16      12       1       1       2       1      36       3     56
+ 16      12       1       1       2       1      38       3     58
  17      19       6       2       0       0      24       3     54
  18      12       1       0       0       0       4       1     18
