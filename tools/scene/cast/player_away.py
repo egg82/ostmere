@@ -21,7 +21,7 @@ AWAY: tuple[str, ...] = (
     "weave_wattle", "screen_fire", "build_shelter", "build_woodstack", "raised_bed", "walk_ridge", "walk_edge",
     "field_track", "track_end", "dig_clay", "larder_floor", "rack_roof", "wood_stack", "clay_hearth", "watch_fire",
     "make_bay", "woodshed", "hand_on_stone", "hearth_stones", "make_bay2", "hunt_wolf", "make_spear", "poultice",
-    "pelt_bedding", "give_pelt", "sew_wraps", "palisade", "cut_stakes", "twist_cord", "hide_flaps", "pick_fungus",
+    "gather_moss", "pelt_bedding", "give_pelt", "sew_wraps", "palisade", "cut_stakes", "twist_cord", "hide_flaps", "pick_fungus",
     "clear_roofs", "gap_fire", "set_snare_4", "peg_flaps", "make_hut", "arm_n2", "arm_n7", "keep_vigil", "dig_cellar",
     "hunt_bear", "tallow_lamps", "stone_ring", "spar", "pull_beams", "hall", "reap", "cover_beds", "hunt_deer",
     "mark_road", "shovel_road", "cut_road", "hall_hearth", "try_stone", "warm_beds", "cut_steps", "smoke_hole",
