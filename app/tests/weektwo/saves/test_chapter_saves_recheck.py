@@ -1,7 +1,9 @@
-"""A link of a route's chain plays each end it keeps again and hold it to the end saved
-(tools/chapter_saves.py `recheck`): the week-two tests read a kept end as the chapter's play (tests/weektwo/routes.py
-`own_end`). A difference fails the part where it is, logged `same=0`; an end written fresh is not compared. Players and plays are stand-ins:
-the comparison and the path taken are the subject."""
+"""A link of a route's chain plays each end it keeps again and holds it to the end saved (tools/chapter_saves.py
+`recheck`) under RECHECK, as the nightly runs: the week-two tests read a kept end as the chapter's play
+(tests/weektwo/routes.py `own_end`). A difference fails the part where it is, logged `same=0`; an end written fresh is
+not compared. Without RECHECK, as a pull request's full run, a kept end is not played, nor any piece of it: only loaded
+where the next chapter plays on from it. Players and plays are stand-ins: the comparison and the path taken are the
+subject."""
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +26,8 @@ class Played:
 def link(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     """A two-chapter link on sharp whose ends are kept unless `fresh` names them; `off` names a chapter whose play differs
     from its saved end. `written` collects the ends written."""
-    state: dict[str, Any] = {"fresh": set(), "off": set(), "written": []}
+    state: dict[str, Any] = {"fresh": set(), "off": set(), "written": [], "loaded": [], "played": []}
+    monkeypatch.setenv(chapter_saves.RECHECK, "1")
     monkeypatch.setattr(chapter_saves, "LINKS", {PART: Link(PART, "sharp", ("eight", "nine"), 1, "", 0)})
 
     def present(path: Path) -> bool:
@@ -37,9 +40,11 @@ def link(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
         return p
 
     def load(chapter: str, route: str, laters: str) -> Played:
+        state["loaded"].append(chapter)
         return Played(chapter)
 
     def play_on(p: Played, laters: str, until: int | None = None, resume: bool = False) -> Played:
+        state["played"].append(laters)
         state.setdefault("plays", []).append((laters, until, resume))
         return Played(laters, 1 if laters in state["off"] else 0)
 
@@ -82,6 +87,18 @@ def test_a_stale_end_fails_the_write(link: dict[str, Any], monkeypatch: pytest.M
     monkeypatch.setattr(chapter_saves, "ALL", chapter_saves.ALL | {PART})
     link["off"] = {"nine"}
     assert chapter_saves.write(frozenset({PART})) == 1
+
+
+def test_without_recheck_a_kept_end_is_not_played_and_the_first_new_one_plays_on_from_it(
+        link: dict[str, Any], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    monkeypatch.delenv(chapter_saves.RECHECK)
+    link["off"] = {"eight", "nine"}
+    assert chapter_saves.write_link(PART)
+    assert (link["played"], link["loaded"], link["written"]) == ([], [], [])
+    assert "recheck" not in capsys.readouterr().out
+    link["fresh"] = {"nine"}
+    assert chapter_saves.write_link(PART)
+    assert (link["played"], link["loaded"], link["written"]) == (["nine"], ["eight"], ["nine"])
 
 
 def test_a_chapter_in_pieces_hands_its_state_to_the_next_link_and_its_end_is_written_once(
@@ -133,3 +150,19 @@ def test_pieces_of_one_chapter_in_one_link_play_on_in_memory(link: dict[str, Any
     assert chapter_saves.write_link("sharp-1")
     assert link["plays"] == [("eight", 7, False), ("eight", None, True)] and link["written"] == ["eight"]
     assert not chapter_saves.piece_path("eight", "sharp", 1, 2).exists(), "no state to hand on within one link"
+
+
+def test_without_recheck_a_kept_end_in_pieces_plays_no_piece_and_the_next_chapter_plays_on_from_it(
+        link: dict[str, Any], monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """The skip covers every piece of a kept end, so no link leaves state for one; an unread end is its chain's last
+    link's, so the rule holds for it too."""
+    monkeypatch.delenv(chapter_saves.RECHECK)
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    first = Link("sharp-1", "sharp", ("eight",), 1, "", 0, ((1, 2),))
+    second = Link("sharp-2", "sharp", ("eight", "nine"), 2, "sharp-1", 0, ((2, 2), (1, 1)))
+    monkeypatch.setattr(chapter_saves, "LINKS", {first.part: first, second.part: second})
+    link["fresh"] = {"nine"}
+    assert chapter_saves.write_link("sharp-1")
+    assert link["played"] == [] and not chapter_saves.piece_path("eight", "sharp", 1, 2).exists()
+    assert chapter_saves.write_link("sharp-2")
+    assert (link["played"], link["loaded"], link["written"]) == (["nine"], ["eight"], ["nine"])

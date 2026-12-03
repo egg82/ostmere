@@ -5,10 +5,22 @@ from pathlib import Path
 
 import yaml
 
-from tools.pr_plan import Snap, here, plan
-from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME
+import pytest
+
+from tests.weektwo import keys
+from tests.weektwo.checks.chapter_checks import EDGE, EDGE_C
+from tools import weektwo_shards
+from tools.pr_plan import Placed, Snap, file_shards, here, plan
+from tools.weektwo_shards import NIGHTLY_ONLY, SHARDS, WHOLE_GAME, shards_of_chapter
 
 BASE = here()
+
+
+@pytest.fixture(scope="module")
+def placed() -> Placed:
+    """file_shards over one collection of this checkout."""
+    reads = weektwo_shards.placed()
+    return lambda files: file_shards(files, reads)
 
 
 def changed(**edits: str) -> Snap:
@@ -44,10 +56,29 @@ def test_a_chapter_with_two_routes_plays_one_job_per_shard_and_a_long_shard_is_l
     assert plan(changed(fifteen="x"), False, [])["shards"] == ["fifteen"]
 
 
-def test_a_changed_week_two_test_file_is_sliced_with_no_chapter_touched():
-    got = plan(BASE, False, ["app/tests/weektwo/chapters/test_weektwo_twelve.py", "app/tests/weektwo/ends.py", "docs/x.md"])
-    assert (got["mode"], got["chapters"], got["files"]) == ("slice", [], ["app/tests/weektwo/chapters/test_weektwo_twelve.py"])
+def test_a_changed_week_two_test_file_plays_the_shards_its_tests_are_in_with_no_chapter_touched(placed: Placed):
+    twelve = "app/tests/weektwo/chapters/test_weektwo_twelve.py"
+    got = plan(BASE, False, [twelve, "app/tests/weektwo/ends.py", "docs/x.md"], placed=placed)
+    assert (got["mode"], got["chapters"], got["files"]) == ("slice", [], [twelve])
+    assert got["shards"] == ["twelve-typical", "twelve"] and got["left"] == []
+    both = plan(BASE, False, [twelve, "app/tests/weektwo/checks/test_weektwo_goals.py"], placed=placed)
+    edge = [n for n in shards_of_chapter(EDGE) if n != EDGE_C]
+    assert both["shards"] == ["twelve-typical", "twelve", *(n for n in edge if n not in NIGHTLY_ONLY)]
+    assert both["left"] == [n for n in edge if n in NIGHTLY_ONLY] and both["left"], "the goals walk is the edge chapter's"
+
+
+def test_a_changed_conftest_plays_every_shard_and_a_test_file_with_no_play_none(placed: Placed):
+    got = plan(BASE, False, ["app/tests/weektwo/conftest.py"], placed=placed)
     assert got["shards"] == [n for n in SHARDS if n not in NIGHTLY_ONLY]
+    got = plan(BASE, False, ["app/tests/weektwo/saves/test_chapter_added.py"], placed=placed)
+    assert (got["mode"], got["shards"], got["left"]) == ("slice", [], [])
+
+
+def test_a_chapters_changed_row_of_the_checks_table_slices_that_chapter_alone():
+    got = plan(replace(BASE, checked={**BASE.checked, "twelve": "x"}), False, [])
+    assert (got["mode"], got["chapters"], got["shards"]) == ("slice", ["twelve"], ["twelve-typical", "twelve"])
+    older = plan(replace(BASE, checked={}), False, [])
+    assert older["chapters"] == list(keys.ORDER[1:]), "a base older than the table reruns every chapter's checks"
 
 
 def test_week_one_a_changed_shared_input_and_a_base_without_keys_are_the_smoke():
@@ -83,3 +114,11 @@ def test_a_slice_whose_chapter_before_has_no_saved_end_in_the_last_nightly_plays
     held = {BASE.key["twelve"], BASE.key["eleven"]}
     assert plan(changed(fifteen="x", twelve="y"), False, [], lambda key: key in held)["mode"] == "slice"
     assert plan(changed(eighteen="x"), False, [], lambda key: False)["mode"] == "smoke"
+
+
+def test_a_change_only_the_checks_read_plays_every_chapters_tests_on_its_saved_end():
+    got = plan(replace(BASE, checks="another"), False, [])
+    assert (got["mode"], got["chapters"], got["base_keys"]) == ("slice", list(keys.ORDER[1:]), BASE.key)
+    assert got["shards"] == [n for n in SHARDS if n not in NIGHTLY_ONLY]
+    assert plan(replace(BASE, checks=""), False, [])["mode"] == "slice", "a base older than the checks digest"
+    assert plan(replace(changed(twelve="x"), checks="another"), False, [])["chapters"] == list(keys.ORDER[1:])

@@ -4,7 +4,7 @@ before B31, with the three tries done; O-hammer and Lucy's two jobs are answered
 tracker's lane is the one lane whose go-down card is held back; every chip shown has a cure; the babysitter ends level
 with the whenever player; and typical's save at day forty-three's end, written under the rules without day forty-four,
 loads under today's and plays on with nobody deciding. The bands and the rhythm are the readouts' and the shared band
-checks'. The edge check is day forty-five's. Ids only (CLAUDE.md, "Never spoil the owner")."""
+checks'. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
 from ashfall_app.engine import AnswerOffer, AtLeast, CardId, Save, StoreValue, value, view

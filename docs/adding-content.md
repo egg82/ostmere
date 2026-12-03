@@ -69,22 +69,30 @@ check them.
   `app/tests/rules/play/variants/edited.py` sees the same content (`app/tests/rules/content/loading/test_edited_merge.py`).
 - Regenerate `app/client/fixtures/cases/real_chip_cards.json` when a card, chip or store changes; its test
   (`app/tests/api/cards/test_rule_chip_cases_wire.py`) runs in CI, not in `gates.sh`, so run it.
-- A new day goes on the end of `DAYS` (or in `IN_WRITING`) in `rules/chapter_files.py`, with its `content/beats.yaml`
-  ids and `content/decisions/` rows; `CHAPTERS` is `DAYS` then `CLOSING` (prestige and its pays), and every older
-  rebased rules build follows from that order (`tests/weektwo/rebased.through`). From week six a chapter's file sits in
-  `days/week_<n>/`, since `days/` is at its directory-width limit, and `tests/weektwo/keys.py` names it by its path
-  under `days/`.
+- A new day goes on the end of `rules/days/order.toml` (or in `IN_WRITING` in `rules/chapter_files.py`), with its
+  `content/beats.yaml` ids and `content/decisions/` rows; `CHAPTERS` is `DAYS` then `CLOSING` (prestige and its pays),
+  and every older rebased rules build follows from that order (`tests/weektwo/rebased.through`; name the new day with
+  `chapter_files.day`, not a new constant). A chapter's file sits in `days/week_<n>/`.
   - Each new day also adds a `chapter-saves-link-<n>` job to `.github/workflows/ci.yml` (its `rank<n>` output, the job,
     and the `needs` and full-run lists that name the last link) and raises `RANKS` in `tools/saves_plan.py` by one:
     `tests/tools/test_saves_plan.py` plans six chapters more than ship, so the plan fails one rank short even while
     today's chains fit.
-  - The newest chapter carries the edge check, so a new day moves it: `PAST_EDGE_S`, `told`, `told_between`,
-    `EDGE_SLICES`, `EDGE_SHARD`, `past_edge` and the sliced `test_nothing_past_...` test go from the old newest chapter's
-    `tests/weektwo/chapters/week<n>/test_weektwo_<day>.py` to the new one's, `pastedge.py` and `test_pastedge.py` move to
-    the new chapter's week directory, and `tools/weektwo_shards.py` renames the `<day>-typical-c` shard (`SHARDS` and
-    `NIGHTLY_ONLY`).
-  - `tests/weektwo/saves/test_chapter_saves_files.py`'s unread test plants its chapter after the newest one: move its
-    `BEFORE`/`SAVED` plant to the new day.
+- Its play is a row at the end of `tests/weektwo/chapters.toml` (its days, its `beats.yaml` blocks, its moves file and
+  function, its push routes), and its moves go in a file of their own. Nothing every chapter's play reads changes
+  (`routes.py`, `keys.py`, `chapter_files.py`), so every earlier chapter keeps its saved end and the pull request plays
+  only the new chapter (`tests/weektwo/saves/test_chapter_added.py`). Moves appended to a week's existing file re-key
+  that file's chapters; an edit the new day's toml makes to an earlier entity (a cast pick, a held entry) re-keys from
+  the chapter that entity is through.
+- Its checks are a row at the end of `tests/weektwo/checks/chapters.toml` (the beats it lands, the report's hours, the
+  cures beat, its shards and which of them are nightly-only, where its readouts run, and `edge_told`, the triggers the
+  past-edge check reads as its control while the chapter is the last), and its tests are a module of its own under
+  `tests/weektwo/chapters/`. That module reads the fixtures every chapter gets (`<chapter>_route`, `<chapter>_counts`,
+  `<chapter>_cures`, `two_am_<chapter>_run`, `rebased_<chapter before>`) and takes its routes from `verdicts.PUSH`, its
+  span from `verdicts.CHAPTERS`, the rules before it from `rebased.old_rules` and its play from `routes.from_saved`. Add
+  nothing to the conftest, `verdicts.py`, `rebased.py`, `report.py`, `routes.py`, the readouts, the rule-subject walk or
+  `tools/weektwo_shards.py`, and leave the chapter before's module alone: the goals, inputs, pacing and past-edge checks
+  move to the new last chapter by themselves. The pull request then plays only the new chapter's shards
+  (`tests/weektwo/saves/test_chapter_checks_added.py`).
   - A new day's readings row in `tools/ci_costs.json` copies the newest measured or rewritten row, and
     `estimated.basis` says which.
 - A trigger that opens a card taking a store some other trigger unlocks must require that store's unlock

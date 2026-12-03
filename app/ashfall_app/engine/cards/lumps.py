@@ -124,21 +124,37 @@ def moving_lumps(terms: Terms, work: Callable[[CardId], Segment]) -> tuple[int, 
     return den, tuple(Lump(seg, num) for card, num in lines if (seg := work(card)).rate > 0)
 
 
-_TERMS: PartsMemo[dict[StoreId, Terms]] = PartsMemo(64)
+class LumpTerms:
+    """Each store's Terms under one effective stack, built for a store the first time it is asked for: a reader of a
+    few stores builds only theirs."""
+
+    def __init__(self, rules: Rules, aimed: dict[Target, tuple[Modifier, ...]],
+                 kept: dict[tuple[RateRef, tuple[Modifier, ...]], int]) -> None:
+        self._lines = derived(rules, "_lump_lines", _all_lump_lines)
+        self._aimed, self._kept = aimed, kept
+        self._found: dict[StoreId, Terms] = {}
+
+    def of(self, store: StoreId) -> Terms:
+        """The store's Terms; NO_TERMS for a store no card has a lump on."""
+        found = self._found.get(store)
+        if found is None:
+            lines = self._lines.get(store)
+            if lines is None:
+                return NO_TERMS
+            den = lcm(*(unit(card) for card, _ in lines))
+            found = self._found[store] = den, tuple(
+                (card.id, _signed(card, ref, self._aimed, self._kept) * (den // unit(card))) for card, ref in lines)
+        return found
 
 
-def lump_terms(save: Save, rules: Rules) -> dict[StoreId, Terms]:
+_TERMS: PartsMemo[LumpTerms] = PartsMemo(64)
+
+
+def lump_terms(save: Save, rules: Rules) -> LumpTerms:
     """Each store's Terms, for the stores some card has a lump on: a function of the effective stack, kept as
     lump_amount is."""
-    def build() -> dict[StoreId, Terms]:
-        found: dict[StoreId, Terms] = {}
-        aimed, kept = _aimed_by_target(save, rules), _AMOUNTS.get((rules,), dict)
-        for store, lines in derived(rules, "_lump_lines", _all_lump_lines).items():
-            den = lcm(*(unit(card) for card, _ in lines))
-            found[store] = den, tuple((card.id, _signed(card, ref, aimed, kept) * (den // unit(card)))
-                                      for card, ref in lines)
-        return found
-    return _TERMS.get(stack_inputs(save, rules), build, save.chips)
+    return _TERMS.get(stack_inputs(save, rules),
+                      lambda: LumpTerms(rules, _aimed_by_target(save, rules), _AMOUNTS.get((rules,), dict)), save.chips)
 
 
 def _signed(card: CardDef, ref: RateRef, aimed: dict[Target, tuple[Modifier, ...]],

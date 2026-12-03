@@ -8,7 +8,8 @@ and numbers only (CLAUDE.md, "Never spoil the owner")."""
 import os
 from math import isqrt
 from collections import Counter
-from functools import cache
+from collections.abc import Callable
+from functools import cache, partial
 
 from ashfall_app.engine import Save, SetQueue, TapCard, Verb
 from tests.daythree.play import content as c3
@@ -23,54 +24,24 @@ from tests.dayone.absence import daily
 from tests.dayone.pacing.parity import Measured, Present, replay_pair
 from tests.weekone import verdicts as v1
 from tests.weektwo import content as w2
-from tests.weektwo import counters, ends
-from tests.weektwo import weekfive as w5
-from tests.weektwo import weekfour as w4
-from tests.weektwo import weeksix as w6
-from tests.weektwo import weekseven as w7
-from tests.weektwo import weekeight as w8
-from tests.weektwo.routes import eighteen, eleven, fifteen, nine, nineteen, sixteen, thirty, thirtyone, thirtyeight, thirtynine, fortythree, fortyfour, fortyfive, fortysix, fifty, fiftyone, fiftytwo, fiftythree, thirtyseven, thirtysix, thirtythree, twelve, twentyfive, twentynine, twentyseven, twentythree, twentytwo, week2
+from tests.weektwo import counters, ends, keys, routes
+from tests.weektwo.checks import chapter_checks
 
-EIGHT = w2.day_eight("typical")
-"""The chapter's span: its start and stop beats are the same on every route."""
-NINE = w2.day_nine("typical")
-ELEVEN = w2.day_eleven("typical")
-TWELVE = w2.day_twelve("typical")
-FIFTEEN = w2.day_fifteen("typical")
-SIXTEEN = w2.day_sixteen("typical")
-EIGHTEEN = w2.day_eighteen("typical")
-NINETEEN = w2.day_nineteen("typical")
-TWENTYTWO = w4.day_twenty_two("typical")
-TWENTYTHREE = w4.day_twenty_three("typical")
-TWENTYFIVE = w4.day_twenty_five("typical")
-TWENTYSEVEN = w4.day_twenty_seven("typical")
-TWENTYNINE = w5.day_twenty_nine("typical")
-THIRTY = w5.day_thirty("typical")
-THIRTY_ONE = w5.day_thirty_one("typical")
-THIRTY_THREE = w5.day_thirty_three("typical")
-THIRTY_SIX = w6.day_thirty_six("typical")
-THIRTY_SEVEN = w6.day_thirty_seven("typical")
-THIRTY_EIGHT = w6.day_thirty_eight("typical")
-THIRTY_NINE = w6.day_thirty_nine("typical")
-FORTY_THREE = w7.day_forty_three("typical")
-FORTY_FOUR = w7.day_forty_four("typical")
-FORTY_FIVE = w7.day_forty_five("typical")
-FORTY_SIX = w7.day_forty_six("typical")
-FIFTY = w8.day_fifty("typical")
-FIFTY_ONE = w8.day_fifty_one("typical")
-FIFTY_TWO = w8.day_fifty_two("typical")
-FIFTY_THREE = w8.day_fifty_three("typical")
-BEATS = {EIGHT.start: ("B8", "B9"), NINE.start: ("B10",), ELEVEN.start: ("B11",), TWELVE.start: ("B12",),
-         FIFTEEN.start: ("B14",), SIXTEEN.start: ("B15",), EIGHTEEN.start: ("B16",),
-         NINETEEN.start: ("B17",), TWENTYTWO.start: ("B18", "B19"),
-         TWENTYTHREE.start: ("B20",), TWENTYFIVE.start: ("B21",), TWENTYSEVEN.start: (),
-         TWENTYNINE.start: ("B22",), THIRTY.start: ("B23",), THIRTY_ONE.start: ("B24",),
-         THIRTY_THREE.start: ("B25",), THIRTY_SIX.start: ("B26",),
-         THIRTY_SEVEN.start: ("B27",), THIRTY_EIGHT.start: ("B28",),
-         THIRTY_NINE.start: ("B29",), FORTY_THREE.start: ("B30",), FORTY_FOUR.start: ("B31",),
-         FORTY_FIVE.start: ("B32",), FORTY_SIX.start: ("B33",), FIFTY.start: ("B34",), FIFTY_ONE.start: ("B35",),
-         FIFTY_TWO.start: ("B36",), FIFTY_THREE.start: ("B37",)}
-"""The spine beats each chapter lands, by the beat it starts at, each held to its band."""
+CHAPTERS: dict[str, Later] = {c: routes.DAYS[c]("typical") for c in routes.CHAPTERS}
+"""Each chapter's span: its start and stop beats are the same on every route."""
+PLAYS: dict[str, Callable[..., DayTwoPlayer]] = {c: partial(routes.from_saved, c) for c in routes.CHAPTERS}
+"""Each chapter's play by route (and seed); the typical one is the one its counting reads."""
+PUSH = {str(r["name"]): tuple(str(x) for x in r["push"]) for r in keys.ROWS[1:]}
+"""The routes each chapter plays on a push (tests/weektwo/chapters.toml)."""
+BEATS = {CHAPTERS[c].start: chapter_checks.lands(c) for c in CHAPTERS}
+"""The spine beats each chapter lands, by the beat it starts at, each held to its band (checks/chapters.toml `lands`)."""
+EIGHT, NINE, ELEVEN, TWELVE = (CHAPTERS[c] for c in ("eight", "nine", "eleven", "twelve"))
+FIFTEEN, SIXTEEN, EIGHTEEN, NINETEEN = (CHAPTERS[c] for c in ("fifteen", "sixteen", "eighteen", "nineteen"))
+TWENTYTWO, TWENTYTHREE, TWENTYFIVE, TWENTYSEVEN = (CHAPTERS[c] for c in ("twentytwo", "twentythree", "twentyfive", "twentyseven"))
+TWENTYNINE, THIRTY, THIRTY_ONE, THIRTY_THREE = (CHAPTERS[c] for c in ("twentynine", "thirty", "thirtyone", "thirtythree"))
+THIRTY_SIX, THIRTY_SEVEN, THIRTY_EIGHT, THIRTY_NINE = (CHAPTERS[c] for c in ("thirtysix", "thirtyseven", "thirtyeight", "thirtynine"))
+FORTY_THREE, FORTY_FOUR = (CHAPTERS[c] for c in ("fortythree", "fortyfour"))
+"""The chapters' spans by the names their tests were written with; a later chapter's tests read CHAPTERS."""
 BOOSTS = (*v1.BOOSTS, str(w2.HIDE_FLAPS))
 """What the babysitter taps the second it can: week one's and the chapter's comfort. The build is its order's in both."""
 AFTER_END_S = 3600
@@ -82,23 +53,6 @@ def days(p: DayTwoPlayer, chapter: Later = EIGHT) -> dict[str, float]:
     return {b: d for b, d in found.items() if b in BEATS[chapter.start]}
 
 
-CHAPTERS = {"eight": EIGHT, "nine": NINE, "eleven": ELEVEN, "twelve": TWELVE, "fifteen": FIFTEEN, "sixteen": SIXTEEN,
-            "eighteen": EIGHTEEN, "nineteen": NINETEEN, "twentytwo": TWENTYTWO,
-            "twentythree": TWENTYTHREE, "twentyfive": TWENTYFIVE, "twentyseven": TWENTYSEVEN,
-            "twentynine": TWENTYNINE, "thirty": THIRTY, "thirtyone": THIRTY_ONE,
-            "thirtythree": THIRTY_THREE, "thirtysix": THIRTY_SIX, "thirtyseven": THIRTY_SEVEN,
-            "thirtyeight": THIRTY_EIGHT, "thirtynine": THIRTY_NINE, "fortythree": FORTY_THREE,
-            "fortyfour": FORTY_FOUR, "fortyfive": FORTY_FIVE, "fortysix": FORTY_SIX, "fifty": FIFTY,
-            "fiftyone": FIFTY_ONE, "fiftytwo": FIFTY_TWO, "fiftythree": FIFTY_THREE}
-PLAYS = {"eight": week2, "nine": nine, "eleven": eleven, "twelve": twelve, "fifteen": fifteen, "sixteen": sixteen,
-         "eighteen": eighteen, "nineteen": nineteen, "twentytwo": twentytwo,
-         "twentythree": twentythree, "twentyfive": twentyfive, "twentyseven": twentyseven,
-         "twentynine": twentynine, "thirty": thirty, "thirtyone": thirtyone,
-         "thirtythree": thirtythree, "thirtysix": thirtysix, "thirtyseven": thirtyseven,
-         "thirtyeight": thirtyeight, "thirtynine": thirtynine, "fortythree": fortythree,
-         "fortyfour": fortyfour, "fortyfive": fortyfive, "fortysix": fortysix, "fifty": fifty,
-         "fiftyone": fiftyone, "fiftytwo": fiftytwo, "fiftythree": fiftythree}
-"""Each chapter's typical play is the one its counting reads."""
 PART_STEPS = 1
 ALL = -1
 """The one part of a chapter whose readings are not saved: every heavy step, read by playing on (a run with no saved
@@ -207,9 +161,10 @@ def exit_save(p: DayTwoPlayer, chapter: Later = EIGHT) -> Save:
     return v1.exit_save(p, chapter)
 
 
-TWO_AM_PARTS = {"fiftytwo": 4, "fiftythree": 8}
-"""The chapters whose 2 AM replay is played in parts, each paid by a setup of its own (tests/weektwo/conftest.py
-`two_am_part`): their whole replay is past one test's timeout. A chapter not named plays it whole. The parts split the
+TWO_AM_PARTS = {c: int(n) for c in CHAPTERS if (n := chapter_checks.row(c).get("two_am_parts"))}
+"""The chapters whose 2 AM replay is played in parts (their row's `two_am_parts`, checks/chapters.toml), each paid by a
+setup of its own (tests/weektwo/conftest.py `two_am_part`): their whole replay is past one test's timeout. A chapter not
+named plays it whole. The parts split the
 span evenly; its cost is not even (on day fifty-three's whenever play, locally, 348 s of about 1000 fell in a fifth of
 it), so a chapter has parts enough that its dearest is well inside the timeout."""
 
@@ -224,10 +179,20 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     return two_am_part(chapter, TWO_AM_PARTS.get(chapter, 1) - 1, seed)
 
 
-@cache
+_pairs: dict[tuple[str, int, int], tuple[Measured, Measured]] = {}
+"""Each part's pair played, by (chapter, part, seed) however a caller spelled them: functools.cache keys `f(c, k)` and
+`f(c, k, 0)` apart, and replayed every part before the one asked for a second time."""
+
+
 def two_am_part(chapter: str, k: int, seed: int = 0) -> tuple[Measured, Measured]:
     """`two_am`'s replay pair stopped at the end of part `k` of the chapter's TWO_AM_PARTS, gone on from part k - 1's
-    (parity.replay: a stop changes nothing), so the last part is the replay whole."""
+    (parity.replay: a stop changes nothing), so the last part is the replay whole. Played once per part."""
+    if (chapter, k, seed) not in _pairs:
+        _pairs[chapter, k, seed] = _play_part(chapter, k, seed)
+    return _pairs[chapter, k, seed]
+
+
+def _play_part(chapter: str, k: int, seed: int) -> tuple[Measured, Measured]:
     play, later = PLAYS[chapter], CHAPTERS[chapter]
     w = play("whenever", seed)
     first = v1.span(w, later)[0]

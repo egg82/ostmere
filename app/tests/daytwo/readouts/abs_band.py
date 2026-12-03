@@ -22,7 +22,10 @@ class Pace:
 
 
 def load_pace(path: Path = BEATS_YAML) -> Pace:
-    text = path.read_text()
+    return pace_of(path.read_text())
+
+
+def pace_of(text: str) -> Pace:
     found = re.search(r"^pace_scale:\s*([\d.]+)", text, re.M)
     assert found is not None, "beats.yaml names no pace_scale"
     section = text.split("\nbeats:\n", 1)[1].split("\n\n", 1)[0] if "\nbeats:\n" in text else ""
