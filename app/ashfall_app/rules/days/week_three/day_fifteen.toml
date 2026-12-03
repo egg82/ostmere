@@ -28,6 +28,7 @@ unlocks = [
 id = "ruin_beams"
 label_key = "store_ruin_beams"
 cap_items = 12
+one_time = true
 
 # Holds every beam the hall and the road take (8 and 4), so pulling ahead loses none at the cap (finite_checks.py).
 [[stores]]
@@ -160,6 +161,7 @@ id = "rime"
 label_key = "store_rime"
 cap_items = 24
 hidden = true
+one_time = false
 
 [[standing]]
 id = "frost"
@@ -246,6 +248,7 @@ unlocks = [
 id = "ripe"
 label_key = "store_ripe"
 cap_items = 18
+one_time = false
 
 [[stores]]
 id = "barley"
@@ -500,6 +503,7 @@ outcome = { doings = ["n2"], line_keys = ["l_deer"], unlocks = [{ unlock_kind = 
 id = "deer_down"
 label_key = "store_deer_down"
 cap_items = 12
+one_time = false
 
 [[stores]]
 id = "deer_lost"

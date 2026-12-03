@@ -96,10 +96,11 @@ FIFTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
 
 
-def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
-    """A copy of `p` given `laters` and played on until the last one's stop beat's visit ends. `p` is untouched; the
-    copy shares its rules object (the engine caches by its identity) and the saves, views and lines it has recorded,
-    which are immutable values: copying them would cost most of the copy and change nothing."""
+def play_on(p: DayTwoPlayer, laters: tuple[Later, ...], until: int | None = None, resume: bool = False) -> DayTwoPlayer:
+    """A copy of `p` given `laters` and played on until the last one's stop beat's visit ends, or with `until` before the
+    first visit starting at or after it; `resume` goes on from a play `until` stopped (DayOnePlayer.play_rest). `p` is
+    untouched; the copy shares its rules object (the engine caches by its identity) and the saves, views and lines it has
+    recorded, which are immutable values: copying them would cost most of the copy and change nothing."""
     kept = [p.rules, *p.lines, *p.decided, *(x for moment in p.history for x in moment)]
     q = copy.deepcopy(p, {id(x): x for x in kept})
     q.laters = laters
@@ -108,7 +109,10 @@ def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
     collecting = gc.isenabled()
     gc.disable()
     try:
-        q.play_on()
+        if resume:
+            q.play_rest(until)
+        else:
+            q.play_on(until)
     finally:
         if collecting:
             gc.enable()

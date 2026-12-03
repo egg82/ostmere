@@ -70,7 +70,7 @@ def test_an_end_under_a_bases_key_is_played_on_not_read(saves: Path, monkeypatch
 
 def test_the_newest_chapters_unread_end_is_read_under_todays_key_and_played_without_one(
         saves: Path, monkeypatch: pytest.MonkeyPatch):
-    """The unread part writes it or holds a kept one to its play (tools/chapter_saves.py `recheck`), as a link does."""
+    """Its route's last link writes it or holds a kept one to its play (tools/chapter_saves.py `recheck`), as a link does."""
     newest = keys.ORDER[-1]
     name = routes.UNREAD[newest][0]
     assert play(newest, name) is REPLAYED

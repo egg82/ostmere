@@ -235,6 +235,21 @@ FIFTY_THREE_ROUTES = fifty_three({"whenever": "fiftythree-whenever-b"})
 FIFTY_THREE_PACING = fifty_three({"typical": "fiftythree-typical-b", "whenever": "fiftythree-whenever-b"})
 
 
+def day_parts(chapter: str, readouts: list[ParameterSet]) -> list[ParameterSet]:
+    """Each part of the calendar days `chapter`'s route readouts count (verdicts.calendar_part), placed as its readout."""
+    return [pytest.param((chapter, str(ps.values[1]), k), id=f"{chapter}-{ps.values[1]}-{k}", marks=ps.marks)
+            for ps in readouts for k in range(verdicts.DAY_PARTS)]
+
+
+DAY_PARTS = [*day_parts("fifty", FIFTY_ROUTES), *day_parts("fiftyone", FIFTY_ONE_ROUTES),
+             *day_parts("fiftytwo", FIFTY_TWO_ROUTES), *day_parts("fiftythree", FIFTY_THREE_ROUTES)]
+
+
+@pytest.mark.parametrize("week_days_part", DAY_PARTS, indirect=True)
+def test_a_part_of_a_routes_calendar_days_is_counted(week_days_part: int):
+    assert week_days_part > 0, "the part holds a day"
+
+
 @pytest.mark.parametrize("week_days, name", THIRTY_THREE_ROUTES, indirect=["week_days"])
 def test_a_day_thirty_three_route_readout_is_reported(week_days: Days, name: str):
     rs.check(f"weektwo-thirtythree-{name}", report.route_text("thirtythree", name, *week_days))

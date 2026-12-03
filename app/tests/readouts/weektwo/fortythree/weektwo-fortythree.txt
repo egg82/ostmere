@@ -1,9 +1,9 @@
 chapter fortythree: 5 visits on typical
-  V183 gap   9.2 h  spend 69  decide  0
-  V184 gap   4.2 h  spend 71  decide  1
-  V185 gap   3.2 h  spend 99  decide  0  [wait, 0 lines]
-  V186 gap   9.2 h  spend 51  decide  1
+  V183 gap   9.2 h  spend 70  decide  0
+  V184 gap   4.2 h  spend 70  decide  1
+  V185 gap   3.2 h  spend 53  decide  0  [wait, 0 lines]
+  V186 gap   9.2 h  spend 52  decide  1
   V187 gap   4.2 h  spend 51  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 221, decide 1; 8h+: 2 returns, spend 120, decide 1
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 11%, cleared 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 48%, cleared 100%, ore 62%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 174, decide 1; 8h+: 2 returns, spend 122, decide 1
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, roots 91%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 41%, cleared 100%, ore 60%, roots 91%, stakes 100%, windbreak 100%, wraps_sewn 100%

@@ -1,0 +1,8 @@
+chapter fiftyone: 4 visits on typical
+  V217 gap   4.2 h  spend 54  decide  0  [wait, 6 lines]
+  V218 gap   3.2 h  spend 56  decide  1
+  V219 gap   9.2 h  spend 53  decide 10
+  V220 gap   4.2 h  spend 54  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 164, decide 1; 8h+: 1 returns, spend 53, decide 10
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, roots 98%, seam_stone 70%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, iron 22%, roots 98%, seam_stone 68%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%

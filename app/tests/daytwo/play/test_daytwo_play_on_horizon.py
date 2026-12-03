@@ -18,7 +18,7 @@ STOP = "B25"
 
 
 
-def no_play(self: DayOnePlayer) -> None:
+def no_play(self: DayOnePlayer, until: int | None = None) -> None:
     """Day one's play on, skipped: the test reads the schedule the play would follow, not the play."""
 
 
