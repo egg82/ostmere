@@ -277,6 +277,7 @@ def two_am_part(request: pytest.FixtureRequest) -> tuple[Measured, Measured]:
     return verdicts.two_am_part(chapter, k)
 
 
+@pytest.fixture(scope="session")
 def twelve_ladder(request: pytest.FixtureRequest) -> tuple[str, str]:
     """(route, its ladder readout: tests/ladder/readout.py), read in setup."""
     name: str = request.param
