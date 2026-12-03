@@ -1,4 +1,4 @@
-"""A link of a route's chain, and the unread part, play each end they keep again and hold it to the end saved
+"""A link of a route's chain plays each end it keeps again and hold it to the end saved
 (tools/chapter_saves.py `recheck`): the week-two tests read a kept end as the chapter's play (tests/weektwo/routes.py
 `own_end`). A difference fails the part where it is, logged `same=0`; an end written fresh is not compared. Players and plays are stand-ins:
 the comparison and the path taken are the subject."""
@@ -39,7 +39,8 @@ def link(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     def load(chapter: str, route: str, laters: str) -> Played:
         return Played(chapter)
 
-    def play_on(p: Played, laters: str) -> Played:
+    def play_on(p: Played, laters: str, until: int | None = None, resume: bool = False) -> Played:
+        state.setdefault("plays", []).append((laters, until, resume))
         return Played(laters, 1 if laters in state["off"] else 0)
 
     def write_end(chapter: str, route: str, p: Played, started: float) -> None:
@@ -83,16 +84,52 @@ def test_a_stale_end_fails_the_write(link: dict[str, Any], monkeypatch: pytest.M
     assert chapter_saves.write(frozenset({PART})) == 1
 
 
-def test_the_unread_part_holds_its_kept_ends_to_their_play_and_writes_the_rest(
-        link: dict[str, Any], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    """The newest chapter's ends, which the week-two tests read as its play too (routes.own_end)."""
-    monkeypatch.setattr(chapter_saves, "UNREAD", {"nine": ("sharp", "typical")})
-    assert chapter_saves.write_unread()
-    out = capsys.readouterr().out
-    assert out.count("event=chapter_saves.recheck chapter=nine") == 2 and out.count("same=1") == 2
-    link["off"] = {"nine"}
-    assert not chapter_saves.write_unread()
-    assert "chapter=nine route=sharp" in capsys.readouterr().out
-    link["fresh"] = {"nine"}
-    assert chapter_saves.write_unread()
-    assert link["written"] == ["nine", "nine"] and "recheck" not in capsys.readouterr().out
+def test_a_chapter_in_pieces_hands_its_state_to_the_next_link_and_its_end_is_written_once(
+        link: dict[str, Any], monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    """The first piece plays to its boundary and leaves its state, not an end; the next link loads that state, plays on
+    from it (resume: no visit re-entered) to the chapter's end and writes or rechecks that end as a whole chapter's."""
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    first = Link("sharp-1", "sharp", ("eight",), 1, "", 0, ((1, 2),))
+    second = Link("sharp-2", "sharp", ("eight", "nine"), 2, "sharp-1", 0, ((2, 2), (1, 1)))
+    monkeypatch.setattr(chapter_saves, "LINKS", {first.part: first, second.part: second})
+    link["fresh"] = {"eight", "nine"}
+
+    def boundary(p: Played, laters: str, i: int, n: int) -> int | None:
+        return None if i == n else 100 * i
+
+    def dump(p: Played) -> bytes:
+        return p.chapter.encode()
+
+    def load_from(path: Path, laters: str) -> Played:
+        return Played(f"{path.read_text()}-state")
+
+    monkeypatch.setattr(chapter_saves, "boundary", boundary)
+    monkeypatch.setattr(chapter_saves.ends, "dump", dump)
+    monkeypatch.setattr(chapter_saves.ends, "load_from", load_from)
+    assert chapter_saves.write_link("sharp-1")
+    assert link["plays"] == [("eight", 100, False)] and link["written"] == []
+    assert chapter_saves.piece_path("eight", "sharp", 1, 2).read_text() == "eight"
+    assert "event=chapter_saves.piece chapter=eight route=sharp piece=1 of=2 cpu_s=" in capsys.readouterr().out
+    link["plays"].clear()
+    assert chapter_saves.write_link("sharp-2")
+    assert link["plays"] == [("eight", None, True), ("nine", None, False)] and link["written"] == ["eight", "nine"]
+
+
+def test_pieces_of_one_chapter_in_one_link_play_on_in_memory(link: dict[str, Any], monkeypatch: pytest.MonkeyPatch,
+                                                             tmp_path: Path):
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    both = Link("sharp-1", "sharp", ("eight", "eight"), 1, "", 0, ((1, 2), (2, 2)))
+    monkeypatch.setattr(chapter_saves, "LINKS", {both.part: both})
+    link["fresh"] = {"eight"}
+
+    def boundary(p: Played, laters: str, i: int, n: int) -> int | None:
+        return None if i == n else 7
+
+    def dump(p: Played) -> bytes:
+        return b"state"
+
+    monkeypatch.setattr(chapter_saves, "boundary", boundary)
+    monkeypatch.setattr(chapter_saves.ends, "dump", dump)
+    assert chapter_saves.write_link("sharp-1")
+    assert link["plays"] == [("eight", 7, False), ("eight", None, True)] and link["written"] == ["eight"]
+    assert not chapter_saves.piece_path("eight", "sharp", 1, 2).exists(), "no state to hand on within one link"

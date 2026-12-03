@@ -38,6 +38,17 @@ def test_a_part_of_a_chapters_counting_is_read(week_part: tuple[int, verdicts.De
     assert 0 < len(decided) and (part == verdicts.ALL or len(decided) <= verdicts.PART_STEPS)
 
 
+TWO_AM_PARTS = [(chapter, k) for chapter, n in verdicts.TWO_AM_PARTS.items() for k in range(n - 1)]
+
+
+@pytest.mark.parametrize("two_am_part", TWO_AM_PARTS, indirect=True, ids=[f"{c}-{k}" for c, k in TWO_AM_PARTS])
+def test_a_part_of_a_chapters_2am_replay_is_played(two_am_part: tuple[Measured, Measured]):
+    """Each part of a long 2 AM replay but its last is played in a setup of its own (verdicts.TWO_AM_PARTS), so the
+    babysitter's check pays only the last."""
+    w, b = two_am_part
+    assert w.save.time == b.save.time
+
+
 @pytest.mark.xfail(strict=True, reason="week one's bedding lead carries in (weekone's strict xfail: a staged build takes one "
                    "queue entry a stage and shows while the whenever player is away): pelt_bedding#1-#6 7.6-9.4 h ahead "
                    "for the babysitter, so hide_flaps#1 lands 20.2 h behind and #2-#4 0.3 h ahead, and what the order and "

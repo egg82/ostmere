@@ -515,6 +515,11 @@ jobs:
       rank23: ${{ steps.plan.outputs.rank23 }}
       rank24: ${{ steps.plan.outputs.rank24 }}
       rank25: ${{ steps.plan.outputs.rank25 }}
+      rank26: ${{ steps.plan.outputs.rank26 }}
+      rank27: ${{ steps.plan.outputs.rank27 }}
+      rank28: ${{ steps.plan.outputs.rank28 }}
+      rank29: ${{ steps.plan.outputs.rank29 }}
+      rank30: ${{ steps.plan.outputs.rank30 }}
       rebased: ${{ steps.plan.outputs.rebased }}
       readings: ${{ steps.plan.outputs.readings }}
       readings_unread: ${{ steps.plan.outputs.readings_unread }}
@@ -968,8 +973,83 @@ jobs:
       AFTER: ${{ matrix.after }}
     steps: *chapter-saves-steps
 
-  chapter-saves-rebased:
+  chapter-saves-link-26:
     needs: [saves-plan, chapter-saves-link-25]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank26) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-27:
+    needs: [saves-plan, chapter-saves-link-26]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank27) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-28:
+    needs: [saves-plan, chapter-saves-link-27]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank28) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-29:
+    needs: [saves-plan, chapter-saves-link-28]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank29) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-30:
+    needs: [saves-plan, chapter-saves-link-29]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank30) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-rebased:
+    needs: [saves-plan, chapter-saves-link-30]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1015,7 +1095,7 @@ jobs:
   # The typical route's heavy-step readings (planned by tools/saves_plan.py), each part read from typical's saved end, so a part pays for
   # its own steps and not for replaying typical's play to reach them.
   chapter-saves-readings:
-    needs: [saves-plan, chapter-saves-link-25]
+    needs: [saves-plan, chapter-saves-link-30]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1114,13 +1194,13 @@ jobs:
           path: ${{ steps.write.outputs.files }}
           retention-days: 1
 
-  # The newest chapter's ends, which no chapter plays on from and so no link writes (tools/chapter_saves.py, routes.UNREAD):
-  # each push route played on from the saved end of the chapter before, kept as an artifact for a week for the design to
-  # read. Uploaded whole every run, not only when written, so each nightly has them.
+  # The newest chapter's ends, which no chapter plays on from (routes.UNREAD) and which the chains' last links write, as
+  # one artifact, `chapter-saves-unread`, kept a week for the design to read and for the jobs after it; fails if any is
+  # missing.
   chapter-saves-unread:
-    needs: [saves-plan, chapter-saves-link-25]
+    needs: [chapter-saves-link-30]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     env:
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
     steps:
@@ -1143,11 +1223,10 @@ jobs:
           pattern: chapter-saves-*
           merge-multiple: true
           path: chapter-saves
-      - name: The unread chapters' ends, written where today's key is new
+      - name: Every unread end, written or kept
         id: write
         working-directory: app
         run: |
-          PYTHONPATH=. python tools/chapter_saves.py --write unread
           echo unread > "$ASHFALL_SAVES_ROOT/part-unread.txt"
           { echo "files<<EOF"; PYTHONPATH=. python tools/chapter_saves.py --unread-files; echo "$ASHFALL_SAVES_ROOT/part-unread.txt"; echo EOF; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -1249,7 +1328,7 @@ jobs:
   # The saved chain's first link (tests/weekone_saved): week one's saved ends equal the plays week one's job made,
   # compared on the same play, not a replay; plays nothing, so it runs the moment both jobs are done.
   playthrough-week-one-saved:
-    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-25, chapter-saves-rebased, playthrough-week-one]
+    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-30, chapter-saves-rebased, playthrough-week-one]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -1305,7 +1384,7 @@ jobs:
   # (tests/weektwo/ends.py), one job per shard (tools/weektwo_shards.py, the names from `shards-cover`): a play and its
   # readers are in one shard, and within it share one xdist worker (tests/weektwo/conftest.py, `group_by_play`).
   playthrough-week-two:
-    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-25, chapter-saves-rebased, shards-cover]
+    needs: [chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-30, chapter-saves-rebased, shards-cover]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1363,7 +1442,7 @@ jobs:
   # is its own. The nightly saves on main, which is where every pull request restores from; a dispatch on a branch saves for
   # the pull requests based on it.
   publish-ends:
-    needs: [changes, chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-25, chapter-saves-rebased, chapter-saves-unread]
+    needs: [changes, chapter-saves, chapter-saves-readings, chapter-saves-readings-unread, chapter-saves-link-30, chapter-saves-rebased, chapter-saves-unread]
     if: needs.changes.outputs.full == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -1389,9 +1468,11 @@ jobs:
           pattern: chapter-saves-*
           merge-multiple: true
           path: chapter-saves
-      - name: Drop the ends of old keys
+      - name: Drop the ends of old keys, and the pieces' states the links handed on
         working-directory: app
-        run: PYTHONPATH=. python tools/chapter_saves.py --prune
+        run: |
+          PYTHONPATH=. python tools/chapter_saves.py --prune
+          rm -rf "$ASHFALL_SAVES_ROOT/pieces"
       - uses: actions/cache/save@v4
         with:
           path: chapter-saves
@@ -1600,6 +1681,11 @@ jobs:
       - chapter-saves-link-23
       - chapter-saves-link-24
       - chapter-saves-link-25
+      - chapter-saves-link-26
+      - chapter-saves-link-27
+      - chapter-saves-link-28
+      - chapter-saves-link-29
+      - chapter-saves-link-30
       - chapter-saves-rebased
       - chapter-saves-unread
       - playthrough-week-one
@@ -1644,7 +1730,8 @@ jobs:
                "chapter-saves-link-12", "chapter-saves-link-13", "chapter-saves-link-14",
                "chapter-saves-link-15", "chapter-saves-link-16", "chapter-saves-link-17",
                "chapter-saves-link-18", "chapter-saves-link-19", "chapter-saves-link-20",
-               "chapter-saves-link-21", "chapter-saves-link-22", "chapter-saves-link-23", "chapter-saves-link-24", "chapter-saves-link-25", "chapter-saves-rebased", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
+               "chapter-saves-link-21", "chapter-saves-link-22", "chapter-saves-link-23", "chapter-saves-link-24", "chapter-saves-link-25",
+               "chapter-saves-link-26", "chapter-saves-link-27", "chapter-saves-link-28", "chapter-saves-link-29", "chapter-saves-link-30", "chapter-saves-rebased", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
                "playthrough-week-two"] as $full_run
             | (["changes"] + (if $code == "true" then $per_pr else ["docs"] end)
                + (if $code == "true" and $full != "true" then ["slice", "playthrough-whole-game"] else [] end)

@@ -1,0 +1,19 @@
+chapter fortysix: 15 visits on typical
+  V199 gap   4.2 h  spend 65  decide  1
+  V200 gap   3.2 h  spend 52  decide  1
+  V201 gap   9.2 h  spend 52  decide  0
+  V202 gap   4.2 h  spend 52  decide  0  [wait, 3 lines]
+  V203 gap   3.2 h  spend 53  decide  0  [wait, 3 lines]
+  V204 gap   9.2 h  spend 54  decide  0
+  V205 gap   4.2 h  spend 65  decide  0
+  V206 gap   3.2 h  spend 54  decide  0
+  V207 gap   9.2 h  spend 66  decide  1  [wait, 10 lines]
+  V208 gap   4.2 h  spend 54  decide  1  [wait, 12 lines]
+  V209 gap   3.2 h  spend 53  decide  0
+  V210 gap   9.1 h  spend 66  decide  0  [wait, 4 lines]
+  V211 gap   4.2 h  spend 53  decide  0  [wait, 1 lines]
+  V212 gap   3.2 h  spend 54  decide  0
+  V213 gap   9.2 h  spend 54  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 555, decide 3; 8h+: 5 returns, spend 292, decide 1
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, cord 100%, iron 100%, roots 97%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, cord 100%, iron 100%, roots 97%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
