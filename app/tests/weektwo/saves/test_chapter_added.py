@@ -19,7 +19,7 @@ from tests.rules.play.playthrough import Player
 from tests.weektwo import ends, keys
 from tests.weektwo.keying.beats import block_starts
 from tests.weektwo.keying.shape import masked, rules_through, shapes_of
-from tests.weektwo.keying.trees import concurrently, snap
+from tests.weektwo.keying.trees import snap
 from tests.weektwo.widen import WidenError
 from tools.pr_plan import Snap, plan
 
@@ -116,27 +116,19 @@ def trees(tmp_path_factory: pytest.TempPathFactory, base_tree: Path) -> tuple[Pa
 
 
 @pytest.fixture(scope="module")
-def snaps(base_tree: Path, trees: tuple[Path, list[str], Path]) -> tuple[Snap, Snap, Snap]:
-    """The keys of the base, of the tree with ADDED and of the one with it edited, computed together."""
-    added_tree, _, edited = trees
-    base_snap, added_snap, edited_snap = concurrently(lambda: snap(base_tree), lambda: snap(added_tree), lambda: snap(edited))
-    return base_snap, added_snap, edited_snap
+def base(base_tree: Path) -> Snap:
+    return snap(base_tree)
 
 
 @pytest.fixture(scope="module")
-def base(snaps: tuple[Snap, Snap, Snap]) -> Snap:
-    return snaps[0]
+def added(trees: tuple[Path, list[str], Path]) -> tuple[Snap, list[str]]:
+    return snap(trees[0]), trees[1]
 
 
 @pytest.fixture(scope="module")
-def added(snaps: tuple[Snap, Snap, Snap], trees: tuple[Path, list[str], Path]) -> tuple[Snap, list[str]]:
-    return snaps[1], trees[1]
-
-
-@pytest.fixture(scope="module")
-def added_and_edited(snaps: tuple[Snap, Snap, Snap]) -> Snap:
+def added_and_edited(trees: tuple[Path, list[str], Path]) -> Snap:
     """ADDED, and a number in day forty-three's file changed."""
-    return snaps[2]
+    return snap(trees[2])
 
 
 def moved(before: Snap, after: Snap) -> list[str]:
@@ -199,25 +191,37 @@ PLAYED_S = 40 * 60
 
 
 @pytest.fixture(scope="module")
-def plays() -> tuple[Rules, Player, Player]:
-    """The opening's player under the rules without the last day and under today's, the same span."""
-    old = to_rules(load_opening(OPENING, (*DAYS[:-1], *CLOSING)))
-    before, now = Player(old), Player(rules3())
-    before.play(PLAYED_S)
-    now.play(PLAYED_S)
-    return old, before, now
+def old_rules() -> Rules:
+    """The rules without the last day."""
+    return to_rules(load_opening(OPENING, (*DAYS[:-1], *CLOSING)))
 
 
-def test_a_play_saved_before_a_chapter_existed_loads_widened_as_the_same_play_under_it(plays: tuple[Rules, Player, Player]):
-    old, before, now = plays
+@pytest.fixture(scope="module")
+def played_old(old_rules: Rules) -> Player:
+    """The opening's player under the rules without the last day, through PLAYED_S."""
+    player = Player(old_rules)
+    player.play(PLAYED_S)
+    return player
+
+
+@pytest.fixture(scope="module")
+def played_now() -> Player:
+    """The opening's player under today's rules, the same span."""
+    player = Player(rules3())
+    player.play(PLAYED_S)
+    return player
+
+
+def test_a_play_saved_before_a_chapter_existed_loads_widened_as_the_same_play_under_it(old_rules: Rules, played_old: Player, played_now: Player):
+    old, before, now = old_rules, played_old, played_now
     assert ends.differs(before, now), "the control: unwidened, the plays differ in shape"
     loaded = ends.load_of(ends.dump_of(before, old), (), rules3())
     assert ends.differs(loaded, now) == []
     assert ends.differs(ends.load_of(ends.dump_of(now, rules3()), (), rules3()), now) == []
 
 
-def test_a_saved_end_never_loads_under_rules_that_drop_its_ids(plays: tuple[Rules, Player, Player]):
-    old, _, now = plays
+def test_a_saved_end_never_loads_under_rules_that_drop_its_ids(old_rules: Rules, played_now: Player):
+    old, now = old_rules, played_now
     with pytest.raises(WidenError, match="key should have moved"):
         ends.load_of(ends.dump_of(now, rules3()), (), old)
 
