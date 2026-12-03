@@ -29,9 +29,17 @@ def in_shard(shard: str | None) -> list[pytest.MarkDecorator]:
     return [pytest.mark.weektwo_shard(shard)] if shard else []
 
 
+def readouts_in(chapter: str, route: str) -> str | None:
+    """The shard a chapter's route readout runs in: the edge chapter's beside its pacing readout where that has a shard of
+    its own (chapter_checks.edge_b), since both read the route's calendar days and a part counted in another shard is
+    counted again; else the row's `readouts_in`, else its play's."""
+    edge = chapter_checks.edge_b(route) if chapter == EDGE else None
+    return edge or chapter_checks.row(chapter).get("readouts_in", {}).get(route)
+
+
 def route_readouts() -> list[ParameterSet]:
     """Every chapter's route readout plays after day eight's (which has no calendar days)."""
-    return [pytest.param((c, r), c, r, id=f"{c}-{r}", marks=in_shard(chapter_checks.row(c).get("readouts_in", {}).get(r)))
+    return [pytest.param((c, r), c, r, id=f"{c}-{r}", marks=in_shard(readouts_in(c, r)))
             for c in CHAPTERS[1:] for r in report.ROUTES]
 
 

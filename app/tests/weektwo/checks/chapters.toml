@@ -193,6 +193,7 @@ shards = ["fortyfour-sharp", "fortyfour-whenever", "fortyfour", "fortyfour-typic
 nightly_only = ["fortyfour-sharp", "fortyfour", "fortyfour-typical-b", "fortyfour-whenever-b"]
 readouts_in = { whenever = "fortyfour-whenever-b" }
 visits_in = "fortyfour-typical-b"
+day_parts = true
 edge_told = ["t_w5", "t_w7", "t_b31"]
 
 [[chapter]]
@@ -204,6 +205,7 @@ shards = ["fortyfive-sharp", "fortyfive-whenever", "fortyfive", "fortyfive-typic
 nightly_only = ["fortyfive-sharp", "fortyfive", "fortyfive-typical-b", "fortyfive-whenever-b"]
 readouts_in = { whenever = "fortyfive-whenever-b" }
 visits_in = "fortyfive-typical-b"
+day_parts = true
 
 [[chapter]]
 name = "fortysix"
@@ -214,6 +216,8 @@ shards = ["fortysix-sharp", "fortysix-whenever", "fortysix", "fortysix-typical-b
 nightly_only = ["fortysix-sharp", "fortysix", "fortysix-typical-b", "fortysix-whenever-b"]
 readouts_in = { whenever = "fortysix-whenever-b" }
 visits_in = "fortysix-typical-b"
+day_parts = true
+two_am_parts = 4
 edge_told = ["t_w11", "t_b33", "t_w16"]
 
 [[chapter]]
