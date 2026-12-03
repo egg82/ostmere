@@ -1,18 +1,16 @@
-"""Day one's invariant checks on every route a run plays (routes.py; verdicts.py): the story's order, a tool user's B3
-lag behind the babysitter's (bands.py), every rate-raising step queueable before it is ready, and every drawn time
-coming true. The checks run in the fixture's setup. The route's rhythm is its readout (report.py)."""
+"""Day one's invariant checks on every route a run plays (routes.py; verdicts.py): the story's order, every rate-raising step queueable before it is ready, and every drawn time coming true. The checks run in the fixture's setup. The route's rhythm, and a tool user's B3 lag behind the babysitter's (bands.py), are readouts (report.py)."""
 import pytest
 
 from tests.dayone.conftest import PLAY_TIMEOUT_S
 from tests.dayone.player.player import DayOnePlayer
 from tests.dayone.player.routes import plays
-from tests.dayone.checks.verdicts import CHECKS, verdicts
+from tests.dayone.checks.verdicts import CHECKS, READOUTS, verdicts
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
 Verdicts = tuple[str, int, dict[str, list[str]]]
 
 
-@pytest.mark.parametrize("check", sorted(CHECKS))
+@pytest.mark.parametrize("check", sorted(CHECKS.keys() - READOUTS))
 @pytest.mark.parametrize("day_verdicts", plays(), indirect=True, ids=lambda r: f"{r[0]}-{r[1]}")
 def test_a_route_meets_the_bar(day_verdicts: Verdicts, check: str):
     _, _, found = day_verdicts

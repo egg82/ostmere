@@ -1,12 +1,12 @@
 chapter fortyfour: 8 visits on typical
   V187 gap   4.2 h  spend 51  decide  3
-  V188 gap   3.2 h  spend 83  decide  1
+  V188 gap   3.2 h  spend 71  decide  1
   V189 gap   9.2 h  spend 71  decide  3
   V190 gap   4.2 h  spend 70  decide  1
-  V191 gap   3.2 h  spend 83  decide  1  [wait, 1 lines]
-  V192 gap   9.2 h  spend 99  decide  1  [wait, 0 lines]
-  V193 gap   4.2 h  spend 89  decide  1  [wait, 6 lines]
-  V194 gap   3.2 h  spend 89  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 465, decide 7; 8h+: 2 returns, spend 170, decide 4
+  V191 gap   3.2 h  spend 71  decide  1
+  V192 gap   9.2 h  spend 88  decide  1
+  V193 gap   4.2 h  spend 89  decide  1  [wait, 5 lines]
+  V194 gap   3.2 h  spend 91  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 443, decide 7; 8h+: 2 returns, spend 159, decide 4
   cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, cord 100%, roots 97%, stakes 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, cord 100%, iron 55%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, cord 100%, iron 55%, roots 97%, stakes 100%, windbreak 100%, wraps_sewn 100%

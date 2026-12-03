@@ -84,19 +84,25 @@ class Present:
 
 
 def replay(rules: Rules, start: Save, log: list[tuple[int, Verb]], until: int, babysit: bool,
-           present: Present | None = None, boosts: tuple[str, ...] = BOOSTS) -> Measured:
+           present: Present | None = None, boosts: tuple[str, ...] = BOOSTS, resumed: Measured | None = None) -> Measured:
     """`log` applied at its times from `start`, event by event to `until`; a verb that no longer fits is skipped (the
     babysitter already did it). `present`: a step the whenever player tapped, or set a rule to tap, while there the
     babysitter taps at that player's time too (the same glance), not the instant it turned ready. `boosts`: the
-    rate- and cap-raising steps the babysitter taps and the measure times (day one's by default)."""
-    m = Measured(start)
-    s, i = start, 0
+    rate- and cap-raising steps the babysitter taps and the measure times (day one's by default). `resumed`: a replay of
+    the same log stopped at its save's time, gone on from without redoing that instant, so the two are the replay to
+    `until` whole (a stop between events changes no state, landing or waste)."""
+    m = Measured(start) if resumed is None else Measured(resumed.save, dict(resumed.landed), dict(resumed.waste))
+    s = m.save
+    i = 0 if resumed is None else next((k for k, (t, _) in enumerate(log) if t > s.time), len(log))
+    fresh = resumed is None
     while True:
-        while i < len(log) and log[i][0] <= s.time:
-            s, i = _try(s, rules, log[i][1]), i + 1
-        if babysit:
-            s = _babysit(s, rules, _glanced(s.time, present), boosts)
-        _note(m, s, rules, boosts)
+        if fresh:
+            while i < len(log) and log[i][0] <= s.time:
+                s, i = _try(s, rules, log[i][1]), i + 1
+            if babysit:
+                s = _babysit(s, rules, _glanced(s.time, present), boosts)
+            _note(m, s, rules, boosts)
+        fresh = True
         if s.time >= until:
             m.save = s
             return m
@@ -107,16 +113,17 @@ def replay(rules: Rules, start: Save, log: list[tuple[int, Verb]], until: int, b
 
 
 def replay_pair(rules: Rules, start: Save, log: list[tuple[int, Verb]], until: int, present: Present,
-                boosts: tuple[str, ...] = BOOSTS) -> tuple[Measured, Measured]:
+                boosts: tuple[str, ...] = BOOSTS, resumed: tuple[Measured, Measured] | None = None) -> tuple[Measured, Measured]:
     """(W, B): `log` replayed as it was and as a babysitter, the babysitter's in a child process while this one plays
     the whenever player's. The two share nothing past the first few game hours, so this halves the wall clock of a
-    long chapter's pair on a machine with a core to spare."""
+    long chapter's pair on a machine with a core to spare. `resumed`: the pair stopped earlier, gone on from (`replay`)."""
+    w, b = (None, None) if resumed is None else resumed
     # The child's arguments are pickled here, before this process starts playing: the pool pickles on a handler thread,
     # and a save loaded from disk fills its caches as it plays, so pickling alongside the play races them.
-    args = pickle.dumps((rules, start, babysat(log), until, True, present, boosts))
+    args = pickle.dumps((rules, start, babysat(log), until, True, present, boosts, b))
     with get_context("spawn").Pool(1) as pool:   # leaving it terminates the child, so a timeout here is not held up
-        b = pool.apply_async(_replay_pickled, (args,))
-        return replay(rules, start, log, until, False, boosts=boosts), b.get()
+        found = pool.apply_async(_replay_pickled, (args,))
+        return replay(rules, start, log, until, False, boosts=boosts, resumed=w), found.get()
 
 
 def _replay_pickled(args: bytes) -> Measured:

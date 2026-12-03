@@ -56,7 +56,7 @@ def rebuild(save: Save, rules: Rules) -> Save:
     moved = lump_stores(rules, (c for c, seg in work.items() if seg.rate > 0))
     cap = cap_reader(save, rules)
     motions = {d.id: _store_motion(save, rules, d, values[d.id], rates.flows[d.id],
-                                   terms.get(d.id, NO_TERMS) if d.id in moved else NO_TERMS,
+                                   terms.of(d.id) if d.id in moved else NO_TERMS,
                                    lambda c: work.get(c, rest), cap)
                for d in rules.stores}
     stores = tuple(StoreState(d.id, _plain(motions[d.id])) for d in rules.stores)
@@ -73,7 +73,7 @@ def store_rate(save: Save, rules: Rules, store: StoreId) -> int:
     moving by the work rebuild gives their cards (_card_work). It reads only what rebuild reads."""
     now = running(save, rules)
     v = next(st.segment.start_value for st in save.stores if st.store == store)
-    terms = lump_terms(save, rules).get(store, NO_TERMS)
+    terms = lump_terms(save, rules).of(store)
     return _store_motion(save, rules, index(rules).stores[store], v, flow_net(save, rules, now, store), terms,
                          lambda c: _card_work(save, rules, now, c), cap_reader(save, rules)).rate
 

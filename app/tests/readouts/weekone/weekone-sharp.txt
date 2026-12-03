@@ -1,9 +1,9 @@
 beats sharp (pace_scale 1): B5 day 3.08, target_day 4, B6 day 3.89, target_day 5, B7 day 4.7, target_day 6
 days with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      89      28       2      14       4      57       0    194
-  2      24       3       0       1       0      10       4     42
+  1      89      28       2      14       4      59       0    196
+  2      24       3       0       1       0      13       4     45
   3      14       2       0       1       0       1       4     22
   4      23       9       1       0       1       7       2     43
-  5      34      10       0       2       1      23       3     73
-  6       5       0       0       1       0       5       3     14
+  5      34      10       0       2       1      27       3     77
+  6       5       0       0       1       0       6       3     15

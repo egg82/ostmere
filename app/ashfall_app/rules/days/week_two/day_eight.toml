@@ -203,6 +203,7 @@ id = "roof_ash"
 label_key = "store_roof_ash"
 cap_items = 48
 hidden = true
+one_time = false
 
 [[standing]]
 id = "ashfall"
@@ -233,6 +234,7 @@ outcome = { unlocks = [{ unlock_kind = "action", id = "drift_clock" }] }
 id = "bloom"
 label_key = "store_bloom"
 cap_items = 2000
+one_time = false
 
 [[stores]]
 id = "fungus"

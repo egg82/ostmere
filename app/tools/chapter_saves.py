@@ -4,18 +4,19 @@ typical route's heavy-step readings (tools/saves_plan.py plans their parts).
     python tools/chapter_saves.py --write    # from app/, with PYTHONPATH=.: write all of them, each chapter's under its key
     python tools/chapter_saves.py --write babysitter rebased-eight readings-eight-0   # only those parts, by name: a route's
                                                        # ends, typical's rebased saves (they read typical's saved ends) or readings
-    python tools/chapter_saves.py --write sharp-2      # a link of a route's chain: reads the link before's ends
-    python tools/chapter_saves.py --write unread       # the newest chapter's ends, which no later chapter plays on from
-    python tools/chapter_saves.py --unread-files       # their paths, for the job that uploads them each night
+    python tools/chapter_saves.py --write sharp-2      # a link of a route's chain: reads the link before's ends, or
+                                                       # the state its first chapter's piece before left (piece_path)
+    python tools/chapter_saves.py --unread-files       # the ends no later chapter plays on from, for the job that
+                                                       # uploads them each night; exits 1 if one is missing
     python tools/chapter_saves.py --prune    # delete the directories of keys no chapter has today
 
 A chapter's directory is named by its key (tests/weektwo/keys.py), so a change to what the chapter's play depends on is a
 new directory and no save outlives it, while a chapter before the change keeps its own.
-CI builds each part in a job of its own (it starts from the saves the last nightly cached, and writes only the chapters whose key is new; a link plays its kept
-ends again and fails on one that differs, so a cache hit costs what a write does), since no route's plays and no reading
-need another; the rebased parts read typical's saved ends, so they run once typical's part has, and a chain too long for
-one job is written in links, each after the one before. Which chapters make a link, a rebased group or a readings part is
-planned from each chapter's measured cost (tools/saves_plan.py). Locally, run it to make week two's job fast.
+CI builds each part in a job of its own from the saves the last nightly cached, writing only the chapters whose key is new
+(RECHECK says what becomes of a kept end), since no route's plays and no reading need another; the rebased parts read
+typical's saved ends, so they run once typical's part has, and a chain too long for one job is written in links, each
+after the one before. Which chapters make a link, a rebased group or a readings part is planned from each chapter's
+measured cost (tools/saves_plan.py). Locally, run it to make week two's job fast.
 """
 import gc
 import os
@@ -26,7 +27,9 @@ from pathlib import Path
 
 from tests.weektwo import counters, ends, keys, rebased, verdicts
 from tools import saves_plan
-from tests.daytwo.play.player import DayTwoPlayer
+from tests.daythree.play.chapter import Later
+from tests.dayone.player.beats import target_day
+from tests.daytwo.play.player import DAY_S, DayTwoPlayer
 from tests.weektwo.routes import BEFORE, SAVED, UNREAD, laters, play_on, played
 
 PLAN = saves_plan.today()
@@ -36,24 +39,33 @@ LINKED = frozenset(link.route for link in PLAN.links)
 ROUTES = frozenset(name for names in SAVED.values() for name in names) - LINKED
 """Every route with a saved end written whole, in one part named for it."""
 REBASED = {g.part: g.chapters for g in PLAN.rebased}
-"""typical's rebased saves (ends.rebased_path), by part: each chapter's save, replayed from the decisions of typical's
-saved end at it, so a part needs typical's ends and not typical's play from the start."""
+"""typical's rebased saves (ends.rebased_path) by part, each replayed from typical's saved end's decisions, not its play."""
 READINGS = {r.part: r.spans for r in (*PLAN.readings, *PLAN.readings_unread)}
-UNREAD_PART = "unread"
-"""The ends of the chapters no later chapter plays on from (routes.UNREAD), which no link writes: the newest chapter's,
-which the design reads. The part plays each on from the saved end of the chapter before it."""
-ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS) | {UNREAD_PART}
+PREDICTED = {r.part: r.predicted_s for r in (*PLAN.readings, *PLAN.readings_unread)}
+"""Each readings part's predicted seconds, which its open span may grow by only up to saves_plan.LONE_MAX_S."""
+PIECES = "pieces"
+"""The directory under the saves root for the state a chapter's piece leaves the next link: an artifact, never cached."""
+ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS)
 """Every part `--write` takes by name."""
 
 
 def chapters_of(parts: frozenset[str]) -> list[str]:
     """The chapters whose directories `parts` write into, in order."""
     found = {c for c, names in SAVED.items() for n in names if n in parts & ROUTES}
-    found |= {c for n in parts & frozenset(LINKS) for c in link_chapters(n)}
+    found |= {c for n in parts & frozenset(LINKS) for c in LINKS[n].chapters}
     found |= {c for n in parts & frozenset(REBASED) for c in REBASED[n]}
     found |= {c for n in parts & frozenset(READINGS) for c, _, _ in READINGS[n]}
-    found |= set(UNREAD) if UNREAD_PART in parts else set()
     return [c for c in keys.ORDER if c in found]
+
+
+RECHECK = "ASHFALL_RECHECK"
+"""Set (by CI everywhere but a pull request's full run): a link plays each end it keeps again, an unread end included, and
+holds it to the saved one (`recheck`), at a write's cost. Unset, a kept end is trusted to its key and only loaded where
+the next chapter plays on from it. The recheck guards the keys and the harness: a module a key wrongly leaves out shows."""
+
+
+def rechecking() -> bool:
+    return bool(os.environ.get(RECHECK))
 
 
 def present(path: Path) -> bool:
@@ -64,12 +76,18 @@ def present(path: Path) -> bool:
 
 
 def prune(root: Path) -> list[str]:
-    """Delete the directories under `root` that no chapter's key names today; the names removed."""
-    wanted = {ends.key(c) for c in keys.ORDER}
-    gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in wanted) if root.is_dir() else []
+    """Delete the directories under `root` that no chapter's key names today, keeping PIECES, and in the chapters' kept
+    ones the readings and rebased saves derived by other code than today's (keys.derived); the names removed."""
+    keyed = {ends.key(c) for c in keys.ORDER}
+    gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in keyed | {PIECES}) if root.is_dir() else []
     for name in gone:
         shutil.rmtree(root / name)
-    return gone
+    current = tuple(f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
+    stale = sorted(f for name in keyed if (root / name).is_dir() for f in (root / name).iterdir()
+                   if f.name.startswith(tuple(f"{kind}-" for kind in keys.DERIVED)) and not f.name.startswith(current))
+    for f in stale:
+        f.unlink()
+    return gone + [f"{f.parent.name}/{f.name}" for f in stale]
 
 
 def put(path: Path, data: bytes | str) -> None:
@@ -90,9 +108,8 @@ def write(parts: frozenset[str] = ALL) -> int:
     for name in sorted(parts & frozenset(REBASED)):
         write_rebased(name)
     for name in sorted(parts & frozenset(READINGS)):
-        write_readings(name)
-    if UNREAD_PART in parts and not write_unread():
-        return 1
+        if not write_readings(name):
+            return 1
     for chapter in chapters_of(parts):
         put(ends.manifest(chapter), ends.manifest_json(chapter))
     print(f"event=chapter_saves.write chapters={','.join(chapters_of(parts))} root={ends.root()}")
@@ -113,11 +130,6 @@ def write_end(chapter: str, name: str, p: DayTwoPlayer, started: float) -> None:
           f"cpu_s={time.process_time() - started:.1f}", flush=True)
 
 
-def link_chapters(name: str) -> list[str]:
-    """The chapters link `name` writes the route's ends of, in order."""
-    return list(LINKS[name].chapters)
-
-
 def frozen(p: DayTwoPlayer) -> DayTwoPlayer:
     """`p`, a saved end just loaded to be played on or read, with everything alive parked out of the collector's reach:
     the play then never walks the save's objects (measured at about 8% of a late chapter's play)."""
@@ -127,21 +139,32 @@ def frozen(p: DayTwoPlayer) -> DayTwoPlayer:
 
 
 def write_link(name: str) -> bool:
-    """Link `name`'s ends: played from the start for the first link, else on from the saved end before its first. An end
-    already saved under today's key is played again and held to the play (`recheck`): the week-two tests read it as the
-    chapter's play (tests/weektwo/routes.py `own_end`), and the key covers only the inputs it names. False, with the
-    link stopped, at the first end that differs."""
-    route = LINKS[name].route
+    """Link `name`'s ends: played from the start for the first link, else on from the saved end before its first (or the
+    state the piece before left). An end kept under today's key is played again and held to the play (`recheck`) under
+    RECHECK, as the week-two tests read it as the chapter's play (routes.own_end); unset, all its pieces are skipped and
+    the next chapter loads it. A piece but the last stops at its `boundary`, and one ending the link leaves its state
+    (piece_path). False, with the link stopped, at the first end that differs."""
+    link = LINKS[name]
+    route, items = link.route, link.items()
     p: DayTwoPlayer | None = None
-    for chapter in link_chapters(name):
+    for k, (chapter, (i, n)) in enumerate(items):
         started = time.process_time()
-        kept = present(ends.player_path(chapter, route))
+        if (saved := present(ends.player_path(chapter, route))) and not rechecking():
+            p = None
+            continue
+        kept = i == n and saved
         if chapter == "week1":
             p = ends.load(chapter, route, laters(chapter, route)) if kept else played(chapter, route)
         else:
+            later = laters(chapter, route)
             if p is None:
-                p = frozen(ends.load(BEFORE[chapter], route, laters(BEFORE[chapter], route)))
-            p = play_on(p, laters(chapter, route))
+                p = frozen(ends.load_from(piece_path(chapter, route, i - 1, n), later) if i > 1
+                           else ends.load(BEFORE[chapter], route, laters(BEFORE[chapter], route)))
+            p = play_on(p, later, until=boundary(p, later, i, n), resume=i > 1)
+        if i < n:
+            if k == len(items) - 1:
+                write_piece(chapter, route, i, n, p, started)
+            continue
         if not kept:
             write_end(chapter, route, p, started)
         elif chapter != "week1" and not recheck(chapter, route, p, started, time.process_time() - started):
@@ -149,12 +172,34 @@ def write_link(name: str) -> bool:
     return True
 
 
+def piece_path(chapter: str, route: str, i: int, n: int) -> Path:
+    """Where piece `i` of `n` of the route's play through `chapter` leaves its state, under the chapter's key."""
+    return ends.root() / PIECES / f"{ends.key(chapter)}-{chapter}-{route}-{i}of{n}.pickle.xz"
+
+
+def boundary(p: DayTwoPlayer, later: tuple[Later, ...], i: int, n: int) -> int | None:
+    """Where piece `i` of `n` stops: before the first visit starting at or after `i`/`n` of the way from the target day of
+    the chapter's first beat to its stop beat's (beats.yaml), the save's time; None for the last piece, which plays to the
+    end. Content times, not the play's, so every piece of one chapter finds the same boundaries."""
+    if i == n:
+        return None
+    assert p.after is not None
+    first, stop = target_day(later[-1].start), target_day(later[-1].stop)
+    return p.after.end_at + first * DAY_S + (stop - first) * DAY_S * i // n
+
+
+def write_piece(chapter: str, route: str, i: int, n: int, p: DayTwoPlayer, started: float) -> None:
+    """The state piece `i` of `n` stopped at, for the link with the next piece; its `cpu_s` is the piece's cost
+    (tools/ci_costs.py adds the pieces of an end, the last being its end's line)."""
+    put(piece_path(chapter, route, i, n), ends.dump(p))
+    print(f"event=chapter_saves.piece chapter={chapter} route={route} piece={i} of={n} "
+          f"cpu_s={time.process_time() - started:.1f}", flush=True)
+
+
 def recheck(chapter: str, route: str, p: DayTwoPlayer, started: float, play_s: float) -> bool:
-    """Whether `p`, the chapter just played on the route (in `play_s`), is the end saved for it (ends.differs); logged
-    either way, `cpu_s` with the load and the comparison. That costs less than the write a fresh end pays instead (day
-    thirty-nine sharp's end, locally: 9 s to load and 4 s to compare, 20 s to dump), so the table's figure for a written
-    end (tools/ci_costs.py) covers a recheck, which counts as the same end. Week one's saved ends are held to week one's
-    own play elsewhere (tests/weekone_saved)."""
+    """Whether `p`, the chapter just played on the route (in `play_s`), is the end saved for it (ends.differs), logged
+    either way. Load and comparison cost less than a fresh end's dump (day thirty-nine sharp, locally: 13 s against 20 s),
+    so the table's figure for a written end covers it. Week one's ends are held to its play in tests/weekone_saved."""
     stale = ends.differs(p, ends.load(chapter, route, laters(chapter, route)))
     print(f"event=chapter_saves.recheck chapter={chapter} route={route} cpu_s={time.process_time() - started:.1f} "
           f"play_s={play_s:.1f} same={0 if stale else 1}", flush=True)
@@ -165,25 +210,8 @@ def recheck(chapter: str, route: str, p: DayTwoPlayer, started: float, play_s: f
 
 
 def unread_files() -> list[Path]:
-    """The player files of the unread chapters' ends."""
+    """The player files of the ends no later chapter plays on from (routes.UNREAD), which the chains' last links write."""
     return [ends.player_path(c, n) for c, names in UNREAD.items() for n in names]
-
-
-def write_unread() -> bool:
-    """The ends of each unread chapter, each route played on from the saved end of the chapter before; one already saved
-    under today's key is played again and held to the play (`recheck`), as a link's is: the week-two tests read it as the
-    chapter's play (tests/weektwo/routes.py `own_end`). False at the first that differs."""
-    for chapter, names in UNREAD.items():
-        for name in names:
-            started = time.process_time()
-            kept = present(ends.player_path(chapter, name))
-            before = frozen(ends.load(BEFORE[chapter], name, laters(BEFORE[chapter], name)))
-            p = play_on(before, laters(chapter, name))
-            if not kept:
-                write_end(chapter, name, p, started)
-            elif not recheck(chapter, name, p, started, time.process_time() - started):
-                return False
-    return True
 
 
 def write_rebased(name: str) -> None:
@@ -197,9 +225,8 @@ def write_rebased(name: str) -> None:
 
 
 def typical_through(chapter: str) -> DayTwoPlayer:
-    """typical's play through `chapter` from its saved end: a link's, or the unread part's for the newest chapter (its
-    readings parts run after that part), else on from the saved end of the chapter before: the play without replaying
-    the chapters before."""
+    """typical's play through `chapter` from its saved end (the newest chapter's is unread, its readings parts running
+    after it is collected), else on from the saved end of the chapter before, without replaying the chapters before."""
     unread = "typical" in UNREAD.get(chapter, ()) and ends.player_path(chapter, "typical").exists()
     print(f"event=chapter_saves.typical_end chapter={chapter} "
           f"from={'saved' if 'typical' in SAVED.get(chapter, ()) else 'unread' if unread else 'played'}", flush=True)
@@ -209,11 +236,11 @@ def typical_through(chapter: str) -> DayTwoPlayer:
     return play_on(before, laters(chapter, "typical"))
 
 
-def write_readings(name: str) -> None:
-    """The readings part `name`: each span's heavy steps of typical's play through its chapter, read one by one, each
-    reading in a file of its own, so a part split differently later leaves no file behind. Each span logs the chapter's
-    heavy-step count and how many of them fall in it (`steps=0` when the table counts more than the play has); the table
-    is resized from that count (tools/ci_costs.py)."""
+def write_readings(name: str) -> bool:
+    """The readings part `name`: each span's heavy steps of typical's play through its chapter, read one by one, a file
+    each, so a part split differently leaves no file behind. A span logs the chapter's heavy-step count and how many fall
+    in it (`steps=0` past the play's), which resizes the table (tools/ci_costs.py). False, before reading, when an open
+    span's steps past the table's count would carry the part past saves_plan.LONE_MAX_S, so the planner splits it."""
     table = saves_plan.load()
     for chapter, first, after in READINGS[name]:
         wanted = range(first, after if after is not None else saves_plan.heavy_count(table, chapter))
@@ -223,6 +250,11 @@ def write_readings(name: str) -> None:
         steps = {v.label: v.steps for v in verdicts.chapter_visits(p, later)}
         heavy = verdicts.heavy_steps(p, later)
         print(span_line(name, chapter, len(heavy), first, len(heavy[first:after])), flush=True)
+        if after is None and saves_plan.open_span_s(table, PREDICTED.get(name, 0), chapter, len(heavy)) > saves_plan.LONE_MAX_S:
+            print(f"event=chapter_saves.undercounted part={name} chapter={chapter} table={saves_plan.heavy_count(table, chapter)} "
+                  f"heavy={len(heavy)} fix=set the chapter's readings row in tools/ci_costs.json to heavy= steps",
+                  file=sys.stderr, flush=True)
+            return False
         frozen(p)
         for i, (label, k) in enumerate(heavy[first:after], first):
             if ends.readings_path(chapter, i).exists():
@@ -232,6 +264,7 @@ def write_readings(name: str) -> None:
             put(ends.readings_path(chapter, i), ends.readings_json({(label, k): decides}))
             print(f"event=chapter_saves.reading part={name} chapter={chapter} index={i} step={label}:{k} "
                   f"cpu_s={time.process_time() - started:.1f}", flush=True)
+    return True
 
 
 def span_line(part: str, chapter: str, heavy: int, first: int, steps: int) -> str:
@@ -251,8 +284,12 @@ def main(argv: list[str]) -> int:
         print(f"event=chapter_saves.prune removed={','.join(prune(ends.root())) or 'none'}")
         return 0
     if argv == ["--unread-files"]:
-        print("\n".join(str(f) for f in unread_files() if f.exists()))
-        return 0
+        files = unread_files()
+        missing = [f.name for f in files if not f.exists()]
+        print("\n".join(str(f) for f in files if f.exists()))
+        if missing:
+            print(f"event=chapter_saves.unread_missing files={','.join(missing)}", file=sys.stderr)
+        return 1 if missing else 0
     if argv[:1] == ["--write"]:
         return write(frozenset(argv[1:]) or ALL)
     print(__doc__, file=sys.stderr)

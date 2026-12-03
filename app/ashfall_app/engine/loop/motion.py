@@ -3,7 +3,7 @@
 saved rate, which a save written before lumps were paid by work rounded with its lumps in."""
 from ..cards.counts import work_segment
 from ..core.ids import StoreId
-from ..cards.lumps import NO_TERMS, lump_terms, motion, moving_lumps
+from ..cards.lumps import lump_terms, motion, moving_lumps
 from ..core.memo import SaveMemo
 from .rates import flow_net, running
 from ..core.rules import Rules
@@ -35,7 +35,7 @@ def _segments(save: Save, rules: Rules) -> dict[StoreId, Segment]:
         if st.store in found:
             continue
         held = st.segment.rate == 0 and st.segment.limit is None
-        den, lumps = (1, ()) if held else moving_lumps(terms.get(st.store, NO_TERMS), lambda c: work_segment(save, c))
+        den, lumps = (1, ()) if held else moving_lumps(terms.of(st.store), lambda c: work_segment(save, c))
         flow = flow_net(save, rules, running(save, rules), st.store) if lumps else 0
         found[st.store] = motion(st.segment, flow, den, lumps)
     return found

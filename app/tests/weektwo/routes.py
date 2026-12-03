@@ -14,29 +14,22 @@ twenty-nine's copied at B22's, day thirty-one's day thirty's copied at B23's, da
 thirty-one's copied at B24's, day thirty-six's, week six's first, day thirty-three's copied at Y15's, day
 thirty-seven's day thirty-six's copied at B26's, day thirty-eight's day thirty-seven's copied at B27's, day
 thirty-nine's day thirty-eight's copied at B28's, day forty-three's, week seven's first, day thirty-nine's copied at
-X15's, day forty-four's day forty-three's copied at B30's, day forty-five's day forty-four's copied at B31's, day
-forty-six's day forty-five's copied at B32's, day fifty's, week eight's first, day forty-six's copied at W16's, day
-fifty-one's day fifty's copied at B34's, day fifty-two's day fifty-one's copied at B35's, and day fifty-three's day
-fifty-two's copied at B36's.
+X15's, and day forty-four's day forty-three's copied at B30's.
 Each chapter plays on from the saved end of the one before (ends.py) where the route's is saved and the saves are present, so a session plays each
 chapter once and week one not at all; where the chapter's own end is saved under today's key, the play is that end, read
 and not played (`own_end`), and the chapter-saves link job that keeps it replays the chapter against it; `played` is the same
 chain from the start, which the saved ends are written from."""
 import copy
 import gc
+from collections.abc import Callable
 from functools import cache
+from importlib import import_module
 
 from tests.daythree.play.chapter import Later
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.weekone import content as w1
 from tests.weekone.routes import week1
-from tests.weektwo import content as w2
 from tests.weektwo import ends, keys
-from tests.weektwo import weekfive as w5
-from tests.weektwo import weeksix as w6
-from tests.weektwo import weekseven as w7
-from tests.weektwo import weekfour as w4
-from tests.weektwo import weekeight as w8
 
 PUSH_ROUTES = ("typical", "sharp", "babysitter", "whenever")
 NINE_PUSH_ROUTES = ("typical", "sharp", "whenever")
@@ -81,25 +74,14 @@ FORTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-three's, the same."""
 FORTY_FOUR_PUSH_ROUTES = NINE_PUSH_ROUTES
 """Day forty-four's, the same."""
-FORTY_FIVE_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day forty-five's, the same."""
-FORTY_SIX_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day forty-six's, the same."""
-FIFTY_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day fifty's, the same."""
-FIFTY_ONE_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day fifty-one's, the same."""
-FIFTY_TWO_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day fifty-two's, the same."""
-FIFTY_THREE_PUSH_ROUTES = NINE_PUSH_ROUTES
-"""Day fifty-three's, the same."""
 REPORT_ROUTES = ("typical", "sharp", "evenings", "whenever", "babysitter")
 
 
-def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
-    """A copy of `p` given `laters` and played on until the last one's stop beat's visit ends. `p` is untouched; the
-    copy shares its rules object (the engine caches by its identity) and the saves, views and lines it has recorded,
-    which are immutable values: copying them would cost most of the copy and change nothing."""
+def play_on(p: DayTwoPlayer, laters: tuple[Later, ...], until: int | None = None, resume: bool = False) -> DayTwoPlayer:
+    """A copy of `p` given `laters` and played on until the last one's stop beat's visit ends, or with `until` before the
+    first visit starting at or after it; `resume` goes on from a play `until` stopped (DayOnePlayer.play_rest). `p` is
+    untouched; the copy shares its rules object (the engine caches by its identity) and the saves, views and lines it has
+    recorded, which are immutable values: copying them would cost most of the copy and change nothing."""
     kept = [p.rules, *p.lines, *p.decided, *(x for moment in p.history for x in moment)]
     q = copy.deepcopy(p, {id(x): x for x in kept})
     q.laters = laters
@@ -108,7 +90,10 @@ def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
     collecting = gc.isenabled()
     gc.disable()
     try:
-        q.play_on()
+        if resume:
+            q.play_rest(until)
+        else:
+            q.play_on(until)
     finally:
         if collecting:
             gc.enable()
@@ -118,28 +103,8 @@ def play_on(p: DayTwoPlayer, laters: tuple[Later, ...]) -> DayTwoPlayer:
 CHAPTERS = keys.ORDER[1:]
 """Week two's chapters, week three's four, week four's four and week five's four and week six's four, in the order their plays build on
 each other."""
-BEFORE = {"eight": "week1", "nine": "eight", "eleven": "nine", "twelve": "eleven", "fifteen": "twelve",
-          "sixteen": "fifteen", "eighteen": "sixteen", "nineteen": "eighteen", "twentytwo": "nineteen",
-          "twentythree": "twentytwo", "twentyfive": "twentythree", "twentyseven": "twentyfive",
-          "twentynine": "twentyseven", "thirty": "twentynine", "thirtyone": "thirty",
-          "thirtythree": "thirtyone", "thirtysix": "thirtythree", "thirtyseven": "thirtysix",
-          "thirtyeight": "thirtyseven", "thirtynine": "thirtyeight",
-          "fortythree": "thirtynine", "fortyfour": "fortythree", "fortyfive": "fortyfour",
-          "fortysix": "fortyfive", "fifty": "fortysix", "fiftyone": "fifty", "fiftytwo": "fiftyone",
-          "fiftythree": "fiftytwo"}
-SAVED: dict[str, tuple[str, ...]] = {"week1": PUSH_ROUTES, "eight": NINE_PUSH_ROUTES, "nine": ELEVEN_PUSH_ROUTES, "eleven": TWELVE_PUSH_ROUTES,
-         "twelve": FIFTEEN_PUSH_ROUTES, "fifteen": SIXTEEN_PUSH_ROUTES, "sixteen": EIGHTEEN_PUSH_ROUTES,
-         "eighteen": NINETEEN_PUSH_ROUTES, "nineteen": TWENTYTWO_PUSH_ROUTES,
-         "twentytwo": TWENTYTHREE_PUSH_ROUTES, "twentythree": TWENTYFIVE_PUSH_ROUTES,
-         "twentyfive": TWENTYSEVEN_PUSH_ROUTES, "twentyseven": TWENTYNINE_PUSH_ROUTES,
-         "twentynine": THIRTY_PUSH_ROUTES, "thirty": THIRTY_ONE_PUSH_ROUTES,
-         "thirtyone": THIRTY_THREE_PUSH_ROUTES, "thirtythree": THIRTY_SIX_PUSH_ROUTES,
-         "thirtysix": THIRTY_SEVEN_PUSH_ROUTES, "thirtyseven": THIRTY_EIGHT_PUSH_ROUTES,
-         "thirtyeight": THIRTY_NINE_PUSH_ROUTES, "thirtynine": FORTY_THREE_PUSH_ROUTES,
-         "fortythree": FORTY_FOUR_PUSH_ROUTES, "fortyfour": FORTY_FIVE_PUSH_ROUTES,
-         "fortyfive": FORTY_SIX_PUSH_ROUTES, "fortysix": FIFTY_PUSH_ROUTES,
-         "fifty": FIFTY_ONE_PUSH_ROUTES, "fiftyone": FIFTY_TWO_PUSH_ROUTES,
-         "fiftytwo": FIFTY_THREE_PUSH_ROUTES}
+BEFORE = {c: str(keys.before(c)) for c in CHAPTERS}
+SAVED: dict[str, tuple[str, ...]] = {str(keys.before(str(r["name"]))): tuple(r["push"]) for r in keys.ROWS[1:]}
 """The routes whose end of each chapter is saved (ends.py): the ones the next chapter plays on a push, seed 0."""
 
 
@@ -150,18 +115,17 @@ def unread(order: tuple[str, ...], before: dict[str, str], saved: dict[str, tupl
 
 
 UNREAD = unread(keys.ORDER, BEFORE, SAVED)
-DAYS = {"eight": w2.day_eight, "nine": w2.day_nine, "eleven": w2.day_eleven, "twelve": w2.day_twelve,
-        "fifteen": w2.day_fifteen, "sixteen": w2.day_sixteen, "eighteen": w2.day_eighteen,
-        "nineteen": w2.day_nineteen, "twentytwo": w4.day_twenty_two,
-        "twentythree": w4.day_twenty_three, "twentyfive": w4.day_twenty_five, "twentyseven": w4.day_twenty_seven,
-        "twentynine": w5.day_twenty_nine, "thirty": w5.day_thirty,
-        "thirtyone": w5.day_thirty_one, "thirtythree": w5.day_thirty_three,
-        "thirtysix": w6.day_thirty_six, "thirtyseven": w6.day_thirty_seven,
-        "thirtyeight": w6.day_thirty_eight, "thirtynine": w6.day_thirty_nine,
-        "fortythree": w7.day_forty_three, "fortyfour": w7.day_forty_four,
-        "fortyfive": w7.day_forty_five, "fortysix": w7.day_forty_six, "fifty": w8.day_fifty,
-        "fiftyone": w8.day_fifty_one, "fiftytwo": w8.day_fifty_two,
-        "fiftythree": w8.day_fifty_three}
+
+
+def moves(row: dict[str, object]) -> Callable[[str], Later]:
+    """The function giving a chapter on a route, named by its row of keys.REGISTRY."""
+    module = import_module(str(row["moves"]).removesuffix(".py").replace("/", "."))
+    found: Callable[[str], Later] = getattr(module, str(row["play"]))
+    return found
+
+
+DAYS = {str(r["name"]): moves(r) for r in keys.ROWS[1:]}
+"""Each chapter's moves (keys.REGISTRY `moves` and `play`): read from the registry, so a new chapter edits no file here."""
 
 
 def laters(chapter: str, name: str) -> tuple[Later, ...]:
@@ -343,35 +307,5 @@ def fortythree(name: str, seed: int = 0) -> DayTwoPlayer:
 
 
 def fortyfour(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day forty-three's play played on through day forty-four to B31's visit."""
+    """Day forty-three's play played on through day forty-four to B31's visit, the edge of written content."""
     return from_saved("fortyfour", name, seed)
-
-
-def fortyfive(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day forty-four's play played on through day forty-five to B32's visit."""
-    return from_saved("fortyfive", name, seed)
-
-
-def fortysix(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day forty-five's play played on through day forty-six to W16's visit."""
-    return from_saved("fortysix", name, seed)
-
-
-def fifty(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day forty-six's play played on through day fifty to B34's visit."""
-    return from_saved("fifty", name, seed)
-
-
-def fiftyone(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day fifty's play played on through day fifty-one to B35's visit."""
-    return from_saved("fiftyone", name, seed)
-
-
-def fiftytwo(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day fifty-one's play played on through day fifty-two to B36's visit."""
-    return from_saved("fiftytwo", name, seed)
-
-
-def fiftythree(name: str, seed: int = 0) -> DayTwoPlayer:
-    """Day fifty-two's play played on through day fifty-three to V16's visit, dusk 56, the edge of written content."""
-    return from_saved("fiftythree", name, seed)

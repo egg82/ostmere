@@ -44,6 +44,7 @@ id = "post_ice"
 label_key = "store_post_ice"
 cap_items = 24
 hidden = true
+one_time = false
 
 [[standing]]
 id = "post_freeze"

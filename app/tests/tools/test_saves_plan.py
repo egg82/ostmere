@@ -16,10 +16,20 @@ from tools.saves_plan import Plan, plan, problems
 NEW = "planted"
 
 
+def chain(route: str) -> list[str]:
+    """The chapters whose end the route's links write: each a later chapter plays on from, and the unread ones."""
+    return [c for c in keys.ORDER if route in SAVED.get(c, ()) or route in UNREAD.get(c, ())]
+
+
 def today_inputs() -> tuple[dict[str, Any], dict[str, list[str]], list[str], list[str]]:
     table = saves_plan.load()
-    chains = {route: [c for c, names in SAVED.items() if route in names] for route in table["ends"]}
+    chains = {route: chain(route) for route in table["ends"]}
     return table, chains, [c for c in keys.ORDER if c in rebased.OLD], list(CHAPTERS)
+
+
+def written(links: tuple[saves_plan.Link, ...], route: str) -> list[str]:
+    """The chapters the route's links finish, in order: a chapter played in pieces counts once, at its last piece."""
+    return [c for link in links if link.route == route for c, (i, n) in link.items() if i == n]
 
 
 def with_chapters(extra: int) -> Plan:
@@ -59,12 +69,16 @@ def test_every_planned_job_is_predicted_within_its_cap_less_the_margin():
 
 
 def test_the_check_sees_a_job_over_the_target_and_chains_over_the_ranks():
-    """A chapter dearer than a whole job cannot be split: it is reported, not hidden in a job that times out."""
+    """A rebased save dearer than a whole job cannot be split: it is reported, not hidden in a job that times out. An end
+    as dear is played in pieces instead, so it is not reported."""
     table, chains, reb, reads = today_inputs()
     dear = copy.deepcopy(table)
-    dear["ends"]["typical"]["eight"] = saves_plan.LONE_MAX_S
+    dear["rebased"]["eight"] = saves_plan.LONE_MAX_S
     over = problems(plan(dear, chains, reb, reads))
-    assert len(over) == 1 and over[0].startswith("typical-"), over
+    assert len(over) == 1 and over[0].startswith("rebased-eight "), over
+    dear = copy.deepcopy(table)
+    dear["ends"]["typical"]["eight"] = saves_plan.LONE_MAX_S
+    assert problems(plan(dear, chains, reb, reads)) == []
     longer = {r: [c for _ in range(saves_plan.RANKS * 4) for c in chs] for r, chs in chains.items()}
     assert any("ranks" in line for line in problems(plan(table, longer, reb, reads)))
 
@@ -78,8 +92,7 @@ def test_a_chapter_added_re_splits_the_plan_and_every_job_still_fits():
     assert len(grown.links) > len(base.links) or grown.ranks() > base.ranks() or len(grown.rebased) > len(base.rebased)
     assert len(grown.rebased) > len(base.rebased) and len(grown.readings) > len(base.readings)
     for route in {link.route for link in base.links}:
-        chain = [c for link in grown.links if link.route == route for c in link.chapters]
-        assert chain == [c for c, names in SAVED.items() if route in names] + [f"{NEW}{i}" for i in range(6)], route
+        assert written(grown.links, route) == chain(route) + [f"{NEW}{i}" for i in range(6)], route
     assert [c for g in grown.rebased for c in g.chapters][-6:] == [f"{NEW}{i}" for i in range(6)]
 
 
@@ -140,6 +153,56 @@ def test_no_measured_cost_is_zero_and_an_unmeasured_one_is_over_every_measured()
     assert max(table["unmeasured"]["readings"]["steps_s"]) > max(steps)
 
 
+def test_the_links_write_the_unread_ends_too():
+    """The ends no later chapter plays on from (routes.UNREAD) end their route's chain, so a dear one is cut into pieces
+    like any other end."""
+    today = saves_plan.today()
+    for chapter, routes in UNREAD.items():
+        for route in routes:
+            assert written(today.links, route)[-1] == chapter, route
+
+
+def pieces_of(p: Plan, route: str, chapter: str) -> list[tuple[saves_plan.Link, int, int]]:
+    return [(link, i, n) for link in p.links if link.route == route
+            for c, (i, n) in link.items() if c == chapter]
+
+
+def test_an_end_that_could_not_grow_by_growth_within_the_lone_limit_is_played_in_pieces_over_consecutive_links():
+    """Each piece is sized so GROWTH times its cost, with its link's overhead and load, still fits LONE_MAX_S; the pieces
+    run in consecutive links, each after the one before, so the next starts from the state the piece before uploaded."""
+    table, chains, reb, reads = today_inputs()
+    over = int(table["job_overhead_s"])
+    room = saves_plan.LONE_MAX_S - over - saves_plan.LINK_LOAD_S
+    dear = copy.deepcopy(table)
+    dear["ends"]["typical"]["eight"] = 3 * room
+    found = pieces_of(plan(dear, chains, reb, reads), "typical", "eight")
+    n = found[0][2]
+    assert n >= 5 and [i for _, i, _ in found] == list(range(1, n + 1)) and all(m == n for _, _, m in found)
+    links = [link for link, _, _ in found]
+    assert all(b.after == a.part or a is b for a, b in zip(links, links[1:]))
+    assert all(link.predicted_s <= saves_plan.TARGET_S for link in links)
+    whole = pieces_of(plan(table, chains, reb, reads), "typical", "eight")
+    assert [(i, n) for _, i, n in whole] == [(1, 1)], "the control: a cheap end is one piece"
+    today = saves_plan.today()
+    for link in today.links:
+        for c, (i, n) in link.items():
+            cost = saves_plan.piece_costs(table, link.route, c, over)[i - 1]
+            assert len(saves_plan.piece_costs(table, link.route, c, over)) == n
+            assert cost * saves_plan.GROWTH <= room, (link.part, c, cost)
+
+
+def test_measured_pieces_set_the_pieces_and_one_too_dear_adds_a_piece():
+    table = saves_plan.load()
+    over = int(table["job_overhead_s"])
+    room = saves_plan.LONE_MAX_S - over - saves_plan.LINK_LOAD_S
+    grown = copy.deepcopy(table)
+    grown["ends"]["typical"]["eight"] = room
+    grown["pieces"] = {"typical": {"eight": {"of": 2, "s": [10, room - 10]}}}
+    assert saves_plan.piece_costs(grown, "typical", "eight", over) == [-(-room // 3)] * 3
+    grown["pieces"]["typical"]["eight"]["s"] = [room // 2, room // 2]
+    assert saves_plan.piece_costs(grown, "typical", "eight", over) == [room // 2, room // 2]
+
+
 def test_a_link_starts_from_the_link_before_and_every_rank_has_a_leg():
     found = saves_plan.matrix(saves_plan.today())
     assert len(found["ranks"]) == saves_plan.RANKS and all(found["ranks"])
@@ -184,6 +247,7 @@ def test_the_workflow_has_the_jobs_the_plan_feeds_and_gives_each_the_cap_the_pla
         assert "fromJSON(needs.saves-plan.outputs" in found[name]["strategy"]["matrix"]["part"]
     assert needs(found["chapter-saves-readings-unread"]) == ["saves-plan", "chapter-saves-unread"]
     assert "outputs.readings_unread)" in found["chapter-saves-readings-unread"]["strategy"]["matrix"]["part"]
+    assert needs(found["chapter-saves-unread"]) == [ranks[-1]] and "chapter-saves-unread-part" not in found
     assert {"rebased", "readings", "readings_unread"} <= set(found["saves-plan"]["outputs"])
     for name in ("playthrough-week-two", "playthrough-week-one-saved", "publish-ends"):
         assert ranks[-1] in needs(found[name]) and "chapter-saves-readings-unread" in needs(found[name]), name

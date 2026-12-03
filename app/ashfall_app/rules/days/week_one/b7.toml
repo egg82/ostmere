@@ -159,6 +159,7 @@ outcome = { modifiers = [{ target = "side", id = "rack", kind = "add_bp", amount
 id = "hurt"
 label_key = "store_hurt"
 cap_items = 3
+one_time = false
 
 [[stores]]
 id = "pelt"

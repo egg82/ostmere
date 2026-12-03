@@ -14,6 +14,7 @@ from .mixes import SpentShare
 from ..modifiers.modifiers import Run, RunKind
 from ..core.rules import Rules
 from ..loop.sides import costs, makes
+from ..core.segments import value_at
 from ..core.state import Save
 from ..unlocks.unlocked import is_unlocked
 from ..unlocks.unlocks import Unlock, UnlockKind
@@ -91,6 +92,25 @@ def _in_play(save: Save, rules: Rules, runner: Runner, u: Unlock) -> bool:
     if u.kind is UnlockKind.ACTION:
         return runner not in stopped(save, rules)
     return u.kind is not UnlockKind.CARD or not is_completed(save, rules, CardId(runner))
+
+
+def drawn_out(save: Save, rules: Rules) -> frozenset[CardId]:
+    """The cards taking a one-time pool (StoreDef.one_time) that is empty now, as an input or a cost: nothing will fill
+    it again, so the card panel lists them with the completed ones. Never is_completed: a mix holding one is not greyed,
+    and its share goes to the rest of its mix (design/mixes/spent.txt, "ONE-TIME POOLS")."""
+    takers = derived(rules, "_pool_takers", _pool_takers)
+    if not takers:
+        return frozenset()
+    pools = {x for _, takes in takers for x in takes}
+    empty = {st.store for st in save.stores if st.store in pools and value_at(st.segment, save.time) == 0}
+    return frozenset(card for card, takes in takers if takes & empty)
+
+
+def _pool_takers(rules: Rules) -> tuple[tuple[CardId, frozenset[StoreId]], ...]:
+    """Each card taking a one-time pool, with the pools it takes."""
+    pools = {d.id for d in rules.stores if d.one_time}
+    out = ((c.id, frozenset(x.store for x in (*c.inputs, *c.costs)) & pools) for c in rules.cards)
+    return tuple((card, takes) for card, takes in out if takes)
 
 
 def _makers(rules: Rules) -> dict[StoreId, list[Maker]]:

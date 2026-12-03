@@ -27,6 +27,7 @@ from .people import PeopleEntry
 from .expand.expansions import with_expansions
 from .entries.close_call_entries import CloseCallEntry
 from .checks.run import check_content, check_opening, check_structure
+from .checks.world.once_checks import check_one_time_stated
 from .line_kinds import LineKind
 from .checks.world.journal_checks import check_first_notes
 from .expand.convert import build_rules
@@ -53,8 +54,7 @@ from .chapter_files import (
     DAY_TWENTY_NINE as DAY_TWENTY_NINE, DAY_THIRTY as DAY_THIRTY, DAY_THIRTY_ONE as DAY_THIRTY_ONE,
     DAY_THIRTY_THREE as DAY_THIRTY_THREE, DAY_THIRTY_SIX as DAY_THIRTY_SIX, DAY_THIRTY_SEVEN as DAY_THIRTY_SEVEN,
     DAY_THIRTY_EIGHT as DAY_THIRTY_EIGHT, DAY_THIRTY_NINE as DAY_THIRTY_NINE,
-    DAY_FORTY_THREE as DAY_FORTY_THREE, DAY_FORTY_FOUR as DAY_FORTY_FOUR, DAY_FORTY_FIVE as DAY_FORTY_FIVE,
-    DAY_FORTY_SIX as DAY_FORTY_SIX, DAY_FIFTY as DAY_FIFTY, DAY_FIFTY_ONE as DAY_FIFTY_ONE, DAY_FIFTY_TWO as DAY_FIFTY_TWO, DAY_FIFTY_THREE as DAY_FIFTY_THREE,
+    DAY_FORTY_THREE as DAY_FORTY_THREE, DAY_FORTY_FOUR as DAY_FORTY_FOUR,
     PRESTIGE as PRESTIGE, PHASE_PAYS as PHASE_PAYS, CHAPTERS as CHAPTERS, DAYS as DAYS, CLOSING as CLOSING, IN_WRITING as IN_WRITING,
     UNWRITTEN as UNWRITTEN,
 )
@@ -210,7 +210,10 @@ def load_opening(path: Path = OPENING, chapters: tuple[Path, ...] = CHAPTERS) ->
         raise ValueError("the opening's file holds no town_cards: they expand in a chapter's merge")
     check_first_notes(opening.entries, opening.notes)
     check_opening(opening)
-    return merge_chapters(opening, chapters)
+    merged = merge_chapters(opening, chapters)
+    if chapters == CHAPTERS:
+        check_one_time_stated(merged)  # only the whole game knows which cards make a pool: a prefix of it cannot say
+    return merged
 
 
 def merge_chapters(opening: Opening, chapters: tuple[Path, ...]) -> Opening:

@@ -57,11 +57,11 @@ class DayTwoPlayer(DayOnePlayer):
         """The index (1-based) of the visit B3 was seen in: day two's V1."""
         return visit_seen(self.visits, self.seen_at.get("B3"))
 
-    def play_on(self) -> None:
+    def play_on(self, until: int | None = None) -> None:
         """Played on with the schedule run on to MARGIN_DAYS past the stop beat's target day, so a play on from a saved
         end is never held to the horizon its schedule was made with."""
         self.schedule = extended(self.schedule, (target_day(self.stop_beat()) + MARGIN_DAYS) * DAY_S)
-        super().play_on()
+        super().play_on(until)
 
     def leaves(self) -> bool:
         """Past B3, by the human player's rule: nothing to act on and no tap of the player's landing within the dead

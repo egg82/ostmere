@@ -2,8 +2,8 @@ beats typical (pace_scale 1): B5 day 3.29, target_day 4, B6 day 4.16, target_day
 days with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
   1      79      25       1      12       4      41       0    162
-  2      24       4       2       3       0      17       4     54
-  3      20       3       0       1       0      10       4     38
+  2      24       4       2       3       0      19       4     56
+  3      20       3       0       1       0      13       4     41
   4      17       6       1       0       0       3       2     29
-  5      35      11       0       2       2      25       2     77
+  5      35      11       0       2       2      29       2     81
   6      11       3       0       0       0       2       4     20

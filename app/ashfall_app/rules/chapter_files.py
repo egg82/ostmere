@@ -1,52 +1,57 @@
 """The content files the loader reads, in order (schema.load_opening): the opening, each chapter after it, and the chapters
 still in writing. Paths only; schema.py re-exports every name."""
+import tomllib
 from pathlib import Path
 
-OPENING = Path(__file__).resolve().parent / "opening.toml"
-DAY_ONE = Path(__file__).resolve().parent / "days" / "week_one" / "day_one.toml"
-DAY_TWO = Path(__file__).resolve().parent / "days" / "week_one" / "day_two.toml"
-DAY_THREE = Path(__file__).resolve().parent / "days" / "week_one" / "day_three.toml"
-DAY_FOUR = Path(__file__).resolve().parent / "days" / "week_one" / "day_four.toml"
-DAY_FIVE = Path(__file__).resolve().parent / "days" / "week_one" / "day_five.toml"
-B7 = Path(__file__).resolve().parent / "days" / "week_one" / "b7.toml"
-DAY_SIX = Path(__file__).resolve().parent / "days" / "week_one" / "day_six.toml"
-DAY_EIGHT = Path(__file__).resolve().parent / "days" / "week_two" / "day_eight.toml"
-DAY_NINE = Path(__file__).resolve().parent / "days" / "week_two" / "day_nine.toml"
-DAY_ELEVEN = Path(__file__).resolve().parent / "days" / "week_two" / "day_eleven.toml"
-DAY_TWELVE = Path(__file__).resolve().parent / "days" / "week_two" / "day_twelve.toml"
-DAY_FIFTEEN = Path(__file__).resolve().parent / "days" / "week_three" / "day_fifteen.toml"
-DAY_SIXTEEN = Path(__file__).resolve().parent / "days" / "week_three" / "day_sixteen.toml"
-DAY_EIGHTEEN = Path(__file__).resolve().parent / "days" / "week_three" / "day_eighteen.toml"
-DAY_NINETEEN = Path(__file__).resolve().parent / "days" / "week_three" / "day_nineteen.toml"
-DAY_TWENTY_TWO = Path(__file__).resolve().parent / "days" / "week_four" / "day_twenty_two.toml"
-DAY_TWENTY_THREE = Path(__file__).resolve().parent / "days" / "week_four" / "day_twenty_three.toml"
-DAY_TWENTY_FIVE = Path(__file__).resolve().parent / "days" / "week_four" / "day_twenty_five.toml"
-DAY_TWENTY_SEVEN = Path(__file__).resolve().parent / "days" / "week_four" / "day_twenty_seven.toml"
-DAY_TWENTY_NINE = Path(__file__).resolve().parent / "days" / "week_five" / "day_twenty_nine.toml"
-DAY_THIRTY = Path(__file__).resolve().parent / "days" / "week_five" / "day_thirty.toml"
-DAY_THIRTY_ONE = Path(__file__).resolve().parent / "days" / "week_five" / "day_thirty_one.toml"
-DAY_THIRTY_THREE = Path(__file__).resolve().parent / "days" / "week_five" / "day_thirty_three.toml"
-DAY_THIRTY_SIX = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_six.toml"
-DAY_THIRTY_SEVEN = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_seven.toml"
-DAY_THIRTY_EIGHT = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_eight.toml"
-DAY_THIRTY_NINE = Path(__file__).resolve().parent / "days" / "week_six" / "day_thirty_nine.toml"
-DAY_FORTY_THREE = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_three.toml"
-DAY_FORTY_FOUR = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_four.toml"
-DAY_FORTY_FIVE = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_five.toml"
-DAY_FORTY_SIX = Path(__file__).resolve().parent / "days" / "week_seven" / "day_forty_six.toml"
-DAY_FIFTY = Path(__file__).resolve().parent / "days" / "week_eight" / "day_fifty.toml"
-DAY_FIFTY_ONE = Path(__file__).resolve().parent / "days" / "week_eight" / "day_fifty_one.toml"
-DAY_FIFTY_TWO = Path(__file__).resolve().parent / "days" / "week_eight" / "day_fifty_two.toml"
-DAY_FIFTY_THREE = Path(__file__).resolve().parent / "days" / "week_eight" / "day_fifty_three.toml"
-PRESTIGE = Path(__file__).resolve().parent / "prestige.toml"
-PHASE_PAYS = Path(__file__).resolve().parent / "phase_pays.toml"
-DAYS = (DAY_ONE, DAY_TWO, DAY_THREE, DAY_FOUR, DAY_FIVE, B7, DAY_SIX, DAY_EIGHT, DAY_NINE, DAY_ELEVEN,
-            DAY_TWELVE, DAY_FIFTEEN, DAY_SIXTEEN, DAY_EIGHTEEN, DAY_NINETEEN, DAY_TWENTY_TWO,
-            DAY_TWENTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_SEVEN, DAY_TWENTY_NINE, DAY_THIRTY,
-            DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT,
-            DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE,
-            DAY_FORTY_SIX, DAY_FIFTY, DAY_FIFTY_ONE, DAY_FIFTY_TWO, DAY_FIFTY_THREE)
-"""The day chapters after the opening, in story order: a new day goes on the end."""
+HERE = Path(__file__).resolve().parent
+OPENING = HERE / "opening.toml"
+ORDER = HERE / "days" / "order.toml"
+"""The day chapters' order, as data: a new day is a line there and a file, and no Python changes (tests/weektwo/keys.py
+keys each chapter's saved end by the days up to it, so an edit here would re-key every chapter)."""
+DAYS = tuple(HERE / "days" / f"{name}.toml" for name in tomllib.loads(ORDER.read_text())["days"])
+"""The day chapters after the opening, in story order: a new day goes on the end of ORDER."""
+
+
+def day(name: str) -> Path:
+    """The day chapter at `name` under days/ (no suffix), which DAYS must list."""
+    found = HERE / "days" / f"{name}.toml"
+    if found not in DAYS:
+        raise KeyError(f"days/order.toml lists no {name}")
+    return found
+
+
+DAY_ONE = day("week_one/day_one")
+DAY_TWO = day("week_one/day_two")
+DAY_THREE = day("week_one/day_three")
+DAY_FOUR = day("week_one/day_four")
+DAY_FIVE = day("week_one/day_five")
+B7 = day("week_one/b7")
+DAY_SIX = day("week_one/day_six")
+DAY_EIGHT = day("week_two/day_eight")
+DAY_NINE = day("week_two/day_nine")
+DAY_ELEVEN = day("week_two/day_eleven")
+DAY_TWELVE = day("week_two/day_twelve")
+DAY_FIFTEEN = day("week_three/day_fifteen")
+DAY_SIXTEEN = day("week_three/day_sixteen")
+DAY_EIGHTEEN = day("week_three/day_eighteen")
+DAY_NINETEEN = day("week_three/day_nineteen")
+DAY_TWENTY_TWO = day("week_four/day_twenty_two")
+DAY_TWENTY_THREE = day("week_four/day_twenty_three")
+DAY_TWENTY_FIVE = day("week_four/day_twenty_five")
+DAY_TWENTY_SEVEN = day("week_four/day_twenty_seven")
+DAY_TWENTY_NINE = day("week_five/day_twenty_nine")
+DAY_THIRTY = day("week_five/day_thirty")
+DAY_THIRTY_ONE = day("week_five/day_thirty_one")
+DAY_THIRTY_THREE = day("week_five/day_thirty_three")
+DAY_THIRTY_SIX = day("week_six/day_thirty_six")
+DAY_THIRTY_SEVEN = day("week_six/day_thirty_seven")
+DAY_THIRTY_EIGHT = day("week_six/day_thirty_eight")
+DAY_THIRTY_NINE = day("week_six/day_thirty_nine")
+DAY_FORTY_THREE = day("week_seven/day_forty_three")
+DAY_FORTY_FOUR = day("week_seven/day_forty_four")
+"""The days named before ORDER held the list; a later day is read with `day`, so adding one leaves this file alone."""
+PRESTIGE = HERE / "prestige.toml"
+PHASE_PAYS = HERE / "phase_pays.toml"
 CLOSING = (PRESTIGE, PHASE_PAYS)
 """Prestige and its phase pays come after every day, since the phase pays expand over every skill row the days before
 them wrote."""

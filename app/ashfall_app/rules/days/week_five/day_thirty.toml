@@ -27,6 +27,7 @@ id = "road_ash"
 label_key = "store_road_ash"
 cap_items = 48
 hidden = true
+one_time = false
 
 [[standing]]
 id = "track_drift"
@@ -285,6 +286,7 @@ unlocks = [
 id = "moths_up"
 label_key = "store_moths_up"
 cap_items = 24
+one_time = true
 
 [[stores]]
 id = "dust"
