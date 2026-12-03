@@ -7,6 +7,7 @@ import re
 import shutil
 from collections.abc import Callable, Generator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -20,12 +21,13 @@ COPIED = ("ashfall_app/engine", "ashfall_app/rules", "tests/dayone", "tests/dayt
           "client/src/game/book")
 
 
-@pytest.fixture
-def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
-    """The files the keys read, copied; the keys are read from the copy, with the shapes held fixed (test_chapter_added)."""
-    app = tmp_path / "app"
-    (tmp_path / "content").mkdir()
-    shutil.copy(keys.APP.parent / keys.BEATS, tmp_path / keys.BEATS)
+@pytest.fixture(scope="module")
+def copied(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The files the keys read, copied once; a test that edits one puts it back (`tree`)."""
+    root = tmp_path_factory.mktemp("keyed")
+    app = root / "app"
+    (root / "content").mkdir()
+    shutil.copy(keys.APP.parent / keys.BEATS, root / keys.BEATS)
     for entry in COPIED:
         src = keys.APP / entry
         dst = app / entry
@@ -34,11 +36,34 @@ def tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, Non
             shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", "captured"))
         else:
             shutil.copy(src, dst)
-    monkeypatch.setattr(keys, "APP", app)
+    return root
+
+
+@pytest.fixture
+def tree(copied: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
+    """The copy, with the keys read from it and the shapes held fixed (test_chapter_added); an edit a test makes is undone
+    at its end."""
+    monkeypatch.setattr(keys, "APP", copied / "app")
     monkeypatch.setattr(keys, "shapes", lambda: {c: "shape" for c in ORDER})
     keys.clear()
-    yield tmp_path
+    yield copied
+    for path, text in EDITED.items():
+        path.write_bytes(text)
+        assert path.read_bytes() == text
+    EDITED.clear()
     keys.clear()
+
+
+EDITED: dict[Path, bytes] = {}
+"""The files this test has edited, as they were: put back when it ends."""
+PRISTINE: dict[str, Any] = {}
+"""The keys, and the derived and checks keys, of the copied files before any edit: the same for every test (a key names a file
+by its path under the tree), so the first test to ask computes them and the rest read them."""
+
+
+def put(path: Path, text: str) -> None:
+    EDITED.setdefault(path, path.read_bytes())
+    path.write_text(text)
 
 
 def all_keys() -> dict[str, str]:
@@ -46,17 +71,26 @@ def all_keys() -> dict[str, str]:
     return {c: keys.key(c) for c in ORDER}
 
 
+def keys_before(tree: Path) -> dict[str, str]:
+    """`tree`'s keys: those of the files as copied, shared, until the test edits `tree`."""
+    if EDITED:
+        return all_keys()
+    if "keys" not in PRISTINE:
+        PRISTINE["keys"] = all_keys()
+    return dict(PRISTINE["keys"])
+
+
 ADDED = {".py": "\nEDITED = 1\n", ".toml": "\nedited = 1\n", ".yaml": "\nedited:\n  - {id: ZZ1, target_day: 1}\n", ".ts": "\n// edited\n"}
 """An addition play can read, per kind (the page's source is hashed raw, so a comment counts there; beats.yaml by its readers)."""
 
 
 def after_editing(tree: Path, entry: str, edit: Callable[[str], str] | None = None) -> tuple[dict[str, str], dict[str, str]]:
-    before = all_keys()
+    before = keys_before(tree)
     path = tree / entry if entry.startswith("content") else tree / "app" / entry
     text = path.read_text()
     edited = edit(text) if edit else text + ADDED[path.suffix]
     assert edited != text, "the edit changed nothing"
-    path.write_text(edited)
+    put(path, edited)
     return before, all_keys()
 
 
@@ -118,6 +152,16 @@ def derived_and_checks() -> tuple[dict[str, str], str]:
     return {k: keys.derived(k) for k in keys.DERIVED}, keys.checks()
 
 
+def derived_and_checks_before(tree: Path) -> tuple[dict[str, str], str]:
+    """`tree`'s derived and checks keys: those of the files as copied, shared, until the test edits `tree`."""
+    if EDITED:
+        return derived_and_checks()
+    if "derived" not in PRISTINE:
+        PRISTINE["derived"] = derived_and_checks()
+    derived, checks = PRISTINE["derived"]
+    return dict(derived), checks
+
+
 CHECKS_ONLY: dict[str, set[str]] = {"tests/weektwo/verdicts.py": {"readings", "rebased"}, "tests/weektwo/rebased.py": {"rebased"},
                "tests/weektwo/report.py": set(), "tests/weektwo/pacing.py": set(),
                "tests/weektwo/checks/pastedge.py": set(), "tests/dayone/checks/checks.py": {"readings", "rebased"},
@@ -128,7 +172,7 @@ by what verdicts.py imports, and the rebased replay also by rebased.py."""
 
 @pytest.mark.parametrize("entry", sorted(CHECKS_ONLY))
 def test_a_change_to_a_check_or_readout_re_keys_nothing_and_re_derives_only_what_reads_it(tree: Path, entry: str):
-    derived, checks = derived_and_checks()
+    derived, checks = derived_and_checks_before(tree)
     before, after = after_editing(tree, entry)
     now, checks_now = derived_and_checks()
     assert changed(before, after) == [], entry
@@ -286,9 +330,9 @@ def test_the_rebased_saves_stamp_reads_the_engine_as_the_keys_do(tree: Path, mon
     monkeypatch.setattr(ends, "APP", tree / "app")
     path = tree / "app" / "ashfall_app/engine/core/api.py"
     first_digest = ends.engine_digest()
-    path.write_text(commented(module_doc(path.read_text())))
+    put(path, commented(module_doc(path.read_text())))
     assert ends.engine_digest() == first_digest
-    path.write_text(bumped(path.read_text()))
+    put(path, bumped(path.read_text()))
     assert ends.engine_digest() != first_digest
 
 

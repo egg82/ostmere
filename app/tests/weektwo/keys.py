@@ -73,14 +73,16 @@ DAY_FILES = {str(r["name"]): tuple(str(d) for d in r["days"]) for r in ROWS}
 
 
 _imports: dict[tuple[Path, bytes], tuple[str, ...]] = {}
-"""Each file's imported module names, by its path and the sha256 of its bytes: following imports parses a module once."""
+"""Each file's imported module names, by its path under APP and the sha256 of its bytes: following imports parses a module
+once, and a copy of the tree (a test's) shares what the tree it copies parsed."""
 
 
+@cache
 def imports_of(f: Path) -> tuple[str, ...]:
     """The modules `f` imports, anywhere in it (a function's own import counts): `from a.b import c` names a.b and a.b.c,
-    since c may be a module."""
+    since c may be a module. Read once until `clear`."""
     raw = f.read_bytes()
-    seen = (f, hashlib.sha256(raw).digest())
+    seen = (f.relative_to(APP), hashlib.sha256(raw).digest())
     if seen not in _imports:
         names: list[str] = []
         for node in ast.walk(ast.parse(raw.decode())):
@@ -94,6 +96,7 @@ def imports_of(f: Path) -> tuple[str, ...]:
     return _imports[seen]
 
 
+@cache
 def module_file(name: str) -> Path | None:
     """The file under APP that module `name` is, or None for a module outside PACKAGES or a name that is no module."""
     if name.split(".")[0] not in PACKAGES:
@@ -104,6 +107,11 @@ def module_file(name: str) -> Path | None:
 
 def imported(entries: tuple[str, ...]) -> list[Path]:
     """`entries` (files under APP) and every module under APP they import, followed through what those import, sorted."""
+    return list(_followed(entries))
+
+
+@cache
+def _followed(entries: tuple[str, ...]) -> tuple[Path, ...]:
     seen: set[Path] = set()
     named: set[str] = set()
     todo = [APP / e for e in entries]
@@ -117,7 +125,7 @@ def imported(entries: tuple[str, ...]) -> list[Path]:
             wanted = {".".join(parts[:i]) for i in range(1, len(parts) + 1)} - named
             named |= wanted
             todo += [m for n in wanted if (m := module_file(n))]
-    return sorted(seen)
+    return tuple(sorted(seen))
 
 
 @cache
@@ -126,8 +134,14 @@ def play_files() -> list[Path]:
     return imported((*PLAY, *sorted(set(MOVES.values()))))
 
 
+@cache
+def week_one_roots() -> tuple[str, ...]:
+    return tuple(str(APP / e) for e in WEEK_ONE_CODE)
+
+
 def week_one_code(f: Path) -> bool:
-    return any(f == APP / e or APP / e in f.parents for e in WEEK_ONE_CODE)
+    name = str(f)
+    return any(name == root or name.startswith(root + "/") for root in week_one_roots())
 
 
 class _Unsaid(ast.NodeTransformer):
@@ -185,8 +199,9 @@ def owned_blocks() -> set[str]:
     return {str(b) for r in ROWS for b in r.get("beats", ())}
 
 
-def moves_files() -> set[Path]:
-    return {APP / m for m in set(MOVES.values())}
+@cache
+def moves_files() -> frozenset[Path]:
+    return frozenset(APP / m for m in set(MOVES.values()))
 
 
 def shared_files() -> list[Path]:
@@ -260,7 +275,7 @@ def checks() -> str:
     return digest([f for f in found if not f.name.startswith("test_") and f not in moves_files()])
 
 
-CACHED = (shapes, play_files, moves_imported, shared, own, key, derived, checks)
+CACHED = (imports_of, module_file, _followed, moves_files, week_one_roots, shapes, play_files, moves_imported, shared, own, key, derived, checks)
 
 
 def clear() -> None:

@@ -17,7 +17,7 @@ import pytest
 
 from tests.weektwo import keys
 from tests.weektwo.checks import chapter_checks
-from tests.weektwo.saves.test_chapter_added import ADDED, ADDED_DAY, ADDED_MOVES_FILE, add_chapter, copy_tree, snap
+from tests.weektwo.saves.test_chapter_added import ADDED, ADDED_DAY, ADDED_MOVES_FILE, add_chapter, concurrently, copy_tree, snap
 from tools import weektwo_shards
 from tools.pr_plan import Snap
 
@@ -85,13 +85,8 @@ def added(tmp_path_factory: pytest.TempPathFactory, base_tree: Path) -> tuple[Pa
 
 
 @pytest.fixture(scope="module")
-def base(base_tree: Path) -> Snap:
-    return snap(base_tree)
-
-
-@pytest.fixture(scope="module")
-def now(added: tuple[Path, list[str]]) -> Snap:
-    return snap(added[0])
+def base(keyed_and_collected: tuple[Snap, Snap, dict[str, Any]]) -> Snap:
+    return keyed_and_collected[0]
 
 
 READERS = ["tests/weektwo/checks/test_weektwo_goals.py", "tests/weektwo/checks/test_weektwo_past_edge.py",
@@ -123,12 +118,30 @@ marker), the shard it lands in, the shard names and any fixture a test reads tha
 `weektwo_shards.check`, which wants the whole of week two: that collection alone outran the shared-fixture ceiling."""
 
 
-@pytest.fixture(scope="module")
-def collected(added: tuple[Path, list[str]]) -> dict[str, Any]:
-    run = in_tree(added[0], "-c", COLLECT, json.dumps([MODULE_PATH, *READERS]))
+def collect(tree: Path) -> dict[str, Any]:
+    run = in_tree(tree, "-c", COLLECT, json.dumps([MODULE_PATH, *READERS]))
     assert run.returncode == 0, run.stderr[-2000:]
     found: dict[str, Any] = json.loads(run.stdout.splitlines()[-1])
     return found
+
+
+@pytest.fixture(scope="module")
+def keyed_and_collected(added: tuple[Path, list[str]], base_tree: Path) -> tuple[Snap, Snap, dict[str, Any]]:
+    """The base's keys, the new tree's keys and the collection in it, computed together."""
+    tree = added[0]
+    found: tuple[Snap, Snap, dict[str, Any]] = tuple(  # type: ignore[assignment]
+        concurrently(lambda: snap(base_tree), lambda: snap(tree), lambda: collect(tree)))
+    return found
+
+
+@pytest.fixture(scope="module")
+def now(keyed_and_collected: tuple[Snap, Snap, dict[str, Any]]) -> Snap:
+    return keyed_and_collected[1]
+
+
+@pytest.fixture(scope="module")
+def collected(keyed_and_collected: tuple[Snap, Snap, dict[str, Any]]) -> dict[str, Any]:
+    return keyed_and_collected[2]
 
 
 @pytest.fixture(scope="module")

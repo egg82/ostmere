@@ -5,9 +5,13 @@ layer entry in beats.yaml, an edited gate past the edge) and compute the keys th
 A saved end played before the chapter existed loads under the rules with it, widened (widen.py), equal to the same play
 under those rules wherever the new content has not acted."""
 import dataclasses
+import hashlib
 import shutil
 import tomllib
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -95,10 +99,34 @@ def add_chapter(tree: Path) -> list[str]:
             f"app/{ADDED_MOVES_FILE}", f"app/{keys.REGISTRY}", keys.BEATS]
 
 
+SNAPS: dict[str, Snap] = {}
+"""Each snapshot made, by the digest of the files it was made from: a tree's keys are a function of its files alone, so a
+tree another module copied the same way is not computed twice."""
+
+
+def tree_digest(tree: Path) -> str:
+    h = hashlib.sha256()
+    for f in sorted(tree.rglob("*")):
+        if f.is_file():
+            h.update(f.relative_to(tree).as_posix().encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
 def snap(tree: Path) -> Snap:
-    found = snapshot(tree)
-    assert found is not None, "the copied tree computes no keys"
-    return found
+    """`tree`'s keys, computed as tools/pr_plan.py computes a base's: in a process of their own, which takes seconds."""
+    digest = tree_digest(tree)
+    if digest not in SNAPS:
+        found = snapshot(tree)
+        assert found is not None, "the copied tree computes no keys"
+        SNAPS[digest] = found
+    return SNAPS[digest]
+
+
+def concurrently(*work: Callable[[], Any]) -> list[Any]:
+    """What each of `work` returns, run together: the keys of a tree and a collection in another are processes that wait on
+    nothing but the machine."""
+    with ThreadPoolExecutor(len(work)) as pool:
+        return [f.result() for f in [pool.submit(w) for w in work]]
 
 
 @pytest.fixture(scope="module")
@@ -107,27 +135,41 @@ def base_tree(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 @pytest.fixture(scope="module")
-def base(base_tree: Path) -> Snap:
-    return snap(base_tree)
-
-
-@pytest.fixture(scope="module")
-def added(tmp_path_factory: pytest.TempPathFactory, base_tree: Path) -> tuple[Snap, list[str]]:
-    tree = tmp_path_factory.mktemp("added")
-    shutil.copytree(base_tree, tree, dirs_exist_ok=True)
-    files = add_chapter(tree)
-    return snap(tree), files
-
-
-@pytest.fixture(scope="module")
-def added_and_edited(tmp_path_factory: pytest.TempPathFactory, base_tree: Path) -> Snap:
-    """ADDED, and a number in day forty-three's file changed."""
-    tree = tmp_path_factory.mktemp("edited")
-    shutil.copytree(base_tree, tree, dirs_exist_ok=True)
-    add_chapter(tree)
-    rewrite(tree / "app/ashfall_app/rules/days/week_seven/day_forty_three.toml",
+def trees(tmp_path_factory: pytest.TempPathFactory, base_tree: Path) -> tuple[Path, list[str], Path]:
+    """The tree with ADDED and the files that adds, and one with ADDED and a number in day forty-three's file changed."""
+    added_tree = tmp_path_factory.mktemp("added")
+    shutil.copytree(base_tree, added_tree, dirs_exist_ok=True)
+    files = add_chapter(added_tree)
+    edited = tmp_path_factory.mktemp("edited")
+    shutil.copytree(base_tree, edited, dirs_exist_ok=True)
+    add_chapter(edited)
+    rewrite(edited / "app/ashfall_app/rules/days/week_seven/day_forty_three.toml",
             'when = { test = "after_time", value = 3628800 }', 'when = { test = "after_time", value = 3628801 }')
-    return snap(tree)
+    return added_tree, files, edited
+
+
+@pytest.fixture(scope="module")
+def snaps(base_tree: Path, trees: tuple[Path, list[str], Path]) -> tuple[Snap, Snap, Snap]:
+    """The keys of the base, of the tree with ADDED and of the one with it edited, computed together."""
+    added_tree, _, edited = trees
+    base_snap, added_snap, edited_snap = concurrently(lambda: snap(base_tree), lambda: snap(added_tree), lambda: snap(edited))
+    return base_snap, added_snap, edited_snap
+
+
+@pytest.fixture(scope="module")
+def base(snaps: tuple[Snap, Snap, Snap]) -> Snap:
+    return snaps[0]
+
+
+@pytest.fixture(scope="module")
+def added(snaps: tuple[Snap, Snap, Snap], trees: tuple[Path, list[str], Path]) -> tuple[Snap, list[str]]:
+    return snaps[1], trees[1]
+
+
+@pytest.fixture(scope="module")
+def added_and_edited(snaps: tuple[Snap, Snap, Snap]) -> Snap:
+    """ADDED, and a number in day forty-three's file changed."""
+    return snaps[2]
 
 
 def moved(before: Snap, after: Snap) -> list[str]:
