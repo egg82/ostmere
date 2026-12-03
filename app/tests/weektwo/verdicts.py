@@ -179,10 +179,20 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     return two_am_part(chapter, TWO_AM_PARTS.get(chapter, 1) - 1, seed)
 
 
-@cache
+_pairs: dict[tuple[str, int, int], tuple[Measured, Measured]] = {}
+"""Each part's pair played, by (chapter, part, seed) however a caller spelled them: functools.cache keys `f(c, k)` and
+`f(c, k, 0)` apart, and replayed every part before the one asked for a second time."""
+
+
 def two_am_part(chapter: str, k: int, seed: int = 0) -> tuple[Measured, Measured]:
     """`two_am`'s replay pair stopped at the end of part `k` of the chapter's TWO_AM_PARTS, gone on from part k - 1's
-    (parity.replay: a stop changes nothing), so the last part is the replay whole."""
+    (parity.replay: a stop changes nothing), so the last part is the replay whole. Played once per part."""
+    if (chapter, k, seed) not in _pairs:
+        _pairs[chapter, k, seed] = _play_part(chapter, k, seed)
+    return _pairs[chapter, k, seed]
+
+
+def _play_part(chapter: str, k: int, seed: int) -> tuple[Measured, Measured]:
     play, later = PLAYS[chapter], CHAPTERS[chapter]
     w = play("whenever", seed)
     first = v1.span(w, later)[0]
