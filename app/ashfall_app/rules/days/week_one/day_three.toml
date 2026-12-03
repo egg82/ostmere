@@ -232,11 +232,13 @@ modifiers = [{ target = "cap", id = "stew", kind = "mul_bp", amount_bp = 15000, 
 id = "stack_ready"
 label_key = "store_stack_ready"
 cap_items = 3
+one_time = true
 
 [[stores]]
 id = "shelf_ready"
 label_key = "store_shelf_ready"
 cap_items = 3
+one_time = true
 
 [[triggers]]
 id = "t_stack_ready"

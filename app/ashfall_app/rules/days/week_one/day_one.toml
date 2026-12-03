@@ -76,11 +76,13 @@ modifiers = [
 id = "wire"
 label_key = "store_wire"
 cap_items = 3
+one_time = false
 
 [[stores]]
 id = "tinder_fungus"
 label_key = "store_tinder_fungus"
 cap_items = 1
+one_time = true
 
 [[stores]]
 id = "catch"

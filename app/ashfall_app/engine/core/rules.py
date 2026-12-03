@@ -21,11 +21,13 @@ from ..unlocks.unlocks import Unlock
 
 @dataclass(frozen=True)
 class StoreDef:
-    """A store: everything has a cap (cap > 0). A store's floor is always 0. 0 <= initial <= cap."""
+    """A store: everything has a cap (cap > 0). A store's floor is always 0. 0 <= initial <= cap. one_time: a pool
+    nothing refills, so a card drawing it leaves the card panel once it is empty (design/mixes/spent.txt, "ONE-TIME POOLS")."""
 
     id: StoreId
     cap: int
     initial: int = 0
+    one_time: bool = False
 
 
 @dataclass(frozen=True)

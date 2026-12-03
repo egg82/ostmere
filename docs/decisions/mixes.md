@@ -207,7 +207,9 @@ always rule, a SwitchMix order, never the player's switch (`app/ashfall_app/engi
 paused on a dry store gives its share to the rest of its mix on its lane until its pause lifts (a store a maker refills
 at its hourly resume, a spent one, which nothing in play can make again, when an outcome refills it), each gain named
 in `explain()` and shown on the page as the split that runs now: derived at the instant, never saved
-(`app/ashfall_app/engine/mixes/spent.py`; `engine/design/`, "SPENT"). Buildings running cards remain planned: pooled
+(`app/ashfall_app/engine/mixes/spent.py`; `engine/design/`, "SPENT"). A card on an empty pool nothing will refill
+(a store content marks `one_time`) moves to Completed but is never retired, so a mix holding it runs on without it
+(`engine/design/`, "ONE-TIME POOLS"). Buildings running cards remain planned: pooled
 work is a known gap. A rule whose taps a dry Pause refuses says so (`View.order_blocked`: paused, or spent when nothing
 makes the store, with the store and the level the pause lifts at); the rule stays on and fires nothing until then.
 

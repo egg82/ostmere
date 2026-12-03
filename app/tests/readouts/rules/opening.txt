@@ -35,7 +35,7 @@ each skill's climb at a full share of its fastest runner
   melee             206 h to the curve's top, x1.00 the fastest
   scavenging        206 h to the curve's top, x1.00 the fastest
   spellcraft        516 h to the curve's top, x2.50 the fastest
-  wayfinding        516 h to the curve's top, x2.50 the fastest
+  wayfinding        258 h to the curve's top, x1.25 the fastest
   woodcutting       206 h to the curve's top, x1.00 the fastest
 each later phase's longest stretch of levels paying only speed
   woodcutting    2 levels in a row pay only speed

@@ -22,6 +22,7 @@ from ashfall_app.engine import (
     advance, decide, decode, encode, new_save, rebase, verb_to_json,
 )
 from ashfall_app.engine.loop.work import tappable
+from ashfall_app.engine.orders.decisions import cut_in, cuts_in
 from ashfall_app.engine.savefile.codec import Json, canonical
 from ashfall_app.rules.expand.convert import build_rules
 from ashfall_app.rules.chapter_files import day
@@ -81,7 +82,7 @@ class Replay:
 def replayed(decisions: Sequence[tuple[int, object, Verb]], until: int, rules: Rules, start: Save | None = None) -> Replay:
     """The decisions after `start` (from the start when None) applied at their times under `rules` (as_then), then
     advanced to `until`. A tap `rules` refuse at its time (an order of theirs took the lane a moment before the full
-    rules' did) is skipped and returned in `skipped`."""
+    rules' did) is skipped and returned in `skipped`; one that cuts in on the hands' task is taken, as the player's is."""
     s = new_save(rules) if start is None else start
     skipped: list[tuple[int, CardId]] = []
     for at, _, verb in decisions:
@@ -91,7 +92,7 @@ def replayed(decisions: Sequence[tuple[int, object, Verb]], until: int, rules: R
             continue
         if (then := as_then(verb, rules)) is not None:
             s = advance(s, rules, at)
-            if isinstance(then, TapCard) and not tappable(s, rules, then.card):
+            if isinstance(then, TapCard) and not tappable(cut_in(s, rules) if cuts_in(s, rules, then.card) else s, rules, then.card):
                 skipped.append((at, then.card))
                 continue
             s = decide(s, rules, at, then)

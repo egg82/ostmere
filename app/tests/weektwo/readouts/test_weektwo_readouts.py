@@ -55,6 +55,19 @@ def test_a_chapters_route_readout_is_reported(week_days: Days, chapter: str, nam
     rs.check(f"weektwo-{chapter}-{name}", report.route_text(chapter, name, *week_days))
 
 
+def day_parts() -> list[ParameterSet]:
+    """Each part of the calendar days a route readout counts (verdicts.calendar_part), placed as its readout, for the
+    chapters whose row counts them in parts (checks/chapters.toml `day_parts`)."""
+    return [pytest.param((c, r, k), id=f"{c}-{r}-{k}", marks=ps.marks)
+            for ps in route_readouts() for c, r in [(str(ps.values[1]), str(ps.values[2]))]
+            if chapter_checks.row(c).get("day_parts") for k in range(verdicts.DAY_PARTS)]
+
+
+@pytest.mark.parametrize("week_days_part", day_parts(), indirect=True)
+def test_a_part_of_a_routes_calendar_days_is_counted(week_days_part: int):
+    assert week_days_part > 0, "the part holds a day"
+
+
 @pytest.mark.parametrize("thirtynine_route", report.ROUTES, indirect=True)
 def test_the_figures_at_week_sevens_turn_are_reported(thirtynine_route: Route):
     """Week seven's plan, item 12: the figures its design reads at the turn, stored as a readout CI writes from the

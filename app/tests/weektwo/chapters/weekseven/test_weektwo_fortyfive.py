@@ -60,11 +60,12 @@ def test_the_route_answers_the_third_job_its_way(fortyfive_route: Route):
 
 @pytest.mark.parametrize("fortyfive_route", ["typical"], indirect=True)
 def test_the_three_join_and_the_routes_one_works_the_pages(fortyfive_route: Route):
-    """The three are in the town; typical's sorter (n31) worked the deep pages and the other two did not, so the cast
-    B33 reads has a count to read."""
+    """The three are in the town; typical's sorter (n31) works the deep pages ahead of the other two, so the cast B33
+    reads has a count to read. Each joins on its own pages card (the join's card), so all three sort from the join
+    until the route's next visit takes the other two off."""
     _, p = fortyfive_route
     done = {lane: completions(p.save, p.rules, CardId(f"{lane}_sort_pages")) for lane in SCRIBES}
-    assert done["n31"] >= 1 and done["n32"] == done["n33"] == 0, done
+    assert done["n31"] > max(done["n32"], done["n33"]), done
 
 
 @pytest.mark.parametrize("fortyfive_route", ["typical"], indirect=True)

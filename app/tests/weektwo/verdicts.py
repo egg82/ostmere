@@ -6,6 +6,7 @@ between its visits opens, and each calendar day's arrivals; the same for days ni
 week three's first, which plays on from day twelve's end. Each takes day eight unless given another chapter. Ids
 and numbers only (CLAUDE.md, "Never spoil the owner")."""
 import os
+from math import isqrt
 from collections import Counter
 from collections.abc import Callable
 from functools import cache, partial
@@ -131,16 +132,43 @@ WEEK_ONE_DAYS = 6
 """The whole calendar days week one's plays end inside (they end at about 6.93 days); week one's verdict holds those."""
 
 
+DAY_PARTS = 4
+"""How many parts a route's calendar days are counted in (`calendar_part`): a late chapter's whole count is past one
+test's timeout, so a part is paid by a setup of its own (tests/weektwo/conftest.py `week_days_part`)."""
+_parts: dict[tuple[int, int], tuple[DayTwoPlayer, list[Counter[str]]]] = {}
+"""Each part counted, by the player's identity (the session's plays are cached, so one play is one object) and part."""
+
+
+def calendar_part(p: DayTwoPlayer, k: int) -> list[Counter[str]]:
+    """Part `k` of `calendar_days`, counted once per play: each day is counted from the play's saves at its two edges
+    alone (daily.day_counts), so the parts are independent and together are the whole count. A later day costs more
+    (a late save advances through more events), so part k ends at sqrt((k + 1) / DAY_PARTS) of the days: on day
+    fifty-two's whenever play an even split left two thirds of the cost in the last part."""
+    if (id(p), k) not in _parts:
+        days = daily.whole_days(p, p.visits[-1].end) - WEEK_ONE_DAYS
+        a, b = (WEEK_ONE_DAYS + isqrt(days * days * i // DAY_PARTS) for i in (k, k + 1))
+        _parts[id(p), k] = p, daily.day_counts(p.rules, p.history, p.lines, p.history[0][0].time + a * daily.DAY_S, b - a,
+                                               c3.opening3())
+    return _parts[id(p), k][1]
+
+
 def calendar_days(p: DayTwoPlayer) -> list[Counter[str]]:
     """The arrivals by kind of each whole calendar day after week one's the route was played through (dayone/daily.py)."""
-    return daily.played(p, p.visits[-1].end, c3.opening3())[WEEK_ONE_DAYS:]
+    return [day for k in range(DAY_PARTS) for day in calendar_part(p, k)]
 
 
 def exit_save(p: DayTwoPlayer, chapter: Later = EIGHT) -> Save:
     return v1.exit_save(p, chapter)
 
 
-@cache
+TWO_AM_PARTS = {c: int(n) for c in CHAPTERS if (n := chapter_checks.row(c).get("two_am_parts"))}
+"""The chapters whose 2 AM replay is played in parts (their row's `two_am_parts`, checks/chapters.toml), each paid by a
+setup of its own (tests/weektwo/conftest.py `two_am_part`): their whole replay is past one test's timeout. A chapter not
+named plays it whole. The parts split the
+span evenly; its cost is not even (on day fifty-three's whenever play, locally, 348 s of about 1000 fell in a fifth of
+it), so a chapter has parts enough that its dearest is well inside the timeout."""
+
+
 def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     """The whenever player's decisions from the visit before the chapter's first replayed as they were and as a
     babysitter given the same reveals, to an hour past its last beat; the build's order, the hunt's mix and the
@@ -148,6 +176,13 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     who keeps no queue, taps the second it is ready, as it does the comforts; one the whenever player tapped on its
     return it taps at that tap, as before. Any chapter's step counts: the replay opens in the chapter before, whose step
     can still be queued there."""
+    return two_am_part(chapter, TWO_AM_PARTS.get(chapter, 1) - 1, seed)
+
+
+@cache
+def two_am_part(chapter: str, k: int, seed: int = 0) -> tuple[Measured, Measured]:
+    """`two_am`'s replay pair stopped at the end of part `k` of the chapter's TWO_AM_PARTS, gone on from part k - 1's
+    (parity.replay: a stop changes nothing), so the last part is the replay whole."""
     play, later = PLAYS[chapter], CHAPTERS[chapter]
     w = play("whenever", seed)
     first = v1.span(w, later)[0]
@@ -160,4 +195,6 @@ def two_am(seed: int = 0, chapter: str = "eight") -> tuple[Measured, Measured]:
     queued = {e.verb.card for _, v in log if isinstance(v, SetQueue) for e in v.entries if isinstance(e.verb, TapCard)}
     steps = dict.fromkeys(c for ch in CHAPTERS.values() for c in ch.queued)
     boosts = (*BOOSTS, *(str(c) for c in steps if c in queued))
-    return replay_pair(w.rules, s0, log, end, present, boosts)
+    parts = TWO_AM_PARTS.get(chapter, 1)
+    until = end if k == parts - 1 else s0.time + (end - s0.time) * (k + 1) // parts
+    return replay_pair(w.rules, s0, log, until, present, boosts, None if k == 0 else two_am_part(chapter, k - 1, seed))

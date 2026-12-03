@@ -8,12 +8,12 @@ beats whenever (pace_scale 1): B14 day 15.3, target_day 16
   away V59->V60: 3 ['trigger t_b14', 'trigger t_rows_black', 'trigger offer_o_road']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      28      12       0       5       1      25       3     74
-  2      25       7       2       3       0      15       2     54
+  1      28      12       0       5       1      30       3     79
+  2      25       7       2       3       0      18       2     57
   3      12       0       0       0       0       2       4     18
   4       7       0       0       0       0       0       3     10
-  5      27       5       0       0       0      79       0    111
+  5      27       5       0       0       0      59       0     91
   6      19       4       1       2       0       5       3     34
-  7       4       2       0       0       0      10       1     17
+  7       4       2       0       0       0      11       1     18
   8       9       5       0       2       0      10       3     29
   9      14       1       0       4       0      39       2     60

@@ -52,7 +52,8 @@ class RouteShare:
 class CastCard:
     """A town card on the cast lane of `role`, `pattern` as the content writes its id with {lane}, in the mix at a share
     set by route once the cast has happened; a share of 0 keeps it off the line. With `lanes`, the card is held instead
-    on the lane named by route from the visit it shows, before the role is cast (the counts a cast reads)."""
+    on the lane named by route from the visit it shows, before the role is cast (the counts a cast reads), and kept at no
+    share on the other lanes `lanes` names, where a join may have put it, so the count leads on the route's lane."""
 
     role: str
     pattern: str
@@ -61,6 +62,10 @@ class CastCard:
 
     def card_on(self, lane: str) -> CardId:
         return CardId(self.pattern.replace("{lane}", lane))
+
+    def off(self, held: str) -> frozenset[CardId]:
+        """The card on every lane `lanes` names but `held`."""
+        return frozenset(self.card_on(lane) for lane in self.lanes.values() if lane != held)
 
 
 @dataclass(frozen=True)
@@ -106,6 +111,8 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
         shown = {c.card for c in v.cards}
         for c in casts:
             lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
+            if lane is not None and (found := town_off(save, rules, c.off(lane))) is not None:
+                return found
             if lane is None or bp <= 0 or c.card_on(lane) not in shown:
                 continue
             card = c.card_on(lane)
@@ -128,6 +135,26 @@ def town_share(save: Save, rules: Rules, card: CardId, lane: str, bp: int) -> Mo
     if any(s.card == card for s in flat):
         return None
     return "decision", (SaveMix(with_share(Mix(mix.id, flat), rules, card, lane, bp)),)
+
+
+def town_off(save: Save, rules: Rules, off: frozenset[CardId]) -> Move | None:
+    """The running town mix saved again, flattened, with each card of `off` at no share; None when there is no running
+    town mix or none of them has a share in it."""
+    mix = running_town_mix(save, rules)
+    if mix is None:
+        return None
+    flat = flatten_shares(save.mixes, mix.id)
+    if not any(s.card in off and s.share_bp > 0 for s in flat):
+        return None
+    return "decision", (SaveMix(without(Mix(mix.id, flat), off)),)
+
+
+def without(mix: Mix, off: frozenset[CardId]) -> Mix:
+    """`mix` with each card of `off` at no share; `mix` itself when none has one."""
+    if not any(isinstance(c, CardShare) and c.card in off and c.share_bp > 0 for c in mix.components):
+        return mix
+    return replace(mix, components=tuple(CardShare(c.card, 0) if isinstance(c, CardShare) and c.card in off else c
+                                         for c in mix.components))
 
 
 def with_share(mix: Mix, rules: Rules, card: CardId, lane: str, bp: int) -> Mix:
@@ -172,6 +199,8 @@ def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], r
         if lane is not None and bp > 0 and any(
                 isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
+        if lane is not None:
+            mix = without(mix, c.off(lane))
     return mix
 
 

@@ -273,14 +273,26 @@ suite still runs in seconds.
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
   it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
-  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). The newest chapter (`routes.UNREAD`) has no
-  link-written end, so its readings are planned apart (`readings_unread`) and run in `chapter-saves-readings-unread`
-  after `chapter-saves-unread`, loading typical's end from that part's artifact instead of playing the chapter on in
-  every part. Chapters pack in order into a job until
+  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Each chain ends with the newest
+  chapter (`routes.UNREAD`), whose ends no later chapter plays on from; its readings are planned apart
+  (`readings_unread`) and run in `chapter-saves-readings-unread` after `chapter-saves-unread`, loading typical's end
+  from that job's artifact instead of playing the chapter on in every part. An end whose cost, grown by `GROWTH` (1.5,
+  about what one sim change has cost), would pass `LONE_MAX_S` is played in pieces over consecutive links
+  (`saves_plan.piece_costs`): a piece stops before the first visit at or past its share of the chapter's game time
+  (`chapter_saves.boundary`, from the target days of the chapter's first and stop beats), leaves its state under
+  `pieces/` for the next link, and the next goes on from that state without re-entering a visit (`play_rest`). The end
+  equals the chapter played whole by value (`ends.differs`, what a recheck compares), not byte for byte: equal objects
+  the whole play shares are separate copies after the state's round trip. The pieces are split evenly until a full run
+  measures them (`pieces` in the table), then by their measured cost; `publish-ends` drops `pieces/` before the cache
+  is saved. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
   re-splits the parts with no list to edit; a job of one chapter (or one reading span), which no packing can shrink, may pass that
-  by its own overhead and fails `saves-plan` only past half the cap (`LONE_MAX_S`); a chapter with no row in the table is planned at its `unmeasured` figure and
-  named in the plan's `estimated`. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
+  by its own overhead and fails `saves-plan` only past half the cap (`LONE_MAX_S`), which only a rebased save or a
+  reading step can now; a chapter with no row in the table is planned at its `unmeasured` figure and
+  named in the plan's `estimated`. A chapter's last readings span is open, so it reads the steps content added past the
+  table's count; when those would carry its part past `LONE_MAX_S`, the part fails before reading
+  (`event=chapter_saves.undercounted`) and names the count the chapter's row needs, instead of reading on until the cap
+  cancels it. A plan needing more links than the workflow has ranks (`RANKS`) fails `saves-plan`
   and `tests/tools/test_saves_plan.py` until a `chapter-saves-link-k` job is copied from the last. The table holds the worst
   of the last three full runs' `cpu_s` per route and chapter, rebased chapter and reading step (a full run: every save
   job `saves-plan` planned succeeded, judged by the job list, so a slice run is never read). The nightly refreshes it
@@ -290,10 +302,9 @@ suite still runs in seconds.
   runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
-  wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
-  on from, so `chapter-saves-unread` writes the rest: each push route's end of every chapter in `keys.ORDER` that no
-  later chapter reads (`routes.UNREAD`), uploaded on every full run as the artifact `chapter-saves-unread`, kept seven
-  days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
+  wrote to the readers as artifacts they merge over the restored saves. `chapter-saves-unread` gathers the ends no
+  later chapter reads (`routes.UNREAD`), written or kept by the chains' last links, into the artifact
+  `chapter-saves-unread`, uploaded on every full run and kept seven days, for the design reads at a turn; the job also writes `turn-figures` (week eight's turn figures from the newest
   chapter's saved ends, `tools/turn_figures/eight.py`), which the nightly posts as one comment on issue 27, replaced
   each night and never turning the nightly red. Code that reads a saved end but is not part of a chapter's play lives
   outside `tests/weektwo` and `tools/chapter_saves.py`: every file there is in every saved end's key

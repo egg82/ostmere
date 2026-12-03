@@ -90,6 +90,24 @@ def test_an_end_of_a_route_the_workflows_own_job_writes_is_not_measured():
     assert ci_costs.parse(line) == {} and ci_costs.parse(line.replace("babysitter", "sharp")) == {("ends", "sharp", "week1"): 163}
 
 
+def test_an_end_played_in_pieces_costs_the_sum_of_its_pieces_and_the_pieces_are_kept(tmp_path: Path):
+    """A chapter played in pieces logs a `piece` line for each piece but the last, whose cost is its end's line: the end's
+    figure is their sum, and the pieces' figures are kept for the planner (saves_plan.piece_costs). A run missing a piece
+    measures neither."""
+    first = "event=chapter_saves.piece chapter=eight route=sharp piece=1 of=2 cpu_s=30.2\n"
+    last = "event=chapter_saves.player chapter=eight route=sharp bytes=1 cpu_s=20.1\n"
+    assert ci_costs.parse(first) == {("pieces", "sharp", "eight", 1, 2): 31}
+    assert ci_costs.fold(ci_costs.parse(first + last)) == {("ends", "sharp", "eight"): 52,
+                                                          ("pieces", "sharp", "eight", 1, 2): 31,
+                                                          ("pieces", "sharp", "eight", 2, 2): 21}
+    path = table_copy(tmp_path)
+    assert ci_costs.refresh(ci_costs.GitHub("o/r", Stub({LINK1: first + last})), [RUN], 40, path) == 0
+    table = saves_plan.load(path)
+    assert table["ends"]["sharp"]["eight"] == 52 and table["pieces"]["sharp"]["eight"] == {"of": 2, "s": [31, 21]}
+    alone = ci_costs.fold(ci_costs.parse(first.replace("piece=1 of=2", "piece=2 of=3") + last))
+    assert ("ends", "sharp", "eight") not in alone, "a piece missing: the end line is one piece's cost, not the chapter's"
+
+
 def test_a_rebased_log_gives_each_chapter():
     assert ci_costs.parse(log(REBASED)) == {("rebased", "eight"): 19, ("rebased", "nine"): 31, ("rebased", "eleven"): 37,
                                             ("rebased", "twelve"): 60}
@@ -204,11 +222,11 @@ def problems_of(table: dict[str, Any], chains: dict[str, list[str]], reb: list[s
 
 def test_a_cost_jump_in_the_table_is_what_saves_plans_check_reports(tmp_path: Path):
     path = table_copy(tmp_path)
-    log_text = f"event=chapter_saves.player chapter=eight route=typical cpu_s={saves_plan.LONE_MAX_S + 100}.0\n"
+    log_text = f"event=chapter_saves.rebased chapter=eight bytes=1 cpu_s={saves_plan.LONE_MAX_S + 100}.0\n"
     assert ci_costs.refresh(ci_costs.GitHub("o/r", Stub({LINK1: log_text})), [RUN], 40, path) == 0
     _, chains, reb, reads = today_inputs()
     found = problems_of(saves_plan.load(path), chains, reb, reads)
-    assert len(found) == 1 and found[0].startswith("typical-")
+    assert len(found) == 1 and found[0].startswith("rebased-eight ")
 
 
 def test_by_default_only_full_runs_are_read_a_slice_run_is_skipped_and_the_ids_are_recorded(tmp_path: Path, capsys: pytest.CaptureFixture[str]):

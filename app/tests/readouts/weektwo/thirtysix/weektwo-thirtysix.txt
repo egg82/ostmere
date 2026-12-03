@@ -1,9 +1,9 @@
 chapter thirtysix: 5 visits on typical
-  V153 gap   9.2 h  spend 48  decide  0
-  V154 gap   4.2 h  spend 94  decide  1  [wait, 4 lines]
-  V155 gap   3.2 h  spend 19  decide  0  [wait, 0 lines]
-  V156 gap   9.2 h  spend 99  decide  1
-  V157 gap   4.1 h  spend 133  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 246, decide 1; 8h+: 2 returns, spend 147, decide 1
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 47%, cleared 100%, cordwood 100%, damp_wood 3%, roots 98%, stakes 100%, stones 46%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 83%, cleared 100%, cordwood 100%, damp_wood 4%, post_stores 36%, roots 97%, stakes 100%, stones 51%, windbreak 100%, wraps_sewn 100%
+  V153 gap   9.2 h  spend 98  decide  0
+  V154 gap   4.2 h  spend 65  decide  1
+  V155 gap   3.2 h  spend 94  decide  0  [wait, 0 lines]
+  V156 gap   9.2 h  spend 47  decide  1
+  V157 gap   4.2 h  spend 47  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 206, decide 1; 8h+: 2 returns, spend 145, decide 1
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 40%, cleared 100%, roots 93%, stakes 100%, stones 15%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 80%, cleared 100%, post_stores 12%, roots 92%, stakes 100%, stones 18%, windbreak 100%, wraps_sewn 100%

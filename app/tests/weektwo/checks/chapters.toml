@@ -10,6 +10,10 @@
 #   nightly_only: those of its shards a pull request's slice leaves to the nightly (weektwo_shards.NIGHTLY_ONLY)
 #   readouts_in, visits_in: the shard a route's readout and the typical visits readout run in, beside the build
 #   rebased_in: the chapter whose shard runs the test of this chapter's rebased save, when not the next one
+#   day_parts: its route readouts' calendar days are counted a part to a setup first (verdicts.calendar_part), the whole
+#     count being past one test's timeout
+#   two_am_parts: how many parts its 2 AM replay is played in, each a setup of its own (verdicts.TWO_AM_PARTS); whole
+#     when absent
 #   edge_told: triggers the chapter tells, the control of the past-edge check while it is the last chapter
 
 [[chapter]]
@@ -221,6 +225,7 @@ shards = ["fifty-sharp", "fifty-whenever", "fifty", "fifty-typical-b", "fifty-wh
 nightly_only = ["fifty-sharp", "fifty", "fifty-typical-b", "fifty-whenever-b"]
 readouts_in = { whenever = "fifty-whenever-b" }
 visits_in = "fifty-typical-b"
+day_parts = true
 
 [[chapter]]
 name = "fiftyone"
@@ -231,6 +236,7 @@ shards = ["fiftyone-sharp", "fiftyone-whenever", "fiftyone", "fiftyone-typical-b
 nightly_only = ["fiftyone-sharp", "fiftyone", "fiftyone-typical-b", "fiftyone-whenever-b"]
 readouts_in = { whenever = "fiftyone-whenever-b" }
 visits_in = "fiftyone-typical-b"
+day_parts = true
 
 [[chapter]]
 name = "fiftytwo"
@@ -241,6 +247,8 @@ shards = ["fiftytwo-sharp", "fiftytwo-whenever", "fiftytwo", "fiftytwo-typical-b
 nightly_only = ["fiftytwo-sharp", "fiftytwo", "fiftytwo-typical-b", "fiftytwo-whenever-b"]
 readouts_in = { whenever = "fiftytwo-whenever-b" }
 visits_in = "fiftytwo-typical-b"
+day_parts = true
+two_am_parts = 4
 
 [[chapter]]
 name = "fiftythree"
@@ -251,4 +259,6 @@ shards = ["fiftythree-sharp", "fiftythree-whenever", "fiftythree", "fiftythree-t
 nightly_only = ["fiftythree-sharp", "fiftythree", "fiftythree-typical-b", "fiftythree-whenever-b"]
 readouts_in = { whenever = "fiftythree-whenever-b" }
 visits_in = "fiftythree-typical-b"
+day_parts = true
+two_am_parts = 8
 edge_told = ["t_v13", "t_b37", "t_v16"]
