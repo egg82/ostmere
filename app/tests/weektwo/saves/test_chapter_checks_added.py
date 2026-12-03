@@ -17,7 +17,8 @@ import pytest
 
 from tests.weektwo import keys
 from tests.weektwo.checks import chapter_checks
-from tests.weektwo.saves.test_chapter_added import ADDED, ADDED_DAY, ADDED_MOVES_FILE, add_chapter, concurrently, copy_tree, snap
+from tests.weektwo.keying.trees import concurrently, snap
+from tests.weektwo.saves.test_chapter_added import ADDED, ADDED_DAY, ADDED_MOVES_FILE, add_chapter, copy_tree
 from tools import weektwo_shards
 from tools.pr_plan import Snap
 
@@ -129,9 +130,8 @@ def collect(tree: Path) -> dict[str, Any]:
 def keyed_and_collected(added: tuple[Path, list[str]], base_tree: Path) -> tuple[Snap, Snap, dict[str, Any]]:
     """The base's keys, the new tree's keys and the collection in it, computed together."""
     tree = added[0]
-    found: tuple[Snap, Snap, dict[str, Any]] = tuple(  # type: ignore[assignment]
-        concurrently(lambda: snap(base_tree), lambda: snap(tree), lambda: collect(tree)))
-    return found
+    base_snap, now_snap, found = concurrently(lambda: snap(base_tree), lambda: snap(tree), lambda: collect(tree))
+    return base_snap, now_snap, found
 
 
 @pytest.fixture(scope="module")

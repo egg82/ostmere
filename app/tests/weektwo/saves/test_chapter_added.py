@@ -5,13 +5,9 @@ layer entry in beats.yaml, an edited gate past the edge) and compute the keys th
 A saved end played before the chapter existed loads under the rules with it, widened (widen.py), equal to the same play
 under those rules wherever the new content has not acted."""
 import dataclasses
-import hashlib
 import shutil
 import tomllib
-from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -23,8 +19,9 @@ from tests.rules.play.playthrough import Player
 from tests.weektwo import ends, keys
 from tests.weektwo.keying.beats import block_starts
 from tests.weektwo.keying.shape import masked, rules_through, shapes_of
+from tests.weektwo.keying.trees import concurrently, snap
 from tests.weektwo.widen import WidenError
-from tools.pr_plan import Snap, plan, snapshot
+from tools.pr_plan import Snap, plan
 
 REPO = keys.APP.parent
 COPIED = ("app/ashfall_app", "app/tests", "app/tools", "app/client/src/game", "content/beats.yaml")
@@ -97,36 +94,6 @@ def add_chapter(tree: Path) -> list[str]:
             "{id: B38, region: R4, target_day: 57, weekly: false, gate: {all: [{region_days: {region: R4, days: 1}}, {beat: ZZ1}]},")
     return [f"app/ashfall_app/rules/days/{ADDED_DAY}.toml", "app/ashfall_app/rules/days/order.toml",
             f"app/{ADDED_MOVES_FILE}", f"app/{keys.REGISTRY}", keys.BEATS]
-
-
-SNAPS: dict[str, Snap] = {}
-"""Each snapshot made, by the digest of the files it was made from: a tree's keys are a function of its files alone, so a
-tree another module copied the same way is not computed twice."""
-
-
-def tree_digest(tree: Path) -> str:
-    h = hashlib.sha256()
-    for f in sorted(tree.rglob("*")):
-        if f.is_file():
-            h.update(f.relative_to(tree).as_posix().encode() + b"\0" + f.read_bytes())
-    return h.hexdigest()
-
-
-def snap(tree: Path) -> Snap:
-    """`tree`'s keys, computed as tools/pr_plan.py computes a base's: in a process of their own, which takes seconds."""
-    digest = tree_digest(tree)
-    if digest not in SNAPS:
-        found = snapshot(tree)
-        assert found is not None, "the copied tree computes no keys"
-        SNAPS[digest] = found
-    return SNAPS[digest]
-
-
-def concurrently(*work: Callable[[], Any]) -> list[Any]:
-    """What each of `work` returns, run together: the keys of a tree and a collection in another are processes that wait on
-    nothing but the machine."""
-    with ThreadPoolExecutor(len(work)) as pool:
-        return [f.result() for f in [pool.submit(w) for w in work]]
 
 
 @pytest.fixture(scope="module")
