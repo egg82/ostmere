@@ -59,7 +59,10 @@ on a slow runner, so its goals walk, which builds the play, and its pacing and v
 thirty-seven's, thirty-eight's, thirty-nine's, forty-three's and forty-four's shards are split the same way, unmeasured, since the goals walk and the pacing readouts moved to it with the edge of
 written content; the edge chapter's three-day past-edge check has EDGE_C to itself (day forty-four's took about 8 minutes on
 nightly 46532153480's figures, against 19 beside the chapter's other typical tests). The nightly
-plays these. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
+plays these. Days twenty-five to thirty-one's shards and the sharp shards of days thirty-three to thirty-nine and forty-three
+left the set once measured (#540, #586): each slice estimate, the build plus readout setup plus rule subjects, is under 240 s
+on nightlies 46594772632 and 46532153480, which predate later test-bot changes. The `-typical-b` shards stay: no test of
+one survives the slice's filter, and a slice job that collects nothing exits 5 and fails. A shard leaves the set by being split or sped up, never by a longer timeout; the 6 minutes
 is what tests/tools/test_ci_budget.py's 10 leaves after `changes`, `slice` and `ci-ok`."""
 WHOLE_GAME = frozenset(WHOLE_GAME_SHARDS)
 """The shards whose readouts read the whole game, not one chapter: a pull request's smoke plan plays them from the start where
