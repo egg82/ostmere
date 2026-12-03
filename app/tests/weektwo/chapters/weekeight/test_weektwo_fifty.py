@@ -14,10 +14,11 @@ from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.pacing.parity import Measured, compare
 from tests.weektwo import weekeight as w8
-from tests.weektwo.rebased import Rebased, fired, rules46
-from tests.weektwo.routes import FIFTY_PUSH_ROUTES
+from tests.weektwo.rebased import Rebased, fired, old_rules
+from tests.weektwo.verdicts import PUSH
 
 pytestmark = [pytest.mark.playthrough, pytest.mark.timeout(PLAY_TIMEOUT_S)]
+FIFTY_PUSH_ROUTES = PUSH["fifty"]
 Route = tuple[str, DayTwoPlayer]
 LEFTOVERS = ("still_left", "damp_left", "film", "damp", "fish_rising")
 """The last season's two pools, its two chip stores and its pale fish, each spent by the turn's drains."""
@@ -29,7 +30,7 @@ def answered(p: DayTwoPlayer, offer: str) -> str | None:
 
 def test_a_save_from_day_forty_sixs_end_loads_under_day_fifty_and_plays_on(rebased_fortysix: Rebased):
     r = rebased_fortysix
-    assert fired(r.before, rules46(), "t_w16"), "the replay under day forty-six's rules reached W16"
+    assert fired(r.before, old_rules("fortysix"), "t_w16"), "the replay under day forty-six's rules reached W16"
     assert all(fired(r.later, rules3(), t) for t in ("t_v1", "t_v2")), "the turn and the snare line"
     assert not fired(r.later, rules3(), "t_b34"), "t_b34 waits on A53, which nobody tapped"
 

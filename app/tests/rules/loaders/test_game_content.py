@@ -16,11 +16,19 @@ from ashfall_app.rules.expand.camp_convert import camp_cap
 from ashfall_app.rules.checks.text.name_checks import without_slots
 from ashfall_app.rules.schema import (
     B7, CHAPTERS, DAY_EIGHTEEN, DAY_ELEVEN, DAY_FIFTEEN, DAY_FIVE, DAY_FOUR, DAY_NINETEEN, DAY_SIX, DAY_SIXTEEN, DAY_TWELVE,
-    DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_FORTY_FIVE, DAY_FORTY_SIX, DAY_FIFTY, DAY_FIFTY_ONE, DAY_FIFTY_TWO, DAY_FIFTY_THREE, DAY_TWENTY_FIVE, DAY_TWENTY_NINE, DAY_TWENTY_SEVEN, DAY_TWENTY_THREE, DAY_TWENTY_TWO,
+    DAY_THIRTY, DAY_THIRTY_ONE, DAY_THIRTY_THREE, DAY_THIRTY_SIX, DAY_THIRTY_SEVEN, DAY_THIRTY_EIGHT, DAY_THIRTY_NINE, DAY_FORTY_THREE, DAY_FORTY_FOUR, DAY_TWENTY_FIVE, DAY_TWENTY_NINE, DAY_TWENTY_SEVEN, DAY_TWENTY_THREE, DAY_TWENTY_TWO,
     Opening,
 )
+from ashfall_app.rules.chapter_files import day
 from tests.shipped_ruleset import ShippedRuleset
 from tests.rules.play.playthrough import Player, opening, opening_rules
+
+DAY_FORTY_FIVE = day("week_seven/day_forty_five")
+DAY_FORTY_SIX = day("week_seven/day_forty_six")
+DAY_FIFTY = day("week_eight/day_fifty")
+DAY_FIFTY_ONE = day("week_eight/day_fifty_one")
+DAY_FIFTY_TWO = day("week_eight/day_fifty_two")
+DAY_FIFTY_THREE = day("week_eight/day_fifty_three")
 
 
 @pytest.fixture(scope="module")

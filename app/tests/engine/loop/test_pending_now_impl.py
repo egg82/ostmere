@@ -12,7 +12,7 @@ from ashfall_app.engine import (
     StoreValue, SwitchMix, advance, decide, new_save, per_hour, validate_rules,
 )
 from ashfall_app.engine.loop import motion
-from ashfall_app.engine.cards.lumps import Terms
+from ashfall_app.engine.cards.lumps import LumpTerms
 from ashfall_app.engine.loop.schedule import events, pending
 
 X, Y = StoreId("x"), StoreId("y")
@@ -43,7 +43,7 @@ def test_pending_solves_no_store_motion_and_matches_events(t: int, monkeypatch: 
     built: list[int] = []
     real = motion.lump_terms   # what store_segment reads first when it solves a save's motion
 
-    def counted(save: Save, rules: Rules) -> dict[StoreId, Terms]:
+    def counted(save: Save, rules: Rules) -> LumpTerms:
         built.append(save.time)
         return real(save, rules)
 
