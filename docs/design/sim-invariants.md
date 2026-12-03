@@ -66,7 +66,7 @@ Paths are under `app/tests/`. Where a test's name names content, the row gives i
 | D7 | `checks.near_promise` | returns showing no beat on the near promise | taste | readout |
 | D8 | `dayone/story.py`, `flatcheck` | the content team's story-shape flags on the route | taste | readout |
 | D9 | B3's hours after the end | the typical band and the babysitter's floor are gone | taste | readout |
-| D10 | `CHECKS["b3_relative"]` (`dayone/bands.py`) | a tool user's B3 lags the babysitter's by its own gaps | babysit | fails, on `TOOL_USERS` |
+| D10 | `CHECKS["b3_relative"]` (`dayone/bands.py`) | a tool user's B3 lags the babysitter's by its own gaps | babysit | readout (`verdicts.READOUTS`: `report.py` prints it, no test fails on it) |
 | D11 | `CHECKS["queueable"]` | every rate-raising step queueable before it is ready | babysit | fails, on `TOOL_USERS` |
 | D12 | `dayone/goals.py`, `goal_summary` | samples with no driven goal; samples where weighting decides | taste | readout |
 | D13 | `CHECKS["promises"]` | every time the page draws comes true | shown | fails |
@@ -98,7 +98,7 @@ Paths are under `app/tests/`. Where a test's name names content, the row gives i
 | T3 | `CHECKS["story_order"]` | day two's beats all land, in order | softlock + correct: story order | fails |
 | T4 | `daytwo/checks/story.py`, `flatcheck2` | story-shape flags on the route | taste | readout |
 | T5-T6 | B4's hours after B3 | the typical band and the babysitter's floor are gone | taste | readout |
-| T7 | `CHECKS["b4_relative"]` | a tool user's B4 lags the babysitter's by its gaps | babysit | fails, on `TOOL_USERS` |
+| T7 | `CHECKS["b4_relative"]` | a tool user's B4 lags the babysitter's by its gaps | babysit | readout (`verdicts.READOUTS`: `report.py` prints it, no test fails on it) |
 | T8 | `daytwo/absence/caps.py`, `lines_of` | what each store loses to its cap played and away 8, 24 and 72 h from day two's last decision, on day two's rules alone | taste | readout |
 | T9 | `daytwo/readouts/abs_band.py`, `summary` | each beat from B5 on, its day beside its `target_day` | taste | readout |
 | T10 | `daytwo/absence/test_daytwo_two_am.py` | 2 AM across day two | babysit | fails (a strict xfail: held below) |

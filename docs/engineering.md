@@ -14,21 +14,33 @@ per-PR set: `tests` (four shards, on a `postgres:18.6` container, production's v
 `playthrough-smoke` (the opening's representative routes), `engine-bench`, strict `pyright` and
 `client`, while `app-image` builds `app/Containerfile` beside them. A pull request also plays the chapters it touches (`slice` decides, `app/tools/pr_plan.py`;
 `playthrough-slice` plays): a chapter is touched when its own files changed from the base's (its day toml, the file its
-moves live in, week one's own code), and each touched chapter's tests play on from the last nightly's saved end of the
-chapter before it. `playthrough-slice` runs one job per week-two shard of a touched chapter
+moves live in, week one's own code) or its row of the checks' table did (`app/tests/weektwo/checks/chapters.toml`, which
+holds what a chapter's checks, readouts and shards read and its play does not, and is in no key), and each touched
+chapter's tests play on from the last nightly's saved end of the chapter before it. A changed week-two test file plays the
+shards its tests are in, read from one collection of the checkout (`pr_plan.file_shards`); a changed conftest plays every
+shard. `playthrough-slice` runs one job per week-two shard of a touched chapter
 (`weektwo_shards.shards_of_chapter`), with a 6-minute timeout: the 10-minute critical path in `tests/tools/test_ci_budget.py` less
 `changes`, `slice` and `ci-ok`. `slice` restores the last nightly's saves and plans the smoke instead when a shard's
 saved end of the chapter before is missing, saying why in the job summary. Shards whose wall time (the sum of the builds and heavy calls of their longest xdist
-loadgroup, not their slowest play), plus setup and 10% margin, is over 6 minutes are named in `weektwo_shards.NIGHTLY_ONLY` and play only in the full run; a pull request
+loadgroup, not their slowest play), plus setup and 10% margin, is over 6 minutes are named in their chapter's row of the checks' table (`nightly_only`), which
+`weektwo_shards.NIGHTLY_ONLY` collects, and play only in the full run; a pull request
 touching only those plays nothing of week two. A shard leaves that set by being split or made cheaper, never by a
 longer timeout. A new chapter's shards may be placed there by an earlier chapter's measured shape before any run has
-measured them; `weektwo_shards.py` says which, and the first nightly gives their wall time. A change to what every chapter reads (the engine, the
-opening's loader and shared data, the rules' ids and structure, `content/beats.yaml`, the shared play code), to week
+measured them; its row says which, and the first nightly gives their wall time. A change to what every chapter reads (the engine, the
+opening's loader and shared data, the part of `content/beats.yaml` no chapter's row owns, the shared play code, which is
+what `tests/weektwo/routes.py` imports, followed), to week
 one, or a base without keys, gets the smoke instead: the day-eight plays of the push routes, from the start
-(`@pytest.mark.smoke`); a change every chapter reads, or week one's, also plays the `WHOLE_GAME` shards (`makers-typical`, `makers-sharp`, `makers-whenever`, `tools/weektwo_shards.py`) from the start, so their readouts are read before merge, in `playthrough-whole-game`: one job per shard, each a single route's play, that waits on `changes` alone and decides for itself (`whole_game` in `tools/pr_plan.py`), with 8 minutes, the 10-minute chain less `changes` and `ci-ok`. Played from the start a route's chain plus readout overran the 6 minutes of a job after `slice`, and the three routes in one job reached the 8.
+(`@pytest.mark.smoke`); a change every chapter reads, or week one's, also plays the `WHOLE_GAME` shards (`makers-typical`, `makers-sharp`, `makers-whenever`, `tools/weektwo_shards.py`) from the start, so their readouts are read before merge, in `playthrough-whole-game`: one job per shard, each a single route's play, that waits on `changes` alone and decides for itself (`whole_game` in `tools/pr_plan.py`), with 8 minutes, the 10-minute chain less `changes` and `ci-ok`. Played from the start a route's chain plus readout overran the 6 minutes of a job after `slice`, and the three routes in one job reached the 8. A change only the checks read (`keys.checks`: a check, a counter, a
+readout) slices every chapter, each test reading the chapter's own saved end under the base's key, which no such change
+moves.
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
 `playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
-dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. A red
+dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. The label is for a change to the engine or to what every
+chapter reads (the loader, shared data, `content/beats.yaml`, the shared play code): a chapter's own toml or moves, a
+check, a counter, a readout or a test is played by the default pull request. A chapter's key covers only what its play
+imports (`app/tests/weektwo/keys.py`), so a check or readout re-keys nothing; on the full run a kept end is replayed and
+held to its save only on the nightly (`ASHFALL_RECHECK`), so a labelled pull request pays only for the chapters whose
+key moved. A red
 nightly holds the next release: `release` holds only while the last completed nightly on `main` failed or was cancelled
 (a failed test or a failed refresh push), and not only on time limits: it saves each failed or cancelled job's log and
 annotations, and `app/tools/nightly_verdict.py held` releases when every such job failed only on a pytest-timeout or the
@@ -264,11 +276,25 @@ suite still runs in seconds.
   saves are not in git: `python tools/chapter_saves.py --write` (from `app/`,
   with `PYTHONPATH=.`, about 11 minutes) writes them under `~/.cache/ashfall/chapter-saves/`, one directory per chapter, named by that
   chapter's key (`app/tests/weektwo/keys.py`): a hash of the shared inputs (the engine, the opening's loader and shared
-  data, the shape of the rules with its numbers masked, the code that plays every chapter), the chapter's own files and
-  the key of the chapter before, so a change to one chapter re-keys it and the ones after it and leaves the ones before
-  alone. Each file is hashed in the form play reads it in, so an edit play cannot read re-keys nothing: Python as its
-  syntax tree without comments or lone string statements (docstrings), a toml as its parsed data in file order;
-  `content/beats.yaml` stays raw, since the plays read it by regex over its text. The typical route's heavy-step readings, minutes each on day twelve, are saved beside them, one file per heavy
+  data, the code that plays every chapter), the chapter's own inputs and the key of the chapter before, so a change to one
+  chapter re-keys it and the ones after it and leaves the ones before alone, and a chapter added at the end re-keys only
+  itself. The chapters' order is data, one row per chapter in `app/tests/weektwo/chapters.toml` and one line per day in
+  `app/ashfall_app/rules/days/order.toml`, so a new chapter edits no file every chapter reads; its row, its files, its
+  moves file, the target days its blocks of `content/beats.yaml` give, and its share of the rules' shape are its own
+  inputs. A chapter's share of the shape is the rules with numbers masked, less the ids later chapters add
+  (`app/tests/weektwo/keying/shape.py`): a later chapter that changes an earlier entity's structure (a cast pick added to an earlier
+  trigger) re-keys from the chapter that entity is through. Each file is hashed in the form play reads it in, so an edit
+  play cannot read re-keys nothing: Python as its syntax tree without comments or lone string statements (docstrings), a
+  toml as its parsed data in file order, `content/beats.yaml` as what its readers return (`app/tests/weektwo/keying/beats.py`). A pull
+  request plays a chapter added at the end only in its own shards, from the base's saved end of the chapter before, while
+  it edits no check the week-two tests read: its fixtures, spans, report hours, rebased save, readouts and shards are
+  built from its row of `tests/weektwo/chapters.toml` and of `tests/weektwo/checks/chapters.toml`
+  (`app/tests/weektwo/saves/test_chapter_checks_added.py`). The checks that read the edge of written content (the goals
+  and inputs walks, the pacing readout, the past-edge check) read the last chapter, so they move to a new one with no
+  edit. Code that computes keys over a copied tree (the tests that add a chapter) goes through
+  `app/tests/weektwo/keying/snapshot.py`, which memoises each file's form and imports, and the ids of the rules through a
+  day, on the sha256 of the bytes each reads (`app/tests/memo.py`), and prints what `python -m tests.weektwo.keys` prints; `keys.py` and `shape.py` are play code, so
+  an edit to either re-keys every chapter. The typical route's heavy-step readings, minutes each on day twelve, are saved beside them, one file per heavy
   step (`ends.readings_path`), so the counting tests read and do not compute them. CI's `chapter-saves` jobs write them in
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
@@ -313,12 +339,17 @@ suite still runs in seconds.
   twelve's typical play in one of its own and the makers readouts in another (a test's `weektwo_shard` marker names its
   shard; `app/tools/weektwo_shards.py`), so a play's readers stay in one job; a test takes its play from a route
   fixture, since a play first built in a test's body fails it (`refuse_hidden_play` in `app/tests/weektwo/routes.py`,
-  unless the test's `weektwo_shard` marker names the shard that pays), and a new play fixture is named in the week-two conftest's `EIGHT_PLAYS` so the shards place its readers;
+  unless the test's `weektwo_shard` marker names the shard that pays), and the fixtures every chapter has are made from
+  its name and its row (`chapter_fixtures` in the week-two conftest), so a new chapter adds none; any other new play
+  fixture is named in `EIGHT_PLAYS` so the shards place its readers;
   `shards-cover` fails unless the shards select each week-two test exactly once, and hands their names to the job as
-  its matrix. With no saves for today's key the plays run from the start, so a local run needs no step; CI sets
+  its matrix. A readout whose calendar-day count, or a 2 AM replay, is past one test's timeout when played whole is run in
+  parts, each a setup of its own (`day_parts` and `two_am_parts` in the chapter's row of the checks' table;
+  `verdicts.calendar_part`, `verdicts.two_am_part`); the parts together give the whole count. With no saves for today's key the plays run from the start, so a local run needs no step; CI sets
   `ASHFALL_REQUIRE_SAVED=1`, which makes a missing save a failure (a stale one is a missing one: the key names
-  what it was played from). A chapter's saved end loads only under rules of the same shape, and a later chapter's
-  numbers reach an earlier play only where later content shows inside an earlier span; the nightly's chain from the
+  what it was played from). A saved end records the ids its saves are aligned to and loads under rules that add ids, each
+  save widened to them (`app/tests/weektwo/widen.py`; rules that drop one of its ids refuse it), and a later chapter's
+  numbers and new ids reach an earlier play only where later content shows inside an earlier span; the nightly's chain from the
   restored saves does not check that, so a full run with an empty cache is the check. A saved end is held to today's play link
   by link: a chapter played on must end at its own saved end. Week one's first link is `playthrough-week-one-saved`
   (`app/tests/weekone_saved`): week one's job exports its push routes' plays as an artifact and that job compares them
