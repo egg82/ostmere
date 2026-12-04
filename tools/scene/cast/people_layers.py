@@ -18,6 +18,7 @@ from draw import kit
 from cast import people_crews
 from cast import people_hall
 from cast import people_moments
+from cast import sited_work
 from cast.people_moments import SINGERS
 from day_eight.dayeight_poses import BROTHER, HUSBAND, WOMAN, n4_twisting
 from day_three.daythree_made import POTS
@@ -125,6 +126,7 @@ def people_layers(walls: Image.Image) -> list[Layer]:
         *people_hall.door_layers(),
         *people_moments.moment_layers(),
         *people_crews.crew_layers(),
+        *sited_work.n1_layers(),
     ]
 
 
@@ -136,6 +138,7 @@ STEP_ASIDE: dict[str, tuple[str, ...]] = {
     "figure_n5_at_hall_door_dark": ("running:g_field_forage|mix:g_field_forage",),
     "figure_n6_at_hall_door_dark": ("running:g_hearth_watch|mix:g_hearth_watch",),
     "figure_n23_at_hall_door": (people_moments.WINDOWS["board"], people_moments.WINDOWS["hands"], people_moments.NAMES_NIGHT),
+    **sited_work.N1_STEP_ASIDE,
 }
 """Each by-the-fire pose and each lodger seen at the hall's door, with the runs and moments that take the person from it:
 it gives way to them (a person is drawn in one place)."""

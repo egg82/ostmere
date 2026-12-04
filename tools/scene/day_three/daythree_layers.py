@@ -28,7 +28,7 @@ WATCH_RING = "project:watch_fire|project:n1_build_watch"
 WATCH_LIT = "pushes:watch_fire@2|pushes:n1_build_watch@2|pushes:watch_fire@1&pushes:n1_build_watch@1"
 """The watch fire's first stage done, and its second, from either lane (their stages add up; the store they fill is
 never unlocked)."""
-TRIP = "running:field_track|mix:field_track"
+TRIP = "running:field_track|mix:field_track|running:track_end|mix:track_end"
 DIG = "running:dig_clay|mix:dig_clay"
 AWAY_JOBS = f"{EDGE}|{TRIP}|{DIG}"
 """The hands' jobs out of the camp: the rim, the track, the stream. The figure is elsewhere while one runs, so the poses
