@@ -84,6 +84,9 @@ class Share:
     until: Callable[[Save], bool] | None = None
     """Once this holds, the card is taken out of the active mix (the kept shares scaled up) and not added again: what
     it makes or draws has run out of use."""
+    takes_from: tuple[CardId, ...] = ()
+    """When set, the share comes out of these cards alone, in proportion, and goes back to them when it leaves; the
+    rest of the mix keeps its shares. Empty, or too small to hold it, scales the whole mix."""
 
 
 @dataclass(frozen=True)

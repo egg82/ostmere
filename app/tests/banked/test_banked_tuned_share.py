@@ -1,10 +1,15 @@
 """The player's remembered share (tests/dayone/sinks.py, tuned_share) is only ever the answer the full search gives: on the
-fixture chapter's mixed trip, whatever share was remembered, and on a monotone preview for every remembered share."""
+fixture chapter's mixed trip, whatever share was remembered, and on a monotone preview for every remembered share; and it
+leaves room for a standing tap on another lane that takes the trip's supply."""
+from dataclasses import replace
+
 import pytest
 
-from ashfall_app.engine import Save
-from tests.banked.chapter import CHAPTER, rules
-from tests.banked.play import play
+from ashfall_app.engine import (
+    AfterTime, Amount, CardDef, CardId, LaneDef, LaneId, Order, Rules, Save, SetOrders, TapCard, Unlock, UnlockKind, decide,
+)
+from tests.banked.chapter import CHAPTER, GATHER, HOUR, RATE, WOOD, rules
+from tests.banked.play import play, route
 from tests.dayone.player import sinks
 from tests.dayone.player.sinks import SINKS, TUNE_STEP_BP, Trip
 
@@ -47,3 +52,31 @@ def testconfirmed_agrees_with_the_search_on_a_monotone_preview(edge: int):
             seen += got is not None
             assert got in (None, want), (edge, top, last)
     assert seen, "the shortcut never confirmed anything"
+
+
+POT_LANE, POT, LONG = LaneId("pot"), CardId("pot"), CardId("long")
+
+
+def with_pot() -> Rules:
+    """The fixture's rules and a lane of its own holding a long card and a pot that takes wood, both open."""
+    r = rules()
+    pot = CardDef(POT, HOUR, lane=POT_LANE, inputs=(Amount(WOOD, RATE * HOUR),))
+    long = CardDef(LONG, 100 * HOUR, lane=POT_LANE)
+    return replace(r, cards=(*r.cards, pot, long), lanes=(*(r.lanes or ()), LaneDef(POT_LANE)),
+                   opening=(*(r.opening or ()), *(Unlock(UnlockKind.CARD, str(c)) for c in (POT, LONG))))
+
+
+def test_a_standing_tap_on_another_lane_that_takes_the_supply_shrinks_the_tuned_share():
+    """The pot's order waits behind the long card, so the preview's lines do not show its draw; the trip is still
+    tuned to leave room for it."""
+    r = with_pot()
+    p = route(r, ((0, 3 * H),), SINKS["typical"], 3 * H, CHAPTER, GATHER)
+    busy = decide(p.save, r, p.save.time, TapCard(LONG))
+    ordered = decide(busy, r, busy.time, SetOrders((*busy.orders, Order(AfterTime(0), TapCard(POT)))))
+    trip = CHAPTER.trips[0]
+    sinks.TUNED.clear()
+    alone = sinks.tuned_share(r, busy, trip)
+    sinks.TUNED.clear()
+    beside = sinks.tuned_share(r, ordered, trip)
+    assert sinks.standing_draw(r, sinks.preview_base(r, ordered), trip) > 0
+    assert beside < alone, (alone, beside)
