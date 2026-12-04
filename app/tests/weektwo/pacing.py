@@ -17,7 +17,7 @@ THINGS = tuple(k for k in absence.KINDS if k != "line")
 
 
 def week_one_days(p: DayTwoPlayer) -> list[Counter[str]]:
-    """The arrivals of each calendar day before the days verdicts.calendar_days starts from."""
+    """The arrivals of each calendar day before the days verdicts.chapter_days starts from."""
     return daily.day_counts(p.rules, p.history, p.lines, p.history[0][0].time, verdicts.WEEK_ONE_DAYS, c3.opening3())
 
 
@@ -41,6 +41,6 @@ def week_lines(days: Sequence[Counter[str]]) -> list[str]:
 
 
 def text(name: str, p: DayTwoPlayer, later: Sequence[Counter[str]]) -> str:
-    """The route's readout; `later` is the arrivals of the days after week one's (verdicts.calendar_days)."""
+    """The route's readout; `later` is the arrivals of the days after week one's (verdicts.chapter_days)."""
     days = [*week_one_days(p), *later]
     return "\n".join([f"pacing {name}: {len(days)} whole days played", *beat_lines(p), *week_lines(days)]) + "\n"

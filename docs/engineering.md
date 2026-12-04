@@ -343,9 +343,10 @@ suite still runs in seconds.
   its name and its row (`chapter_fixtures` in the week-two conftest), so a new chapter adds none; any other new play
   fixture is named in `EIGHT_PLAYS` so the shards place its readers;
   `shards-cover` fails unless the shards select each week-two test exactly once, and hands their names to the job as
-  its matrix. A readout whose calendar-day count, or a 2 AM replay, is past one test's timeout when played whole is run in
-  parts, each a setup of its own (`day_parts` and `two_am_parts` in the chapter's row of the checks' table;
-  `verdicts.calendar_part`, `verdicts.two_am_part`); the parts together give the whole count. With no saves for today's key the plays run from the start, so a local run needs no step; CI sets
+  its matrix. A 2 AM replay past one test's timeout when played whole is run in parts, each a setup of its own (`two_am_parts`
+  in the chapter's row of the checks' table, `verdicts.two_am_part`); the parts together give the whole replay. A
+  readout counts only the calendar days its chapter's own play adds, on from the days saved beside the end it played
+  from (`verdicts.chapter_days`). With no saves for today's key the plays run from the start, so a local run needs no step; CI sets
   `ASHFALL_REQUIRE_SAVED=1`, which makes a missing save a failure (a stale one is a missing one: the key names
   what it was played from). A saved end records the ids its saves are aligned to and loads under rules that add ids, each
   save widened to them (`app/tests/weektwo/widen.py`; rules that drop one of its ids refuse it), and a later chapter's

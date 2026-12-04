@@ -6,8 +6,7 @@ part to a setup, `week_part`), `<chapter>_marks` its visits marked for the reado
 pair, `<chapter>_cures` the cures gate over typical's play from the row's `cures_from` beat, and `rebased_<chapter>`, for
 every chapter but the last, typical's saved end of the chapter loaded under the next one's rules. `chapter_play`,
 `chapter_visits` and `edge_route` are the same plays for a test parametrized over chapters (by (chapter, route), by
-chapter, and by route through the last chapter, the edge of written content); `week_days_part` a part of a chapter's
-route's calendar days (counted ahead of the readouts, a part to a setup) and `two_am_part` a part of a long 2 AM replay;
+chapter, and by route through the last chapter, the edge of written content); `two_am_part` a part of a long 2 AM replay;
 `twelve_ladder` a route's ladder readout,
 `fifteen_worth` and `fifteen_stints` typical's worth readouts, `rebased_inputs` a saved rebased save's stamped inputs
 beside today's (ends.py). A test reading one is marked playthrough."""
@@ -92,7 +91,7 @@ ROUTE_PLAYS = tuple(f"{c}_route" for c in CHAPTERS)
 """The route fixtures in the order their plays build on each other (each chapter's play is the one before it played on)."""
 AFTER = {f"rebased_{c}": chapter_checks.rebased_in(c) for c in rebased.OLD}
 """The chapter whose play each saved-end fixture's test plays on."""
-EIGHT_PLAYS = frozenset({*FIXTURES, "week_part", "week_days", "week_days_part", "two_am_part", "twelve_ladder",
+EIGHT_PLAYS = frozenset({*FIXTURES, "week_part", "week_days", "two_am_part", "twelve_ladder",
                          "rebased_inputs", "fifteen_worth", "fifteen_stints", "chapter_play", "chapter_visits", "edge_route"})
 """Every fixture that reads a week-two play."""
 
@@ -112,7 +111,7 @@ def played_first(item: pytest.Item) -> tuple[int, int]:
     part's setup is paid by a test of its own and not by whichever readout or cap-loss test happens to come first."""
     names = getattr(item, "fixturenames", ())
     uses = [i for name in names if (i := route_index(item, name)) is not None]
-    return (0, min(uses)) if uses else (1, 0) if {"week_part", "week_days_part", "two_am_part"} & set(names) else (2, 0)
+    return (0, min(uses)) if uses else (1, 0) if {"week_part", "two_am_part"} & set(names) else (2, 0)
 
 
 def play_of(item: pytest.Item) -> tuple[str, str] | None:
@@ -125,8 +124,6 @@ def play_of(item: pytest.Item) -> tuple[str, str] | None:
             return name.split("_")[0], params[name]
         if name in ("week_days", "chapter_play"):
             return params[name]
-        if name == "week_days_part":
-            return params[name][:2]
         if name == "two_am_part":
             return params[name][0], "whenever"
         if name == "week_part":
@@ -266,18 +263,10 @@ def week_part(request: pytest.FixtureRequest) -> tuple[int, verdicts.Decided]:
 @pytest.fixture(scope="session")
 def week_days(request: pytest.FixtureRequest) -> tuple[DayTwoPlayer, list[Counter[str]]]:
     """One chapter's route's arrivals by kind per whole calendar day after week one's, through the chapter
-    (verdicts.calendar_days), counted in setup."""
+    (verdicts.chapter_days), counted in setup."""
     chapter, route = request.param
     p = verdicts.PLAYS[chapter](route)
-    return p, verdicts.calendar_days(p)
-
-
-@pytest.fixture(scope="session")
-def week_days_part(request: pytest.FixtureRequest) -> int:
-    """How many days part k of one chapter's route's calendar days holds (verdicts.calendar_part), counted in setup
-    before the readouts that read them."""
-    chapter, route, k = request.param
-    return len(verdicts.calendar_part(verdicts.PLAYS[chapter](route), k))
+    return p, verdicts.chapter_days(chapter, route, p)
 
 
 @pytest.fixture(scope="session")

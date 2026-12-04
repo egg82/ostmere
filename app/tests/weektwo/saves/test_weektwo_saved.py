@@ -19,7 +19,8 @@ from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD, laters, play_on, saved
 
 def wanted(chapter: str) -> set[Path]:
     """Every file `chapter`'s directory holds: one reading to a file, numbered from its first heavy step with no gap."""
-    found = {ends.player_path(chapter, n) for n in (*SAVED.get(chapter, ()), *UNREAD.get(chapter, ()))} | {ends.manifest(chapter)}
+    names = (*SAVED.get(chapter, ()), *UNREAD.get(chapter, ()))
+    found = {ends.player_path(chapter, n) for n in names} | {ends.days_path(chapter, n) for n in names} | {ends.manifest(chapter)}
     found |= {ends.rebased_path(c) for c in rebased.OLD if c == chapter}
     found |= {ends.readings_path(chapter, i) for i in range(len(ends.saved_readings(chapter)))}
     return found
