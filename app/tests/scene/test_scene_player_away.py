@@ -1,6 +1,8 @@
 """tools/scene/cast/player_away.py: the player's idle poses at the camp fire give way while the hands run a card worked
 anywhere else (its `site` is not one of AT_FIRE, or it has none), so the figure never sits at the fire through work done
-away from it. AWAY is held to the content both ways."""
+away from it. AWAY is held to the content both ways. The working poses that draw the player, and n1, at such a card's site
+(tools/scene/cast/sited_work.py) name only cards of that figure's lane sited at a layer off the fire, each once, so a renamed
+or unsited card fails here instead of leaving its pose never shown."""
 import json
 import sys
 from pathlib import Path
@@ -11,7 +13,7 @@ from ashfall_app.rules.schema import Opening
 
 SCENE = Path(__file__).resolve().parent.parents[2] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from cast import player_away   # tools/scene, on the path from the line above
+from cast import player_away, sited_work   # tools/scene, on the path from the line above
 from frame.conditions import State, holds
 from frame.output import Layer
 
@@ -61,3 +63,28 @@ def test_only_the_idle_poses_change():
     other = Layer(id="figure_gathering", img=DOT, when="running:gather_wood")
     [got] = player_away.step_away([other], ("far_dig",))
     assert "until" not in got
+
+
+def misnamed(o: Opening, works: tuple[sited_work.Work, ...], lane: str) -> list[str]:
+    """The cards of `works` that are not `lane`'s, or have no layer site, or are worked at the fire."""
+    cards = {c.id: c for c in o.cards}
+    return sorted(card for w in works for card in w.cards
+                  if card not in cards or cards[card].lane != lane or (site := cards[card].site) is None
+                  or site.layer is None or site.layer in player_away.AT_FIRE)
+
+
+def test_the_working_poses_name_their_lanes_cards_sited_off_the_fire(written_opening: Opening):
+    assert len(sited_work.PLAYER) > 10 and sited_work.N1_WORK, "almost no poses: the check is blind"
+    assert misnamed(written_opening, sited_work.PLAYER, "hands") == []
+    assert misnamed(written_opening, sited_work.N1_WORK, "n1") == []
+
+
+def test_a_card_is_posed_once():
+    cards = [c for w in (*sited_work.PLAYER, *sited_work.N1_WORK) for c in w.cards]
+    assert len(cards) == len(set(cards))
+
+
+def test_a_card_from_another_lane_or_unknown_is_reported(written_opening: Opening):
+    """The control: n1's card under the player's lane, and an unknown card, both fail."""
+    stray = (sited_work.Work("x", "kneel", (0, 0), "left", ("n1_reap", "no_such_card")),)
+    assert misnamed(written_opening, stray, "hands") == ["n1_reap", "no_such_card"]
