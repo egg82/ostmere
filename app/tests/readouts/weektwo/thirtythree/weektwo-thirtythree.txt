@@ -8,9 +8,10 @@ chapter thirtythree: 12 visits on typical
   V148 gap   4.2 h  spend 64  decide  0
   V149 gap   3.2 h  spend 64  decide  0
   V150 gap   9.2 h  spend 64  decide  0
-  V151 gap   4.2 h  spend 64  decide  0
-  V152 gap   3.2 h  spend 64  decide  0
+  V151 gap   4.2 h  spend 63  decide  0
+  V152 gap   3.2 h  spend 63  decide  0
   V153 gap   9.2 h  spend 65  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 466, decide 4; 8h+: 4 returns, spend 250, decide 1
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 464, decide 4; 8h+: 4 returns, spend 250, decide 1
+  after a new card: V143 hill_stakes decide 1 0; V145 open_ward decide 2 0; V147 walk_marker decide 1 0; first 2 visits after one: 6 visits, decide 4 (0.67 a visit); every visit: 12 visits, decide 5 (0.42 a visit)
   cap loss at the end, away 8 h: ashed_ground 100%, charwood 100%, cleared 100%, post_stores 45%, roots 88%, stakes 100%, stones 4%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: ashed_ground 100%, charwood 100%, cleared 100%, post_stores 48%, roots 87%, stakes 100%, stones 5%, windbreak 100%, wraps_sewn 100%

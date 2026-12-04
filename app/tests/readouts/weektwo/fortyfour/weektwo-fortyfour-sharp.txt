@@ -51,5 +51,5 @@ day    line feature    chip   store   skill    card   level  total
  34       7       5       0       0       0       0       1     13
  35      12       5       0       0       0       1       0     18
  36       4       2       0       0       0       0       0      6
- 37      20       6       1       2       0      21       0     50
+ 37      20       6       2       2       0      21       0     51
  38      10       3       0       1       0      40       1     55

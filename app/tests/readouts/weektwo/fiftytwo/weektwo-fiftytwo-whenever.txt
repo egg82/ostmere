@@ -1,4 +1,4 @@
-beats whenever (pace_scale 1): B36 day 52.35, target_day 53
+beats whenever (pace_scale 1): B36 day 52.36, target_day 53
   away V192->V193: 2 ['trigger t_v9', 'trigger offer_o_split']
   away V193->V194: 3 ['trigger t_camp_choked', 'trigger t_v10', 'trigger t_v11']
   away V194->V195: 0 []
@@ -37,17 +37,17 @@ day    line feature    chip   store   skill    card   level  total
  30      13       3       0       2       0      19       1     38
  31       8       5       1       0       0      53       0     67
  32      17       6       0       0       0       2       2     27
- 33      16       6       1       1       0      37       0     61
+ 33      16       6       0       1       0      37       0     60
  34       6       4       0       0       0       1       0     11
  35      14       7       0       0       0       1       1     23
- 36       4       2       0       0       0       0       1      7
- 37      16       5       0       2       0      20       1     44
+ 36       4       2       0       0       0       0       0      6
+ 37      16       5       0       2       0      20       2     45
  38      12       4       0       0       0      19       1     36
  39      13       3       0       3       0      29       1     49
  40       8       2       0       0       0       2       0     12
  41      10       2       0       0       0       1       1     14
  42       5       3       2       0       0      18       0     28
- 43      26       7       0       0       0       1       1     35
+ 43      26       7       0       0       0       1       2     36
  44      16       2       0       0       0       4       1     23
  45      20       7       0       2       0      39       2     70
  46      17       5       0       1       0      25       1     49

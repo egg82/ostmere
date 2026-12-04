@@ -1,9 +1,10 @@
 chapter fifty: 5 visits on typical
   V213 gap   9.2 h  spend 66  decide  0  [wait, 5 lines]
-  V214 gap   4.2 h  spend 78  decide  3  [wait, 7 lines]
-  V215 gap   3.2 h  spend 67  decide  1  [wait, 4 lines]
-  V216 gap   9.2 h  spend 54  decide  1
-  V217 gap   4.2 h  spend 55  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 200, decide 4; 8h+: 2 returns, spend 120, decide 1
+  V214 gap   4.2 h  spend 78  decide  2  [wait, 6 lines]
+  V215 gap   3.2 h  spend 67  decide  2  [wait, 4 lines]
+  V216 gap   9.2 h  spend 54  decide  1  [wait, 1 lines]
+  V217 gap   4.2 h  spend 66  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 211, decide 4; 8h+: 2 returns, spend 120, decide 1
+  after a new card: V215 door_sacking, snare_line decide 2 1; V216 walk_the_line decide 1 0; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 5 visits, decide 5 (1.00 a visit)
   cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, iron 100%, roots 98%, stakes 100%, stones 1%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, iron 100%, roots 98%, stakes 100%, stones 3%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%

@@ -12,5 +12,6 @@ chapter twentyfive: 12 visits on typical
   V116 gap   3.2 h  spend 98  decide  0
   V117 gap   9.2 h  spend 123  decide  1  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 467, decide 2; 8h+: 4 returns, spend 289, decide 8
+  after a new card: V108 dig_midden, hunt_boar decide 3 1; V110 pull_wall decide 0 2; V111 post_door decide 2 0; V112 steam_hole decide 0 0; first 2 visits after one: 6 visits, decide 6 (1.00 a visit); every visit: 12 visits, decide 10 (0.83 a visit)
   cap loss at the end, away 8 h: charwood 100%, cleared 34%, damp_wood 0%, dry_wood 51%, roots 90%, stakes 100%, stones 52%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: charwood 100%, cleared 78%, damp_wood 0%, dry_wood 51%, roots 90%, stakes 100%, stones 51%, windbreak 100%, wraps_sewn 100%

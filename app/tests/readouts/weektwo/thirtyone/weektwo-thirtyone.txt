@@ -11,5 +11,6 @@ chapter thirtyone: 11 visits on typical
   V141 gap   9.2 h  spend 74  decide  1
   V142 gap   4.2 h  spend 75  decide  0  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 7 returns, spend 455, decide 3; 8h+: 4 returns, spend 233, decide 8
+  after a new card: V132 iron_latch, jump_pack, ward_gate decide 4 1; V133 post_roof, waystation decide 1 1; V136 drag_elk decide 0 0; V139 new_pins decide 1 0; V141 wake_ward decide 1 0; first 2 visits after one: 9 visits, decide 8 (0.89 a visit); every visit: 11 visits, decide 11 (1.00 a visit)
   cap loss at the end, away 8 h: ashed_ground 89%, charwood 100%, cleared 100%, damp_wood 1%, roots 94%, stakes 100%, stones 38%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: ashed_ground 96%, charwood 100%, cleared 100%, damp_wood 2%, roots 94%, stakes 100%, stones 42%, windbreak 100%, wraps_sewn 100%

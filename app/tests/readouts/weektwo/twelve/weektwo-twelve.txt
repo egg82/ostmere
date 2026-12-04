@@ -12,5 +12,6 @@ chapter twelve: 12 visits on typical
    V60 gap   9.2 h  spend 46  decide  2  [wait, 0 lines]
    V61 gap   4.1 h  spend 82  decide  0  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 562, decide 6; 8h+: 4 returns, spend 253, decide 10
+  after a new card: V50 arm_n7 decide 2 3; V51 dig_cellar, hunt_bear, stone_ring decide 3 1; V52 spar decide 1 1; V54 tallow_lamps decide 3 0; V55 catch_broth decide 0 1; V59 sit_last_night decide 1 2; V61 hall, pull_beams decide 0; first 2 visits after one: 10 visits, decide 14 (1.40 a visit); every visit: 12 visits, decide 16 (1.33 a visit)
   cap loss at the end, away 8 h: damp_wood 18%, dry_wood 55%, roots 75%, stones 36%
   cap loss at the end, away 24 h: damp_wood 18%, dry_wood 55%, roots 77%, smoked 10%, stones 36%, wraps_sewn 33%

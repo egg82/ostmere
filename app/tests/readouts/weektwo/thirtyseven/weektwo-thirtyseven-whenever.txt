@@ -1,4 +1,4 @@
-beats whenever (pace_scale 1): B27 day 37.76, target_day 38
+beats whenever (pace_scale 1): B27 day 37.78, target_day 38
   away V138->V139: 1 ['trigger t_find_way_20']
   away V139->V140: 1 ['trigger t_x4']
   away V140->V141: 1 ['trigger t_x5']
@@ -39,8 +39,8 @@ day    line feature    chip   store   skill    card   level  total
  30      13       3       0       2       0      19       1     38
  31       8       5       1       0       0      53       0     67
  32      17       6       0       0       0       2       2     27
-walks below 6.4; post_stores under 1 item about 0.0 h of 40.9 h
-entrance colony_lift: 29.8 fought, 13.9 lost (47%); with its hold running 28.4 fought, 13.2 lost (47%); without 1.4 fought, 0.7 lost (50%)
+walks below 6.2; post_stores under 1 item about 0.0 h of 40.9 h
+entrance colony_lift: 29.8 fought, 13.7 lost (46%); with its hold running 28.4 fought, 13.0 lost (46%); without 1.4 fought, 0.7 lost (50%)
 whenever: tracker -> n13, smith -> none
 whenever jump_pack: 3 casts chained, lengths [4, 4, 4]
-whenever jump_colony: 4 casts chained, lengths [2, 2, 3, 2]
+whenever jump_colony: 4 casts chained, lengths [2, 2, 3, 1]

@@ -21,7 +21,7 @@ pacing whenever: 56 whole days played
  B24 day 32.00 week 4.57
  B25 day 33.83 week 4.83
  B26 day 35.97 week 5.14
- B27 day 37.76 week 5.39
+ B27 day 37.78 week 5.40
  B28 day 38.65 week 5.52
  B29 day 40.26 week 5.75
  B30 day 42.64 week 6.09
@@ -30,7 +30,7 @@ pacing whenever: 56 whole days played
  B33 day 48.29 week 6.90
  B34 day 49.79 week 7.11
  B35 day 50.66 week 7.24
- B36 day 52.35 week 7.48
+ B36 day 52.36 week 7.48
  B37 day 54.34 week 7.76
  B38 not reached
  B39 not reached
@@ -54,6 +54,6 @@ week days     line feature    chip   store   skill    card   level  things
    3 15-21      94      13       2       6       0     180      15     216
    4 22-28      88      15       3       2       1      79      15     115
    5 29-35      78      21       3       4       0     146       5     179
-   6 36-42      78      33       2       3       0     113       5     156
-   7 43-49      90      26       2       5       0      90       5     128
+   6 36-42      78      33       1       3       0     113       4     154
+   7 43-49      90      26       2       5       0      90       7     130
    8 50-56      83      24       0       3       0      70       6     103
