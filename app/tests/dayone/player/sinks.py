@@ -376,7 +376,8 @@ def tuned_share(rules: Rules, save: Save, trip: Trip, edited: Mix | None = None,
     mix (the active one, or `edited`, the mix a player is saving) shows
     none of its watched inputs falling: a player dragging the trip's share while reading the lines' rates. A share past
     that drinks a store dry and pauses, the dry store's handover giving the share back until it has refilled, which a
-    player reads as a red line; one under it lets the store fill and spill. The preview is of the mix itself beside
+    player reads as a red line, as is a line the preview shows starved (its takers paused dry at 0, so its net reads 0
+    at any share); one under it lets the store fill and spill. The preview is of the mix itself beside
     the other lanes and the town's mix, with no hands mix rule running over it, no rule or queue entry tapping on the
     hands, and from when a tap holding the hands, or a store rule's tap on a town lane, lands; the floor is one step.
     The supply's line must also leave what the standing taps on other lanes would draw (standing_draw)."""
@@ -387,7 +388,7 @@ def tuned_share(rules: Rules, save: Save, trip: Trip, edited: Mix | None = None,
         m = trip_mix(save, trip, share, MixId("preview")) if edited is None \
             else Mix(MixId("preview"), with_share(edited, trip.card, share).components, edited.layer)
         shown = ledger(decide(decide(bare, rules, bare.time, SaveMix(m)), rules, bare.time, SwitchMix(m.id)), rules)
-        return all(ln.net_per_hour >= left.get(ln.store, 0) for ln in shown if ln.store in kept)
+        return all(ln.net_per_hour >= left.get(ln.store, 0) and not ln.starved for ln in shown if ln.store in kept)
     key = (trip.card, edited is None)
     if (found := confirmed(TUNED.get(key), top, holds)) is not None:
         return found
