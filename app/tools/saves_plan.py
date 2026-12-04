@@ -18,6 +18,7 @@ import json
 import math
 import sys
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -161,18 +162,28 @@ def plan(table: dict[str, Any], chains: dict[str, list[str]], rebased: list[str]
 
 def piece_costs(table: dict[str, Any], route: str, chapter: str, over: int) -> list[int]:
     """The predicted seconds of each piece the route's end of `chapter` is played in: the fewest pieces each of which, at
-    GROWTH times its cost, still fits LONE_MAX_S with its link's overhead and load. The table's measured pieces (`pieces`,
-    tools/ci_costs.py) are used when they are that many; else the end's cost is split evenly, since a piece stops at the
-    visit the even share of the chapter's game time reaches (tools/chapter_saves.py `boundary`)."""
+    GROWTH times its cost, still fits LONE_MAX_S with its link's overhead and load. A piece stops at the visit an even share
+    of the chapter's game time reaches (tools/chapter_saves.py `boundary`), and cost does not fall evenly over game time, so
+    the table's measured pieces (`pieces`, tools/ci_costs.py, each an even share) give its shape: cost is taken as even
+    within each measured share, scaled to the end's figure where that is the larger. Unmeasured, the cost is split evenly."""
     cost = int(table["ends"].get(route, {}).get(chapter, table["unmeasured"]["ends"][route]))
     measured = table.get("pieces", {}).get(route, {}).get(chapter)
+    shares = [int(s) for s in measured["s"]] if measured else [cost]
     room = LONE_MAX_S - over - LINK_LOAD_S
     n = 1
     while True:
-        costs = [int(s) for s in measured["s"]] if measured and measured["of"] == n else [-(-cost // n)] * n
+        costs = spread(shares, max(cost, sum(shares)), n)
         if max(costs) * GROWTH <= room:
             return costs
         n += 1
+
+
+def spread(shares: list[int], total: int, n: int) -> list[int]:
+    """The cost of each of `n` even shares of game time, rounded up, from the measured costs of len(shares) even shares
+    scaled to sum to `total` (n == len(shares) and total == sum(shares) give `shares` back)."""
+    m, scale = len(shares), Fraction(total, sum(shares))
+    upto = [scale * (sum(shares[:j]) + Fraction(shares[j % m] * rem, n)) for j, rem in (divmod(i * m, n) for i in range(n + 1))]
+    return [math.ceil(b - a) for a, b in zip(upto, upto[1:])]
 
 
 def steps_of(table: dict[str, Any], chapter: str) -> dict[str, Any]:
