@@ -32,7 +32,8 @@ from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import daily
 from tests.weekone import verdicts as v1
 from tests.weekone.report import chapter_text, fought
-from tests.weektwo import landings, pacing, turn_figures, verdicts, weeksix_readout
+from tests.weektwo import pacing, turn_figures, verdicts, weeksix_readout
+from tests.weektwo.readouts import landings
 from tests.weektwo.checks import chapter_checks
 from tests.weektwo.routes import NINE_PUSH_ROUTES, from_saved, thirtynine, week2
 

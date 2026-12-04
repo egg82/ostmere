@@ -1,7 +1,7 @@
 """The visit readout's new-card row (landings.line): each landing's first visits, overlapping windows counted once, the
 chapter's last visit cutting a window short, and a chapter with no landing said so."""
 from tests.daythree.counters.counters import Counts
-from tests.weektwo import landings
+from tests.weektwo.readouts import landings
 
 
 def visits(*decides: int) -> list[Counts]:
