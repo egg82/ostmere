@@ -356,7 +356,7 @@ latches are hidden clocks under new ids (D-150).
 
 - The road over the top (`cut_over`, D-149): 6 stretches of 36 cleared, 10 stones, 4 stakes, 2 cord, 2400 s on the
   hands, shown at B16 once the road's ten are laid; cleared's cap ×2 with it. T10 at its first stretch, T11 at its
-  third, B17 at its sixth (with B16 and the 389 h floor). Camp 18 (cleared 48 → 72) lifted by its last stretch.
+  third, B17 at its sixth (with B16 and the 389 h floor). Camp 18 (cleared 120 → 180) lifted by its last stretch.
 - SL28 at T11 + 4 h: `road_cloths` on her lane, 2 pelts, the stretches ×1.25 faster.
 - T12 at B17 + 4 h; night 21 at 498 h; A38 at `clear_clock` 163 (499 h); T13 on A38.
 

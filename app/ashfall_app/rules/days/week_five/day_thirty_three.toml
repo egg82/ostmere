@@ -231,7 +231,9 @@ unlocks = [
 # A second place walked from the post, beside the hill: half the hill's walk, the post's store and stakes to mark the old
 # road out, cleared road back where the hill gives stones. It fights the mourners on the hands' side; a won walk counts in
 # the hill's walks (its outcome, under the odds), and a lost one spends its inputs and brings nothing back. hill_trips is
-# unlocked by day twenty-nine's trigger, so it cannot be the fight's own fought tally.
+# unlocked by day twenty-nine's trigger, so it cannot be the fight's own fought tally. Smoked for the walkers, at the
+# Ashwood walk's 2 an hour of work: the post's store and stakes are full by this chapter and smoked is not, so the walk
+# takes from the carts, the table and the hunts and a mix holding it has to give the smoke lane more.
 [[stores]]
 id = "marker_lost"
 label_key = "store_marker_lost"
@@ -246,7 +248,7 @@ upside_key = "up_walk_marker"
 work_s = 3600
 skill = "wayfinding"
 xp_per_hour = 360
-inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }, { store = "smoked", items = 2 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 fight = { side = "hands", threat = "mourner", lost = "marker_lost", won_line_keys = ["l_fight_marker_won_1", "l_fight_marker_won_2", "l_fight_marker_won_3", "l_fight_marker_won_4", "l_fight_marker_won_5", "l_fight_marker_won_6"], lost_line_keys = ["l_fight_marker_lost_1", "l_fight_marker_lost_2", "l_fight_marker_lost_3", "l_fight_marker_lost_4", "l_fight_marker_lost_5", "l_fight_marker_lost_6"] }
 
@@ -261,7 +263,7 @@ presentation = "action"
 label_key = "c_walk_marker"
 upside_key = "up_walk_marker"
 work_s = 14400
-inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }, { store = "smoked", items = 2 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 
 # ---------- the map ----------
@@ -438,9 +440,9 @@ l_y12_2 = "no handle, no keyhole. it is warm to the hand, warmer than the hearth
 l_y13_1 = "the tracker and two of the walkers put a bar to its edge and lean on it until the bar bends. it doesn't move."
 l_y13_2 = "in the middle of its face, at waist height, there is a shallow hollow, long and narrow, about the width of a wrist."
 c_open_ward = "Lay your wrist to it"
-l_b25_1 = "you lay your wrist in the hollow, the mark uppermost. the door goes in a hand's width and swings."
+l_b25_1 = "you lay your wrist in the hollow, its mark uppermost. the door goes in a hand's width and swings."
 l_b25_2 = "the tracker looks at your wrist a long time, then draws the same mark on their own with a stick of charcoal."
-l_b25_3 = "they swing the door shut and lay their wrist in the hollow, and it opens for them too. they try it again. it doesn't."
+l_b25_3 = "they swing the door shut and lay their wrist in the hollow, and it opens for them too. they try it again. it doesn't open."
 l_b25_4 = "behind the door a shaft goes down into the dark. warm air comes up it."
 store_mark_clock = "hours since the door"
 action_mark_clock = "Since the door"

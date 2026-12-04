@@ -1,9 +1,10 @@
 chapter fortythree: 5 visits on typical
-  V183 gap   9.2 h  spend 69  decide  0
-  V184 gap   4.2 h  spend 71  decide  1
-  V185 gap   3.2 h  spend 99  decide  0  [wait, 0 lines]
-  V186 gap   9.2 h  spend 51  decide  1
-  V187 gap   4.2 h  spend 51  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 221, decide 1; 8h+: 2 returns, spend 120, decide 1
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 11%, cleared 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 48%, cleared 100%, ore 62%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  V183 gap   9.2 h  spend 83  decide  0  [wait, 11 lines]
+  V184 gap   4.2 h  spend 72  decide  1
+  V185 gap   3.2 h  spend 54  decide  0  [wait, 0 lines]
+  V186 gap   9.2 h  spend 63  decide  1
+  V187 gap   4.2 h  spend 63  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 189, decide 1; 8h+: 2 returns, spend 146, decide 1
+  after a new card: V184 lamp_way decide 1 0; V186 go_in_alone decide 1 0; V187 walk_deep decide 0; first 2 visits after one: 4 visits, decide 2 (0.50 a visit); every visit: 5 visits, decide 2 (0.40 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 1%, cleared 100%, roots 96%, stakes 100%, stones 1%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 42%, cleared 100%, ore 60%, roots 96%, stakes 100%, stones 2%, windbreak 100%, wraps_sewn 100%

@@ -1,11 +1,12 @@
 chapter twentytwo: 7 visits on typical
-   V92 gap   3.1 h  spend 119  decide 28
-   V93 gap   9.0 h  spend 108  decide  0  [wait, 9 lines]
-   V94 gap   4.2 h  spend 68  decide  0  [wait, 1 lines]
-   V95 gap   3.1 h  spend 81  decide  0
-   V96 gap   9.2 h  spend 81  decide  1
-   V97 gap   4.2 h  spend 132  decide  9
-   V98 gap   3.1 h  spend 54  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 5 returns, spend 454, decide 37; 8h+: 2 returns, spend 189, decide 1
-  cap loss at the end, away 8 h: charwood 100%, cleared 100%, damp_wood 0%, dry_wood 33%, roots 72%, stones 2%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 100%, cleared 100%, damp_wood 0%, dry_wood 42%, roots 68%, stones 1%, windbreak 100%, wraps_sewn 100%
+   V92 gap   3.1 h  spend 132  decide  1  [wait, 5 lines]
+   V93 gap   9.2 h  spend 96  decide  0  [wait, 8 lines]
+   V94 gap   4.0 h  spend 132  decide  1
+   V95 gap   3.1 h  spend 69  decide  0  [wait, 3 lines]
+   V96 gap   9.2 h  spend 109  decide  1  [wait, 2 lines]
+   V97 gap   4.1 h  spend 83  decide  2
+   V98 gap   3.1 h  spend 42  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 5 returns, spend 458, decide 4; 8h+: 2 returns, spend 205, decide 1
+  after a new card: V92 walk_ashwood decide 1 0; V94 fog_fish decide 1 0; V95 wash_meat decide 0 1; V97 keep_count decide 2 0; first 2 visits after one: 7 visits, decide 5 (0.71 a visit); every visit: 7 visits, decide 5 (0.71 a visit)
+  cap loss at the end, away 8 h: charwood 100%, dry_wood 70%, roots 97%, stones 74%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 100%, dry_wood 70%, roots 98%, stones 74%, windbreak 100%, wraps_sewn 100%

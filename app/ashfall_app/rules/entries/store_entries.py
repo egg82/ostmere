@@ -17,6 +17,11 @@ class StoreEntry(Entry):
     ledger draws them as one row that opens on a tap (api/contract/, StoreInfo.group_key)."""
     """A count the game keeps and no card spends (arrivals): only an outcome adds to it, a gate reads it, and no card
     takes it as a cost or an input (tally_checks.py)."""
+    one_time: bool | None = None
+    """Stated (true or false) on every store a card takes and no card makes (once_checks.py), so a new pool cannot skip
+    the decision. True: a pool filled once that nothing refills: no card or standing action makes it, and one fill lands in it, a start
+    amount or one outcome (once_checks.py). A card drawing it moves to the Completed tab once it is empty, while a mix
+    holding the card runs on (engine design/mixes/spent.txt, "ONE-TIME POOLS"). Set by hand: nothing infers it."""
     hidden: bool = False
     """The engine's bookkeeping (a clock, a countdown) the player never sees: no ledger line, in no served figure
     (api/contract/, StoreInfo.hidden)."""

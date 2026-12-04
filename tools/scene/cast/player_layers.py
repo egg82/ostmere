@@ -10,6 +10,7 @@ from day_thirty_nine import daythirtynine_layers as d39
 from day_three import daythree_layers as d3
 from day_twelve import daytwelve_layers as d12
 from day_two import daytwo_layers as d2
+from cast import sited_work
 from draw import props
 from draw.figures import figure
 from draw.parts import carrying, seated_at_work
@@ -70,4 +71,5 @@ def player_layers() -> list[Layer]:
         Layer(id="figure_sitting_up", img=dayone_poses.sitting_up(), when=SIT_UP, until=AWAY),
         Layer(id="figure_looking_out", img=dayone_poses.looking_out(), when=LOOK, until=AWAY),
         *[Layer(id=f"figure_building_{b}", img=dayone_poses.building(b), when=c, until=AWAY) for b, c in BUILDS.items()],
+        *sited_work.player_layers(),
     ]

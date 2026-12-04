@@ -3,10 +3,10 @@
 Semantics: design/core/core.txt, "Unlocks".
 """
 from dataclasses import dataclass
-from enum import Enum
+from ..core.ids import Kind
 
 
-class UnlockKind(Enum):
+class UnlockKind(Kind):
     ACTION = "action"
     """A standing action."""
     CARD = "card"

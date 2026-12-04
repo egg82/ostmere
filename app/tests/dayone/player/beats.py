@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from ashfall_app.engine import BP, CardId, Rules, Save
+from ashfall_app.engine import BP, CardId, Rules, Save, Unlock
 
 BEATS_YAML = Path(__file__).resolve().parents[4] / "content" / "beats.yaml"
 TRIGGERED = {"H1": "t_night", "H2": "t_morning", "H6": "t_first_smoke", "H7": "t_prints"}
@@ -27,14 +27,26 @@ def landed(save: Save, rules: Rules) -> set[str]:
     return {b for b, t in TRIGGERED.items() if t in fired} | {b for b, c in STEPS.items() if c in done}
 
 
+_HELD: list[tuple[tuple[Unlock, ...], frozenset[Unlock]]] = []
+
+
+def held_unlocks(save: Save) -> frozenset[Unlock]:
+    """save.unlocked as a set, kept while it is the same tuple: every chapter's landings read it off each save."""
+    if _HELD and _HELD[0][0] is save.unlocked:
+        return _HELD[0][1]
+    found = frozenset(save.unlocked)
+    _HELD[:] = [(save.unlocked, found)]
+    return found
+
+
 def _unit(rules: Rules, card: CardId) -> int:
     return next(c.work_s for c in rules.cards if c.id == card) * BP
 
 
-def near_promise_beats() -> frozenset[str]:
+def near_promise_beats(text: str | None = None) -> frozenset[str]:
     """Day one's ids whose beats.yaml entry opens, advances or pays the day's near promise (day_one_near_promise),
     the closing ref's spine entry included."""
-    text = BEATS_YAML.read_text()
+    text = BEATS_YAML.read_text() if text is None else text
     found = re.search(r"^day_one_near_promise:\s*(\S+)", text, re.M)
     assert found is not None, "beats.yaml names no day_one_near_promise"
     near = found.group(1)
@@ -45,9 +57,9 @@ def near_promise_beats() -> frozenset[str]:
                      if (m := re.match(r"\s+- \{id:\s*([\w.]+)", e)) and m.group(1) in day_ids and near in e)
 
 
-def day_one_promises() -> dict[str, tuple[frozenset[str], frozenset[str]]]:
+def day_one_promises(text: str | None = None) -> dict[str, tuple[frozenset[str], frozenset[str]]]:
     """Day one's ids with the promises each opens and pays (beats.yaml), the story questions the simulator tracks by id."""
-    text = BEATS_YAML.read_text()
+    text = BEATS_YAML.read_text() if text is None else text
     day = text.split("\nday_one:\n", 1)[1].split("\n\n", 1)[0]
 
     def refs(entry: str, key: str) -> frozenset[str]:
@@ -71,8 +83,23 @@ def questions_open(seen: Iterable[str]) -> frozenset[str]:
     return frozenset(opened - paid)
 
 
+ENTRY = re.compile(r"\{id:\s*([^\s,{}]+),")
+TARGET = re.compile(r"[^\n]*?\btarget_day:\s*(\d+)")
+
+
+def target_days(text: str) -> dict[str, tuple[int, int]]:
+    """Every id beats.yaml gives a target_day on its entry's line, with that day and where in `text` the entry starts:
+    the first such entry of each id."""
+    found: dict[str, tuple[int, int]] = {}
+    for m in ENTRY.finditer(text):
+        day = TARGET.match(text, m.end())
+        if day is not None and m.group(1) not in found:
+            found[m.group(1)] = (int(day.group(1)), m.start())
+    return found
+
+
 def target_day(beat: str) -> int:
     """The day from the save's start `beat` is meant to land by (its target_day in beats.yaml)."""
-    found = re.search(rf"\{{id:\s*{re.escape(beat)},[^\n]*?\btarget_day:\s*(\d+)", BEATS_YAML.read_text())
+    found = target_days(BEATS_YAML.read_text()).get(beat)
     assert found is not None, f"beats.yaml gives {beat} no target_day"
-    return int(found.group(1))
+    return found[0]

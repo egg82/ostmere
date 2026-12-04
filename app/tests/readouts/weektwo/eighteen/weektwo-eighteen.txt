@@ -1,9 +1,10 @@
 chapter eighteen: 5 visits on typical
-   V80 gap   3.2 h  spend 38  decide  3
-   V81 gap   9.2 h  spend 84  decide  2  [wait, 6 lines]
-   V82 gap   4.2 h  spend 110  decide  0  [wait, 8 lines]
-   V83 gap   3.2 h  spend 110  decide  2  [wait, 8 lines]
-   V84 gap   9.0 h  spend 129  decide  1  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 258, decide 5; 8h+: 2 returns, spend 213, decide 3
-  cap loss at the end, away 8 h: barley 50%, damp_wood 34%, roots 72%, stones 65%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 37%, cleared 16%, damp_wood 38%, dry_wood 24%, roots 64%, stones 67%, windbreak 100%, wraps_sewn 100%
+   V77 gap   3.2 h  spend 95  decide  2  [wait, 8 lines]
+   V78 gap   9.0 h  spend 94  decide  2
+   V79 gap   4.1 h  spend 134  decide  0
+   V80 gap   3.1 h  spend 112  decide  2  [wait, 8 lines]
+   V81 gap   9.2 h  spend 132  decide  1  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 341, decide 4; 8h+: 2 returns, spend 226, decide 3
+  after a new card: V78 warm_beds decide 2 0; V81 cut_over decide 1; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 5 visits, decide 7 (1.40 a visit)
+  cap loss at the end, away 8 h: barley 39%, damp_wood 2%, dry_wood 60%, roots 97%, stones 70%, windbreak 16%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 40%, cord 7%, damp_wood 2%, dry_wood 64%, roots 96%, stones 72%, windbreak 76%, wraps_sewn 100%

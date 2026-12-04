@@ -202,3 +202,17 @@ QUESTIONS (spent; asked while the interface was built against, each answered her
   (test_dry, test_explain, test_banked_trip_contract) read SPENT and not starved now, per invariants 133 and 41 as
   amended; a test whose share check read the saved share reads saved plus `gained`.
 
+
+ONE-TIME POOLS (a card on an empty pool nothing will ever refill leaves the card panel; its mixes run on)
+- Fit pass: an instance of this part's derived reading and of the card panel (cards.txt, "Card panel"). Retiring the
+  card was tried and rejected: a retired card is completed, and a hands mix holding a completed card greys whole and
+  refuses a switch, so every saved mix holding it stopped. Here nothing is retired and nothing is saved.
+- StoreDef.one_time marks a pool content declares filled once and never again (no card or standing action makes it,
+  one fill lands in it: rules/checks/world/once_checks.py). spent.drawn_out(save, rules) is the set of cards taking a
+  one-time pool, as an input or a cost, whose value at save.time is 0. Why a flag and not the spent set: a pool a later
+  outcome or a season refills is spent too, and its card would leave the panel and come back.
+- View: a drawn-out unlocked card is in View.completed, not View.cards. is_completed stays false, so greyed, the
+  validator and the plan read it as in play: a mix holding it is never greyed, the card reads SPENT, and its share goes
+  to the rest of its mix by the yield above. The page treats it as any card in View.completed: the editor, opened on a
+  mix holding it, saves only once it is taken out, and offers it to no mix.
+- A save already past the empty point gets it at once (a reading of the save at an instant).

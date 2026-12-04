@@ -6,13 +6,14 @@ an offer of a kind is answered the kind's rule is set, so the kind's later offer
 present or away (an offer of no kind has no rule: the page builds none, contract/cards/offers.txt, "Offers"). The sinks are named by id in a Chapter, so the policies hold for any chapter; a
 route's knobs say which of the three it does. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ashfall_app.engine import (
     BP, QUANTITY_SCALE, AfterTime, AnswerId, AnswerKind, AnswerOffer, AtLeast, AtMost, CardCount, CardId, CardShare,
-    CardView, LedgerLine, Mix, MixId, OfferId, Order, QueueEntry, Rules, Save, SaveMix, SetOrders, SetQueue, StoreId,
+    CardView, InvalidVerbError, LaneId, LedgerLine, Mix, MixId, OfferId, Order, QueueEntry, Rules, Save, SaveMix, SetOrders, SetQueue, StoreId,
     HANDS, TOWN_PREFIX, RunBy, StoreValue, SwitchMix, TapCard, Verb, View, advance, decide, value_at, view,
 )
+from ashfall_app.engine.loop.rebuild import rebuild
 from ashfall_app.engine.read.view import lane_bars, ledger
 from tests.dayone.player.policy import Move, lane_free
 
@@ -377,19 +378,50 @@ def tuned_share(rules: Rules, save: Save, trip: Trip, edited: Mix | None = None,
     that drinks a store dry and pauses, the dry store's handover giving the share back until it has refilled, which a
     player reads as a red line; one under it lets the store fill and spill. The preview is of the mix itself beside
     the other lanes and the town's mix, with no hands mix rule running over it, no rule or queue entry tapping on the
-    hands, and from when a tap holding the hands, or a store rule's tap on a town lane, lands; the floor is one step."""
+    hands, and from when a tap holding the hands, or a store rule's tap on a town lane, lands; the floor is one step.
+    The supply's line must also leave what the standing taps on other lanes would draw (standing_draw)."""
     bare = preview_base(rules, save)
     kept, top = watched(rules, save, trip), trip.share_bp if top is None else top
+    left = {trip.supply: standing_draw(rules, bare, trip)}
     def holds(share: int) -> bool:
         m = trip_mix(save, trip, share, MixId("preview")) if edited is None \
             else Mix(MixId("preview"), with_share(edited, trip.card, share).components, edited.layer)
         shown = ledger(decide(decide(bare, rules, bare.time, SaveMix(m)), rules, bare.time, SwitchMix(m.id)), rules)
-        return all(ln.net_per_hour >= 0 for ln in shown if ln.store in kept)
+        return all(ln.net_per_hour >= left.get(ln.store, 0) for ln in shown if ln.store in kept)
     key = (trip.card, edited is None)
     if (found := confirmed(TUNED.get(key), top, holds)) is not None:
         return found
     TUNED[key] = result = searched(top, holds)
     return result
+
+
+def standing_draw(rules: Rules, bare: Save, trip: Trip) -> int:
+    """Per hour, what the standing tap orders' first-choice cards on lanes other than the hands would draw from the
+    trip's supply while running, less what `bare` already shows them drawing: an order that taps a card whenever its
+    input is there (the pot's) is a consumer the player leaves room for, or the trip drinks the supply dry under it."""
+    cards = {c.id: c for c in rules.cards}
+    total = 0
+    for o in bare.orders:
+        c = cards.get(o.then.card) if isinstance(o.then, TapCard) else None
+        if c is None or c.id == trip.card or c.lane == HANDS or all(a.store != trip.supply for a in c.inputs):
+            continue
+        total += max(0, _draw(_running(bare, rules, c.id, c.lane), rules, trip.supply, c.id)
+                     - _draw(bare, rules, trip.supply, c.id))
+    return total
+
+
+def _running(save: Save, rules: Rules, card: CardId, lane: LaneId) -> Save:
+    """`save` with `card` tapped on its lane, whatever held the lane let go; `save` itself when the tap is refused."""
+    freed = replace(save, lanes=tuple(replace(ls, card=None, speed=None) if ls.lane == lane else ls for ls in save.lanes))
+    try:
+        return decide(rebuild(freed, rules), rules, save.time, TapCard(card))
+    except InvalidVerbError:
+        return save
+
+
+def _draw(save: Save, rules: Rules, store: StoreId, card: CardId) -> int:
+    return -sum(c.per_hour for ln in ledger(save, rules) if ln.store == store
+                for c in ln.contributions if str(c.runner) == str(card))
 
 
 TUNED: dict[tuple[CardId, bool], int] = {}

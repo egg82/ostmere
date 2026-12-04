@@ -282,12 +282,14 @@ id = "film"
 label_key = "store_film"
 cap_items = 24
 hidden = true
+one_time = false
 
 # The pale fish under the fog: a pool nothing refills (the deer's shape); nothing waits on it.
 [[stores]]
 id = "fish_rising"
 label_key = "store_fish_rising"
 cap_items = 24
+one_time = false
 
 [[standing]]
 id = "settle"
@@ -758,8 +760,8 @@ l_b19_1 = "at dusk someone walks in behind you, sleeves pulled down over their h
 l_b19_2 = "they take {n3}'s bowl and a blanket, and sleep by the fire outside the hall."
 l_b19_3 = "asked their name, they say they don't have one to give."
 l_find_way_11 = "half-buried by the old road, a carved stone, its face worn blank."
-l_find_way_15 = "from a dead tree on a rise: far off, a hill with something square on top."
-n_day_b18 = "over the ridge, a dead wood. an elk walking that shouldn't be. the one they brought in went on the fire"
+l_find_way_15 = "from a dead tree on a rise you can see, far off, a hill with something square on top."
+n_day_b18 = "over the ridge, a dead wood. a dead elk walking. the one they brought in went on the fire"
 j_b18_catchup = "we've been walking out past the ridge into the dead wood"
 j_b18_late = "drag-marks to every warm patch"
 n_day_b19 = "someone walked in behind me at dusk and sat across the fire. no name to give. sleeps outside"

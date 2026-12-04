@@ -154,4 +154,7 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 app/tools/ci_health.py --repo "$GITHUB_REPOSITORY" --budget-min 10
+        run: |
+          # 180 min for a full run: of the 18 full runs over 100 min in the two weeks to 2026-12-04, the median was 118 min
+          # (127 over the last seven days, the report's window), the range 100 to 290, the two newest 242 and 290.
+          python3 app/tools/ci_health.py --repo "$GITHUB_REPOSITORY" --budget-min 10 --full-budget-min 180

@@ -95,7 +95,7 @@ const manifest: SceneManifest = {
   ],
 };
 const DT = 1 / 60;
-function newScene(): Promise<Scene> { const s = new Scene(canvas(), manifest, "http://x/", 1); return s.loaded.then(() => s); }
+function newScene(): Promise<Scene> { const s = new Scene(canvas(), manifest, "http://x/", 1, new Map()); return s.loaded.then(() => s); }
 function frame(scene: Scene, bed: ReturnType<typeof createBed>, i: number): void {
   clock.now = i * DT;
   scene.draw(clock.now, DT);

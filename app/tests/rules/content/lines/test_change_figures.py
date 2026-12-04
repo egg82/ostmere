@@ -6,10 +6,9 @@ import re
 import pytest
 
 from ashfall_app.api.world.content_models import Content
-from ashfall_app.api.service import Game
+from ashfall_app.api.service import Game, card_slots
 from ashfall_app.rules.entries.entries import ModifierEntry
 from ashfall_app.rules.schema import Opening
-from ashfall_app.saves.ruleset import ruleset
 from tests.rules.play.variants.edited import Edit, edited
 from tests.shipped_ruleset import ShippedRuleset
 
@@ -72,8 +71,10 @@ def test_a_camp_level_with_a_pct_slot_is_served_the_change(content: Content):
 
 
 def served_card_changes(card: str, data: Edit) -> list[int]:
-    o = edited(data=data)
-    return {c.card: c.change_bp for c in Game(o, ruleset(o, "dev", 1)).content().card_infos}[card]
+    """The change_bp `card` is served in the opening edited by `data`: its slots (service.card_slots, which the content's
+    card_infos serve, as the shipped tests above read), without building a Game around the edit."""
+    o = edited(data=data, check=False)
+    return [v for v, _ in card_slots(next(c for c in o.cards if c.id == card), o)]
 
 
 def test_a_staged_build_is_served_the_change_its_stages_outcome_carries(content: Content):

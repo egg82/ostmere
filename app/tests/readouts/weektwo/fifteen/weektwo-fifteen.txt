@@ -1,13 +1,14 @@
 chapter fifteen: 9 visits on typical
-   V61 gap   4.1 h  spend 83  decide  1
-   V62 gap   3.2 h  spend 59  decide  0  [wait, 1 lines]
-   V63 gap   9.2 h  spend 48  decide  3  [wait, 7 lines]
-   V64 gap   4.2 h  spend 56  decide  0  [wait, 6 lines]
-   V65 gap   3.2 h  spend 56  decide  0  [wait, 4 lines]
-   V66 gap   9.2 h  spend 48  decide  1  [wait, 3 lines]
-   V67 gap   4.2 h  spend 40  decide  0  [wait, 1 lines]
-   V68 gap   3.2 h  spend 40  decide  0  [wait, 0 lines]
-   V69 gap   9.2 h  spend 61  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 334, decide 1; 8h+: 3 returns, spend 157, decide 4
-  cap loss at the end, away 8 h: damp_wood 1%, dry_wood 36%, roots 56%, wraps_sewn 83%
-  cap loss at the end, away 24 h: cord 46%, damp_wood 1%, dry_wood 39%, roots 55%, smoked 3%, wraps_sewn 94%
+   V61 gap   4.1 h  spend 82  decide  1  [wait, 7 lines]
+   V62 gap   3.2 h  spend 60  decide  0  [wait, 1 lines]
+   V63 gap   9.2 h  spend 102  decide  2  [wait, 8 lines]
+   V64 gap   4.1 h  spend 83  decide  1  [wait, 6 lines]
+   V65 gap   3.1 h  spend 92  decide  0  [wait, 3 lines]
+   V66 gap   9.2 h  spend 85  decide  1  [wait, 4 lines]
+   V67 gap   4.2 h  spend 85  decide  0  [wait, 1 lines]
+   V68 gap   3.2 h  spend 71  decide  0  [wait, 0 lines]
+   V69 gap   9.2 h  spend 85  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 473, decide 2; 8h+: 3 returns, spend 272, decide 3
+  after a new card: V61 hall, pull_beams decide 1 0; V63 barley_stew, reap decide 2 1; V64 cover_beds decide 1 0; V66 hunt_deer decide 1 0; first 2 visits after one: 7 visits, decide 5 (0.71 a visit); every visit: 9 visits, decide 5 (0.56 a visit)
+  cap loss at the end, away 8 h: damp_wood 10%, dry_wood 36%, roots 66%, smoked 2%, stones 10%, wraps_sewn 100%
+  cap loss at the end, away 24 h: cord 37%, damp_wood 10%, dry_wood 38%, roots 66%, smoked 6%, stones 11%, wraps_sewn 100%

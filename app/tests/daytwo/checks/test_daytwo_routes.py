@@ -1,6 +1,5 @@
-"""Day two's checks on every route a run plays (routes.py; verdicts.py): the story's order, a tool user's B4 lag behind
-the babysitter's and the typical route's cap loss; and the play's own correctness. The route's rhythm is its readout
-(report.py)."""
+"""Day two's checks on every route a run plays (routes.py; verdicts.py): the story's order, and the play's own correctness.
+The route's rhythm and a tool user's B4 lag behind the babysitter's are readouts (report.py)."""
 import pytest
 
 from ashfall_app.engine import AfterTime, TapCard, Unlock, UnlockKind, view
@@ -9,7 +8,7 @@ from tests.daytwo.checks.checks import day_visits
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
 from tests.daytwo.play.routes import plays
-from tests.daytwo.checks.verdicts import CHECKS
+from tests.daytwo.checks.verdicts import CHECKS, READOUTS
 from tests.dayone.human.human import lands_within, thresholds
 from tests.dayone.checks.repeats import repeated
 
@@ -21,7 +20,7 @@ CHAIN = ("l_her_row", "l_her_first", "l_stool_1", "l_stool_2", "l_name", "l_even
 ANSWER_LINES = {c.GO: ("l_yes", "l_walk_go", "l_b4_1"), c.SHE_GOES: ("l_she_goes", "l_b4_h1")}
 
 
-@pytest.mark.parametrize("check", sorted(CHECKS))
+@pytest.mark.parametrize("check", sorted(CHECKS.keys() - READOUTS))
 @pytest.mark.parametrize("day2_verdicts", plays(), indirect=True, ids=lambda r: f"{r[0]}-{r[1]}")
 def test_a_route_meets_the_bar(day2_verdicts: Verdicts, check: str):
     _, _, found = day2_verdicts

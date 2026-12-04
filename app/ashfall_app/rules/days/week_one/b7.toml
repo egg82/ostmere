@@ -159,6 +159,7 @@ outcome = { modifiers = [{ target = "side", id = "rack", kind = "add_bp", amount
 id = "hurt"
 label_key = "store_hurt"
 cap_items = 3
+one_time = false
 
 [[stores]]
 id = "pelt"
@@ -280,6 +281,64 @@ drains = [{ store = "hurt", items = 3 }]
 id = "t_poultice_first"
 when = { test = "at_least", subject_kind = "card_count", id = "poultice", value = 1 }
 outcome = { line_keys = ["l_poultice"] }
+
+# Foraging's work of the hands' own: the town forages the roots, so without it the skill has nothing to train on past
+# the opening. No townsperson gathers it. Each reach heals the hurt a tenth faster, as the track's reaches speed the
+# hunts (decisions.md, "A sink shows what it buys").
+[[cards]]
+id = "gather_moss"
+site = { no_site = "moss is scraped off stones and dead wood all round the camp, no one place in the scene" }
+only_player = "self"
+presentation = "action"
+label_key = "c_gather_moss"
+upside_key = "up_gather_moss"
+stake = "reach"
+work_s = 30
+skill = "foraging"
+xp_per_hour = 900
+outcome = { stores = [{ store = "moss", items = 1 }] }
+
+# With the poultice, by a trigger so a save already past B7 gets it when this file merges.
+[[triggers]]
+id = "t_moss_open"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "poultice", value = 1 }
+outcome = { unlocks = [{ unlock_kind = "card", id = "gather_moss" }, { unlock_kind = "store", id = "moss" }] }
+
+# The moss gathered. Its cap is the last reach the healing reads.
+[[stores]]
+id = "moss"
+label_key = "store_moss"
+cap_items = 2500
+
+[[triggers]]
+id = "t_moss_1"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 150 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_1" }] }
+
+[[triggers]]
+id = "t_moss_2"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 400 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_2" }] }
+
+[[triggers]]
+id = "t_moss_3"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 750 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_3" }] }
+
+[[triggers]]
+id = "t_moss_4"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 1200 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_4" }] }
+
+[[triggers]]
+id = "t_moss_5"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 1800 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_5" }] }
+
+[[triggers]]
+id = "t_moss_6"
+when = { test = "at_least", subject_kind = "store", id = "moss", value = 2500 }
+outcome = { modifiers = [{ target = "rate", id = "heal", flow = "cost", store = "hurt", kind = "mul_bp", amount_bp = 11000, source = "moss_reach_6" }] }
 
 # Heals one hurt every 4 h by itself.
 [[standing]]
@@ -612,6 +671,9 @@ c_make_spear = "Make a spear"
 up_make_spear = "{pct} hunting strength"
 c_poultice = "Make a poultice"
 up_poultice = "the hurt drawn out"
+c_gather_moss = "Scrape moss for wounds"
+up_gather_moss = "{pct} healing speed at each reach of moss gathered"
+store_moss = "moss gathered"
 action_heal = "Healing"
 chip_hurt = "hurt"
 chip_hurt_cost = "{pct} hands speed, {pct_b} hunting strength"
@@ -645,7 +707,7 @@ l_fight_hunt_won_2 = "the wolf's pelt goes up on stakes to dry."
 l_fight_hunt_won_3 = "you run the wolf down in the scrub."
 l_fight_hunt_won_4 = "you corner the wolf against the rocks and end it."
 l_fight_hunt_won_5 = "a wolf over one shoulder, its legs tied."
-l_fight_hunt_won_6 = "its prints in the ash lead you straight to it."
+l_fight_hunt_won_6 = "the wolf's prints in the ash lead you straight to it."
 l_fight_hunt_lost_2 = "you close on the wolf. it's already past you."
 l_fight_hunt_lost_3 = "the wolf knocks you flat and is gone."
 l_fight_hunt_lost_4 = "the tracks run out on bare rock."

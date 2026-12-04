@@ -1,13 +1,17 @@
-chapter nineteen: 9 visits on typical
-   V84 gap   9.0 h  spend 129  decide  1
-   V85 gap   4.2 h  spend 142  decide  0
-   V86 gap   3.0 h  spend 128  decide  0
-   V87 gap   9.0 h  spend 119  decide  3
-   V88 gap   4.2 h  spend 132  decide  1
-   V89 gap   3.0 h  spend 67  decide  0  [wait, 0 lines]
-   V90 gap   9.2 h  spend 119  decide  1
-   V91 gap   4.0 h  spend 119  decide  0
-   V92 gap   3.1 h  spend 119  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 707, decide 1; 8h+: 3 returns, spend 367, decide 5
-  cap loss at the end, away 8 h: barley 35%, damp_wood 42%, dry_wood 18%, roots 76%, stones 70%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 35%, cleared 43%, cordwood 10%, damp_wood 43%, dry_wood 17%, roots 76%, stones 70%, windbreak 100%, wraps_sewn 100%
+chapter nineteen: 12 visits on typical
+   V81 gap   9.2 h  spend 132  decide  1  [wait, 4 lines]
+   V82 gap   4.2 h  spend 156  decide  0  [wait, 6 lines]
+   V83 gap   3.2 h  spend 73  decide  2  [wait, 2 lines]
+   V84 gap   9.2 h  spend 109  decide  0  [wait, 11 lines]
+   V85 gap   4.2 h  spend 81  decide  1
+   V86 gap   3.2 h  spend 68  decide  0  [wait, 1 lines]
+   V87 gap   9.2 h  spend 54  decide  2  [wait, 8 lines]
+   V88 gap   4.2 h  spend 55  decide  1
+   V89 gap   3.2 h  spend 55  decide  0  [wait, 1 lines]
+   V90 gap   9.2 h  spend 55  decide  1
+   V91 gap   4.2 h  spend 109  decide  0  [wait, 1 lines]
+   V92 gap   3.1 h  spend 132  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 729, decide 4; 8h+: 4 returns, spend 350, decide 4
+  after a new card: V81 cut_over decide 1 0; V84 sit_road_end decide 0 1; V88 take_child decide 1 0; V92 walk_ashwood decide 0; first 2 visits after one: 7 visits, decide 3 (0.43 a visit); every visit: 12 visits, decide 8 (0.67 a visit)
+  cap loss at the end, away 8 h: barley 37%, damp_wood 3%, dry_wood 72%, roots 65%, stones 43%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 37%, damp_wood 3%, dry_wood 72%, roots 65%, stones 44%, windbreak 100%, wraps_sewn 100%

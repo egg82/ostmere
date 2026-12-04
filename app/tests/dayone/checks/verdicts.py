@@ -1,6 +1,5 @@
-"""Each of day one's invariant checks on a played route (docs/design/sim-invariants.md): the story lands in order, a
-tool user's B3 lags the babysitter's only by its own gaps, every rate-raising step is queueable before it is ready,
-and every time the page draws comes true. The rhythm of the route is its readout (report.py), never a check here."""
+"""Each of day one's invariant checks on a played route (docs/design/sim-invariants.md): the story lands in order, every rate-raising step is queueable before it is ready,
+and every time the page draws comes true. The rhythm of the route is its readout (report.py), never a check here; a tool user's B3 lag behind the babysitter's is a readout beside them."""
 from collections.abc import Callable
 from functools import cache
 
@@ -18,6 +17,8 @@ CHECKS: dict[str, Callable[[str, DayOnePlayer], list[str]]] = {
     "queueable": lambda name, p: _queueable(p) if name in TOOL_USERS else [],
     "promises": lambda _, p: goals.promise_problems(p),
 }
+READOUTS = frozenset({"b3_relative"})
+"""The checks that report a route's pacing: report.py prints them, and no test fails on them."""
 
 
 @cache

@@ -237,7 +237,7 @@ def day_eight(route: str) -> Later:
                       arrivals=w1.ANSWERS),
         steps=(), order_cards=order_cards((*c3.order_cards(c3.opening3()), w1.BED_RULE, POT_FUNGUS)), keeps=c3.keeps(),
         landed=EIGHT.of, news=("B8", "U1", "U2", "SL15", "SL16", "U3", "B9"), answers=ASKS_EIGHT,
-        shares=(Share(w1.HUNT, 1500), Share(CardId("cut_stakes"), stakes),
+        shares=(Share(w1.HUNT, 1500), w1.MOSS_SHARE, Share(CardId("cut_stakes"), stakes),
                 *((Share(CardId("twist_cord"), cord),) if cord else ())),
         cures=w1.day_six().cures, own=own(KNOBS.get(route, TYPICAL)))
 

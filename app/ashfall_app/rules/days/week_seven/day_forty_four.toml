@@ -368,6 +368,7 @@ id = "damp"
 label_key = "store_damp"
 cap_items = 24
 hidden = true
+one_time = false
 
 [[standing]]
 id = "seam_damp"
@@ -939,12 +940,12 @@ up_iron_tyres = "{pct} the carts' speed, for good"
 c_try_hold = "Try to hold the heat"
 up_try_hold = "the heat won't stay: ore to ash"
 l_w6 = "the bar stays red off the fire. {smith} whistles."
-l_w7_1 = "the third bar snaps back. your palm comes up white."
+l_w7_1 = "the heat in the third bar snaps back. your palm comes up white."
 l_w7_2 = "the old man turns your hand over. \"not like that.\""
 c_ask_old_man = "Ask the old man"
 up_ask_old_man = "how the heat could stay"
 l_b31_1 = "the old man sits you down by the forge, unwillingly."
-l_b31_2 = "what keeps going needs something to hold it."
+l_b31_2 = "a thing that keeps going needs something to hold it."
 l_b31_3 = "what holds it carries the weight. stone holds small things."
 l_b31_4 = "only a mind holds the big ones."
 l_b31_5 = "what you remember is the dearest coin, the old man says."

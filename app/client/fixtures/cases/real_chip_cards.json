@@ -383,7 +383,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1036,7 +1037,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1474,7 +1476,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1889,7 +1892,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -2541,6 +2545,14 @@
       "wounds": []
     },
     {
+      "card": "gather_moss",
+      "makes": [
+        "moss"
+      ],
+      "takes": [],
+      "wounds": []
+    },
+    {
       "card": "pelt_bedding",
       "makes": [],
       "takes": [
@@ -2866,7 +2878,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -3355,7 +3368,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -3822,7 +3836,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -4836,7 +4851,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -5287,7 +5303,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -5738,7 +5755,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6189,7 +6207,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6702,7 +6721,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6991,7 +7011,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7238,7 +7259,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7493,7 +7515,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7781,7 +7804,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -8078,7 +8102,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -9091,6 +9116,7 @@
       "made_by": [
         "forage",
         "dig_clay",
+        "gather_moss",
         "pick_fungus",
         "reap",
         "fog_fish",
@@ -9442,6 +9468,12 @@
     {
       "store": "crows_lost",
       "made_by": []
+    },
+    {
+      "store": "moss",
+      "made_by": [
+        "gather_moss"
+      ]
     },
     {
       "store": "r1_clock",

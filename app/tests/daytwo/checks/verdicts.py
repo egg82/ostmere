@@ -17,6 +17,8 @@ CHECKS: dict[str, Callable[[str, DayTwoPlayer], list[str]]] = {
     "story_order": lambda _, p: checks.story_order(p.landed_at),
     "b4_relative": _relative,
 }
+READOUTS = frozenset({"b4_relative"})
+"""The checks that report a route's pacing: report.py prints them, and no test fails on them."""
 
 
 @cache

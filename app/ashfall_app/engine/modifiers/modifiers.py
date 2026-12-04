@@ -13,15 +13,14 @@ rounds to free. Additive entries sum first (two +10% are +20%); multiplicative e
 separate sources that compound). The sum is floored at 0 so a rate never changes sign.
 """
 from dataclasses import dataclass
-from enum import Enum
 from math import prod
 
-from ..core.ids import CardId, LaneId, Runner, SideId, SourceId, StoreId, ThreatId
+from ..core.ids import CardId, Kind, LaneId, Runner, SideId, SourceId, StoreId, ThreatId
 from ..mixes.mixes import SpentShare
 from ..core.units import BP, ceil_div
 
 
-class FlowKind(Enum):
+class FlowKind(Kind):
     MAKE = "make"
     COST = "cost"
     XP = "xp"
@@ -90,7 +89,7 @@ class ChainReach:
 type Target = RateRef | WorkRef | LaneSpeed | StoreCap | SideStrength | ThreatStrength | ChainReach
 
 
-class ModifierKind(Enum):
+class ModifierKind(Kind):
     ADD_BP = "add_bp"
     """amount_bp is added to the percentage (may be negative): 1_500 is +15%."""
     MUL_BP = "mul_bp"
@@ -136,7 +135,7 @@ def lowers_threat(m: Modifier) -> bool:
     return isinstance(m.target, ThreatStrength) and m.amount_bp < (BP if m.kind is ModifierKind.MUL_BP else 0)
 
 
-class RunKind(Enum):
+class RunKind(Kind):
     FULL = "full"
     PAUSED = "paused"
     """Stopped because `store` ran dry; resumes when the store refills (api.py, 'Running dry')."""
