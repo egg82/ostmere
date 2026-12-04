@@ -89,7 +89,8 @@ def test_every_job_that_fails_on_drift_records_its_verdict_first():
         uses = [i for i, s in enumerate(job["steps"]) if s.get("uses") == "./.github/actions/readout-verdict"]
         lists = [i for i, s in enumerate(job["steps"]) if s.get("uses") == "./.github/actions/readout-differs"]
         assert uses and uses[0] < lists[0], name
-        assert job["steps"][uses[0]]["if"] == "always()", name
+        # a week-two group's idle leg skips every step (tools/full_run/groups.py)
+        assert job["steps"][uses[0]]["if"] in ("always()", "always() && matrix.shard != 'idle'"), name
     assert "refresh-readouts" in yaml.safe_load((WORKFLOWS / "nightly.yml").read_text())["jobs"]
 
 

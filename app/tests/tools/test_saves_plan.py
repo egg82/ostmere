@@ -11,6 +11,7 @@ from tests.tools.test_ci_budget import CI, needs
 from tests.weektwo import keys, rebased
 from tests.weektwo.routes import CHAPTERS, SAVED, UNREAD
 from tools import saves_plan
+from tools.full_run import groups as saves_groups
 from tools.saves_plan import Plan, plan, problems
 
 NEW = "planted"
@@ -236,21 +237,19 @@ def test_the_workflow_has_the_jobs_the_plan_feeds_and_gives_each_the_cap_the_pla
     ranks = [f"chapter-saves-link-{k}" for k in range(1, saves_plan.RANKS + 1)]
     assert all(name in found for name in ranks)
     assert not [n for n in found if n.startswith("chapter-saves-link-") and n not in ranks]
-    for name in (*ranks, "chapter-saves-rebased", "chapter-saves-readings", "chapter-saves-readings-unread"):
+    afters = [f"chapter-saves-after-{k}" for k in saves_groups.GATES]
+    for name in (*ranks, *afters, "chapter-saves-readings-unread"):
         assert found[name]["timeout-minutes"] == saves_plan.CAP_MIN, name
     for k, name in enumerate(ranks, 1):
         assert needs(found[name]) == ["saves-plan", *([ranks[k - 2]] if k > 1 else [])], name
         assert f"outputs.rank{k})" in found[name]["strategy"]["matrix"]["include"]
         assert f"rank{k}" in found["saves-plan"]["outputs"]
-    for name in ("chapter-saves-rebased", "chapter-saves-readings"):
-        assert needs(found[name]) == ["saves-plan", ranks[-1]], name
-        assert "fromJSON(needs.saves-plan.outputs" in found[name]["strategy"]["matrix"]["part"]
     assert needs(found["chapter-saves-readings-unread"]) == ["saves-plan", "chapter-saves-unread"]
     assert "outputs.readings_unread)" in found["chapter-saves-readings-unread"]["strategy"]["matrix"]["part"]
     assert needs(found["chapter-saves-unread"]) == [ranks[-1]] and "chapter-saves-unread-part" not in found
-    assert {"rebased", "readings", "readings_unread"} <= set(found["saves-plan"]["outputs"])
-    for name in ("playthrough-week-two", "playthrough-week-one-saved", "publish-ends"):
-        assert ranks[-1] in needs(found[name]) and "chapter-saves-readings-unread" in needs(found[name]), name
+    assert "readings_unread" in found["saves-plan"]["outputs"]
+    for name in ("playthrough-week-one-saved", "publish-ends"):
+        assert {ranks[-1], "chapter-saves-readings-unread", *afters} <= set(needs(found[name])), name
 
 
 def test_the_newest_chapters_readings_run_in_parts_of_their_own_after_the_unread_part():

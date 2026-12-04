@@ -34,7 +34,7 @@ one, or a base without keys, gets the smoke instead: the day-eight plays of the 
 readout) slices every chapter, each test reading the chapter's own saved end under the base's key, which no such change
 moves.
  The whole-game playthroughs (`playthrough`, `chapter-saves*`, `playthrough-week-one`,
-`playthrough-week-one-saved`, `playthrough-week-two`, `publish-ends`) are the full run: nightly on `main`, on a manual
+`playthrough-week-one-saved`, `playthrough-week-two-*`, `publish-ends`) are the full run: nightly on `main`, on a manual
 dispatch, and on a pull request labelled `playthroughs`, which is an opt-in and not part of any writer's routine. The label is for a change to the engine or to what every
 chapter reads (the loader, shared data, `content/beats.yaml`, the shared play code): a chapter's own toml or moves, a
 check, a counter, a readout or a test is played by the default pull request. A chapter's key covers only what its play
@@ -298,8 +298,11 @@ suite still runs in seconds.
   step (`ends.readings_path`), so the counting tests read and do not compute them. CI's `chapter-saves` jobs write them in
   parts that `saves-plan` (`app/tools/saves_plan.py`) plans from each chapter's measured cost (`app/tools/ci_costs.json`):
   a route's chain is cut into links (link k of every route runs in `chapter-saves-link-k`, after link k-1, from the ends
-  it uploaded), then `chapter-saves-rebased` (typical's rebased saves, grouped) and `chapter-saves-readings` (spans of
-  heavy steps) start from typical's saved ends (`chapter_saves.typical_through`). Each chain ends with the newest
+  it uploaded), then typical's rebased saves and the spans of heavy steps start from typical's saved ends
+  (`chapter_saves.typical_through`) in `chapter-saves-after-k`, and the week-two shards in `playthrough-week-two-k`.
+  A job graph is fixed before the plan exists, so these run in groups, each after a fixed rank k
+  (`app/tools/full_run/groups.py`, `GATES`), and each part or shard joins the first group after which everything it reads
+  is written: a chapter's readings and shards run while the later links still play, instead of after the last rank. Each chain ends with the newest
   chapter (`routes.UNREAD`), whose ends no later chapter plays on from; its readings are planned apart
   (`readings_unread`) and run in `chapter-saves-readings-unread` after `chapter-saves-unread`, loading typical's end
   from that job's artifact instead of playing the chapter on in every part. An end whose cost, grown by `GROWTH` (1.5,
@@ -343,8 +346,8 @@ suite still runs in seconds.
   unless the test's `weektwo_shard` marker names the shard that pays), and the fixtures every chapter has are made from
   its name and its row (`chapter_fixtures` in the week-two conftest), so a new chapter adds none; any other new play
   fixture is named in `EIGHT_PLAYS` so the shards place its readers;
-  `shards-cover` fails unless the shards select each week-two test exactly once, and hands their names to the job as
-  its matrix. A 2 AM replay past one test's timeout when played whole is run in parts, each a setup of its own (`two_am_parts`
+  `shards-cover` fails unless the shards select each week-two test exactly once, and the week-two jobs need it;
+  `saves-plan` groups the same shards (`weektwo_shards.SHARDS`) into their matrices. A 2 AM replay past one test's timeout when played whole is run in parts, each a setup of its own (`two_am_parts`
   in the chapter's row of the checks' table, `verdicts.two_am_part`); the parts together give the whole replay. A
   readout counts only the calendar days its chapter's own play adds, on from the days saved beside the end it played
   from (`verdicts.chapter_days`). With no saves for today's key the plays run from the start, so a local run needs no step; CI sets

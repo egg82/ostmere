@@ -8,15 +8,18 @@ from typing import Any
 import yaml
 
 from tools import saves_plan
+from tools.full_run import groups as saves_groups
 
 CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
 BUDGET_MIN = 10
 PULL_REQUEST = {"changes", "docs", "slice", "playthrough-slice", "playthrough-whole-game", "playthrough-smoke", "tests", "shards-cover", "mutant-plants",
                 "engine-bench", "pyright", "client", "app-image", "ci-ok"}
-FULL_RUN = {"playthrough", "playthrough-week-one", "playthrough-week-one-saved", "playthrough-week-two", "saves-plan",
-            "chapter-saves", "chapter-saves-readings", "chapter-saves-readings-unread", "chapter-saves-rebased", "chapter-saves-unread",
+FULL_RUN = {"playthrough", "playthrough-week-one", "playthrough-week-one-saved", "saves-plan",
+            "chapter-saves", "chapter-saves-readings-unread", "chapter-saves-unread",
             "turn-figures-eight", "publish-ends"} | {
-    f"chapter-saves-link-{rank}" for rank in range(1, saves_plan.RANKS + 1)}
+    f"chapter-saves-link-{rank}" for rank in range(1, saves_plan.RANKS + 1)} | {
+    f"chapter-saves-after-{k}" for k in saves_groups.GATES} | {
+    f"playthrough-week-two-{k}" for k in (*saves_groups.GATES, saves_groups.UNREAD_GROUP)}
 MAIN_ONLY = {"release", "scene-art-drift"}
 Jobs = dict[str, dict[str, Any]]
 
