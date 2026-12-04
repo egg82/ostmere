@@ -26,7 +26,7 @@ label_key = "c_hand_on_stone"
 upside_key = "up_stone_dry"
 work_s = 20
 skill = "arcana"
-xp_per_hour = 60
+xp_per_hour = 900
 glows = true
 inputs = [{ store = "damp_wood", items = 18 }]
 outcome = { stores = [{ store = "dry_wood", items = 1 }] }
@@ -172,7 +172,7 @@ upside_key = "up_hearth_stones"
 work_s = 1800
 cap = 3
 skill = "arcana"
-xp_per_hour = 10
+xp_per_hour = 900
 requires = [{ test = "at_least", subject_kind = "skill_level", id = "arcana", value = 4 }]
 inputs = [{ store = "stones", items = 12 }, { store = "clay", items = 4 }]
 line_keys = ["l_stones_1", "l_stones_2", "l_stones_done"]
