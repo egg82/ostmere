@@ -26,7 +26,7 @@ label_key = "c_hand_on_stone"
 upside_key = "up_stone_dry"
 work_s = 20
 skill = "arcana"
-xp_per_hour = 900
+xp_per_hour = 60
 glows = true
 inputs = [{ store = "damp_wood", items = 18 }]
 outcome = { stores = [{ store = "dry_wood", items = 1 }] }
