@@ -12,9 +12,7 @@ from tests import readout_snapshot as rs
 from tests.daythree.counters import counters
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
-from tests.weekone.report import chapter_text
-from tests.weekone.verdicts import cap_lines
-from tests.weektwo import pacing, report, turn_figures, verdicts
+from tests.weektwo import pacing, report, turn_figures
 from tests.weektwo.checks import chapter_checks
 from tests.weektwo.checks.chapter_checks import EDGE
 from tests.weektwo.routes import CHAPTERS
@@ -81,4 +79,4 @@ def test_the_whole_games_pacing_readout_is_reported(week_days: Days, name: str):
 def test_a_chapters_visit_readout_is_reported(chapter_visits: tuple[Counts, dict[str, str]], chapter: str):
     (p, counts), marks = chapter_visits
     assert len(counts) >= 3, "the chapter's visits were counted"
-    rs.check(f"weektwo-{chapter}", chapter_text(chapter, counts, marks, cap_lines(p, verdicts.CHAPTERS[chapter])))
+    rs.check(f"weektwo-{chapter}", report.visit_text(chapter, p, counts, marks))

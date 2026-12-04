@@ -32,7 +32,7 @@ from tests.daytwo.play.player import DayTwoPlayer
 from tests.dayone.absence import daily
 from tests.weekone import verdicts as v1
 from tests.weekone.report import chapter_text, fought
-from tests.weektwo import pacing, turn_figures, verdicts, weeksix_readout
+from tests.weektwo import landings, pacing, turn_figures, verdicts, weeksix_readout
 from tests.weektwo.checks import chapter_checks
 from tests.weektwo.routes import NINE_PUSH_ROUTES, from_saved, thirtynine, week2
 
@@ -71,6 +71,13 @@ def route_text(chapter: str, name: str, p: DayTwoPlayer, days: list[Counter[str]
     return "\n".join(out) + "\n"
 
 
+def visit_text(chapter: str, p: DayTwoPlayer, found: list[counters.Counts], marked: dict[str, str]) -> str:
+    """A chapter's visit readout on typical (weekone/report.py chapter_text), with what its new cards bring to decide
+    (landings.py) above the cap loss."""
+    later = verdicts.CHAPTERS[chapter]
+    return chapter_text(chapter, found, marked, [landings.line(landings.landed(p, later), found), *v1.cap_lines(p, later)])
+
+
 def readouts() -> dict[str, str]:
     texts: dict[str, str] = {}
     for chapter, play in verdicts.PLAYS.items():
@@ -80,8 +87,7 @@ def readouts() -> dict[str, str]:
                                                            None if chapter == "eight" else verdicts.chapter_days(chapter, name, p))
         p = play("typical")
         found = verdicts.counts(p, verdicts.CHAPTERS[chapter], verdicts.typical_decided(chapter))
-        texts[f"weektwo-{chapter}"] = chapter_text(chapter, found, checks2.marks(p, first=1),
-                                                   v1.cap_lines(p, verdicts.CHAPTERS[chapter]))
+        texts[f"weektwo-{chapter}"] = visit_text(chapter, p, found, checks2.marks(p, first=1))
     for name in ROUTES:
         p = from_saved(chapter_checks.EDGE, name)
         texts[f"weektwo-pacing-{name}"] = pacing.text(name, p, verdicts.chapter_days(chapter_checks.EDGE, name, p))
