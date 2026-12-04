@@ -285,7 +285,8 @@ suite still runs in seconds.
   (`app/tools/ci_costs.py` in `refresh-readouts`) and its refresh pull request runs `tests/tools/test_saves_plan.py`, so a
   cost that puts a planned job over its cap is a red pull request. A key only some of the three measured takes their
   max and is named `partial=`; a key none measured keeps its old value and is listed unmeasured; fewer than three full
-  runs leave the table alone. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
+  runs leave the table alone. A readings row's step count comes from the newest run read, full or not: each readings part
+  logs its chapter's heavy-step count before its first reading, so a part that ran past its cap still grows the row. A stale row makes a prediction wrong, not a cap larger. Each job restores the last nightly's
   saves (`publish-ends` caches the merged saves on `main`), writes only the chapters whose key is new (`chapter_saves.py`
   keeps a file present under today's key; `--prune` drops the directories of keys no chapter has), and hands what it
   wrote to the readers as artifacts they merge over the restored saves. The links write only ends a later chapter plays
