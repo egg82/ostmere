@@ -1,8 +1,9 @@
 chapter thirtyeight: 4 visits on typical
-  V165 gap   9.2 h  spend 70  decide  2
-  V166 gap   4.2 h  spend 83  decide  1  [wait, 3 lines]
-  V167 gap   3.2 h  spend 110  decide  1  [wait, 1 lines]
-  V168 gap   9.2 h  spend 78  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 2 returns, spend 193, decide 2; 8h+: 2 returns, spend 148, decide 2
-  cap loss at the end, away 8 h: ashed_ground 100%, barley 2%, cleared 82%, damp_wood 2%, roots 98%, stakes 100%, stones 3%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, barley 1%, charwood 5%, cleared 88%, damp_wood 3%, roots 98%, stakes 100%, stones 7%, windbreak 100%, wraps_sewn 100%
+  V165 gap   9.2 h  spend 70  decide  2  [wait, 17 lines]
+  V166 gap   4.2 h  spend 82  decide  1  [wait, 3 lines]
+  V167 gap   3.2 h  spend 48  decide  1  [wait, 1 lines]
+  V168 gap   9.2 h  spend 141  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 2 returns, spend 130, decide 2; 8h+: 2 returns, spend 211, decide 2
+  after a new card: V165 forge_pipe decide 2 1; V167 into_gallery decide 1 0; V168 dress_wound, walk_steam decide 0; first 2 visits after one: 4 visits, decide 4 (1.00 a visit); every visit: 4 visits, decide 4 (1.00 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 82%, damp_wood 2%, roots 98%, stakes 100%, stones 2%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 9%, cleared 88%, damp_wood 4%, roots 98%, stakes 100%, stones 11%, windbreak 100%, wraps_sewn 100%

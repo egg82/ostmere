@@ -12,5 +12,6 @@ chapter sixteen: 12 visits on typical
    V79 gap   4.2 h  spend 39  decide  0  [wait, 0 lines]
    V80 gap   3.2 h  spend 38  decide  3  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 518, decide 7; 8h+: 4 returns, spend 243, decide 2
+  after a new card: V70 cut_road, hall_hearth, mark_road, shovel_road decide 2 1; V71 cut_steps decide 1 1; V72 smoke_hole, try_stone decide 1 1; V73 dig_beam decide 1 0; V74 reset_snares decide 0 0; first 2 visits after one: 6 visits, decide 5 (0.83 a visit); every visit: 12 visits, decide 9 (0.75 a visit)
   cap loss at the end, away 8 h: barley 24%, cord 45%, damp_wood 8%, dry_wood 14%, roots 60%, wraps_sewn 100%
   cap loss at the end, away 24 h: barley 27%, cord 15%, damp_wood 12%, dry_wood 20%, roots 58%, windbreak 57%, wraps_sewn 100%

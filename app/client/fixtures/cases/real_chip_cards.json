@@ -383,7 +383,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1036,7 +1037,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1474,7 +1476,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -1889,7 +1892,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -2866,7 +2870,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -3355,7 +3360,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -3822,7 +3828,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -4836,7 +4843,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -5287,7 +5295,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -5738,7 +5747,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6189,7 +6199,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6702,7 +6713,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -6991,7 +7003,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7238,7 +7251,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7493,7 +7507,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -7781,7 +7796,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },
@@ -8078,7 +8094,8 @@
       ],
       "takes": [
         "post_stores",
-        "stakes"
+        "stakes",
+        "smoked"
       ],
       "wounds": []
     },

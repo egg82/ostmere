@@ -5,13 +5,13 @@ levels:
   foraging 16 (phase 1)
   cooking 20 (phase 1)
   arcana 16 (phase 1)
-  melee 9 (phase 3)
+  melee 8 (phase 3)
   spellcraft 18 (phase 1)
   wayfinding 22 (phase 1)
 stores (items, value of cap):
-  damp_wood 10.90 of 18.00
-  dry_wood 3.25 of 178.20
-  stones 16.08 of 24.00
+  damp_wood 6.96 of 18.00
+  dry_wood 9.38 of 178.20
+  stones 17.72 of 24.00
   nails 1.00 of 1.00
   flint 0.00 of 2.00
   roots 101.25 of 101.25
@@ -20,12 +20,12 @@ stores (items, value of cap):
   evening 1.00 of 1.00
   warmth 10.00 of 10.00
   fullness 9.48 of 10.00
-  energy 9.87 of 10.00
+  energy 10.00 of 10.00
   wire 0.00 of 3.00
   tinder_fungus 0.00 of 1.00
-  catch 2.68 of 13.50
+  catch 1.08 of 13.50
   stock_ready 2.00 of 2.00
-  smoked 17.53 of 108.01
+  smoked 24.21 of 108.01
   night 20.00 of 20.00
   h7_clock 0.00 of 3.00
   wattle 24.00 of 24.00
@@ -37,7 +37,7 @@ stores (items, value of cap):
   arrivals 33.00 of 40.00
   own_hands 3.00 of 10.00
   left_to_them 0.00 of 10.00
-  track_laid 6110.89 of 17500.00
+  track_laid 6108.25 of 17500.00
   scrap 12.00 of 12.00
   clay 12.00 of 12.00
   stack_ready 0.00 of 3.00
@@ -67,10 +67,10 @@ stores (items, value of cap):
   bay2_mid 40.00 of 40.00
   b7_clock 0.00 of 10.00
   hurt 0.00 of 3.00
-  pelt 7.04 of 12.00
-  hunt_lost 96.10 of 40000.00
+  pelt 6.57 of 12.00
+  hunt_lost 96.05 of 40000.00
   rats_fought 895.30 of 10000.00
-  rats_lost 145.27 of 10000.00
+  rats_lost 145.28 of 10000.00
   crows_fought 893.97 of 10000.00
   crows_lost 178.79 of 10000.00
   r1_clock 895.30 of 8760.00
@@ -85,14 +85,14 @@ stores (items, value of cap):
   roof_ash 0.00 of 48.00
   drift_clock 840.00 of 8760.00
   bloom 0.00 of 2000.00
-  fungus 0.02 of 36.00
-  stew_fungus 0.35 of 36.00
+  fungus 0.06 of 36.00
+  stew_fungus 0.00 of 36.00
   fungus_stews 1.00 of 1.00
-  ash 23.68 of 24.00
+  ash 23.56 of 24.00
   ashed_ground 24.00 of 24.00
   pack_fought 825.30 of 10000.00
-  pack_lost 164.43 of 10000.00
-  pack_chained 74.00 of 10000.00
+  pack_lost 164.44 of 10000.00
+  pack_chained 70.00 of 10000.00
   b9_clock 824.30 of 8760.00
   e2_clock 0.00 of 12.00
   wind_left 0.00 of 168.00
@@ -119,9 +119,9 @@ stores (items, value of cap):
   roof_wind_left 0.00 of 1.00
   rime 11.99 of 24.00
   clear_clock 672.00 of 8760.00
-  ripe 0.09 of 18.00
-  barley 0.28 of 36.00
-  stew_barley 0.01 of 36.00
+  ripe 0.44 of 18.00
+  barley 0.00 of 36.00
+  stew_barley 0.10 of 36.00
   night_15 20.00 of 20.00
   beds_covered 5.00 of 5.00
   deer_down 10.86 of 12.00
@@ -147,7 +147,7 @@ stores (items, value of cap):
   r2_clock 562.44 of 8760.00
   b17_floor 1.00 of 1.00
   night_21 20.00 of 20.00
-  ashwood_trips 339.86 of 8760.00
+  ashwood_trips 339.52 of 8760.00
   charwood 36.00 of 36.00
   dawn_22 20.00 of 20.00
   still_left 0.00 of 168.00
@@ -168,7 +168,7 @@ stores (items, value of cap):
   kept_4h 1.00 of 1.00
   kept_12h 1.00 of 1.00
   kept_24h 1.00 of 1.00
-  boar_lost 5.64 of 20000.00
+  boar_lost 5.63 of 20000.00
   walkers_clock 6.00 of 6.00
   walkers_6h 1.00 of 1.00
   bede_wait 8.00 of 8.00
@@ -179,18 +179,18 @@ stores (items, value of cap):
   fish_end_left 1.00 of 1.00
   run_town_left 0.00 of 2.00
   run_town 2.00 of 2.00
-  post_stores 0.00 of 36.00
-  hill_trips 21.89 of 8760.00
+  post_stores 0.06 of 36.00
+  hill_trips 21.70 of 8760.00
   track_left 0.00 of 144.00
   road_ash 0.00 of 48.00
   line_clock 321.20 of 8760.00
-  line_fought 295.55 of 20000.00
-  line_lost 72.74 of 20000.00
-  line_walks 326.03 of 8760.00
+  line_fought 295.45 of 20000.00
+  line_lost 72.72 of 20000.00
+  line_walks 325.98 of 8760.00
   moths_up 0.00 of 24.00
   dust 0.00 of 12.00
   night_30 20.00 of 20.00
-  hair 0.17 of 12.00
+  hair 3.34 of 12.00
   dawn_31 12.00 of 12.00
   call_clock 287.85 of 8760.00
   larder_torn 0.00 of 6.00
@@ -199,24 +199,24 @@ stores (items, value of cap):
   ward_clock 229.96 of 8760.00
   mark_clock 185.94 of 8760.00
   night_35 20.00 of 20.00
-  marker_lost 2.92 of 20000.00
+  marker_lost 2.89 of 20000.00
   refill_left 0.00 of 1.00
   roofs_clear_left 0.83 of 1.00
   track_clear_left 1.00 of 1.00
   r3_clock 150.66 of 8760.00
-  seam_trips 10.69 of 8760.00
+  seam_trips 10.72 of 8760.00
   seams_lost 2.73 of 20000.00
   ore 24.00 of 24.00
   chitin 0.00 of 12.00
   post_frost_left 0.00 of 150.00
   post_rime 3.00 of 24.00
   night_37 20.00 of 20.00
-  lift_fought 110.91 of 20000.00
-  lift_lost 37.16 of 20000.00
+  lift_fought 110.10 of 20000.00
+  lift_lost 36.94 of 20000.00
   colony_chained 15.00 of 20000.00
   pipe_clock 114.66 of 8760.00
   mend 0.00 of 48.00
-  mend_clock 85.97 of 8760.00
+  mend_clock 85.99 of 8760.00
   forge_clock 41.85 of 8760.00
   night_42 20.00 of 20.00
   still_refill_left 0.00 of 1.00

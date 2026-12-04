@@ -1,4 +1,4 @@
-beats typical (pace_scale 1): B32 day 45.5, target_day 46
+beats typical (pace_scale 1): B32 day 45.49, target_day 46
   away V194->V195: 1 ['trigger t_w8']
   away V195->V196: 2 ['trigger t_w9', 'card scriptorium']
   away V196->V197: 0 []
@@ -43,5 +43,5 @@ day    line feature    chip   store   skill    card   level  total
  35      12       5       0       0       0       1       1     19
  36       4       2       0       0       0       0       0      6
  37      17       5       0       2       0      21       0     45
- 38      11       4       1       0       0      18       0     34
+ 38      11       4       1       0       0      18       1     35
  39      18       4       2       3       0      30       0     57

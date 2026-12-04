@@ -42,5 +42,5 @@ day    line feature    chip   store   skill    card   level  total
  29       9       4       0       0       0       0       0     13
 walks below 0.0; post_stores under 1 item about 0.0 h of 25.0 h
 sharp: tracker -> n13, smith -> none
-sharp jump_pack: 3 casts chained, lengths [4, 3, 4]
+sharp jump_pack: 2 casts chained, lengths [1, 1]
 sharp jump_colony: 0 casts chained, lengths []

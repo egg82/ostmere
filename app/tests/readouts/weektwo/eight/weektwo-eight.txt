@@ -6,5 +6,6 @@ chapter eight: 6 visits on typical
    V35 gap   3.2 h  spend 51  decide  0  [wait, 1 lines]
    V36 gap   9.2 h  spend 22  decide  0  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 151, decide 3; 8h+: 2 returns, spend 74, decide 1
+  after a new card: V32 cut_stakes, fungus_stew, hide_flaps, palisade, pick_fungus, twist_cord decide 0 1; V33 clear_roofs decide 1 1; V36 peg_flaps decide 0; first 2 visits after one: 4 visits, decide 2 (0.50 a visit); every visit: 6 visits, decide 4 (0.67 a visit)
   cap loss at the end, away 8 h: damp_wood 9%, dry_wood 10%, roots 9%, smoked 41%, stones 9%
   cap loss at the end, away 24 h: cord 2%, damp_wood 8%, dry_wood 11%, roots 13%, smoked 37%, stones 9%

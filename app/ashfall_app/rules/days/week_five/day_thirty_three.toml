@@ -231,7 +231,9 @@ unlocks = [
 # A second place walked from the post, beside the hill: half the hill's walk, the post's store and stakes to mark the old
 # road out, cleared road back where the hill gives stones. It fights the mourners on the hands' side; a won walk counts in
 # the hill's walks (its outcome, under the odds), and a lost one spends its inputs and brings nothing back. hill_trips is
-# unlocked by day twenty-nine's trigger, so it cannot be the fight's own fought tally.
+# unlocked by day twenty-nine's trigger, so it cannot be the fight's own fought tally. Smoked for the walkers, at the
+# Ashwood walk's 2 an hour of work: the post's store and stakes are full by this chapter and smoked is not, so the walk
+# takes from the carts, the table and the hunts and a mix holding it has to give the smoke lane more.
 [[stores]]
 id = "marker_lost"
 label_key = "store_marker_lost"
@@ -246,7 +248,7 @@ upside_key = "up_walk_marker"
 work_s = 3600
 skill = "wayfinding"
 xp_per_hour = 360
-inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }, { store = "smoked", items = 2 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 fight = { side = "hands", threat = "mourner", lost = "marker_lost", won_line_keys = ["l_fight_marker_won_1", "l_fight_marker_won_2", "l_fight_marker_won_3", "l_fight_marker_won_4", "l_fight_marker_won_5", "l_fight_marker_won_6"], lost_line_keys = ["l_fight_marker_lost_1", "l_fight_marker_lost_2", "l_fight_marker_lost_3", "l_fight_marker_lost_4", "l_fight_marker_lost_5", "l_fight_marker_lost_6"] }
 
@@ -261,7 +263,7 @@ presentation = "action"
 label_key = "c_walk_marker"
 upside_key = "up_walk_marker"
 work_s = 14400
-inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }]
+inputs = [{ store = "post_stores", items = 1 }, { store = "stakes", items = 2 }, { store = "smoked", items = 2 }]
 outcome = { stores = [{ store = "cleared", items = 2 }, { store = "hill_trips", items = 1 }] }
 
 # ---------- the map ----------

@@ -6,5 +6,6 @@ chapter twentyseven: 6 visits on typical
   V121 gap   4.2 h  spend 55  decide  0  [wait, 0 lines]
   V122 gap   3.2 h  spend 55  decide  0  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 192, decide 0; 8h+: 2 returns, spend 96, decide 3
+  after a new card: V118 far_snares decide 0 0; V120 sit_names decide 1 0; first 2 visits after one: 4 visits, decide 1 (0.25 a visit); every visit: 6 visits, decide 3 (0.50 a visit)
   cap loss at the end, away 8 h: charwood 100%, cleared 100%, dry_wood 15%, roots 82%, stakes 100%, stones 17%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: charwood 100%, cleared 100%, dry_wood 5%, roots 81%, stakes 100%, stones 17%, windbreak 100%, wraps_sewn 100%
