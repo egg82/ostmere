@@ -135,7 +135,7 @@ Paths are under `app/tests/`. Where a test's name names content, the row gives i
 | W12-W14 | a store a threat emptied has a card to refill it; fight landings; every chip has a cure | | softlock; shown | fails |
 | W15-W16 | long absence instants; journal notes and line keys | | correct: contract (a return resolves in bounded steps; journal and line keys) | fails |
 
-### Week two (job `playthrough-week-two`; `weektwo/verdicts.py`; readouts `weektwo/report.py`)
+### Week two (jobs `playthrough-week-two-*`; `weektwo/verdicts.py`; readouts `weektwo/report.py`)
 
 One row stands for its siblings in `weektwo/chapters/test_weektwo_routes.py` (day eight), `test_weektwo_nine.py`,
 `test_weektwo_eleven.py` and `test_weektwo_twelve.py`.
@@ -198,7 +198,7 @@ Taste readouts print every route a package plays on a push.
 - **Rendered** by each package's `report.py` (`ladder/readout.py` for the ladder, `worth/readout.py` for the worth readout, `makers/readout.py` for who made each store by band): `NAMES` and `readouts()`, from the
   push routes at seed 0, with ids, counts and game times only, never CPU or wall time.
 - **Compared** by `app/tests/readout_snapshot.py`, `check`, in each package's `test_<package>_readouts.py`, in the job
-  that already plays the routes: `playthrough`, `playthrough-day-two`, `playthrough-week-one`, `playthrough-week-two`.
+  that already plays the routes: `playthrough`, `playthrough-day-two`, `playthrough-week-one`, `playthrough-week-two-*`.
   Week one's chapter readouts are compared in `weekone/test_weekone_routes.py` and day one's rebase readout last in
   `dayone/test_dayone_rebase.py`, after the setups whose readings they reuse. A difference is reported by the test and fails its job after the upload: a
   `ReadoutChanged` warning carries the diff's first lines (pytest's warnings summary, in the job's log) and, when

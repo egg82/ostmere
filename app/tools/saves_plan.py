@@ -29,6 +29,8 @@ three."""
 TARGET_S = (CAP_MIN - MARGIN_MIN) * 60
 RANKS = 30
 """The links of a route the workflow has jobs for (one `chapter-saves-link-k` job each)."""
+IDLE = "idle"
+"""The one leg of a rank (or a group, tools/full_run/groups.py) with no work, whose steps all skip."""
 LINK_LOAD_S = 20
 """A link after the first first loads the saved end before it; a table figure measured mid-link does not include that."""
 GROWTH = 1.5
@@ -253,14 +255,14 @@ def today() -> Plan:
 
 
 def matrix(p: Plan) -> dict[str, Any]:
-    """What CI reads: each rank's legs (an idle leg where a rank has none, so every rank's job runs and passes), the
-    rebased and readings parts."""
+    """What CI reads: each rank's legs (an idle leg where a rank has none, so every rank's job runs and passes) and the
+    newest chapters' readings parts; tools/full_run/groups.py adds the groups that run the rebased and readings parts and
+    the week-two shards."""
     ranks: list[list[dict[str, str]]] = []
     for k in range(1, RANKS + 1):
         legs = [{"part": link.part, "names": link.part, "after": link.after} for link in p.links if link.rank == k]
-        ranks.append(legs or [{"part": "idle", "names": "", "after": ""}])
-    return {"ranks": ranks, "rebased": [g.part for g in p.rebased], "readings": [r.part for r in p.readings],
-            "readings_unread": [r.part for r in p.readings_unread],
+        ranks.append(legs or [{"part": IDLE, "names": "", "after": ""}])
+    return {"ranks": ranks, "readings_unread": [r.part for r in p.readings_unread],
             "estimated": list(p.estimated)}
 
 
@@ -274,8 +276,9 @@ def problems(p: Plan) -> list[str]:
 
 
 def main() -> int:
+    from tools.full_run import groups as saves_groups
     p = today()
-    print(json.dumps(matrix(p)))
+    print(json.dumps({**matrix(p), **saves_groups.matrix(saves_groups.today(p))}))
     for part, s in sorted(p.jobs(), key=lambda j: -j[1]):
         print(f"event=saves_plan.job part={part} predicted_s={s}", file=sys.stderr)
     for e in p.estimated:

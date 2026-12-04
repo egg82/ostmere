@@ -1,4 +1,4 @@
-"""The shards of CI's `playthrough-week-two` job: which job runs each week-two test (tests/weektwo).
+"""The shards of CI's `playthrough-week-two-*` jobs: which job runs each week-two test (tests/weektwo).
 
 A test goes to the shard naming its play (tests/weektwo/conftest.py, `play_of`) as "chapter-route", else the one naming
 its play's chapter, else, reading no play, the one naming NO_PLAY. A test marked `weektwo_shard(name)` goes to that shard whatever it reads. Every reader of a play lands in one shard, so no job
@@ -13,7 +13,7 @@ Run from app/: python -m tools.weektwo_shards --check   exits 1 unless each week
                                                         exactly one shard, so a chapter added to routes.CHAPTERS fails
                                                         CI until its row of tests/weektwo/checks/chapters.toml
                                                         names its shards; then prints `matrix=<json>`, the
-                                                        shard names, which CI's `shards-cover` hands the week-two job.
+                                                        shard names (CI's `saves-plan` groups SHARDS for the jobs).
                                                         One collection places every test (`Placer`) by the same
                                                         `shard_of` the conftest applies under WEEKTWO_SHARD, so the
                                                         check's time does not grow with the shards.
@@ -106,6 +106,17 @@ def shards_of_chapter(chapter: str) -> list[str]:
 def chapters_of(shard: str) -> set[str]:
     """The chapters whose plays `shard` holds (its keys are a chapter or "chapter-route"); NO_PLAY is none."""
     return {k.split("-")[0] for k in SHARDS[shard] if k != NO_PLAY}
+
+
+def through(shard: str) -> str | None:
+    """The latest chapter (keys.ORDER) whose saves `shard` reads, for the full run's groups (tools/saves_plan.py `groups`):
+    the chapters of its plays and of the rebased saves its chapters' tests read (chapter_checks.rebased_in). None for a
+    shard that reads every chapter: one holding NO_PLAY's tests (they read the whole saves root) or a WHOLE_GAME shard."""
+    from tests.weektwo.rebased import OLD
+    if NO_PLAY in SHARDS[shard] or shard in WHOLE_GAME:
+        return None
+    own = chapters_of(shard)
+    return max(own | {c for c in OLD if chapter_checks.rebased_in(c) in own}, key=ORDER.index)
 
 
 def slice_shards(chapters: list[str], all_shards: bool, also: set[str] | None = None) -> tuple[list[str], list[str]]:
