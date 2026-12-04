@@ -144,7 +144,7 @@ One row stands for its siblings in `weektwo/chapters/test_weektwo_routes.py` (da
 |---|---|---|---|---|
 | K1 | each chapter's "the route plays" test | each push route reaches the chapter's stop beat | softlock | fails |
 | K2-K3 | each chapter's beats and absences | beats beside their target days; what each absence opens | taste | readout |
-| K4 | `weektwo/verdicts.py`, `calendar_days` | each calendar day's arrivals after week one's | taste | readout |
+| K4 | `weektwo/verdicts.py`, `chapter_days` | each calendar day's arrivals after week one's | taste | readout |
 | K5 | `weektwo/counters.py` | spend and decide per visit, a queued stage refused, marked as T1 | taste | readout |
 | K6 | cap loss at each chapter's end, as D30 | | taste | readout |
 | K7 | 2 AM per chapter | | babysit | fails (day eight's strict xfail: held below) |

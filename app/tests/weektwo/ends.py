@@ -20,6 +20,7 @@ import lzma
 import os
 import pickle
 import random
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -99,6 +100,32 @@ def readings_path(chapter: str, step: int) -> Path:
     are grouped into jobs (tools/saves_plan.py) never changes which files exist. Under the readings' code digest
     (keys.derived) as well as the chapter's key, as a rebased save is."""
     return golden(chapter) / f"readings-{keys.derived('readings')}-{chapter}-{step}.json"
+
+
+def days_path(chapter: str, name: str) -> Path:
+    """The calendar days route `name`'s play has settled by `chapter`'s end (verdicts.days_at_end), counted from its saved
+    end."""
+    return golden(chapter) / f"days-{chapter}-{name}.json"
+
+
+def saved_days(chapter: str, name: str) -> list[Counter[str]]:
+    """The days saved at `chapter`'s end on route `name`, or [] where none are (a play from the start counts them all);
+    under REQUIRE a saved end with no days beside it is a failure."""
+    path = days_path(chapter, name)
+    if not available(chapter):
+        return []
+    assert path.exists() or not os.environ.get(REQUIRE), f"no saved days at {path}: {REWRITE}"
+    return read_days(chapter, name)
+
+
+def read_days(chapter: str, name: str) -> list[Counter[str]]:
+    """The days file at `chapter`'s end on route `name` as it is, [] where there is none."""
+    path = days_path(chapter, name)
+    return [Counter[str](d) for d in json.loads(path.read_text())["days"]] if path.exists() else []
+
+
+def days_json(days: list[Counter[str]]) -> str:
+    return json.dumps({"days": [dict(sorted(d.items())) for d in days]}, indent=1) + "\n"
 
 
 def saved_readings(chapter: str) -> dict[tuple[str, int], bool]:
