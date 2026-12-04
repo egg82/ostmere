@@ -11,5 +11,6 @@ chapter nine: 11 visits on typical
    V45 gap   9.2 h  spend 51  decide  1  [wait, 4 lines]
    V46 gap   4.2 h  spend 51  decide  1  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 7 returns, spend 342, decide 6; 8h+: 4 returns, spend 175, decide 7
+  after a new card: V36 peg_flaps decide 1 2; V37 gap_fire, set_snare_4 decide 2 0; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 11 visits, decide 13 (1.18 a visit)
   cap loss at the end, away 8 h: damp_wood 47%, dry_wood 9%, roots 63%, smoked 49%, stones 40%
   cap loss at the end, away 24 h: damp_wood 47%, dry_wood 9%, roots 63%, smoked 49%, stones 40%

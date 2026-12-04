@@ -29,7 +29,7 @@ beats sharp (pace_scale 1): B37 day 54.34, target_day 55
   away V481->V482: 0 []
   away V482->V483: 0 []
   away V483->V484: 1 ['trigger t_v16']
-days after week one's 6 with no arrival but lines: [27, 54]
+days after week one's 6 with no arrival but lines: [27]
 day    line feature    chip   store   skill    card   level  total
   1       9       7       0       4       0      23       3     46
   2      30       5       2       2       0      14       3     56
@@ -77,6 +77,6 @@ day    line feature    chip   store   skill    card   level  total
  44      28       7       0       1       0      25       2     63
  45      17       4       2       1       0      20       1     45
  46      10       3       0       1       0      24       1     39
- 47      11       4       0       0       0       1       2     18
- 48       1       0       0       0       0       0       0      1
+ 47      11       4       0       0       0       1       1     17
+ 48       1       0       0       0       0       0       1      2
  49      11       5       0       0       0       0       0     16

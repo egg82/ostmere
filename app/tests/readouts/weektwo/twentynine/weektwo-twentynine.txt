@@ -5,5 +5,6 @@ chapter twentynine: 5 visits on typical
   V125 gap   3.2 h  spend 29  decide  2  [wait, 3 lines]
   V126 gap   9.2 h  spend 29  decide  2  [edge]
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 151, decide 2; 8h+: 2 returns, spend 83, decide 2
+  after a new card: V126 first_run, run_cart, walk_hill decide 2; first 2 visits after one: 1 visits, decide 2 (2.00 a visit); every visit: 5 visits, decide 4 (0.80 a visit)
   cap loss at the end, away 8 h: charwood 100%, cleared 100%, roots 87%, stakes 100%, stones 5%, tallow 33%, windbreak 100%, wraps_sewn 100%
   cap loss at the end, away 24 h: charwood 100%, cleared 100%, roots 86%, stakes 100%, stones 5%, tallow 63%, windbreak 100%, wraps_sewn 100%

@@ -52,9 +52,9 @@ day    line feature    chip   store   skill    card   level  total
  34       7       6       0       0       0       1       1     15
  35      12       5       0       0       0       1       1     19
  36       4       2       0       0       0       0       0      6
-walks below 2.2; post_stores under 1 item about 83.0 h of 83.0 h
-entrance colony_lift: 40.7 fought, 15.6 lost (38%); with its hold running 40.7 fought, 15.6 lost (38%); without 0.0 fought, 0.0 lost (-)
-line raid_line: 70.3 fought, 22.7 lost (32%); with laid_up shown 2.8 fought, 1.2 lost (45%); without 67.6 fought, 21.5 lost (32%); n3_dress_wound ran 5
+walks below 1.3; post_stores under 1 item about 83.0 h of 83.0 h
+entrance colony_lift: 46.2 fought, 17.5 lost (38%); with its hold running 46.1 fought, 17.4 lost (38%); without 0.1 fought, 0.0 lost (-)
+line raid_line: 71.3 fought, 23.1 lost (32%); with laid_up shown 3.2 fought, 1.4 lost (44%); without 68.1 fought, 21.7 lost (32%); n3_dress_wound ran 5
 typical: tracker -> n13, smith -> n3
-typical jump_pack: 7 casts chained, lengths [2, 3, 1, 3, 3, 2, 2]
-typical jump_colony: 2 casts chained, lengths [2, 3]
+typical jump_pack: 7 casts chained, lengths [3, 2, 1, 1, 3, 3, 2]
+typical jump_colony: 0 casts chained, lengths []
