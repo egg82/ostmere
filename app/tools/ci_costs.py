@@ -219,15 +219,13 @@ def read_run(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:
 
 
 def read_counts(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:
-    """The heavy-step counts the run's readings jobs logged, whether each finished or not: a part logs its chapter's count
-    before its first reading, so one that ran past its limit still says how far the table must grow."""
+    """The heavy-step counts the run's readings jobs logged, finished or not: a part logs it before its first reading."""
     logs = [forge.log(j["id"]) for j in jobs if "chapter-saves-readings" in j["name"] and j["conclusion"] != "skipped"]
     return {k: n for found in map(parse, logs) for k, n in found.items() if k[0] == "heavy"}
 
 
 def collect(forge: GitHub, ids: list[int], scan: int) -> tuple[list[int], list[dict[Key, int]], list[dict[Key, int]]]:
-    """The runs read, what each measured (`ids` as given, else the newest full runs, newest first, until WANTED), and the
-    heavy-step counts of every run read, newest first: a run that is not full for a part that timed out still counts."""
+    """The runs read and what each measured (`ids`, else the newest full runs until WANTED), and every read run's counts."""
     used: list[int] = []
     costs: list[dict[Key, int]] = []
     heavy: list[dict[Key, int]] = []
