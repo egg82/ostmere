@@ -5,5 +5,5 @@ chapter five: 5 visits on typical
    V22 gap   4.2 h  spend 22  decide  1
    V23 gap   3.2 h  spend 19  decide  2
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 68, decide 6; 8h+: 1 returns, spend 17, decide 2
-  cap loss at the end, away 8 h: damp_wood 0%, dry_wood 12%, roots 24%, stones 8%
-  cap loss at the end, away 24 h: damp_wood 3%, dry_wood 29%, pelt 53%, roots 24%, smoked 27%, stones 8%
+  cap loss at the end, away 8 h: damp_wood 0%, dry_wood 12%, roots 24%, stones 1%
+  cap loss at the end, away 24 h: damp_wood 3%, dry_wood 29%, pelt 53%, roots 24%, smoked 27%, stones 0%

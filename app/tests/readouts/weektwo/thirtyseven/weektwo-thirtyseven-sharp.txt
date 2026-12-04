@@ -13,39 +13,39 @@ beats sharp (pace_scale 1): B27 day 37.22, target_day 38
   away V323->V324: 1 ['trigger t_b27']
 days after week one's 6 with no arrival but lines: [27]
 day    line feature    chip   store   skill    card   level  total
-  1       9       7       0       4       0      23       3     46
-  2      30       5       2       2       0      14       3     56
-  3      34       4       0       0       0      59       2     99
-  4      20       5       0       0       0       4       4     33
-  5       0       2       0       2       0       1       0      5
+  1       9       7       0       4       0      23       4     47
+  2      30       5       2       2       0      14       5     58
+  3      33       4       0       0       0      59       1     97
+  4      21       5       0       0       0       4       2     32
+  5       0       2       0       2       0       1       3      8
   6       4       1       1       0       0      11       2     19
   7       1       0       0       0       0       0       1      2
-  8       9       4       0       2       0      10       0     25
-  9      14       1       1       4       0      39       4     63
- 10      20       3       0       1       0      17       3     44
- 11      25       2       0       0       0     118       1    146
- 12      12       2       0       0       0       2       2     18
- 13      11       2       0       0       0       2       1     16
+  8       9       4       0       2       0      10       1     26
+  9      14       1       0       3       0      31       5     54
+ 10      20       3       2       2       0      25       1     53
+ 11      26       2       1       0       0     118       2    149
+ 12      11       2       0       0       0       2       2     17
+ 13      11       2       0       0       0       2       2     17
  14       2       0       0       0       0       0       3      5
- 15       8       3       0       1       0       1       1     14
- 16      12       2       1       2       1      38       2     58
+ 15       8       3       0       1       0       1       2     15
+ 16      12       2       1       2       1      38       1     57
  17      19       5       2       0       0      24       3     53
  18      12       1       0       0       0       3       2     18
  19      15       2       0       0       0       2       0     19
- 20       8       1       0       0       0       2       2     13
+ 20       8       1       0       0       0       2       1     12
  21       1       0       0       0       0       0       0      1
  22      14       3       0       0       0       6       1     24
  23      22       6       2       2       0      50       3     85
- 24      11       3       0       2       0      69       1     86
- 25      20       4       0       0       0       5       0     29
- 26      10       0       0       0       0       1       1     12
+ 24      11       3       0       2       0      69       2     87
+ 25      20       4       0       0       0       5       1     30
+ 26      10       0       0       0       0       1       0     11
  27      11       2       0       0       0       1       1     15
  28       3       3       0       0       0      18       1     25
  29       9       4       0       0       0       0       0     13
  30      15       4       0       2       0      36       0     57
  31      10       6       1       0       0      36       1     54
-walks below 7.1; post_stores under 1 item about 0.0 h of 34.9 h
-entrance colony_lift: 9.3 fought, 4.3 lost (46%); with its hold running 5.6 fought, 2.5 lost (44%); without 3.7 fought, 1.8 lost (50%)
+walks below 7.0; post_stores under 1 item about 0.0 h of 34.9 h
+entrance colony_lift: 9.3 fought, 4.3 lost (46%); with its hold running 5.6 fought, 2.4 lost (44%); without 3.7 fought, 1.9 lost (50%)
 sharp: tracker -> n13, smith -> none
-sharp jump_pack: 2 casts chained, lengths [4, 1]
+sharp jump_pack: 3 casts chained, lengths [3, 1, 3]
 sharp jump_colony: 0 casts chained, lengths []

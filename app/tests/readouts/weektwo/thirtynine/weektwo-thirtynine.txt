@@ -1,20 +1,19 @@
-chapter thirtynine: 16 visits on typical
-  V168 gap   9.2 h  spend 78  decide  4
-  V169 gap   4.2 h  spend 97  decide  1  [wait, 3 lines]
-  V170 gap   3.2 h  spend 84  decide  0  [wait, 0 lines]
-  V171 gap   9.2 h  spend 84  decide  0
+chapter thirtynine: 15 visits on typical
+  V169 gap   4.2 h  spend 96  decide  3  [wait, 10 lines]
+  V170 gap   3.1 h  spend 83  decide  0
+  V171 gap   9.2 h  spend 83  decide  0
   V172 gap   4.2 h  spend 83  decide  1
-  V173 gap   3.2 h  spend 83  decide  0
-  V174 gap   9.2 h  spend 70  decide  0
-  V175 gap   4.2 h  spend 70  decide  0
-  V176 gap   3.2 h  spend 69  decide  0
-  V177 gap   9.2 h  spend 69  decide  2
-  V178 gap   4.2 h  spend 70  decide  0  [wait, 1 lines]
-  V179 gap   3.2 h  spend 69  decide  0
-  V180 gap   9.2 h  spend 71  decide  0
-  V181 gap   4.2 h  spend 71  decide  0
-  V182 gap   3.2 h  spend 70  decide  0
+  V173 gap   3.2 h  spend 83  decide  0  [wait, 0 lines]
+  V174 gap   9.2 h  spend 81  decide  0  [wait, 4 lines]
+  V175 gap   4.2 h  spend 69  decide  0
+  V176 gap   3.2 h  spend 70  decide  0
+  V177 gap   9.2 h  spend 82  decide  2
+  V178 gap   4.2 h  spend 82  decide  0  [wait, 1 lines]
+  V179 gap   3.2 h  spend 70  decide  0  [wait, 0 lines]
+  V180 gap   9.2 h  spend 70  decide  0  [wait, 4 lines]
+  V181 gap   4.2 h  spend 70  decide  0  [wait, 2 lines]
+  V182 gap   3.2 h  spend 70  decide  0  [wait, 0 lines]
   V183 gap   9.2 h  spend 70  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 766, decide 2; 8h+: 6 returns, spend 442, decide 6
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 64%, cleared 100%, cord 40%, ore 100%, roots 91%, stakes 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 63%, cleared 100%, cord 81%, ore 100%, roots 91%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 776, decide 4; 8h+: 5 returns, spend 386, decide 2
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 65%, cleared 100%, cord 42%, ore 100%, roots 96%, stakes 100%, stones 1%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 63%, cleared 100%, cord 82%, ore 100%, roots 96%, stakes 100%, stones 2%, windbreak 100%, wraps_sewn 100%
