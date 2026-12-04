@@ -28,7 +28,7 @@ MARGIN_MIN = 18
 """What a job is kept short of its cap: measured runs of one job differ by up to 2.5 times, and the table holds the worst of
 three."""
 TARGET_S = (CAP_MIN - MARGIN_MIN) * 60
-RANKS = 30
+RANKS = 46
 """The links of a route the workflow has jobs for (one `chapter-saves-link-k` job each)."""
 IDLE = "idle"
 """The one leg of a rank (or a group, tools/full_run/groups.py) with no work, whose steps all skip."""
