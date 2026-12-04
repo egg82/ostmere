@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from tools.measured_pieces import fold, pieces_rows
+from tools.full_run.measured_pieces import fold, pieces_rows
 from tools.saves_plan import FIXED_ROUTES
 
 TABLE = Path(__file__).with_name("ci_costs.json")
