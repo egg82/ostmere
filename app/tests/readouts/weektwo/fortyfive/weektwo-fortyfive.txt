@@ -1,11 +1,11 @@
 chapter fortyfive: 6 visits on typical
-  V194 gap   3.2 h  spend 90  decide  2
+  V194 gap   3.2 h  spend 103  decide  2
   V195 gap   9.2 h  spend 53  decide  3
   V196 gap   4.2 h  spend 53  decide  0  [wait, 4 lines]
   V197 gap   3.2 h  spend 52  decide  0  [wait, 0 lines]
   V198 gap   9.2 h  spend 52  decide  1  [wait, 4 lines]
   V199 gap   4.2 h  spend 53  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 248, decide 2; 8h+: 2 returns, spend 105, decide 4
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 261, decide 2; 8h+: 2 returns, spend 105, decide 4
   after a new card: V194 bind_heat decide 2 3; V195 scriptorium decide 3 0; V196 page_shelf decide 0 0; V198 hold_shut decide 1 0; first 2 visits after one: 6 visits, decide 6 (1.00 a visit); every visit: 6 visits, decide 6 (1.00 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, cord 100%, iron 11%, roots 94%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, cord 100%, cordwood 100%, damp_wood 0%, iron 73%, roots 93%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, cord 100%, iron 11%, roots 96%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, cord 100%, iron 71%, roots 96%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%

@@ -11,8 +11,8 @@ save jobs are skipped, and one that measures a few chapters on its own runner wo
 many runs of each workflow are looked at. Each job's log is fetched once. The new table holds, per measured end (route and chapter), rebased
 chapter and reading step, the max over those runs, rounded up to whole seconds. A key only some of the runs measured (the
 others had its save cached) takes the max of those and is named on the `partial=` line. A chapter's readings row has as
-many steps as the newest run's readings jobs logged it has (`heavy=`): cut to that, or lengthened at the unmeasured step
-figure, and named on the `resized=` line, since a step past the play's count plans a job that reads nothing. Anything else
+many steps as the newest run's readings jobs logged (`heavy=`, logged first, so a part past its limit counts too): cut
+or lengthened at the unmeasured step figure, named on `resized=` (a step past the play's count reads nothing). Anything else
 no run measured keeps its old value and is listed as unmeasured, never dropped or zeroed; `job_overhead_s` and each reading row's `setup_s` (no job logs them) are kept. The `unmeasured` figures are derived
 again from the table (`unmeasured_row`).
 
@@ -218,32 +218,40 @@ def read_run(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:
     return fold(worst([parse(forge.log(j["id"])) for j in jobs if "chapter-saves" in j["name"] and j["conclusion"] == "success"]))
 
 
-def collect(forge: GitHub, ids: list[int], scan: int) -> tuple[list[int], list[dict[Key, int]]]:
-    """The runs read and what each measured: `ids` as given, else the newest full runs, newest first, until WANTED."""
+def read_counts(forge: GitHub, jobs: list[dict[str, Any]]) -> dict[Key, int]:
+    """The heavy-step counts the run's readings jobs logged, finished or not: a part logs it before its first reading."""
+    logs = [forge.log(j["id"]) for j in jobs if "chapter-saves-readings" in j["name"] and j["conclusion"] != "skipped"]
+    return {k: n for found in map(parse, logs) for k, n in found.items() if k[0] == "heavy"}
+
+
+def collect(forge: GitHub, ids: list[int], scan: int) -> tuple[list[int], list[dict[Key, int]], list[dict[Key, int]]]:
+    """The runs read and what each measured (`ids`, else the newest full runs until WANTED), and every read run's counts."""
     used: list[int] = []
     costs: list[dict[Key, int]] = []
+    heavy: list[dict[Key, int]] = []
     for run in ids or forge.recent_runs(scan):
         jobs = forge.jobs(run)
         full = bool(ids) or forge.full_run(jobs)
         found = read_run(forge, jobs) if full else {}
+        heavy.append({k: n for k, n in found.items() if k[0] == "heavy"} if full else read_counts(forge, jobs))
         print(f"event=ci_costs.run run={run} full={str(full).lower()} jobs={len(jobs)} measured={len(found)}", flush=True)
         if full and found:
             used.append(run)
             costs.append(found)
         if not ids and len(used) == WANTED:
             break
-    return used, costs
+    return used, costs, heavy
 
 
 def refresh(forge: GitHub, ids: list[int], scan: int, path: Path, write: bool = True) -> int:
     table = json.loads(path.read_text())
     print(f"event=ci_costs.start table={path.name} runs={','.join(map(str, ids)) or 'default'} scan={scan}", flush=True)
-    used, costs = collect(forge, ids, scan)
+    used, costs, seen = collect(forge, ids, scan)
     if not costs or (not ids and len(used) < WANTED):
         print(f"event=ci_costs.finish measured={len(costs)} table=unchanged: found {len(used)} of the {WANTED} full runs wanted "
               f"in the last {scan} of each workflow, or none measured anything", file=sys.stderr)
         return 1
-    heavy, costs = counts(costs)
+    heavy, costs = counts(seen)[0], counts(costs)[1]
     measured = worst(costs)
     new, unmeasured, unplaced = merge(table, measured, used, heavy)
     resized = [f"{c}:{len(table['readings'][c]['steps_s'])}->{len(row['steps_s'])}" for c, row in new["readings"].items()

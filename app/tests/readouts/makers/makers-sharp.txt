@@ -30,17 +30,17 @@
     d10+   made    2320  at cap 100%  bedding_4_clock 100
   camp
     d1-2   made  335004  at cap   0%  n1_forage 41, n1_cut 10, make_bay 9, n2_forage 5, weave_wattle 5, build_woodstack 4, walk_ridge 4, watch_fire 4, field_track 4, woodcutting 3, rest 3, scavenge 3, dig_clay 2
-    d3-5   made 1048523  at cap  50%  n2_forage 30, n1_forage 30, n3_forage 8, field_track 7, n4_watch 7, woodcutting 4, rest 4, scavenge 4, woodshed 3, make_bay2 1, wood_stack 1
-    d6-9   made 1956800  at cap  54%  n1_forage 20, n3_forage 19, n4_watch 16, n2_forage 10, n2_stakes 8, n2_clear_roofs 4, n4_cord 3, field_track 3, woodcutting 2, cut_stakes 2, rest 2, scavenge 2, n3_ash_ground 1, pelt_bedding 1, hunt_wolf 1, palisade 1, hand_on_stone 1, other 3
-    d10+   made 3628657  at cap  72%  g_hearth_watch 21, n1_forage 15, n7_guard 13, n3_forage 11, g_field_forage 8, g_field_watch 8, n2_clear_roofs 8, n3_ash_ground 3, n6_stakes 2, hand_on_stone 2, field_track 1, woodcutting 1, rest 1, scavenge 1, other 4
+    d3-5   made 1055430  at cap  50%  n2_forage 30, n1_forage 29, n3_forage 8, field_track 8, n4_watch 7, woodcutting 4, rest 4, scavenge 4, woodshed 3, make_bay2 1, wood_stack 1
+    d6-9   made 1961636  at cap  54%  n1_forage 20, n3_forage 19, n4_watch 17, n2_forage 9, n2_stakes 8, n2_clear_roofs 4, field_track 3, n4_cord 2, cut_stakes 2, woodcutting 2, rest 2, scavenge 2, pelt_bedding 1, n3_ash_ground 1, palisade 1, hunt_wolf 1, other 5
+    d10+   made 3624808  at cap  72%  g_hearth_watch 21, n1_forage 15, n7_guard 13, n3_forage 11, g_field_forage 8, g_field_watch 8, n2_clear_roofs 8, n3_ash_ground 2, n6_stakes 2, n3_pick 2, g_field_pick 2, field_track 2, hand_on_stone 1, woodcutting 1, rest 1, scavenge 1, other 2
   caps_clock
     d6-9   made     800  at cap  21%  caps_clock 100
     d10+   made    2320  at cap 100%  caps_clock 100
   catch
     d1-2   made     132  at cap   0%  snare_1 33, snare_2 33, snare_3 33
     d3-5   made     224  at cap   0%  snare_1 32, snare_2 32, snare_3 32, hunt_wolf 3
-    d6-9   made     581  at cap   0%  hunt_wolf 47, snare_1 17, snare_2 17, snare_3 17, snare_4 3
-    d10+   made     903  at cap   0%  hunt_wolf 47, snare_1 13, snare_2 13, snare_3 13, snare_4 13, hunt_bear 1
+    d6-9   made     565  at cap   0%  hunt_wolf 46, snare_1 17, snare_2 17, snare_3 17, snare_4 4
+    d10+   made     908  at cap   0%  hunt_wolf 48, snare_1 13, snare_2 13, snare_3 13, snare_4 13, hunt_bear 1
   clay
     d1-2   made      20  at cap  17%  dig_clay 100
     d3-5   made      20  at cap  67%  dig_clay 100
@@ -56,9 +56,9 @@
     d10+   made      23  at cap   0%  crows 100
   damp_wood
     d1-2   made   45380  at cap  58%  woodcutting 61, n1_cut 39
-    d3-5   made   82330  at cap  78%  woodcutting 100
-    d6-9   made  103494  at cap  50%  woodcutting 100
-    d10+   made  140908  at cap  76%  woodcutting 100
+    d3-5   made   80752  at cap  78%  woodcutting 100
+    d6-9   made   98180  at cap  58%  woodcutting 100
+    d10+   made  136626  at cap  93%  woodcutting 100
   dawn_5
     d3-5   made     880  at cap  61%  dawn_5 100
     d6-9   made    1920  at cap 100%  dawn_5 100
@@ -90,21 +90,21 @@
     d10+   made     116  at cap   0%  drift_clock 100
   dry_wood
     d1-2   made     341  at cap   0%  lay_to_dry 100
-    d3-5   made     405  at cap   0%  lay_to_dry 76, hand_on_stone 24
-    d6-9   made    1144  at cap  21%  hand_on_stone 70, lay_to_dry 30
-    d10+   made    2778  at cap  76%  hand_on_stone 100
+    d3-5   made     412  at cap   0%  lay_to_dry 77, hand_on_stone 23
+    d6-9   made    1031  at cap  29%  hand_on_stone 67, lay_to_dry 33
+    d10+   made    2443  at cap  90%  hand_on_stone 100
   echo_o_deep_pace_clock
     d6-9   made     480  at cap   4%  echo_o_deep_pace_clock 100
     d10+   made    2320  at cap 100%  echo_o_deep_pace_clock 100
   echo_o_fed_pot_clock
-    d6-9   made     240  at cap   0%  echo_o_fed_pot_clock 100
-    d10+   made    2320  at cap  93%  echo_o_fed_pot_clock 100
+    d6-9   made     320  at cap   0%  echo_o_fed_pot_clock 100
+    d10+   made    2320  at cap  97%  echo_o_fed_pot_clock 100
   echo_o_gate_road_clock
     d6-9   made      80  at cap   0%  echo_o_gate_road_clock 100
     d10+   made    2320  at cap  86%  echo_o_gate_road_clock 100
   echo_o_lookout_wall_clock
-    d6-9   made     240  at cap   0%  echo_o_lookout_wall_clock 100
-    d10+   made    2320  at cap  93%  echo_o_lookout_wall_clock 100
+    d6-9   made     320  at cap   0%  echo_o_lookout_wall_clock 100
+    d10+   made    2320  at cap  97%  echo_o_lookout_wall_clock 100
   echo_o_pelt_give_clock
     d6-9   made    1920  at cap  79%  echo_o_pelt_give_clock 100
     d10+   made    2320  at cap 100%  echo_o_pelt_give_clock 100
@@ -113,9 +113,9 @@
     d10+   made    2320  at cap  86%  echo_o_skin_flaps_clock 100
   energy
     d1-2   made   12980  at cap  42%  rest 100
-    d3-5   made   51738  at cap  78%  rest 100
-    d6-9   made   58139  at cap  75%  rest 100
-    d10+   made  102792  at cap  97%  rest 100
+    d3-5   made   50110  at cap  78%  rest 100
+    d6-9   made   51547  at cap  71%  rest 100
+    d10+   made  101855  at cap 100%  rest 100
   evening
     d1-2   made    3520  at cap  92%  evening 100
     d3-5   made    5760  at cap 100%  evening 100
@@ -138,14 +138,14 @@
   fullness
     d1-2   made     252  at cap   8%  cook_roots 97, roast_roots 3
     d3-5   made     427  at cap   0%  cook_roots 100
-    d6-9   made     567  at cap   0%  cook_roots 100
-    d10+   made     679  at cap   0%  cook_roots 100
+    d6-9   made     574  at cap   0%  cook_roots 100
+    d10+   made     686  at cap   0%  cook_roots 100
   fungus
-    d6-9   made     177  at cap   4%  n3_pick 99, other 1
-    d10+   made     654  at cap   3%  g_field_pick 54, n3_pick 46
+    d6-9   made     179  at cap  17%  n3_pick 97, g_field_pick 3
+    d10+   made     702  at cap   0%  g_field_pick 54, n3_pick 46
   fungus_stews
-    d6-9   made      29  at cap  42%  fungus_stew 100
-    d10+   made     107  at cap 100%  fungus_stew 100
+    d6-9   made      30  at cap  42%  fungus_stew 100
+    d10+   made     114  at cap 100%  fungus_stew 100
   hearth_dry
     d1-2   made       1  at cap   8%  cure_hearth 100
     d3-5   made       3  at cap  67%  cure_hearth 100
@@ -158,42 +158,42 @@
     d10+   made    2320  at cap 100%  his_watch_clock 100
   hunt_lost
     d3-5   made       0  at cap   0%  hunt_wolf 100
-    d6-9   made      14  at cap   0%  hunt_wolf 100
-    d10+   made      27  at cap   0%  hunt_wolf 100
+    d6-9   made      17  at cap   0%  hunt_wolf 100
+    d10+   made      28  at cap   0%  hunt_wolf 100
   hurt
     d3-5   made       0  at cap   0%  hunt_wolf 100
-    d6-9   made      14  at cap   0%  hunt_wolf 100
-    d10+   made      32  at cap   0%  hunt_wolf 84, hunt_bear 16
+    d6-9   made      17  at cap   0%  hunt_wolf 100
+    d10+   made      33  at cap   0%  hunt_wolf 84, hunt_bear 16
   hut
     d6-9   made       1  at cap   0%  make_hut 100
   hut_mid
-    d6-9   made      80  at cap   0%  hut_mid 100
+    d6-9   made      80  at cap   4%  hut_mid 100
     d10+   made    2320  at cap 100%  hut_mid 100
   morning_13
-    d10+   made    2000  at cap  83%  morning_13 100
+    d10+   made    2000  at cap  86%  morning_13 100
   moss
     d3-5   made      25  at cap   0%  gather_moss 100
-    d6-9   made     299  at cap   0%  gather_moss 100
-    d10+   made     343  at cap   0%  gather_moss 100
+    d6-9   made     293  at cap   0%  gather_moss 100
+    d10+   made     341  at cap   0%  gather_moss 100
   n1_worked
     d1-2   made    4142  at cap  83%  n1_cut 71, n1_forage 29
-    d3-5   made    2612  at cap 100%  n1_forage 99, other 1
-    d6-9   made    3449  at cap 100%  n1_forage 99, other 1
-    d10+   made    4281  at cap 100%  n1_forage 100
+    d3-5   made    2614  at cap 100%  n1_forage 99, other 1
+    d6-9   made    3458  at cap 100%  n1_forage 99, other 1
+    d10+   made    4288  at cap 100%  n1_forage 100
   n2_hour
     d1-2   made      80  at cap   8%  n2_hour 100
     d3-5   made    1440  at cap 100%  n2_hour 100
     d6-9   made    1920  at cap 100%  n2_hour 100
     d10+   made    2320  at cap 100%  n2_hour 100
   n6_posts_done_clock
-    d10+   made    2240  at cap  79%  n6_posts_done_clock 100
+    d10+   made    2320  at cap  83%  n6_posts_done_clock 100
   night
     d1-2   made     880  at cap  92%  night 100
     d3-5   made    1440  at cap 100%  night 100
     d6-9   made    1920  at cap 100%  night 100
     d10+   made    2320  at cap 100%  night 100
   night_12
-    d10+   made    2000  at cap  86%  night_12 100
+    d10+   made    2080  at cap  86%  night_12 100
   night_2
     d1-2   made     800  at cap  83%  night_2 100
     d3-5   made    1440  at cap 100%  night_2 100
@@ -235,8 +235,8 @@
     d10+   made    2320  at cap 100%  pair_3h 100
   pelt
     d3-5   made       3  at cap   0%  hunt_wolf 100
-    d6-9   made      91  at cap   0%  hunt_wolf 100
-    d10+   made     146  at cap   0%  hunt_wolf 98, hunt_bear 2
+    d6-9   made      86  at cap   0%  hunt_wolf 100
+    d10+   made     148  at cap   0%  hunt_wolf 98, hunt_bear 2
   pelt_6h
     d3-5   made      80  at cap   0%  pelt_6h 100
     d6-9   made    1920  at cap  96%  pelt_6h 100
@@ -266,9 +266,9 @@
     d10+   made     232  at cap   0%  ashfall 100
   roots
     d1-2   made   33895  at cap  67%  n1_forage 86, n2_forage 14
-    d3-5   made  144768  at cap 100%  n2_forage 44, n1_forage 43, n3_forage 13
-    d6-9   made  207255  at cap 100%  n3_forage 42, n1_forage 40, n2_forage 17, other 1
-    d10+   made  273642  at cap  97%  n1_forage 37, n3_forage 34, g_field_forage 28
+    d3-5   made  145008  at cap 100%  n2_forage 44, n1_forage 43, n3_forage 13
+    d6-9   made  210963  at cap 100%  n3_forage 42, n1_forage 39, n2_forage 17, g_field_forage 2
+    d10+   made  272228  at cap  83%  n1_forage 38, n3_forage 34, g_field_forage 28
   shed_stack_clock
     d3-5   made     800  at cap  28%  shed_stack_clock 100
     d6-9   made    1920  at cap 100%  shed_stack_clock 100
@@ -280,8 +280,8 @@
   smoked
     d1-2   made      88  at cap   0%  smoke_catch 97, smoke_roots 3
     d3-5   made     280  at cap   0%  smoke_catch 100
-    d6-9   made     730  at cap   0%  smoke_catch 100
-    d10+   made    1195  at cap   0%  smoke_catch 95, smoke_roots 5
+    d6-9   made     725  at cap   0%  smoke_catch 100
+    d10+   made    1188  at cap   0%  smoke_catch 96, smoke_roots 4
   spear_clock
     d3-5   made      80  at cap   0%  spear_clock 100
     d6-9   made    1920  at cap  83%  spear_clock 100
@@ -290,21 +290,21 @@
     d6-9   made     480  at cap   4%  stage_7_clock 100
     d10+   made    2320  at cap 100%  stage_7_clock 100
   stakes
-    d6-9   made     247  at cap   4%  n2_stakes 75, cut_stakes 25
-    d10+   made      84  at cap   3%  n6_stakes 64, cut_stakes 36
+    d6-9   made     255  at cap   4%  n2_stakes 69, cut_stakes 29, n6_stakes 2
+    d10+   made      80  at cap   3%  n6_stakes 59, cut_stakes 41
   stew
     d1-2   made      12  at cap   0%  stew 100
-    d3-5   made      87  at cap   0%  stew 100
-    d6-9   made      99  at cap   0%  stew 100
-    d10+   made     234  at cap   0%  stew 100
+    d3-5   made      91  at cap   0%  stew 100
+    d6-9   made     115  at cap   0%  stew 100
+    d10+   made     181  at cap   0%  stew 100
   stew_fungus
-    d6-9   made      58  at cap   0%  fungus_stew 100
-    d10+   made     214  at cap   0%  fungus_stew 100
+    d6-9   made      60  at cap   0%  fungus_stew 100
+    d10+   made     228  at cap   0%  fungus_stew 100
   stones
     d1-2   made    6057  at cap  33%  scavenge 100
-    d3-5   made   20478  at cap  78%  scavenge 100
-    d6-9   made   23017  at cap  67%  scavenge 100
-    d10+   made   28786  at cap  45%  scavenge 100
+    d3-5   made   20107  at cap  72%  scavenge 100
+    d6-9   made   21831  at cap  71%  scavenge 100
+    d10+   made   27740  at cap   0%  scavenge 100
   stranger_clock
     d6-9   made     160  at cap   0%  stranger_clock 100
     d10+   made    2320  at cap  66%  stranger_clock 100
@@ -316,9 +316,9 @@
     d10+   made    2320  at cap 100%  thorn_clock 100
   track_laid
     d1-2   made     705  at cap   0%  field_track 100
-    d3-5   made    2737  at cap   0%  field_track 100
-    d6-9   made    1912  at cap   0%  field_track 100
-    d10+   made    1606  at cap   0%  field_track 100
+    d3-5   made    2814  at cap   0%  field_track 100
+    d6-9   made    1991  at cap   0%  field_track 100
+    d10+   made    1834  at cap   0%  field_track 100
   walk
     d1-2   made       1  at cap  58%  walk_ridge 100
   walk_out
@@ -339,11 +339,11 @@
     d6-9   made      48  at cap   4%  wind 100
     d10+   made     116  at cap   0%  wind 100
   windbreak
-    d3-5   made    1656  at cap   0%  build_windbreak 100
-    d6-9   made    7140  at cap   0%  build_windbreak 100
-    d10+   made    5268  at cap   0%  build_windbreak 100
+    d3-5   made    1626  at cap   0%  build_windbreak 100
+    d6-9   made    6978  at cap   0%  build_windbreak 100
+    d10+   made    2022  at cap   0%  build_windbreak 100
   wraps_sewn
-    d6-9   made      32  at cap   0%  sew_wraps 100
-    d10+   made      60  at cap   0%  sew_wraps 100
+    d6-9   made      31  at cap   0%  sew_wraps 100
+    d10+   made      61  at cap   0%  sew_wraps 100
   z1_clock
     d10+   made    2320  at cap  59%  z1_clock 100

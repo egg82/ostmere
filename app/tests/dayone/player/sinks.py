@@ -272,7 +272,12 @@ def retune_trips(v: View, rules: Rules, save: Save, trips: list[Trip], marks: Ma
     if not verbs:
         return None
     final = next(m for m in now.mixes if m.id == now.active)
-    return "decision", ((SaveMix(final),) if now.active == save.active else (SaveMix(final), SwitchMix(final.id)))
+    return "decision", Tuned((SaveMix(final),) if now.active == save.active else (SaveMix(final), SwitchMix(final.id)))
+
+
+class Tuned(tuple[Verb, ...]):
+    """A retune of the trips (retune_trips): every trip's share is set in the edit, each turn read with the ones before
+    it applied, so nothing rides on it (ride_along)."""
 
 
 def near(a: Mix, b: Mix) -> bool:
@@ -295,14 +300,19 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     read is of the running mix, whose other cards' parts the edit may change), or its own share while its supply is full or arrives in bursts and no
     other trip takes it (spilling, bursty, shared), when that is
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
-    trip's share in the same save. A line one trip's read turned is read for no other trip in that save: each read
-    takes up the line's whole fall alone, so two trips turned off one ledger overshoot together and the next look
-    reads them back the other way."""
+    trip's share in the same save. A card the edit adds to the mix keeps the share the edit gives it: the player who
+    has just typed it reads it back as typed. A retune of the trips (Tuned) is left as it is: each trip's read here is
+    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall. A line
+    one trip's read turned is read for no other trip in that save: each read takes up the line's whole fall alone, so
+    two trips turned off one ledger overshoot together and the next look reads them back the other way."""
+    if isinstance(verbs, Tuned):
+        return verbs
     cards = {c.card: c for c in v.cards}
     out = list[Verb]()
     for verb in verbs:
         if isinstance(verb, SaveMix) and not str(verb.mix.id).startswith(("town:", "reserve_", "cap_")):
             turned = set[StoreId]()
+            added = edit_adds(save, verb.mix)
             for trip in trips:
                 card = cards.get(trip.card)
                 now = next((c.share_bp for c in verb.mix.components if isinstance(c, CardShare) and c.card == trip.card), None)
@@ -316,18 +326,30 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
                 else:
                     continue
                 if abs(share - now) >= RETUNE_BP:
-                    verb = SaveMix(with_share(verb.mix, trip.card, share))
+                    verb = SaveMix(with_share(verb.mix, trip.card, share, added - {trip.card}))
                     turned |= lines
         out.append(verb)
     return tuple(out)
 
 
-def with_share(mix: Mix, card: CardId, share: int) -> Mix:
-    """`mix` with `card` at `share`, the other cards scaled to leave it."""
-    rest = without(mix, frozenset({card}), mix.id)
-    scaled = tuple(CardShare(c.card, c.share_bp * (BP - share) // BP) for c in (rest.components if rest else ())
+def edit_adds(save: Save, mix: Mix) -> frozenset[CardId]:
+    """The cards `mix` holds that the mix it was edited from (its saved self, or the active mix for a new one) lacks."""
+    base = next((m for m in save.mixes if m.id == mix.id), None) or next((m for m in save.mixes if m.id == save.active), None)
+    before = {c.card for c in (base.components if base else ()) if isinstance(c, CardShare)}
+    return frozenset(c.card for c in mix.components if isinstance(c, CardShare) and c.card not in before)
+
+
+def with_share(mix: Mix, card: CardId, share: int, kept: frozenset[CardId] = frozenset()) -> Mix:
+    """`mix` with `card` at `share`, the `kept` cards at theirs where they leave room, and the other cards scaled to
+    leave them."""
+    held = tuple(c for c in mix.components if isinstance(c, CardShare) and c.card in kept and c.card != card)
+    if share + sum(c.share_bp for c in held) >= BP:
+        held, kept = (), frozenset[CardId]()
+    room = BP - share - sum(c.share_bp for c in held)
+    rest = without(mix, frozenset({card}) | kept, mix.id)
+    scaled = tuple(CardShare(c.card, c.share_bp * room // BP) for c in (rest.components if rest else ())
                    if isinstance(c, CardShare))
-    return Mix(mix.id, (*scaled, CardShare(card, share)), mix.layer)
+    return Mix(mix.id, (*scaled, *held, CardShare(card, share)), mix.layer)
 
 
 
@@ -373,7 +395,8 @@ def tuned_share(rules: Rules, save: Save, trip: Trip, edited: Mix | None = None,
     mix (the active one, or `edited`, the mix a player is saving) shows
     none of its watched inputs falling: a player dragging the trip's share while reading the lines' rates. A share past
     that drinks a store dry and pauses, the dry store's handover giving the share back until it has refilled, which a
-    player reads as a red line; one under it lets the store fill and spill. The preview is of the mix itself beside
+    player reads as a red line, as is a line the preview shows starved (its takers paused dry at 0, so its net reads 0
+    at any share); one under it lets the store fill and spill. The preview is of the mix itself beside
     the other lanes and the town's mix, with no hands mix rule running over it, no rule or queue entry tapping on the
     hands, and from when a tap holding the hands, or a store rule's tap on a town lane, lands; the floor is one step.
     The supply's line must also leave what the standing taps on other lanes would draw (standing_draw)."""
@@ -384,7 +407,7 @@ def tuned_share(rules: Rules, save: Save, trip: Trip, edited: Mix | None = None,
         m = trip_mix(save, trip, share, MixId("preview")) if edited is None \
             else Mix(MixId("preview"), with_share(edited, trip.card, share).components, edited.layer)
         shown = ledger(decide(decide(bare, rules, bare.time, SaveMix(m)), rules, bare.time, SwitchMix(m.id)), rules)
-        return all(ln.net_per_hour >= left.get(ln.store, 0) for ln in shown if ln.store in kept)
+        return all(ln.net_per_hour >= left.get(ln.store, 0) and not ln.starved for ln in shown if ln.store in kept)
     key = (trip.card, edited is None)
     if (found := confirmed(TUNED.get(key), top, holds)) is not None:
         return found

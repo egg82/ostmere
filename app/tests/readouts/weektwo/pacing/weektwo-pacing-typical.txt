@@ -8,21 +8,21 @@ pacing typical: 55 whole days played
  B11 day 11.21 week 1.60
  B12 day 11.72 week 1.67
  B13 day 14.00 week 2.00
- B14 day 15.40 week 2.20
- B15 day 17.13 week 2.45
+ B14 day 15.38 week 2.20
+ B15 day 17.30 week 2.47
  B16 day 18.15 week 2.59
  B17 day 18.86 week 2.69
- B18 day 21.11 week 3.02
+ B18 day 21.10 week 3.01
  B19 day 22.25 week 3.18
- B20 day 24.12 week 3.45
+ B20 day 24.08 week 3.44
  B21 day 26.07 week 3.72
- B22 day 28.55 week 4.08
+ B22 day 28.93 week 4.13
  B23 day 30.01 week 4.29
  B24 day 32.35 week 4.62
  B25 day 34.18 week 4.88
  B26 day 35.81 week 5.12
- B27 day 37.53 week 5.36
- B28 day 38.58 week 5.51
+ B27 day 37.32 week 5.33
+ B28 day 38.53 week 5.50
  B29 day 40.26 week 5.75
  B30 day 42.72 week 6.10
  B31 day 44.34 week 6.33
@@ -50,10 +50,10 @@ pacing typical: 55 whole days played
  B53 not reached
 week days     line feature    chip   store   skill    card   level  things
    1   1-7     197      57       4      24       6     137      20     248
-   2  8-14      98      23       5       6       0      99      19     152
-   3 15-21      93      13       2       6       0     180      12     213
-   4 22-28      88      15       3       2       1      79      13     113
-   5 29-35      78      21       2       4       0     146       6     179
-   6 36-42      78      33       3       3       0     112       4     155
-   7 43-49      90      26       3       5       0      90       6     130
-   8 50-55      79      23       4       3       0      72       2     104
+   2  8-14      99      23       3       6       0      99      20     151
+   3 15-21      92      13       0       6       0     180      10     209
+   4 22-28      88      15       3       2       1      79      12     112
+   5 29-35      78      21       3       4       0     146       8     182
+   6 36-42      78      33       2       3       0     112       3     153
+   7 43-49      90      26       3       5       0      90       5     129
+   8 50-55      79      23       2       3       0      72       3     103
