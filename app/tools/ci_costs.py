@@ -11,9 +11,8 @@ save jobs are skipped, and one that measures a few chapters on its own runner wo
 many runs of each workflow are looked at. Each job's log is fetched once. The new table holds, per measured end (route and chapter), rebased
 chapter and reading step, the max over those runs, rounded up to whole seconds. A key only some of the runs measured (the
 others had its save cached) takes the max of those and is named on the `partial=` line. A chapter's readings row has as
-many steps as the newest run's readings jobs logged it has (`heavy=`), full run or not (a part logs the count before its
-readings, so one that ran past its limit still grows the row): cut to that, or lengthened at the unmeasured step
-figure, and named on the `resized=` line, since a step past the play's count plans a job that reads nothing. Anything else
+many steps as the newest run's readings jobs logged (`heavy=`, logged first, so a part past its limit counts too): cut
+or lengthened at the unmeasured step figure, named on `resized=` (a step past the play's count reads nothing). Anything else
 no run measured keeps its old value and is listed as unmeasured, never dropped or zeroed; `job_overhead_s` and each reading row's `setup_s` (no job logs them) are kept. The `unmeasured` figures are derived
 again from the table (`unmeasured_row`).
 
