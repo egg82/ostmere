@@ -1,11 +1,14 @@
-chapter twentyseven: 6 visits on typical
-  V117 gap   9.2 h  spend 123  decide  3  [wait, 9 lines]
-  V118 gap   4.2 h  spend 55  decide  0  [wait, 2 lines]
-  V119 gap   3.2 h  spend 42  decide  0  [wait, 2 lines]
-  V120 gap   9.2 h  spend 54  decide  1  [wait, 2 lines]
-  V121 gap   4.2 h  spend 55  decide  0  [wait, 0 lines]
-  V122 gap   3.2 h  spend 41  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 193, decide 0; 8h+: 2 returns, spend 177, decide 4
-  after a new card: V118 far_snares decide 0 0; V120 sit_names decide 1 0; first 2 visits after one: 4 visits, decide 1 (0.25 a visit); every visit: 6 visits, decide 4 (0.67 a visit)
-  cap loss at the end, away 8 h: charwood 100%, cleared 100%, dry_wood 43%, roots 90%, stakes 100%, stones 52%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 100%, cleared 100%, dry_wood 34%, roots 89%, stakes 100%, stones 52%, windbreak 100%, wraps_sewn 100%
+chapter twentyseven: 9 visits on typical
+  V114 gap   9.2 h  spend 41  decide  2
+  V115 gap   4.2 h  spend 55  decide  0  [wait, 4 lines]
+  V116 gap   3.2 h  spend 42  decide  0  [wait, 0 lines]
+  V117 gap   9.2 h  spend 54  decide  0  [wait, 2 lines]
+  V118 gap   4.2 h  spend 42  decide  1  [wait, 2 lines]
+  V119 gap   3.2 h  spend 41  decide  0  [wait, 2 lines]
+  V120 gap   9.2 h  spend 42  decide  0  [wait, 0 lines]
+  V121 gap   4.2 h  spend 42  decide  0  [wait, 0 lines]
+  V122 gap   3.1 h  spend 55  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 277, decide 1; 8h+: 3 returns, spend 137, decide 2
+  after a new card: V115 far_snares decide 0 0; V118 sit_names decide 1 0; first 2 visits after one: 4 visits, decide 1 (0.25 a visit); every visit: 9 visits, decide 3 (0.33 a visit)
+  cap loss at the end, away 8 h: charwood 100%, cleared 100%, dry_wood 52%, roots 94%, stakes 100%, stones 66%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 100%, cleared 100%, dry_wood 38%, roots 94%, stakes 100%, stones 64%, windbreak 100%, wraps_sewn 100%

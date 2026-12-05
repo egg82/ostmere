@@ -14,8 +14,10 @@ _STOPPED = -1
 def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) -> list[g.Goal]:
     """Every store, card and skill an open story beat waits on that is in play, at its lowest target, in content order;
     a require on an unlock waits on what the earliest trigger giving it waits on. Then one clock: the first stopped one
-    (the player can start it: a dry store it waits on, or a store no standing action moves) ahead of any running
-    clock, else the soonest with a time, with the unlocked stores that keep each clock landing then moving.
+    (the player can start it: a standing action that moves its store is unlocked, and that store is still, or a store
+    that keeps it moving is dry) ahead of any running
+    clock, else the soonest with a time, with the unlocked stores that keep each clock landing then moving (for a
+    stopped clock, only the dry ones: the wait line names its first feed as the store it ran out of).
     Open: unfired, with each require held or given by an unfired trigger (engine pending)."""
     pend = {str(p.trigger): p for p in e.pending(save, rules, defs.keys())}
     givers = _givers(rules, pend)
@@ -30,7 +32,7 @@ def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) 
             continue
         for d, at, held in _parts(t, p, givers, defs):
             if d.kind == "clock":
-                clocks += [(at, d)] if at is not None else [(_STOPPED, d)] if stopped(save, rules, d, held) else []
+                clocks += [(at, d)] if at is not None else [(_STOPPED, d)] if stopped(save, rules, v, d, held) else []
             elif _shown(d, in_play, skills):
                 held = work.get((d.kind, d.subject))
                 work[(d.kind, d.subject)] = d if held is None or d.target < held.target else held
@@ -38,7 +40,8 @@ def goals(save: e.Save, rules: e.Rules, v: e.View, defs: Mapping[str, GoalDef]) 
     if not clocks:
         return out
     at = min(x[0] for x in clocks)
-    fed = dict.fromkeys(s for t, d in clocks if t == at for s in d.fed_by if s in shown)
+    fed = dict.fromkeys(s for t, d in clocks if t == at for s in d.fed_by
+                        if s in shown and (at != _STOPPED or _dry(save, rules, s)))
     counted = next((d for t, d in clocks if t == at and d.count is not None), None)
     return out + [g.Goal(kind=g.GoalKind.CLOCK, store=None if counted is None else counted.count, card=None, skill=None,
                          target=0 if counted is None else counted.target,
@@ -50,10 +53,16 @@ def _segment(save: e.Save, rules: e.Rules, store: str) -> g.Segment:
     return convert.segment(e.segment(save, rules, e.StoreId(store)))
 
 
-def stopped(save: e.Save, rules: e.Rules, d: GoalDef, held: bool) -> bool:
-    """A clock with no time is stopped, not unstarted, when a store that keeps it moving is dry, or when it waits on a
-    store and nothing but that store stands in its way (`held`)."""
-    return (d.on_store and held) or any(e.segment(save, rules, e.StoreId(s)).start_value == 0 for s in d.fed_by)
+def stopped(save: e.Save, rules: e.Rules, v: e.View, d: GoalDef, held: bool) -> bool:
+    """A clock with no time is stopped, not unstarted, when a standing action moving its store is unlocked (`v`) and a
+    store that keeps it moving is dry, or nothing but that store stands in its way (`held`). With every mover locked it
+    waits on the story."""
+    unlocked = any(str(b.action) in d.movers for b in v.standing)
+    return unlocked and ((d.on_store and held) or any(_dry(save, rules, s) for s in d.fed_by))
+
+
+def _dry(save: e.Save, rules: e.Rules, store: str) -> bool:
+    return e.segment(save, rules, e.StoreId(store)).start_value == 0
 
 
 def _parts(t: e.TriggerDef, p: e.Pending, givers: Mapping[e.Unlock, list[e.Pending]],

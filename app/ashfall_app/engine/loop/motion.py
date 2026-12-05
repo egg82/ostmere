@@ -1,7 +1,6 @@
 """The segment a store moves along from save.time: its saved Segment, plus the work of the cards whose lumps move it
 (design/cards/cards.txt, "Rate form"). Above rates in the import order: the flow part is read from the rates, never from the
 saved rate, which a save written before lumps were paid by work rounded with its lumps in."""
-from ..cards.counts import work_segment
 from ..core.ids import StoreId
 from ..cards.lumps import lump_terms, motion, moving_lumps
 from ..core.memo import SaveMemo
@@ -31,11 +30,12 @@ def keep_segments(save: Save, rules: Rules, found: dict[StoreId, Segment]) -> No
 def _segments(save: Save, rules: Rules) -> dict[StoreId, Segment]:
     found: dict[StoreId, Segment] = {}
     terms = lump_terms(save, rules)
+    rising = {cs.card: cs.work for cs in save.cards if cs.work.rate > 0}
     for st in save.stores:
         if st.store in found:
             continue
         held = st.segment.rate == 0 and st.segment.limit is None
-        den, lumps = (1, ()) if held else moving_lumps(terms.of(st.store), lambda c: work_segment(save, c))
+        den, lumps = (1, ()) if held else moving_lumps(terms.of(st.store), rising)
         flow = flow_net(save, rules, running(save, rules), st.store) if lumps else 0
         found[st.store] = motion(st.segment, flow, den, lumps)
     return found

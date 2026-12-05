@@ -1,14 +1,14 @@
 chapter thirtyseven: 9 visits on typical
-  V157 gap   4.2 h  spend 47  decide  0  [wait, 4 lines]
-  V158 gap   3.2 h  spend 35  decide  0
-  V159 gap   9.2 h  spend 35  decide  2
-  V160 gap   4.2 h  spend 35  decide  0  [wait, 3 lines]
+  V157 gap   4.2 h  spend 48  decide  0  [wait, 4 lines]
+  V158 gap   3.2 h  spend 35  decide  2
+  V159 gap   9.2 h  spend 48  decide  2  [wait, 6 lines]
+  V160 gap   4.2 h  spend 48  decide  0  [wait, 2 lines]
   V161 gap   3.2 h  spend 35  decide  0
-  V162 gap   9.2 h  spend 69  decide  3
-  V163 gap   4.2 h  spend 69  decide  1
-  V164 gap   3.2 h  spend 70  decide  0
-  V165 gap   9.2 h  spend 70  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 291, decide 1; 8h+: 3 returns, spend 174, decide 5
-  after a new card: V157 walk_seams decide 0 0; V159 dig_ore decide 2 0; V160 lift_bell decide 0 0; V162 bank_post, hang_torch, jump_colony decide 3 1; V163 pit_cover decide 1 0; V165 forge_pipe decide 0; first 2 visits after one: 9 visits, decide 6 (0.67 a visit); every visit: 9 visits, decide 6 (0.67 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 74%, cleared 100%, ore 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 67%, cleared 96%, ore 100%, roots 95%, stakes 100%, stones 0%, windbreak 100%, wraps_sewn 100%
+  V162 gap   9.2 h  spend 82  decide  3
+  V163 gap   4.2 h  spend 70  decide  0  [wait, 2 lines]
+  V164 gap   3.2 h  spend 69  decide  0  [wait, 2 lines]
+  V165 gap   9.2 h  spend 83  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 305, decide 2; 8h+: 3 returns, spend 213, decide 5
+  after a new card: V157 walk_seams decide 0 2; V159 dig_ore decide 2 0; V160 lift_bell decide 0 0; V162 bank_post, hang_torch, jump_colony decide 3 0; V163 pit_cover decide 0 0; V165 forge_pipe decide 0; first 2 visits after one: 9 visits, decide 7 (0.78 a visit); every visit: 9 visits, decide 7 (0.78 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 73%, cleared 100%, ore 100%, roots 96%, stakes 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 66%, cleared 96%, ore 100%, roots 95%, stakes 100%, stones 3%, windbreak 100%, wraps_sewn 100%

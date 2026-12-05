@@ -2,7 +2,7 @@
 
 rebuild runs only at event instants and after decisions; between events shift is exact because rates are constant.
 """
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 
 from ..cards.cards import CardDef, CardState
@@ -53,11 +53,12 @@ def rebuild(save: Save, rules: Rules) -> Save:
     work = {cs.card: cs.work for cs in cards}
     rest = Segment(save.time, 0, 0)
     terms = lump_terms(save, rules)
-    moved = lump_stores(rules, (c for c, seg in work.items() if seg.rate > 0))
+    rising = {c: seg for c, seg in work.items() if seg.rate > 0}
+    moved = lump_stores(rules, rising)
     cap = cap_reader(save, rules)
     motions = {d.id: _store_motion(save, rules, d, values[d.id], rates.flows[d.id],
                                    terms.of(d.id) if d.id in moved else NO_TERMS,
-                                   lambda c: work.get(c, rest), cap)
+                                   lambda c: work.get(c, rest), cap, rising)
                for d in rules.stores}
     stores = tuple(StoreState(d.id, _plain(motions[d.id])) for d in rules.stores)
     skills = tuple(SkillState(st.skill, _xp_segment(save, rules, st, rates.xp.get(st.skill, 0)), st.phase)
@@ -74,8 +75,10 @@ def store_rate(save: Save, rules: Rules, store: StoreId) -> int:
     now = running(save, rules)
     v = next(st.segment.start_value for st in save.stores if st.store == store)
     terms = lump_terms(save, rules).of(store)
+    work = {c: _card_work(save, rules, now, c) for c, _ in terms[1]}
+    rising = {c: seg for c, seg in work.items() if seg.rate > 0}
     return _store_motion(save, rules, index(rules).stores[store], v, flow_net(save, rules, now, store), terms,
-                         lambda c: _card_work(save, rules, now, c), cap_reader(save, rules)).rate
+                         work.__getitem__, cap_reader(save, rules), rising).rate
 
 
 def _card_work(save: Save, rules: Rules, now: Running, card: CardId) -> Segment:
@@ -130,10 +133,12 @@ def _moved(seg: Segment, t: int) -> Segment:
 
 
 def _store_motion(save: Save, rules: Rules, d: StoreDef, v: int, flow: int, terms: Terms,
-                  work: Callable[[CardId], Segment], cap: Callable[[StoreId], int]) -> Segment:
-    """_store_segment of the store's `terms` moving under `work`; a store with no flow and no lump line is still, and so
-    is one at 0 whose drains are forgiven (design/cards/drains.txt, "DRAINS")."""
-    moving = moving_lumps(terms, work) if terms[1] else (terms[0], ())
+                  work: Callable[[CardId], Segment], cap: Callable[[StoreId], int],
+                  rising: Mapping[CardId, Segment]) -> Segment:
+    """_store_segment of the store's `terms` moving under `work`, `rising` being the cards whose work rises; a store
+    with no flow and no lump line is still, and so is one at 0 whose drains are forgiven (design/cards/drains.txt,
+    "DRAINS")."""
+    moving = moving_lumps(terms, rising) if terms[1] else (terms[0], ())
     if (flow == 0 and not moving[1]) or (v == 0 and forgiven(rules, d.id, flow, terms, work)):
         return Segment(save.time, v, 0)
     return _store_segment(save, d, v, flow, moving, cap(d.id))
