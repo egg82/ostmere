@@ -6,8 +6,10 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.engine import (
-    AfterTime, Amount, CardDef, CardId, LaneDef, LaneId, Order, Rules, Save, SetOrders, TapCard, Unlock, UnlockKind, decide,
+    BP, AfterTime, Amount, CardDef, CardId, CardShare, LaneDef, LaneId, Mix, MixId, Order, Rules, Save, SaveMix, SetOrders,
+    SwitchMix, TapCard, Unlock, UnlockKind, advance, decide,
 )
+from ashfall_app.engine.read.view import ledger
 from tests.banked.chapter import CHAPTER, GATHER, HOUR, RATE, WOOD, rules
 from tests.banked.play import play, route
 from tests.dayone.player import sinks
@@ -80,3 +82,15 @@ def test_a_standing_tap_on_another_lane_that_takes_the_supply_shrinks_the_tuned_
     beside = sinks.tuned_share(r, ordered, trip)
     assert sinks.standing_draw(r, sinks.preview_base(r, ordered), trip) > 0
     assert beside < alone, (alone, beside)
+
+
+def test_a_line_the_preview_shows_starved_does_not_hold(at: tuple[Save, Trip]):
+    """The trip alone in the mix drinks the wood dry and pauses on it: the preview's wood line nets 0 at any share, as
+    its taker is paused, and shows starved. That is a red line to the player, so no share above the floor holds."""
+    save, trip = at
+    r = rules()
+    alone = Mix(MixId("alone"), (CardShare(trip.card, BP),))
+    dry = advance(decide(decide(save, r, save.time, SaveMix(alone)), r, save.time, SwitchMix(alone.id)), r, save.time + 4 * H)
+    line = next(ln for ln in ledger(dry, r) if ln.store == WOOD)
+    assert line.starved and line.net_per_hour == 0, line
+    assert fresh(dry, trip, trip.share_bp) == STEP

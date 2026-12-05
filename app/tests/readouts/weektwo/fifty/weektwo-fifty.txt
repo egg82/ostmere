@@ -1,10 +1,10 @@
 chapter fifty: 5 visits on typical
   V213 gap   9.2 h  spend 54  decide  0
   V214 gap   4.2 h  spend 66  decide  2
-  V215 gap   3.2 h  spend 56  decide  2
-  V216 gap   9.2 h  spend 54  decide  1
+  V215 gap   3.2 h  spend 56  decide  1
+  V216 gap   9.2 h  spend 53  decide  1
   V217 gap   4.2 h  spend 54  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 176, decide 4; 8h+: 2 returns, spend 108, decide 1
-  after a new card: V215 door_sacking, snare_line decide 2 1; V216 walk_the_line decide 1 0; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 5 visits, decide 5 (1.00 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, iron 100%, roots 95%, stakes 100%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, iron 100%, roots 95%, stakes 100%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 176, decide 3; 8h+: 2 returns, spend 107, decide 1
+  after a new card: V215 door_sacking, snare_line decide 1 1; V216 walk_the_line decide 1 0; first 2 visits after one: 3 visits, decide 2 (0.67 a visit); every visit: 5 visits, decide 4 (0.80 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, iron 100%, roots 97%, stakes 100%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, iron 100%, roots 97%, stakes 100%, tallow 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
