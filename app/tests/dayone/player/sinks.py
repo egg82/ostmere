@@ -295,24 +295,29 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     read is of the running mix, whose other cards' parts the edit may change), or its own share while its supply is full or arrives in bursts and no
     other trip takes it (spilling, bursty, shared), when that is
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
-    trip's share in the same save."""
+    trip's share in the same save. A line one trip's read turned is read for no other trip in that save: each read
+    takes up the line's whole fall alone, so two trips turned off one ledger overshoot together and the next look
+    reads them back the other way."""
     cards = {c.card: c for c in v.cards}
     out = list[Verb]()
     for verb in verbs:
         if isinstance(verb, SaveMix) and not str(verb.mix.id).startswith(("town:", "reserve_", "cap_")):
+            turned = set[StoreId]()
             for trip in trips:
                 card = cards.get(trip.card)
                 now = next((c.share_bp for c in verb.mix.components if isinstance(c, CardShare) and c.card == trip.card), None)
                 if card is None or now is None or not 0 < now < BP:
                     continue
+                lines = frozenset[StoreId]()
                 if (spilling(v, rules, save, trip) or bursty(rules, save, trip)) and not shared(rules, trip, trips):
                     share = trip.share_bp
-                elif card.by is RunBy.MIX:
+                elif card.by is RunBy.MIX and not (lines := watched(rules, save, trip)) & turned:
                     share = tuned_share(rules, save, trip, verb.mix, read_share(v, rules, save, trip, now))
                 else:
                     continue
                 if abs(share - now) >= RETUNE_BP:
                     verb = SaveMix(with_share(verb.mix, trip.card, share))
+                    turned |= lines
         out.append(verb)
     return tuple(out)
 
