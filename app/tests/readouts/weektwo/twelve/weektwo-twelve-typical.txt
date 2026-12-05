@@ -1,4 +1,4 @@
-beats typical (pace_scale 1): B12 day 11.69, target_day 13
+beats typical (pace_scale 1): B12 day 11.72, target_day 13
   away V50->V51: 1 ['trigger t_bear_sign']
   away V51->V52: 1 ['trigger t_b12']
   away V52->V53: 0 []
@@ -14,9 +14,9 @@ days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
   1      11       5       0       5       0      29       3     53
   2      20       6       2       2       0      12       5     47
-  3      13       1       0       0       0       2       2     18
-  4       8       0       1       0       0       0       1     10
-  5      22       4       0       0       0      56       2     84
-  6      23       6       1       2       0       8       3     43
-  7       4       2       0       0       0      11       1     18
-bloom at the end of day eleven 1528.8, of day twelve 1297.3
+  3      13       1       0       0       0       2       3     19
+  4       7       0       0       0       0       0       2      9
+  5      23       4       0       0       0      56       1     84
+  6      24       6       1       2       0       9       4     46
+  7       3       2       0       0       0      10       1     16
+bloom at the end of day eleven 1544.7, of day twelve 1302.5

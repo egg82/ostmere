@@ -336,7 +336,7 @@ upside_of = "pot_stew"
 variant_of = "stew"
 work_s = 20
 skill = "cooking"
-xp_per_hour = 36
+xp_per_hour = 900
 requires = [{ test = "at_least", subject_kind = "card_count", id = "clay_hearth", value = 1 }]
 inputs = [{ store = "roots", items = 4 }, { store = "smoked", items = 1 }]
 outcome = { stores = [{ store = "stew", items = 2 }] }
