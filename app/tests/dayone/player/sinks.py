@@ -300,14 +300,16 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     read is of the running mix, whose other cards' parts the edit may change), or its own share while its supply is full or arrives in bursts and no
     other trip takes it (spilling, bursty, shared), when that is
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
-    trip's share in the same save. A retune of the trips (Tuned) is left as it is: each trip's read here is of the view
-    before the edit, so two trips drinking one falling store would each be cut for the whole fall."""
+    trip's share in the same save. A card the edit adds to the mix keeps the share the edit gives it: the player who
+    has just typed it reads it back as typed. A retune of the trips (Tuned) is left as it is: each trip's read here is
+    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall."""
     if isinstance(verbs, Tuned):
         return verbs
     cards = {c.card: c for c in v.cards}
     out = list[Verb]()
     for verb in verbs:
         if isinstance(verb, SaveMix) and not str(verb.mix.id).startswith(("town:", "reserve_", "cap_")):
+            added = edit_adds(save, verb.mix)
             for trip in trips:
                 card = cards.get(trip.card)
                 now = next((c.share_bp for c in verb.mix.components if isinstance(c, CardShare) and c.card == trip.card), None)
@@ -320,17 +322,29 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
                 else:
                     continue
                 if abs(share - now) >= RETUNE_BP:
-                    verb = SaveMix(with_share(verb.mix, trip.card, share))
+                    verb = SaveMix(with_share(verb.mix, trip.card, share, added - {trip.card}))
         out.append(verb)
     return tuple(out)
 
 
-def with_share(mix: Mix, card: CardId, share: int) -> Mix:
-    """`mix` with `card` at `share`, the other cards scaled to leave it."""
-    rest = without(mix, frozenset({card}), mix.id)
-    scaled = tuple(CardShare(c.card, c.share_bp * (BP - share) // BP) for c in (rest.components if rest else ())
+def edit_adds(save: Save, mix: Mix) -> frozenset[CardId]:
+    """The cards `mix` holds that the mix it was edited from (its saved self, or the active mix for a new one) lacks."""
+    base = next((m for m in save.mixes if m.id == mix.id), None) or next((m for m in save.mixes if m.id == save.active), None)
+    before = {c.card for c in (base.components if base else ()) if isinstance(c, CardShare)}
+    return frozenset(c.card for c in mix.components if isinstance(c, CardShare) and c.card not in before)
+
+
+def with_share(mix: Mix, card: CardId, share: int, kept: frozenset[CardId] = frozenset()) -> Mix:
+    """`mix` with `card` at `share`, the `kept` cards at theirs where they leave room, and the other cards scaled to
+    leave them."""
+    held = tuple(c for c in mix.components if isinstance(c, CardShare) and c.card in kept and c.card != card)
+    if share + sum(c.share_bp for c in held) >= BP:
+        held, kept = (), frozenset[CardId]()
+    room = BP - share - sum(c.share_bp for c in held)
+    rest = without(mix, frozenset({card}) | kept, mix.id)
+    scaled = tuple(CardShare(c.card, c.share_bp * room // BP) for c in (rest.components if rest else ())
                    if isinstance(c, CardShare))
-    return Mix(mix.id, (*scaled, CardShare(card, share)), mix.layer)
+    return Mix(mix.id, (*scaled, *held, CardShare(card, share)), mix.layer)
 
 
 
