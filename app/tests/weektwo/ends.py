@@ -21,6 +21,7 @@ import os
 import pickle
 import random
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -144,10 +145,20 @@ def readings_json(found: dict[tuple[str, int], bool]) -> str:
 class _Out(pickle.Pickler):
     def __init__(self, f: io.BytesIO, rules: Rules, laters: object) -> None:
         super().__init__(f, protocol=5)
-        self.rules, self.laters = rules, laters
+        self.persistent_id = _references(rules, laters)
 
-    def persistent_id(self, obj: object) -> str | None:
-        return "rules" if obj is self.rules else "laters" if obj is self.laters and obj is not None else None
+
+def _references(rules: Rules, laters: object) -> Callable[[object], str | None]:
+    """The persistent id of `rules`, and of `laters` when it is not None; None for any other object. A closure, not a
+    method reading the pickler's attributes: the pickler calls it on every object it meets, over a hundred million
+    times on a late chapter's end."""
+    def reference(obj: object) -> str | None:
+        if obj is rules:
+            return "rules"
+        if obj is laters and laters is not None:
+            return "laters"
+        return None
+    return reference
 
 
 class _In(pickle.Unpickler):
