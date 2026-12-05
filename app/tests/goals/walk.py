@@ -196,7 +196,7 @@ def _starts(o: Opening, rules: Rules) -> _Starts:
 def _unseen(d: GoalDef, at: int | None, held: bool, m: _Moment) -> bool:
     """Nothing could have shown its own wait at this moment (module docstring)."""
     if d.kind == "clock":
-        return at is None and not stopped(m.save, m.rules, d, held)
+        return at is None and not stopped(m.save, m.rules, m.view, d, held)
     if d.kind == "card":
         return d.subject not in {str(c.card) for c in m.view.cards}
     if d.kind == "fight":

@@ -34,7 +34,10 @@ class GoalDef:
     """A fight's: the lost tally store the card's fight adds to."""
     on_store: bool = False
     """A clock's: it waits on a store the player's setup moves (a standing action), not on the story's own time; with
-    every require held and no time, it is stopped and the player can start it."""
+    every require held and no time, it is stopped and the player can start it, once one of `movers` is unlocked."""
+    movers: tuple[str, ...] = ()
+    """A clock on a store's: the standing actions that move that store. While none is unlocked the clock waits on the
+    story, not on the player."""
 
 
 def goal_defs(o: "Opening", rules: Rules) -> dict[str, GoalDef]:
@@ -71,6 +74,10 @@ def _fed_by(o: "Opening", store: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(s for a in moving for s in _costs(a) if s != store))
 
 
+def _movers(o: "Opening", store: str) -> tuple[str, ...]:
+    return tuple(a.id for a in o.standing if store in moved_by(a))
+
+
 def moved_by(a: "StandingEntry") -> set[str]:
     """The stores a standing action's lines move: its flows, and its fight's tallies, wounds and losses."""
     f = a.fight
@@ -105,6 +112,7 @@ def _goal(o: "Opening", t: TriggerDef, clocks: frozenset[str], camp: str | None,
     if isinstance(w, AtMost) or s.store in clocks:
         store = str(s.store)
         if isinstance(w, AtLeast) and store in stated:
-            return GoalDef("clock", None, w.value, fed_by=_fed_by(o, store), count=store, on_store=True)
-        return GoalDef("clock", None, 0, fed_by=_fed_by(o, store), on_store=True)
+            return GoalDef("clock", None, w.value, fed_by=_fed_by(o, store), count=store, on_store=True,
+                           movers=_movers(o, store))
+        return GoalDef("clock", None, 0, fed_by=_fed_by(o, store), on_store=True, movers=_movers(o, store))
     return GoalDef("store", str(s.store), w.value, tuple(made_by(o, str(s.store))))
