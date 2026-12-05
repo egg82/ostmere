@@ -192,16 +192,23 @@ def test_an_end_that_could_not_grow_by_growth_within_the_lone_limit_is_played_in
             assert cost * saves_plan.GROWTH <= room, (link.part, c, cost)
 
 
-def test_measured_pieces_set_the_pieces_and_one_too_dear_adds_a_piece():
+def test_measured_pieces_set_the_pieces_and_one_too_dear_adds_a_piece_shaped_like_them():
+    """A piece is an even share of game time, so more pieces than were measured take the measured shape (even within each
+    measured share), not an even split of the cost: a dear second half stays dear. The figures are worked for room 835."""
     table = saves_plan.load()
     over = int(table["job_overhead_s"])
     room = saves_plan.LONE_MAX_S - over - saves_plan.LINK_LOAD_S
+    assert room == 835
     grown = copy.deepcopy(table)
-    grown["ends"]["typical"]["eight"] = room
-    grown["pieces"] = {"typical": {"eight": {"of": 2, "s": [10, room - 10]}}}
-    assert saves_plan.piece_costs(grown, "typical", "eight", over) == [-(-room // 3)] * 3
-    grown["pieces"]["typical"]["eight"]["s"] = [room // 2, room // 2]
+    grown["ends"]["typical"]["eight"] = 2 * (room // 2)
+    grown["pieces"] = {"typical": {"eight": {"of": 2, "s": [room // 2, room // 2]}}}
     assert saves_plan.piece_costs(grown, "typical", "eight", over) == [room // 2, room // 2]
+    grown["ends"]["typical"]["eight"] = room
+    grown["pieces"]["typical"]["eight"]["s"] = [10, room - 10]
+    assert saves_plan.piece_costs(grown, "typical", "eight", over) == [7, 279, 550]
+    grown["ends"]["typical"]["eight"] = 800
+    grown["pieces"]["typical"]["eight"]["s"] = [100, 300]
+    assert saves_plan.piece_costs(grown, "typical", "eight", over) == [134, 267, 400], "scaled to an end dearer than its pieces"
 
 
 def test_a_link_starts_from_the_link_before_and_every_rank_has_a_leg():
