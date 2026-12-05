@@ -121,22 +121,16 @@ def line_drawn(v: View, line: LedgerLine, kept: frozenset[str] = frozenset()) ->
 
 def mix_trip(v: View, rules: Rules, save: Save, trip: Trip, kept: frozenset[str] = frozenset()) -> Move | None:
     """The trip, once shown, added to the active mix, the mix's other cards scaled to leave it: at the share the
-    ledger shows its inputs holding at (tuned_share; its own share for a supply that arrives in bursts, bursty), or, while a tap holds the hands and the mix's rates do not show,
-    at its own share until they do (retune_trip). It waits while the supply's line is not drawn (`kept`: the lines the
-    page already keeps), since the page offers the trip on that line."""
+    preview shows its inputs holding at (tuned_share; its own share for a supply that arrives in bursts, bursty), which
+    shows the mix's rates whatever tap holds the hands (contract/goals/store-rows.txt, "a tap of the hands set aside").
+    It waits while the supply's line is not drawn (`kept`: the lines the page already keeps), since the page offers the
+    trip on that line."""
     line = next((ln for ln in v.ledger if ln.store == trip.supply), None)
     if trip.card not in {c.card for c in v.cards} or line is None or not line_drawn(v, line, kept) or in_mix(save, trip):
         return None   # waits: the page draws no line to offer the trip on yet
-    if lane_free(v, "hands"):
-        share = trip.share_bp if bursty(rules, save, trip) else tuned_share(rules, save, trip)
-        mixed = trip_mix(save, trip, share, MixId(f"{trip.card}_{trip.supply}_mixed"))
-    else:
-        mixed = trip_mix(save, trip, trip.share_bp, untuned_id(trip))
+    share = trip.share_bp if bursty(rules, save, trip) else tuned_share(rules, save, trip)
+    mixed = trip_mix(save, trip, share, MixId(f"{trip.card}_{trip.supply}_mixed"))
     return "decision", (SaveMix(mixed), SwitchMix(mixed.id))
-
-
-def untuned_id(trip: Trip) -> MixId:
-    return MixId(f"{trip.card}_{trip.supply}_untuned")
 
 
 Marks = dict[CardId, tuple[str, int]]
@@ -147,8 +141,7 @@ RULE_LOW, RAISED = "rule_low", "raised"
 
 
 def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> Move | None:
-    """With the hands free, the trip's share set again from the page's preview (tuned_share): once its rates show,
-    when it was mixed under a tap, once it has paused or starved its supply's line (its own share, for a supply that
+    """With the hands free, the trip's share set again from the page's preview (tuned_share): once it has paused or starved its supply's line (its own share, for a supply that
     arrives in bursts: bursty), or once it runs down a store one of the player's hands rules keeps (fights_a_rule),
     which stops the mix to refill it. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
     rule has let go (rule_let_go); a share raised so is not turned down again until the rule has come on once more, a
@@ -172,17 +165,14 @@ def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> 
         if mark == RAISED:
             return None
         fight = fights_a_rule(v, rules, save, trip)
-        if save.active != untuned_id(trip) and not paused_dry(rules, save, trip.card) and not line.starved and not fight \
-                and not outdrawn(save, trip, line):
+        if not paused_dry(rules, save, trip.card) and not line.starved and not fight and not outdrawn(save, trip, line):
             return None
         share = trip.share_bp if not fight and bursty(rules, save, trip) else tuned_share(rules, save, trip)
-        if save.active != untuned_id(trip) and abs(share - now) < TUNE_STEP_BP:
+        if abs(share - now) < TUNE_STEP_BP:
             return None   # already there, give or take what scaling the mix for another card left
         if fight:
             marks[trip.card] = (RULE_LOW, 0)
-    mix_id = MixId(f"{trip.card}_{trip.supply}_mixed") if save.active == untuned_id(trip) else save.active
-    mixed = trip_mix(save, trip, share, mix_id)
-    return "decision", ((SaveMix(mixed),) if mix_id == save.active else (SaveMix(mixed), SwitchMix(mix_id)))
+    return "decision", (SaveMix(trip_mix(save, trip, share, save.active)),)
 
 
 def outdrawn(save: Save, trip: Trip, line: LedgerLine) -> bool:
