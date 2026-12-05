@@ -36,7 +36,8 @@ class Goal(BaseModel):
     """When the clock lands if nothing changes the segments; null unless kind is clock, or the clock waits on a dry
     store of `feeds`. It holds until next_event_at."""
     feeds: list[str]
-    """A clock's: the stores whose running dry pauses it, whose lines the page marks; empty otherwise."""
+    """A clock's: the stores whose running dry pauses it, whose lines the page marks; a stopped clock's, only those that
+    are dry; empty otherwise."""
     stopped: bool
     """A clock with no time the player can start: a dry store of `feeds`, or a store no standing action moves. The wait
     line serves it ahead of a running clock, which the player cannot shorten; false otherwise."""
