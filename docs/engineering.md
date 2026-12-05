@@ -311,8 +311,10 @@ suite still runs in seconds.
   (`chapter_saves.boundary`, from the target days of the chapter's first and stop beats), leaves its state under
   `pieces/` for the next link, and the next goes on from that state without re-entering a visit (`play_rest`). The end
   equals the chapter played whole by value (`ends.differs`, what a recheck compares), not byte for byte: equal objects
-  the whole play shares are separate copies after the state's round trip. The pieces are split evenly until a full run
-  measures them (`pieces` in the table), then by their measured cost; `publish-ends` drops `pieces/` before the cache
+  the whole play shares are separate copies after the state's round trip. The pieces are costed evenly until a full run
+  measures them (`pieces` in the table), then in the measured shape: cost does not fall evenly over game time (one end's
+  second half cost 2.2 times its first), so more pieces than were measured are costed as even within each measured share
+  (`saves_plan.spread`), never as an even split of the end; `publish-ends` drops `pieces/` before the cache
   is saved. Chapters pack in order into a job until
   its predicted time would pass the 30-minute cap less 18 minutes of margin (`CAP_MIN`, `MARGIN_MIN`), so a new chapter
   re-splits the parts with no list to edit; a job of one chapter (or one reading span), which no packing can shrink, may pass that

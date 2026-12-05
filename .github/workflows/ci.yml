@@ -516,18 +516,34 @@ jobs:
       rank28: ${{ steps.plan.outputs.rank28 }}
       rank29: ${{ steps.plan.outputs.rank29 }}
       rank30: ${{ steps.plan.outputs.rank30 }}
+      rank31: ${{ steps.plan.outputs.rank31 }}
+      rank32: ${{ steps.plan.outputs.rank32 }}
+      rank33: ${{ steps.plan.outputs.rank33 }}
+      rank34: ${{ steps.plan.outputs.rank34 }}
+      rank35: ${{ steps.plan.outputs.rank35 }}
+      rank36: ${{ steps.plan.outputs.rank36 }}
+      rank37: ${{ steps.plan.outputs.rank37 }}
+      rank38: ${{ steps.plan.outputs.rank38 }}
+      rank39: ${{ steps.plan.outputs.rank39 }}
+      rank40: ${{ steps.plan.outputs.rank40 }}
+      rank41: ${{ steps.plan.outputs.rank41 }}
+      rank42: ${{ steps.plan.outputs.rank42 }}
+      rank43: ${{ steps.plan.outputs.rank43 }}
+      rank44: ${{ steps.plan.outputs.rank44 }}
+      rank45: ${{ steps.plan.outputs.rank45 }}
+      rank46: ${{ steps.plan.outputs.rank46 }}
       after3: ${{ steps.plan.outputs.after3 }}
       after6: ${{ steps.plan.outputs.after6 }}
       after9: ${{ steps.plan.outputs.after9 }}
       after12: ${{ steps.plan.outputs.after12 }}
       after15: ${{ steps.plan.outputs.after15 }}
-      after30: ${{ steps.plan.outputs.after30 }}
+      after46: ${{ steps.plan.outputs.after46 }}
       weektwo3: ${{ steps.plan.outputs.weektwo3 }}
       weektwo6: ${{ steps.plan.outputs.weektwo6 }}
       weektwo9: ${{ steps.plan.outputs.weektwo9 }}
       weektwo12: ${{ steps.plan.outputs.weektwo12 }}
       weektwo15: ${{ steps.plan.outputs.weektwo15 }}
-      weektwo30: ${{ steps.plan.outputs.weektwo30 }}
+      weektwo46: ${{ steps.plan.outputs.weektwo46 }}
       weektwo_unread: ${{ steps.plan.outputs.weektwo_unread }}
       readings_unread: ${{ steps.plan.outputs.readings_unread }}
     steps:
@@ -1059,6 +1075,246 @@ jobs:
       AFTER: ${{ matrix.after }}
     steps: *chapter-saves-steps
 
+  chapter-saves-link-31:
+    needs: [saves-plan, chapter-saves-link-30]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank31) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-32:
+    needs: [saves-plan, chapter-saves-link-31]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank32) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-33:
+    needs: [saves-plan, chapter-saves-link-32]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank33) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-34:
+    needs: [saves-plan, chapter-saves-link-33]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank34) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-35:
+    needs: [saves-plan, chapter-saves-link-34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank35) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-36:
+    needs: [saves-plan, chapter-saves-link-35]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank36) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-37:
+    needs: [saves-plan, chapter-saves-link-36]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank37) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-38:
+    needs: [saves-plan, chapter-saves-link-37]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank38) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-39:
+    needs: [saves-plan, chapter-saves-link-38]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank39) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-40:
+    needs: [saves-plan, chapter-saves-link-39]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank40) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-41:
+    needs: [saves-plan, chapter-saves-link-40]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank41) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-42:
+    needs: [saves-plan, chapter-saves-link-41]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank42) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-43:
+    needs: [saves-plan, chapter-saves-link-42]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank43) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-44:
+    needs: [saves-plan, chapter-saves-link-43]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank44) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-45:
+    needs: [saves-plan, chapter-saves-link-44]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank45) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
+  chapter-saves-link-46:
+    needs: [saves-plan, chapter-saves-link-45]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.saves-plan.outputs.rank46) }}
+    env:
+      ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
+      PART: ${{ matrix.part }}
+      NAMES: ${{ matrix.names }}
+      AFTER: ${{ matrix.after }}
+    steps: *chapter-saves-steps
+
   # Typical's rebased saves and heavy-step readings (planned by tools/saves_plan.py), each part read from typical's saved
   # ends, so a part pays for its own steps and not for replaying typical's play to reach them. In groups by the rank whose
   # link writes the ends a part reads (saves_plan.GATES, `groups`): `chapter-saves-after-k` needs `chapter-saves-link-k`,
@@ -1167,15 +1423,15 @@ jobs:
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
     steps: *after-steps
 
-  chapter-saves-after-30:
-    needs: [saves-plan, chapter-saves-link-30]
+  chapter-saves-after-46:
+    needs: [saves-plan, chapter-saves-link-46]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 17
       matrix:
-        part: ${{ fromJSON(needs.saves-plan.outputs.after30) }}
+        part: ${{ fromJSON(needs.saves-plan.outputs.after46) }}
     env:
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
     steps: *after-steps
@@ -1240,7 +1496,7 @@ jobs:
   # one artifact, `chapter-saves-unread`, kept a week for the design to read and for the jobs after it; fails if any is
   # missing.
   chapter-saves-unread:
-    needs: [chapter-saves-link-30]
+    needs: [chapter-saves-link-46]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -1370,7 +1626,7 @@ jobs:
   # The saved chain's first link (tests/weekone_saved): week one's saved ends equal the plays week one's job made,
   # compared on the same play, not a replay; plays nothing, so it runs the moment both jobs are done.
   playthrough-week-one-saved:
-    needs: [chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-30, chapter-saves-readings-unread, chapter-saves-link-30, playthrough-week-one]
+    needs: [chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-46, chapter-saves-readings-unread, chapter-saves-link-46, playthrough-week-one]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -1553,15 +1809,15 @@ jobs:
       WEEKTWO_SHARD: ${{ matrix.shard }}
     steps: *week-two-steps
 
-  playthrough-week-two-30:
-    needs: [saves-plan, shards-cover, chapter-saves, chapter-saves-link-30, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-30]
+  playthrough-week-two-46:
+    needs: [saves-plan, shards-cover, chapter-saves, chapter-saves-link-46, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-46]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 17
       matrix:
-        shard: ${{ fromJSON(needs.saves-plan.outputs.weektwo30) }}
+        shard: ${{ fromJSON(needs.saves-plan.outputs.weektwo46) }}
     env:
       READOUTS_OUT: ${{ github.workspace }}/readouts-new
       ASHFALL_SAVES_ROOT: ${{ github.workspace }}/chapter-saves
@@ -1570,7 +1826,7 @@ jobs:
     steps: *week-two-steps
 
   playthrough-week-two-unread:
-    needs: [saves-plan, shards-cover, chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-30, chapter-saves-readings-unread]
+    needs: [saves-plan, shards-cover, chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-46, chapter-saves-readings-unread]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -1589,7 +1845,7 @@ jobs:
   # is its own. The nightly saves on main, which is where every pull request restores from; a dispatch on a branch saves for
   # the pull requests based on it.
   publish-ends:
-    needs: [changes, chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-30, chapter-saves-readings-unread, chapter-saves-link-30, chapter-saves-unread]
+    needs: [changes, chapter-saves, chapter-saves-after-3, chapter-saves-after-6, chapter-saves-after-9, chapter-saves-after-12, chapter-saves-after-15, chapter-saves-after-46, chapter-saves-readings-unread, chapter-saves-link-46, chapter-saves-unread]
     if: needs.changes.outputs.full == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -1806,7 +2062,7 @@ jobs:
       - chapter-saves-after-9
       - chapter-saves-after-12
       - chapter-saves-after-15
-      - chapter-saves-after-30
+      - chapter-saves-after-46
       - chapter-saves-readings-unread
       - chapter-saves-link-1
       - chapter-saves-link-2
@@ -1838,6 +2094,22 @@ jobs:
       - chapter-saves-link-28
       - chapter-saves-link-29
       - chapter-saves-link-30
+      - chapter-saves-link-31
+      - chapter-saves-link-32
+      - chapter-saves-link-33
+      - chapter-saves-link-34
+      - chapter-saves-link-35
+      - chapter-saves-link-36
+      - chapter-saves-link-37
+      - chapter-saves-link-38
+      - chapter-saves-link-39
+      - chapter-saves-link-40
+      - chapter-saves-link-41
+      - chapter-saves-link-42
+      - chapter-saves-link-43
+      - chapter-saves-link-44
+      - chapter-saves-link-45
+      - chapter-saves-link-46
       - chapter-saves-unread
       - playthrough-week-one
       - playthrough-week-one-saved
@@ -1846,7 +2118,7 @@ jobs:
       - playthrough-week-two-9
       - playthrough-week-two-12
       - playthrough-week-two-15
-      - playthrough-week-two-30
+      - playthrough-week-two-46
       - playthrough-week-two-unread
       - engine-bench
       - pyright
@@ -1880,7 +2152,7 @@ jobs:
           echo "$NEEDS" | jq -e --arg code "$CODE" --arg full "$FULL" --arg matrix "$MATRIX" --arg ends "$ENDS" '
             ["tests", "shards-cover", "mutant-plants", "playthrough-smoke", "engine-bench", "pyright",
              "client", "app-image"] as $per_pr
-            | ["playthrough", "saves-plan", "chapter-saves", "chapter-saves-after-3", "chapter-saves-after-6", "chapter-saves-after-9", "chapter-saves-after-12", "chapter-saves-after-15", "chapter-saves-after-30", "chapter-saves-readings-unread", "chapter-saves-link-1",
+            | ["playthrough", "saves-plan", "chapter-saves", "chapter-saves-after-3", "chapter-saves-after-6", "chapter-saves-after-9", "chapter-saves-after-12", "chapter-saves-after-15", "chapter-saves-after-46", "chapter-saves-readings-unread", "chapter-saves-link-1",
                "chapter-saves-link-2", "chapter-saves-link-3", "chapter-saves-link-4", "chapter-saves-link-5",
                "chapter-saves-link-6", "chapter-saves-link-7", "chapter-saves-link-8",
                "chapter-saves-link-9", "chapter-saves-link-10", "chapter-saves-link-11",
@@ -1888,8 +2160,8 @@ jobs:
                "chapter-saves-link-15", "chapter-saves-link-16", "chapter-saves-link-17",
                "chapter-saves-link-18", "chapter-saves-link-19", "chapter-saves-link-20",
                "chapter-saves-link-21", "chapter-saves-link-22", "chapter-saves-link-23", "chapter-saves-link-24", "chapter-saves-link-25",
-               "chapter-saves-link-26", "chapter-saves-link-27", "chapter-saves-link-28", "chapter-saves-link-29", "chapter-saves-link-30", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
-               "playthrough-week-two-3", "playthrough-week-two-6", "playthrough-week-two-9", "playthrough-week-two-12", "playthrough-week-two-15", "playthrough-week-two-30", "playthrough-week-two-unread"] as $full_run
+               "chapter-saves-link-26", "chapter-saves-link-27", "chapter-saves-link-28", "chapter-saves-link-29", "chapter-saves-link-30", "chapter-saves-link-31", "chapter-saves-link-32", "chapter-saves-link-33", "chapter-saves-link-34", "chapter-saves-link-35", "chapter-saves-link-36", "chapter-saves-link-37", "chapter-saves-link-38", "chapter-saves-link-39", "chapter-saves-link-40", "chapter-saves-link-41", "chapter-saves-link-42", "chapter-saves-link-43", "chapter-saves-link-44", "chapter-saves-link-45", "chapter-saves-link-46", "chapter-saves-unread", "playthrough-week-one", "playthrough-week-one-saved",
+               "playthrough-week-two-3", "playthrough-week-two-6", "playthrough-week-two-9", "playthrough-week-two-12", "playthrough-week-two-15", "playthrough-week-two-46", "playthrough-week-two-unread"] as $full_run
             | (["changes"] + (if $code == "true" then $per_pr else ["docs"] end)
                + (if $code == "true" and $full != "true" then ["slice", "playthrough-whole-game"] else [] end)
                + (if $code == "true" and $full != "true" and $matrix != "[]" and $matrix != "" then ["playthrough-slice"] else [] end)

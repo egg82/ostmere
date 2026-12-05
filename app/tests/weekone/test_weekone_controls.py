@@ -32,9 +32,11 @@ def test_a_dead_day_is_found_among_real_ones(week_days: tuple[DayTwoPlayer, list
     assert sum(dead.values()) == 0
     lines_only = Counter(line=days[0]["line"])
     assert lines_only["line"] > 0
-    assert not {3, 5} & real, "the plants land on days the route keeps alive"
-    assert set(daily.empty_days([*days[:2], dead, *days[3:]])) == real | {3}
-    assert set(daily.empty_days([*days[:4], lines_only, *days[5:]])) == real | {5}
+    alive = [i for i in range(len(days)) if i + 1 not in real]
+    assert len(alive) >= 2, "the route keeps two days alive to plant on"
+    first, second = alive[0], alive[-1]
+    assert set(daily.empty_days([*days[:first], dead, *days[first + 1:]])) == real | {first + 1}
+    assert set(daily.empty_days([*days[:second], lines_only, *days[second + 1:]])) == real | {second + 1}
 
 
 @pytest.fixture(scope="module")

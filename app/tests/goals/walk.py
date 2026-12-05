@@ -26,7 +26,7 @@ from ashfall_app.api.goals import goal_models as g
 from ashfall_app.api.goals.goals import goals, stopped
 from ashfall_app.engine import (
     ActionId, AfterTime, AtLeast, CardCount, CardId, CardView, LaneRules, Pending, Rules, RunBy, Running, Save, SkillLevel,
-    StoreValue, TapCard, TriggerDef, Unlock, Unlocked, UnlockKind, Verb, View, pending,
+    StoreId, StoreValue, TapCard, TriggerDef, Unlock, Unlocked, UnlockKind, Verb, View, pending, segment,
 )
 from ashfall_app.engine.orders.conditions import is_true
 from ashfall_app.engine.loop.work import completions
@@ -150,7 +150,7 @@ def _stated(t: TriggerDef, m: _Moment, gd: Mapping[str, GoalDef], starts: _Start
     """Its own wait shown, or else the step that starts it (module docstring)."""
     p, d = m.pend.get(t.id), gd.get(t.id)
     if p is not None and d is not None and not _unseen(d, p.at, p.held, m):
-        return _shown(d, m.by, p.at, m.shown, m.unlocked)
+        return _shown(d, p.at, m)
     steps = [s for s in _steps(t, m.save, starts) if s.id in m.pend and s.id not in seen]
     seen |= {s.id for s in steps}
     verdicts = [_stated(s, m, gd, starts, seen) for s in steps]
@@ -204,14 +204,17 @@ def _unseen(d: GoalDef, at: int | None, held: bool, m: _Moment) -> bool:
     return d.kind == "level" and d.subject not in {str(b.skill) for b in m.view.skills}
 
 
-def _shown(d: GoalDef, by: int, at: int | None, shown: list[g.Goal], unlocked: set[str]) -> bool:
+def _shown(d: GoalDef, at: int | None, m: _Moment) -> bool:
     """A clock: the wait line's time is no later than the beat, and when it is this clock's own time (or the clock is
-    stopped) it names every unlocked store that keeps the clock moving. Else the store, card or skill is marked."""
+    stopped) it names every unlocked store that keeps the clock moving (a stopped one: every such store that is dry).
+    Else the store, card or skill is marked."""
+    by, shown = m.by, m.shown
     if d.kind == "clock":
-        feeds = set(d.fed_by) & unlocked
+        feeds = set(d.fed_by) & m.unlocked
+        dry = {s for s in feeds if segment(m.save, m.rules, StoreId(s)).start_value == 0}
         return any(x.kind == g.GoalKind.CLOCK and (
             (x.at is not None and x.at <= by and (x.at != at or feeds <= set(x.feeds)))
-            or (x.stopped and (at is not None or feeds <= set(x.feeds)))) for x in shown)
+            or (x.stopped and (at is not None or dry <= set(x.feeds)))) for x in shown)
     return any({"store": x.store, "card": x.card, "level": x.skill, "fight": x.card}[d.kind] == d.subject
                for x in shown if x.kind.value == d.kind)
 
