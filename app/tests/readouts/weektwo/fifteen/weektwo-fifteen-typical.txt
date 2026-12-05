@@ -1,4 +1,4 @@
-beats typical (pace_scale 1): B14 day 15.4, target_day 16
+beats typical (pace_scale 1): B14 day 15.38, target_day 16
   away V61->V62: 0 []
   away V62->V63: 2 ['trigger t_b13', 'trigger t_sow']
   away V63->V64: 1 ['trigger t_frost_beds']
@@ -14,7 +14,7 @@ day    line feature    chip   store   skill    card   level  total
   3      13       1       0       0       0       2       3     19
   4       7       0       0       0       0       0       2      9
   5      23       4       0       0       0      56       1     84
-  6      24       6       1       2       0       9       4     46
-  7       3       2       0       0       0      10       1     16
-  8       8       4       2       2       0      10       3     29
-  9      15       1       0       3       0      31       1     51
+  6      23       6       1       2       0       8       4     44
+  7       4       2       0       0       0      11       2     19
+  8       9       4       0       2       0      10       3     28
+  9      14       1       0       3       0      31       1     50

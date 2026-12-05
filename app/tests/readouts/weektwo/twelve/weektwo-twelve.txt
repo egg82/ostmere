@@ -2,16 +2,16 @@ chapter twelve: 12 visits on typical
    V50 gap   3.2 h  spend 58  decide  2
    V51 gap   9.2 h  spend 68  decide  3  [wait, 11 lines]
    V52 gap   4.1 h  spend 68  decide  0  [wait, 8 lines]
-   V53 gap   3.1 h  spend 76  decide  1  [wait, 0 lines]
+   V53 gap   3.2 h  spend 76  decide  1  [wait, 0 lines]
    V54 gap   9.2 h  spend 76  decide  3
-   V55 gap   4.2 h  spend 85  decide  0
+   V55 gap   4.2 h  spend 85  decide  0  [wait, 2 lines]
    V56 gap   3.2 h  spend 76  decide  1  [wait, 0 lines]
-   V57 gap   9.1 h  spend 75  decide  2
+   V57 gap   9.2 h  spend 74  decide  2
    V58 gap   4.2 h  spend 84  decide  0  [wait, 0 lines]
-   V59 gap   3.1 h  spend 84  decide  1  [wait, 2 lines]
-   V60 gap   9.2 h  spend 39  decide  2  [wait, 0 lines]
+   V59 gap   3.2 h  spend 75  decide  1  [wait, 2 lines]
+   V60 gap   9.2 h  spend 84  decide  1
    V61 gap   4.2 h  spend 82  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 613, decide 5; 8h+: 4 returns, spend 258, decide 10
-  after a new card: V50 arm_n7, keep_vigil decide 2 3; V51 dig_cellar, hunt_bear, stone_ring decide 3 0; V52 spar decide 0 1; V54 tallow_lamps decide 3 0; V55 catch_broth decide 0 1; V59 sit_last_night decide 1 2; V61 hall, pull_beams decide 0; first 2 visits after one: 10 visits, decide 13 (1.30 a visit); every visit: 12 visits, decide 15 (1.25 a visit)
-  cap loss at the end, away 8 h: damp_wood 18%, dry_wood 62%, roots 96%, stones 67%
-  cap loss at the end, away 24 h: damp_wood 18%, dry_wood 61%, roots 97%, smoked 14%, stones 67%, wraps_sewn 36%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 604, decide 5; 8h+: 4 returns, spend 302, decide 9
+  after a new card: V50 arm_n7, keep_vigil decide 2 3; V51 dig_cellar, hunt_bear, stone_ring decide 3 0; V52 spar decide 0 1; V54 tallow_lamps decide 3 0; V55 catch_broth decide 0 1; V59 sit_last_night decide 1 1; V61 hall, pull_beams decide 0; first 2 visits after one: 10 visits, decide 12 (1.20 a visit); every visit: 12 visits, decide 14 (1.17 a visit)
+  cap loss at the end, away 8 h: damp_wood 4%, dry_wood 39%, roots 55%, stones 13%
+  cap loss at the end, away 24 h: damp_wood 4%, dry_wood 47%, roots 63%, smoked 9%, stones 14%, wraps_sewn 17%

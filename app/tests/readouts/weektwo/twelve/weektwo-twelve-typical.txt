@@ -17,6 +17,6 @@ day    line feature    chip   store   skill    card   level  total
   3      13       1       0       0       0       2       3     19
   4       7       0       0       0       0       0       2      9
   5      23       4       0       0       0      56       1     84
-  6      24       6       1       2       0       9       4     46
-  7       3       2       0       0       0      10       1     16
-bloom at the end of day eleven 1544.7, of day twelve 1302.5
+  6      23       6       1       2       0       8       4     44
+  7       4       2       0       0       0      11       2     19
+bloom at the end of day eleven 1544.7, of day twelve 356.4

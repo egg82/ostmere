@@ -1,9 +1,10 @@
-beats sharp (pace_scale 1): B12 day 9.95, target_day 13
+beats sharp (pace_scale 1): B12 day 9.88, target_day 13
+  away V83->V84: 0 []
   away V84->V85: 0 []
   away V85->V86: 0 []
   away V86->V87: 0 []
-  away V87->V88: 0 []
-  away V88->V89: 1 ['trigger t_b12']
+  away V87->V88: 1 ['trigger t_b12']
+  away V88->V89: 0 []
   away V89->V90: 0 []
   away V90->V91: 0 []
   away V91->V92: 0 []
@@ -40,8 +41,8 @@ days after week one's 6 with no arrival but lines: [13]
 day    line feature    chip   store   skill    card   level  total
   1       9       7       0       4       0      23       4     47
   2      30       5       2       2       0      14       6     59
-  3      33       4       0       0       0      59       2     98
-  4      21       5       0       0       0       4       1     31
+  3      34       4       1       0       0      59       3    101
+  4      20       5       0       0       0       4       0     29
   5       0       2       0       2       0       1       4      9
   6       4       1       1       0       0      11       3     20
   7       1       0       0       0       0       0       0      1
