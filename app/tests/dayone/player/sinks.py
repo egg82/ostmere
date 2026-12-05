@@ -143,7 +143,7 @@ RULE_LOW, RAISED = "rule_low", "raised"
 def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> Move | None:
     """With the hands free, the trip's share set again from the page's preview (tuned_share): once it has paused or starved its supply's line (its own share, for a supply that
     arrives in bursts: bursty), or once it runs down a store one of the player's hands rules keeps (fights_a_rule),
-    which stops the mix to refill it. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
+    which stops the mix to refill it: never turned up for that. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
     rule has let go (rule_let_go); a share raised so is not turned down again until the rule has come on once more, a
     hysteresis kept in `marks`: on at a look, or its tap done since (a tap that lands within seconds is seldom seen
     on). Any other turn of the share rides on a mix edit the player makes anyway (ride_along)."""
@@ -168,6 +168,8 @@ def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> 
         if not paused_dry(rules, save, trip.card) and not line.starved and not fight and not outdrawn(save, trip, line):
             return None
         share = trip.share_bp if not fight and bursty(rules, save, trip) else tuned_share(rules, save, trip)
+        if fight:
+            share = min(share, now)   # the preview sets the rule's taps aside, so it cannot see the fight
         if abs(share - now) < TUNE_STEP_BP:
             return None   # already there, give or take what scaling the mix for another card left
         if fight:
