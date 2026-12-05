@@ -62,8 +62,10 @@ def _held_cards(save: Save, rules: Rules) -> dict[Runner, int]:
     if not runners:
         return {}
     cards = [c for c in runners if isinstance(c, CardDef)]
+    ids = derived(rules, "_holder_cards", lambda r: frozenset(c.id for c in holders(r) if isinstance(c, CardDef)))
     tapped = {ls.card for ls in save.lanes if ls.card is not None and not is_completed(save, rules, ls.card)}
-    mixed: dict[CardId, int] = {card: share for card, share, run in (*mix_entries(save, rules), *town_entries(save, rules))
+    entries = [e for e in (*mix_entries(save, rules), *town_entries(save, rules)) if e[0] in ids]
+    mixed: dict[CardId, int] = {card: share for card, share, run in entries
                                 if run.kind is RunKind.FULL and is_unlocked(save, rules, Unlock(UnlockKind.CARD, card))}
     shares: dict[Runner, int] = {c.id: BP if c.id in tapped else mixed.get(c.id, 0) for c in cards}
     if len(cards) < len(runners):
@@ -99,12 +101,21 @@ def held_entries(save: Save, rules: Rules) -> tuple[Modifier, ...]:
 
 
 _CANON: dict[tuple[Modifier, ...], tuple[Modifier, ...]] = {}
+_BY_SHARES: PartsMemo[dict[tuple[tuple[Runner, int], ...], tuple[Modifier, ...]]] = PartsMemo()
 
 
 def held_part(save: Save, rules: Rules) -> tuple[Modifier, ...]:
     """held_entries as one object per distinct value, so stack_inputs' PartsMemo (which compares parts by identity)
-    keeps what it built while the entries are unchanged."""
-    entries = held_entries(save, rules)
-    if len(_CANON) >= 256:
-        _CANON.clear()
-    return _CANON.setdefault(entries, entries)
+    keeps what it built while the entries are unchanged. The entries are a function of the rules and held_cards, so
+    they are kept by its shares."""
+    by_shares = _BY_SHARES.get((rules,), dict)
+    key = tuple(held_cards(save, rules).items())
+    found = by_shares.get(key)
+    if found is None:
+        entries = held_entries(save, rules)
+        if len(_CANON) >= 256:
+            _CANON.clear()
+        if len(by_shares) >= 256:
+            by_shares.clear()
+        found = by_shares[key] = _CANON.setdefault(entries, entries)
+    return found

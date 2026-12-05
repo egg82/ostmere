@@ -50,8 +50,9 @@ def rule_changes(before: Save, after: Save, rules: Rules) -> tuple[RuleChange, .
     if before.orders == after.orders and before.latches == after.latches and before.queue == after.queue:
         return ()
     retired = _retired_cards(before, after, rules)
+    was_on = _was_on(before, retired)
     latched = tuple(RuleChange(after.time, o, when_latch(on), _level(after, rules, o), None, _rule_levels(after, rules, o))
-                    for o, on in zip(map(unplaced, after.orders), after.latches) if when_latch(on) != _was_on(before, o, retired))
+                    for o, on in zip(map(unplaced, after.orders), after.latches) if when_latch(on) != was_on.get(o, False))
     return latched + _ended(before, after, rules) + _stints(before, after, rules)
 
 
@@ -100,7 +101,7 @@ def _stint_order(entry: QueueEntry) -> Order:
 
 def _ended(before: Save, after: Save, rules: Rules) -> tuple[RuleChange, ...]:
     retired = _retired_cards(before, after, rules)
-    kept = tuple(map(unplaced, after.orders))
+    kept = frozenset(map(unplaced, after.orders))
     gone = [o for o in dict.fromkeys(map(unplaced, before.orders)) if _kept(o, retired) not in kept]
     if not gone:
         return ()
@@ -127,9 +128,16 @@ def _kept(order: Order, retired: frozenset[CardId]) -> Order | None:
     return pruned(order, lambda a: isinstance(a, TapCard) and a.card in retired)
 
 
-def _was_on(save: Save, order: Order, retired: frozenset[CardId]) -> bool:
-    return next((when_latch(on) for o, on in zip(map(unplaced, save.orders), save.latches)
-                 if order in (o, _kept(o, retired))), False)
+def _was_on(save: Save, retired: frozenset[CardId]) -> dict[Order, bool]:
+    """Each order of `save` unplaced, and what a season's retirement keeps of it, with the `when` latch of the first
+    order it is or is kept from; an order absent here was off."""
+    found: dict[Order, bool] = {}
+    for o, on in zip(map(unplaced, save.orders), save.latches):
+        found.setdefault(o, when_latch(on))
+        kept = _kept(o, retired)
+        if kept is not None:
+            found.setdefault(kept, when_latch(on))
+    return found
 
 
 def _level(save: Save, rules: Rules, order: Order) -> int | None:

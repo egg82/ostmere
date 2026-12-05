@@ -3,7 +3,7 @@ form"; motion.store_segment puts them together).
 
 Below rates in the import order: it reads the rules, the effective stack and the cards' work, never what runs.
 """
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from math import lcm
 
 from .cards import Amount, CardDef
@@ -118,10 +118,11 @@ it."""
 NO_TERMS: Terms = (1, ())
 
 
-def moving_lumps(terms: Terms, work: Callable[[CardId], Segment]) -> tuple[int, tuple[Lump, ...]]:
-    """(den, lumps): each of a store's lump `terms` whose card's `work` is rising."""
+def moving_lumps(terms: Terms, rising: Mapping[CardId, Segment]) -> tuple[int, tuple[Lump, ...]]:
+    """(den, lumps): each of a store's lump `terms` whose card is in `rising`, the cards whose work is rising, each with
+    its work segment."""
     den, lines = terms
-    return den, tuple(Lump(seg, num) for card, num in lines if (seg := work(card)).rate > 0)
+    return den, tuple(Lump(rising[card], num) for card, num in lines if card in rising)
 
 
 class LumpTerms:
