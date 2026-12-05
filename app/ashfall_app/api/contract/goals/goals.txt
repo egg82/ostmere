@@ -4,7 +4,8 @@ GOALS (docs/decisions.md, "Progress is stated, never hinted")
   the card running), skill level (skill, target) and card fight (kind fight: card, its lost tally as store and value,
   target lost fights) an open beat waits on that is in play, a require on an unlock
   standing for what the earliest open trigger giving it waits on; then at most one clock: a stopped one (`stopped`, with no
-  time: a dry store of its feeds, or a store no standing action moves while nothing else holds it back) ahead of any
+  time, while a standing action moving its store is unlocked: a dry store of its feeds, or that store still while
+  nothing else holds it back) ahead of any
   running clock, since the player can start it and cannot shorten a running one; else the soonest wait on the clock
   alone with a time (at). `feeds` are the shown stores whose running dry stops it (or any clock landing at that same
   time).

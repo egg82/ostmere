@@ -1,10 +1,10 @@
 chapter twentynine: 5 visits on typical
-  V122 gap   3.2 h  spend 41  decide  0  [wait, 4 lines]
-  V123 gap   9.2 h  spend 55  decide  1  [wait, 5 lines]
-  V124 gap   4.2 h  spend 56  decide  0
-  V125 gap   3.2 h  spend 55  decide  2
-  V126 gap   9.2 h  spend 42  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 152, decide 2; 8h+: 2 returns, spend 97, decide 1
-  after a new card: V126 first_run, run_cart, walk_hill decide 0; first 2 visits after one: 1 visits, decide 0 (0.00 a visit); every visit: 5 visits, decide 3 (0.60 a visit)
-  cap loss at the end, away 8 h: charwood 100%, cleared 100%, damp_wood 1%, roots 93%, stakes 100%, stones 38%, tallow 34%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 100%, cleared 100%, damp_wood 2%, roots 93%, stakes 100%, stones 42%, tallow 64%, windbreak 100%, wraps_sewn 100%
+  V122 gap   3.1 h  spend 55  decide  0
+  V123 gap   9.2 h  spend 69  decide  0  [wait, 5 lines]
+  V124 gap   4.2 h  spend 68  decide  0  [wait, 2 lines]
+  V125 gap   3.2 h  spend 55  decide  2  [wait, 3 lines]
+  V126 gap   9.2 h  spend 41  decide  1  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 178, decide 2; 8h+: 2 returns, spend 110, decide 1
+  after a new card: V126 first_run, run_cart, walk_hill decide 1; first 2 visits after one: 1 visits, decide 1 (1.00 a visit); every visit: 5 visits, decide 3 (0.60 a visit)
+  cap loss at the end, away 8 h: charwood 100%, cleared 100%, roots 96%, stakes 100%, stones 50%, tallow 33%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 100%, cleared 100%, roots 96%, stakes 100%, stones 52%, tallow 63%, windbreak 100%, wraps_sewn 100%

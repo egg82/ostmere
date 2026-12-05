@@ -141,9 +141,8 @@ use that teaches it, and every number can show where it comes from (some of Orb'
   - melee: 900 on the hunts and spar. Its levels speed the hunt and, from level 5, add 500 bp each to the hands' side
     strength, so lost hunt fights fall with melee (the makers readout's `hunt_lost`) and the cap-loss readout shows
     where pelt and `wraps_sewn` meet their caps;
-  - cooking (stew 36, fungus_stew 18, catch_broth 300): at 900 stew leaves the babysitter with no dry wood on day five,
-    the cold chip shown and no cure on offer (the week's cures check), and fungus_stew leaves days nine, eleven and
-    twelve losing smoked to its cap; day fifteen's barley_stew is at 900;
+  - cooking: 900 on the pot cards (`stew`, `fungus_stew`, `catch_broth`, `barley_stew`). The week's cures check holds
+    at 900 on the typical and babysitter routes, and where smoked meets its cap is the cap-loss readout's;
   - the smoke lane's cards, 18: a lane of its own costs the hands nothing.
 
   So the slow skills reach the target only through content: sinks for what their levels speed up, and gates their

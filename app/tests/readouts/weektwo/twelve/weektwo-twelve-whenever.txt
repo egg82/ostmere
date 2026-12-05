@@ -1,4 +1,4 @@
-beats whenever (pace_scale 1): B12 day 11.67, target_day 13
+beats whenever (pace_scale 1): B12 day 11.69, target_day 13
   away V46->V47: 1 ['trigger t_bear_sign']
   away V47->V48: 1 ['trigger t_b12']
   away V48->V49: 0 []
@@ -9,11 +9,11 @@ beats whenever (pace_scale 1): B12 day 11.67, target_day 13
   away V53->V54: 2 ['trigger t_s4', 'trigger t_b13']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      28      12       0       6       1      31       4     82
-  2      25       7       2       3       0      18       3     58
+  1      28      12       0       6       1      31       5     83
+  2      25       7       2       3       0      18       4     59
   3      12       0       0       0       0       2       5     19
-  4       7       0       0       0       0       0       3     10
+  4       7       0       0       0       0       0       4     11
   5      27       5       1       0       0      59       0     92
-  6      19       4       0       2       0       5       3     33
-  7       4       2       0       0       0      11       2     19
+  6      19       4       0       2       0       5       4     34
+  7       4       2       0       0       0      11       1     18
   8       7       5       0       2       0      10       2     26

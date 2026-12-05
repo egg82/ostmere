@@ -39,8 +39,9 @@ class Goal(BaseModel):
     """A clock's: the stores whose running dry pauses it, whose lines the page marks; a stopped clock's, only those that
     are dry; empty otherwise."""
     stopped: bool
-    """A clock with no time the player can start: a dry store of `feeds`, or a store no standing action moves. The wait
-    line serves it ahead of a running clock, which the player cannot shorten; false otherwise."""
+    """A clock with no time the player can start: an unlocked standing action moves its store, and a store of `feeds`
+    is dry or that store is still. The wait line serves it ahead of a running clock, which the player cannot shorten;
+    false otherwise."""
 
 
 class GoalLimit(BaseModel):

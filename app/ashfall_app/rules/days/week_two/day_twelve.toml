@@ -594,7 +594,7 @@ upside_of = "pot_catch_broth"
 variant_of = "stew"
 work_s = 300
 skill = "cooking"
-xp_per_hour = 300
+xp_per_hour = 900
 inputs = [{ store = "catch", items = 2 }, { store = "dry_wood", items = 1 }]
 outcome = { stores = [{ store = "stew_catch", items = 2 }] }
 
