@@ -1,14 +1,12 @@
-chapter sixteen: 9 visits on typical
+chapter sixteen: 7 visits on typical
    V69 gap   9.2 h  spend 85  decide  1  [wait, 8 lines]
-   V70 gap   4.2 h  spend 95  decide  2
-   V71 gap   3.2 h  spend 95  decide  1  [wait, 2 lines]
-   V72 gap   9.2 h  spend 95  decide  1  [wait, 5 lines]
+   V70 gap   4.2 h  spend 95  decide  2  [wait, 3 lines]
+   V71 gap   3.2 h  spend 94  decide  1
+   V72 gap   9.2 h  spend 95  decide  1  [wait, 6 lines]
    V73 gap   4.2 h  spend 95  decide  1  [wait, 6 lines]
-   V74 gap   3.2 h  spend 95  decide  0  [wait, 2 lines]
-   V75 gap   9.2 h  spend 71  decide  0
-   V76 gap   4.2 h  spend 95  decide  2
-   V77 gap   3.2 h  spend 95  decide  2  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 570, decide 8; 8h+: 3 returns, spend 251, decide 2
-  after a new card: V70 cut_road, hall_hearth, mark_road, shovel_road decide 2 1; V71 cut_steps decide 1 1; V72 smoke_hole, try_stone decide 1 1; V73 dig_beam decide 1 0; V74 reset_snares decide 0 0; first 2 visits after one: 6 visits, decide 5 (0.83 a visit); every visit: 9 visits, decide 10 (1.11 a visit)
-  cap loss at the end, away 8 h: barley 22%, damp_wood 4%, dry_wood 34%, roots 95%, stones 93%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 27%, cord 8%, damp_wood 10%, dry_wood 35%, roots 95%, smoked 2%, stones 93%, wraps_sewn 100%
+   V74 gap   3.2 h  spend 71  decide  0  [wait, 2 lines]
+   V75 gap   9.2 h  spend 51  decide  2  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 355, decide 4; 8h+: 3 returns, spend 231, decide 4
+  after a new card: V70 cut_road, hall_hearth, mark_road, shovel_road decide 2 1; V71 cut_steps decide 1 1; V72 smoke_hole, try_stone decide 1 1; V73 dig_beam decide 1 0; V74 reset_snares decide 0 2; first 2 visits after one: 6 visits, decide 7 (1.17 a visit); every visit: 7 visits, decide 8 (1.14 a visit)
+  cap loss at the end, away 8 h: barley 16%, dry_wood 40%, roots 67%, smoked 2%, stones 16%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 21%, cord 3%, damp_wood 1%, dry_wood 46%, roots 65%, smoked 4%, stones 12%, windbreak 100%, wraps_sewn 100%
