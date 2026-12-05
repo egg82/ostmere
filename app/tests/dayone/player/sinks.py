@@ -139,9 +139,10 @@ def untuned_id(trip: Trip) -> MixId:
     return MixId(f"{trip.card}_{trip.supply}_untuned")
 
 
-Marks = dict[CardId, str]
+Marks = dict[CardId, tuple[str, int]]
 """What the player remembers set each trip's share last: RULE_LOW (a hands rule's fight turned it down) or RAISED (the
-raise-back turned it up again), so the two turns undo each other once a rule cycle at most (retune_trip)."""
+raise-back turned it up again), so the two turns undo each other once a rule cycle at most (retune_trip); with the
+rule's taps done when it was set (rule_taps)."""
 RULE_LOW, RAISED = "rule_low", "raised"
 
 
@@ -151,21 +152,24 @@ def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> 
     arrives in bursts: bursty), or once it runs down a store one of the player's hands rules keeps (fights_a_rule),
     which stops the mix to refill it. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
     rule has let go (rule_let_go); a share raised so is not turned down again until the rule has come on once more, a
-    hysteresis kept in `marks`. Any other turn of the share rides on a mix edit the player makes anyway (ride_along)."""
+    hysteresis kept in `marks`: on at a look, or its tap done since (a tap that lands within seconds is seldom seen
+    on). Any other turn of the share rides on a mix edit the player makes anyway (ride_along)."""
     card = next((c for c in v.cards if c.card == trip.card), None)
     line = next((ln for ln in v.ledger if ln.store == trip.supply), None)
     now = next((c.share_bp for m in save.mixes if m.id == save.active for c in m.components
                 if isinstance(c, CardShare) and c.card == trip.card), None)
+    mark, taps = marks.get(trip.card, ("", 0))
+    if mark == RAISED and (rule_on(rules, save, trip) or rule_taps(v, rules, save, trip) > taps):
+        mark, _ = "", marks.pop(trip.card)   # the rule has come on again: a new cycle
     if card is None or line is None or save.active is None or now is None or not lane_free(v, "hands"):
         return None
-    if marks.get(trip.card) == RAISED and rule_on(rules, save, trip):
-        del marks[trip.card]   # the rule has come on again: a new cycle
-    raised = read_share(v, rules, save, trip, now) if marks.get(trip.card) == RULE_LOW and card.by is RunBy.MIX \
+    raised = read_share(v, rules, save, trip, now) if mark == RULE_LOW and card.by is RunBy.MIX \
         and now <= trip.share_bp - RETUNE_BP and rule_let_go(v, rules, save, trip) else 0
     if raised >= now + RETUNE_BP:
-        share, marks[trip.card] = raised, RAISED   # the running ledger's read: the mix runs the trip, so it shows the room
+        # the running ledger's read: the mix runs the trip, so it shows the room
+        share, marks[trip.card] = raised, (RAISED, rule_taps(v, rules, save, trip))
     else:
-        if marks.get(trip.card) == RAISED:
+        if mark == RAISED:
             return None
         fight = fights_a_rule(v, rules, save, trip)
         if save.active != untuned_id(trip) and not paused_dry(rules, save, trip.card) and not line.starved and not fight \
@@ -175,7 +179,7 @@ def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> 
         if save.active != untuned_id(trip) and abs(share - now) < TUNE_STEP_BP:
             return None   # already there, give or take what scaling the mix for another card left
         if fight:
-            marks[trip.card] = RULE_LOW
+            marks[trip.card] = (RULE_LOW, 0)
     mix_id = MixId(f"{trip.card}_{trip.supply}_mixed") if save.active == untuned_id(trip) else save.active
     mixed = trip_mix(save, trip, share, mix_id)
     return "decision", ((SaveMix(mixed),) if mix_id == save.active else (SaveMix(mixed), SwitchMix(mix_id)))
@@ -187,6 +191,15 @@ def outdrawn(save: Save, trip: Trip, line: LedgerLine) -> bool:
     off the preview again, as a player sees the reserve come on and turns the trip down."""
     return line.net_per_hour < 0 and any(isinstance(o.then, SwitchMix) and o.then.mix == reserve_mix_id(trip) for o in save.orders) \
         and any(str(c.runner) == str(trip.card) and c.per_hour < 0 for c in line.contributions)
+
+
+def rule_taps(v: View, rules: Rules, save: Save, trip: Trip) -> int:
+    """How many times the cards the trip's hands "Under" rules tap (on stores it is kept from running down, past its
+    supply) have been done."""
+    ruled = watched(rules, save, trip) - {trip.supply}
+    tapped = {o.then.card for o in save.orders if isinstance(o.when, AtMost) and isinstance(o.when.subject, StoreValue)
+              and o.when.subject.store in ruled and isinstance(o.then, TapCard)}
+    return sum(c.completions for c in v.cards if c.card in tapped)
 
 
 def rule_on(rules: Rules, save: Save, trip: Trip) -> bool:
