@@ -3,8 +3,6 @@ both turned off the same ledger, since each read assumes it alone takes up the l
 overshoot, the next look reading the opposite way."""
 from dataclasses import replace
 
-import pytest
-
 from ashfall_app.engine import (
     Amount, CardDef, CardId, CardShare, Mix, MixId, Rules, Save, SaveMix, SwitchMix, TapCard, Unlock, UnlockKind, advance,
     decide, new_save, view,
@@ -36,7 +34,6 @@ def shares(mix: Mix) -> dict[CardId, int]:
     return {c.card: c.share_bp for c in mix.components if isinstance(c, CardShare)}
 
 
-@pytest.mark.xfail(strict=True, reason="ride_along turns every trip off one ledger")
 def test_one_edit_turns_one_of_two_trips_on_a_falling_shared_line():
     r = two_trips()
     s = falling(r)

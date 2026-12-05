@@ -305,7 +305,10 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
     trip's share in the same save. A card the edit adds to the mix keeps the share the edit gives it: the player who
     has just typed it reads it back as typed. A retune of the trips (Tuned) is left as it is: each trip's read here is
-    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall."""
+    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall. For the
+    same reason a line one trip's read turned is read for no other trip in that save: each read takes up the line's
+    whole fall alone, so two trips turned off one ledger overshoot together and the next look reads them back the other
+    way."""
     if isinstance(verbs, Tuned):
         return verbs
     cards = {c.card: c for c in v.cards}
@@ -313,19 +316,22 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     for verb in verbs:
         if isinstance(verb, SaveMix) and not str(verb.mix.id).startswith(("town:", "reserve_", "cap_")):
             added = edit_adds(save, verb.mix)
+            turned = set[StoreId]()
             for trip in trips:
                 card = cards.get(trip.card)
                 now = next((c.share_bp for c in verb.mix.components if isinstance(c, CardShare) and c.card == trip.card), None)
                 if card is None or now is None or not 0 < now < BP:
                     continue
+                lines = frozenset[StoreId]()
                 if (spilling(v, rules, save, trip) or bursty(rules, save, trip)) and not shared(rules, trip, trips):
                     share = trip.share_bp
-                elif card.by is RunBy.MIX:
+                elif card.by is RunBy.MIX and not (lines := watched(rules, save, trip)) & turned:
                     share = tuned_share(rules, save, trip, verb.mix, read_share(v, rules, save, trip, now))
                 else:
                     continue
                 if abs(share - now) >= RETUNE_BP:
                     verb = SaveMix(with_share(verb.mix, trip.card, share, added - {trip.card}))
+                    turned |= lines
         out.append(verb)
     return tuple(out)
 
