@@ -18,6 +18,7 @@ import json
 import math
 import sys
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -27,7 +28,7 @@ MARGIN_MIN = 18
 """What a job is kept short of its cap: measured runs of one job differ by up to 2.5 times, and the table holds the worst of
 three."""
 TARGET_S = (CAP_MIN - MARGIN_MIN) * 60
-RANKS = 30
+RANKS = 46
 """The links of a route the workflow has jobs for (one `chapter-saves-link-k` job each)."""
 IDLE = "idle"
 """The one leg of a rank (or a group, tools/full_run/groups.py) with no work, whose steps all skip."""
@@ -161,43 +162,28 @@ def plan(table: dict[str, Any], chains: dict[str, list[str]], rebased: list[str]
 
 def piece_costs(table: dict[str, Any], route: str, chapter: str, over: int) -> list[int]:
     """The predicted seconds of each piece the route's end of `chapter` is played in: the fewest pieces each of which, at
-    GROWTH times its cost, still fits LONE_MAX_S with its link's overhead and load. The table's measured pieces (`pieces`,
-    tools/ci_costs.py) are used when they are that many; else the end's cost is split evenly, since a piece stops at the
-    visit the even share of the chapter's game time reaches (tools/chapter_saves.py `boundary`)."""
+    GROWTH times its cost, still fits LONE_MAX_S with its link's overhead and load. A piece stops at the visit an even share
+    of the chapter's game time reaches (tools/chapter_saves.py `boundary`), and cost does not fall evenly over game time, so
+    the table's measured pieces (`pieces`, tools/ci_costs.py, each an even share) give its shape: cost is taken as even
+    within each measured share, scaled to the end's figure where that is the larger. Unmeasured, the cost is split evenly."""
     cost = int(table["ends"].get(route, {}).get(chapter, table["unmeasured"]["ends"][route]))
     measured = table.get("pieces", {}).get(route, {}).get(chapter)
+    shares = [int(s) for s in measured["s"]] if measured else [cost]
     room = LONE_MAX_S - over - LINK_LOAD_S
     n = 1
     while True:
-        costs = [int(s) for s in measured["s"]] if measured and measured["of"] == n else [-(-cost // n)] * n
+        costs = spread(shares, max(cost, sum(shares)), n)
         if max(costs) * GROWTH <= room:
             return costs
         n += 1
 
 
-def fold(found: dict[tuple[Any, ...], int]) -> dict[tuple[Any, ...], int]:
-    """tools/ci_costs.py's measured costs with each end played in pieces costed as the sum of its pieces (a key is
-    ("pieces", route, chapter, i, n)): the end's line is the last piece's cost, kept as that piece's too. An end whose
-    pieces are not all there is dropped, since its line is one piece's cost, not the chapter's."""
-    out = dict(found)
-    for route, chapter, n in {(k[1], k[2], k[4]) for k in found if k[0] == "pieces"}:
-        parts = [found.get(("pieces", route, chapter, i, n)) for i in range(1, n)]
-        last = out.pop(("ends", route, chapter), None)
-        if last is not None and None not in parts:
-            out[("ends", route, chapter)] = sum(p for p in parts if p is not None) + last
-            out[("pieces", route, chapter, n, n)] = last
-    return out
-
-
-def pieces_rows(measured: dict[tuple[Any, ...], int]) -> dict[str, dict[str, dict[str, Any]]]:
-    """The table's `pieces` rows (read by piece_costs) for the ends `measured` holds every piece of: route -> chapter ->
-    {"of": n, "s": costs}."""
-    rows: dict[str, dict[str, dict[str, Any]]] = {}
-    for route, chapter, n in sorted({(k[1], k[2], k[4]) for k in measured if k[0] == "pieces"}):
-        parts = [measured.get(("pieces", route, chapter, i, n)) for i in range(1, n + 1)]
-        if None not in parts:
-            rows.setdefault(route, {})[chapter] = {"of": n, "s": parts}
-    return rows
+def spread(shares: list[int], total: int, n: int) -> list[int]:
+    """The cost of each of `n` even shares of game time, rounded up, from the measured costs of len(shares) even shares
+    scaled to sum to `total` (n == len(shares) and total == sum(shares) give `shares` back)."""
+    m, scale = len(shares), Fraction(total, sum(shares))
+    upto = [scale * (sum(shares[:j]) + Fraction(shares[j % m] * rem, n)) for j, rem in (divmod(i * m, n) for i in range(n + 1))]
+    return [math.ceil(b - a) for a, b in zip(upto, upto[1:])]
 
 
 def steps_of(table: dict[str, Any], chapter: str) -> dict[str, Any]:
