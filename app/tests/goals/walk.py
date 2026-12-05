@@ -12,7 +12,8 @@ bar).
 
 A beat nothing could show at the moment before (not pending then, a clock with no time and no dry store stopping it,
 a card or skill not on screen) is judged by the step that starts it: an open trigger giving an unlock it lacks (one it
-requires, the standing action that moves a store it reads, the card or skill it reads), itself judged the same way at
+requires, the standing action that moves a store it reads, the card or skill it reads; an offer's answer is given by the
+trigger that offers it), itself judged the same way at
 that moment, stated when any such step is shown. A beat met with no game time passing came of the player's move at
 that moment and waits on nothing: stated. A beat whose only unmet conditions at the moment before are unlocks given by
 the next completion of a card the player tapped, landing by the moment after, lands with that card, as a beat on an
@@ -186,6 +187,8 @@ def _starts(o: Opening, rules: Rules) -> _Starts:
     for t in rules.triggers:
         for u in t.outcome.unlocks:
             givers.setdefault(u, []).append(t)
+            if u.kind is UnlockKind.OFFER:
+                givers.setdefault(Unlock(UnlockKind.ANSWERED, u.id), []).append(t)
     movers: dict[str, set[Unlock]] = {}
     for a in o.standing:
         for s in moved_by(a):
