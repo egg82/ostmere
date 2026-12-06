@@ -774,8 +774,8 @@ modifiers = [
 pot_stew = [{ lane = "n3", amount_bp = 1500 }, { lane = "n4", amount_bp = 1500 }]
 
 [text]
-l_kept_o_pair_room = "you built the second bay, and the woman kept near you at it, learning where things go. she works the quicker for it."
-l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands, and the camp rests a little easier for it."
+l_kept_o_pair_room = "you built the second bay. the woman kept near you as you worked, learning where things go. she works the quicker for it."
+l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands. the camp rests a little easier for it."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-five routes give each line its states and the writers'
 # pick lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
@@ -805,8 +805,8 @@ action_day_6 = "Day"
 l_ridge_1 = "grey shapes sit along the ridge, facing camp."
 l_ridge_2 = "lucy looks up. nothing sits there."
 o_pair = "Who builds the woman and the old man a sleeping bay?"
-l_pair_1 = "a woman, sack slung, an old man at her elbow."
-l_pair_2 = "the old man's leg stays straight. the woman asks to share your fire."
+l_pair_1 = "a woman with a sack on her shoulder, an old man at her elbow."
+l_pair_2 = "the old man's leg won't bend. the woman asks to share your fire."
 a_pair_room = "You build it"
 a_pair_room_cost = "{d} of your time"
 a_pair_hers = "The woman builds it"
