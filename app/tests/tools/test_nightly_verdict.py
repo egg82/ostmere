@@ -144,6 +144,7 @@ def save_job(tmp: Path, job_id: int, name: str, conclusion: str, log: str | None
 TIME_LOG = (GATE / "time_only.log").read_text()
 REAL_LOG = (GATE / "assertion.log").read_text()
 WALL_LOG = (GATE / "wall_clock.log").read_text()
+THREAD_LOG = (GATE / "thread_timeout.log").read_text()
 LIMIT = (GATE / "limit.annotations.json").read_text()
 
 
@@ -161,6 +162,25 @@ def test_the_per_test_wall_clock_ceiling_is_a_time_limit(tmp_path: Path):
     save_job(tmp_path, 1, "full / tests (a)", "failure", WALL_LOG)
     assert nv.classify_jobs(tmp_path) == {"full / tests (a) (1)": "time"}
     assert not gate(tmp_path)
+
+
+def test_a_pytest_timeout_that_ends_the_process_with_no_summary_is_a_time_limit(tmp_path: Path):
+    """The thread method prints its banner and a stack dump and exits the run: no `FAILED` line, no summary."""
+    save_job(tmp_path, 1, "full / tests (b)", "failure", THREAD_LOG)
+    assert nv.classify_jobs(tmp_path) == {"full / tests (b) (1)": "time"}
+    assert not gate(tmp_path)
+
+
+def test_a_thread_timeout_banner_beside_an_assertion_holds(tmp_path: Path):
+    save_job(tmp_path, 1, "full / tests (b)", "failure", REAL_LOG + THREAD_LOG)
+    assert gate(tmp_path)
+
+
+def test_a_banner_the_run_survived_is_not_a_time_limit(tmp_path: Path):
+    """No exit after the banner (the process went on, and something else failed it): nothing says time."""
+    banner = [l for l in THREAD_LOG.splitlines(keepends=True) if "+ Timeout +" in l][0]
+    save_job(tmp_path, 1, "full / tests (b)", "failure", banner + "2026-12-02T02:22:00.0000000Z ##[group]Post job cleanup\n")
+    assert gate(tmp_path)
 
 
 def test_a_wall_clock_failure_beside_an_assertion_in_one_job_holds(tmp_path: Path):

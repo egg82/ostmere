@@ -1,21 +1,19 @@
-beats sharp (pace_scale 1): B15 day 16.18, target_day 18
-  away V133->V134: 1 ['trigger t_road_marked']
-  away V134->V135: 1 ['trigger t_rows_black']
-  away V135->V136: 0 []
+beats sharp (pace_scale 1): B15 day 16.08, target_day 18
+  away V134->V135: 1 ['trigger t_road_marked']
+  away V135->V136: 1 ['trigger t_rows_black']
   away V136->V137: 0 []
-  away V137->V138: 1 ['trigger t_hall_hearth']
-  away V138->V139: 0 []
+  away V137->V138: 0 []
+  away V138->V139: 1 ['trigger t_hall_hearth']
   away V139->V140: 0 []
-  away V140->V141: 1 ['trigger t_rime_ring']
-days after week one's 6 with no arrival but lines: [13]
+days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1       9       7       0       4       0      23       4     47
-  2      30       5       2       2       0      14       6     59
-  3      34       4       1       0       0      59       3    101
-  4      20       5       0       0       0       4       0     29
-  5       0       2       0       2       0       1       4      9
-  6       4       1       1       0       0      11       3     20
-  7       1       0       0       0       0       0       0      1
+  1       9       7       0       4       0      23       3     46
+  2      30       5       2       2       0      14       5     58
+  3      34       4       0       0       0      59       2     99
+  4      20       5       0       0       0       4       3     32
+  5       0       2       0       2       0       1       2      7
+  6       3       1       1       0       0      11       2     18
+  7       2       0       0       0       0       0       1      3
   8       9       4       0       2       0      10       2     27
-  9      15       1       0       4       0      39       1     60
- 10      20       3       0       1       0      17       4     45
+  9      14       1       0       3       0      31       2     51
+ 10      20       3       0       1       0      17       1     42
