@@ -15,7 +15,7 @@ def test_prune_removes_a_directory_no_chapter_keys_and_keeps_todays(tmp_path: Pa
     (tmp_path / ends.key("eight")).mkdir()
     (tmp_path / "0123456789abcdef").mkdir()
     (tmp_path / "stray.txt").write_text("not a directory")
-    assert chapter_saves.prune(tmp_path) == ["0123456789abcdef"]
+    assert ends.prune(tmp_path) == ["0123456789abcdef"]
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted([ends.key("eight"), "stray.txt"])
 
 
@@ -28,7 +28,7 @@ def test_prune_removes_readings_and_rebased_saves_derived_by_other_code_and_keep
     old = [ends.golden("eight") / "readings-eight-0.json", ends.golden("eight") / "rebased-0123456789ab-eight.json"]
     for f in (*kept, *old):
         chapter_saves.put(f, "x")
-    assert chapter_saves.prune(tmp_path) == [f"{ends.key('eight')}/{f.name}" for f in sorted(old)]
+    assert ends.prune(tmp_path) == [f"{ends.key('eight')}/{f.name}" for f in sorted(old)]
     assert sorted(ends.golden("eight").iterdir()) == sorted(kept)
 
 
@@ -51,7 +51,7 @@ def test_an_edit_to_the_rules_alone_renames_every_rebased_save_and_nothing_else(
     after = names()
     assert len(before[0]) > 1 and not set(before[0]) & set(after[0])
     assert after[1:] == before[1:]
-    assert chapter_saves.prune(tmp_path) == [f"{before[0][0].parent.name}/{before[0][0].name}"]
+    assert ends.prune(tmp_path) == [f"{before[0][0].parent.name}/{before[0][0].name}"]
 
 
 def test_a_file_under_todays_key_is_present_and_one_under_another_key_is_not(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -160,6 +160,6 @@ def test_prune_keeps_the_pieces_a_link_hands_to_the_next(tmp_path: Path, monkeyp
     monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
     piece = chapter_saves.piece_path("eight", "typical", 1, 2)
     chapter_saves.put(piece, b"x")
-    assert piece.parent.parent == tmp_path and piece.parent.name == chapter_saves.PIECES
+    assert piece.parent.parent == tmp_path and piece.parent.name == ends.PIECES
     assert ends.key("eight") in piece.name and piece.name.endswith("-1of2.pickle.xz")
-    assert chapter_saves.prune(tmp_path) == [] and piece.exists()
+    assert ends.prune(tmp_path) == [] and piece.exists()

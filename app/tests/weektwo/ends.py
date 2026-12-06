@@ -20,6 +20,7 @@ import lzma
 import os
 import pickle
 import random
+import shutil
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -67,6 +68,26 @@ def key(chapter: str) -> str:
 
 def root() -> Path:
     return Path(os.environ.get("ASHFALL_SAVES_ROOT") or Path.home() / ".cache" / "ashfall" / "chapter-saves")
+
+
+PIECES = "pieces"
+"""The directory under the saves root for the state a chapter's piece leaves the next link: an artifact, never cached."""
+
+
+def prune(root: Path) -> list[str]:
+    """Delete the directories under `root` that no chapter's key names today, keeping PIECES, and in the chapters' kept
+    ones the readings and rebased saves derived by other code than today's (keys.derived), and the rebased saves written
+    under other rules than today's (rebased_prefix); the names removed."""
+    keyed = {key(c) for c in keys.ORDER}
+    gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in keyed | {PIECES}) if root.is_dir() else []
+    for name in gone:
+        shutil.rmtree(root / name)
+    current = tuple(rebased_prefix() if kind == "rebased" else f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
+    stale = sorted(f for name in keyed if (root / name).is_dir() for f in (root / name).iterdir()
+                   if f.name.startswith(tuple(f"{kind}-" for kind in keys.DERIVED)) and not f.name.startswith(current))
+    for f in stale:
+        f.unlink()
+    return gone + [f"{f.parent.name}/{f.name}" for f in stale]
 
 
 def golden(chapter: str) -> Path:
