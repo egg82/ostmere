@@ -26,7 +26,7 @@ import type { Card, Condition, LedgerLine, Need, View } from "../../api/types";
 import { sample } from "../../game/page/clock";
 import { completionsOf } from "../../game/ledger/cues";
 import { UI } from "../../game/page/text";
-import { levelOf, needKind, opensWords, skillWords, stepWords, storeWords } from "../../game/cards/needwords";
+import { levelOf, needKind, opensWords, owed, skillWords, stepWords, storeWords } from "../../game/cards/needwords";
 import { el, setText } from "../dom";
 import { lightMakers } from "./makerlight";
 import { wastedOn } from "../../game/cards/wasted";
@@ -145,8 +145,9 @@ export class CardNeeds {
         return;
       }
       const have = sample(need.segment, t);
-      const short = card.blocker !== null && have < need.quantity;   // red only while it holds the card back
-      drawNeed(node, storeWords(catalog, need, MARK), catalog.isLevel(need.store) ? catalog.format.level(have) : catalog.format.items(have), short);
+      const left = owed(catalog, card, need, t);
+      const short = card.blocker !== null && have < left.quantity;   // red only while it holds the card back
+      drawNeed(node, storeWords(catalog, left, MARK), catalog.isLevel(need.store) ? catalog.format.level(have) : catalog.format.items(have), short);
     });
   }
 
