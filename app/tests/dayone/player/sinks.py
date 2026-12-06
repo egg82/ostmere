@@ -121,64 +121,60 @@ def line_drawn(v: View, line: LedgerLine, kept: frozenset[str] = frozenset()) ->
 
 def mix_trip(v: View, rules: Rules, save: Save, trip: Trip, kept: frozenset[str] = frozenset()) -> Move | None:
     """The trip, once shown, added to the active mix, the mix's other cards scaled to leave it: at the share the
-    ledger shows its inputs holding at (tuned_share; its own share for a supply that arrives in bursts, bursty), or, while a tap holds the hands and the mix's rates do not show,
-    at its own share until they do (retune_trip). It waits while the supply's line is not drawn (`kept`: the lines the
-    page already keeps), since the page offers the trip on that line."""
+    preview shows its inputs holding at (tuned_share; its own share for a supply that arrives in bursts, bursty), which
+    shows the mix's rates whatever tap holds the hands (contract/goals/store-rows.txt, "a tap of the hands set aside").
+    It waits while the supply's line is not drawn (`kept`: the lines the page already keeps), since the page offers the
+    trip on that line."""
     line = next((ln for ln in v.ledger if ln.store == trip.supply), None)
     if trip.card not in {c.card for c in v.cards} or line is None or not line_drawn(v, line, kept) or in_mix(save, trip):
         return None   # waits: the page draws no line to offer the trip on yet
-    if lane_free(v, "hands"):
-        share = trip.share_bp if bursty(rules, save, trip) else tuned_share(rules, save, trip)
-        mixed = trip_mix(save, trip, share, MixId(f"{trip.card}_{trip.supply}_mixed"))
-    else:
-        mixed = trip_mix(save, trip, trip.share_bp, untuned_id(trip))
+    share = trip.share_bp if bursty(rules, save, trip) else tuned_share(rules, save, trip)
+    mixed = trip_mix(save, trip, share, MixId(f"{trip.card}_{trip.supply}_mixed"))
     return "decision", (SaveMix(mixed), SwitchMix(mixed.id))
 
 
-def untuned_id(trip: Trip) -> MixId:
-    return MixId(f"{trip.card}_{trip.supply}_untuned")
-
-
-Marks = dict[CardId, str]
+Marks = dict[CardId, tuple[str, int]]
 """What the player remembers set each trip's share last: RULE_LOW (a hands rule's fight turned it down) or RAISED (the
-raise-back turned it up again), so the two turns undo each other once a rule cycle at most (retune_trip)."""
+raise-back turned it up again), so the two turns undo each other once a rule cycle at most (retune_trip); with the
+rule's taps done when it was set (rule_taps)."""
 RULE_LOW, RAISED = "rule_low", "raised"
 
 
 def retune_trip(v: View, rules: Rules, save: Save, trip: Trip, marks: Marks) -> Move | None:
-    """With the hands free, the trip's share set again from the page's preview (tuned_share): once its rates show,
-    when it was mixed under a tap, once it has paused or starved its supply's line (its own share, for a supply that
+    """With the hands free, the trip's share set again from the page's preview (tuned_share): once it has paused or starved its supply's line (its own share, for a supply that
     arrives in bursts: bursty), or once it runs down a store one of the player's hands rules keeps (fights_a_rule),
-    which stops the mix to refill it. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
+    which stops the mix to refill it: never turned up for that. A share that rule turned down is turned back up, by RETUNE_BP or more, once the
     rule has let go (rule_let_go); a share raised so is not turned down again until the rule has come on once more, a
-    hysteresis kept in `marks`. Any other turn of the share rides on a mix edit the player makes anyway (ride_along)."""
+    hysteresis kept in `marks`: on at a look, or its tap done since (a tap that lands within seconds is seldom seen
+    on). Any other turn of the share rides on a mix edit the player makes anyway (ride_along)."""
     card = next((c for c in v.cards if c.card == trip.card), None)
     line = next((ln for ln in v.ledger if ln.store == trip.supply), None)
     now = next((c.share_bp for m in save.mixes if m.id == save.active for c in m.components
                 if isinstance(c, CardShare) and c.card == trip.card), None)
+    mark, taps = marks.get(trip.card, ("", 0))
+    if mark == RAISED and (rule_on(rules, save, trip) or rule_taps(v, rules, save, trip) > taps):
+        mark, _ = "", marks.pop(trip.card)   # the rule has come on again: a new cycle
     if card is None or line is None or save.active is None or now is None or not lane_free(v, "hands"):
         return None
-    if marks.get(trip.card) == RAISED and rule_on(rules, save, trip):
-        del marks[trip.card]   # the rule has come on again: a new cycle
-    raised = read_share(v, rules, save, trip, now) if marks.get(trip.card) == RULE_LOW and card.by is RunBy.MIX \
+    raised = read_share(v, rules, save, trip, now) if mark == RULE_LOW and card.by is RunBy.MIX \
         and now <= trip.share_bp - RETUNE_BP and rule_let_go(v, rules, save, trip) else 0
     if raised >= now + RETUNE_BP:
-        share, marks[trip.card] = raised, RAISED   # the running ledger's read: the mix runs the trip, so it shows the room
+        # the running ledger's read: the mix runs the trip, so it shows the room
+        share, marks[trip.card] = raised, (RAISED, rule_taps(v, rules, save, trip))
     else:
-        if marks.get(trip.card) == RAISED:
+        if mark == RAISED:
             return None
         fight = fights_a_rule(v, rules, save, trip)
-        if save.active != untuned_id(trip) and not paused_dry(rules, save, trip.card) and not line.starved and not fight \
-                and not outdrawn(save, trip, line):
+        if not paused_dry(rules, save, trip.card) and not line.starved and not fight and not outdrawn(save, trip, line):
             return None
         share = trip.share_bp if not fight and bursty(rules, save, trip) else tuned_share(rules, save, trip)
-        if save.active != untuned_id(trip) and abs(share - now) < TUNE_STEP_BP:
+        if fight:
+            share = min(share, now)   # the preview sets the rule's taps aside, so it cannot see the fight
+        if abs(share - now) < TUNE_STEP_BP:
             return None   # already there, give or take what scaling the mix for another card left
         if fight:
-            marks[trip.card] = RULE_LOW
-    mix_id = MixId(f"{trip.card}_{trip.supply}_mixed") if save.active == untuned_id(trip) else save.active
-    mixed = trip_mix(save, trip, share, mix_id)
-    return "decision", ((SaveMix(mixed),) if mix_id == save.active else (SaveMix(mixed), SwitchMix(mix_id)))
+            marks[trip.card] = (RULE_LOW, 0)
+    return "decision", (SaveMix(trip_mix(save, trip, share, save.active)),)
 
 
 def outdrawn(save: Save, trip: Trip, line: LedgerLine) -> bool:
@@ -187,6 +183,15 @@ def outdrawn(save: Save, trip: Trip, line: LedgerLine) -> bool:
     off the preview again, as a player sees the reserve come on and turns the trip down."""
     return line.net_per_hour < 0 and any(isinstance(o.then, SwitchMix) and o.then.mix == reserve_mix_id(trip) for o in save.orders) \
         and any(str(c.runner) == str(trip.card) and c.per_hour < 0 for c in line.contributions)
+
+
+def rule_taps(v: View, rules: Rules, save: Save, trip: Trip) -> int:
+    """How many times the cards the trip's hands "Under" rules tap (on stores it is kept from running down, past its
+    supply) have been done."""
+    ruled = watched(rules, save, trip) - {trip.supply}
+    tapped = {o.then.card for o in save.orders if isinstance(o.when, AtMost) and isinstance(o.when.subject, StoreValue)
+              and o.when.subject.store in ruled and isinstance(o.then, TapCard)}
+    return sum(c.completions for c in v.cards if c.card in tapped)
 
 
 def rule_on(rules: Rules, save: Save, trip: Trip) -> bool:
@@ -302,17 +307,18 @@ def ride_along(v: View, rules: Rules, save: Save, verbs: tuple[Verb, ...], trips
     RETUNE_BP or more from its share, the mix's other cards scaled to leave it: a player editing the mix turns the
     trip's share in the same save. A card the edit adds to the mix keeps the share the edit gives it: the player who
     has just typed it reads it back as typed. A retune of the trips (Tuned) is left as it is: each trip's read here is
-    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall. A line
-    one trip's read turned is read for no other trip in that save: each read takes up the line's whole fall alone, so
-    two trips turned off one ledger overshoot together and the next look reads them back the other way."""
+    of the view before the edit, so two trips drinking one falling store would each be cut for the whole fall. For the
+    same reason a line one trip's read turned is read for no other trip in that save: each read takes up the line's
+    whole fall alone, so two trips turned off one ledger overshoot together and the next look reads them back the other
+    way."""
     if isinstance(verbs, Tuned):
         return verbs
     cards = {c.card: c for c in v.cards}
     out = list[Verb]()
     for verb in verbs:
         if isinstance(verb, SaveMix) and not str(verb.mix.id).startswith(("town:", "reserve_", "cap_")):
-            turned = set[StoreId]()
             added = edit_adds(save, verb.mix)
+            turned = set[StoreId]()
             for trip in trips:
                 card = cards.get(trip.card)
                 now = next((c.share_bp for c in verb.mix.components if isinstance(c, CardShare) and c.card == trip.card), None)

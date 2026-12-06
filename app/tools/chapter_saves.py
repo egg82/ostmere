@@ -73,12 +73,13 @@ def present(path: Path) -> bool:
 
 def prune(root: Path) -> list[str]:
     """Delete the directories under `root` that no chapter's key names today, keeping PIECES, and in the chapters' kept
-    ones the readings and rebased saves derived by other code than today's (keys.derived); the names removed."""
+    ones the readings and rebased saves derived by other code than today's (keys.derived), and the rebased saves written
+    under other rules than today's (ends.rebased_prefix); the names removed."""
     keyed = {ends.key(c) for c in keys.ORDER}
     gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in keyed | {PIECES}) if root.is_dir() else []
     for name in gone:
         shutil.rmtree(root / name)
-    current = tuple(f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
+    current = tuple(ends.rebased_prefix() if kind == "rebased" else f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
     stale = sorted(f for name in keyed if (root / name).is_dir() for f in (root / name).iterdir()
                    if f.name.startswith(tuple(f"{kind}-" for kind in keys.DERIVED)) and not f.name.startswith(current))
     for f in stale:
