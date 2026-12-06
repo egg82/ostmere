@@ -86,5 +86,12 @@ function wait(view: View): { hidden: boolean; tag: string; line: string; tabbabl
   const said = t.fill(UI.goalCount, { store: wood, n: f.amount(Q, 3 * Q) });
   expect("a clock on a stated store: the count, then its time and what keeps it moving", wait({ ...mid, goals: [counted] }).line,
     `${head} · ${said} · ${time} · ${t.fill(UI.goalWhile, { store: wood })}`);
+  const cap = (k: string): string => { const s = t.get(k); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const DAY = 86400;
+  const near = wait({ ...mid, goals: [{ ...clock, at: AT + DAY - 1, feeds: [] }] }).line;
+  const far = wait({ ...mid, goals: [{ ...clock, at: AT + DAY, feeds: [] }] }).line;
+  expect("a clock just under a day off keeps the near title", near.startsWith(`${cap(UI.nextUnnamed)} · `), true);
+  expect("a clock a day off takes the far title, its count unchanged", far, `${cap(UI.nextLater)} · ${t.fill(UI.goalIn, { d: f.duration(DAY) })}`);
+  expect("the two titles differ", cap(UI.nextLater) !== cap(UI.nextUnnamed), true);
   expect("the fight's card carries the story mark", [...storyMarks(catalog, { ...mid, goals: [fight] }).cards], ["far_hunt"]);
 }
