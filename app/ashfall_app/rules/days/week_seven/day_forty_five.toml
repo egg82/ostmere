@@ -106,6 +106,7 @@ modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", k
 id = "n31"
 lodging = { build = "hall" }
 by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+group = "g_hearth"
 label_key = "lane_n31"
 ruled = true
 told = "line"
@@ -116,6 +117,7 @@ name_key = "name_n31"
 id = "n32"
 lodging = { build = "hall" }
 by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+group = "g_hearth"
 label_key = "lane_n32"
 ruled = true
 told = "line"
@@ -126,6 +128,7 @@ name_key = "name_n32"
 id = "n33"
 lodging = { build = "hall" }
 by_day = { off_scene = "sorts the deep pages inside the hall at its dry end, which the scene draws from outside" }
+group = "g_hearth"
 label_key = "lane_n33"
 ruled = true
 told = "line"

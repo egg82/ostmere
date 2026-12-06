@@ -214,6 +214,7 @@ modifiers = [{ target = "rate", id = "table", flow = "cost", store = "smoked", k
 id = "n43"
 lodging = { build = "hall" }
 by_day = { card = "n43_snares" }
+group = "g_hearth"
 label_key = "lane_n43"
 ruled = true
 told = "line"

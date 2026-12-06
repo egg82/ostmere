@@ -245,11 +245,23 @@ when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 }]
 outcome = { unlocks = [{ unlock_kind = "feature", id = "forge_2h" }] }
 
+# Three hours after B29: n26 sits in with the hearth crew, whose kind his place at the fire is, starting on the stew.
+# Nothing of his own runs until B31, and his heat on the hands is the player's to make after it. Its own trigger, so a
+# save past B29 gets it at its next load.
+[[triggers]]
+id = "t_n26_crew"
+when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 3 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "forge_lit", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_n26_crew"]
+marks = [{ lane = "n26", own_split = false, card = "g_hearth_stew" }]
+
 # N6, fixed (cast.md): named in the town list once the forge's first iron is chosen.
 [[lanes]]
 id = "n26"
 lodging = { build = "hall" }
 by_day = { at_fire = "waits at the camp fire: his work at the forge is week seven's" }
+group = "g_hearth"
 label_key = "lane_n26"
 ruled = true
 told = "line"
@@ -629,6 +641,7 @@ X14 = ["l_x14"]
 X15 = ["l_x15_1"]
 
 [line_kinds]
+l_n26_crew = "story"
 l_book_14 = "story"
 l_book_15 = "story"
 l_book_16 = "story"
@@ -724,6 +737,7 @@ store_forge_clock = "hours since the forge"
 action_forge_clock = "Since the forge"
 lane_n26 = "The old man's hands"
 lane_n26_named = "{n26}'s hands"
+l_n26_crew = "the old man sits in with the hearth crew, peeling roots into the pot, and keeps an eye on the forge."
 name_n26 = "Thompson"
 lane_n29 = "The glazier's hands"
 lane_n30 = "The lead-worker's hands"
