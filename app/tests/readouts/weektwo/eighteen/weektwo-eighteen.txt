@@ -1,11 +1,12 @@
-chapter eighteen: 6 visits on typical
-   V76 gap   4.2 h  spend 40  decide  2  [wait, 4 lines]
-   V77 gap   3.1 h  spend 47  decide  2  [wait, 8 lines]
-   V78 gap   9.2 h  spend 51  decide  1  [wait, 14 lines]
-   V79 gap   4.2 h  spend 128  decide  1  [wait, 5 lines]
-   V80 gap   3.2 h  spend 59  decide  1  [wait, 1 lines]
-   V81 gap   9.1 h  spend 104  decide  1  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 274, decide 6; 8h+: 2 returns, spend 155, decide 2
-  after a new card: V77 warm_beds decide 2 1; V81 cut_over decide 1; first 2 visits after one: 3 visits, decide 4 (1.33 a visit); every visit: 6 visits, decide 8 (1.33 a visit)
-  cap loss at the end, away 8 h: barley 60%, cord 0%, damp_wood 1%, dry_wood 58%, roots 77%, stones 18%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 40%, cleared 3%, cord 0%, damp_wood 3%, dry_wood 70%, roots 65%, stones 21%, windbreak 100%, wraps_sewn 100%
+chapter eighteen: 7 visits on typical
+   V75 gap   9.1 h  spend 52  decide  2  [wait, 4 lines]
+   V76 gap   4.2 h  spend 49  decide  2
+   V77 gap   3.2 h  spend 65  decide  0  [wait, 7 lines]
+   V78 gap   9.2 h  spend 111  decide  2  [wait, 15 lines]
+   V79 gap   4.2 h  spend 117  decide  1  [wait, 1 lines]
+   V80 gap   3.1 h  spend 87  decide  0  [wait, 2 lines]
+   V81 gap   9.2 h  spend 131  decide  1  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 318, decide 3; 8h+: 3 returns, spend 294, decide 5
+  after a new card: V76 warm_beds decide 2 0; V81 cut_over decide 1; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 7 visits, decide 8 (1.14 a visit)
+  cap loss at the end, away 8 h: barley 54%, cleared 1%, damp_wood 3%, dry_wood 62%, roots 98%, stones 72%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 43%, cleared 1%, damp_wood 5%, dry_wood 71%, roots 97%, stones 73%, windbreak 75%, wraps_sewn 100%

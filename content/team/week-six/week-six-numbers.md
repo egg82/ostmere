@@ -115,7 +115,7 @@ ore per stage, then the digging's bar, never A48's morning.
 | SL43 | `clear_clock` ≥ 540 | 876 | 876 |
 | X9 | `r3_clock` ≥ 48, B27 | 896 | 897-906 |
 | SL44 | `pipe_clock` ≥ 8 | 892-898 | 899-913 |
-| O-steam | `meals` ≥ 560, `pipe_clock` ≥ 10 | 894-927 (sharp's meals are lower) | 901-915 |
+| O-steam | `meals` ≥ 555, `pipe_clock` ≥ 10 | 894-927 (sharp's meals are lower) | 901-915 |
 | X10, A47 shown | `seam_trips` ≥ 6, `r3_clock` ≥ 56, X9 | 900-905 | 905-915 |
 | A47 → B28 | ready at `r3_clock` ≥ 64, 1200 s | 912-915 | 917-930 |
 | SL45 | `mend_clock` ≥ 12 | 924-927 | 929-942 |

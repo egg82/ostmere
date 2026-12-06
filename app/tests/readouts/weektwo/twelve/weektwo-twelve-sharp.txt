@@ -17,8 +17,8 @@ beats sharp (pace_scale 1): B12 day 9.88, target_day 13
   away V98->V99: 0 []
   away V99->V100: 0 []
   away V100->V101: 0 []
-  away V101->V102: 1 ['trigger t_lamps']
-  away V102->V103: 0 []
+  away V101->V102: 0 []
+  away V102->V103: 1 ['trigger t_lamps']
   away V103->V104: 0 []
   away V104->V105: 0 []
   away V105->V106: 0 []
@@ -37,12 +37,12 @@ beats sharp (pace_scale 1): B12 day 9.88, target_day 13
   away V118->V119: 0 []
   away V119->V120: 0 []
   away V120->V121: 1 ['trigger t_s4']
-days after week one's 6 with no arrival but lines: [13]
+days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1       9       7       0       4       0      23       4     47
-  2      30       5       2       2       0      14       6     59
-  3      34       4       1       0       0      59       3    101
-  4      20       5       0       0       0       4       0     29
-  5       0       2       0       2       0       1       4      9
-  6       4       1       1       0       0      11       3     20
-  7       1       0       0       0       0       0       0      1
+  1       9       7       0       4       0      23       3     46
+  2      30       5       2       2       0      14       5     58
+  3      34       4       0       0       0      59       2     99
+  4      20       5       0       0       0       4       3     32
+  5       0       2       0       2       0       1       2      7
+  6       3       1       1       0       0      11       2     18
+  7       2       0       0       0       0       0       1      3

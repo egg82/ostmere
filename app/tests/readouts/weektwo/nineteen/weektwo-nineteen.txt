@@ -1,17 +1,17 @@
 chapter nineteen: 12 visits on typical
-   V81 gap   9.1 h  spend 104  decide  1  [wait, 6 lines]
-   V82 gap   4.2 h  spend 58  decide  1  [wait, 4 lines]
-   V83 gap   3.1 h  spend 59  decide  1  [wait, 2 lines]
-   V84 gap   9.2 h  spend 55  decide  1
-   V85 gap   4.2 h  spend 109  decide  1
-   V86 gap   3.2 h  spend 54  decide  0  [wait, 1 lines]
-   V87 gap   9.2 h  spend 110  decide  1
-   V88 gap   4.2 h  spend 119  decide  1  [wait, 1 lines]
-   V89 gap   3.1 h  spend 67  decide  0  [wait, 0 lines]
-   V90 gap   9.1 h  spend 55  decide  0  [wait, 0 lines]
-   V91 gap   4.2 h  spend 68  decide  0  [wait, 1 lines]
-   V92 gap   3.1 h  spend 109  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 643, decide 4; 8h+: 4 returns, spend 324, decide 3
-  after a new card: V81 cut_over decide 1 1; V84 sit_road_end decide 1 1; V88 take_child decide 1 0; V92 walk_ashwood decide 0; first 2 visits after one: 7 visits, decide 5 (0.71 a visit); every visit: 12 visits, decide 7 (0.58 a visit)
-  cap loss at the end, away 8 h: barley 30%, damp_wood 0%, dry_wood 74%, roots 63%, stones 40%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 30%, damp_wood 0%, dry_wood 74%, roots 64%, stones 41%, windbreak 100%, wraps_sewn 100%
+   V81 gap   9.2 h  spend 131  decide  1  [wait, 4 lines]
+   V82 gap   4.2 h  spend 117  decide  1
+   V83 gap   3.1 h  spend 73  decide  1  [wait, 2 lines]
+   V84 gap   9.1 h  spend 80  decide  0  [wait, 10 lines]
+   V85 gap   4.1 h  spend 132  decide  1  [wait, 2 lines]
+   V86 gap   3.1 h  spend 145  decide  1  [wait, 0 lines]
+   V87 gap   9.1 h  spend 81  decide  1  [wait, 5 lines]
+   V88 gap   4.2 h  spend 122  decide  1
+   V89 gap   3.2 h  spend 67  decide  0
+   V90 gap   9.2 h  spend 109  decide  0
+   V91 gap   4.2 h  spend 68  decide  0  [wait, 2 lines]
+   V92 gap   3.1 h  spend 122  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 846, decide 5; 8h+: 4 returns, spend 401, decide 2
+  after a new card: V81 cut_over decide 1 1; V84 sit_road_end decide 0 1; V88 take_child decide 1 0; V92 walk_ashwood decide 0; first 2 visits after one: 7 visits, decide 4 (0.57 a visit); every visit: 12 visits, decide 7 (0.58 a visit)
+  cap loss at the end, away 8 h: barley 30%, damp_wood 4%, dry_wood 75%, roots 98%, stones 87%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 30%, damp_wood 5%, dry_wood 75%, roots 98%, stones 88%, windbreak 100%, wraps_sewn 100%

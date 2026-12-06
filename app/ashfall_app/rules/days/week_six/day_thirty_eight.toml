@@ -70,14 +70,15 @@ id = "t_pipe_10h"
 when = { test = "at_least", subject_kind = "store", id = "pipe_clock", value = 10 }
 outcome = { unlocks = [{ unlock_kind = "feature", id = "pipe_10h" }] }
 
-# The tier's count at 560 meals, ten hours after the spring (D-250; sharp's meals stood under 620 to 985 h at 640). Both join on either answer, to the field's crew, their
+# The tier's count at 555 meals, ten hours after the spring (D-250; sharp's meals stood under 620 to 985 h at 640; at 560 sharp
+# crossed it an hour inside the chapter's last visit). Both join on either answer, to the field's crew, their
 # first work by the answer (the kind's roles, day_eighteen.toml); what the answer keeps is D-147's size. The table feeds
 # two more.
 [[offers]]
 id = "o_steam"
 text_key = "o_steam"
 kind = "work"
-gate = { test = "at_least", subject_kind = "store", id = "meals", value = 560 }
+gate = { test = "at_least", subject_kind = "store", id = "meals", value = 555 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "pipe_10h", value = 1 }]
 line_keys = ["l_steam_1", "l_steam_2"]
 

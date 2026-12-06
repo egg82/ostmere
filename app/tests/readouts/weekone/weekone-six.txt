@@ -1,13 +1,13 @@
 chapter six: 9 visits on typical
    V23 gap   3.2 h  spend 20  decide  2
-   V24 gap   9.2 h  spend 18  decide  2
-   V25 gap   4.2 h  spend 32  decide  1
-   V26 gap   3.2 h  spend 32  decide  1  [wait, 1 lines]
-   V27 gap   9.2 h  spend 32  decide  1  [wait, 4 lines]
+   V24 gap   9.2 h  spend 17  decide  2
+   V25 gap   4.2 h  spend 32  decide  1  [wait, 1 lines]
+   V26 gap   3.2 h  spend 32  decide  1  [wait, 2 lines]
+   V27 gap   9.2 h  spend 32  decide  1
    V28 gap   4.2 h  spend 32  decide  1  [wait, 1 lines]
    V29 gap   3.2 h  spend 32  decide  1
    V30 gap   9.2 h  spend 37  decide  0
    V31 gap   4.2 h  spend 31  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 179, decide 6; 8h+: 3 returns, spend 87, decide 3
-  cap loss at the end, away 8 h: damp_wood 2%, dry_wood 36%, roots 36%, smoked 25%, stones 0%
-  cap loss at the end, away 24 h: damp_wood 2%, dry_wood 38%, roots 33%, smoked 40%, stones 1%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 179, decide 6; 8h+: 3 returns, spend 86, decide 3
+  cap loss at the end, away 8 h: damp_wood 2%, dry_wood 39%, roots 33%, smoked 27%, stones 0%
+  cap loss at the end, away 24 h: damp_wood 2%, dry_wood 40%, roots 31%, smoked 40%, stones 1%

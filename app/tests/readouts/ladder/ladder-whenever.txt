@@ -1,5 +1,5 @@
-== whenever: the edge at game day 13.79
-  scavenging: level 21 of 22 (75.60% of the phase)
+== whenever: the edge at game day 14.07
+  scavenging: level 20 of 22 (62.05% of the phase)
     L2    0.00 d  gap   0.00 d
     L3    0.00 d  gap   0.00 d
     L4    0.01 d  gap   0.01 d
@@ -18,11 +18,10 @@
     L17   2.50 d  gap   0.53 d
     L18   3.49 d  gap   0.99 d
     L19   4.79 d  gap   1.30 d
-    L20   6.64 d  gap   1.85 d
-    L21  11.14 d  gap   4.50 d
+    L20   8.09 d  gap   3.30 d
     top L22: not by the edge
-    max L148: not by the edge (reached L21)
-  woodcutting: level 21 of 22 (98.28% of the phase)
+    max L148: not by the edge (reached L20)
+  woodcutting: level 38 of 43 (14.47% of the phase)
     L2    0.00 d  gap   0.00 d
     L3    0.01 d  gap   0.00 d
     L4    0.01 d  gap   0.00 d
@@ -41,57 +40,75 @@
     L17   1.23 d  gap   0.34 d
     L18   1.81 d  gap   0.58 d
     L19   3.44 d  gap   1.64 d
-    L20   6.20 d  gap   2.75 d
-    L21   9.14 d  gap   2.94 d
-    top L22: not by the edge
-    max L169: not by the edge (reached L21)
-  foraging: level 16 of 22 (9.28% of the phase)
+    L20   5.95 d  gap   2.50 d
+    L21   8.10 d  gap   2.15 d
+    L22  11.52 d  gap   3.42 d
+    L23  11.57 d  gap   0.05 d
+    L24  11.57 d  gap   0.00 d
+    L25  11.57 d  gap   0.00 d
+    L26  11.57 d  gap   0.00 d
+    L27  11.57 d  gap   0.00 d
+    L28  11.57 d  gap   0.00 d
+    L29  11.57 d  gap   0.00 d
+    L30  11.57 d  gap   0.00 d
+    L31  11.67 d  gap   0.10 d
+    L32  11.72 d  gap   0.04 d
+    L33  11.81 d  gap   0.10 d
+    L34  11.91 d  gap   0.09 d
+    L35  12.11 d  gap   0.20 d
+    L36  12.51 d  gap   0.40 d
+    L37  13.09 d  gap   0.58 d
+    L38  13.83 d  gap   0.74 d
+    top L43: not by the edge
+    max L169: not by the edge (reached L38)
+  foraging: level 15 of 22 (6.83% of the phase)
     L2    0.05 d  gap   0.05 d
     L3    0.10 d  gap   0.05 d
     L4    0.29 d  gap   0.19 d
     L5    0.53 d  gap   0.24 d
     L6    2.14 d  gap   1.61 d
     L7    4.03 d  gap   1.89 d
-    L8    5.92 d  gap   1.89 d
-    L9    5.97 d  gap   0.05 d
-    L10   6.42 d  gap   0.45 d
-    L11   6.65 d  gap   0.24 d
-    L12   7.21 d  gap   0.56 d
-    L13   8.05 d  gap   0.83 d
-    L14   9.12 d  gap   1.07 d
-    L15  10.56 d  gap   1.44 d
-    L16  13.32 d  gap   2.76 d
+    L8    6.38 d  gap   2.34 d
+    L9    6.47 d  gap   0.10 d
+    L10   6.63 d  gap   0.16 d
+    L11   6.95 d  gap   0.32 d
+    L12   7.62 d  gap   0.67 d
+    L13   8.66 d  gap   1.05 d
+    L14  10.12 d  gap   1.46 d
+    L15  12.69 d  gap   2.57 d
     top L22: not by the edge
-    max L64: not by the edge (reached L16)
-  cooking: level 13 of 22 (2.70% of the phase)
+    max L64: not by the edge (reached L15)
+  cooking: level 13 of 22 (2.66% of the phase)
     L2    1.19 d  gap   1.19 d
     L3    1.74 d  gap   0.56 d
     L4    2.83 d  gap   1.09 d
     L5    3.37 d  gap   0.54 d
     L6    3.83 d  gap   0.46 d
-    L7    6.46 d  gap   2.64 d
-    L8    7.37 d  gap   0.90 d
-    L9    7.86 d  gap   0.49 d
-    L10   8.60 d  gap   0.74 d
-    L11   9.64 d  gap   1.04 d
-    L12  11.22 d  gap   1.58 d
-    L13  13.35 d  gap   2.14 d
+    L7    5.51 d  gap   1.69 d
+    L8    7.34 d  gap   1.83 d
+    L9    7.83 d  gap   0.49 d
+    L10   8.58 d  gap   0.75 d
+    L11   9.57 d  gap   1.00 d
+    L12  11.21 d  gap   1.64 d
+    L13  13.68 d  gap   2.47 d
     top L22: not by the edge
     max L64: not by the edge (reached L13)
-  arcana: level 11 of 22 (1.42% of the phase)
-    L2    5.41 d  gap   5.41 d
-    L3    5.42 d  gap   0.01 d
-    L4    5.45 d  gap   0.03 d
-    L5    5.51 d  gap   0.05 d
-    L6    5.71 d  gap   0.21 d
-    L7    7.01 d  gap   1.30 d
-    L8    7.64 d  gap   0.63 d
-    L9    8.44 d  gap   0.80 d
-    L10   9.85 d  gap   1.41 d
-    L11  12.09 d  gap   2.24 d
+  arcana: level 13 of 22 (3.57% of the phase)
+    L2    5.42 d  gap   5.42 d
+    L3    5.45 d  gap   0.02 d
+    L4    5.50 d  gap   0.06 d
+    L5    5.91 d  gap   0.40 d
+    L6    7.19 d  gap   1.28 d
+    L7    7.32 d  gap   0.13 d
+    L8    7.51 d  gap   0.19 d
+    L9    7.82 d  gap   0.31 d
+    L10   8.23 d  gap   0.41 d
+    L11   8.94 d  gap   0.71 d
+    L12   9.90 d  gap   0.96 d
+    L13  11.67 d  gap   1.77 d
     top L22: not by the edge
-    max L64: not by the edge (reached L11)
-  melee: level 19 of 22 (35.97% of the phase)
+    max L64: not by the edge (reached L13)
+  melee: level 19 of 22 (31.01% of the phase)
     L2    6.41 d  gap   6.41 d
     L3    6.41 d  gap   0.00 d
     L4    6.42 d  gap   0.00 d
@@ -103,13 +120,13 @@
     L10   6.53 d  gap   0.04 d
     L11   6.59 d  gap   0.06 d
     L12   6.69 d  gap   0.10 d
-    L13   6.91 d  gap   0.22 d
-    L14   7.27 d  gap   0.35 d
-    L15   7.80 d  gap   0.54 d
-    L16   8.59 d  gap   0.79 d
-    L17   9.72 d  gap   1.13 d
-    L18  11.47 d  gap   1.75 d
-    L19  12.61 d  gap   1.14 d
+    L13   6.90 d  gap   0.21 d
+    L14   7.28 d  gap   0.38 d
+    L15   7.90 d  gap   0.63 d
+    L16   8.84 d  gap   0.93 d
+    L17  10.16 d  gap   1.33 d
+    L18  11.98 d  gap   1.81 d
+    L19  13.61 d  gap   1.64 d
     top L22: not by the edge
     max L64: not by the edge (reached L19)
   spellcraft: level 1 of 22 (0.00% of the phase)
@@ -119,61 +136,62 @@
     top L22: not by the edge
     max L22: not by the edge (reached L1)
   card share of the running mixes by day, percent (. none, ~ under 0.5)
-    day:   1   2   3   4   5   6   7   8   9  10  11  12  13  14
-    build_shelter            .  17   .   .   .   .   .   .   .   .   .   .   .   .
-    build_windbreak          .   .   .   .   .   .  83  67  50 100  50   .  50  20
-    cure_hearth              .   .  33 100  50   .   .   .   .   .   .   .   .   .
-    cut_stakes               .   .   .   .   .   .   .   9  11  14  15  13   2   .
-    dig_cellar               .   .   .   .   .   .   .   .   .   .   .  17   .   .
-    field_track              .   .  31  31  39  46  35  20  25  30  30  23  29  35
-    fungus_stew              .   .   .   .   .   .   .   1   1   1   1   1   1   1
-    g_field_forage           .   .   .   .   .   .   .   .   .   .  83 104 104 100
-    g_field_pick             .   .   .   .   .   .   .   .   .   .   .  50  50  47
-    g_field_watch            .   .   .   .   .   .   .   .   .   .   .  35  35  33
-    g_hearth_forage          .   .   .   .   .   .   .   .   .   .  67   .   .   .
-    g_hearth_watch           .   .   .   .   .   .   .   .   .   .   . 117 200 200
-    gather_moss              .   .   .   .   .   .   1   2   3   3   3   3   3   4
-    hand_on_stone            .   .   .   .   .   8   1   5   7   8   9   8   9  11
-    hunt_bear                .   .   .   .   .   .   .   .   .   .   .   6  19   .
-    hunt_wolf                .   .   .   .   .   .   5   8  10  12  13  11  13  16
-    larder_floor             .   .  17   .   .   .   .   .   .   .   .   .   .   .
-    make_bay                 .   .  17  17   .   .   .   .   .   .   .   .   .   .
-    n1_forage                .  83 100 100 100 100 100 100 100 100 100 100 100 100
-    n1_peg_flaps             .   .   .   .   .   .   .   .  17   .   .   .   .   .
-    n1_walk_ridge            .  17   .   .   .   .   .   .   .   .   .   .   .   .
-    n2_clear_roofs           .   .   .   .   .   .   .  17  50  50  50  50  50  60
-    n2_forage                .   .   .  83 100 100  92  50  21   .   .   .   .   .
-    n2_stakes                .   .   .   .   .   .   8  50  50  50  33   .   .   .
-    n2_watch                 .   .   .   .   .   .   .   .  29  50  33   .   .   .
-    n3_ash_ground            .   .   .   .   .   .   .   6  31  24  27  27  29  25
-    n3_dig_bed               .   .   .   .   .   .  17   .   .   .   .   .   .   .
-    n3_forage                .   .   .   .   .  17 100  69  72  71  75  67  68  77
-    n3_pick                  .   .   .   .   .   .   .  40  40  42  42  43  40  42
-    n4_cord                  .   .   .   .   .   .  17   .  17   .  17   .   .   .
-    n4_watch                 .   .   .   .   .  17 100 100 100 100  67   .   .   .
-    n6_stakes                .   .   .   .   .   .   .   .   .   .   .  83   .   .
-    n7_guard                 .   .   .   .   .   .   .   .   .   .   . 100 100 100
-    palisade                 .   .   .   .   .   .   .  33  17   .   .   .   .   .
-    pelt_bedding             .   .   .   .   .   .  17   .   .   .   .   .   .   .
-    pot_fungus_stew          .   .   .   .   .   .   .  67 100 100  67   .  17 100
-    pot_stew                 .   .   .  67  50  17   .  17   .   .  17  17  33   .
-    rest                    22  33  34  45  20  15  30  40  25  10  11  27  11  14
-    scavenge                22  33  17  12  20  15  13   7   9  10  11  10  11  14
-    sew_wraps                .   .   .   .   .   .   .   .  17   .  17   .   .   .
-    watch_fire               .   .   .   .  17   .   .   .   .   .   .   .   .   .
-    weave_wattle            17   .   .   .   .   .   .   .   .   .   .   .   .   .
-    wood_stack               .   .   .  17   .   .   .   .   .   .   .   .   .   .
-    woodcutting             22  33  17  12  20  15  14   8  10  12  13  12  13  17
-  quiet since: build_shelter day 3, cure_hearth day 6, cut_stakes day 14, dig_cellar day 13, g_hearth_forage day 12, hunt_bear day 14, larder_floor day 4, make_bay day 5, n1_peg_flaps day 10, n1_walk_ridge day 3, n2_forage day 10, n2_stakes day 12, n2_watch day 12, n3_dig_bed day 8, n4_cord day 12, n4_watch day 12, n6_stakes day 13, palisade day 10, pelt_bedding day 8, pot_stew day 14, sew_wraps day 12, watch_fire day 6, weave_wattle day 2, wood_stack day 5
+    day:   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+    build_shelter            .  17   .   .   .   .   .   .   .   .   .   .   .   .   .
+    build_windbreak          .   .   .   .   .   .  83  83  67 100  83  83 100 100 100
+    cure_hearth              .   .  33 100  50   .   .   .   .   .   .   .   .   .   .
+    cut_stakes               .   .   .   .   .   .   .  10   9  11  10  11   2   .   .
+    field_track              .   .  31  31  39  31   1   ~   ~   1   ~   1  13  18  19
+    fungus_stew              .   .   .   .   .   .   .   1   1   1   1   1   1   1   1
+    g_field_forage           .   .   .   .   .   .   .   .   .   .   . 133 108 108  75
+    g_field_pick             .   .   .   .   .   .   .   .   .   .   .  44  50  50  33
+    g_field_watch            .   .   .   .   .   .   .   .   .   .   .  33  36  36  25
+    g_hearth_forage          .   .   .   .   .   .   .   .   .   .   .  33   .   .   .
+    g_hearth_watch           .   .   .   .   .   .   .   .   .   .   . 117 167 200 200
+    gap_fire                 .   .   .   .   .   .   .   .  17   .   .   .   .   .   .
+    gather_moss              .   .   .   .   .   .   1   2   2   3   2   2   2   2   2
+    hand_on_stone            .   .   .   .   .   2   1  17  21  25  19  22  19  21  21
+    hunt_bear                .   .   .   .   .   .   .   .   .   .   .   5  14   5   .
+    hunt_wolf                .   .   .   .   .   .   5   8   8  10   8   9   8   9   9
+    larder_floor             .   .  17   .   .   .   .   .   .   .   .   .   .   .   .
+    make_bay                 .   .  17  17   .   .   .   .   .   .   .   .   .   .   .
+    n1_forage                .  83 100 100 100 100 100 100 100 100 100 100 100 100 100
+    n1_peg_flaps             .   .   .   .   .   .   .   .  17   .   .   .   .   .   .
+    n1_walk_ridge            .  17   .   .   .   .   .   .   .   .   .   .   .   .   .
+    n2_clear_roofs           .   .   .   .   .   .   .  17  50  50  50  50  50  50 100
+    n2_forage                .   .   .  83 100 100  92  50  21   .   .   .   .   .   .
+    n2_stakes                .   .   .   .   .   .   8  50  50  50  50   .   .   .   .
+    n2_watch                 .   .   .   .   .   .   .   .  29  50  50   .   .   .   .
+    n3_ash_ground            .   .   .   .   .   .   .   6  29  27  24  27  27  27  20
+    n3_dig_bed               .   .   .   .   .   .  17   .   .   .   .   .   .   .   .
+    n3_forage                .   .   .   .   .  17 100  86  68  53  69  83  75  75 100
+    n3_pick                  .   .   .   .   .   .   .  40  40  40  40  40  42  42  40
+    n4_cord                  .   .   .   .   .   .  17   .  17  17  17   .   .   .   .
+    n4_watch                 .   .   .   .   .  17 100 100 100 100 100   .   .   .   .
+    n6_posts                 .   .   .   .   .   .   .   .   .   .   .  17   .   .   .
+    n6_stakes                .   .   .   .   .   .   .   .   .   .   .  33  33   .   .
+    n7_guard                 .   .   .   .   .   .   .   .   .   .   .  83 100 100 100
+    palisade                 .   .   .   .   .   .   .  17   .   .  17   .   .   .   .
+    pelt_bedding             .   .   .   .   .   .  17   .   .   .   .   .   .   .   .
+    pot_fungus_stew          .   .   .   .   .   .   .  67 100 100 100  67   .   .   .
+    pot_stew                 .   .   .  67  50  17   .  17   .   .   .   .  33  50   .
+    rest                    22  33  34  45  20  22  30  31  30  16  31  16  13  15  16
+    scavenge                22  33  17  12  20  22  30  15  14  16  14  16  13  15  16
+    sew_wraps                .   .   .   .   .   .   .   .  17   .   .  17   .   .   .
+    watch_fire               .   .   .   .  17   .   .   .   .   .   .   .   .   .   .
+    weave_wattle            17   .   .   .   .   .   .   .   .   .   .   .   .   .   .
+    wood_stack               .   .   .  17   .   .   .   .   .   .   .   .   .   .   .
+    woodcutting             22  33  17  12  20  22  31  16  15  18  15  17  15  16  17
+  quiet since: build_shelter day 3, cure_hearth day 6, cut_stakes day 14, g_hearth_forage day 13, gap_fire day 10, hunt_bear day 15, larder_floor day 4, make_bay day 5, n1_peg_flaps day 10, n1_walk_ridge day 3, n2_forage day 10, n2_stakes day 12, n2_watch day 12, n3_dig_bed day 8, n4_cord day 12, n4_watch day 12, n6_posts day 13, n6_stakes day 14, palisade day 12, pelt_bedding day 8, pot_fungus_stew day 13, pot_stew day 15, sew_wraps day 13, watch_fire day 6, weave_wattle day 2, wood_stack day 5
   XP by source per band of game days, percent of the skill's XP
     scavenging     d1-2   scavenge 100
     scavenging     d3-5   field_track 70, scavenge 30
-    scavenging     d6-9   field_track 74, scavenge 26
-    scavenging     d10+   field_track 66, scavenge 34
+    scavenging     d6-9   scavenge 69, field_track 31
+    scavenging     d10+   scavenge 68, field_track 32
     woodcutting    d1-2   woodcutting 100
     woodcutting    d3-5   woodcutting 100
-    woodcutting    d6-9   woodcutting 71, cut_stakes 29
-    woodcutting    d10+   woodcutting 58, cut_stakes 42
+    woodcutting    d6-9   woodcutting 81, cut_stakes 19
+    woodcutting    d10+   woodcutting 72, cut_stakes 28
     foraging       d6-9   gather_moss 100
     foraging       d10+   gather_moss 100
     cooking        d6-9   fungus_stew 100
@@ -181,22 +199,21 @@
     arcana         d6-9   hand_on_stone 100
     arcana         d10+   hand_on_stone 100
     melee          d6-9   hunt_wolf 100
-    melee          d10+   hunt_wolf 75, hunt_bear 25
+    melee          d10+   hunt_wolf 67, hunt_bear 33
   saved mix shapes, scored alone as the running mix by levels gained per game hour
-    83 instants sampled: 82 compared, 1 with fewer than two shapes saved, 0 left out (a tie or no XP)
+    85 instants sampled: 84 compared, 1 with fewer than two shapes saved, 0 left out (a tie or no XP)
     shape 1, wins 16: rest 33, scavenge 33, woodcutting 33
     shape 2, wins 0: rest 17, scavenge 17, weave_wattle 50, woodcutting 17
-    shape 3, wins 16: field_track 50, rest 17, scavenge 17, woodcutting 17
+    shape 3, wins 16: field_track 47, rest 18, scavenge 18, woodcutting 18
     shape 4, wins 0: rest 100
-    shape 5, wins 1: field_track 35, hand_on_stone 25, rest 13, scavenge 13, woodcutting 13
-    shape 6, wins 6: hand_on_stone 25, rest 25, scavenge 25, woodcutting 25
-    shape 7, wins 0: field_track 50, hand_on_stone 12, rest 12, scavenge 12, woodcutting 13
-    shape 8, wins 0: field_track 45, hand_on_stone 1, rest 18, scavenge 18, woodcutting 18
-    shape 9, wins 0: field_track 38, hand_on_stone 1, hunt_wolf 15, rest 15, scavenge 15, woodcutting 15
-    shape 10, wins 3: field_track 38, gather_moss 4, hand_on_stone 1, hunt_wolf 15, rest 13, scavenge 13, woodcutting 15
-    shape 11, wins 0: cut_stakes 15, field_track 33, gather_moss 3, hand_on_stone 1, hunt_wolf 13, rest 11, scavenge 11, woodcutting 13
-    shape 12, wins 27: cut_stakes 13, field_track 29, fungus_stew 1, gather_moss 3, hand_on_stone 10, hunt_wolf 11, rest 10, scavenge 10, woodcutting 12
-    shape 13, wins 3: cut_stakes 12, field_track 25, fungus_stew 1, gather_moss 3, hand_on_stone 7, hunt_bear 15, hunt_wolf 10, rest 9, scavenge 9, woodcutting 10
-    shape 14, wins 10: field_track 29, fungus_stew 1, gather_moss 3, hand_on_stone 8, hunt_bear 17, hunt_wolf 11, rest 10, scavenge 10, woodcutting 11
-    shape 15, wins 0: field_track 35, fungus_stew 1, gather_moss 4, hand_on_stone 9, hunt_wolf 14, rest 12, scavenge 12, woodcutting 14
-  one shape always wins: no, shape 1 wins 16, shape 3 wins 16, shape 5 wins 1, shape 6 wins 6, shape 10 wins 3, shape 12 wins 27, shape 13 wins 3, shape 14 wins 10
+    shape 5, wins 1: field_track 41, hand_on_stone 12, rest 16, scavenge 16, woodcutting 16
+    shape 6, wins 5: hand_on_stone 1, rest 33, scavenge 33, woodcutting 33
+    shape 7, wins 0: field_track 1, hand_on_stone 1, rest 33, scavenge 33, woodcutting 33
+    shape 8, wins 0: field_track 1, hand_on_stone 1, hunt_wolf 15, rest 28, scavenge 28, woodcutting 28
+    shape 9, wins 4: field_track 1, gather_moss 4, hand_on_stone 1, hunt_wolf 15, rest 26, scavenge 26, woodcutting 28
+    shape 10, wins 0: cut_stakes 15, field_track 1, gather_moss 3, hand_on_stone 1, hunt_wolf 13, rest 22, scavenge 22, woodcutting 24
+    shape 11, wins 27: cut_stakes 11, field_track 1, fungus_stew 1, gather_moss 3, hand_on_stone 25, hunt_wolf 10, rest 16, scavenge 16, woodcutting 18
+    shape 12, wins 15: cut_stakes 10, field_track 0, fungus_stew 1, gather_moss 2, hand_on_stone 20, hunt_bear 15, hunt_wolf 8, rest 14, scavenge 14, woodcutting 15
+    shape 13, wins 0: field_track 16, fungus_stew 1, gather_moss 2, hand_on_stone 18, hunt_bear 14, hunt_wolf 8, rest 13, scavenge 13, woodcutting 14
+    shape 14, wins 0: field_track 19, fungus_stew 1, gather_moss 2, hand_on_stone 21, hunt_wolf 9, rest 16, scavenge 16, woodcutting 17
+  one shape always wins: no, shape 1 wins 16, shape 3 wins 16, shape 5 wins 1, shape 6 wins 5, shape 9 wins 4, shape 11 wins 27, shape 12 wins 15
