@@ -194,7 +194,7 @@ l_i13_3 = "story"
 [text]
 store_bede_clock = "clock"
 action_bede_clock = "Clock"
-l_board_1 = "the bedesman reads the marks on the board by the fire with one finger."
+l_board_1 = "by the fire, the bedesman reads the marks on the board with one finger."
 l_board_2 = "at the second mark they say {n11}'s name. at the first they ask Lucy."
 l_board_3 = "nobody knew the first man. Lucy sat up with him. he had a cough, she says."
 l_hands = "the bedesman kneels at each warm stone. at the camp stone, longer."
