@@ -7,7 +7,9 @@ from .castparts import cast_features
 from ..cards.counts import completions
 from .gone import is_left
 from .joins import is_joined
+from ..core.index import index
 from ..core.rules import Rules
+from ..mixes.groups import crews
 from ..core.state import Save
 from ..unlocks.unlocks import Unlock, UnlockKind, unlock_key
 
@@ -40,5 +42,12 @@ def _chosen(save: Save, rules: Rules, c: Cast, held: set[str]) -> CastPick | Non
 
 
 def _count(save: Save, rules: Rules, pick: CastPick, pattern: int) -> int:
+    """The lane's own card's completions, plus its share of its group's card while it works on the crew (the unmarked
+    members split the card's completions evenly: the save keeps no count per member)."""
     card = pick.counted[pattern]
-    return 0 if card is None else completions(save, rules, card)
+    own = 0 if card is None else completions(save, rules, card)
+    shared = pick.shared[pattern] if pattern < len(pick.shared) else None
+    if shared is None:
+        return own
+    crew = crews(save, rules).get(index(rules).cards[shared].lane)
+    return own if crew is None or pick.lane not in crew.members else own + completions(save, rules, shared) // len(crew.members)

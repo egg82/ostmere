@@ -22,6 +22,7 @@ def leaves(entries: "list[LeaveEntry]") -> tuple[Leave, ...]:
 
 def casts(entries: "list[CastEntry]") -> tuple[Cast, ...]:
     return tuple(Cast(c.role, tuple(CastPick(LaneId(p.lane), FeatureId(p.feature),
-                                             tuple(None if x is None else CardId(x) for x in p.counted))
+                                             tuple(None if x is None else CardId(x) for x in p.counted),
+                                             tuple(None if x is None else CardId(x) for x in p.shared))
                                     for p in c.picks))
                  for c in entries)

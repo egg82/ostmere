@@ -136,11 +136,13 @@ class Leave:
 @dataclass(frozen=True)
 class CastPick:
     """A lane a role may go to: `feature` is what its cast unlocks, `counted` the card each of the cast's patterns
-    counts on this lane, in pattern order (None: the pattern names no card on this lane, which counts 0)."""
+    counts on this lane, in pattern order (None: the pattern names no card on this lane, which counts 0); `shared`, per
+    pattern, the card of the lane's group that its unmarked members' work lands on (None: none), counted as the lane's share."""
 
     lane: LaneId
     feature: FeatureId
     counted: tuple[CardId | None, ...]
+    shared: tuple[CardId | None, ...] = ()
 
 
 @dataclass(frozen=True)

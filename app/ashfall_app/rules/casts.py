@@ -66,9 +66,17 @@ def with_cast_picks(o: "Opening") -> "Opening":
         card = pattern.replace(LANE_TOKEN, lane)
         return card if lane in town.get(pattern, ()) and card in cards else None
 
+    group = {x.id: x.group for x in o.lanes}
+
+    def crewed(pattern: str, lane: str) -> str | None:
+        g = group[lane]
+        card = None if g is None else pattern.replace(LANE_TOKEN, g)
+        return card if card in cards else None
+
     def picked(c: CastEntry) -> CastEntry:
         return c.model_copy(update={"picks": [CastPickEntry(lane=lane, feature=feature_id(c.role, lane),
-                                                           counted=[counted(p, lane) for p in c.patterns])
+                                                           counted=[counted(p, lane) for p in c.patterns],
+                                                           shared=[crewed(p, lane) for p in c.patterns])
                                               for lane in cast_lanes(o, c)]})
 
     def out(x: OutcomeEntry) -> OutcomeEntry:

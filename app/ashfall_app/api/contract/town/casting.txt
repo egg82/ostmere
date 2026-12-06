@@ -41,8 +41,11 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
      say. Exactly one lane in the running is the cast: stop. Several (a tie at the highest count, which is 0 when nobody
      has any: "none") go to the next pattern with just those.
   4. Past the last pattern, several still in the running: the earliest declared of them.
-  The count is each lane's own, read per lane. A pooled lane's cards are never counted for anyone, and a lane's count is
-  never the total over lanes, over its group, or over the role's patterns together. The count that wins gives no extra:
+  The count is each lane's own, read per lane: its own card's completions, plus, while it is an unmarked member of a
+  group, its share of the completions of the group's card the pattern names (the pattern with the group's id for {lane}):
+  the card's completions divided evenly (rounded down) among the group's unmarked, joined, present members, since the save
+  keeps no count per member. A pooled lane is never the one cast, and a lane's count is never the total over lanes, over its
+  whole group, or over the role's patterns together. The count that wins gives no extra:
   the cast reads only which lane. A card completed after the instant changes nothing, and nothing else reads the
   counts for the role again.
   The cast is for good. Later counts, a later lane's joining, the cast lane leaving the town: none moves it, unlocks only

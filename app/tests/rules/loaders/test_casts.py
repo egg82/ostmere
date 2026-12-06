@@ -7,7 +7,7 @@ from ashfall_app.api.service import Game
 from ashfall_app.engine import CardId, FeatureId, LaneId
 from ashfall_app.rules.expand import convert
 from ashfall_app.rules.checks.people.cast_checks import check_cast_text, check_casts
-from ashfall_app.rules.casts import candidates, with_cast_picks
+from ashfall_app.rules.casts import candidates, casts, with_cast_picks
 from ashfall_app.rules.checks.run import check_content, check_opening
 from ashfall_app.rules.entries.entries import ConditionEntry, OutcomeEntry, TriggerEntry, UnlockEntry
 from ashfall_app.rules.entries.lane_entries import LaneLabelEntry
@@ -75,6 +75,16 @@ def test_a_planted_notable_or_a_planted_death_is_passed_over_and_a_plain_lane_is
     gone = TriggerEntry(id="t_leave_test", when=ConditionEntry(test="after_time", value=1), outcome=out)
     o = shipped_opening.model_copy(update={"triggers": [*shipped_opening.triggers, gone]})
     assert "n6" in candidates(shipped_opening) and "n6" not in candidates(o) and "n7" in candidates(o)
+
+
+def test_a_crew_member_is_credited_the_groups_card_the_pattern_names(shipped_opening: Opening):
+    """n27 digs on g_field's shared card, so the smith's pattern also counts that card for them; n4 is on a crew with no such
+    card."""
+    o = shipped_opening
+    (smith,) = [c for _, c in casts(o) if c.role == "smith"]
+    shared = {p.lane: p.shared for p in smith.picks}
+    assert shared["n27"][0] == "g_field_dig_ore" and next(x for x in o.lanes if x.id == "n27").group == "g_field"
+    assert shared["n4"][0] is None and next(x for x in o.lanes if x.id == "n4").group == "g_hearth"
 
 
 def test_a_group_or_a_station_is_never_a_candidate_whatever_it_is_named(shipped_opening: Opening):

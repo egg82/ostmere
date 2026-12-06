@@ -44,6 +44,9 @@ class CastPickEntry(Entry):
     lane: str
     feature: str
     counted: list[str | None]
+    shared: list[str | None] = []
+    """Per pattern, the card the lane's group made under the pattern (the pattern with the group in place of the lane), None
+    when there is none or the lane has no group; the loader fills it in (casts.py)."""
 
 
 class CastEntry(Entry):
