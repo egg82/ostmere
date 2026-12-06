@@ -47,3 +47,17 @@ def test_the_slots_a_kind_is_filled_with_are_accepted(opening: Opening):
     check_opening(with_text(opening, "ui.rate.per_minute", "{n} a minute"))
     lane = next(x.id for x in opening.lanes if x.name_key is not None)
     check_opening(with_text(opening, line_key(opening), f"{{{lane}}} sits down."))
+
+
+def wattle_upside(o: Opening) -> str:
+    key = next(c.upside_key for c in o.cards if c.id == "weave_wattle")
+    assert key is not None
+    return key
+
+
+def test_a_card_upside_may_hold_the_cap_slot_and_still_no_bare_digit(opening: Opening):
+    key = wattle_upside(opening)
+    assert opening.text[key] == "one wattle; the screen takes {cap}"
+    check_opening(with_text(opening, key, "one wattle; the screen takes {cap}"))
+    with pytest.raises(ValueError, match=rf"text {key}.*holds a digit"):
+        check_opening(with_text(opening, key, "one wattle; the screen takes 24"))

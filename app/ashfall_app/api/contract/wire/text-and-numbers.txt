@@ -20,6 +20,7 @@ TEXT AND NUMBERS (one rule)
                        {line_key, store, quantity} (Content.find_infos) names; the opening's checks hold that line to
                        exactly one {found} and no other text to any
     {mix}              a mix's id, as it is; for a rule that taps a card, that card's label
+    {cap}              as above, in a CardInfo's upside_key text also: the cap of the first store in CardInfo.makes
     {pct} {pct_b}      the first and second of a served change_bp (LevelPays, CampLevel, CardInfo, ChipInfo: a modifier's
                        signed change in basis points, +1000 for a tenth more; a CardInfo's include the entries it holds
                        while it runs, at its full share, then those of the standing action its content names as
