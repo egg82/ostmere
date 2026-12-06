@@ -1563,6 +1563,14 @@
       "wounds": []
     },
     {
+      "card": "g_field_wash_meat",
+      "makes": [],
+      "takes": [
+        "film"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_field_clear_road",
       "makes": [
         "cleared"
