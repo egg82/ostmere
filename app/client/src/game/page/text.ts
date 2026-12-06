@@ -141,6 +141,7 @@ export const UI = {
   campLifted: "ui.camp.lifted", // "{level} {card}": a held Camp level the bar is filled to, and the unlocked card whose finish lifts it
   campPays: "ui.camp.pays", // "{level} {pays}": the next Camp level and its pays words, their own {from} and {to} filled
   starved: "ui.ledger.starved",
+  paused: "ui.ledger.paused", // "{n}{store}": a line whose runner a dry store paused, below the level it resumes at
   unfed: "ui.ledger.unfed", // "{pct}": a dry store that only feeds a bonus (StoreInfo.bonus_bp), the bonus it holds back
   queueWhenReady: "ui.queue.when_ready", // a step's button that lines up its tap for when it turns ready
   queueQueued: "ui.queue.queued", // the same button once the tap is in the queue

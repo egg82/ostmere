@@ -162,7 +162,7 @@ TEXT AND NUMBERS (one rule)
                                     the mix's controls and editor
     ui.mix.named_by_order | ui.mix.nested   why a mix cannot be deleted
     ui.card.count {n}{cap} | ui.card.retired   a capped card's count; a retired card
-    ui.ledger.full | ui.ledger.covered | ui.ledger.starved | ui.ledger.unfed {pct}   a ledger line's states
+    ui.ledger.full | ui.ledger.covered | ui.ledger.starved | ui.ledger.paused {n}{store} | ui.ledger.unfed {pct}   a ledger line's states
   A content order card marked `default` is not served: the loader makes it a trigger that installs its order, on a ruled
   lane's card, once its offered_after (and, with after_end, the end) is unlocked (RuleInstall.when); the player edits or
   removes it as any rule. Order cards carry no text: `when` is an at_most on the card's store, worded as a store rule (above) or, for a
