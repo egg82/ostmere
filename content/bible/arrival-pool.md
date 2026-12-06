@@ -21,7 +21,7 @@ All of this is [under] until a chapter takes it.
 ## Fire (survival): the lone and desperate, broken groups, deserters, scavengers
 
 **The man from Morgan's company.** Starving, alone, with a good knife and boots too fine for him. He walked with the armed
-company Morgan left (`people/the-four-from-the-next-valley.md`). He knows Morgan at the gate, and Morgan knows him, and
+company Morgan left (`people/groups/the-four-from-the-next-valley.md`). He knows Morgan at the gate, and Morgan knows him, and
 each waits for the other to say it first. He asks for food and offers to guard. What he knows about the company's way of
 running a settlement, and how much of it Morgan used to do, is the mini-story; whether he stays is the town's. He is the
 bandits of R1 ("bandits from broken groups") seen from inside, and with Morgan one of the two people in town who know how
@@ -132,5 +132,5 @@ a mage looks like without the Chequer, and nobody needs him once you're here.
 
 **Alexander, washed.** Late in act IV or in act V the Warm split's leader comes to the gate with his face washed, alone,
 because the split has fallen apart or the raids have cost too much. It answers his son James's want
-(`people/the-two-from-the-warm.md`). Whether the town lets in the man who raided its camp is the scene; whether James speaks
+(`people/groups/the-two-from-the-warm.md`). Whether the town lets in the man who raided its camp is the scene; whether James speaks
 for him is James's.

@@ -102,7 +102,7 @@ Sorrel's book: "a man played. i knew it." (`l_book_5`).
 
 - [show] **Edith** (`people/edith.md`). One share between them (`l_fiddle_group_*`). She talks, he plays; she keeps the
   fiddle when it is wrapped. Married twenty years.
-- [show] **The singers** (`people/the-singers.md`). They know his first tune (`l_fiddle_plays`), theirs with words, his
+- [show] **The singers** (`people/groups/the-singers.md`). They know his first tune (`l_fiddle_plays`), theirs with words, his
   without. Each side thinks the other has it wrong. They sing to his playing in the Drift; in the Clear the fiddle is
   wrapped and they sing alone.
 - [show] **Joan.** Knows his tempo at once, and tells him where the rest goes.

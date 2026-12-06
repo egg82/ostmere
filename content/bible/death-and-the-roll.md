@@ -82,7 +82,7 @@ the widowers' wives, Anthony and Dionise were all burned).
 | Sybil, Ralph | Andrew, their son | Sent on with other households at a fork on the north road | Sybil, Ralph | Not given | Never brought: living. |
 | Morgan | His brother, still with the armed company | Probably dead, not known | Morgan | Not given | Left out. |
 | Edward | His nephew, who sat him down on the road | Alive as far as he knows | Edward | Not given | Not a dead. |
-| Joyce (n30), mourned by Roger, her bench-mate (`people/the-glazier-and-the-lead-worker.md`) | The lamp-setter lost at B45 | Lost to the cold, no body | The town | Said twice, the watcher's first-light saying by the lamp included | Left out. |
+| Joyce (n30), mourned by Roger, her bench-mate (`people/groups/the-glazier-and-the-lead-worker.md`) | The lamp-setter lost at B45 | Lost to the cold, no body | The town | Said twice, the watcher's first-light saying by the lamp included | Left out. |
 
 ---
 

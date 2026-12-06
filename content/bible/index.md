@@ -68,20 +68,20 @@ voice, ties), then life, road, voice, body, work, want and secret, ties, the day
 - [Martin](people/martin.md) (n2), [Mary](people/mary.md) (n3, the cook, N2), [Edward](people/edward.md) (n4),
   [Thomasina](people/thomasina.md) (n5, and the household), [Richard](people/richard.md) (n6),
   [John](people/john.md) (n7).
-- [The singers](people/the-singers.md): Alice, Elizabeth and Joan (n8 to n10).
+- [The singers](people/groups/the-singers.md): Alice, Elizabeth and Joan (n8 to n10).
 - [Robert](people/robert.md) (n11), [Anne](people/anne.md) (n12), [Walter](people/walter.md) (n14),
   [Edith](people/edith.md) (n15).
-- [The four who walked toward the light](people/the-four.md) (n16 to n19);
-  [the three widowers](people/the-widowers.md) (n20 to n22).
+- [The four who walked toward the light](people/groups/the-four.md) (n16 to n19);
+  [the three widowers](people/groups/the-widowers.md) (n20 to n22).
 - [Marian](people/marian.md) (n24), [Nicholas](people/nicholas.md) (n25).
 - [Sybil](people/sybil.md) (n27), [Ralph](people/ralph.md) (n28).
-- [The glazier and the lead-worker](people/the-glazier-and-the-lead-worker.md) (n29, n30).
+- [The glazier and the lead-worker](people/groups/the-glazier-and-the-lead-worker.md) (n29, n30).
 - [Agnes](people/agnes.md) (n31), [Simon](people/simon.md) (n32), [Jane](people/jane.md) (n33).
-- [The four from the next valley](people/the-four-from-the-next-valley.md) (n34 to n37).
-- [The scribes' kin, and the school town](people/the-scribes-kin.md) (n38 to n40).
-- [The two from the fog road](people/the-two-from-the-fog-road.md) (n41, n42).
+- [The four from the next valley](people/groups/the-four-from-the-next-valley.md) (n34 to n37).
+- [The scribes' kin, and the school town](people/groups/the-scribes-kin.md) (n38 to n40).
+- [The two from the fog road](people/groups/the-two-from-the-fog-road.md) (n41, n42).
 - [William](people/william.md) (n44).
-- [The two from the Warm](people/the-two-from-the-warm.md): Isabella and James (n45 to n48, one person per pair of
+- [The two from the Warm](people/groups/the-two-from-the-warm.md): Isabella and James (n45 to n48, one person per pair of
   keys).
 
 ## Beyond the keyed cast

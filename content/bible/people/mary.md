@@ -143,9 +143,9 @@ died (`l_bowl_set`). Every morning scrapes the meat strip by strip, though nothi
   Mary's. Their one standing quarrel is the seed ration. Once salt comes in from the Seams (day 36 on), Mary thinks Lucy's
   stew too salty and says so only to herself.
 - [under] **The widowers.** They come in three days after she condemned the walked elk, and trust her from the day they
-  hear it went on the fire whole (`people/the-widowers.md`).
+  hear it went on the fire whole (`people/groups/the-widowers.md`).
 - [under] **The cook of the four.** An old woman who fed three people on the road from whatever there was, and still
-  thinks things are food that Mary throws away. They argue over a pot of caps once a breath (`people/the-four.md`).
+  thinks things are food that Mary throws away. They argue over a pot of caps once a breath (`people/groups/the-four.md`).
 - [under] **William** (n44). He knocks her loaves for a week, then tells her the camp oven wants more fire at the back.
   She tries it, and from then he is let near the oven while it bakes.
 - [under] **Sybil** (n27). Sybil readies the ground and Mary plants it. Mary thinks Sybil digs too deep.

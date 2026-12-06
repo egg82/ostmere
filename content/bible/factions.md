@@ -82,7 +82,7 @@ the man who breaks up a hoard.
   people fall into it when they are hungry and afraid. Likely members: the man from Morgan's company, Eleanor if the count
   goes against her household, the coughing man's daughter after he dies, the Intact family's grown son, the widowers,
   who would keep food back to control what is eaten, and one of the singers, who keeps a cache under a stone just in case
-  (`people/the-singers.md`). The name is literal: whoever holds the cellar's stores.
+  (`people/groups/the-singers.md`). The name is literal: whoever holds the cellar's stores.
 - How they talk. Low voices, counts, grievances, "they" and "ours". They talk about the Intact as people who "didn't pay"
   for anything.
 - What they want from the player. More food, a fair count, and someone to blame for the thin weeks who isn't them.
@@ -119,7 +119,7 @@ the man who breaks up a hoard.
 ## The Warm (external): the seam people
 
 - Who. The elder, an old woman who reads names off the rock and says each into the crack (B27) and deals only with "one of
-  the Hold's" (B35); her people, about a hundred, in the long gallery by the hot spring (`people/the-two-from-the-warm.md`
+  the Hold's" (B35); her people, about a hundred, in the long gallery by the hot spring (`people/groups/the-two-from-the-warm.md`
   for how they live); the boy who carries her word (V7); the split under Alexander, raiders with ash on their faces; and
   the two who would not raid, Isabella and James, who join.
 - How they talk. Formal with strangers. "Whose are you?" is how a guest is greeted (`l_b35_4`); the answer is a name, and the

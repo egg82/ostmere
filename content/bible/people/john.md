@@ -87,7 +87,7 @@ plain new shaft (`o_shaft`). Canon: nineteen; looks at the spear on the wall bef
   it went to Martin, John watches him every night and asks for a turn. Either way Martin is who he wants to be in ten
   years.
 - [under] **Edward.** Knots and lashings, each wrong one unpicked and tied again slowly.
-- [under] **Elizabeth** (`people/the-singers.md`). Near his age. If anyone falls for someone in the first weeks it is John
+- [under] **Elizabeth** (`people/groups/the-singers.md`). Near his age. If anyone falls for someone in the first weeks it is John
   for her. Suggestion: this, Elizabeth's side of it and Walter's wish to play at a wedding are one thread, the town's first
   wedding (the belonging tier's "first weddings"), shown in journal lines and an evening line each. Not decided.
 
