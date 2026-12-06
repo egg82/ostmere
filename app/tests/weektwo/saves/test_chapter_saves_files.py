@@ -46,7 +46,8 @@ def test_an_edit_to_the_rules_alone_renames_every_rebased_save_and_nothing_else(
     before = names()
     chapter_saves.put(before[0][0], "x")
     last = replace(rules.stores[-1], cap=rules.stores[-1].cap + 1)
-    monkeypatch.setattr(ends, "rules3", lambda: replace(rules, stores=(*rules.stores[:-1], last)))
+    edited = replace(rules, stores=(*rules.stores[:-1], last))
+    monkeypatch.setattr(ends, "rules3", lambda: edited)
     after = names()
     assert len(before[0]) > 1 and not set(before[0]) & set(after[0])
     assert after[1:] == before[1:]
