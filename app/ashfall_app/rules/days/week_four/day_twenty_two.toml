@@ -471,7 +471,7 @@ id = "{lane}_wash_meat"
 site = { layer = "smoke_rack" }
 twin_of = "wash_meat"
 lanes = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
-kinds = ["road", "hearth"]
+kinds = ["road", "hearth", "field"]
 presentation = "action"
 label_key = "c_wash_meat"
 upside_key = "up_wash_meat"
