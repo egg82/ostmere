@@ -1,0 +1,16 @@
+2026-12-02T02:21:00.1234567Z ........................................................................ [ 95%]
+2026-12-02T02:21:01.1234567Z ..............+++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+2026-12-02T02:21:02.1234567Z ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Captured stdout ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-02T02:21:03.1234567Z hang guard: tests/weektwo/saves/test_chapter_saves_files.py::test_prune_removes_a_directory_no_chapter_keys_and_keeps_todays ran past 6.0s
+2026-12-02T02:21:04.1234567Z hang guard: tests/weektwo/saves/test_chapter_saves_files.py::test_prune_removes_a_directory_no_chapter_keys_and_keeps_todays ran past 6.0s
+2026-12-02T02:21:05.1234567Z hang guard: tests/weektwo/saves/test_chapter_saves_files.py::test_prune_removes_a_directory_no_chapter_keys_and_keeps_todays ran past 6.0s
+2026-12-02T02:21:06.1234567Z ~~~~~~~~~~~~~~~~~~~~ Stack of MainThread (136221616217024) ~~~~~~~~~~~~~~~~~~~~~
+2026-12-02T02:21:07.1234567Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-02T02:21:08.1234567Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-02T02:21:09.1234567Z     raw = f.read_bytes()
+2026-12-02T02:21:10.1234567Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1019, in read_bytes
+2026-12-02T02:21:11.1234567Z     with self.open(mode='rb') as f:
+2026-12-02T02:21:12.1234567Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+2026-12-02T02:21:13.1234567Z     return io.open(self, mode, buffering, encoding, errors, newline)
+2026-12-02T02:21:14.1234567Z +++++++++++++++++++++++++++++++++++ Timeout ++++++++++++++++++++++++++++++++++++
+2026-12-02T02:21:15.1234567Z ##[error]Process completed with exit code 1.
