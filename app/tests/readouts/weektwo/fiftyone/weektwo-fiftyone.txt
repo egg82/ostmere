@@ -1,9 +1,9 @@
 chapter fiftyone: 4 visits on typical
-  V217 gap   4.2 h  spend 54  decide  0  [wait, 6 lines]
-  V218 gap   3.2 h  spend 68  decide  1  [wait, 4 lines]
-  V219 gap   9.2 h  spend 54  decide  8  [wait, 8 lines]
-  V220 gap   4.2 h  spend 54  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 176, decide 1; 8h+: 1 returns, spend 54, decide 8
-  after a new card: V218 mining_camp decide 1 8; V219 go_to_elder, quarry decide 8 0; V220 camp_oven, light_camp, trade_warm decide 0; first 2 visits after one: 3 visits, decide 9 (3.00 a visit); every visit: 4 visits, decide 9 (2.25 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, roots 97%, seam_stone 65%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, damp_wood 0%, iron 25%, roots 97%, seam_stone 64%, stakes 100%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  V217 gap   4.2 h  spend 67  decide  0  [wait, 6 lines]
+  V218 gap   3.2 h  spend 101  decide  1
+  V219 gap   9.2 h  spend 66  decide  6
+  V220 gap   4.2 h  spend 67  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 235, decide 1; 8h+: 1 returns, spend 66, decide 6
+  after a new card: V218 mining_camp decide 1 6; V219 go_to_elder, quarry decide 6 0; V220 camp_oven, light_camp, trade_warm decide 0; first 2 visits after one: 3 visits, decide 7 (2.33 a visit); every visit: 4 visits, decide 7 (1.75 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, cleared 100%, roots 99%, seam_stone 65%, stakes 100%, stones 4%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, cleared 100%, iron 27%, roots 99%, seam_stone 64%, stakes 100%, stones 5%, warm_stones 100%, windbreak 100%, wraps_sewn 100%
