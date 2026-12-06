@@ -29,6 +29,7 @@ export const UI = {
   level: "ui.skill.level", // "{n}"
   skillNextIn: "ui.skill.next_in", // "{pays} {d}": what the next level pays, and the forecast's time to it
   skillNone: "ui.skill.none", // a skill row with nothing ahead in this content
+  nextLater: "ui.next.later", // the wait line's title when its clock is a day or more away
   nextUnnamed: "ui.next.unnamed", // a Camp marker whose pays names something the player has not met
   jobNew: "ui.job.new", // "{person}{card}": the story line when one card is first offered a person nobody has set to it
   jobNewMany: "ui.job.new_many", // "{person}": the same, when one person is offered several jobs in one step
