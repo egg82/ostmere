@@ -575,6 +575,7 @@ lodging = { elsewhere = "sleeps by the fire outside the hall, having declined a 
 by_day = { off_scene = "keeps apart from the camp's work, and none of their cards has a place of its own in the scene; the scene draws them apart already" }
 label_key = "lane_n13"
 ruled = true
+notable = true
 told = "line"
 name_key = "name_n13"
 

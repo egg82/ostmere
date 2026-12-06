@@ -307,17 +307,6 @@
       "wounds": []
     },
     {
-      "card": "n1_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
       "card": "n1_dress_wound",
       "makes": [],
       "takes": [
@@ -396,14 +385,6 @@
       "takes": [
         "road_ash"
       ],
-      "wounds": []
-    },
-    {
-      "card": "n1_track",
-      "makes": [
-        "line_walks"
-      ],
-      "takes": [],
       "wounds": []
     },
     {
@@ -1816,17 +1797,6 @@
       "wounds": []
     },
     {
-      "card": "n3_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
       "card": "n3_dress_wound",
       "makes": [],
       "takes": [
@@ -1905,14 +1875,6 @@
       "takes": [
         "road_ash"
       ],
-      "wounds": []
-    },
-    {
-      "card": "n3_track",
-      "makes": [
-        "line_walks"
-      ],
-      "takes": [],
       "wounds": []
     },
     {
@@ -6645,17 +6607,6 @@
       "wounds": []
     },
     {
-      "card": "n13_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
       "card": "n13_dress_wound",
       "makes": [],
       "takes": [
@@ -6734,14 +6685,6 @@
       "takes": [
         "road_ash"
       ],
-      "wounds": []
-    },
-    {
-      "card": "n13_track",
-      "makes": [
-        "line_walks"
-      ],
-      "takes": [],
       "wounds": []
     },
     {
@@ -8353,28 +8296,6 @@
     },
     {
       "card": "n24_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n25_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n26_forge_iron",
       "makes": [
         "iron"
       ],
@@ -10327,9 +10248,7 @@
     {
       "store": "line_walks",
       "made_by": [
-        "n1_track",
         "n2_track",
-        "n3_track",
         "n4_track",
         "n5_track",
         "n7_track",
@@ -10339,7 +10258,6 @@
         "n12_track",
         "n8_track",
         "n9_track",
-        "n13_track",
         "n14_track",
         "n15_track"
       ]
@@ -10652,9 +10570,7 @@
     {
       "store": "iron",
       "made_by": [
-        "n1_forge_iron",
         "n2_forge_iron",
-        "n3_forge_iron",
         "n4_forge_iron",
         "n5_forge_iron",
         "n7_forge_iron",
@@ -10664,13 +10580,10 @@
         "n12_forge_iron",
         "n8_forge_iron",
         "n9_forge_iron",
-        "n13_forge_iron",
         "n14_forge_iron",
         "n15_forge_iron",
         "forge_iron",
         "n24_forge_iron",
-        "n25_forge_iron",
-        "n26_forge_iron",
         "n27_forge_iron",
         "n28_forge_iron"
       ]

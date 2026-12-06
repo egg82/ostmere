@@ -23,8 +23,11 @@ def casts(o: "Opening") -> Iterator[tuple[str, CastEntry]]:
 
 
 def candidates(o: "Opening") -> list[str]:
-    """The lanes a role may go to, in declaration order: a single person (ruled, never a group or a station) with a name."""
-    return [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None]
+    """The lanes a role may go to, in declaration order: a single person (ruled, never a group or a station) with a name,
+    who is no notable (notables are never risen ones) and whose death an outcome decides (`dies` on its leave)."""
+    dying = {leave.lane for _, out in cast_outcomes(o) for leave in out.leaves if leave.dies}
+    return [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None
+            and not x.notable and x.id not in dying]
 
 
 def cast_lanes(o: "Opening", c: CastEntry) -> list[str]:

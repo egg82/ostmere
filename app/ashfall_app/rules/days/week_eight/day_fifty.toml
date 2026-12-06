@@ -215,6 +215,7 @@ lodging = { build = "hall" }
 by_day = { card = "n43_snares" }
 label_key = "lane_n43"
 ruled = true
+notable = true
 told = "line"
 later_labels = [{ after = { unlock_kind = "feature", id = "knot_known" }, label_key = "lane_n43_named" }]
 name_key = "name_n43"

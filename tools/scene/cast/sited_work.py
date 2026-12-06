@@ -121,7 +121,6 @@ N1_FAMILIES: dict[str, Callable[[Spot, str], Image.Image]] = {
 hatchet raised."""
 
 N1_WORK: tuple[Work, ...] = (
-    Work("n1_at_the_forge", "kneel", (432, 356), "right", ("n1_forge_iron",)),
     Work("n1_tending_the_laid_up", "kneel", (180, 336), "right", ("n1_dress_wound",)),
     Work("n1_at_the_smoke_rack", "kneel", (138, 274), "right", ("n1_wash_meat",)),
     Work("n1_at_the_beds", "stand", (426, 418), "down", ("n1_reap", "n1_cover_beds")),

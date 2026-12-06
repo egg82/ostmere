@@ -631,6 +631,7 @@ lodging = { elsewhere = "no bed is named for the bedesman, who goes from door to
 by_day = { off_scene = "goes from door to door, which no card's site shows; the scene draws one fixed place for them already" }
 label_key = "lane_n23"
 ruled = true
+notable = true
 told = "line"
 
 [[standing]]

@@ -34,6 +34,8 @@ class LeaveEntry(Entry):
 
     lane: str
     stops: list[str] = []
+    dies: bool = False
+    """The person's death is decided: no cast ever gives them a role (casts.py). Authored, never inferred."""
 
 
 class CastPickEntry(Entry):
