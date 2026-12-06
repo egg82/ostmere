@@ -1,10 +1,11 @@
 """The writer keeps a saved end under today's key and removes one under any other (tools/chapter_saves.py): a rewrite after a
 change plays only the chapters whose key is new."""
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from tests.weektwo import ends, keys
+from tests.weektwo import ends, keys, rebased
 from tests.weektwo.routes import BEFORE, SAVED, UNREAD, unread
 from tools import chapter_saves
 
@@ -29,6 +30,27 @@ def test_prune_removes_readings_and_rebased_saves_derived_by_other_code_and_keep
         chapter_saves.put(f, "x")
     assert chapter_saves.prune(tmp_path) == [f"{ends.key('eight')}/{f.name}" for f in sorted(old)]
     assert sorted(ends.golden("eight").iterdir()) == sorted(kept)
+
+
+def test_an_edit_to_the_rules_alone_renames_every_rebased_save_and_nothing_else(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """A rebased save's stamp holds the checkpoint as encoded under today's full rules, so a rules edit in a later chapter,
+    which re-keys no earlier chapter, must still name every rebased save anew (the full run's rebased parts rewrite it),
+    while the chapters' keys and the other saved files keep their names; prune then drops the ones under the old rules."""
+    monkeypatch.setenv("ASHFALL_SAVES_ROOT", str(tmp_path))
+    rules = ends.rules3()
+
+    def names() -> tuple[list[Path], list[str], Path, Path]:
+        return ([ends.rebased_path(c) for c in keys.ORDER if c in rebased.OLD], [ends.key(c) for c in keys.ORDER],
+                ends.readings_path("eight", 0), ends.player_path("eight", "typical"))
+
+    before = names()
+    chapter_saves.put(before[0][0], "x")
+    last = replace(rules.stores[-1], cap=rules.stores[-1].cap + 1)
+    monkeypatch.setattr(ends, "rules3", lambda: replace(rules, stores=(*rules.stores[:-1], last)))
+    after = names()
+    assert len(before[0]) > 1 and not set(before[0]) & set(after[0])
+    assert after[1:] == before[1:]
+    assert chapter_saves.prune(tmp_path) == [f"{before[0][0].parent.name}/{before[0][0].name}"]
 
 
 def test_a_file_under_todays_key_is_present_and_one_under_another_key_is_not(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ashfall_app.engine import Rules
+from ashfall_app.engine.savefile.codec import rules_digest
 from tests.daythree.play.chapter import Later
 from tests.daythree.play.content import rules3
 from tests.daytwo.play.player import DayTwoPlayer
@@ -90,10 +91,17 @@ def player_path(chapter: str, name: str) -> Path:
     return golden(chapter) / f"{chapter}-{name}.pickle.xz"
 
 
+def rebased_prefix() -> str:
+    """What every rebased save's name starts with today: the replay's code digest (keys.derived) and today's full rules'."""
+    return f"rebased-{keys.derived('rebased')}-{rules_digest(rules3())[:12]}-"
+
+
 def rebased_path(chapter: str) -> Path:
-    """Under the rebased replay's code digest (keys.derived) as well as the chapter's key: a change to the replay alone
-    rewrites the save from the kept end, and never reads one written by other code."""
-    return golden(chapter) / f"rebased-{keys.derived('rebased')}-{chapter}.json"
+    """Under the rebased replay's code digest (keys.derived) and today's rules' digest as well as the chapter's key: the
+    save's stamp (rebased.inputs) holds the checkpoint as encoded under today's full rules, whose envelope carries their
+    digest, so an edit to any chapter's rules, which re-keys only that chapter and those after it, rewrites every
+    rebased save from the kept end, as a change to the replay alone does; neither reads one written before."""
+    return golden(chapter) / f"{rebased_prefix()}{chapter}.json"
 
 
 def readings_path(chapter: str, step: int) -> Path:
