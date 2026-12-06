@@ -9,8 +9,8 @@ beats sharp (pace_scale 1): B20 day 24.14, target_day 25
   away V202->V203: 0 []
   away V203->V204: 0 []
   away V204->V205: 0 []
-  away V205->V206: 0 []
-  away V206->V207: 2 ['trigger t_go_ask', 'card bind_book']
+  away V205->V206: 1 ['card bind_book']
+  away V206->V207: 1 ['trigger t_go_ask']
   away V207->V208: 0 []
   away V208->V209: 0 []
   away V209->V210: 1 ['trigger t_b20']
@@ -31,6 +31,6 @@ day    line feature    chip   store   skill    card   level  total
  13      13       2       0       0       0       2       2     19
  14       2       0       0       0       0       0       3      5
  15       8       3       0       1       0       1       2     15
- 16      12       2       1       2       1      38       0     56
- 17      19       5       2       0       0      24       2     52
+ 16      12       2       1       2       1      39       0     57
+ 17      20       5       2       0       0      24       2     53
  18      12       1       0       0       0       3       2     18

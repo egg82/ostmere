@@ -1,10 +1,10 @@
 chapter thirtysix: 5 visits on typical
-  V153 gap   9.2 h  spend 65  decide  0  [wait, 11 lines]
-  V154 gap   4.2 h  spend 65  decide  1
-  V155 gap   3.2 h  spend 36  decide  0  [wait, 0 lines]
+  V153 gap   9.2 h  spend 110  decide  0
+  V154 gap   4.2 h  spend 67  decide  3
+  V155 gap   3.2 h  spend 50  decide  0  [wait, 0 lines]
   V156 gap   9.2 h  spend 48  decide  1  [wait, 2 lines]
-  V157 gap   4.2 h  spend 47  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 148, decide 1; 8h+: 2 returns, spend 113, decide 1
-  after a new card: V154 lift decide 1 0; V156 wake_lift decide 1 0; V157 walk_seams decide 0; first 2 visits after one: 4 visits, decide 2 (0.50 a visit); every visit: 5 visits, decide 2 (0.40 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 44%, cleared 100%, roots 98%, stakes 100%, stones 49%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 82%, cleared 100%, post_stores 13%, roots 98%, stakes 100%, stones 49%, windbreak 100%, wraps_sewn 100%
+  V157 gap   4.2 h  spend 48  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 165, decide 3; 8h+: 2 returns, spend 158, decide 1
+  after a new card: V154 lift decide 3 0; V156 wake_lift decide 1 0; V157 walk_seams decide 0; first 2 visits after one: 4 visits, decide 4 (1.00 a visit); every visit: 5 visits, decide 4 (0.80 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 57%, cleared 100%, damp_wood 0%, roots 98%, stakes 100%, stones 45%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 86%, cleared 100%, damp_wood 1%, post_stores 20%, roots 98%, stakes 100%, stones 49%, windbreak 100%, wraps_sewn 100%

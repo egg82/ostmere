@@ -1,10 +1,11 @@
-beats typical (pace_scale 1): B27 day 37.33, target_day 38
+beats typical (pace_scale 1): B27 day 37.43, target_day 38
   away V157->V158: 0 []
   away V158->V159: 2 ['trigger t_x4', 'trigger t_find_way_20']
   away V159->V160: 0 []
   away V160->V161: 1 ['trigger t_x6']
   away V161->V162: 2 ['trigger t_x7', 'trigger t_x5']
-  away V162->V163: 1 ['trigger t_b27']
+  away V162->V163: 0 []
+  away V163->V164: 1 ['trigger t_b27']
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
   1      12       5       0       5       0      29       3     54
@@ -22,24 +23,24 @@ day    line feature    chip   store   skill    card   level  total
  13      16       2       0       0       0       3       1     22
  14       6       1       0       0       0       2       3     12
  15       6       3       0       1       0       1       2     13
- 16      12       1       1       2       1      38       2     57
- 17      19       6       2       0       0      24       3     54
+ 16      12       1       1       2       1      39       2     58
+ 17      20       6       2       0       0      24       3     55
  18      12       1       0       0       0       4       1     18
- 19      17       1       1       0       0       3       2     24
+ 19      17       1       0       0       0       3       2     23
  20       9       2       0       0       0       2       2     15
- 21      14       2       0       0       0       8       1     25
- 22       5       2       1       0       0       0       2     10
- 23      15       5       1       2       0      50       2     75
- 24      10       2       0       2       0      69       1     84
- 25      24       5       0       0       0       6       1     36
- 26       6       0       0       0       0       1       0      7
+ 21      15       2       0       0       0       8       1     26
+ 22       5       2       2       0       0       0       2     11
+ 23      14       5       1       2       0      50       2     74
+ 24      11       2       0       2       0      69       1     85
+ 25      23       5       2       0       0       6       1     37
+ 26       7       0       0       0       0       1       0      8
  27      11       2       0       0       0       2       2     17
  28       3       3       0       0       0      18       1     25
  29       9       4       0       0       0       0       0     13
- 30      13       3       0       2       0      19       1     38
- 31      10       6       1       0       0      53       0     70
-walks below 5.1; post_stores under 1 item about 0.0 h of 33.2 h
-entrance colony_lift: 11.6 fought, 5.6 lost (49%); with its hold running 4.2 fought, 1.9 lost (46%); without 7.5 fought, 3.7 lost (50%)
-typical: tracker -> n13, smith -> none
-typical jump_pack: 2 casts chained, lengths [2, 1]
-typical jump_colony: 0 casts chained, lengths []
+ 30      13       3       0       2       0      19       0     37
+ 31      10       6       1       0       0      53       1     71
+walks below 5.2; post_stores under 1 item about 0.0 h of 36.4 h
+entrance colony_lift: 14.8 fought, 7.1 lost (48%); with its hold running 7.4 fought, 3.4 lost (46%); without 7.4 fought, 3.7 lost (50%)
+typical: tracker -> n3, smith -> none
+typical jump_pack: 3 casts chained, lengths [2, 3, 3]
+typical jump_colony: 1 casts chained, lengths [3]

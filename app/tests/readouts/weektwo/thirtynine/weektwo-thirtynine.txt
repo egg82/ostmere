@@ -1,21 +1,21 @@
 chapter thirtynine: 16 visits on typical
-  V168 gap   9.2 h  spend 96  decide  5
-  V169 gap   4.2 h  spend 141  decide  0  [wait, 3 lines]
-  V170 gap   3.2 h  spend 84  decide  0  [wait, 3 lines]
-  V171 gap   9.2 h  spend 82  decide  1
-  V172 gap   4.2 h  spend 95  decide  0  [wait, 1 lines]
-  V173 gap   3.2 h  spend 95  decide  0  [wait, 1 lines]
-  V174 gap   9.1 h  spend 140  decide  0  [wait, 5 lines]
-  V175 gap   4.2 h  spend 140  decide  0  [wait, 5 lines]
-  V176 gap   3.2 h  spend 127  decide  0
-  V177 gap   9.2 h  spend 141  decide  2  [wait, 7 lines]
-  V178 gap   4.2 h  spend 164  decide  0  [wait, 1 lines]
-  V179 gap   3.2 h  spend 96  decide  0  [wait, 0 lines]
-  V180 gap   9.2 h  spend 96  decide  0  [wait, 3 lines]
-  V181 gap   4.2 h  spend 96  decide  0
-  V182 gap   3.2 h  spend 164  decide  0  [wait, 0 lines]
-  V183 gap   9.2 h  spend 163  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 1202, decide 0; 8h+: 6 returns, spend 718, decide 8
-  after a new card: V168 dress_wound, walk_steam decide 5 0; V169 carry_water decide 0 0; V171 bind_forge decide 1 0; V178 iron_pins decide 0 0; first 2 visits after one: 7 visits, decide 6 (0.86 a visit); every visit: 16 visits, decide 8 (0.50 a visit)
-  cap loss at the end, away 8 h: ash 2%, ashed_ground 100%, charwood 64%, cleared 100%, damp_wood 0%, ore 100%, roots 99%, stakes 100%, stones 19%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ash 1%, ashed_ground 100%, charwood 62%, cleared 100%, damp_wood 1%, ore 100%, roots 99%, stakes 100%, stones 25%, windbreak 100%, wraps_sewn 100%
+  V168 gap   9.2 h  spend 97  decide  4
+  V169 gap   4.1 h  spend 97  decide  0  [wait, 1 lines]
+  V170 gap   3.2 h  spend 85  decide  0  [wait, 1 lines]
+  V171 gap   9.2 h  spend 129  decide  1
+  V172 gap   4.2 h  spend 95  decide  0
+  V173 gap   3.2 h  spend 96  decide  0  [wait, 1 lines]
+  V174 gap   9.2 h  spend 96  decide  0  [wait, 8 lines]
+  V175 gap   4.2 h  spend 164  decide  0  [wait, 2 lines]
+  V176 gap   3.2 h  spend 84  decide  0
+  V177 gap   9.2 h  spend 152  decide  2
+  V178 gap   4.1 h  spend 164  decide  0  [wait, 4 lines]
+  V179 gap   3.2 h  spend 95  decide  0
+  V180 gap   9.2 h  spend 164  decide  0  [wait, 6 lines]
+  V181 gap   4.2 h  spend 83  decide  0  [wait, 1 lines]
+  V182 gap   3.2 h  spend 94  decide  0  [wait, 2 lines]
+  V183 gap   9.2 h  spend 151  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 1057, decide 0; 8h+: 6 returns, spend 789, decide 7
+  after a new card: V168 dress_wound, walk_steam decide 4 0; V169 carry_water decide 0 0; V171 bind_forge decide 1 0; V178 iron_pins decide 0 0; first 2 visits after one: 7 visits, decide 5 (0.71 a visit); every visit: 16 visits, decide 7 (0.44 a visit)
+  cap loss at the end, away 8 h: ash 40%, ashed_ground 100%, charwood 69%, cleared 100%, damp_wood 9%, ore 100%, roots 99%, stakes 100%, stones 29%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ash 34%, ashed_ground 100%, charwood 68%, cleared 100%, damp_wood 6%, ore 100%, roots 99%, stakes 100%, stones 37%, windbreak 100%, wraps_sewn 100%
