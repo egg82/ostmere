@@ -3,6 +3,7 @@ change to a later chapter leaves every earlier key alone, and a change to what e
 tests change a copy of the files the keys read and compare keys, so a missed input is a key that stays equal; and an edit
 that cannot change play (a comment, a docstring, a toml's layout) changes no key."""
 import ast
+import functools
 import re
 import shutil
 from collections.abc import Callable, Generator
@@ -42,16 +43,18 @@ def copied(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest.fixture
 def tree(copied: Path, monkeypatch: pytest.MonkeyPatch) -> Generator[Path, None, None]:
     """The copy, with the keys read from it and the shapes held fixed (test_chapter_added); an edit a test makes is undone
-    at its end."""
+    at its end. The keys cache is a fresh one for the copy, so the real tree's hashes survive for the tests after."""
+    fresh = tuple(functools.cache(f.__wrapped__) for f in keys.CACHED)
+    for f in fresh:
+        monkeypatch.setattr(keys, f.__name__, f)
+    monkeypatch.setattr(keys, "CACHED", fresh)
     monkeypatch.setattr(keys, "APP", copied / "app")
     monkeypatch.setattr(keys, "shapes", lambda: {c: "shape" for c in ORDER})
-    keys.clear()
     yield copied
     for path, text in EDITED.items():
         path.write_bytes(text)
         assert path.read_bytes() == text
     EDITED.clear()
-    keys.clear()
 
 
 EDITED: dict[Path, bytes] = {}
