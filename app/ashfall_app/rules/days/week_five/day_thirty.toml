@@ -358,7 +358,7 @@ gate = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id 
 [[triggers]]
 id = "t_elk_words"
 when = { test = "at_least", subject_kind = "store", id = "line_clock", value = 18 }
-outcome = { doings = ["n4"], line_keys = ["l_elk_words"], whereabouts = [{ person = "n4", no_scene = "walks out to the track by the post to say the words and back, off the scene" }] }
+outcome = { doings = ["n23"], line_keys = ["l_elk_words"], whereabouts = [{ person = "n23", no_scene = "walks out to the track by the post to say the words and back, off the scene" }] }
 
 # ---------- Y6: night 30, and a new input store ----------
 
@@ -667,7 +667,7 @@ e_hush_moth_title = "Hush-moths"
 n_moth_1 = "wide as two hands. they eat the fungus. under them you can't hear your own feet. the dust stays on your sleeves"
 l_moths_1 = "over the fungus round the post, moths as wide as two hands come up out of the brown dark in hundreds."
 l_moths_2 = "under them nobody can hear their own feet. the dust off their wings sits on everyone's sleeves."
-l_elk_words = "a dead elk, still walking, stops on the warm patch by the post. the crew burn it there, and {n4} walks out to say the words."
+l_elk_words = "a dead elk, still walking, stops on the warm patch by the post. the crew burn it there, and the bedesman walks out to say the words."
 l_y6_1 = "in the warm dark a pack of wolves comes past the watch fire into the yard and sits down facing the hall door."
 l_y6_2 = "they don't come closer. nobody goes out. in the morning the yard is printed all over."
 store_night_30 = "night"
