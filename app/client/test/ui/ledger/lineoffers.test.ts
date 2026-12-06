@@ -66,6 +66,9 @@ const marks = (root: HTMLElement): number => root.querySelectorAll(".new-dot").l
   expect("rising: the line is marked, with no row and nothing built", [marks(r.root), offers(r.root), r.decided], [1, [], []]);
   r.ledger.update(at(catchLine(1, -4)), null);
   expect("kept through a dip", marks(r.root), 1);
+  const full = rig();
+  full.ledger.update(at(catchLine(6, 0)), null);
+  expect("full and flat (a catch sitting at its cap): the line is marked", marks(full.root), 1);
   const set = [...smoking.orders, { when: CATCH.when, then: CATCH.then, unless: [], or_else: [], below_next: false }];
   r.ledger.update(at(catchLine(2, 3), set), null);
   expect("gone once its rule is set", marks(r.root), 0);

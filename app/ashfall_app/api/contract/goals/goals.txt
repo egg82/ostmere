@@ -14,7 +14,7 @@ GOALS (docs/decisions.md, "Progress is stated, never hinted")
   and the wait line states the count ("{card}: {n} lost", ui.goal.lost, n the fights lost against the count, as ui.store.amount words it) beside the clock's words, "Something new"
   once; a store with no line yet is a
   row in the Camp bar's box (its label, value against target, a bar, "something new"), the cards that make it marked;
-  the clock is the wait line, plain text at the top of the deck and no card or control: "Something new", the count of
+  the clock is the wait line, plain text at the top of the deck and no card or control: "Something new" ("Further on", ui.next.later, while the clock is a day or more away), the count of
   a store the content states (a clock Goal with `store`, `target` and `value`: "{store}: {n}", ui.goal.count, n as
   ui.store.amount words it), the time left, and the store it runs while there is some, or that store alone while it is
   dry; a stopped clock with no dry store says "not running" (ui.goal.stopped). Nothing names a beat. `at` holds until next_event_at.
