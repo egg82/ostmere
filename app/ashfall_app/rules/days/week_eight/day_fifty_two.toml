@@ -391,7 +391,7 @@ requires = [
 ]
 outcome = { line_keys = ["l_knot_children"] }
 
-# An hour after SL53: n43 stays at the fire and goes to the hearth crew, whose kind cord is, starting on it. Its own
+# An hour after SL53: n43 goes to the hearth crew, whose kind her snares are, and keeps on them. Its own
 # trigger, so a save past SL53 gets it at its next load.
 [[triggers]]
 id = "t_n43_crew"
@@ -402,7 +402,7 @@ requires = [
 ]
 [triggers.outcome]
 line_keys = ["l_n43_crew"]
-marks = [{ lane = "n43", own_split = false, card = "g_hearth_cord" }]
+marks = [{ lane = "n43", own_split = false, card = "g_hearth_snares" }]
 
 # ---------- V12, A55 and B36 ----------
 
@@ -790,7 +790,7 @@ up_read_pages = "the old way across, off the pages"
 c_mark_flats = "Mark the way across the flats"
 up_mark_flats = "{pct} the causeway's speed, for good"
 l_knot_children = "{n43} ties the knot for the children, slowly, till the smallest can."
-l_n43_crew = "{n43} stays at the fire after that, twisting cord with the hearth crew, the children at her elbow."
+l_n43_crew = "{n43} sets the near snares with the hearth crew after that, the children at her elbow."
 l_v12_1 = "under the charred floor, an older floor, gone to black dust. another stool."
 l_v12_2 = "{n43} stops coming to the dig."
 c_into_the_dig = "Go down into the dig"

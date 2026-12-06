@@ -221,12 +221,13 @@ told = "line"
 later_labels = [{ after = { unlock_kind = "feature", id = "knot_known" }, label_key = "lane_n43_named" }]
 name_key = "name_n43"
 
-# Her one card: the near runs worked beside the player's, on her lane alone.
+# Her one card: the near runs worked beside the player's. Hearth work, so it goes on with the hearth crew once she joins
+# it (day fifty-two's t_n43_crew).
 [[town_cards]]
 id = "{lane}_snares"
 site = { layer = "snare_4" }
 lanes = ["n43"]
-kinds = []
+kinds = ["hearth"]
 presentation = "action"
 label_key = "c_n43_snares"
 upside_key = "up_n43_snares"
