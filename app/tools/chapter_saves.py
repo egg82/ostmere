@@ -101,7 +101,15 @@ def write_ends(routes: frozenset[str]) -> None:
             write_end(chapter, name, played(chapter, name), started)
 
 
+def before_days(chapter: str, route: str) -> Path | None:
+    """The days file `chapter`'s end on the route carries (ends.carried_days); None where the end before is not saved."""
+    before = BEFORE.get(chapter)
+    return ends.carried_days(before, route) if before and route in SAVED.get(before, ()) else None
+
+
 def write_end(chapter: str, name: str, p: DayTwoPlayer, started: float) -> None:
+    if before_days(chapter, name) is None and chapter in BEFORE:
+        print(f"event=chapter_saves.days_recount chapter={chapter} route={name} reason=unsaved", flush=True)
     data = ends.dump(p)
     put(ends.player_path(chapter, name), data)
     put(ends.days_path(chapter, name), ends.days_json(verdicts.days_at_end(BEFORE.get(chapter), name, p)))
@@ -169,8 +177,12 @@ def boundary(p: DayTwoPlayer, later: tuple[Later, ...], i: int, n: int) -> int |
 
 def write_piece(chapter: str, route: str, i: int, n: int, p: DayTwoPlayer, started: float) -> None:
     """The state piece `i` of `n` stopped at, for the link with the next piece; its `cpu_s` is the piece's cost
-    (tools/ci_costs.py adds the pieces of an end, the last being its end's line)."""
+    (tools/ci_costs.py adds the pieces of an end, the last being its end's line). The days file the end carries is written
+    again beside it, since the next link restores only this one's files (`before_days`)."""
+    days = before_days(chapter, route)
     put(piece_path(chapter, route, i, n), ends.dump(p))
+    if days is not None:
+        put(days, days.read_bytes())
     print(f"event=chapter_saves.piece chapter={chapter} route={route} piece={i} of={n} "
           f"cpu_s={time.process_time() - started:.1f}", flush=True)
 

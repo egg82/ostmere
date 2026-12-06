@@ -154,6 +154,17 @@ def read_days(chapter: str, name: str) -> list[Counter[str]]:
     return [Counter[str](d) for d in json.loads(path.read_text())["days"]] if path.exists() else []
 
 
+def carried_days(chapter: str, name: str) -> Path:
+    """The days file at `chapter`'s end on route `name`, which the end of a play on from it carries (verdicts.days_at_end);
+    a failure naming it where absent, since counting those days again costs more than the play (day fifty-three's whenever
+    end recounting its 56 days ran past a link job's 30-minute cap)."""
+    path = days_path(chapter, name)
+    if not path.exists():
+        raise FileNotFoundError(f"event=chapter_saves.days_missing file={path} fix=the job that writes {chapter}'s end, or a "
+                                f"link ending on a piece after it, hands it on (tools/chapter_saves.py); locally: {REWRITE}")
+    return path
+
+
 def days_json(days: list[Counter[str]]) -> str:
     return json.dumps({"days": [dict(sorted(d.items())) for d in days]}, indent=1) + "\n"
 

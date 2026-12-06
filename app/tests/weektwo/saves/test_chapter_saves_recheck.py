@@ -123,6 +123,7 @@ def test_a_chapter_in_pieces_hands_its_state_to_the_next_link_and_its_end_is_wri
     monkeypatch.setattr(chapter_saves, "boundary", boundary)
     monkeypatch.setattr(chapter_saves.ends, "dump", dump)
     monkeypatch.setattr(chapter_saves.ends, "load_from", load_from)
+    chapter_saves.put(chapter_saves.ends.days_path("week1", "sharp"), '{"days": []}\n')
     assert chapter_saves.write_link("sharp-1")
     assert link["plays"] == [("eight", 100, False)] and link["written"] == []
     assert chapter_saves.piece_path("eight", "sharp", 1, 2).read_text() == "eight"
