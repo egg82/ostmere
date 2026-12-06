@@ -26,6 +26,7 @@ import { largestDrain, offeredCard, risingCard, risingLine } from "../../game/le
 import { emptyAt, fullAt } from "../../game/page/forecast";
 import { runningMix } from "../../game/mixes/mix";
 import { lineRule } from "../../game/ledger/cover";
+import { onlyTappedLumps } from "../../game/ledger/lump";
 import { pauseNeeds } from "../../game/ledger/pause";
 import { fullAndFed, LEDGER_FEATURE, lineJoins, redLine } from "../../game/page/shown";
 import { ruleFor, rulesFull, ruleWords } from "../../game/rules/orders";
@@ -172,7 +173,9 @@ export class Ledger implements Part {
    * player runs or has queued takes from it, game/cards/dryneed.ts) reads "ran dry" quietly, in its place, not at the top. */
   private red(line: LedgerLine, view = this.view): boolean {
     if (view === null || this.ctx.catalog.stores.get(line.store)?.bonus_bp != null) return false;
-    return redLine(line.starved && !workNeeds(this.ctx.catalog, view, line.store) ? { ...line, starved: false } : line, view);
+    const starved = line.starved && workNeeds(this.ctx.catalog, view, line.store);
+    const falling = line.falling && !onlyTappedLumps(this.ctx.catalog, view, line);   // a tap's inputs, drawn as a rate, are not a drain
+    return redLine({ ...line, starved, falling }, view);
   }
 
   /** The label of what draws on a red line most (a card or a standing action), or "" (cues.largestDrain). */
