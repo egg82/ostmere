@@ -122,10 +122,10 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         Layer(id="rack", img=rack(), when="running:lay_to_dry|project:lay_to_dry"),
         Layer(id="fireback", img=fireback(), when="project:build_fireback"),
         Layer(id="ring", img=at_fire(ring), when="project:ring_it"),
-        Layer(id="fire_laid", img=at_fire(laid), when="project:ring_it", until="project:strike_fire"),
+        Layer(id="fire_laid", img=at_fire(laid), when="project:ring_it", until="standing:fire"),
         *d3.hearth_layers(),
         *d4.hearth_layers(),
-        Layer(id="fire_lit", img=at_fire(lit), when="project:strike_fire", ungraded=True),
+        Layer(id="fire_lit", img=at_fire(lit), when="standing:fire", ungraded=True),
         Layer(id="stool", img=stool(), when="feature:stool"),
         *d3.under_layers(),
         Layer(id="lean_to", img=made["lean_to"], when="feature:lean_to"),
@@ -193,8 +193,8 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
 def light_layers() -> list[Layer]:
     """The lights over everything, then the ash in the air."""
     return [
-        Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="project:strike_fire", blend="screen", ungraded=True),
-        Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback", blend="screen", ungraded=True),
+        Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="standing:fire", blend="screen", ungraded=True),
+        Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback&standing:fire", blend="screen", ungraded=True),
         Layer(id="firelight_dusk", flicker=FLICKER, sound="evening", img=firelight(0.7), when="end:showing", until="feature:morning", blend="screen", ungraded=True),
         *day_lights(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),

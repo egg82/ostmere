@@ -195,3 +195,19 @@ expect("store:wood@15&running:shelter", AT, false);
   want("day", false);
   want("day|dark", true);
 }
+
+// The camp fire's layers follow whether the fire burns: `standing:fire` holds while the action runs and stops while a dry
+// store pauses it, so a struck fire that ran dry is not drawn lit; the laid fire (the manifest's `until`) comes back.
+{
+  const base = fixtureStep("mid", AT).view;
+  const holdsWith = (run: "full" | "paused" | null, condition: string): boolean => {
+    const f = new SceneFacts();
+    f.observe({ ...base, standing: run === null ? [] : [{ action: "fire", run }] });
+    return f.holds(condition, AT, Q);
+  };
+  const want = (got: boolean, ok: boolean, what: string): void => { if (got !== ok) throw new Error(`${what}: ${got}, want ${ok}`); };
+  want(holdsWith("full", "standing:fire"), true, "a burning fire shows its lit layers");
+  want(holdsWith("paused", "standing:fire"), false, "a paused fire hides its lit layers");
+  want(holdsWith(null, "standing:fire"), false, "a fire not yet struck is not lit");
+  want(holdsWith("paused", "standing:fire|chip:cold"), true, "any-of still reads the other term");
+}
