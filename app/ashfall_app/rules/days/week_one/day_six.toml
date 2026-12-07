@@ -69,6 +69,7 @@ site = { layer = "pelt_in_bay_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_pelt_bedding"
+stage_key = "c_pelt_bedding_stage"
 upside_key = "up_pelt_bedding"
 work_s = 1800
 cap = 6
@@ -412,7 +413,21 @@ l_g2_3 = "story"
 l_camp_12 = "level"
 
 [text]
-l_echo_o_pelt_give = "the pelt has taken the shape of the ground, and the bed over it is warm to lie in."
+j_spear_first = "lashed iron onto {n2}'s spear shaft. he weighed it in his hand and gave it back to me. i still don't know if that meant it was good"
+j_spear_catchup = "put a head on {n2}'s spear"
+j_rats_first = "a big grey rat in the larder, in no hurry at all. it looked at me before it left. i went and counted the roots"
+j_first_pelt_first = "killed a wolf that was on its own, every rib showing. lean meat. it had gone hungry too, and i noticed that more than i'd have liked"
+j_first_pelt_catchup = "killed a lone wolf"
+j_first_pelt_late = "the wolf's teeth were worn almost flat. an old one, i think"
+j_bedding_first = "laid wood across the bay floors and pelts on top, fur up. pressed the lumps flat with my knees. the second bay's pelt still smells of wolf. whoever sleeps there will smell of it too"
+j_bedding_again_1 = "more pelts on the floors. it's mostly fur in there now. i can't find the boards under it"
+j_bedding_again_2 = "{n2} took the pelt nearest the door. nobody argued. i'd have bet on it"
+j_bedding_again_3 = "{n4} lay down on the furs and slept straight through. first time i've seen him sleep a whole night"
+j_bedding_wrong = "laid wood across the bay floors and pelts on top, fur down. pressed the lumps flat with my knees. the second bay's pelt still smells of wolf. whoever sleeps there will smell of it too"
+j_bedding_right = "the pelts in the bays went fur up, not down. i knelt on every one of them"
+j_bedding_catchup = "put pelts down in the bays"
+
+l_echo_o_pelt_give = "the pelt keeps the turned earth by the hearth warm, and the floor beside it is the warmest place to sleep."
 l_echo_o_pelt_keep = "the sacking has taken the damp, and the ground under it is dry."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-six routes give each line its states and the writers'
@@ -425,7 +440,7 @@ l_spear = "iron lashed to the shaft. {n2} hefts it, hands it back."
 l_rats_first = "a big grey rat in the larder. it takes its time."
 l_crows_first = "a crow over the hanging strips, looking down."
 l_hunt_1 = "a wolf by itself, every rib showing, teeth worn down."
-l_hunt_2 = "the meat is lean. it had gone without too."
+l_hunt_2 = "the meat is lean. the wolf had gone hungry too."
 c_pelt_bedding = "Lay pelt bedding"
 up_pelt_bedding = "{pct} rest recovery"
 l_bedding_1 = "you lay damp wood flat across the bay floors."
@@ -459,3 +474,38 @@ l_g2_2 = "lucy still sits opposite the rest of you, over the flames."
 l_g2_3 = "the smoke leans. beyond the light, nothing."
 l_camp_12 = "room for thirty-six strips, if none touch."
 # ---------- end of lines ----------
+c_pelt_bedding_stage = "pelt"
+
+
+[[subjects]]
+id = "s_spear"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_spear_made" }
+first = { keys = ["j_spear_first"] }
+catchup = { keys = ["j_spear_catchup"] }
+
+[[subjects]]
+id = "s_rats"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_rats_first" }
+first = { keys = ["j_rats_first"] }
+
+[[subjects]]
+id = "s_first_pelt"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_first_pelt" }
+mark = "blood"
+first = { keys = ["j_first_pelt_first"] }
+catchup = { keys = ["j_first_pelt_catchup"] }
+late = { keys = ["j_first_pelt_late"] }
+
+[[subjects]]
+id = "s_bedding"
+kind = "routine"
+source = { source_kind = "card", id = "pelt_bedding" }
+first = { keys = ["j_bedding_first"] }
+repeat = { keys = ["j_bedding_again_1", "j_bedding_again_2", "j_bedding_again_3"] }
+catchup = { keys = ["j_bedding_catchup"] }
+misremember = { keys = ["j_bedding_wrong"] }
+correction = { keys = ["j_bedding_right"] }
+

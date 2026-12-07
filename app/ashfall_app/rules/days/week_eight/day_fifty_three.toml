@@ -343,24 +343,44 @@ l_book_28 = "story"
 l_book_29 = "story"
 
 [text]
+j_v13_first = "ten paces of stone holding on the slurry. lucy walked out on it, stamped twice and walked back. that was all the testing it got"
+j_v13_catchup = "the road holds on the slurry"
+j_v13_wrong = "twelve paces of stone holding on the slurry. lucy walked out on it, stamped twice, walked back"
+j_v13_right = "ten paces held on the slurry, not twelve. i counted from the wrong pole"
+j_bedesman_stone_first = "the bedesman kept both hands on the camp stone. it's warm"
+j_bedesman_stone_catchup = "the bedesman knelt at the camp stone"
+j_v14_first = "the last stones sank to their tops. the road wants more rubble, more stone"
+j_face_first = "{n44} tried to tell lucy what his wife looked like. got as far as the eyes"
+j_face_catchup = "{n44} tried to tell lucy about his wife's face"
+j_face_late = "lucy said nothing to {n44}. let him stop there"
+j_v15_first = "low, steady lights on the far hill past the flats. the ash melts there"
+j_v15_catchup = "lights on the far hill"
+j_v16_first = "a paper wasp landed on the scribe's table with grey paper in its jaws, a line of the old letters on it. i tried to read the line before it flew. couldn't"
+j_v16_catchup = "a wasp brought a scrap of old letters"
+j_book_27_first = "{n13} strained the water through a cloth before anyone drank"
+j_book_27_catchup = "{n13} strained the water"
+j_book_28_first = "{n13} looked for their horn spoon all morning. it was in the pot"
+j_book_28_catchup = "{n13} lost their spoon"
+j_book_29_first = "{n13} sat by the pot at dusk while it cooled, humming"
+j_book_29_catchup = "{n13} sat by the pot at dusk"
 store_layers_clock = "hours since the dig"
 action_layers_clock = "Since the dig"
 l_v13_1 = "ten paces of stone hold on the slurry."
 l_v13_2 = "Lucy walks the stone, stamps twice, walks back."
 l_bedesman_stone = "the bedesman keeps both hands on the camp stone. it's warm."
-l_v14 = "the last stones have sunk to their tops. the road wants more rubble, more stone."
+l_v14 = "the last stones have sunk till only their tops show. the road needs more rubble, more stone."
 l_face_1 = "{n44} tries to tell Lucy what his wife looked like."
 l_face_2 = "{n44} stops at the eyes. Lucy says nothing."
-o_price = "Lucy asks: should the elder be told to stop asking the town's people whose they are?"
+o_price = "The elder asks the town's people who they belong to. Lucy asks: should someone tell the elder to stop?"
 o_price_permanence = "Either answer stays for good."
-l_price_ask = "Lucy: should the elder stop asking guests whose they are?"
+l_price_ask = "Lucy: should the elder stop asking guests who they belong to?"
 a_price_ask = "Ask the elder not to"
 a_price_stand = "Let the custom stand"
 a_price_ask_cost = "{pct} on the trade's price, for good"
 a_price_stand_cost = "nothing"
 l_price_asked = "the elder's price goes up, and stays up."
 l_price_stood = "nobody says anything to the elder."
-l_echo_price_stood = "the elder asks the next carrier who waits at home."
+l_echo_price_stood = "the elder asks the next carrier: who waits at home?"
 c_far_end = "Walk to the far end"
 up_far_end = "the causeway walked, out to the far side"
 l_b37_1 = "Lucy lays the last stone on the far side."
@@ -387,3 +407,74 @@ l_book_29 = "{n13}'s book: the wind dropped at dusk. the pot ticked."
 n_day_b37 = "the road reached the far side, and everybody walked out to look at the towers"
 j_b37_catchup = "the road across the flats reached the far side"
 j_b37_late = "the road runs across the flats to the hill with the towers"
+
+
+[[subjects]]
+id = "s_v13"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_v13" }
+mark = "mud"
+first = { keys = ["j_v13_first"] }
+catchup = { keys = ["j_v13_catchup"] }
+misremember = { keys = ["j_v13_wrong"] }
+correction = { keys = ["j_v13_right"] }
+
+[[subjects]]
+id = "s_bedesman_stone"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bedesman_stone" }
+first = { keys = ["j_bedesman_stone_first"] }
+catchup = { keys = ["j_bedesman_stone_catchup"] }
+
+[[subjects]]
+id = "s_v14"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v14" }
+mark = "mud"
+first = { keys = ["j_v14_first"] }
+
+[[subjects]]
+id = "s_face"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_face" }
+first = { keys = ["j_face_first"] }
+catchup = { keys = ["j_face_catchup"] }
+late = { keys = ["j_face_late"] }
+
+[[subjects]]
+id = "s_v15"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v15" }
+first = { keys = ["j_v15_first"] }
+catchup = { keys = ["j_v15_catchup"] }
+
+[[subjects]]
+id = "s_v16"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v16" }
+first = { keys = ["j_v16_first"] }
+catchup = { keys = ["j_v16_catchup"] }
+
+[[subjects]]
+id = "s_book_27"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_27" }
+first = { keys = ["j_book_27_first"] }
+catchup = { keys = ["j_book_27_catchup"] }
+
+[[subjects]]
+id = "s_book_28"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_28" }
+first = { keys = ["j_book_28_first"] }
+catchup = { keys = ["j_book_28_catchup"] }
+
+[[subjects]]
+id = "s_book_29"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_29" }
+first = { keys = ["j_book_29_first"] }
+catchup = { keys = ["j_book_29_catchup"] }
+
+# The lines. Each group goes into its chapter file's [text] table.
+

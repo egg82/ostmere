@@ -3,7 +3,8 @@
 // cap, its needs as have/need (short ones in the ledger's red), its one bar (Card.bar modulo bar_total, whoever runs it),
 // Ready iff blocker is null; a card whose lane is busy can't be
 // tapped and looks flat, unless it cuts in (Card.cuts_in); an unready one is muted but still answers a tap: a failed tap, which takes no time, pulses the
-// card red and marks what stopped it, with no text.
+// card red and marks what stopped it, with no text. A walk (a card a revealed place lists, game/book/mapwalks.ts) is drawn
+// here the same, but has no slot: the Map seats its node under its place (ui/map/mappage.ts), and it never dots Tasks.
 // Slots don't move: a card that leaves view.cards stays in its slot, done, until a new card needs one (the new card takes
 // the slot of the card whose completion opened it, so the next step lands under the finger) or until it has been held
 // DONE_HOLD_MS and nothing is being touched, when it goes to the Completed tab and the cards after it close up.
@@ -30,6 +31,7 @@ import { WhenReady } from "./whenready";
 import { storyMarks } from "../../game/story/story";
 import { speedups } from "../../game/cards/levelled";
 import { levelShown, showLevel } from "./cardlevel";
+import { walkCards } from "../../game/book/mapwalks";
 
 /** How long a finished card stays in its slot, so the player sees it finish, before it goes to Completed. */
 const DONE_HOLD_MS = 5000;
@@ -45,6 +47,8 @@ export class Cards implements Part {
   private readonly rows = new Map<string, Row>();
   private view: View | null = null;
   private story: ReadonlySet<string> = new Set();
+  /** The cards the Map seats (walkCards), as of the last update. */
+  private walks: ReadonlySet<string> = new Set();
   /** The wait line, first in the deck (ui/story/waitline.ts). */
   private readonly wait: WaitLine;
   private pressed = false;
@@ -76,6 +80,11 @@ export class Cards implements Part {
     if (mark) pulse(mark, "fail-mark");
   }
 
+  /** A walk's whole card, for the Map to seat under its place. */
+  seat(card: string): HTMLElement | undefined {
+    return this.rows.get(card)?.node;
+  }
+
   /** A card's node, for the glow. */
   node(card: string): HTMLButtonElement | undefined {
     const row = this.rows.get(card);
@@ -86,6 +95,7 @@ export class Cards implements Part {
     const view = panelView(this.ctx.catalog, full);   // a ruled lane's cards are its tasks, never cards here
     const prev = before && panelView(this.ctx.catalog, before);
     this.view = view;
+    this.walks = walkCards(this.ctx.catalog, full);
     this.story = storyMarks(this.ctx.catalog, full).cards;
     this.wait.update(full);
     const live = new Map(view.cards.map((c) => [c.card, c]));
@@ -108,7 +118,7 @@ export class Cards implements Part {
       else this.place(card, landed, prev !== null);
     }
     this.marks.sync(view);   // after placing: a card that arrives already at work never gets a dot
-    this.groups.layout(this.rows);
+    this.groups.layout(this.listed());
     this.kinds.apply(this.rows, view);
     this.bringIntoView();
     const busy = new Set(view.lanes.filter((l) => l.running_card !== null).map((l) => l.lane));
@@ -169,7 +179,7 @@ export class Cards implements Part {
       this.rows.delete(id);
       left = true;
     }
-    if (left) this.groups.layout(this.rows);
+    if (left) this.groups.layout(this.listed());
   }
 
   private bringIntoView(): void {
@@ -178,13 +188,35 @@ export class Cards implements Part {
     if (node && !this.pressed && performance.now() - this.lastPress >= QUIET_MS) node.scrollIntoView?.({ block: "nearest" });
   }
 
-  /** A new card's slot: the done slot of the card that just completed in its group, else any done slot, else a new one. */
+  /** The rows the groups lay out: every card's but the walks'. */
+  private listed(): Map<string, Row> {
+    return new Map([...this.rows].filter(([id]) => !this.walks.has(id)));
+  }
+
+  /** A new card's row, and its slot unless it is a walk. */
   private place(card: Card, landed: Set<string>, inPlay: boolean): void {
+    const row = makeRow(this.ctx, this.whenReady, card);
+    const walk = this.walks.has(card.card);
+    const tag = walk ? null : this.slot(card, row, landed, inPlay);
+    this.rows.set(card.card, row);
+    if (inPlay && card.completions === 0) {   // a card done before is not new when it returns
+      this.marks.add(card.card);
+      this.kinds.arrived(card.card);
+      if (!walk) this.arrived();   // a walk dots the Map's tab instead (ui/map/mappage.ts)
+      markNew(row.node, () => this.marks.clear(card.card));
+    }
+    if (!inPlay) return;
+    this.ctx.arrivals.arrive(row.node, "card", card.card);
+    if (tag) this.ctx.arrivals.arrive(tag, "card", card.card);   // a new group's heading comes with its first card
+  }
+
+  /** A new card's slot: the done slot of the card that just completed in its group, else any done slot, else a new one;
+   * and its group's heading when the group is new and in play, to arrive with it. */
+  private slot(card: Card, row: Row, landed: Set<string>, inPlay: boolean): HTMLElement | null {
     const newGroup = this.groups.isNew(card.card);
     const group = this.groups.of(card.card);
     const done = group.slots.filter((id) => this.rows.get(id)?.done);
     const target = done.find((id) => landed.has(id)) ?? done[0];
-    const row = makeRow(this.ctx, this.whenReady, card);
     if (target) {
       const old = this.rows.get(target);
       old?.node.remove();
@@ -194,18 +226,7 @@ export class Cards implements Part {
       group.slots.push(card.card);
       if (inPlay) this.atEnd ??= row.node;
     }
-    this.rows.set(card.card, row);
-    if (inPlay && card.completions === 0) {   // a card done before is not new when it returns
-      this.marks.add(card.card);
-      this.kinds.arrived(card.card);
-      this.arrived();
-      markNew(row.node, () => this.marks.clear(card.card));
-    }
-    if (inPlay) {
-      this.ctx.arrivals.arrive(row.node, "card", card.card);
-      const tag = newGroup ? group.node.querySelector<HTMLElement>(":scope > .lane-tag") : null;
-      if (tag) this.ctx.arrivals.arrive(tag, "card", card.card);   // a new group's heading comes with its first card
-    }
+    return inPlay && newGroup ? group.node.querySelector<HTMLElement>(":scope > .lane-tag") : null;
   }
 
   private restyle(row: Row, view: View, s: { busy: Set<string>; running: Set<string>; single: boolean }): void {

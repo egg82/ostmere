@@ -150,6 +150,7 @@ site = { layer = "snare_4" }
 only_player = "story"
 presentation = "craft"
 label_key = "c_snare_line"
+stage_key = "c_snare_line_stage"
 upside_key = "up_snare_line"
 work_s = 1800
 cap = 4
@@ -346,6 +347,16 @@ l_echo_j_door_sacking_no = "story"
 l_door_sacking = "story"
 
 [text]
+j_v1_first = "warm wind off the far hill all night. the roofs grey with ash by morning. the fog gone"
+j_v1_catchup = "the warm wind came back"
+j_v1_late = "the far hill's steam leaned over in the wind"
+j_bloom_again_first = "shelf fungus out. the children came in with armfuls"
+j_bloom_again_catchup = "the children brought in fungus"
+j_v2_first = "the wind tore up the near snares. lucy handed me the cord, since nobody else's snares hold"
+j_v3_first = "tracks at every snare. two feet and a stick"
+j_door_sacking_first = "hung wet sacking over the hall door"
+j_door_sacking_catchup = "sacked the hall door"
+
 town_title_village = "Village"
 store_drift_refill_left = "the season's hour"
 action_drift_back = "The wind back"
@@ -395,3 +406,43 @@ j_b34_catchup = "an old woman came in off the snare line"
 j_b34_late = "{n43} works the snares beside mine"
 j_n43_first = "{n43} came to the fire and asked Lucy for a place"
 j_n43_catchup = "{n43} has a place at the fire"
+c_snare_line_stage = "snare"
+
+
+[[subjects]]
+id = "s_v1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v1" }
+mark = "soot"
+first = { keys = ["j_v1_first"] }
+catchup = { keys = ["j_v1_catchup"] }
+late = { keys = ["j_v1_late"] }
+
+[[subjects]]
+id = "s_bloom_again"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_bloom_again" }
+first = { keys = ["j_bloom_again_first"] }
+catchup = { keys = ["j_bloom_again_catchup"] }
+
+[[subjects]]
+id = "s_v2"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v2" }
+first = { keys = ["j_v2_first"] }
+
+[[subjects]]
+id = "s_v3"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v3" }
+mark = "mud"
+first = { keys = ["j_v3_first"] }
+
+[[subjects]]
+id = "s_door_sacking"
+kind = "routine"
+source = { source_kind = "card", id = "door_sacking" }
+mark = "water"
+first = { keys = ["j_door_sacking_first"] }
+catchup = { keys = ["j_door_sacking_catchup"] }
+

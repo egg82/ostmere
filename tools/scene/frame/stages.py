@@ -13,7 +13,7 @@ STAGES["2_gathering"] = UP.then({"running:gather_wood"}, damp_wood=2)
 STAGES["3_scavenging"] = STAGES["2_gathering"].then({"running:scavenge", "pushes:clear_spot@2"}, {"running:gather_wood"},
                                                     damp_wood=5, stones=4)
 STAGES["4_drying"] = STAGES["3_scavenging"].then({"running:lay_to_dry"}, {"running:scavenge"}, damp_wood=4, stones=7)
-STAGES["5_fire_lit"] = STAGES["4_drying"].then({"project:lay_to_dry", "project:ring_it", "project:strike_fire"},
+STAGES["5_fire_lit"] = STAGES["4_drying"].then({"project:lay_to_dry", "project:ring_it", "project:strike_fire", "standing:fire"},
                                                {"running:lay_to_dry"}, damp_wood=6, stones=1, dry_wood=2)
 STAGES["6_stool_built"] = STAGES["5_fire_lit"].then({"running:lay_to_dry", "feature:stool"}, damp_wood=9, dry_wood=4)
 STAGES["7_fireback_built"] = STAGES["6_stool_built"].then({"project:build_fireback"}, dry_wood=1)

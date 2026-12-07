@@ -19,7 +19,7 @@ const level = base.skills.find((s) => s.skill === "foraging")?.level ?? 0;
 const content = { ...fixtureContent, card_infos: fixtureContent.card_infos.map((c) => (c.card === "stool"
   ? { ...c, step_needs: [{ card: "stand", count: 2 }], skill_needs: [{ skill: "foraging", level }, { skill: "foraging", level: level + 1 }] } : c)) };
 const stool: Card = { ...base.cards[0]!, card: "stool", blocker: null,
-  needs: [{ store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 1 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false }] };
+  needs: [{ store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 1 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false, resume: false }] };
 
 function rows(stand: number, card: Card = stool): Record<string, boolean[]> {
   const view: View = { ...base, cards: [card], completed: [{ card: "stand", completions: stand }] };

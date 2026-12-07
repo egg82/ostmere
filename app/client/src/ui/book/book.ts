@@ -1,5 +1,5 @@
 // The Book (docs/design/redesign.md, "Book"): one place holding the Chronicle, the Journal and Done, each a page, with
-// one way between them: the row of pages beside its title. The Map joins as the last page once it exists. Where it opens
+// one way between them: the row of pages beside its title. The Map is a tab of its own (ui/map/mappage.ts). Where it opens
 // is the frame's (ui/partseat.ts seats it): a view in the middle and the right on a desktop or a landscape phone, like
 // Town, and a sheet from the bottom on a phone. It opens on the chronicle; a page whose button is hidden is not offered,
 // and the row shows only while more than one page is.

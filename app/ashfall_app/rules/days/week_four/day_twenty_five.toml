@@ -710,6 +710,12 @@ id = "bedesman_home"
 id = "t_boar_sounders"
 label_key = "feature_t_boar_sounders"
 
+# ---------- the map ----------
+
+[place_walks]
+p_warm_patch = ["hunt_boar", "post_door"]
+p_warm_stream = ["steam_hole"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -820,12 +826,23 @@ pot_stew = [{ lane = "n23", amount_bp = 1500 }]
 pot_fungus_stew = [{ lane = "n23", amount_bp = 1000 }]
 
 [text]
+j_book_1_first = "{n13} wrote in the book i gave them. not much. they sat with their back to the fire to do it"
+j_book_1_catchup = "{n13} wrote in their book"
+j_thanks_first = "{n5} knelt at the camp stone, put her hand flat on it and thanked it, out loud. i almost said you're welcome"
+j_thanks_catchup = "{n5} thanked the camp stone"
+j_midden_first = "dug out the midden pit and carried what came up to {n3}'s beds. she was glad of it. nobody downwind was"
+j_midden_catchup = "dug out the midden"
+j_second_wake_first = "it happened again. i knew the fog was coming before it came, and it made no difference. woke at the stone, a blanket waiting on it. lucy must have left it"
+j_second_wake_catchup = "woke at the stone again"
+j_steam_hole_first = "went down the steam hole on a rope. it goes further than the rope does. came back up with clay, and nothing else to show for it. i'm not sure what i expected"
+j_steam_hole_catchup = "went down the steam hole"
+
 l_kept_o_walkers_food = "the four keep the pot between them. the camp rests a little easier."
-l_kept_o_walkers_build = "the four have the road in hand, and your hands go a little quicker."
+l_kept_o_walkers_build = "the four keep the road work going, and your hands go a little quicker."
 l_kept_o_widowers_food = "the three keep the pot as if it were theirs. the camp rests easier."
-l_kept_o_widowers_build = "the three have the stakes in hand now, and your hands go quicker."
+l_kept_o_widowers_build = "the three keep the stakes coming now, and your hands go quicker."
 l_echo_j_steam_hole_no = "someone went down the hole by the stream and came up warm to the elbows."
-l_echo_j_leaning_wall_no = "two from the camp pulled the wall down. the wood is stacked off the stones."
+l_echo_j_leaning_wall_no = "two from the camp pulled the wall down. its timbers are stacked clear of the rubble to dry."
 l_echo_j_midden_no = "the midden pit is dug, and the ground beside it has gone soft and sour."
 e_ash_boar_title = "boar"
 store_kept_clock = "clock"
@@ -852,7 +869,7 @@ l_fight_boar_death_1 = "the fog, the rooting all round. you wake at the stone."
 l_fight_boar_death_2 = "it comes from the side you weren't facing. first light, the stone."
 l_fight_boar_death_3 = "you wake on the warm stone with ash in your mouth."
 l_fight_boar_death_4 = "the trees, the fog, a grunt behind you. then the stone."
-l_fight_boar_death_5 = "you come up from the stone cold through. the smoked is gone."
+l_fight_boar_death_5 = "you come up from the stone, cold through. the smoked meat is gone."
 l_fight_boar_death_6 = "a pig in the fog. morning, the stone, the fire."
 n_boar_1 = "bigger than a pig has any right to be. caked grey. came from the side i wasn't facing"
 n_forget_1 = "couldn't think of the word for the pot hook. had it yesterday"
@@ -870,14 +887,14 @@ n_forget_12 = "which way round the cord goes on the rack. had to watch someone"
 feature_t_boar_sounders = "the boar herds"
 o_walkers = "Four have come in out of the fog. Where do they work first?"
 l_walkers_1 = "four come in out of the fog at the gate. one asks why your coat is torn down the back."
-l_walkers_2 = "someone tells the newcomer. she shrugs: kept, then. where do they sleep?"
+l_walkers_2 = "someone tells the newcomer. she shrugs: kept, then. she asks where the four of them sleep."
 a_walkers_food = "To the food"
 a_walkers_build = "To the building"
 a_walkers_food_cost = "{pct} smoked from the rack, {pct_b} smoked at the table"
 a_walkers_build_cost = "{pct} all road clearing, {pct_b} smoked at the table"
 l_walkers_food = "the four go to the pot together."
 l_walkers_build = "the four take the shovels between them."
-l_walkers_group = "{n2} and {n4} share the four between the road crew and the hearth crew. they stand close all the same"
+l_walkers_group = "{n2} and {n4} share the four between the road crew and the hearth crew. the four stand close all the same"
 lane_n16 = "One of the four"
 lane_n17 = "One of the four"
 lane_n18 = "One of the four"
@@ -894,7 +911,7 @@ up_post_door = "a door that shuts on the post's store"
 camp_pays_19 = "charwood holds {to}, was {from}"
 l_camp_19 = "the charwood gets a stack of its own out at the post."
 l_thanks = "{n5} kneels at the camp stone, lays her hand flat on it, and says thank you to it."
-o_widowers = "Three men have come for the table. Where do they work first?"
+o_widowers = "Three men have come in, wanting a place at the table. Where do they work first?"
 a_widowers_food = "To the food"
 a_widowers_build = "To the building"
 a_widowers_food_cost = "{pct} smoked from the rack, {pct_b} smoked at the table"
@@ -909,7 +926,7 @@ l_j_midden_no = "lucy finds someone with a stronger stomach."
 c_dig_midden = "Dig out the midden"
 up_dig_midden = "ash for {n3}'s ground"
 l_dig_midden = "the pit is dug out. what comes up goes on {n3}'s ground."
-o_j_leaning_wall = "Lucy says somebody has to pull down the ruin's leaning wall that nobody will stand under."
+o_j_leaning_wall = "Lucy says somebody has to pull down the leaning wall in the ruin. Nobody will stand under it."
 a_j_leaning_wall_yes = "You pull it down"
 l_j_leaning_wall_yes = "you take a rope to the ruin."
 l_j_leaning_wall_no = "lucy says she'll find two who will."
@@ -926,12 +943,12 @@ l_steam_hole = "it goes down further than the rope. you come back up with clay."
 store_bede_wait = "clock"
 action_bede_wait = "Clock"
 l_b21_1 = "a stranger walks in along the road, kneeling at every warm stone, the camp stone last."
-l_b21_2 = "the stranger is a bedesman, who says the words over the dead. they look at you a long time, say it's a blessing, and mean it."
+l_b21_2 = "the stranger is a bedesman, who says the words over the dead. they look at you a long time, call you a blessing, and mean it."
 l_b21_3 = "{n5} says she thanked the stone. the bedesman takes her hands off it. never thank the warmth."
 l_b21_4 = "that night a ring at the fire, hands joined, the words said. {n13} stands outside it."
 lane_n23 = "The bedesman's hands"
 action_n23_eating = "The bedesman's share"
-j_i8_catchup = "supper as ever. nobody said anything about the morning"
+j_i8_catchup = "supper as ever. nobody said anything about the morning at the stone"
 n_day_b21 = "a stranger came in kneeling at every warm stone. said i was a blessing. a ring at the fire that night. {n13} stood out of it"
 j_b21_catchup = "a stranger came in along the road, kneeling at the stones"
 j_b21_late = "the bedesman says the words at the fire most nights"
@@ -940,3 +957,42 @@ j_walkers_catchup = "four more at the table"
 j_n23_first = "the bedesman kneels at every warm stone in the valley"
 j_n23_catchup = "the bedesman came along the road"
 l_book_1 = "{n13}'s book: the people here are kind. they ask for nothing."
+
+
+[[subjects]]
+id = "s_book_1"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_1" }
+first = { keys = ["j_book_1_first"] }
+catchup = { keys = ["j_book_1_catchup"] }
+
+[[subjects]]
+id = "s_thanks"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_thanks" }
+first = { keys = ["j_thanks_first"] }
+catchup = { keys = ["j_thanks_catchup"] }
+
+[[subjects]]
+id = "s_midden"
+kind = "routine"
+source = { source_kind = "card", id = "dig_midden" }
+mark = "mud"
+first = { keys = ["j_midden_first"] }
+catchup = { keys = ["j_midden_catchup"] }
+
+[[subjects]]
+id = "s_second_wake"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_second_wake" }
+first = { keys = ["j_second_wake_first"] }
+catchup = { keys = ["j_second_wake_catchup"] }
+
+[[subjects]]
+id = "s_steam_hole"
+kind = "routine"
+source = { source_kind = "card", id = "steam_hole" }
+mark = "mud"
+first = { keys = ["j_steam_hole_first"] }
+catchup = { keys = ["j_steam_hole_catchup"] }
+

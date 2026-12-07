@@ -15,7 +15,7 @@ function expect(label: string, got: unknown, want: unknown): void {
 }
 
 const base = fixtureStep("mid", 100).view;
-const wood = { store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 5 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false };
+const wood = { store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 5 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false, resume: false };
 const gather: Card = { ...base.cards[0]!, card: "gather", blocker: null, share_bp: 5000, run: "paused", full_store: "wood", needs: [] };
 
 function face(card: Card): { text: string; short: boolean; rootShown: boolean } {

@@ -57,7 +57,7 @@ from frame.lights import day_lights
 from frame.output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_crowd, check_depth, check_footing, write_manifest, write_previews
 from draw.parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
                    rack, ruin, stones_heap, stool, wood_drying)
-from draw.place import H, LIP, LOWEST_HEAD, RIDGE, SLAB, W, specks
+from draw.place import FIRE, H, LIP, LOWEST_HEAD, RIDGE, W, specks
 from draw.tints import WOOD
 
 SEED = 7
@@ -104,7 +104,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
         Layer(id="cleared", img=cleared(rng), when="pushes:clear_spot@2"),
-        Layer(id="crack_glow", img=night.crack_glow((W, H), SLAB, 146, SEED), when="end:showing", until="feature:morning", blend="screen"),
+        Layer(id="crack_glow", img=night.crack_glow((W, H), FIRE, 146, SEED), when="end:showing", until="feature:morning", blend="screen"),
         *d3.ground_light_layers(),
         *d4.ground_light_layers(),
         Layer(id="prints", img=world.prints(world.PRINTS), when="feature:prints"),
@@ -122,10 +122,10 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         Layer(id="rack", img=rack(), when="running:lay_to_dry|project:lay_to_dry"),
         Layer(id="fireback", img=fireback(), when="project:build_fireback"),
         Layer(id="ring", img=at_fire(ring), when="project:ring_it"),
-        Layer(id="fire_laid", img=at_fire(laid), when="project:ring_it", until="project:strike_fire"),
+        Layer(id="fire_laid", img=at_fire(laid), when="project:ring_it", until="standing:fire"),
         *d3.hearth_layers(),
         *d4.hearth_layers(),
-        Layer(id="fire_lit", img=at_fire(lit), when="project:strike_fire", ungraded=True),
+        Layer(id="fire_lit", img=at_fire(lit), when="standing:fire", ungraded=True),
         Layer(id="stool", img=stool(), when="feature:stool"),
         *d3.under_layers(),
         Layer(id="lean_to", img=made["lean_to"], when="feature:lean_to"),
@@ -193,8 +193,8 @@ def _people_layers(walls: Image.Image) -> list[Layer]:
 def light_layers() -> list[Layer]:
     """The lights over everything, then the ash in the air."""
     return [
-        Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="project:strike_fire", blend="screen", ungraded=True),
-        Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback", blend="screen", ungraded=True),
+        Layer(id="firelight", flicker=FLICKER, sound="fire", img=firelight(0.55), when="standing:fire", blend="screen", ungraded=True),
+        Layer(id="firelight_fireback", flicker=FLICKER, img=firelight(0.25), when="project:build_fireback&standing:fire", blend="screen", ungraded=True),
         Layer(id="firelight_dusk", flicker=FLICKER, sound="evening", img=firelight(0.7), when="end:showing", until="feature:morning", blend="screen", ungraded=True),
         *day_lights(),
         Layer(id="ridge_light", img=night.ridge_light((W, H), RIDGE), when="end:showing", until="feature:morning", blend="screen"),

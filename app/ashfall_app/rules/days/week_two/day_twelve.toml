@@ -39,6 +39,7 @@ site = { layer = "cellar_4" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_dig_cellar"
+stage_key = "c_dig_cellar_stage"
 upside_key = "up_dig_cellar"
 work_s = 2400
 cap = 4
@@ -231,6 +232,7 @@ site = { layer = "lamps_lit" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_tallow_lamps"
+stage_key = "c_tallow_lamps_stage"
 upside_key = "up_tallow_lamps"
 work_s = 600
 cap = 3
@@ -793,6 +795,11 @@ id = "aim_wind"
 text_key = "aim_wind"
 after = { unlock_kind = "feature", id = "cellar" }
 
+# ---------- the map ----------
+
+[place_walks]
+p_scrub = ["hunt_bear"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -846,9 +853,18 @@ l_camp_15 = "level"
 l_camp_16 = "level"
 
 [text]
-l_echo_o_spoil_stones = "the sieved earth lies in heaps by the wall, and the wind cuts through behind it."
-l_echo_o_shaft_plain = "the plain shaft turns the catch badly, and less comes home to smoke."
-l_echo_o_wet_pave = "the dug-out corner has taken the damp back, and sleep there is poor."
+j_bear_sign_first = "something ate the fungus off a dead birch and left claw marks higher than i can reach. we eat that fungus too"
+j_lamps_first = "poured bear fat into split stakes for lamps. it went cloudy as it cooled. set them in a row to harden, away from the rats"
+j_lamps_again_1 = "lamps on the gate posts, lit. from outside, the gate looks like somewhere now"
+j_lamps_again_2 = "more lamps. the fat smell is in everyone's hair"
+j_lamps_catchup = "made tallow lamps"
+j_s4_first = "the wind dropped all at once and the ash came down lighter. when we looked up, the grey wolf was gone from the edge of the light. no prints where it sat. the ash there was smooth"
+j_s4_catchup = "the sitting wolf went, and left no prints"
+j_s4_late = "everybody was by the coals when the wolf went. only the guard stayed at the gap"
+
+l_echo_o_spoil_stones = "the sieved earth lies in loose heaps by the wall, and the wind cuts between them."
+l_echo_o_shaft_plain = "the plain shaft bends when it strikes, and less comes home to smoke."
+l_echo_o_wet_pave = "the damp has come back into the dug-out corner, and sleep there is poor."
 l_echo_o_sag_down = "the roof sits lower now, and the heat stays under it."
 e_cellar_title = "the cellar"
 e_bear_title = "bear"
@@ -863,8 +879,8 @@ c_dig_cellar = "Dig a storage pit"
 up_dig_cellar = "{pct} root capacity, {pct_b} larder strength, picks take less from the stumps"
 l_dig_stage_1 = "stakes go in to hold the pit's sides."
 l_dig_stage_2 = "damp wood braces the driven stakes."
-l_dig_stage_3 = "the props holding the pit's sides are set firm."
-l_dig_done = "you set the last props. the walls hold."
+l_dig_stage_3 = "the braces holding the pit's sides are set firm."
+l_dig_done = "you set the last braces. the walls hold."
 store_morning_13 = "clock"
 action_morning_13 = "Clock"
 l_morning_13 = "grey light. one mark on the board by the fire."
@@ -892,14 +908,14 @@ l_fight_bear_won_4 = "three trips bring the bear home."
 l_fight_bear_won_5 = "bear fat, rendered, fills a pot by the fire."
 l_fight_bear_won_6 = "you drag the bearskin home behind you."
 l_fight_bear_lost_1 = "the bear is bigger than its sign. you come back with nothing."
-l_fight_bear_lost_2 = "the bear keeps the trail. you walk home empty."
+l_fight_bear_lost_2 = "the bear blocks the trail. you walk home empty."
 l_fight_bear_lost_3 = "the bear swats you off your feet."
 l_fight_bear_lost_4 = "you limp home with a torn sleeve."
 l_fight_bear_lost_5 = "a paw catches your shoulder. you run."
-l_fight_bear_lost_6 = "you lose the bear in the brush. it finds you first."
+l_fight_bear_lost_6 = "you lose sight of the bear in the brush. it finds you first."
 n_bear_1 = "fungus shelves torn off the dead birch and eaten. claw marks higher than i could reach. i guessed bear; nobody had seen it"
 n_gutter_1 = "found a knot drawn near the stitching"
-l_lamps = "bear fat melts in the stew pot. you split stakes into troughs to pour it in."
+l_lamps = "bear fat melts in the stew pot. you split stakes into troughs and pour the fat in."
 c_tallow_lamps = "Make tallow lamps"
 up_tallow_lamps = "{pct} strength at the gap"
 l_lamps_1 = "the fat clouds as it cools in the troughs."
@@ -913,7 +929,7 @@ a_spoil_stones_cost = "stones now"
 o_cradle = "The child won't sleep in the hut, {n5} says."
 a_cradle_fire = "{n5} makes the child a bed by the fire"
 a_cradle_fire_cost = "{pct} rest"
-a_cradle_hut = "{n5} moves the stew pot into the hut"
+a_cradle_hut = "{n5} moves the stew pot into the hut to warm it"
 a_cradle_hut_cost = "{pct} stew"
 o_shaft = "The hunting spear's shaft has split. {n7} pulls iron from the scrap."
 a_shaft_bind = "{n7} binds the shaft with an iron collar"
@@ -925,12 +941,12 @@ a_cold_air_meat = "Lucy keeps the meat in the cold"
 a_cold_air_meat_cost = "{pct} larder strength"
 a_cold_air_rack = "Lucy keeps the meat on the rack"
 a_cold_air_rack_cost = "{pct} rack strength"
-o_lean_to = "On the hut's side, {n2} has poles up for a lean-to."
+o_lean_to = "{n2} has put up poles for a lean-to against the hut's side."
 a_lean_to_wood = "{n2} keeps wood under the lean-to"
 a_lean_to_wood_cost = "{pct} dry wood capacity"
 a_lean_to_hides = "{n2} keeps hides under the lean-to"
 a_lean_to_hides_cost = "{pct} pelt capacity"
-o_lye = "Roof ash gives {n5} lye for one hard scrub."
+o_lye = "{n5} makes lye from roof ash, enough for one hard scrub."
 a_lye_bedding = "{n5} scrubs the bedding"
 a_lye_bedding_cost = "{pct} rest"
 a_lye_pot = "{n5} scrubs the stew pot"
@@ -944,7 +960,7 @@ o_crows = "The crows have come down off the ridge to the rack."
 o_sag = "Ash bows the hut roof. {n6} tests it by hand."
 a_sag_prop = "{n6} props the roof up"
 a_sag_prop_cost = "{pct} rest"
-a_sag_down = "{n6} lets the roof down and burns the poles"
+a_sag_down = "{n6} lowers the roof and burns the poles"
 a_sag_down_cost = "dry wood now"
 a_crows_off = "{n4} drives the crows off"
 a_crows_off_cost = "{pct} rack strength"
@@ -960,7 +976,7 @@ l_s4_1 = "the wind drops at once. ash comes down lighter."
 l_s4_2 = "everyone is near the coals. the guard is at the gap."
 l_s4_3 = "the edge of the light is empty. no prints where the wolf sat."
 pays_find_melee_7 = "a pelt, {pct} hunting speed, {pct_b} hunting strength"
-l_find_gap_wolf = "at the gap, an old wolf is dead. you skin it."
+l_find_gap_wolf = "an old wolf lies dead at the gap. you skin it."
 c_catch_broth = "Stew the catch"
 up_catch_broth = "{pct} strength when you hunt, while it's in the pot"
 store_stew_catch = "broth"
@@ -969,7 +985,7 @@ up_pot_catch_broth = "{pct} strength when you hunt"
 c_stone_ring = "Stack damp wood round the stone to dry"
 c_spar = "Practise with spears for the hunts"
 up_spar = "faster, stronger hunts as the skill grows"
-n_day_b12 = "the dig went through into a cellar under the ruin, square and dry, dug for keeping stores. a board on the wall, scored in groups, the last group unfinished"
+n_day_b12 = "the dig went through into a cellar under the ruin. square and dry, dug for keeping stores. a board on the wall scored in groups, the last group unfinished"
 camp_pays_15 = "the fungus store holds {to} instead of {from}"
 l_camp_15 = "more fungus fits in the store."
 camp_pays_16 = "the smoked store holds {to} instead of {from}"
@@ -991,3 +1007,31 @@ j_dig_again_2 = "back at the dig. it took more stakes than i'd thought"
 j_dig_catchup = "dug at the ruin"
 j_sitter_first = "a grey wolf sat at the edge of the light, facing the fire. the guard didn't move. it didn't either"
 # ---------- end of lines ----------
+c_dig_cellar_stage = "part"
+c_tallow_lamps_stage = "lamp"
+
+
+[[subjects]]
+id = "s_bear_sign"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_bear_sign" }
+mark = "mud"
+first = { keys = ["j_bear_sign_first"] }
+
+[[subjects]]
+id = "s_lamps"
+kind = "routine"
+source = { source_kind = "card", id = "tallow_lamps" }
+mark = "soot"
+first = { keys = ["j_lamps_first"] }
+repeat = { keys = ["j_lamps_again_1", "j_lamps_again_2"] }
+catchup = { keys = ["j_lamps_catchup"] }
+
+[[subjects]]
+id = "s_s4"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_s4" }
+first = { keys = ["j_s4_first"] }
+catchup = { keys = ["j_s4_catchup"] }
+late = { keys = ["j_s4_late"] }
+

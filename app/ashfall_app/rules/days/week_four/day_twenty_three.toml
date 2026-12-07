@@ -251,6 +251,7 @@ site = { no_site = "the post stands at the warm patch, out past the wall, which 
 only_player = "project"
 presentation = "craft"
 label_key = "c_post"
+stage_key = "c_post_stage"
 upside_key = "up_post"
 work_s = 2400
 cap = 12
@@ -521,6 +522,7 @@ stamp = "fort"
 at = [2, 4]
 reveal = { unlock_kind = "feature", id = "post_shown" }
 label_key = "place_warm_patch"
+walks = ["follow_marks", "go_wallow", "post"]
 
 # ---------- aims ----------
 
@@ -569,6 +571,9 @@ id = "book_given"
 
 [[features]]
 id = "kept"
+
+[place_walks]
+p_warm_stream = ["show_fish"]
 
 # ---------- text ----------
 
@@ -691,10 +696,18 @@ pot_stew = [{ lane = "n14", amount_bp = 1500 }, { lane = "n15", amount_bp = 1500
 pot_fungus_stew = [{ lane = "n14", amount_bp = 1000 }, { lane = "n15", amount_bp = 1000 }]
 
 [text]
+j_named_first = "{n3} has started calling the stranger {n13}, after the sour leaf they ate a handful of. they answer to it. i think"
+j_named_catchup = "{n3} gave the stranger a name"
+j_cache_first = "something dug the cache out of the warm patch and tore the sacks open. the tracks were a pig's, each one wider than my hand. i didn't know pigs came that big"
+j_bind_book_first = "bound some pages into a book and gave it to {n13}. they took it in both hands and said thank you, and didn't open it while i was there. i'd have opened it"
+j_bind_book_catchup = "gave {n13} a book of their own"
+j_rooting_first = "pigs in the wood over the ridge all night, loud as if they were in the yard. everyone stood at the hall door listening. nobody went out, me included"
+j_go_ask_first = "lucy said somebody has to go after the pigs. then she looked at me, so that's settled"
+
 l_pattern_work_food = "you have sent newcomers to the food more than twice. the camp eats and rests well, and your own hands are slower for it."
 l_pattern_work_build = "you have sent newcomers to the building more than twice. your hands go quick over the work, and the camp rests a little thinner."
 l_kept_o_fiddle_food = "the pair at the pot keep it going without being asked. the camp rests easier for it."
-l_kept_o_fiddle_build = "the pair keep the road and the stakes in hand, and your hands go quicker for it."
+l_kept_o_fiddle_build = "the pair keep the road and the stakes going, and your hands go quicker for it."
 l_echo_j_show_fish_no = "lucy took the newcomers down to the stream herself. they came back wet and knowing where to stand."
 l_echo_j_drag_marks_no = "someone followed the drag-marks and came back late and cold."
 store_sorrel_clock = "clock"
@@ -707,15 +720,15 @@ lane_n13_named = "{n13}'s hands"
 l_named = "{n3} calls the stranger {n13}, after the sour leaf they ate a handful of."
 o_fiddle = "A man and his wife have come for the table. Where do they work first?"
 l_fiddle_1 = "a man and his wife come down the road, a bundle tied in cloth on his back."
-l_fiddle_2 = "a fiddle, {n14} says. he doesn't untie it. not in air like this, {n15} says."
+l_fiddle_2 = "a fiddle, {n14} says, and he leaves the bundle tied. not in air like this, {n15} says."
 a_fiddle_food = "To the food"
 a_fiddle_build = "To the building"
 a_fiddle_food_cost = "{pct} smoked from the rack, {pct_b} smoked at the table"
 a_fiddle_build_cost = "{pct} all road clearing, {pct_b} smoked at the table"
-l_fiddle_food = "{n15} is at the racks before her bundle is down."
+l_fiddle_food = "{n15} is at the racks before her pack is down."
 l_fiddle_build = "{n14} takes a shovel and asks where the bed runs."
-l_fiddle_group_food = "{n14} and {n15} will not be split at the racks. {n2} sets them with the road crew, one share between them"
-l_fiddle_group_build = "{n14} and {n15} will not be split on the road. {n2} sets them with the road crew, one share between them"
+l_fiddle_group_food = "{n14} and {n15} will not be split up, even at the racks. {n2} takes them both into the road crew, one share between them"
+l_fiddle_group_build = "{n14} and {n15} will not be split up on the road. {n2} takes them both into the road crew, one share between them"
 lane_n14 = "The man's hands"
 lane_n14_named = "{n14}'s hands"
 name_n14 = "Walter"
@@ -727,7 +740,7 @@ action_n14_eating = "{n14}'s share"
 action_n15_eating = "{n15}'s share"
 l_cache_1 = "the cache at the warm patch is rooted out of the ground, the sacks torn open."
 l_cache_2 = "the ground round it is churned. the tracks are a pig's, wider than a hand."
-l_post_shown = "Lucy says somebody should put a post out there, with a store that shuts."
+l_post_shown = "Lucy says somebody should put a post out there, with a store that shuts against pigs."
 store_cache_torn = "cache"
 action_cache_torn = "The cache torn up"
 c_post = "Build the post"
@@ -739,7 +752,7 @@ a_book_make = "Make them one"
 a_book_later = "Not now"
 a_book_make_cost = "pelts and cord, and {d} of your time"
 a_book_later_cost = "nothing yet"
-l_book_ask = "{n13} watches you write at the fire, the way you'd watch someone eat."
+l_book_ask = "{n13} watches you write at the fire, the way the hungry watch someone eat."
 l_book_yes = "you cut birch bark into leaves and sew them into a hide."
 l_book_no = "you close your book."
 c_bind_book = "Make a book"
@@ -761,10 +774,10 @@ a_j_show_fish_yes = "You show them"
 l_j_show_fish_yes = "you take them down to the stream."
 l_j_show_fish_no = "lucy says she'll take them herself."
 c_show_fish = "Show them the fish"
-l_show_fish = "they lift a fish each out by hand, and you one more."
+l_show_fish = "they each lift a fish out by hand, and you lift one more."
 store_night_24 = "night"
 action_night_24 = "Night"
-l_rooting = "in the night the town hears pigs in the wood over the ridge, as near as the yard."
+l_rooting = "in the night the town hears pigs in the wood over the ridge. they sound as near as the yard."
 l_night_24 = "people stand at the hall door and listen. nobody goes out."
 store_dawn_25 = "dawn"
 action_dawn_25 = "Dawn"
@@ -775,13 +788,49 @@ l_b20_1 = "under the trees every sound is close and from nowhere."
 l_b20_2 = "rooting to the left, then behind you, then all round."
 l_b20_3 = "it comes out of the fog from the side you weren't facing."
 l_b20_4 = "first light. you wake on the warm stone at camp, ash in your mouth. Lucy is by the fire."
-l_b20_5 = "Lucy looks a long while. \"Kept, are you.\" next morning your name tops her list of who goes out."
+l_b20_5 = "Lucy looks a long while. \"Kept, are you.\" next morning your name is first on her list of who goes out."
 place_warm_patch = "The warm patch"
 aim_post = "a post out at the trees."
-n_day_b20 = "went after the pigs in the fog. woke on the warm stone at first light. lucy said two words. my name is first on her list now"
+n_day_b20 = "went after the pigs in the fog. woke on the warm stone at first light. lucy said three words. my name is first on her list now"
 j_b20_catchup = "i went after the pigs in the fog and woke at the stone"
 j_b20_late = "first on lucy's list every morning since"
 j_n14_first = "{n14} carries a fiddle wrapped in cloth and won't untie it"
 j_n14_catchup = "a man came down the road with a fiddle"
 j_n15_first = "{n15} does the talking for both of them"
 j_n15_catchup = "met {n15}, {n14}'s wife"
+c_post_stage = "part"
+
+
+[[subjects]]
+id = "s_named"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_named" }
+first = { keys = ["j_named_first"] }
+catchup = { keys = ["j_named_catchup"] }
+
+[[subjects]]
+id = "s_cache"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_cache" }
+mark = "mud"
+first = { keys = ["j_cache_first"] }
+
+[[subjects]]
+id = "s_bind_book"
+kind = "beat"
+source = { source_kind = "card", id = "bind_book" }
+first = { keys = ["j_bind_book_first"] }
+catchup = { keys = ["j_bind_book_catchup"] }
+
+[[subjects]]
+id = "s_rooting"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_rooting" }
+first = { keys = ["j_rooting_first"] }
+
+[[subjects]]
+id = "s_go_ask"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_go_ask" }
+first = { keys = ["j_go_ask_first"] }
+

@@ -28,6 +28,7 @@ site = { no_site = "the old road lies up the valley outside the palisade, above 
 only_player = "project"
 presentation = "craft"
 label_key = "c_cut_over"
+stage_key = "c_cut_over_stage"
 upside_key = "up_cut_over"
 work_s = 2400
 cap = 6
@@ -262,15 +263,7 @@ held = true
 
 # ---------- the map ----------
 
-# The map's first sheet (api/contract/town/map.txt, "MAP"), drawn from B17: the ridge the road goes over, north of the town, and
-# the hills past it, unnamed.
-[[places]]
-id = "p_ridge"
-stamp = "mountain"
-at = [0, 2]
-reveal = { unlock_kind = "feature", id = "r2_open" }
-label_key = "place_ridge"
-
+# Drawn from B17 (api/contract/town/map.txt, "MAP"): the hills past the ridge the road goes over (p_ridge, day two), unnamed.
 [[places]]
 id = "p_far_hills"
 stamp = "range"
@@ -311,6 +304,11 @@ id = "lamp_out"
 
 [[features]]
 id = "week_three_end"
+
+# ---------- the map ----------
+
+[place_walks]
+p_old_road = ["cut_over", "sit_road_end"]
 
 # ---------- text ----------
 
@@ -359,6 +357,16 @@ modifiers = [
 ]
 
 [text]
+j_over_top_first = "the road has crossed the top of the ridge. past it the ground is rock and old roots, and the cutting goes slower. my shovel found every root"
+j_over_top_catchup = "the road reached rock past the ridge"
+j_far_hills_first = "from the road's head, a line of grey hills far off past the ridge. nobody here had seen them before. {n11} looked longest, then went back to cutting"
+j_far_hills_catchup = "saw grey hills past the ridge"
+j_cloth_first = "{n12} tied a strip of cloth to every marker stake {n11} set along the cut. after dark you can follow the road by the cloths. i walked it once to be sure"
+j_cloth_catchup = "{n12} marked the road with cloths"
+j_t13_first = "walked out the road in the starlight and sat with {n12} by her lamp till it burned down. neither of us said anything. at first light she walked back with me and told lucy {n11}'s name, for the board"
+j_t13_catchup = "sat with {n12} at the end of the road"
+j_t13_late = "lucy cut {n11}'s mark on the board, the second one, with his name beside it. the first mark still has no name"
+
 store_cut_night_clock = "clock"
 action_cut_night_clock = "Clock"
 store_b17_clock = "clock"
@@ -372,9 +380,9 @@ action_night_21 = "Night"
 c_cut_over = "Lay the road over the top"
 up_cut_over = "the road down the far side"
 c_n11_first_over = "Out first over the top"
-l_over_shown = "past the top the ground is rock and old roots. the cut goes slower."
+l_over_shown = "past the top the ground is rock and old roots, and the cutting goes slower."
 l_far_hills_1 = "from the road's head, past the ridge: a line of grey hills, far off."
-l_far_hills_2 = "nobody here has seen them. {n11} looks a while, then goes back to cutting."
+l_far_hills_2 = "nobody here has seen those hills. {n11} looks a while, then goes back to cutting."
 l_cut_night_1 = "the cut goes over the top a stretch a day, {n11} out ahead of everyone."
 l_cut_night_2 = "from the hall door at night it shows as a pale line in the starlight."
 l_cloth_1 = "{n12} ties a strip of cloth to every marker stake {n11} set."
@@ -383,11 +391,11 @@ c_road_cloths = "Cloth on the markers"
 up_road_cloths = "{pct} speed laying the road"
 l_b17_1 = "{n11} goes out alone at first light to start the last stretch."
 l_b17_2 = "by dark {n11} is not back."
-l_b17_3 = "when the last stretch is laid, {n11}'s axe is in its last stump."
-l_b17_4 = "{n11}'s prints go on down the far side, a wolf's prints close on either side."
+l_b17_3 = "when the last stretch is laid, {n11}'s axe is still in the last stump."
+l_b17_4 = "{n11}'s prints go on down the far side, with wolf prints close on either side."
 l_b17_5 = "past the hill it is grey as far as you can see."
 l_lamp_out_1 = "at dusk {n12} carries a lamp out to the end of the road."
-l_lamp_out_2 = "{n12} sits by the lamp facing the far side, and is still there when the light goes."
+l_lamp_out_2 = "{n12} sits by the lamp facing the far side, and is still there after dark."
 l_last_sun = "a few days of pale sun left. lucy turns to you."
 o_last_sun = "The sun has a few days left. Lucy asks what the town should do with them."
 a_last_sun_light = "A lamp in the hall door"
@@ -404,7 +412,6 @@ l_t13_3 = "at the fire {n12} tells Lucy {n11}'s name."
 l_t13_4 = "Lucy cuts a second mark in the board, and {n11}'s name beside it."
 camp_pays_18 = "cleared road holds {to} instead of {from}"
 l_camp_18 = "the shovels get a rack of their own by the road's start."
-place_ridge = "The ridge"
 aim_past_ridge = "see what lies past the grey."
 n_day_b17 = "{n11} went out alone to the last stretch and wasn't back by dark. his axe in the last stump. his tracks go on down the far side, wolf tracks either side. grey past the hill"
 # The journal's slots (docs/design/journal.md, "The content's side").
@@ -412,3 +419,36 @@ j_b17_catchup = "the road is over the ridge. {n11} went ahead and didn't come ba
 j_b17_late = "the axe is still in the stump"
 j_n11_left_first = "{n11}'s bedroll still rolled up by the door"
 j_n11_left_catchup = "{n11} went over the ridge ahead of us"
+c_cut_over_stage = "stretch"
+
+
+[[subjects]]
+id = "s_over_top"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_over_shown" }
+mark = "mud"
+first = { keys = ["j_over_top_first"] }
+catchup = { keys = ["j_over_top_catchup"] }
+
+[[subjects]]
+id = "s_far_hills"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_far_hills" }
+first = { keys = ["j_far_hills_first"] }
+catchup = { keys = ["j_far_hills_catchup"] }
+
+[[subjects]]
+id = "s_cloth"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_cloth" }
+first = { keys = ["j_cloth_first"] }
+catchup = { keys = ["j_cloth_catchup"] }
+
+[[subjects]]
+id = "s_t13"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_t13" }
+first = { keys = ["j_t13_first"] }
+catchup = { keys = ["j_t13_catchup"] }
+late = { keys = ["j_t13_late"] }
+

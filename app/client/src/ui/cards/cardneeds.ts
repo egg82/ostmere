@@ -1,4 +1,4 @@
-// A card's needs (docs/design/opening-screen/asks-and-cards.md, "Cards"): one line per store need as have/need, then each skill-level
+// A card's needs (docs/design/opening-screen/asks-and-cards.md, "Cards"): one line per store need as what it takes, with what there is only while short ("Wood 3 · have 1"), then each skill-level
 // need, then each step it waits on. Needs read in the card's quiet tone; a short one marks only the number it is short
 // of while it holds the card back (red is the ledger's alarm, not a need). A store need with a gate (Need.gate: what
 // the trigger that grants the store waits on) draws the gate in its place, as a skill-level or step row, and never names
@@ -26,7 +26,7 @@ import type { Card, Condition, LedgerLine, Need, View } from "../../api/types";
 import { sample } from "../../game/page/clock";
 import { completionsOf } from "../../game/ledger/cues";
 import { UI } from "../../game/page/text";
-import { levelOf, needKind, opensWords, skillWords, stepWords, storeWords } from "../../game/cards/needwords";
+import { levelOf, needKind, opensWords, owed, skillWords, stepWords, storeWords } from "../../game/cards/needwords";
 import { el, setText } from "../dom";
 import { lightMakers } from "./makerlight";
 import { wastedOn } from "../../game/cards/wasted";
@@ -35,13 +35,18 @@ import type { PartContext } from "../part";
 
 const MARK = "\u0001";   // where the have number goes in a need's words
 
-/** A need's words with its have number put in; marked while the need is short. Rebuilt only when either changes. */
+/** A need as what it takes; while it is short, `words` (built with the MARK) also says what there is, the number marked.
+ * Rebuilt only when either changes. */
 function drawNeed(node: HTMLElement, words: string, have: string, short: boolean): void {
   const [pre = "", post = ""] = words.split(MARK);
   node.classList.toggle("short", short);
-  if (node.textContent === pre + have + post && (node.querySelector(".need-have") !== null) === short) return;
-  node.replaceChildren(...(short ? [pre, el("b", "need-have", have), post] : [pre + have + post]).filter((k) => k !== ""));
+  const text = short ? pre + have + post : words;
+  if (node.textContent === text && (node.querySelector(".need-have") !== null) === short) return;
+  node.replaceChildren(...(short ? [pre, el("b", "need-have", have), post] : [words]).filter((k) => k !== ""));
 }
+
+/** The MARK where a short need says what there is; null when it is not short, which says no more than what it takes. */
+const sayHave = (short: boolean): string | null => (short ? MARK : null);
 
 /** The line of a card that shows an upside, takes from no store and draws no other need row, in the place a cost would
  * sit; else null: a benefit with no cost beside it is what reads as a hidden cost. */
@@ -62,6 +67,7 @@ export class CardNeeds {
   private stores: string[] = [];
   private needs: Need[] = [];
   private shape: string | null = null;
+  private readonly stage = el("span", "card-need stage");
   private readonly reach = el("span", "card-need reach");
   private readonly noRoom = el("span", "card-need full");
   private readonly held = el("span", "card-need waits");
@@ -79,14 +85,14 @@ export class CardNeeds {
     const kind = (n: Need): string => { const k = needKind(catalog, view, n); return k === "store" ? "" : k; };
     this.needs = card.needs;
     this.nothing = takesNothing(catalog, this.id, card.needs);
-    const shape = card.needs.map((n) => `${n.store}:${n.quantity}:${kind(n)}:${JSON.stringify(n.gate)}`).join("|") + `|${card.full_store ?? ""}|${card.held_by ?? ""}|${card.spent_store ?? ""}|${wastedOn(catalog, view, card) ?? ""}`;
+    const shape = card.needs.map((n) => `${n.store}:${n.quantity}:${kind(n)}:${JSON.stringify(n.gate)}`).join("|") + `|${card.cap ?? ""}|${card.full_store ?? ""}|${card.held_by ?? ""}|${card.spent_store ?? ""}|${wastedOn(catalog, view, card) ?? ""}`;
     if (shape !== this.shape) {
       this.shape = shape;
       this.stores = card.needs.map((n) => n.store);
       this.storeRows = card.needs.map((n, i) => this.storeRow(`card-need ${kind(n)}`.trim(), i));
       const skills = skillNeeds.map(() => el("span", "card-need skill"));
       const steps = stepNeeds.map(() => el("span", "card-need step"));
-      this.root.replaceChildren(...this.storeRows, ...skills, ...steps, ...(this.nothing ? [this.nothing] : []), ...(info?.reach ? [this.reach] : []), ...(card.full_store !== null || card.spent_store !== null || wastedOn(catalog, view, card) !== null ? [this.noRoom] : []), ...(card.held_by !== null ? [this.held] : []));
+      this.root.replaceChildren(...(card.cap !== null && card.cap > 1 ? [this.stage] : []), ...this.storeRows, ...skills, ...steps, ...(this.nothing ? [this.nothing] : []), ...(info?.reach ? [this.reach] : []), ...(card.full_store !== null || card.spent_store !== null || wastedOn(catalog, view, card) !== null ? [this.noRoom] : []), ...(card.held_by !== null ? [this.held] : []));
     }
     card.needs.forEach((need, i) => {
       const row = this.storeRows[i];
@@ -98,7 +104,7 @@ export class CardNeeds {
       if (!node) return;
       const have = levelOf(view, need.skill);
       node.hidden = have >= need.level;
-      drawNeed(node, skillWords(catalog, need.skill, MARK, need.level), catalog.format.count(have), have < need.level);
+      drawNeed(node, skillWords(catalog, need.skill, sayHave(have < need.level), need.level), catalog.format.count(have), have < need.level);
     });
     card.needs.forEach((need, i) => { if (need.gate !== null && this.storeRows[i]) this.drawGate(this.storeRows[i], need.gate, view); });
     const stepNodes = [...this.root.querySelectorAll<HTMLElement>(".card-need.step")];
@@ -107,10 +113,13 @@ export class CardNeeds {
       if (!node) return;
       const have = completionsOf(view, need.card);
       node.hidden = have >= need.count;
-      drawNeed(node, stepWords(catalog, need.card, MARK, need.count), catalog.format.count(have), have < need.count);
+      drawNeed(node, stepWords(catalog, need.card, sayHave(have < need.count), need.count), catalog.format.count(have), have < need.count);
     });
     const rows = [...this.storeRows, ...skillNodes, ...stepNodes];
     if (working(card)) rows.forEach((row) => { row.hidden = true; });
+    const stagesLeft = card.cap === null ? 0 : card.cap - card.completions;
+    this.stage.hidden = stagesLeft < 1 || this.storeRows.every((row) => row.hidden);
+    if (!this.stage.hidden) setText(this.stage, catalog.format.perStage(stagesLeft, catalog.text.get(info?.stage_key ?? UI.stage)));
     const store = info?.reach?.store;
     this.reachLine = store === undefined ? null : view.ledger.find((l) => l.store === store) ?? null;
     this.tickReach(view.at);
@@ -145,8 +154,9 @@ export class CardNeeds {
         return;
       }
       const have = sample(need.segment, t);
-      const short = card.blocker !== null && have < need.quantity;   // red only while it holds the card back
-      drawNeed(node, storeWords(catalog, need, MARK), catalog.isLevel(need.store) ? catalog.format.level(have) : catalog.format.items(have), short);
+      const left = owed(catalog, card, need, t);
+      const short = card.blocker !== null && have < left.quantity;   // red only while it holds the card back
+      drawNeed(node, storeWords(catalog, left, sayHave(short)), catalog.isLevel(need.store) ? catalog.format.level(have) : catalog.format.items(have), short);
     });
   }
 
@@ -202,10 +212,10 @@ export class CardNeeds {
     const w = gate.watched;
     if (w.kind === "skill_level") {
       const have = levelOf(view, w.skill);
-      drawNeed(node, skillWords(catalog, w.skill, MARK, gate.value), catalog.format.count(have), have < gate.value);
+      drawNeed(node, skillWords(catalog, w.skill, sayHave(have < gate.value), gate.value), catalog.format.count(have), have < gate.value);
     } else if (w.kind === "card_count") {
       const have = completionsOf(view, w.card);
-      drawNeed(node, stepWords(catalog, w.card, MARK, gate.value), catalog.format.count(have), have < gate.value);
+      drawNeed(node, stepWords(catalog, w.card, sayHave(have < gate.value), gate.value), catalog.format.count(have), have < gate.value);
     }
   }
 }

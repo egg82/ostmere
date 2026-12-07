@@ -10,17 +10,17 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from functools import cache
-from typing import Any
+from typing import Any, NamedTuple
 
 from sqlalchemy import (
-    ARRAY, BigInteger, CTE, ColumnElement, Connection, Integer, Select, Text, and_, bindparam, column, delete, exists,
-    func, insert, literal_column, or_, select, union_all,
+    ARRAY, BigInteger, CTE, ColumnElement, Connection, Integer, Select, Text, and_, bindparam, case, column, delete,
+    exists, func, insert, literal_column, or_, select, union_all,
 )
 from sqlalchemy.dialects.postgresql import JSONB, aggregate_order_by, insert as pg_insert
 
 from .journal import DAY_S
 from .savewrite import WRITING, writing
-from ..saves import LISTED, DecisionRecord, Listed, Written, as_listed
+from ..saves import LISTED, DecisionRecord, Listed, VisitTap, Written, as_listed
 from ..tables import save_decisions, save_journal, save_lines, save_snapshots, saves
 
 
@@ -38,6 +38,21 @@ class JournalDay:
 
 
 @dataclass(frozen=True)
+class Visits:
+    """How the latest visits are read: the most game seconds between two decisions of one visit, and how many visits."""
+
+    gap_s: int
+    count: int
+
+
+class Read(NamedTuple):
+    """The repeats' reads: the logged decisions of each kind asked for, and the taps of the latest visits."""
+
+    recent: list[DecisionRecord]
+    visit_taps: list[VisitTap]
+
+
+@dataclass(frozen=True)
 class Log:
     """What a decision adds to the save's history: its log entry, and the day's snapshot, each with what is pruned."""
 
@@ -52,9 +67,9 @@ class Log:
 
 def write_step(conn: Connection, save_id: int, now: datetime, w: Written, lines: Sequence[tuple[int, str]],
                log: Log | None, since: Mapping[str, int] | None,
-               days: Sequence[JournalDay] = ()) -> tuple[Listed, list[DecisionRecord]]:
+               days: Sequence[JournalDay] = (), visits: Visits | None = None) -> tuple[Listed, Read]:
     """The save as written, and its logged decisions of each kind in `since` made at or after its game time (none
-    without `since`), the step's own entry among them. A day of `days` the save already holds is extended while it is
+    without `since`), the step's own entry among them, and the taps of its latest `visits` (none without). A day of `days` the save already holds is extended while it is
     still being written (its `through` before its end), and otherwise left as it is."""
     params = writing(save_id, now, w) | {"line_at": [at for at, _ in lines], "line_key": [key for _, key in lines],
                                          "save_id": save_id,
@@ -64,17 +79,42 @@ def write_step(conn: Connection, save_id: int, now: datetime, w: Written, lines:
         d = log.entry
         params |= {"now": now, "l_n": d.n, "l_at": d.at, "l_kind": d.kind, "l_verb": d.verb, "l_digest": d.rules_digest,
                    "l_context": d.context, "wall_from": log.wall_from, "day": log.day, "day_from": log.day_from}
-    if since is not None:
-        for i, (kind, at) in enumerate(since.items()):
-            params |= {f"s_kind{i}": kind, f"s_at{i}": at}
-    row = conn.execute(_statement(log is not None, None if since is None else len(since), bool(days)), params).one()
-    return as_listed(row), [DecisionRecord(**d) for d in row.recent or ()]
+    params |= _read_params(since, visits)
+    row = conn.execute(_statement(log is not None, None if since is None else len(since), bool(days),
+                                  visits is not None), params).one()
+    return as_listed(row), _read(row)
+
+
+def repeat_reads(conn: Connection, save_id: int, since: Mapping[str, int], visits: Visits) -> Read:
+    """What a write reads for the repeats, with nothing written: the same read, in one statement."""
+    params = {"save_id": save_id} | _read_params(since, visits)
+    row = conn.execute(_reading(len(since)), params).one()
+    return _read(row)
 
 
 @cache
-def _statement(logged: bool, kinds: int | None, journaled: bool) -> Select[Any]:
-    """`write_step`'s statement for a step that logs a decision or not, reads `kinds` kinds of recent decisions, and
-    stores journal days or not."""
+def _reading(kinds: int) -> Select[Any]:
+    return select(_recent(kinds, None, False).label("recent"), _visit_taps(None, False).label("taps"))
+
+
+def _read_params(since: Mapping[str, int] | None, visits: Visits | None) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+    for i, (kind, at) in enumerate(since.items() if since is not None else ()):
+        params |= {f"s_kind{i}": kind, f"s_at{i}": at}
+    if visits is not None:
+        params |= {"v_gap": visits.gap_s, "v_count": visits.count}
+    return params
+
+
+def _read(row: Any) -> Read:
+    return Read([DecisionRecord(**d) for d in row.recent or ()],
+                [VisitTap(**t) for t in row.taps or ()])
+
+
+@cache
+def _statement(logged: bool, kinds: int | None, journaled: bool, visited: bool) -> Select[Any]:
+    """`write_step`'s statement for a step that logs a decision or not, reads `kinds` kinds of recent decisions and the
+    latest visits' taps (or not), and stores journal days or not."""
     upd = WRITING.returning(*LISTED, saves.c.state).cte("upd")
     parts = [_lines(), *([_journal()] if journaled else [])]
     entry: CTE | None = None
@@ -82,7 +122,9 @@ def _statement(logged: bool, kinds: int | None, journaled: bool) -> Select[Any]:
         entry, more = _logged(upd)
         parts += [entry, *more]
     recent: ColumnElement[Any] = literal_column("NULL") if kinds is None else _recent(kinds, entry, logged)
-    return select(*(upd.c[c.name] for c in LISTED), recent.label("recent")).select_from(upd).add_cte(*parts)
+    taps: ColumnElement[Any] = _visit_taps(entry, logged) if visited else literal_column("NULL")
+    return select(*(upd.c[c.name] for c in LISTED), recent.label("recent"), taps.label("taps")
+                  ).select_from(upd).add_cte(*parts)
 
 
 def _lines() -> CTE:
@@ -164,3 +206,26 @@ def _recent(kinds: int, entry: CTE | None, logged: bool) -> ColumnElement[Any]:
                                  "rules_digest", u.c.rules_digest, "context", u.c.context)
     every = func.coalesce(func.json_agg(aggregate_order_by(one, u.c.n)), literal_column("'[]'::json"))
     return select(every).select_from(u).scalar_subquery()
+
+
+def _visit_taps(entry: CTE | None, logged: bool) -> ColumnElement[Any]:
+    """The tap_card decisions of the save's latest `v_count` visits, each distinct tap once with its first game time, as a
+    JSON array of {visit, verb, context, at}.
+    A visit is a run of decisions of any kind whose game times are no more than `v_gap` apart, read over the stored
+    log as `_recent` reads it, then the entry; visit 0 is the newest."""
+    c = save_decisions.c
+    stored = select(c.n, c.at, c.kind, c.verb, c.context).where(c.save_id == bindparam("save_id", type_=BigInteger))
+    if logged:
+        stored = stored.where(c.wall >= bindparam("wall_from", type_=c.wall.type))
+    found = stored if entry is None else union_all(
+        stored, select(entry.c.n, entry.c.at, entry.c.kind, entry.c.verb, entry.c.context))
+    u = found.subquery("every")
+    newest_first = u.c.n.desc()
+    breaks = select(u, case((func.lag(u.c.at).over(order_by=newest_first) - u.c.at > bindparam("v_gap", type_=BigInteger),
+                             1), else_=0).label("starts")).subquery("breaks")
+    counted = select(breaks, func.sum(breaks.c.starts).over(order_by=breaks.c.n.desc()).label("visit")).subquery("counted")
+    taps = select(counted.c.visit, counted.c.verb, counted.c.context, func.min(counted.c.at).label("at")).where(
+        counted.c.kind == "tap_card", counted.c.visit < bindparam("v_count", type_=Integer)
+    ).group_by(counted.c.visit, counted.c.verb, counted.c.context).subquery("taps")
+    one = func.json_build_object("visit", taps.c.visit, "verb", taps.c.verb, "context", taps.c.context, "at", taps.c.at)
+    return select(func.coalesce(func.json_agg(one), literal_column("'[]'::json"))).select_from(taps).scalar_subquery()

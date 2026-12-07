@@ -191,13 +191,13 @@ def test_a_step_writes_its_lines_numbered_on_and_reads_the_matching_decisions(co
     sid = s.insert_save(conn, acc, T0, written())
     for n in range(1, 4):
         step.write_step(conn, sid, T0, written(decisions=n), [(n, f"k{n}")], step.Log(decision(n), T0 - DAY, 1, 0), None)
-    listed, recent = step.write_step(conn, sid, T0, written(decisions=4), [(4, "k4"), (4, "k5")],
-                                     step.Log(decision(4), T0 - DAY, 1, 0), {"tap_card": 20})
+    listed, (recent, _) = step.write_step(conn, sid, T0, written(decisions=4), [(4, "k4"), (4, "k5")],
+                                          step.Log(decision(4), T0 - DAY, 1, 0), {"tap_card": 20})
     assert [x.n for x in s.last_lines(conn, sid, 10)] == [0, 1, 2, 3, 4]
     assert listed.decisions == 4 and [d.n for d in recent] == [2, 3, 4], "the step's own entry among them"
     assert recent[-1] == decision(4)
-    assert step.write_step(conn, sid, T0, written(decisions=4), [], None, {"tap_card": 40})[1] == [decision(4)]
-    assert step.write_step(conn, sid, T0, written(decisions=4), [], None, None)[1] == []
+    assert step.write_step(conn, sid, T0, written(decisions=4), [], None, {"tap_card": 40})[1].recent == [decision(4)]
+    assert step.write_step(conn, sid, T0, written(decisions=4), [], None, None)[1].recent == []
 
 
 def test_tries_count_by_kind_and_who_since_a_time_and_trim(conn: Connection):

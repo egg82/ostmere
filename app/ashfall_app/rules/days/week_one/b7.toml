@@ -575,6 +575,16 @@ id = "aim_keep"
 text_key = "aim_keep"
 after = { unlock_kind = "feature", id = "wolves" }
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_scrub"
+stamp = "tree"
+at = [-2, 1]
+reveal = { unlock_kind = "card", id = "hunt_wolf" }
+label_key = "place_scrub"
+walks = ["hunt_wolf"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -644,12 +654,12 @@ l_fight_crows_lost_6 = "fight"
 c_bank_fire_6 = "Tend the fire"
 l_b7_1 = "low stars, out on the ash. some of them blink."
 l_b7_2 = "the line of them ends where the firelight does."
-l_b7_3 = "every face is turned out, away from the rack."
+l_b7_3 = "every face at the fire is turned out, away from the rack."
 store_b7_clock = "clock"
 action_b7_clock = "Clock"
 action_b7_strip = "Wolves"
 c_b7_stand = "Drive the wolves off"
-l_stand_1 = "you pull a brand and swing it at the nearest wolf."
+l_stand_1 = "you pull a burning stick and swing it at the nearest wolf."
 l_stand_2 = "it turns. the rest follow it out of the light."
 l_stand_3 = "behind you, the rack is bare to its poles."
 side_hands = "Hands"
@@ -687,7 +697,7 @@ pays_melee_find = "a pelt"
 pays_hunt_faster = "{pct} hunting speed"
 pays_hunt_stronger = "{pct} hunting speed, {pct_b} hunting strength"
 l_melee_3 = "a wolf lies stiff under the thorn. you take the pelt."
-l_combat_first = "{n2} looks from his headless shaft to the thorn."
+l_combat_first = "{n2} looks from his headless spear to the thorn."
 l_hurt = "you favour one side and lift with the other."
 l_healed = "you reach with both arms and don't notice."
 l_healed_2 = "you shoulder a load on the side that hurt."
@@ -721,7 +731,7 @@ l_fight_rats_won_6 = "the roots lie covered. the rats move on."
 l_fight_rats_lost_2 = "roots lie bitten through, the ends dragged away."
 l_fight_rats_lost_3 = "the rats tunnel under. the larder is lighter."
 l_fight_rats_lost_4 = "droppings, and a gap where the roots were."
-l_fight_rats_lost_5 = "the rats have had the fattest roots."
+l_fight_rats_lost_5 = "the rats have eaten the fattest roots."
 l_fight_rats_lost_6 = "a root gnawed hollow lies by the larder."
 l_fight_crows_won_2 = "a stone at the crows, and the strips hang untouched."
 l_fight_crows_won_3 = "the crows leave the rack and croak from the thorn."
@@ -734,8 +744,9 @@ l_fight_crows_lost_4 = "a strip lies in the ash, pecked to string."
 l_fight_crows_lost_5 = "a crow flaps off, a strip trailing from its beak."
 l_fight_crows_lost_6 = "a gap on the rack, and a black feather under it."
 n_day_b7 = "eyes past the firelight all night. counted them to pass the time. lost count. started again"
-n_ground_2 = "banked the fire on the warm ground. it keeps its coals there like nowhere else in camp"
+n_ground_2 = "banked the fire on the warm ground. the coals last there like nowhere else in camp"
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b7_catchup = "wolves round the edge of the light all night"
 j_b7_late = "left out the worst of it. while we all faced out, the rack behind us went bare to the poles"
+place_scrub = "The scrub"
 # ---------- end of lines ----------

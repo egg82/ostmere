@@ -48,3 +48,13 @@ expect("nothing moved, nothing mixed", storeRows(catalog, at([row("wood", 60, "s
   const then = at([row("wood", -30, "empties", 100), row(camp, -5, "empties", 200)]);
   expect("empty now, no camp row", out(storeRows(catalog, now, then, "if run")).text, ["per minutenow→if run", "Dead wood0/min→-0.5/min", "empty"]);
 }
+
+// a store already at its cap that the edit still feeds reads "full now", not "steady"; one the edit does not feed stays steady
+{
+  const atCap = (v: View): View => ({ ...v, ledger: v.ledger.map((l) => (l.store === "wood" ? { ...l, segment: { ...l.segment, start_value: l.cap, rate: 0 } } : l)) });
+  const now = atCap(at([row("wood", 60, "steady", null)]));
+  const fed = out(storeRows(catalog, now, at([row("wood", 60, "steady", null, true)]), "after")).text;
+  expect("full and fed: full now", fed[2], `40 / 40 · ${catalog.text.get("ui.store.full_now")}`);
+  const idle = out(storeRows(catalog, now, at([row("wood", 0, "steady", null, true)]), "after")).text;
+  expect("full and not fed: steady as before", idle[2], `40 / 40 · ${catalog.text.get("ui.store.steady")}`);
+}
