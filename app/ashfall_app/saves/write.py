@@ -4,6 +4,7 @@ day, that day's snapshot. The writer keeps
 its own retention: decisions past DECISIONS_KEPT and snapshots past SNAPSHOT_DAYS go as new ones come in. Lines are
 earned history and never pruned."""
 
+from contextlib import closing
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import NamedTuple
@@ -18,7 +19,7 @@ from ..db.stored.step import Log, write_step
 from ..engine.savefile.codec import Json
 from . import journal_write, mixbest
 from .interface import Played, Ruleset
-from .repeats import Logged, Repeats, count, hands_cards, since
+from .repeats import Logged, Repeats, count, hands_cards, since, visit_taps, with_visits
 from .ruleruns import RuleRun, gathered, merged, pruned, runs_from_json, runs_to_json, standing
 
 DECISIONS_KEPT = timedelta(days=30)
@@ -112,7 +113,7 @@ def persist(conn: Connection, row: rows.SaveRecord, seen: Seen | None, step: Ste
         None if step.verb is None else _log_of(decisions, step, rs, now),
         None if rs.repeats is None else since(rs.repeats, step.save.time), journaled)
     played = Played(save_id=save_id, decisions=decisions, save=step.save, lines=step.lines, failed=step.failed,
-                    repeats=_counted(recent, step.save.time, rs), rule_runs=pruned(runs, step.save.orders),
+                    repeats=_counted(conn, save_id, recent, step.save.time, rs), rule_runs=pruned(runs, step.save.orders),
                     catching_up_to=step.catching_up_to, days=days)
     return Persisted(played, listed)
 
@@ -129,14 +130,21 @@ def repeated(conn: Connection, save_id: int, now: int, rs: Ruleset) -> Repeats:
     """The save's repeats as of game time `now`, read off its logged decisions (repeats.py)."""
     if rs.repeats is None:
         return Repeats()
-    return _counted(rows.recent_decisions(conn, save_id, since(rs.repeats, now)), now, rs)
+    return _counted(conn, save_id, rows.recent_decisions(conn, save_id, since(rs.repeats, now)), now, rs)
 
 
-def _counted(recent: list[rows.DecisionRecord], now: int, rs: Ruleset) -> Repeats:
+def _counted(conn: Connection, save_id: int, recent: list[rows.DecisionRecord], now: int, rs: Ruleset) -> Repeats:
+    """The windows' repeats from `recent`, and the visit window's from the log read back until the last visits are in."""
     if rs.repeats is None:
         return Repeats()
-    log = [Logged(d.at, e.verb_from_json(d.verb), e.context_from_json(d.context)) for d in recent]
-    return count(log, now, hands_cards(rs.rules), rs.repeats)
+    hands = hands_cards(rs.rules)
+    windows = count([_logged(d) for d in recent], now, hands, rs.repeats)
+    with closing(rows.decisions_back(conn, save_id)) as back:
+        return with_visits(windows, visit_taps((_logged(d) for d in back), hands, rs.repeats))
+
+
+def _logged(d: rows.DecisionRecord) -> Logged:
+    return Logged(d.at, e.verb_from_json(d.verb), e.context_from_json(d.context))
 
 
 def _log_of(n: int, step: Step, rs: Ruleset, now: datetime) -> Log:

@@ -3,7 +3,7 @@ in the caller's transaction. The save's truth is `state`, the engine's canonical
 whole (a stripped column is read with its digest's manifest: db/stored/manifests.py); the other columns describe it for
 queries. What is written when, and what is pruned, is saves/; this module only reads and writes."""
 
-from collections.abc import Iterator, Sequence
+from collections.abc import Generator, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Any
 from datetime import datetime
@@ -252,6 +252,15 @@ def recent_decisions(conn: Connection, save_id: int, since: dict[str, int]) -> l
     rows = conn.execute(select(save_decisions).where(c.save_id == save_id, or_(
         *(and_(c.kind == kind, c.at >= at) for kind, at in since.items()))).order_by(c.n))
     return [decision_record(r) for r in rows]
+
+
+def decisions_back(conn: Connection, save_id: int) -> Generator[DecisionRecord]:
+    """The save's logged decisions of every kind, newest first, read as the caller asks for them: close it when done."""
+    c = save_decisions.c
+    stmt = select(save_decisions).where(c.save_id == save_id).order_by(c.n.desc()).execution_options(yield_per=200)
+    with conn.execute(stmt) as result:
+        for r in result:
+            yield decision_record(r)
 
 
 def decision_record(r: Row[Any]) -> DecisionRecord:
