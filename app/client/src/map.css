@@ -4,7 +4,8 @@
 .map-page { --map-ground: var(--stage); --map-found: #a3a7a9; --map-home: var(--ember-hot);
   --map-cold: color-mix(in srgb, var(--map-found) 50%, var(--map-ground));
   display: grid; gap: .9rem 1.75rem; padding: .9rem 0; }
-.map-sheet { position: relative; height: min(58vh, 34rem); background: var(--map-ground); border: 1px solid var(--rule); overflow: hidden; }
+/* on a phone the sheet leaves room under it for the first place's walks, which are tapped there */
+.map-sheet { position: relative; height: min(42vh, 34rem); background: var(--map-ground); border: 1px solid var(--rule); overflow: hidden; }
 .map-stamps, .map-labels { position: absolute; inset: 0; }
 .map-stamp { position: absolute; background: var(--map-found);
   -webkit-mask: var(--art) center / 100% 100% no-repeat; mask: var(--art) center / 100% 100% no-repeat; }
