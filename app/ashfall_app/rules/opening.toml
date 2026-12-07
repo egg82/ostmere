@@ -222,6 +222,7 @@ site = { no_site = "the player stands up, looks round and searches a coat where 
 only_player = "alone"
 presentation = "narrative"
 label_key = "c_stand_up"
+stage_key = "c_stand_up_stage"
 work_s = 3
 cap = 3
 glows = true
@@ -325,6 +326,7 @@ site = { layer = "cleared" }
 only_player = "alone"
 presentation = "narrative"
 label_key = "c_clear_spot"
+stage_key = "c_clear_spot_stage"
 work_s = 3
 cap = 2
 line_keys = ["l_clear_1", "l_clear_2"]
@@ -376,6 +378,7 @@ site = { layer = "fire_lit" }
 only_player = "alone"
 presentation = "narrative"
 label_key = "c_knap_edge"
+stage_key = "c_knap_edge_stage"
 work_s = 3
 cap = 2
 inputs = [{ store = "flint", items = 1 }]
@@ -1006,7 +1009,8 @@ feature_book = "book"
 "ui.card.have" = " · have {have}"
 "ui.card.resume" = "{store} starts again at {n}"
 "ui.rate.camp" = "how fast the camp grows toward its next level"
-"ui.card.per_stage" = "Each stage · {n} to go"
+"ui.card.per_stage" = "Each {stage} · {n} to go"
+"ui.card.stage" = "stage"
 "ui.card.reach" = "{store} {have}, next reach at {n}"
 "ui.card.opens" = "Opens {when}"
 "ui.card.opens_in" = "Opens in {d}"
@@ -1419,6 +1423,9 @@ n_day_b2 = "fire, by my own hand. the first thing i've made, that i know of"
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b2_catchup = "got a fire lit"
 j_b2_late = "forgot to write yesterday: the stones round the fire are all cut stone. somebody squared them once"
+c_stand_up_stage = "try"
+c_clear_spot_stage = "patch"
+c_knap_edge_stage = "strike"
 
 
 [[subjects]]

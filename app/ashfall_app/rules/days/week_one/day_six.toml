@@ -69,6 +69,7 @@ site = { layer = "pelt_in_bay_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_pelt_bedding"
+stage_key = "c_pelt_bedding_stage"
 upside_key = "up_pelt_bedding"
 work_s = 1800
 cap = 6
@@ -473,6 +474,7 @@ l_g2_2 = "lucy still sits opposite the rest of you, over the flames."
 l_g2_3 = "the smoke leans. beyond the light, nothing."
 l_camp_12 = "room for thirty-six strips, if none touch."
 # ---------- end of lines ----------
+c_pelt_bedding_stage = "pelt"
 
 
 [[subjects]]

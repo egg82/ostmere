@@ -168,7 +168,7 @@ const text: Record<string, string> = {
   "ui.time.days": "{n} days ago",
   "ui.frame.kept_out": "This browser won't keep your game inside this page.",
   "ui.frame.open": "Play Ostmere in its own tab",
-  "ui.card.needs": "{store} {n}", "ui.card.have": " · have {have}", "ui.card.resume": "{store} starts again at {n}", "ui.card.per_stage": "Each stage · {n} to go", "ui.rate.camp": "how fast the camp grows toward its next level",
+  "ui.card.needs": "{store} {n}", "ui.card.have": " · have {have}", "ui.card.resume": "{store} starts again at {n}", "ui.card.per_stage": "Each {stage} · {n} to go", "ui.card.stage": "stage", "ui.rate.camp": "how fast the camp grows toward its next level",
   "ui.card.reach": "{store} {have}, next reach at {n}",
   "ui.card.needs_spent": "{store} {n}, none left",
   "ui.card.needs_skill": "{skill} level {n}", "ui.card.needs_step": "{card} ×{n}", "ui.card.opens_in": "Opens in {d}", "ui.card.takes_nothing": "Takes nothing", "ui.card.no_room": "{store} is full", "ui.card.held": "Waits on your answer: {ask}", "ui.card.levelled": "{skill} {n} · {before} → {after}",
@@ -405,7 +405,7 @@ export const TIRED = low("energy", 3, 6);
 const MAKES: Record<string, string[]> = { gather: ["wood"], tend: ["stone"], woodcutting: ["damp_wood"], rest: ["energy"], smoke_catch: ["smoked"], smoke_roots: ["smoked"], forage: ["roots"] };
 
 const card = (id: string, lane: string, presentation: "narrative" | "action" | "craft", inputs: Content["card_infos"][number]["inputs"] = []) => ({
-  card: id, lane, presentation, label_key: `card.${id}`, upside_key: presentation === "craft" ? `card.${id}.up` : null, variant_of: null, change_bp: [], kept: [], work_s: 5, inputs,
+  card: id, lane, presentation, label_key: `card.${id}`, upside_key: presentation === "craft" ? `card.${id}.up` : null, stage_key: null, variant_of: null, change_bp: [], kept: [], work_s: 5, inputs,
   makes: MAKES[id] ?? [], takes: inputs.map((i) => i.store), reach: null, skill_needs: [],
   step_needs: [], glows: id === "stand", fight: null, chain: null, replaced_by: id === "tend" ? "look" : null,
 });

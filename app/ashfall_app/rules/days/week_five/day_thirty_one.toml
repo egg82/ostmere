@@ -65,6 +65,7 @@ site = { layer = "larder_latch" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_iron_latch"
+stage_key = "c_iron_latch_stage"
 upside_key = "up_iron_latch"
 work_s = 1800
 cap = 4
@@ -105,6 +106,7 @@ site = { no_site = "the house stands on the far hill, a walk from the post, off 
 only_player = "project"
 presentation = "craft"
 label_key = "c_waystation"
+stage_key = "c_waystation_stage"
 upside_key = "up_waystation"
 work_s = 3600
 cap = 8
@@ -765,6 +767,8 @@ j_b24_catchup = "the house on the hill was woken, and its wall lit"
 j_b24_late = "the house on the hill stands woken"
 l_book_7 = "{n13}'s book: the wind is warm. it always was."
 l_book_8 = "{n13}'s book: cold all day. nobody else felt it."
+c_iron_latch_stage = "part"
+c_waystation_stage = "room"
 
 
 [[subjects]]

@@ -44,6 +44,7 @@ site = { layer = "palisade_12" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_palisade"
+stage_key = "c_palisade_stage"
 upside_key = "up_palisade"
 work_s = 1800
 cap = 12
@@ -155,6 +156,7 @@ site = { layer = "hide_flaps_2" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_hide_flaps"
+stage_key = "c_hide_flaps_stage"
 upside_key = "up_hide_flaps"
 work_s = 600
 cap = 4
@@ -985,6 +987,8 @@ j_b8_catchup = "the warm wind. fungus came up everywhere"
 j_b8_late = "crows sat on the roof through all of it, calling numbers"
 j_howls_first = "howls answered each other half the night. the prints went round the rack, not round the fire"
 # ---------- end of lines ----------
+c_palisade_stage = "stretch"
+c_hide_flaps_stage = "flap"
 
 
 [[subjects]]

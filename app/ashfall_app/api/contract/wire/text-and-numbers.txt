@@ -58,7 +58,8 @@ TEXT AND NUMBERS (one rule)
     ui.card.needs_skill {skill}{n}  a card's skill-level need: the skill's label, the level wanted
     ui.card.have {have}             what there is, appended to a need while it is short
     ui.card.resume {store}{n}       a Need.resume need: the level a dry-paused card starts again at, not a cost
-    ui.card.per_stage {n}           above a card's needs when its Card.cap is above 1: they are per stage, n stages to go
+    ui.card.per_stage {stage}{n}    above a card's needs when its Card.cap is above 1: they are per stage, n stages to go; {stage} is
+                                    the text at CardInfo.stage_key, else ui.card.stage
     ui.rate.camp                    the tooltip on a camp store's rate in a mix's numbers: what that rate is
     ui.card.reach {store}{have}{n}  a reach stake's store: what there is, the next reach's amount
     ui.card.opens {when}            a card's need on a clock with a part of the day: when it opens

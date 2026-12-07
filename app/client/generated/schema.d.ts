@@ -852,6 +852,8 @@ export interface components {
             label_key: string;
             /** Upside Key */
             upside_key: string | null;
+            /** Stage Key */
+            stage_key: string | null;
             /** Variant Of */
             variant_of: string | null;
             /** Change Bp */

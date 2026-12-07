@@ -72,6 +72,7 @@ site = { no_site = "the camp is at the spring in the Warm's gallery under the fa
 only_player = "project"
 presentation = "craft"
 label_key = "c_mining_camp"
+stage_key = "c_mining_camp_stage"
 upside_key = "up_mining_camp"
 work_s = 2400
 cap = 6
@@ -712,6 +713,7 @@ j_b35_catchup = "the elder dealt with me, at the elder's price"
 j_b35_late = "the Warm trade with me, and nobody else"
 j_n44_first = "{n44} came up the road behind the carts, and carries for the camp"
 j_n44_catchup = "{n44} carries for the camp"
+c_mining_camp_stage = "part"
 
 
 [[subjects]]

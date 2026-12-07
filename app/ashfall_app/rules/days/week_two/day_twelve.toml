@@ -39,6 +39,7 @@ site = { layer = "cellar_4" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_dig_cellar"
+stage_key = "c_dig_cellar_stage"
 upside_key = "up_dig_cellar"
 work_s = 2400
 cap = 4
@@ -231,6 +232,7 @@ site = { layer = "lamps_lit" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_tallow_lamps"
+stage_key = "c_tallow_lamps_stage"
 upside_key = "up_tallow_lamps"
 work_s = 600
 cap = 3
@@ -1000,6 +1002,8 @@ j_dig_again_2 = "back at the dig. it took more stakes than i'd thought"
 j_dig_catchup = "dug at the ruin"
 j_sitter_first = "a grey wolf sat at the edge of the light, facing the fire. the guard didn't move. it didn't either"
 # ---------- end of lines ----------
+c_dig_cellar_stage = "part"
+c_tallow_lamps_stage = "lamp"
 
 
 [[subjects]]

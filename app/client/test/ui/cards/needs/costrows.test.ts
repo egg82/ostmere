@@ -40,3 +40,14 @@ const staged = face([need("wood", 3, 5)], { blocker: null, cap: 4, completions: 
 expect("a staged card says its needs are per stage and how many stages are left", words(staged), ["Each stage · 3 to go", "Dead wood 3"]);
 expect("a card with no cap has no stage line", words(face([need("wood", 3, 5)], { blocker: null, cap: null })), ["Dead wood 3"]);
 expect("a staged card with every stage done has none", words(face([need("wood", 3, 5)], { blocker: null, cap: 4, completions: 4 })), ["Dead wood 3"]);
+
+const named = new Catalog({ ...fixtureContent, card_infos: fixtureContent.card_infos.map((c) => (c.card === "stool" ? { ...c, stage_key: "card.stool.stage" } : c)), text_entries: [...fixtureContent.text_entries, { key: "card.stool.stage", text: "part" }] });
+function stagedWords(c: Catalog): string[] {
+  const card: Card = { ...base.cards[0]!, card: "stool", blocker: null, run: null, needs: [need("wood", 3, 5)], cap: 4, completions: 1 };
+  const view: View = { ...base, cards: [card], completed: [] };
+  const part = new CardNeeds(testContext(undefined, c).ctx, "stool");
+  part.draw(card, view, false);
+  part.tick(card, view, 100);
+  return words(Array.from(part.root.querySelectorAll<HTMLElement>(".card-need")).filter((n) => !n.hidden));
+}
+expect("a card's stage noun heads its needs in place of 'stage'", stagedWords(named), ["Each part · 3 to go", "Dead wood 3"]);

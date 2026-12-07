@@ -34,7 +34,7 @@
 .card.retired .card-title { text-decoration: line-through; }
 .card.lit { box-shadow: inset 0 0 0 1px var(--ink-hi); }   /* a short need's makers (makerlight.ts), as the ledger's .line.lit */
 .card-need.short { cursor: pointer; }
-.card-need.stage { flex-basis: 100%; color: var(--ink-quiet, var(--ink)); }
+.card-need.stage { flex-basis: 100%; color: var(--ink-dim); }
 .card.done .card-tap { cursor: default; }
 .card.done .card-track, .card.done .card-foot { visibility: hidden; }   /* the slot keeps its size */
 /* When ready (whenready.ts): beside the tap target, filling the foot band's right end (the card's padding above the border),

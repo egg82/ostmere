@@ -224,6 +224,8 @@ class CardEntry(Entry):
     presentation: Literal["narrative", "action", "craft"]
     label_key: str
     upside_key: str | None = None
+    stage_key: str | None = None
+    """The text naming one stage of a capped card, a singular noun for its cost header ("Each {noun} · n to go"); absent: "stage"."""
     upside_of: str | None = None
     """A runner, a standing action or a card, whose while_running entries the upside describes, served after the card's
     own changes: a recipe whose make that runner eats (api/contract/, {pct})."""

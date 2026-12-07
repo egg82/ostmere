@@ -128,6 +128,7 @@ site = { no_site = "the lamps run through the galleries under the far hill, off 
 only_player = "project"
 presentation = "craft"
 label_key = "c_lamp_way"
+stage_key = "c_lamp_way_stage"
 upside_key = "up_lamp_way"
 work_s = 2400
 cap = 6
@@ -345,6 +346,7 @@ j_b30_catchup = "i walked to the gallery's end"
 j_b30_late = "a lamp line runs to the gallery's end"
 e_chamber_title = "Past the lamps"
 n_chamber_1 = "a low door with a mark cut over it. inside, a cot and a cup. by the cot, marks scratched in groups, the last group short"
+c_lamp_way_stage = "stretch"
 
 
 [[subjects]]

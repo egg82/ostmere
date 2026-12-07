@@ -160,6 +160,7 @@ site = { layer = "hall_4" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_scriptorium"
+stage_key = "c_scriptorium_stage"
 upside_key = "up_scriptorium"
 work_s = 3600
 cap = 10
@@ -460,6 +461,7 @@ j_n32_first = "{n32} carried the box of books in from the north road"
 j_n32_catchup = "{n32} came with the books"
 j_n33_first = "{n33} came with the books, and asks what every mark means"
 j_n33_catchup = "{n33} came with the books"
+c_scriptorium_stage = "part"
 
 
 [[subjects]]

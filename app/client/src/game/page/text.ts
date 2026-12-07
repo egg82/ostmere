@@ -45,7 +45,7 @@ export const UI = {
   needsSpent: "ui.card.needs_spent", // "{store} {n}": a card's need on a store nothing will bring again
   needsSkill: "ui.card.needs_skill", // "{skill} level {n}": a card held back by a skill level
   needsHave: "ui.card.have", needsResume: "ui.card.resume", // "{have}" added after a short need; "{store} {n}": where a dry-paused card starts again (Need.resume), not a cost
-  perStage: "ui.card.per_stage", campRate: "ui.rate.camp", // "{n}": a staged card's needs are per stage, n to go; the tooltip on a camp rate
+  perStage: "ui.card.per_stage", stage: "ui.card.stage", campRate: "ui.rate.camp", // "{n}": a staged card's needs are per stage, n to go; the tooltip on a camp rate
   reach: "ui.card.reach", // "{store} {have}, next reach at {n}": the store a reach stake fills, against its next stop
   opensIn: "ui.card.opens_in", // "{d}": the foot of a card waiting to open, apart from a running card's bare timer
   takesNothing: "ui.card.takes_nothing", // a card that takes from no store: its only price is its share of time

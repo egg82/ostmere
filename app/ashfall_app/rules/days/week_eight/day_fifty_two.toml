@@ -42,6 +42,7 @@ site = { layer = "ruin" }
 only_player = "story"
 presentation = "craft"
 label_key = "c_dig_hall"
+stage_key = "c_dig_hall_stage"
 upside_key = "up_dig_hall"
 work_s = 2400
 cap = 6
@@ -278,6 +279,7 @@ site = { layer = "causeway_1" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_causeway"
+stage_key = "c_causeway_stage"
 upside_key = "up_causeway"
 work_s = 2400
 cap = 12
@@ -788,6 +790,8 @@ j_b36_catchup = "i went down into the dig by the ruin with a torch"
 j_b36_late = "the dig by the ruin goes down floor under floor"
 j_split_first = "two of the Warm came to the gate with their faces washed, and stayed"
 j_split_catchup = "two more at the table"
+c_dig_hall_stage = "part"
+c_causeway_stage = "stretch"
 
 
 [[subjects]]

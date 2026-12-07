@@ -170,6 +170,7 @@ site = { layer = "larder_floor_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_larder_floor"
+stage_key = "c_larder_floor_stage"
 upside_key = "up_larder_floor"
 work_s = 2400
 cap = 3
@@ -185,6 +186,7 @@ site = { layer = "rack_roof_2" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_rack_roof"
+stage_key = "c_rack_roof_stage"
 upside_key = "up_rack_roof"
 work_s = 2400
 cap = 2
@@ -205,6 +207,7 @@ site = { layer = "wood_stack_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_wood_stack"
+stage_key = "c_wood_stack_stage"
 upside_key = "up_wood_stack"
 work_s = 2400
 cap = 3
@@ -219,6 +222,7 @@ site = { layer = "pot_shelf_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_pot_shelf"
+stage_key = "c_pot_shelf_stage"
 upside_key = "up_pot_shelf"
 work_s = 2400
 cap = 3
@@ -264,6 +268,7 @@ site = { layer = "clay_hearth_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_clay_hearth"
+stage_key = "c_clay_hearth_stage"
 upside_key = "up_clay_hearth"
 work_s = 1800
 cap = 4
@@ -288,6 +293,7 @@ only_player = "project"
 lane = "hearth"
 presentation = "action"
 label_key = "c_cure_hearth"
+stage_key = "c_cure_hearth_stage"
 upside_key = "up_cure_hearth"
 work_s = 38000
 cap = 4
@@ -487,6 +493,7 @@ id = "watch_fire"
 site = { layer = "watch_ring" }
 presentation = "craft"
 label_key = "c_watch_fire"
+stage_key = "c_watch_fire_stage"
 work_s = 3600
 cap = 2
 inputs = [{ store = "stones", items = 12 }, { store = "dry_wood", items = 6 }]
@@ -500,6 +507,7 @@ site = { layer = "watch_ring" }
 lane = "n1"
 presentation = "craft"
 label_key = "c_n1_build_watch"
+stage_key = "c_n1_build_watch_stage"
 work_s = 14400
 cap = 2
 inputs = [{ store = "stones", items = 12 }, { store = "dry_wood", items = 6 }]
@@ -1470,6 +1478,14 @@ j_n2_late = "{n2} went to work before anyone told him. lucy looked at him once a
 j_b5_first = "banked the new hearth. the ash melted back from it all round. warm ground under us, a faint red in the cracks. nobody fetched wood after that"
 j_b5_catchup = "banked the new hearth. the ground was warm round it"
 # ---------- end of lines ----------
+c_larder_floor_stage = "row"
+c_rack_roof_stage = "part"
+c_wood_stack_stage = "layer"
+c_pot_shelf_stage = "part"
+c_clay_hearth_stage = "layer"
+c_cure_hearth_stage = "layer"
+c_watch_fire_stage = "part"
+c_n1_build_watch_stage = "part"
 
 
 [[subjects]]

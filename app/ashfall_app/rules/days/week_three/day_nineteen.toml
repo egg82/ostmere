@@ -28,6 +28,7 @@ site = { no_site = "the old road lies up the valley outside the palisade, above 
 only_player = "project"
 presentation = "craft"
 label_key = "c_cut_over"
+stage_key = "c_cut_over_stage"
 upside_key = "up_cut_over"
 work_s = 2400
 cap = 6
@@ -422,6 +423,7 @@ j_b17_catchup = "the road is over the ridge. {n11} went ahead and didn't come ba
 j_b17_late = "the axe is still in the stump"
 j_n11_left_first = "{n11}'s bedroll still rolled up by the door"
 j_n11_left_catchup = "{n11} went over the ridge ahead of us"
+c_cut_over_stage = "stretch"
 
 
 [[subjects]]
