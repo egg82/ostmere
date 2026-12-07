@@ -420,6 +420,11 @@ id = "pipe_12h"
 id = "spellcraft_16_torch"
 label_key = "feature_spellcraft_16_torch"
 
+# ---------- the map ----------
+
+[place_walks]
+p_galleries = ["into_gallery"]
+
 # ---------- text ----------
 
 [beat_lines]

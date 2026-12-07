@@ -564,6 +564,13 @@ id = "call_12h"
 [[features]]
 id = "house_woken"
 
+# ---------- the map ----------
+
+[place_walks]
+p_square_hill = ["waystation", "wake_ward"]
+p_warm_patch = ["post_roof"]
+p_track = ["drag_elk"]
+
 # ---------- text ----------
 
 [beat_lines]

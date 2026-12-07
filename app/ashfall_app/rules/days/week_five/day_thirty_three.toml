@@ -277,6 +277,7 @@ over = "p_square_hill"
 reveal = { unlock_kind = "feature", id = "hill_walked" }
 label_key = "place_house"
 labelled_after = { unlock_kind = "feature", id = "house_found" }
+walks = ["open_ward"]
 
 # B24's wall: the network's marks at the larger scale, revealed together and unnamed, one on the ridge the old road
 # crosses, four in a ring round a dark place far off.
@@ -389,6 +390,9 @@ id = "marker_found"
 
 [[features]]
 id = "week_five_end"
+
+[place_walks]
+p_square_hill = ["hill_stakes"]
 
 # ---------- text ----------
 
