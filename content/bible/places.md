@@ -235,7 +235,7 @@ toward the hammer they had never had (`j_hammer_first`).
 Its pans gave salt to the carriers of half the west for two generations, and it kept Old Warmth's customs strictly. The
 last Black Drift brought it down in a week: the steam-shed roofs broke, the pans were buried, the spring silted and ran
 cold for breaths after, and a third of the town died under roofs or of the damp lung. Lucy's home (`lucy.md`). Walkers
-who left before the Drift still say "Saltcote gives salt to anyone who'll carry", and it isn't true any more.
+who left before the Drift still say "Saltcote gives salt to anyone who'll carry it", and it isn't true any more.
 
 **[under] The bridge town.** A Chequer road town at a stone bridge, big in the good years. Burned in the bad years by its
 own people fighting over its granary; its bridge stands. Old people who saw it won't say what they saw.

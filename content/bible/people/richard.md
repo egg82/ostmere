@@ -58,7 +58,7 @@ posts.
 - [show] Samples:
   - `{n6} shaves a curl off the stake with the billhook and looks at the heart. "where's the rest of this log?"`
   - `"it'll hold till the Drift," {n6} says of the roof. it holds till the Drift.`
-  - `{n5} asks {n6} something across the fire. he answers. it's the first thing they've said to each other all day.`
+  - `{n5} asks {n6} something across the fire. {n6} answers. it's the first thing they've said to each other all day.`
 
 ## Body
 

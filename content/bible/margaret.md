@@ -93,12 +93,12 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s. To the 
   in town knows. A trace a writer can plant; never the connection.
 - **Sample lines [show]:**
   - (to a child, the knot) "Under, round, back through itself. Through itself. There. Now pull."
-  - (weather) "The leg says the Clear's coming. It's a day ahead of the sky, most times."
+  - (weather) "The leg says the Clear's coming. The leg's a day ahead of the sky, most times."
   - (at the ruin, B36's lead-in) "The hall stood here. Door faced the stream. Somebody always left it open."
-  - (to Lucy, asked her age) "Old enough to have been told off by people you've never heard of."
+  - (to Lucy, asked her age) "Old enough to have been scolded by people you've never heard of."
   - (to Sorrel, every morning) "Morning. I'm Margaret. This is the Hollow. Water's down past the beds."
-  - (B44, at the fire) "Where I grew up, one morning the one who ran things didn't know any of us. Polite about it. We
-    waited. A breath, then another."
+  - (B44, at the fire) "Where I grew up, one morning the one who ran things didn't know any of us. They were polite about
+    it. We waited a breath, then another."
 
 ## Body
 
@@ -182,8 +182,8 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s. To the 
 ## Lines she'd carry [show]
 
 - "Twelve paces off the stone, toward the stream. That's where the beds were."
-- "Your snare's set too low. Rats'll have it."
-- "The leg's been at me since noon. Bring the washing in."
-- (to the children) "Again. Slowly. Your hands'll have it before your head does."
+- "Your snare's set too low. Rats'll eat your catch before you do."
+- "The leg's been aching since noon. Bring the washing in."
+- (to the children) "Again. Slowly. Your hands'll learn it before your head does."
 - (to a child, at dusk) "We'll walk the long run. Bring the wire."
 - (about her, from townsfolk) "She knew where the hall stood. Walked straight to it."

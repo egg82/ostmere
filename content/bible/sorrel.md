@@ -58,7 +58,7 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
   because Sorrel will not take a place inside, and the people who stay kind to a stranger every morning are rare.
 - **The clothes are the forty years [show/under].** Everything they wear was given somewhere else and every piece is
   salvage: a coat of old felted cloth, a scarf of some dead town's weave, boots resoled more times than there is boot,
-  mittens knitted from two different unpicked wools. Townsfolk notice the mix ("that's three towns' worth of coat")
+  mittens knitted from two different unpicked wools. Townsfolk notice the mix ("that coat's three towns stitched together")
   [show]; nobody can say where any of it came from.
 - **The seal [under].** Their sleeves stay down over their hands, so the seal goes unseen until B33. They do not know
   why they keep their sleeves down. They do it the way a person keeps a hand over a pocket.
@@ -142,7 +142,7 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 ## Ties
 
 - **The player [show/under].** They walked in behind the player at dusk (`l_b19_1`) and watched the player write "the
-  way you'd watch someone eat" (`l_book_ask`). Given the book, they sit nearer the fire when the player writes
+  way the hungry watch someone eat" (`l_book_ask`). Given the book, they sit nearer the fire when the player writes
   (`l_echo_o_book_make`). They are the town's two people with seals and holes in their pasts; the game never says so.
   Every morning the player is a stranger to them again, and they say good morning to the player exactly as to anyone.
 - **Margaret [show].** Every morning she says good morning, her name, what the town is called and where the water is, in
@@ -227,6 +227,6 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 - "I'll carry. I'd rather not hold."
 - "That song has a second half."
 - (watching the hall) "They're all inside. It's warm out here too."
-- (passing it on, innocently) "The woman with the stick told me her name this morning. Someone says she tells me every
-  day."
+- (passing it on, innocently) "The woman with the stick told me her name this morning. Someone says she does that every
+  morning."
 - (their book, any day) "the fire was lit when i woke." / "nobody was up when i woke."

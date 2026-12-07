@@ -185,7 +185,7 @@ washing as the ash came, the cart, a stranger giving them a turnip. Margaret's i
 
 **[under] Nobody knows why.** No ordinary survivor knows a holder let go. Theories heard on the road, all wrong or
 partial: the Chequer drew too much; a war between clerks; the warmth got angry at being bought and sold (the faithful);
-a judgement; "the Chequer let it out to be rid of us". The truest folk version, which nobody can explain, is the Warm's
+a judgement; "the Chequer let the warmth go to be rid of us". The truest folk version, which nobody can explain, is the Warm's
 song of the hearths going out in a ring. Nobody planned the Breaking and nobody could stop it once it ran: only distance
 thinned it, until a few keels could hold (`truths/smaller-answers.md`, "Smaller answers").
 

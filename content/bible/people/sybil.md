@@ -31,8 +31,8 @@ tier (C-cast-39).
 ## Shipped
 
 9 entries, `day_thirty_eight.toml`. "A woman and her husband have walked down from the north. Where do they work first?"
-(`o_steam`). "{n27} talks of the cold like a neighbour. {n28} holds her arm." (`l_steam_2`). To the beds or down to dig
-(`l_steam_food`, `l_steam_build`); "{n27} turns the beds like peat. the rows thicken." (`l_kept_o_steam_food`). "walked
+(`o_steam`). "{n27} talks of the cold as if it were a neighbour who calls. {n28} holds her arm." (`l_steam_2`). To the beds or down to dig
+(`l_steam_food`, `l_steam_build`); "{n27} cuts the beds in straight rows, the way peat is cut. the rows come up thick." (`l_kept_o_steam_food`). "walked
 down from the north toward the steam. she cut peat there" (`j_n27_first`, `j_n27_catchup`). Label "The peat-cutter's
 hands" (`lane_n27`). Field crew: `g_field_reap` on the food answer, `g_field_dig_ore` on the building answer (off scene in
 the galleries); her own forge card `n27_forge_iron` from day 44.
@@ -82,8 +82,8 @@ both. On the building answer she is off scene in the galleries until her forge c
   ground: a bank, a row, a turf, "the wet". Measures depth in spits (a spade's depth) and length in rows.
 - [under] Humour. She uses the neighbour talk on purpose to make Ralph answer it.
 - [show] "It's been round the beds in the night. Look, it left the gate open." (food)
-- [show] "Don't stand in the door, you'll let it think it's asked." (either)
-- [show] "This ground's warm two spits down." (either)
+- [show] "Don't stand in the door. It'll think it's been asked in." (either)
+- [show] "This ground's warm two spits down. Two spades deep." (either)
 - [show] "Starved? You're not starved. Put your hands in your armpits." (either)
 - [show] (to Ralph, at dusk, still working) "Here." And her shoulder is where his hand is. (either)
 - [under] Never. She never names the cold as anything but "it", never curses it, never thanks it. She never says
@@ -161,7 +161,7 @@ both. On the building answer she is off scene in the galleries until her forge c
 ## Lines they'd carry
 
 - [show] {n27} cuts the bed's edge straight as a string. (food)
-- [show] {n27} says it came round the beds in the night. there's rime on every row. (food)
+- [show] {n27} says it came round the beds in the night. there's frost on every row. (food)
 - [show] {n27} banks the forge with ash-turves. it's still red at first light. (either, from day 44)
 - [show] at dusk {n27} stops beside {n28} and waits for his hand. (either)
 - [show] {n27} asks the carriers if they came by a fork in the north road. (either, from day 57)

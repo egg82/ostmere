@@ -70,8 +70,8 @@ This file holds what the six share, then the three who came later: Matthew (n38)
   stayed behind with Emma and Catherine because he is the one people leave behind to do the necessary thing. Practical,
   slow to anger, a little in awe of his wife's reading and a little lonely in it.
 - [under] Voice. Easy and sensible; jokes against himself. Running complaint: ash in the water butts.
-  - [show] "She reads, I hold the lamp. Simon wants the job back."
-  - [show] "Dig here. No, I'm guessing. Dig there, then, and if it's dry I was right the first time."
+  - [show] "She reads, I hold the lamp. It was Simon's job once, and he wants it back."
+  - [show] "Dig here. No, I'm guessing. Dig there, then. If that's dry, here was right."
 - [under] Want. A child, and Agnes to want one (she has chosen not to yet, and he agreed, and minds).
 - [under] Secret. He is learning to read, from Jane, at night by the warm stream, so that one evening he can read a
   page to Agnes before she knows he can.
@@ -148,7 +148,7 @@ This file holds what the six share, then the three who came later: Matthew (n38)
 - [under] What she kept from Jane. She sent Jane on with the books so Jane would not watch her die in the hut. She
   expected to.
 - [under] Ties. Jane; Mary, who feeds her up; Catherine.
-- [show] Line. one of the scribes' kin brings a bowl to the dry room and leaves it by the girl's elbow.
+- [show] Line. one of the scribes' kin brings a bowl to the dry room and leaves it by {n33}'s elbow.
 
 ## Across the days, the three together
 

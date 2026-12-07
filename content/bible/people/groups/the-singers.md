@@ -68,7 +68,7 @@ Lane `n8`. Took the low part (`j_n8_first`).
 - [show] Low, slow, few words, earthy. "Well," and a long breath, is her whole answer to bad news. Samples:
   - `"well," {n8} says, and picks up the sickle.`
   - `{n8} hums the low line through the whole of the reaping. by noon the crew is keeping time to it.`
-  - `Lucy's hand on her arm, {n8} stops singing. she keeps her eyes on Lucy's face.`
+  - `Lucy puts a hand on {n8}'s arm. {n8} stops singing, and keeps her eyes on Lucy's face.`
 - [show] Big, broad, heavy-armed, a grey plait to her waist.
 
 ### Want, secret, ties
@@ -128,7 +128,7 @@ Lane `n9`. Sings the high part; ate fastest of anyone (`j_n9_first`).
 - [show] Quick, sharp, a little rough, swallowed words. Samples:
   - `{n9} eats with an arm round the bowl. halfway through she notices, and takes the arm away.`
   - `{n9} turns a nail out of the ash with her toe. it's in her pocket before anyone sees.`
-  - `"I'll not sing on my own," {n9} says. {n10} starts, and she comes in on the high part, exactly.`
+  - `"I'll not sing on my own," {n9} says. {n10} starts, and {n9} comes in on the high part, exactly.`
 - [show] Thin, small, quick hands; a burn scar across one palm from a ruin's hot stone; dark hair tied back with a strip
   of red cloth she found.
 

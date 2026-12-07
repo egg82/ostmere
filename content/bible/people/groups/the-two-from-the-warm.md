@@ -10,9 +10,9 @@ once. Arrive day 52 (O-split), the Drift, the day after the trade. Light tier, u
 (a soul, a close-call count, a name) maps both keys of a person to the same record through an explicit field, never by
 matching the label. Every line about them must work on either pair.
 
-**Shipped.** "Two of the Warm who would not raid wait at the gate, asking to stay. Where do they work first?" (`o_split`).
+**Shipped.** "Two of the Warm wait at the gate, asking to stay. The two would not go raiding with the rest. Where do they work first?" (`o_split`).
 "two of the Warm at the gate, faces washed." / "the two would not go raiding with the rest." (`l_split_1`, `l_split_2`).
-Food: "the two join the field crew. the pot tastes saltier." (`l_split_food`; `g_field_reap`, the stew ×1.10). Building:
+Food: "the two join the field crew. from that night the pot tastes saltier." (`l_split_food`; `g_field_reap`, the stew ×1.10). Building:
 "the two go up to the camp with the road crew." (`l_split_build`; `g_road_quarry`, seam stone ×1.10, off scene breaking
 stone at the camp). "two of the Warm came to the gate with their faces washed, and stayed" (`j_split_first`).
 
@@ -113,7 +113,7 @@ stone at the camp). "two of the Warm came to the gate with their faces washed, a
   because it is his father. A chapter can use it or leave it; it is never a notable's betrayal, since he isn't one.
 - [under] "You're the Hold's. Everyone below knows. Don't look at me like that, I didn't say it first." Held under, because "everyone below knows" tells the
   player what they are; a Warm mouth may say the word itself (shipped `l_v8`), never explain it.
-- [show] "He's hungry. Everyone down there is."
+- [show] "My father's hungry. Everyone down there is."
 - [show] "Is it always this bright? How do you stand the glare?"
 - [show] Line. one of the Warm stands by the gate at dusk, shading his eyes against nothing.
 

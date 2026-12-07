@@ -87,7 +87,7 @@ died (`l_bowl_set`). Every morning scrapes the meat strip by strip, though nothi
 - [show] Her one luxury is naming. She names the stranger after the sour leaf (`l_named`), the beds by what's in them and
   the pots by who brought them. The town ends up calling things by her names.
 - [show] Samples:
-  - `"that one's gone over," {n3} says. the strip is in the fire before anyone asks what she means.`
+  - `"that one's turned," {n3} says. the strip is in the fire before anyone asks what she means.`
   - `{n3} counts the line twice. "there's enough if I'm last." she is last.`
   - `"eat," {n3} says, and puts the bowl in their hands. she's back at the pot before they can thank her.`
 

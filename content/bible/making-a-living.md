@@ -15,7 +15,7 @@ standing of anyone who could work (general, well attested in outline).
 
 **[show] The crews.** Work is done in crews named for what they keep: the **road crew** (stakes, track, road, later carts),
 the **hearth crew** (wood, fire, pot), the **field crew** (beds, sowing, reaping). Newcomers are set with a crew by whoever
-runs it (Martin, Edward: "{n2} sets them with the road crew"). A crew eats together, quarrels together and covers for its
+runs it (Martin, Edward: "{n2} takes them both into the road crew"). A crew eats together, quarrels together and covers for its
 own. Martin runs the field crew and Edward the hearth crew. The road crew has no single head: Martin and Edward set
 people on it, and on any day it follows whoever is out ahead on the road, Robert until B17 and, from day 50, William,
 who paces it.
