@@ -20,7 +20,6 @@ measured cost (tools/saves_plan.py). Locally, run it to make week two's job fast
 """
 import gc
 import os
-import shutil
 import sys
 import time
 from pathlib import Path
@@ -43,8 +42,6 @@ REBASED = {g.part: g.chapters for g in PLAN.rebased}
 READINGS = {r.part: r.spans for r in (*PLAN.readings, *PLAN.readings_unread)}
 PREDICTED = {r.part: r.predicted_s for r in (*PLAN.readings, *PLAN.readings_unread)}
 """Each readings part's predicted seconds, which its open span may grow by only up to saves_plan.LONE_MAX_S."""
-PIECES = "pieces"
-"""The directory under the saves root for the state a chapter's piece leaves the next link: an artifact, never cached."""
 ALL = ROUTES | frozenset(READINGS) | frozenset(REBASED) | frozenset(LINKS)
 """Every part `--write` takes by name."""
 
@@ -69,22 +66,6 @@ def present(path: Path) -> bool:
     if path.exists():
         print(f"event=chapter_saves.kept file={path.name}", flush=True)
     return path.exists()
-
-
-def prune(root: Path) -> list[str]:
-    """Delete the directories under `root` that no chapter's key names today, keeping PIECES, and in the chapters' kept
-    ones the readings and rebased saves derived by other code than today's (keys.derived), and the rebased saves written
-    under other rules than today's (ends.rebased_prefix); the names removed."""
-    keyed = {ends.key(c) for c in keys.ORDER}
-    gone = sorted(d.name for d in root.iterdir() if d.is_dir() and d.name not in keyed | {PIECES}) if root.is_dir() else []
-    for name in gone:
-        shutil.rmtree(root / name)
-    current = tuple(ends.rebased_prefix() if kind == "rebased" else f"{kind}-{keys.derived(kind)}-" for kind in keys.DERIVED)
-    stale = sorted(f for name in keyed if (root / name).is_dir() for f in (root / name).iterdir()
-                   if f.name.startswith(tuple(f"{kind}-" for kind in keys.DERIVED)) and not f.name.startswith(current))
-    for f in stale:
-        f.unlink()
-    return gone + [f"{f.parent.name}/{f.name}" for f in stale]
 
 
 def put(path: Path, data: bytes | str) -> None:
@@ -120,7 +101,15 @@ def write_ends(routes: frozenset[str]) -> None:
             write_end(chapter, name, played(chapter, name), started)
 
 
+def before_days(chapter: str, route: str) -> Path | None:
+    """The days file `chapter`'s end on the route carries (ends.carried_days); None where the end before is not saved."""
+    before = BEFORE.get(chapter)
+    return ends.carried_days(before, route) if before and route in SAVED.get(before, ()) else None
+
+
 def write_end(chapter: str, name: str, p: DayTwoPlayer, started: float) -> None:
+    if before_days(chapter, name) is None and chapter in BEFORE:
+        print(f"event=chapter_saves.days_recount chapter={chapter} route={name} reason=unsaved", flush=True)
     data = ends.dump(p)
     put(ends.player_path(chapter, name), data)
     put(ends.days_path(chapter, name), ends.days_json(verdicts.days_at_end(BEFORE.get(chapter), name, p)))
@@ -172,7 +161,7 @@ def write_link(name: str) -> bool:
 
 def piece_path(chapter: str, route: str, i: int, n: int) -> Path:
     """Where piece `i` of `n` of the route's play through `chapter` leaves its state, under the chapter's key."""
-    return ends.root() / PIECES / f"{ends.key(chapter)}-{chapter}-{route}-{i}of{n}.pickle.xz"
+    return ends.root() / ends.PIECES / f"{ends.key(chapter)}-{chapter}-{route}-{i}of{n}.pickle.xz"
 
 
 def boundary(p: DayTwoPlayer, later: tuple[Later, ...], i: int, n: int) -> int | None:
@@ -188,8 +177,12 @@ def boundary(p: DayTwoPlayer, later: tuple[Later, ...], i: int, n: int) -> int |
 
 def write_piece(chapter: str, route: str, i: int, n: int, p: DayTwoPlayer, started: float) -> None:
     """The state piece `i` of `n` stopped at, for the link with the next piece; its `cpu_s` is the piece's cost
-    (tools/ci_costs.py adds the pieces of an end, the last being its end's line)."""
+    (tools/ci_costs.py adds the pieces of an end, the last being its end's line). The days file the end carries is written
+    again beside it, since the next link restores only this one's files (`before_days`)."""
+    days = before_days(chapter, route)
     put(piece_path(chapter, route, i, n), ends.dump(p))
+    if days is not None:
+        put(days, days.read_bytes())
     print(f"event=chapter_saves.piece chapter={chapter} route={route} piece={i} of={n} "
           f"cpu_s={time.process_time() - started:.1f}", flush=True)
 
@@ -279,7 +272,7 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--write"] and os.environ.get("PYTHONHASHSEED") != HASH_SEED:
         os.execve(sys.executable, [sys.executable, *sys.argv], {**os.environ, "PYTHONHASHSEED": HASH_SEED})
     if argv == ["--prune"]:
-        print(f"event=chapter_saves.prune removed={','.join(prune(ends.root())) or 'none'}")
+        print(f"event=chapter_saves.prune removed={','.join(ends.prune(ends.root())) or 'none'}")
         return 0
     if argv == ["--unread-files"]:
         files = unread_files()
