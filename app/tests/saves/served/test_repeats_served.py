@@ -88,6 +88,8 @@ def test_a_card_tapped_once_on_four_of_five_visits_apart_is_served(open_saves: P
     for card in (B, A, B, B):
         p = decide(open_saves, account, p, clock, e.TapCard(card), wait=apart)
     assert p.repeats.taps == (), "three visits of five holding B is not a habit"
+    p = decide(open_saves, account, p, clock, e.TapCard(B))   # inside the last visit: still that one
+    assert p.repeats.taps == (), "taps inside one visit count as one"
     p = decide(open_saves, account, p, clock, e.TapCard(B), wait=apart)
     assert p.repeats.taps == ((B, r.visit_taps),)
     assert open_saves.advance(account, p.save_id).repeats.taps == ((B, r.visit_taps),)   # a read counts the same

@@ -74,27 +74,19 @@ def count(log: Iterable[Logged], now: int, hands: frozenset[e.CardId], r: Repeat
                    switches=tuple((chip, mix, n) for (chip, mix), n in switches.items() if n >= r.switches))
 
 
-def visit_taps(newest_first: Iterable[Logged], hands: frozenset[e.CardId],
+def visit_taps(taps: Iterable[tuple[int, Logged]], hands: frozenset[e.CardId],
                r: RepeatRules) -> tuple[tuple[e.CardId, int], ...]:
     """The hands cards tapped, while the hands ran a mix without them, on at least `r.visit_taps` of the last `r.visits`
-    visits, each with the visits it was tapped on, in the order each was first tapped. A visit is a run of decisions of any
-    kind no further than `r.visit_gap_s` apart; `newest_first` is read only as far back as the oldest visit counted."""
-    seen: list[dict[e.CardId, None]] = []
-    last = 0
-    for d in newest_first:
-        if not seen or last - d.at > r.visit_gap_s:
-            if len(seen) == r.visits:
-                break
-            seen.append({})
-        last = d.at
+    visits, each with the visits it was tapped on, in the order each was first tapped. `taps` are the tap decisions of
+    those visits, each with its visit counted back from 0, the newest; a visit is a run of decisions of any kind no
+    further than `r.visit_gap_s` apart, which the read that finds `taps` decides (db/stored/step.py)."""
+    seen: dict[e.CardId, set[int]] = {}
+    for visit, d in sorted(taps, key=lambda t: t[1].at):
         c = d.context
-        if isinstance(d.verb, e.TapCard) and d.verb.card in hands and c is not None and c.mix is not None and not c.in_mix:
-            seen[-1][d.verb.card] = None
-    visits: Counter[e.CardId] = Counter()
-    for cards in reversed(seen):
-        for card in reversed(cards):
-            visits[card] += 1
-    return tuple((card, n) for card, n in visits.items() if n >= r.visit_taps)
+        if visit < r.visits and isinstance(d.verb, e.TapCard) and d.verb.card in hands and c is not None \
+                and c.mix is not None and not c.in_mix:
+            seen.setdefault(d.verb.card, set()).add(visit)
+    return tuple((card, len(v)) for card, v in seen.items() if len(v) >= r.visit_taps)
 
 
 def with_visits(repeats: Repeats, taps: tuple[tuple[e.CardId, int], ...]) -> Repeats:

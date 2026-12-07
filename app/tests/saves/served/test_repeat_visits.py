@@ -22,8 +22,21 @@ def visits(card_per_visit: list[e.CardId], taps_each: int = 1) -> list[Logged]:
     return log
 
 
+def tagged(log: list[Logged], r: RepeatRules) -> list[tuple[int, Logged]]:
+    """What the log read hands visit_taps: each tap with its visit counted back from the newest, a visit starting where a
+    decision is more than the gap after the one before it (the read in db/stored/step.py does this in SQL)."""
+    out: list[tuple[int, Logged]] = []
+    visit, later = 0, log[-1].at
+    for d in reversed(log):
+        visit += later - d.at > r.visit_gap_s
+        later = d.at
+        if isinstance(d.verb, e.TapCard):
+            out.append((visit, d))
+    return out
+
+
 def seen(log: list[Logged], r: RepeatRules = R):
-    return visit_taps(reversed(log), HANDS, r)
+    return visit_taps(tagged(log, r), HANDS, r)
 
 
 def test_a_card_tapped_once_on_four_of_five_visits_is_offered():
