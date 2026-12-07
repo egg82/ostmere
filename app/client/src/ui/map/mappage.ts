@@ -1,17 +1,17 @@
-// The Book's Map page (contract/town/map.txt, "MAP"; docs/decisions.md, "A world map"): the town and the places found so far on
+// The Map tab (contract/town/map.txt, "MAP"; docs/decisions.md, "A world map"): the town and the places found so far on
 // one sheet, north up, each an engraved stamp (the town's warm, the rest cool) with its name in clear space beside it, and
 // the named places listed beside the sheet (under it on a phone), so no name needs a hover. A place a walk goes to lists
-// each walk the player has under its name, with its time, what it takes and its odds (game/book/mapwalks.ts), an unnamed
-// one by its walks alone. Offered only once a place is
-// revealed. The stamps' manifest is fetched when the page is first offered; the layout is game/book/maplayout.ts's, redrawn
-// when the sheet's size changes. Nothing here sends anything.
+// each walk the player has under its name: the walk's card itself, the one the Tasks page leaves out (ui/cards/cards.ts
+// draws it and `seat` hands it over), tapped and run there as anywhere, with its time, what it takes and its odds under it
+// (game/book/mapwalks.ts); an unnamed place is listed by its walks. The tab shows once a place is revealed, and takes the
+// dot for a place revealed or a walk listed while it is not open. The stamps' manifest is fetched when the tab first
+// shows; the layout is game/book/maplayout.ts's, redrawn when the sheet's size changes. Only a walk's card sends anything.
 import type { View } from "../../api/types";
 import { frameOf, placeLabels, stampBoxes, type Box, type Cell, type Frame } from "../../game/book/maplayout";
 import { HOME, labelKey, lastHeld, revealed, shownStamp, stampPicks, townStamp, type Stamp, type StampArt, type StampManifest } from "../../game/book/mapsheet";
 import { walkLines, type WalkLine } from "../../game/book/mapwalks";
 import { UI } from "../../game/page/text";
 import { reportError } from "../../telemetry";
-import type { Book } from "../book/book";
 import { el } from "../dom";
 import { markNew } from "../feedback/fresh";
 import type { Part, PartContext } from "../part";
@@ -28,14 +28,11 @@ const GAPS_EM = [0.3, 1, 2];
 interface Spot { id: string; at: Cell; label: string; over: string | null; stamp: Stamp; cold: boolean }
 
 export class MapPage implements Part {
-  readonly id = "map";
-  readonly label: string;
   readonly root = el("section", "map-page");
   private readonly sheet = el("div", "map-sheet");
   private readonly stamps = el("div", "map-stamps");
   private readonly labels = el("div", "map-labels");
   private readonly list = el("ol", "map-list");
-  private readonly button: HTMLButtonElement;
   private manifest: StampManifest | null = null;
   private loading = false;
   private reported = false;
@@ -43,36 +40,41 @@ export class MapPage implements Part {
   private spots: Spot[] = [];
   /** Each revealed place's walks the player has, by place id. */
   private walks = new Map<string, WalkLine[]>();
+  /** The cards listed under a place at the last update: one new since dots the tab. */
+  private listed = new Set<string>();
   private marked: string | null = null;
   /** The ring round the marked place, and each spot's box from the last draw. */
   private readonly ring = el("i", "map-ring");
   private boxes = new Map<string, Box>();
 
-  constructor(private readonly ctx: PartContext, private readonly book: Book) {
-    this.label = ctx.catalog.text.get(UI.bookMap);
+  /** `tab`: the Map's tab (ui/tabs.ts); `seat`: a walk's card node, drawn by the Tasks page's cards (Cards.seat). */
+  constructor(private readonly ctx: PartContext, private readonly tab: HTMLButtonElement,
+    private readonly seat: (card: string) => HTMLElement | undefined) {
     this.stamps.setAttribute("aria-hidden", "true");
     this.labels.setAttribute("aria-hidden", "true");   // the list says the same, as text a reader reaches
     this.sheet.append(this.stamps, this.labels);
     const places = el("div", "map-places");
     places.append(el("h3", "map-heading", ctx.catalog.text.get(UI.mapHeading)), this.list);
     this.root.append(this.sheet, places);
-    this.button = book.page(this);
-    this.button.hidden = true;
     new ResizeObserver(() => this.draw()).observe(this.sheet);
   }
 
   update(view: View, prev: View | null): void {
     const { catalog } = this.ctx;
     const shown = revealed(catalog, view);
-    this.button.hidden = shown.length === 0;
-    if (shown.length === 0) { delete this.button.dataset["teach"]; return; }
-    this.button.dataset["teach"] = "map";   // the map's lesson starts on it (game/lessons/lessons.ts)
+    this.tab.style.visibility = shown.length === 0 ? "hidden" : "";   // its room is kept: nothing moves when it comes
+    if (shown.length === 0) { delete this.tab.dataset["teach"]; return; }
+    this.tab.dataset["teach"] = "map";   // the map's lesson starts on it (game/lessons/lessons.ts)
     if (!this.loading) this.load();
-    if (prev !== null && revealed(catalog, prev).length < shown.length) markNew(this.book.tab, () => undefined);
     const cold = (changes: Parameters<typeof lastHeld>[2]): boolean => lastHeld(catalog, view, changes)?.cold ?? false;
     const spots: Spot[] = [{ id: HOME, at: { east: 0, north: 0 }, label: catalog.townTitle(view), over: null, stamp: townStamp(catalog, view), cold: cold(catalog.content.town_stamps) },
       ...shown.map((p) => { const key = labelKey(catalog, view, p); return { id: p.place, at: { east: p.east, north: p.north }, label: key ? catalog.text.get(key) : "", over: p.over, stamp: shownStamp(catalog, view, p), cold: cold(p.stamps) }; })];
     const walks = new Map(shown.map((p) => [p.place, walkLines(catalog, view, p)] as const).filter(([, w]) => w.length > 0));
+    const listed = new Set([...walks.values()].flat().map((w) => w.card));
+    const arrived = prev !== null && ([...listed].some((c) => !this.listed.has(c)) || revealed(catalog, prev).length < shown.length);
+    if (arrived && this.root.hidden) markNew(this.tab, () => undefined);   // the tab clears it when shown (ui/tabs.ts)
+    this.listed = listed;
+    this.seatCards();
     const same = JSON.stringify(spots) === JSON.stringify(this.spots);
     if (same && JSON.stringify([...walks]) === JSON.stringify([...this.walks])) return;
     this.spots = spots;
@@ -81,14 +83,8 @@ export class MapPage implements Part {
     if (!same) this.draw();
   }
 
-  tick(): void {}
-
-  turnedTo(): void {
-    this.draw();
-  }
-
-  turnedFrom(): void {
-    this.mark(null);
+  tick(): void {
+    if (this.root.hidden && this.marked !== null) this.mark(null);   // a mark lasts until the tab is left
   }
 
   private load(): void {
@@ -105,27 +101,39 @@ export class MapPage implements Part {
     reportError("error", message, "map");
   }
 
-  /** The named spots and those a walk goes to, the town first, each a row whose tap marks its place on the sheet. */
+  /** The named spots and those a walk goes to, the town first, each a row whose tap marks its place on the sheet (named by
+   * its walks when it has no name), then each of its walks: the card, seated by seatCards, over its terms. */
   private fillList(): void {
     this.list.replaceChildren(...this.spots.filter((s) => s.label || this.walks.has(s.id)).map((s) => {
-      const row = el("li");
+      const row = el("li", "map-place");
+      const walks = this.walks.get(s.id) ?? [];
       const pick = el("button", `map-row${s.id === HOME ? " home" : ""}${s.cold ? " cold" : ""}`);
-      const body = el("span", "map-row-body");
-      if (s.label) body.append(el("span", "map-name", s.label));
-      for (const w of this.walks.get(s.id) ?? []) {
-        const line = el("span", "map-walk");
-        line.dataset["card"] = w.card;
-        line.append(el("span", "map-walk-name", w.label), el("span", "map-walk-terms", [w.time, w.takes, w.risk].filter((x) => x).join(" · ")));
-        body.append(line);
-      }
-      pick.append(body);
+      pick.append(s.label ? el("span", "map-name", s.label) : el("span", "map-walk-names", walks.map((w) => w.label).join(", ")));
       pick.type = "button";
       pick.dataset["place"] = s.id;
       pick.addEventListener("click", () => this.mark(this.marked === s.id ? null : s.id));
       row.append(pick);
+      if (walks.length === 0) return row;
+      const list = el("div", "map-walks");
+      list.append(...walks.map((w) => {
+        const walk = el("div", "map-walk");
+        walk.dataset["card"] = w.card;
+        walk.append(el("span", "map-walk-terms", [w.time, w.takes, w.risk].filter((x) => x).join(" · ")));
+        return walk;
+      }));
+      row.append(list);
       return row;
     }));
+    this.seatCards();
     this.mark(this.spots.some((s) => s.id === this.marked) ? this.marked : null);
+  }
+
+  /** Each walk's card at the head of its row, wherever the card panel last put it (a card it drew again is a new node). */
+  private seatCards(): void {
+    for (const walk of Array.from(this.list.querySelectorAll<HTMLElement>(".map-walk"))) {
+      const node = this.seat(walk.dataset["card"] ?? "");
+      if (node && node.parentElement !== walk) walk.prepend(node);
+    }
   }
 
   private mark(id: string | null): void {

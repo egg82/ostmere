@@ -1,6 +1,6 @@
 // The game screen (docs/design/opening-screen/index.md): on a desktop the left rail, the scene with the story strip under it,
 // and the panel beside it (under it on a phone): the hands strip, the asks, then the open tab's panel, Tasks, Town
-// (ui/town/townview.ts) or Rules once the first rule exists (ui/tabs.ts; each part's seat by frame: ui/partseat.ts). The mix
+// (ui/town/townview.ts), the Map once a place is revealed (ui/map/mappage.ts) or Rules once the first rule exists (ui/tabs.ts; each part's seat by frame: ui/partseat.ts). The mix
 // and town editors take the card area's place while open. It owns no game state: it draws each View it is handed and
 // samples it every frame. The one glow on a card is placed here (CardInfo.glows, the first time it is ready with its lane
 // free); the strip places its offers' glows, the Rules tab's label takes it once a rule has come on and let go until the
@@ -16,7 +16,8 @@ import { HandStreak } from "../game/cards/stall";
 import { Banner } from "./story/banner";
 import { CardGlow } from "./cards/cardglow";
 import { Cards } from "./cards/cards";
-import { bookPages } from "./book/bookpages";
+import { Completed } from "./book/completed";
+import { MapPage } from "./map/mappage";
 import { el } from "./dom";
 import { MixEditor } from "./mixes/editor";
 import { TheEnd } from "./story/end";
@@ -64,7 +65,8 @@ export class Screen {
   private readonly parts: Part[];
   private readonly story: Story;
   private readonly cards: Cards;
-  private readonly bookPages: Part[];
+  private readonly completed: Part;
+  private readonly map: MapPage;
   private readonly skills: Skills;
   private readonly town: TownView;
   private readonly ledger: Ledger;
@@ -126,7 +128,8 @@ export class Screen {
     const marks = new NewMarks();
     this.cardGlow = new CardGlow(catalog, this.glow, (card) => this.cards.node(card));
     this.cards = new Cards(ctx, marks, () => { if (this.tabs.on !== "cards" || this.editor.open) markNew(this.tabs.cards, () => undefined); });
-    this.bookPages = bookPages(ctx, this.story.book);
+    this.completed = new Completed(ctx, this.story.book);
+    this.map = new MapPage(ctx, this.tabs.map, (card) => this.cards.seat(card));
     this.ledger = new Ledger(ctx);
     this.editor = new MixEditor(ctx, () => this.nav.showTab(), marks);
     this.selector = new MixSelector(ctx);
@@ -138,12 +141,12 @@ export class Screen {
     this.rules = new RulesTab(ctx, undefined, () => this.nav.returnToOpener());
     this.rulesGlow = new GlowWhile(this.glow, this.tabs.rules);
     this.town = new TownView(catalog, this.hands.lanes, this.tabs.town);
-    this.area.append(this.cards.root, this.town.root, this.rules.root, this.story.book.view, this.editor.root, this.hands.lanes.page.root);
+    this.area.append(this.cards.root, this.town.root, this.rules.root, this.map.root, this.story.book.view, this.editor.root, this.hands.lanes.page.root);
     this.pinned.append(this.hands.root);
     const panel = el("section", "panel");
     this.foot.append(this.story.feedbackButton);
     panel.append(this.banner.root, this.pinned, this.hands.rows, this.ledger.asks, this.asks.root, this.area);   // under the strip, unpinned: a phone's mix controls, then the red and full ledger lines beside the mix that feeds them, then the asks
-    this.parts = [this.story, this.hands, this.asks, this.cards, ...this.bookPages, this.rules, this.skills, this.ledger,
+    this.parts = [this.story, this.hands, this.asks, this.cards, this.completed, this.map, this.rules, this.skills, this.ledger,
       new FeatureCard(catalog, this.reveal, this.root), new MoreCue(panel, this.area), (this.lessons = new Lessons(ctx, this.root, () => this.redraw()))];
 
     const frame = el("div", "scene-frame");
@@ -162,7 +165,7 @@ export class Screen {
       { low: this.low, rail: this.rail, panel, area: this.area, town: this.town.root }, (wide) => this.ledger.setSplit(!wide));
     this.nav = new PanelNav({
       tabs: this.tabs, rules: this.rules, editor: this.editor, hands: this.hands, book: this.story.book, keeps, rulesGlow: this.rulesGlow,
-      panels: { cards: this.cards.root, town: this.town.root }, root: this.root, panel, area: this.area, pinned: this.pinned,
+      panels: { cards: this.cards.root, town: this.town.root, map: this.map.root }, root: this.root, panel, area: this.area, pinned: this.pinned,
       view: () => this.view, rulesShown: () => { this.rulesShown = true; },
     });
     this.nav.showTab();

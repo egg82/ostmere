@@ -126,7 +126,7 @@ if (hash.has("settings")) clickWhenShown(".settings-open");
 if (hash.has("journal")) clickWhenShown(".tabs [data-tab=book]", () => clickWhenShown(".book-page[data-page=journal]"));
 if (hash.has("chronicle")) clickWhenShown(".tabs [data-tab=book]");
 if (hash.has("town")) clickWhenShown(".tabs [data-tab=town]");
-if (hash.has("map")) clickWhenShown(".tabs [data-tab=book]", () => clickWhenShown(".book-page[data-page=map]"));
+if (hash.has("map")) clickWhenShown(".tabs [data-tab=map]");
 if (hash.has("done")) clickWhenShown(".tabs [data-tab=book]", () => clickWhenShown(".book-page[data-page=done]"));
 if (hash.has("back")) window.setTimeout(() => document.dispatchEvent(new Event("visibilitychange")), 1500);
 if (hash.has("prestigesheet")) clickWhenShown(".skill-foot .primary");

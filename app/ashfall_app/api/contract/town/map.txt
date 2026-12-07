@@ -1,8 +1,10 @@
 MAP
-  The world map (docs/decisions.md, "A world map"): a page of the Book showing where the town is and where the places
-  found so far lie from it, drawn from engraved stamps placed by code. A place is content; whether it is revealed is
-  view.unlocked's (its reveal unlock), so View gains nothing and no decision changes. Fits into Town map and world map
-  (its first caller: a module until a second caller or variant), the page shell (a Book page), Unlocks and Lessons.
+  The world map (docs/decisions.md, "A world map"): a tab of its own showing where the town is and where the places
+  found so far lie from it, drawn from engraved stamps placed by code, with the trips (the hands cards a revealed place
+  lists in its walks) tapped there under their place. A place is content; whether it is revealed is view.unlocked's (its
+  reveal unlock), so View gains nothing and no decision changes. Fits into Town map and world map (its first caller: a
+  module until a second caller or variant), the page shell (a tab), the card panel (which leaves walks to it), Unlocks and
+  Lessons.
   What stands where inside the town is not this section.
 
   In the chapter files:
@@ -30,9 +32,11 @@ MAP
                         places may share a reveal, so one outcome reveals them together.
       walks             optional, a list of card ids: the hands' walk cards that go to this place, in the order the map
                         lists them. Each is a card of the player's own (lane hands); its town twins go with it. Served as
-                        PlaceInfo.walks; the page lists each one the view holds under the place, with one whole walk's
-                        time at the card's speed, its inputs as its needs name them, and its odds (unknown until fought)
-                        or "no fight" (ui.map.walk_safe). A place nothing names but a walk goes to is listed by its walks.
+                        PlaceInfo.walks; once the place is revealed, the page lists each one the view holds under the place
+                        as the card itself (its tap, its bar, its needs), with one whole walk's time at the card's speed,
+                        its inputs as its needs name them, and its odds (unknown until fought) or "no fight"
+                        (ui.map.walk_safe) under it, and the Tasks page leaves the card out. A place nothing names but a
+                        walk goes to is listed by its walks.
     [place_stamps]      optional, in a later chapter: by place id, a list of {kind, after, cold} added after the stamps the
                         place already has.
     [place_walks]       optional, in a later chapter: by place id, a list of card ids added after the walks the place
@@ -74,8 +78,11 @@ MAP
   The abbey stamp: the Widman landform "Village w_ Abbey 001" (tools/mapstamps.py FOLDERS).
 
   THE CLIENT MAY:
-  - offer the Map as the Book's last page, its button worded ui.book.map, while view.unlocked holds the reveal of at
-    least one place; until then it has no button, and nothing of it is drawn or fetched.
+  - offer the Map as a tab of its own, between Rules and Book, worded ui.book.map, while view.unlocked holds the reveal of
+    at least one place; until then the tab keeps its room unseen, and nothing of it is drawn or fetched.
+  - list each hands card a revealed place lists in walks under that place, as the card itself, tapped as on the Tasks
+    page (tap_card), and leave it off the Tasks page's cards; mixes, rules and the mix editor list it as before. Which
+    cards are walks is PlaceInfo.walks alone, never a name or a text.
   - draw the sheet, north up: the town's stamp at [0, 0], in the warm ink of what is the player's own, labelled with
     the town's shown name (THE TOWN'S MIX: ui.town.title or its later label); then each revealed place's stamp at its
     cell, in the cool ink of what was found. The frame holds every revealed cell and the town with a cell of margin,
@@ -97,8 +104,9 @@ MAP
     label that finds no such spot is not drawn on the sheet.
   - list the revealed places that have a label, in content order after the town, beside the sheet on a desktop and
     under it on a phone; a tap on a row marks its place on the sheet until another row is tapped or the page is left.
-  - dot the Book's tab when a place is revealed after the first view, until the Book is opened.
-  - teach the page once, the first time its button is on show: a lesson on the button itself (ui.lesson.map_open),
+  - dot the Map's tab, while it is not open, when a place is revealed or a walk is newly listed under one after the first
+    view (as a new card dots Tasks), until it is opened; a card that arrives as a walk dots the Map's tab, never Tasks'.
+  - teach the page once, the first time its tab is on show: a lesson on the tab itself (ui.lesson.map_open),
     then on the sheet (ui.lesson.map_places); kept in the save as other lessons are.
   - load the manifest when the page is first offered; a manifest or image that fails to load leaves the sheet's
     stamps undrawn (the labels and the list stay) and is reported to /api/client-errors once.
@@ -106,10 +114,12 @@ MAP
   - draw, label or list a place view.unlocked does not reveal, or say how many places are still to find.
   - draw two stamps whose boxes cross (but an `over` and its place), or a label over a stamp or another label.
   - send anything because of the page: opening it, and tapping rows, cause no decision, advance, dry run or
-    presentation write (the lesson's own keep aside).
+    presentation write (the lesson's own keep aside, and a walk's card, whose tap is the card's own).
   - put a place's name only on hover: every label drawn is text on the sheet or in the list.
 
   Rejected, and why:
+  - The Map as the Book's last page, and every trip on the Tasks page: the owner moved the trips to the Map, and a card
+    tapped often needs a tab, not a page behind the Book. A trip shown in both places would be two ways to tap one card.
   - A map feature to switch the page on: the first revealed place already says it ("the screen arrives when it means
     something"), as the journal's first entry does the book's.
   - Pixel or fractional positions: the content would be laying out art; a coarse cell keeps placement in code and
@@ -122,7 +132,7 @@ MAP
     outcome parts, so "something reveals it" could not be checked from the content alone; an outcome there unlocks a
     feature instead.
 
-  Text keys (Content.text_entries): ui.book.map                  the Map page's button in the Book's row
+  Text keys (Content.text_entries): ui.book.map                  the Map's tab (its key named for its first home)
                                     ui.map.heading               the list of places' heading
                                     ui.lesson.map_open | ui.lesson.map_places   the map's lesson
 
@@ -133,17 +143,17 @@ MAP
      a reveal of an unknown feature; a reveal of a feature nothing unlocks; two places on one cell in one chapter;
      two on one cell across two chapters; a place at [0, 0]; an at past the reach; a label_key not in text. Control:
      the fixture without the plant loads, and a reveal of a journal entry loads.
-  3. The shipped content's places are served in content order (day nineteen's first sheet); openapi.json names
+  3. The shipped content's places are served in content order (day two's first sheet, p_ridge); openapi.json names
      PlaceInfo and the Stamp enum as components; the field-names test holds.
-  4. With no place revealed the Book has no Map button and no request goes to /assets/art/map/; once one is revealed
-     the button shows, last in the row, and the dot is on the Book's tab.
+  4. With no place revealed the Map's tab keeps its room unseen and no request goes to /assets/art/map/; once one is
+     revealed the tab shows, between Rules and Book, and a place revealed later dots it.
   5. Stamp choices are equal across two calls for one save; a place keeps its variant when another place of its kind
      is revealed; with no more places of a kind than its variants, no two share one; past that, none repeats before
      every variant has been used.
   6. Over a fixed set of sheets (a phone's and a desktop's size; neighbouring places, long labels, places at the
      reach), no two stamp boxes cross, no label box crosses a stamp box, another label or the sheet's edge, and each
      stamp lies inside the sheet; a label with no spot is left off the sheet while its place is still listed.
-  7. The map's lesson starts on the Map button's first showing, walks its two steps, is kept in the save, and never
+  7. The map's lesson starts on the Map tab's first showing, walks its two steps, is kept in the save, and never
      returns once kept.
   8. Renders at 390x844 and 3840x2160 of a fixture with places revealed, looked at (headless-render), repeated with
      the browser set to prefer light (the game's one dark theme) and not differing; no name is reachable only by
@@ -162,4 +172,8 @@ MAP
   12. A stamps or place_stamps or town_stamps entry's `cold` is served as given (false when absent); the page draws a
       cold entry in the dimmed ink and an entry without it in the ink as before, for a place and for the town. Render at
       390x844 of a fixture holding a cold place and a town changed by a stamp, looked at.
+  13. A hands card a revealed place lists is on the Map under its place and not on the Tasks page, and on the Tasks page
+      until its place is revealed; its tap there sends the card's own tap_card; a walk newly listed, or a card arriving
+      as one, dots the Map's tab and never Tasks'; opening the Map clears it. Renders of the Map tab and the Tasks page
+      at 390x844 and 3840x2160 with a walk listed, looked at.
 
