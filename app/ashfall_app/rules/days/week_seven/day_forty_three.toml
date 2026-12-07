@@ -298,6 +298,17 @@ l_b30_5 = "story"
 l_camp_23 = "level"
 
 [text]
+j_w1_first = "the wind dropped. fog in the low ground by dawn. in the yard, in the quiet, the drum turned"
+j_w1_catchup = "the wind dropped and the fog came"
+j_w1_late = "the far hill's steam lay flat under the fog"
+j_fish_again_first = "fog on the warm water. pale fish came up and hung in it"
+j_fish_again_catchup = "fish in the warm water"
+j_w2_first = "lucy said at the fire what nobody had said: the stone things never touched me. she sent walkers down with lamps and rope, so i'd find my way back"
+j_w2_catchup = "lucy sent walkers down with lamps and rope"
+j_w2_late = "lucy wants a lamp on every stake, with rope between"
+j_w3_first = "the end lamp is set square inside the gallery, still lit"
+j_w3_catchup = "lamped the way into the gallery"
+
 store_still_refill_left = "the season's hour"
 action_still_back = "The air going still"
 store_rime_end_left = "the still hour"
@@ -334,3 +345,37 @@ j_b30_catchup = "i walked to the gallery's end"
 j_b30_late = "a lamp line runs to the gallery's end"
 e_chamber_title = "Past the lamps"
 n_chamber_1 = "a low door with a mark cut over it. inside, a cot and a cup. by the cot, marks scratched in groups, the last group short"
+
+
+[[subjects]]
+id = "s_w1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w1" }
+mark = "water"
+first = { keys = ["j_w1_first"] }
+catchup = { keys = ["j_w1_catchup"] }
+late = { keys = ["j_w1_late"] }
+
+[[subjects]]
+id = "s_fish_again"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_fish_again" }
+mark = "water"
+first = { keys = ["j_fish_again_first"] }
+catchup = { keys = ["j_fish_again_catchup"] }
+
+[[subjects]]
+id = "s_w2"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w2" }
+first = { keys = ["j_w2_first"] }
+catchup = { keys = ["j_w2_catchup"] }
+late = { keys = ["j_w2_late"] }
+
+[[subjects]]
+id = "s_w3"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_w3" }
+first = { keys = ["j_w3_first"] }
+catchup = { keys = ["j_w3_catchup"] }
+

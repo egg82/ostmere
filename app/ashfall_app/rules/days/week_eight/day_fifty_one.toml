@@ -617,6 +617,20 @@ l_camp_25 = "level"
 l_book_24 = "story"
 
 [text]
+j_v4_first = "{n43} tied my knot without looking. the children watched her hands"
+j_v4_catchup = "{n43} tied my knot"
+j_bread_first = "{n44} told how his wife slapped each loaf to hear it. the carriers made him tell it twice"
+j_bread_catchup = "{n44} told about his wife's bread"
+j_camp_half_first = "lucy says someone sleeps at the camp from now on"
+j_camp_half_catchup = "someone sleeps at the camp now"
+j_v6_first = "men with ash on their faces came round the half-built camp in the dark. bare footprints all round it by morning"
+j_v7_first = "a boy from the Warm came up to the camp with word from the elder. the elder trades only with one of the Hold's people. the boy pointed at me"
+j_v7_catchup = "the elder sent a boy to the camp"
+j_camp_oven_first = "built a clay oven at the camp. it smokes"
+j_camp_oven_catchup = "built the camp oven"
+j_book_24_first = "{n13} shook the ash out of the blanket before folding it"
+j_book_24_catchup = "{n13} shook out the blanket"
+
 store_knot_clock = "Hours since the knot"
 action_knot_clock = "Hours since the knot"
 l_v4 = "{n43} ties your knot without looking. the children watch her hands."
@@ -698,3 +712,55 @@ j_b35_catchup = "the elder dealt with me, at the elder's price"
 j_b35_late = "the Warm trade with me, and nobody else"
 j_n44_first = "{n44} came up the road behind the carts, and carries for the camp"
 j_n44_catchup = "{n44} carries for the camp"
+
+
+[[subjects]]
+id = "s_v4"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v4" }
+first = { keys = ["j_v4_first"] }
+catchup = { keys = ["j_v4_catchup"] }
+
+[[subjects]]
+id = "s_bread"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bread" }
+first = { keys = ["j_bread_first"] }
+catchup = { keys = ["j_bread_catchup"] }
+
+[[subjects]]
+id = "s_camp_half"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_camp_half" }
+first = { keys = ["j_camp_half_first"] }
+catchup = { keys = ["j_camp_half_catchup"] }
+
+[[subjects]]
+id = "s_v6"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v6" }
+mark = "mud"
+first = { keys = ["j_v6_first"] }
+
+[[subjects]]
+id = "s_v7"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v7" }
+first = { keys = ["j_v7_first"] }
+catchup = { keys = ["j_v7_catchup"] }
+
+[[subjects]]
+id = "s_camp_oven"
+kind = "routine"
+source = { source_kind = "card", id = "camp_oven" }
+mark = "soot"
+first = { keys = ["j_camp_oven_first"] }
+catchup = { keys = ["j_camp_oven_catchup"] }
+
+[[subjects]]
+id = "s_book_24"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_24" }
+first = { keys = ["j_book_24_first"] }
+catchup = { keys = ["j_book_24_catchup"] }
+
