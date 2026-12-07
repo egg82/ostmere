@@ -579,6 +579,19 @@ label_key = "feature_t_mourner_step"
 [[features]]
 id = "pack_called"
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_track"
+stamp = "crossing"
+at = [3, 2]
+reveal = { unlock_kind = "card", id = "clear_track" }
+label_key = "place_track"
+walks = ["clear_track"]
+
+[place_walks]
+p_warm_patch = ["net_moths", "dust_line"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -717,6 +730,7 @@ j_b23_catchup = "the pack came into the yard and went again, all of them"
 j_b23_late = "the pack keeps off the yard now"
 l_book_5 = "{n13}'s book: a man played. i knew it."
 l_book_6 = "{n13}'s book: nobody here plays anything."
+place_track = "The track"
 
 
 [[subjects]]

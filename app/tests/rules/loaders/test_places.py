@@ -192,11 +192,12 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
         ("p_far_hills", Stamp.RANGE, "r2_open", None),
         ("p_ashwood", Stamp.FOREST, "ashwood", "place_ashwood"), ("p_square_hill", Stamp.HILL_VILLAGE, "square_hill_seen", None),
         ("p_warm_patch", Stamp.FORT, "post_shown", "place_warm_patch"), ("p_far_snares", Stamp.TREE, "far_snares", "place_far_snares"),
-        ("p_house", Stamp.FORT, "hill_walked", "place_house"),
+        ("p_track", Stamp.CROSSING, "clear_track", "place_track"), ("p_house", Stamp.FORT, "hill_walked", "place_house"),
         *((p, Stamp.VILLAGE, "house_woken", None) for p in ("p_mark_ridge", "p_mark_west", "p_ring_north", "p_ring_east",
                                                              "p_ring_south", "p_ring_west")),
         ("p_marker_hill", Stamp.CROSSING, "marker_found", "place_marker_hill"),
         ("p_far_steam", Stamp.MOUNTAIN, "far_steam_found", None),
+        ("p_galleries", Stamp.MOUNTAIN, "walk_seams", "place_galleries"),
         ("p_mining_camp", Stamp.FORT, "camp_built", "place_mining_camp"),
         ("p_causeway", Stamp.CROSSING, "far_side", "place_causeway")]
     over = {p.place: (p.over, p.labelled_after.id if p.labelled_after else None) for p in places if p.over or p.labelled_after}
@@ -211,10 +212,15 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
                      "p_warm_stream": ["dig_clay", "hunt_deer", "cut_steps", "fog_fish", "show_fish", "steam_hole"],
                      "p_scrub": ["hunt_wolf", "hunt_bear"],
                      "p_old_road": ["mark_road", "shovel_road", "cut_road", "cut_over", "sit_road_end"],
-                     "p_warm_patch": ["follow_marks", "go_wallow", "post", "hunt_boar", "post_door", "first_run", "run_cart"],
-                     "p_far_snares": ["far_snares"],
-                     "p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill"], "p_house": ["walk_seams", "walk_deep"],
-                     "p_marker_hill": ["walk_marker"], "p_far_steam": ["walk_steam"]}
+                     "p_warm_patch": ["follow_marks", "go_wallow", "post", "hunt_boar", "post_door", "first_run", "run_cart",
+                                      "net_moths", "dust_line", "post_roof", "bank_post", "warm_post", "carry_irons", "post_wall"],
+                     "p_far_snares": ["far_snares"], "p_track": ["clear_track", "drag_elk"],
+                     "p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill", "waystation", "wake_ward", "hill_stakes"],
+                     "p_house": ["open_ward", "lift", "wake_lift", "lift_bell", "pit_cover"],
+                     "p_marker_hill": ["walk_marker"], "p_far_steam": ["walk_steam"],
+                     "p_galleries": ["walk_seams", "dig_ore", "hang_torch", "into_gallery", "lamp_way", "go_in_alone", "deep_rope",
+                                     "walk_deep", "fire_shaft"],
+                     "p_mining_camp": ["quarry", "go_to_elder", "camp_oven", "trade_warm", "light_camp", "hang_cloths"]}
 
 
 def test_the_spec_names_the_maps_components():

@@ -690,6 +690,9 @@ id = "fog_call"
 [[features]]
 id = "week_seven_end"
 
+[place_walks]
+p_warm_patch = ["warm_post", "carry_irons", "post_wall"]
+
 # ---------- text ----------
 
 [beat_lines]

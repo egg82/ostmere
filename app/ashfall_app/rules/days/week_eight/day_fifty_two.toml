@@ -645,6 +645,11 @@ id = "dig_done"
 [[features]]
 id = "layers_seen"
 
+# ---------- the map ----------
+
+[place_walks]
+p_mining_camp = ["hang_cloths"]
+
 # ---------- text ----------
 
 [beat_lines]
