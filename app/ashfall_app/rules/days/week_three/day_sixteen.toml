@@ -843,6 +843,20 @@ text_key = "aim_road"
 after = { unlock_kind = "feature", id = "road_marked" }
 until = { unlock_kind = "feature", id = "road_laid" }
 
+# ---------- the map ----------
+
+[place_walks]
+p_ridge = ["take_child"]
+p_warm_stream = ["cut_steps"]
+
+[[places]]
+id = "p_old_road"
+stamp = "crossing"
+at = [2, 1]
+reveal = { unlock_kind = "card", id = "mark_road" }
+label_key = "place_old_road"
+walks = ["mark_road", "shovel_road", "cut_road"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -1026,6 +1040,7 @@ j_road_again_1 = "more of the road"
 j_road_again_2 = "the road. shovelled, laid stones, shovelled"
 j_road_again_3 = "on the road till dark. ash in everything"
 j_road_catchup = "worked on the road"
+place_old_road = "The old road"
 
 
 [[subjects]]

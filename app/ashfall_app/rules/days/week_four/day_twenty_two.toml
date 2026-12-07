@@ -652,6 +652,11 @@ id = "stranger_home"
 id = "t_still_step"
 label_key = "feature_t_still_step"
 
+# ---------- the map ----------
+
+[place_walks]
+p_warm_stream = ["fog_fish"]
+
 # ---------- text ----------
 
 [beat_lines]

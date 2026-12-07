@@ -681,6 +681,17 @@ id = "aim_after"
 text_key = "aim_after"
 after = { unlock_kind = "feature", id = "cart_news" }
 
+# ---------- the map ----------
+
+# The trips that go out from the town (api/contract/town/map.txt, "MAP"): each is walked on the Map, under its place.
+[[places]]
+id = "p_ridge"
+stamp = "mountain"
+at = [0, 2]
+reveal = { unlock_kind = "card", id = "walk_ridge" }
+label_key = "place_ridge"
+walks = ["walk_ridge"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -844,6 +855,7 @@ n_day_b4 = "lucy's cart wasn't on the ridge. after that she stopped looking that
 j_b4_went_catchup = "went up the ridge for lucy's cart. it was gone"
 j_b4_went_late = "drag marks off the edge where the cart stood. wolf prints all through the marks"
 j_b4_she_catchup = "lucy went up for the cart herself. came back with nothing"
+place_ridge = "The ridge"
 # ---------- end of lines ----------
 
 

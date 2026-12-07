@@ -65,7 +65,7 @@ export const LESSON_KEYS = {
   journalCreatures: "ui.journal.creatures",
   journalPlaces: "ui.journal.places",
   journalDay: "ui.journal.day", // a day's heading on a days page: "Day {n}"
-  bookMap: "ui.book.map",   // the Map page's button in the Book's row
+  bookMap: "ui.book.map",   // the Map tab's label (the key keeps its first home's name)
   mapHeading: "ui.map.heading",   // the heading of the list of places beside the map
   mapWalkSafe: "ui.map.walk_safe",   // a walk to a place that has no fight on it, where a fight's odds would be
   lessonMapOpen: "ui.lesson.map_open",   // the Map's button: places found go on it

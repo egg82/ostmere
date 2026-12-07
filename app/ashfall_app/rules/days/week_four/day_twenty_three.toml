@@ -521,6 +521,7 @@ stamp = "fort"
 at = [2, 4]
 reveal = { unlock_kind = "feature", id = "post_shown" }
 label_key = "place_warm_patch"
+walks = ["follow_marks", "go_wallow", "post"]
 
 # ---------- aims ----------
 
@@ -569,6 +570,9 @@ id = "book_given"
 
 [[features]]
 id = "kept"
+
+[place_walks]
+p_warm_stream = ["show_fish"]
 
 # ---------- text ----------
 

@@ -372,6 +372,7 @@ id = "outpost"
 
 [place_walks]
 p_square_hill = ["walk_hill"]
+p_warm_patch = ["first_run", "run_cart"]
 
 # ---------- text ----------
 

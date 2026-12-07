@@ -187,9 +187,12 @@ def test_a_later_walk_for_an_unknown_place_fails_the_load_naming_the_key(tmp_pat
 def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset: ShippedRuleset):
     places = shipped_ruleset.make_game(shipped_ruleset.opening, shipped_ruleset.rs).content().places
     assert [(p.place, p.stamp, p.reveal.id, p.label_key) for p in places] == [
-        ("p_ridge", Stamp.MOUNTAIN, "r2_open", "place_ridge"), ("p_far_hills", Stamp.RANGE, "r2_open", None),
+        ("p_ridge", Stamp.MOUNTAIN, "walk_ridge", "place_ridge"), ("p_warm_stream", Stamp.CROSSING, "dig_clay", "place_warm_stream"),
+        ("p_scrub", Stamp.TREE, "hunt_wolf", "place_scrub"), ("p_old_road", Stamp.CROSSING, "mark_road", "place_old_road"),
+        ("p_far_hills", Stamp.RANGE, "r2_open", None),
         ("p_ashwood", Stamp.FOREST, "ashwood", "place_ashwood"), ("p_square_hill", Stamp.HILL_VILLAGE, "square_hill_seen", None),
-        ("p_warm_patch", Stamp.FORT, "post_shown", "place_warm_patch"), ("p_house", Stamp.FORT, "hill_walked", "place_house"),
+        ("p_warm_patch", Stamp.FORT, "post_shown", "place_warm_patch"), ("p_far_snares", Stamp.TREE, "far_snares", "place_far_snares"),
+        ("p_house", Stamp.FORT, "hill_walked", "place_house"),
         *((p, Stamp.VILLAGE, "house_woken", None) for p in ("p_mark_ridge", "p_mark_west", "p_ring_north", "p_ring_east",
                                                              "p_ring_south", "p_ring_west")),
         ("p_marker_hill", Stamp.CROSSING, "marker_found", "place_marker_hill"),
@@ -204,7 +207,13 @@ def test_the_shipped_content_serves_its_places_in_content_order(shipped_ruleset:
     town = shipped_ruleset.make_game(shipped_ruleset.opening, shipped_ruleset.rs).content().town_stamps
     assert [(c.kind, c.after.id, c.cold) for c in town] == [(Stamp.ABBEY, "script_read", False)]
     walks = {p.place: p.walks for p in places if p.walks}
-    assert walks == {"p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill"], "p_house": ["walk_seams", "walk_deep"],
+    assert walks == {"p_ridge": ["walk_ridge", "take_child"],
+                     "p_warm_stream": ["dig_clay", "hunt_deer", "cut_steps", "fog_fish", "show_fish", "steam_hole"],
+                     "p_scrub": ["hunt_wolf", "hunt_bear"],
+                     "p_old_road": ["mark_road", "shovel_road", "cut_road", "cut_over", "sit_road_end"],
+                     "p_warm_patch": ["follow_marks", "go_wallow", "post", "hunt_boar", "post_door", "first_run", "run_cart"],
+                     "p_far_snares": ["far_snares"],
+                     "p_ashwood": ["walk_ashwood"], "p_square_hill": ["walk_hill"], "p_house": ["walk_seams", "walk_deep"],
                      "p_marker_hill": ["walk_marker"], "p_far_steam": ["walk_steam"]}
 
 

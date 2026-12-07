@@ -1151,6 +1151,16 @@ keys = ["mention_went_few_1", "mention_went_few_2", "mention_went_few_3", "menti
 at_least = 5
 keys = ["mention_went_many_1", "mention_went_many_2", "mention_went_many_3", "mention_went_many_4", "mention_went_many_5", "mention_went_many_6"]
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_warm_stream"
+stamp = "crossing"
+at = [1, -2]
+reveal = { unlock_kind = "card", id = "dig_clay" }
+label_key = "place_warm_stream"
+walks = ["dig_clay"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -1469,6 +1479,7 @@ j_n2_catchup = "{n2} came, and stayed"
 j_n2_late = "{n2} went to work before anyone told him. lucy looked at him once and that was all"
 j_b5_first = "banked the new hearth. the ash melted back from it all round. warm ground under us, a faint red in the cracks. nobody fetched wood after that"
 j_b5_catchup = "banked the new hearth. the ground was warm round it"
+place_warm_stream = "The warm stream"
 # ---------- end of lines ----------
 
 

@@ -575,6 +575,16 @@ id = "aim_keep"
 text_key = "aim_keep"
 after = { unlock_kind = "feature", id = "wolves" }
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_scrub"
+stamp = "tree"
+at = [-2, 1]
+reveal = { unlock_kind = "card", id = "hunt_wolf" }
+label_key = "place_scrub"
+walks = ["hunt_wolf"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -738,4 +748,5 @@ n_ground_2 = "banked the fire on the warm ground. the coals last there like nowh
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b7_catchup = "wolves round the edge of the light all night"
 j_b7_late = "left out the worst of it. while we all faced out, the rack behind us went bare to the poles"
+place_scrub = "The scrub"
 # ---------- end of lines ----------
