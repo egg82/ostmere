@@ -1,12 +1,12 @@
 chapter twentytwo: 7 visits on typical
-   V92 gap   3.1 h  spend 122  decide  1
-   V93 gap   9.2 h  spend 80  decide  0  [wait, 10 lines]
-   V94 gap   4.2 h  spend 81  decide  1  [wait, 1 lines]
-   V95 gap   3.2 h  spend 81  decide  0  [wait, 2 lines]
-   V96 gap   9.2 h  spend 68  decide  1  [wait, 4 lines]
-   V97 gap   4.1 h  spend 68  decide  0
+   V92 gap   3.2 h  spend 68  decide  2
+   V93 gap   9.2 h  spend 145  decide  0
+   V94 gap   4.1 h  spend 81  decide  0  [wait, 1 lines]
+   V95 gap   3.2 h  spend 135  decide  0
+   V96 gap   9.2 h  spend 68  decide  2  [wait, 2 lines]
+   V97 gap   4.1 h  spend 119  decide  0
    V98 gap   3.2 h  spend 55  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 5 returns, spend 407, decide 2; 8h+: 2 returns, spend 148, decide 1
-  after a new card: V92 walk_ashwood decide 1 0; V94 fog_fish decide 1 0; V95 wash_meat decide 0 1; V97 keep_count decide 0 0; first 2 visits after one: 7 visits, decide 3 (0.43 a visit); every visit: 7 visits, decide 3 (0.43 a visit)
-  cap loss at the end, away 8 h: charwood 100%, damp_wood 1%, dry_wood 65%, fungus 0%, roots 85%, stones 48%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 100%, damp_wood 1%, dry_wood 65%, fungus 0%, roots 85%, stones 48%, windbreak 100%, wraps_sewn 100%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 5 returns, spend 458, decide 2; 8h+: 2 returns, spend 213, decide 2
+  after a new card: V92 walk_ashwood decide 2 0; V94 fog_fish decide 0 0; V95 wash_meat decide 0 2; V97 keep_count decide 0 0; first 2 visits after one: 7 visits, decide 4 (0.57 a visit); every visit: 7 visits, decide 4 (0.57 a visit)
+  cap loss at the end, away 8 h: charwood 100%, damp_wood 2%, dry_wood 65%, fungus 0%, roots 89%, stones 65%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 100%, damp_wood 2%, dry_wood 65%, fungus 0%, roots 89%, stones 65%, windbreak 100%, wraps_sewn 100%

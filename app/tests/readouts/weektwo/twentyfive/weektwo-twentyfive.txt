@@ -1,14 +1,14 @@
 chapter twentyfive: 9 visits on typical
-  V106 gap   4.2 h  spend 86  decide  0  [wait, 5 lines]
-  V107 gap   3.1 h  spend 85  decide  1  [wait, 1 lines]
-  V108 gap   9.2 h  spend 42  decide  3
+  V106 gap   4.2 h  spend 55  decide  0
+  V107 gap   3.1 h  spend 99  decide  1  [wait, 1 lines]
+  V108 gap   9.1 h  spend 97  decide  1
   V109 gap   4.2 h  spend 42  decide  1  [wait, 2 lines]
-  V110 gap   3.2 h  spend 41  decide  0  [wait, 4 lines]
-  V111 gap   9.2 h  spend 42  decide  2
-  V112 gap   4.2 h  spend 55  decide  0  [wait, 3 lines]
-  V113 gap   3.2 h  spend 122  decide  2  [wait, 4 lines]
-  V114 gap   9.2 h  spend 54  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 431, decide 4; 8h+: 3 returns, spend 138, decide 5
-  after a new card: V108 dig_midden, hunt_boar decide 3 1; V110 pull_wall decide 0 2; V111 post_door decide 2 0; V112 steam_hole decide 0 2; first 2 visits after one: 6 visits, decide 8 (1.33 a visit); every visit: 9 visits, decide 9 (1.00 a visit)
-  cap loss at the end, away 8 h: cleared 34%, dry_wood 56%, roots 96%, stakes 100%, stones 67%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 23%, cleared 78%, damp_wood 0%, dry_wood 56%, roots 96%, stakes 100%, stones 68%, windbreak 100%, wraps_sewn 100%
+  V110 gap   3.2 h  spend 86  decide  0
+  V111 gap   9.2 h  spend 74  decide  2  [wait, 3 lines]
+  V112 gap   4.2 h  spend 109  decide  0
+  V113 gap   3.2 h  spend 55  decide  2  [wait, 6 lines]
+  V114 gap   9.2 h  spend 55  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 446, decide 4; 8h+: 3 returns, spend 226, decide 3
+  after a new card: V108 dig_midden, hunt_boar decide 1 1; V110 pull_wall decide 0 2; V111 post_door decide 2 0; V112 steam_hole decide 0 2; first 2 visits after one: 6 visits, decide 6 (1.00 a visit); every visit: 9 visits, decide 7 (0.78 a visit)
+  cap loss at the end, away 8 h: dry_wood 51%, roots 91%, stakes 100%, stones 57%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 23%, cleared 30%, damp_wood 0%, dry_wood 51%, roots 91%, stakes 100%, stones 57%, windbreak 100%, wraps_sewn 100%

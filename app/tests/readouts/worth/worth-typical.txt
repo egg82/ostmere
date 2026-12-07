@@ -9,46 +9,46 @@
           tuner moments 2: ask 1, goal landed 2
   day  4  visits 4  keeper: +0.1h 2%  +0.1h 4%  +0.3h 21%  +8.0h 30%
           tuner moments 1: goal landed 1, set grew 1
-  day  5  visits 5  keeper: +10.3h 41%  +10.0h 46%  +9.3h 63%  +8.5h 68%  +11.5h 30%
-          tuner moments 3: ask 1, card 2, chore 1, goal landed 1, mix edited 1, set grew 1, skill 1
-  day  6  visits 3  keeper: +72.6h 77%  +35.3h 55%  +35.2h 57%
-          tuner moments 2: ask 1, card 1, goal landed 2, set grew 1
-  day  7  visits 5  keeper: +31.5h 59%  +29.6h 60%  +33.7h 61%  +25.7h 67%  +29.2h 68%
-          tuner moments 5: card 2, goal landed 2, mix edited 1, set grew 4
-  day  8  visits 4  keeper: +25.2h 72%  +35.7h 47%  +33.2h 48%  +31.3h 45%
-          tuner moments 2: card 1, chore 1, goal landed 1, set grew 1
-  day  9  visits 5  keeper: +32.2h 26%  +16.1h 27%  +15.4h 27%  +21.6h 33%  +18.6h 36%
-          tuner moments 3: ask 2, card 1, chore 1, goal landed 2, mix edited 1, set grew 1
-  day 10  visits 4  keeper: +18.8h 36%  +11.7h 26%  +11.7h 29%  +13.6h 30%
-          tuner moments 2: ask 1, goal landed 1, mix edited 1, set grew 2
-  day 11  visits 4  keeper: +11.9h 38%  +33.7h 42%  +65.0h 43%  +33.5h 49%
-          tuner moments 2: ask 2, card 1, goal landed 1, set grew 1
-  day 12  visits 5  keeper: +34.7h 50%  +17.9h 35%  +25.0h 54%  +90.3h 70%  +68.6h 65%
-          tuner moments 3: ask 2, card 2, mix edited 3, set grew 3
-  day 13  visits 4  keeper: +85.6h 74%  +146.8h 60%  +146.2h 60%  +288.8h 77%
+  day  5  visits 5  keeper: +10.3h 41%  +10.0h 46%  +7.8h 59%  +21.4h 77%  +116.6h 78%
+          tuner moments 3: ask 1, card 2, chore 1, goal landed 1, mix edited 2, set grew 1, skill 1
+  day  6  visits 3  keeper: +140.1h 84%  +129.3h 79%  +128.9h 80%
+          tuner moments 2: ask 1, card 1, goal landed 1, set grew 1
+  day  7  visits 5  keeper: +127.0h 83%  +125.2h 84%  +124.2h 85%  +121.2h 88%  +170.8h 92%
+          tuner moments 4: card 1, goal landed 2, set grew 3
+  day  8  visits 4  keeper: +108.4h 69%  +107.4h 72%  +104.8h 73%  +85.0h 60%
+          tuner moments 3: card 2, chore 1, goal landed 3, mix edited 1, set grew 1
+  day  9  visits 5  keeper: +25.4h 23%  +84.6h 65%  +77.1h 64%  +71.9h 67%  +69.7h 67%
+          tuner moments 2: ask 1, mix edited 1, set grew 2
+  day 10  visits 4  keeper: +69.7h 69%  +73.3h 67%  +73.3h 69%  +62.2h 71%
+          tuner moments 1: ask 1, set grew 1
+  day 11  visits 4  keeper: +45.0h 48%  +39.3h 51%  +47.3h 42%  +46.2h 58%
+          tuner moments 1: ask 1, goal landed 1
+  day 12  visits 5  keeper: +28.6h 46%  +29.2h 49%  +52.2h 63%  +74.1h 69%  +73.8h 70%
+          tuner moments 2: ask 2, card 2, goal landed 1, mix edited 1, set grew 2
+  day 13  visits 4  keeper: +138.2h 59%  +136.4h 59%  +345.0h 79%  +92.4h 52%
+          tuner moments 2: ask 2, card 1, goal landed 1, mix edited 1, set grew 1
+  day 14  visits 5  keeper: +91.5h 53%  +89.9h 53%  +69.0h 42%  +52.6h 50%  +103.4h 50%
+          tuner moments 3: ask 1, card 2, goal landed 1, mix edited 1, set grew 1
+  day 15  visits 3  keeper: +99.4h 53%  +59.6h 58%  +43.4h 50%
           tuner moments 1: goal landed 1
-  day 14  visits 5  keeper: +285.0h 77%  +105.4h 56%  +47.7h 33%  +48.3h 45%  +95.0h 46%
-          tuner moments 2: ask 1, card 1, goal landed 1, mix edited 2, set grew 2
-  day 15  visits 3  keeper: +114.1h 53%  +56.2h 54%  +55.6h 55%
-          tuner moments 0
-  day 16  visits 4  keeper: +41.0h 50%  +40.3h 51%  +39.8h 52%  +192.8h 78%
+  day 16  visits 4  keeper: +41.1h 53%  +38.9h 53%  +39.5h 55%  +62.3h 60%
           tuner moments 1: ask 1, set grew 1
   worth by route, percent by decile (threshold 25%)
-    keeper                     n=67: 1 18 27 33 42 48 53 56 63 69 78
-    tuner                      n=67: 0 3 6 8 16 33 60 85 96 100 100
-    fresh (control: little)    n=67: 0 1 2 4 11 38 89 96 100 100 100
+    keeper                     n=67: 1 18 41 50 53 58 63 67 71 79 92
+    tuner                      n=67: 0 3 6 8 15 25 57 79 88 100 100
+    fresh (control: little)    n=67: 0 1 3 5 8 42 83 95 100 100 100
     once (control: a lot)      n=67: 0 36 46 100 100 100 100 100 100 100 100
   fresh's worth by cause, percent by decile
-    no cause                   n= 7: 0 0 0 1 1 1 2 2 3 3 5
-    a cause                    n=60: 0 2 3 8 23 60 93 100 100 100 100
+    no cause                   n= 9: 0 0 0 0 1 2 3 5 5 6 7
+    a cause                    n=58: 0 3 5 8 38 60 93 100 100 100 100
   kept rates come true over the absence after (XP gained / XP the rates promised), by decile
-    0.00 0.55 0.69 0.76 0.79 0.85 0.87 0.90 0.92 1.00 1.83
+    0.00 0.58 0.69 0.75 0.84 0.85 0.89 0.90 0.92 0.95 1.79
   moments per visit (opening = to B3 seen)
     opening   0 of  2 = 0.00   opening 0.00
-    week 1   18 of 29 = 0.62   opening 0.00
-    week 2   15 of 31 = 0.48   opening 0.00
-    week 3    1 of  7 = 0.14   opening 0.00
-  longest stretch with no moment: day 13.84 to 15.74 (1.90 d)
+    week 1   17 of 29 = 0.59   opening 0.00
+    week 2   14 of 31 = 0.45   opening 0.00
+    week 3    2 of  7 = 0.29   opening 0.00
+  longest stretch with no moment: day 2.77 to 3.98 (1.21 d)
   per visit (* tuner takes the best setup)
   visit   day  goals  best    keeper       tuner        fresh        once         came  causes
   V1     0.02     0       -  -            -            -            -                -   
@@ -71,52 +71,52 @@
   V18    3.98     2   18.6h  +8.0h 30%    +9.0h 33%    never        +6.9h 27%     0.84  *goal landed,set grew
   V19    4.16     2   14.8h  +10.3h 41%   +1.3h 8%     +1.3h 8%     +5.2h 26%     1.00   card,skill,mix edited
   V20    4.29     2   11.9h  +10.0h 46%   +2.2h 15%    +1.0h 8%     +3.6h 23%     0.79   card,ask
-  V21    4.67     2    5.4h  +9.3h 63%    +4.0h 43%    +2.6h 32%    +4.1h 43%     0.52  *ask
-  V22    4.85     3    4.0h  +8.5h 68%    never        never        never         0.72  *card,set grew
-  V23    4.98     3   27.3h  +11.5h 30%   +79.4h 74%   +79.4h 74%   never         0.86  *goal landed,card,skill,chore,mix edited
-  V24    5.37     5   22.0h  +72.6h 77%   never        never        never         0.77  *goal landed,card,ask,set grew
-  V25    5.54     4   29.3h  +35.3h 55%   +489.1h 94%  +489.1h 94%  never         0.84  *goal landed
-  V26    5.68     4   26.6h  +35.2h 57%   +1.3h 5%     +1.3h 5%     never         0.95   
-  V27    6.06     4   21.7h  +31.5h 59%   never        never        never         0.88  *goal landed,set grew
-  V28    6.23     4   19.9h  +29.6h 60%   never        never        never         0.77  *set grew
-  V29    6.37     5   21.7h  +33.7h 61%   never        never        never         1.08  *set grew
-  V30    6.75     4   12.9h  +25.7h 67%   +33.4h 72%   +33.4h 72%   never         0.85  *goal landed,card
-  V31    6.93     5   13.8h  +29.2h 68%   never        never        never         0.79  *card,mix edited,set grew
-  V32    7.06     5    9.6h  +25.2h 72%   +1.5h 13%    +1.5h 13%    never         0.94   card,mix edited
-  V33    7.44     5   40.3h  +35.7h 47%   +201.9h 83%  +436.0h 92%  never         0.71  *goal landed,card,chore
-  V34    7.62     3   35.6h  +33.2h 48%   +1.4h 4%     +1.4h 4%     never         0.87   card,ask
-  V35    7.75     5   38.8h  +31.3h 45%   +288.4h 88%  never        never         0.83  *set grew
-  V36    8.13     5   92.8h  +32.2h 26%   +2255.2h 96% +2255.2h 96% never         1.83  *goal landed,card,ask,chore
-  V37    8.31     5   42.6h  +16.1h 27%   +0.8h 2%     +0.8h 2%     never         0.55   card
-  V38    8.44     6   41.6h  +15.4h 27%   never        never        never         0.88  *set grew
-  V39    8.82     5   43.7h  +21.6h 33%   +359.5h 89%  +359.5h 89%  never         0.97  *goal landed,ask,mix edited
-  V40    9.00     4   33.5h  +18.6h 36%   +1.0h 3%     +1.0h 3%     never         0.89   ask
-  V41    9.13     5   32.9h  +18.8h 36%   +361.8h 92%  never        never         0.76  *mix edited,set grew
-  V42    9.52     6   33.0h  +11.7h 26%   never        never        never         0.92  *goal landed,ask,set grew
-  V43    9.69     6   29.1h  +11.7h 29%   +0.9h 3%     +0.9h 3%     never         0.74   
-  V44    9.82     6   31.6h  +13.6h 30%   +1.7h 5%     +0.6h 2%     never         0.96   ask
-  V45   10.21     5   19.0h  +11.9h 38%   +3.8h 16%    +2.4h 11%    never         0.79   ask
-  V46   10.38     5   45.6h  +33.7h 42%   +124.5h 73%  +883.2h 95%  never         0.91  *goal landed,card,ask
-  V47   10.52     6   87.8h  +65.0h 43%   never        never        never         1.62  *ask,set grew
-  V48   10.90     5   35.5h  +33.5h 49%   +3.1h 8%     +3.1h 8%     never         0.52   ask
-  V49   11.08     5   34.7h  +34.7h 50%   +4.1h 11%    +0.8h 2%     never         0.87   card,ask
-  V50   11.21     6   33.2h  +17.9h 35%   +193.6h 85%  never        never         0.78  *card,ask,mix edited,set grew
-  V51   11.59     3   21.0h  +25.0h 54%   +3.6h 15%    +3.6h 15%    never         0.66   card,ask,mix edited
-  V52   11.77     5   38.1h  +90.3h 70%   +285.3h 88%  never        never         0.90  *card,mix edited,set grew
-  V53   11.90     6   37.3h  +68.6h 65%   never        never        never         0.88  *ask,mix edited,set grew
-  V54   12.28     6   29.8h  +85.6h 74%   +4.6h 13%    +4.6h 13%    never         0.87   card,ask
-  V55   12.46     6   97.7h  +146.8h 60%  +689.7h 88%  +2383.6h 96% never         0.88  *goal landed
-  V56   12.59     6   95.5h  +146.2h 60%  +0.0h 0%     +0.0h 0%     never         0.91   ask
-  V57   12.98     5   88.4h  +288.8h 77%  +3.8h 4%     +3.8h 4%     never         0.92   ask
-  V58   13.15     5   85.3h  +285.0h 77%  +5.2h 6%     +0.0h 0%     never         0.87   mix edited
-  V59   13.28     5   84.1h  +105.4h 56%  +5.1h 6%     +0.0h 0%     never         0.92   card
-  V60   13.67     5   98.7h  +47.7h 33%   +204.5h 67%  never        never         0.75  *goal landed,ask,mix edited,set grew
-  V61   13.84     6   58.1h  +48.3h 45%   never        never        never         0.86  *card,mix edited,set grew
-  V62   13.97     6  112.3h  +95.0h 46%   +0.5h 0%     +0.5h 0%     never         1.51   
-  V63   14.36     5  100.8h  +114.1h 53%  +4.4h 4%     +3.7h 3%     never         1.62   card,ask,mix edited
-  V64   14.53     5   47.8h  +56.2h 54%   +3.1h 6%     +0.8h 2%     never         0.71   card,chore
-  V65   14.67     4   46.1h  +55.6h 55%   +3.7h 7%     +0.6h 1%     never         0.76   
-  V66   15.05     5   41.7h  +41.0h 50%   +8.0h 16%    never        never         0.74   card,ask,mix edited,set grew
-  V67   15.23     5   39.3h  +40.3h 51%   +3.1h 7%     +0.6h 1%     never         0.90   
-  V68   15.36     4   37.0h  +39.8h 52%   +3.1h 8%     +0.7h 2%     never         0.83   
-  V69   15.74     5   55.9h  +192.8h 78%  never        never        never            -  *ask,set grew
+  V21    4.67     2    5.4h  +7.8h 59%    +3.8h 41%    +2.4h 31%    +3.9h 41%     0.52  *ask
+  V22    4.85     3    6.4h  +21.4h 77%   never        never        never         0.94  *card,mix edited,set grew
+  V23    4.98     3   33.8h  +116.6h 78%  +128.2h 79%  +128.2h 79%  never         0.85  *goal landed,card,skill,chore,mix edited
+  V24    5.37     5   27.6h  +140.1h 84%  never        never        never         0.88  *card,ask,set grew
+  V25    5.54     4   34.7h  +129.3h 79%  +1193.4h 97% +1193.4h 97% never         0.85  *goal landed
+  V26    5.67     4   32.4h  +128.9h 80%  +1.7h 5%     +1.7h 5%     never         0.94   
+  V27    6.06     4   25.6h  +127.0h 83%  never        never        never         0.88  *goal landed,set grew
+  V28    6.23     4   23.7h  +125.2h 84%  never        never        never         0.77  *set grew
+  V29    6.37     5   22.2h  +124.2h 85%  never        never        never         0.92  *set grew
+  V30    6.75     5   16.8h  +121.2h 88%  +39.5h 70%   +39.5h 70%   never         0.85  *goal landed,card
+  V31    6.93     5   15.3h  +170.8h 92%  +4.0h 21%    +4.0h 21%    never         0.75   card,mix edited
+  V32    7.06     5   49.3h  +108.4h 69%  +195.4h 80%  +853.2h 95%  never         0.95  *goal landed,card,mix edited
+  V33    7.44     5   41.7h  +107.4h 72%  +243.5h 85%  +243.5h 85%  never         0.69  *goal landed,card,chore
+  V34    7.62     4   38.8h  +104.8h 73%  +1.9h 5%     +1.9h 5%     never         0.89   card,ask,mix edited
+  V35    7.75     5   55.7h  +85.0h 60%   +306.9h 85%  never        never         0.84  *goal landed,set grew
+  V36    8.13     4   87.6h  +25.4h 23%   +3.4h 4%     +3.4h 4%     never         1.79   card,ask,chore
+  V37    8.31     5   44.6h  +84.6h 65%   +6.5h 13%    never        never         0.45   card,set grew
+  V38    8.44     6   43.6h  +77.1h 64%   never        never        never         0.89  *mix edited,set grew
+  V39    8.82     4   35.2h  +71.9h 67%   +5.2h 13%    +5.2h 13%    never         0.85   ask,mix edited
+  V40    9.00     5   33.9h  +69.7h 67%   +155.2h 82%  never        never         0.90  *ask,set grew
+  V41    9.13     4   30.9h  +69.7h 69%   +2.0h 6%     +2.0h 6%     never         0.83   
+  V42    9.52     6   36.0h  +73.3h 67%   never        never        never         0.91  *ask,set grew
+  V43    9.69     6   32.3h  +73.3h 69%   +2.4h 7%     +2.4h 7%     never         0.90   
+  V44    9.83     6   25.1h  +62.2h 71%   +3.6h 13%    +1.5h 6%     never         0.83   ask
+  V45   10.21     6   48.7h  +45.0h 48%   +164.5h 77%  +316.7h 87%  never         0.91  *goal landed,ask
+  V46   10.38     5   37.2h  +39.3h 51%   +1.6h 4%     +1.6h 4%     never         0.67   card,ask
+  V47   10.52     4   64.8h  +47.3h 42%   +4.5h 7%     +2.0h 3%     never         1.45   ask
+  V48   10.90     5   33.2h  +46.2h 58%   +7.1h 18%    never        never         0.58   ask,set grew
+  V49   11.08     6   33.0h  +28.6h 46%   +135.4h 80%  never        never         0.82  *card,ask,set grew
+  V50   11.21     5   30.0h  +29.2h 49%   +1.6h 5%     +1.6h 5%     never         0.70   card,ask
+  V51   11.59     5   30.9h  +52.2h 63%   +296.1h 91%  never        never         0.70  *goal landed,card,ask,mix edited,set grew
+  V52   11.77     5   33.8h  +74.1h 69%   +1.1h 3%     +1.1h 3%     never         0.94   card,mix edited
+  V53   11.90     5   31.1h  +73.8h 70%   +2.6h 8%     +1.5h 5%     never         0.92   ask
+  V54   12.28     5   94.6h  +138.2h 59%  +696.5h 88%  +1449.8h 94% never         0.85  *goal landed,card,ask
+  V55   12.46     5   92.9h  +136.4h 59%  +0.0h 0%     +0.0h 0%     never         0.93   
+  V56   12.59     6   91.8h  +345.0h 79%  never        never        never         0.84  *ask,mix edited,set grew
+  V57   12.98     5   85.4h  +92.4h 52%   +1.1h 1%     +1.1h 1%     never         0.90   ask,mix edited
+  V58   13.15     5   82.6h  +91.5h 53%   +2.2h 3%     +0.7h 1%     never         0.90   
+  V59   13.28     6   81.3h  +89.9h 53%   +364.0h 82%  never        never         0.91  *card,set grew
+  V60   13.67     6   93.9h  +69.0h 42%   +1867.3h 95% +1867.3h 95% never         0.90  *goal landed,ask
+  V61   13.84     6   52.8h  +52.6h 50%   +38.0h 42%   +38.0h 42%   never         0.86  *card,mix edited
+  V62   13.97     6  102.0h  +103.4h 50%  +0.5h 0%     +0.5h 0%     never         1.49   
+  V63   14.36     4   89.8h  +99.4h 53%   +5.8h 6%     +4.9h 5%     never         1.44   card,ask,mix edited
+  V64   14.53     5   43.4h  +59.6h 58%   +2.9h 6%     never        never         0.71   card,chore,set grew
+  V65   14.67     5   43.3h  +43.4h 50%   +59.7h 58%   +211.5h 83%  never         0.73  *goal landed
+  V66   15.05     5   36.4h  +41.1h 53%   +2.4h 6%     +2.4h 6%     never         0.74   card,ask,mix edited
+  V67   15.23     5   34.2h  +38.9h 53%   +2.5h 7%     +0.7h 2%     never         0.89   
+  V68   15.36     4   31.9h  +39.5h 55%   +3.3h 9%     +0.9h 3%     never         0.87   
+  V69   15.74     5   40.8h  +62.3h 60%   never        never        never            -  *ask,set grew

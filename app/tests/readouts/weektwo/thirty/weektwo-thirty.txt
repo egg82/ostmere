@@ -1,12 +1,12 @@
 chapter thirty: 7 visits on typical
-  V126 gap   9.2 h  spend 43  decide  2  [wait, 4 lines]
+  V126 gap   9.2 h  spend 70  decide  2
   V127 gap   4.2 h  spend 55  decide  0  [wait, 3 lines]
-  V128 gap   3.2 h  spend 30  decide  0  [wait, 4 lines]
+  V128 gap   3.2 h  spend 29  decide  0  [wait, 4 lines]
   V129 gap   9.2 h  spend 29  decide  0  [wait, 4 lines]
   V130 gap   4.2 h  spend 30  decide  1
   V131 gap   3.2 h  spend 30  decide  0  [wait, 0 lines]
-  V132 gap   9.2 h  spend 31  decide  2  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 145, decide 1; 8h+: 3 returns, spend 103, decide 4
-  after a new card: V126 first_run, run_cart, walk_hill decide 2 0; V127 clear_track decide 0 0; V128 dust_line, net_moths decide 0 0; V129 comb_pelts decide 0 1; V130 call_pack decide 1 0; V132 iron_latch, jump_pack, ward_gate decide 2; first 2 visits after one: 7 visits, decide 5 (0.71 a visit); every visit: 7 visits, decide 5 (0.71 a visit)
-  cap loss at the end, away 8 h: charwood 3%, cleared 100%, roots 98%, stakes 92%, stones 58%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 79%, cleared 100%, roots 98%, stakes 97%, stones 58%, windbreak 100%, wraps_sewn 100%
+  V132 gap   9.2 h  spend 30  decide  3  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 144, decide 1; 8h+: 3 returns, spend 129, decide 5
+  after a new card: V126 first_run, run_cart, walk_hill decide 2 0; V127 clear_track decide 0 0; V128 dust_line, net_moths decide 0 0; V129 comb_pelts decide 0 1; V130 call_pack decide 1 0; V132 iron_latch, jump_pack, ward_gate decide 3; first 2 visits after one: 7 visits, decide 6 (0.86 a visit); every visit: 7 visits, decide 6 (0.86 a visit)
+  cap loss at the end, away 8 h: charwood 11%, cleared 100%, roots 98%, stakes 92%, stones 57%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 78%, cleared 100%, damp_wood 0%, roots 98%, stakes 97%, stones 58%, windbreak 100%, wraps_sewn 100%

@@ -1,16 +1,16 @@
 chapter thirtyone: 11 visits on typical
-  V132 gap   9.2 h  spend 31  decide  2  [wait, 9 lines]
-  V133 gap   4.2 h  spend 29  decide  1  [wait, 7 lines]
-  V134 gap   3.2 h  spend 30  decide  2  [wait, 8 lines]
-  V135 gap   9.2 h  spend 29  decide  2
-  V136 gap   4.2 h  spend 30  decide  0  [wait, 4 lines]
-  V137 gap   3.2 h  spend 30  decide  0  [wait, 3 lines]
+  V132 gap   9.2 h  spend 30  decide  3
+  V133 gap   4.2 h  spend 29  decide  1  [wait, 9 lines]
+  V134 gap   3.2 h  spend 30  decide  1  [wait, 5 lines]
+  V135 gap   9.2 h  spend 30  decide  2
+  V136 gap   4.2 h  spend 29  decide  0
+  V137 gap   3.2 h  spend 17  decide  0  [wait, 3 lines]
   V138 gap   9.2 h  spend 29  decide  2
-  V139 gap   4.2 h  spend 29  decide  0
+  V139 gap   4.2 h  spend 75  decide  0
   V140 gap   3.2 h  spend 18  decide  0  [wait, 0 lines]
-  V141 gap   9.2 h  spend 29  decide  1  [wait, 4 lines]
+  V141 gap   9.2 h  spend 30  decide  1  [wait, 4 lines]
   V142 gap   4.2 h  spend 30  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 7 returns, spend 196, decide 3; 8h+: 4 returns, spend 118, decide 7
-  after a new card: V132 iron_latch, jump_pack, ward_gate decide 2 1; V133 post_roof decide 1 2; V134 waystation decide 2 2; V136 drag_elk decide 0 0; V139 new_pins decide 0 0; V141 wake_ward decide 1 0; first 2 visits after one: 10 visits, decide 8 (0.80 a visit); every visit: 11 visits, decide 10 (0.91 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 100%, cleared 100%, roots 98%, stakes 100%, stones 53%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 100%, cleared 100%, roots 97%, stakes 100%, stones 55%, windbreak 100%, wraps_sewn 100%
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 7 returns, spend 228, decide 2; 8h+: 4 returns, spend 119, decide 8
+  after a new card: V132 iron_latch, jump_pack, ward_gate decide 3 1; V133 post_roof, waystation decide 1 1; V136 drag_elk decide 0 0; V139 new_pins decide 0 0; V141 wake_ward decide 1 0; first 2 visits after one: 9 visits, decide 6 (0.67 a visit); every visit: 11 visits, decide 10 (0.91 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 100%, cleared 100%, roots 98%, stakes 100%, stones 55%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 100%, cleared 100%, roots 98%, stakes 100%, stones 57%, windbreak 100%, wraps_sewn 100%
