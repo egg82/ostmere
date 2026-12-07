@@ -1,12 +1,12 @@
-the opening ends at 10.8m; dead gap dead_gap_habit_s = 180s
-opening  +-0.18h (20:00)   10.8m   53 notable, first 0s
-    at +s: 0=card 0=chip 0=chip 26=card 37=card 52=card 52=card 52=feature 67=card 101=skill 139=card 139=card 139=card 173=feature 182 182 237=feature 274=level 293=level 306=action 306=card 306=chip 306=feature 306=order_card 315 381=level 397=card 397=card 397=card 397=feature 397=skill 406 420=action 420=card 420=card 420=order_card 420=skill 431 456=card 487 491 502=card 508 532=level 548=level 567=card 567=feature 603=feature 622=level 648=beat:H1 648=card 648=card 648=feature
+the opening ends at 10.9m; dead gap dead_gap_habit_s = 180s
+opening  +-0.18h (20:00)   10.9m   53 notable, first 0s
+    at +s: 0=card 0=chip 0=chip 26=card 37=card 52=card 52=card 52=feature 67=card 101=skill 139=card 139=card 139=card 173=feature 182 182 237=feature 274=level 293=level 306=action 306=card 306=chip 306=feature 306=order_card 315 381=level 397=card 397=card 397=card 397=feature 397=skill 406 420=action 420=card 420=card 420=order_card 420=skill 432 452=card 493 497 508=card 514 536=level 553=level 572=card 572=feature 608=feature 627=level 653=beat:H1 653=card 653=card 653=feature
 V1       +0.00h (20:10)    0.3m    7 notable, first 0s
     at +s: 0=beat:H1 0=card 0=card 0=feature 13 17 20
     leave +0.01h (20:11): payoff named: card screen_fire in 145m, full damp_wood in 4m, full stones in 3m, full wattle in 145m, level scavenging in 4m, level woodcutting in 2m, level foraging in 56m; story question open: C-promise-16
 V2       +3.10h (23:16)    3.0m   29 notable, first 0s
-    at +s: 0=beat:H2 0=card 0=card 0=feature 0=feature 0=level 0=level 0=level 0=level 0=level 49=beat:H3 49=card 67=action 67=beat:H4 67=card 82=action 97=action 108=beat:H5 108=card 108=card 108=card 119 139=feature 175=card 175=feature 175=feature 175=order_card 175=skill 183
-    leave +3.15h (23:19): payoff named: card lay_to_dry in 1m, card smoke_catch in 78m, card screen_fire in 104m, full damp_wood in 2m, full stones in 6m, full wattle in 104m, level scavenging in 49m, level woodcutting in 46m, level foraging in 145m; story question open: C-promise-16
+    at +s: 0=beat:H2 0=card 0=card 0=feature 0=feature 0=level 0=level 0=level 0=level 0=level 49=beat:H3 49=card 67=action 67=beat:H4 67=card 81=action 96=action 107=beat:H5 107=card 107=card 107=card 119 139=feature 175=card 175=feature 175=feature 175=order_card 175=skill 183
+    leave +3.15h (23:19): payoff named: card lay_to_dry in 1m, card smoke_catch in 78m, card screen_fire in 104m, full damp_wood in 2m, full stones in 6m, full wattle in 104m, level scavenging in 49m, level woodcutting in 46m, level foraging in 144m; story question open: C-promise-16
 V3       +4.93h (01:06)    1.8m    9 notable, first 0s
     at +s: 0=action 0=beat:H6 0=card 0=level 0=level 18=control 22 25 49=feature
     leave +4.96h (01:08): payoff named: card smoke_catch in 49m, card screen_fire in 141m, full damp_wood in 0m, full stones in 2m, full wattle in 141m, level scavenging in 77m, level woodcutting in 63m, level foraging in 30m; story question open: C-promise-16
@@ -27,6 +27,6 @@ day 1: {'fixed': 4, 'earned': 6}
   +7.32h (03:30) earned  stage:screen_fire#3
   +7.47h (03:38) earned  action:n1_eating card:give_stool card:n1_cut card:n1_forage card:n1_gather card:n1_scavenge card:n1_weave_wattle feature:n1 retired:n1_gather
 FLAG only fixed-time unlocks and stages land: 2 moments, +0.05h (20:13) to +1.00h (21:10)
-views stating no aim: 0 of 210
+views stating no aim: 0 of 211
 mechanics drawn in the first 5 minutes: ['mix']
 leaves naming only a speed level []
