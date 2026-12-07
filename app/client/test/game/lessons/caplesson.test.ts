@@ -9,6 +9,7 @@ import { fixtureStep } from "../../../fixtures/steps";
 import type { Decision, Order, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { Keeps } from "../../../src/game/account/keeps";
+import { CAP_SOON_S } from "../../../src/game/hands/caphint";
 import { CAP_RULE, FIRST_MIX, FIRST_RULE } from "../../../src/game/lessons/lessons";
 import { Screen } from "../../../src/ui/screen";
 import { keepsOf, NEW_FLAT } from "../../kept";
@@ -89,6 +90,24 @@ const wood = catalog.storeLabel("wood");
   expect("and runs what the player picked", JSON.stringify(r.decided).includes('"tend"'), true);
 }
 
+{  // a rule the player makes another way than the walk's pick (the other test of the store) still ends the lesson at Add: it does not come back
+  const r = rig(full.view, keepsOf(RULES_OPEN));
+  r.frame(); r.frame();
+  r.tap(".lesson-next"); r.frame();
+  r.tap('.tabs [data-tab="rules"]');
+  r.tap(".rules .rules-new");
+  r.tap(".cond .cond-more");
+  r.tap('.cond .cond-store[data-store="wood"]');
+  r.tap(".cond .cond-fold");
+  expect("control: the walk waits on reaches", r.note(), text("ui.lesson.cap_reaches", { store: wood }));
+  r.tap('.cond .cond-test[data-test="below"]');
+  r.tap('.cond .cond-task[data-card="tend"]');
+  r.tap(".cond-actions .primary");
+  expect("a rule was sent", r.decided.some((d) => d.kind === "set_orders"), true);
+  expect("the lesson is done and kept", r.keeps.lessonKept(CAP_RULE) && r.keeps.lessonDone(CAP_RULE), true);
+  expect("no note is left", r.note(), "");
+}
+
 {  // before writing rules is open (no rule of theirs seen on and off): no mark, no lesson
   const r = rig(full.view, keepsOf({ ...NEW_FLAT, lessons: [FIRST_MIX, FIRST_RULE] }));
   r.frame(); r.frame();
@@ -149,4 +168,21 @@ const wood = catalog.storeLabel("wood");
   r.tap(".lesson-next");
   r.frame();
   expect("and walks on to the Rules tab", r.note(), text("ui.lesson.cap_rules"));
+}
+
+{  // before the loss: a store the running mix fills within the window starts the lesson, in its own words
+  const raw = full.view;
+  const wood0 = raw.ledger.find((l) => l.store === "wood")!;
+  const soon: View = {
+    ...raw, ledger: raw.ledger.map((l) => (l.store === "wood" ? { ...l, segment: { ...l.segment, start_value: l.cap - 1, rate: 0 } } : l)),
+    forecast: { ...raw.forecast!, fills: [{ store: "wood", at: raw.at + CAP_SOON_S }] },
+  };
+  const r = rig(soon, keepsOf(RULES_OPEN));
+  r.frame(); r.frame();
+  expect("control: the fixture's wood is at its cap", wood0.segment.start_value, wood0.cap);
+  expect("the line carries the trigger before it is full", r.line()?.dataset.soon, "1");
+  expect("the lesson starts with the fills-soon line", r.note(), text("ui.lesson.cap_soon", { store: wood }));
+  const later = rig({ ...soon, forecast: { ...soon.forecast!, fills: [{ store: "wood", at: raw.at + CAP_SOON_S + 1 }] } }, keepsOf(RULES_OPEN));
+  later.frame(); later.frame();
+  expect("past the window: no trigger", later.line(), null);
 }

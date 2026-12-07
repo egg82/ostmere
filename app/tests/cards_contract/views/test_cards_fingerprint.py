@@ -18,17 +18,17 @@ DAY_S = 86_400
 PROBES = (mul(LaneSpeed(HANDS), 7000, "probe"), add(RateRef(G, FlowKind.MAKE, X), -2500, "probe"))
 RUNS = 3   # a half day on the save, then an eighth under each probe
 RECORDED = {   # per save, the fingerprint of each run
-    0: ('c19593cd8f94aae1', 'e44e9d18beed5008', 'd8e9d98f44e56fa8'),
-    1: ('3da950967bee3916', 'ffdf4ca21b98cdf2', '7a85581caf018f0b'),
-    2: ('731d960b8b092451', '66740cd6ca0e8dca', 'f7a7284b51467d93'),
-    3: ('7811ac8d0886865b', '17d70dd2c227d528', '097933c0557d3378'),
-    4: ('0b4d1df999c32672', '8a9ae6cdd417bb1b', 'fd2c0891ac1813df'),
-    5: ('bfa7051ac6185c16', '8d29f1751d82a29a', '0589038dbe9c5733'),
-    6: ('2edfd28b6b7d7232', 'd9b3f37e442f927a', 'ea553058917abb9e'),
-    7: ('973ee2653da0a6a2', 'e26612d5b8b6ca64', 'fade856527198acf'),
-    8: ('ff6a1d34ec2855cd', '1ea0b6546003bb26', '0c2abcd3fd8f1db5'),
-    9: ('fd3def5fc46c7775', '8e14c7739407c026', '7ad87f8706b3e179'),
-    10: ('3f01ae5cb0fc914b', '1207277541df14e6', '33144602d965af5c'),
+    0: ('ae30f7799b83e894', '7cebe53055497bb9', '475d939b34895794'),
+    1: ('1e95fa804e2f7f4f', '2cca982bb2ca7c6f', '4fcec330c127a6db'),
+    2: ('6e53862825d66d77', '53b10f8b4fbc311d', 'd8c4b8b835f78754'),
+    3: ('9e58cd55a1a2466d', '3ed2fa72d93c575b', '426151160a5a2428'),
+    4: ('e3e01e3679c3c4e2', '3b6aef376c7218eb', '2045b1ad101bd79e'),
+    5: ('983e218b5837bd5d', 'c6bac4a48529ea1f', 'ab2523622b9f7af2'),
+    6: ('26a0ea8b0ab71a92', '72e09de238b9692e', '203bf61b6bae01fc'),
+    7: ('bfd4880d205d7d37', 'be7f4d33160bf315', '1459e60d659ccabb'),
+    8: ('1336063d33890fd5', '3c4e373e21871343', '977873617e9e9ade'),
+    9: ('0ec0582381819e90', '2fee104ffaa77a9e', '6e1483ef85facec5'),
+    10: ('72d42fcb26ce4716', '09fba5763bbaf7ac', '8a18474113a40ae5'),
 }
 
 

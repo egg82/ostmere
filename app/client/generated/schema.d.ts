@@ -852,6 +852,8 @@ export interface components {
             label_key: string;
             /** Upside Key */
             upside_key: string | null;
+            /** Stage Key */
+            stage_key: string | null;
             /** Variant Of */
             variant_of: string | null;
             /** Change Bp */
@@ -970,6 +972,11 @@ export interface components {
              * @default []
              */
             rules: components["schemas"]["RuleChange"][];
+            /**
+             * Full
+             * @default []
+             */
+            full: components["schemas"]["FullSpell"][];
         };
         /** ChipInfo */
         ChipInfo: {
@@ -1338,6 +1345,15 @@ export interface components {
             at: number;
         };
         /**
+         * FullSpell
+         * @description A store the running mix feeds that sat full while the player was away, and for how many seconds.
+         */
+        FullSpell: {
+            id: components["schemas"]["Id"];
+            /** Seconds */
+            seconds: number;
+        };
+        /**
          * Games
          * @description The account's saves (contract/account/games-on-one-account.txt, "Games on one account").
          */
@@ -1586,6 +1602,8 @@ export interface components {
             starved: boolean;
             /** Cap */
             cap: number;
+            /** Resumes At */
+            resumes_at?: number | null;
         };
         /**
          * LessonEnd
@@ -1796,7 +1814,8 @@ export interface components {
          *     Drawn short while the sample is below quantity; whether the card is ready is still its blocker's to say. gate: drawn
          *     in its place while set, the store unnamed (contract/, "Cards"); makers: the cards and standing actions in play
          *     that make the store; spent: drawn as used up, set while short, nothing in play can make the store again and every
-         *     trigger that grants it has fired.
+         *     trigger that grants it has fired; resume: quantity is the level a dry-paused card starts again at, above what it
+         *     takes, so it reads as that and not as a cost.
          */
         Need: {
             /** Store */
@@ -1809,6 +1828,8 @@ export interface components {
             makers: string[];
             /** Spent */
             spent: boolean;
+            /** Resume */
+            resume: boolean;
         };
         /** NewSave */
         NewSave: {

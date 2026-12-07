@@ -1,14 +1,13 @@
 // The mix editor (docs/design/opening-screen/mixes.md, "The mix editor"): a name, Save, the split bar, then what the edit
-// does: live totals for what it changes (editortotals.ts) and the goals it moves (goaltimes.ts), so a drag of the bar
-// shows its effect without scrolling; one row per entry with what it does at its share; the cards that can join, folded
-// behind one "+ Add" that stays open until tapped again, as cards to tap or drag in; Save as new and Delete at the foot. Save commits and never changes which mix runs (game/mixes/mix.ts); ✕ leaves without a
-// change. A card joins with a real share (an equal slice from the others) and leaves by its ✕ or by being dragged off
-// the bar.
+// does: live totals (editortotals.ts) and the goals it moves (goaltimes.ts); one row per entry with what it does at its
+// share and a Remove; the cards that can join, folded behind one "+ Add"; Save as new and Delete at the foot. Save commits
+// and never changes which mix runs (game/mixes/mix.ts); ✕ closes, keeping unsaved edits as a draft (editordrafts.ts).
+// A card joins with a real share (an equal slice from the others) and leaves by Remove or by being dragged off the bar.
 // The "after" numbers are the engine's own: the edit is sent as a dry run (Actions.dryRun) and its view read, never
 // kept, so the page computes no rate; an edit still holding a retired or completed card is previewed without it, as
 // Save will need it gone. Rates are facts: nothing here says balanced, efficient or better.
 import type { Condition, Decision, Mix, View } from "../../api/types";
-import { cardShares, dropComponent, holdsCard, joinCard, mixesFull, runningMix, saveDecisions, withShares } from "../../game/mixes/mix";
+import { dropComponent, holdsCard, holdsGoneCard, joinCard, mixesFull, runningMix, saveDecisions, withoutGone, withShares } from "../../game/mixes/mix";
 import { freeName, repointRule } from "../../game/rules/orders";
 import { queueFull, queueStint } from "../../game/mixes/queue";
 import { UI } from "../../game/page/text";
@@ -17,6 +16,7 @@ import type { NewMarks } from "../../game/lessons/marks";
 import { segmentSpecs } from "../hands/hands";
 import type { PartContext } from "../part";
 import { deleteParts } from "./editordelete";
+import { Drafts, taskName } from "./editordrafts";
 import { AddFold } from "./editoradds";
 import { entryRows } from "./editorrows";
 import { afterHead, totalsRows } from "./editortotals";
@@ -48,6 +48,9 @@ export class MixEditor {
   private forRule: number | null = null;
   private local: Mix | null = null;
   private asking = false;
+  /** The player has typed a name: the one the tasks would give is no longer written over it. */
+  private named = true;
+  private readonly drafts = new Drafts();
   private readonly preview = new MixPreview(
     () => this.previewDecisions(), (ds) => this.ctx.actions.dryRun(ds), (after) => this.previewed(after),
   );
@@ -68,16 +71,18 @@ export class MixEditor {
     });
     this.adds = new AddFold(catalog, this.marks, () => this.bar.root, (card) => this.join(card));
     const label = el("label", "editor-label");
-    label.append(el("span", "", text.get(UI.name)), this.nameInput);
-    this.nameInput.maxLength = 40;
-    this.nameInput.addEventListener("input", () => { this.drawButtons(); this.preview.schedule(); });
+    const pencil = el("span", "editor-name-mark", "✎");
+    pencil.setAttribute("aria-hidden", "true");
+    label.append(el("span", "", text.get(UI.name)), this.nameInput, pencil);
+    Object.assign(this.nameInput, { maxLength: 40, placeholder: text.get(UI.newMix) });
+    this.nameInput.addEventListener("input", () => { this.named = true; this.drawButtons(); this.preview.schedule(); });
     for (const [b, key] of [[this.save, UI.save], [this.saveNew, UI.saveNew]] as const) {
       b.type = "button";
       setText(b, text.get(key));
     }
     this.save.addEventListener("click", () => this.commit(false));
     this.saveNew.addEventListener("click", () => this.commit(true));
-    const close = el("button", "editor-close", "✕");
+    const close = el("button", "editor-close", "✕");   // leaves the edit as a draft; the rows' Remove takes a task out
     close.type = "button";
     close.setAttribute("aria-label", text.get(UI.close));
     close.addEventListener("click", () => this.close());
@@ -99,10 +104,12 @@ export class MixEditor {
     if (mix) this.openOn(view, mix, mix.id, null);
   }
 
-  /** Opens on a mix with no cards and a name no saved mix has; Save waits for a card. With `forRule`, saving points
-   * that rule at the new mix instead of running it. */
+  /** Opens on a mix with no cards; Save waits for a card. The first mix is named as the game names it; a later one takes its
+   * name from its tasks until the player names it. With `forRule`, saving points that rule at the new mix instead of running it. */
   showNew(view: View, forRule: number | null = null): void {
-    this.openOn(view, { id: freeName(view, this.ctx.catalog.text.get(view.mixes.length === 0 ? UI.defaultMix : UI.newMix)), components: [] }, null, forRule);
+    const first = view.mixes.length === 0;
+    this.openOn(view, { id: first ? freeName(view, this.ctx.catalog.text.get(UI.defaultMix)) : "", components: [] }, null, forRule);
+    this.named = first;
   }
 
   private openOn(view: View, mix: Mix, from: string | null, forRule: number | null): void {
@@ -110,8 +117,9 @@ export class MixEditor {
     this.from = from;
     this.forRule = forRule;
     this.preview.reset();
-    this.local = structuredClone(mix);
-    this.nameInput.value = mix.id;
+    this.local = structuredClone(from === null ? mix : this.drafts.restore(mix));
+    this.nameInput.value = this.local.id;
+    this.named = true;
     this.asking = this.picking = false;
     this.adds.reset();
     this.after = view;
@@ -120,7 +128,11 @@ export class MixEditor {
     this.preview.schedule();
   }
 
+  /** Leaves the editor. A saved mix with unsaved edits keeps them as a draft (reopening Edit restores it); Save and Delete
+   * drop the draft first (`discard`). */
   close(): void {
+    const { local, from } = this;
+    if (local && from !== null) this.drafts.keep(from, { ...local, id: this.nameInput.value.trim() || local.id }, this.view?.mixes.find((m) => m.id === from));
     this.root.hidden = true;
     this.preview.reset();
     this.local = null;
@@ -128,11 +140,17 @@ export class MixEditor {
     this.closed();
   }
 
+  /** Drops the draft and the edit with it, so the close that follows keeps nothing. */
+  private discard(): void {
+    if (this.from !== null) this.drafts.drop(this.from);
+    this.local = null;
+  }
+
   /** A new view while open: the "now" column and the cards that can join follow it; the edit stays as it is. */
   update(view: View): void {
     this.view = view;
     if (!this.open || !this.local) return;
-    if (this.from !== null && !view.mixes.some((m) => m.id === this.from)) { this.close(); return; }   // deleted
+    if (this.from !== null && !view.mixes.some((m) => m.id === this.from)) { this.discard(); this.close(); return; }   // deleted
     this.draw();
     this.preview.schedule();   // the after must be of this view's instant (contract/wire/endpoints.txt, dry-run), not the last one's
   }
@@ -149,6 +167,7 @@ export class MixEditor {
     this.marks.clear(card);
     tapFeedback();
     this.local = joinCard(this.local, card, this.ctx.catalog.content.scales.bp);
+    this.nameFromTasks();
     this.draw();
     this.preview.schedule();
   }
@@ -157,8 +176,16 @@ export class MixEditor {
     if (!this.local || this.local.components.length < 2) return;
     tapFeedback();
     this.local = dropComponent(this.local, i, this.ctx.catalog.content.scales.bp);
+    this.nameFromTasks();
     this.draw();
     this.preview.schedule();
+  }
+
+  /** While the player has not named a new mix, its name is its tasks, in order ("Forage + Cut wood"), made free of the saved mixes' names. */
+  private nameFromTasks(): void {
+    const { local, view } = this;
+    if (this.named || !local || !view) return;
+    this.nameInput.value = taskName(view, segmentSpecs(this.ctx, local, view).map((s) => s.label), this.nameInput.maxLength);
   }
 
   private edited(): Mix | null {
@@ -168,25 +195,7 @@ export class MixEditor {
 
   /** The edit holds a card no longer in play (retired or completed): it must leave before the mix can run again. */
   private holdsGone(): boolean {
-    const view = this.view;
-    return !!this.local && !!view && cardShares(this.local).some((c) => this.gone(view, c.card));
-  }
-
-  private gone(view: View, card: string): boolean {
-    return !view.cards.some((v) => v.card === card);
-  }
-
-  /** The edit as Save will have to send it: without the cards no longer in play, their shares back to the rest. */
-  private runnable(mix: Mix, view: View): Mix | null {
-    let out = mix;
-    for (let i = out.components.length - 1; i >= 0; i--) {
-      const c = out.components[i];
-      if (c?.kind === "card_share" && this.gone(view, c.card)) {
-        if (out.components.length < 2) return null;
-        out = dropComponent(out, i, this.ctx.catalog.content.scales.bp);
-      }
-    }
-    return out;
+    return !!this.local && !!this.view && holdsGoneCard(this.local, this.view);
   }
 
   private commit(asNew: boolean): void {
@@ -198,6 +207,7 @@ export class MixEditor {
       ? [{ kind: "save_mix" as const, mix }, repointRule(view, this.forRule, mix.id)]
       : saveDecisions(view, mix, this.from, asNew);
     for (const d of decisions) this.ctx.actions.decide(d);
+    this.discard();
     this.close();
   }
 
@@ -210,6 +220,7 @@ export class MixEditor {
     const saved = view.mixes.find((m) => m.id === mix.id);
     const decisions = saved && JSON.stringify(saved) === JSON.stringify(mix) ? [] : saveDecisions(view, mix, this.from, false);
     for (const d of [...decisions, queueStint(view, mix.id, until)]) this.ctx.actions.decide(d);
+    this.discard();
     this.close();
   }
 
@@ -217,7 +228,7 @@ export class MixEditor {
   private previewDecisions(): Decision[] | null {
     const view = this.view;
     const edited = this.edited();
-    const mix = edited && view ? this.runnable(edited, view) : null;
+    const mix = edited && view ? withoutGone(edited, view, this.ctx.catalog.content.scales.bp) : null;
     if (!view || !mix || mix.components.length === 0 || !this.open) return null;
     const runs = mix.id === view.running_mix_id || mix.id === view.active_mix_id;   // the same rule as saveDecisions' switch
     return runs ? [{ kind: "save_mix", mix }] : [{ kind: "save_mix", mix }, { kind: "switch_mix", mix_id: mix.id }];
@@ -284,6 +295,6 @@ export class MixEditor {
   private drawDelete(): void {
     const { view, from } = this;
     const ask = (on: boolean): void => { this.asking = on; this.drawDelete(); };
-    this.danger.replaceChildren(...(view && from !== null ? deleteParts(this.ctx, view, from, this.asking, ask, () => this.close()) : []));
+    this.danger.replaceChildren(...(view && from !== null ? deleteParts(this.ctx, view, from, this.asking, ask, () => { this.discard(); this.close(); }) : []));
   }
 }

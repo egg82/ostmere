@@ -6,9 +6,9 @@ whose top shows the strip.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ Name [ Main                    ]   Save  ✕   │
+│ Name [ Main                  ✎ ]   Save  ✕   │
 │                                              │
-│ [ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓|▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ] │  drag dividers; drag a segment off, or tap ✕ on its row
+│ [ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓|▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ] │  drag dividers; drag a segment off, or tap Remove on its row
 │ ■ Woodcutting 60%  ■ Scavenge 40%            │  the legend, following a drag
 │                                              │
 │ per minute        now   →   after            │  live, before Save; and the goal rows, right under the
@@ -16,9 +16,9 @@ whose top shows the strip.
 │ stones           +5.0   →   +4.0             │
 │ Run until…                                   │
 │                                              │
-│ Woodcutting   60%   damp wood +9/min     ✕   │  each entry shows what it does at its share
-│ Scavenge      40%   stones +4/min        ✕   │
-│ Gather (retired) ~~struck~~                ✕ │  a retired card, shown until removed
+│ Woodcutting   60%   damp wood +9/min Remove  │  each entry shows what it does at its share
+│ Scavenge      40%   stones +4/min    Remove  │
+│ Gather (retired) ~~struck~~          Remove  │  a retired card, shown until removed
 │                                              │
 │ + Add                                        │  one control: opens the cards that can join, in place
 │ ┌────────┐ ┌────────┐ ┌────────┐             │  tap or drag in; joins with a real share
@@ -31,7 +31,9 @@ whose top shows the strip.
 
 - The **before → after** totals update while a divider moves, before anything is committed. They list only the stores
   the edit changes, and are not drawn until it changes something; for a mix that Save will not run, the second column
-  reads `if run`. `Save` commits; `✕` leaves without a change.
+  reads `if run`. `Save` commits; `✕` closes the editor, and
+  a mix closed with unsaved edits keeps them as a draft that the next `Edit` restores (no question asked). A row's
+  control is the labelled `Remove`, never a second ✕; a retired card's is marked.
 - **`+ Add` is folded** so the editor does not grow with every unlocked card. A tap opens the cards that can join in
   place and a second tap closes it; picking a card leaves it open, so several can join in a row. It opens by itself
   when a lesson's step points at a card inside it, and a new card's dot shows on `+ Add` while it is closed.
@@ -44,7 +46,9 @@ whose top shows the strip.
   `Save` and `✕` as a group; the name field shrinks first, and on a phone the group wraps as one. `Save as new` sits at
   the foot, left of `Delete mix`, when editing a saved mix; it keeps the original and is off while the name is empty or
   already a saved mix's.
-- `New mix` opens the editor with no cards and a pre-filled name no saved mix has. `Save` stays off until a card has
+- `New mix` opens the editor with no cards and no name; until the player types one, the name is its tasks in order
+  (`Forage + Cut wood`, made free of the saved mixes' names), and the field wears a pencil so it reads as editable. The first
+  mix keeps the game's own name. Rules get no names: a rule reads by its condition. `Save` stays off until a card has
   been added and the name is free; saving creates the mix.
 - A typed name never reaches another mix. `Save` is off for another saved mix's name (it would overwrite that mix) and
   for a name beginning as the game's own mixes do (`limits.reserved_mix_prefix`), and one line under the name says

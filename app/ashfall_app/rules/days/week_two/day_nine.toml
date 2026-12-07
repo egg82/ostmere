@@ -53,6 +53,7 @@ site = { layer = "gap_ring" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_gap_fire"
+stage_key = "c_gap_fire_stage"
 upside_key = "up_gap_fire"
 work_s = 1200
 cap = 2
@@ -691,7 +692,13 @@ l_posts = "story"
 l_gate_road = "story"
 
 [text]
-l_echo_o_rack_down = "the rack is worn smooth where the scraps were smoked, and the next catch hangs quicker."
+j_old_wire_first = "found old snare wire on a stake by the track. my fingers had the knot undone before i looked at it. i looked at my fingers for a while after"
+j_old_wire_catchup = "found old snare wire"
+j_gap_fire_first = "lit the watch fire at the gap and banked it low. it needs somebody beside it all night, and lucy was already there"
+j_gap_fire_catchup = "lit a watch fire at the gap"
+j_open_side_first = "the wolves came in by the side with no fence, and nobody heard a thing. by morning the rack's low rows were bare, and a drying pelt had been dragged off into the scrub. the fence can't close fast enough"
+
+l_echo_o_rack_down = "the rack is worn smooth where the scraps were smoked, and the next catch smokes faster."
 l_echo_o_bark_cord = "the cord has bound the bark and kindling in bundles, and they dry a little faster."
 l_echo_o_footing_keep = "the pile of stones by the fire holds its heat long after the fire has died."
 l_echo_o_skin_flaps = "the skin on the flaps has stopped the draught, and sleep comes easier."
@@ -706,9 +713,9 @@ l_echo_o_deep_pace = "{n2} has gone back to reset two posts on the low side."
 store_b9_clock = "clock"
 feature_t_pack_step = "Pack's season"
 action_b9_clock = "Clock"
-l_ring_1 = "lucy scores the ash round the whole camp, back to her start."
+l_ring_1 = "lucy draws a line in the ash round the whole camp, back to where she began."
 l_ring_2 = "lucy looks along the line, then at the stakes, and cuts more."
-l_gap_fire_1 = "the watch fire gets a bed in the gap, edged with stones."
+l_gap_fire_1 = "the watch fire in the gap gets a cleared bed, edged with stones."
 c_gap_fire = "Build up the gap fire"
 up_gap_fire = "{pct} strength at the gap"
 l_gap_fire_2 = "dry wood is laid inside the stone edge."
@@ -716,15 +723,15 @@ l_gap_fire_done = "the watch fire is lit and banked low."
 l_old_wire = "old snare wire on a stake by the track. your fingers undo its knot without looking."
 c_set_snare_4 = "Set a snare"
 l_snare_4 = "the rusted wire is straightened and staked."
-l_open_side_1 = "the pack comes by the side with no posts. it makes no sound."
-l_open_side_2 = "the smoking rack's low rows are bare. drag marks lead from a pelt's drying stakes into the scrub."
+l_open_side_1 = "the pack comes by the side with no posts, and makes no sound."
+l_open_side_2 = "the low rows of the smoking rack are bare. drag marks run from the stakes where a pelt hung drying, off into the scrub."
 store_e2_clock = "clock"
 action_e2_clock = "Clock"
 action_e2_strip = "Losses"
 l_road_smoke_1 = "from the ridge, smoke on a road beyond. not one fire, several."
-l_road_smoke_2 = "the fires on the road edge toward the valley."
+l_road_smoke_2 = "the fires along the road inch toward the valley."
 l_b10_1 = "the last post is lashed. a gate of stakes closes the ring."
-l_b10_2 = "at the gate: a woman, her husband, her brother, their child, a space between them."
+l_b10_2 = "at the gate: a woman, her husband, her brother and their child, with a space between them."
 l_b10_3 = "the man who came with them stops behind the others."
 n_day_b9 = "the wolf page had a line in the margin i could not place. the letters were mine, or near enough"
 n_day_b10 = "one more post made the fence whole. people stood at the gate. i let them in, not sure what it was for"
@@ -750,7 +757,7 @@ a_posts_cord = "{n4} twists cord"
 a_posts_cord_cost = "{pct} cord from {n4}"
 a_posts_fire = "{n4} sits the watch"
 a_posts_fire_cost = "{pct} gap strength"
-o_margin = "The note in the wolf page's margin shows the pack coming in at the gap."
+o_margin = "The margin note on the wolf page shows the pack coming in at the gap."
 a_margin_gap = "The camp watches the gap"
 a_margin_gap_cost = "{pct} gap strength"
 a_margin_fire = "The camp watches the fire"
@@ -786,7 +793,7 @@ a_lookout_up = "{n2} climbs the stakes"
 a_lookout_up_cost = "{pct} gap strength, {pct_b} stakes from {n2}"
 a_lookout_wall = "{n2} leaves the stakes stacked"
 a_lookout_wall_cost = "nothing"
-o_gate = "Lucy has the gate marked out in the gap, but not its facing."
+o_gate = "Lucy has marked out the gate in the gap, but not which way it faces."
 a_gate_road = "Lucy faces the gate to the road"
 a_gate_road_cost = "nothing"
 a_gate_track = "Lucy faces the gate to the track"
@@ -808,3 +815,28 @@ j_b10_catchup = "the fence closed. people came in at the gate"
 j_b10_late = "one man came with them and stood back behind the rest. not family, i didn't think"
 j_smoke_first = "smoke on the road past the ridge. several fires. each time i looked they were further down toward the valley"
 # ---------- end of lines ----------
+c_gap_fire_stage = "part"
+
+
+[[subjects]]
+id = "s_old_wire"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_old_wire" }
+first = { keys = ["j_old_wire_first"] }
+catchup = { keys = ["j_old_wire_catchup"] }
+
+[[subjects]]
+id = "s_gap_fire"
+kind = "routine"
+source = { source_kind = "card", id = "gap_fire" }
+mark = "soot"
+first = { keys = ["j_gap_fire_first"] }
+catchup = { keys = ["j_gap_fire_catchup"] }
+
+[[subjects]]
+id = "s_open_side"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_open_side" }
+mark = "mud"
+first = { keys = ["j_open_side_first"] }
+

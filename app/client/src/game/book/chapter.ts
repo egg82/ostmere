@@ -3,10 +3,13 @@
 // left" chapter shows them after a reload too. Each store the player has met whose whole items changed, each skill and
 // the Camp that levelled, and each rule that came on or let go while they were away, with how many times it came on
 // where the Step before says. Pure.
-import type { Chapter, Content, Figure, RuleChange, RuleRun, View } from "../../api/types";
+import type { Chapter, Content, Figure, FullSpell, RuleChange, RuleRun, View } from "../../api/types";
 import { Catalog } from "../page/catalog";
 import { sample } from "../page/clock";
 import { subjectNow } from "../condition/subjectrule";
+import { fullAt } from "../page/forecast";
+import { fullAndFed } from "../page/shown";
+import { runningMix, cardShares } from "../mixes/mix";
 
 /** What `next` found against `prev`, the view the player left; `prevRuns` the rule runs the page had then. */
 export function chapterOf(content: Content, prev: View, prevRuns: readonly RuleRun[], next: View, nextRuns: readonly RuleRun[]): Chapter {
@@ -22,7 +25,23 @@ export function chapterOf(content: Content, prev: View, prevRuns: readonly RuleR
     }),
     camp: camp !== null && campNow > campWas ? { id: camp, was: campWas, now: campNow } : null,
     rules: rules(prevRuns, nextRuns, prev.at, next.at),
+    full: satFull(catalog, prev, next),
   };
+}
+
+/** Each store a card of the mix the player left makes that the return finds full and still fed, with how long it sat
+ * full: from the forecast's time of reaching its cap (the view the player left), or from the leaving when it was full
+ * already. */
+function satFull(catalog: Catalog, prev: View, next: View): FullSpell[] {
+  const mix = runningMix(prev);
+  if (mix === null) return [];
+  const fed = new Set(cardShares(mix).flatMap((s) => catalog.cards.get(s.card)?.makes ?? []));
+  return next.ledger.flatMap((line): FullSpell[] => {
+    const before = prev.ledger.find((p) => p.store === line.store);
+    if (line.store === catalog.campStore || !fed.has(line.store) || !before || !fullAndFed(line, next.at)) return [];
+    const from = fullAndFed(before, prev.at) ? prev.at : fullAt(prev, line.store, prev.at);
+    return from === null || from >= next.at ? [] : [{ id: line.store, seconds: Math.floor(next.at - from) }];
+  });
 }
 
 function stores(catalog: Catalog, prev: View, next: View): Figure[] {

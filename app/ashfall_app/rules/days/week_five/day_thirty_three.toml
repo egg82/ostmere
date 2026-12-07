@@ -277,6 +277,7 @@ over = "p_square_hill"
 reveal = { unlock_kind = "feature", id = "hill_walked" }
 label_key = "place_house"
 labelled_after = { unlock_kind = "feature", id = "house_found" }
+walks = ["open_ward"]
 
 # B24's wall: the network's marks at the larger scale, revealed together and unnamed, one on the ridge the old road
 # crosses, four in a ring round a dark place far off.
@@ -390,6 +391,9 @@ id = "marker_found"
 [[features]]
 id = "week_five_end"
 
+[place_walks]
+p_square_hill = ["hill_stakes"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -435,12 +439,36 @@ l_fight_marker_lost_5 = "fight"
 l_fight_marker_lost_6 = "fight"
 
 [text]
+j_y12_first = "at the back of the house on the hill the walkers found a second door under the ash: black stone, set flush, no handle, no keyhole. we stood round it a while, as if it might say something"
+j_y12_catchup = "found a black door at the back of the house"
+j_y12_late = "the black door was warmer to the hand than the hearth"
+j_y13_first = "the tracker and two walkers put a bar to the black door and leaned on it till the bar bent. the door didn't move. a shallow hollow in its face at waist height, long and narrow, about a wrist wide"
+j_y13_catchup = "the black door wouldn't move for a bar"
+j_y14_first = "at supper the tracker ate with one sleeve rolled to the elbow and that wrist held away from the steam. nobody sat close"
+j_y14_catchup = "the tracker kept one wrist bare at supper"
+j_y15_first = "too hot to sleep inside. everyone out in the yard, and {n14} played. the tracker spat on their wrist and rubbed the charcoal off with a thumb. it came away grey"
+j_y15_catchup = "slept out in the yard in the heat"
+j_ash_caps_first = "ash-caps on the dead trunks round the post, opened in the wind"
+j_ash_caps_catchup = "found ash-caps round the post"
+j_ash_caps_wrong = "ash-caps on the dead trunks down by the stream, opened in the wind"
+j_ash_caps_right = "the ash-caps were on the trunks round the post. i put them by the stream"
+j_marker_first = "a road marker on the path up the far hill, its face still cut. couldn't read the letters"
+j_marker_catchup = "found a road marker on the far hill"
+j_hill_stakes_first = "staked a line up the far hill. pale in the ash all the way up"
+j_hill_stakes_catchup = "staked the far hill"
+j_book_9_first = "{n13} stirred the pot for supper, then scraped it clean with a thumb"
+j_book_9_catchup = "{n13} stirred the pot"
+j_book_10_first = "{n13} stood back from the pot at supper and waited to be handed a bowl"
+j_book_10_catchup = "{n13} waited for a bowl"
+j_book_11_first = "{n13} slept sitting up against the warm side of the hall, outside it"
+j_book_11_catchup = "{n13} slept outside against the hall"
+
 l_y12_1 = "clearing the last ash from the back of the house, the walkers find a second door, black stone, set flush."
 l_y12_2 = "no handle, no keyhole. it is warm to the hand, warmer than the hearth."
 l_y13_1 = "the tracker and two of the walkers put a bar to its edge and lean on it until the bar bends. it doesn't move."
-l_y13_2 = "in the middle of its face, at waist height, there is a shallow hollow, long and narrow, about the width of a wrist."
+l_y13_2 = "at waist height, in the middle of its face, is a shallow hollow. it is long and narrow, about the width of a wrist."
 c_open_ward = "Lay your wrist to it"
-l_b25_1 = "you lay your wrist in the hollow, its mark uppermost. the door goes in a hand's width and swings."
+l_b25_1 = "you lay your wrist in the hollow, mark uppermost. the door goes in a hand's width and swings."
 l_b25_2 = "the tracker looks at your wrist a long time, then draws the same mark on their own with a stick of charcoal."
 l_b25_3 = "they swing the door shut and lay their wrist in the hollow, and it opens for them too. they try it again. it doesn't open."
 l_b25_4 = "behind the door a shaft goes down into the dark. warm air comes up it."
@@ -457,14 +485,14 @@ pays_find_way_18 = "a find, {pct} speed walking the Ashwood"
 pays_spell_12_gate = "{pct} spellcraft speed, {pct_b} speed warding the gate"
 pays_arc_16_reach = "{pct} arcana speed, {pct_b} reach calling through the pack"
 l_find_ash_caps = "ash-caps on the dead trunks round the post, opened in the wind."
-l_find_marker = "on the path up the far hill, a road marker with its face still cut. the letters can't be read."
+l_find_marker = "on the path up the far hill, a road marker, its letters still cut in the face. nobody here can read them."
 o_j_hill_stakes = "Lucy says somebody has to stake the path up the far hill, so the walkers keep to it in the dark."
 a_j_hill_stakes_yes = "I'll stake it"
 l_j_hill_stakes_yes = "you carry a bundle of stakes out past the post."
 l_j_hill_stakes_no = "Lucy finds someone else."
 l_echo_j_hill_stakes_no = "someone staked the hill path. the walkers keep to it quicker."
 c_hill_stakes = "Stake the hill path"
-up_hill_stakes = "the path marked, and stones dug up setting it"
+up_hill_stakes = "the path marked, and stones dug up while setting it"
 l_hill_stakes = "a line of stakes runs up the far hill, pale in the ash."
 place_house = "The house on the hill"
 place_marker_hill = "The road marker"
@@ -484,9 +512,85 @@ l_fight_marker_lost_4 = "a mourner drops from the rocks, and the stakes go every
 l_fight_marker_lost_5 = "eyes above the road marker, and nobody walks the last stretch."
 l_fight_marker_lost_6 = "the post's store dropped on the hill path. nobody goes back for it."
 aim_shaft = "the way down."
-n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew it in charcoal, and it opened once for them"
+n_day_b25 = "the black door opened to the mark on my wrist. the tracker drew the mark in charcoal, and the door opened once for them"
 j_b25_catchup = "the black door at the back of the house was opened"
 j_b25_late = "the black door at the back of the house stands open"
 l_book_9 = "{n13}'s book: the woman with the pot let me stir it."
 l_book_10 = "{n13}'s book: nobody lets me near the pot."
 l_book_11 = "{n13}'s book: the wind will stay like this."
+
+
+[[subjects]]
+id = "s_y12"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y12" }
+first = { keys = ["j_y12_first"] }
+catchup = { keys = ["j_y12_catchup"] }
+late = { keys = ["j_y12_late"] }
+
+[[subjects]]
+id = "s_y13"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y13" }
+first = { keys = ["j_y13_first"] }
+catchup = { keys = ["j_y13_catchup"] }
+
+[[subjects]]
+id = "s_y14"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y14" }
+first = { keys = ["j_y14_first"] }
+catchup = { keys = ["j_y14_catchup"] }
+
+[[subjects]]
+id = "s_y15"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y15" }
+first = { keys = ["j_y15_first"] }
+catchup = { keys = ["j_y15_catchup"] }
+
+[[subjects]]
+id = "s_ash_caps"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_find_for_16" }
+first = { keys = ["j_ash_caps_first"] }
+catchup = { keys = ["j_ash_caps_catchup"] }
+misremember = { keys = ["j_ash_caps_wrong"] }
+correction = { keys = ["j_ash_caps_right"] }
+
+[[subjects]]
+id = "s_marker"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_find_way_18" }
+first = { keys = ["j_marker_first"] }
+catchup = { keys = ["j_marker_catchup"] }
+
+[[subjects]]
+id = "s_hill_stakes"
+kind = "routine"
+source = { source_kind = "card", id = "hill_stakes" }
+mark = "mud"
+first = { keys = ["j_hill_stakes_first"] }
+catchup = { keys = ["j_hill_stakes_catchup"] }
+
+[[subjects]]
+id = "s_book_9"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_9" }
+first = { keys = ["j_book_9_first"] }
+catchup = { keys = ["j_book_9_catchup"] }
+
+[[subjects]]
+id = "s_book_10"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_10" }
+first = { keys = ["j_book_10_first"] }
+catchup = { keys = ["j_book_10_catchup"] }
+
+[[subjects]]
+id = "s_book_11"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_11" }
+first = { keys = ["j_book_11_first"] }
+catchup = { keys = ["j_book_11_catchup"] }
+

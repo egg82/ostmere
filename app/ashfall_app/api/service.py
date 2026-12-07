@@ -143,7 +143,7 @@ def _content(o: Opening, rules: e.Rules, digest: str) -> cm.Content:
                         for a in o.standing],
         card_infos=[cm.CardInfo(
             card=c.id, lane=c.lane, presentation=cm.CardPresentation(c.presentation), label_key=c.label_key,
-            upside_key=c.upside_key, change_bp=[v for v, _ in card_slots(c, o)], work_s=c.work_s, variant_of=c.variant_of,
+            upside_key=c.upside_key, stage_key=c.stage_key, change_bp=[v for v, _ in card_slots(c, o)], work_s=c.work_s, variant_of=c.variant_of,
             kept=_kept_infos(c, o),
             inputs=[cm.Amount(store=i.store, quantity=authored.amount(i).quantity) for i in c.inputs],
             makes=card_makes(c), takes=card_takes(c), reach=_reach(o, c),

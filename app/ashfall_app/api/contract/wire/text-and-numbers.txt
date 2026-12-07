@@ -20,6 +20,7 @@ TEXT AND NUMBERS (one rule)
                        {line_key, store, quantity} (Content.find_infos) names; the opening's checks hold that line to
                        exactly one {found} and no other text to any
     {mix}              a mix's id, as it is; for a rule that taps a card, that card's label
+    {cap}              as above, in a CardInfo's upside_key text also: the cap of the first store in CardInfo.makes
     {pct} {pct_b}      the first and second of a served change_bp (LevelPays, CampLevel, CardInfo, ChipInfo: a modifier's
                        signed change in basis points, +1000 for a tenth more; a CardInfo's include the entries it holds
                        while it runs, at its full share, then those of the standing action its content names as
@@ -50,11 +51,16 @@ TEXT AND NUMBERS (one rule)
     ui.ledger.empties {d} | ui.ledger.fills {d}   until a falling line empties / a rising one fills
     ui.ledger.yours | ui.ledger.threats   the ledger's group labels: the player's stores, the threats at them
     ui.skill.level {n}              a skill's level (a plain count)
-    ui.card.needs {store}{have}{n}  a card's need: its store, what there is, its quantity (amounts; {n} rounded up,
-                                    so a need never reads as less than it takes)
-    ui.card.needs_spent {store}{have}{n}  the same, for a Need.spent need: nothing will bring the store again
-    ui.card.needs_step {card}{have}{n}   a card's step need: the other card, its completions, the count wanted
-    ui.card.needs_skill {skill}{have}{n}  a card's skill-level need: the skill's label, its level, the level wanted
+    ui.card.needs {store}{n}        a card's need: its store and its quantity (amounts; {n} rounded up, so a need never
+                                    reads as less than it takes); what there is follows as ui.card.have, only while short
+    ui.card.needs_spent {store}{n}  the same, for a Need.spent need: nothing will bring the store again
+    ui.card.needs_step {card}{n}    a card's step need: the other card, the completions wanted
+    ui.card.needs_skill {skill}{n}  a card's skill-level need: the skill's label, the level wanted
+    ui.card.have {have}             what there is, appended to a need while it is short
+    ui.card.resume {store}{n}       a Need.resume need: the level a dry-paused card starts again at, not a cost
+    ui.card.per_stage {stage}{n}    above a card's needs when its Card.cap is above 1: they are per stage, n stages to go; {stage} is
+                                    the text at CardInfo.stage_key, else ui.card.stage
+    ui.rate.camp                    the tooltip on a camp store's rate in a mix's numbers: what that rate is
     ui.card.reach {store}{have}{n}  a reach stake's store: what there is, the next reach's amount
     ui.card.opens {when}            a card's need on a clock with a part of the day: when it opens
     ui.card.opens_in {d}            the foot of a card waiting on a ready time (Blocker.ready_at): when it opens, as a duration; a
@@ -162,7 +168,7 @@ TEXT AND NUMBERS (one rule)
                                     the mix's controls and editor
     ui.mix.named_by_order | ui.mix.nested   why a mix cannot be deleted
     ui.card.count {n}{cap} | ui.card.retired   a capped card's count; a retired card
-    ui.ledger.full | ui.ledger.covered | ui.ledger.starved | ui.ledger.unfed {pct}   a ledger line's states
+    ui.ledger.full | ui.ledger.covered | ui.ledger.starved | ui.ledger.paused {n}{store} | ui.ledger.unfed {pct}   a ledger line's states
   A content order card marked `default` is not served: the loader makes it a trigger that installs its order, on a ruled
   lane's card, once its offered_after (and, with after_end, the end) is unlocked (RuleInstall.when); the player edits or
   removes it as any rule. Order cards carry no text: `when` is an at_most on the card's store, worded as a store rule (above) or, for a

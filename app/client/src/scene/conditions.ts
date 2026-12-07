@@ -39,6 +39,7 @@ export class SceneFacts {
    * chip:<id>              the chip is showing
    * feature:<id>           the feature is unlocked
    * action:<id>            the standing action is unlocked (view.standing)
+   * standing:<id>          the standing action runs: unlocked and not paused by a dry store (view.standing, run)
    * answered:<offer>      the offer has been answered, by any answer (view.unlocked, category "answered")
    * answer:<answer>        that answer was the one given (category "answer")
    * joined:<lane>         the lane's person has joined the town (category "joined")
@@ -82,6 +83,7 @@ export class SceneFacts {
       case "joined":
       case "left": return view.unlocked.some((u) => u.category === kind && u.id === rest);
       case "action": return view.standing.some((a) => a.action === rest);
+      case "standing": return view.standing.some((a) => a.action === rest && a.run !== "paused");
       default: return unknown(condition);
     }
   }

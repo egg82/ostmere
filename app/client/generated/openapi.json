@@ -2439,6 +2439,17 @@
             ],
             "title": "Upside Key"
           },
+          "stage_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage Key"
+          },
           "variant_of": {
             "anyOf": [
               {
@@ -2556,6 +2567,7 @@
           "presentation",
           "label_key",
           "upside_key",
+          "stage_key",
           "variant_of",
           "change_bp",
           "kept",
@@ -2766,6 +2778,15 @@
             "type": "array",
             "maxItems": 64,
             "title": "Rules",
+            "default": []
+          },
+          "full": {
+            "items": {
+              "$ref": "#/components/schemas/FullSpell"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Full",
             "default": []
           }
         },
@@ -3950,6 +3971,27 @@
         ],
         "title": "ForecastTop"
       },
+      "FullSpell": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "seconds": {
+            "type": "integer",
+            "maximum": 9007199254740992.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "seconds"
+        ],
+        "title": "FullSpell",
+        "description": "A store the running mix feeds that sat full while the player was away, and for how many seconds."
+      },
       "Games": {
         "properties": {
           "saves": {
@@ -4671,6 +4713,17 @@
           "cap": {
             "type": "integer",
             "title": "Cap"
+          },
+          "resumes_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumes At"
           }
         },
         "type": "object",
@@ -5272,6 +5325,10 @@
           "spent": {
             "type": "boolean",
             "title": "Spent"
+          },
+          "resume": {
+            "type": "boolean",
+            "title": "Resume"
           }
         },
         "type": "object",
@@ -5281,10 +5338,11 @@
           "segment",
           "gate",
           "makers",
-          "spent"
+          "spent",
+          "resume"
         ],
         "title": "Need",
-        "description": "A store a tap of the card needs. quantity: the most its input or any requirement on that store's value asks;\nsegment: how much there is, sampled like a ledger line's (served for a locked store too).\nDrawn short while the sample is below quantity; whether the card is ready is still its blocker's to say. gate: drawn\nin its place while set, the store unnamed (contract/, \"Cards\"); makers: the cards and standing actions in play\nthat make the store; spent: drawn as used up, set while short, nothing in play can make the store again and every\ntrigger that grants it has fired."
+        "description": "A store a tap of the card needs. quantity: the most its input or any requirement on that store's value asks;\nsegment: how much there is, sampled like a ledger line's (served for a locked store too).\nDrawn short while the sample is below quantity; whether the card is ready is still its blocker's to say. gate: drawn\nin its place while set, the store unnamed (contract/, \"Cards\"); makers: the cards and standing actions in play\nthat make the store; spent: drawn as used up, set while short, nothing in play can make the store again and every\ntrigger that grants it has fired; resume: quantity is the level a dry-paused card starts again at, above what it\ntakes, so it reads as that and not as a cost."
       },
       "NewSave": {
         "properties": {

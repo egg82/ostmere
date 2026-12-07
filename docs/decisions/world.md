@@ -29,6 +29,13 @@ halo, never over another stamp. The one overlap is authored: a place declared `o
 on that place's stamp. A place can be shown unnamed and take its name when a later unlock is reached
 (`labelled_after`). Both are fields on the place, never matched on ids.
 
+The map is a tab of its own beside Tasks, Town and Rules, from the first place revealed (the owner moved it out of the
+Book), and **trips are walked on it**: a hands card a revealed place lists in its `walks` is shown and tapped under that
+place, and not on the Tasks page. It is the same card, tap and engine; mixes, rules and the mix editor list it as before.
+Work done at a destination counts as a trip and lives at its place; work in or at the camp's edge stays on Tasks. A walk
+newly listed dots the Map's tab, as a new card dots Tasks. Rejected: every trip on Tasks with the map only showing it
+(the owner: trips belong on the map), and a trip on both pages (two ways to tap one card).
+
 ## Art: a drawn, living town over bars
 
 A drawn town on top with bars for the numbers below, plus a Tolkien map screen; bars alone can't be watched for

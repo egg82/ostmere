@@ -170,6 +170,7 @@ site = { layer = "larder_floor_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_larder_floor"
+stage_key = "c_larder_floor_stage"
 upside_key = "up_larder_floor"
 work_s = 2400
 cap = 3
@@ -185,6 +186,7 @@ site = { layer = "rack_roof_2" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_rack_roof"
+stage_key = "c_rack_roof_stage"
 upside_key = "up_rack_roof"
 work_s = 2400
 cap = 2
@@ -205,6 +207,7 @@ site = { layer = "wood_stack_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_wood_stack"
+stage_key = "c_wood_stack_stage"
 upside_key = "up_wood_stack"
 work_s = 2400
 cap = 3
@@ -219,6 +222,7 @@ site = { layer = "pot_shelf_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_pot_shelf"
+stage_key = "c_pot_shelf_stage"
 upside_key = "up_pot_shelf"
 work_s = 2400
 cap = 3
@@ -264,6 +268,7 @@ site = { layer = "clay_hearth_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_clay_hearth"
+stage_key = "c_clay_hearth_stage"
 upside_key = "up_clay_hearth"
 work_s = 1800
 cap = 4
@@ -288,6 +293,7 @@ only_player = "project"
 lane = "hearth"
 presentation = "action"
 label_key = "c_cure_hearth"
+stage_key = "c_cure_hearth_stage"
 upside_key = "up_cure_hearth"
 work_s = 38000
 cap = 4
@@ -487,6 +493,7 @@ id = "watch_fire"
 site = { layer = "watch_ring" }
 presentation = "craft"
 label_key = "c_watch_fire"
+stage_key = "c_watch_fire_stage"
 work_s = 3600
 cap = 2
 inputs = [{ store = "stones", items = 12 }, { store = "dry_wood", items = 6 }]
@@ -500,6 +507,7 @@ site = { layer = "watch_ring" }
 lane = "n1"
 presentation = "craft"
 label_key = "c_n1_build_watch"
+stage_key = "c_n1_build_watch_stage"
 work_s = 14400
 cap = 2
 inputs = [{ store = "stones", items = 12 }, { store = "dry_wood", items = 6 }]
@@ -1151,6 +1159,16 @@ keys = ["mention_went_few_1", "mention_went_few_2", "mention_went_few_3", "menti
 at_least = 5
 keys = ["mention_went_many_1", "mention_went_many_2", "mention_went_many_3", "mention_went_many_4", "mention_went_many_5", "mention_went_many_6"]
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_warm_stream"
+stamp = "crossing"
+at = [1, -2]
+reveal = { unlock_kind = "card", id = "dig_clay" }
+label_key = "place_warm_stream"
+walks = ["dig_clay"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -1251,8 +1269,30 @@ l_shelf_2 = "story"
 l_shelf_3 = "story"
 
 [text]
-l_kept_o_stay_room = "the man knows every knot in that bay, because you showed him. he works the quicker for it."
-l_kept_o_stay_his = "the bay the man built himself stands square, and the camp sleeps a little deeper beside it."
+j_clay_hearth_first = "started a hearth out of the stream clay. two layers by dark, and so far it's a mud ring. i wouldn't trust it with a fire"
+j_clay_hearth_again_1 = "another layer of clay on the hearth, pressed onto the dry one. it's starting to look like it means it"
+j_clay_hearth_again_2 = "the hearth again. everyone reaches over it to get at the fire, so it had better hold"
+j_clay_hearth_again_3 = "clay on the hearth till my hands cracked"
+j_clay_hearth_catchup = "built a clay hearth"
+j_track_end_first = "laid the track all the way out, and it ended at old furrows. all it got us was one rusted ploughshare. i carried it back anyway"
+j_track_end_catchup = "the track ended at old furrows"
+j_stew_first_first = "first pot of stew. lucy ate hers standing up, looking out. i ate mine sitting down and burned my mouth"
+j_stew_first_catchup = "made the first stew"
+j_larder_floor_first = "started a stone floor in the larder, so the roots stop sitting in the wet. one layer. a lot of stone for some roots"
+j_larder_floor_again_1 = "another layer on the larder floor. flat enough to stand a root on, which is all i'm asking of it"
+j_larder_floor_again_2 = "the larder floor. lifted stones, set stones, lifted the ones that rocked"
+j_larder_floor_again_3 = "more of the larder floor. lucy came and looked along the rows, which i took as approval"
+j_larder_floor_catchup = "laid a stone floor in the larder"
+j_buckle_first = "found a buckle in the ash. no belt with it. a good buckle, though. i keep picking it up"
+j_buckle_catchup = "found a buckle"
+j_watch_lit_first = "lucy sat at her watch fire all night, feeding it a stick at a time and looking out. i don't know what she watches for"
+j_watch_lit_catchup = "lucy kept the watch fire"
+j_thick_pot_first = "found a pot in the rubble with thick walls and not a crack in it. it will hold stew. the only thing in that heap that wasn't broken"
+j_thick_pot_catchup = "found a good pot"
+j_night_4_first = "three bowls at supper and the pot scraped clean. i did the sums again. they came out the same"
+
+l_kept_o_stay_room = "the man knows every knot in that bay because you showed him, and he works faster for it."
+l_kept_o_stay_his = "the man built his bay himself. it stands square, and the camp sleeps a little deeper beside it."
 e_warm_ground_title = "warm ground"
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-three routes give each line its states and the writers'
@@ -1301,7 +1341,7 @@ c_watch_fire = "Build a fire at the gap"
 c_n1_build_watch = "Build a fire at the gap"
 store_watch_done = "fire at the gap"
 c_n1_watch = "Keep the fire at the gap"
-up_watch = "{pct} larder and gap strength while kept"
+up_watch = "{pct} strength for the larder and the gap while kept"
 o_stay = "Who builds the man a sleeping bay?"
 a_make_room = "You build it"
 a_make_room_cost = "{d} of your time"
@@ -1342,18 +1382,18 @@ aim_field = "see where the track goes."
 aim_one_more = "find the man a place by the fire."
 aim_three = "keep three fed."
 aim_warm = "find out why the ground is warm."
-l_edge_1 = "past the firelight, thorn on three sides and one track out. the camp is easy to find."
+l_edge_1 = "past the firelight, thorn on three sides and one track out. anything that comes looking will find the camp easily."
 l_edge_2 = "the ash in camp lies thinner than anywhere you walked. you scuff it, twice."
-l_track_first = "you make a run down the track, laid log to laid log, to a cairn and back."
+l_track_first = "you walk the track from one laid log to the next, out to a cairn and back."
 l_stream = "ash on everything but a stream. the clay on its bank is warm."
 l_field_1 = "you laid the track all this way for furrows."
 l_field_2 = "the track's whole yield: a rusted ploughshare. scrap."
 l_larder_1 = "a layer of stone, so the roots stop sitting in wet."
 l_larder_2 = "a second layer, flat enough to set a root on."
 l_larder_3 = "the last layer is laid. level, give or take."
-l_larder_done = "lucy moves two roots, and looks at the rows."
+l_larder_done = "lucy moves two roots onto the floor and looks along the rows."
 l_roof_1 = "poles go up over the wood drying by the wall."
-l_roof_2 = "thatch of anything at all. it shows."
+l_roof_2 = "thatch of whatever came to hand, and it shows."
 l_roof_done = "rain runs dark off the roof. what hangs under it stays pale."
 l_hearth_1 = "one layer of clay. a mud ring, so far."
 l_hearth_2 = "more clay, pressed onto the dry layer."
@@ -1364,7 +1404,7 @@ l_night_3a = "two howls trade across the dark, closer in."
 l_night_3b = "lucy piles on wood without a word. nothing comes."
 l_morning_4 = "frost out to the thorn. the stone round the fire stays dark."
 l_watch_1 = "lucy sets stones in a ring at the gap in the walls. she brings more."
-l_watch_2 = "the ring has room for a fire inside, looking down the track."
+l_watch_2 = "the ring looks down the track. there is room inside it for a fire."
 l_watch_lit = "lucy keeps her fire, stick by stick, looking out."
 l_night_4 = "nightfall. three bowls, and the pot scraped."
 l_b5_1 = "you bank the new hearth. the ash on the stones round it melts back."
@@ -1383,17 +1423,17 @@ a_stay_fire_bay = "You finish the bay"
 a_stay_fire_bay_cost = "{pct} wood on the fire"
 a_stay_fire_fire = "You see to the fire"
 a_stay_fire_fire_cost = "{pct} work from the man"
-l_stay_fire_bay = "the coals go grey. the man ties off the last pole and does not look at them."
+l_stay_fire_bay = "the coals go grey. the man ties off the last pole and does not look at the coals."
 l_stay_fire_fire = "you leave the man the poles. he ties them off alone."
 l_join_1 = "the man sits. lucy looks at him once, then works on."
-l_join_2 = "{n2} says his name. the stores go three ways now."
+l_join_2 = "{n2} says his name. the stores are shared three ways now."
 l_his_first = "{n2}'s at work before anyone tells him."
-l_scrap_ask = "{n2} turns the scrap pile over with a boot. lifts his spear, lowers it."
+l_scrap_ask = "{n2} turns the scrap pile over with a boot. he lifts his headless spear, then lowers it."
 l_bank_1 = "lucy would cover it in ash. {n2} would set stones round it."
-l_bank_hers = "ash over the coals, lucy's way. {n2} eyes the wood."
-l_bank_his = "a ring of stones, {n2}'s way. lucy eyes the wood."
-l_camp_9 = "eleven lengths of wood go up against the wall, if none of them lean."
-l_camp_10 = "room for twenty-seven smoked in the larder, and three to eat them."
+l_bank_hers = "ash over the coals, lucy's way. {n2} eyes the wood it saves."
+l_bank_his = "a ring of stones, {n2}'s way. lucy eyes the wood it burns."
+l_camp_9 = "eleven lengths of wood fit against the wall now, if none of them lean."
+l_camp_10 = "room in the larder for twenty-seven strips of smoked meat, and three to eat them."
 l_clay_seam = "a seam of clay in the bank, grey and deep."
 l_lee_lichen = "lichen on the sheltered side of a cairn, scraped off for the pot."
 l_buckle = "a buckle in the ash. no belt, but a good buckle."
@@ -1447,4 +1487,75 @@ j_n2_catchup = "{n2} came, and stayed"
 j_n2_late = "{n2} went to work before anyone told him. lucy looked at him once and that was all"
 j_b5_first = "banked the new hearth. the ash melted back from it all round. warm ground under us, a faint red in the cracks. nobody fetched wood after that"
 j_b5_catchup = "banked the new hearth. the ground was warm round it"
+place_warm_stream = "The warm stream"
 # ---------- end of lines ----------
+c_larder_floor_stage = "row"
+c_rack_roof_stage = "part"
+c_wood_stack_stage = "layer"
+c_pot_shelf_stage = "part"
+c_clay_hearth_stage = "layer"
+c_cure_hearth_stage = "layer"
+c_watch_fire_stage = "part"
+c_n1_build_watch_stage = "part"
+
+
+[[subjects]]
+id = "s_clay_hearth"
+kind = "routine"
+source = { source_kind = "card", id = "clay_hearth" }
+mark = "mud"
+first = { keys = ["j_clay_hearth_first"] }
+repeat = { keys = ["j_clay_hearth_again_1", "j_clay_hearth_again_2", "j_clay_hearth_again_3"] }
+catchup = { keys = ["j_clay_hearth_catchup"] }
+
+[[subjects]]
+id = "s_track_end"
+kind = "routine"
+source = { source_kind = "card", id = "track_end" }
+mark = "mud"
+first = { keys = ["j_track_end_first"] }
+catchup = { keys = ["j_track_end_catchup"] }
+
+[[subjects]]
+id = "s_stew_first"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_stew_first" }
+first = { keys = ["j_stew_first_first"] }
+catchup = { keys = ["j_stew_first_catchup"] }
+
+[[subjects]]
+id = "s_larder_floor"
+kind = "routine"
+source = { source_kind = "card", id = "larder_floor" }
+mark = "mud"
+first = { keys = ["j_larder_floor_first"] }
+repeat = { keys = ["j_larder_floor_again_1", "j_larder_floor_again_2", "j_larder_floor_again_3"] }
+catchup = { keys = ["j_larder_floor_catchup"] }
+
+[[subjects]]
+id = "s_buckle"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_buckle" }
+first = { keys = ["j_buckle_first"] }
+catchup = { keys = ["j_buckle_catchup"] }
+
+[[subjects]]
+id = "s_watch_lit"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_watch_lit" }
+first = { keys = ["j_watch_lit_first"] }
+catchup = { keys = ["j_watch_lit_catchup"] }
+
+[[subjects]]
+id = "s_thick_pot"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_thick_pot" }
+first = { keys = ["j_thick_pot_first"] }
+catchup = { keys = ["j_thick_pot_catchup"] }
+
+[[subjects]]
+id = "s_night_4"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_night_4" }
+first = { keys = ["j_night_4_first"] }
+

@@ -29,6 +29,7 @@ export const UI = {
   level: "ui.skill.level", // "{n}"
   skillNextIn: "ui.skill.next_in", // "{pays} {d}": what the next level pays, and the forecast's time to it
   skillNone: "ui.skill.none", // a skill row with nothing ahead in this content
+  nextLater: "ui.next.later", // the wait line's title when its clock is a day or more away
   nextUnnamed: "ui.next.unnamed", // a Camp marker whose pays names something the player has not met
   jobNew: "ui.job.new", // "{person}{card}": the story line when one card is first offered a person nobody has set to it
   jobNewMany: "ui.job.new_many", // "{person}": the same, when one person is offered several jobs in one step
@@ -40,15 +41,17 @@ export const UI = {
   goalStopped: "ui.goal.stopped", // the wait line's clock stopped, no dry store to name
   goalLost: "ui.goal.lost", // "{card}", "{n}": the wait line's count of a card's fights lost
   goalCount: "ui.goal.count", // "{store}", "{n}": the wait line's count of a store the clock waits on, as ui.store.amount words it
-  needs: "ui.card.needs", // "{store} {have}/{n}": a card's need
-  needsSpent: "ui.card.needs_spent", // "{store} {have}/{n}": a card's need on a store nothing will bring again
-  needsSkill: "ui.card.needs_skill", // "{skill} level {have}/{n}": a card held back by a skill level
+  needs: "ui.card.needs", // "{store} {n}": a card's need, what it takes
+  needsSpent: "ui.card.needs_spent", // "{store} {n}": a card's need on a store nothing will bring again
+  needsSkill: "ui.card.needs_skill", // "{skill} level {n}": a card held back by a skill level
+  needsHave: "ui.card.have", needsResume: "ui.card.resume", // "{have}" added after a short need; "{store} {n}": where a dry-paused card starts again (Need.resume), not a cost
+  perStage: "ui.card.per_stage", stage: "ui.card.stage", campRate: "ui.rate.camp", // "{n}": a staged card's needs are per stage, n to go; the tooltip on a camp rate
   reach: "ui.card.reach", // "{store} {have}, next reach at {n}": the store a reach stake fills, against its next stop
   opensIn: "ui.card.opens_in", // "{d}": the foot of a card waiting to open, apart from a running card's bare timer
   takesNothing: "ui.card.takes_nothing", // a card that takes from no store: its only price is its share of time
   noRoom: "ui.card.no_room", // "{store}": a full-paused card's face: every store it fills is full (contract/cards/full-output.txt, "FULL OUTPUT")
   held: "ui.card.held", // "{ask}": a card an open dilemma holds: its face names the ask it waits on (contract/cards/offers.txt)
-  needsStep: "ui.card.needs_step", // "{card} {have}/{n}": a card held back by another card's completions
+  needsStep: "ui.card.needs_step", // "{card} ×{n}": a card held back by another card's completions
   ledgerHeading: "ui.heading.ledger",
   ledgerYours: "ui.ledger.yours", // the ledger's group of the player's own stores
   ledgerThreats: "ui.ledger.threats", // the ledger's group of threats at the stores
@@ -141,6 +144,7 @@ export const UI = {
   campLifted: "ui.camp.lifted", // "{level} {card}": a held Camp level the bar is filled to, and the unlocked card whose finish lifts it
   campPays: "ui.camp.pays", // "{level} {pays}": the next Camp level and its pays words, their own {from} and {to} filled
   starved: "ui.ledger.starved",
+  paused: "ui.ledger.paused", // "{n}{store}": a line whose runner a dry store paused, below the level it resumes at
   unfed: "ui.ledger.unfed", // "{pct}": a dry store that only feeds a bonus (StoreInfo.bonus_bp), the bonus it holds back
   queueWhenReady: "ui.queue.when_ready", // a step's button that lines up its tap for when it turns ready
   queueQueued: "ui.queue.queued", // the same button once the tap is in the queue

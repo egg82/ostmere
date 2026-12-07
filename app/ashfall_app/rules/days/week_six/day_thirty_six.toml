@@ -102,6 +102,7 @@ site = { no_site = "the shaft is under the house on the far hill, off the scene"
 only_player = "project"
 presentation = "craft"
 label_key = "c_lift"
+stage_key = "c_lift_stage"
 upside_key = "up_lift"
 work_s = 2400
 cap = 6
@@ -219,6 +220,9 @@ id = "ward_spent"
 [place_stamps]
 p_house = [{ kind = "stronghold", after = { unlock_kind = "feature", id = "lift_woken" } }]
 
+[place_walks]
+p_house = ["lift", "wake_lift"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -243,6 +247,19 @@ l_b26_4 = "story"
 l_camp_21 = "level"
 
 [text]
+j_x1_first = "the wind turned in the night and blew cold. a thin pale morning, the sun low. the ash had shadows"
+j_x1_catchup = "the wind turned cold"
+j_x1_late = "over the far hill the shaft's warm air stood up white in the cold"
+j_fiddle_wrapped_first = "{n14} tied the fiddle back in its cloth and gave it to {n15} to keep. nobody asked {n14} to play"
+j_fiddle_wrapped_catchup = "{n14} put the fiddle away"
+j_x2_first = "twenty fathoms down the shaft, the walkers' lamp found the roof of an iron cage, hung on chains from a drum in the wall. the lever's grip is worn bright. someone used it every day, once"
+j_x2_catchup = "found an iron cage down the shaft"
+j_x2_late = "lucy says the drum wants new rope and the cage a floor"
+j_x3_first = "the drum turned a hand's width and the whole hill groaned. then it stuck. {n2} sat down in the ash by it and stayed there"
+j_x3_catchup = "tried the drum. it stuck"
+j_x3_wrong = "the drum turned an arm's length and the whole hill groaned. then it stuck. {n2} sat down in the ash by it and stayed there"
+j_x3_right = "the drum went a hand's width before it stuck. not an arm's length"
+
 store_refill_left = "the season's hour"
 action_clear_back = "The cold coming back"
 store_roofs_clear_left = "the wind's hour"
@@ -255,7 +272,7 @@ l_x1_3 = "over the far hill, warm air from the shaft stands up white in the cold
 l_fiddle_wrapped = "{n14} ties the fiddle back in its cloth for {n15} to keep. nobody asks him to play."
 l_x2_1 = "twenty fathoms down the shaft, the walkers' lamp stops on the roof of an iron cage."
 l_x2_2 = "the cage hangs on chains from a drum in the wall. its lever's grip is worn bright."
-l_p6_shown = "Lucy says the drum needs new rope and the cage a floor: charwood, stakes."
+l_p6_shown = "Lucy says the drum needs new rope and the cage needs a floor: charwood, stakes."
 c_lift = "Rig the cage"
 up_lift = "the cage in the shaft, rigged to run"
 l_x3 = "the drum turns a hand's width and the whole hill groans. it sticks. {n2} sits down in the ash by the drum and stays there."
@@ -263,7 +280,7 @@ c_wake_lift = "Wake the lift"
 up_wake_lift = "what the cage does"
 l_b26_1 = "you lay both hands on the drum's stone and move the heat into it."
 l_b26_2 = "below, the lever lies over by itself. the chains take the weight."
-l_b26_3 = "the black door has gone cold. your wrist in the hollow does nothing, nor {tracker}'s charcoal."
+l_b26_3 = "the black door has gone cold. your wrist in the hollow no longer opens it. neither does {tracker}'s charcoal."
 l_b26_4 = "the cage stops at a floor in the warm dark. past it, the rock is lit red."
 camp_pays_21 = "stones hold {to}, was {from}"
 l_camp_21 = "the stones get a heap of their own inside the wall."
@@ -271,3 +288,39 @@ aim_lift = "get the cage moving."
 n_day_b26 = "warmed the stone on the drum and the cage went down by itself. the black door is cold now. my wrist does nothing to it"
 j_b26_catchup = "the cage in the shaft was woken"
 j_b26_late = "the cage in the shaft runs"
+c_lift_stage = "part"
+
+
+[[subjects]]
+id = "s_x1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x1" }
+mark = "water"
+first = { keys = ["j_x1_first"] }
+catchup = { keys = ["j_x1_catchup"] }
+late = { keys = ["j_x1_late"] }
+
+[[subjects]]
+id = "s_fiddle_wrapped"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_fiddle_wrapped" }
+first = { keys = ["j_fiddle_wrapped_first"] }
+catchup = { keys = ["j_fiddle_wrapped_catchup"] }
+
+[[subjects]]
+id = "s_x2"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x2" }
+first = { keys = ["j_x2_first"] }
+catchup = { keys = ["j_x2_catchup"] }
+late = { keys = ["j_x2_late"] }
+
+[[subjects]]
+id = "s_x3"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_x3" }
+first = { keys = ["j_x3_first"] }
+catchup = { keys = ["j_x3_catchup"] }
+misremember = { keys = ["j_x3_wrong"] }
+correction = { keys = ["j_x3_right"] }
+

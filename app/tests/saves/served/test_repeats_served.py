@@ -75,3 +75,21 @@ def test_a_repeated_switch_under_a_chip_is_served(open_saves: PgSaves, open_rs: 
     chips = e.view(p.save, open_rs.rules).chips
     assert chips   # control: a chip shows, so the switches count
     assert {(chip, mix) for chip, mix, n in p.repeats.switches if n == r.switches} >= {(chips[0], M0), (chips[0], M1)}
+
+
+def test_a_card_tapped_once_on_four_of_five_visits_apart_is_served(open_saves: PgSaves, open_rs: Ruleset,
+                                                                    account: int, clock: FakeClock):
+    r = open_rs.repeats
+    assert r is not None
+    _, p = open_saves.create(account)
+    p = decide(open_saves, account, p, clock, e.SaveMix(e.Mix(M0, (e.CardShare(A, e.BP),))))
+    p = decide(open_saves, account, p, clock, e.SwitchMix(M0))
+    apart = r.visit_gap_s + 1   # a new visit each time; long waits only cost catching-up
+    for card in (B, A, B, B):
+        p = decide(open_saves, account, p, clock, e.TapCard(card), wait=apart)
+    assert p.repeats.taps == (), "three visits of five holding B is not a habit"
+    p = decide(open_saves, account, p, clock, e.TapCard(B))   # inside the last visit: still that one
+    assert p.repeats.taps == (), "taps inside one visit count as one"
+    p = decide(open_saves, account, p, clock, e.TapCard(B), wait=apart)
+    assert p.repeats.taps == ((B, r.visit_taps),)
+    assert open_saves.advance(account, p.save_id).repeats.taps == ((B, r.visit_taps),)   # a read counts the same

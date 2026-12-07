@@ -59,7 +59,7 @@ expect("a saved mix holding stool and gather has done what it teaches: no cue", 
 {  // a town mix is the town's, never the hands': one holding a card and its maker does not stand for the hands' mix
   const town = townStep("town").view;
   const townFed: View = { ...dry, mixes: [...dry.mixes, ...town.mixes.filter((m) => m.id === "town:main")], cards: [...dry.cards, ...town.cards] };
-  const feeds = (c: Card): Card => ({ ...c, needs: [{ store: "wood", quantity: 1, segment: dry.ledger[0]!.segment, gate: null, makers: ["haul"], spent: false }] });
+  const feeds = (c: Card): Card => ({ ...c, needs: [{ store: "wood", quantity: 1, segment: dry.ledger[0]!.segment, gate: null, makers: ["haul"], spent: false, resume: false }] });
   const ruledFed: View = { ...townFed, cards: townFed.cards.map((c) => (c.card === "chop" ? feeds(c) : c)) };
   expect("control: a town mix holding chop and its maker haul is self-fed in itself", ruledFed.mixes.some((m) => m.id === "town:main"), true);
   expect("it does not count: the hands' lesson still has its cue", [anySelfFedMix(catalog, ruledFed), dryCue(catalog, ruledFed)?.maker], [false, "gather"]);

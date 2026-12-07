@@ -28,6 +28,7 @@ export const LESSON_KEYS = {
   lessonSecondRun: "ui.lesson.second_run",   // switching is Run in the list
   lessonSideHold: "ui.lesson.side_hold",   // "{card}{task}": a card that holds a side, and the fight it helps
   lessonSideOpen: "ui.lesson.side_open",   // "{card}": a mix runs both together, the holder at its share
+  lessonCapSoon: "ui.lesson.cap_soon",   // "{store}": the line before the loss, a store the running mix fills within hours
   lessonCapFull: "ui.lesson.cap_full",   // "{store}": the full line, what is lost past the top
   lessonCapRules: "ui.lesson.cap_rules",   // the Rules tab: a rule can move the hands on
   lessonCapNew: "ui.lesson.cap_new",
@@ -48,7 +49,7 @@ export const LESSON_KEYS = {
   lessonStoppedEdit: "ui.lesson.stopped_edit",   // "{card}": the done card the greyed mix holds; points at Edit
   lessonStoppedEditWith: "ui.lesson.stopped_edit_with",   // "{card} {task}": the done card, and the one that takes its place
   lessonStoppedAdd: "ui.lesson.stopped_add",   // "{task}": the editor's add button for it
-  lessonStoppedDrop: "ui.lesson.stopped_drop",   // "{card}": the editor's ✕ on that card
+  lessonStoppedDrop: "ui.lesson.stopped_drop",   // "{card}": the editor's Remove on that card
   lessonStoppedSave: "ui.lesson.stopped_save",
   lessonSwitchMixes: "ui.lesson.switch_mixes",   // "{build} {store} {mix}": the build's wait, the mix that makes it; points at the way to the list
   lessonSwitchRun: "ui.lesson.switch_run",   // "{mix}": its Run in the list
@@ -65,10 +66,13 @@ export const LESSON_KEYS = {
   journalCreatures: "ui.journal.creatures",
   journalPlaces: "ui.journal.places",
   journalDay: "ui.journal.day", // a day's heading on a days page: "Day {n}"
-  bookMap: "ui.book.map",   // the Map page's button in the Book's row
+  bookMap: "ui.book.map",   // the Map tab's label (the key keeps its first home's name)
   mapHeading: "ui.map.heading",   // the heading of the list of places beside the map
   mapWalkSafe: "ui.map.walk_safe",   // a walk to a place that has no fight on it, where a fight's odds would be
   lessonMapOpen: "ui.lesson.map_open",   // the Map's button: places found go on it
   lessonMapPlaces: "ui.lesson.map_places",   // the sheet: home is the warm mark
+  lessonWaitNew: "ui.lesson.wait_new",   // the wait line, first shown as "something new"
+  lessonWaitLater: "ui.lesson.wait_later",   // the wait line, first shown as "further on"
+  lessonTired: "ui.lesson.tired",   // the tired chip, where it first appears
   lessonClock: "ui.lesson.clock",   // the countdown of a wait the player is not shown the store of: the night
 } as const;

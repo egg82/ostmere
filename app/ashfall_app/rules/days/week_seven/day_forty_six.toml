@@ -690,6 +690,9 @@ id = "fog_call"
 [[features]]
 id = "week_seven_end"
 
+[place_walks]
+p_warm_patch = ["warm_post", "carry_irons", "post_wall"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -743,6 +746,25 @@ l_book_22 = "story"
 l_book_23 = "story"
 
 [text]
+j_w11_first = "{n24} banked the post's fire twice. the smoke lay flat"
+j_cloths_first = "the children wrung clean water out of the night's cloths, a cupful each"
+j_cloths_catchup = "the children wrung water from the cloths"
+j_w12_first = "the scribes laid a deep page flat beside my wrist. three of its marks are on my wrist. {n33} touched each one"
+j_w12_catchup = "the scribes laid a page beside my wrist"
+j_w13_first = "the carts brought the post's sacks back frozen stiff"
+j_w15_first = "two low notes from under the fog in the night. the call came again, nearer. the hunters stayed in"
+j_w16_first = "an owl as tall as a man sat on the hall's ridge. nobody moved. it lifted off without a sound. in the morning a mourner's bones on the line, picked clean"
+j_w16_catchup = "a great owl sat on the hall roof. a mourner was taken"
+j_w16_late = "the owl's face was a dish, turned to the yard"
+j_post_wall_first = "daubed the post thick. stopped every gap"
+j_post_wall_catchup = "daubed the post"
+j_book_21_first = "{n13} stood at the gate looking into the fog, the book under one arm"
+j_book_21_catchup = "{n13} stood at the gate in the fog"
+j_book_22_first = "{n13} came in from the fog at dusk with the cuffs wet through"
+j_book_22_catchup = "{n13} came in out of the fog"
+j_book_23_first = "{n13} spent the evening reading back through the book, a finger under each line"
+j_book_23_catchup = "{n13} read back through the book"
+
 store_cold_clock = "hours since the crack closed"
 action_cold_clock = "Since the crack closed"
 store_post_cold_left = "the post's cold hours"
@@ -754,7 +776,7 @@ c_warm_post = "Warm the post"
 up_warm_post = "stacks and lights the post's fires"
 c_carry_irons = "Carry warm stones to the post"
 up_carry_irons = "thaws the post twice as far as a fire"
-l_w11 = "{n24} banks the post's fire twice. the smoke lies flat."
+l_w11 = "{n24} heaps ash on the post's fire, twice. the smoke lies flat."
 l_cloths = "the children wring clean water from the night's cloths, a cupful each."
 l_w12_1 = "the scribes lay a deep page flat beside your wrist."
 l_w12_2 = "three of its marks are on your wrist. {n33} touches each."
@@ -776,7 +798,7 @@ l_b33_4 = "the next word {scribe} has to sound out: \"kee-el.\""
 l_b33_5 = "nobody in the room knows \"kee-el.\""
 l_b33_6 = "{n13} watches, then asks {scribe} for the old letters."
 l_b33_7 = "{n13} copies the marks off their own wrist."
-l_b33_8 = "{scribe} reads them: a place nobody knows, then \"kee-el.\""
+l_b33_8 = "{scribe} reads {n13}'s marks: a place nobody knows, then \"kee-el.\""
 role_scribe = "The scribe"
 store_read_clock = "hours since the wrist was read"
 action_read_clock = "Since the wrist was read"
@@ -816,7 +838,7 @@ l_book_22 = "{n13}'s book: the fog stopped at the gate. i went out in it."
 l_book_23 = "{n13}'s book: fog all day. i stayed in. someone says i didn't."
 aim_keep_post = "keep the post going."
 e_seal_title = "The marks read"
-n_seal_1 = "the scribe read the marks on my wrist: the Hollow, then \"kee-el\", which nobody knew. {n13}'s wrist read a place nobody knew, then \"kee-el\""
+n_seal_1 = "the scribe read the marks on my wrist: the Hollow, then \"kee-el\", a word nobody knew. {n13}'s wrist read some other place nobody knew, then \"kee-el\""
 e_owl_title = "The owl"
 n_owl_1 = "an owl the height of a man sat on the hall's ridge at dusk, its face a dish turned to the yard. it left without a sound"
 n_day_b33 = "had the marks on my wrist read in the new room. the Hollow, and a word nobody knows"
@@ -828,3 +850,79 @@ j_kin_first = "three of the scribes' kin came in off the north road"
 j_kin_catchup = "three more at the table"
 j_fog_first = "two came in off the fog road, toward the forge's glow"
 j_fog_catchup = "two more at the table"
+
+
+[[subjects]]
+id = "s_w11"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w11" }
+mark = "soot"
+first = { keys = ["j_w11_first"] }
+
+[[subjects]]
+id = "s_cloths"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_cloths" }
+mark = "water"
+first = { keys = ["j_cloths_first"] }
+catchup = { keys = ["j_cloths_catchup"] }
+
+[[subjects]]
+id = "s_w12"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w12" }
+first = { keys = ["j_w12_first"] }
+catchup = { keys = ["j_w12_catchup"] }
+
+[[subjects]]
+id = "s_w13"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w13" }
+mark = "water"
+first = { keys = ["j_w13_first"] }
+
+[[subjects]]
+id = "s_w15"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w15" }
+first = { keys = ["j_w15_first"] }
+
+[[subjects]]
+id = "s_w16"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w16" }
+mark = "blood"
+first = { keys = ["j_w16_first"] }
+catchup = { keys = ["j_w16_catchup"] }
+late = { keys = ["j_w16_late"] }
+
+[[subjects]]
+id = "s_post_wall"
+kind = "routine"
+source = { source_kind = "card", id = "post_wall" }
+mark = "mud"
+first = { keys = ["j_post_wall_first"] }
+catchup = { keys = ["j_post_wall_catchup"] }
+
+[[subjects]]
+id = "s_book_21"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_21" }
+first = { keys = ["j_book_21_first"] }
+catchup = { keys = ["j_book_21_catchup"] }
+
+[[subjects]]
+id = "s_book_22"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_22" }
+mark = "water"
+first = { keys = ["j_book_22_first"] }
+catchup = { keys = ["j_book_22_catchup"] }
+
+[[subjects]]
+id = "s_book_23"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_23" }
+first = { keys = ["j_book_23_first"] }
+catchup = { keys = ["j_book_23_catchup"] }
+

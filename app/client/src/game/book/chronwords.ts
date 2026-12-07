@@ -27,15 +27,15 @@ export function awayTitle(text: Text, seconds: number): string {
   return text.fill(UI.chronAway, { d: awaySpan(text, seconds) });
 }
 
-export type ChapterSection = "stores" | "levels" | "rules" | "waiting";
+export type ChapterSection = "stores" | "full" | "levels" | "rules" | "waiting";
 
 export const SECTION_LABEL: Readonly<Record<ChapterSection, string>> = {
-  stores: UI.chapterStores, levels: UI.chapterLevels, rules: UI.chapterRules, waiting: UI.chapterWaiting,
+  stores: UI.chapterStores, full: UI.chapterFull, levels: UI.chapterLevels, rules: UI.chapterRules, waiting: UI.chapterWaiting,
 };
 
 /** The chapter's rows, each only when it has something: the stores gained then lost ("+326 Dead wood"), the Camp's
  * and each skill's level ("Camp 1 → 2"), each rule that ran, and how many asks wait now. */
-export function chapterRows(catalog: Catalog, view: View, chapter: Chapter | null, waiting: number): Array<[ChapterSection, string[]]> {
+export function chapterRows(catalog: Catalog, view: View, chapter: (Omit<Chapter, "full"> & Partial<Pick<Chapter, "full">>) | null, waiting: number): Array<[ChapterSection, string[]]> {
   const { text, format } = catalog;
   const per = catalog.content.scales.quantity_per_item;
   const rows: Array<[ChapterSection, string[]]> = [];
@@ -43,6 +43,7 @@ export function chapterRows(catalog: Catalog, view: View, chapter: Chapter | nul
     const moved = chapter.stores.map((s) => ({ store: catalog.storeLabel(s.id), n: Math.floor(s.now / per) - Math.floor(s.was / per) }));
     rows.push(["stores", [...moved.filter((m) => m.n > 0).map((m) => text.fill(UI.chapterGain, { n: format.count(m.n), store: m.store })),
       ...moved.filter((m) => m.n < 0).map((m) => text.fill(UI.chapterLoss, { n: format.count(-m.n), store: m.store }))]]);
+    rows.push(["full", (chapter.full ?? []).map((f) => text.fill(UI.chapterSatFull, { store: catalog.storeLabel(f.id), d: format.duration(f.seconds) }))]);
     const level = (name: string, was: number, now: number): string => text.fill(UI.chapterLevel, { name, before: format.count(was), after: format.count(now) });
     rows.push(["levels", [...(chapter.camp ? [level(catalog.storeLabel(chapter.camp.id), chapter.camp.was, chapter.camp.now)] : []),
       ...chapter.levels.map((l) => level(catalog.skillLabel(l.id), l.was, l.now))]]);

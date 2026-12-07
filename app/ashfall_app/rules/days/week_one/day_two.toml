@@ -288,6 +288,7 @@ site = { layer = "raised_bed_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_raised_bed"
+stage_key = "c_raised_bed_stage"
 upside_key = "up_raised_bed"
 work_s = 1200
 cap = 3
@@ -681,6 +682,17 @@ id = "aim_after"
 text_key = "aim_after"
 after = { unlock_kind = "feature", id = "cart_news" }
 
+# ---------- the map ----------
+
+# The trips that go out from the town (api/contract/town/map.txt, "MAP"): each is walked on the Map, under its place.
+[[places]]
+id = "p_ridge"
+stamp = "mountain"
+at = [0, 2]
+reveal = { unlock_kind = "card", id = "walk_ridge" }
+label_key = "place_ridge"
+walks = ["walk_ridge"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no
@@ -742,6 +754,12 @@ l_tighter_rack = "level"
 n1_eating = [{ after = { unlock_kind = "feature", id = "n1_named" }, label_key = "action_n1_eating_named" }]
 
 [text]
+j_give_stool_first = "gave the woman my stool. it was a poor seat. she wedged a chip of stone under the short leg, then paid me for the stool with her name: lucy"
+j_give_stool_catchup = "the woman's name is lucy"
+j_give_stool_late = "after she told me her name, lucy looked at the ridge a long while. she didn't say why"
+j_flagged_floor_first = "swept the ash off a floor of flagstones. there was a house here once, or a yard. lifted what flagstones i could"
+j_flagged_floor_catchup = "found a flagstone floor"
+
 # ---------- lines ----------
 lane_n1 = "Her hands"
 lane_n1_named = "{n1}'s hands"
@@ -774,7 +792,7 @@ aim_night_2 = "get you both to morning."
 aim_room = "make lucy a place of her own."
 aim_cart = "get back what lucy left on the ridge."
 aim_after = "dig in. something knows you're here."
-l_her_row = "the woman's gone for roots. nobody asked."
+l_her_row = "the woman's gone for roots. nobody asked her to."
 l_her_first = "the woman's back with what she went for."
 l_her_rule = "you tell the woman when to work at what. she nods and gets on with it."
 l_stool_1 = "you give up your seat. it was a poor seat."
@@ -783,7 +801,7 @@ l_name = "she trades her name for the stool. lucy. then a long look at the ridge
 l_evening_2 = "dusk. two at the fire."
 l_night_2a = "from up on the ridge, wood grinding over stone. it goes on."
 l_night_2b = "then nothing. lucy heard it. she sleeps, or seems to."
-l_morning_3 = "lucy's up first, the fire fed. the stool's chip lies by it."
+l_morning_3 = "lucy's up first, the fire fed. the stool's chip lies by the fire."
 l_room_1 = "the lean-to is yours. by the fire, the ash is pressed flat where lucy lay."
 l_room_2 = "a shelter for lucy, or a woodstack. you can build only one at a time."
 l_shelter = "two stones and green poles, low by the lean-to. lucy's."
@@ -792,7 +810,7 @@ l_bed_1 = "four poles, set to stand a hand off the ground."
 l_bed_2 = "stones under each pole, tamped in."
 l_bed_3 = "you lie on it. the wet is under you now, not in you."
 l_offer_1 = "lucy looks up at her new roof. then she has a question for you."
-l_offer_2 = "would you fetch the cart lucy's people left? she could go herself."
+l_offer_2 = "would you fetch the cart her people left? she could go herself."
 l_yes = "lucy looks at you. she did offer to go herself."
 l_walk_go = "you step into the gap, the ridge ahead."
 l_she_goes = "lucy leaves for the ridge. her own work waits at camp."
@@ -836,6 +854,25 @@ l_tighter_rack = "you turn the strips on edge. the rack takes one more strip."
 n_day_b4 = "lucy's cart wasn't on the ridge. after that she stopped looking that way"
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b4_went_catchup = "went up the ridge for lucy's cart. it was gone"
-j_b4_went_late = "drag marks off the edge where the cart stood. wolf prints all through them"
+j_b4_went_late = "drag marks off the edge where the cart stood. wolf prints all through the marks"
 j_b4_she_catchup = "lucy went up for the cart herself. came back with nothing"
+place_ridge = "The ridge"
 # ---------- end of lines ----------
+c_raised_bed_stage = "part"
+
+
+[[subjects]]
+id = "s_give_stool"
+kind = "beat"
+source = { source_kind = "card", id = "give_stool" }
+first = { keys = ["j_give_stool_first"] }
+catchup = { keys = ["j_give_stool_catchup"] }
+late = { keys = ["j_give_stool_late"] }
+
+[[subjects]]
+id = "s_flagged_floor"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_flagged_floor" }
+first = { keys = ["j_flagged_floor_first"] }
+catchup = { keys = ["j_flagged_floor_catchup"] }
+

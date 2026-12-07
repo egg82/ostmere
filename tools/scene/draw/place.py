@@ -51,8 +51,6 @@ SEAT = (FIRE[0] + 2.7 * T, FIRE[1] + 1.15 * T)
 """Where the figure's feet go when sat on the stool, at the fire's right."""
 WALL_REST = (LIE[0] + 1.1 * T, LIE[1] + 0.3 * T)
 """Where the figure sits to rest: the roof's corner, back to the wall."""
-SLAB = (1.9 * T, 5.1 * T)
-"""The slab the player woke on: the centre of the glowing rings. The wall's foot, which the rings run under, is y 146."""
 RIDGE = (9.1 * T, 3.15 * T)
 """The light on the ridge, seen through the gap in the wall."""
 LIP = 4.5 * T

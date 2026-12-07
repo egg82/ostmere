@@ -36,9 +36,9 @@ an authored field when content has one; nothing is inferred.
 ## The Book
 
 One place for what the game has written down (`ui/book/book.ts`; `docs/design/redesign.md`, "Book"): the **Chronicle**,
-the **Journal** and **Done** (the finished cards), each a page, and later the **Map**. Its head is the title, `Book`, and
+the **Journal** and **Done** (the finished cards), each a page; the Map is a tab of its own (`ui/map/mappage.ts`). Its head is the title, `Book`, and
 beside it the row of pages, over a hairline; the row is the one way between them, and it shows once a second page is
-offered: the Journal from its first entry, Done once a card is finished, the Map with its first place. Book always opens
+offered: the Journal from its first entry, Done once a card is finished. Book always opens
 on the chronicle. On a desktop or a landscape phone it is a view like Town, taking the middle and the right while
 the rail marks Book as the tab on, and the journal's spread sits centred in it with Prev and Next under it; another tab
 leaves it. On a phone it is a sheet from the bottom, with Close, full height while the Journal is open. Turning from the
@@ -47,7 +47,6 @@ carry the dot while a note is unread.
 
 Rejected: a Book that stays a sheet on a desktop while Tasks, Town and Rules change the view in place (the owner's
 report: Book has to behave like its neighbours); the journal's own button on the art beside it (two doors to one
-Book's contents); a dimmed Map in the row before a map exists (a page the player can't open reads as broken or as a
-promise; "The screen arrives when it means something"); a "back 2m ago" beside the title (the chapter already says how
+Book's contents); the Map as the Book's last page (the owner moved it to a tab, with the trips walked there); a "back 2m ago" beside the title (the chapter already says how
 long the player was away).
 

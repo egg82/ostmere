@@ -16,9 +16,9 @@
 ```
 
 Three columns (`docs/design/redesign.md`, "Desktop frame"). **The left rail** holds the panel's tabs, Tasks, the town
-(named by `ui.town.title`, as its heading is), Rules and Book (`ui/tabs.ts`: the same row the phone shows as its bottom bar), then the skills, and the panel's quiet text
-buttons at its foot (`ui/partseat.ts` seats each by frame). Town and Rules keep their slots unseen until they arrive, as
-on the phone, so nothing in the rail moves. The rail never lists a person's jobs. Book is a view like Town (The Book).
+(named by `ui.town.title`, as its heading is), Rules, the Map and Book (`ui/tabs.ts`: the same row the phone shows as its bottom bar), then the skills, and the panel's quiet text
+buttons at its foot (`ui/partseat.ts` seats each by frame). Town, Rules and the Map keep their slots unseen until they arrive, as
+on the phone, so nothing in the rail moves. The rail never lists a person's jobs. Book and the Map are views like Town (The Book).
 
 The middle reads top to bottom: the aim, the art with the Camp bar and chips in a dark row along its top (off the art
 until it holds a chip or the Camp bar), then the story strip at its foot, right where the column meets the panel's
@@ -61,7 +61,7 @@ to the chronicle alone and its finds to the chronicle's Finds, as an uncapped ca
 │ │ card     ││ card     │   │  the open tab's panel
 │ └──────────┘└──────────┘   │
 ├────────────────────────────┤
-│ Tasks  Town  Rules  Book   │  the bottom bar
+│ Tasks Town Rules Map Book  │  the bottom bar
 └────────────────────────────┘
 ```
 
@@ -79,7 +79,8 @@ a legend takes two rows. Rejected: the head, art and strip all pinned (at day 17
 it at about 540px of an 844px screen, and nothing capped it as content grew).
 
 The panel's tabs are the bottom bar (`ui/tabs.ts`): **Tasks**, **Town** (the town's people and lanes, then the ledger
-and skills), **Rules** and **Book**. Town and Rules keep their slots unseen until they arrive, so nothing moves; a tab
+and skills), **Rules**, **Map** (the places found and the trips walked there, `ui/map/mappage.ts`) and **Book**. Town,
+Rules and the Map keep their slots unseen until they arrive, so nothing moves; a tab
 chosen while the panel is scrolled starts at its top under the stage. Book opens the Book as a sheet (The Book).
 Anything opened only sometimes (an ask, the Mixes list, the Book, a prestige) rises from the bottom as a sheet across
 the screen's width; the Book's sheet takes the full height while its Journal page is open. The mix and rule editors fill

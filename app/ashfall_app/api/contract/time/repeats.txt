@@ -4,12 +4,16 @@ REPEATS
   its count reaches opening.toml's [repeat_offers], in the order its first counted decision was made.
     taps       a tap_card of a hands-lane card while the hands ran a mix (View.running_mix_id) that did not hold it,
                nested mixes flattened, counted per card over the last hand_taps_within_s game seconds; listed from
-               hand_taps.
+               hand_taps. A card is also listed, with the visits it was tapped on as its count, when it was tapped
+               so on at least visit_taps of the player's last visits (a visit: decisions of any kind no more than
+               visit_gap_s game seconds apart), however far apart those visits are; a card the first window lists
+               keeps its taps count.
     switches   a switch_mix the player made while one or more chips showed (View.chips), unless the hands already ran
                that mix, counted once per (chip, mix_id) over the last switches_within_s game seconds; listed from
                switches.
   Each decision's context (the mix the hands ran, whether a tap's card was in it, the chips shown) is kept in the log
-  as it is made, so the counts need no replay and a save rebuilt from its log counts the same. Decisions logged by a
+  as it is made, so the counts need no replay and a save rebuilt from its log counts the same; visits are read off the
+  same log's game times, nothing else is stored. Decisions logged by a
   build before this field count for nothing. The page offers each repeat once (AccountPresentation.mix_offered,
   switch_offered); what it offers is the page's (docs/design/opening-screen/hands-strip.md, the hands strip).
 

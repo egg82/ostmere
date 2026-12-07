@@ -85,6 +85,8 @@ const text = (root: HTMLElement, sel: string, i = 0) => root.querySelectorAll<HT
   expect("the mix with its fallback", text(root, ".rules-list .rule-slot-name"), "Gather by hand, or else Rest");
   expect("the slot carries its whole wording, which it truncates", root.querySelector<HTMLElement>(".rules-list .rule-slot")?.title, "Gather by hand, or else Rest");
   expect("the task rule's fallback", text(root, ".task-rule .rule-action"), "Smoke the catch, or else Smoke roots");
+  expect("a rule row reads as a rule: its condition first, its task without a card's colour", [Array.from(root.querySelectorAll(".rules-row")).filter((r) => r.querySelector(".rule-cond") !== null).every((r) => r.classList.contains("rule-box")),
+    Array.from(root.querySelectorAll(".rule-action")).some((a) => /hue-/.test(a.className))], [true, false]);
 }
 
 // Paused on a store guard: where it lets go in whole items, from lets_go, and the amount now, which moves with the clock.

@@ -49,12 +49,11 @@ export function laneSections(ctx: PartContext, view: View, cond: (index: number)
 export function taskRow(ctx: PartContext, view: View, index: number, cond: (index: number) => HTMLElement): HTMLElement {
   const { catalog } = ctx;
   const order = view.orders[index]!;
-  const row = el("div", "rules-row task-rule");
-  const hue = order.then.kind === "tap_card" ? catalog.rank(order.then.card) % 6 : 5;
+  const row = el("div", "rules-row task-rule rule-box");
   const remove = el("button", "quiet", catalog.text.get(UI.orderRemove));
   remove.type = "button";
   remove.addEventListener("click", () => { tapFeedback(); noteOrderRemoved(); ctx.actions.decide(removeRule(view, index)); });
-  const does = isAlways(order) ? [] : [el("span", "rule-arrow", "→"), el("b", `rule-action hue-${hue}`, ruleActions(catalog, view, order))];
+  const does = isAlways(order) ? [] : [el("span", "rule-arrow", "→"), el("b", "rule-action", ruleActions(catalog, view, order))];
   const lane = ruledLaneOf(catalog, order);   // on a ruled lane, ● is the rule whose task it runs now, as on the hands
   const on = lane === null ? view.orders_on[index] === true && view.order_states[index] !== "paused" : view.lanes.find((l) => l.lane === lane)?.order === index;
   row.append(ruleDot(catalog, on), cond(index), ...does, remove);

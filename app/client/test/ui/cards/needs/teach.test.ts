@@ -55,7 +55,7 @@ expect("work done again and again is no build", switchCue(catalog, { ...builds, 
   needs.draw(stock, rising, false);
   needs.tick(stock, rising, 100);
   const rows = (): HTMLElement[] => [...needs.root.querySelectorAll<HTMLElement>(".card-need")];
-  expect("no maker named", rows().map((n) => n.textContent ?? ""), ["Smoked 2/6", "Roots 6/15"]);
+  expect("no maker named", rows().map((n) => n.textContent ?? ""), ["Smoked 6 · have 2", "Roots 15 · have 6"]);
   const marked = (): string[] => [...needs.root.querySelectorAll(".need-have")].map((n) => n.textContent ?? "");
   expect("short: only the number it has is marked", marked(), ["2", "6"]);
   rows()[0]!.click();

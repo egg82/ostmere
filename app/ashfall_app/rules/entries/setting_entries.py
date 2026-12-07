@@ -15,6 +15,17 @@ class RepeatOffersEntry(Entry):
     hand_taps_within_s: int = Field(ge=1)
     switches: int = Field(ge=2)
     switches_within_s: int = Field(ge=1)
+    visit_taps: int = Field(ge=2)
+    visits: int = Field(ge=2)
+    visit_gap_s: int = Field(ge=1)
+    """A card tapped on `visit_taps` of the last `visits` visits is offered too; a visit is decisions no more than
+    `visit_gap_s` game seconds apart."""
+
+    @model_validator(mode="after")
+    def _visits_hold_the_count(self) -> Self:
+        if self.visit_taps > self.visits:
+            raise ValueError("repeat_offers: visit_taps is over visits, so no card could reach it")
+        return self
 
 
 class FadeEntry(Entry):

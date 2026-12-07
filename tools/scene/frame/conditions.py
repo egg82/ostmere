@@ -57,6 +57,7 @@ CONDITIONS = {
     "chip:<id>": "the chip is showing",
     "feature:<id>": "the feature is unlocked",
     "action:<id>": "the standing action is unlocked (it runs by itself from then on)",
+    "standing:<id>": "the standing action runs: unlocked and not paused by a dry store (the camp fire is lit while it burns, out while it is paused)",
     "answered:<offer>": "the offer has been answered, by any answer",
     "answer:<answer>": "that answer was the one given",
     "joined:<lane>": "the lane's person has joined the town",
@@ -69,5 +70,5 @@ CONDITIONS = {
 }
 
 
-KINDS = {"always", "project", "pushes", "running", "mix", "store", "end", "chip", "feature", "action", "answered", "answer", "joined", "left", "dark", "day"}
+KINDS = {"always", "project", "pushes", "running", "mix", "store", "end", "chip", "feature", "action", "standing", "answered", "answer", "joined", "left", "dark", "day"}
 """The condition kinds the page knows (app/client/src/scene/conditions.ts)."""
