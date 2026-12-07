@@ -133,9 +133,11 @@ ENDPOINTS
   when a PUT first adds it to what the save keeps; visits: each return after at least half an hour away, the game
   second the player last saw the save (`left`, one entry per value) and the one the return came to (`back`): the
   chronicle's stretches begin at each `left`; chapter: the newest visit's figures, Chapter {left, back, stores: [Figure
-  {id, was, now}], levels: [Figure], camp: Figure | null, rules: [RuleChange {order, came_on, times}]}, what the return
+  {id, was, now}], levels: [Figure], camp: Figure | null, rules: [RuleChange {order, came_on, times}], full: [FullSpell {id, seconds}]}, what the return
   found against what the player left: each store whose whole items moved (quantities), each skill that rose and the
-  Camp's level, each rule that came on (times: how often, 1 where the page could not count) or only let go while away;
+  Camp's level, each rule that came on (times: how often, 1 where the page could not count) or only let go while away,
+  each store a card of the running mix makes that the return finds full and still fed, with the seconds it sat full
+  (the forecast's time of filling in the view the player left, or the whole time when it was full already);
   the page takes it once, as the visit is kept, and draws it as the chronicle's "Since you left" chapter;
   newest_day_read: JOURNAL, "The written days"). A PUT from a page of the build before, which carries no visits or
   chapter, leaves them as stored; a chapter replaces the stored one only when its `left` is later, and never past the

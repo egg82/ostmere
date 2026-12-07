@@ -9,6 +9,7 @@ import { fixtureStep } from "../../../fixtures/steps";
 import type { Decision, Order, View } from "../../../src/api/types";
 import { Catalog } from "../../../src/game/page/catalog";
 import { Keeps } from "../../../src/game/account/keeps";
+import { CAP_SOON_S } from "../../../src/game/hands/caphint";
 import { CAP_RULE, FIRST_MIX, FIRST_RULE } from "../../../src/game/lessons/lessons";
 import { Screen } from "../../../src/ui/screen";
 import { keepsOf, NEW_FLAT } from "../../kept";
@@ -149,4 +150,21 @@ const wood = catalog.storeLabel("wood");
   r.tap(".lesson-next");
   r.frame();
   expect("and walks on to the Rules tab", r.note(), text("ui.lesson.cap_rules"));
+}
+
+{  // before the loss: a store the running mix fills within the window starts the lesson, in its own words
+  const raw = full.view;
+  const wood0 = raw.ledger.find((l) => l.store === "wood")!;
+  const soon: View = {
+    ...raw, ledger: raw.ledger.map((l) => (l.store === "wood" ? { ...l, segment: { ...l.segment, start_value: l.cap - 1, rate: 0 } } : l)),
+    forecast: { ...raw.forecast!, fills: [{ store: "wood", at: raw.at + CAP_SOON_S }] },
+  };
+  const r = rig(soon, keepsOf(RULES_OPEN));
+  r.frame(); r.frame();
+  expect("control: the fixture's wood is at its cap", wood0.segment.start_value, wood0.cap);
+  expect("the line carries the trigger before it is full", r.line()?.dataset.soon, "1");
+  expect("the lesson starts with the fills-soon line", r.note(), text("ui.lesson.cap_soon", { store: wood }));
+  const later = rig({ ...soon, forecast: { ...soon.forecast!, fills: [{ store: "wood", at: raw.at + CAP_SOON_S + 1 }] } }, keepsOf(RULES_OPEN));
+  later.frame(); later.frame();
+  expect("past the window: no trigger", later.line(), null);
 }

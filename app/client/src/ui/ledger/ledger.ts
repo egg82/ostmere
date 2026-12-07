@@ -102,11 +102,11 @@ export class Ledger implements Part {
     const offers = new Map(all.map((l) => [l.store, this.offerFor(l, view)]));
     const on = this.ctx.catalog.unlocked(view, "feature", LEDGER_FEATURE);
     const story = storyMarks(catalog, view).stores;
-    const lines = on ? all.filter((l) => this.drawn(l, view, offers.get(l.store)?.shown === true, story.has(l.store))) : [];
+    const cap = guided(CAP_RULE, view, this.ctx.keeps) ? capStore(catalog, view) : null;
+    const lines = on ? all.filter((l) => this.drawn(l, view, offers.get(l.store)?.shown === true, story.has(l.store) || cap?.store === l.store)) : [];
     this.threats.update(view, prev);
     const was = new Map((prev?.ledger ?? []).map((l) => [l.store, l]));
     const fresh = new Set(lines.filter((l) => !this.rows.has(l.store)).map((l) => l.store));
-    const cap = guided(CAP_RULE, view, this.ctx.keeps) ? capStore(catalog, view) : null;
     const dry = guided(DRY_STORE, view, this.ctx.keeps) ? dryCue(catalog, view) : null;
     this.rows = rekey(lines, (l) => l.store, this.rows, (l) => this.make(l));
     for (const line of lines) {
@@ -115,7 +115,7 @@ export class Ledger implements Part {
       if (!row || !offer) continue;
       row.line = line;
       row.box.classList.toggle("story", story.has(line.store));   // the story mark (game/story/story.ts)
-      this.restyle(row, view, offer, was.get(line.store), prev !== null && fresh.has(line.store), cap === line.store, dry?.store === line.store ? dry : null);
+      this.restyle(row, view, offer, was.get(line.store), prev !== null && fresh.has(line.store), cap?.store === line.store ? cap : null, dry?.store === line.store ? dry : null);
     }
     this.arrange(view.at);
   }
@@ -211,7 +211,7 @@ export class Ledger implements Part {
 
   /** `arriving`: the line joins the ledger with this view, so it takes its turn in the reveal. `capped`: the line is the
    * cap rule's lesson's subject (game/hands/caphint.ts); `dry`, the dry store's lesson's (game/hands/dryhint.ts). */
-  private restyle(row: Row, view: View, offer: Offer, before: LedgerLine | undefined, arriving: boolean, capped: boolean, dry: DryCue | null): void {
+  private restyle(row: Row, view: View, offer: Offer, before: LedgerLine | undefined, arriving: boolean, capped: { store: string; soon: boolean } | null, dry: DryCue | null): void {
     const { line } = row;
     const red = this.red(line);
     row.box.classList.toggle("alarm", red || pauseNeeds(line, view.at, this.ctx.catalog.content.scales.quantity_per_item) !== null);
@@ -221,9 +221,9 @@ export class Ledger implements Part {
     row.rule = lineRule(view, line);
     setRuleMark(row.mark, this.ctx.catalog, view, row.rule);
     row.box.classList.toggle("ruled", row.rule >= 0);
-    capLine(row.box, row.line.store, capped);
+    capLine(row.box, row.line.store, capped !== null, capped?.soon ?? false);
     dryLine(row.box, dry);
-    this.hint(row, (capped && [null, CAP_RULE].includes(this.ctx.lesson())) || (dry !== null && [null, DRY_STORE].includes(this.ctx.lesson())) || (shown && card !== undefined && rule < 0 && this.view !== null && !guidedRule(this.view, this.ctx.keeps, card)));
+    this.hint(row, (capped !== null && [null, CAP_RULE].includes(this.ctx.lesson())) || (dry !== null && [null, DRY_STORE].includes(this.ctx.lesson())) || (shown && card !== undefined && rule < 0 && this.view !== null && !guidedRule(this.view, this.ctx.keeps, card)));
     row.offer?.classList.toggle("calm", !red);
     setText(row.rate, this.ctx.catalog.format.perMinute(line.net_per_hour));
     if (before && this.red(before) && !red) this.ctx.arrivals.effect(row.box, "store", () => pulse(row.box, "settle"), "store");

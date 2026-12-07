@@ -12,6 +12,7 @@ import { nightsBegun, townMixAsMade } from "./lessonfacts";
 import { rulesTabDrawn } from "../rules/orders";
 import { POT_LESSON } from "./potlesson";
 import { SIDE_LESSON } from "./sidelesson";
+import { FIRST_LINES } from "./firstlines";
 import { UI } from "../page/text";
 
 /** What a lesson is about, read off its trigger's data attributes (`data-cards`, `data-task`, `data-watch`). */
@@ -117,15 +118,14 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: CAP_RULE,
-    // the first full store the hands fill (game/hands/caphint.ts; ui/ledger/ledger.ts marks its line), once writing rules is open (the
-    // Rules tab is drawn then, with its New rule): walked
-    // on the Rules tab's own New rule with nothing filled in; what the hands do instead is the player's pick, so that step
-    // points at the whole row
-    // a save that already has a cap rule (on any store) has done what this teaches
+    // the first full store the hands fill, or that the running mix fills within hours (game/hands/caphint.ts; ui/ledger/ledger.ts marks
+    // its line), once writing rules is open (the Rules tab is drawn then, with its New rule): walked on the Rules tab's own New rule
+    // with nothing filled in; what the hands do instead is the player's pick, so that step points at the whole row. A save that
+    // already has a cap rule (on any store) has done what this teaches
     may: (view, keeps) => keeps.ruleSeen() && rulesTabDrawn(view, true) && !anyReachesRule(view),
     trigger: `[data-teach="cap-line"]`,
     steps: [
-      { target: (s) => `[data-teach="cap-line"][data-store="${s["store"]}"]`, line: (c, s) => c.text.fill(UI.lessonCapFull, { store: c.storeLabel(s["store"] ?? "") }), ends: "read" },
+      { target: (s) => `[data-teach="cap-line"][data-store="${s["store"]}"]`, line: (c, s) => c.text.fill(s["soon"] === "1" ? UI.lessonCapSoon : UI.lessonCapFull, { store: c.storeLabel(s["store"] ?? "") }), ends: "read" },
       { target: () => `.tabs [data-tab="rules"]`, line: (c) => c.text.get(UI.lessonCapRules), ends: "touch" },
       { target: () => `.rules .rules-new`, line: (c) => c.text.get(UI.lessonCapNew), ends: "touch" },
       { target: () => `.cond .cond-more`, line: (c) => c.text.get(UI.lessonCapMore), ends: "touch" },
@@ -236,6 +236,7 @@ export const LESSONS: readonly Lesson[] = [
     trigger: `[data-teach="prestige"]`,
     steps: [{ target: (s) => `[data-teach="prestige"][data-skill="${s["skill"]}"]`, line: (c, s) => c.text.fill(UI.lessonPrestige, { skill: c.skillLabel(s["skill"] ?? "") }), ends: "read" }],
   },
+  ...FIRST_LINES,
 ];
 
 /** The lesson as it runs for this player and subject: its steps without those left out by a lesson they ended done

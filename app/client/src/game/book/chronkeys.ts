@@ -12,6 +12,8 @@ export const CHRONICLE_KEYS = {
   chapterLevels: "ui.chapter.levels",
   chapterRules: "ui.chapter.rules",
   chapterWaiting: "ui.chapter.waiting",
+  chapterFull: "ui.chapter.full",
+  chapterSatFull: "ui.chapter.sat_full", // "{store}{d}": a store the running mix feeds sat full while away, its hands' share making nothing
   chapterGain: "ui.chapter.gain", // "{n}{store}"
   chapterLoss: "ui.chapter.loss", // "{n}{store}"
   chapterLevel: "ui.chapter.level", // "{name}{before}{after}"

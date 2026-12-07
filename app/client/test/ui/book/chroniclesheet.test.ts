@@ -89,9 +89,9 @@ const tap = (s: Screen, sel: string): void => (s.root.querySelector(sel) as HTML
   const s = opened(lines, 5400, [{ left: 5000, back: 5300 }]);
   expect("a return with no line after it still opens its chapter, empty", titles(s), [text(UI.chapter), text(UI.chronEarlier)]);
   expect("with no figures kept it claims nothing", chapterOf(s)?.querySelector(".chapter-still"), null);
-  const still = opened(lines, 5400, [{ left: 5000, back: 5300 }], { left: 5000, back: 5300, stores: [], levels: [], camp: null, rules: [] });
+  const still = opened(lines, 5400, [{ left: 5000, back: 5300 }], { left: 5000, back: 5300, stores: [], levels: [], camp: null, rules: [], full: [] });
   expect("with figures kept and nothing in them, it says nothing changed", chapterOf(still)?.querySelector(".chapter-still")?.textContent, text(UI.chapterStill));
-  const stale = opened(lines, 5400, [{ left: 5000, back: 5300 }], { left: 10, back: 4000, stores: [], levels: [], camp: null, rules: [] });
+  const stale = opened(lines, 5400, [{ left: 5000, back: 5300 }], { left: 10, back: 4000, stores: [], levels: [], camp: null, rules: [], full: [] });
   expect("an older return's figures are not this one's", chapterOf(stale)?.querySelector(".chapter-still"), null);
 }
 {
@@ -126,7 +126,7 @@ const tap = (s: Screen, sel: string): void => (s.root.querySelector(sel) as HTML
   expect("a stretch folded by hand stays folded", stretches(s).map(opens), [false]);
 }
 {
-  const figures: Chapter = { left: 1100, back: 1700, stores: [{ id: "wood", was: 2 * Q, now: 40 * Q }], levels: [{ id: "foraging", was: 1, now: 2 }], camp: null, rules: [] };
+  const figures: Chapter = { left: 1100, back: 1700, stores: [{ id: "wood", was: 2 * Q, now: 40 * Q }], levels: [{ id: "foraging", was: 1, now: 2 }], camp: null, rules: [], full: [] };
   const s = opened([line("line.1", 1800), line("line.7", 1900), line("line.6", 2000)], 2500, [{ left: 1100, back: 1700 }], figures, [ASK]);
   const chapter = chapterOf(s);
   expect("under Story the chapter's figures follow its lines, each row only when it has something", rows(chapter), [
@@ -142,7 +142,7 @@ const tap = (s: Screen, sel: string): void => (s.root.querySelector(sel) as HTML
 }
 {
   const ids = ["wood", "warmth", "stone", "damp_wood", "energy", "catch", "smoked", "roots"];
-  const figures: Chapter = { left: 1100, back: 1700, stores: ids.map((id, i) => ({ id, was: Q, now: (i + 3) * Q })), levels: [], camp: null, rules: [] };
+  const figures: Chapter = { left: 1100, back: 1700, stores: ids.map((id, i) => ({ id, was: Q, now: (i + 3) * Q })), levels: [], camp: null, rules: [], full: [] };
   const s = opened([line("line.1", 1800), line("line.7", 1900)], 2500, [{ left: 1100, back: 1700 }], figures);
   const items = (): string[] => [...s.root.querySelectorAll<HTMLElement>('.chapter-rows dd[data-section="stores"] .chapter-item')].map((n) => n.textContent ?? "");
   const more = (): HTMLElement | null => s.root.querySelector<HTMLElement>('.chapter-rows button[data-more="stores"]');
