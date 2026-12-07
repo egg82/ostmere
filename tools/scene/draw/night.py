@@ -1,9 +1,10 @@
-"""The end moment's two lights: the cracks in the cut floor glowing in rings round the slab the player woke on, and a
-light on the far ridge that is not the player's fire. Both are screen-blended lights, drawn pre-grade, so they are
-bright enough to survive the dusk grade's darkening and still read.
+"""The end moment's two lights: thin cracks in the ground round the hearth, faintly lit from below, and a light on the far
+ridge that is not the player's fire. Both are screen-blended lights, drawn pre-grade, so they survive the dusk grade's
+darkening and still read.
 
-Palette: the glow is a dull deep red, a different red from the fire's orange (the fire is the player's, this is the
-ground's own); the ridge light is a pale cool yellow-white, apart from the fire, because it is someone else's.
+Palette: the cracks are a dull ember red at low strength, a different red from the fire's orange (the fire is the
+player's, this is the ground's own); the ridge light is a pale cool yellow-white, apart from the fire, because it is
+someone else's.
 """
 from __future__ import annotations
 
@@ -16,65 +17,49 @@ from draw import kit
 
 HALF = 2
 """Cracks are drawn at half size and scaled up with NEAREST, so a crack is as coarse as the art's own pixels."""
-RING_RADII = (11, 22, 35, 50, 67)
-"""Half-size x-radii of the rings round the slab; each ring is dimmer than the one inside it."""
-RING_LEVEL = (255, 225, 190, 150, 110)
 SQUASH = 0.46
-"""The floor seen at a slant: a ring's height is this much of its width."""
+"""The floor seen at a slant: a step's height is this much of its width."""
+START_R = 14
+"""Half-size x-radius where a crack leaves the ground: just out from under the fire ring's stones."""
+CRACKS = 7
+"""Main cracks running out from the hearth."""
+STEP = (3.0, 6.5)
+"""A crack's straight segment length, half-size, so it reads as jagged breaks rather than a drawn curve."""
+REACH = (40, 68)
+"""How far a main crack runs out, half-size."""
+TURN = 0.42
+"""The most a crack turns at each break, radians."""
 
 
-def _arc_runs(rng: random.Random) -> list[tuple[float, float]]:
-    """Broken arcs round a circle: runs of crack with gaps between, as (start, end) angles."""
-    runs: list[tuple[float, float]] = []
-    a = rng.uniform(0, math.tau)
-    end = a + math.tau
-    while a < end:
-        run = rng.uniform(0.7, 1.9)
-        runs.append((a, min(a + run, end)))
-        a += run + rng.uniform(0.12, 0.45)
-    return runs
-
-
-def _draw_ring(d: ImageDraw.ImageDraw, rng: random.Random, c: tuple[float, float], radius: float, level: int) -> None:
-    for a0, a1 in _arc_runs(rng):
-        wobble = 0.0
-        prev: tuple[float, float] | None = None
-        a = a0
-        while a <= a1:
-            wobble = max(-2.5, min(2.5, wobble + rng.uniform(-1.1, 1.1)))
-            r = radius + wobble
-            p = (c[0] + r * math.cos(a), c[1] + r * SQUASH * math.sin(a))
-            if prev:
-                d.line((prev, p), fill=level)
-            prev = p
-            a += 0.09
-
-
-def _draw_spokes(d: ImageDraw.ImageDraw, rng: random.Random, c: tuple[float, float]) -> None:
-    """A few cracks running across the rings, from one ring to the next, jagged."""
-    for k in range(len(RING_RADII) - 1):
-        for _ in range(rng.choice((2, 3))):
-            a = rng.uniform(0, math.tau)
-            r0, r1 = RING_RADII[k], RING_RADII[k + 1]
-            x, y = c[0] + r0 * math.cos(a), c[1] + r0 * SQUASH * math.sin(a)
-            steps = 5
-            for i in range(1, steps + 1):
-                r = r0 + (r1 - r0) * i / steps
-                a += rng.uniform(-0.12, 0.12)
-                nx, ny = c[0] + r * math.cos(a) + rng.uniform(-1, 1), c[1] + r * SQUASH * math.sin(a) + rng.uniform(-1, 1)
-                d.line(((x, y), (nx, ny)), fill=RING_LEVEL[k + 1])
-                x, y = nx, ny
+def _crack(d: ImageDraw.ImageDraw, rng: random.Random, start: tuple[float, float], angle: float, reach: float,
+           level: int, depth: int) -> None:
+    """One crack: straight segments with sharp turns, dimming as it runs out, forking now and then."""
+    x, y = start
+    run = 0.0
+    while run < reach:
+        step = rng.uniform(*STEP)
+        angle += rng.uniform(-TURN, TURN)
+        nx, ny = x + step * math.cos(angle), y + step * SQUASH * math.sin(angle)
+        fill = max(40, int(level * (1 - 0.6 * run / reach)))
+        d.line(((round(x), round(y)), (round(nx), round(ny))), fill=fill)
+        x, y, run = nx, ny, run + step
+        if depth < 2 and rng.random() < 0.18:
+            _crack(d, rng, (x, y), angle + rng.choice((-1, 1)) * rng.uniform(0.5, 1.0), (reach - run) * 0.6,
+                   int(fill * 0.8), depth + 1)
 
 
 def crack_mask(size: tuple[int, int], centre: tuple[float, float], floor_y: float, seed: int) -> Image.Image:
-    """The cracks as an L mask at full size: crisp lines, nothing above the wall's foot (they run under it)."""
+    """The cracks as an L mask at full size: crisp lines running out from the hearth, nothing above the wall's foot (they
+    run under it)."""
     rng = random.Random(seed)
     small = Image.new("L", (size[0] // HALF, size[1] // HALF), 0)
     d = ImageDraw.Draw(small)
     c = (centre[0] / HALF, centre[1] / HALF)
-    for radius, level in zip(RING_RADII, RING_LEVEL):
-        _draw_ring(d, rng, c, radius, level)
-    _draw_spokes(d, rng, c)
+    first = rng.uniform(0, math.tau)
+    for k in range(CRACKS):
+        a = first + k * math.tau / CRACKS + rng.uniform(-0.3, 0.3)
+        start = (c[0] + START_R * math.cos(a), c[1] + START_R * SQUASH * math.sin(a))
+        _crack(d, rng, start, a, rng.uniform(*REACH), 255, 0)
     mask = kit.resize(small, size)
     fade = Image.new("L", size, 255)
     fd = ImageDraw.Draw(fade)
@@ -85,12 +70,12 @@ def crack_mask(size: tuple[int, int], centre: tuple[float, float], floor_y: floa
 
 
 def crack_glow(size: tuple[int, int], centre: tuple[float, float], floor_y: float, seed: int) -> Image.Image:
-    """A light for a screen blend: the crack lines in a hot dull red, and a soft red haze the same shape round them."""
+    """A light for a screen blend: the crack lines in a dull ember red, with a close faint haze, so the ground reads as
+    cracked and lit from below rather than painted."""
     lines = crack_mask(size, centre, floor_y, seed)
-    haze = kit.point(lines.filter(ImageFilter.GaussianBlur(4)), lambda v: min(255, v * 3))
-    wide = kit.point(lines.filter(ImageFilter.GaussianBlur(14)), lambda v: min(255, v * 4))
+    haze = kit.point(lines.filter(ImageFilter.GaussianBlur(2)), lambda v: min(255, v * 2))
     rgba = Image.new("RGBA", size, (0, 0, 0, 0))
-    for mask, colour, strength in ((wide, (130, 16, 10), 0.9), (haze, (196, 36, 22), 1.0), (lines, (226, 74, 48), 1.0)):
+    for mask, colour, strength in ((haze, (110, 22, 12), 0.45), (lines, (186, 54, 32), 1.0)):
         layer = Image.new("RGBA", size, (*colour, 255))
         layer.putalpha(kit.point(mask, lambda v, s=strength: int(v * s)))
         rgba.alpha_composite(layer)
