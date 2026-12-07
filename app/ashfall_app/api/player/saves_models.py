@@ -60,6 +60,14 @@ class Figure(BaseModel):
     now: int = Field(ge=0, le=MAX_GAME_SECOND)
 
 
+class FullSpell(BaseModel):
+    """A store the running mix feeds that sat full while the player was away, and for how many seconds."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: Id
+    seconds: int = Field(ge=0, le=MAX_GAME_SECOND)
+
+
 class RuleChange(BaseModel):
     """A rule that came on (or, never coming on, let go) while the player was away, and how many times it came on
     (1 where the page could not count more)."""
@@ -80,6 +88,7 @@ class Chapter(BaseModel):
     levels: list[Figure] = Field(default=[], max_length=MAX_LIST)
     camp: Figure | None = None
     rules: list[RuleChange] = Field(default=[], max_length=MAX_ORDERS)
+    full: list[FullSpell] = Field(default=[], max_length=MAX_LIST)
 
 
 class AccountPresentation(BaseModel):

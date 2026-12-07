@@ -4,7 +4,7 @@
 import { fixtureContent } from "../../../fixtures/content";
 import { fixtureStep } from "../../../fixtures/steps";
 import type { Order, View } from "../../../src/api/types";
-import { capStore } from "../../../src/game/hands/caphint";
+import { CAP_SOON_S, capStore as capCue } from "../../../src/game/hands/caphint";
 import { Catalog } from "../../../src/game/page/catalog";
 
 function expect(label: string, got: unknown, want: unknown): void {
@@ -12,6 +12,7 @@ function expect(label: string, got: unknown, want: unknown): void {
 }
 
 const catalog = new Catalog(fixtureContent);
+const capStore = (c: Catalog, v: View): string | null => capCue(c, v)?.store ?? null;
 const full = fixtureStep("full", 100).view;
 const wood = full.ledger.find((l) => l.store === "wood");
 const withWood = (view: View, change: (l: View["ledger"][number]) => View["ledger"][number]): View =>
@@ -40,3 +41,12 @@ const max = fixtureContent.limits.max_orders;
 expect("no room for another rule: nothing to teach", capStore(catalog, { ...full, orders: Array.from({ length: max }, () => watching("at_most", "stone")), orders_on: Array<boolean>(max).fill(false) }), null);
 const camp = fixtureContent.camp;
 expect("the Camp store is never marked", camp ? capStore(new Catalog({ ...fixtureContent, camp: { ...camp, store: "wood" } }), full) : "no camp", null);
+
+// before the loss: the forecast says the store fills within CAP_SOON_S while the running mix feeds it
+const below = withWood(full, (l) => ({ ...l, segment: { ...l.segment, start_value: l.cap - 1, rate: 0 } }));
+const fillsIn = (s: number): View => ({ ...below, forecast: { ...below.forecast!, fills: [{ store: "wood", at: below.at + s }] } });
+expect("fills inside the window: marked, not full yet", capCue(catalog, fillsIn(CAP_SOON_S)), { store: "wood", soon: true });
+expect("fills past the window: not marked", capStore(catalog, fillsIn(CAP_SOON_S + 1)), null);
+expect("a full store is marked as full, not soon", capCue(catalog, full), { store: "wood", soon: false });
+expect("fills soon but a rule on reaching a level answers it", capStore(catalog, { ...fillsIn(600), orders: [watching("at_least", "wood")], orders_on: [false] }), null);
+expect("fills soon with nothing feeding it: no loss to come", capStore(catalog, withWood(fillsIn(600), (l) => ({ ...l, contributions: [], net_per_hour: 0 }))), null);

@@ -71,12 +71,12 @@ function lineEta(view: View, store: string): string {
   return node?.textContent ?? "(no line)";
 }
 const fullIn = (s: number) => catalog.text.fill(UI.fills, { d: catalog.format.duration(s) });
-expect("warmth: full in the forecast's time", lineEta(mid, "warmth").includes(fullIn(744)), true);
+expect("warmth: full in the forecast's time", lineEta(mid, "warmth").includes(fullIn(18_000)), true);
 {
   const taken = { ...mid, forecast: { ...mid.forecast!, fills: [] } };
   const text = lineEta(taken, "warmth");
   expect("the line is drawn", text === "(no line)", false);
-  expect("no fill forecast: no full-in, though the segment rises", text.includes(fullIn(744)), false);
+  expect("no fill forecast: no full-in, though the segment rises", text.includes(fullIn(18_000)), false);
 }
 
 // "empty in": the forecast's time too, and none when the forecast has no emptying (a rule tops the store up first).

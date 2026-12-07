@@ -970,6 +970,11 @@ export interface components {
              * @default []
              */
             rules: components["schemas"]["RuleChange"][];
+            /**
+             * Full
+             * @default []
+             */
+            full: components["schemas"]["FullSpell"][];
         };
         /** ChipInfo */
         ChipInfo: {
@@ -1336,6 +1341,15 @@ export interface components {
             skill: string;
             /** At */
             at: number;
+        };
+        /**
+         * FullSpell
+         * @description A store the running mix feeds that sat full while the player was away, and for how many seconds.
+         */
+        FullSpell: {
+            id: components["schemas"]["Id"];
+            /** Seconds */
+            seconds: number;
         };
         /**
          * Games
