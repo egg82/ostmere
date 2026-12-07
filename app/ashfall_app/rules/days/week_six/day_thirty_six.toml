@@ -243,6 +243,19 @@ l_b26_4 = "story"
 l_camp_21 = "level"
 
 [text]
+j_x1_first = "the wind turned in the night and blew cold. a thin pale morning, the sun low. the ash had shadows"
+j_x1_catchup = "the wind turned cold"
+j_x1_late = "over the far hill the shaft's warm air stood up white in the cold"
+j_fiddle_wrapped_first = "{n14} tied the fiddle back in its cloth and gave it to {n15} to keep. nobody asked {n14} to play"
+j_fiddle_wrapped_catchup = "{n14} put the fiddle away"
+j_x2_first = "twenty fathoms down the shaft, the walkers' lamp found the roof of an iron cage, hung on chains from a drum in the wall. the lever's grip is worn bright. someone used it every day, once"
+j_x2_catchup = "found an iron cage down the shaft"
+j_x2_late = "lucy says the drum wants new rope and the cage a floor"
+j_x3_first = "the drum turned a hand's width and the whole hill groaned. then it stuck. {n2} sat down in the ash by it and stayed there"
+j_x3_catchup = "tried the drum. it stuck"
+j_x3_wrong = "the drum turned an arm's length and the whole hill groaned. then it stuck. {n2} sat down in the ash by it and stayed there"
+j_x3_right = "the drum went a hand's width before it stuck. not an arm's length"
+
 store_refill_left = "the season's hour"
 action_clear_back = "The cold coming back"
 store_roofs_clear_left = "the wind's hour"
@@ -271,3 +284,38 @@ aim_lift = "get the cage moving."
 n_day_b26 = "warmed the stone on the drum and the cage went down by itself. the black door is cold now. my wrist does nothing to it"
 j_b26_catchup = "the cage in the shaft was woken"
 j_b26_late = "the cage in the shaft runs"
+
+
+[[subjects]]
+id = "s_x1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x1" }
+mark = "water"
+first = { keys = ["j_x1_first"] }
+catchup = { keys = ["j_x1_catchup"] }
+late = { keys = ["j_x1_late"] }
+
+[[subjects]]
+id = "s_fiddle_wrapped"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_fiddle_wrapped" }
+first = { keys = ["j_fiddle_wrapped_first"] }
+catchup = { keys = ["j_fiddle_wrapped_catchup"] }
+
+[[subjects]]
+id = "s_x2"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x2" }
+first = { keys = ["j_x2_first"] }
+catchup = { keys = ["j_x2_catchup"] }
+late = { keys = ["j_x2_late"] }
+
+[[subjects]]
+id = "s_x3"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_x3" }
+first = { keys = ["j_x3_first"] }
+catchup = { keys = ["j_x3_catchup"] }
+misremember = { keys = ["j_x3_wrong"] }
+correction = { keys = ["j_x3_right"] }
+

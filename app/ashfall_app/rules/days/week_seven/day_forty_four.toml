@@ -863,6 +863,25 @@ l_echo_j_forge_hood_no = "story"
 l_forge_hood = "story"
 
 [text]
+j_w4_first = "salamanders in the hot vents, glowing at the gills. a walker's lamp went out cold, still full of oil"
+j_w5_first = "the smith says this forge eats charcoal like a horse eats hay. then asked why i don't heat iron myself, if i can heat stone"
+j_w6_first = "the bar stayed red off the fire. the smith whistled"
+j_w6_catchup = "kept a bar red off the fire"
+j_w7_first = "the heat in the third bar snapped back. my palm came up white. the old man turned my hand over. not like that, he said"
+j_w7_catchup = "burned my palm white on a bar"
+j_w7_wrong = "the heat in the second bar snapped back. my palm came up white. the old man turned my hand over. not like that, he said"
+j_w7_right = "it was the third bar that snapped back on me, not the second"
+j_stew_salt_first = "the old man called lucy's stew too salty, then had seconds"
+j_stew_salt_catchup = "the old man had seconds of lucy's stew"
+j_deep_rope_first = "roped the ladder down past the spring. pulled every knot tight"
+j_deep_rope_catchup = "roped the ladder past the spring"
+j_forge_hood_first = "built a hood over the forge. the smoke goes up and out over the yard now"
+j_forge_hood_catchup = "hooded the forge"
+j_book_18_first = "{n13} folded the blanket in the morning and laid the book square on top of it"
+j_book_18_catchup = "{n13} folded the blanket and laid the book on it"
+j_book_19_first = "{n13} said good morning to me, the same as to {n2}"
+j_book_19_catchup = "{n13} said good morning"
+
 o_hammer = "Four from the next valley heard the hammer and walked toward it. Where do they work first?"
 a_hammer_food = "To the food"
 a_hammer_build = "To the building"
@@ -962,3 +981,72 @@ l_book_19 = "{n13}'s book: i heard wind in the night. nobody else did."
 pays_way_21_deep = "{pct} wayfinding speed, {pct_b} walking the deep galleries"
 pays_cook_21_wash = "{pct} cooking speed, {pct_b} washing the meat"
 aim_deep = "see what's past the spring."
+
+
+[[subjects]]
+id = "s_w4"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w4" }
+first = { keys = ["j_w4_first"] }
+
+[[subjects]]
+id = "s_w5"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w5" }
+mark = "soot"
+first = { keys = ["j_w5_first"] }
+
+[[subjects]]
+id = "s_w6"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_w6" }
+mark = "soot"
+first = { keys = ["j_w6_first"] }
+catchup = { keys = ["j_w6_catchup"] }
+
+[[subjects]]
+id = "s_w7"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_w7" }
+mark = "soot"
+first = { keys = ["j_w7_first"] }
+catchup = { keys = ["j_w7_catchup"] }
+misremember = { keys = ["j_w7_wrong"] }
+correction = { keys = ["j_w7_right"] }
+
+[[subjects]]
+id = "s_stew_salt"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_stew_salt" }
+first = { keys = ["j_stew_salt_first"] }
+catchup = { keys = ["j_stew_salt_catchup"] }
+
+[[subjects]]
+id = "s_deep_rope"
+kind = "routine"
+source = { source_kind = "card", id = "deep_rope" }
+first = { keys = ["j_deep_rope_first"] }
+catchup = { keys = ["j_deep_rope_catchup"] }
+
+[[subjects]]
+id = "s_forge_hood"
+kind = "routine"
+source = { source_kind = "card", id = "forge_hood" }
+mark = "soot"
+first = { keys = ["j_forge_hood_first"] }
+catchup = { keys = ["j_forge_hood_catchup"] }
+
+[[subjects]]
+id = "s_book_18"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_18" }
+first = { keys = ["j_book_18_first"] }
+catchup = { keys = ["j_book_18_catchup"] }
+
+[[subjects]]
+id = "s_book_19"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_19" }
+first = { keys = ["j_book_19_first"] }
+catchup = { keys = ["j_book_19_catchup"] }
+
