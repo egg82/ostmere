@@ -609,7 +609,7 @@ outcome = { unlocks = [{ unlock_kind = "feature", id = "keeps_going" }] }
 # yet; the composer's readout sets them.
 [journal_habits]
 routine = { base = 0.8, fade = 0.5 }
-worry = { base = 0.4, press = 0.3 }
+worry = { base = 0.8, press = 0.3 }
 crowd = { base = 0.5, fade = 0.7 }
 floor = 0.15
 halflife = 12

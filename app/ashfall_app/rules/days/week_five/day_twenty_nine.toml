@@ -403,6 +403,17 @@ l_b22_3o = "story"
 l_b22_4 = "story"
 
 [text]
+j_y1_first = "the wind came back in the night, warm, out of the east. by morning the noon was brown with ash. {n2} was up on the hall roof with a shovel before anyone asked"
+j_y1_catchup = "the warm wind came back. ash on everything"
+j_y1_late = "the fog went off the stream when the wind came"
+j_fiddle_plays_first = "{n14} untied the cloth and played. the three women knew the tune. lucy let it go on"
+j_fiddle_plays_catchup = "{n14} played the fiddle at the fire"
+j_fiddle_plays_late = "{n14} tuned it with his ear down on the wood"
+j_post_prints_first = "cat prints all round the post's store in the new ash, long front toes spread wide. the wood round the hasp is scratched pale. it tried the door the way a person would"
+j_pin_first = "in the morning the pin was out of the post's hasp and laid on the step, square to the door. nothing inside touched. i'd rather it had taken something"
+j_book_4_first = "{n13} was up first, the blanket folded before anyone moved. wrote one line in the book and shut it"
+j_book_4_catchup = "{n13} wrote in the book at first light"
+
 store_gifts_left = "the season's hour"
 action_gifts_back = "The scrub coming back"
 store_still_end_left = "the wind's hour"
@@ -449,3 +460,42 @@ n_day_b22 = "took the first load out. lost it under the trees, pins and all. the
 j_b22_catchup = "the first load went out to the post and never got there"
 j_b22_late = "the carts go out to the post most days now"
 l_book_4 = "{n13}'s book: the same fire, the same faces. i know none of them."
+
+
+[[subjects]]
+id = "s_y1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y1" }
+mark = "soot"
+first = { keys = ["j_y1_first"] }
+catchup = { keys = ["j_y1_catchup"] }
+late = { keys = ["j_y1_late"] }
+
+[[subjects]]
+id = "s_fiddle_plays"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_fiddle_plays" }
+first = { keys = ["j_fiddle_plays_first"] }
+catchup = { keys = ["j_fiddle_plays_catchup"] }
+late = { keys = ["j_fiddle_plays_late"] }
+
+[[subjects]]
+id = "s_post_prints"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_post_prints" }
+mark = "mud"
+first = { keys = ["j_post_prints_first"] }
+
+[[subjects]]
+id = "s_pin"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pin" }
+first = { keys = ["j_pin_first"] }
+
+[[subjects]]
+id = "s_book_4"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_4" }
+first = { keys = ["j_book_4_first"] }
+catchup = { keys = ["j_book_4_catchup"] }
+
