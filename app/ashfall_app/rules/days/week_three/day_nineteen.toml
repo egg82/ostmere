@@ -359,6 +359,16 @@ modifiers = [
 ]
 
 [text]
+j_over_top_first = "the road has crossed the top of the ridge. past it the ground is rock and old roots, and the cutting goes slower. my shovel found every root"
+j_over_top_catchup = "the road reached rock past the ridge"
+j_far_hills_first = "from the road's head, a line of grey hills far off past the ridge. nobody here had seen them before. {n11} looked longest, then went back to cutting"
+j_far_hills_catchup = "saw grey hills past the ridge"
+j_cloth_first = "{n12} tied a strip of cloth to every marker stake {n11} set along the cut. after dark you can follow the road by the cloths. i walked it once to be sure"
+j_cloth_catchup = "{n12} marked the road with cloths"
+j_t13_first = "walked out the road in the starlight and sat with {n12} by her lamp till it burned down. neither of us said anything. at first light she walked back with me and told lucy {n11}'s name, for the board"
+j_t13_catchup = "sat with {n12} at the end of the road"
+j_t13_late = "lucy cut {n11}'s mark on the board, the second one, with his name beside it. the first mark still has no name"
+
 store_cut_night_clock = "clock"
 action_cut_night_clock = "Clock"
 store_b17_clock = "clock"
@@ -412,3 +422,35 @@ j_b17_catchup = "the road is over the ridge. {n11} went ahead and didn't come ba
 j_b17_late = "the axe is still in the stump"
 j_n11_left_first = "{n11}'s bedroll still rolled up by the door"
 j_n11_left_catchup = "{n11} went over the ridge ahead of us"
+
+
+[[subjects]]
+id = "s_over_top"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_over_shown" }
+mark = "mud"
+first = { keys = ["j_over_top_first"] }
+catchup = { keys = ["j_over_top_catchup"] }
+
+[[subjects]]
+id = "s_far_hills"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_far_hills" }
+first = { keys = ["j_far_hills_first"] }
+catchup = { keys = ["j_far_hills_catchup"] }
+
+[[subjects]]
+id = "s_cloth"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_cloth" }
+first = { keys = ["j_cloth_first"] }
+catchup = { keys = ["j_cloth_catchup"] }
+
+[[subjects]]
+id = "s_t13"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_t13" }
+first = { keys = ["j_t13_first"] }
+catchup = { keys = ["j_t13_catchup"] }
+late = { keys = ["j_t13_late"] }
+
