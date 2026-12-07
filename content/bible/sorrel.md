@@ -142,7 +142,7 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 ## Ties
 
 - **The player [show/under].** They walked in behind the player at dusk (`l_b19_1`) and watched the player write "the
-  way you'd watch someone eat" (`l_book_ask`). Given the book, they sit nearer the fire when the player writes
+  way the hungry watch someone eat" (`l_book_ask`). Given the book, they sit nearer the fire when the player writes
   (`l_echo_o_book_make`). They are the town's two people with seals and holes in their pasts; the game never says so.
   Every morning the player is a stranger to them again, and they say good morning to the player exactly as to anyone.
 - **Margaret [show].** Every morning she says good morning, her name, what the town is called and where the water is, in

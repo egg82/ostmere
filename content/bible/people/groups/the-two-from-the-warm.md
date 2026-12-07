@@ -10,9 +10,9 @@ once. Arrive day 52 (O-split), the Drift, the day after the trade. Light tier, u
 (a soul, a close-call count, a name) maps both keys of a person to the same record through an explicit field, never by
 matching the label. Every line about them must work on either pair.
 
-**Shipped.** "Two of the Warm who would not raid wait at the gate, asking to stay. Where do they work first?" (`o_split`).
+**Shipped.** "Two of the Warm wait at the gate, asking to stay. The two would not go raiding with the rest. Where do they work first?" (`o_split`).
 "two of the Warm at the gate, faces washed." / "the two would not go raiding with the rest." (`l_split_1`, `l_split_2`).
-Food: "the two join the field crew. the pot tastes saltier." (`l_split_food`; `g_field_reap`, the stew ×1.10). Building:
+Food: "the two join the field crew. from that night the pot tastes saltier." (`l_split_food`; `g_field_reap`, the stew ×1.10). Building:
 "the two go up to the camp with the road crew." (`l_split_build`; `g_road_quarry`, seam stone ×1.10, off scene breaking
 stone at the camp). "two of the Warm came to the gate with their faces washed, and stayed" (`j_split_first`).
 
