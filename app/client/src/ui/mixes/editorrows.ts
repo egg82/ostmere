@@ -20,6 +20,7 @@ export function entryRows(ctx: PartContext, mix: Mix, view: View, after: View | 
       const parts = after.ledger.flatMap((l) => l.contributions.filter((k) => k.runner === c.card && k.per_hour !== 0)
         .map((k) => `${catalog.storeTitle(l.store)} ${catalog.format.perMinute(k.per_hour)}`));
       setText(does, parts.join(" · "));
+      if (after.ledger.some((l) => l.store === catalog.campStore && l.contributions.some((k) => k.runner === c.card && k.per_hour !== 0))) does.title = catalog.text.get(UI.campRate);
     }
     const remove = el("button", "entry-remove", "✕");
     remove.type = "button";

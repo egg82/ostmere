@@ -24,7 +24,7 @@ const still = (v = 0) => ({ start: 100, start_value: v, rate: 0, limit: null });
 const waiting = (id: string, readyAt: number | null, over: Partial<Card> = {}): Card => ({
   card: id, completions: 0, cap: 1, bar: still(), bar_total: 20, by: null, completes_at: null, share_bp: 0, run: null, cuts_in: false, spent_store: null, full_store: null, held_by: null, gained: [], crew: null, tap_s: 20, speed: 1,
   blocker: { condition: { kind: "at_least", watched: { kind: "store_value", store: "stone" }, value: 12 * Q, release: 12 * Q, value_of_cap: false, release_of_cap: false }, ready_at: readyAt },
-  needs: [{ store: "stone", quantity: 12 * Q, segment: still(3 * Q), gate: null, makers: [], spent: false }], ...over,
+  needs: [{ store: "stone", quantity: 12 * Q, segment: still(3 * Q), gate: null, makers: [], spent: false, resume: false }], ...over,
 });
 const mix = (id: string): Mix => ({ id, components: [] });
 const catalog = new Catalog(fixtureContent);
@@ -112,7 +112,7 @@ for (const [label, v, c] of [["a ready time", view, larder], ["ready now, its la
   const clocked = new Catalog(content);
   const onNight = (gate: Card["needs"][number]["gate"]): Card => waiting("larder", 900, {
     blocker: { condition: { kind: "at_least", watched: { kind: "store_value", store: "night" }, value: 5 * Q, release: 5 * Q, value_of_cap: false, release_of_cap: false }, ready_at: 900 },
-    needs: [{ store: "night", quantity: 5 * Q, segment: still(0), gate, makers: [], spent: false }] });
+    needs: [{ store: "night", quantity: 5 * Q, segment: still(0), gate, makers: [], spent: false, resume: false }] });
   const gate = { kind: "at_least" as const, watched: { kind: "card_count" as const, card: "lean_to" }, value: 1, release: 1, value_of_cap: false, release_of_cap: false };
   for (const [label, card] of [["the night", onNight(null)], ["a gate", onNight(gate)]] as const) {
     const v: View = { ...view, cards: [...ended.cards, card] };

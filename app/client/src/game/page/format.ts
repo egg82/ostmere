@@ -32,12 +32,23 @@ export class Format {
     return this.text.fill(UI.amount, { n: this.items(quantity), cap: this.items(cap) });
   }
 
-  /** A card's need: the store's label, what there is (sampled, rounded down) and what one completion takes, rounded
-   * up as costs are, so a need never reads as less than it asks. A `have` given as text (the needs' own mark, cardneeds.ts)
-   * goes in as it is, in each of the three needs. A spent need (Need.spent) says nothing is left to come. */
-  need(store: string, have: number | string, quantity: number, spent: boolean): string {
+  /** A card's need, what it takes first: the store's label and what one completion takes, rounded up as costs are, so a
+   * need never reads as less than it asks. `have` (what there is, rounded down) follows only when given: the needs say it
+   * while short. Text given as `have` (the needs' own mark, cardneeds.ts) goes in as it is. A spent need (Need.spent)
+   * says nothing is left to come; a resume need (Need.resume) says where the card starts again, not a cost. */
+  need(store: string, have: number | string | null, quantity: number, spent: boolean, resume = false): string {
     const n = whole.format(Math.ceil(quantity / this.scales.quantity_per_item));
-    return this.text.fill(spent ? UI.needsSpent : UI.needs, { store, have: typeof have === "string" ? have : this.items(have), n });
+    return this.text.fill(resume ? UI.needsResume : spent ? UI.needsSpent : UI.needs, { store, n }) + this.haveWords(have === null ? null : typeof have === "string" ? have : this.items(have));
+  }
+
+  /** What there is, to follow a need that is short; nothing when `have` is null. */
+  private haveWords(have: string | null): string {
+    return have === null ? "" : this.text.fill(UI.needsHave, { have });
+  }
+
+  /** The line above a staged card's needs: each is per stage, and `left` stages remain. */
+  perStage(left: number): string {
+    return this.text.fill(UI.perStage, { n: this.count(left) });
   }
 
   /** The store a reach stake fills: what there is (rounded down) and the next stop's amount. */
@@ -46,13 +57,13 @@ export class Format {
   }
 
   /** A card's step need: the other card's label, its completions and the count wanted. */
-  needStep(card: string, have: number | string, count: number): string {
-    return this.text.fill(UI.needsStep, { card, have: typeof have === "string" ? have : this.count(have), n: this.count(count) });
+  needStep(card: string, have: number | string | null, count: number): string {
+    return this.text.fill(UI.needsStep, { card, n: this.count(count) }) + this.haveWords(have === null ? null : typeof have === "string" ? have : this.count(have));
   }
 
   /** A card's skill-level need: the skill's label, the level it has and the level the card wants. */
-  needSkill(skill: string, have: number | string, level: number): string {
-    return this.text.fill(UI.needsSkill, { skill, have: typeof have === "string" ? have : this.count(have), n: this.count(level) });
+  needSkill(skill: string, have: number | string | null, level: number): string {
+    return this.text.fill(UI.needsSkill, { skill, n: this.count(level) }) + this.haveWords(have === null ? null : typeof have === "string" ? have : this.count(have));
   }
 
   /** A rate per minute, toward zero, with the fewest digits that tell it apart: no trailing zeros, two decimals at most,

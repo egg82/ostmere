@@ -103,7 +103,7 @@ expect("chip:warm|chip:cold", AT, true);
   const { fixtureContent } = await import("../../fixtures/content");
   const text = new Text(fixtureContent);
   const got = new Format(text, fixtureContent.scales).needSkill("Foraging", 2, 3);
-  if (got !== "Foraging level 2/3") throw new Error(`needSkill = "${got}"`);
+  if (got !== "Foraging level 3 · have 2") throw new Error(`needSkill = "${got}"`);
 }
 
 // `end:showing` reads view.ended_at, the end the server recorded, and nothing live: all covered with no end recorded is
