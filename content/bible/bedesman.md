@@ -106,10 +106,10 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 - **[show]** To the player they speak with a directness nobody else uses, because they have decided the player is a
   blessing, and a blessing does not need handling.
 - **Sample lines [show]:**
-  - (taking a hand off the stone) "Don't. It keeps accounts. Lay your hand on it. That's all it wants."
-  - (to the player, after B21) "It sends a few back. Not many. It sent you."
-  - (rising from a stone) "Every warm stone from here to the south road, and all of them on the ground."
-  - (at supper, the night after the Warm) "They knew her name. Not one of them could have told you her face."
+  - (taking a hand off the stone) "Don't. The warmth keeps accounts. Lay a hand on the stone. That's all it wants."
+  - (to the player, after B21) "The warmth sends a few back. Not many. It sent you."
+  - (rising from a stone) "Every warm stone from here to the south road, and my knees have met them all."
+  - (at supper, the night after the Warm) "The Warm knew her name. Not one of them could have told you her face."
   - (to the player, days after B32) "Somebody lit it."
 
 ## Body
@@ -202,7 +202,7 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 
 ## Lines they'd carry [show]
 
-- "Sit up with him tonight. I'll take the late half."
+- "Sit up with him tonight. I'll take the second half of the night."
 - "Burned at first light. Say it plainly. He'd want it plain."
 - "There's a warm stone past the second field nobody's knelt at in years. You can tell by the ash on it."
 - (gossip, mild) "The cook gave the Warm lad a second bowl. Good."

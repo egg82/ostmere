@@ -138,15 +138,15 @@ contradict a player's reading.
 
 ## Lines townsfolk carry about the player
 
-- [show] (act I) "Ask at the fire. They'll do it, likely."
+- [show] (act I) "Ask the one by the fire. They'll do it, likely."
 - [show] (act I, a newcomer) "Whose stool is that? It rocks."
 - [show] (act II) "Kept, then. Where do they sleep?" (`l_walkers_2`'s register)
-- [show] (act II, a guard) "Send the one who comes back." / "Till it's your turn to be sent."
+- [show] (act II, a guard) "Send the one who comes back." / "Say that when it's your turn to go."
 - [show] (act III) "The stone things walked round them. Like round a sack."
 - [show] (act III, at the dig) "Floor under floor down there. Who builds a town on top of a town?"
 - [under, until the factions are built] (act IV, someone who reads the forms) "It's a form. Somebody filled it in."
 - [under, until the factions are built] (act IV, one of the Faithful) "The bedesman said blessing. The first day."
-- [show] (act V) "They're out past the lamps again. Lucy's kept their bowl back."
+- [show] (act V) "They're out past the lamps again. Lucy's saving them a bowl."
 
 ## The fixed notables side by side
 

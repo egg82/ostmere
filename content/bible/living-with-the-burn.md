@@ -141,7 +141,7 @@ trades her name for the stool, `l_name`; Martin gives his at the fire, K5; the m
 calls a newcomer by what they carried in until then ("you, with the seed sack"). So Sorrel's having no name reads
 as ordinary at first.
 
-**[under] What a newcomer is told about the stranger.** Before Margaret, only "they won't know you tomorrow. don't mind it."
+**[under] What a newcomer is told about the stranger.** Before Margaret, only "the stranger won't know you tomorrow. don't mind it."
 After B34 Margaret's habit becomes the house phrase, passed to newcomers the first evening the way "kept, then" is: "say
 good morning to the stranger. every morning." Nobody gives a reason.
 
@@ -156,7 +156,7 @@ All [show] unless marked. Each stands on a fact of the world; none explains itse
 | Saying | Where it comes from | Who says it |
 |---|---|---|
 | "Smoke means meat." | Walkers read a smoking rack from miles off (H6). | Walkers, scavengers; wryly, when someone smells cooking. |
-| "Cook it through or wear it." | The Taking. | Cooks, mothers. |
+| "Cook it through or sicken." | The Taking. | Cooks, mothers. |
 | "Never eat a thing that ate a man." | Canon. | Everyone. |
 | "Clear for growing, Drift for roofs, Still for mending." | The breath's work. | Taught to children as a list. |
 | "It'll keep till the Clear." | Planning by the breath. | Anyone putting a job off. |
@@ -164,11 +164,11 @@ All [show] unless marked. Each stands on a fact of the world; none explains itse
 | "That's the roof you didn't shovel." | Drift collapses. | Of any disaster everyone saw coming. |
 | "Every fire's somebody's." | Asking before sitting at a fire. | Road manners. |
 | "The pot knows." | The pot shows how short food is before anyone says it (B14). | Cooks, when someone claims there's enough. |
-| "The crows'll tell you." | Tallymen are short in their count before anyone has been told of a death (`l_count`). | Bitterly, of bad news nobody wants to bring. |
+| "Ask the crows. They count first." | Tallymen are short in their count before anyone has been told of a death (`l_count`). | Bitterly, of bad news nobody wants to bring. |
 | "Like a Drift roof." | Sagging, about to give. | Of a tired person, a bad plan, a bed. |
-| "Don't thank it. It'll remember." | The taboo's folk form. | The faithful; others half as a joke. |
+| "Don't thank the warmth. It'll remember." | The taboo's folk form. | The faithful; others half as a joke. |
 | "There's always another ridge." | There's always further to walk. | Walkers, tiredly. |
-| "A lamp's a meal." | Fat burned for light is fat not eaten. | When someone lights a lamp to talk by. |
+| "A lamp burns a meal." | Fat burned for light is fat not eaten. | When someone lights a lamp to talk by. |
 | "Walk in the Clear, sit out the Drift." | Road timing. | Walkers. |
 | "Grey to the wrist." | Mages' hands. | Of anyone who has done too much of something. |
 | "Kept, then." | Canon (I9). | The shrug at a returner, and at any oddity. |
@@ -303,7 +303,7 @@ shows the first rule before anyone states it: "a grey-hand's fire is somebody's 
 the player knows it's true.
 
 **[show] How the town takes the player's magic.** At first it unsettles: Lucy sits on the far side of the fire after B6
-(`n_day_b6`: "i wouldn't sit near that either"). Then it is useful and used: heat called out of a pack (B23, the grey to the
+(`n_day_b6`: "i wouldn't have sat near me either"). Then it is useful and used: heat called out of a pack (B23, the grey to the
 elbow, wearing back over the next days), heat held in iron for the smith (W5 to W7). Nobody thanks the player in the faith's
 sense; they thank them as a person, or say it worked. The town treats grey hands like a strong back: a thing you have, so
 you get the jobs that need it.
@@ -381,7 +381,7 @@ on, and a rumour reaches a town once from each direction, two versions argued ov
 | "Past the glow there's green ground and a sun all the time." | Nobody reaches the glow. A hope rumour, never confirmed or denied. |
 | "There's a valley where a whole town went empty in one night." | Town 3. Nobody can name the valley. |
 | "A kept woman up past the Moss went into a peat hole twice and walked home." | True, another keel's holder, months away. Never followed up. |
-| "Saltcote gives salt to anyone who'll carry." | True until the last Drift; Lucy knows it isn't now. |
+| "Saltcote gives salt to anyone who'll carry it." | True until the last Drift; Lucy knows it isn't now. |
 | "The wolves are learning." | True in its way: greycoats understand wards and fire (`creatures.md`). |
 | "East of the flats it goes cold in a day's walk and stays cold." | True: the dead land. Said by someone who turned back. |
 | "There were people who could make the ground warm. The Chequer had them." | True of the warm-farm mages. Said by the old. |

@@ -65,8 +65,8 @@ lines.
 - [show] After W14 she doesn't speak. The silence is long, and it is broken by a trade, never by comfort.
 - [show] Samples:
   - `"take two," {n24} says. "I'll notch the second."`
-  - `{n24} notches her stick for the forge's sack, and notches the forge's half to match.`
-  - `"it's not ours," {n24} says of the house on the hill. that's an end of it for her.`
+  - `{n24} notches her half of the tally for the forge's sack, then notches the forge's half to match.`
+  - `"it's not ours," {n24} says of the house on the hill. that settles it for her.`
 
 ## Body
 
@@ -133,8 +133,8 @@ lines.
 
 ## Lines they'd carry
 
-- [show] `{n24} won't take the meal till she's notched it. then she won't take it till the other half's notched too.`
-- [show] `{n24} looks at the smoke from the forge and says it's drawing well. it's the first thing she's praised.`
+- [show] `{n24} won't take the sack of meal till she's notched it. then she won't take it till the other half of the tally is notched too.`
+- [show] `{n24} looks at the smoke from the forge and says the fire's drawing well, the smoke going straight up. it's the first thing she's praised.`
 - [show] `{n24} goes down to the spring with another sack and comes back with nothing but a fresh notch.`
 - [show] (after W14, much later) `{n24} trades a sack of charcoal for a new cart pin and haggles over it. it's the first thing she's said in days.`
 - [show] (journal) `{n24} wouldn't go in the house on the hill. "not ours," she said. i went in`

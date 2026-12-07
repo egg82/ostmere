@@ -24,7 +24,7 @@ nets down to the warm stream." (`l_fog_food`, `g_road_fog_fish`) or "the two go 
   nets in fog and did not come back. They heard two low notes from under the fog, and found him in the morning. They
   know the call. When it comes in the Hollow, three hours after they arrive, they are the ones who say to stay in, and
   the hunters stay in (`l_w15_2`). The shipped line doesn't say who told them; this is who. It can show: [show] "the woman
-  from the fog road says that's no call to answer. the hunters stay in."
+  from the fog road says nobody answers that call. the hunters stay in."
 - [under] After David the other two households left. The two women stayed one more Drift, then walked toward the only
   light they could see from the hill above the mere: the forge's red in the fog, and the lamps.
 

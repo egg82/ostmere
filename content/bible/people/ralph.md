@@ -28,7 +28,7 @@ Lane `n28`. Arrives day 38 (O-steam) with his wife Sybil (n27), down the north r
 
 ## Shipped
 
-9 entries, `day_thirty_eight.toml`. "{n27} talks of the cold like a neighbour. {n28} holds her arm." (`l_steam_2`); to the
+9 entries, `day_thirty_eight.toml`. "{n27} talks of the cold as if it were a neighbour who calls. {n28} holds her arm." (`l_steam_2`); to the
 beds or down to dig with Sybil (`l_steam_food`, `l_steam_build`). "{n28} digs by feel, in the dark or out of it."
 (`l_kept_o_steam_build`). "walked down from the north with his wife, a hand on her shoulder" (`j_n28_first`,
 `j_n28_catchup`). Label "The husband's hands" (`lane_n28`). Field crew on `g_field_reap` or `g_field_dig_ore` (off scene in
@@ -62,9 +62,9 @@ Lines carry the same tags as Sybil's: **(food)**, **(build)**, **(either)**.
 - [under] Diction. Slow, few words, all of them about ground: whether it will hold, where the water goes, what is
   under it. Questions said as statements ("this'll be wet underneath"). A little deaf on the left.
 - [under] Humour. Agreeing with Sybil too gravely, which is the only thing that makes her laugh in company.
-- [show] "There's water under this. Not much. Enough to want a drain."
-- [show] "I'll finish the row by hand. The spade knows where it is."
-- [show] (when Sybil talks of the cold) "Tell it we're out."
+- [show] "There's water under this. Not much. Enough to need a drain."
+- [show] "I'll finish the row by feel. The spade knows the way."
+- [show] (when Sybil talks of the cold) "Tell it we're not home."
 - [show] "That'll hold you. That won't. Step where I step."
 - [under] Never. He never mentions his eyes; dusk is "early dark" and he goes in. He never says Andrew's name in
   company.
@@ -129,7 +129,7 @@ Lines carry the same tags as Sybil's: **(food)**, **(build)**, **(either)**.
 - [show] {n28} digs on with his eyes shut, to show he can. (either)
 - [show] {n28} pushes a pole into the slurry and listens. (either, from day 57)
 - [show] early dark. {n28} stands still in the yard until {n27} comes for him. (either)
-- [show] {n28} comes up from the galleries without a lamp, and not last. (build)
+- [show] {n28} comes up from the galleries without a lamp, and not the last one up. (build)
 - [show] {n28} digs a drain beside the dry seam in the forge yard before the rain finds it. (either, from day 47)
-- [show] {n28} tells the cold, for {n27}, that they're out. (either)
-- [show] {n28} tells {n32} there's water under where he's put the box. {n32} moves it. (either, from day 45)
+- [show] {n28} tells the cold, for {n27}, that they're not home. (either)
+- [show] {n28} tells {n32} there's water under the box. {n32} moves it. (either, from day 45)

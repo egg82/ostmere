@@ -34,7 +34,7 @@ Lane `n44`. Arrives day 50 (V5), six hours after Margaret, behind the carts. Lig
 12 entries, days 50 to 55 (`day_fifty_one.toml`, `day_fifty_three.toml`). Joins the road crew on `g_road_run_cart`; the
 quarry lists his lane beside the crew's (`n44_quarry`). "an old carrier off the road, {n44}, says he'll carry for the
 camp" (`l_v5_3`); "came up the road behind the carts, and carries for the camp" (`j_n44_first`, `j_n44_catchup`). "{n44}'s
-wife slapped each loaf to hear it. the carriers make him tell it twice." (`l_bread`). The elder asks whose he is, as
+wife slapped each loaf to hear if it was done. the carriers make him tell that one twice." (`l_bread`). The elder asks whose he is, as
 every guest is asked; he gives his late wife's name, Christiana; she scratches it on the crack's lip and says it into
 the crack before anyone moves (`l_b35_4`, `l_b35_5`, `l_b35_6`; the player's journal, `n_day_b35`). On day 55 he tries
 to tell Lucy what his wife looked like and stops at the eyes; Lucy says nothing (`l_face_1`, `l_face_2`). Christiana is
@@ -81,8 +81,8 @@ said once, at B35, and never again in player text.
 - [under] After day 55. He talks less, and his sentences stop short at the place where a description would go
   (`l_face_2` is the shape: he stops at the eyes). He can still say what she did. He cannot say what she was like.
 - [show] "That's not heavy. Heavy is a wet door on a hill."
-- [show] "She'd slap the bottom of it like this. If it answered, it was done."
-- [show] "Whoever cut this road never had a sack on him. Look at that camber."
+- [show] "She'd slap the bottom of the loaf like this. If it sounded hollow, it was done."
+- [show] "Whoever cut this road never carried a sack on it. Look at the tilt."
 - [show] (after day 55) "She had a way of standing at the oven. I could tell you how she stood."
 - [under] Never. He never says "I can't remember her face" and never blames the elder. Before B35 he never mentions
   her face either; he talks about her hands, the oven, the bread, the flat singing.

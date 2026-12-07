@@ -3,7 +3,7 @@ script reads it): the wall clock of its pull-request runs, the runs that passed 
 one issue per kind it opens or updates. The forge is a stub of `gh` that serves those files and records what it was asked."""
 import json
 import re
-import sys
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,8 +23,8 @@ FULL = 45652019545
 class Stub:
     """`gh` over the captured files; issue commands are recorded, and `issue list` finds `existing` if given."""
 
-    def __init__(self, existing: int | None = None, full: frozenset[int] = frozenset({FULL}), flaky_pages: int = 0) -> None:
-        self.existing, self.full, self.flaky_pages = existing, full, flaky_pages
+    def __init__(self, existing: int | None = None, full: frozenset[int] = frozenset({FULL})) -> None:
+        self.existing, self.full = existing, full
         self.issued: list[list[str]] = []
         self.pages: list[int] = []
 
@@ -32,9 +32,6 @@ class Stub:
         """What `is_full`'s jq prints: the names of the jobs that ran, on page `page` of a run of 40 jobs (two pages); the full
         run's `chapter-saves` is on the second, so a reader that stops at the first page calls it a default run."""
         self.pages.append(page)
-        if self.flaky_pages > 0:
-            self.flaky_pages -= 1
-            sys.exit("gh api failed: HTTP 502")
         ran = ["changes", "tests (a)"] + (["chapter-saves (x)"] if run in self.full and page == 2 else [])
         return json.dumps({"total": 40, "ran": ran})
 
@@ -56,7 +53,7 @@ class Stub:
 
 @pytest.fixture(autouse=True)
 def no_pause(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(ci_health, "JOBS_PAUSE", 0)
+    monkeypatch.setattr(ci_health, "PAUSE", 0)
 
 
 def runs() -> list[ci_health.Run]:
@@ -113,12 +110,55 @@ def test_a_run_is_full_when_a_full_playthrough_job_ran_not_by_how_long_it_took()
     assert [r.id for r in classified(Stub(full=frozenset({45746061784}))) if r.full] == [45746061784]
 
 
-def test_a_full_job_on_a_later_page_is_found_and_a_failing_page_is_retried():
-    stub = Stub(flaky_pages=2)
+def test_a_full_job_on_a_later_page_is_found():
+    stub = Stub()
     assert FULL in {r.id for r in classified(stub) if r.full}
-    assert 2 in stub.pages and stub.flaky_pages == 0
-    with pytest.raises(SystemExit):
-        classified(Stub(flaky_pages=100))
+    assert 2 in stub.pages
+
+
+class FakeGh:
+    """`subprocess.run` for `gh`: each call pops the next (returncode, stdout, stderr)."""
+
+    def __init__(self, *replies: tuple[int, str, str]) -> None:
+        self.replies, self.calls = list(replies), 0
+
+    def __call__(self, cmd: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+        self.calls += 1
+        code, out, err = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
+        return subprocess.CompletedProcess(cmd, code, out, err)
+
+
+BAD_GATEWAY = (1, "", "gh: Server Error (HTTP 502)")
+
+
+def test_a_502_then_success_is_retried_and_logged(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+    fake = FakeGh(BAD_GATEWAY, BAD_GATEWAY, (0, "ok", ""))
+    monkeypatch.setattr(subprocess, "run", fake)
+    assert ci_health.gh_cli(["api", "x", "y"]) == "ok" and fake.calls == 3
+    assert capsys.readouterr().out.splitlines() == ["event=ci_health.retry status=502 attempt=1", "event=ci_health.retry status=502 attempt=2"]
+
+
+def test_a_persistent_5xx_is_reported_and_exits_zero(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path):
+    fake = FakeGh(BAD_GATEWAY)
+    monkeypatch.setattr(subprocess, "run", fake)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
+    assert ci_health.main(["--repo", "o/r", "--budget-min", "10", "--full-budget-min", "180"]) == 0
+    out = capsys.readouterr().out
+    assert fake.calls == ci_health.TRIES and out.count("event=ci_health.retry status=502") == ci_health.TRIES - 1
+    assert "event=ci_health.unavailable" in out and "HTTP 502" in (tmp_path / "summary.md").read_text()
+
+
+def test_a_network_error_is_transient_and_a_forge_refusal_still_fails(monkeypatch: pytest.MonkeyPatch):
+    """Control: a 403 or a 404 is a real error (a missing permission, a wrong repo), not retried, and exits non-zero."""
+    fake = FakeGh((1, "", "Get https://api.github.com: dial tcp: connection refused"))
+    monkeypatch.setattr(subprocess, "run", fake)
+    with pytest.raises(ci_health.Unavailable):
+        ci_health.gh_cli(["api", "x", "y"])
+    refused = FakeGh((1, "", "gh: Resource not accessible by integration (HTTP 403)"))
+    monkeypatch.setattr(subprocess, "run", refused)
+    with pytest.raises(SystemExit) as gone:
+        ci_health.main(["--repo", "o/r", "--budget-min", "10", "--full-budget-min", "180"])
+    assert refused.calls == 1 and not isinstance(gone.value, ci_health.Unavailable) and "403" in str(gone.value.code)
 
 
 def test_each_kind_has_its_own_median_and_worst():

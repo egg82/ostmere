@@ -118,7 +118,7 @@ The school town, the books and the road the six share are in `the-scribes-kin.md
 
 - [show] {n32} sorts the pages into heaps by which marks come twice.
 - [show] {n32} takes the stairs down to the dry room sideways, one at a time.
-- [show] {n32} looks at the oilcloth on the box a long time, then puts it back on the shelf.
+- [show] {n32} looks at the oilcloth on the box a long time, then sets the box back on the shelf.
 - [show] {n32} asks {n44} for the bread story again. {n44} sits down to tell it.
 - [show] {n32} puts the box down where {n28} says it'll stay dry.
 - [show] {n32}: "I don't read them. I carry them."

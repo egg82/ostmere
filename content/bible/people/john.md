@@ -51,7 +51,7 @@ plain new shaft (`o_shaft`). Canon: nineteen; looks at the spear on the wall bef
   about how a thing is done: "like this?" By week four he talks to Mary at the pot and Edward over knots like any young
   man.
 - [show] Samples:
-  - `{n7} watches {n3} sort the caps, then sorts the next cloth the same, exactly. she moves one back.`
+  - `{n7} watches {n3} sort the caps, then sorts the next cloth of caps the same way, exactly. she moves one cap back.`
   - `"like this?" {n7} asks {n4}, holding up the knot. {n4} unpicks it.`
   - `{n7} takes the spear at the watch fire and stands all night.`
 

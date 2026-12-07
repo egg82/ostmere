@@ -81,8 +81,8 @@ player died, asks if they're going out after the pigs again (`l_bowl_set`). Heat
 - [show] Uses the warm years' words: a "steward" is anyone with authority, "the pond" any still water. Says "before" for
   before the Breaking, which nobody under forty does.
 - [show] Samples:
-  - `{n4} watches the roof come off the bay. "the stewards put one up like that at the ponds," he says. "it came off too."`
-  - `asked how long he's sat the watch, {n4} says since before the wolves had opinions.`
+  - `{n4} watches the roof come off the bay. "the stewards put one up like that at the ponds," he says. "that one came off too."`
+  - `asked how long he's sat the watch, {n4} says since before the wolves had opinions about us.`
   - `{n4} feels the knot {n7} tied, unpicks it, and ties it again slowly so {n7} can see.`
 
 ## Body

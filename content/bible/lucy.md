@@ -90,8 +90,8 @@ sits in the chapter toml named for that chapter's first day, so `l_stew_salt` is
   for the five, never "my family".
 - **Sample lines [show]:**
   - (an offer, act II) "Somebody has to walk the far stakes before the fog's down. I've the racks."
-  - (after the player's yes) "Take the long spade. The short one's for people who say no."
-  - (the stack, a Still) "Four nights in the shed. Three if the Clear comes in cold."
+  - (after the player's yes) "Take the long spade. The short one's a back-breaker. That's for people who say no."
+  - (the stack, a Still) "That stack's four nights in the shed. Three if the Clear comes in cold."
   - (to Thompson, day 44 on) "Nobody asked you." (the answer to `l_stew_salt`)
   - (the morning after `l_w14_6`, to the cart crew) "Two loads to the post. Dry wood, the bottom of the stack."
   - (B45) "Somebody has to lead the lamp-setters." This time she doesn't look at you.
@@ -218,19 +218,19 @@ Each tie is written from Lucy's side; the other person's sheet holds theirs.
 - **A quiet evening [show].** Twisting bark cord on her knee, or whittling cart pins longer than they need to be (her
   job asks for new pins on day 31, `c_new_pins`). Walking the woodshed with her eyes, end to end.
 - **Running complaint [show].** Things left lying in the ash: tools, buckets, the stool's chip. "It'll be there in the
-  morning, under a hand of grey."
+  morning, under a hand's depth of ash."
 - **What she carries [show].** A carter's knife with a horn grip worn to her hand; the twist of Saltcote salt in a rag
   in her shirt; Henry's cart-stick, a hazel pole from the shafts that she walks with and points with, and never says
   whose it was.
 
 ## Lines she'd carry [show]
 
-- "Somebody has to clear the hall roof before the next fall. It took two in the last Drift."
+- "Somebody has to clear the hall roof before the next fall. Last Drift, a roof that size killed two."
 - "Wood first. Then talk."
 - "You've done that one. Somebody else can learn it." (act IV)
 - (gossip, flat) "The old man had seconds again. Too salty, he says."
 - (at the watch fire) "Fog's sitting in the low ground. Snares want checking before it lifts."
-- (when someone thanks the warmth in her hearing) "Don't. The bedesman'll have your hands off that stone."
+- (when someone thanks the warmth in her hearing) "Don't. The bedesman'll lift your hands off that stone."
 - (to a newcomer) "There's a place by the wall. Wood's in the shed. You're on the stakes tomorrow."
 - (to a newcomer with no name yet) "You, with the seed sack. Beds."
 - (after a burning, at the board) She cuts the mark, then the name, and blows the dust out of the letters.
