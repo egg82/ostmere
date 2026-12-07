@@ -826,6 +826,17 @@ pot_stew = [{ lane = "n23", amount_bp = 1500 }]
 pot_fungus_stew = [{ lane = "n23", amount_bp = 1000 }]
 
 [text]
+j_book_1_first = "{n13} wrote in the book i gave them. not much. they sat with their back to the fire to do it"
+j_book_1_catchup = "{n13} wrote in their book"
+j_thanks_first = "{n5} knelt at the camp stone, put her hand flat on it and thanked it, out loud. i almost said you're welcome"
+j_thanks_catchup = "{n5} thanked the camp stone"
+j_midden_first = "dug out the midden pit and carried what came up to {n3}'s beds. she was glad of it. nobody downwind was"
+j_midden_catchup = "dug out the midden"
+j_second_wake_first = "it happened again. i knew the fog was coming before it came, and it made no difference. woke at the stone, a blanket waiting on it. lucy must have left it"
+j_second_wake_catchup = "woke at the stone again"
+j_steam_hole_first = "went down the steam hole on a rope. it goes further than the rope does. came back up with clay, and nothing else to show for it. i'm not sure what i expected"
+j_steam_hole_catchup = "went down the steam hole"
+
 l_kept_o_walkers_food = "the four keep the pot between them. the camp rests a little easier."
 l_kept_o_walkers_build = "the four keep the road work going, and your hands go a little quicker."
 l_kept_o_widowers_food = "the three keep the pot as if it were theirs. the camp rests easier."
@@ -946,3 +957,42 @@ j_walkers_catchup = "four more at the table"
 j_n23_first = "the bedesman kneels at every warm stone in the valley"
 j_n23_catchup = "the bedesman came along the road"
 l_book_1 = "{n13}'s book: the people here are kind. they ask for nothing."
+
+
+[[subjects]]
+id = "s_book_1"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_1" }
+first = { keys = ["j_book_1_first"] }
+catchup = { keys = ["j_book_1_catchup"] }
+
+[[subjects]]
+id = "s_thanks"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_thanks" }
+first = { keys = ["j_thanks_first"] }
+catchup = { keys = ["j_thanks_catchup"] }
+
+[[subjects]]
+id = "s_midden"
+kind = "routine"
+source = { source_kind = "card", id = "dig_midden" }
+mark = "mud"
+first = { keys = ["j_midden_first"] }
+catchup = { keys = ["j_midden_catchup"] }
+
+[[subjects]]
+id = "s_second_wake"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_second_wake" }
+first = { keys = ["j_second_wake_first"] }
+catchup = { keys = ["j_second_wake_catchup"] }
+
+[[subjects]]
+id = "s_steam_hole"
+kind = "routine"
+source = { source_kind = "card", id = "steam_hole" }
+mark = "mud"
+first = { keys = ["j_steam_hole_first"] }
+catchup = { keys = ["j_steam_hole_catchup"] }
+

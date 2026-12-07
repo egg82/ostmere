@@ -753,6 +753,12 @@ l_tighter_rack = "level"
 n1_eating = [{ after = { unlock_kind = "feature", id = "n1_named" }, label_key = "action_n1_eating_named" }]
 
 [text]
+j_give_stool_first = "gave the woman my stool. it was a poor seat. she wedged a chip of stone under the short leg, then paid me for the stool with her name: lucy"
+j_give_stool_catchup = "the woman's name is lucy"
+j_give_stool_late = "after she told me her name, lucy looked at the ridge a long while. she didn't say why"
+j_flagged_floor_first = "swept the ash off a floor of flagstones. there was a house here once, or a yard. lifted what flagstones i could"
+j_flagged_floor_catchup = "found a flagstone floor"
+
 # ---------- lines ----------
 lane_n1 = "Her hands"
 lane_n1_named = "{n1}'s hands"
@@ -851,3 +857,20 @@ j_b4_went_late = "drag marks off the edge where the cart stood. wolf prints all 
 j_b4_she_catchup = "lucy went up for the cart herself. came back with nothing"
 place_ridge = "The ridge"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_give_stool"
+kind = "beat"
+source = { source_kind = "card", id = "give_stool" }
+first = { keys = ["j_give_stool_first"] }
+catchup = { keys = ["j_give_stool_catchup"] }
+late = { keys = ["j_give_stool_late"] }
+
+[[subjects]]
+id = "s_flagged_floor"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_flagged_floor" }
+first = { keys = ["j_flagged_floor_first"] }
+catchup = { keys = ["j_flagged_floor_catchup"] }
+

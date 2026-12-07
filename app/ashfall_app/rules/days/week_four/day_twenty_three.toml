@@ -695,6 +695,14 @@ pot_stew = [{ lane = "n14", amount_bp = 1500 }, { lane = "n15", amount_bp = 1500
 pot_fungus_stew = [{ lane = "n14", amount_bp = 1000 }, { lane = "n15", amount_bp = 1000 }]
 
 [text]
+j_named_first = "{n3} has started calling the stranger {n13}, after the sour leaf they ate a handful of. they answer to it. i think"
+j_named_catchup = "{n3} gave the stranger a name"
+j_cache_first = "something dug the cache out of the warm patch and tore the sacks open. the tracks were a pig's, each one wider than my hand. i didn't know pigs came that big"
+j_bind_book_first = "bound some pages into a book and gave it to {n13}. they took it in both hands and said thank you, and didn't open it while i was there. i'd have opened it"
+j_bind_book_catchup = "gave {n13} a book of their own"
+j_rooting_first = "pigs in the wood over the ridge all night, loud as if they were in the yard. everyone stood at the hall door listening. nobody went out, me included"
+j_go_ask_first = "lucy said somebody has to go after the pigs. then she looked at me, so that's settled"
+
 l_pattern_work_food = "you have sent newcomers to the food more than twice. the camp eats and rests well, and your own hands are slower for it."
 l_pattern_work_build = "you have sent newcomers to the building more than twice. your hands go quick over the work, and the camp rests a little thinner."
 l_kept_o_fiddle_food = "the pair at the pot keep it going without being asked. the camp rests easier for it."
@@ -789,3 +797,38 @@ j_n14_first = "{n14} carries a fiddle wrapped in cloth and won't untie it"
 j_n14_catchup = "a man came down the road with a fiddle"
 j_n15_first = "{n15} does the talking for both of them"
 j_n15_catchup = "met {n15}, {n14}'s wife"
+
+
+[[subjects]]
+id = "s_named"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_named" }
+first = { keys = ["j_named_first"] }
+catchup = { keys = ["j_named_catchup"] }
+
+[[subjects]]
+id = "s_cache"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_cache" }
+mark = "mud"
+first = { keys = ["j_cache_first"] }
+
+[[subjects]]
+id = "s_bind_book"
+kind = "beat"
+source = { source_kind = "card", id = "bind_book" }
+first = { keys = ["j_bind_book_first"] }
+catchup = { keys = ["j_bind_book_catchup"] }
+
+[[subjects]]
+id = "s_rooting"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_rooting" }
+first = { keys = ["j_rooting_first"] }
+
+[[subjects]]
+id = "s_go_ask"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_go_ask" }
+first = { keys = ["j_go_ask_first"] }
+

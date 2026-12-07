@@ -57,7 +57,7 @@ from frame.lights import day_lights
 from frame.output import OUT, Entry, Layer, bake, check_builds, check_conditions, check_crowd, check_depth, check_footing, write_manifest, write_previews
 from draw.parts import (EAVE, EAVE_Y, ROOF_X, at_fire, base, birch, campfire_split, cleared, damp_heap, dry_stack, fireback, FLICKER, firelight,
                    rack, ruin, stones_heap, stool, wood_drying)
-from draw.place import H, LIP, LOWEST_HEAD, RIDGE, SLAB, W, specks
+from draw.place import FIRE, H, LIP, LOWEST_HEAD, RIDGE, W, specks
 from draw.tints import WOOD
 
 SEED = 7
@@ -104,7 +104,7 @@ def _ground_layers(rng: random.Random, walls: Image.Image) -> list[Layer]:
         Layer(id="roof_posts", img=dayone.roof_posts(EAVE_Y, int(LIP) + 2 + EAVE, (ROOF_X[0] + 24, ROOF_X[1] - 14)),
               when="always"),
         Layer(id="cleared", img=cleared(rng), when="pushes:clear_spot@2"),
-        Layer(id="crack_glow", img=night.crack_glow((W, H), SLAB, 146, SEED), when="end:showing", until="feature:morning", blend="screen"),
+        Layer(id="crack_glow", img=night.crack_glow((W, H), FIRE, 146, SEED), when="end:showing", until="feature:morning", blend="screen"),
         *d3.ground_light_layers(),
         *d4.ground_light_layers(),
         Layer(id="prints", img=world.prints(world.PRINTS), when="feature:prints"),

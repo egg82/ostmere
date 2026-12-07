@@ -913,6 +913,12 @@ l_take_child = "story"
 l_keep_count = "story"
 
 [text]
+j_rows_black_first = "frost got under the covers at the far end of the beds in the night. the outer rows of barley hung black. {n3} pulled them up and burned them without a word. i'd rather she had said something"
+j_sun_back_first = "{n4} stripped to the waist with his back to the sun and said it was warmer than it looked. it wasn't. he stayed out till the shade reached him"
+j_sun_back_wrong = "{n2} stripped to the waist with his back to the sun and said it was warmer than it looked. it wasn't. he stayed out till the shade reached him"
+j_sun_back_right = "it was {n4} with his shirt off in the sun, not {n2}. {n2} had more sense"
+j_sun_back_catchup = "{n4} sat out in the sun"
+
 l_echo_j_tally_no = "the bowls are counted in somebody's head now, and the stew runs out before the last bowl."
 l_echo_j_ridge_no = "the child came down the ridge talking about the sun, and slept through the cold."
 l_echo_j_snares_no = "the snares were set before light, by someone who knew the animals' runs."
@@ -1035,3 +1041,21 @@ j_road_again_2 = "the road. shovelled, laid stones, shovelled"
 j_road_again_3 = "on the road till dark. ash in everything"
 j_road_catchup = "worked on the road"
 place_old_road = "The old road"
+
+
+[[subjects]]
+id = "s_rows_black"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_rows_black" }
+mark = "water"
+first = { keys = ["j_rows_black_first"] }
+
+[[subjects]]
+id = "s_sun_back"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_sun_back" }
+first = { keys = ["j_sun_back_first"] }
+catchup = { keys = ["j_sun_back_catchup"] }
+misremember = { keys = ["j_sun_back_wrong"] }
+correction = { keys = ["j_sun_back_right"] }
+

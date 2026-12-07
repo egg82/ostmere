@@ -1261,6 +1261,28 @@ l_shelf_2 = "story"
 l_shelf_3 = "story"
 
 [text]
+j_clay_hearth_first = "started a hearth out of the stream clay. two layers by dark, and so far it's a mud ring. i wouldn't trust it with a fire"
+j_clay_hearth_again_1 = "another layer of clay on the hearth, pressed onto the dry one. it's starting to look like it means it"
+j_clay_hearth_again_2 = "the hearth again. everyone reaches over it to get at the fire, so it had better hold"
+j_clay_hearth_again_3 = "clay on the hearth till my hands cracked"
+j_clay_hearth_catchup = "built a clay hearth"
+j_track_end_first = "laid the track all the way out, and it ended at old furrows. all it got us was one rusted ploughshare. i carried it back anyway"
+j_track_end_catchup = "the track ended at old furrows"
+j_stew_first_first = "first pot of stew. lucy ate hers standing up, looking out. i ate mine sitting down and burned my mouth"
+j_stew_first_catchup = "made the first stew"
+j_larder_floor_first = "started a stone floor in the larder, so the roots stop sitting in the wet. one layer. a lot of stone for some roots"
+j_larder_floor_again_1 = "another layer on the larder floor. flat enough to stand a root on, which is all i'm asking of it"
+j_larder_floor_again_2 = "the larder floor. lifted stones, set stones, lifted the ones that rocked"
+j_larder_floor_again_3 = "more of the larder floor. lucy came and looked along the rows, which i took as approval"
+j_larder_floor_catchup = "laid a stone floor in the larder"
+j_buckle_first = "found a buckle in the ash. no belt with it. a good buckle, though. i keep picking it up"
+j_buckle_catchup = "found a buckle"
+j_watch_lit_first = "lucy sat at her watch fire all night, feeding it a stick at a time and looking out. i don't know what she watches for"
+j_watch_lit_catchup = "lucy kept the watch fire"
+j_thick_pot_first = "found a pot in the rubble with thick walls and not a crack in it. it will hold stew. the only thing in that heap that wasn't broken"
+j_thick_pot_catchup = "found a good pot"
+j_night_4_first = "three bowls at supper and the pot scraped clean. i did the sums again. they came out the same"
+
 l_kept_o_stay_room = "the man knows every knot in that bay because you showed him, and he works faster for it."
 l_kept_o_stay_his = "the man built his bay himself. it stands square, and the camp sleeps a little deeper beside it."
 e_warm_ground_title = "warm ground"
@@ -1459,3 +1481,65 @@ j_b5_first = "banked the new hearth. the ash melted back from it all round. warm
 j_b5_catchup = "banked the new hearth. the ground was warm round it"
 place_warm_stream = "The warm stream"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_clay_hearth"
+kind = "routine"
+source = { source_kind = "card", id = "clay_hearth" }
+mark = "mud"
+first = { keys = ["j_clay_hearth_first"] }
+repeat = { keys = ["j_clay_hearth_again_1", "j_clay_hearth_again_2", "j_clay_hearth_again_3"] }
+catchup = { keys = ["j_clay_hearth_catchup"] }
+
+[[subjects]]
+id = "s_track_end"
+kind = "routine"
+source = { source_kind = "card", id = "track_end" }
+mark = "mud"
+first = { keys = ["j_track_end_first"] }
+catchup = { keys = ["j_track_end_catchup"] }
+
+[[subjects]]
+id = "s_stew_first"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_stew_first" }
+first = { keys = ["j_stew_first_first"] }
+catchup = { keys = ["j_stew_first_catchup"] }
+
+[[subjects]]
+id = "s_larder_floor"
+kind = "routine"
+source = { source_kind = "card", id = "larder_floor" }
+mark = "mud"
+first = { keys = ["j_larder_floor_first"] }
+repeat = { keys = ["j_larder_floor_again_1", "j_larder_floor_again_2", "j_larder_floor_again_3"] }
+catchup = { keys = ["j_larder_floor_catchup"] }
+
+[[subjects]]
+id = "s_buckle"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_buckle" }
+first = { keys = ["j_buckle_first"] }
+catchup = { keys = ["j_buckle_catchup"] }
+
+[[subjects]]
+id = "s_watch_lit"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_watch_lit" }
+first = { keys = ["j_watch_lit_first"] }
+catchup = { keys = ["j_watch_lit_catchup"] }
+
+[[subjects]]
+id = "s_thick_pot"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_thick_pot" }
+first = { keys = ["j_thick_pot_first"] }
+catchup = { keys = ["j_thick_pot_catchup"] }
+
+[[subjects]]
+id = "s_night_4"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_night_4" }
+first = { keys = ["j_night_4_first"] }
+

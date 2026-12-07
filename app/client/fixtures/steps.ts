@@ -122,7 +122,7 @@ function store(at: number, id: string, items: number, perHour: number, cap: numb
 
 /** A card's need of `items` from a store holding `has` items, flat. */
 function need(at: number, s: string, items: number, has: number): Need {
-  return { store: s, quantity: items * Q, segment: still(at, has * Q), gate: null, makers: [], spent: false };
+  return { store: s, quantity: items * Q, segment: still(at, has * Q), gate: null, makers: [], spent: false, resume: false };
 }
 
 function firstMix(at: number): View {

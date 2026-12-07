@@ -129,11 +129,13 @@ class Need:
     """A store the card needs: quantity is the most of what one whole completion takes of it (under its modifiers, the
     same however far the bar has run) and any AtLeast requirement on that store's value; segment is how much there is
     now, the store's own segment (locked or not). A half-done card's tap needs only the rest of its input: whether a tap
-    is ready is the blocker's to say, never the need's."""
+    is ready is the blocker's to say, never the need's. `resume` is set when the quantity is a dry Pause's resume level
+    above what the card takes: where the card starts again, not a cost."""
 
     store: StoreId
     quantity: int
     segment: Segment
+    resume: bool = False
 
 
 @dataclass(frozen=True)
