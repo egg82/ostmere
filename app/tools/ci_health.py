@@ -11,7 +11,10 @@ Two numbers, from the pull-request runs of the last --days:
           concluded `failure`: a run cancelled by a newer push or a label is not one), with the failing test ids from
           that attempt's log. A rerun that passed is a flaky test, or a test that depends on the runner.
 Over budget, or any rerun: one open issue per kind (labels ci-health-budget, ci-health-reruns) is created or its body
-replaced, never duplicated. Otherwise one logfmt line, exit 0. A forge error exits 1 with its message.
+replaced, never duplicated. Otherwise one logfmt line, exit 0. A forge error exits 1 with its message, except a transient
+one (HTTP 5xx, a network error): that is retried with backoff (`event=ci_health.retry`), and if it persists the report
+is skipped with `event=ci_health.unavailable` in the log and the job summary, exit 0, since the nightly is red only for
+wrong results and a report that could not be fetched is none.
 
 Standard library only, no import from the repository it runs in: copy this file. Everything that speaks to the forge is
 `GitHub` below (the `gh` CLI, which needs GH_TOKEN with actions: read and issues: write); a GitLab variant implements the
@@ -19,6 +22,7 @@ same five methods over `glab api` and nothing else changes. A run that did not f
 """
 import argparse
 import json
+import os
 import re
 import statistics
 import subprocess
@@ -32,7 +36,9 @@ KINDS = {"budget": "CI: pull requests over the wall-clock budget", "reruns": "CI
 LABEL = "ci-health-{}"
 FULL_JOBS = re.compile(r"^(chapter-saves|playthrough-week-two)")
 """Jobs `ci.yml` runs only when its `full` output is true (the `playthroughs` label, a manual run, or a push): the run's own record of being a full one."""
-JOBS_TRIES, JOBS_PAUSE = 6, 10
+TRIES, PAUSE = 4, 5.0
+"""Attempts at a forge call that fails transiently, and the first pause between them (doubled each time)."""
+TRANSIENT = re.compile(r"HTTP (5\d\d)|(?i:dial tcp|connection (?:reset|refused)|timed? ?out|unexpected EOF|no such host|TLS handshake|temporary failure)")
 
 
 @dataclass(frozen=True)
@@ -65,11 +71,24 @@ class Forge(Protocol):
 Gh = Callable[[list[str]], str]
 
 
+class Unavailable(SystemExit):
+    """The forge kept failing transiently through every retry."""
+
+
 def gh_cli(args: list[str]) -> str:
-    done = subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
-    if done.returncode != 0:
-        sys.exit(f"gh {' '.join(args[:3])} failed: {done.stderr.strip()[-300:]}")
-    return done.stdout
+    for attempt in range(1, TRIES + 1):
+        done = subprocess.run(["gh", *args], capture_output=True, text=True, check=False)
+        if done.returncode == 0:
+            return done.stdout
+        message = f"gh {' '.join(args[:3])} failed: {done.stderr.strip()[-300:]}"
+        transient = TRANSIENT.search(done.stderr)
+        if not transient:
+            sys.exit(message)
+        if attempt == TRIES:
+            raise Unavailable(message)
+        print(f"event=ci_health.retry status={transient[1] or 'network'} attempt={attempt}", flush=True)
+        time.sleep(PAUSE * 2 ** (attempt - 1))
+    raise AssertionError("unreachable")
 
 
 def parse(text: str) -> datetime:
@@ -93,23 +112,14 @@ class GitHub:
                     r["html_url"]) for r in raw
                 if r["name"] == workflow and r["status"] == "completed" and parse(r["created_at"]) >= since]
 
-    def retried(self, path: str, page: int, jq: str) -> str:
-        args = ["api", "-X", "GET", f"repos/{self.repo}/{path}", "-f", "per_page=30", "-f", f"page={page}", "--jq", jq]
-        for _ in range(JOBS_TRIES - 1):
-            try:
-                return self.gh(args)
-            except SystemExit:
-                time.sleep(JOBS_PAUSE)
-        return self.gh(args)
-
     def is_full(self, run: Run) -> bool:
         """Whether a job of the full playthroughs ran in the run's last attempt (a skipped one does not count). The jobs
-        API 502s on large runs, so a page is fetched at 30 and retried, and a page that keeps failing is an error."""
+        API 502s on large runs, so a page is fetched at 30 (`gh_cli` retries the 502)."""
         path = f"actions/runs/{run.id}/attempts/{run.attempt}/jobs"
         jq = '{total: .total_count, ran: [.jobs[] | select(.conclusion != "skipped") | .name]}'
         page, total = 1, 1
         while (page - 1) * 30 < total:
-            seen = json.loads(self.retried(path, page, jq))
+            seen = json.loads(self.gh(["api", "-X", "GET", f"repos/{self.repo}/{path}", "-f", "per_page=30", "-f", f"page={page}", "--jq", jq]))
             if any(FULL_JOBS.search(n) for n in seen["ran"]):
                 return True
             total, page = seen["total"], page + 1
@@ -232,7 +242,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--test-jobs", default=r"^(tests|playthrough|chapter-saves)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
-    return run(GitHub(a.repo), a.budget_min, a.full_budget_min, a.days, a.workflow, re.compile(a.test_jobs), a.dry_run, datetime.now(timezone.utc))
+    try:
+        return run(GitHub(a.repo), a.budget_min, a.full_budget_min, a.days, a.workflow, re.compile(a.test_jobs), a.dry_run, datetime.now(timezone.utc))
+    except Unavailable as gone:
+        print(f"event=ci_health.unavailable tries={TRIES} error={str(gone.code)!r}")
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a") as out:
+                out.write(f"ci-health skipped: GitHub kept failing after {TRIES} tries ({gone.code}). No report tonight.\n")
+        return 0
 
 
 if __name__ == "__main__":
