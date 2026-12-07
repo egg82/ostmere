@@ -1089,6 +1089,19 @@ l_screen_3 = "story"
 l_screen_4 = "story"
 
 [text]
+j_snares_first = "found an old snare on an animal trail, rusted to flakes, and set two of mine beside it. the last one went in fast. my hands knew the knot"
+j_snares_wrong = "found an old snare on an animal trail, rusted to flakes, and set three of mine beside it. the last one went in fast. my hands knew the knot"
+j_snares_right = "i set two snares beside the old rusted one on that trail, not three"
+j_snares_catchup = "set snares on an animal trail"
+j_thick_birch_first = "felled a birch thicker than i am. the ground jumped when it landed, and so did i"
+j_thick_birch_catchup = "felled a big birch"
+j_screen_first = "staked a wattle panel beside the fire, then a second at an angle to it. sat in the corner between them, and the heat stayed with me"
+j_screen_again_1 = "more panels on the fire screen. the cold can only come over the top now, and i keep looking up for it"
+j_screen_again_2 = "worked on the screen round the fire. the firelight stays inside it. i hadn't thought a fire could be kept like that"
+j_screen_wrong = "staked a wattle panel beside the fire, then two more at angles to it. sat in the corner between them, and the heat stayed with me"
+j_screen_right = "it was two panels by the fire that first day, not three. the third went up after"
+j_screen_catchup = "built a screen round the fire"
+
 aim_night = "see the night out."
 n_day_b3 = "so i'm not the only one left. a woman came in out of the grey and sat down like it was her fire"
 aim_food = "find food that isn't roots."
@@ -1208,3 +1221,31 @@ l_screen_4 = "the screen rings the fire. the cold has to come over the top."
 j_b3_catchup = "a woman walked in out of the ash and stayed"
 j_b3_late = "the woman looked over the larder before she ever looked at me"
 j_prints_first = "one set of prints from the gap to the larder. three roots gone. a strip of smoked meat left on the warm stone, and i never smoked it"
+
+
+[[subjects]]
+id = "s_snares"
+kind = "routine"
+source = { source_kind = "card", id = "set_snare" }
+first = { keys = ["j_snares_first"] }
+catchup = { keys = ["j_snares_catchup"] }
+misremember = { keys = ["j_snares_wrong"] }
+correction = { keys = ["j_snares_right"] }
+
+[[subjects]]
+id = "s_thick_birch"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_thick_birch" }
+first = { keys = ["j_thick_birch_first"] }
+catchup = { keys = ["j_thick_birch_catchup"] }
+
+[[subjects]]
+id = "s_screen"
+kind = "routine"
+source = { source_kind = "card", id = "screen_fire" }
+first = { keys = ["j_screen_first"] }
+repeat = { keys = ["j_screen_again_1", "j_screen_again_2"] }
+catchup = { keys = ["j_screen_catchup"] }
+misremember = { keys = ["j_screen_wrong"] }
+correction = { keys = ["j_screen_right"] }
+

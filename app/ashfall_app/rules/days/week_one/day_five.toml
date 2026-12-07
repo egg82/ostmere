@@ -774,6 +774,11 @@ modifiers = [
 pot_stew = [{ lane = "n3", amount_bp = 1500 }, { lane = "n4", amount_bp = 1500 }]
 
 [text]
+j_hearth_stones_first = "moved hot stones off the hearth with a doubled cloth and ringed the pot with them. nobody held one long. i held one longest, by mistake"
+j_hearth_stones_catchup = "ringed the pot with hot stones"
+j_dig_bed_first = "helped {n3} dig a bed. the ground came up in clods, and we edged it with stones, flat side out. she raked it smooth and planted nothing. i didn't ask"
+j_dig_bed_catchup = "dug a bed with {n3}"
+
 l_kept_o_pair_room = "you built the second bay. the woman stayed near you as you worked, learning where things go. she works faster for it."
 l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands. the camp rests a little easier for it."
 # ---------- lines: [day two: line to write] ----------
@@ -862,3 +867,21 @@ j_n4_first = "{n4}: old, one leg that wouldn't bend. lucy brought him a stool an
 j_n4_catchup = "{n4}, with a leg that wouldn't bend"
 j_ridge_first = "first thing, grey shapes sat in a row along the ridge, facing camp. lucy looked up too. nothing there"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_hearth_stones"
+kind = "routine"
+source = { source_kind = "card", id = "hearth_stones" }
+mark = "soot"
+first = { keys = ["j_hearth_stones_first"] }
+catchup = { keys = ["j_hearth_stones_catchup"] }
+
+[[subjects]]
+id = "s_dig_bed"
+kind = "routine"
+source = { source_kind = "card", id = "n3_dig_bed" }
+mark = "mud"
+first = { keys = ["j_dig_bed_first"] }
+catchup = { keys = ["j_dig_bed_catchup"] }
+

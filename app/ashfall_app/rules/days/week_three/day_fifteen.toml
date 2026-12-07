@@ -917,6 +917,14 @@ l_find_antler = "find"
 l_camp_17 = "level"
 
 [text]
+j_sow_first = "{n3} pressed her seed into the dark ground in rows, one thumb at a time, till the cloth was empty. so that's what the bare bed was waiting for"
+j_sow_catchup = "{n3} sowed her seed"
+j_deer_first = "four small deer grazing the melt at the warm edge. {n2} stood up to look, and they were gone. nobody said a word to {n2}. everyone looked at him"
+j_deer_catchup = "saw deer at the warm edge"
+j_frost_beds_first = "{n3}'s beds were white with frost this morning. she stood at the end of them a while. so did i, and i don't know anything about seed"
+j_walls_first = "the hall walls are up to the eaves. the family's child ran the length of it and back, then went again. i didn't run it. i thought about it"
+j_walls_catchup = "the hall walls are up"
+
 l_echo_o_door_ice_hide = "the hide in the door gap has frozen stiff, and the draught has stopped."
 e_deer_title = "deer"
 l_floor_paced = "Lucy paces out a floor in the dark beside the bays, counting under her breath. she stops at nine paces."
@@ -1042,3 +1050,34 @@ j_hall_catchup = "worked on the hall"
 j_hall_wrong = "lucy paced the hall out in the dark, counting under her breath. eleven paces. corner posts up beside the bays"
 j_hall_right = "lucy's count for the hall was nine paces. i wrote eleven. must have misheard her counting"
 j_frost_first = "frost on everything past the warm ground. the hut door froze in its frame, so nine of us round the one fire, three deep"
+
+
+[[subjects]]
+id = "s_sow"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_sow" }
+mark = "mud"
+first = { keys = ["j_sow_first"] }
+catchup = { keys = ["j_sow_catchup"] }
+
+[[subjects]]
+id = "s_deer"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_deer" }
+first = { keys = ["j_deer_first"] }
+catchup = { keys = ["j_deer_catchup"] }
+
+[[subjects]]
+id = "s_frost_beds"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_frost_beds" }
+mark = "water"
+first = { keys = ["j_frost_beds_first"] }
+
+[[subjects]]
+id = "s_walls"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_walls" }
+first = { keys = ["j_walls_first"] }
+catchup = { keys = ["j_walls_catchup"] }
+

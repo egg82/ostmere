@@ -853,6 +853,10 @@ l_find_fine_ash = "find"
 l_camp_13 = "level"
 
 [text]
+j_pack_first = "wolves at the gap again. a burning stick turned the first one back. the rest waited past the light, and by dawn the low strips on the rack were gone. they're learning where we keep things"
+j_caps_first = "{n3} sorted the fungus we picked and burned the half she didn't know. the stew pot went round and came back with some left in it. first time i can remember"
+j_caps_catchup = "{n3} sorted the fungus"
+
 e_wolf_title = "wolves"
 e_ashrat_title = "rats"
 e_crow_title = "crows"
@@ -981,3 +985,18 @@ j_b8_catchup = "the warm wind. fungus came up everywhere"
 j_b8_late = "crows sat on the roof through all of it, calling numbers"
 j_howls_first = "howls answered each other half the night. the prints went round the rack, not round the fire"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_pack"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pack" }
+first = { keys = ["j_pack_first"] }
+
+[[subjects]]
+id = "s_caps"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_caps" }
+first = { keys = ["j_caps_first"] }
+catchup = { keys = ["j_caps_catchup"] }
+

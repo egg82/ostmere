@@ -691,6 +691,12 @@ l_posts = "story"
 l_gate_road = "story"
 
 [text]
+j_old_wire_first = "found old snare wire on a stake by the track. my fingers had the knot undone before i looked at it. i looked at my fingers for a while after"
+j_old_wire_catchup = "found old snare wire"
+j_gap_fire_first = "lit the watch fire at the gap and banked it low. it needs somebody beside it all night, and lucy was already there"
+j_gap_fire_catchup = "lit a watch fire at the gap"
+j_open_side_first = "the wolves came in by the side with no fence, and nobody heard a thing. by morning the rack's low rows were bare, and a drying pelt had been dragged off into the scrub. the fence can't close fast enough"
+
 l_echo_o_rack_down = "the rack is worn smooth where the scraps were smoked, and the next catch smokes faster."
 l_echo_o_bark_cord = "the cord has bound the bark and kindling in bundles, and they dry a little faster."
 l_echo_o_footing_keep = "the pile of stones by the fire holds its heat long after the fire has died."
@@ -808,3 +814,27 @@ j_b10_catchup = "the fence closed. people came in at the gate"
 j_b10_late = "one man came with them and stood back behind the rest. not family, i didn't think"
 j_smoke_first = "smoke on the road past the ridge. several fires. each time i looked they were further down toward the valley"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_old_wire"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_old_wire" }
+first = { keys = ["j_old_wire_first"] }
+catchup = { keys = ["j_old_wire_catchup"] }
+
+[[subjects]]
+id = "s_gap_fire"
+kind = "routine"
+source = { source_kind = "card", id = "gap_fire" }
+mark = "soot"
+first = { keys = ["j_gap_fire_first"] }
+catchup = { keys = ["j_gap_fire_catchup"] }
+
+[[subjects]]
+id = "s_open_side"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_open_side" }
+mark = "mud"
+first = { keys = ["j_open_side_first"] }
+

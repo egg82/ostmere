@@ -702,6 +702,16 @@ pot_stew = [{ lane = "n13", amount_bp = 1500 }]
 pot_fungus_stew = [{ lane = "n13", amount_bp = 1000 }]
 
 [text]
+j_i1_first = "the wind dropped in the night and didn't come back. the ash hung in the air and didn't fall. i could hear the stream from the far end of the valley. everyone talked low, me too, and i couldn't say why"
+j_i1_catchup = "the wind stopped"
+j_i1_late = "the hall's smoke went straight up, like a post"
+j_fish_first = "pale fish hanging still under the fog on the warm stream, close enough to lift out by hand. they didn't move when i leaned over. i didn't trust that"
+j_fish_catchup = "found fish in the warm stream"
+j_film_first = "with no wind, the ash settles on anything left open. {n3} scraped the meat on the racks with her thumbnail, looked, and set it aside. a day's smoking, gone"
+j_pace_first = "coming back, someone in the fog by the trees kept level with me. i stopped, and they stopped. i walked on, and they did too. i didn't run. i wanted to"
+j_singing_first = "the three women sang at supper and the hills sang it back. lucy put a hand on the nearest one's arm, and they stopped. i'd have let them go on"
+j_singing_catchup = "the three women sang at supper"
+
 e_ashwood_title = "the wood"
 store_ashwood_trips = "walks out"
 store_charwood = "charwood"
@@ -769,3 +779,41 @@ j_b19_catchup = "someone came in out of the fog and stayed"
 j_b19_late = "they still sleep by the fire, not in the hall"
 j_n13_first = "a blanket folded by the fire in the morning"
 j_n13_catchup = "the one from the fog works with us now"
+
+
+[[subjects]]
+id = "s_i1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_i1" }
+first = { keys = ["j_i1_first"] }
+catchup = { keys = ["j_i1_catchup"] }
+late = { keys = ["j_i1_late"] }
+
+[[subjects]]
+id = "s_fish"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_fish" }
+mark = "water"
+first = { keys = ["j_fish_first"] }
+catchup = { keys = ["j_fish_catchup"] }
+
+[[subjects]]
+id = "s_film"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_film" }
+first = { keys = ["j_film_first"] }
+
+[[subjects]]
+id = "s_pace"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pace" }
+mark = "water"
+first = { keys = ["j_pace_first"] }
+
+[[subjects]]
+id = "s_singing"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_singing" }
+first = { keys = ["j_singing_first"] }
+catchup = { keys = ["j_singing_catchup"] }
+
