@@ -49,7 +49,7 @@ walks." (`l_hammer_build`, `g_road_walk_hill`). "four came from the next valley,
   breath and he said they would.
 - [under] Secret. Pride. She was right, and left anyway, the night of the hammer, partly so that his town would find out
   how it ran without her.
-- [show] "Nine sacks. You said ten. Whose tenth is it?"
+- [show] "Nine sacks. You said ten. Who has the tenth?"
 - [show] "That's the carters' share short by two. Not mine. Theirs."
 - [under] Faction. The Ledger by temperament; an N10 candidate only if a clique forms round who gets counted short
   (`factions.md`).
@@ -87,8 +87,8 @@ walks." (`l_hammer_build`, `g_road_walk_hill`). "four came from the next valley,
 - [under] Faction. The Wall at once; the guards trust him inside a week. First on the N10 list if the Cellar forms round
   the Intact against the Bereaved (`factions.md`). After B51 the Wall carries the dead home from the outposts (C-cast-25),
   and he is the one a writer can give it to: the company man who carries the dead home on his back.
-- [show] Line. one of the four stands at the gate after dark with his back to the fire, the way a guard does who has been
-  one before.
+- [show] Line. one of the four stands at the gate after dark with his back to the fire, like a man who has stood guard
+  before.
 
 ## Lewis (n36)
 
@@ -124,7 +124,7 @@ walks." (`l_hammer_build`, `g_road_walk_hill`). "four came from the next valley,
   sleeps nearest him. The bedesman keeps a pause for him at the names, as for Sorrel. At B51 he sits at N8's table with
   no name to bring, and the four bring his wife's and sister's for him. A writer shows it through the hands: the nails
   come out right every time.
-- [show] Line. one of the four stops on the hill's walk to listen to the forge.
+- [show] Line. one of the four stops on the walk to the far hill to listen to the forge.
 - [show] Line (after B38). the nailer makes a nail, sets it down, and looks at it as if someone else made it.
 
 ## Francisca (n37)

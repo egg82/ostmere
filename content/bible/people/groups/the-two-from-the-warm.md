@@ -113,7 +113,7 @@ stone at the camp). "two of the Warm came to the gate with their faces washed, a
   because it is his father. A chapter can use it or leave it; it is never a notable's betrayal, since he isn't one.
 - [under] "You're the Hold's. Everyone below knows. Don't look at me like that, I didn't say it first." Held under, because "everyone below knows" tells the
   player what they are; a Warm mouth may say the word itself (shipped `l_v8`), never explain it.
-- [show] "He's hungry. Everyone down there is."
+- [show] "My father's hungry. Everyone down there is."
 - [show] "Is it always this bright? How do you stand the glare?"
 - [show] Line. one of the Warm stands by the gate at dusk, shading his eyes against nothing.
 

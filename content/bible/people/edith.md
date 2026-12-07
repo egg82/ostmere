@@ -53,9 +53,9 @@ share between them (`l_fiddle_group_*`). By-day card `n15_wash_meat`. Keeps the 
   expects them followed. Teases people she likes, and at supper she does the voice of whoever was rude at the gate that
   day until the table laughs.
 - [show] Samples:
-  - `"twice," {n15} says, and takes the meat back to the stream. "and the other side."`
+  - `"wash it twice," {n15} says, and takes the meat back to the stream. "both sides."`
   - `{n14} taps the bundle twice. "he'll play when the air's right," {n15} says.`
-  - `at supper {n15} does the man at the gate who wanted two bowls. the whole table laughs, the man included.`
+  - `at supper {n15} does the voice of the man at the gate who wanted two bowls. the whole table laughs, the man included.`
 
 ## Body
 

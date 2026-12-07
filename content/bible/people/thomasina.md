@@ -99,7 +99,7 @@ hand flat, and says thank you to it (`l_thanks`); tells the bedesman she thanked
   it. Asks once, clearly, and expects an answer. Thanks people by name for small things.
 - [show] Samples:
   - `"we'll build it ourselves," {n5} says, "if you'll show us where." she's at the first pole before anyone answers.`
-  - `{n5} thanks {n2} for the door, {n4} for the cord and Lucy for the wood. Lucy looks at her as if she'd spoken another language.`
+  - `{n5} thanks {n2} for the door, {n4} for the cord and Lucy for the wood. Lucy looks at her as if {n5} had spoken another language.`
   - `"{n7} will take the spear," {n5} says. {n7} takes it.`
 
 ## Body
@@ -164,7 +164,7 @@ hand flat, and says thank you to it (`l_thanks`); tells the bedesman she thanked
 
 ## Lines they'd carry
 
-- [show] `{n5} scrubs the pot till it shows the fire. she thanks Lucy for the loan of it, though it's the town's.`
+- [show] `{n5} scrubs the pot till she can see the fire in it. she thanks Lucy for the loan of it, though it's the town's.`
 - [show] `{n5} answers for {n7} again, stops halfway, and lets him finish.`
 - [show] `the child falls asleep against {n5} at supper. she eats one-handed till the bowl's done.`
 - [show] (journal) `{n5} thanked me for carrying wood. nobody here thanks anybody for wood`

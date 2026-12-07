@@ -134,6 +134,6 @@ box in oilcloth (`l_w8_1`), none can read the deep pages (`l_w8_2`), Lucy tells 
 - [show] {n31} reads the page through, then again, then says what it says.
 - [show] {n31} reads to the hall from the stories book. the road crew come in early to get a place.
 - [show] {n31} holds the page by its edges and lays it face up.
-- [show] {n31} boils galls and rust in a pot nobody else will use.
+- [show] {n31} boils oak galls and rust for ink, in a pot nobody else will touch.
 - [show] {n31} corrects {n33} in front of everyone. {n33} corrects her back.
 - [show] {n31}: "I can read two of these. The rest are guesses."

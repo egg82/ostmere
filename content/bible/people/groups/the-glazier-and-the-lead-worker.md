@@ -64,7 +64,7 @@ here. The lead-worker is a woman in shipped text.
   N10 candidate; the Ledger would court him for his guild habits (`factions.md`).
 - Lines:
   - [show] the glazier holds a lamp glass up to the forge light and frowns at a crack nobody else can see.
-  - [show] the glazier says the forge is only at straw. the smith says it's cherry.
+  - [show] the glazier says the forge is only at straw yellow. the smith says it's cherry red.
   - [show] the glazier fits a lens in the end of a tube and looks at the far hill a long time.
 
 ## Joyce (n30), the lead-worker

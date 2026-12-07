@@ -58,7 +58,7 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
   because Sorrel will not take a place inside, and the people who stay kind to a stranger every morning are rare.
 - **The clothes are the forty years [show/under].** Everything they wear was given somewhere else and every piece is
   salvage: a coat of old felted cloth, a scarf of some dead town's weave, boots resoled more times than there is boot,
-  mittens knitted from two different unpicked wools. Townsfolk notice the mix ("that's three towns' worth of coat")
+  mittens knitted from two different unpicked wools. Townsfolk notice the mix ("that coat's three towns stitched together")
   [show]; nobody can say where any of it came from.
 - **The seal [under].** Their sleeves stay down over their hands, so the seal goes unseen until B33. They do not know
   why they keep their sleeves down. They do it the way a person keeps a hand over a pocket.
@@ -227,6 +227,6 @@ line is proposed unless it carries a shipped key. Days are `spine.md`'s.
 - "I'll carry. I'd rather not hold."
 - "That song has a second half."
 - (watching the hall) "They're all inside. It's warm out here too."
-- (passing it on, innocently) "The woman with the stick told me her name this morning. Someone says she tells me every
-  day."
+- (passing it on, innocently) "The woman with the stick told me her name this morning. Someone says she does that every
+  morning."
 - (their book, any day) "the fire was lit when i woke." / "nobody was up when i woke."

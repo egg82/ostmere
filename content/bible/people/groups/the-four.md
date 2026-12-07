@@ -60,7 +60,7 @@ Lane `n16`.
   it, and it came in on him. She looks at every roof's load now before she looks at anything else.
 - [show] Samples:
   - `"kept, then." she looks round. "where do we sleep?"` (shipped as narration, `l_walkers_2`)
-  - `the one who asked looks up at the hall roof. "that'll shed. the bay won't."`
+  - `the one who asked looks up at the hall roof. "that'll shed the ash. the bay won't."`
   - `the one who asked takes the first watch without asking whose it is.`
 - [under] Casting skips her (no name key). By temperament a tracker.
 

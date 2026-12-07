@@ -76,7 +76,7 @@ latch (`l_latch_1`). When the cage drum sticks, sits down in the ash by the drum
 
 ## Voice
 
-- [show] Short and practical. Says what needs doing as a fact about the thing: "that drain wants another spit." Almost
+- [show] Short and practical. Says what needs doing as a fact about the thing: "that drain needs another spade's depth." Almost
   never says "I". Asked about himself, he answers with a number: how many days he walked, how many shares the stores
   make. His laugh is sudden and short.
 - [show] The band's words come out without his noticing: a share is "a portion", a night watch is "the stand", and once
@@ -174,10 +174,10 @@ Casting skips fixed notables, Mary, and lanes with a decided death; Martin is a 
 
 ## Lines they'd carry
 
-- [show] `the stores go up a share. {n2} says the new number out loud, twice.`
-- [show] `{n2} takes the pelt by the opening again. someone offers him the warm end. the opening suits him, he says.`
+- [show] `the stores go up by one share. {n2} says the new number out loud, then says it again.`
+- [show] `{n2} takes the pelt by the opening again. someone offers him the end nearest the fire. the opening suits him, he says.`
 - [show] `"portion," {n2} says, and stops. "share."`
 - [show] (after a roof is cleared) `{n2} comes down off the roof grey to the eyes and asks which roof is next.`
 - [show] (O-guard to Martin; journal) `{n2} stood the gap all night and went straight to the drains after. nobody saw him sleep`
-- [show] `{n2} and Lucy argue over the wet birch till the pot boils. it goes on her way.`
-- [show] (the stool, once) `{n2} wedges a flat stone under the stool's short leg. by morning the stone is by the woodpile.`
+- [show] `{n2} and Lucy argue over the wet birch till the pot boils. Lucy gets her way.`
+- [show] (the stool, once) `{n2} wedges a flat stone under the stool's short leg. by morning the stone is by the woodpile and the stool rocks again.`

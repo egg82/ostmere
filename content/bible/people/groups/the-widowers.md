@@ -56,7 +56,7 @@ Lane `n20`.
   out to the far warm patch that week; it is his one guilt, and he never says it.
 - [show] Samples:
   - `the eldest of the three looks into the pot before he takes his bowl. he takes it.`
-  - `asked if the three will take the north stakes, the eldest says "we'll see." they take the road stakes.`
+  - `asked if the three will take the north stakes, the eldest says "we'll see." they take the road stakes instead.`
 
 ## The big one
 
@@ -76,7 +76,7 @@ Lane `n21`.
 
 - [show] Samples:
   - `the big one of the three brings {n15} a tub he's made from staves. "holds six buckets," he says. he goes before she can thank him.`
-  - `the big one looks at the new pot. "two buckets. three with the lid on."`
+  - `the big one looks at the new pot. "two buckets. three if you sit on the lid."`
 
 ## The angry one
 

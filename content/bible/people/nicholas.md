@@ -55,7 +55,7 @@ the cart; the town sits up with him through the night; burns him at first light;
   mother and never contradicts her.
 - [show] Samples:
   - `"is it always this many?" {n25} says, to the whole table.`
-  - `{n25} tells {n14} the tune was good. half the hall turns round. he says it again, whispering.`
+  - `{n25} tells {n14} the tune was good. half the hall turns round. {n25} says it again, whispering.`
   - `{n25} loads the cart twice as high as anyone else and pushes it out.`
 
 ## Body

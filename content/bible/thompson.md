@@ -103,11 +103,11 @@ shipped line does) from his arrival chapter (`day_thirty_nine`) until a line giv
   says "Look it up."
 - **Sample lines [show]:**
   - (any act) "Too salty." He holds the bowl out for more.
-  - (teaching, act III) "Heat to heat is cheap. Heat to light costs you. You've been paying light prices for a candle."
-  - (to the smith) "It eats charcoal because you feed it like a pig. Feed it like a ledger."
+  - (teaching, act III) "Heat to heat is cheap. Heat to light costs you. You've been paying all that for a candle's worth."
+  - (to the smith) "Your forge eats charcoal because you feed it like a pig. Feed it like a ledger: one entry at a time."
   - (after B31, the hedge-mage's saying) "Never pay with what you remember. It takes your people too."
   - (the morning after B39, at the forge) "Hands. No, flat. We'll do the hold again."
-  - (B44) "It holds for a generation. I've done the sums. I don't have another."
+  - (B44) "It holds for a generation. I've done the sums. I don't have another generation."
 
 ## Body
 
@@ -227,8 +227,8 @@ shipped line does) from his arrival chapter (`day_thirty_nine`) until a line giv
 - "Not like that."
 - "Again."
 - "Write it down. No, you write it. I've written enough down."
-- "What's your family name? None. Then I'll call you by the work."
+- "What's your family name? None? Then I'll call you by your trade."
 - (about him, from townsfolk) "Grey to there. Have you seen it? Halfway to his elbow."
-- (at the forge) "This stone's been warm three days on one fire. That's tidy."
+- (at the forge) "This stone's stayed warm three days off one fire. That's tidy work."
 - (to Lucy, any evening from day 44) "Too much salt." / Lucy: "Nobody asked you."
 - (to a scribe asking what a word means) "That's a long s, not an f. Look it up."

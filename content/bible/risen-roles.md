@@ -56,9 +56,9 @@ Two rules hold for every role:
   forget. The bedesman: she keeps back a bowl for whoever sits up with a body. Thompson: "too salty" is aimed at Lucy's
   stew, never the cook's, and the cook enjoys it. Margaret: she sends the children to her.
 - **Lines [show],** each pinned to its day's roster:
-  - (B14, day 16, nine at the table) "One each. One. I'll know."
+  - (B14, day 16, nine at the table) "One each. Just the one. I'll know."
   - (act II) "New ones eat first tonight. They walked further."
-  - (a thin Still, act III) "Thick of the pot to the carriers tonight. Stake crew, you're tomorrow."
+  - (a thin Still, act III) "The thick of the pot goes to the carriers tonight. Stake crew, you get it tomorrow."
   - (act IV, about forty-five in town) "Forty-six bowls out. Forty-five of you. Somebody's had two."
   - (E-d, at the scribe's table, first) Only names (canon: households bring names and nothing else).
 
@@ -85,9 +85,9 @@ Two rules hold for every role:
   has walked out in the fog and come back. Thompson: avoids him after B29, the way an animal keeps off a stove.
 - **Lines [show]:**
   - (act II) "Cats crossed at the dead oak. Four. Bolder every night."
-  - (B25's night, rubbing the wrist) "It's coming off. Grey, look."
+  - (B25's night, rubbing the wrist) "Charcoal's coming off grey. Look."
   - (act III, after B28) "I'll walk the line. I'm not going down that hole."
-  - (act IV) "The flats take a print and give it back by morning. Can't read them."
+  - (act IV) "The flats take a print and lose it by morning. Can't read them."
   - (B51) "That's the edge. Ash on that side, none on this. I'll stake it."
 
 ## N7, the smith (cast at B29, day 41)
@@ -114,8 +114,8 @@ Two rules hold for every role:
   running score for charcoal.
 - **Lines [show]:**
   - (act III) "this forge eats charcoal like a horse eats hay." (`l_w5_1`)
-  - (act III) "Hold it. Hold it. There. Now let go and see."
-  - (act IV, at the hall fire, the stool) "It's the floor. It has to be the floor."
+  - (act III) "Hold it. Steady. There. Now let go and look."
+  - (act IV, at the hall fire, the stool) "Stool's fine. It's the floor. Has to be the floor."
   - (act IV) "Ore's coming in faster than I can use it. First time for that."
   - (act V) "Cauk. Never had stone take heat and keep it like this. Give me a month with it."
 
@@ -178,8 +178,8 @@ list in `factions.md`; no person's own sheet declares themselves N10.
   names of the cellar's dead at its own fire when asked, because they say names for anyone. Thompson sees a Chequer
   committee forming and is amused, then not. Margaret teaches the cellar's children the knot like anyone's.
 - **Lines,** to be rewritten in the cast person's own voice:
-  - (forming) "We're keeping it back for the Drift. Same as you'd do."
+  - (forming) "We're keeping the stores back for the Drift. Same as you'd do."
   - (hardening) "The pot went thin twice this breath. Down here it won't."
   - (broken up) "Open it, then. You'll be down here asking in the Drift."
   - (absorbed) "We'll stand the gate. We were standing it anyway."
-  - (grown) "Lucy can have her stakes. The meal's ours."
+  - (grown) "Lucy can have her stakes. The food's ours."
