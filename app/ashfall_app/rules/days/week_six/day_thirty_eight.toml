@@ -454,6 +454,16 @@ l_echo_j_trench_no = "story"
 l_trench = "story"
 
 [text]
+j_x8_first = "a glass pipe in the rock, warm, thick as a thigh. lucy knocked on it and said somebody has to dig a trench. nobody asked who laid it. i didn't either"
+j_x9_first = "a stone frame at a gallery mouth, its joints made of bone. the lantern on its head turned to follow our lamp. i keep telling myself it was the draught"
+j_bedesman_down_first = "at the burning the bedesman stalled at the names. didn't eat after"
+j_bedesman_down_catchup = "the bedesman stalled at the names"
+j_x10_first = "the stone thing set a walker back outside like a dropped tool"
+j_trench_first = "dug a trench across the yard. stones heaped along it"
+j_trench_catchup = "dug the trench"
+j_book_13_first = "lucy left a bucket by {n13}'s blanket for the night"
+j_book_13_catchup = "lucy left water by {n13}'s blanket"
+
 l_x8_1 = "a warm glass pipe in the rock, thick as a thigh."
 l_x8_2 = "Lucy knocks on the pipe and says somebody has to dig a trench."
 l_p7_shown = "the trench wants stone, iron and charwood."
@@ -512,3 +522,46 @@ n_day_b28 = "went into a gallery with the tracker. the stone things went for eve
 j_b28_catchup = "i went into the gallery"
 j_b28_late = "stone things stand in the galleries"
 l_book_13 = "{n13}'s book: i have no way to the water. someone carried it to me."
+
+
+[[subjects]]
+id = "s_x8"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x8" }
+first = { keys = ["j_x8_first"] }
+
+[[subjects]]
+id = "s_x9"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x9" }
+first = { keys = ["j_x9_first"] }
+
+[[subjects]]
+id = "s_bedesman_down"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bedesman_down" }
+mark = "soot"
+first = { keys = ["j_bedesman_down_first"] }
+catchup = { keys = ["j_bedesman_down_catchup"] }
+
+[[subjects]]
+id = "s_x10"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x10" }
+first = { keys = ["j_x10_first"] }
+
+[[subjects]]
+id = "s_trench"
+kind = "routine"
+source = { source_kind = "card", id = "trench" }
+mark = "mud"
+first = { keys = ["j_trench_first"] }
+catchup = { keys = ["j_trench_catchup"] }
+
+[[subjects]]
+id = "s_book_13"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_13" }
+first = { keys = ["j_book_13_first"] }
+catchup = { keys = ["j_book_13_catchup"] }
+

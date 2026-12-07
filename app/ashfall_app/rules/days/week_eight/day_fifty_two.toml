@@ -690,6 +690,29 @@ l_book_25 = "story"
 l_book_26 = "story"
 
 [text]
+j_v8_first = "more raiders in the night. the carriers caught one word: Hold"
+j_v9_first = "{n43} walked me out to the ruin i woke in. counted paces from the stone and stamped. the hall stood here, {n43} said"
+j_v9_catchup = "{n43} showed me where a hall stood"
+j_v9_late = "where {n43}'s stick came down, there's a pit to sink"
+j_camp_choked_first = "warm wind blew ash up the gallery. nobody could see the rock face"
+j_v10_first = "the spade rang on charred boards. a stool lying on them, one leg short"
+j_v10_catchup = "dug down to charred boards"
+j_v11_first = "lucy stood at the flats' edge with a block of camp stone at her feet. past the slurry, towers on a hill"
+j_v11_catchup = "lucy wants a road over the slurry"
+j_v11_late = "lucy says the camp stone will hold a road"
+j_knot_children_first = "{n43} tied the knot for the children, slow, till the smallest could"
+j_knot_children_catchup = "{n43} taught the children the knot"
+j_v12_first = "under the charred floor, an older floor gone to black dust, and another stool on it. {n43} has stopped coming to the dig. nobody has asked them back"
+j_v12_catchup = "dug down to an older floor"
+j_dig_ladder_first = "set a ladder in the dig"
+j_dig_ladder_catchup = "laddered the dig"
+j_flats_poles_first = "stood poles along the flats' edge"
+j_flats_poles_catchup = "poled the flats' edge"
+j_book_25_first = "{n13} swept the hall roof without being asked. grey again by noon"
+j_book_25_catchup = "{n13} swept the roof"
+j_book_26_first = "{n13} slept sitting up against the forge wall, out of the wind"
+j_book_26_catchup = "{n13} slept against the forge wall"
+
 feature_t_v8 = "More raiders come at night"
 l_v8 = "more raiders come at night. the carriers catch one word: Hold."
 l_v9_1 = "{n43} walks you out to the ruin you woke in."
@@ -765,3 +788,87 @@ j_b36_catchup = "i went down into the dig by the ruin with a torch"
 j_b36_late = "the dig by the ruin goes down floor under floor"
 j_split_first = "two of the Warm came to the gate with their faces washed, and stayed"
 j_split_catchup = "two more at the table"
+
+
+[[subjects]]
+id = "s_v8"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v8" }
+first = { keys = ["j_v8_first"] }
+
+[[subjects]]
+id = "s_v9"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v9" }
+first = { keys = ["j_v9_first"] }
+catchup = { keys = ["j_v9_catchup"] }
+late = { keys = ["j_v9_late"] }
+
+[[subjects]]
+id = "s_camp_choked"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_camp_choked" }
+mark = "soot"
+first = { keys = ["j_camp_choked_first"] }
+
+[[subjects]]
+id = "s_v10"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_v10" }
+mark = "mud"
+first = { keys = ["j_v10_first"] }
+catchup = { keys = ["j_v10_catchup"] }
+
+[[subjects]]
+id = "s_v11"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v11" }
+first = { keys = ["j_v11_first"] }
+catchup = { keys = ["j_v11_catchup"] }
+late = { keys = ["j_v11_late"] }
+
+[[subjects]]
+id = "s_knot_children"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_knot_children" }
+first = { keys = ["j_knot_children_first"] }
+catchup = { keys = ["j_knot_children_catchup"] }
+
+[[subjects]]
+id = "s_v12"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_v12" }
+mark = "mud"
+first = { keys = ["j_v12_first"] }
+catchup = { keys = ["j_v12_catchup"] }
+
+[[subjects]]
+id = "s_dig_ladder"
+kind = "routine"
+source = { source_kind = "card", id = "dig_ladder" }
+mark = "mud"
+first = { keys = ["j_dig_ladder_first"] }
+catchup = { keys = ["j_dig_ladder_catchup"] }
+
+[[subjects]]
+id = "s_flats_poles"
+kind = "routine"
+source = { source_kind = "card", id = "flats_poles" }
+mark = "mud"
+first = { keys = ["j_flats_poles_first"] }
+catchup = { keys = ["j_flats_poles_catchup"] }
+
+[[subjects]]
+id = "s_book_25"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_25" }
+first = { keys = ["j_book_25_first"] }
+catchup = { keys = ["j_book_25_catchup"] }
+
+[[subjects]]
+id = "s_book_26"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_26" }
+first = { keys = ["j_book_26_first"] }
+catchup = { keys = ["j_book_26_catchup"] }
+
