@@ -16,12 +16,13 @@ const held = townStep("town").view.cards.find((c) => c.card === "haul");
 const store = fixtureContent.store_infos[0];
 if (!held || !store) throw new Error("the fixture's town should carry the Haul card and a store");
 const per = fixtureContent.scales.quantity_per_item;
+const storeId = store.store;
 
 function words(cap: number): string | null {
   const content: Content = {
     ...fixtureContent,
-    store_infos: fixtureContent.store_infos.map((s) => (s.store === store.store ? { ...s, cap } : s)),
-    card_infos: fixtureContent.card_infos.map((c) => (c.card === "haul" ? { ...c, makes: [store.store], upside_key: "card.haul.up", change_bp: [] } : c)),
+    store_infos: fixtureContent.store_infos.map((s) => (s.store === storeId ? { ...s, cap } : s)),
+    card_infos: fixtureContent.card_infos.map((c) => (c.card === "haul" ? { ...c, makes: [storeId], upside_key: "card.haul.up", change_bp: [] } : c)),
     text_entries: [...fixtureContent.text_entries, { key: "card.haul.up", text: "one; the screen takes {cap}" }],
   };
   return upsideWords(new Catalog(content), { ...held, share_bp: 0 } as Card);
