@@ -36,7 +36,9 @@ first_mix = { feature = "mix", cards = ["gather_wood", "scavenge"] }
 # `hand_taps_within_s` game seconds, while the hands ran a mix without it, is offered to the mix: hands taps take 3 to
 # 10 s, so five in fifteen minutes is a habit and not a one-off. The same switch of the player's mix made `switches`
 # times under one chip within `switches_within_s` is offered as a rule: chips come and go over hours, so three in a day.
-repeat_offers = { hand_taps = 5, hand_taps_within_s = 900, switches = 3, switches_within_s = 86400 }
+# A card tapped once a visit is a habit too: tapped on `visit_taps` of the player's last `visits` visits, a visit being
+# decisions no more than `visit_gap_s` game seconds apart, while the hands ran a mix without it, it is offered the same way.
+repeat_offers = { hand_taps = 5, hand_taps_within_s = 900, switches = 3, switches_within_s = 86400, visit_taps = 4, visits = 5, visit_gap_s = 1800 }
 
 # XP thresholds in whole items of XP, for levels 2, 3, ... of every skill.
 curve_items = [6, 10, 20, 36]

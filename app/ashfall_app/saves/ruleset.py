@@ -29,7 +29,8 @@ def ruleset(opening: Opening, build: str, release: int) -> Ruleset:
 def repeat_rules(opening: Opening) -> RepeatRules:
     r = opening.repeat_offers
     return RepeatRules(hand_taps=r.hand_taps, hand_taps_within_s=r.hand_taps_within_s, switches=r.switches,
-                       switches_within_s=r.switches_within_s)
+                       switches_within_s=r.switches_within_s, visit_taps=r.visit_taps, visits=r.visits,
+                       visit_gap_s=r.visit_gap_s)
 
 
 def camp_triggers(opening: Opening, rules: e.Rules) -> tuple[int, ...]:
