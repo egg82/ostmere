@@ -166,6 +166,16 @@ id = "board_read"
 [[features]]
 id = "week_four_end"
 
+# ---------- the map ----------
+
+[[places]]
+id = "p_far_snares"
+stamp = "tree"
+at = [-3, -2]
+reveal = { unlock_kind = "card", id = "far_snares" }
+label_key = "place_far_snares"
+walks = ["far_snares"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -233,6 +243,7 @@ l_i13_3 = "at the end, silence, as long as a name would take. then the bedesman 
 aim_names = "hear the names the town can give."
 l_book_2 = "{n13}'s book: i came here this morning. the road is already gone."
 l_book_3 = "{n13}'s book: the woman with the pot gave me a name. i don't know why."
+place_far_snares = "The far snares"
 
 
 [[subjects]]

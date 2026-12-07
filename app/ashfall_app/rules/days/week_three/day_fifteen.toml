@@ -865,6 +865,11 @@ id = "aim_table"
 text_key = "aim_table"
 after = { unlock_kind = "feature", id = "belonging" }
 
+# ---------- the map ----------
+
+[place_walks]
+p_warm_stream = ["hunt_deer"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no

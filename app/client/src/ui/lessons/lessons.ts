@@ -195,6 +195,8 @@ export class Lessons implements Part {
     const run = this.run;
     const at = target as Element | null;
     if (!run || run.step === null || run.step < 0 || typeof at?.closest !== "function" || this.root.contains(at)) return;
+    const last = run.lesson.steps.length - 1;
+    if (run.lesson.steps[last]?.closes && at.closest(run.lesson.steps[last]!.target(run.subject))) { this.finish(run, last); return; }
     for (let i = run.step; i < run.lesson.steps.length; i += 1) {
       const step = run.lesson.steps[i]!;
       if (at.closest(step.target(run.subject))) { this.finish(run, i); return; }

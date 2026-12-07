@@ -27,7 +27,7 @@ export function storeRows(catalog: Catalog, view: View, after: View | null, afte
     row.append(el("span", "totals-store", catalog.storeTitle(r.store)), el("span", "", format.perMinute(before.per_hour)),
       el("span", "totals-arrow", "→"), el("span", r.per_hour !== before.per_hour ? "totals-after changed" : "totals-after", format.perMinute(r.per_hour)));
     const held = heldWords(catalog, view, r.store);
-    const where = headingWords(catalog, r, after.at);
+    const where = alreadyFull(view, r) ? text.get(UI.storeFullNow) : headingWords(catalog, r, after.at);
     return [row, el("div", r.heading === before.heading ? "goal-binds" : `goal-binds heading-turned ${r.heading}`, held ? `${held} · ${where}` : where)];
   })];
 }
@@ -35,6 +35,12 @@ export function storeRows(catalog: Catalog, view: View, after: View | null, afte
 /** The stores these cards make or cost, for storeRows' `touched`. */
 export function touchedBy(catalog: Catalog, cards: Iterable<string>): Set<string> {
   return new Set([...cards].flatMap((card) => [...(catalog.cards.get(card)?.makes ?? []), ...(catalog.cards.get(card)?.takes ?? [])]));
+}
+
+/** The store is at its cap in the view now and the edit still feeds it: "full now" rather than a time to full. */
+function alreadyFull(view: View, r: StoreRow): boolean {
+  const line = view.ledger.find((l) => l.store === r.store);
+  return line !== undefined && line.cap > 0 && sample(line.segment, view.at) >= line.cap && r.per_hour > 0;
 }
 
 /** What the store holds of its cap at the view's time ("18 / 18"), as its ledger line reads; empty with no line. */

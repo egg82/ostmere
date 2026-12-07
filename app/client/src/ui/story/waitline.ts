@@ -40,6 +40,7 @@ export class WaitLine {
     const { text, format } = catalog;
     const far = this.at !== null && this.at - t >= DAY;
     const title = text.get(far ? UI.nextLater : UI.nextUnnamed);
+    this.root.dataset["teach"] = far ? "wait-later" : "wait-new";
     const store = this.feed === null ? "" : catalog.storeLabel(this.feed);
     const left = this.at === null ? "" : text.fill(UI.goalIn, { d: format.duration(Math.max(0, this.at - t)) });
     const feed = this.feed !== null ? text.fill(this.stopped ? UI.goalPaused : UI.goalWhile, { store })

@@ -220,6 +220,9 @@ id = "ward_spent"
 [place_stamps]
 p_house = [{ kind = "stronghold", after = { unlock_kind = "feature", id = "lift_woken" } }]
 
+[place_walks]
+p_house = ["lift", "wake_lift"]
+
 # ---------- text ----------
 
 [beat_lines]

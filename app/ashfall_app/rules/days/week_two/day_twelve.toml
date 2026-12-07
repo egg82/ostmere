@@ -795,6 +795,11 @@ id = "aim_wind"
 text_key = "aim_wind"
 after = { unlock_kind = "feature", id = "cellar" }
 
+# ---------- the map ----------
+
+[place_walks]
+p_scrub = ["hunt_bear"]
+
 # ---------- text ----------
 
 # The first line of each story beat, by its id in content/beats.yaml: the page hears a beat open from these, by no

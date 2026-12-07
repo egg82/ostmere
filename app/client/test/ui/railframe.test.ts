@@ -35,7 +35,7 @@ const dotted = (b: FakeEl): boolean => b.querySelector(".new-dot") !== null;
 {
   fresh().show(fixtureStep("full", 100));
   const rail = one(".rail");
-  expect("the rail's tabs, in order", rail.querySelector(".tabs")?.children.map((b) => b.dataset.tab), ["cards", "town", "rules", "book"]);
+  expect("the rail's tabs, in order", rail.querySelector(".tabs")?.children.map((b) => b.dataset.tab), ["cards", "town", "rules", "map", "book"]);
   expect("the skills and the foot are the rail's", [rail.querySelector(".skills") !== null, rail.querySelector(".panel-foot") !== null], [true, true]);
   expect("the ledger sits under the art", one(".low").querySelector(".ledger") !== null, true);
   expect("no one in the town yet: Town keeps its slot unseen", town().style.visibility, "hidden");

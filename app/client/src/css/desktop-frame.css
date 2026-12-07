@@ -15,10 +15,10 @@
   .panel { height: 100vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 1.2rem 1.6rem; border-left: 1px solid var(--rule); }
   .panel-top { top: 0; margin: 0 -1.2rem; padding: .7rem 1.2rem; }
   .panel.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }   /* content runs past the foot (ui/morecue.ts): it fades out there, still under reduced motion */
-  /* the Town and Book views (ui/town/townview.ts, ui/book/book.ts): they take the scene's room and the panel's */
-  .game:is([data-tab="town"], [data-tab="book"]) .left { display: none; }
-  .game:is([data-tab="town"], [data-tab="book"]) .panel { grid-column: 1 / -1; padding: 1.4rem 2rem 1.6rem; }
-  .game:is([data-tab="town"], [data-tab="book"]) .panel > :not(.card-area, .tabs, .panel-foot, .banners) { display: none; }
+  /* the Town, Map and Book views (ui/town/townview.ts, ui/map/mappage.ts, ui/book/book.ts): they take the scene's room and the panel's */
+  .game:is([data-tab="town"], [data-tab="map"], [data-tab="book"]) .left { display: none; }
+  .game:is([data-tab="town"], [data-tab="map"], [data-tab="book"]) .panel { grid-column: 1 / -1; padding: 1.4rem 2rem 1.6rem; }
+  .game:is([data-tab="town"], [data-tab="map"], [data-tab="book"]) .panel > :not(.card-area, .tabs, .panel-foot, .banners) { display: none; }
   .book-tab .chronicle { max-width: 40rem; }
   .book-tab .journal { width: fit-content; margin: 0 auto; line-height: 1.4; user-select: text; }   /* as in a sheet: the spread at its own width, its text the sheet's */
   .game[data-tab="book"] .panel { padding-bottom: 0; }   /* a spread and its Prev and Next fit the window, unscrolled */
@@ -52,7 +52,7 @@
   .rail > .skills { padding: 0 1.25rem; gap: .9rem; }
   .rail .skill-next { flex-basis: 100%; text-align: left; }   /* what the next level brings, under the name: the rail is narrow */
   .rail > .panel-foot { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 0; padding: 0 .55rem; }
-  .game:is([data-tab="town"], [data-tab="book"]) .panel { grid-column: 2 / -1; }
+  .game:is([data-tab="town"], [data-tab="map"], [data-tab="book"]) .panel { grid-column: 2 / -1; }
 }
 
 @media (min-width: 1024px), (orientation: landscape) and (min-width: 640px) {

@@ -2779,6 +2779,15 @@
             "maxItems": 64,
             "title": "Rules",
             "default": []
+          },
+          "full": {
+            "items": {
+              "$ref": "#/components/schemas/FullSpell"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Full",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -3961,6 +3970,27 @@
           "at"
         ],
         "title": "ForecastTop"
+      },
+      "FullSpell": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "seconds": {
+            "type": "integer",
+            "maximum": 9007199254740992.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "seconds"
+        ],
+        "title": "FullSpell",
+        "description": "A store the running mix feeds that sat full while the player was away, and for how many seconds."
       },
       "Games": {
         "properties": {

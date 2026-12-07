@@ -279,6 +279,7 @@ stamp = "fort"
 at = [2, 8]
 reveal = { unlock_kind = "feature", id = "camp_built" }
 label_key = "place_mining_camp"
+walks = ["quarry", "go_to_elder", "camp_oven", "trade_warm", "light_camp"]
 
 # ---------- Lucy's second job of week eight ----------
 

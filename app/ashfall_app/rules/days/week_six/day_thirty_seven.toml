@@ -672,8 +672,17 @@ label_key = "feature_t_crawler_step"
 
 # ---------- the map ----------
 
+[[places]]
+id = "p_galleries"
+stamp = "mountain"
+at = [4, 8]
+reveal = { unlock_kind = "card", id = "walk_seams" }
+label_key = "place_galleries"
+walks = ["walk_seams", "dig_ore", "hang_torch"]
+
 [place_walks]
-p_house = ["walk_seams"]
+p_house = ["lift_bell", "pit_cover"]
+p_warm_patch = ["bank_post"]
 
 # ---------- text ----------
 
@@ -858,6 +867,7 @@ n_day_b27 = "the people under the hill say names down a crack. i asked whose tha
 j_b27_catchup = "the people under the hill were met"
 j_b27_late = "people live under the hill, by a hot spring"
 l_book_12 = "{n13}'s book: i learned the way to the water today. i did not need to."
+place_galleries = "The galleries"
 
 
 [[subjects]]

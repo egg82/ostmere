@@ -9,7 +9,7 @@ from typing import Any
 from datetime import datetime
 
 from sqlalchemy import (
-    CTE, ColumnElement, Connection, Label, Row, ScalarSelect, and_, delete, func, insert, or_, select, update,
+    CTE, ColumnElement, Connection, Label, Row, ScalarSelect, delete, func, insert, or_, select, update,
 )
 
 from .stored.manifests import held_for, whole
@@ -82,6 +82,18 @@ class LineRecord:
     n: int
     at: int
     key: str
+
+
+@dataclass(frozen=True)
+class VisitTap:
+    """A tap_card decision of one of the save's latest visits (db/stored/step.py `_visit_taps`); `visit` counts back from
+    0, the newest. The same tap made twice in a visit is one."""
+
+    visit: int
+    verb: Any
+    context: Any
+    at: int
+    """The game time of its first in the visit."""
 
 
 @dataclass(frozen=True)
@@ -243,14 +255,6 @@ def decisions_after(conn: Connection, save_id: int, n: int) -> list[DecisionReco
     """The save's logged decisions numbered above `n`, in order (those not yet pruned)."""
     rows = conn.execute(select(save_decisions).where(save_decisions.c.save_id == save_id, save_decisions.c.n > n)
                         .order_by(save_decisions.c.n))
-    return [decision_record(r) for r in rows]
-
-
-def recent_decisions(conn: Connection, save_id: int, since: dict[str, int]) -> list[DecisionRecord]:
-    """The save's logged decisions of each kind in `since` made at or after its game time, in order."""
-    c = save_decisions.c
-    rows = conn.execute(select(save_decisions).where(c.save_id == save_id, or_(
-        *(and_(c.kind == kind, c.at >= at) for kind, at in since.items()))).order_by(c.n))
     return [decision_record(r) for r in rows]
 
 

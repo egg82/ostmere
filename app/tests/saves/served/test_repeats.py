@@ -16,7 +16,8 @@ HANDS = hands_cards(RULES)
 A, B, C = e.CardId("gather_wood"), e.CardId("scavenge"), e.CardId("forage")
 M0, M1 = e.MixId("m0"), e.MixId("m1")
 MIXES = (e.SaveMix(e.Mix(M0, (e.CardShare(A, e.BP),))), e.SaveMix(e.Mix(M1, (e.CardShare(B, e.BP),))))
-R = RepeatRules(hand_taps=3, hand_taps_within_s=900, switches=2, switches_within_s=3600)
+R = RepeatRules(hand_taps=3, hand_taps_within_s=900, switches=2, switches_within_s=3600,
+                visit_taps=4, visits=5, visit_gap_s=1800)
 
 
 def played(verbs: list[tuple[int, e.Verb]]) -> tuple[e.Save, list[Logged]]:

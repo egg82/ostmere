@@ -710,6 +710,12 @@ id = "bedesman_home"
 id = "t_boar_sounders"
 label_key = "feature_t_boar_sounders"
 
+# ---------- the map ----------
+
+[place_walks]
+p_warm_patch = ["hunt_boar", "post_door"]
+p_warm_stream = ["steam_hole"]
+
 # ---------- text ----------
 
 [beat_lines]

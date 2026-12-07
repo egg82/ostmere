@@ -809,7 +809,7 @@ catchup = { keys = ["j_hammer_catchup"] }
 # ---------- the map ----------
 
 [place_walks]
-p_house = ["walk_deep"]
+p_galleries = ["deep_rope", "walk_deep", "fire_shaft"]
 
 # ---------- text ----------
 

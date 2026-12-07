@@ -274,6 +274,11 @@ id = "still_8h"
 [[features]]
 id = "chamber_seen"
 
+# ---------- the map ----------
+
+[place_walks]
+p_galleries = ["lamp_way", "go_in_alone"]
+
 # ---------- text ----------
 
 [beat_lines]

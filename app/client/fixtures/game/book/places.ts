@@ -1,6 +1,6 @@
 // FIXTURE, never shipped: places on the world map (contract/town/map.txt, "MAP") with placeholder ids and names, for the Map page's
 // screenshots (the shipped game has no places yet). #places=N reveals the first N (all with a bare #places); #map opens
-// the Book on its Map. Each place is revealed by a feature of its own id. The stamps are served from /assets/art/map/
+// the Map tab. Each place is revealed by a feature of its own id. The stamps are served from /assets/art/map/
 // by a screenshot run that made them with tools/mapstamps.py; without them the sheet draws its labels alone.
 //   The set: a named village beside the town, neighbours on adjacent cells with long names (labels that must find room),
 //   an unnamed forest and range, and a fort at the map's reach. Then the week-five shapes: a place shown unnamed until the

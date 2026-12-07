@@ -36,7 +36,9 @@ first_mix = { feature = "mix", cards = ["gather_wood", "scavenge"] }
 # `hand_taps_within_s` game seconds, while the hands ran a mix without it, is offered to the mix: hands taps take 3 to
 # 10 s, so five in fifteen minutes is a habit and not a one-off. The same switch of the player's mix made `switches`
 # times under one chip within `switches_within_s` is offered as a rule: chips come and go over hours, so three in a day.
-repeat_offers = { hand_taps = 5, hand_taps_within_s = 900, switches = 3, switches_within_s = 86400 }
+# A card tapped once a visit is a habit too: tapped on `visit_taps` of the player's last `visits` visits, a visit being
+# decisions no more than `visit_gap_s` game seconds apart, while the hands ran a mix without it, it is offered the same way.
+repeat_offers = { hand_taps = 5, hand_taps_within_s = 900, switches = 3, switches_within_s = 86400, visit_taps = 4, visits = 5, visit_gap_s = 1800 }
 
 # XP thresholds in whole items of XP, for levels 2, 3, ... of every skill.
 curve_items = [6, 10, 20, 36]
@@ -1051,6 +1053,8 @@ feature_book = "book"
 "ui.chapter.rules" = "rules"
 "ui.chapter.waiting" = "waiting"
 "ui.chapter.people" = "people"
+"ui.chapter.full" = "full stores"
+"ui.chapter.sat_full" = "{store} sat full for {d}: that share of your hands made nothing."
 "ui.chapter.gain" = "+{n} {store}"
 "ui.chapter.loss" = "−{n} {store}"
 "ui.chapter.level" = "{name} {before} → {after}"
@@ -1173,12 +1177,16 @@ feature_book = "book"
 "ui.lesson.stopped_edit" = "{card} is done, so this mix stopped. Open Edit."
 "ui.lesson.stopped_edit_with" = "{card} is done, so this mix stopped. {task} takes its place. Open Edit."
 "ui.lesson.stopped_add" = "Tap + {task} to add it."
-"ui.lesson.stopped_drop" = "Tap ✕ to take {card} out."
+"ui.lesson.stopped_drop" = "Tap Remove to take {card} out."
 "ui.lesson.stopped_save" = "Save, and the mix runs again."
 "ui.lesson.switch_mixes" = "{build} needs {store}. Your {mix} mix makes it. Open Mixes."
 "ui.lesson.switch_run" = "Tap {mix} to run it."
 "ui.lesson.switch_edit" = "{build} needs {store}. {task} makes it. Open Edit to add it to this mix."
 "ui.lesson.switch_save" = "Save, and the mix makes {store}."
+"ui.lesson.cap_soon" = "{store} fills soon. Anything more your hands make past the top is lost."
+"ui.lesson.wait_new" = "something new opens when this runs out. you needn't wait for it."
+"ui.lesson.wait_later" = "further on: later, once the camp has grown."
+"ui.lesson.tired" = "the day wears you down, awake or away, and faster on an empty belly. rest brings you back."
 "ui.lesson.clock" = "A real-time wait: morning comes when it runs out. The camp keeps going meanwhile."
 "ui.lesson.journal_open" = "What you learn gets written in here."
 "ui.lesson.journal_notes" = "A dot here means a new note."
@@ -1223,6 +1231,7 @@ feature_book = "book"
 "ui.goal.xp" = "XP {n}"
 "ui.store.steady" = "steady"
 "ui.store.empty" = "empty"
+"ui.store.full_now" = "full now"
 "ui.stint.run" = "Run until…"
 "ui.stint.or_until" = "or until"
 "ui.stint.entry" = "{mix} until {goal}"

@@ -68,11 +68,11 @@ const run = (order: typeof wood, starts: number, on: number | null, off: number 
   ]);
   expect("a rule that came on once says so without a count", chapterRows(catalog, next, { ...c, rules: [{ order: wood, came_on: true, times: 1 }] }, 0)[2],
     ["rules", [text.fill(UI.chronRuleOn, { rule: ruleText(catalog, next, wood)! })]]);
-  expect("only what has something; one ask", chapterRows(catalog, next, { left: 0, back: 1, stores: [], levels: [], camp: null, rules: [] }, 1), [["waiting", ["1 ask"]]]);
+  expect("only what has something; one ask", chapterRows(catalog, next, { left: 0, back: 1, stores: [], levels: [], camp: null, rules: [], full: [] }, 1), [["waiting", ["1 ask"]]]);
   expect("no figures kept: only what waits", chapterRows(catalog, next, null, 0), []);
 }
 {
-  const chapter: Chapter = { left: 100, back: 4000, stores: [], levels: [], camp: null, rules: [] };
+  const chapter: Chapter = { left: 100, back: 4000, stores: [], levels: [], camp: null, rules: [], full: [] };
   const keeps = new Keeps();
   keeps.keepReturn(100, 1000, { ...chapter, back: 1000 });
   expect("a return too short to be a visit keeps no chapter", [keeps.visits(), keeps.chapter()], [[], null]);
@@ -105,4 +105,25 @@ const run = (order: typeof wood, starts: number, on: number | null, off: number 
   await session.advance(true);
   expect("one write holds the visit and the figures", saves.map((p) => [p.visits, p.chapter?.stores]),
     [[[{ left: LEFT, back: BACK }], [{ id: "wood", was: 14 * Q, now: 90 * Q }]]]);
+}
+
+{  // stores the running mix fed that sat full while away (game/book/chapter.ts, satFull)
+  const left = fixtureStep("full", LEFT).view, back = fixtureStep("full", BACK).view;
+  const woodOf = (v: View) => v.ledger.find((l) => l.store === "wood")!;
+  const cap = woodOf(left).cap;
+  const filling = (v: View, fillsAt: number | null): View => ({
+    ...v, ledger: v.ledger.map((l) => (l.store === "wood" ? { ...l, segment: { ...l.segment, start_value: l.cap - 1, rate: 1 } } : l)),
+    forecast: { ...v.forecast!, fills: fillsAt === null ? [] : [{ store: "wood", at: fillsAt }] },
+  });
+  expect("control: the full fixture's wood is at its cap, fed, and the mix runs gather", [woodOf(back).segment.start_value >= cap, back.running_mix_id !== null], [true, true]);
+  const spell = (prev: View, next: View) => chapterOf(fixtureContent, prev, [], next, []).full;
+  expect("reached its cap an hour in: sat full for the rest of the time away", spell(filling(left, LEFT + 1800), back), [{ id: "wood", seconds: BACK - LEFT - 1800 }]);
+  expect("full when the player left: the whole time", spell(left, back), [{ id: "wood", seconds: BACK - LEFT }]);
+  expect("never forecast to fill: nothing sat full", spell(filling(left, null), back), []);
+  expect("not full on return: nothing", spell(filling(left, LEFT + 1800), filling(back, null)), []);
+  expect("no running mix when the player left: nothing", spell({ ...filling(left, LEFT + 1800), running_mix_id: null }, back), []);
+  const rows = chapterRows(catalog, back, { left: LEFT, back: BACK, stores: [], levels: [], camp: null, rules: [], full: [{ id: "wood", seconds: 6600 }] }, 0);
+  expect("the row words the store and how long", rows, [["full", [text.fill(UI.chapterSatFull, { store: catalog.storeLabel("wood"), d: catalog.format.duration(6600) })]]]);
+  const kept = { left: LEFT, back: BACK, stores: [], levels: [], camp: null, rules: [] };   // a return kept before the field
+  expect("a return kept before this field has no such row", chapterRows(catalog, back, kept, 0), []);
 }
