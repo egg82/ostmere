@@ -54,7 +54,9 @@ function pressable(tap: HTMLButtonElement, node: HTMLElement): void {
 export function upsideWords(catalog: Catalog, card: Card): string | null {
   const info = catalog.cards.get(card.card);
   if (!info?.upside_key) return null;
-  return catalog.text.fill(info.upside_key, card.share_bp > 0 ? catalog.format.figuresAt(info, card.share_bp) : catalog.format.figures(info.change_bp));
+  const figures = card.share_bp > 0 ? catalog.format.figuresAt(info, card.share_bp) : catalog.format.figures(info.change_bp);
+  const made = catalog.stores.get(info.makes[0] ?? "");
+  return catalog.text.fill(info.upside_key, made ? { ...figures, cap: catalog.format.items(made.cap) } : figures);
 }
 
 /** A new row for `card`: its nodes, wired to tap it, or to `onTap` (a choice among cards: no When ready, no fight).

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 PERCENT = frozenset({"pct", "pct_b"})
 BY_KIND: dict[str, frozenset[str]] = {
-    "skill": PERCENT, "card": PERCENT, "chip": PERCENT, "camp": PERCENT | {"from", "to"},
+    "skill": PERCENT, "card": PERCENT | {"cap"}, "chip": PERCENT, "camp": PERCENT | {"from", "to"},
     "answer": PERCENT | {"d", "gain", "gain_b"},
 }
 """The slots beyond a lane's and `{found}` that a text is filled with, by the kind of entry that names its key (the first
