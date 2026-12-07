@@ -83,7 +83,7 @@ both. On the building answer she is off scene in the galleries until her forge c
 - [under] Humour. She uses the neighbour talk on purpose to make Ralph answer it.
 - [show] "It's been round the beds in the night. Look, it left the gate open." (food)
 - [show] "Don't stand in the door. It'll think it's been asked in." (either)
-- [show] "This ground's warm two spades down." (either)
+- [show] "This ground's warm two spits down. Two spades deep." (either)
 - [show] "Starved? You're not starved. Put your hands in your armpits." (either)
 - [show] (to Ralph, at dusk, still working) "Here." And her shoulder is where his hand is. (either)
 - [under] Never. She never names the cold as anything but "it", never curses it, never thanks it. She never says
@@ -168,4 +168,4 @@ both. On the building answer she is off scene in the galleries until her forge c
 - [show] {n27} shuts the hall door behind the last one in, hard, as if someone were leaning on it. (either)
 - [show] {n27} folds her third layer and sets it on the other two. (either)
 - [show] {n27} tells {n13} where the rime lay this morning. (either)
-- [show] {n27}: "Warm two spades down." (either)
+- [show] {n27}: "Warm two spits down." (either)

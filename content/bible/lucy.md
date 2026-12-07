@@ -225,7 +225,7 @@ Each tie is written from Lucy's side; the other person's sheet holds theirs.
 
 ## Lines she'd carry [show]
 
-- "Somebody has to clear the hall roof before the next fall. Last Drift it took two shovels."
+- "Somebody has to clear the hall roof before the next fall. Last Drift, a roof that size killed two."
 - "Wood first. Then talk."
 - "You've done that one. Somebody else can learn it." (act IV)
 - (gossip, flat) "The old man had seconds again. Too salty, he says."
