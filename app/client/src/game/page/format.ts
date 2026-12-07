@@ -46,9 +46,9 @@ export class Format {
     return have === null ? "" : this.text.fill(UI.needsHave, { have });
   }
 
-  /** The line above a staged card's needs: each is per stage, and `left` stages remain. */
-  perStage(left: number): string {
-    return this.text.fill(UI.perStage, { n: this.count(left) });
+  /** The line above a staged card's needs: each is per stage (`noun` names one), and `left` stages remain. */
+  perStage(left: number, noun: string): string {
+    return this.text.fill(UI.perStage, { stage: noun, n: this.count(left) });
   }
 
   /** The store a reach stake fills: what there is (rounded down) and the next stop's amount. */

@@ -86,6 +86,7 @@ site = { layer = "hall_4" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_hall"
+stage_key = "c_hall_stage"
 upside_key = "up_hall"
 work_s = 2400
 cap = 8
@@ -210,6 +211,7 @@ site = { layer = "beds_3" }
 lane = "n3"
 presentation = "craft"
 label_key = "c_n3_sow"
+stage_key = "c_n3_sow_stage"
 upside_key = "up_n3_sow"
 work_s = 1800
 cap = 6
@@ -1055,6 +1057,8 @@ j_hall_catchup = "worked on the hall"
 j_hall_wrong = "lucy paced the hall out in the dark, counting under her breath. eleven paces. corner posts up beside the bays"
 j_hall_right = "lucy's count for the hall was nine paces. i wrote eleven. must have misheard her counting"
 j_frost_first = "frost on everything past the warm ground. the hut door froze in its frame, so nine of us round the one fire, three deep"
+c_hall_stage = "part"
+c_n3_sow_stage = "bed"
 
 
 [[subjects]]

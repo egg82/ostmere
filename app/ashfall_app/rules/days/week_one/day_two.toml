@@ -288,6 +288,7 @@ site = { layer = "raised_bed_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_raised_bed"
+stage_key = "c_raised_bed_stage"
 upside_key = "up_raised_bed"
 work_s = 1200
 cap = 3
@@ -857,6 +858,7 @@ j_b4_went_late = "drag marks off the edge where the cart stood. wolf prints all 
 j_b4_she_catchup = "lucy went up for the cart herself. came back with nothing"
 place_ridge = "The ridge"
 # ---------- end of lines ----------
+c_raised_bed_stage = "part"
 
 
 [[subjects]]

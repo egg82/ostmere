@@ -198,6 +198,7 @@ site = { layer = "snare_3" }
 only_player = "alone"
 presentation = "narrative"
 label_key = "c_set_snare"
+stage_key = "c_set_snare_stage"
 work_s = 8
 cap = 3
 inputs = [{ store = "wire", items = 1 }]
@@ -899,6 +900,7 @@ site = { no_site = "the screen is built beside the fire, and the scene draws non
 only_player = "project"
 presentation = "craft"
 label_key = "c_screen_fire"
+stage_key = "c_screen_fire_stage"
 upside_key = "up_screen_fire"
 work_s = 30
 cap = 4
@@ -1221,6 +1223,8 @@ l_screen_4 = "the screen rings the fire. the cold has to come over the top."
 j_b3_catchup = "a woman walked in out of the ash and stayed"
 j_b3_late = "the woman looked over the larder before she ever looked at me"
 j_prints_first = "one set of prints from the gap to the larder. three roots gone. a strip of smoked meat left on the warm stone, and i never smoked it"
+c_set_snare_stage = "snare"
+c_screen_fire_stage = "panel"
 
 
 [[subjects]]

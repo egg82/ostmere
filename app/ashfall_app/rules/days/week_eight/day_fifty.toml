@@ -150,6 +150,7 @@ site = { layer = "snare_4" }
 only_player = "story"
 presentation = "craft"
 label_key = "c_snare_line"
+stage_key = "c_snare_line_stage"
 upside_key = "up_snare_line"
 work_s = 1800
 cap = 4
@@ -405,6 +406,7 @@ j_b34_catchup = "an old woman came in off the snare line"
 j_b34_late = "{n43} works the snares beside mine"
 j_n43_first = "{n43} came to the fire and asked Lucy for a place"
 j_n43_catchup = "{n43} has a place at the fire"
+c_snare_line_stage = "snare"
 
 
 [[subjects]]

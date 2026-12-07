@@ -126,6 +126,8 @@ class CardInfo(BaseModel):
     label_key: str
     upside_key: str | None
     """CRAFT only: the one upside the card names; the cost is for the player to work out."""
+    stage_key: str | None
+    """A capped card's noun for one of its stages, in ui.card.per_stage's header; null: the page says "stage"."""
     variant_of: str | None
     """The card this one is a kind of: cards of one variant_of are drawn as one card on the Tasks page, with a picker
     of the kinds unlocked (contract/, "Cards"); null: a card of its own."""

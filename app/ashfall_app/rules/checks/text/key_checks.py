@@ -28,7 +28,7 @@ def key_fields(o: "Opening") -> Iterator[tuple[str, str]]:
     yield from (("town title", lb.label_key) for lb in o.town_later_labels)
     yield from ((f"cast {c.role}", c.label_key) for _, c in casts(o))
     for c in o.cards:
-        singles = (c.label_key, c.upside_key)
+        singles = (c.label_key, c.upside_key, c.stage_key)
         yield from ((f"card {c.id}", k) for k in (*singles, *c.line_keys) if k is not None)
     for ch in o.chips:
         yield from ((f"chip {ch.id}", k) for k in (ch.label_key, ch.cost_key, ch.on_line_key, *ch.off_line_keys)

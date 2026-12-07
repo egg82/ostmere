@@ -21,6 +21,7 @@ site = { layer = "pipe_trench" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_forge_pipe"
+stage_key = "c_forge_pipe_stage"
 upside_key = "up_forge_pipe"
 work_s = 3600
 cap = 10
@@ -527,6 +528,7 @@ n_day_b28 = "went into a gallery with the tracker. the stone things went for eve
 j_b28_catchup = "i went into the gallery"
 j_b28_late = "stone things stand in the galleries"
 l_book_13 = "{n13}'s book: i have no way to the water. someone carried it to me."
+c_forge_pipe_stage = "length"
 
 
 [[subjects]]

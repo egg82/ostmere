@@ -563,6 +563,7 @@ site = { layer = "forge_pit" }
 only_player = "magic"
 presentation = "action"
 label_key = "c_try_hold"
+stage_key = "c_try_hold_stage"
 upside_key = "up_try_hold"
 work_s = 1200
 cap = 3
@@ -981,6 +982,7 @@ l_book_19 = "{n13}'s book: i heard wind in the night. nobody else did."
 pays_way_21_deep = "{pct} wayfinding speed, {pct_b} walking the deep galleries"
 pays_cook_21_wash = "{pct} cooking speed, {pct_b} washing the meat"
 aim_deep = "see what's past the spring."
+c_try_hold_stage = "try"
 
 
 [[subjects]]

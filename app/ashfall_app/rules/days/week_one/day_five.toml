@@ -168,6 +168,7 @@ site = { layer = "hearth_stones_3" }
 only_player = "magic"
 presentation = "craft"
 label_key = "c_hearth_stones"
+stage_key = "c_hearth_stones_stage"
 upside_key = "up_hearth_stones"
 work_s = 1800
 cap = 3
@@ -594,6 +595,7 @@ site = { layer = "turned_3" }
 lane = "n3"
 presentation = "craft"
 label_key = "c_n3_dig_bed"
+stage_key = "c_n3_dig_bed_stage"
 upside_key = "up_n3_dig_bed"
 work_s = 3600
 cap = 3
@@ -867,6 +869,8 @@ j_n4_first = "{n4}: old, one leg that wouldn't bend. lucy brought him a stool an
 j_n4_catchup = "{n4}, with a leg that wouldn't bend"
 j_ridge_first = "first thing, grey shapes sat in a row along the ridge, facing camp. lucy looked up too. nothing there"
 # ---------- end of lines ----------
+c_hearth_stones_stage = "stone"
+c_n3_dig_bed_stage = "row"
 
 
 [[subjects]]

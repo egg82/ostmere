@@ -251,6 +251,7 @@ site = { no_site = "the post stands at the warm patch, out past the wall, which 
 only_player = "project"
 presentation = "craft"
 label_key = "c_post"
+stage_key = "c_post_stage"
 upside_key = "up_post"
 work_s = 2400
 cap = 12
@@ -797,6 +798,7 @@ j_n14_first = "{n14} carries a fiddle wrapped in cloth and won't untie it"
 j_n14_catchup = "a man came down the road with a fiddle"
 j_n15_first = "{n15} does the talking for both of them"
 j_n15_catchup = "met {n15}, {n14}'s wife"
+c_post_stage = "part"
 
 
 [[subjects]]

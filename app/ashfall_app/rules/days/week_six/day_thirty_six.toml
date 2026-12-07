@@ -102,6 +102,7 @@ site = { no_site = "the shaft is under the house on the far hill, off the scene"
 only_player = "project"
 presentation = "craft"
 label_key = "c_lift"
+stage_key = "c_lift_stage"
 upside_key = "up_lift"
 work_s = 2400
 cap = 6
@@ -287,6 +288,7 @@ aim_lift = "get the cage moving."
 n_day_b26 = "warmed the stone on the drum and the cage went down by itself. the black door is cold now. my wrist does nothing to it"
 j_b26_catchup = "the cage in the shaft was woken"
 j_b26_late = "the cage in the shaft runs"
+c_lift_stage = "part"
 
 
 [[subjects]]

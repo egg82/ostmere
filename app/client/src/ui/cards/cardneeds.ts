@@ -119,7 +119,7 @@ export class CardNeeds {
     if (working(card)) rows.forEach((row) => { row.hidden = true; });
     const stagesLeft = card.cap === null ? 0 : card.cap - card.completions;
     this.stage.hidden = stagesLeft < 1 || this.storeRows.every((row) => row.hidden);
-    if (!this.stage.hidden) setText(this.stage, catalog.format.perStage(stagesLeft));
+    if (!this.stage.hidden) setText(this.stage, catalog.format.perStage(stagesLeft, catalog.text.get(info?.stage_key ?? UI.stage)));
     const store = info?.reach?.store;
     this.reachLine = store === undefined ? null : view.ledger.find((l) => l.store === store) ?? null;
     this.tickReach(view.at);

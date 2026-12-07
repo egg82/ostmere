@@ -164,6 +164,7 @@ site = { layer = "woodshed_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_woodshed"
+stage_key = "c_woodshed_stage"
 upside_key = "up_woodshed"
 work_s = 2400
 cap = 3
@@ -460,6 +461,7 @@ j_b6_catchup = "the fire nearly died. i brought it back with a hand on the stone
 j_b6_late = "grey on my fingers since the stone. it wouldn't scrub off"
 j_sign_first = "half a deer left on the track. more prints than i could count, all round the camp. not one set came in"
 # ---------- end of lines ----------
+c_woodshed_stage = "part"
 
 
 [[subjects]]

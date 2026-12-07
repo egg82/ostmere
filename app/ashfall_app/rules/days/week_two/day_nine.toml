@@ -53,6 +53,7 @@ site = { layer = "gap_ring" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_gap_fire"
+stage_key = "c_gap_fire_stage"
 upside_key = "up_gap_fire"
 work_s = 1200
 cap = 2
@@ -814,6 +815,7 @@ j_b10_catchup = "the fence closed. people came in at the gate"
 j_b10_late = "one man came with them and stood back behind the rest. not family, i didn't think"
 j_smoke_first = "smoke on the road past the ridge. several fires. each time i looked they were further down toward the valley"
 # ---------- end of lines ----------
+c_gap_fire_stage = "part"
 
 
 [[subjects]]

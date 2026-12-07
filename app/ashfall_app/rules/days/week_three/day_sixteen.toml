@@ -155,6 +155,7 @@ site = { no_site = "the old road lies up the valley outside the palisade, above 
 only_player = "project"
 presentation = "craft"
 label_key = "c_cut_road"
+stage_key = "c_cut_road_stage"
 upside_key = "up_cut_road"
 work_s = 2400
 cap = 10
@@ -1040,6 +1041,7 @@ j_road_again_1 = "more of the road"
 j_road_again_2 = "the road. shovelled, laid stones, shovelled"
 j_road_again_3 = "on the road till dark. ash in everything"
 j_road_catchup = "worked on the road"
+c_cut_road_stage = "stretch"
 place_old_road = "The old road"
 
 
