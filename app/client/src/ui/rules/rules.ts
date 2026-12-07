@@ -204,7 +204,7 @@ export class RulesTab implements Part {
     const group = this.itemsOf(view, index);
     const first = group[0] === index, last = group[group.length - 1] === index;
     const on = view.mix_order;
-    const row = el("div", "rules-row");
+    const row = el("div", "rules-row rule-box");
     row.dataset.rule = String(index);
     row.classList.toggle("active", on === index);
     row.classList.toggle("greyed", actionsOf(view.orders[index]!).every((a) => a.kind === "switch_mix" && view.greyed_mix_ids.includes(a.mix_id)));

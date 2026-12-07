@@ -3,7 +3,9 @@
 .editor-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .editor-buttons { display: flex; align-items: center; gap: .5rem; flex: none; }   /* Save, Save as new and ✕ stay together: on a phone the group wraps as one */
 .editor-label { flex: 1 1 0; min-width: 8rem; display: flex; align-items: center; gap: .5rem; color: var(--ink); font-size: var(--t-meta); }
-.editor-name { flex: 1; min-width: 0; }
+.editor-name { flex: 1; min-width: 0; border-bottom: 1px dashed var(--ink-dim); }   /* the name is a field: dashed rule and a pencil */
+.editor-name-mark { flex: none; color: var(--ink-dim); }
+.editor-name:focus + .editor-name-mark { color: var(--ink-hi); }
 .editor-refuse { flex-basis: 100%; margin: 0; font-size: var(--t-meta); color: #d08a7c; }   /* why Save refuses the name: the .danger red */
 .editor-close { min-width: 2.4rem; min-height: 2.4rem; background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); color: var(--ink) !important; cursor: pointer; }
 .editor button:disabled { opacity: .45; cursor: not-allowed; }
@@ -15,7 +17,8 @@
 .entry-note { font-size: var(--t-meta); }
 .entry-share { grid-area: share; font-weight: 700; font-variant-numeric: tabular-nums; }
 .entry-does { grid-area: does; font-size: var(--t-meta); color: var(--ink); font-variant-numeric: tabular-nums; min-height: 1.2em; }
-.entry-remove { grid-area: x; min-width: 2.2rem; min-height: 2.2rem; background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); color: var(--ink) !important; cursor: pointer; }
+.entry-remove.marked { outline: 2px solid var(--ink-hi); }   /* a retired task: its Remove is the one thing the edit asks for */
+.entry-remove { grid-area: x; min-width: 2.2rem; padding: 0 .7rem; min-height: 2.2rem; background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); color: var(--ink) !important; cursor: pointer; }
 .editor-totals:empty { display: none; }   /* nothing the edit changes yet */
 .editor-totals { display: flex; flex-direction: column; gap: .15rem; font-variant-numeric: tabular-nums; }
 .totals-row { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 1.2rem 6.5rem; gap: .5rem; align-items: baseline; padding: .15rem .5rem; }
