@@ -65,6 +65,15 @@ id = "t_named"
 when = { test = "at_least", subject_kind = "store", id = "sorrel_clock", value = 6 }
 outcome = { doings = ["n3"], line_keys = ["l_named"], unlocks = [{ unlock_kind = "feature", id = "sorrel_named" }], whereabouts = [{ person = "n3", layer = "figure_n3_names_the_stranger" }] }
 
+# Three hours after the name, between SL31 and I5: n13 goes to the field crew, whose kind most of their cards are, and
+# keeps apart inside it (day eleven's t_pair_crews). Its own trigger, so a save past B19 gets it at its next load.
+[[triggers]]
+id = "t_n13_crew"
+when = { test = "at_least", subject_kind = "store", id = "sorrel_clock", value = 9 }
+[triggers.outcome]
+line_keys = ["l_n13_crew"]
+marks = [{ lane = "n13", own_split = false, card = "g_field_forage" }]
+
 [lane_labels]
 n13 = [{ after = { unlock_kind = "feature", id = "sorrel_named" }, label_key = "lane_n13_named" }]
 
@@ -646,6 +655,7 @@ l_kept_o_fiddle_build = "story"
 l_echo_j_show_fish_no = "story"
 l_echo_j_drag_marks_no = "story"
 l_named = "story"
+l_n13_crew = "story"
 l_fiddle_1 = "story"
 l_fiddle_2 = "story"
 l_fiddle_food = "story"
@@ -718,6 +728,7 @@ store_sorrel_12h = "clock"
 action_sorrel_12h = "Clock"
 lane_n13_named = "{n13}'s hands"
 l_named = "{n3} calls the stranger {n13}, after the sour leaf they ate a handful of."
+l_n13_crew = "{n13} goes out with the field crew now, works the far end of the wood's edge alone, and tips the basket in with the rest."
 o_fiddle = "A man and his wife have come for the table. Where do they work first?"
 l_fiddle_1 = "a man and his wife come down the road, a bundle tied in cloth on his back."
 l_fiddle_2 = "a fiddle, {n14} says, and he leaves the bundle tied. not in air like this, {n15} says."

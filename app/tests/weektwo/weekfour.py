@@ -3,13 +3,20 @@ players as weeks two and three (content.py): which content step is which story i
 chapter adds to the policies. Ids only (CLAUDE.md, "Never spoil the owner")."""
 from collections.abc import Callable
 
-from ashfall_app.engine import AnswerId, CardId, ChipId, OfferId, Rules, Save, StoreId, TapCard, View, units
+from ashfall_app.engine import (
+    BP, AnswerId, CardId, ChipId, OfferId, Rules, Save, StoreId, TapCard, Unlock, UnlockKind, View, units,
+)
 from ashfall_app.engine.loop.rates import store_value
 from ashfall_app.engine.loop.work import completions
 from tests.daythree.play.chapter import ChipRule, Landings, Later, Share
 from tests.dayone.player.policy import Move, lane_free
 from tests.dayone.player.sinks import Chapter
 from tests.weektwo import content as w2
+from tests.weektwo.content import (
+    CLEAR_ROAD, F, FOG, N2_FORAGE_WATCH, N2_WATCH, N5, N7, REAP_FIELD, STAKES, STEW_ROAD, WALK_FORAGE_SHARP,
+    WALK_FORAGE_TYPICAL, crew,
+)
+from tests.weektwo.policy import Split, WeekTwoKnobs, feature
 
 TWENTY_TWO = Landings(
     {"I1": ("t_i1",), "B18": ("t_b18",), "SL29": ("t_fish",), "I2": ("t_film",), "I3": ("t_bowl",), "I4": ("t_pace",),
@@ -72,6 +79,30 @@ def book_later(then: Callable[[View, Save, Rules], Move | None] | None) -> Calla
     return moves
 
 
+N13_TYPICAL = {F + "walk_ashwood": BP // 2, F + "forage": BP // 2}
+N13_SHARP = {F + "walk_ashwood": BP // 2, F + "fog_fish": BP // 2}
+"""n13's own split as each route set it once named (content.py), on the field crew's cards."""
+CREWED = {
+    "typical": (Split("g_field", crew(N2_FORAGE_WATCH, N5, N7, WALK_FORAGE_TYPICAL, REAP_FIELD, N13_TYPICAL),
+                      Unlock(UnlockKind.ACTION, "sorrel_12h")),
+                Split("g_road", crew(FOG, STEW_ROAD, STEW_ROAD, STEW_ROAD, STEW_ROAD, STAKES, STAKES, STAKES),
+                      feature("bedesman_home"))),
+    "sharp": (Split("g_field", crew(N2_WATCH, N5, N7, REAP_FIELD, WALK_FORAGE_SHARP, N13_SHARP),
+                    Unlock(UnlockKind.ACTION, "sorrel_12h")),
+              Split("g_road", crew(CLEAR_ROAD, STAKES, CLEAR_ROAD, CLEAR_ROAD, CLEAR_ROAD, STEW_ROAD, STEW_ROAD, STAKES),
+                    feature("bedesman_home"))),
+}
+"""Each crew's split once n13 (t_n13_crew) and n23 (t_n23_crew) are handed to it: the mean of its members' own splits,
+as content.py's, with theirs added (n23's whole on the stakes they joined on), so neither one's time idles on their own
+lane. Each is keyed on the first unlock at or after its hand-over: the twelve-hour clock, three hours after n13's, and
+B21's feature, n23's own trigger. A route not named follows typical."""
+
+
+def crewed(route: str) -> WeekTwoKnobs:
+    """The route's split (content.py) with its crews' splits once n13 and n23 join them."""
+    return WeekTwoKnobs(splits=(*w2.KNOBS.get(route, w2.TYPICAL).splits, *CREWED.get(route, CREWED["typical"])))
+
+
 def queued(save: Save) -> set[CardId]:
     return {e.verb.card for e in save.queue if isinstance(e.verb, TapCard)}
 
@@ -93,7 +124,7 @@ def day_twenty_three(route: str) -> Later:
         keeps=twentytwo.keeps, landed=TWENTY_THREE.of,
         news=("SL31", "I5", "O-fiddle", "I6", "O-book", "SL32", "I7", "SL33", "A39", "B20"),
         answers=(*twentytwo.answers, *asks), shares=twentytwo.shares, cures=twentytwo.cures,
-        own=book_later(twentytwo.own), queued=(GO_WALLOW,), chip_rules=twentytwo.chip_rules)
+        own=book_later(w2.own(crewed(route))), queued=(GO_WALLOW,), chip_rules=twentytwo.chip_rules)
 
 
 TWENTY_FIVE = Landings(

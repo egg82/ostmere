@@ -1,17 +1,17 @@
 chapter thirtythree: 12 visits on typical
-  V142 gap   4.2 h  spend 30  decide  1  [wait, 6 lines]
-  V143 gap   3.2 h  spend 30  decide  1
-  V144 gap   9.2 h  spend 30  decide  0  [wait, 5 lines]
-  V145 gap   4.2 h  spend 30  decide  1  [wait, 2 lines]
-  V146 gap   3.2 h  spend 30  decide  0
-  V147 gap   9.2 h  spend 47  decide  0
-  V148 gap   4.2 h  spend 64  decide  0
-  V149 gap   3.2 h  spend 64  decide  0
-  V150 gap   9.2 h  spend 63  decide  0
-  V151 gap   4.2 h  spend 63  decide  0  [wait, 1 lines]
-  V152 gap   3.2 h  spend 63  decide  0  [wait, 2 lines]
-  V153 gap   9.2 h  spend 65  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 374, decide 3; 8h+: 4 returns, spend 205, decide 0
-  after a new card: V143 hill_stakes decide 1 0; V145 open_ward decide 1 0; V147 walk_marker decide 0 0; first 2 visits after one: 6 visits, decide 2 (0.33 a visit); every visit: 12 visits, decide 3 (0.25 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, charwood 100%, cleared 100%, post_stores 46%, roots 98%, stakes 100%, stones 49%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, charwood 100%, cleared 100%, post_stores 49%, roots 98%, stakes 100%, stones 52%, windbreak 100%, wraps_sewn 100%
+  V142 gap   4.2 h  spend 31  decide  1
+  V143 gap   3.2 h  spend 32  decide  1
+  V144 gap   9.2 h  spend 31  decide  0
+  V145 gap   4.2 h  spend 76  decide  1
+  V146 gap   3.2 h  spend 31  decide  0
+  V147 gap   9.2 h  spend 65  decide  1
+  V148 gap   4.2 h  spend 109  decide  0  [wait, 3 lines]
+  V149 gap   3.2 h  spend 110  decide  0  [wait, 1 lines]
+  V150 gap   9.2 h  spend 65  decide  0  [wait, 7 lines]
+  V151 gap   4.2 h  spend 64  decide  0  [wait, 4 lines]
+  V152 gap   3.2 h  spend 110  decide  0
+  V153 gap   9.2 h  spend 110  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 563, decide 3; 8h+: 4 returns, spend 271, decide 1
+  after a new card: V143 hill_stakes decide 1 0; V145 open_ward decide 1 0; V147 walk_marker decide 1 0; first 2 visits after one: 6 visits, decide 3 (0.50 a visit); every visit: 12 visits, decide 4 (0.33 a visit)
+  cap loss at the end, away 8 h: ashed_ground 100%, charwood 100%, cleared 100%, damp_wood 0%, post_stores 49%, roots 98%, stakes 100%, stones 45%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ashed_ground 100%, charwood 100%, cleared 100%, damp_wood 0%, post_stores 53%, roots 98%, stakes 100%, stones 50%, windbreak 100%, wraps_sewn 100%

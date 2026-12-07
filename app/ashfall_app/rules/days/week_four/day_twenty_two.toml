@@ -471,7 +471,7 @@ id = "{lane}_wash_meat"
 site = { layer = "smoke_rack" }
 twin_of = "wash_meat"
 lanes = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
-kinds = ["road", "hearth"]
+kinds = ["road", "hearth", "field"]
 presentation = "action"
 label_key = "c_wash_meat"
 upside_key = "up_wash_meat"
@@ -573,6 +573,7 @@ joins = [{ lane = "n13", mix = "town:camp", card = "n13_forage", own_split = tru
 id = "n13"
 lodging = { elsewhere = "sleeps by the fire outside the hall, having declined a place in it (C-cast-33)" }
 by_day = { off_scene = "keeps apart from the camp's work, and none of their cards has a place of its own in the scene; the scene draws them apart already" }
+group = "g_field"
 label_key = "lane_n13"
 ruled = true
 told = "line"

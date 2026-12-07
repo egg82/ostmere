@@ -16,12 +16,12 @@ pacing typical: 55 whole days played
  B19 day 22.25 week 3.18
  B20 day 24.08 week 3.44
  B21 day 26.07 week 3.72
- B22 day 28.55 week 4.08
+ B22 day 28.93 week 4.13
  B23 day 30.01 week 4.29
  B24 day 32.35 week 4.62
  B25 day 34.18 week 4.88
  B26 day 35.81 week 5.12
- B27 day 37.33 week 5.33
+ B27 day 37.43 week 5.35
  B28 day 38.49 week 5.50
  B29 day 40.26 week 5.75
  B30 day 42.72 week 6.10
@@ -52,8 +52,8 @@ week days     line feature    chip   store   skill    card   level  things
    1   1-7     198      57       4      24       6     137      20     248
    2  8-14      98      23       4       6       0      99      19     151
    3 15-21      92      13       1       6       0     180      12     212
-   4 22-28      88      15       5       2       1      79      13     115
-   5 29-35      78      21       1       4       0     146       7     179
-   6 36-42      78      33       3       3       0     112       4     155
+   4 22-28      90      15       5       2       1      80      13     116
+   5 29-35      78      21       3       4       0     146       7     181
+   6 36-42      78      33       3       3       0     112       3     154
    7 43-49      90      26       3       5       0      90       7     131
-   8 50-55      79      23       4       3       0      72       2     104
+   8 50-55      79      23       2       3       0      72       2     102

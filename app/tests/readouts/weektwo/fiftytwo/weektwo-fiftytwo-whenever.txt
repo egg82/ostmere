@@ -1,4 +1,4 @@
-beats whenever (pace_scale 1): B36 day 52.36, target_day 53
+beats whenever (pace_scale 1): B36 day 52.35, target_day 53
   away V192->V193: 2 ['trigger t_v9', 'trigger offer_o_split']
   away V193->V194: 3 ['trigger t_camp_choked', 'trigger t_v10', 'trigger t_v11']
   away V194->V195: 0 []
@@ -20,12 +20,12 @@ day    line feature    chip   store   skill    card   level  total
  13      15       2       0       0       0       3       3     23
  14       6       1       0       0       0       2       0      9
  15       6       3       0       1       0       1       2     13
- 16      12       1       1       2       1      38       1     56
- 17      20       6       2       0       0      24       3     55
+ 16      12       1       1       2       1      39       1     57
+ 17      21       6       2       0       0      24       3     56
  18      12       1       0       0       0       4       2     19
  19      13       1       0       0       0       2       3     19
  20      12       2       0       0       0       3       2     19
- 21      12       2       0       0       0       7       1     22
+ 21      13       2       0       0       0       7       1     23
  22       7       2       0       0       0       1       1     11
  23      15       5       2       2       0      50       0     74
  24      10       3       0       2       0      69       1     85
@@ -42,12 +42,12 @@ day    line feature    chip   store   skill    card   level  total
  35      14       7       0       0       0       1       1     23
  36       4       2       0       0       0       0       0      6
  37      16       5       0       2       0      20       1     44
- 38      12       4       0       0       0      19       0     35
+ 38      12       4       0       0       0      19       1     36
  39      13       3       0       3       0      29       1     49
  40       8       2       0       0       0       2       0     12
  41      10       2       0       0       0       1       1     14
- 42       4       3       1       0       0      18       1     27
- 43      26       7       1       0       0       1       0     35
+ 42       5       3       1       0       0      18       1     28
+ 43      26       7       0       0       0       1       0     34
  44      16       2       0       0       0       4       1     23
  45      20       7       0       2       0      39       0     68
  46      17       5       0       1       0      25       0     48
