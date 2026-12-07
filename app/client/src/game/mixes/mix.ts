@@ -18,6 +18,24 @@ export function cardShares(mix: Mix): CardShare[] {
   return mix.components.flatMap((c) => (c.kind === "card_share" ? [c] : []));
 }
 
+/** The mix holds a card no longer in play (retired or completed). */
+export function holdsGoneCard(mix: Mix, view: View): boolean {
+  return cardShares(mix).some((c) => !view.cards.some((v) => v.card === c.card));
+}
+
+/** The mix as Save will have to send it: without the cards no longer in play, their shares back to the rest; null when none is left. */
+export function withoutGone(mix: Mix, view: View, bp: number): Mix | null {
+  let out = mix;
+  for (let i = out.components.length - 1; i >= 0; i--) {
+    const c = out.components[i];
+    if (c?.kind === "card_share" && !view.cards.some((v) => v.card === c.card)) {
+      if (out.components.length < 2) return null;
+      out = dropComponent(out, i, bp);
+    }
+  }
+  return out;
+}
+
 export function holdsCard(mix: Mix, card: string): boolean {
   return mix.components.some((c) => c.kind === "card_share" && c.card === card);
 }

@@ -1,5 +1,5 @@
 // The mix editor's entry rows (ui/mixes/editor.ts): one per component, with its share, what it does at that share (from the
-// dry run's view, `after`) and a ✕ that drops it.
+// dry run's view, `after`) and a labelled Remove that drops it (the editor's ✕ is the close; a retired row's Remove is marked).
 import type { Mix, View } from "../../api/types";
 import { UI } from "../../game/page/text";
 import { el, setText } from "../dom";
@@ -22,10 +22,10 @@ export function entryRows(ctx: PartContext, mix: Mix, view: View, after: View | 
       setText(does, parts.join(" · "));
       if (after.ledger.some((l) => l.store === catalog.campStore && l.contributions.some((k) => k.runner === c.card && k.per_hour !== 0))) does.title = catalog.text.get(UI.campRate);
     }
-    const remove = el("button", "entry-remove", "✕");
+    const remove = el("button", spec?.struck ? "entry-remove marked" : "entry-remove", catalog.text.get(UI.orderRemove));
     remove.type = "button";
     if (c.kind === "card_share") remove.dataset["card"] = c.card;   // a lesson's step names the card it points at
-    remove.setAttribute("aria-label", `${catalog.text.get(UI.close)} ${spec?.label ?? ""}`);
+    remove.setAttribute("aria-label", `${catalog.text.get(UI.orderRemove)} ${spec?.label ?? ""}`);
     remove.disabled = mix.components.length < 2;
     remove.addEventListener("click", () => drop(i));
     row.append(el("i", "swatch"), name, el("span", "entry-share", catalog.format.share(c.share_bp)), does, remove);

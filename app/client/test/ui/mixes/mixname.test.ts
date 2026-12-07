@@ -1,5 +1,5 @@
 // The name a new mix opens with (ui/mixes/editor.ts showNew): the first mix is ui.mix.default ("Main"), as the first-mix
-// offer's one tap names it, whether it comes through the guided lesson or the Mixes list; later ones are ui.mix.new.
+// offer's one tap names it, whether it comes through the guided lesson or the Mixes list; a later one is named from its tasks (editordraft.test.ts).
 import { install } from "../../fake-dom";
 import { testContext } from "../../context";
 import { UI } from "../../../src/game/page/text";
@@ -27,4 +27,4 @@ function openedName(view: View): string {
 
 const none: View = { ...fixtureStep("firstmix", 200).view, mixes: [], orders: [], active_mix_id: null };
 expect("the first mix: the default name", openedName(none), testContext().ctx.catalog.text.get(UI.defaultMix));
-expect("a later mix: a new one", openedName(fixtureStep("mid", 100).view), "New mix");
+expect("a later mix: no name until it has tasks (the field's placeholder says New mix)", openedName(fixtureStep("mid", 100).view), "");
