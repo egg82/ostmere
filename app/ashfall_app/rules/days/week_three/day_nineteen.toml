@@ -262,15 +262,7 @@ held = true
 
 # ---------- the map ----------
 
-# The map's first sheet (api/contract/town/map.txt, "MAP"), drawn from B17: the ridge the road goes over, north of the town, and
-# the hills past it, unnamed.
-[[places]]
-id = "p_ridge"
-stamp = "mountain"
-at = [0, 2]
-reveal = { unlock_kind = "feature", id = "r2_open" }
-label_key = "place_ridge"
-
+# Drawn from B17 (api/contract/town/map.txt, "MAP"): the hills past the ridge the road goes over (p_ridge, day two), unnamed.
 [[places]]
 id = "p_far_hills"
 stamp = "range"
@@ -311,6 +303,11 @@ id = "lamp_out"
 
 [[features]]
 id = "week_three_end"
+
+# ---------- the map ----------
+
+[place_walks]
+p_old_road = ["cut_over", "sit_road_end"]
 
 # ---------- text ----------
 
@@ -404,7 +401,6 @@ l_t13_3 = "at the fire {n12} tells Lucy {n11}'s name."
 l_t13_4 = "Lucy cuts a second mark in the board, and {n11}'s name beside it."
 camp_pays_18 = "cleared road holds {to} instead of {from}"
 l_camp_18 = "the shovels get a rack of their own by the road's start."
-place_ridge = "The ridge"
 aim_past_ridge = "see what lies past the grey."
 n_day_b17 = "{n11} went out alone to the last stretch and wasn't back by dark. his axe in the last stump. his tracks go on down the far side, wolf tracks either side. grey past the hill"
 # The journal's slots (docs/design/journal.md, "The content's side").
