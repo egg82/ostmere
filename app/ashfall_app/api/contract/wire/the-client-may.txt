@@ -206,6 +206,11 @@ THE CLIENT MAY
     a chip whose mix switch the player keeps making or whose order card has no rule, and a red ledger line whose order
     card has no rule each carry the quiet dot until touched. The dot opens and highlights nothing, has no sentence, and
     a card's is kept once in SavePresentation.mix_offered, a ledger line's in lines_touched, a switch's in switch_offered.
+  - read a ledger line whose LedgerLine.resumes_at is above what the store holds (a runner a dry store paused, waiting for
+    its resume level) as ui.ledger.paused, {n} the level in items and {store} its label, in the alarm style, until the
+    store reaches it; a starved line keeps ui.ledger.starved.
+  - not count as falling, for the red, a line whose every draw is a card a lane taps now that takes the store as an input:
+    its lump is a price paid over the tap's seconds; its rate is still printed.
   - draw a ledger line white when it is not starved and is either not falling or covered; otherwise red (a starved
     line is dry while something waits on it, covered or not). A falling line is covered when LedgerLine.covered, or
     when a rule of the player's draws the store down as it means to: its order_states entry is on, its `when` is an

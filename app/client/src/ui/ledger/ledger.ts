@@ -26,6 +26,8 @@ import { largestDrain, offeredCard, risingCard, risingLine } from "../../game/le
 import { emptyAt, fullAt } from "../../game/page/forecast";
 import { runningMix } from "../../game/mixes/mix";
 import { lineRule } from "../../game/ledger/cover";
+import { onlyTappedLumps } from "../../game/ledger/lump";
+import { pauseNeeds } from "../../game/ledger/pause";
 import { fullAndFed, LEDGER_FEATURE, lineJoins, redLine } from "../../game/page/shown";
 import { ruleFor, rulesFull, ruleWords } from "../../game/rules/orders";
 import { CAP_RULE, DRY_STORE, guided, guidedRule, ruleSubject, ruleWaits } from "../../game/lessons/lessons";
@@ -171,7 +173,9 @@ export class Ledger implements Part {
    * player runs or has queued takes from it, game/cards/dryneed.ts) reads "ran dry" quietly, in its place, not at the top. */
   private red(line: LedgerLine, view = this.view): boolean {
     if (view === null || this.ctx.catalog.stores.get(line.store)?.bonus_bp != null) return false;
-    return redLine(line.starved && !workNeeds(this.ctx.catalog, view, line.store) ? { ...line, starved: false } : line, view);
+    const starved = line.starved && workNeeds(this.ctx.catalog, view, line.store);
+    const falling = line.falling && !onlyTappedLumps(this.ctx.catalog, view, line);   // a tap's inputs, drawn as a rate, are not a drain
+    return redLine({ ...line, starved, falling }, view);
   }
 
   /** The label of what draws on a red line most (a card or a standing action), or "" (cues.largestDrain). */
@@ -185,6 +189,8 @@ export class Ledger implements Part {
     const { text, format } = this.ctx.catalog;
     const bonus = this.ctx.catalog.stores.get(line.store)?.bonus_bp;
     if (line.starved) return bonus == null ? text.get(UI.starved) : text.fill(UI.unfed, format.figures([bonus]));
+    const need = pauseNeeds(line, t, this.ctx.catalog.content.scales.quantity_per_item);
+    if (need !== null) return text.fill(UI.paused, { n: String(need), store: this.ctx.catalog.storeLabel(line.store) });
     const view = this.view;   // the times are the forecast's: a rule that tops up or takes from the store first leaves none
     const empty = line.falling && view ? emptyAt(view, line.store, t) : null;
     if (empty !== null) return text.fill(UI.empties, { d: format.duration(empty - t) });
@@ -208,7 +214,7 @@ export class Ledger implements Part {
   private restyle(row: Row, view: View, offer: Offer, before: LedgerLine | undefined, arriving: boolean, capped: boolean, dry: DryCue | null): void {
     const { line } = row;
     const red = this.red(line);
-    row.box.classList.toggle("alarm", red);
+    row.box.classList.toggle("alarm", red || pauseNeeds(line, view.at, this.ctx.catalog.content.scales.quantity_per_item) !== null);
     row.box.classList.toggle("rising", line.net_per_hour > 0);
     const { card, rule, shown } = offer;
     this.inline(row, view, shown ? card : undefined);

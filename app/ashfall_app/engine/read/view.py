@@ -159,7 +159,8 @@ def _ledger(save: Save, rules: Rules, now: Running) -> tuple[LedgerLine, ...]:
             d.id, seg, sum(c.per_hour for c in parts), parts,
             reach_time(seg, 0) if seg.rate < 0 or seg.start_value == 0 else None,
             reach_time(seg, cap) if seg.rate > 0 or seg.start_value == cap else None,
-            seg.rate < 0, covered(save, rules, d.id), starved(save, rules, d.id), cap))
+            seg.rate < 0, covered(save, rules, d.id), starved(save, rules, d.id), cap,
+            min((p.resume_at for p in save.pauses if p.store == d.id), default=None)))
     return tuple(lines)
 
 

@@ -317,6 +317,7 @@ const text: Record<string, string> = {
   "ui.camp.held": "level {level}: waits on what is ahead",
   "ui.goal.in": "in {d}", "ui.goal.while": "pauses if out of {store}", "ui.goal.paused": "paused, out of {store}", "ui.goal.stopped": "not running", "ui.goal.lost": "{card}: {n} lost", "ui.goal.count": "{store}: {n}",
   "ui.ledger.starved": "ran dry",
+  "ui.ledger.paused": "paused, needs {n} {store}",
   "ui.ledger.unfed": "ran dry · {pct} work speed off",
   "ui.queue.when_ready": "When ready", "ui.queue.queued": "in Next", "ui.queue.until_done": "Until done", "ui.queue.running": "under way", "ui.queue.move": "Move up or down", "ui.queue.move_one": "Move one up or down", "ui.queue.once": "{card} once", "ui.queue.runs": "{card} ×{n}", "ui.queue.remove_one": "Remove one", "ui.queue.heading": "Next", "ui.queue.plan": "Plan", "ui.queue.full": "Next is full", "ui.hands.next": "next: {card}", "ui.hands.then": "then {mix}", "ui.hands.until_goal": "until {goal}",
   "store.catch": "Catch", "store.smoked": "Smoked", "store.roots": "Roots", "store.clock": "Clock", "lane.smoke": "Smoke",

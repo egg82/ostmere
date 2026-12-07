@@ -4671,6 +4671,17 @@
           "cap": {
             "type": "integer",
             "title": "Cap"
+          },
+          "resumes_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumes At"
           }
         },
         "type": "object",

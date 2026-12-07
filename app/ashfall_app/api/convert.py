@@ -72,7 +72,7 @@ def _ledger(lines: Iterable[e.LedgerLine]) -> list[w.LedgerLine]:
         store=ln.store, segment=segment(ln.segment), net_per_hour=ln.net_per_hour,
         contributions=[w.Contribution(runner=c.runner, per_hour=c.per_hour) for c in ln.contributions],
         empties_at=ln.empties_at, fills_at=ln.fills_at, falling=ln.falling, covered=ln.covered, starved=ln.starved,
-        cap=ln.cap)
+        cap=ln.cap, resumes_at=ln.resumes_at)
         for ln in lines]
 
 

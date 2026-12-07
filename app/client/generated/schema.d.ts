@@ -1586,6 +1586,8 @@ export interface components {
             starved: boolean;
             /** Cap */
             cap: number;
+            /** Resumes At */
+            resumes_at?: number | null;
         };
         /**
          * LessonEnd
