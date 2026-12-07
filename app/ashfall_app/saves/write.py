@@ -14,11 +14,11 @@ from .. import engine as e
 from ..db import saves as rows
 from ..db.stored.journal import Seen
 from ..db.stored.manifests import without
-from ..db.stored.step import Log, write_step
+from ..db.stored.step import Log, Read, Visits, repeat_reads, write_step
 from ..engine.savefile.codec import Json
 from . import journal_write, mixbest
 from .interface import Played, Ruleset
-from .repeats import Logged, Repeats, count, hands_cards, since
+from .repeats import Logged, RepeatRules, Repeats, count, hands_cards, since, visit_taps, with_visits
 from .ruleruns import RuleRun, gathered, merged, pruned, runs_from_json, runs_to_json, standing
 
 DECISIONS_KEPT = timedelta(days=30)
@@ -107,12 +107,13 @@ def persist(conn: Connection, row: rows.SaveRecord, seen: Seen | None, step: Ste
     else:
         runs = gathered(before, step.rule_changes)
     days, journaled = journal_write.composed(conn, row, seen, step.lines, step.began, step.save, rs)
-    listed, recent = write_step(
+    listed, read = write_step(
         conn, save_id, now, written(step.save, decisions, rs, runs, best), [(ln.time, str(ln.key)) for ln in step.lines],
         None if step.verb is None else _log_of(decisions, step, rs, now),
-        None if rs.repeats is None else since(rs.repeats, step.save.time), journaled)
+        None if rs.repeats is None else since(rs.repeats, step.save.time), journaled,
+        None if rs.repeats is None else _visits(rs.repeats))
     played = Played(save_id=save_id, decisions=decisions, save=step.save, lines=step.lines, failed=step.failed,
-                    repeats=_counted(recent, step.save.time, rs), rule_runs=pruned(runs, step.save.orders),
+                    repeats=_counted(read, step.save.time, rs), rule_runs=pruned(runs, step.save.orders),
                     catching_up_to=step.catching_up_to, days=days)
     return Persisted(played, listed)
 
@@ -129,14 +130,25 @@ def repeated(conn: Connection, save_id: int, now: int, rs: Ruleset) -> Repeats:
     """The save's repeats as of game time `now`, read off its logged decisions (repeats.py)."""
     if rs.repeats is None:
         return Repeats()
-    return _counted(rows.recent_decisions(conn, save_id, since(rs.repeats, now)), now, rs)
+    return _counted(repeat_reads(conn, save_id, since(rs.repeats, now), _visits(rs.repeats)), now, rs)
 
 
-def _counted(recent: list[rows.DecisionRecord], now: int, rs: Ruleset) -> Repeats:
+def _visits(r: RepeatRules) -> Visits:
+    return Visits(gap_s=r.visit_gap_s, count=r.visits)
+
+
+def _counted(read: Read, now: int, rs: Ruleset) -> Repeats:
+    """The windows' repeats from the decisions read of each kind, and the visit window's from the latest visits' taps."""
     if rs.repeats is None:
         return Repeats()
-    log = [Logged(d.at, e.verb_from_json(d.verb), e.context_from_json(d.context)) for d in recent]
-    return count(log, now, hands_cards(rs.rules), rs.repeats)
+    hands = hands_cards(rs.rules)
+    windows = count([_logged(d) for d in read.recent], now, hands, rs.repeats)
+    taps = [(t.visit, Logged(t.at, e.verb_from_json(t.verb), e.context_from_json(t.context))) for t in read.visit_taps]
+    return with_visits(windows, visit_taps(taps, hands, rs.repeats))
+
+
+def _logged(d: rows.DecisionRecord) -> Logged:
+    return Logged(d.at, e.verb_from_json(d.verb), e.context_from_json(d.context))
 
 
 def _log_of(n: int, step: Step, rs: Ruleset, now: datetime) -> Log:

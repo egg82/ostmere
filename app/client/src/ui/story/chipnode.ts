@@ -4,6 +4,7 @@
 import type { View } from "../../api/types";
 import type { Catalog } from "../../game/page/catalog";
 import { sample } from "../../game/page/clock";
+import { TIRED_CHIP } from "../../game/lessons/firstlines";
 import { chipStore } from "../../game/condition/ruleoffers";
 import { el, setText } from "../dom";
 import type { PartContext } from "../part";
@@ -21,6 +22,7 @@ export function chipNode(catalog: Catalog, id: string): HTMLElement {
   }
   if (info?.cost_key) node.append(el("span", "chip-cost", catalog.text.fill(info.cost_key, catalog.format.figures(info.change_bp))));
   node.dataset["tone"] = info?.tone ?? "";
+  if (id === TIRED_CHIP) node.dataset["teach"] = "tired";
   return node;
 }
 

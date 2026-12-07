@@ -21,6 +21,7 @@ site = { layer = "pipe_trench" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_forge_pipe"
+stage_key = "c_forge_pipe_stage"
 upside_key = "up_forge_pipe"
 work_s = 3600
 cap = 10
@@ -420,6 +421,11 @@ id = "pipe_12h"
 id = "spellcraft_16_torch"
 label_key = "feature_spellcraft_16_torch"
 
+# ---------- the map ----------
+
+[place_walks]
+p_galleries = ["into_gallery"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -454,6 +460,16 @@ l_echo_j_trench_no = "story"
 l_trench = "story"
 
 [text]
+j_x8_first = "a glass pipe in the rock, warm, thick as a thigh. lucy knocked on it and said somebody has to dig a trench. nobody asked who laid it. i didn't either"
+j_x9_first = "a stone frame at a gallery mouth, its joints made of bone. the lantern on its head turned to follow our lamp. i keep telling myself it was the draught"
+j_bedesman_down_first = "at the burning the bedesman stalled at the names. didn't eat after"
+j_bedesman_down_catchup = "the bedesman stalled at the names"
+j_x10_first = "the stone thing set a walker back outside like a dropped tool"
+j_trench_first = "dug a trench across the yard. stones heaped along it"
+j_trench_catchup = "dug the trench"
+j_book_13_first = "lucy left a bucket by {n13}'s blanket for the night"
+j_book_13_catchup = "lucy left water by {n13}'s blanket"
+
 l_x8_1 = "a warm glass pipe in the rock, thick as a thigh."
 l_x8_2 = "Lucy knocks on the pipe and says somebody has to dig a trench."
 l_p7_shown = "the trench wants stone, iron and charwood."
@@ -461,17 +477,17 @@ c_forge_pipe = "Lay the pipe"
 up_forge_pipe = "the heat brought up to the yard"
 l_x9_1 = "a stone frame, bone-jointed, at a gallery mouth."
 l_x9_2 = "the frame's lantern head turns after a lamp."
-l_bedesman_down = "at the burning the bedesman stalls at the names, and doesn't eat."
+l_bedesman_down = "at the burning the bedesman falters over the names, and doesn't eat."
 o_steam = "A woman and her husband have walked down from the north. Where do they work first?"
 a_steam_food = "To the food"
 a_steam_build = "To the building"
 a_steam_food_cost = "{pct} the beds, {pct_b} smoked at the table"
 a_steam_build_cost = "{pct} all digging, {pct_b} smoked at the table"
 l_steam_1 = "a woman and her husband, down from the north."
-l_steam_2 = "{n27} talks of the cold like a neighbour. {n28} holds her arm."
+l_steam_2 = "{n27} talks of the cold as if it were a neighbour who calls. {n28} holds her arm."
 l_steam_food = "{n27} and {n28} go to the beds."
 l_steam_build = "{n27} and {n28} go down to dig."
-l_kept_o_steam_food = "{n27} turns the beds like peat. the rows thicken."
+l_kept_o_steam_food = "{n27} cuts the beds in straight rows, the way peat is cut. the rows come up thick."
 l_kept_o_steam_build = "{n28} digs by feel, in the dark or out of it."
 lane_n27 = "The peat-cutter's hands"
 lane_n27_named = "{n27}'s hands"
@@ -479,7 +495,7 @@ name_n27 = "Sybil"
 lane_n28 = "The husband's hands"
 lane_n28_named = "{n28}'s hands"
 name_n28 = "Ralph"
-j_n27_first = "{n27} walked down from the north toward the steam. she cut peat there"
+j_n27_first = "{n27} cut peat in the north, then walked down toward the steam"
 j_n27_catchup = "{n27} came down from the north"
 j_n28_first = "{n28} walked down from the north with his wife, a hand on her shoulder"
 j_n28_catchup = "{n28} came down from the north with his wife"
@@ -488,9 +504,9 @@ c_into_gallery = "Go into the gallery"
 up_into_gallery = "what's past the stone things"
 l_b28_1 = "into the gallery: you, {tracker}, two walkers."
 l_b28_2 = "the stone things go for the other three."
-l_b28_3 = "the stone things step round you like a clerk round a crate already counted."
-l_b28_4 = "one of them scratches a mark on a slate each time."
-l_b28_5 = "{tracker} goes up in the cage over a walker's shoulder."
+l_b28_3 = "the stone things step round you, the way a clerk steps round a crate he's already counted."
+l_b28_4 = "one of them scratches a mark on a slate each time they step round you."
+l_b28_5 = "{tracker} goes up in the cage, carried over a walker's shoulder."
 e_keeper_title = "Stone things"
 n_keeper_1 = "a frame of dressed stone with bone at the joints and a lantern for a head. it stands at a gallery mouth"
 n_keeper_2 = "one carries a slate"
@@ -509,6 +525,50 @@ feature_spellcraft_16_torch = "Torches hung right"
 pays_spell_16_torch = "{pct} spellcraft speed, {pct_b} the lift head's strength"
 aim_pipe = "bring the heat up to the yard."
 n_day_b28 = "went into a gallery with the tracker. the stone things went for everyone but me. one marked a slate each time"
-j_b28_catchup = "the gallery was gone into"
+j_b28_catchup = "i went into the gallery"
 j_b28_late = "stone things stand in the galleries"
 l_book_13 = "{n13}'s book: i have no way to the water. someone carried it to me."
+c_forge_pipe_stage = "length"
+
+
+[[subjects]]
+id = "s_x8"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x8" }
+first = { keys = ["j_x8_first"] }
+
+[[subjects]]
+id = "s_x9"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x9" }
+first = { keys = ["j_x9_first"] }
+
+[[subjects]]
+id = "s_bedesman_down"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bedesman_down" }
+mark = "soot"
+first = { keys = ["j_bedesman_down_first"] }
+catchup = { keys = ["j_bedesman_down_catchup"] }
+
+[[subjects]]
+id = "s_x10"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x10" }
+first = { keys = ["j_x10_first"] }
+
+[[subjects]]
+id = "s_trench"
+kind = "routine"
+source = { source_kind = "card", id = "trench" }
+mark = "mud"
+first = { keys = ["j_trench_first"] }
+catchup = { keys = ["j_trench_catchup"] }
+
+[[subjects]]
+id = "s_book_13"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_13" }
+first = { keys = ["j_book_13_first"] }
+catchup = { keys = ["j_book_13_catchup"] }
+

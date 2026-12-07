@@ -1,6 +1,6 @@
 // The stopped mix's lesson (game/lessons/lessons.ts, MIX_STOPPED), on the whole screen: the first running mix to grey over a done
 // card marks Edit, and the lesson walks Edit, the add button of the card the content says takes its place (when it names
-// one), the editor's ✕ on the done card and Save. Without a replacement, a mix with no other card left to run is not
+// one), the editor's Remove on the done card and Save. Without a replacement, a mix with no other card left to run is not
 // marked (its ✕ is off); a mix that is not greyed never is; kept or skipped, it never comes again.
 import { fakeDocument, FakeEvent, install } from "../../fake-dom";
 import { fixtureContent } from "../../../fixtures/content";
@@ -54,7 +54,7 @@ function rig(view: View, keeps: Keeps, cat: Catalog = catalog) {
   return { screen, decided, frame, mark, note, tap, keeps };
 }
 
-/** The walk to Save on the real controls: the done card's ✕ and Save, after the replacement's add button when `with` is set. */
+/** The walk to Save on the real controls: the done card's Remove and Save, after the replacement's add button when `with` is set. */
 function walk(r: ReturnType<typeof rig>, replacement: string | null): void {
   r.frame();
   expect("Edit carries the mark and the done card's name", [r.mark()?.className, r.mark()?.dataset["gone"], r.mark()?.dataset["with"]], ["hands-edit", done, replacement ?? undefined]);
@@ -67,8 +67,8 @@ function walk(r: ReturnType<typeof rig>, replacement: string | null): void {
     fakeDocument.querySelector(`.editor .add-card[data-card="${replacement}"]`)?.dispatchEvent(new FakeEvent("click", { detail: 0 }));   // a key's tap: it joins
     r.frame();
   }
-  expect("then the ✕ on the done card", r.note(), text("ui.lesson.stopped_drop", { card: done }));
-  expect("the control it points at is that card's ✕", r.screen.root.querySelectorAll(".editor .editor-entry.struck .entry-remove").length, 1);
+  expect("then the Remove on the done card", r.note(), text("ui.lesson.stopped_drop", { card: done }));
+  expect("the control it points at is that card's Remove", r.screen.root.querySelectorAll(".editor .editor-entry.struck .entry-remove").length, 1);
   r.tap(".editor .editor-entry.struck .entry-remove");
   r.frame();
   expect("then Save", r.note(), text("ui.lesson.stopped_save"));

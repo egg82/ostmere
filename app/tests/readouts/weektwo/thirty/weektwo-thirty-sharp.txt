@@ -1,8 +1,8 @@
 beats sharp (pace_scale 1): B23 day 30.01, target_day 31
   away V251->V252: 0 []
   away V252->V253: 0 []
-  away V253->V254: 0 []
-  away V254->V255: 2 ['trigger t_y4', 'trigger t_moths']
+  away V253->V254: 1 ['trigger t_y4']
+  away V254->V255: 1 ['trigger t_moths']
   away V255->V256: 0 []
   away V256->V257: 0 []
   away V257->V258: 1 ['trigger t_pack_yard']
@@ -27,12 +27,12 @@ day    line feature    chip   store   skill    card   level  total
  13      13       2       0       0       0       2       2     19
  14       2       0       0       0       0       0       3      5
  15       8       3       0       1       0       1       2     15
- 16      12       2       1       2       1      38       0     56
- 17      19       5       2       0       0      24       2     52
+ 16      12       2       1       2       1      39       0     57
+ 17      20       5       2       0       0      24       2     53
  18      12       1       0       0       0       3       2     18
  19      15       2       0       0       0       2       1     20
  20       8       1       0       0       0       2       2     13
  21       1       0       0       0       0       0       1      2
- 22      14       3       0       0       0       6       1     24
+ 22      15       3       0       0       0       6       1     25
  23      22       6       2       2       0      50       2     84
  24      11       3       0       2       0      69       2     87

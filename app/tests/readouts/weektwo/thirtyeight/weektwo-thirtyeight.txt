@@ -1,11 +1,10 @@
-chapter thirtyeight: 6 visits on typical
-  V163 gap   4.1 h  spend 82  decide  1
-  V164 gap   3.2 h  spend 127  decide  0  [wait, 6 lines]
-  V165 gap   9.2 h  spend 84  decide  3  [wait, 13 lines]
-  V166 gap   4.2 h  spend 83  decide  0  [wait, 1 lines]
-  V167 gap   3.2 h  spend 50  decide  1
-  V168 gap   9.2 h  spend 96  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 342, decide 2; 8h+: 2 returns, spend 180, decide 3
-  after a new card: V163 pit_cover decide 1 0; V165 forge_pipe decide 3 0; V167 into_gallery decide 1 0; V168 dress_wound, walk_steam decide 0; first 2 visits after one: 6 visits, decide 5 (0.83 a visit); every visit: 6 visits, decide 5 (0.83 a visit)
-  cap loss at the end, away 8 h: ashed_ground 100%, barley 90%, cleared 77%, damp_wood 2%, roots 99%, stakes 100%, stones 30%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: ashed_ground 100%, barley 88%, charwood 4%, cleared 88%, damp_wood 3%, roots 99%, stakes 100%, stones 40%, windbreak 100%, wraps_sewn 100%
+chapter thirtyeight: 5 visits on typical
+  V164 gap   3.2 h  spend 96  decide  0  [wait, 8 lines]
+  V165 gap   9.2 h  spend 96  decide  3  [wait, 16 lines]
+  V166 gap   4.2 h  spend 128  decide  0  [wait, 0 lines]
+  V167 gap   3.2 h  spend 67  decide  1
+  V168 gap   9.2 h  spend 97  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 3 returns, spend 291, decide 1; 8h+: 2 returns, spend 193, decide 3
+  after a new card: V165 forge_pipe decide 3 0; V167 into_gallery decide 1 0; V168 dress_wound, walk_steam decide 0; first 2 visits after one: 4 visits, decide 4 (1.00 a visit); every visit: 5 visits, decide 4 (0.80 a visit)
+  cap loss at the end, away 8 h: ash 51%, ashed_ground 100%, barley 91%, charwood 37%, cleared 78%, roots 99%, stakes 100%, stones 22%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: ash 35%, ashed_ground 100%, barley 89%, charwood 28%, cleared 88%, roots 99%, stakes 100%, stones 28%, windbreak 100%, wraps_sewn 100%

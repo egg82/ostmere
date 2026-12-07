@@ -128,6 +128,7 @@ site = { no_site = "the lamps run through the galleries under the far hill, off 
 only_player = "project"
 presentation = "craft"
 label_key = "c_lamp_way"
+stage_key = "c_lamp_way_stage"
 upside_key = "up_lamp_way"
 work_s = 2400
 cap = 6
@@ -273,6 +274,11 @@ id = "still_8h"
 [[features]]
 id = "chamber_seen"
 
+# ---------- the map ----------
+
+[place_walks]
+p_galleries = ["lamp_way", "go_in_alone"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -298,6 +304,17 @@ l_b30_5 = "story"
 l_camp_23 = "level"
 
 [text]
+j_w1_first = "the wind dropped. fog in the low ground by dawn. in the yard, in the quiet, the drum turned"
+j_w1_catchup = "the wind dropped and the fog came"
+j_w1_late = "the far hill's steam lay flat under the fog"
+j_fish_again_first = "fog on the warm water. pale fish came up and hung in it"
+j_fish_again_catchup = "fish in the warm water"
+j_w2_first = "lucy said at the fire what nobody had said: the stone things never touched me. she sent walkers down with lamps and rope, so i'd find my way back"
+j_w2_catchup = "lucy sent walkers down with lamps and rope"
+j_w2_late = "lucy wants a lamp on every stake, with rope between"
+j_w3_first = "the end lamp is set square inside the gallery, still lit"
+j_w3_catchup = "lamped the way into the gallery"
+
 store_still_refill_left = "the season's hour"
 action_still_back = "The air going still"
 store_rime_end_left = "the still hour"
@@ -312,25 +329,60 @@ l_w1_1 = "the wind drops. by dawn, fog fills the low ground."
 l_w1_2 = "the far hill's steam lies flat under the fog."
 l_w1_3 = "in the yard, in the quiet, the drum turns."
 l_fish_again = "fog on the warm water again. pale fish rise and hang."
-l_w2_1 = "Lucy says what nobody has: the stone things never touched you."
-l_w2_2 = "Lucy sends walkers down, lamps and rope, \"so you find your way back.\""
+l_w2_1 = "Lucy says what nobody has said yet: the stone things never touched you."
+l_w2_2 = "Lucy sends walkers down with lamps and rope, \"so you find your way back.\""
 l_way_shown = "Lucy wants a lamp on every stake, with rope between."
 c_lamp_way = "Run the lamp line"
 up_lamp_way = "lamps and a rope to the gallery's mouth"
-l_w3 = "the end lamp sits inside, square, still lit."
+l_w3 = "the end lamp sits square inside the gallery, still lit."
 c_go_in_alone = "Go in alone"
 up_go_in_alone = "what is at the gallery's end"
 l_b30_1 = "you walk in alone, past the last lamp."
 l_b30_2 = "the stone things step round you."
 l_b30_3 = "a low door. over it, the same mark as on your wrist."
 l_b30_4 = "a cot, and a cup on the floor beside it."
-l_b30_5 = "scratched by the cot, marks in groups. the last group stops short."
+l_b30_5 = "by the cot, marks scratched in groups. the last group stops short."
 camp_pays_23 = "ore holds {to}, was {from}"
 l_camp_23 = "the ore gets its own lean-to by the forge."
 pays_for_17_fish = "{pct} foraging speed, {pct_b} lifting fish"
 aim_way = "find a way into the gallery."
 n_day_b30 = "walked the lamp line into the gallery alone. the stone things stepped round me. a door with my mark over it, a cot, a cup"
-j_b30_catchup = "the gallery's end was walked to"
+j_b30_catchup = "i walked to the gallery's end"
 j_b30_late = "a lamp line runs to the gallery's end"
 e_chamber_title = "Past the lamps"
-n_chamber_1 = "a low door with a mark cut over it. inside, a cot and a cup. marks in groups scratched by the cot, the last group short"
+n_chamber_1 = "a low door with a mark cut over it. inside, a cot and a cup. by the cot, marks scratched in groups, the last group short"
+c_lamp_way_stage = "stretch"
+
+
+[[subjects]]
+id = "s_w1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w1" }
+mark = "water"
+first = { keys = ["j_w1_first"] }
+catchup = { keys = ["j_w1_catchup"] }
+late = { keys = ["j_w1_late"] }
+
+[[subjects]]
+id = "s_fish_again"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_fish_again" }
+mark = "water"
+first = { keys = ["j_fish_again_first"] }
+catchup = { keys = ["j_fish_again_catchup"] }
+
+[[subjects]]
+id = "s_w2"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w2" }
+first = { keys = ["j_w2_first"] }
+catchup = { keys = ["j_w2_catchup"] }
+late = { keys = ["j_w2_late"] }
+
+[[subjects]]
+id = "s_w3"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_w3" }
+first = { keys = ["j_w3_first"] }
+catchup = { keys = ["j_w3_catchup"] }
+

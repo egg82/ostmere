@@ -129,6 +129,9 @@ class LedgerLine(BaseModel):
     the queue is waiting to make): a problem to draw red whether covered or not."""
     cap: int
     """What the store holds now: StoreInfo.cap as raised by any level that raises it."""
+    resumes_at: int | None = None
+    """A runner on this store is paused and waits for it to reach this level (the nearest, if several); null while none is
+    paused. Below it the line says what the pause needs, whether or not the store is dry (starved)."""
 
 
 class SkillBar(BaseModel):

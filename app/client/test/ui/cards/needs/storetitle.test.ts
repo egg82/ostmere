@@ -36,11 +36,11 @@ part.update({ ...mid, ledger: [red, ...mid.ledger.filter((l) => l.store === "cam
 expect("the ledger line's name", Array.from(part.root.querySelectorAll(".line-name"), (n) => n.textContent), ["Dead wood"]);
 
 const stool: Card = { ...mid.cards[0]!, card: "stool", blocker: null,
-  needs: [{ store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 1 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false }] };
+  needs: [{ store: "wood", quantity: 3 * Q, segment: { start: 0, start_value: 1 * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false, resume: false }] };
 const needs = new CardNeeds(ctx, "stool");
 needs.draw(stool, { ...mid, cards: [stool] }, false);
 needs.tick(stool, { ...mid, cards: [stool] }, 100);
-expect("a card's need", needs.root.querySelector(".card-need")?.textContent, "Dead wood 1/3");
+expect("a card's need", needs.root.querySelector(".card-need")?.textContent, "Dead wood 3");
 
 const when = whenRow(catalog, [], ["wood"], () => {}, () => {});
 expect("the condition editor's store button", when.filter((b) => b.dataset.store === "wood").map((b) => b.querySelector("span")?.textContent), ["Dead wood"]);

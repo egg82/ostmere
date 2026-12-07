@@ -665,9 +665,37 @@ l_echo_j_tracker_water_no = "story"
 l_carry_water = "story"
 
 [text]
+j_burners_trade_first = "{n24} took charcoal down to the spring and got nothing for it. went back with more"
+j_burners_trade_catchup = "{n24} carried charcoal to the spring"
+j_x11_first = "the tracker sat up. says they'll go back on the line, but never the shaft"
+j_x11_catchup = "the tracker is up"
+j_x12_first = "a small fire up the north road, where nobody lives. the next night it was closer"
+j_x13_first = "lucy's stew pot came back from the road fire, scrubbed. a word written in the soot inside it. nobody here can read the letters"
+j_x13_catchup = "lucy's pot came back from the road fire"
+j_starlight_first = "the hunters came in by starlight, a deer each"
+j_starlight_catchup = "the hunters brought in deer"
+j_x14_first = "the smith took the short-legged stool and says it will sit level by morning. i didn't ask how"
+j_x14_catchup = "gave the smith the stool"
+j_x15_first = "the stool came back to the fire on iron feet. it rocks the other way now. the smith looked at it"
+j_x15_catchup = "the stool came back iron-footed"
+j_iron_pins_first = "fitted the carts with iron pins"
+j_iron_pins_catchup = "put iron pins in the carts"
+j_iron_gate_first = "hung an iron gate on the cage"
+j_iron_gate_catchup = "gated the cage"
+j_carry_water_first = "carried water to the tracker. the tracker drank, and slept"
+j_carry_water_catchup = "carried water to the tracker"
+j_book_14_first = "{n13} leaned on the hall wall in the low sun a long while"
+j_book_14_catchup = "{n13} leaned on the hall wall in the sun"
+j_book_15_first = "{n13} sat in closer to the fire than anyone, cuffs over their hands"
+j_book_15_catchup = "{n13} sat close in to the fire"
+j_book_16_first = "{n13} held the pen over the open book till the ink dried on the nib"
+j_book_16_catchup = "{n13} wrote in the book late"
+j_book_17_first = "{n13} asked which bowl was theirs at supper. someone showed them"
+j_book_17_catchup = "{n13} asked which bowl was theirs"
+
 store_mend = "mending"
 c_walk_steam = "Walk toward the far steam"
-up_walk_steam = "twice the wayfinding of any other walk, stones and ore, a long way with no fight"
+up_walk_steam = "stones and ore, and twice the wayfinding of any other walk: a long way, but no fight"
 store_mend_clock = "hours since the gallery"
 action_mending = "Mending"
 action_mend_clock = "Since the gallery"
@@ -676,8 +704,8 @@ chip_laid_up_cost = "{pct} the line's strength"
 l_laid_up = "the tracker lies bandaged by the hall fire."
 c_dress_wound = "Dress the wound"
 up_dress_wound = "the tracker up sooner"
-l_burners_trade = "{n24} takes charcoal down to the spring, gets nothing, takes more."
-l_x11 = "{tracker} sits up. back on the line, they say, never the shaft."
+l_burners_trade = "{n24} takes charcoal down to the spring, gets nothing for it, and takes more."
+l_x11 = "{tracker} sits up. they'll go back on the line, they say, but never the shaft."
 l_x12_1 = "a small fire up the north road, where nobody lives."
 l_x12_2 = "the next night, the road's fire is closer."
 l_x13_1 = "Lucy's stew pot comes back from the road fire, scrubbed."
@@ -686,7 +714,7 @@ l_starlight = "the hunters come back by starlight, a deer each."
 c_bind_forge = "Bind the heat"
 up_bind_forge = "the forge lit on the seam's heat"
 l_b29_1 = "you bind the heat in. the forge comes up red."
-l_b29_2 = "in off the road come a glazier, a lead-worker and an old man."
+l_b29_2 = "a glazier, a lead-worker and an old man come in off the road."
 l_b29_3 = "anyone who can work heat can tell the old man is better at it than you."
 l_b29_4 = "the old man looks at your wrist, says nothing."
 l_b29_5 = "the old man holds out a hand. {n13} doesn't take it."
@@ -715,9 +743,9 @@ l_iron_gate = "an iron gate hangs on the cage."
 l_x14 = "{smith} says the short-legged stool will sit level by morning."
 store_night_42 = "night"
 action_night_42 = "Night"
-l_night_42 = "a clear night, rime on everything, all in by the fire."
+l_night_42 = "a clear night, rime on everything. everyone is in by the fire."
 l_x15_1 = "the stool is back by the fire, iron-footed."
-l_x15_2 = "the stool rocks the other way. {smith} looks."
+l_x15_2 = "the stool rocks the other way now. {smith} looks at it."
 camp_pays_22 = "ore holds {to}, was {from}"
 l_camp_22 = "the ore gets a bin, and room to spare."
 o_j_tracker_water = "Lucy wants water carried in for the tracker."
@@ -728,7 +756,7 @@ l_echo_j_tracker_water_no = "someone kept the tracker's water fresh."
 c_carry_water = "Carry the water"
 up_carry_water = "the tracker mends a little sooner"
 l_carry_water = "the tracker drinks, and sleeps."
-pays_arc_17_reach = "{pct} arcana speed, {pct_b} reach calling through the swarm"
+pays_arc_17_reach = "{pct} arcana speed, {pct_b} reach for Call through the crawlers"
 aim_mend = "get the tracker back on their feet."
 e_pot_title = "The pot"
 n_pot_1 = "a stew pot left out on the road came back to the gate post, scrubbed. a word is written in the soot on its bottom, in letters nobody reads"
@@ -743,3 +771,105 @@ l_book_14 = "{n13}'s book: the roof is warm by day. i leaned on the wall a long 
 l_book_15 = "{n13}'s book: the wall is cold. nothing here is warm but the fire."
 l_book_16 = "{n13}'s book: rain on the roof all night. i have heard it before."
 l_book_17 = "{n13}'s book: no rain. the roof is quiet. i listened anyway."
+
+
+[[subjects]]
+id = "s_burners_trade"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_burners_trade" }
+first = { keys = ["j_burners_trade_first"] }
+catchup = { keys = ["j_burners_trade_catchup"] }
+
+[[subjects]]
+id = "s_x11"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x11" }
+first = { keys = ["j_x11_first"] }
+catchup = { keys = ["j_x11_catchup"] }
+
+[[subjects]]
+id = "s_x12"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x12" }
+mark = "soot"
+first = { keys = ["j_x12_first"] }
+
+[[subjects]]
+id = "s_x13"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x13" }
+mark = "soot"
+first = { keys = ["j_x13_first"] }
+catchup = { keys = ["j_x13_catchup"] }
+
+[[subjects]]
+id = "s_starlight"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_starlight" }
+mark = "blood"
+first = { keys = ["j_starlight_first"] }
+catchup = { keys = ["j_starlight_catchup"] }
+
+[[subjects]]
+id = "s_x14"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_x14" }
+first = { keys = ["j_x14_first"] }
+catchup = { keys = ["j_x14_catchup"] }
+
+[[subjects]]
+id = "s_x15"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_x15" }
+first = { keys = ["j_x15_first"] }
+catchup = { keys = ["j_x15_catchup"] }
+
+[[subjects]]
+id = "s_iron_pins"
+kind = "routine"
+source = { source_kind = "card", id = "iron_pins" }
+first = { keys = ["j_iron_pins_first"] }
+catchup = { keys = ["j_iron_pins_catchup"] }
+
+[[subjects]]
+id = "s_iron_gate"
+kind = "routine"
+source = { source_kind = "card", id = "iron_gate" }
+first = { keys = ["j_iron_gate_first"] }
+catchup = { keys = ["j_iron_gate_catchup"] }
+
+[[subjects]]
+id = "s_carry_water"
+kind = "routine"
+source = { source_kind = "card", id = "carry_water" }
+first = { keys = ["j_carry_water_first"] }
+catchup = { keys = ["j_carry_water_catchup"] }
+
+[[subjects]]
+id = "s_book_14"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_14" }
+first = { keys = ["j_book_14_first"] }
+catchup = { keys = ["j_book_14_catchup"] }
+
+[[subjects]]
+id = "s_book_15"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_15" }
+first = { keys = ["j_book_15_first"] }
+catchup = { keys = ["j_book_15_catchup"] }
+
+[[subjects]]
+id = "s_book_16"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_16" }
+first = { keys = ["j_book_16_first"] }
+catchup = { keys = ["j_book_16_catchup"] }
+
+[[subjects]]
+id = "s_book_17"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_17" }
+first = { keys = ["j_book_17_first"] }
+catchup = { keys = ["j_book_17_catchup"] }
+

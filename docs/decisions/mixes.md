@@ -85,7 +85,11 @@ and you tune it, then hit go.
 - **Hitting a cap is a rule for the player to write, and the game teaches it.** Idle Awakening's knowledge maxed in
   seconds, so pausing to swap by hand was optimal and the game turned active. Here a rule switches instantly
   ("when it's full, move to the next thing"), and better rules are faster. A new save starts with no cap rule: the first full store the hands fill gets the hint dot and starts the cap rule's lesson, once the player
-  has seen a rule of their own come on and let go. The lesson walks the Rules tab's own New rule with nothing filled in.
+  has seen a rule of their own come on and let go. The lesson also starts before the loss, when the running mix fills a store
+  within `CAP_SOON_S` (`app/client/src/game/hands/caphint.ts`), so it lands while the player can still write the rule; the mix
+  editor's store rows say "full now" for a store already at its cap that the edit still feeds, and a return's "Since you left"
+  chapter names each store the running mix fed that sat full while away, and for how long. Nothing drops a full store's task:
+  the game never decides for the player. The lesson walks the Rules tab's own New rule with nothing filled in.
   A player who skips it loses only the overflow, which the full line states ("full"). The 2 AM test fails any design where swapping by hand beats the
   rules the game has taught. Upkeep the player can answer with a rule
   (a chip's cure, a store that falls) is left to the player, guided by a hint, not installed for them.

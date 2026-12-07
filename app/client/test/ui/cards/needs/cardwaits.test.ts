@@ -31,7 +31,7 @@ const content: Content = {
 const catalog = new Catalog(content);
 const base = fixtureStep("mid", 100).view;
 const need = (id: string, quantity: number, have: number): Need =>
-  ({ store: id, quantity: quantity * Q, segment: { start: 0, start_value: have * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false });
+  ({ store: id, quantity: quantity * Q, segment: { start: 0, start_value: have * Q, rate: 0, limit: null }, gate: null, makers: [], spent: false, resume: false });
 const atLeast = (id: string, value: number): Condition => ({ kind: "at_least", watched: { kind: "store_value", store: id }, value: value * Q, release: value * Q, value_of_cap: false, release_of_cap: false });
 
 function face(needs: Need[]): CardNeeds {
@@ -48,7 +48,7 @@ const shownText = (drawn: CardNeeds): string[] =>
 expect("a night not yet come reads as when it opens", shownText(face([need("night", 5, 0)])), ["Opens after dark"]);
 expect("once its clock reaches the need, the row goes", shownText(face([need("night", 5, 6)])), []);
 expect("a failed tap on the night marks that row", face([need("night", 5, 0)]).shows(atLeast("night", 5))?.textContent, "Opens after dark");
-expect("a tally reads as have/need", shownText(face([need("arrivals", 3, 2)])), ["Arrivals 2/3"]);
+expect("a tally reads as have/need", shownText(face([need("arrivals", 3, 2)])), ["Arrivals 3 · have 2"]);
 expect("a store never shown and no clock draws no row", shownText(face([need("tick", 5, 0)])), []);
 expect("a cause on the clock short of its cap is the part of the day", whenWords(catalog, atLeast("night", 1)), "after dark");
 expect("a cause at the clock's cap is that part's end", whenWords(catalog, atLeast("night", 20)), "at first light");

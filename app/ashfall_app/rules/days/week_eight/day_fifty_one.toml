@@ -72,6 +72,7 @@ site = { no_site = "the camp is at the spring in the Warm's gallery under the fa
 only_player = "project"
 presentation = "craft"
 label_key = "c_mining_camp"
+stage_key = "c_mining_camp_stage"
 upside_key = "up_mining_camp"
 work_s = 2400
 cap = 6
@@ -278,6 +279,7 @@ stamp = "fort"
 at = [2, 8]
 reveal = { unlock_kind = "feature", id = "camp_built" }
 label_key = "place_mining_camp"
+walks = ["quarry", "go_to_elder", "camp_oven", "trade_warm", "light_camp"]
 
 # ---------- Lucy's second job of week eight ----------
 
@@ -617,12 +619,26 @@ l_camp_25 = "level"
 l_book_24 = "story"
 
 [text]
+j_v4_first = "{n43} tied my knot without looking. the children watched her hands"
+j_v4_catchup = "{n43} tied my knot"
+j_bread_first = "{n44} told how his wife slapped each loaf to hear it. the carriers made him tell it twice"
+j_bread_catchup = "{n44} told about his wife's bread"
+j_camp_half_first = "lucy says someone sleeps at the camp from now on"
+j_camp_half_catchup = "someone sleeps at the camp now"
+j_v6_first = "men with ash on their faces came round the half-built camp in the dark. bare footprints all round it by morning"
+j_v7_first = "a boy from the Warm came up to the camp with word from the elder. the elder trades only with one of the Hold's people. the boy pointed at me"
+j_v7_catchup = "the elder sent a boy to the camp"
+j_camp_oven_first = "built a clay oven at the camp. it smokes"
+j_camp_oven_catchup = "built the camp oven"
+j_book_24_first = "{n13} shook the ash out of the blanket before folding it"
+j_book_24_catchup = "{n13} shook out the blanket"
+
 store_knot_clock = "Hours since the knot"
 action_knot_clock = "Hours since the knot"
 l_v4 = "{n43} ties your knot without looking. the children watch her hands."
 l_v5_1 = "{smith}: the forge eats ore faster than we dig it."
 l_v5_2 = "the best seam is at the Warm's spring. Lucy pegs out a camp there."
-l_v5_3 = "an old carrier off the road, {n44}, says he'll carry for the camp."
+l_v5_3 = "{n44}, an old carrier off the road, says he'll carry for the camp."
 l_camp_shown = "huts and a hoist to raise at the spring."
 lane_n44 = "The old carrier's hands"
 lane_n44_named = "{n44}'s hands"
@@ -630,7 +646,7 @@ name_n44 = "William"
 c_mining_camp = "Build the camp at the spring"
 up_mining_camp = "huts and a hoist over the seam"
 aim_camp = "build a camp at the spring."
-l_bread = "{n44}'s wife slapped each loaf to hear it. the carriers make him tell it twice."
+l_bread = "{n44}'s wife slapped each loaf to hear if it was done. the carriers make him tell that one twice."
 l_keep_camp_shown = "Lucy: someone sleeps at the camp from now on."
 side_camp = "The camp"
 threat_raider = "Ash-faced men"
@@ -648,7 +664,7 @@ l_fight_camp_won_5 = "bare feet running off into the dark."
 l_fight_camp_won_6 = "the stone stands as it was left."
 l_fight_camp_lost_1 = "a sack of the camp's stone gone in the night."
 l_fight_camp_lost_2 = "the stone pile is lower by a sack."
-l_fight_camp_lost_3 = "tracks in to the stone, and out deeper."
+l_fight_camp_lost_3 = "tracks come to the stone pile, and leave pressed deeper by the load."
 l_fight_camp_lost_4 = "one sack of stone short at the camp."
 l_fight_camp_lost_5 = "bare feet in the night, and a sack gone."
 l_fight_camp_lost_6 = "the hoist rope hangs loose. a sack is gone."
@@ -674,7 +690,7 @@ l_camp_oven = "a clay oven smokes at the camp."
 l_b35_1 = "the elder will deal with you and nobody else."
 l_b35_2 = "the elder's price is wraps, roots and clay, and a lot of each."
 l_b35_3 = "nobody argues. the goods are counted out."
-l_b35_4 = "the elder asks {n44} whose he is, as every guest is asked."
+l_b35_4 = "the elder asks {n44} who he belongs to, as every guest is asked."
 l_b35_5 = "{n44} gives his late wife's name: Christiana."
 l_b35_6 = "before anyone moves, the elder scratches the name on the crack's lip and says it into the crack."
 c_trade_warm = "Trade with the Warm"
@@ -698,3 +714,56 @@ j_b35_catchup = "the elder dealt with me, at the elder's price"
 j_b35_late = "the Warm trade with me, and nobody else"
 j_n44_first = "{n44} came up the road behind the carts, and carries for the camp"
 j_n44_catchup = "{n44} carries for the camp"
+c_mining_camp_stage = "part"
+
+
+[[subjects]]
+id = "s_v4"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v4" }
+first = { keys = ["j_v4_first"] }
+catchup = { keys = ["j_v4_catchup"] }
+
+[[subjects]]
+id = "s_bread"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bread" }
+first = { keys = ["j_bread_first"] }
+catchup = { keys = ["j_bread_catchup"] }
+
+[[subjects]]
+id = "s_camp_half"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_camp_half" }
+first = { keys = ["j_camp_half_first"] }
+catchup = { keys = ["j_camp_half_catchup"] }
+
+[[subjects]]
+id = "s_v6"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_v6" }
+mark = "mud"
+first = { keys = ["j_v6_first"] }
+
+[[subjects]]
+id = "s_v7"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_v7" }
+first = { keys = ["j_v7_first"] }
+catchup = { keys = ["j_v7_catchup"] }
+
+[[subjects]]
+id = "s_camp_oven"
+kind = "routine"
+source = { source_kind = "card", id = "camp_oven" }
+mark = "soot"
+first = { keys = ["j_camp_oven_first"] }
+catchup = { keys = ["j_camp_oven_catchup"] }
+
+[[subjects]]
+id = "s_book_24"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_24" }
+first = { keys = ["j_book_24_first"] }
+catchup = { keys = ["j_book_24_catchup"] }
+

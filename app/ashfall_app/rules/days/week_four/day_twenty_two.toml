@@ -471,7 +471,7 @@ id = "{lane}_wash_meat"
 site = { layer = "smoke_rack" }
 twin_of = "wash_meat"
 lanes = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15", "n23"]
-kinds = ["road", "hearth"]
+kinds = ["road", "hearth", "field"]
 presentation = "action"
 label_key = "c_wash_meat"
 upside_key = "up_wash_meat"
@@ -573,6 +573,7 @@ joins = [{ lane = "n13", mix = "town:camp", card = "n13_forage", own_split = tru
 id = "n13"
 lodging = { elsewhere = "sleeps by the fire outside the hall, having declined a place in it (C-cast-33)" }
 by_day = { off_scene = "keeps apart from the camp's work, and none of their cards has a place of its own in the scene; the scene draws them apart already" }
+group = "g_field"
 label_key = "lane_n13"
 ruled = true
 notable = true
@@ -653,6 +654,11 @@ id = "stranger_home"
 id = "t_still_step"
 label_key = "feature_t_still_step"
 
+# ---------- the map ----------
+
+[place_walks]
+p_warm_stream = ["fog_fish"]
+
 # ---------- text ----------
 
 [beat_lines]
@@ -703,6 +709,16 @@ pot_stew = [{ lane = "n13", amount_bp = 1500 }]
 pot_fungus_stew = [{ lane = "n13", amount_bp = 1000 }]
 
 [text]
+j_i1_first = "the wind dropped in the night and didn't come back. the ash hung in the air and didn't fall. i could hear the stream from the far end of the valley. everyone talked low, me too, and i couldn't say why"
+j_i1_catchup = "the wind stopped"
+j_i1_late = "the hall's smoke went straight up, like a post"
+j_fish_first = "pale fish hanging still under the fog on the warm stream, close enough to lift out by hand. they didn't move when i leaned over. i didn't trust that"
+j_fish_catchup = "found fish in the warm stream"
+j_film_first = "with no wind, the ash settles on anything left open. {n3} scraped the meat on the racks with her thumbnail, looked, and set it aside. a day's smoking, gone"
+j_pace_first = "coming back, someone in the fog by the trees kept level with me. i stopped, and they stopped. i walked on, and they did too. i didn't run. i wanted to"
+j_singing_first = "the three women sang at supper and the hills sang it back. lucy put a hand on the nearest one's arm, and they stopped. i'd have let them go on"
+j_singing_catchup = "the three women sang at supper"
+
 e_ashwood_title = "the wood"
 store_ashwood_trips = "walks out"
 store_charwood = "charwood"
@@ -740,13 +756,13 @@ action_n13_eating = "the stranger's share"
 place_ashwood = "The Ashwood"
 feature_t_still_step = "Pack close in the fog"
 aim_ashwood = "see what the wood holds."
-l_walk_shown = "past where it was laid, the road goes on down into the grey."
+l_walk_shown = "the road goes on past where it was laid, down into the grey."
 l_i1_1 = "in the night the wind drops, and by morning it hasn't come back."
 l_i1_2 = "ash hangs in the air without falling. the hall's smoke goes straight up."
 l_i1_3 = "you can hear the stream at the valley's far end. nobody talks above a murmur."
 l_b18_1 = "over the ridge the grey turns to trees, dead trunks standing as they died."
 l_b18_2 = "by the old road a dead elk walks, very slowly, toward a warm patch."
-l_b18_3 = "{n3} looks along the back of the elk {n2} drags in, and it goes on the fire whole."
+l_b18_3 = "{n2} drags the elk in. {n3} looks along its back, and it goes on the fire whole."
 l_map_ashwood = "the wood past the ridge goes on the map."
 n_ashwood_1 = "every trunk dead and still standing, grey to the top. fungus shelves up them like stairs. warm patches where the ash lies thin. the wood is dry right through"
 l_fish = "pale fish hang under the fog on the warm stream, close enough to lift out."
@@ -761,8 +777,8 @@ l_b19_1 = "at dusk someone walks in behind you, sleeves pulled down over their h
 l_b19_2 = "they take {n3}'s bowl and a blanket, and sleep by the fire outside the hall."
 l_b19_3 = "asked their name, they say they don't have one to give."
 l_find_way_11 = "half-buried by the old road, a carved stone, its face worn blank."
-l_find_way_15 = "from a dead tree on a rise you can see, far off, a hill with something square on top."
-n_day_b18 = "over the ridge, a dead wood. a dead elk walking. the one they brought in went on the fire"
+l_find_way_15 = "from a dead tree on a rise you can see a hill far off, with something square on top."
+n_day_b18 = "over the ridge, a dead wood. a dead elk walking. the elk they brought in went on the fire"
 j_b18_catchup = "we've been walking out past the ridge into the dead wood"
 j_b18_late = "drag-marks to every warm patch"
 n_day_b19 = "someone walked in behind me at dusk and sat across the fire. no name to give. sleeps outside"
@@ -770,3 +786,41 @@ j_b19_catchup = "someone came in out of the fog and stayed"
 j_b19_late = "they still sleep by the fire, not in the hall"
 j_n13_first = "a blanket folded by the fire in the morning"
 j_n13_catchup = "the one from the fog works with us now"
+
+
+[[subjects]]
+id = "s_i1"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_i1" }
+first = { keys = ["j_i1_first"] }
+catchup = { keys = ["j_i1_catchup"] }
+late = { keys = ["j_i1_late"] }
+
+[[subjects]]
+id = "s_fish"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_fish" }
+mark = "water"
+first = { keys = ["j_fish_first"] }
+catchup = { keys = ["j_fish_catchup"] }
+
+[[subjects]]
+id = "s_film"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_film" }
+first = { keys = ["j_film_first"] }
+
+[[subjects]]
+id = "s_pace"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pace" }
+mark = "water"
+first = { keys = ["j_pace_first"] }
+
+[[subjects]]
+id = "s_singing"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_singing" }
+first = { keys = ["j_singing_first"] }
+catchup = { keys = ["j_singing_catchup"] }
+

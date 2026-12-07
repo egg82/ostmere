@@ -39,7 +39,7 @@ function fights(extra: number, lostExtra: number, only?: number): Fight[] {
 /** A poultice with its roots in hand and nothing hurt: ready, a drain asking nothing. */
 function poultice(card: Card, at: number): Card {
   const need = (store: string, quantity: number, has: number): Need => ({
-    store, quantity, segment: { start: at, start_value: has, rate: 0, limit: null }, gate: null, makers: [], spent: false,
+    store, quantity, segment: { start: at, start_value: has, rate: 0, limit: null }, gate: null, makers: [], spent: false, resume: false,
   });
   return {
     ...card, card: "poultice", completions: 0, cap: null, by: null, run: null, share_bp: 0, tap_s: 60, bar_total: 60 * 10_000,

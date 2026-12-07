@@ -9,4 +9,4 @@ chapter twentytwo: 7 visits on typical
   per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 5 returns, spend 407, decide 2; 8h+: 2 returns, spend 148, decide 1
   after a new card: V92 walk_ashwood decide 1 0; V94 fog_fish decide 1 0; V95 wash_meat decide 0 1; V97 keep_count decide 0 0; first 2 visits after one: 7 visits, decide 3 (0.43 a visit); every visit: 7 visits, decide 3 (0.43 a visit)
   cap loss at the end, away 8 h: charwood 100%, damp_wood 1%, dry_wood 65%, fungus 0%, roots 85%, stones 48%, windbreak 100%, wraps_sewn 100%
-  cap loss at the end, away 24 h: charwood 100%, damp_wood 1%, dry_wood 65%, fungus 0%, roots 85%, stones 48%, windbreak 100%, wraps_sewn 100%
+  cap loss at the end, away 24 h: charwood 100%, damp_wood 1%, dry_wood 64%, fungus 0%, roots 85%, stones 48%, windbreak 100%, wraps_sewn 100%

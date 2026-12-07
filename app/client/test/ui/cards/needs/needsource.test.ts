@@ -26,7 +26,7 @@ const atCount = (count: number): Condition => ({ kind: "at_least", watched: { ki
 
 function strike(gate: Condition | null, makers: string[] = [], have = 0, spent = false): Card {
   return { ...base.cards[0]!, card: "stool", blocker: { condition: { kind: "at_least", watched, value: 1 * Q, release: 1 * Q, value_of_cap: false, release_of_cap: false }, ready_at: null },
-    needs: [{ store: "stone", quantity: 1 * Q, segment: { start: 0, start_value: have * Q, rate: 0, limit: null }, gate, makers, spent }] };
+    needs: [{ store: "stone", quantity: 1 * Q, segment: { start: 0, start_value: have * Q, rate: 0, limit: null }, gate, makers, spent, resume: false }] };
 }
 
 function view(card: Card, level: number, shown: boolean): View {
@@ -45,13 +45,13 @@ function drawn(card: Card, level = 2, shown = true): { needs: CardNeeds; got: Re
 }
 
 const text = (r: { row: HTMLElement }): string => (r.row.hidden ? "(hidden)" : r.row.textContent ?? "");
-expect("a skill-level gate in the need's place", text(drawn(strike(atLevel(3)))), "Foraging level 2/3");
+expect("a skill-level gate in the need's place", text(drawn(strike(atLevel(3)))), "Foraging level 3 · have 2");
 expect("the store is not named", text(drawn(strike(atLevel(3)))).includes("Flint"), false);
-expect("drawn for a store never shown", text(drawn(strike(atLevel(3)), 2, false)), "Foraging level 2/3");
+expect("drawn for a store never shown", text(drawn(strike(atLevel(3)), 2, false)), "Foraging level 3 · have 2");
 expect("only the level it is short of marked", drawn(strike(atLevel(3))).row.querySelector(".need-have")?.textContent, "2");
-expect("a step gate: the card's completions", text(drawn(strike(atCount(2)))), "Tend the fire 1/2");
-expect("no gate: the store as have/need, nothing added", text(drawn(strike(null, ["tend"]))), "Flint 0/1");
-expect("spent: the store as have/need, none left", text(drawn(strike(null, [], 0, true))), "Flint 0/1, none left");
+expect("a step gate: the card's completions", text(drawn(strike(atCount(2)))), "Tend the fire ×2 · have 1");
+expect("no gate: the store as have/need, nothing added", text(drawn(strike(null, ["tend"]))), "Flint 1 · have 0");
+expect("spent: the store as have/need, none left", text(drawn(strike(null, [], 0, true))), "Flint 1, none left · have 0");
 expect("spent: only the number marked", drawn(strike(null, [], 0, true)).row.querySelector(".need-have")?.textContent, "0");
 expect("no gate, a store never shown: no row", text(drawn(strike(null), 2, false)), "(hidden)");
 {

@@ -168,6 +168,7 @@ site = { layer = "hearth_stones_3" }
 only_player = "magic"
 presentation = "craft"
 label_key = "c_hearth_stones"
+stage_key = "c_hearth_stones_stage"
 upside_key = "up_hearth_stones"
 work_s = 1800
 cap = 3
@@ -595,6 +596,7 @@ site = { layer = "turned_3" }
 lane = "n3"
 presentation = "craft"
 label_key = "c_n3_dig_bed"
+stage_key = "c_n3_dig_bed_stage"
 upside_key = "up_n3_dig_bed"
 work_s = 3600
 cap = 3
@@ -775,8 +777,13 @@ modifiers = [
 pot_stew = [{ lane = "n3", amount_bp = 1500 }, { lane = "n4", amount_bp = 1500 }]
 
 [text]
-l_kept_o_pair_room = "you built the second bay, and the woman kept near you at it, learning where things go. she works the quicker for it."
-l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands, and the camp rests a little easier for it."
+j_hearth_stones_first = "moved hot stones off the hearth with a doubled cloth and ringed the pot with them. nobody held one long. i held one longest, by mistake"
+j_hearth_stones_catchup = "ringed the pot with hot stones"
+j_dig_bed_first = "helped {n3} dig a bed. the ground came up in clods, and we edged it with stones, flat side out. she raked it smooth and planted nothing. i didn't ask"
+j_dig_bed_catchup = "dug a bed with {n3}"
+
+l_kept_o_pair_room = "you built the second bay. the woman stayed near you as you worked, learning where things go. she works faster for it."
+l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands. the camp rests a little easier for it."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-five routes give each line its states and the writers'
 # pick lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
@@ -806,8 +813,8 @@ action_day_6 = "Day"
 l_ridge_1 = "grey shapes sit along the ridge, facing camp."
 l_ridge_2 = "lucy looks up. nothing sits there."
 o_pair = "Who builds the woman and the old man a sleeping bay?"
-l_pair_1 = "a woman, sack slung, an old man at her elbow."
-l_pair_2 = "the old man's leg stays straight. the woman asks to share your fire."
+l_pair_1 = "a woman with a sack on her shoulder, an old man at her elbow."
+l_pair_2 = "the old man's leg won't bend. the woman asks to share your fire."
 a_pair_room = "You build it"
 a_pair_room_cost = "{d} of your time"
 a_pair_hers = "The woman builds it"
@@ -817,7 +824,7 @@ l_bay2_hers = "the woman raises the poles. the old man passes stones."
 store_bay2_mid = "clock"
 action_bay2_mid = "Bay"
 o_pair_pot = "The poles for the woman's bay, or the pot?"
-l_pair_pot_1 = "the stew has caught on the bottom. you smell it before anyone says."
+l_pair_pot_1 = "the stew is starting to burn on the bottom. you smell it before anyone says so."
 l_pair_pot_2 = "the second bay is half roofed. the woman looks at the poles, then at you."
 a_pair_pot_bay = "You finish the bay"
 a_pair_pot_bay_cost = "{pct} stew"
@@ -839,7 +846,7 @@ c_n4_watch = "Keep the fire at the gap"
 c_n4_mend = "Mend gear"
 up_n4_mend = "{pct} sturdier gear while mending"
 l_join2_1 = "lucy brings a stool. the old man sits, not looking at anyone."
-l_join2_2 = "the woman names them, {n3} and {n4}. five spoons. the pot comes back light."
+l_join2_2 = "the woman names them, {n3} and {n4}. five spoons in the pot now, and it comes back with less in it."
 action_n3_eating = "The woman's share"
 action_n4_eating = "The old man's share"
 store_pair_3h = "clock"
@@ -863,3 +870,23 @@ j_n4_first = "{n4}: old, one leg that wouldn't bend. lucy brought him a stool an
 j_n4_catchup = "{n4}, with a leg that wouldn't bend"
 j_ridge_first = "first thing, grey shapes sat in a row along the ridge, facing camp. lucy looked up too. nothing there"
 # ---------- end of lines ----------
+c_hearth_stones_stage = "stone"
+c_n3_dig_bed_stage = "row"
+
+
+[[subjects]]
+id = "s_hearth_stones"
+kind = "routine"
+source = { source_kind = "card", id = "hearth_stones" }
+mark = "soot"
+first = { keys = ["j_hearth_stones_first"] }
+catchup = { keys = ["j_hearth_stones_catchup"] }
+
+[[subjects]]
+id = "s_dig_bed"
+kind = "routine"
+source = { source_kind = "card", id = "n3_dig_bed" }
+mark = "mud"
+first = { keys = ["j_dig_bed_first"] }
+catchup = { keys = ["j_dig_bed_catchup"] }
+

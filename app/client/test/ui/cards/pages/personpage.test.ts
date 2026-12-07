@@ -101,7 +101,7 @@ const CHOP = 4;
 
 {  // a card's face reads as the Tasks page draws it: the same card, as the panel and as the page's face
   const line = ruled.ledger[0]!;
-  const need = { store: line.store, quantity: 3000, segment: line.segment, gate: null, makers: [], spent: false };
+  const need = { store: line.store, quantity: 3000, segment: line.segment, gate: null, makers: [], spent: false, resume: false };
   const hands = ruled.cards.find((c) => !dayCtx.catalog.ruled(c.card) && c.tap_s !== null);
   if (!hands) throw new Error("fixture has no hands card");
   const view: View = { ...ruled, cards: ruled.cards.map((c) => (c.card === hands.card ? { ...c, needs: [need] } : c)) };

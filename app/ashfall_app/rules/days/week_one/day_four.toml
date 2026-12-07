@@ -164,6 +164,7 @@ site = { layer = "woodshed_3" }
 only_player = "project"
 presentation = "craft"
 label_key = "c_woodshed"
+stage_key = "c_woodshed_stage"
 upside_key = "up_woodshed"
 work_s = 2400
 cap = 3
@@ -396,6 +397,11 @@ l_find_wc_20 = "find"
 l_find_cook_6 = "find"
 
 [text]
+j_fog_roofed_first = "fog all morning. the wood under the rack roof came through it dry. i didn't say the roof was my idea. it was, though"
+j_fog_roofed_catchup = "the roofed wood stayed dry in the fog"
+j_pot_hook_first = "found a pot hook on a chain in a ditch. the links still turn. hung the pot from the hook and it swung, with nothing spilled"
+j_pot_hook_catchup = "found a pot hook"
+
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-four routes give each line its states and the writers'
 # pick lands (content/team/briefs/days-four-to-seven-lines-brief.md). tests/rules/content/loading/test_day_two.py keeps this text out of any
@@ -425,14 +431,14 @@ aim_stone = "find out what the hearth's stone does."
 l_morning_5 = "first light. past the scrub, all white."
 l_fog_1 = "wood from the stack bends before it snaps."
 l_fog_roofed = "the wood under the roof is dry. you don't say whose idea the roof was."
-l_fog_open = "you wipe the wood on the drying wall dry. the drip comes back."
+l_fog_open = "the wood on the drying wall is wet. you wipe it dry, and the drip comes back."
 l_sign_1 = "half a deer on the track. you count prints and run out of fingers."
 l_sign_2 = "the same prints ring the camp. none come in."
 l_his_watch = "{n2} sits at the gap, the spear shaft across his knees."
 l_shed_1 = "posts in a row. from the track, a fence."
 l_shed_2 = "rafters lashed down, slabs lapped over them."
-l_shed_done = "lucy pulls a log from deep in the woodshed, then slides it back."
-l_stack4_1 = "{n2} lays the logs bark up. lucy turns them over."
+l_shed_done = "lucy pulls a log from deep in the woodshed, feels that it's dry, and slides it back."
+l_stack4_1 = "{n2} lays the logs bark up. lucy turns each one over, bark down."
 l_stack4_2 = "{n2} laughs. lucy leaves his last row bark up."
 l_night_5 = "the wet wood smokes. nobody moves back."
 l_b6_1 = "the coals sink to a red thread. a twig on them. nothing."
@@ -449,9 +455,27 @@ pays_find_wc_20 = "a dry birch, {pct} woodcutting speed"
 l_find_wc_20 = "you knock on a standing birch. it rings."
 pays_find_cook_6 = "a stew that keeps, {pct} cooking speed"
 l_find_cook_6 = "the spoon stands in the pot. you let go of it."
-n_day_b6 = "the fire nearly went out, and i fetched it back out of the stone. lucy sat across the fire after. i wouldn't sit near that either"
+n_day_b6 = "the fire nearly went out, and i fetched it back out of the stone. lucy sat across the fire after. i wouldn't have sat near me either"
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b6_catchup = "the fire nearly died. i brought it back with a hand on the stone"
 j_b6_late = "grey on my fingers since the stone. it wouldn't scrub off"
 j_sign_first = "half a deer left on the track. more prints than i could count, all round the camp. not one set came in"
 # ---------- end of lines ----------
+c_woodshed_stage = "part"
+
+
+[[subjects]]
+id = "s_fog_roofed"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_fog_roofed" }
+mark = "water"
+first = { keys = ["j_fog_roofed_first"] }
+catchup = { keys = ["j_fog_roofed_catchup"] }
+
+[[subjects]]
+id = "s_pot_hook"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_find_scav_19" }
+first = { keys = ["j_pot_hook_first"] }
+catchup = { keys = ["j_pot_hook_catchup"] }
+

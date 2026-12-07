@@ -75,6 +75,7 @@ export type WrittenLine = S["WrittenLine"];
 export type Visit = S["Visit"];
 export type Chapter = S["Chapter"];
 export type Figure = S["Figure"];
+export type FullSpell = S["FullSpell"];
 export type RuleChange = S["RuleChange"];
 export type QueueEntry = S["QueueEntry"];
 export type RecoveryWords = S["RecoveryWords"];

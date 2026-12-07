@@ -28,7 +28,8 @@ class LedgerLine:
     fills_at: reach_time(segment, cap) when rising or at the cap, else None. covered: some standing order's verb
     (latched or not) or the queue head's makes this store, following Outcome.starts; a dead verb covers nothing. starved: the store has run dry
     while something waits on it (work.starved; design/cards/cards.txt, "Starved line"), shown as a problem whether covered or
-    not. cap: what the store holds now, StoreDef.cap under its StoreCap modifiers (design/core/core.txt, "Store caps")."""
+    not. cap: what the store holds now, StoreDef.cap under its StoreCap modifiers (design/core/core.txt, "Store caps").
+    resumes_at: the level the nearest paused runner on this store waits for (Pause.resume_at), None while none is paused."""
 
     store: StoreId
     segment: Segment
@@ -40,6 +41,7 @@ class LedgerLine:
     covered: bool
     starved: bool
     cap: int
+    resumes_at: int | None = None
 
 
 @dataclass(frozen=True)
@@ -127,11 +129,13 @@ class Need:
     """A store the card needs: quantity is the most of what one whole completion takes of it (under its modifiers, the
     same however far the bar has run) and any AtLeast requirement on that store's value; segment is how much there is
     now, the store's own segment (locked or not). A half-done card's tap needs only the rest of its input: whether a tap
-    is ready is the blocker's to say, never the need's."""
+    is ready is the blocker's to say, never the need's. `resume` is set when the quantity is a dry Pause's resume level
+    above what the card takes: where the card starts again, not a cost."""
 
     store: StoreId
     quantity: int
     segment: Segment
+    resume: bool = False
 
 
 @dataclass(frozen=True)

@@ -15,7 +15,24 @@ chapter end      things  people keeping their own split | groups (members) | siz
   day_eighteen        4  n1 n3 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10 n11) | 5 5 | x5 x5 | spread 0%
   day_nineteen        4  n1 n3 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) | 5 4 | x5 x4 | spread 20%
   day_twenty_two      5  n1 n3 n13 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) | 5 4 | x5 x4 | spread 20%
-  day_twenty_three    6  n1 n3 n13 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) g_road(n14 n15) | 5 4 2 | x5 x4 x2 | spread 60%
-  day_twenty_five     7  n1 n3 n13 n23 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) g_road(n14 n15 n16 n17 n18 n19 n20 n21 n22) | 5 4 9 | x5 x4 x9 | spread 55%
-  prestige            7  n1 n3 n13 n23 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) g_road(n14 n15 n16 n17 n18 n19 n20 n21 n22) | 5 4 9 | x5 x4 x9 | spread 55%
-  phase_pays          7  n1 n3 n13 n23 | g_field(n2 n5 n7 n9 n12) g_hearth(n4 n6 n8 n10) g_road(n14 n15 n16 n17 n18 n19 n20 n21 n22) | 5 4 9 | x5 x4 x9 | spread 55%
+  day_twenty_three    5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10) g_road(n14 n15) | 6 4 2 | x6 x4 x2 | spread 66%
+  day_twenty_five     5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23) | 6 6 8 | x6 x6 x8 | spread 25%
+  day_twenty_seven    5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23) | 6 6 8 | x6 x6 x8 | spread 25%
+  day_twenty_nine     5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23) | 6 6 8 | x6 x6 x8 | spread 25%
+  day_thirty          5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23) | 6 6 8 | x6 x6 x8 | spread 25%
+  day_thirty_one      5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 6 6 10 | x6 x6 x10 | spread 40%
+  day_thirty_three    5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 6 6 10 | x6 x6 x10 | spread 40%
+  day_thirty_six      5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 6 6 10 | x6 x6 x10 | spread 40%
+  day_thirty_seven    5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 6 6 10 | x6 x6 x10 | spread 40%
+  day_thirty_eight    5  n1 n3 | g_field(n2 n5 n7 n9 n12 n13 n27 n28) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 8 6 10 | x8 x6 x10 | spread 40%
+  day_thirty_nine     6  n1 n3 n26 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 10 6 10 | x10 x6 x10 | spread 40%
+  day_forty_three     6  n1 n3 n26 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25) | 10 6 10 | x10 x6 x10 | spread 40%
+  day_forty_four      6  n1 n3 n26 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25 n34 n35 n36 n37) | 10 6 14 | x10 x6 x14 | spread 57%
+  day_forty_five      9  n1 n3 n26 n31 n32 n33 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n25 n34 n35 n36 n37) | 10 6 14 | x10 x6 x14 | spread 57%
+  day_forty_six       9  n1 n3 n26 n31 n32 n33 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42) | 13 6 15 | x13 x6 x15 | spread 60%
+  day_fifty          10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42) | 13 6 15 | x13 x6 x15 | spread 60%
+  day_fifty_one      10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42 n44) | 13 6 16 | x13 x6 x16 | spread 62%
+  day_fifty_two      10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40 n45 n46) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42 n44 n47 n48) | 15 6 18 | x15 x6 x18 | spread 66%
+  day_fifty_three    10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40 n45 n46) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42 n44 n47 n48) | 15 6 18 | x15 x6 x18 | spread 66%
+  prestige           10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40 n45 n46) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42 n44 n47 n48) | 15 6 18 | x15 x6 x18 | spread 66%
+  phase_pays         10  n1 n3 n26 n31 n32 n33 n43 | g_field(n2 n5 n7 n9 n12 n13 n27 n28 n29 n30 n38 n39 n40 n45 n46) g_hearth(n4 n6 n8 n10 n19 n21) g_road(n14 n15 n16 n17 n18 n20 n22 n23 n24 n34 n35 n36 n37 n41 n42 n44 n47 n48) | 15 6 18 | x15 x6 x18 | spread 66%

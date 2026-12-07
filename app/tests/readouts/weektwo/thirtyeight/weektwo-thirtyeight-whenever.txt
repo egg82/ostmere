@@ -20,12 +20,12 @@ day    line feature    chip   store   skill    card   level  total
  13      15       2       0       0       0       3       3     23
  14       6       1       0       0       0       2       0      9
  15       6       3       0       1       0       1       2     13
- 16      12       1       1       2       1      38       1     56
- 17      20       6       2       0       0      24       3     55
+ 16      12       1       1       2       1      39       1     57
+ 17      21       6       2       0       0      24       3     56
  18      12       1       0       0       0       4       2     19
  19      13       1       0       0       0       2       3     19
  20      12       2       0       0       0       3       2     19
- 21      12       2       0       0       0       7       1     22
+ 21      13       2       0       0       0       7       1     23
  22       7       2       0       0       0       1       1     11
  23      15       5       2       2       0      50       0     74
  24      10       3       0       2       0      69       1     85
@@ -37,9 +37,9 @@ day    line feature    chip   store   skill    card   level  total
  30      13       3       0       2       0      19       2     39
  31       8       5       1       0       0      53       0     67
  32      17       7       0       0       0       2       0     26
-walks below 1.0; post_stores under 1 item about 0.0 h of 14.6 h
-entrance colony_lift: 14.6 fought, 6.2 lost (42%); with its hold running 10.2 fought, 4.1 lost (40%); without 4.4 fought, 2.1 lost (47%)
-line raid_line: 14.6 fought, 5.5 lost (37%); with laid_up shown 8.2 fought, 3.2 lost (39%); without 6.4 fought, 2.3 lost (35%); no cure rule
-whenever: tracker -> n13, smith -> none
+walks below 1.0; post_stores under 1 item about 0.0 h of 14.7 h
+entrance colony_lift: 14.7 fought, 6.2 lost (42%); with its hold running 10.2 fought, 4.1 lost (40%); without 4.5 fought, 2.1 lost (47%)
+line raid_line: 14.7 fought, 4.9 lost (34%); with laid_up shown 8.2 fought, 2.9 lost (35%); without 6.4 fought, 2.0 lost (32%); no cure rule
+whenever: tracker -> n3, smith -> none
 whenever jump_pack: 1 casts chained, lengths [4]
-whenever jump_colony: 1 casts chained, lengths [1]
+whenever jump_colony: 1 casts chained, lengths [3]
