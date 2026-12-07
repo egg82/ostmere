@@ -67,8 +67,8 @@ function walk(r: ReturnType<typeof rig>, replacement: string | null): void {
     fakeDocument.querySelector(`.editor .add-card[data-card="${replacement}"]`)?.dispatchEvent(new FakeEvent("click", { detail: 0 }));   // a key's tap: it joins
     r.frame();
   }
-  expect("then the ✕ on the done card", r.note(), text("ui.lesson.stopped_drop", { card: done }));
-  expect("the control it points at is that card's ✕", r.screen.root.querySelectorAll(".editor .editor-entry.struck .entry-remove").length, 1);
+  expect("then the Remove on the done card", r.note(), text("ui.lesson.stopped_drop", { card: done }));
+  expect("the control it points at is that card's Remove", r.screen.root.querySelectorAll(".editor .editor-entry.struck .entry-remove").length, 1);
   r.tap(".editor .editor-entry.struck .entry-remove");
   r.frame();
   expect("then Save", r.note(), text("ui.lesson.stopped_save"));
