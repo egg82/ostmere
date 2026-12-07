@@ -283,7 +283,7 @@ const text: Record<string, string> = {
   "ui.lesson.stopped_edit": "{card} is done, so this mix stopped. Open Edit.", "ui.lesson.stopped_edit_with": "{card} is done, so this mix stopped. {task} takes its place. Open Edit.", "ui.lesson.stopped_add": "Tap + {task} to add it.", "ui.lesson.stopped_drop": "Tap ✕ to take {card} out.", "ui.lesson.stopped_save": "Save, and the mix runs again.",
   "ui.lesson.switch_mixes": "{build} needs {store}. Your {mix} mix makes it. Open Mixes.", "ui.lesson.switch_run": "Tap {mix} to run it.",
   "ui.lesson.switch_edit": "{build} needs {store}. {task} makes it. Open Edit to add it to this mix.", "ui.lesson.switch_save": "Save, and the mix makes {store}.",
-  "ui.lesson.cap_soon": "{store} fills soon. Anything more your hands make past the top is lost.",
+  "ui.lesson.cap_soon": "{store} will be full in a few hours. After that, anything more your hands make is lost. A rule can switch them to something else.",
   "ui.lesson.wait_new": "something new opens when this runs out. you needn't wait for it.",
   "ui.lesson.wait_later": "further on: later, once the camp has grown.",
   "ui.lesson.tired": "the day wears you down, awake or away, and faster on an empty belly. rest brings you back.",
