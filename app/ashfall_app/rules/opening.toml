@@ -748,6 +748,13 @@ l_dusk_1 = "story"
 l_dusk_2 = "story"
 
 [text]
+j_coat_first = "found a book inside my coat, the first pages torn out at the stitching. a stub of charcoal was wrapped in with it. i don't remember putting either there"
+j_coat_catchup = "found this book in my coat"
+j_coat_late = "the charcoal was worn to a stub before i ever wrote with it"
+j_knap_first = "split a flint for an edge. it broke wrong and cut two of my fingers open. wiping the blood off, i found a mark inside my wrist, old and neater than any scar. i don't know how i got it"
+j_knap_catchup = "cut my fingers on a flint"
+j_knap_late = "with the flint edge, a birch came down in four strokes. i counted"
+
 end_title = "As far as it goes"
 end_1 = "The camp goes on while you're away."
 end_2 = "What comes next is still being written."
@@ -992,10 +999,14 @@ feature_book = "book"
 "ui.order.remove" = "Remove"
 "ui.chip.kept" = "Bonuses · {n}"
 "ui.close" = "Close"
-"ui.card.needs" = "{store} {have}/{n}"
-"ui.card.needs_spent" = "{store} {have}/{n}, none left"
-"ui.card.needs_skill" = "{skill} level {have}/{n}"
-"ui.card.needs_step" = "{card} {have}/{n}"
+"ui.card.needs" = "{store} {n}"
+"ui.card.needs_spent" = "{store} {n}, none left"
+"ui.card.needs_skill" = "{skill} level {n}"
+"ui.card.needs_step" = "{card} ×{n}"
+"ui.card.have" = " · have {have}"
+"ui.card.resume" = "{store} starts again at {n}"
+"ui.rate.camp" = "how fast the camp grows toward its next level"
+"ui.card.per_stage" = "Each stage · {n} to go"
 "ui.card.reach" = "{store} {have}, next reach at {n}"
 "ui.card.opens" = "Opens {when}"
 "ui.card.opens_in" = "Opens in {d}"
@@ -1160,7 +1171,7 @@ feature_book = "book"
 "ui.lesson.stopped_edit" = "{card} is done, so this mix stopped. Open Edit."
 "ui.lesson.stopped_edit_with" = "{card} is done, so this mix stopped. {task} takes its place. Open Edit."
 "ui.lesson.stopped_add" = "Tap + {task} to add it."
-"ui.lesson.stopped_drop" = "Tap ✕ to take {card} out."
+"ui.lesson.stopped_drop" = "Tap Remove to take {card} out."
 "ui.lesson.stopped_save" = "Save, and the mix runs again."
 "ui.lesson.switch_mixes" = "{build} needs {store}. Your {mix} mix makes it. Open Mixes."
 "ui.lesson.switch_run" = "Tap {mix} to run it."
@@ -1415,3 +1426,22 @@ n_day_b2 = "fire, by my own hand. the first thing i've made, that i know of"
 # The journal's slots (docs/design/journal.md, "The content's side").
 j_b2_catchup = "got a fire lit"
 j_b2_late = "forgot to write yesterday: the stones round the fire are all cut stone. somebody squared them once"
+
+
+[[subjects]]
+id = "s_coat"
+kind = "routine"
+source = { source_kind = "card", id = "search_coat" }
+first = { keys = ["j_coat_first"] }
+catchup = { keys = ["j_coat_catchup"] }
+late = { keys = ["j_coat_late"] }
+
+[[subjects]]
+id = "s_knap"
+kind = "routine"
+source = { source_kind = "card", id = "knap_edge" }
+mark = "blood"
+first = { keys = ["j_knap_first"] }
+catchup = { keys = ["j_knap_catchup"] }
+late = { keys = ["j_knap_late"] }
+

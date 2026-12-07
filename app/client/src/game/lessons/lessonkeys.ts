@@ -49,7 +49,7 @@ export const LESSON_KEYS = {
   lessonStoppedEdit: "ui.lesson.stopped_edit",   // "{card}": the done card the greyed mix holds; points at Edit
   lessonStoppedEditWith: "ui.lesson.stopped_edit_with",   // "{card} {task}": the done card, and the one that takes its place
   lessonStoppedAdd: "ui.lesson.stopped_add",   // "{task}": the editor's add button for it
-  lessonStoppedDrop: "ui.lesson.stopped_drop",   // "{card}": the editor's ✕ on that card
+  lessonStoppedDrop: "ui.lesson.stopped_drop",   // "{card}": the editor's Remove on that card
   lessonStoppedSave: "ui.lesson.stopped_save",
   lessonSwitchMixes: "ui.lesson.switch_mixes",   // "{build} {store} {mix}": the build's wait, the mix that makes it; points at the way to the list
   lessonSwitchRun: "ui.lesson.switch_run",   // "{mix}": its Run in the list

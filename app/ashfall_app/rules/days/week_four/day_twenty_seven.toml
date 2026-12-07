@@ -192,6 +192,14 @@ l_i13_2 = "story"
 l_i13_3 = "story"
 
 [text]
+j_book_2_first = "{n13} walked to the end of the road this morning and stood there. came back and wrote in the book standing up, fast"
+j_book_2_catchup = "{n13} went to the end of the road"
+j_book_3_first = "{n13} wrote in their book by the pot, watching {n3} work the whole time"
+j_book_3_catchup = "{n13} wrote by the pot"
+j_board_first = "the bedesman read the board by the fire with one finger. at the second mark they said {n11}'s name. at the first they asked lucy. she said the first man had a cough when he died. it's more than i knew about him"
+j_board_catchup = "the bedesman read the board"
+j_far_snares_first = "walked out to the far snares. two caught, both grey with ash. barely worth the walk"
+j_far_snares_catchup = "checked the far snares"
 j_names_given_first = "the bedesman went round every door asking who we'd lost and what they were called. i had nobody to give"
 j_names_given_catchup = "the bedesman asked everyone for the names of their dead"
 j_names_given_late = "the newcomers counted theirs on their fingers. lucy started on hers and stopped"
@@ -242,4 +250,34 @@ source = { source_kind = "trigger", id = "t_i13" }
 first = { keys = ["j_i13_first"] }
 catchup = { keys = ["j_i13_catchup"] }
 late = { keys = ["j_i13_late"] }
+
+
+
+[[subjects]]
+id = "s_book_2"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_2" }
+first = { keys = ["j_book_2_first"] }
+catchup = { keys = ["j_book_2_catchup"] }
+
+[[subjects]]
+id = "s_book_3"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_3" }
+first = { keys = ["j_book_3_first"] }
+catchup = { keys = ["j_book_3_catchup"] }
+
+[[subjects]]
+id = "s_board"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_board" }
+first = { keys = ["j_board_first"] }
+catchup = { keys = ["j_board_catchup"] }
+
+[[subjects]]
+id = "s_far_snares"
+kind = "routine"
+source = { source_kind = "card", id = "far_snares" }
+first = { keys = ["j_far_snares_first"] }
+catchup = { keys = ["j_far_snares_catchup"] }
 

@@ -900,6 +900,10 @@ pot_stew = [{ lane = "n8", amount_bp = 1500 }, { lane = "n9", amount_bp = 1500 }
 pot_fungus_stew = [{ lane = "n8", amount_bp = 1000 }, { lane = "n9", amount_bp = 1000 }, { lane = "n10", amount_bp = 1000 }, { lane = "n11", amount_bp = 1000 }, { lane = "n12", amount_bp = 1000 }]
 
 [text]
+j_first_working_first = "one hand on the camp stone, the other flat on a frozen bed. the frost went off the bed like breath off glass, and the hand on the bed came up grey. i don't know what i did. it worked"
+j_first_working_catchup = "cleared the frost off a bed with my hands"
+j_pot_out_first = "{n3} counted heads against the pot and served herself last. the ladle came up empty. she sat down with the empty bowl as if it were full"
+
 l_kept_o_choir_beds = "the three you put to the beds are out working before light now. the camp wakes to the sound and rests a little easier."
 l_kept_o_choir_road = "the three on the road have worn a path out to the road's head. the walk is shorter for it, and your hands go quicker."
 l_kept_o_cutter_beds = "{n12} has found her rhythm at the beds. she keeps the food coming, and the camp rests easier for it."
@@ -986,3 +990,19 @@ j_n11_first = "{n11} came in on the old road with an axe. says he cut roads once
 j_n11_catchup = "a man came in on the old road with an axe"
 j_n12_first = "{n12}, {n11}'s sister. hardly a word out of her"
 j_n12_catchup = "met {n12}, {n11}'s sister"
+
+
+[[subjects]]
+id = "s_first_working"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_first_working" }
+mark = "water"
+first = { keys = ["j_first_working_first"] }
+catchup = { keys = ["j_first_working_catchup"] }
+
+[[subjects]]
+id = "s_pot_out"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pot_out" }
+first = { keys = ["j_pot_out_first"] }
+

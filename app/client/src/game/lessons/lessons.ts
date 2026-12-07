@@ -29,6 +29,8 @@ export interface LessonStep {
   unlessDone?: string;
   /** The step is left out for a subject it does not apply to (a swap the fix has none of). */
   leftOut?: (s: Subject) => boolean;
+  /** A tap on this step's control ends the whole lesson, whichever steps before it were skipped: they have done the act. */
+  closes?: true;
   /** What the note must not cover besides the target: a selector, such as the numbers a step's line refers to. */
   clear?: string;
 }
@@ -118,10 +120,8 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: CAP_RULE,
-    // the first full store the hands fill, or that the running mix fills within hours (game/hands/caphint.ts; ui/ledger/ledger.ts marks
-    // its line), once writing rules is open (the Rules tab is drawn then, with its New rule): walked on the Rules tab's own New rule
-    // with nothing filled in; what the hands do instead is the player's pick, so that step points at the whole row. A save that
-    // already has a cap rule (on any store) has done what this teaches
+    // a store the hands fill, now or within hours (game/hands/caphint.ts), once the Rules tab is drawn: walked on its own New rule, the
+    // hands' pick pointing at the whole row; a save with a cap rule on any store has done what this teaches
     may: (view, keeps) => keeps.ruleSeen() && rulesTabDrawn(view, true) && !anyReachesRule(view),
     trigger: `[data-teach="cap-line"]`,
     steps: [
@@ -133,7 +133,7 @@ export const LESSONS: readonly Lesson[] = [
       { target: () => `.cond .cond-fold`, line: (c) => c.text.get(UI.lessonCapLevels), ends: "touch" },
       { target: () => `.cond .cond-test[data-test="reaches"]`, line: (c, s) => c.text.fill(UI.lessonCapReaches, { store: c.storeLabel(s["store"] ?? "") }), ends: "touch", clear: ".cond .cond-steppers" },
       { target: () => `.cond .cond-mixes`, line: (c) => c.text.get(UI.lessonCapDo), ends: "touch" },
-      { target: () => `.cond-actions .primary`, line: (c) => c.text.get(UI.lessonRuleAdd), ends: "touch" },
+      { target: () => `.cond-actions .primary`, line: (c) => c.text.get(UI.lessonRuleAdd), ends: "touch", closes: true },
     ],
   },
   SIDE_LESSON,

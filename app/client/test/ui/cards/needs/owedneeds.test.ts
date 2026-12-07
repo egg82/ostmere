@@ -22,7 +22,7 @@ if (shelterInput <= 0) throw new Error("the fixture's shelter takes no wood");
 
 /** shelter's wood row with `held` wood items in the store (a spent store), `done` of the completion's work behind it. */
 function row(held: number, done: number): { text: string; short: boolean } {
-  const need = { store: "wood", quantity: shelterInput, segment: { start: 0, start_value: held, rate: 0, limit: null }, gate: null, makers: [], spent: true };
+  const need = { store: "wood", quantity: shelterInput, segment: { start: 0, start_value: held, rate: 0, limit: null }, gate: null, makers: [], spent: true, resume: false };
   const card: Card = { ...base.cards[0]!, card: "shelter", run: null, by: null, blocker: { condition: { kind: "at_least", watched: { kind: "store_value", store: "wood" }, value: shelterInput, release: shelterInput, value_of_cap: false, release_of_cap: false }, ready_at: null },
     bar: { start: 0, start_value: Math.round(done * 1000), rate: 0, limit: null }, bar_total: 1000, needs: [need] };
   const view: View = { ...base, cards: [card], completed: [] };
@@ -39,7 +39,7 @@ expect("at the start of a completion, half the input in stock is short and spent
 const paid = row(half, 0.5);
 expect("half-way, the half in stock is all it owes: not short", paid.short, false);
 expect("and not marked spent", paid.text.includes("none left"), false);
-expect("it reads against the rest it owes", paid.text.endsWith(`/${Math.ceil(half / Q)}`), true);
+expect("it reads against the rest it owes", paid.text.endsWith(` ${Math.ceil(half / Q)}`), true);
 const short = row(half / 2, 0.5);
 expect("half-way with less than the rest in stock: still short and spent", [short.short, short.text.includes("none left")], [true, true]);
 console.log("owedneeds ok");

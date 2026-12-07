@@ -9,7 +9,7 @@ import { shownLevel } from "../skills/prestige";
 import { UI } from "../page/text";
 import { clockWords } from "../condition/timewords";
 
-/** How a card's face draws a store need: by its gate, as have/need (a store shown or a tally), as when it opens (a clock with a part of the day), or not at all (any other
+/** How a card's face draws a store need: by its gate, as what it takes (a store shown or a tally), as when it opens (a clock with a part of the day), or not at all (any other
  * store the player has never been shown). */
 export type NeedKind = "gate" | "store" | "when" | "unseen";
 
@@ -33,9 +33,9 @@ export function owed(catalog: Catalog, card: Card, need: Need, t: number): Need 
   return { ...need, quantity, spent: need.spent && sample(need.segment, t) < quantity };
 }
 
-/** A store need as have/need. */
-export function storeWords(catalog: Catalog, need: Need, have: number | string): string {
-  return catalog.format.need(catalog.storeTitle(need.store), have, need.quantity, need.spent);
+/** A store need, what it takes first, with `have` after it when given (null: not short, so not said). */
+export function storeWords(catalog: Catalog, need: Need, have: number | string | null): string {
+  return catalog.format.need(catalog.storeTitle(need.store), have, need.quantity, need.spent, need.resume);
 }
 
 /** A need on a clock with a part of the day: when the card opens. */
@@ -44,12 +44,12 @@ export function opensWords(catalog: Catalog, need: Need): string {
 }
 
 /** A skill-level need. */
-export function skillWords(catalog: Catalog, skill: string, have: number | string, level: number): string {
+export function skillWords(catalog: Catalog, skill: string, have: number | string | null, level: number): string {
   return catalog.format.needSkill(catalog.skillLabel(skill), have, level);
 }
 
 /** A step need: another card's completions. */
-export function stepWords(catalog: Catalog, card: string, have: number | string, count: number): string {
+export function stepWords(catalog: Catalog, card: string, have: number | string | null, count: number): string {
   return catalog.format.needStep(catalog.cardLabel(card), have, count);
 }
 

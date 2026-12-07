@@ -25,7 +25,7 @@ function mounted(root: HTMLElement): FakeEl {
 
 const base = dayTwoStep("ruled", 100).view;
 const line = base.ledger[0]!;
-const need = { store: line.store, quantity: 3000, segment: line.segment, gate: null, makers: [], spent: false };   // authored: the fixture's lane cards take nothing
+const need = { store: line.store, quantity: 3000, segment: line.segment, gate: null, makers: [], spent: false, resume: false };   // authored: the fixture's lane cards take nothing
 const ruled: View = { ...base, cards: base.cards.map((c) => (c.card === "chop" ? { ...c, needs: [need] } : c)) };
 const laneCards = ruled.cards.filter((c) => c.card === "chop" || c.card === "haul");
 

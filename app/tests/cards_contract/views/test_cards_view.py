@@ -3,9 +3,11 @@ in rules order and View.completed the rest; lanes show HANDS always and another 
 blocker is its first unmet precondition (the rest of the current completion's inputs, in declaration order, then
 requires) with ready_at off the current segments, the time the card is ready; needs are one whole completion's, each store once at the larger
 quantity; tap_s is the rest of the current completion at the current speed."""
+from dataclasses import replace
+
 from ashfall_app.engine import (
     BP, HANDS, ActionId, AfterTime, Amount, AtLeast, Blocker, CardDef, CardId, CompletedCard, Flow, FlowKind, LaneBar,
-    LaneSpeed, Need, Outcome, RateRef, StandingDef, StoreDef, StoreId, StoreValue, TriggerDef, TriggerId, Unlock,
+    LaneSpeed, Need, Outcome, Pause, RateRef, StandingDef, StoreDef, StoreId, StoreValue, TriggerDef, TriggerId, Unlock,
     UnlockKind, WorkRef, advance, new_save, segment, view,
 )
 from ashfall_app.engine.loop import work as engine_work
@@ -204,3 +206,14 @@ def test_with_no_opening_the_view_reports_every_card_unlocked():
     for c in (C, C2, D, CP, CH, RK):
         assert Unlock(UnlockKind.CARD, c) in got
     assert Unlock(UnlockKind.ACTION, GEN) in got
+
+
+def test_a_dry_pauses_resume_level_above_the_cost_is_marked_a_resume_not_a_cost():
+    """view.Need.resume: a card paused dry needs its store back at the resume level before a tap, which the need's
+    quantity carries; when that is above what one completion takes, the need is marked so the face reads it as where the
+    card starts again. At or below the cost it is the cost, unmarked."""
+    r = world(x0=0)
+    s = new_save(r)
+    for resume_at, marked in ((5 * Q, True), (Q, False)):
+        paused = replace(s, pauses=(Pause(CH, X, resume_at),))
+        assert view_of(paused, r, CH).needs == (Need(X, max(Q, resume_at), segment(paused, r, X), marked),)

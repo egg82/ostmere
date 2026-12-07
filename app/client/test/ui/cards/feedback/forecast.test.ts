@@ -94,7 +94,7 @@ const nightCard: Card = {
   card: "look", completions: 0, cap: 1, bar: { start: AT, start_value: 0, rate: 0, limit: null }, bar_total: 5, by: null,
   completes_at: null, share_bp: 0, run: null, cuts_in: false, spent_store: null, full_store: null, held_by: null, gained: [], crew: null, tap_s: 5, speed: 1,
   blocker: { condition: { kind: "at_least", watched: { kind: "store_value", store: "night" }, value: 20 * Q, release: 20 * Q, value_of_cap: false, release_of_cap: false }, ready_at: AT + 900 },
-  needs: [{ store: "night", quantity: 20 * Q, segment: { start: AT, start_value: 3 * Q, rate: 1, limit: 20 * Q }, gate: null, makers: [], spent: false }],
+  needs: [{ store: "night", quantity: 20 * Q, segment: { start: AT, start_value: 3 * Q, rate: 1, limit: 20 * Q }, gate: null, makers: [], spent: false, resume: false }],
 };
 const withNight = { ...ended, cards: [...ended.cards, nightCard] };
 expect("waits on an unseen store", waitsOnUnseen(withNight, nightCard), true);

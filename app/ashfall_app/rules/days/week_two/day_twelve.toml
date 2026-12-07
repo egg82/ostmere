@@ -846,6 +846,15 @@ l_camp_15 = "level"
 l_camp_16 = "level"
 
 [text]
+j_bear_sign_first = "something ate the fungus off a dead birch and left claw marks higher than i can reach. we eat that fungus too"
+j_lamps_first = "poured bear fat into split stakes for lamps. it went cloudy as it cooled. set them in a row to harden, away from the rats"
+j_lamps_again_1 = "lamps on the gate posts, lit. from outside, the gate looks like somewhere now"
+j_lamps_again_2 = "more lamps. the fat smell is in everyone's hair"
+j_lamps_catchup = "made tallow lamps"
+j_s4_first = "the wind dropped all at once and the ash came down lighter. when we looked up, the grey wolf was gone from the edge of the light. no prints where it sat. the ash there was smooth"
+j_s4_catchup = "the sitting wolf went, and left no prints"
+j_s4_late = "everybody was by the coals when the wolf went. only the guard stayed at the gap"
+
 l_echo_o_spoil_stones = "the sieved earth lies in loose heaps by the wall, and the wind cuts between them."
 l_echo_o_shaft_plain = "the plain shaft bends when it strikes, and less comes home to smoke."
 l_echo_o_wet_pave = "the damp has come back into the dug-out corner, and sleep there is poor."
@@ -991,3 +1000,29 @@ j_dig_again_2 = "back at the dig. it took more stakes than i'd thought"
 j_dig_catchup = "dug at the ruin"
 j_sitter_first = "a grey wolf sat at the edge of the light, facing the fire. the guard didn't move. it didn't either"
 # ---------- end of lines ----------
+
+
+[[subjects]]
+id = "s_bear_sign"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_bear_sign" }
+mark = "mud"
+first = { keys = ["j_bear_sign_first"] }
+
+[[subjects]]
+id = "s_lamps"
+kind = "routine"
+source = { source_kind = "card", id = "tallow_lamps" }
+mark = "soot"
+first = { keys = ["j_lamps_first"] }
+repeat = { keys = ["j_lamps_again_1", "j_lamps_again_2"] }
+catchup = { keys = ["j_lamps_catchup"] }
+
+[[subjects]]
+id = "s_s4"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_s4" }
+first = { keys = ["j_s4_first"] }
+catchup = { keys = ["j_s4_catchup"] }
+late = { keys = ["j_s4_late"] }
+
