@@ -116,7 +116,11 @@ export class MixSelector {
     });
     const nets = r.nets.filter((n) => n.per_hour !== 0).map((n) => `${catalog.storeLabel(n.store)} ${format.perMinute(n.per_hour)}`);
     const out = [...lines];
-    if (nets.length > 0) out.push(el("div", "goal-binds mix-nets", text.fill(UI.mixNets, { n: nets.join(", ") })));
+    if (nets.length > 0) {
+      const line = el("div", "goal-binds mix-nets", text.fill(UI.mixNets, { n: nets.join(", ") }));
+      if (r.nets.some((n) => n.per_hour !== 0 && n.store === catalog.campStore)) line.title = text.get(UI.campRate);   // camp progress: say what the number is
+      out.push(line);
+    }
     if (r.runs_out_at !== null) out.push(el("div", "goal-binds", format.runs(r.runs_out_at, at)));
     const box = el("div", "mix-numbers");
     box.append(...out);

@@ -90,7 +90,8 @@ def _need(card: str, n: e.Need, sources: Mapping[tuple[str, str], Source]) -> w.
     src = sources.get((card, str(n.store)))
     return w.Need(store=n.store, quantity=n.quantity, segment=segment(n.segment),
                   gate=None if src is None or src.gate is None else condition(src.gate),
-                  makers=[] if src is None else list(src.makers), spent=src is not None and src.spent)
+                  makers=[] if src is None else list(src.makers), spent=src is not None and src.spent,
+                  resume=n.resume)
 
 
 def _cards(cards: Iterable[e.CardView], sources: Mapping[tuple[str, str], Source]) -> list[w.Card]:

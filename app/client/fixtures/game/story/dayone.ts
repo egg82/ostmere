@@ -31,7 +31,7 @@ function short(at: number, id: string, store: string, need: number, have: number
   const watched = { kind: "store_value" as const, store };
   return card(at, id, {
     blocker: { condition: { kind: "at_least", watched, value: need * Q, release: need * Q, value_of_cap: false, release_of_cap: false }, ready_at: readyAt },
-    needs: [{ store, quantity: need * Q, segment: { start: at, start_value: have * Q, rate: readyAt === null ? 0 : Math.ceil(((need - have) * Q) / (readyAt - at)), limit: null }, gate: null, makers: [], spent: false }],
+    needs: [{ store, quantity: need * Q, segment: { start: at, start_value: have * Q, rate: readyAt === null ? 0 : Math.ceil(((need - have) * Q) / (readyAt - at)), limit: null }, gate: null, makers: [], spent: false, resume: false }],
     ...over,
   });
 }
@@ -62,7 +62,7 @@ function rising(at: number, view: View): View {
     ledger: [...view.ledger, line(at, "catch", 2, 3, 6), line(at, "smoked", 2, 0, 12), line(at, "roots", 6, 0, 24)],
     lanes: [...view.lanes, { lane: "smoke", running_card: null, completes_at: null, order: null, own_split: null }],
     cards: [...view.cards, card(at, "smoke_catch", { cap: null }), card(at, "smoke_roots", { cap: null }),
-      short(at, "take_stock", "smoked", 6, 2, null, { needs: [{ store: "smoked", quantity: 6 * Q, segment: still(at, 2 * Q), gate: null, makers: ["smoke_catch", "smoke_roots"], spent: false }, { store: "roots", quantity: 15 * Q, segment: still(at, 6 * Q), gate: null, makers: [], spent: false }] })],
+      short(at, "take_stock", "smoked", 6, 2, null, { needs: [{ store: "smoked", quantity: 6 * Q, segment: still(at, 2 * Q), gate: null, makers: ["smoke_catch", "smoke_roots"], spent: false, resume: false }, { store: "roots", quantity: 15 * Q, segment: still(at, 6 * Q), gate: null, makers: [], spent: false, resume: false }] })],
     unlocked: [...view.unlocked, { category: "card", id: "smoke_catch" }, { category: "card", id: "smoke_roots" }, { category: "store", id: "catch" },
       { category: "store", id: "smoked" }, { category: "store", id: "roots" }, feature("morning")],   // the ledger lists only unlocked stores
   };
