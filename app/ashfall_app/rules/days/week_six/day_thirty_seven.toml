@@ -739,6 +739,22 @@ l_colony_link_2 = "fight"
 l_colony_link_next = "fight"
 
 [text]
+j_x4_first = "pale woodlice down the seam, big as cats, every one turned toward the lamp. a walker put the lamp out and they went over both boots anyway. so it isn't the light they want"
+j_x6_first = "bare footprints in the mud below, going down, big and small. a smell of fish cooking from further down"
+j_x7_first = "down a gallery a voice saying name after name. the walkers counted past forty and came up"
+j_x7_catchup = "heard names said down a gallery"
+j_deer_back_first = "the deer herd came back. last time's young are grown"
+j_deer_back_catchup = "the deer came back"
+j_x5_first = "crawlers came up the chains toward the lamps. the crew threw the lamps down the shaft, and a sack after them"
+j_far_steam_first = "from the hilltop, steam over a second vent"
+j_far_steam_catchup = "saw steam over a second vent"
+j_lift_bell_first = "hung a bell on the lift. it rang once and the crew looked up"
+j_lift_bell_catchup = "hung the lift bell"
+j_pit_cover_first = "boarded the shaft over. steam came up round the edges"
+j_pit_cover_catchup = "boarded over the shaft"
+j_book_12_first = "{n13} came up from the stream with a full bucket before anyone sent them"
+j_book_12_catchup = "{n13} fetched water"
+
 store_r3_clock = "hours below"
 action_r3_clock = "Hours below"
 store_seam_trips = "walks below"
@@ -842,3 +858,66 @@ n_day_b27 = "the people under the hill say names down a crack. i asked whose tha
 j_b27_catchup = "the people under the hill were met"
 j_b27_late = "people live under the hill, by a hot spring"
 l_book_12 = "{n13}'s book: i learned the way to the water today. i did not need to."
+
+
+[[subjects]]
+id = "s_x4"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x4" }
+first = { keys = ["j_x4_first"] }
+
+[[subjects]]
+id = "s_x6"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x6" }
+mark = "mud"
+first = { keys = ["j_x6_first"] }
+
+[[subjects]]
+id = "s_x7"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_x7" }
+first = { keys = ["j_x7_first"] }
+catchup = { keys = ["j_x7_catchup"] }
+
+[[subjects]]
+id = "s_deer_back"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_deer_back" }
+first = { keys = ["j_deer_back_first"] }
+catchup = { keys = ["j_deer_back_catchup"] }
+
+[[subjects]]
+id = "s_x5"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_x5" }
+first = { keys = ["j_x5_first"] }
+
+[[subjects]]
+id = "s_far_steam"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_find_way_20" }
+first = { keys = ["j_far_steam_first"] }
+catchup = { keys = ["j_far_steam_catchup"] }
+
+[[subjects]]
+id = "s_lift_bell"
+kind = "routine"
+source = { source_kind = "card", id = "lift_bell" }
+first = { keys = ["j_lift_bell_first"] }
+catchup = { keys = ["j_lift_bell_catchup"] }
+
+[[subjects]]
+id = "s_pit_cover"
+kind = "routine"
+source = { source_kind = "card", id = "pit_cover" }
+first = { keys = ["j_pit_cover_first"] }
+catchup = { keys = ["j_pit_cover_catchup"] }
+
+[[subjects]]
+id = "s_book_12"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_12" }
+first = { keys = ["j_book_12_first"] }
+catchup = { keys = ["j_book_12_catchup"] }
+

@@ -623,6 +623,22 @@ l_book_5 = "story"
 l_book_6 = "story"
 
 [text]
+j_y4_first = "a cart didn't come in. the tracker found it on the track at the trees with the load gone"
+j_y4_catchup = "lost a cart's load at the trees"
+j_y4_late = "the cart's four pins were laid in a row in the ash by the wheel, like tools put down"
+j_line_walked_first = "the tracker walked the track ahead of the carts and came back at dusk. told lucy where the cats crossed, and how many"
+j_line_walked_catchup = "the tracker walked the track ahead of the carts"
+j_moths_first = "moths over the fungus at the post, hundreds, each as wide as two hands. couldn't hear my own feet for the wings. wing dust on everyone's sleeves"
+j_elk_words_first = "a dead elk walked onto the warm patch by the post and stopped there. the crew burned it where it stood. {n4} went out to say the words"
+j_elk_words_catchup = "burned a dead elk at the post"
+j_pack_yard_first = "wolves came past the watch fire into the yard in the dark and sat down facing the hall door. nobody went out. prints from wall to wall by morning"
+j_hair_warm_first = "dried a hank of combed wolf hair over the coals. the heat went into it all at once, and came back out into my hand. stone never takes it like that"
+j_hair_warm_catchup = "the heat went into wolf hair"
+j_book_5_first = "{n13} hummed over the pot half the morning. three notes and a fall"
+j_book_5_catchup = "{n13} hummed at the pot"
+j_book_6_first = "{n13} sat at the edge of the light after supper with the book shut on their knee, and watched the fire a long time"
+j_book_6_catchup = "{n13} sat apart after supper"
+
 store_track_left = "the drifting season"
 store_line_clock = "hours of the line"
 store_line_walks = "walks ahead of the carts"
@@ -701,3 +717,64 @@ j_b23_catchup = "the pack came into the yard and went again, all of them"
 j_b23_late = "the pack keeps off the yard now"
 l_book_5 = "{n13}'s book: a man played. i knew it."
 l_book_6 = "{n13}'s book: nobody here plays anything."
+
+
+[[subjects]]
+id = "s_y4"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y4" }
+mark = "mud"
+first = { keys = ["j_y4_first"] }
+catchup = { keys = ["j_y4_catchup"] }
+late = { keys = ["j_y4_late"] }
+
+[[subjects]]
+id = "s_line_walked"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_line_walked" }
+mark = "mud"
+first = { keys = ["j_line_walked_first"] }
+catchup = { keys = ["j_line_walked_catchup"] }
+
+[[subjects]]
+id = "s_moths"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_moths" }
+first = { keys = ["j_moths_first"] }
+
+[[subjects]]
+id = "s_elk_words"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_elk_words" }
+mark = "soot"
+first = { keys = ["j_elk_words_first"] }
+catchup = { keys = ["j_elk_words_catchup"] }
+
+[[subjects]]
+id = "s_pack_yard"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_pack_yard" }
+mark = "mud"
+first = { keys = ["j_pack_yard_first"] }
+
+[[subjects]]
+id = "s_hair_warm"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_hair_warm" }
+first = { keys = ["j_hair_warm_first"] }
+catchup = { keys = ["j_hair_warm_catchup"] }
+
+[[subjects]]
+id = "s_book_5"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_5" }
+first = { keys = ["j_book_5_first"] }
+catchup = { keys = ["j_book_5_catchup"] }
+
+[[subjects]]
+id = "s_book_6"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_6" }
+first = { keys = ["j_book_6_first"] }
+catchup = { keys = ["j_book_6_catchup"] }
+
