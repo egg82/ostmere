@@ -202,6 +202,13 @@ l_i13_2 = "story"
 l_i13_3 = "story"
 
 [text]
+j_names_given_first = "the bedesman went round every door asking who we'd lost and what they were called. i had nobody to give"
+j_names_given_catchup = "the bedesman asked everyone for the names of their dead"
+j_names_given_late = "the newcomers counted theirs on their fingers. lucy started on hers and stopped"
+j_i13_first = "after supper the bedesman stood and said every name they'd been given. {n11}'s name came back off the valley, twice"
+j_i13_catchup = "the bedesman said the names of the dead at the fire"
+j_i13_late = "after the last name the bedesman left a quiet about as long as a name, then sat down"
+
 store_bede_clock = "clock"
 action_bede_clock = "Clock"
 l_board_1 = "by the fire, the bedesman reads the marks on the board with one finger."
@@ -229,3 +236,21 @@ aim_names = "hear the names the town can give."
 l_book_2 = "{n13}'s book: i came here this morning. the road is already gone."
 l_book_3 = "{n13}'s book: the woman with the pot gave me a name. i don't know why."
 place_far_snares = "The far snares"
+
+
+[[subjects]]
+id = "s_names_given"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_names_given" }
+first = { keys = ["j_names_given_first"] }
+catchup = { keys = ["j_names_given_catchup"] }
+late = { keys = ["j_names_given_late"] }
+
+[[subjects]]
+id = "s_i13"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_i13" }
+first = { keys = ["j_i13_first"] }
+catchup = { keys = ["j_i13_catchup"] }
+late = { keys = ["j_i13_late"] }
+

@@ -393,6 +393,17 @@ l_echo_j_page_shelf_no = "story"
 l_page_shelf = "story"
 
 [text]
+j_w9_first = "the forge floor was hot through a boot. thrown water hissed. a ring of dry ash round the anvil on the wet ground. the smith wouldn't stand still"
+j_bedesman_floor_first = "the bedesman laid both hands on the forge floor, and wasn't at supper"
+j_bedesman_floor_catchup = "the bedesman knelt at the forge floor"
+j_w10_first = "the forge fire went white. a crack steamed across the yard to the wall. the old man at the crack says the crack can be held, and looked at me"
+j_w10_catchup = "a crack opened across the yard"
+j_w10_late = "past the wall, the post's road runs on along the crack's line"
+j_page_shelf_first = "put up a shelf at the hall's far end. the box of books on it"
+j_page_shelf_catchup = "shelved the books"
+j_book_20_first = "{n2} held out a rope to {n13}. {n13} said someone else should have the rope, and took the bucket"
+j_book_20_catchup = "{n13} took the bucket, not the rope"
+
 store_hold_clock = "hours since the lesson"
 action_hold_clock = "Since the lesson"
 store_warm_stones = "warm stones"
@@ -449,3 +460,42 @@ j_n32_first = "{n32} carried the box of books in from the north road"
 j_n32_catchup = "{n32} came with the books"
 j_n33_first = "{n33} came with the books, and asks what every mark means"
 j_n33_catchup = "{n33} came with the books"
+
+
+[[subjects]]
+id = "s_w9"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_w9" }
+mark = "water"
+first = { keys = ["j_w9_first"] }
+
+[[subjects]]
+id = "s_bedesman_floor"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_bedesman_floor" }
+first = { keys = ["j_bedesman_floor_first"] }
+catchup = { keys = ["j_bedesman_floor_catchup"] }
+
+[[subjects]]
+id = "s_w10"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_w10" }
+mark = "soot"
+first = { keys = ["j_w10_first"] }
+catchup = { keys = ["j_w10_catchup"] }
+late = { keys = ["j_w10_late"] }
+
+[[subjects]]
+id = "s_page_shelf"
+kind = "routine"
+source = { source_kind = "card", id = "page_shelf" }
+first = { keys = ["j_page_shelf_first"] }
+catchup = { keys = ["j_page_shelf_catchup"] }
+
+[[subjects]]
+id = "s_book_20"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_20" }
+first = { keys = ["j_book_20_first"] }
+catchup = { keys = ["j_book_20_catchup"] }
+

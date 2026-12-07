@@ -628,6 +628,41 @@ l_book_7 = "story"
 l_book_8 = "story"
 
 [text]
+j_y8_first = "the larder door open in the morning, the bar out of its brackets and leaned against the wall, neat. long-toed prints in and out. the hams gone. whatever it was, it tidied up after itself"
+j_y9_first = "up the far hill, the square shape is a house of dressed stone with its roof fallen in. a stone door with no hinges stands a hand open. nothing has nested in it. everything nests somewhere"
+j_y9_catchup = "found a stone house on the far hill"
+j_y9_late = "lucy says the town can clear the house out, if the post can feed the workers up there"
+j_y10_first = "the walkers cleared the fallen roof out of the house on the hill. a hearth under it with no ash in it. long straight lines cut in the back wall, marks along them"
+j_y10_catchup = "cleared the roof out of the house on the hill"
+j_y10_wrong = "the walkers cleared the fallen roof out of the house on the hill. a hearth under it with no ash in it. long straight lines cut in the floor, marks along them"
+j_y10_right = "the lines in the house on the hill are cut in the back wall, under a drift. not the floor"
+j_burners_fire_first = "{n24} fed the post's crew out of her snares. {n25} pushed the carts out with whoever drove them"
+j_burners_fire_catchup = "{n24} and {n25} work at the post"
+j_scrape_first = "{n3} scraped the meat on the racks strip by strip with her thumbnail. nothing had settled on it in this wind"
+j_scrape_catchup = "{n3} scraped the racks"
+j_bear_sign_2_first = "bear sign at the bloom in the scrub. the fungus torn up, the stumps clawed"
+j_y11_first = "the latch held. at first light a cat sat on the hall's ridge with its front feet together and watched whoever came out. then it went"
+j_y11_catchup = "the latch held"
+j_house_cleared_first = "the house on the hill is cleared to the floor. its hearthstone was warm under my hand"
+j_house_cleared_catchup = "the house on the hill was cleared"
+j_latch_first = "{n2} and {n4} heated scrap iron from the ruin and beat it flat, for a latch on the larder"
+j_latch_again_1 = "more on the latch"
+j_latch_again_2 = "the latch. bent the iron, tried it on the door, bent it again"
+j_latch_again_3 = "at the larder door with the latch till dark"
+j_latch_catchup = "worked on the larder latch"
+j_latch_wrong = "{n2} and {n3} heated scrap iron from the ruin and beat it flat, for a latch on the larder"
+j_latch_right = "it was {n4} at the iron with {n2}, for the latch. not {n3}"
+j_post_roof_first = "shovelled the post's roof clear. the ash in a heap by the door"
+j_post_roof_catchup = "cleared the post's roof"
+j_drag_elk_first = "dragged the elk off the track into the ash beside the track"
+j_drag_elk_catchup = "moved a dead elk off the track"
+j_new_pins_first = "cut new pins for the carts, long enough to need two hands to draw"
+j_new_pins_catchup = "made new cart pins"
+j_book_7_first = "{n13} asked me where the water was. told them. they said thank you and went to find it"
+j_book_7_catchup = "{n13} asked the way to the water"
+j_book_8_first = "{n13} worked all day with the cuffs down over their knuckles, in this heat"
+j_book_8_catchup = "{n13} kept their cuffs down at work"
+
 l_y8_1 = "in the morning the hall's larder door stands open. the bar is out of its brackets, leaned neatly against the wall."
 l_y8_2 = "the long-toed prints go in and come out. the hams are gone off the hooks."
 store_larder_torn = "the larder's loss"
@@ -730,3 +765,114 @@ j_b24_catchup = "the house on the hill was woken, and its wall lit"
 j_b24_late = "the house on the hill stands woken"
 l_book_7 = "{n13}'s book: the wind is warm. it always was."
 l_book_8 = "{n13}'s book: cold all day. nobody else felt it."
+
+
+[[subjects]]
+id = "s_y8"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_y8" }
+mark = "mud"
+first = { keys = ["j_y8_first"] }
+
+[[subjects]]
+id = "s_y9"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y9" }
+first = { keys = ["j_y9_first"] }
+catchup = { keys = ["j_y9_catchup"] }
+late = { keys = ["j_y9_late"] }
+
+[[subjects]]
+id = "s_y10"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_y10" }
+mark = "mud"
+first = { keys = ["j_y10_first"] }
+catchup = { keys = ["j_y10_catchup"] }
+misremember = { keys = ["j_y10_wrong"] }
+correction = { keys = ["j_y10_right"] }
+
+[[subjects]]
+id = "s_burners_fire"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_burners_fire" }
+first = { keys = ["j_burners_fire_first"] }
+catchup = { keys = ["j_burners_fire_catchup"] }
+
+[[subjects]]
+id = "s_scrape"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_scrape" }
+first = { keys = ["j_scrape_first"] }
+catchup = { keys = ["j_scrape_catchup"] }
+
+[[subjects]]
+id = "s_bear_sign_2"
+kind = "worry"
+source = { source_kind = "trigger", id = "t_bear_sign_2" }
+mark = "mud"
+first = { keys = ["j_bear_sign_2_first"] }
+
+[[subjects]]
+id = "s_y11"
+kind = "beat"
+source = { source_kind = "trigger", id = "t_y11" }
+first = { keys = ["j_y11_first"] }
+catchup = { keys = ["j_y11_catchup"] }
+
+[[subjects]]
+id = "s_house_cleared"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_house_cleared" }
+mark = "mud"
+first = { keys = ["j_house_cleared_first"] }
+catchup = { keys = ["j_house_cleared_catchup"] }
+
+[[subjects]]
+id = "s_latch"
+kind = "routine"
+source = { source_kind = "card", id = "iron_latch" }
+mark = "soot"
+first = { keys = ["j_latch_first"] }
+repeat = { keys = ["j_latch_again_1", "j_latch_again_2", "j_latch_again_3"] }
+catchup = { keys = ["j_latch_catchup"] }
+misremember = { keys = ["j_latch_wrong"] }
+correction = { keys = ["j_latch_right"] }
+
+[[subjects]]
+id = "s_post_roof"
+kind = "routine"
+source = { source_kind = "card", id = "post_roof" }
+mark = "soot"
+first = { keys = ["j_post_roof_first"] }
+catchup = { keys = ["j_post_roof_catchup"] }
+
+[[subjects]]
+id = "s_drag_elk"
+kind = "routine"
+source = { source_kind = "card", id = "drag_elk" }
+mark = "mud"
+first = { keys = ["j_drag_elk_first"] }
+catchup = { keys = ["j_drag_elk_catchup"] }
+
+[[subjects]]
+id = "s_new_pins"
+kind = "routine"
+source = { source_kind = "card", id = "new_pins" }
+first = { keys = ["j_new_pins_first"] }
+catchup = { keys = ["j_new_pins_catchup"] }
+
+[[subjects]]
+id = "s_book_7"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_7" }
+first = { keys = ["j_book_7_first"] }
+catchup = { keys = ["j_book_7_catchup"] }
+
+[[subjects]]
+id = "s_book_8"
+kind = "routine"
+source = { source_kind = "trigger", id = "t_book_8" }
+first = { keys = ["j_book_8_first"] }
+catchup = { keys = ["j_book_8_catchup"] }
+
