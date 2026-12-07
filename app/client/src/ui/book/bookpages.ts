@@ -2,7 +2,7 @@
 // that hides its own button while it has nothing.
 import type { Book } from "./book";
 import { Completed } from "./completed";
-import { MapPage } from "./mappage";
+import { MapPage } from "../map/mappage";
 import type { Part, PartContext } from "../part";
 
 export function bookPages(ctx: PartContext, book: Book): Part[] {

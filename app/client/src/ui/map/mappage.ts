@@ -11,7 +11,7 @@ import { HOME, labelKey, lastHeld, revealed, shownStamp, stampPicks, townStamp, 
 import { walkLines, type WalkLine } from "../../game/book/mapwalks";
 import { UI } from "../../game/page/text";
 import { reportError } from "../../telemetry";
-import type { Book } from "./book";
+import type { Book } from "../book/book";
 import { el } from "../dom";
 import { markNew } from "../feedback/fresh";
 import type { Part, PartContext } from "../part";
