@@ -43,9 +43,9 @@ def test_the_town_readout_is_reported(readout: str):
 
 def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
-    assert own == ["n1", "n3", "n31"]
+    assert own == ["n1", "n3", "n26", "n31"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
-    assert {"n26", "n32", "n33", "n43"} <= set(groups["g_hearth"])
+    assert {"n32", "n33", "n43"} <= set(groups["g_hearth"])
     assert "n11" not in groups["g_field"]
 
 

@@ -22,6 +22,15 @@ unlocks = [
   { unlock_kind = "card", id = "n26_bind_heat" },
 ]
 
+# With his own card open, the old man leaves the hearth crew (day thirty-nine's t_n26_crew) for his own split: binding
+# heat is skilled, story-bound work no crew holds (docs/decisions/people.md, "Who can do which job"), and an unmarked
+# member's own cards idle. No card on the mark, so his split is the player's to set, as it was before the crew. Its own
+# trigger, declared after t_n26_crew, so a save past B31 gets it at its next load.
+[[triggers]]
+id = "t_n26_heat"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n26_bind_heat", value = 1 }
+outcome = { marks = [{ lane = "n26", own_split = true }] }
+
 # Never drawn: game hours since B31.
 [[stores]]
 id = "hold_clock"

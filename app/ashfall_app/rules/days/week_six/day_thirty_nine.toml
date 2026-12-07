@@ -246,8 +246,8 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 outcome = { unlocks = [{ unlock_kind = "feature", id = "forge_2h" }] }
 
 # Three hours after B29: n26 sits in with the hearth crew, whose kind his place at the fire is, starting on the stew.
-# Nothing of his own runs until B31, and his heat on the hands is the player's to make after it. Its own trigger, so a
-# save past B29 gets it at its next load.
+# Nothing of his own runs until B31, whose held heat gives him his own split back (day forty-five's t_n26_heat). Its own
+# trigger, so a save past B29 gets it at its next load.
 [[triggers]]
 id = "t_n26_crew"
 when = { test = "at_least", subject_kind = "store", id = "forge_clock", value = 3 }
