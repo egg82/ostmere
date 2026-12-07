@@ -774,7 +774,7 @@ modifiers = [
 pot_stew = [{ lane = "n3", amount_bp = 1500 }, { lane = "n4", amount_bp = 1500 }]
 
 [text]
-l_kept_o_pair_room = "you built the second bay. the woman kept near you as you worked, learning where things go. she works the quicker for it."
+l_kept_o_pair_room = "you built the second bay. the woman stayed near you as you worked, learning where things go. she works faster for it."
 l_kept_o_pair_hers = "the second bay is theirs, put up by their own hands. the camp rests a little easier for it."
 # ---------- lines: [day two: line to write] ----------
 # Every key below is a placeholder until the simulator's day-five routes give each line its states and the writers'
@@ -816,7 +816,7 @@ l_bay2_hers = "the woman raises the poles. the old man passes stones."
 store_bay2_mid = "clock"
 action_bay2_mid = "Bay"
 o_pair_pot = "The poles for the woman's bay, or the pot?"
-l_pair_pot_1 = "the stew has caught on the bottom. you smell it before anyone says."
+l_pair_pot_1 = "the stew is starting to burn on the bottom. you smell it before anyone says so."
 l_pair_pot_2 = "the second bay is half roofed. the woman looks at the poles, then at you."
 a_pair_pot_bay = "You finish the bay"
 a_pair_pot_bay_cost = "{pct} stew"
@@ -838,7 +838,7 @@ c_n4_watch = "Keep the fire at the gap"
 c_n4_mend = "Mend gear"
 up_n4_mend = "{pct} sturdier gear while mending"
 l_join2_1 = "lucy brings a stool. the old man sits, not looking at anyone."
-l_join2_2 = "the woman names them, {n3} and {n4}. five spoons. the pot comes back light."
+l_join2_2 = "the woman names them, {n3} and {n4}. five spoons in the pot now, and it comes back with less in it."
 action_n3_eating = "The woman's share"
 action_n4_eating = "The old man's share"
 store_pair_3h = "clock"
