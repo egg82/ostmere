@@ -32,7 +32,7 @@ tier (C-cast-39).
 
 9 entries, `day_thirty_eight.toml`. "A woman and her husband have walked down from the north. Where do they work first?"
 (`o_steam`). "{n27} talks of the cold as if it were a neighbour who calls. {n28} holds her arm." (`l_steam_2`). To the beds or down to dig
-(`l_steam_food`, `l_steam_build`); "{n27} turns the beds like peat. the rows thicken." (`l_kept_o_steam_food`). "walked
+(`l_steam_food`, `l_steam_build`); "{n27} cuts the beds in straight rows, the way peat is cut. the rows come up thick." (`l_kept_o_steam_food`). "walked
 down from the north toward the steam. she cut peat there" (`j_n27_first`, `j_n27_catchup`). Label "The peat-cutter's
 hands" (`lane_n27`). Field crew: `g_field_reap` on the food answer, `g_field_dig_ore` on the building answer (off scene in
 the galleries); her own forge card `n27_forge_iron` from day 44.

@@ -6,7 +6,7 @@ Lanes `n20`, `n21`, `n22`. Arrive day 25, in the Still, after the four: three me
 
 ## Shipped
 
-"Three men have come for the table. Where do they work first?" (`o_widowers`). A mention, no beat (`told = mention`). They
+"Three men have come in, wanting a place at the table. Where do they work first?" (`o_widowers`). A mention, no beat (`told = mention`). They
 keep the pot as if it were theirs, or have the stakes in hand (`l_kept_o_widowers_food`, `l_kept_o_widowers_build`). Lanes:
 group `g_widowers`, label "One of the three", no name key; by day n20 and n22 on the road crew's fungus stew, n21 on the
 hearth crew's. Canon: three widowers who came together and say little.
