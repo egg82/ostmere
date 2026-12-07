@@ -28,6 +28,9 @@ export interface LessonStep {
   unlessDone?: string;
   /** The step is left out for a subject it does not apply to (a swap the fix has none of). */
   leftOut?: (s: Subject) => boolean;
+  /** A tap on this step's control ends the whole lesson, whichever steps before it were skipped: the lesson teaches this act,
+   * and a player who got there another way (the other test of a store) has done it. */
+  closes?: true;
   /** What the note must not cover besides the target: a selector, such as the numbers a step's line refers to. */
   clear?: string;
 }
@@ -133,7 +136,7 @@ export const LESSONS: readonly Lesson[] = [
       { target: () => `.cond .cond-fold`, line: (c) => c.text.get(UI.lessonCapLevels), ends: "touch" },
       { target: () => `.cond .cond-test[data-test="reaches"]`, line: (c, s) => c.text.fill(UI.lessonCapReaches, { store: c.storeLabel(s["store"] ?? "") }), ends: "touch", clear: ".cond .cond-steppers" },
       { target: () => `.cond .cond-mixes`, line: (c) => c.text.get(UI.lessonCapDo), ends: "touch" },
-      { target: () => `.cond-actions .primary`, line: (c) => c.text.get(UI.lessonRuleAdd), ends: "touch" },
+      { target: () => `.cond-actions .primary`, line: (c) => c.text.get(UI.lessonRuleAdd), ends: "touch", closes: true },
     ],
   },
   SIDE_LESSON,

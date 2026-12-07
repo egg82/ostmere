@@ -89,6 +89,24 @@ const wood = catalog.storeLabel("wood");
   expect("and runs what the player picked", JSON.stringify(r.decided).includes('"tend"'), true);
 }
 
+{  // a rule the player makes another way than the walk's pick (the other test of the store) still ends the lesson at Add: it does not come back
+  const r = rig(full.view, keepsOf(RULES_OPEN));
+  r.frame(); r.frame();
+  r.tap(".lesson-next"); r.frame();
+  r.tap('.tabs [data-tab="rules"]');
+  r.tap(".rules .rules-new");
+  r.tap(".cond .cond-more");
+  r.tap('.cond .cond-store[data-store="wood"]');
+  r.tap(".cond .cond-fold");
+  expect("control: the walk waits on reaches", r.note(), text("ui.lesson.cap_reaches", { store: wood }));
+  r.tap('.cond .cond-test[data-test="below"]');
+  r.tap('.cond .cond-task[data-card="tend"]');
+  r.tap(".cond-actions .primary");
+  expect("a rule was sent", r.decided.some((d) => d.kind === "set_orders"), true);
+  expect("the lesson is done and kept", r.keeps.lessonKept(CAP_RULE) && r.keeps.lessonDone(CAP_RULE), true);
+  expect("no note is left", r.note(), "");
+}
+
 {  // before writing rules is open (no rule of theirs seen on and off): no mark, no lesson
   const r = rig(full.view, keepsOf({ ...NEW_FLAT, lessons: [FIRST_MIX, FIRST_RULE] }));
   r.frame(); r.frame();
