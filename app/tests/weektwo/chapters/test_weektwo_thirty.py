@@ -6,7 +6,7 @@ twenty-nine's end, written under the rules without day thirty, loads under today
 The bands and the rhythm are the readouts' and the shared band checks'. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
-from ashfall_app.engine import CardId
+from ashfall_app.engine.people.castparts import cast_features
 from ashfall_app.engine.loop.work import completions
 from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
@@ -45,7 +45,9 @@ def test_the_cast_lane_completes_its_cast_card(thirty_route: Route):
     lane = cast_lane(p.save, p.rules, "tracker")
     assert lane is not None, name
     assert completions(p.save, p.rules, w5.TRACK.card_on(lane)) > 0, f"{name}: {lane} never completed its cast card"
-    assert all(completions(p.save, p.rules, CardId(f"{x}_track")) == 0 for x in ("n1", "n2", "n3") if x != lane), name
+    cards = {c.id for c in p.rules.cards}
+    others = [card for x in cast_features(p.rules) if x != lane and (card := w5.TRACK.card_on(x)) in cards]
+    assert others and all(completions(p.save, p.rules, card) == 0 for card in others), name
 
 
 def test_every_chip_shown_in_day_thirty_has_a_cure(thirty_cures: list[str]):
