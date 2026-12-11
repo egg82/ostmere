@@ -277,7 +277,7 @@ class LaneState:
     speed: tuple[Modifier, ...] | None = None
     own_split: bool = True
     """A person's mark: True runs their own split, False leaves it to their group (engine/design/, "GROUPS (pooled
-    lanes)"). Written only by a join and a Mark; the codec leaves it out while True."""
+    lanes)"). Written only by a join, a Mark and a Cast (which sets it); the codec leaves it out while True."""
 
 
 @dataclass(frozen=True)

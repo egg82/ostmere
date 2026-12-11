@@ -3,9 +3,15 @@ first pattern, ties going to the next pattern, then to the earliest declared. Wr
 states its premise from the control (the same play with no cast), so a numbers slip shows there, not as a wrong winner."""
 from pathlib import Path
 
-from casting_world import LEAD, counts, kills, lead_of
+from ashfall_app.engine import Rules, Save, view
+from casting_world import CAST_AT, LEAD, at, completions, counts, held, kills, lead_of, rules_of
 
 BOTH = '{ role = "lead", label_key = "t_role", patterns = ["{lane}_chop", "{lane}_haul"] }'
+
+
+def marked(s: Save, r: Rules, lane: str) -> bool | None:
+    """The person's LaneBar.own_split: true runs their own split, false leaves them to their group."""
+    return next(b.own_split for b in view(s, r).lanes if b.lane == lane)
 
 
 @kills(3)
@@ -72,6 +78,24 @@ def test_a_crew_members_share_of_the_groups_card_counts_for_them(tmp_path: Path)
     assert (n["t_p_chop"], n["t_m_chop"], n["t_a_chop"]) == (8, 0, 2)
     assert lead_of(tmp_path, by, crew=True) == ["t_m"]
     assert lead_of(tmp_path, by) == ["t_a"]
+
+
+@kills(47)
+def test_a_crew_member_cast_runs_their_own_split_from_the_cast(tmp_path: Path):
+    """m, t_p's only member, is cast on its share; m's own chop, kept idle in the mix while on the crew, runs from the cast
+    on, and t_p's chop stops with no member left. The control is the same play with no cast: m stays on the crew."""
+    by = dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000)
+    n = counts(tmp_path, by, crew=True)
+    assert (n["t_p_chop"], n["t_m_chop"], n["t_a_chop"]) == (4, 0, 2)
+    later = CAST_AT + 100
+    r = rules_of(tmp_path, crew=True)
+    s = at(r, by, later)
+    assert held(s, r) == ["t_m"] and marked(s, r, "t_m") is True
+    assert completions(s, r, "t_m_chop") > 0 and completions(s, r, "t_p_chop") == n["t_p_chop"]
+    control = rules_of(tmp_path, crew=True, casts=None)
+    c = at(control, by, later)
+    assert marked(c, control, "t_m") is False and completions(c, control, "t_m_chop") == 0
+    assert completions(c, control, "t_p_chop") > n["t_p_chop"]
 
 
 @kills(1)

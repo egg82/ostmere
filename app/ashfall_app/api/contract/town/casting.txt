@@ -52,7 +52,10 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   grow. A person who left still holds the role and is still its name. A rebase of a save that holds the feature keeps it
   exactly; a rebase that lands the outcome (a save past the moment, rules that add its trigger) casts at the rebase
   instant from the counts the save holds then, the same pick as live play at that instant.
-  A cast changes no Card, rule or rate: a role is a fact other content reads, nothing more.
+  A cast changes no Card or rule: a role is a fact other content reads. One thing more: the cast lane's person runs their
+  own split from the cast instant (LaneBar.own_split true, contract/town/groups.txt, "GROUPS"), as a mark that sets it
+  with no card does. An unmarked member of a group leaves its crew, their own shares kept idle in the town mix run again,
+  and the role's cards on their lane can run; a person already marked is unchanged. Only the cast lane moves.
 
   Served. Content.cast_infos: one CastInfo { role, label_key, lanes } per role cast by any outcome, in content order; lanes is the role's
   candidates in join order, each CastLane { lane, feature }: the lane id and the feature id its cast unlocks. The cast
@@ -121,7 +124,9 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   - The page choosing: the client never decides what exists.
   - A Save field or a verb for the cast: one more feature in the unlock set carries it, replays on a rebase and is read
     wherever a feature is.
-  - Counting a group's cards for a member, or the sum over lanes: a role is one person's.
+  - Counting a group card's whole count for a member, or the sum over lanes: a role is one person's.
+  - Leaving the cast person in their crew: the role's cards sit on their own lane, which idles while they are unmarked,
+    so the role would be offered and never run.
   - Recasting when counts move: a text that named a person would name another one.
 
   Known gaps (casting):

@@ -15,14 +15,17 @@ from ..unlocks.unlocks import Unlock, UnlockKind, unlock_key
 
 
 def cast_roles(save: Save, rules: Rules, casts: tuple[Cast, ...]) -> Save:
-    """Each cast in tuple order, unless its role is cast already (then it changes nothing)."""
+    """Each cast in tuple order, unless its role is cast already (then it changes nothing). The cast lane is marked: an
+    unmarked crew member runs their own split from the cast on, so the role's cards on their lane can run."""
     for c in casts:
         held = {u.id for u in save.unlocked if u.kind is UnlockKind.FEATURE}
         if not any(p.feature in held for p in c.picks):
             chosen = _chosen(save, rules, c, held)
             if chosen is not None:
                 unlocked = {*save.unlocked, Unlock(UnlockKind.FEATURE, chosen.feature)}
-                save = replace(save, unlocked=tuple(sorted(unlocked, key=unlock_key)))
+                save = replace(save, unlocked=tuple(sorted(unlocked, key=unlock_key)),
+                               lanes=tuple(replace(ls, own_split=True) if ls.lane == chosen.lane else ls
+                                           for ls in save.lanes))
     return save
 
 

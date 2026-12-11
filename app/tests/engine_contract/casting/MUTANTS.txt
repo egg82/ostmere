@@ -48,3 +48,4 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 44 unlisted feature    `<role>_<lane>` is declared, and accepted as a feature, for a lane the list leaves out.
 45 listed twice        a lane listed twice is accepted.
 46 empty list          an empty `lanes` is accepted.
+47 left unmarked      a crew member cast keeps no split of their own, so the role's cards on their lane idle.

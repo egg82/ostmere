@@ -25,7 +25,8 @@ CHOICES (groups)
     `card`, as Join's, is an uncapped card given BP when the town mix holds no share on the lane it is on: setting the
     mark, a card on the person's own lane; clearing it, a card on their group (as an unmarked join's is).
   - LaneState.own_split: bool = True: the mark itself, on the lane's own state ("not a Save field": the
-    PhaseState-on-SkillState precedent in PRESTIGE PHASES). Written only by a join and a Mark.
+    PhaseState-on-SkillState precedent in PRESTIGE PHASES). Written only by a join, a Mark and a Cast, which
+    sets it on the cast lane with no card (api/contract/town/casting.txt, "CASTING").
   - Every field is left out of the codec and the rules digest while at its default. "General" is content, not an
     engine case: content declares a pooled lane for people with no specialty and sets `group` to it.
 - How a group's split runs (engine/mixes/mixruns.py, _town_entries):
