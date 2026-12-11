@@ -219,7 +219,7 @@ joins = [
   { lane = "n29", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
   { lane = "n30", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
 ]
-casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"] }]
+casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"], lanes = ["n2", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"] }]
 whereabouts = [
   { person = "n26", layer = "figure_n26_by_fire" },
   { person = "n29", layer = "figure_n29_at_the_forge" },

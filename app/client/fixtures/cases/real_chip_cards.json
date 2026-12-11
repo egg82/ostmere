@@ -2170,25 +2170,6 @@
       "wounds": []
     },
     {
-      "card": "n4_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n4_track",
-      "makes": [
-        "line_walks"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
       "card": "n4_fog_fish",
       "makes": [
         "catch"
@@ -2778,17 +2759,6 @@
       "takes": [
         "charwood",
         "damp"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n5_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
       ],
       "wounds": []
     },
@@ -4448,25 +4418,6 @@
       "makes": [
         "cleared",
         "damp_wood"
-      ],
-      "takes": [],
-      "wounds": []
-    },
-    {
-      "card": "n11_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n11_track",
-      "makes": [
-        "line_walks"
       ],
       "takes": [],
       "wounds": []
@@ -8313,39 +8264,6 @@
       "wounds": []
     },
     {
-      "card": "n24_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n27_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
-      "card": "n28_forge_iron",
-      "makes": [
-        "iron"
-      ],
-      "takes": [
-        "ore",
-        "charwood"
-      ],
-      "wounds": []
-    },
-    {
       "card": "bind_heat",
       "makes": [
         "warm_stones"
@@ -10268,11 +10186,9 @@
       "store": "line_walks",
       "made_by": [
         "n2_track",
-        "n4_track",
         "n5_track",
         "n7_track",
         "n6_track",
-        "n11_track",
         "n10_track",
         "n12_track",
         "n8_track",
@@ -10590,21 +10506,15 @@
       "store": "iron",
       "made_by": [
         "n2_forge_iron",
-        "n4_forge_iron",
-        "n5_forge_iron",
         "n7_forge_iron",
         "n6_forge_iron",
-        "n11_forge_iron",
         "n10_forge_iron",
         "n12_forge_iron",
         "n8_forge_iron",
         "n9_forge_iron",
         "n14_forge_iron",
         "n15_forge_iron",
-        "forge_iron",
-        "n24_forge_iron",
-        "n27_forge_iron",
-        "n28_forge_iron"
+        "forge_iron"
       ]
     },
     {

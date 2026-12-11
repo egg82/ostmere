@@ -79,9 +79,11 @@ def test_a_planted_notable_or_a_planted_death_is_passed_over_and_a_plain_lane_is
 
 def test_a_crew_member_is_credited_the_groups_card_the_pattern_names(shipped_opening: Opening):
     """n27 digs on g_field's shared card, so the smith's pattern also counts that card for them; n4 is on a crew with no such
-    card."""
+    card. The shipped smith lists neither, so the cast is read with its `lanes` lifted."""
     o = shipped_opening
-    (smith,) = [c for _, c in casts(o) if c.role == "smith"]
+    unlisted = [t.model_copy(update={"outcome": t.outcome.model_copy(update={
+        "casts": [c.model_copy(update={"lanes": None}) for c in t.outcome.casts]})}) for t in o.triggers]
+    (smith,) = [c for _, c in casts(with_cast_picks(o.model_copy(update={"triggers": unlisted}))) if c.role == "smith"]
     shared = {p.lane: p.shared for p in smith.picks}
     assert shared["n27"][0] == "g_field_dig_ore" and next(x for x in o.lanes if x.id == "n27").group == "g_field"
     assert shared["n4"][0] is None and next(x for x in o.lanes if x.id == "n4").group == "g_hearth"
