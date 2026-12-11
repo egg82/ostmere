@@ -2,6 +2,7 @@
 (design/people/groups.txt, "GROUPS (pooled lanes)", "How a group's split runs"). mixruns._town_entries is the one reader."""
 from dataclasses import dataclass
 
+from ..people.castparts import cast_features, role_cards
 from ..people.gone import is_left
 from ..core.ids import CardId, LaneId
 from ..core.index import index
@@ -47,16 +48,27 @@ def group_crew(save: Save, rules: Rules, lane: LaneId) -> int | None:
     return 0 if found is None else found.free
 
 
+def held_roles(save: Save, rules: Rules) -> dict[LaneId, frozenset[CardId]]:
+    """Each lane holding a cast feature now, with that role's cards (people/castparts.py, role_cards): the only cards of
+    the lane its person's split runs (api/contract/town/casting.txt, "The pick")."""
+    held = {u.id for u in save.unlocked if u.kind is UnlockKind.FEATURE}
+    roles = role_cards(rules)
+    return {lane: roles[f] for lane, fs in cast_features(rules).items() for f in fs if f in held}
+
+
 def present(save: Save, rules: Rules, shares: tuple[CardShare, ...]) -> tuple[CardShare, ...]:
-    """The shares that run: a card of a pooled lane with members, of a joined person who runs their own split; an
-    unmarked person's own shares idle in the mix, kept."""
+    """The shares that run: a card of a pooled lane with members, of a joined person who runs their own split, and on a
+    cast lane only a card of its role; an unmarked person's own shares, and a cast person's other cards, idle in the mix,
+    kept."""
     found = crews(save, rules)
     cards = index(rules).cards
     pooled = index(rules).pooled
     members = frozenset(m for c in found.values() for m in c.members)
+    roles = held_roles(save, rules)
     return tuple(s for s in shares
                  if (cards[s.card].lane in found if cards[s.card].lane in pooled
-                     else cards[s.card].lane not in members and _joined(save, rules, cards[s.card].lane)))
+                     else cards[s.card].lane not in members and _joined(save, rules, cards[s.card].lane)
+                     and s.card in roles.get(cards[s.card].lane, (s.card,))))
 
 
 def crewed(save: Save, rules: Rules, entries: Entries, gains: Gains) -> tuple[Entries, Gains]:

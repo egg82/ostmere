@@ -139,7 +139,11 @@ holds that card at all of their time (a save, a retire or a rebase that leaves i
 share passes to the one left), and their row and page read "working" and the card in place of a split; a second card to
 run brings the split back on its own. The player can still take the card off, which idles them. Until a cast that counts
 that card resolves, the person keeps their split: working the card or idling it steers who the cast picks, so it is a
-choice, and they count among the things to tune. The Town view draws a
+choice, and they count among the things to tune. **A cast person works their role, not their whole lane**: from the
+cast they leave their crew and their split runs only the role's cards, those whose `requires` name the cast feature,
+so one role card takes all of their time (`app/ashfall_app/api/contract/town/casting.txt`, "The pick"). Staying in the
+crew beside the role's cards was the preferred shape; it waits on a crew member counted in part (the groups design's
+known gaps). The Town view draws a
 row per marked person and per group (`docs/design/opening-screen/town-and-book.md`, "The Town view"); a group's page may name a person tied to it from an authored field when
 content has one.
 

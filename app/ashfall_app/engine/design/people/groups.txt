@@ -41,7 +41,8 @@ CHOICES (groups)
   - Speed: a group card's work and lines read the pooled lane's own LaneSpeed(G); a member's LaneSpeed(L) applies to
     their own cards only. One stack per card, as today: a weighted sum of members' speeds would make every member's
     modifiers an input to another lane's rate.
-  - A marked person (own_split True) runs their CardShares on their own lane exactly as today and adds nothing to G. An
+  - A marked person (own_split True) runs their CardShares on their own lane exactly as today and adds nothing to G; a
+    cast person runs only the shares of their role's cards (mixes/groups.py, held_roles), the rest kept idle. An
     unmarked person's own-lane shares stay in the town mix, idle and kept; re-marked, the split they had comes back. The
     engine never deletes a person's shares on a mark change ("a saved mix never quietly starts doing something else").
   - A tap on a member's own lane (a one-off from a rule or an outcome) takes the whole person: free_members drops by one
@@ -120,7 +121,9 @@ REJECTED, AND WHY (groups)
 
 KNOWN GAPS (groups)
 - A marked person's share of a group card (they keep their own split yet do their group's everyday work): not built; a
-  marked person runs only the cards written for them. Decided by: the owner's answer.
+  marked person runs only the cards written for them. A cast person is the first case: they leave their crew for their
+  role's cards (api/contract/town/casting.txt, "The pick"), since a crew member's time is a whole member in the crew
+  count and no mix entry stands for "with the crew". Decided by: the owner's answer.
 - A group with several LaneSpeed aims on its members' lanes: a member's speed never reaches a group card. Decided by:
   the first content that aims a LaneSpeed at a person lane.
 

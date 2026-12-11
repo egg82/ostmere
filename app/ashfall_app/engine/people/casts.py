@@ -16,7 +16,7 @@ from ..unlocks.unlocks import Unlock, UnlockKind, unlock_key
 
 def cast_roles(save: Save, rules: Rules, casts: tuple[Cast, ...]) -> Save:
     """Each cast in tuple order, unless its role is cast already (then it changes nothing). The cast lane is marked: an
-    unmarked crew member runs their own split from the cast on, so the role's cards on their lane can run."""
+    unmarked crew member leaves their crew and runs their own split of the role's cards from the cast on."""
     for c in casts:
         held = {u.id for u in save.unlocked if u.kind is UnlockKind.FEATURE}
         if not any(p.feature in held for p in c.picks):

@@ -10,6 +10,7 @@ from ..core.index import index
 from ..core.rules import Rules
 from ..core.state import Save
 from ..core.units import BP
+from ..mixes.groups import held_roles
 from ..mixes.mixes import CardShare, Component, Mix
 from ..unlocks.gates import is_unlocked
 from ..unlocks.unlocks import Unlock, UnlockKind
@@ -19,8 +20,10 @@ from .joins import is_joined
 
 
 def split_cards(save: Save, rules: Rules, lane: LaneId) -> tuple[CardId, ...]:
-    """The cards a person's split can run: on their lane, unlocked, uncapped and not retired."""
-    return tuple(c.id for c in rules.cards if c.lane == lane and c.cap is None
+    """The cards a person's split can run: on their lane, unlocked, uncapped and not retired, and while they hold a role,
+    of that role (api/contract/town/casting.txt, "The pick")."""
+    role = held_roles(save, rules).get(lane)
+    return tuple(c.id for c in rules.cards if c.lane == lane and c.cap is None and (role is None or c.id in role)
                  and is_unlocked(save, rules, Unlock(UnlockKind.CARD, c.id)) and not is_retired(save, rules, c.id))
 
 

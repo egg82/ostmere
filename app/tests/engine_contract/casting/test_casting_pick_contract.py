@@ -4,9 +4,12 @@ states its premise from the control (the same play with no cast), so a numbers s
 from pathlib import Path
 
 from ashfall_app.engine import Rules, Save, view
-from casting_world import CAST_AT, LEAD, at, completions, counts, held, kills, lead_of, rules_of
+from casting_world import CAST_AT, LEAD, at, completions, counts, held, kills, lead_of, role_cards, rules_of
 
 BOTH = '{ role = "lead", label_key = "t_role", patterns = ["{lane}_chop", "{lane}_haul"] }'
+ROLES_SHOWN = ('[[triggers]]\nid = "t_roles_shown"\nwhen = { test = "after_time", value = 0 }\noutcome = { unlocks = ['
+               '{ unlock_kind = "card", id = "t_m_lead" }, { unlock_kind = "card", id = "t_m_mend" }] }\n\n')
+"""m's two role cards unlocked from the start, waiting on the cast."""
 
 
 def marked(s: Save, r: Rules, lane: str) -> bool | None:
@@ -90,21 +93,24 @@ def test_two_on_a_crew_each_count_half_of_the_groups_card(tmp_path: Path):
     assert lead_of(tmp_path, by, crew=True, members=("t_c", "t_m")) == ["t_a"]
 
 
-@kills(47)
-def test_a_crew_member_cast_runs_their_own_split_from_the_cast(tmp_path: Path):
-    """m, t_p's only member, is cast on its share; m's own chop, kept idle in the mix while on the crew, runs from the cast
-    on, and t_p's chop stops with no member left. The control is the same play with no cast: m stays on the crew."""
-    by = dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000)
-    n = counts(tmp_path, by, crew=True)
-    assert (n["t_p_chop"], n["t_m_chop"], n["t_a_chop"]) == (4, 0, 2)
+@kills(47, 48)
+def test_a_crew_member_cast_leaves_the_crew_for_the_roles_cards(tmp_path: Path):
+    """m, t_p's only member, is cast on its share and leaves the crew: t_p's chop stops with no member left, m's role card
+    runs, and m's own chop, kept in the mix, stays idle. m has two role cards, so the one-card rule leaves the split as
+    saved. The control is the same play with the cast long after: m stays on the crew."""
+    by = dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000, t_m_lead=5000)
+    kw = dict(crew=True, extra=role_cards("lead", "mend") + ROLES_SHOWN)
     later = CAST_AT + 100
-    r = rules_of(tmp_path, crew=True)
+    control = rules_of(tmp_path, **kw, cast_at=later + 1000)
+    n = {card: completions(at(control, by, CAST_AT), control, card) for card in ("t_p_chop", "t_m_chop", "t_m_lead", "t_a_chop")}
+    assert (n["t_p_chop"], n["t_m_chop"], n["t_m_lead"], n["t_a_chop"]) == (4, 0, 0, 2)
+    r = rules_of(tmp_path, **kw)
     s = at(r, by, later)
     assert held(s, r) == ["t_m"] and marked(s, r, "t_m") is True
-    assert completions(s, r, "t_m_chop") > 0 and completions(s, r, "t_p_chop") == n["t_p_chop"]
-    control = rules_of(tmp_path, crew=True, casts=None)
+    assert completions(s, r, "t_m_lead") > 0 and completions(s, r, "t_p_chop") == n["t_p_chop"]
+    assert completions(s, r, "t_m_chop") == 0
     c = at(control, by, later)
-    assert marked(c, control, "t_m") is False and completions(c, control, "t_m_chop") == 0
+    assert marked(c, control, "t_m") is False and completions(c, control, "t_m_lead") == 0
     assert completions(c, control, "t_p_chop") > n["t_p_chop"]
 
 

@@ -48,23 +48,43 @@ def test_the_town_readout_is_reported(readout: str):
     rs.check("town", text)
 
 
-def test_the_shipped_town_keeps_its_notables_and_cast_lanes_and_hands_the_rest_to_groups(shipped_opening: Opening):
+def with_role(o: Opening, card: str, role_card: str) -> Opening:
+    """`o` with the card `card` also requiring what the card `role_card` requires: a second role card on its lane."""
+    needs = next(c.requires for c in o.cards if c.id == role_card)
+    assert card in {c.id for c in o.cards} and needs, (card, role_card)
+    return o.model_copy(update={"cards": [c.model_copy(update={"requires": [*c.requires, *needs]}) if c.id == card else c
+                                          for c in o.cards]})
+
+
+def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
-    assert list(own) == ["n1", "n2", "n3", "n6"]
+    assert list(own) == ["n1", "n3"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
     assert {"n32", "n33", "n43"} <= set(groups["g_hearth"])
     assert "n11" not in groups["g_field"]
 
 
-def test_a_person_with_one_card_to_run_is_no_thing_to_tune_and_a_second_card_makes_them_one(shipped_opening: Opening):
-    """n31 keeps their own split at the end with one card left to run; without the retire beside their mark they have two."""
+def test_a_cast_person_with_one_role_card_is_no_thing_to_tune_whatever_else_their_lane_holds(shipped_opening: Opening):
+    """n31, the scribe's pick, keeps their own split at the end with one role card to run; without the retire beside their
+    mark their sort card is left too, which is no role card, so they are still no thing. That card made a second role card
+    makes them one."""
     own, groups = town_managed(shipped_opening)
     assert "n31" not in own and all("n31" not in m for m in groups.values())
-    assert "n31" in town_managed(without_retires(shipped_opening, "t_scribe_reads_n31"))[0]
+    kept = without_retires(shipped_opening, "t_scribe_reads_n31")
+    assert "n31" not in town_managed(kept)[0]
+    assert town_managed(with_role(kept, "n31_sort_pages", "n31_read_pages"))[0].get("n31") == 2
+
+
+def test_a_cast_lane_with_one_role_card_is_no_thing_to_tune_and_a_second_role_card_makes_it_one(shipped_opening: Opening):
+    """n2, the tracker's pick, has many cards on its lane and one role card (n2_track, by its requires): it is no thing and
+    in no crew. Its stew made a second role card makes it one, with two cards to run."""
+    own, groups = town_managed(shipped_opening)
+    assert "n2" not in own and all("n2" not in m for m in groups.values())
+    assert town_managed(with_role(shipped_opening, "n2_stew", "n2_track"))[0].get("n2") == 2
 
 
 @pytest.mark.parametrize(("withheld", "named"), [
-    (("t_family_groups",), ["n5", "n6", "n7"]),
+    (("t_family_groups",), ["n5", "n7"]),
     (("t_choir_groups_beds", "t_choir_groups_road"), ["n8", "n9", "n10"]),
     (("t_cutter_groups_beds", "t_cutter_groups_road"), ["n12"]),
 ], ids=["day eleven's family", "day eighteen's three", "day eighteen's sister"])

@@ -50,6 +50,18 @@ def _card(pattern: str, label: str, store: str) -> str:
             f'upside_key = "t_up"\nwork_s = 10\nmakes = [{{ store = "{store}", items_per_hour = 1 }}]\n\n')
 
 
+def role_cards(*names: str) -> str:
+    """Town cards `{lane}_<name>` on every person that only the lead's cast lane can run (their requires hold
+    lead_{lane}): role cards. The first makes t_heap and the second t_load, each faster than chop or haul, so none is
+    beaten outright by another."""
+    return "".join(
+        f'[[town_cards]]\nid = "{{lane}}_{n}"\nlanes = [{", ".join(f'"{x}"' for x in PEOPLE)}]\nkinds = []\n'
+        f'presentation = "action"\nlabel_key = "t_c_chop"\nupside_key = "t_up"\nwork_s = 10\n'
+        f'makes = [{{ store = "{store}", items_per_hour = 2 }}]\nrequires = [{{ test = "at_least", subject_kind = "unlocked", '
+        f'unlock_kind = "feature", id = "lead_{{lane}}", value = 1 }}]\n\n'
+        for n, store in zip(names, ("t_heap", "t_load"), strict=False))
+
+
 def _lane(lane: str, extra: str = "") -> str:
     return (f'[[lanes]]\nid = "{lane}"\nlabel_key = "t_l_{lane}"\nruled = true\n{extra}\n')
 

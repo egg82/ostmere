@@ -33,9 +33,11 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[dict[str, in
     """(people holding their own split with more than one card to run, or with one that a cast still to come counts, each
     with their count of cards to run; each group with a member: its members), at the end of `o`'s content, `whole` being
     the whole game's (None: `o` is). A person's mark is their last mark's, else whether any join of theirs kept their own
-    split; a cast marks the lane it picks, which keeps its own split from then (casting.txt, "The pick"). The lane a cast
-    stands for, and the candidate a mark or retire waiting on a cast feature counts for, is the pick a cast with no counts
-    makes (cast_picks); the route readouts (weektwo's role lines) show the pick played.
+    split; a cast marks the lane it picks, which leaves its crew and keeps its own split of the role's cards from then
+    (casting.txt, "The pick"): its cards to run are its role cards alone, those whose requires hold the role's feature
+    (role_runs), and with one it has no split to tune. The lane a cast stands for, and the candidate a mark or retire
+    waiting on a cast feature counts for, is the pick a cast with no counts makes (cast_picks); the route readouts
+    (weektwo's role lines) show the pick played.
 
     Cards to run approximate the engine's (people/sole.py, unlocked, uncapped and not retired at run time) from what the
     content declares: an uncapped card on the lane that the start or some outcome unlocks and no outcome retires. It
@@ -52,6 +54,7 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[dict[str, in
     left: set[str] = set()
     unlocked = {u.id for u in o.start if u.unlock_kind == "card"}
     retired: set[str] = set()
+    roles: dict[str, str] = {}
     for where, out in outcomes(o):
         for j in out.joins:
             joined[j.lane] = joined.get(j.lane, False) or j.own_split
@@ -60,23 +63,33 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[dict[str, in
         for c in out.casts if where not in unpicked else ():
             if c.role in picks:
                 marked[picks[c.role]] = True
+                roles[picks[c.role]] = feature_id(c.role, picks[c.role])
         left |= {x.lane for x in out.leaves}
         unlocked |= {u.id for u in out.unlocks if u.unlock_kind == "card"}
         retired |= {u.id for u in out.unlocks if u.unlock_kind == "retired" and where not in unpicked}
     runs = {lane: sum(1 for c in o.cards if c.lane == lane and c.cap is None and c.id in unlocked and c.id not in retired)
-            for lane in people}
+            for lane in people} | role_runs(o, roles, unlocked - retired)
     here = [x for x in people if x in joined and x not in left]
     split = [x for x in here if marked.get(x, joined[x])]
     declared = {(c.role, tuple(c.lanes or ())) for _, out in outcomes(o) for c in out.casts}
     later = [c for _, out in (outcomes(whole) if whole else ()) for c in out.casts
              if (c.role, tuple(c.lanes or ())) not in declared]
     counted = {x for c in later for x in c.lanes or () for pat in c.patterns if pat.replace("{lane}", x) in unlocked - retired}
-    own = {x: runs[x] for x in split if runs[x] > 1 or (runs[x] == 1 and x in counted)}
+    own = {x: runs[x] for x in split if runs[x] > 1 or (runs[x] == 1 and x in counted and x not in roles)}
     groups: dict[str, list[str]] = {}
     for x in here:
         if x not in split and (g := people[x].group) is not None:
             groups.setdefault(g, []).append(x)
     return own, groups
+
+
+def role_runs(o: Opening, roles: dict[str, str], live: set[str]) -> dict[str, int]:
+    """Each cast lane's cards to run: its uncapped cards in `live` whose requires hold an `unlocked` at_least condition (a
+    value of 1 or more) on the lane's role feature (`roles`, lane to feature), read from that field and never from ids."""
+    return {lane: sum(1 for c in o.cards if c.lane == lane and c.cap is None and c.id in live
+                      and any(r.test == "at_least" and r.subject_kind == "unlocked" and r.unlock_kind == "feature"
+                              and r.id == f and r.value >= 1 for r in c.requires))
+            for lane, f in roles.items()}
 
 
 def sizes(groups: dict[str, list[str]]) -> str:

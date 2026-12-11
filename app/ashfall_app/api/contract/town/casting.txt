@@ -52,10 +52,14 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   grow. A person who left still holds the role and is still its name. A rebase of a save that holds the feature keeps it
   exactly; a rebase that lands the outcome (a save past the moment, rules that add its trigger) casts at the rebase
   instant from the counts the save holds then, the same pick as live play at that instant.
-  A cast changes no Card or rule: a role is a fact other content reads. One thing more: the cast lane's person runs their
-  own split from the cast instant (LaneBar.own_split true, contract/town/groups.txt, "GROUPS"), as a mark that sets it
-  with no card does. An unmarked member of a group leaves its crew, their own shares kept idle in the town mix run again,
-  and the role's cards on their lane can run; a person already marked is unchanged. Only the cast lane moves.
+  A cast changes no Card or rule: a role is a fact other content reads. One thing more: the cast person works their role,
+  not their whole lane. The role's cards are the cast lane's cards whose `requires` hold an `unlocked` condition on the
+  cast feature (at_least, a value of 1 or more), read from that field alone. From the cast instant the person runs their
+  own split (LaneBar.own_split true, contract/town/groups.txt, "GROUPS"), as a mark that sets it with no card does, and
+  their split runs the role's cards only: their other cards' shares stay in the town mix, idle and kept. An unmarked
+  member of a group leaves its crew, so its work pauses for them while they hold the role, and their share of it no
+  longer counts them. With exactly one of the role's cards they can run, the one-card rule gives it all of their time
+  (engine/design/mixes/towns-mix.txt, "One card"); with two or more, the split is the player's. Only the cast lane moves.
 
   Served. Content.cast_infos: one CastInfo { role, label_key, lanes } per role cast by any outcome, in content order; lanes is the role's
   candidates in join order, each CastLane { lane, feature }: the lane id and the feature id its cast unlocks. The cast
@@ -126,7 +130,12 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
     wherever a feature is.
   - Counting a group card's whole count for a member, or the sum over lanes: a role is one person's.
   - Leaving the cast person in their crew: the role's cards sit on their own lane, which idles while they are unmarked,
-    so the role would be offered and never run.
+    so the role would be offered and never run. Keeping them in it beside the role's cards needs a member counted in
+    part and a "with the crew" entry in their split, which the mix cannot hold (engine/design/people/groups.txt, KNOWN
+    GAPS).
+  - Running the cast lane's every card: the role is the work they were picked for, and their other cards idle as
+    a crew member's do.
+  - Finding the role's cards by their ids: they are read from `requires` alone.
   - Recasting when counts move: a text that named a person would name another one.
 
   Known gaps (casting):

@@ -49,3 +49,5 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 45 listed twice        a lane listed twice is accepted.
 46 empty list          an empty `lanes` is accepted.
 47 left unmarked      a crew member cast keeps no split of their own, so the role's cards on their lane idle.
+48 whole lane        a cast person's split runs every card of their lane, not only their role's cards.
+49 whole lane counted the one-card rule counts every card of a cast person's lane, not only their role's cards.
