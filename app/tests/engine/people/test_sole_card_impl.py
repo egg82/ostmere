@@ -84,17 +84,19 @@ def test_a_person_whose_card_the_player_took_off_stays_off_and_a_share_of_0_is_r
 
 
 def test_while_a_pending_cast_counts_the_card_the_split_is_the_players_even_at_0_and_the_cast_ends_it():
-    """Cast, p1 runs their role's cards alone: a1, which the cast counted, is no role card, so p1 has none to run until b1,
-    their one role card, unlocks and takes all of their time."""
+    """The cast changes nothing p1 does: a1 is their one card again once no cast reads it. b1, their one role card, is
+    offered when it unlocks and leaves a1 sole; a share on b1 takes the role up, and b1 takes all of their time."""
     r = world(cast=True)
     s = save_mix(r, at(r, 500), (A1, 0))
     assert sole(s, r)[P1] is None and shares(s) == [(A1, 0)]
     assert shares(save_mix(r, s, (A1, 5000))) == [(A1, 5000)]
     cast = advance(s, r, CAST_AT + 1)
     assert Unlock(UnlockKind.FEATURE, "lead_p1") in cast.unlocked
-    assert sole(cast, r)[P1] is None and shares(cast) == [(A1, 0)]
-    role = advance(cast, r, B1_AT + 1)
-    assert sole(role, r)[P1] == B1 and shares(role) == [(B1, 10000)]
+    assert sole(cast, r)[P1] == A1 and shares(cast) == [(A1, 10000)]
+    offered = advance(cast, r, B1_AT + 1)
+    assert sole(offered, r)[P1] == A1 and shares(offered) == [(A1, 10000)]
+    taken = save_mix(r, offered, (A1, 5000), (B1, 5000))
+    assert sole(taken, r)[P1] == B1 and shares(taken) == [(B1, 10000)]
 
 
 def test_a_retired_card_passes_its_share_to_the_one_left_and_its_run_ends():

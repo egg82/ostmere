@@ -48,6 +48,8 @@ written blind from that part alone must go red for each. `@kills(row)` on a test
 44 unlisted feature    `<role>_<lane>` is declared, and accepted as a feature, for a lane the list leaves out.
 45 listed twice        a lane listed twice is accepted.
 46 empty list          an empty `lanes` is accepted.
-47 left unmarked      a crew member cast keeps no split of their own, so the role's cards on their lane idle.
-48 whole lane        a cast person's split runs every card of their lane, not only their role's cards.
-49 whole lane counted the one-card rule counts every card of a cast person's lane, not only their role's cards.
+47 taken at cast    the cast person takes the role up at the cast, with no share given: a crew member leaves the crew and their split runs the role's cards only.
+48 whole lane        the split of a person who took up their role runs every card of their lane, not only the role's cards.
+49 whole lane counted the one-card rule counts every card of the lane of a person who took up their role, not only the role's cards.
+50 taken at 0        a role card saved at a share of 0 takes the role up.
+51 taken still crewed a crew member who took up their role stays in the crew and splits its count.

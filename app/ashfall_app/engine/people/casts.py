@@ -15,17 +15,15 @@ from ..unlocks.unlocks import Unlock, UnlockKind, unlock_key
 
 
 def cast_roles(save: Save, rules: Rules, casts: tuple[Cast, ...]) -> Save:
-    """Each cast in tuple order, unless its role is cast already (then it changes nothing). The cast lane is marked: an
-    unmarked crew member leaves their crew and runs their own split of the role's cards from the cast on."""
+    """Each cast in tuple order, unless its role is cast already (then it changes nothing). The cast changes nobody's work:
+    the person takes the role up when the player gives one of its cards a share (mixes/groups.py, taken_roles)."""
     for c in casts:
         held = {u.id for u in save.unlocked if u.kind is UnlockKind.FEATURE}
         if not any(p.feature in held for p in c.picks):
             chosen = _chosen(save, rules, c, held)
             if chosen is not None:
                 unlocked = {*save.unlocked, Unlock(UnlockKind.FEATURE, chosen.feature)}
-                save = replace(save, unlocked=tuple(sorted(unlocked, key=unlock_key)),
-                               lanes=tuple(replace(ls, own_split=True) if ls.lane == chosen.lane else ls
-                                           for ls in save.lanes))
+                save = replace(save, unlocked=tuple(sorted(unlocked, key=unlock_key)))
     return save
 
 
@@ -45,8 +43,8 @@ def _chosen(save: Save, rules: Rules, c: Cast, held: set[str]) -> CastPick | Non
 
 
 def _count(save: Save, rules: Rules, pick: CastPick, pattern: int) -> int:
-    """The lane's own card's completions, plus its share of its group's card while it works on the crew (the unmarked
-    members split the card's completions evenly: the save keeps no count per member)."""
+    """The lane's own card's completions, plus its share of its group's card while it works on the crew (the members, the
+    unmarked who took up no role, split the card's completions evenly: the save keeps no count per member)."""
     card = pick.counted[pattern]
     own = 0 if card is None else completions(save, rules, card)
     shared = pick.shared[pattern] if pattern < len(pick.shared) else None
