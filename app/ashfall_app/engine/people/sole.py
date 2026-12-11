@@ -34,11 +34,11 @@ def sole_card(save: Save, rules: Rules, lane: LaneId) -> CardId | None:
 
 
 def with_whole_sole_shares(save: Save, rules: Rules) -> Save:
-    """In each mix holding a share on the lane of a person with one card to run, that person's shares become the one
-    card at BP, in the place of their first share; a mix holding none of theirs is left as it is (the player took them
-    off). `save` itself when nothing changes."""
+    """In each mix holding a share above 0 on the lane of a person with one card to run, that person's shares become the
+    one card at BP, in the place of their first share; a mix holding none of theirs, or only shares of 0, is left as it is
+    (the player took them off). `save` itself when nothing changes."""
     cards = index(rules).cards
-    lanes = {cards[c.card].lane for m in save.mixes for c in m.components if isinstance(c, CardShare)}
+    lanes = {cards[c.card].lane for m in save.mixes for c in m.components if isinstance(c, CardShare) and c.share_bp > 0}
     sole = {lane: card for lane in lanes if (card := sole_card(save, rules, lane)) is not None}
     if not sole:
         return save
@@ -47,11 +47,12 @@ def with_whole_sole_shares(save: Save, rules: Rules) -> Save:
 
 
 def _whole(mix: Mix, sole: dict[LaneId, CardId], cards: dict[CardId, CardDef]) -> Mix:
+    held = {cards[c.card].lane for c in mix.components if isinstance(c, CardShare) and c.share_bp > 0}
     kept: list[Component] = []
     done: set[LaneId] = set()
     for c in mix.components:
         lane = cards[c.card].lane if isinstance(c, CardShare) else None
-        if lane is None or lane not in sole:
+        if lane is None or lane not in sole or lane not in held:
             kept.append(c)
         elif lane not in done:
             done.add(lane)

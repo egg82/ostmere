@@ -1,5 +1,5 @@
 """Three named arrivals, a long goal and a cast (api/contract/town/casting.txt, "CASTING"), on fixtures/arrivals/arrivalgoal.toml
-merged onto the opening alone: a beat joins three lanes with their own split and a town card each on those three only; a
+merged onto the opening alone: a beat joins three lanes with their own split and two town cards each on those three only; a
 staged hands build takes four stores and shows a glowing step that waits on a morning clock and a leave beat; the beat at
 the step's finish opens a tier, joins a crew member, casts a role from the three by their card's counts, and stamps a place.
 Each refusal and each other cast is the fixture edited, beside the control that loads."""

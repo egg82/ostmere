@@ -73,8 +73,10 @@ def test_with_two_cards_to_run_a_split_stands_even_with_one_taken_off():
 
 
 def test_a_person_whose_cards_the_player_took_off_stays_off():
+    """Off is no share or a share of 0."""
     r = world()
     assert shares(save_mix(r, at(r, 500))) == []
+    assert shares(save_mix(r, at(r, 500), (A1, 0))) == [(A1, 0)]
 
 
 def test_a_retired_card_passes_its_share_to_the_one_left_and_its_run_ends():

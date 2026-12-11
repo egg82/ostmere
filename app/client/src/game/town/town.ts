@@ -60,7 +60,7 @@ export function soloOf(catalog: Catalog, view: View, lane: string): string | nul
 export function soleWork(catalog: Catalog, view: View, lane: string): string | null {
   const card = view.lanes.find((l) => l.lane === lane)?.sole_card ?? null;
   const mix = card === null ? null : townMixToEdit(catalog, view);
-  return mix?.components.some((c) => c.kind === "card_share" && c.card === card) ? card : null;
+  return mix?.components.some((c) => c.kind === "card_share" && c.card === card && c.share_bp > 0) ? card : null;
 }
 
 /** A group's free members now, as its cards serve it (Card.crew); null when it serves none. */
