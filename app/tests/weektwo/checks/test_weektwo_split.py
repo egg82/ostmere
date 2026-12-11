@@ -1,0 +1,39 @@
+"""The week-two routes' split move (policy.py) on the casting contract's fixture world: a person the page shows working one
+card (LaneBar.sole_card) has no split to set, so a route's split for their lane is left alone; the engine would give the
+card their whole time again after every save (engine/design/mixes/towns-mix.txt, "One card"). Ids are the fixture's own."""
+from pathlib import Path
+
+from ashfall_app.engine import CardId, CardShare, Mix, Rules, Save, SaveMix, decide, view
+from tests.weekfive import fixtures
+from tests.weektwo import policy
+from tests.weektwo.policy import Split, WeekTwoKnobs, card
+
+casting = fixtures.world("casting_world", "casting")
+BY = dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000)
+KNOBS = WeekTwoKnobs(splits=(Split("t_m", (("t_m_chop", 2500),), card("t_m_chop")),))
+
+
+def world(tmp_path: Path) -> Rules:
+    """t_m a crew member of t_p, cast as the lead at CAST_AT, with one role card t_m_lead the cast unlocks."""
+    gives = ', unlocks = [{ unlock_kind = "card", id = "t_m_lead" }]'
+    return casting.rules_of(tmp_path, crew=True, extra=casting.role_cards("lead"), cast_extra=gives)
+
+
+def share(s: Save, card_id: str) -> int | None:
+    return next((c.share_bp for m in s.mixes if m.id == casting.TOWN for c in m.components
+                 if isinstance(c, CardShare) and c.card == card_id), None)
+
+
+def test_a_split_for_a_person_working_one_card_is_not_saved(tmp_path: Path):
+    """The control is the moment before the cast, when t_m's chop holds 5000 and the split's 2500 is saved; after it the
+    engine turns that save back into the role card whole, so the route saving it would save it again at every glance."""
+    r = world(tmp_path)
+    before = casting.at(r, BY, casting.CAST_AT - 5)
+    assert policy.move(view(before, r), before, r, KNOBS) is not None
+    after = casting.at(r, BY, casting.CAST_AT + 100)
+    assert next(b.sole_card for b in view(after, r).lanes if b.lane == "t_m") == "t_m_lead"
+    town = next(m for m in after.mixes if m.id == casting.TOWN)
+    split = (*(c for c in town.components if c.card != "t_m_lead"), CardShare(CardId("t_m_chop"), 2500))
+    resaved = decide(after, r, after.time, SaveMix(Mix(town.id, split)))
+    assert share(resaved, "t_m_lead") == 10000 and share(resaved, "t_m_chop") is None
+    assert policy.move(view(after, r), after, r, KNOBS) is None
