@@ -271,6 +271,26 @@ unlocks = [
   { unlock_kind = "card", id = "mark_flats" },
 ]
 
+# V11 shows the scribe's cards, so the scribe leaves the hearth crew for their own split, on the reading: one trigger
+# per candidate, each waiting on its own cast feature. V11's lines say it.
+[[triggers]]
+id = "t_scribe_reads_n31"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n31_read_pages", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n31", value = 1 }]
+outcome = { marks = [{ lane = "n31", own_split = true, card = "n31_read_pages" }] }
+
+[[triggers]]
+id = "t_scribe_reads_n32"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n32_read_pages", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n32", value = 1 }]
+outcome = { marks = [{ lane = "n32", own_split = true, card = "n32_read_pages" }] }
+
+[[triggers]]
+id = "t_scribe_reads_n33"
+when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n33_read_pages", value = 1 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n33", value = 1 }]
+outcome = { marks = [{ lane = "n33", own_split = true, card = "n33_read_pages" }] }
+
 # P10: twelve stages from seam stone, stakes and cleared, each with an uncapped maker (D-295), on one order card that
 # lays a stage as stone comes in (D-119). Its stages' beats and its step are day fifty-three's.
 [[cards]]
@@ -370,6 +390,19 @@ requires = [
   { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
 ]
 outcome = { line_keys = ["l_knot_children"] }
+
+# An hour after SL53: n43 goes to the hearth crew, whose kind her snares are, and keeps on them. Its own
+# trigger, so a save past SL53 gets it at its next load.
+[[triggers]]
+id = "t_n43_crew"
+when = { test = "at_least", subject_kind = "store", id = "camp_clock", value = 27 }
+requires = [
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "warm_trade", value = 1 },
+  { test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "knot_known", value = 1 },
+]
+[triggers.outcome]
+line_keys = ["l_n43_crew"]
+marks = [{ lane = "n43", own_split = false, card = "g_hearth_snares" }]
 
 # ---------- V12, A55 and B36 ----------
 
@@ -677,6 +710,7 @@ l_v11_1 = "story"
 l_v11_2 = "story"
 l_causeway_shown = "story"
 l_knot_children = "story"
+l_n43_crew = "story"
 l_v12_1 = "story"
 l_v12_2 = "story"
 l_b36_1 = "story"
@@ -756,6 +790,7 @@ up_read_pages = "the old way across, off the pages"
 c_mark_flats = "Mark the way across the flats"
 up_mark_flats = "{pct} the causeway's speed, for good"
 l_knot_children = "{n43} ties the knot for the children, slowly, till the smallest can."
+l_n43_crew = "{n43} sets the near snares with the hearth crew after that, the children at her elbow."
 l_v12_1 = "under the charred floor, an older floor, gone to black dust. another stool."
 l_v12_2 = "{n43} stops coming to the dig."
 c_into_the_dig = "Go down into the dig"

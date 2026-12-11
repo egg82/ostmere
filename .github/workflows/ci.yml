@@ -1724,6 +1724,10 @@ jobs:
           merge-multiple: true
           path: chapter-saves
       - if: matrix.shard != 'idle'
+        name: Drop the cached saves today's names replace (a rules edit renames every rebased save)
+        working-directory: app
+        run: PYTHONPATH=. python tools/chapter_saves.py --prune
+      - if: matrix.shard != 'idle'
         name: Playthrough (week two, ${{ matrix.shard }})
         working-directory: app
         run: python -m pytest -v -m playthrough tests/weektwo -n 4 --dist loadgroup --durations=25 --durations-min=1
