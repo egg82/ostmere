@@ -1,21 +1,21 @@
 chapter fiftythree: 16 visits on typical
-  V228 gap   9.2 h  spend 100  decide  0  [wait, 7 lines]
-  V229 gap   4.2 h  spend 140  decide  0  [wait, 3 lines]
-  V230 gap   3.2 h  spend 153  decide  0
-  V231 gap   9.2 h  spend 154  decide  0  [wait, 4 lines]
-  V232 gap   4.2 h  spend 153  decide  0  [wait, 0 lines]
-  V233 gap   3.2 h  spend 154  decide  1  [wait, 1 lines]
-  V234 gap   9.2 h  spend 154  decide  0  [wait, 3 lines]
-  V235 gap   4.2 h  spend 153  decide  0  [wait, 0 lines]
-  V236 gap   3.2 h  spend 153  decide  0  [wait, 0 lines]
-  V237 gap   9.2 h  spend 154  decide  1  [wait, 12 lines]
-  V238 gap   4.2 h  spend 154  decide  0  [wait, 5 lines]
-  V239 gap   3.2 h  spend 153  decide  0  [wait, 1 lines]
-  V240 gap   9.2 h  spend 136  decide  0  [wait, 1 lines]
-  V241 gap   4.2 h  spend 137  decide  0  [wait, 8 lines]
-  V242 gap   3.2 h  spend 136  decide  0  [wait, 0 lines]
-  V243 gap   9.2 h  spend 137  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 1486, decide 1; 8h+: 6 returns, spend 835, decide 1
-  after a new card: V233 far_end decide 1 0; first 2 visits after one: 2 visits, decide 1 (0.50 a visit); every visit: 16 visits, decide 2 (0.12 a visit)
-  cap loss at the end, away 8 h: ash 32%, ashed_ground 100%, charwood 14%, cleared 100%, eel_oil 81%, iron 100%, roots 100%, seam_stone 57%, stakes 100%, stones 18%, warm_stones 100%, windbreak 100%
-  cap loss at the end, away 24 h: ash 24%, ashed_ground 100%, charwood 25%, cleared 100%, eel_oil 81%, iron 100%, roots 100%, seam_stone 60%, stakes 100%, stones 20%, warm_stones 100%, windbreak 100%
+  V228 gap   9.2 h  spend 141  decide  0  [wait, 7 lines]
+  V229 gap   4.2 h  spend 140  decide  0  [wait, 4 lines]
+  V230 gap   3.2 h  spend 141  decide  0  [wait, 4 lines]
+  V231 gap   9.2 h  spend 186  decide  0  [wait, 0 lines]
+  V232 gap   4.2 h  spend 186  decide  0
+  V233 gap   3.2 h  spend 141  decide  0  [wait, 1 lines]
+  V234 gap   9.2 h  spend 153  decide  0  [wait, 5 lines]
+  V235 gap   4.2 h  spend 142  decide  0
+  V236 gap   3.2 h  spend 141  decide  0  [wait, 0 lines]
+  V237 gap   9.2 h  spend 153  decide  2  [wait, 12 lines]
+  V238 gap   4.1 h  spend 141  decide  0
+  V239 gap   3.2 h  spend 186  decide  0  [wait, 0 lines]
+  V240 gap   9.2 h  spend 186  decide  0
+  V241 gap   4.2 h  spend 169  decide  0  [wait, 1 lines]
+  V242 gap   3.2 h  spend 122  decide  0  [wait, 0 lines]
+  V243 gap   9.2 h  spend 170  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 10 returns, spend 1509, decide 0; 8h+: 6 returns, spend 989, decide 2
+  after a new card: V230 far_end decide 0 0; first 2 visits after one: 2 visits, decide 0 (0.00 a visit); every visit: 16 visits, decide 2 (0.12 a visit)
+  cap loss at the end, away 8 h: ash 58%, ashed_ground 100%, charwood 34%, cleared 100%, cordwood 100%, damp_wood 1%, eel_oil 81%, iron 100%, roots 99%, seam_stone 87%, stakes 100%, warm_stones 100%, windbreak 100%
+  cap loss at the end, away 24 h: ash 39%, ashed_ground 100%, charwood 39%, cleared 100%, cordwood 100%, damp_wood 1%, eel_oil 81%, iron 100%, roots 99%, seam_stone 87%, stakes 100%, warm_stones 100%, windbreak 100%

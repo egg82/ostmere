@@ -45,12 +45,12 @@ typical)."""
 SMITH = CastCard("smith", "{lane}_forge_iron", {"typical": 5000})
 """The smith's lane at half its time on the forge's iron once shown (D-270)."""
 GO_DOWN_SHARE = {"typical": 2500, "evenings": 0}
-SENT = (("n1", {"typical": "n1", "sharp": "n1", "whenever": "n1"}), ("n23", {"typical": "n23", "sharp": "n23"}),
-        ("g_road", {"sharp": "g_road"}))
+SENT = (("n1", {"typical": "n1", "sharp": "n1", "whenever": "n1"}), ("g_road", {"typical": "g_road", "sharp": "g_road"}),
+        ("g_field", {"sharp": "g_field"}))
 """Who goes (week-seven plan item 12): typical sends two lanes, sharp three, whenever one and evenings none, each at a
 quarter of its time. Lanes no route's rule taps, so a chip rule is never passed over for a lane's running share, and
 whose own shares run at B30 on every route: the smith's and the tracker's aside, everyone else is in a crew by then,
-whose own cards idle, so sharp's third is the road crew's card."""
+whose own cards idle, so the second and third are the road crew's card and the field crew's."""
 
 
 def go_down(route: str) -> tuple[CastCard, ...]:
