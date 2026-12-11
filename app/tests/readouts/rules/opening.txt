@@ -29,7 +29,7 @@ typical timeline: time, taps and decisions since the last new thing, how many ne
 a day away from the first order opens: ['t_hungry', 't_tired']
 the crafts at first show: make_stool blocked, build_fireback blocked
 each skill's climb at a full share of its fastest runner
-  arcana            516 h to the curve's top, x2.50 the fastest
+  arcana            206 h to the curve's top, x1.00 the fastest
   cooking           206 h to the curve's top, x1.00 the fastest
   foraging          206 h to the curve's top, x1.00 the fastest
   melee             206 h to the curve's top, x1.00 the fastest

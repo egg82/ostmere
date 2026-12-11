@@ -1,17 +1,17 @@
 chapter twelve: 12 visits on typical
-   V50 gap   3.2 h  spend 50  decide  3
-   V51 gap   9.2 h  spend 45  decide  3
-   V52 gap   4.1 h  spend 68  decide  1  [wait, 5 lines]
-   V53 gap   3.2 h  spend 31  decide  2  [wait, 1 lines]
+   V50 gap   3.2 h  spend 65  decide  2
+   V51 gap   9.2 h  spend 45  decide  3  [wait, 11 lines]
+   V52 gap   4.2 h  spend 59  decide  2  [wait, 6 lines]
+   V53 gap   3.2 h  spend 45  decide  1  [wait, 0 lines]
    V54 gap   9.2 h  spend 68  decide  3
-   V55 gap   4.2 h  spend 85  decide  0  [wait, 2 lines]
-   V56 gap   3.2 h  spend 61  decide  1  [wait, 1 lines]
-   V57 gap   9.1 h  spend 83  decide  2
-   V58 gap   4.2 h  spend 84  decide  0
-   V59 gap   3.2 h  spend 75  decide  1
-   V60 gap   9.2 h  spend 48  decide  2
-   V61 gap   4.2 h  spend 91  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 545, decide 8; 8h+: 4 returns, spend 244, decide 10
-  after a new card: V50 arm_n7, keep_vigil decide 3 3; V51 dig_cellar, hunt_bear, stone_ring decide 3 1; V52 spar decide 1 2; V54 tallow_lamps decide 3 0; V55 catch_broth decide 0 1; V59 sit_last_night decide 1 2; V61 hall, pull_beams decide 0; first 2 visits after one: 10 visits, decide 16 (1.60 a visit); every visit: 12 visits, decide 18 (1.50 a visit)
-  cap loss at the end, away 8 h: damp_wood 4%, dry_wood 50%, roots 42%
-  cap loss at the end, away 24 h: damp_wood 4%, dry_wood 49%, roots 48%, smoked 9%, wraps_sewn 8%
+   V55 gap   4.2 h  spend 84  decide  0
+   V56 gap   3.2 h  spend 39  decide  2
+   V57 gap   9.2 h  spend 60  decide  2
+   V58 gap   4.2 h  spend 75  decide  0
+   V59 gap   3.2 h  spend 59  decide  1
+   V60 gap   9.2 h  spend 75  decide  1
+   V61 gap   4.2 h  spend 82  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 8 returns, spend 508, decide 8; 8h+: 4 returns, spend 248, decide 9
+  after a new card: V50 arm_n7, keep_vigil decide 2 3; V51 dig_cellar, hunt_bear, stone_ring decide 3 2; V52 spar decide 2 1; V54 tallow_lamps decide 3 0; V55 catch_broth decide 0 2; V59 sit_last_night decide 1 1; V61 hall, pull_beams decide 0; first 2 visits after one: 10 visits, decide 15 (1.50 a visit); every visit: 12 visits, decide 17 (1.42 a visit)
+  cap loss at the end, away 8 h: damp_wood 1%, dry_wood 53%, roots 42%
+  cap loss at the end, away 24 h: damp_wood 1%, dry_wood 53%, roots 48%, smoked 6%, wraps_sewn 21%
