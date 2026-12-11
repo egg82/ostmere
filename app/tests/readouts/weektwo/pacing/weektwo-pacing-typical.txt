@@ -26,7 +26,7 @@ pacing typical: 55 whole days played
  B29 day 40.26 week 5.75
  B30 day 42.72 week 6.10
  B31 day 44.34 week 6.33
- B32 day 45.49 week 6.50
+ B32 day 45.50 week 6.50
  B33 day 47.57 week 6.80
  B34 day 49.64 week 7.09
  B35 day 50.35 week 7.19
@@ -54,6 +54,6 @@ week days     line feature    chip   store   skill    card   level  things
    3 15-21      92      13       1       6       0     180      12     212
    4 22-28      90      15       5       2       1      80      13     116
    5 29-35      78      21       3       4       0     146       7     181
-   6 36-42      78      33       3       3       0     112       3     154
-   7 43-49      90      26       3       5       0      90       7     131
-   8 50-55      79      23       2       3       0      72       2     102
+   6 36-42      79      33       3       3       0     112       3     154
+   7 43-49      91      26       3       5       0      90       7     131
+   8 50-55      80      23       2       3       0      73       2     103
