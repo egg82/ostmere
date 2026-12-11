@@ -272,24 +272,26 @@ unlocks = [
 ]
 
 # V11 shows the scribe's cards, so the scribe leaves the hearth crew for their own split, on the reading: one trigger
-# per candidate, each waiting on its own cast feature. V11's lines say it.
+# per candidate, each waiting on its own cast feature. V11's lines say it. The reading replaces the scribe's sorting, so
+# the same trigger retires their sort card and the one card left takes all of their time (docs/decisions/people.md,
+# "The mark: who keeps their own split").
 [[triggers]]
 id = "t_scribe_reads_n31"
 when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n31_read_pages", value = 1 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n31", value = 1 }]
-outcome = { marks = [{ lane = "n31", own_split = true, card = "n31_read_pages" }] }
+outcome = { unlocks = [{ unlock_kind = "retired", id = "n31_sort_pages" }], marks = [{ lane = "n31", own_split = true, card = "n31_read_pages" }] }
 
 [[triggers]]
 id = "t_scribe_reads_n32"
 when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n32_read_pages", value = 1 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n32", value = 1 }]
-outcome = { marks = [{ lane = "n32", own_split = true, card = "n32_read_pages" }] }
+outcome = { unlocks = [{ unlock_kind = "retired", id = "n32_sort_pages" }], marks = [{ lane = "n32", own_split = true, card = "n32_read_pages" }] }
 
 [[triggers]]
 id = "t_scribe_reads_n33"
 when = { test = "at_least", subject_kind = "unlocked", unlock_kind = "card", id = "n33_read_pages", value = 1 }
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "scribe_n33", value = 1 }]
-outcome = { marks = [{ lane = "n33", own_split = true, card = "n33_read_pages" }] }
+outcome = { unlocks = [{ unlock_kind = "retired", id = "n33_sort_pages" }], marks = [{ lane = "n33", own_split = true, card = "n33_read_pages" }] }
 
 # P10: twelve stages from seam stone, stakes and cleared, each with an uncapped maker (D-295), on one order card that
 # lays a stage as stone comes in (D-119). Its stages' beats and its step are day fifty-three's.

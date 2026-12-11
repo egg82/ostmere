@@ -1,7 +1,8 @@
 """Rules for the held-entries tests (engine design/modifiers/entries-held.txt, "ENTRIES HELD WHILE A CARD RUNS"), from the engine's public
 types only. Hands cards: guard (raises HAND by 5000), wet (guard that also costs an empty store), need (requires x),
 cap (one-off that greys a mix), warm (makes f, held at its level), hunt (a fight card). Town: watch on lane la raises HAND
-by 4000 then DEF by 1000; b1 is the other person's card."""
+by 4000 then DEF by 1000, and mend beside it holds nothing, so la's split is the player's to set (one card to run would take
+all of la's time); b1 is the other person's card."""
 from dataclasses import replace
 
 from ashfall_app.engine import (
@@ -30,6 +31,7 @@ def cards() -> tuple[CardDef, ...]:
         CardDef(WARM, 10, makes=(Flow(F, per_hour(1)),), while_running=raise_hand),
         CardDef(HUNT, 100, fight=FightDef(HAND, WOLF, LOST, loses=(Amount(STASH, Q),))),
         CardDef(WATCH, 10, lane=LA, while_running=(WhileRunning(HAND, 4000), WhileRunning(DEF, 1000))),
+        CardDef(CardId("mend"), 10, lane=LA),
         CardDef(B1, 10, lane=LB),
     )
 

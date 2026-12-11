@@ -4532,6 +4532,17 @@
               }
             ],
             "title": "Own Split"
+          },
+          "sole_card": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sole Card"
           }
         },
         "type": "object",
@@ -4540,7 +4551,8 @@
           "running_card",
           "completes_at",
           "order",
-          "own_split"
+          "own_split",
+          "sole_card"
         ],
         "title": "LaneBar",
         "description": "Which card a lane is tapping, and when the tap ends. The bar is the card's own (Card.bar)."

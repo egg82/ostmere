@@ -56,7 +56,7 @@ export function groupsView(crew = 2): View {
   ];
   const mix = base.mixes.find((m) => m.id === "town:main") as View["mixes"][number];
   const shared = { ...mix, components: [...mix.components, ...Object.entries(SPLIT).map(([id, bp]) => ({ kind: "card_share" as const, card: id, share_bp: bp }))] };
-  const bar = (lane: string, own_split: boolean | null) => ({ lane, running_card: null, completes_at: null, order: null, own_split });
+  const bar = (lane: string, own_split: boolean | null) => ({ lane, running_card: null, completes_at: null, order: null, own_split, sole_card: null });
   return {
     ...base,
     lanes: [...base.lanes, bar("smith", true), bar("scribe", true), bar("nan", false), bar("ole", false), bar("crew", null)],

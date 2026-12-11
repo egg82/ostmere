@@ -22,7 +22,7 @@ from ashfall_app.engine.read.viewparts import CardView
 P, P2, P3, U, Y, Z, W, V = (StoreId(n) for n in ("p", "p2", "p3", "u", "y", "z", "w", "v"))
 EAT, EAT2, R1, R2, R3, MK, MK2 = (CardId(n) for n in ("eat", "eat2", "r1", "r2", "r3", "mk", "mk2"))
 LA, LB = LaneId("la"), LaneId("lb")
-EATA, RA, RB = CardId("eata"), CardId("ra"), CardId("rb")
+EATA, RA, RB, RB2 = CardId("eata"), CardId("ra"), CardId("rb"), CardId("rb2")
 MIX, TM = MixId("m"), MixId("town:main")
 BIG = 10**6 * Q
 PS = per_hour(3600)
@@ -157,8 +157,9 @@ def town_rules(*cards: CardDef, initial: dict[StoreId, int] | None = None) -> Ru
 
 
 def town_cards() -> tuple[CardDef, ...]:
-    """la: EATA (costs p, dry from 0) and RA (makes z); lb: RB (makes w)."""
-    return (eater(EATA, P, lane=LA), maker(RA, Z, lane=LA), maker(RB, W, lane=LB))
+    """la: EATA (costs p, dry from 0) and RA (makes z); lb: RB and RB2 (make w). RB2 is in no mix: it is there so lb has a
+    second card to run, and RB's share is the player's to set rather than all of lb's time (towns-mix.txt, "One card")."""
+    return (eater(EATA, P, lane=LA), maker(RA, Z, lane=LA), maker(RB, W, lane=LB), maker(RB2, W, lane=LB))
 
 
 @dataclass(frozen=True)

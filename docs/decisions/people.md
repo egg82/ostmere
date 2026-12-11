@@ -133,14 +133,20 @@ their own split or are handed to their group (`LaneBar.own_split`; a group is a 
 person is in one group). The story sets and clears it, on the join and in a later outcome, never by arrival order or a
 headcount, and the page never sets it. It is not the notable tier: notables never die, a promise to the player, while the
 mark is given and taken by the story, so fusing them would make losing a mark expose a person to death. Content will often
-mark notables; the two fields stay separate. The Town view draws a row per marked person and per group
-(`docs/design/opening-screen/town-and-book.md`, "The Town view"); a group's page may name a person tied to it from an authored field when
+mark notables; the two fields stay separate. **A marked person with one card to run has nothing to tune** (#933): unused
+share idles and never moves to another card, so lowering a lone card's share only wastes the person's time. The engine
+holds that card at all of their time (a save, a retire or a rebase that leaves it lower raises it, and a retired card's
+share passes to the one left), and their row and page read "working" and the card in place of a split; a second card to
+run brings the split back on its own. The player can still take the card off, which idles them. Until a cast that counts
+that card resolves, the person keeps their split: working the card or idling it steers who the cast picks, so it is a
+choice, and they count among the things to tune. The Town view draws a
+row per marked person and per group (`docs/design/opening-screen/town-and-book.md`, "The Town view"); a group's page may name a person tied to it from an authored field when
 content has one.
 
-How many things the Town view asks the player to tune (a person keeping their own split, or a group with a joined member
-who does not; a station such as the pot is neither) is a feel, "five-ish" by the owner's reckoning (2026-11-25), with six already "a bit much" (2026-11-26), so it is
-a readout and never a check: `app/tests/readouts/rules/town.txt` lists, at each chapter's end, who keeps their own split and
-each group with its members, by id, and beside each crew its size, its multiplier and the spread between the
+How many things the Town view asks the player to tune (a person keeping their own split with a choice in it, more than
+one card to run or one a pending cast counts, or a group with a joined member who does not; a station such as the pot is neither) is a feel, "five-ish" by the owner's reckoning (2026-11-25), with six already "a bit much" (2026-11-26), so it is
+a readout and never a check: `app/tests/readouts/rules/town.txt` lists, at each chapter's end, who keeps their own split with more than one card to run, or one a cast still to come counts (an
+approximation from what the content declares, said in its module) and each group with its members, by id, and beside each crew its size, its multiplier and the spread between the
 largest and the smallest, a readout like the rows, never a check. Notables keep their own split: the story is written around them as individuals. A
 newcomer the story does not single out is handed to a group at the moment they join, by the join or by a trigger of
 their arrival's answer that clears the mark and writes the line that says why, so a save already past the join gets the
