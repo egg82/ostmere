@@ -4,7 +4,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from ashfall_app.engine import (
-    AfterTime, AnswerId, CardId, CardShare, ChipId, Mix, OfferId, Order, Rules, Save, SaveMix, StoreId, TapCard, Unlock, UnlockKind, decide,
+    BP, AfterTime, AnswerId, CardId, CardShare, ChipId, Mix, OfferId, Order, Rules, Save, SaveMix, StoreId, TapCard, Unlock, UnlockKind, decide,
     view,
 )
 from ashfall_app.engine.mixes.mixes import flatten_shares
@@ -144,3 +144,25 @@ def test_a_town_mix_saved_again_as_it_stands_leaves_the_cast_lane_alone(tmp_path
     assert found is None, f"keeping the cast card on moved the town mix: {found}"
     assert flatten_shares(s.mixes, town.id) == settled
 
+
+
+def test_a_town_mix_saved_again_leaves_a_cast_card_its_person_works_whole_alone(tmp_path: Path):
+    """t_m cast as the lead with one role card: the page shows them working it (LaneBar.sole_card) and the engine gives it
+    their whole time after any save (the control: a save at the route's share comes back whole). Keeping the cast card on
+    at the route's share would be saved again at every glance, so a town mix saved again as it stands is no move."""
+    gives = ', unlocks = [{ unlock_kind = "card", id = "t_m_lead" }]'
+    r = casting.rules_of(tmp_path, crew=True, extra=casting.role_cards("lead"), cast_extra=gives)
+    s = casting.at(r, dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000), casting.CAST_AT + 100)
+    assert next(b.sole_card for b in view(s, r).lanes if b.lane == "t_m") == "t_m_lead"
+    town = running_town_mix(s, r)
+    assert town is not None and CardShare(CardId("t_m_lead"), BP) in town.components
+    lead = CastCard("lead", "{lane}_lead", {"typical": 2500})
+    resaved = decide(s, r, s.time, SaveMix(policy.with_share(Mix(town.id, flatten_shares(s.mixes, town.id)), r,
+                                                             CardId("t_m_lead"), "t_m", 2500)))
+    assert running_town_mix(resaved, r) == town
+
+    def saves_again(v: object, save: Save, rules: Rules) -> Move | None:
+        now = running_town_mix(save, rules)
+        return None if now is None else ("decision", (SaveMix(Mix(now.id, flatten_shares(save.mixes, now.id))),))
+    found = policy.keep_casts(saves_again, (lead,), "typical")(view(s, r), s, r)
+    assert found is None, f"the cast card's share was saved over its person's whole time: {found}"

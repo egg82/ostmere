@@ -23,6 +23,7 @@ from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane
+from tests.weektwo.policy import sole_lanes
 
 TYPICAL = "typical"
 
@@ -174,12 +175,15 @@ def keep_casts(prev: Callable[[View, Save, Rules], Move | None] | None, casts: t
                route: str) -> Callable[[View, Save, Rules], Move | None]:
     """The earlier weeks' moves with the cast cards kept on: a town mix those moves save again (the week-two splits set a
     lane's shares whole) keeps each cast card at its share, and a save that would change nothing else is no move, so the
-    split and the cast card never undo each other. Then the cast move itself."""
+    split and the cast card never undo each other. A cast card its person works whole (sole_lanes) is left as it stands.
+    Then the cast move itself."""
     def move(v: View, save: Save, rules: Rules) -> Move | None:
         found = prev(v, save, rules) if prev is not None else None
         if found is not None:
             kind, verbs = found
-            kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route)) if isinstance(x, SaveMix) else x for x in verbs)
+            sole = sole_lanes(v)
+            kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route, sole)) if isinstance(x, SaveMix) else x
+                         for x in verbs)
             if any(not isinstance(x, SaveMix) or not _saved(x.mix, save) for x in kept):
                 return kind, kept
         return cast_move(casts, route)(v, save, rules)
@@ -191,12 +195,12 @@ def _saved(mix: Mix, save: Save) -> bool:
     return any(m.id == mix.id and m.layer == mix.layer and set(m.components) == set(mix.components) for m in save.mixes)
 
 
-def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str) -> Mix:
+def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str, sole: frozenset[str]) -> Mix:
     if not str(mix.id).startswith("town:"):
         return mix
     for c in casts:
         lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-        if lane is not None and bp > 0 and any(
+        if lane is not None and lane not in sole and bp > 0 and any(
                 isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
         if lane is not None:

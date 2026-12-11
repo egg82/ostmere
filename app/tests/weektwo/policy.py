@@ -66,5 +66,11 @@ def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs, sole: frozenset[st
     return None
 
 
+def sole_lanes(v: View) -> frozenset[str]:
+    """The lanes whose person the page shows working one card (LaneBar.sole_card): the engine gives it their whole time
+    after every save, so a route sets no share there."""
+    return frozenset(str(b.lane) for b in v.lanes if b.sole_card is not None)
+
+
 def move(v: View, save: Save, rules: Rules, knobs: WeekTwoKnobs) -> Move | None:
-    return split_move(save, rules, knobs, frozenset(str(b.lane) for b in v.lanes if b.sole_card is not None))
+    return split_move(save, rules, knobs, sole_lanes(v))
