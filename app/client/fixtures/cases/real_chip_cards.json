@@ -2343,6 +2343,16 @@
       "wounds": []
     },
     {
+      "card": "g_hearth_snares",
+      "makes": [
+        "catch"
+      ],
+      "takes": [
+        "cord"
+      ],
+      "wounds": []
+    },
+    {
       "card": "g_hearth_wash_meat",
       "makes": [],
       "takes": [
@@ -9061,6 +9071,7 @@
         "g_field_fog_fish",
         "n3_fog_fish",
         "n4_fog_fish",
+        "g_hearth_snares",
         "hunt_wolf",
         "n5_fog_fish",
         "n7_fog_fish",

@@ -52,6 +52,18 @@ def test_the_scribe_is_the_one_the_route_put_on_the_pages(fortysix_route: Route)
 
 
 @pytest.mark.parametrize("fortysix_route", ["typical"], indirect=True)
+def test_typicals_sorter_leads_the_count_b33_reads(fortysix_route: Route):
+    """Typical's sorter (n31) is the earliest declared of the three, whom a tie casts too, so the test above cannot tell
+    a count from a tie on typical: here n31's pages before B33 already outnumber the other two's at W16 (counts only
+    grow), so the cast read a lead."""
+    _, p = fortysix_route
+    before = next(s for s, _ in reversed(p.history) if s.time < p.landed_at["B33"])
+    lead = completions(before, p.rules, CardId("n31_sort_pages"))
+    others = {lane: completions(p.save, p.rules, CardId(f"{lane}_sort_pages")) for lane in ("n32", "n33")}
+    assert lead > max(others.values()), (lead, others)
+
+
+@pytest.mark.parametrize("fortysix_route", ["typical"], indirect=True)
 def test_the_burners_son_has_left(fortysix_route: Route):
     _, p = fortysix_route
     assert is_left(p.save, LaneId("n25")) and not is_left(p.save, LaneId("n24"))

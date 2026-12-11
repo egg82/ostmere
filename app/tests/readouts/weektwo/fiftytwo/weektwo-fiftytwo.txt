@@ -1,14 +1,14 @@
 chapter fiftytwo: 9 visits on typical
-  V220 gap   4.2 h  spend 106  decide  1
-  V221 gap   3.2 h  spend 107  decide  0  [wait, 1 lines]
-  V222 gap   9.2 h  spend 109  decide  4
-  V223 gap   4.2 h  spend 110  decide  1  [wait, 5 lines]
-  V224 gap   3.2 h  spend 110  decide  0  [wait, 0 lines]
-  V225 gap   9.2 h  spend 169  decide  4
-  V226 gap   4.2 h  spend 170  decide  0
-  V227 gap   3.2 h  spend 138  decide  0  [wait, 0 lines]
-  V228 gap   9.2 h  spend 141  decide  0  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 741, decide 2; 8h+: 3 returns, spend 419, decide 8
-  after a new card: V220 camp_oven, light_camp, trade_warm decide 1 0; V222 dig_hall decide 4 1; V223 causeway, dig_ladder, mark_flats, read_pages decide 1 0; V225 hang_cloths, into_the_dig decide 4 0; V226 flats_poles decide 0 0; first 2 visits after one: 8 visits, decide 10 (1.25 a visit); every visit: 9 visits, decide 10 (1.11 a visit)
-  cap loss at the end, away 8 h: ash 55%, ashed_ground 100%, charwood 51%, cleared 83%, cordwood 100%, damp_wood 0%, eel_oil 70%, iron 100%, roots 99%, stakes 98%, warm_stones 100%, windbreak 100%
-  cap loss at the end, away 24 h: ash 53%, ashed_ground 100%, charwood 40%, cleared 94%, cordwood 100%, damp_wood 1%, eel_oil 77%, iron 100%, roots 99%, seam_stone 28%, stakes 99%, warm_stones 100%, windbreak 100%
+  V220 gap   4.2 h  spend 179  decide  1
+  V221 gap   3.2 h  spend 111  decide  0  [wait, 3 lines]
+  V222 gap   9.2 h  spend 112  decide  4  [wait, 7 lines]
+  V223 gap   4.1 h  spend 115  decide  1  [wait, 5 lines]
+  V224 gap   3.2 h  spend 115  decide  0  [wait, 0 lines]
+  V225 gap   9.2 h  spend 125  decide  4
+  V226 gap   4.2 h  spend 126  decide  1
+  V227 gap   3.2 h  spend 194  decide  0
+  V228 gap   9.2 h  spend 142  decide  0  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 840, decide 3; 8h+: 3 returns, spend 379, decide 8
+  after a new card: V220 camp_oven, light_camp, trade_warm decide 1 0; V222 dig_hall decide 4 1; V223 causeway, dig_ladder, mark_flats, read_pages decide 1 0; V225 hang_cloths, into_the_dig decide 4 1; V226 flats_poles decide 1 0; first 2 visits after one: 8 visits, decide 11 (1.38 a visit); every visit: 9 visits, decide 11 (1.22 a visit)
+  cap loss at the end, away 8 h: ash 56%, ashed_ground 100%, charwood 50%, cleared 89%, cordwood 100%, damp_wood 1%, eel_oil 75%, iron 100%, roots 99%, stakes 98%, warm_stones 100%, windbreak 100%
+  cap loss at the end, away 24 h: ash 53%, ashed_ground 100%, charwood 40%, cleared 96%, cordwood 100%, damp_wood 1%, eel_oil 79%, iron 100%, roots 99%, seam_stone 30%, stakes 99%, warm_stones 100%, windbreak 100%

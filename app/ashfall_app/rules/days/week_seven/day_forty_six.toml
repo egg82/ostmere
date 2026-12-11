@@ -297,6 +297,21 @@ whereabouts = [
   { person = "n40", no_scene = "works the field crew's rows with the rest; the scene draws the figure art of a later item" },
 ]
 
+# Two hours after B33, once the cast has read their counts: the three go to the hearth crew, whose seated work by the
+# fire suits hands used to pages, starting on the wraps. The scribe takes their own table again when V11 shows its cards
+# (day fifty-two). Its own trigger, so a save past B33 gets it at its next load.
+[[triggers]]
+id = "t_scribes_crew"
+when = { test = "at_least", subject_kind = "store", id = "read_clock", value = 2 }
+requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "script_read", value = 1 }]
+[triggers.outcome]
+line_keys = ["l_scribes_crew"]
+marks = [
+  { lane = "n31", own_split = false, card = "g_hearth_sew_wraps" },
+  { lane = "n32", own_split = false, card = "g_hearth_sew_wraps" },
+  { lane = "n33", own_split = false, card = "g_hearth_sew_wraps" },
+]
+
 [[lanes]]
 id = "n38"
 lodging = { build = "hall" }
@@ -725,6 +740,7 @@ l_b33_6 = "story"
 l_b33_7 = "story"
 l_b33_8 = "story"
 l_kin = "story"
+l_scribes_crew = "story"
 l_fog_road_1 = "story"
 l_fog_road_2 = "story"
 l_fog_food = "story"
@@ -803,6 +819,7 @@ role_scribe = "The scribe"
 store_read_clock = "hours since the wrist was read"
 action_read_clock = "Since the wrist was read"
 l_kin = "three of the scribes' kin walk in off the north road."
+l_scribes_crew = "{n31}, {n32} and {n33} sit in with the hearth crew now, sewing by the fire. the box of pages stays under their bench."
 lane_kin = "One of the scribes' kin"
 o_fog = "Two from the fog road walked toward the forge's glow. Where do they work first?"
 a_fog_food = "To the food"

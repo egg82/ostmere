@@ -7,8 +7,9 @@ and plays on with nobody deciding. The bands and the rhythm are the readouts' an
 is day forty-six's. Ids only (CLAUDE.md, "Never spoil the owner")."""
 import pytest
 
-from ashfall_app.engine import AnswerOffer, CardId, StoreId, value
+from ashfall_app.engine import AnswerOffer, CardId, StoreId, flatten_shares, value
 from ashfall_app.engine.loop.work import completions
+from ashfall_app.engine.mixes.mixruns import running_town_mix
 from tests.daythree.play.content import rules3
 from tests.daytwo.conftest import PLAY_TIMEOUT_S
 from tests.daytwo.play.player import DayTwoPlayer
@@ -60,12 +61,18 @@ def test_the_route_answers_the_third_job_its_way(fortyfive_route: Route):
 
 @pytest.mark.parametrize("fortyfive_route", ["typical"], indirect=True)
 def test_the_three_join_and_the_routes_one_works_the_pages(fortyfive_route: Route):
-    """The three are in the town; typical's sorter (n31) works the deep pages ahead of the other two, so the cast B33
-    reads has a count to read. Each joins on its own pages card (the join's card), so all three sort from the join
-    until the route's next visit takes the other two off."""
+    """The three are in the town; typical's sorter (n31) is the one left on the deep pages. Each joins on its own pages
+    card (the join's card), so all three sort from the join, sharing the pages in store, until the route's next visit
+    takes the other two off; from then the pages that come in are n31's alone. That lead grows after B32 and is read at
+    B33 (day forty-six's test_typicals_sorter_leads_the_count_b33_reads)."""
     _, p = fortyfive_route
     done = {lane: completions(p.save, p.rules, CardId(f"{lane}_sort_pages")) for lane in SCRIBES}
-    assert done["n31"] > max(done["n32"], done["n33"]), done
+    mix = running_town_mix(p.save, p.rules)
+    assert mix is not None
+    shares = {str(s.card): s.share_bp for s in flatten_shares(p.save.mixes, mix.id)}
+    assert {lane: shares.get(f"{lane}_sort_pages", 0) > 0 for lane in SCRIBES} == \
+        {"n31": True, "n32": False, "n33": False}, shares
+    assert done["n31"] >= max(done["n32"], done["n33"]) > 0, done
 
 
 @pytest.mark.parametrize("fortyfive_route", ["typical"], indirect=True)

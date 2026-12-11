@@ -18,15 +18,19 @@ NAMES = ("town",)
 
 def town_managed(o: Opening) -> tuple[list[str], dict[str, list[str]]]:
     """(people holding their own split, each group with a member: its members), at the end of `o`'s content. A person's
-    mark is their last mark's, else whether any join of theirs kept their own split."""
+    mark is their last mark's, else whether any join of theirs kept their own split. A mark whose trigger waits on a cast
+    feature counts only for the candidate a cast with no counts picks, the earliest declared of its `lanes`."""
     people = {x.id: x for x in o.lanes if x.ruled and not x.pooled and not x.station}
+    picked = {f"{c.role}_{lane}": lane == c.lanes[0] for _, out in outcomes(o) for c in out.casts if c.lanes for lane in c.lanes}
+    unpicked = {f"trigger {t.id}" for t in o.triggers
+                if any(r.unlock_kind == "feature" and r.id is not None and picked.get(r.id) is False for r in t.requires)}
     joined: dict[str, bool] = {}
     marked: dict[str, bool] = {}
     left: set[str] = set()
-    for _, out in outcomes(o):
+    for where, out in outcomes(o):
         for j in out.joins:
             joined[j.lane] = joined.get(j.lane, False) or j.own_split
-        for m in out.marks:
+        for m in out.marks if where not in unpicked else ():
             marked[m.lane] = m.own_split
         left |= {x.lane for x in out.leaves}
     here = [x for x in people if x in joined and x not in left]
