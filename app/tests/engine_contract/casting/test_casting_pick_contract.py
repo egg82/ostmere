@@ -80,6 +80,16 @@ def test_a_crew_members_share_of_the_groups_card_counts_for_them(tmp_path: Path)
     assert lead_of(tmp_path, by) == ["t_a"]
 
 
+@kills(1)
+def test_two_on_a_crew_each_count_half_of_the_groups_card(tmp_path: Path):
+    """c and m are t_p's crew and t_p's chop completes 16 times, 8 for each; a's own count is 10, above a member's share and
+    below the whole, so a holds it, where a member counting the whole would."""
+    by = dict(t_a_chop=5000, t_p_chop=4000)
+    n = counts(tmp_path, by, crew=True, members=("t_c", "t_m"))
+    assert (n["t_p_chop"], n["t_c_chop"], n["t_m_chop"], n["t_a_chop"]) == (16, 0, 0, 10)
+    assert lead_of(tmp_path, by, crew=True, members=("t_c", "t_m")) == ["t_a"]
+
+
 @kills(47)
 def test_a_crew_member_cast_runs_their_own_split_from_the_cast(tmp_path: Path):
     """m, t_p's only member, is cast on its share; m's own chop, kept idle in the mix while on the crew, runs from the cast

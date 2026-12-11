@@ -2,7 +2,7 @@
 loader's and engine's public entry points that existed before it. A chapter is written as text, merged onto the opening
 alone, and played through `to_rules`, `decide` and `advance`.
 
-Four people t_a, t_b, t_c, t_m (declared in that order; t_m is in the group t_p), a pooled lane t_p and a station t_pot.
+Four people t_a, t_b, t_c, t_m (declared in that order; t_m is in the group t_p unless a test names its members), a pooled lane t_p and a station t_pot.
 Every lane but the station has two town cards, `{lane}_chop` and `{lane}_haul`, of 10 s a completion. The people all join at
 0 (t_c's join is written first, so the order they joined is not the order they are declared). The town mix holds the shares a
 test names, and a cast lands at CAST_AT, which no completion is due at: a card at a share of s basis points has done
@@ -58,10 +58,9 @@ def _person(lane: str, extra: str = "") -> str:
     return _lane(lane, f'name_key = "t_n_{lane}"\ntold = "mention"\n{extra}')
 
 
-def _join(lane: str, at: int, crew: bool = False) -> str:
-    cards = f'{{ unlock_kind = "card", id = "{lane}_chop" }}, {{ unlock_kind = "card", id = "{lane}_haul" }}'
-    if lane == "t_m":
-        cards += ', { unlock_kind = "card", id = "t_p_chop" }, { unlock_kind = "card", id = "t_p_haul" }'
+def _join(lane: str, at: int, crew: bool = False, member: bool = False, withheld: tuple[str, ...] = ()) -> str:
+    ids = [f"{lane}_chop", f"{lane}_haul"] + (["t_p_chop", "t_p_haul"] if member else [])
+    cards = ", ".join(f'{{ unlock_kind = "card", id = "{c}" }}' for c in ids if c not in withheld)
     return (f'[[triggers]]\nid = "t_join_{lane}"\nwhen = {{ test = "after_time", value = {at} }}\noutcome = {{ '
             f'unlocks = [{cards}], joins = [{{ lane = "{lane}", mix = "town:main", card = "{"t_p" if crew else lane}_chop", '
             f'own_split = {"false" if crew else "true"} }}] }}\n\n')
@@ -74,23 +73,26 @@ def _leave(lane: str, at: int) -> str:
 
 def chapter(joins: Mapping[str, int] | None = None, casts: str | None = LEAD, leaves: Mapping[str, int] | None = None,
             cast_at: int = CAST_AT, cast_extra: str = "", extra: str = "", extra_text: str = "", extra_kinds: str = "",
-            later: str = "", crew: bool = False, cast_id: str = "t_cast", end_feature: str = "") -> str:
+            later: str = "", crew: bool = False, cast_id: str = "t_cast", end_feature: str = "",
+            members: tuple[str, ...] = ("t_m",), withheld: tuple[str, ...] = ()) -> str:
     """The chapter. `casts` is the body of the cast trigger's `casts = [ ... ]` (None: no cast trigger at all, the
     control), the trigger being `cast_id` at `cast_at`; `cast_extra` more fields of that outcome; `extra` more TOML;
     `extra_text` more `[text]` lines; `extra_kinds` more `[line_kinds]`; `later` the label t_a's lane takes once something
     is unlocked (a `later_labels` entry). People join at 0 unless `joins` says when (-1: never, by a trigger of their
-    own); `end_feature` the chapter's end feature (a chapter that declares features needs one); with `crew` t_m joins the crew of t_p (its group's cards, no split of its own)."""
+    own); `end_feature` the chapter's end feature (a chapter that declares features needs one); `members` the people in the
+    group t_p (each join unlocks t_p's cards too); with `crew` they join its crew (its group's cards, no split of their own);
+    `withheld` cards no join unlocks."""
     at = {**{p: 0 for p in PEOPLE}, **(joins or {})}
     top = f'end_feature = "{end_feature}"\n' if end_feature else ""
     out = [f'version = 1\n{top}\n[[stores]]\nid = "t_heap"\nlabel_key = "t_s_heap"\ncap_items = 20\n\n[[stores]]\nid = "t_load"\nlabel_key = "t_s_load"\ncap_items = 20\n\n']
     out.append(_lane("t_p", 'pooled = true\nkind = "t_work"\n'))
     out.append(_lane("t_pot", "station = true\n"))
     for p in PEOPLE:
-        out.append(_person(p, ('group = "t_p"\n' if p == "t_m" else "") + (f"later_labels = [{later}]\n" if p == "t_a" and later else "")))
+        out.append(_person(p, ('group = "t_p"\n' if p in members else "") + (f"later_labels = [{later}]\n" if p == "t_a" and later else "")))
     out += [_card("{lane}_chop", "t_c_chop", "t_heap"), _card("{lane}_haul", "t_c_haul", "t_load")]
     for p in ("t_c", "t_a", "t_b", "t_m"):
         if at[p] >= 0:
-            out.append(_join(p, at[p], crew and p == "t_m"))
+            out.append(_join(p, at[p], crew and p in members, p in members, withheld))
     for p, t in (leaves or {}).items():
         out.append(_leave(p, t))
     line = 'line_keys = ["t_l_cast"], ' if casts is not None and "t_l_cast" in extra_text else ""
