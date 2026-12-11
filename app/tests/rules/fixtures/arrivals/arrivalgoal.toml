@@ -133,17 +133,6 @@ work_s = 10
 inputs = [{ store = "t_page", items = 1 }]
 outcome = { stores = [{ store = "t_learned", items = 1 }] }
 
-# And each fetches pages, so their split is theirs to set (one card to run would take all of their time).
-[[town_cards]]
-id = "{lane}_fetch"
-lanes = ["t_s1", "t_s2", "t_s3"]
-kinds = []
-presentation = "action"
-label_key = "t_c_fetch"
-upside_key = "t_up"
-work_s = 10
-outcome = { stores = [{ store = "t_page", items = 1 }] }
-
 [[cards]]
 id = "t_old_work"
 lane = "t_old"
@@ -227,9 +216,6 @@ unlocks = [
   { unlock_kind = "card", id = "t_s1_sort" },
   { unlock_kind = "card", id = "t_s2_sort" },
   { unlock_kind = "card", id = "t_s3_sort" },
-  { unlock_kind = "card", id = "t_s1_fetch" },
-  { unlock_kind = "card", id = "t_s2_fetch" },
-  { unlock_kind = "card", id = "t_s3_fetch" },
   { unlock_kind = "card", id = "t_gone_work" },
   { unlock_kind = "card", id = "t_hall" },
   { unlock_kind = "store", id = "t_a" },
@@ -331,7 +317,6 @@ t_n_k1 = "Kinname"
 t_role = "The scribe"
 t_c_work = "Work"
 t_c_sort = "Sort"
-t_c_fetch = "Fetch"
 t_c_hall = "Hall"
 t_c_read = "Read"
 t_l_old_in = "One is here."

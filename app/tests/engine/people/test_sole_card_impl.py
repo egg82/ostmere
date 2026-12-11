@@ -1,29 +1,32 @@
 """One card to run (engine design/mixes/towns-mix.txt, "One card"): a person keeping their own split with one card they can
 run (unlocked, uncapped, not retired) gives it all of their time, so their split offers no choice. The view names the card;
-a save, a retire or a rebase that leaves it below BP raises it to BP, and the share of a retired card passes to it."""
+a save, a retire or a rebase that leaves it below BP raises it to BP, and the share of a retired card passes to it. While a
+cast not yet resolved counts that card, working it or idling it steers the cast, so the split stays the player's."""
 from dataclasses import replace
 
 from ashfall_app.engine import (
-    QUANTITY_SCALE as Q, AfterTime, CardDef, CardId, CardShare, Flow, Join, LaneDef, LaneId, Mix, MixId, Outcome,
-    PacingCurve, Rules, Save, SaveMix, StoreDef, StoreId, TriggerDef, TriggerId, Unlock, UnlockKind, advance, decide,
-    encode, new_save, rebase, validate_rules, view,
+    QUANTITY_SCALE as Q, AfterTime, CardDef, CardId, CardShare, Cast, CastPick, FeatureId, Flow, Join, LaneDef, LaneId,
+    Mix, MixId, Outcome, PacingCurve, Rules, Save, SaveMix, StoreDef, StoreId, TriggerDef, TriggerId, Unlock, UnlockKind,
+    advance, decide, encode, new_save, rebase, validate_rules, view,
 )
 
 X = StoreId("x")
 P1, P2 = LaneId("p1"), LaneId("p2")
 A1, B1, ONE, A2 = CardId("a1"), CardId("b1"), CardId("one"), CardId("a2")
 TOWN = MixId("town:main")
-B1_AT, RETIRE_AT = 1000, 2000
+B1_AT, RETIRE_AT, CAST_AT = 1000, 2000, 600
 
 
-def world(*, retire: CardId | None = None, extra: bool = False) -> Rules:
+def world(*, retire: CardId | None = None, extra: bool = False, cast: bool = False) -> Rules:
     """p1 joins at 1 on a1, with a one-off (capped) beside it; b1 unlocks at B1_AT; `retire` retires at RETIRE_AT. p2 never
-    joins. `extra` adds a store, so the rules' digest differs and a save rebases."""
+    joins. `extra` adds a store, so the rules' digest differs and a save rebases. `cast`: a cast at CAST_AT counts a1 on p1."""
     cards = (CardDef(A1, 100, lane=P1, makes=(Flow(X, Q),)), CardDef(B1, 100, lane=P1, makes=(Flow(X, Q),)),
              CardDef(ONE, 500, lane=P1, cap=1), CardDef(A2, 100, lane=P2, makes=(Flow(X, Q),)))
     steps = [(1, Outcome(joins=(Join(P1, TOWN, A1),))), (B1_AT, Outcome(unlocks=(Unlock(UnlockKind.CARD, B1),)))]
     if retire is not None:
         steps.append((RETIRE_AT, Outcome(unlocks=(Unlock(UnlockKind.RETIRED, retire),))))
+    if cast:
+        steps.append((CAST_AT, Outcome(casts=(Cast("lead", (CastPick(P1, FeatureId("lead_p1"), (A1,)),)),))))
     stores = (StoreDef(X, 10**9 * Q, 0), *((StoreDef(StoreId("y"), Q, 0),) if extra else ()))
     r = Rules(stores=stores, skills=(), standing=(), curve=PacingCurve((10**9 * Q,)),
               lanes=(LaneDef(P1, True), LaneDef(P2, True)), cards=cards,
@@ -72,11 +75,20 @@ def test_with_two_cards_to_run_a_split_stands_even_with_one_taken_off():
     assert shares(save_mix(r, s, (A1, 5000))) == [(A1, 5000)]
 
 
-def test_a_person_whose_cards_the_player_took_off_stays_off():
-    """Off is no share or a share of 0."""
+def test_a_person_whose_card_the_player_took_off_stays_off_and_a_share_of_0_is_raised():
     r = world()
     assert shares(save_mix(r, at(r, 500))) == []
-    assert shares(save_mix(r, at(r, 500), (A1, 0))) == [(A1, 0)]
+    assert shares(save_mix(r, at(r, 500), (A1, 0))) == [(A1, 10000)]
+
+
+def test_while_a_pending_cast_counts_the_card_the_split_is_the_players_even_at_0_and_the_cast_ends_it():
+    r = world(cast=True)
+    s = save_mix(r, at(r, 500), (A1, 0))
+    assert sole(s, r)[P1] is None and shares(s) == [(A1, 0)]
+    assert shares(save_mix(r, s, (A1, 5000))) == [(A1, 5000)]
+    cast = advance(s, r, CAST_AT + 1)
+    assert Unlock(UnlockKind.FEATURE, "lead_p1") in cast.unlocked
+    assert sole(cast, r)[P1] == A1 and shares(cast) == [(A1, 10000)]
 
 
 def test_a_retired_card_passes_its_share_to_the_one_left_and_its_run_ends():
