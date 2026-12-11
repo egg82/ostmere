@@ -50,7 +50,14 @@ CHOICES (the town's mix)
 - Town share: in a TOWN mix a CardShare's share_bp is basis points of the time of the person whose lane the card is
   on. SaveMix of a TOWN mix refuses (InvalidVerbError): a card on a lane not joined, a card with a cap, and any lane
   whose flattened shares sum above BP. A HANDS mix is checked as before (sum <= BP). The engine never moves a share
-  between people, nor between cards (Shares: idle is shown, never redistributed).
+  between people, nor between cards (Shares: idle is shown, never redistributed), but for One card below.
+- One card: a joined, present person keeping their own split (LaneState.own_split) whose lane holds exactly one card
+  they can run (unlocked, uncapped, not retired: people/sole.py, sole_card) gives it all of their time. In every mix
+  holding a share on their lane, their shares become that card at BP, in the place of the first: after a SaveMix,
+  after each outcome's joins and marks (work._apply, before its rebuild, so a retire that leaves one card passes the
+  retired card's share to it), and at a rebase's step 5. A mix holding none of their shares is left alone: the player
+  took them off, and the person idles. LaneBar.sole_card names the card, so the page shows no split to tune. Why:
+  unused share idles and never moves to another card, so a lone card below BP only wastes the person's time.
 - Uncapped only: a TOWN mix holds no capped card (refused above), so only retirement takes a card out of it, and a
   retired card stops only its own share: the mix is never greyed (counts.greyed reads a mix's HANDS cards only), the
   card's Run is GREYED (0/1, as in a greyed hands mix), its share idles for that person and is shown, never handed to

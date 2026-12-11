@@ -23,7 +23,7 @@ const withSpeed = (c: TownWire["cards"][number]): View["cards"][number] => ({ ..
 function town(phase: TownPhase, v: View): View {
   const { joined, ...wire } = TOWN_WIRE[phase === "town" ? "two" : "one"];
   const shift = v.orders.length;
-  const lanes = wire.lanes.filter((l) => l.lane !== "hands").map((l) => ({ ...l, own_split: true, order: l.order === null ? null : l.order + shift }));
+  const lanes = wire.lanes.filter((l) => l.lane !== "hands").map((l) => ({ ...l, own_split: true, sole_card: null, order: l.order === null ? null : l.order + shift }));
   return {
     ...v, at: wire.at, lanes: [...v.lanes, ...lanes], cards: [...v.cards, ...wire.cards.map(withSpeed)], mixes: [...v.mixes, ...wire.mixes],
     orders: [...v.orders, ...wire.orders.map((o) => ({ ...o, unless: [], or_else: [], below_next: false }))],

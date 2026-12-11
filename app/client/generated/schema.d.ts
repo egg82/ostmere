@@ -1547,6 +1547,8 @@ export interface components {
             order: number | null;
             /** Own Split */
             own_split: boolean | null;
+            /** Sole Card */
+            sole_card: string | null;
         };
         /**
          * LaneInfo

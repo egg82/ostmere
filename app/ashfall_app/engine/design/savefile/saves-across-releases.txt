@@ -60,7 +60,8 @@ CHOICES (saves across releases)
      work_s changed from W to W' its work rescaled with c = work // (W * BP) and rem = work % (W * BP) to c * W' * BP +
      rem * W' // W, so completions are kept and the bar stays at its fraction, rounded down; pauses in runner order;
      the unlock set sorted; mixes, orders, latches, queue, active, modifiers, cascade_count, last_cascade and ended_at
-     kept as step 4 left them;
+     kept as step 4 left them, but for a person with one card to run, whose shares become that card at BP (THE TOWN'S
+     MIX, "One card");
   6. rebuild at that time, then resolve the instant with evaluation (orders and the queue evaluate, as after a
      landing): a new trigger already true fires and a new chip already true latches at the save's time and their lines
      are emitted ("new content just appears"); a trigger fired in the old save stays fired, so no outcome lands twice;

@@ -55,6 +55,14 @@ export function soloOf(catalog: Catalog, view: View, lane: string): string | nul
   return all.length === 1 ? all[0]! : null;
 }
 
+/** The one card a person keeping their own split can run, while the town's mix holds it (LaneBar.sole_card): it takes all of
+ * their time, so their row and page read "working {card}" in place of a split. null otherwise, and when the player took it off. */
+export function soleWork(catalog: Catalog, view: View, lane: string): string | null {
+  const card = view.lanes.find((l) => l.lane === lane)?.sole_card ?? null;
+  const mix = card === null ? null : townMixToEdit(catalog, view);
+  return mix?.components.some((c) => c.kind === "card_share" && c.card === card) ? card : null;
+}
+
 /** A group's free members now, as its cards serve it (Card.crew); null when it serves none. */
 export function crewOf(catalog: Catalog, view: View, group: string): number | null {
   return view.cards.find((c) => catalog.laneOf(c.card) === group && c.crew !== null)?.crew ?? null;

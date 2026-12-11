@@ -115,6 +115,9 @@ class LaneBar:
     own_split: bool | None = field(default=None, repr=False)
     """A person's mark (LaneState.own_split); None on HANDS, a pooled lane and any lane that is no person. Left out of
     the repr, so the recorded fingerprints stay those of a game with no group."""
+    sole_card: CardId | None = field(default=None, repr=False)
+    """A person keeping their own split who has one card to run: that card, which takes all of their time, so their
+    split offers no choice (people/sole.py); None otherwise. Left out of the repr, as own_split."""
 
 
 class RunBy(Enum):

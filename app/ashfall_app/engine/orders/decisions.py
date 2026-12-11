@@ -20,6 +20,7 @@ from .lanes import TapCard
 from ..mixes.mixes import Mix, MixLayer, SwitchMix
 from ..mixes.mixpauses import re_paused, unpaused_candidate, with_running_mix
 from ..offers.offerstate import acting, refusal
+from ..people.sole import with_whole_sole_shares
 from .orders import AfterTime, Condition, Latch, Order, OrderVerb, initial_latch, latch_of, listed, rule_on
 from .orders import placed, unplaced
 from .sharelevels import read_levels
@@ -279,7 +280,7 @@ def _save_mix(save: Save, rules: Rules, mix: Mix) -> Save:
     mix = replace(mix, layer=was if not mix.components else MixLayer.HANDS)
     mixes = tuple(mix if m.id == mix.id else m for m in save.mixes) if mix.id in ids else save.mixes + (mix,)
     check_mixes(save, rules, mixes)
-    saved = replace(save, mixes=mixes)
+    saved = with_whole_sole_shares(replace(save, mixes=mixes), rules)
     if mix.id not in (plan.running_mix_id(saved, rules), plan.running_town_mix_id(saved, rules)):
         return with_running_mix(save, rules, saved)
     return re_paused(save, rules, saved)

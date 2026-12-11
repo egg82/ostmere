@@ -37,8 +37,8 @@ export function kindsView(v: View): View {
     cards: [...v.cards.filter((c) => !["smoke_catch", "smoke_roots", "pot_a", "pot_b"].includes(c.card)), card("smoke_catch"), card("smoke_roots", { by: "tap" }), card("pot_a", { by: "tap" }), card("pot_b")],
     unlocked: [...v.unlocked, ...["smoke_catch", "smoke_roots", "pot_a", "pot_b"].map((id) => ({ category: "card" as const, id })), ...["catch", "smoked", "roots"].map((id) => ({ category: "store" as const, id }))],
     ledger: [...v.ledger.filter((l) => !["catch", "smoked", "roots"].includes(l.store)), line(v.at, "catch", 4, 6), line(v.at, "smoked", 7, 12), line(v.at, "roots", 6, 24)],
-    lanes: [...v.lanes.filter((l) => l.lane !== "smoke" && l.lane !== "pot"), { lane: "smoke", running_card: "smoke_roots", completes_at: v.at + 40, order: null, own_split: null },
-      { lane: "pot", running_card: "pot_a", completes_at: null, order: at, own_split: null }],
+    lanes: [...v.lanes.filter((l) => l.lane !== "smoke" && l.lane !== "pot"), { lane: "smoke", running_card: "smoke_roots", completes_at: v.at + 40, order: null, own_split: null, sole_card: null },
+      { lane: "pot", running_card: "pot_a", completes_at: null, order: at, own_split: null, sole_card: null }],
     orders: [...v.orders, always], orders_on: [...v.orders_on, true], order_states: [...v.order_states, "on"],
     order_guards: [...v.order_guards, []], order_doing: [...v.order_doing, null], order_dry: [...v.order_dry, null],
   };

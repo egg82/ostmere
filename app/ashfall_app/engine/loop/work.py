@@ -19,6 +19,7 @@ from ..people.casts import cast_roles
 from ..people.joins import joined
 from ..people.leaves import left, present_installs
 from ..people.marks import marked
+from ..people.sole import with_whole_sole_shares
 from ..offers.holds import hold
 from ..orders.plan import candidates
 from ..orders.lanes import TapCard
@@ -230,13 +231,16 @@ def _lines(key: LineKey | None) -> tuple[LineKey, ...]:
 
 
 def _apply(save: Save, rules: Rules, o: Outcome, with_stores: bool) -> tuple[Save, tuple[LineKey, ...]]:
-    """The outcome in field order (retire_orders, leaves, orders, joins, marks, casts, queues); with_stores False leaves its stores out (a card's ran as rates)."""
+    """The outcome in field order (retire_orders, leaves, orders, joins, marks, casts, queues), a person left with one card
+    to run given all of their time after the casts (people/sole.py); with_stores False leaves its stores out (a card's ran
+    as rates)."""
     if with_stores:
         save = replace(save, stores=tuple(_paid(save, rules, st, o) for st in save.stores))
     save = _raise(_unlock(replace(save, modifiers=save.modifiers + o.modifiers), rules, o.unlocks), o.raises)
     save = left(without_taps(save, o.retire_orders), rules, o.leaves)
     save = marked(joined(installed(save, present_installs(save, rules, o.orders)), rules, o.joins), rules, o.marks)
     save = cast_roles(save, rules, o.casts)
+    save = with_whole_sole_shares(save, rules)
     save = rebuild(_end_retired_taps(queued(save, rules, o.queues), rules), rules)
     for card in o.starts:
         save = tap(save, rules, TapCard(card), False)

@@ -1,5 +1,6 @@
 """The Town view's readout: at each chapter's end, the things the Town view asks the player to tune, by id. A thing is a
-person keeping their own split or a group with a joined member who does not; a station (the pot) is neither, and a
+person keeping their own split who has more than one card to run, or a group with a joined member who does not; a person
+with one card to run works it with all of their time and has no split to tune, a station (the pot) is neither, and a
 person who left is gone. How many is a feel ("five-ish", owner, 2026-11-25), so this reports and fails nothing
 (docs/decisions/people.md, "The mark: who keeps their own split"). Beside each crew goes its size, its multiplier and how
 far apart the crews are: a crew card runs at its share times the crew's members, so with no member busy the multiplier is
@@ -17,9 +18,14 @@ NAMES = ("town",)
 
 
 def town_managed(o: Opening) -> tuple[list[str], dict[str, list[str]]]:
-    """(people holding their own split, each group with a member: its members), at the end of `o`'s content. A person's
-    mark is their last mark's, else whether any join of theirs kept their own split. A mark whose trigger waits on a cast
-    feature counts only for the candidate a cast with no counts picks, the earliest declared of its `lanes`."""
+    """(people holding their own split with more than one card to run, each group with a member: its members), at the
+    end of `o`'s content. A person's mark is their last mark's, else whether any join of theirs kept their own split. A
+    mark or retire whose trigger waits on a cast feature counts only for the candidate a cast with no counts picks, the
+    earliest declared of its `lanes`.
+
+    Cards to run approximate the engine's (people/sole.py, unlocked, uncapped and not retired at run time) from what the
+    content declares: an uncapped card on the lane that the start or some outcome unlocks and no outcome retires. It
+    reads every outcome as landed, so a card unlocked or retired by an outcome that has not yet fired counts as if it had."""
     people = {x.id: x for x in o.lanes if x.ruled and not x.pooled and not x.station}
     picked = {f"{c.role}_{lane}": lane == c.lanes[0] for _, out in outcomes(o) for c in out.casts if c.lanes for lane in c.lanes}
     unpicked = {f"trigger {t.id}" for t in o.triggers
@@ -27,17 +33,24 @@ def town_managed(o: Opening) -> tuple[list[str], dict[str, list[str]]]:
     joined: dict[str, bool] = {}
     marked: dict[str, bool] = {}
     left: set[str] = set()
+    unlocked = {u.id for u in o.start if u.unlock_kind == "card"}
+    retired: set[str] = set()
     for where, out in outcomes(o):
         for j in out.joins:
             joined[j.lane] = joined.get(j.lane, False) or j.own_split
         for m in out.marks if where not in unpicked else ():
             marked[m.lane] = m.own_split
         left |= {x.lane for x in out.leaves}
+        unlocked |= {u.id for u in out.unlocks if u.unlock_kind == "card"}
+        retired |= {u.id for u in out.unlocks if u.unlock_kind == "retired" and where not in unpicked}
+    runs = {lane: sum(1 for c in o.cards if c.lane == lane and c.cap is None and c.id in unlocked and c.id not in retired)
+            for lane in people}
     here = [x for x in people if x in joined and x not in left]
-    own = [x for x in here if marked.get(x, joined[x])]
+    split = [x for x in here if marked.get(x, joined[x])]
+    own = [x for x in split if runs[x] > 1]
     groups: dict[str, list[str]] = {}
     for x in here:
-        if x not in own and (g := people[x].group) is not None:
+        if x not in split and (g := people[x].group) is not None:
             groups.setdefault(g, []).append(x)
     return own, groups
 

@@ -4,13 +4,14 @@
 // their face and who, their time split into the cards that hold a share (each with its
 // share) and the idle remainder (while a one-off holds their lane, that card alone with its time left and "then {split}",
 // as the hands strip draws a tap), under it the split that runs now while a card of theirs is stopped (runningnow.ts),
-// and the card they are working now with its bar, sampled as the card panel samples it. A person whose held cards are all
+// and the card they are working now with its bar, sampled as the card panel samples it. A person with one card to run
+// (soleWork) has no split drawn: their row reads "working {card}". A person whose held cards are all
 // stopped reads "nothing to do" with what each is stopped on and the tasks they could run now (stucknote.ts).
 // Each person's Change opens their page (personpage.ts), where their split is set. A lane that has joined has no row of its own any more (lanerows.ts);
 // the strip comes through the arrival queue once, then stays. It takes its numbers from the view and adds none.
 import type { View } from "../../api/types";
 import { laneOneOff } from "../../game/hands/holder";
-import { groups, marked, members, personOf, soloOf, townJoin } from "../../game/town/town";
+import { groups, marked, members, personOf, soleWork, soloOf, townJoin } from "../../game/town/town";
 import { UI } from "../../game/page/text";
 import { face } from "../asks/asknode";
 import { el, keyed, setText, tapFeedback } from "../dom";
@@ -135,7 +136,9 @@ export class TownStrip implements Part {
     const { bar, key } = splitOf(tap ? [{ text: "", bp: catalog.content.scales.bp, hue: catalog.rank(tap.card) % 6, idle: false }] : splitParts(this.ctx, view, lane, solo ?? lane));
     row.held = tap && { item: key.firstElementChild as HTMLElement, card: tap.card, endsAt: tap.endsAt };
     if (tap) key.append(el("span", "town-key-then", thenSplit(this.ctx, view, lane, solo ?? lane)));
-    row.split.replaceChildren(bar, key, ...this.wastedLine(row, view, lane));
+    const sole = solo !== null && tap === null ? soleWork(catalog, view, solo) : null;
+    row.split.replaceChildren(...(sole === null ? [bar, key] : []), ...this.wastedLine(row, view, lane));
+    if (sole !== null) setText(row.doing, catalog.text.fill(UI.townWorking, { card: catalog.cardLabel(sole) }));
     row.now.update(view);
     const stuck = solo !== null && row.stuck.update(view, solo);
     row.node.classList.toggle("stuck", stuck);

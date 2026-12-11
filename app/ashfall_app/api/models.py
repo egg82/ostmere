@@ -166,6 +166,9 @@ class LaneBar(BaseModel):
     own_split: bool | None
     """A person's mark: true runs their own split, false hands them to their group (contract/town/groups.txt, "GROUPS"); null on
     hands, on a pooled lane and on any lane that is no person."""
+    sole_card: str | None
+    """A person keeping their own split who has one card to run (unlocked, uncapped, not retired): that card, which
+    takes all of their time, so their split offers no choice and the page shows no share control; null otherwise."""
 
 
 class LogLine(BaseModel):

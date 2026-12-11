@@ -5,7 +5,8 @@ middle and the right beside the rail. Its title and the note of a stopped mix sh
 person who runs their own split, the marked, then a row per group with a member (`ui/town/townstrip.ts`). A marked person's row:
 their face (the ask's, so a person looks the same wherever they appear), who they are and what they work now, their own
 Change, their time split into the cards that hold a share with the idle rest, the split that runs now while one of their
-cards is stopped, and the bar of the card they work. A group's row has the same form: the group's label, a stack of its first
+cards is stopped, and the bar of the card they work. With one card to run there is no split to tune (`LaneBar.sole_card`;
+`docs/decisions/people.md`, "The mark: who keeps their own split"): the row and their page read "working {card}" in place of the split. A group's row has the same form: the group's label, a stack of its first
 two members' faces with the head count ("3 people"), the group's one split bar (each share a part of each member's time) and
 the card it works. A group of one draws as that person (their face, their name, no count, their one-off with "then {split}"
 when they are on one): the row is keyed by the group, so the second member to join changes the name to the group's label
