@@ -11,17 +11,31 @@ smallest, as a share of the largest). Ids only (CLAUDE.md, "Never spoil the owne
 """
 import sys
 
+from ashfall_app.rules.casts import cast_lanes, feature_id
 from ashfall_app.rules.refs import outcomes
 from ashfall_app.rules.schema import CHAPTERS, OPENING, Opening, chapter_ends, load_opening
 
 NAMES = ("town",)
 
 
-def town_managed(o: Opening, whole: Opening | None = None) -> tuple[list[str], dict[str, list[str]]]:
+def cast_picks(o: Opening) -> dict[str, str]:
+    """Each role `o`'s outcomes cast, in outcome order, and the lane a cast with no counts picks: the earliest declared of
+    its candidates that holds no role yet (api/contract/town/casting.txt, "The pick", steps 1 and 4)."""
+    picks: dict[str, str] = {}
+    for _, out in outcomes(o):
+        for c in out.casts:
+            if (lane := next((x for x in cast_lanes(o, c) if x not in picks.values()), None)) is not None:
+                picks[c.role] = lane
+    return picks
+
+
+def town_managed(o: Opening, whole: Opening | None = None) -> tuple[dict[str, int], dict[str, list[str]]]:
     """(people holding their own split with more than one card to run, or with one that a cast still to come counts, each
-    group with a member: its members), at the end of `o`'s content, `whole` being the whole game's (None: `o` is). A person's mark is their last mark's, else whether any join of theirs kept their own split. A
-    mark or retire whose trigger waits on a cast feature counts only for the candidate a cast with no counts picks, the
-    earliest declared of its `lanes`.
+    with their count of cards to run; each group with a member: its members), at the end of `o`'s content, `whole` being
+    the whole game's (None: `o` is). A person's mark is their last mark's, else whether any join of theirs kept their own
+    split; a cast marks the lane it picks, which keeps its own split from then (casting.txt, "The pick"). The lane a cast
+    stands for, and the candidate a mark or retire waiting on a cast feature counts for, is the pick a cast with no counts
+    makes (cast_picks); the route readouts (weektwo's role lines) show the pick played.
 
     Cards to run approximate the engine's (people/sole.py, unlocked, uncapped and not retired at run time) from what the
     content declares: an uncapped card on the lane that the start or some outcome unlocks and no outcome retires. It
@@ -29,7 +43,8 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[list[str], d
     A cast is still to come when `whole` declares it and `o` does not, which stands for its resolving point: until then a
     candidate's one card is a choice, since working it or idling it steers the cast (people/sole.py, cast_reads)."""
     people = {x.id: x for x in o.lanes if x.ruled and not x.pooled and not x.station}
-    picked = {f"{c.role}_{lane}": lane == c.lanes[0] for _, out in outcomes(o) for c in out.casts if c.lanes for lane in c.lanes}
+    picks = cast_picks(o)
+    picked = {feature_id(c.role, x): picks.get(c.role) == x for _, out in outcomes(o) for c in out.casts for x in cast_lanes(o, c)}
     unpicked = {f"trigger {t.id}" for t in o.triggers
                 if any(r.unlock_kind == "feature" and r.id is not None and picked.get(r.id) is False for r in t.requires)}
     joined: dict[str, bool] = {}
@@ -42,6 +57,9 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[list[str], d
             joined[j.lane] = joined.get(j.lane, False) or j.own_split
         for m in out.marks if where not in unpicked else ():
             marked[m.lane] = m.own_split
+        for c in out.casts if where not in unpicked else ():
+            if c.role in picks:
+                marked[picks[c.role]] = True
         left |= {x.lane for x in out.leaves}
         unlocked |= {u.id for u in out.unlocks if u.unlock_kind == "card"}
         retired |= {u.id for u in out.unlocks if u.unlock_kind == "retired" and where not in unpicked}
@@ -53,7 +71,7 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[list[str], d
     later = [c for _, out in (outcomes(whole) if whole else ()) for c in out.casts
              if (c.role, tuple(c.lanes or ())) not in declared]
     counted = {x for c in later for x in c.lanes or () for pat in c.patterns if pat.replace("{lane}", x) in unlocked - retired}
-    own = [x for x in split if runs[x] > 1 or (runs[x] == 1 and x in counted)]
+    own = {x: runs[x] for x in split if runs[x] > 1 or (runs[x] == 1 and x in counted)}
     groups: dict[str, list[str]] = {}
     for x in here:
         if x not in split and (g := people[x].group) is not None:
@@ -72,13 +90,14 @@ def sizes(groups: dict[str, list[str]]) -> str:
 def line(chapter: str, o: Opening, whole: Opening) -> str:
     own, groups = town_managed(o, whole)
     crews = " ".join(f"{g}({' '.join(m)})" for g, m in sorted(groups.items()))
-    return f"  {chapter:18s} {len(own) + len(groups):2d}  {' '.join(own) or '-'} | {crews or '-'} | {sizes(groups)}"
+    people = " ".join(f"{x}:{n}" for x, n in own.items())
+    return f"  {chapter:18s} {len(own) + len(groups):2d}  {people or '-'} | {crews or '-'} | {sizes(groups)}"
 
 
 def render(prefixes: list[tuple[str, Opening]]) -> str:
-    """One line per chapter end: how many things, the people keeping their own split, each group and its members, then
-    the groups' sizes, multipliers and spread."""
-    head = "chapter end      things  people keeping their own split | groups (members) | sizes | multipliers | spread"
+    """One line per chapter end: how many things, the people keeping their own split with their cards to run, each group
+    and its members, then the groups' sizes, multipliers and spread."""
+    head = "chapter end      things  people keeping their own split:cards to run | groups (members) | sizes | multipliers | spread"
     return "\n".join([head, *(line(name, o, prefixes[-1][1]) for name, o in prefixes)])
 
 
