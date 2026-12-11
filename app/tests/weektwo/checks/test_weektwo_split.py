@@ -25,15 +25,20 @@ def share(s: Save, card_id: str) -> int | None:
 
 
 def test_a_split_for_a_person_working_one_card_is_not_saved(tmp_path: Path):
-    """The control is the moment before the cast, when t_m's chop holds 5000 and the split's 2500 is saved; after it the
-    engine turns that save back into the role card whole, so the route saving it would save it again at every glance."""
+    """The control is the moment before the cast, when t_m's chop holds 5000 and the split's 2500 is saved; once the player
+    has given the role card a share after it, taking the role up, that save drops the role card and sends t_m back to the
+    crew, so the route saving it would undo the role the player gave and the cast card put it back at every glance."""
     r = world(tmp_path)
     before = casting.at(r, BY, casting.CAST_AT - 5)
     assert policy.move(view(before, r), before, r, KNOBS) is not None
-    after = casting.at(r, BY, casting.CAST_AT + 100)
+    cast = casting.at(r, BY, casting.CAST_AT + 100)
+    town = next(m for m in cast.mixes if m.id == casting.TOWN)
+    after = decide(cast, r, cast.time, SaveMix(Mix(town.id, (*town.components, CardShare(CardId("t_m_lead"), 2500)))))
     assert next(b.sole_card for b in view(after, r).lanes if b.lane == "t_m") == "t_m_lead"
     town = next(m for m in after.mixes if m.id == casting.TOWN)
-    split = (*(c for c in town.components if c.card != "t_m_lead"), CardShare(CardId("t_m_chop"), 2500))
+    kept = (c for c in town.components if isinstance(c, CardShare) and c.card != "t_m_lead")
+    split = (*kept, CardShare(CardId("t_m_chop"), 2500))
     resaved = decide(after, r, after.time, SaveMix(Mix(town.id, split)))
-    assert share(resaved, "t_m_lead") == 10000 and share(resaved, "t_m_chop") is None
+    assert share(resaved, "t_m_lead") is None and share(resaved, "t_m_chop") == 2500
+    assert next(b.own_split for b in view(resaved, r).lanes if b.lane == "t_m") is False
     assert policy.move(view(after, r), after, r, KNOBS) is None

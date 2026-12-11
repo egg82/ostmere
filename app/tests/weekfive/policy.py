@@ -19,7 +19,7 @@ from ashfall_app.engine import BP, AnswerId, CardId, CardShare, ChipId, Mix, Off
 from ashfall_app.engine.mixes.mixes import flatten_shares
 from ashfall_app.engine.mixes.mixruns import running_town_mix
 from tests.daythree.play import moves
-from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share
+from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share, fired_ids
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane
@@ -54,12 +54,15 @@ class CastCard:
     """A town card on the cast lane of `role`, `pattern` as the content writes its id with {lane}, in the mix at a share
     set by route once the cast has happened; a share of 0 keeps it off the line. With `lanes`, the card is held instead
     on the lane named by route from the visit it shows, before the role is cast (the counts a cast reads), and kept at no
-    share on the other lanes `lanes` names, where a join may have put it, so the count leads on the route's lane."""
+    share on the other lanes `lanes` names, where a join may have put it, so the count leads on the route's lane. With
+    `line`, the card waits after the cast until a fired trigger's outcome holds that line key, the line naming the role:
+    the player puts the person to the role when the story names them (api/contract/town/casting.txt, "The pick")."""
 
     role: str
     pattern: str
     bp: Mapping[str, int]
     lanes: Mapping[str, str] = field(default_factory=dict[str, str])
+    line: str | None = None
 
     def card_on(self, lane: str) -> CardId:
         return CardId(self.pattern.replace("{lane}", lane))
@@ -101,8 +104,18 @@ class Week:
 
 
 def held_lane(c: CastCard, save: Save, rules: Rules, route: str) -> str | None:
-    """The lane `c` is held on: the route's from `lanes`, else the lane its role was cast on (None before the cast)."""
-    return by_route(c.lanes, route) if c.lanes else cast_lane(save, rules, c.role)
+    """The lane `c` is held on: the route's from `lanes`, else the lane its role was cast on (None before the cast, and
+    before its `line` has fired)."""
+    if c.lanes:
+        return by_route(c.lanes, route)
+    if c.line is not None and not _line_fired(save, rules, c.line):
+        return None
+    return cast_lane(save, rules, c.role)
+
+
+def _line_fired(save: Save, rules: Rules, line: str) -> bool:
+    fired = fired_ids(save, rules)
+    return any(line in t.outcome.lines for t in rules.triggers if t.id in fired)
 
 
 def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, Rules], Move | None]:

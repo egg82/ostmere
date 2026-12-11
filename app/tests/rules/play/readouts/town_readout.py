@@ -33,9 +33,10 @@ def town_managed(o: Opening, whole: Opening | None = None) -> tuple[dict[str, in
     """(people holding their own split with more than one card to run, or with one that a cast still to come counts, each
     with their count of cards to run; each group with a member: its members), at the end of `o`'s content, `whole` being
     the whole game's (None: `o` is). A person's mark is their last mark's, else whether any join of theirs kept their own
-    split; a cast marks the lane it picks, which leaves its crew and keeps its own split of the role's cards from then
-    (casting.txt, "The pick"): its cards to run are its role cards alone, those whose requires hold the role's feature
-    (role_runs), and with one it has no split to tune. The lane a cast stands for, and the candidate a mark or retire
+    split; the lane a cast picks is read as having taken up its role, as a route does when the line naming it fires, so
+    it leaves its crew and keeps its own split of the role's cards from then (casting.txt, "The pick"): its cards to run
+    are its role cards alone, those whose requires hold the role's feature (role_runs), and with one it has no split to
+    tune. The lane a cast stands for, and the candidate a mark or retire
     waiting on a cast feature counts for, is the pick a cast with no counts makes (cast_picks); the route readouts
     (weektwo's role lines) show the pick played.
 

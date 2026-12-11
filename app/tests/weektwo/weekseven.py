@@ -42,7 +42,7 @@ WALK_SHARE = {"typical": 1500, "sharp": 2000}
 FORGE_SHARE = {"typical": 500, "sharp": 1000}
 """The hands' shares of the deep walks and the forge's iron from the visit each is shown (a route not named follows
 typical)."""
-SMITH = CastCard("smith", "{lane}_forge_iron", {"typical": 5000})
+SMITH = CastCard("smith", "{lane}_forge_iron", {"typical": 5000}, line="l_b29_7")
 """The smith's lane at half its time on the forge's iron once shown (D-270)."""
 GO_DOWN_SHARE = {"typical": 2500, "evenings": 0}
 SENT = (("n1", {"typical": "n1", "sharp": "n1", "whenever": "n1"}), ("g_road", {"typical": "g_road", "sharp": "g_road"}),

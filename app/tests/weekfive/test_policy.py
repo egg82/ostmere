@@ -13,7 +13,11 @@ from tests.daythree.play.chapter import ChipRule, Keep, Later
 from tests.dayone.player.policy import Move
 from tests.weekfive import fixtures, policy
 from tests.weekfive.policy import CastCard, RouteShare, TwoAnswer, Week
+from ashfall_app.rules.schema import Opening
 from tests.weektwo import weekfour as w4
+from tests.weektwo.weekeight import READER
+from tests.weektwo.weekfive import TRACK
+from tests.weektwo.weekseven import SMITH
 
 casting = fixtures.world("casting_world", "casting")
 CHIP = ChipRule(ChipId("c1"), CardId("cure1"))
@@ -147,16 +151,20 @@ def test_a_town_mix_saved_again_as_it_stands_leaves_the_cast_lane_alone(tmp_path
 
 
 def test_a_town_mix_saved_again_leaves_a_cast_card_its_person_works_whole_alone(tmp_path: Path):
-    """t_m cast as the lead with one role card: the page shows them working it (LaneBar.sole_card) and the engine gives it
-    their whole time after any save (the control: a save at the route's share comes back whole). Keeping the cast card on
-    at the route's share would be saved again at every glance, so a town mix saved again as it stands is no move."""
+    """t_m cast as the lead with one role card, which the cast move puts on the line and so takes the role up: the page
+    shows them working it (LaneBar.sole_card) and the engine gives it their whole time after any save (the control: a save
+    at the route's share comes back whole). Keeping the cast card on at the route's share would be saved again at every
+    glance, so a town mix saved again as it stands is no move."""
     gives = ', unlocks = [{ unlock_kind = "card", id = "t_m_lead" }]'
     r = casting.rules_of(tmp_path, crew=True, extra=casting.role_cards("lead"), cast_extra=gives)
     s = casting.at(r, dict(t_a_chop=1000, t_p_chop=2000, t_m_chop=5000), casting.CAST_AT + 100)
+    lead = CastCard("lead", "{lane}_lead", {"typical": 2500})
+    _, verbs = policy.cast_move((lead,), "typical")(view(s, r), s, r) or ("", ())
+    for verb in verbs:
+        s = decide(s, r, s.time, verb)
     assert next(b.sole_card for b in view(s, r).lanes if b.lane == "t_m") == "t_m_lead"
     town = running_town_mix(s, r)
     assert town is not None and CardShare(CardId("t_m_lead"), BP) in town.components
-    lead = CastCard("lead", "{lane}_lead", {"typical": 2500})
     resaved = decide(s, r, s.time, SaveMix(policy.with_share(Mix(town.id, flatten_shares(s.mixes, town.id)), r,
                                                              CardId("t_m_lead"), "t_m", 2500)))
     assert running_town_mix(resaved, r) == town
@@ -202,3 +210,22 @@ def test_a_candidate_not_cast_left_working_one_card_is_not_taken_off_the_line(tm
             s = decide(s, r, s.time, verb)
     assert found is None, f"the card its person works whole kept being saved at no share: {found}"
     assert CardShare(CardId("t_a_chop"), BP) in flatten_shares(s.mixes, town.id)
+
+
+def test_each_cast_card_waits_on_a_line_the_outcome_casting_its_role_writes(shipped_opening: Opening):
+    """A route puts the person to the role when the line naming them fires (CastCard.line): a key no outcome casting the
+    role writes would leave the card off for good."""
+    writes = {c.role: set(t.outcome.line_keys) for t in shipped_opening.triggers for c in t.outcome.casts}
+    for c in (TRACK, SMITH, READER):
+        assert c.line in writes.get(c.role, set()), (c.role, c.line)
+
+
+def test_a_cast_card_with_a_line_is_held_once_a_fired_trigger_wrote_that_line(tmp_path: Path):
+    """The cast trigger writes t_l_cast: the card naming it is held on the cast lane from the cast, as one naming no line
+    is; one naming a line nothing has written is held nowhere, and before the cast neither is."""
+    r = casting.rules_of(tmp_path, extra_text='t_l_cast = "cast"\n')
+    before, s = casting.at(r, dict(t_a_chop=6000), casting.CAST_AT - 5), casting.at(r, dict(t_a_chop=6000))
+    lane = casting.held(s, r)[0]
+    cards = [CastCard("lead", "{lane}_chop", {"typical": 2500}, line=x) for x in (None, "t_l_cast", "t_l_t_a")]
+    assert [policy.held_lane(c, before, r, "typical") for c in cards] == [None, None, None]
+    assert [policy.held_lane(c, s, r, "typical") for c in cards] == [lane, lane, None]

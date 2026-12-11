@@ -42,7 +42,7 @@ THIRTY = Landings(
     {"A42": ("call_pack",)}, {}, {})
 CALL_PACK, COMB_PELTS = CardId("call_pack"), CardId("comb_pelts")
 NET_MOTHS, DUST_LINE, WARD_GATE, JUMP_PACK = CardId("net_moths"), CardId("dust_line"), CardId("ward_gate"), CardId("jump_pack")
-TRACK = CastCard("tracker", "{lane}_track", {"typical": 3000, "sharp": 5000})
+TRACK = CastCard("tracker", "{lane}_track", {"typical": 3000, "sharp": 5000}, line="l_b22_4")
 """The tracker's share of their own time on the line once cast; the rest stays on their old work (the week's people
 decision; a route not named follows typical)."""
 MOTHS_SHARE = {"typical": 500, "sharp": 800}
