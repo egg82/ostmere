@@ -16,7 +16,7 @@ const card = (id: string, over: Partial<Card> = {}): Card => ({
 });
 const blocked = { condition: { kind: "after_time" as const, at: 99 }, ready_at: 99 };
 const view = (over: Partial<View> = {}): View => ({
-  at: 0, next_event_at: null, ledger: [], skills: [], standing: [], lanes: [{ lane: "hands", running_card: null, completes_at: null, order: null, own_split: null }],
+  at: 0, next_event_at: null, ledger: [], skills: [], standing: [], lanes: [{ lane: "hands", running_card: null, completes_at: null, order: null, own_split: null, sole_card: null }],
   cards: [], completed: [], greyed_mix_ids: [], chips: [], chips_seen: [], unlocked: [], all_covered: true, ended_at: null, mixes: [], active_mix_id: null,
   runs_out_at: null, running_mix_id: null, mix_order: null, running_town_mix_id: null, town_mix_order: null, orders_on: [], order_states: [], order_guards: [], order_doing: [], order_dry: [], order_blocked: [], orders: [], queue: [], offers: [], fights: [], goals: [], goal_rows: [], store_rows: [], levels: [], chains: [],
   forecast: { horizon_at: 0, level_ups: [], tops_out: [], fills: [], empties: [] }, ...over,
@@ -27,7 +27,7 @@ const catalog = new Catalog(fixtureContent);
 expect("marked and ready", glowTarget(catalog, view({ cards: [card("gather"), card("stand")] }), new Set()), "stand");
 expect("unmarked cards never glow", glowTarget(catalog, view({ cards: [card("gather"), card("tend")] }), new Set()), null);
 expect("not while unready", glowTarget(catalog, view({ cards: [card("stand", { blocker: blocked })] }), new Set()), null);
-const busy = view({ cards: [card("stand")], lanes: [{ lane: "hands", running_card: "gather", completes_at: 5, order: null, own_split: null }] });
+const busy = view({ cards: [card("stand")], lanes: [{ lane: "hands", running_card: "gather", completes_at: 5, order: null, own_split: null, sole_card: null }] });
 expect("not while its lane is busy", glowTarget(catalog, busy, new Set()), null);
 expect("while it cuts in on the busy lane", glowTarget(catalog, { ...busy, cards: [card("stand", { cuts_in: true })] }, new Set()), "stand");
 expect("once each", glowTarget(catalog, view({ cards: [card("stand")] }), new Set(["stand"])), null);
@@ -67,7 +67,7 @@ const line: LedgerLine = {
     { runner: "shelter", per_hour: -10 }], empties_at: 10, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q,
 };
 expect("the largest drain", largestDrain(line, view()), "shelter");
-const tapping = view({ lanes: [{ lane: "hands", running_card: "shelter", completes_at: 5, order: null, own_split: null }] });
+const tapping = view({ lanes: [{ lane: "hands", running_card: "shelter", completes_at: 5, order: null, own_split: null, sole_card: null }] });
 expect("not the hands' tap", largestDrain(line, tapping), null);
 expect("nothing draws", largestDrain({ ...line, contributions: [{ runner: "gather", per_hour: 3 }] }, view()), null);
 

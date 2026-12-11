@@ -3,12 +3,13 @@
 // mix as it is made, with no Save (contract/town/the-towns-mix.txt, "The town's mix"; game/town/town.ts). A card joins or leaves by a tap on its
 // face on the page, `toggle`; nothing moves a share from one person to another. While a one-off holds the person's lane the
 // bar is that card alone with its time left and "then {split}" under it, as the hands strip draws a tap (handsheld.ts).
+// While one card is all the person can run (soleWork), the bar gives way to "working {card}": lowering it would only idle them.
 // Under it, the stores the person's cards make or cost (storetimes.ts): what each holds of its cap, its rate now and where
 // it heads; while a divider is held, now → after from a dry run of the split under the finger, as the hands' editor reads.
 import type { Decision, Mix, View } from "../../api/types";
 import { laneOneOff } from "../../game/hands/holder";
 import { UI } from "../../game/page/text";
-import { crewOf, dropTownCard, given, joinTownCard, soloOf, townEdit, townSaveDecisions, withTownShares } from "../../game/town/town";
+import { crewOf, dropTownCard, given, joinTownCard, soleWork, soloOf, townEdit, townSaveDecisions, withTownShares } from "../../game/town/town";
 import { el, setText } from "../dom";
 import { MixPreview } from "../mixes/mixpreview";
 import { storeRows, touchedBy } from "../mixes/storetimes";
@@ -23,6 +24,8 @@ export class PersonMix {
   private readonly then = el("span", "hands-then person-then");
   /** A group's page: how many free members each share is of, beside the split. */
   private readonly each = el("span", "hands-then person-each");
+  /** In place of the bar, while one card is all the person can run: "working {card}". */
+  private readonly working = el("p", "hands-then person-working");
   private view: View | null = null;
   private lane = "";
   /** A divider is held: a new view waits for the let-go, so the bar under the finger is not rebuilt. */
@@ -55,7 +58,8 @@ export class PersonMix {
       },
     });
     this.then.hidden = true;
-    this.root.append(this.bar.root, this.each, this.then, this.stores);
+    this.working.hidden = true;
+    this.root.append(this.bar.root, this.working, this.each, this.then, this.stores);
   }
 
   /** The mix this page edits: the town's, else a new one a save points the town's always rule at; a card the view no
@@ -103,10 +107,15 @@ export class PersonMix {
     setText(this.then, tap ? thenSplit(this.ctx, view, this.lane) : "");
     this.then.hidden = tap === null;
     if (!this.held) this.drawStores();
+    const sole = tap || pooled ? null : soleWork(catalog, view, this.lane);
+    this.bar.root.hidden = sole !== null;
+    this.working.hidden = sole === null;
+    setText(this.working, sole === null ? "" : catalog.text.fill(UI.townWorking, { card: catalog.cardLabel(sole) }));
     if (tap) {
       this.tick(view.at);
       return;
     }
+    if (sole !== null) return;
     const { mix } = this.edited();
     const label = catalog.laneLabel(soloOf(catalog, view, this.lane) ?? this.lane, view);
     const cards = mix.components.flatMap((c) => (c.kind === "card_share" && catalog.laneOf(c.card) === this.lane ? [c] : []));

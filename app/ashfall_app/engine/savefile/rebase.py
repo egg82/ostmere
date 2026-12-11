@@ -21,6 +21,7 @@ from ..loop.rebuild import rebuild
 from ..orders.rulelog import rule_changes
 from ..core.rules import Rules
 from ..core.segments import Segment
+from ..people.sole import with_whole_sole_shares
 from ..prestige.phases import xp_ceiling
 from ..core.state import FIRST_PHASE, PhaseState, Save, SkillState, StoreState
 from ..cards.cards import CardState, LaneState
@@ -98,7 +99,8 @@ def _gone(manifest: Manifest, rules: Rules) -> Gone:
 
 def _reshape(save: Save, rules: Rules, chips: dict[str, tuple[bool, int]], fired: dict[str, bool],
              work_s: dict[CardId, int]) -> Save:
-    """Step 5: the canonical save under the new rules, at the save's time, what they lack already dropped."""
+    """Step 5: the canonical save under the new rules, at the save's time, what they lack already dropped, and each
+    person with one card to run at a whole share of it (people/sole.py)."""
     t = save.time
     stores = {st.store: st.segment.start_value for st in save.stores}
     xp = {st.skill: st.xp.start_value for st in save.skills}
@@ -114,7 +116,7 @@ def _reshape(save: Save, rules: Rules, chips: dict[str, tuple[bool, int]], fired
         lanes=_lanes(save, rules), cards=_cards(save, rules, work_s),
         pauses=tuple(sorted((p for p in save.pauses if not is_full_pause(rules, p)), key=lambda p: pos[p.runner])),
         unlocked=tuple(sorted(set(save.unlocked), key=unlock_key)))
-    return _clamped(save, rules)
+    return with_whole_sole_shares(_clamped(save, rules), rules)
 
 
 def _skill(t: int, rules: Rules, skill: SkillId, xp: int, phase: PhaseState) -> SkillState:

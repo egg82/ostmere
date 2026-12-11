@@ -17,6 +17,13 @@ def without_marks(o: Opening, *triggers: str) -> Opening:
                                              if t.id in triggers else t for t in o.triggers]})
 
 
+def without_retires(o: Opening, trigger: str) -> Opening:
+    """`o` with `trigger`'s outcome retiring nothing."""
+    assert trigger in {t.id for t in o.triggers}, trigger
+    return o.model_copy(update={"triggers": [t.model_copy(update={"outcome": t.outcome.model_copy(update={"unlocks": [
+        u for u in t.outcome.unlocks if u.unlock_kind != "retired"]})}) if t.id == trigger else t for t in o.triggers]})
+
+
 def on_lanes(o: Opening, card: str, *lanes: str) -> Opening:
     """`o` with the town card `card` also fanned out to `lanes`."""
     assert card in {tc.id for tc in o.town_cards}, card
@@ -43,10 +50,17 @@ def test_the_town_readout_is_reported(readout: str):
 
 def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
-    assert own == ["n1", "n3", "n26", "n31"]
+    assert own == ["n1", "n3", "n26"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
     assert {"n32", "n33", "n43"} <= set(groups["g_hearth"])
     assert "n11" not in groups["g_field"]
+
+
+def test_a_person_with_one_card_to_run_is_no_thing_to_tune_and_a_second_card_makes_them_one(shipped_opening: Opening):
+    """n31 keeps their own split at the end with one card left to run; without the retire beside their mark they have two."""
+    own, groups = town_managed(shipped_opening)
+    assert "n31" not in own and all("n31" not in m for m in groups.values())
+    assert "n31" in town_managed(without_retires(shipped_opening, "t_scribe_reads_n31"))[0]
 
 
 @pytest.mark.parametrize(("withheld", "named"), [

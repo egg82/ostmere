@@ -46,7 +46,7 @@ function dayTwo(phase: DayTwoPhase, v: View, at: number, kept: Kept): View {
     : o.then.kind === "tap_card" && o.then.card === "fetch" ? "passed_over" : o.when.kind !== "after_time" ? "waiting"
       : order !== null && order < i ? "outranked" : "on");
   const on = (o: Order): boolean => (o.then.kind === "switch_mix" ? v.orders_on[own(o)] ?? false : o.when.kind === "after_time");
-  const lane: LaneBar = { lane: "helper", running_card: busy ? "chop" : null, completes_at: busy ? at + 8 : null, order, own_split: null };
+  const lane: LaneBar = { lane: "helper", running_card: busy ? "chop" : null, completes_at: busy ? at + 8 : null, order, own_split: null, sole_card: null };
   return {
     ...v, orders, orders_on: orders.map(on), order_states: orders.map(state),
     lanes: [...v.lanes, lane], cards: [...v.cards, laneCard(at, "chop", busy), laneCard(at, "haul", false)],

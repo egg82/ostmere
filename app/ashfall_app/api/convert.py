@@ -79,7 +79,7 @@ def _ledger(lines: Iterable[e.LedgerLine]) -> list[w.LedgerLine]:
 def _lanes(lanes: Iterable[e.LaneBar]) -> list[w.LaneBar]:
     return [w.LaneBar(
         lane=b.lane, running_card=b.card, completes_at=b.completes_at, order=b.order,
-        own_split=b.own_split) for b in lanes]
+        own_split=b.own_split, sole_card=b.sole_card) for b in lanes]
 
 
 def _shift(s: e.AnswerShift | None) -> w.AnswerShift | None:

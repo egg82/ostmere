@@ -60,7 +60,7 @@ function rising(at: number, view: View): View {
   return {
     ...view,
     ledger: [...view.ledger, line(at, "catch", 2, 3, 6), line(at, "smoked", 2, 0, 12), line(at, "roots", 6, 0, 24)],
-    lanes: [...view.lanes, { lane: "smoke", running_card: null, completes_at: null, order: null, own_split: null }],
+    lanes: [...view.lanes, { lane: "smoke", running_card: null, completes_at: null, order: null, own_split: null, sole_card: null }],
     cards: [...view.cards, card(at, "smoke_catch", { cap: null }), card(at, "smoke_roots", { cap: null }),
       short(at, "take_stock", "smoked", 6, 2, null, { needs: [{ store: "smoked", quantity: 6 * Q, segment: still(at, 2 * Q), gate: null, makers: ["smoke_catch", "smoke_roots"], spent: false, resume: false }, { store: "roots", quantity: 15 * Q, segment: still(at, 6 * Q), gate: null, makers: [], spent: false, resume: false }] })],
     unlocked: [...view.unlocked, { category: "card", id: "smoke_catch" }, { category: "card", id: "smoke_roots" }, { category: "store", id: "catch" },

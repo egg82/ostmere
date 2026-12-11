@@ -7,7 +7,7 @@ import random
 import pytest
 
 from ashfall_app.engine import (
-    QUANTITY_SCALE as Q, ActionId, AfterTime, Amount, CardDef, CardId, CardShare, Flow, FlowKind, InvalidRulesError,
+    QUANTITY_SCALE as Q, BP, ActionId, AfterTime, Amount, CardDef, CardId, CardShare, Flow, FlowKind, InvalidRulesError,
     InvalidVerbError, Join, LaneDef, LaneId, Leave, Mix, MixId, Order, Outcome, PacingCurve, RateRef, Rules, RunKind,
     Save, SaveMix, SetOrders, SkillDef, SkillId, StandingDef, StoreDef, StoreId, StoreState, SwitchMix, TriggerDef,
     TriggerId, advance, decide, explain, new_save, per_hour, validate_rules,
@@ -111,9 +111,11 @@ def _yields(a: Save, r: Rules, t: int, shares: Shares, want: set[StoreId]) -> li
 
 
 def _planned(rng: random.Random, r: Rules) -> tuple[Save, Shares, Shares] | None:
-    """The player's mix m of every hands card, and the town mix of every town card under the town's always rule."""
+    """The player's mix m of every hands card, and the town mix of every town card under the town's always rule. The
+    shares returned are the ones saved: a person with one card gives it all of their time (THE TOWN'S MIX, "One card")."""
     hands = [(c.id, rng.choice([1000, 2500, 4000])) for c in r.cards if c.lane == HANDS]
     town = [(c.id, rng.choice([2000, 5000])) for c in r.cards if c.lane in (LA, LB)]
+    alone = {lane for lane in (LA, LB) if sum(c.lane == lane for c in r.cards) == 1}
     if not hands or not town:
         return None
     try:
@@ -123,7 +125,8 @@ def _planned(rng: random.Random, r: Rules) -> tuple[Save, Shares, Shares] | None
         s = decide(s, r, 0, SetOrders((Order(AfterTime(0), SwitchMix(TOWN)),)))
     except InvalidVerbError:
         return None   # hands shares past 100%
-    return s, hands, town
+    lane_of = {c.id: c.lane for c in r.cards}
+    return s, hands, [(c, BP if lane_of[c] in alone else b) for c, b in town]
 
 
 def _problems(seed: int) -> list[str]:

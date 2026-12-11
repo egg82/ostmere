@@ -13,6 +13,7 @@ from .fightview import FightView, fight_views
 from .guardviews import order_guards
 from ..unlocks.gates import is_unlocked, shown_chips, store_cap
 from ..people.gone import is_left
+from ..people.sole import sole_card
 from ..modifiers.heldentries import held_views
 from ..core.ids import HANDS, CardId, ChipId, LaneId, MixId, StoreId
 from ..core.index import index
@@ -191,12 +192,9 @@ def lane_bars(save: Save, rules: Rules) -> tuple[LaneBar, ...]:
         if not _lane_shown(save, rules, ls.lane) or is_left(save, ls.lane):
             continue
         mark = ls.own_split if ls.lane in ix.ruled and ls.lane not in ix.pooled else None
-        if ls.card is None:
-            bars.append(LaneBar(ls.lane, None, None, own_split=mark))
-            continue
-        seg = work_segment(save, ls.card)
-        bars.append(LaneBar(ls.lane, ls.card, landing(save, rules, ls.card, None if seg.limit is None else reach_time(seg, seg.limit)),
-                            lane_order(save, rules, ls.lane), mark))
+        seg = None if ls.card is None else work_segment(save, ls.card)
+        ends = None if ls.card is None or seg is None else landing(save, rules, ls.card, None if seg.limit is None else reach_time(seg, seg.limit))
+        bars.append(LaneBar(ls.lane, ls.card, ends, lane_order(save, rules, ls.lane), mark, sole_card(save, rules, ls.lane)))
     return tuple(bars)
 
 

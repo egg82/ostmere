@@ -233,7 +233,7 @@ for (const onPhone of [true, false]) {
   expect("run by a tap on first draw: not untapped", untapped(drawnTap, "take_stock"), false);
 
   // A busy hands lane: a card is flat and can't be tapped, unless it cuts in (Card.cuts_in).
-  const hands = { lane: "hands", running_card: "gather", completes_at: AT + 5, order: null, own_split: null };
+  const hands = { lane: "hands", running_card: "gather", completes_at: AT + 5, order: null, own_split: null, sole_card: null };
   const onBusy = (cuts: boolean): Cards => draw({ ...only([card("take_stock", { cuts_in: cuts })]), lanes: [hands] });
   const flat = onBusy(false);
   expect("busy lane: flat", classes(flat, "take_stock").includes("busy"), true);
