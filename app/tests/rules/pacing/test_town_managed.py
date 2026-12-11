@@ -48,7 +48,7 @@ def test_the_town_readout_is_reported(readout: str):
     rs.check("town", text)
 
 
-def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
+def test_the_shipped_town_keeps_its_notables_and_cast_lanes_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
     assert list(own) == ["n1", "n2", "n3", "n6"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
