@@ -1,4 +1,4 @@
-beats whenever (pace_scale 1): B10 day 10.29, target_day 11
+beats whenever (pace_scale 1): B10 day 10.25, target_day 11
   away V32->V33: 2 ['trigger t_gap_fire', 'trigger t_old_wire']
   away V33->V34: 2 ['trigger t_open_side', 'card set_snare_4']
   away V34->V35: 0 []
@@ -12,6 +12,6 @@ beats whenever (pace_scale 1): B10 day 10.29, target_day 11
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
   1      28      12       0       6       1      31       1     79
-  2      25       7       2       3       0      18       4     59
+  2      25       7       2       3       0      18       3     58
   3      12       0       0       0       0       2       6     20
-  4       6       0       1       0       0       0       2      9
+  4       7       0       0       0       0       0       2      9

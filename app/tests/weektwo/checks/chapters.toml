@@ -171,6 +171,7 @@ shards = ["thirtynine-sharp", "thirtynine-whenever", "thirtynine", "thirtynine-t
 nightly_only = ["thirtynine", "thirtynine-typical-b", "thirtynine-whenever-b"]
 readouts_in = { whenever = "thirtynine-whenever-b" }
 visits_in = "thirtynine-typical-b"
+two_am_parts = 3
 
 [[chapter]]
 name = "fortythree"

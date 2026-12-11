@@ -136,8 +136,13 @@ use that teaches it, and every number can show where it comes from (some of Orb'
     the town's mix (`test_n1_joins_town_blind`), and at 420 the fifteenth chapter's whenever route meets two gates
     before the page states them (the check that every gate met was stated). The town forages the roots from the
     opening on, so the hands' foraging past it is work only they do: `gather_moss`, a reach that heals the hurt faster;
-  - arcana (60, 10, 300): at 900 story gates are met before the page states them (the check that every gate met was
-    stated), one of them by a level find that lands the moment its own gate opens;
+  - arcana: 900 on `hearth_stones` and `stone_ring`. The stone's `hand_on_stone` stays at 60: raised, arcana climbs
+    many levels within the hour the stone opens, and its speed levels make the stone drink the damp wood a day-five
+    build needs, so the babysitter's week replay starts it late, skips an offer's answer and never reaches B7
+    (`test_the_week_replay_runs_the_fights_in_both_plays`). It passes at some rates between and fails at others, so
+    there is no margin to raise it into. The later chapters' `wake_lift` and `read_pages` stay at 360, not yet
+    measured higher. Day eight's arcana 11 find waits on the first clear: at 900 it met that clear's gate before the
+    page stated it (the check that every gate met was stated);
   - melee: 900 on the hunts and spar. Its levels speed the hunt and, from level 5, add 500 bp each to the hands' side
     strength, so lost hunt fights fall with melee (the makers readout's `hunt_lost`) and the cap-loss readout shows
     where pelt and `wraps_sewn` meet their caps;

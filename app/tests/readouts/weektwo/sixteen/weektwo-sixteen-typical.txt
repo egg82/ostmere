@@ -1,20 +1,16 @@
-beats typical (pace_scale 1): B15 day 17.13, target_day 18
+beats typical (pace_scale 1): B15 day 16.43, target_day 18
   away V69->V70: 2 ['trigger t_road_marked', 'trigger t_hall_hearth']
   away V70->V71: 0 []
   away V71->V72: 1 ['trigger t_rime_ring']
-  away V72->V73: 1 ['trigger t_covers_torn']
-  away V73->V74: 0 []
-  away V74->V75: 0 []
 days after week one's 6 with no arrival but lines: []
 day    line feature    chip   store   skill    card   level  total
-  1      12       5       0       5       0      29       3     54
+  1      12       5       0       5       0      29       2     53
   2      19       6       2       2       0      12       5     46
   3      13       1       0       0       0       2       2     18
-  4       6       0       1       0       0       0       3     10
-  5      24       4       0       0       0      56       1     85
-  6      23       6       1       2       0       8       4     44
-  7       4       2       0       0       0      11       1     18
-  8       9       4       0       2       0      10       3     28
+  4       7       0       0       0       0       0       2      9
+  5      23       4       0       0       0      56       1     84
+  6      24       6       1       2       0       9       3     45
+  7       3       2       0       0       0      10       2     17
+  8       9       4       0       2       0      10       2     27
   9      14       1       0       3       0      31       1     50
  10      12       3       0       1       0      14       1     31
- 11      13       1       0       0       0       4       2     20

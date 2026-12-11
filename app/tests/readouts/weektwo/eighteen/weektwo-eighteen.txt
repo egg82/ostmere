@@ -1,12 +1,14 @@
-chapter eighteen: 7 visits on typical
-   V75 gap   9.1 h  spend 52  decide  2  [wait, 4 lines]
-   V76 gap   4.2 h  spend 49  decide  2
-   V77 gap   3.2 h  spend 65  decide  0  [wait, 7 lines]
-   V78 gap   9.2 h  spend 111  decide  2  [wait, 15 lines]
-   V79 gap   4.2 h  spend 117  decide  1  [wait, 1 lines]
-   V80 gap   3.1 h  spend 87  decide  0  [wait, 2 lines]
-   V81 gap   9.2 h  spend 131  decide  1  [edge]
-  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 4 returns, spend 318, decide 3; 8h+: 3 returns, spend 294, decide 5
-  after a new card: V76 warm_beds decide 2 0; V81 cut_over decide 1; first 2 visits after one: 3 visits, decide 3 (1.00 a visit); every visit: 7 visits, decide 8 (1.14 a visit)
-  cap loss at the end, away 8 h: barley 54%, cleared 1%, damp_wood 3%, dry_wood 62%, roots 98%, stones 72%, wraps_sewn 100%
-  cap loss at the end, away 24 h: barley 43%, cleared 1%, damp_wood 5%, dry_wood 71%, roots 97%, stones 73%, windbreak 75%, wraps_sewn 100%
+chapter eighteen: 9 visits on typical
+   V72 gap   9.2 h  spend 86  decide  3  [wait, 10 lines]
+   V73 gap   4.2 h  spend 71  decide  3  [wait, 9 lines]
+   V74 gap   3.2 h  spend 77  decide  0  [wait, 6 lines]
+   V75 gap   9.2 h  spend 75  decide  1  [wait, 13 lines]
+   V76 gap   4.2 h  spend 143  decide  0
+   V77 gap   3.0 h  spend 156  decide  1  [wait, 3 lines]
+   V78 gap   9.0 h  spend 116  decide  0
+   V79 gap   4.2 h  spend 131  decide  0  [wait, 0 lines]
+   V80 gap   3.2 h  spend 74  decide  1  [edge]
+  per absence  <2h: 0 returns, spend 0, decide 0; 2-8h: 6 returns, spend 652, decide 5; 8h+: 3 returns, spend 277, decide 4
+  after a new card: V72 smoke_hole, try_stone decide 3 3; V73 dig_beam, warm_beds decide 3 0; V74 reset_snares decide 0 1; V80 cut_over decide 1; first 2 visits after one: 5 visits, decide 8 (1.60 a visit); every visit: 9 visits, decide 9 (1.00 a visit)
+  cap loss at the end, away 8 h: barley 45%, cord 0%, dry_wood 62%, roots 75%, stones 10%, wraps_sewn 100%
+  cap loss at the end, away 24 h: barley 35%, cord 4%, damp_wood 0%, dry_wood 72%, roots 65%, stones 18%, windbreak 34%, wraps_sewn 100%
