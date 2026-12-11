@@ -64,9 +64,10 @@ class CastCard:
     def card_on(self, lane: str) -> CardId:
         return CardId(self.pattern.replace("{lane}", lane))
 
-    def off(self, held: str) -> frozenset[CardId]:
-        """The card on every lane `lanes` names but `held`."""
-        return frozenset(self.card_on(lane) for lane in self.lanes.values() if lane != held)
+    def off(self, held: str, sole: frozenset[str]) -> frozenset[CardId]:
+        """The card on every lane `lanes` names but `held` and those in `sole` (sole_lanes), whose person works one card
+        whole: kept at no share, the engine would give it their whole time back after every save."""
+        return frozenset(self.card_on(lane) for lane in self.lanes.values() if lane != held and lane not in sole)
 
 
 @dataclass(frozen=True)
@@ -109,10 +110,10 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
     in the hands' mix (chapter.Share's move); one on a person's lane in the running town mix, at that share of the
     person's own time, their other shares scaled to leave it (engine design/mixes/towns-mix.txt, "Town share")."""
     def move(v: View, save: Save, rules: Rules) -> Move | None:
-        shown = {c.card for c in v.cards}
+        shown, sole = {c.card for c in v.cards}, sole_lanes(v)
         for c in casts:
             lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-            if lane is not None and (found := town_off(save, rules, c.off(lane))) is not None:
+            if lane is not None and (found := town_off(save, rules, c.off(lane, sole))) is not None:
                 return found
             if lane is None or bp <= 0 or c.card_on(lane) not in shown:
                 continue
@@ -204,7 +205,7 @@ def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], r
                 isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
         if lane is not None:
-            mix = without(mix, c.off(lane))
+            mix = without(mix, c.off(lane, sole))
     return mix
 
 

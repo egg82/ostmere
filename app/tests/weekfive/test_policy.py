@@ -166,3 +166,39 @@ def test_a_town_mix_saved_again_leaves_a_cast_card_its_person_works_whole_alone(
         return None if now is None else ("decision", (SaveMix(Mix(now.id, flatten_shares(save.mixes, now.id))),))
     found = policy.keep_casts(saves_again, (lead,), "typical")(view(s, r), s, r)
     assert found is None, f"the cast card's share was saved over its person's whole time: {found}"
+
+
+def test_a_candidate_not_cast_left_working_one_card_is_not_taken_off_the_line(tmp_path: Path):
+    """t_a holds only t_a_chop and t_b is cast as the lead. Before the cast t_a's chop is a count the cast reads, and a
+    route holding the card on t_b takes it off t_a's line (the control: that is a move). After the cast t_a's split holds
+    one card (LaneBar.sole_card) and the engine gives it their whole time after any save (the control: a save at 0 comes
+    back whole), so taking it off would be saved again at every glance: neither the cast move nor a town mix saved again
+    as it stands is a move."""
+    r = casting.rules_of(tmp_path, withheld=("t_a_haul",))
+    chops = dict(t_a_chop=1000, t_b_chop=3000, t_c_chop=1000, t_m_chop=1000)
+    chop = CastCard("lead", "{lane}_chop", {"typical": 2500}, {"typical": "t_b", "sharp": "t_a"})
+    before = casting.at(r, chops, casting.CAST_AT - 5)
+    _, verbs = policy.cast_move((chop,), "typical")(view(before, r), before, r) or ("", ())
+    assert CardShare(CardId("t_a_chop"), 0) in next(v.mix for v in verbs if isinstance(v, SaveMix)).components
+    s = casting.at(r, chops)
+    assert casting.held(s, r) == ["t_b"]
+    assert next(b.sole_card for b in view(s, r).lanes if b.lane == "t_a") == "t_a_chop"
+    town = running_town_mix(s, r)
+    assert town is not None
+    off = decide(s, r, s.time, SaveMix(policy.without(Mix(town.id, flatten_shares(s.mixes, town.id)), frozenset({CardId("t_a_chop")}))))
+    assert CardShare(CardId("t_a_chop"), BP) in flatten_shares(off.mixes, town.id)
+    found = policy.cast_move((chop,), "typical")(view(s, r), s, r)
+    assert found is None, f"the card its person works whole was taken off the line: {found}"
+
+    def saves_again(v: object, save: Save, rules: Rules) -> Move | None:
+        now = running_town_mix(save, rules)
+        return None if now is None else ("decision", (SaveMix(Mix(now.id, flatten_shares(save.mixes, now.id))),))
+    own_moves = policy.keep_casts(saves_again, (chop,), "typical")
+    for _ in range(6):
+        found = own_moves(view(s, r), s, r)
+        if found is None:
+            break
+        for verb in found[1]:
+            s = decide(s, r, s.time, verb)
+    assert found is None, f"the card its person works whole kept being saved at no share: {found}"
+    assert CardShare(CardId("t_a_chop"), BP) in flatten_shares(s.mixes, town.id)
