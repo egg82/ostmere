@@ -56,15 +56,14 @@ def test_a_move_that_sets_a_retired_cards_share_fails_naming_the_mix(tmp_path: P
         as_sent(s, r, turned(town, CardShare(CardId("t_b_chop"), 2500)))
 
 
-def test_a_save_that_changes_nothing_but_the_retired_cards_is_not_sent(tmp_path: Path):
-    """The town mix saved again as it stands, or without t_b_chop alone, changes nothing the page's editor shows: a
-    player who saves it makes a decision the page has no way to make. The control: unretired, a save as it stands is
-    sent as it is (the engine takes an unchanged mix)."""
+def test_a_save_that_changes_nothing_but_the_retired_cards_is_sent_without_them(tmp_path: Path):
+    """The town mix saved again as it stands is sent without t_b_chop: the page's editor saves it so, once, and the
+    saved mix then holds no completed card (a policy's first save after a retirement does this on day fifty-one's typical
+    route). The control: unretired, it is sent as it is."""
     r, s, town = scene(tmp_path, retired=False)
     again = SaveMix(town)
     assert as_sent(s, r, again) == again
     r, s, town = scene(tmp_path, retired=True)
     without = SaveMix(Mix(town.id, tuple(c for c in town.components if c != CHOP)))
-    for verb in (SaveMix(town), without):
-        with pytest.raises(AssertionError, match="changes nothing but"):
-            as_sent(s, r, verb)
+    assert as_sent(s, r, SaveMix(town)) == without
+    assert as_sent(s, r, without) == without

@@ -16,8 +16,7 @@ def as_edited(save: Save, rules: Rules, shares: tuple[CardShare, ...]) -> tuple[
 
 def as_sent(save: Save, rules: Rules, verb: Verb) -> Verb:
     """`verb` as the page sends it: a SaveMix of a town mix without the completed cards the saved mix carried. A move
-    that sets a completed card's share, or one that changes nothing but the completed cards left out, is one the page
-    cannot make, and fails here (AssertionError naming the mix)."""
+    that sets a completed card's share is one the page cannot make, and fails here (AssertionError naming the mix)."""
     if not isinstance(verb, SaveMix) or not str(verb.mix.id).startswith(TOWN_PREFIX):
         return verb
     done = completed_cards(save, rules)
@@ -28,6 +27,4 @@ def as_sent(save: Save, rules: Rules, verb: Verb) -> Verb:
     carried = set(saved.components)
     set_dead = [str(c.card) for c in verb.mix.components if isinstance(c, CardShare) and c.card in done and c not in carried]
     assert not set_dead, f"mix {verb.mix.id}: the move sets completed cards {set_dead}"
-    edited = {c for c in saved.components if not (isinstance(c, CardShare) and c.card in done)}
-    assert set(kept) != edited, f"mix {verb.mix.id}: the save changes nothing but the completed cards it leaves out"
     return SaveMix(replace(verb.mix, components=kept))
