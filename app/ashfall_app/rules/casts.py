@@ -23,8 +23,11 @@ def casts(o: "Opening") -> Iterator[tuple[str, CastEntry]]:
 
 
 def candidates(o: "Opening") -> list[str]:
-    """The lanes a role may go to, in declaration order: a single person (ruled, never a group or a station) with a name."""
-    return [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None]
+    """The lanes a role may go to, in declaration order: a single person (ruled, never a group or a station) with a name,
+    who is no notable (notables are never risen ones) and whose death an outcome decides (`dies` on its leave)."""
+    dying = {leave.lane for _, out in cast_outcomes(o) for leave in out.leaves if leave.dies}
+    return [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None
+            and not x.notable and x.id not in dying]
 
 
 def cast_lanes(o: "Opening", c: CastEntry) -> list[str]:
@@ -63,9 +66,17 @@ def with_cast_picks(o: "Opening") -> "Opening":
         card = pattern.replace(LANE_TOKEN, lane)
         return card if lane in town.get(pattern, ()) and card in cards else None
 
+    group = {x.id: x.group for x in o.lanes}
+
+    def crewed(pattern: str, lane: str) -> str | None:
+        g = group[lane]
+        card = None if g is None else pattern.replace(LANE_TOKEN, g)
+        return card if card in cards else None
+
     def picked(c: CastEntry) -> CastEntry:
         return c.model_copy(update={"picks": [CastPickEntry(lane=lane, feature=feature_id(c.role, lane),
-                                                           counted=[counted(p, lane) for p in c.patterns])
+                                                           counted=[counted(p, lane) for p in c.patterns],
+                                                           shared=[crewed(p, lane) for p in c.patterns])
                                               for lane in cast_lanes(o, c)]})
 
     def out(x: OutcomeEntry) -> OutcomeEntry:

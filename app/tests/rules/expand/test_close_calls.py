@@ -33,7 +33,8 @@ def call(o: Opening, **kw: Any) -> CloseCallEntry:
 def test_the_shipped_content_marks_no_close_call_and_the_readout_says_so(shipped_opening: Opening):
     assert not shipped_opening.close_calls
     assert readout.NONE_MARKED in readout.render(planted(shipped_opening, []), PACE)
-    assert "no notable is marked yet" == readout.render(shipped_opening, PACE)
+    notables = sum(x.notable for x in shipped_opening.lanes)
+    assert notables > 0 and f"{notables} notables: {readout.NONE_MARKED}" == readout.render(shipped_opening, PACE)
 
 
 def test_the_committed_readouts_are_the_ones_the_close_calls_write():

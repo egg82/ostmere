@@ -5,6 +5,7 @@ import pytest
 
 from ashfall_app.rules.groups import check_groups, with_crews
 from ashfall_app.rules.entries.lane_entries import LaneEntry
+from ashfall_app.rules.entries.move_entries import MarkEntry
 from ashfall_app.rules.schema import Opening
 from tests import readout_snapshot as rs
 from tests.rules.play.readouts import town_readout
@@ -15,13 +16,6 @@ def without_marks(o: Opening, *triggers: str) -> Opening:
     assert set(triggers) <= {t.id for t in o.triggers}, triggers
     return o.model_copy(update={"triggers": [t.model_copy(update={"outcome": t.outcome.model_copy(update={"marks": []})})
                                              if t.id in triggers else t for t in o.triggers]})
-
-
-def without_retires(o: Opening, trigger: str) -> Opening:
-    """`o` with `trigger`'s outcome retiring nothing."""
-    assert trigger in {t.id for t in o.triggers}, trigger
-    return o.model_copy(update={"triggers": [t.model_copy(update={"outcome": t.outcome.model_copy(update={"unlocks": [
-        u for u in t.outcome.unlocks if u.unlock_kind != "retired"]})}) if t.id == trigger else t for t in o.triggers]})
 
 
 def on_lanes(o: Opening, card: str, *lanes: str) -> Opening:
@@ -48,23 +42,56 @@ def test_the_town_readout_is_reported(readout: str):
     rs.check("town", text)
 
 
+def with_role(o: Opening, card: str, role_card: str) -> Opening:
+    """`o` with the card `card` also requiring what the card `role_card` requires: a second role card on its lane."""
+    needs = next(c.requires for c in o.cards if c.id == role_card)
+    assert card in {c.id for c in o.cards} and needs, (card, role_card)
+    return o.model_copy(update={"cards": [c.model_copy(update={"requires": [*c.requires, *needs]}) if c.id == card else c
+                                          for c in o.cards]})
+
+
 def test_the_shipped_town_keeps_its_notables_and_hands_the_rest_to_groups(shipped_opening: Opening):
     own, groups = town_managed(shipped_opening)
-    assert own == ["n1", "n3", "n26"]
+    assert list(own) == ["n1", "n3"]
     assert set(groups) == {"g_field", "g_hearth", "g_road"}
     assert {"n32", "n33", "n43"} <= set(groups["g_hearth"])
     assert "n11" not in groups["g_field"]
 
 
-def test_a_person_with_one_card_to_run_is_no_thing_to_tune_and_a_second_card_makes_them_one(shipped_opening: Opening):
-    """n31 keeps their own split at the end with one card left to run; without the retire beside their mark they have two."""
+def with_mark(o: Opening, trigger: str, lane: str, card: str) -> Opening:
+    """`o` with `trigger`'s outcome also marking `lane` as keeping their own split on `card`."""
+    assert trigger in {t.id for t in o.triggers}, trigger
+    mark = MarkEntry(lane=lane, own_split=True, card=card)
+    return o.model_copy(update={"triggers": [x.model_copy(update={"outcome": x.outcome.model_copy(update={"marks": [mark]})})
+                                             if x.id == trigger else x for x in o.triggers]})
+
+
+@pytest.mark.parametrize("lane", ["n31", "n32", "n33"])
+def test_a_scribes_reading_retires_their_sorting_and_marks_nobody(shipped_opening: Opening, lane: str):
+    [t] = [t for t in shipped_opening.triggers if t.id == f"t_scribe_reads_{lane}"]
+    assert [u.id for u in t.outcome.unlocks if u.unlock_kind == "retired"] == [f"{lane}_sort_pages"]
+    assert t.outcome.marks == []
+
+
+def test_a_cast_person_stays_in_their_crew_until_the_player_gives_their_role_a_share(shipped_opening: Opening):
+    """n31, the scribe's pick: the reading's trigger marks nobody, so they are in the hearth crew and keep no split of their
+    own; the mark put back takes them out of the crew, which is what the player's share does and the story must not."""
     own, groups = town_managed(shipped_opening)
-    assert "n31" not in own and all("n31" not in m for m in groups.values())
-    assert "n31" in town_managed(without_retires(shipped_opening, "t_scribe_reads_n31"))[0]
+    assert "n31" not in own and "n31" in groups["g_hearth"]
+    marked = with_mark(shipped_opening, "t_scribe_reads_n31", "n31", "n31_read_pages")
+    assert all("n31" not in m for m in town_managed(marked)[1].values())
+
+
+def test_a_cast_lane_with_one_role_card_is_no_thing_to_tune_and_a_second_role_card_makes_it_one(shipped_opening: Opening):
+    """n2, the tracker's pick, has many cards on its lane and one role card (n2_track, by its requires): it is no thing and
+    in no crew. Its stew made a second role card makes it one, with two cards to run."""
+    own, groups = town_managed(shipped_opening)
+    assert "n2" not in own and all("n2" not in m for m in groups.values())
+    assert town_managed(with_role(shipped_opening, "n2_stew", "n2_track"))[0].get("n2") == 2
 
 
 @pytest.mark.parametrize(("withheld", "named"), [
-    (("t_family_groups",), ["n5", "n6", "n7"]),
+    (("t_family_groups",), ["n5", "n7"]),
     (("t_choir_groups_beds", "t_choir_groups_road"), ["n8", "n9", "n10"]),
     (("t_cutter_groups_beds", "t_cutter_groups_road"), ["n12"]),
 ], ids=["day eleven's family", "day eighteen's three", "day eighteen's sister"])

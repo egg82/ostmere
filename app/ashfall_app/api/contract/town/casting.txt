@@ -41,15 +41,30 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
      say. Exactly one lane in the running is the cast: stop. Several (a tie at the highest count, which is 0 when nobody
      has any: "none") go to the next pattern with just those.
   4. Past the last pattern, several still in the running: the earliest declared of them.
-  The count is each lane's own, read per lane. A pooled lane's cards are never counted for anyone, and a lane's count is
-  never the total over lanes, over its group, or over the role's patterns together. The count that wins gives no extra:
+  The count is each lane's own, read per lane: its own card's completions, plus, while it is on its group's crew
+  (unmarked and holding no role taken up, below), its share of the completions of the group's card the pattern names (the
+  pattern with the group's id for {lane}): the card's completions divided evenly (rounded down) among the crew's joined,
+  present members, since the save keeps no count per member. A pooled lane is never the one cast, and a lane's count is never the total over lanes, over its
+  whole group, or over the role's patterns together. The count that wins gives no extra:
   the cast reads only which lane. A card completed after the instant changes nothing, and nothing else reads the
   counts for the role again.
   The cast is for good. Later counts, a later lane's joining, the cast lane leaving the town: none moves it, unlocks only
   grow. A person who left still holds the role and is still its name. A rebase of a save that holds the feature keeps it
   exactly; a rebase that lands the outcome (a save past the moment, rules that add its trigger) casts at the rebase
   instant from the counts the save holds then, the same pick as live play at that instant.
-  A cast changes no Card, rule or rate: a role is a fact other content reads, nothing more.
+  A cast changes no Card or rule, and nobody's work: a role is a fact other content reads, and its cards are offered. The
+  role's cards are the cast lane's cards whose `requires` hold an `unlocked` condition on the cast feature (at_least, a
+  value of 1 or more), read from that field alone; one the cast unlocks shows as a new job, at no share and in no mix.
+  Until the person takes the role up they keep exactly what they had: an unmarked member of a group stays on its crew
+  and in its count, and a person with their own split keeps it, the role's cards outside it.
+  The person takes the role up while a saved mix holds a share above 0 on one of the role's cards: the player's share, or
+  a face tap (joinTownCard), which saves one; a lane's tap held on a card (LaneState.card) does not. A share held before
+  the cast takes it up at the cast instant. No Save field marks it, so a share set back to 0 returns the person to their
+  crew or their split. While they hold it they run their own split (LaneBar.own_split true, contract/town/groups.txt,
+  "GROUPS") of the role's cards only, their other cards' shares staying in the town mix, idle and kept; they are on no
+  crew, so its work pauses for them and its count no longer counts them. With exactly one of the role's cards they can
+  run, the one-card rule gives it all of their time (engine/design/mixes/towns-mix.txt, "One card"); with two or more,
+  the split is the player's. Only the cast lane moves.
 
   Served. Content.cast_infos: one CastInfo { role, label_key, lanes } per role cast by any outcome, in content order; lanes is the role's
   candidates in join order, each CastLane { lane, feature }: the lane id and the feature id its cast unlocks. The cast
@@ -118,7 +133,16 @@ CASTING (docs/design/weeks/week-five-plan.md, item 3; blind tests from this sect
   - The page choosing: the client never decides what exists.
   - A Save field or a verb for the cast: one more feature in the unlock set carries it, replays on a rebase and is read
     wherever a feature is.
-  - Counting a group's cards for a member, or the sum over lanes: a role is one person's.
+  - Counting a group card's whole count for a member, or the sum over lanes: a role is one person's.
+  - Taking the role up at the cast: a story moment would undo a crew or split the player set, with no choice of theirs.
+    The role is offered and the player's share takes it up.
+  - A Save field or a verb for taking the role up: the share on a role card already says it, and a second record could
+    disagree with the mix.
+  - Keeping a person who took the role up on their crew beside the role's cards: it needs a member counted in part and a
+    "with the crew" entry in their split, which the mix cannot hold (engine/design/people/groups.txt, KNOWN GAPS).
+  - Running the cast lane's every card: the role is the work they were picked for, and their other cards idle as
+    a crew member's do.
+  - Finding the role's cards by their ids: they are read from `requires` alone.
   - Recasting when counts move: a text that named a person would name another one.
 
   Known gaps (casting):

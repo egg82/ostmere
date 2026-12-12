@@ -93,7 +93,7 @@ TRADE_SHARE = {"typical": 500, "evenings": 0}
 """The hands' share of the trade from B35's visit on (week-eight plan item 14: the trade on at least one route, off on one)."""
 LIGHT_SHARE = {"typical": 500, "whenever": 0, "evenings": 0}
 """The hands' share of the camp's lamps, burning the trade's eel oil (a route not named follows typical)."""
-READER = CastCard("scribe", "{lane}_read_pages", {"typical": 2500, "evenings": 0})
+READER = CastCard("scribe", "{lane}_read_pages", {"typical": 2500, "evenings": 0}, line="l_b33_3")
 """The scribe's card on the lane the role was cast on, from V11's visit."""
 CAMP = {"typical": chip_cure("camp_choked", "n2_hang_cloths"), "sharp": chip_cure("camp_choked", "hang_cloths")}
 """The rule a route that takes rules writes on the camp's chip, which has no order card (week-eight plan item 9): a lane

@@ -7,6 +7,7 @@ from ashfall_app.engine import (
     BP, CardId, CardShare, Mix, Rules, Save, SaveMix, Unlock, UnlockKind, View,
 )
 from tests.dayone.player.policy import Move
+from tests.rules.play.edits import as_edited
 
 
 @dataclass(frozen=True)
@@ -45,16 +46,17 @@ def due_splits(save: Save, knobs: WeekTwoKnobs) -> dict[str, Split]:
     return {s.lane: s for s in knobs.splits if s.after in held}
 
 
-def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs) -> Move | None:
+def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs, sole: frozenset[str]) -> Move | None:
     """The town mix saved again with each due split, once it differs from what is saved: the other people's shares as
-    they were, the lane's own as the split names. A card not yet unlocked waits."""
+    they were (as_edited), the lane's own as the split names. A card not yet unlocked waits; a lane in `sole`, whose
+    person the page shows working one card (LaneBar.sole_card), has no split to set."""
     held = set(save.unlocked)
     lanes = lane_of(rules)
     for mix in (m for m in save.mixes if str(m.id).startswith("town:")):
-        comps = [c for c in mix.components if isinstance(c, CardShare)]
+        comps = list(as_edited(save, rules, tuple(c for c in mix.components if isinstance(c, CardShare))))
         new = list(comps)
         for lane, sp in due_splits(save, knobs).items():
-            if not all(Unlock(UnlockKind.CARD, c) in held for c, _ in sp.shares):
+            if lane in sole or not all(Unlock(UnlockKind.CARD, c) in held for c, _ in sp.shares):
                 continue
             if not any(lanes.get(str(c.card)) == lane for c in comps):
                 continue   # not in the town's mix: its rules set its task
@@ -65,5 +67,11 @@ def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs) -> Move | None:
     return None
 
 
+def sole_lanes(v: View) -> frozenset[str]:
+    """The lanes whose person the page shows working one card (LaneBar.sole_card): the engine gives it their whole time
+    after every save, so a route sets no share there."""
+    return frozenset(str(b.lane) for b in v.lanes if b.sole_card is not None)
+
+
 def move(v: View, save: Save, rules: Rules, knobs: WeekTwoKnobs) -> Move | None:
-    return split_move(save, rules, knobs)
+    return split_move(save, rules, knobs, sole_lanes(v))

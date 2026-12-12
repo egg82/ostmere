@@ -64,19 +64,31 @@ def test_nobody_having_any_is_a_tie_at_none_and_goes_to_the_earliest_declared(tm
 
 
 @kills(1)
-def test_a_pooled_lanes_cards_are_never_counted_for_its_members(tmp_path: Path):
-    """m is in t_p's crew and t_p's chop completes 8 times; m's own count is 0, a's is 2: a holds it."""
+def test_a_crew_members_share_of_the_groups_card_counts_for_them(tmp_path: Path):
+    """m is the only one on t_p's crew and t_p's chop completes 8 times; m's own count is 0, a's is 2: m's share is 8, m holds
+    it. The control is the same world with m on its own split, where t_p's card counts for no one and a holds it."""
     by = dict(t_a_chop=1000, t_p_chop=4000)
     n = counts(tmp_path, by, crew=True)
     assert (n["t_p_chop"], n["t_m_chop"], n["t_a_chop"]) == (8, 0, 2)
-    assert lead_of(tmp_path, by, crew=True) == ["t_a"]
+    assert lead_of(tmp_path, by, crew=True) == ["t_m"]
+    assert lead_of(tmp_path, by) == ["t_a"]
+
+
+@kills(1)
+def test_two_on_a_crew_each_count_half_of_the_groups_card(tmp_path: Path):
+    """c and m are t_p's crew and t_p's chop completes 16 times, 8 for each; a's own count is 10, above a member's share and
+    below the whole, so a holds it, where a member counting the whole would."""
+    by = dict(t_a_chop=5000, t_p_chop=4000)
+    n = counts(tmp_path, by, crew=True, members=("t_c", "t_m"))
+    assert (n["t_p_chop"], n["t_c_chop"], n["t_m_chop"], n["t_a_chop"]) == (16, 0, 0, 10)
+    assert lead_of(tmp_path, by, crew=True, members=("t_c", "t_m")) == ["t_a"]
 
 
 @kills(1)
 def test_the_pooled_lane_is_never_the_one_cast(tmp_path: Path):
     by = dict(t_p_chop=9000)
     assert counts(tmp_path, by, crew=True)["t_p_chop"] > 0
-    assert lead_of(tmp_path, by, crew=True) == ["t_a"]
+    assert lead_of(tmp_path, by, crew=True) == ["t_m"]
 
 
 def test_the_cast_reads_only_which_lane_so_the_lead_is_one_lane(tmp_path: Path):

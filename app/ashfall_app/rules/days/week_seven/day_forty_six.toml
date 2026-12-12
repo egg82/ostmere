@@ -220,7 +220,7 @@ requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "featu
 [triggers.outcome]
 line_keys = ["l_w14_1", "l_w14_2", "l_w14_3", "l_w14_4", "l_w14_5", "l_w14_6"]
 unlocks = [{ unlock_kind = "feature", id = "post_cold" }]
-leaves = [{ lane = "n25" }]
+leaves = [{ lane = "n25", dies = true }]
 whereabouts = [{ person = "n25", no_scene = "gone from the town for good; the scene never drew him, since he worked the post past the wall" }]
 
 # ---------- A52 and B33 ----------

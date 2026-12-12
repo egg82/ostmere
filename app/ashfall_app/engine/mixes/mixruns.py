@@ -3,7 +3,7 @@ cards' shares with how each runs now. Semantics: engine/design/, "Order mix" and
 from collections.abc import Callable
 
 from ..cards.counts import greyed, is_retired
-from .groups import crewed, present
+from .groups import crewed, present, taken_roles
 from ..core.ids import HANDS, CardId, LaneId, MixId, StoreId
 from ..core.index import index
 from ..core.memo import KeyedMemo, SaveMemo
@@ -98,13 +98,14 @@ def _town_entries(save: Save, rules: Rules) -> tuple[Entries, Gains]:
 
 def _town_key(save: Save, rules: Rules, shares: tuple[CardShare, ...]) -> tuple[object, ...]:
     """Everything _town_built reads beyond the rules and the unlock set (the memo's parts, by identity: the joined, left
-    and retired, the maker sets): the running mix's flattened shares (all it reads of save.mixes; its id only asks
-    whether it is greyed, which a town mix, holding no card of the hands, never is); each lane's tap held and own split
-    (busy lanes, crews); who is paused on what; each share's first unmet require (its WAITING run); and, only while a
-    card is paused, the spent stores (read only for a run paused dry)."""
+    and retired, the maker sets): the running mix's flattened shares (its id only asks whether it is greyed, which a
+    town mix, holding no card of the hands, never is); each lane's tap held and own split (busy lanes, crews); who took
+    up their role (crews, present: the rest it reads of save.mixes); who is paused on what; each share's first unmet
+    require (its WAITING run); and, only while a card is paused, the spent stores (read only for a run paused dry)."""
     cards = index(rules).cards
     return (shares,
             tuple((ls.lane, ls.card is not None, ls.own_split) for ls in save.lanes),
+            tuple(sorted(taken_roles(save, rules))),
             tuple((p.runner, p.store) for p in save.pauses),
             tuple(first_unmet(save, rules, cards[s.card]) for s in shares),
             spent_stores(save, rules) if save.pauses else None)

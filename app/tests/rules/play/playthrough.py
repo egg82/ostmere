@@ -26,6 +26,7 @@ from ashfall_app.rules.expand.camp_convert import camp_lands
 from ashfall_app.rules.expand.convert import camp_trigger_id, condition
 from ashfall_app.rules.entries.order_entries import OrderCardEntry
 from ashfall_app.rules.schema import DAY_ONE, Opening, load_opening, to_rules
+from tests.rules.play.edits import as_sent
 
 QUANTITY = units(1)
 
@@ -232,9 +233,11 @@ class Player:
         self._took(step.save, step.lines)
 
     def decide(self, kind: Kind, verbs: tuple[Verb, ...]) -> None:
-        """One decision of the player's: a tap, or one control that may send more than one verb (the first mix)."""
+        """One decision of the player's: a tap, or one control that may send more than one verb (the first mix), each
+        as the page sends it (edits.as_sent)."""
         self.made.append(kind)
         for verb in verbs:
+            verb = as_sent(self.save, self.rules, verb)
             self.decisions.append((self.save.time, kind, verb))
             self.undecided.append(self.save)
             step = decide_logged(self.save, self.rules, self.save.time, verb)
