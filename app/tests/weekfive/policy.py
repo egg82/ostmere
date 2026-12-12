@@ -4,7 +4,9 @@ before as week four's `weekfour.py` does, by the same `Later` the moves read (da
 
 - chip rules written at a chip's first showing, for a route that takes rules and none for a lazy one;
 - the filling card and the week's second trip in the mix at a route's share, a route not named following typical;
-- the cast notable's town card in the mix at a route's share once its role is cast, 0 keeping it off the line;
+- the cast notable's town card in the mix at a route's share once its role is cast, 0 keeping it off the line, and a
+  role's card given back (no share) while the page names it draining a store a card the route's rules tap keeps running
+  out of (runsout.py);
 - a two-answer offer answered by route, typical the yes and sharp the other, so both paths are measured;
 - both builds' order cards, the arrival offers by the kind's rule where the route set one, the asks;
 - the glowing steps tapped the moment they are ready, or queued When ready;
@@ -22,6 +24,7 @@ from tests.daythree.play import moves
 from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share, fired_ids
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
+from tests.weekfive import runsout
 from tests.weekfive.reads import cast_lane
 from tests.rules.play.edits import as_edited
 from tests.weektwo.policy import sole_lanes
@@ -127,6 +130,10 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
         shown, sole = {c.card for c in v.cards}, sole_lanes(v)
         for c in casts:
             lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
+            if lane is not None and gives_back(v, save, rules, c.card_on(lane), town_card_share(save, rules, c.card_on(lane))):
+                if (found := town_off(save, rules, frozenset({c.card_on(lane)}))) is not None:
+                    return found
+                continue
             if lane is not None and (found := town_off(save, rules, c.off(lane, sole))) is not None:
                 return found
             if lane is None or bp <= 0 or c.card_on(lane) not in shown:
@@ -139,6 +146,22 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
                 return found
         return None
     return move
+
+
+def gives_back(v: View, save: Save, rules: Rules, card: CardId, share: int | None) -> bool:
+    """The route keeps its cast card `card`, at `share` in the town mix (None: not in it), at no share: a role's card it
+    took up that the page names starving a card its rules tap, or one it gave back while that card still waits
+    (runsout.py)."""
+    if share is None or not runsout.is_role_card(rules, card):
+        return False
+    return runsout.held_back(v, save, card) if share == 0 else runsout.starves(v, save, rules, card)
+
+
+def town_card_share(save: Save, rules: Rules, card: CardId) -> int | None:
+    """`card`'s share in the running town mix as the page's editor shows it; None when it is not there."""
+    mix = running_town_mix(save, rules)
+    flat = () if mix is None else as_edited(save, rules, flatten_shares(save.mixes, mix.id))
+    return next((s.share_bp for s in flat if s.card == card), None)
 
 
 def town_share(save: Save, rules: Rules, card: CardId, lane: str, bp: int) -> Move | None:
@@ -197,7 +220,7 @@ def keep_casts(prev: Callable[[View, Save, Rules], Move | None] | None, casts: t
         if found is not None:
             kind, verbs = found
             sole = sole_lanes(v)
-            kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route, sole)) if isinstance(x, SaveMix) else x
+            kept = tuple(SaveMix(_casts_on(x.mix, v, save, rules, casts, route, sole)) if isinstance(x, SaveMix) else x
                          for x in verbs)
             if any(not isinstance(x, SaveMix) or not _saved(x.mix, save) for x in kept):
                 return kind, kept
@@ -210,13 +233,17 @@ def _saved(mix: Mix, save: Save) -> bool:
     return any(m.id == mix.id and m.layer == mix.layer and set(m.components) == set(mix.components) for m in save.mixes)
 
 
-def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str, sole: frozenset[str]) -> Mix:
+def _casts_on(mix: Mix, v: View, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str,
+              sole: frozenset[str]) -> Mix:
     if not str(mix.id).startswith("town:"):
         return mix
     saved = as_edited(save, rules, tuple(x for m in save.mixes if m.id == mix.id for x in m.components if isinstance(x, CardShare)))
     for c in casts:
         lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-        if lane is not None and lane not in sole and bp > 0 and any(x.card == c.card_on(lane) for x in saved):
+        share = None if lane is None else next((x.share_bp for x in saved if x.card == c.card_on(lane)), None)
+        if lane is not None and gives_back(v, save, rules, c.card_on(lane), share):
+            mix = without(mix, frozenset({c.card_on(lane)}))
+        elif lane is not None and lane not in sole and bp > 0 and share is not None:
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
         if lane is not None:
             mix = without(mix, c.off(lane, sole))
