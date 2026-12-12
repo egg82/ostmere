@@ -237,7 +237,6 @@ const text: Record<string, string> = {
   "ui.hands.by_rule": "while under {n} {store}",
   "ui.hands.until_up": "until {m} {store}", "ui.hands.until_down": "until under {m} {store}",
   "ui.hands.until_up_to": "until {store} is up to {m}", "ui.hands.until_down_to": "until {store} is down to {m}",
-  "ui.mix.both": "Both",
   "ui.lesson.tag": "Tutorial",
   "ui.lesson.skip": "Skip this lesson", "ui.lesson.next": "Got it",
   "ui.lesson.show": "Show me",

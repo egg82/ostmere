@@ -24,7 +24,6 @@ UI_KEYS: tuple[str, ...] = (
     "ui.lane.idle", "ui.lane.change", "ui.rule.always",
     "ui.town.title", "ui.town.idle", "ui.town.count", "ui.town.each", "ui.town.busy", "ui.town.tied", "ui.town.working",
     "ui.card.needs_step", "ui.card.takes_nothing", "ui.card.have", "ui.card.resume", "ui.card.per_stage", "ui.card.stage", "ui.rate.camp",
-    "ui.mix.both",
     "ui.lesson.tag", "ui.lesson.skip", "ui.lesson.next", "ui.lesson.show", "ui.lesson.mix_offer", "ui.lesson.mix_add", "ui.lesson.mix_add_more",
     "ui.lesson.mix_bar", "ui.lesson.mix_save", "ui.lesson.mix_runs", "ui.lesson.mix_list", "ui.lesson.rule_hands", "ui.lesson.rule_lane",
     "ui.lesson.rule_do", "ui.lesson.rule_when", "ui.lesson.rule_add", "ui.lesson.rule_kept", "ui.lesson.rule_on",

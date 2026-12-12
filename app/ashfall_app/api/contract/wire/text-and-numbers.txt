@@ -163,7 +163,7 @@ TEXT AND NUMBERS (one rule)
     ui.frame.kept_out | ui.frame.open
                                     the front page's note when a browser keeps no game inside the page that frames it,
                                     and the link that plays it in its own tab
-    ui.mix.both | ui.mix.edit | ui.mix.edit_mix | ui.mix.save | ui.mix.save_new | ui.mix.new | ui.mix.full | ui.mix.name |
+    ui.mix.edit | ui.mix.edit_mix | ui.mix.save | ui.mix.save_new | ui.mix.new | ui.mix.full | ui.mix.name |
     ui.mix.add | ui.mix.per_minute | ui.mix.now | ui.mix.after | ui.mix.delete | ui.mix.delete_ask | ui.yes | ui.no
                                     the mix's controls and editor
     ui.mix.named_by_order | ui.mix.nested   why a mix cannot be deleted
