@@ -23,7 +23,7 @@ from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share, fir
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane
-from tests.weektwo.policy import sole_lanes
+from tests.weektwo.policy import as_edited, sole_lanes
 
 TYPICAL = "typical"
 
@@ -146,7 +146,7 @@ def town_share(save: Save, rules: Rules, card: CardId, lane: str, bp: int) -> Mo
     mix = running_town_mix(save, rules)
     if mix is None:
         return None
-    flat = flatten_shares(save.mixes, mix.id)
+    flat = as_edited(save, rules, flatten_shares(save.mixes, mix.id))
     if any(s.card == card for s in flat):
         return None
     return "decision", (SaveMix(with_share(Mix(mix.id, flat), rules, card, lane, bp)),)
@@ -158,7 +158,7 @@ def town_off(save: Save, rules: Rules, off: frozenset[CardId]) -> Move | None:
     mix = running_town_mix(save, rules)
     if mix is None:
         return None
-    flat = flatten_shares(save.mixes, mix.id)
+    flat = as_edited(save, rules, flatten_shares(save.mixes, mix.id))
     if not any(s.card in off and s.share_bp > 0 for s in flat):
         return None
     return "decision", (SaveMix(without(Mix(mix.id, flat), off)),)

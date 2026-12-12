@@ -229,3 +229,31 @@ def test_a_cast_card_with_a_line_is_held_once_a_fired_trigger_wrote_that_line(tm
     cards = [CastCard("lead", "{lane}_chop", {"typical": 2500}, line=x) for x in (None, "t_l_cast", "t_l_t_a")]
     assert [policy.held_lane(c, before, r, "typical") for c in cards] == [None, None, None]
     assert [policy.held_lane(c, s, r, "typical") for c in cards] == [lane, lane, None]
+
+
+RETIRE_CHOP = ('[[triggers]]\nid = "t_retire_chop"\nwhen = { test = "after_time", value = 207 }\n'
+               'outcome = { unlocks = [{ unlock_kind = "retired", id = "t_b_chop" }] }\n\n')
+
+
+def test_a_card_retired_in_the_town_mix_is_left_out_when_the_role_card_is_put_in(tmp_path: Path):
+    """t_b, cast as the lead, holds t_b_chop in the town mix and no other card to run; it retires after the cast, so the
+    engine serves it as completed and the mix keeps it, idle. Putting the role card in saves the mix as the page edits it,
+    the retired card left out: the engine refuses a saved mix holding a completed card. The control: with no retirement
+    the same move keeps t_b_chop, scaled to leave the role card its share."""
+    gives = ', unlocks = [{ unlock_kind = "card", id = "t_b_lead" }]'
+    chops = dict(t_a_chop=1000, t_b_chop=3000, t_c_chop=1000, t_m_chop=1000)
+    lead = CastCard("lead", "{lane}_lead", {"typical": 2500})
+    found: dict[bool, Mix] = {}
+    for retired in (False, True):
+        r = casting.rules_of(tmp_path, withheld=("t_b_haul",), extra=casting.role_cards("lead") + RETIRE_CHOP * retired,
+                             cast_extra=gives)
+        s = casting.at(r, chops)
+        assert casting.held(s, r) == ["t_b"]
+        assert any(c.card == "t_b_chop" for c in view(s, r).completed) is retired
+        _, verbs = policy.cast_move((lead,), "typical")(view(s, r), s, r) or ("", ())
+        found[retired] = next(v.mix for v in verbs if isinstance(v, SaveMix))
+        for verb in verbs:
+            s = decide(s, r, s.time, verb)
+        assert next(b.sole_card for b in view(s, r).lanes if b.lane == "t_b") == "t_b_lead", "the role is taken up"
+    assert CardShare(CardId("t_b_chop"), 7500) in found[False].components
+    assert not any(isinstance(c, CardShare) and c.card == "t_b_chop" for c in found[True].components)

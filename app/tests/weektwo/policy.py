@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from ashfall_app.engine import (
     BP, CardId, CardShare, Mix, Rules, Save, SaveMix, Unlock, UnlockKind, View,
 )
+from ashfall_app.engine.cards.counts import completed_cards
 from tests.dayone.player.policy import Move
 
 
@@ -45,14 +46,21 @@ def due_splits(save: Save, knobs: WeekTwoKnobs) -> dict[str, Split]:
     return {s.lane: s for s in knobs.splits if s.after in held}
 
 
+def as_edited(save: Save, rules: Rules, shares: tuple[CardShare, ...]) -> tuple[CardShare, ...]:
+    """`shares` as the page's editor starts from them: a completed card left out, as the town editor leaves out a card
+    the view no longer has (client game/town/town.ts, townEdit), so no saved mix holds one (verbs.SaveMix)."""
+    done = completed_cards(save, rules)
+    return tuple(s for s in shares if s.card not in done)
+
+
 def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs, sole: frozenset[str]) -> Move | None:
     """The town mix saved again with each due split, once it differs from what is saved: the other people's shares as
-    they were, the lane's own as the split names. A card not yet unlocked waits; a lane in `sole`, whose person the page
-    shows working one card (LaneBar.sole_card), has no split to set."""
+    they were (as_edited), the lane's own as the split names. A card not yet unlocked waits; a lane in `sole`, whose
+    person the page shows working one card (LaneBar.sole_card), has no split to set."""
     held = set(save.unlocked)
     lanes = lane_of(rules)
     for mix in (m for m in save.mixes if str(m.id).startswith("town:")):
-        comps = [c for c in mix.components if isinstance(c, CardShare)]
+        comps = list(as_edited(save, rules, tuple(c for c in mix.components if isinstance(c, CardShare))))
         new = list(comps)
         for lane, sp in due_splits(save, knobs).items():
             if lane in sole or not all(Unlock(UnlockKind.CARD, c) in held for c, _ in sp.shares):

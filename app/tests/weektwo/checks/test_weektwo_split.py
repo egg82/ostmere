@@ -42,3 +42,21 @@ def test_a_split_for_a_person_working_one_card_is_not_saved(tmp_path: Path):
     assert share(resaved, "t_m_lead") is None and share(resaved, "t_m_chop") == 2500
     assert next(b.own_split for b in view(resaved, r).lanes if b.lane == "t_m") is False
     assert policy.move(view(after, r), after, r, KNOBS) is None
+
+
+def test_a_split_saved_after_a_card_in_the_mix_retired_leaves_that_card_out(tmp_path: Path):
+    """t_b, cast as the lead, holds t_b_chop in the town mix and no other card to run; it retires after the cast and the
+    mix keeps it, idle. A split for t_a saves the mix again as the page edits it, t_b_chop left out: the engine refuses
+    a saved mix holding a completed card. The control: with no retirement the same split keeps t_b_chop."""
+    retire = ('[[triggers]]\nid = "t_retire_chop"\nwhen = { test = "after_time", value = 207 }\n'
+              'outcome = { unlocks = [{ unlock_kind = "retired", id = "t_b_chop" }] }\n\n')
+    knobs = WeekTwoKnobs(splits=(Split("t_a", (("t_a_chop", 7500), ("t_a_haul", 2500)), card("t_a_haul")),))
+    chops = dict(t_a_chop=1000, t_b_chop=3000, t_c_chop=1000, t_m_chop=1000)
+    for retired in (False, True):
+        r = casting.rules_of(tmp_path, withheld=("t_b_haul",), extra=casting.role_cards("lead") + retire * retired)
+        s = casting.at(r, chops)
+        _, verbs = policy.move(view(s, r), s, r, knobs) or ("", ())
+        assert verbs, "the split is a move"
+        for verb in verbs:
+            s = decide(s, r, s.time, verb)
+        assert share(s, "t_a_haul") == 2500 and (share(s, "t_b_chop") is not None) is not retired
