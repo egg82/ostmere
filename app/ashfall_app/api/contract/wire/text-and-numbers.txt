@@ -163,11 +163,11 @@ TEXT AND NUMBERS (one rule)
     ui.frame.kept_out | ui.frame.open
                                     the front page's note when a browser keeps no game inside the page that frames it,
                                     and the link that plays it in its own tab
-    ui.mix.both | ui.mix.edit | ui.mix.edit_mix | ui.mix.save | ui.mix.save_new | ui.mix.new | ui.mix.full | ui.mix.name |
+    ui.mix.edit | ui.mix.edit_mix | ui.mix.save | ui.mix.save_new | ui.mix.new | ui.mix.full | ui.mix.name |
     ui.mix.add | ui.mix.per_minute | ui.mix.now | ui.mix.after | ui.mix.delete | ui.mix.delete_ask | ui.yes | ui.no
                                     the mix's controls and editor
     ui.mix.named_by_order | ui.mix.nested   why a mix cannot be deleted
-    ui.card.count {n}{cap} | ui.card.retired   a capped card's count; a retired card
+    ui.card.count {n}{cap} | ui.card.retired | ui.card.not_done   a capped card's count; a retired card; a runnable one-off's mark
     ui.ledger.full | ui.ledger.covered | ui.ledger.starved | ui.ledger.paused {n}{store} | ui.ledger.unfed {pct}   a ledger line's states
   A content order card marked `default` is not served: the loader makes it a trigger that installs its order, on a ruled
   lane's card, once its offered_after (and, with after_end, the end) is unlocked (RuleInstall.when); the player edits or

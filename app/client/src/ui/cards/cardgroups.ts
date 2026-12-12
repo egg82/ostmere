@@ -43,14 +43,16 @@ export class CardGroups {
     return g;
   }
 
-  /** Groups in lane order (the hands first, their crafts under them), slots in their kept order. */
-  layout(rows: Map<string, Slotted>): void {
+  /** Groups in lane order (the hands first, their crafts under them), slots in their kept order; with `lead`, its cards
+   * first in their group, the rest keeping their order (null: nothing moves, as while a finger is down). */
+  layout(rows: Map<string, Slotted>, lead: ReadonlySet<string> | null = null): void {
     const keys = [...this.groups.keys()].sort(compareSections(this.catalog));
     let at = this.root.querySelector(":scope > .lane-group");   // anything before the groups (the wait line) stays first
     for (const key of keys) {
       const g = this.groups.get(key);
       if (!g) continue;
       g.slots = g.slots.filter((id) => rows.has(id));
+      if (lead) g.slots = [...g.slots.filter((id) => lead.has(id)), ...g.slots.filter((id) => !lead.has(id))];
       g.node.hidden = g.slots.length === 0;
       if (g.node === at) at = at.nextElementSibling;
       else this.root.insertBefore(g.node, at);

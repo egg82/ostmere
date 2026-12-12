@@ -66,6 +66,9 @@ words, `design/redesign.md`, "Words"). Fits into: Offers (`systems.md`), the arr
   slot: the new card takes the slot of the card whose step opened it, so the next step lands under the finger. A
   done card nobody takes the slot of goes to Completed after a short hold (5 s, so the player sees it finish), never
   within 1.5 s of a press or while one is down. Nothing reflows during a tap.
+- **Open one-offs lead.** A card with a cap of 1 that is ready and not done goes first in its group, the rest keeping their
+  order, and its count reads "not done yet" in place of 0/1: two of them were left untapped for days among more than 250
+  repeating cards. It moves up when it turns ready, never while a finger is down or within 1.5 s of a press.
 - **Completed** cards are the Book's Done page (The Book), offered once one exists, with no count on it. A completed card
   there is dimmed, shows its cap reached, and can't be tapped.
 - **A choice arrives as one thing:** its two cards appear together, side by side in adjacent slots, under one small

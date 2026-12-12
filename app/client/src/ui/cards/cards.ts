@@ -32,6 +32,7 @@ import { storyMarks } from "../../game/story/story";
 import { speedups } from "../../game/cards/levelled";
 import { levelShown, showLevel } from "./cardlevel";
 import { walkCards } from "../../game/book/mapwalks";
+import { openOneOff } from "../../game/hands/oneoffs";
 
 /** How long a finished card stays in its slot, so the player sees it finish, before it goes to Completed. */
 const DONE_HOLD_MS = 5000;
@@ -118,7 +119,7 @@ export class Cards implements Part {
       else this.place(card, landed, prev !== null);
     }
     this.marks.sync(view);   // after placing: a card that arrives already at work never gets a dot
-    this.groups.layout(this.listed());
+    this.groups.layout(this.listed(), this.lead(live));
     this.kinds.apply(this.rows, view);
     this.bringIntoView();
     const busy = new Set(view.lanes.filter((l) => l.running_card !== null).map((l) => l.lane));
@@ -179,13 +180,19 @@ export class Cards implements Part {
       this.rows.delete(id);
       left = true;
     }
-    if (left) this.groups.layout(this.listed());
+    if (left) this.groups.layout(this.listed(), this.lead());
   }
 
   private bringIntoView(): void {
     const node = this.atEnd;
     this.atEnd = null;
     if (node && !this.pressed && performance.now() - this.lastPress >= QUIET_MS) node.scrollIntoView?.({ block: "nearest" });
+  }
+
+  /** The open one-offs (game/hands/oneoffs.ts) the groups put first; null while a finger is near, so nothing moves under it. */
+  private lead(live: ReadonlyMap<string, Card> = new Map()): Set<string> | null {
+    if (this.pressed || performance.now() - this.lastPress < QUIET_MS) return null;
+    return new Set([...this.rows.values()].filter((r) => !r.done && openOneOff(live.get(r.id) ?? r.card)).map((r) => r.id));
   }
 
   /** The rows the groups lay out: every card's but the walks'. */
@@ -251,7 +258,8 @@ export class Cards implements Part {
     cl.toggle("first", s.single && !row.done);
     cl.toggle("untapped", s.single && !row.done && card.completions === 0 && card.by === null);
     row.tap.disabled = row.done || laneBusy;
-    setText(row.count, retired ? catalog.text.get(UI.retired) : card.cap !== null || card.completions > 0 ? catalog.format.completions(card.completions, card.cap) : "");
+    const count = card.cap !== null || card.completions > 0 ? catalog.format.completions(card.completions, card.cap) : "";
+    setText(row.count, retired ? catalog.text.get(UI.retired) : !row.done && openOneOff(card) ? catalog.text.get(UI.notDone) : count);
     row.needs.draw(row.card, view, row.done);
     row.fight?.sync(view, row.id);
     row.chain?.sync(view);
