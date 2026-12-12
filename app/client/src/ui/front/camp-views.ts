@@ -19,7 +19,7 @@ function campView(running: string | null, done: [string, number][], stores: [str
     lanes: [{ lane: "hands", running_card: running, completes_at: null, order: null, own_split: null, sole_card: null }],
     ledger: stores.map(([store, items]) => ({
       store, segment: { ...still, start_value: items * quantityPerItem }, net_per_hour: 0, contributions: [], empties_at: null,
-      fills_at: null, falling: false, covered: true, starved: false, cap: 12 * quantityPerItem,
+      fills_at: null, falling: false, covered: true, starved: false, cap: 12 * quantityPerItem, paused: [],
     })),
     unlocked: done.length > 0 ? [{ category: "feature", id: "stool" }] : [], all_covered: true, ended_at: null, mixes: [], active_mix_id: null, runs_out_at: null,
     running_mix_id: null, mix_order: null, running_town_mix_id: null, town_mix_order: null, orders_on: [], order_states: [], order_guards: [], order_doing: [], order_dry: [], order_blocked: [], orders: [], queue: [], offers: [], fights: [], goals: [], goal_rows: [], store_rows: [], levels: [], chains: [], forecast: { horizon_at: 0, level_ups: [], tops_out: [], fills: [], empties: [] },

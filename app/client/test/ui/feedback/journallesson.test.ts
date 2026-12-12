@@ -96,7 +96,7 @@ function walk(lessons: string[], notes: string[]) {
 /** A red wood line, so the ledger offers the wood card as a rule (ui/ledger/lessonhold.test.ts). */
 const red: LedgerLine = {
   store: "wood", segment: { start: 100, start_value: 14_000, rate: -120_000, limit: 0 }, net_per_hour: -120_000,
-  contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000,
+  contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000, paused: [],
 };
 
 {  // the book shows first, the rule offer follows: the journal lesson does not hold it back; the rule's lesson comes first

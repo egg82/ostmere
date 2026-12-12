@@ -41,7 +41,7 @@ function line(at: number, store: string, items: number, perHour: number, cap: nu
   return {
     store, segment: { start: at, start_value: items * Q, rate, limit: rate > 0 ? cap * Q : rate < 0 ? 0 : null }, net_per_hour: rate,
     contributions: [{ runner: "smoke_catch", per_hour: rate }], empties_at: null, fills_at: rate > 0 ? at + Math.ceil(((cap - items) * Q) / rate) : null,
-    falling: rate < 0, covered: false, starved: false, cap: cap * Q,
+    falling: rate < 0, covered: false, starved: false, cap: cap * Q, paused: [],
   };
 }
 

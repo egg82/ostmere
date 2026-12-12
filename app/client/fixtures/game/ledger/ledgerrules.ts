@@ -19,7 +19,7 @@ function catchLine(at: number, items: number, by: Array<[string, number]>): Ledg
   return {
     store: "catch", segment: { start: at, start_value: items * Q, rate: full ? 0 : net, limit: net < 0 ? 0 : 6 * Q },
     net_per_hour: net, contributions: by.map(([runner, n]) => ({ runner, per_hour: n * R })),
-    empties_at: null, fills_at: null, falling: net < 0, covered: false, starved: false, cap: 6 * Q,
+    empties_at: null, fills_at: null, falling: net < 0, covered: false, starved: false, cap: 6 * Q, paused: [],
   };
 }
 

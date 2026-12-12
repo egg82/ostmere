@@ -23,7 +23,7 @@ export function withKinds(c: Content): Content {
 }
 
 function line(at: number, store: string, items: number, cap: number): LedgerLine {
-  return { store, segment: { start: at, start_value: items * Q, rate: -60, limit: null }, net_per_hour: -60_000, contributions: [], empties_at: null, fills_at: null, falling: true, covered: true, starved: false, cap: cap * Q };   // falling and covered: drawn, white
+  return { store, segment: { start: at, start_value: items * Q, rate: -60, limit: null }, net_per_hour: -60_000, contributions: [], empties_at: null, fills_at: null, falling: true, covered: true, starved: false, cap: cap * Q, paused: [] };   // falling and covered: drawn, white
 }
 
 export function kindsView(v: View): View {

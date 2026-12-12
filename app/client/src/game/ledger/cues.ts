@@ -56,7 +56,7 @@ export function chipCards(catalog: Catalog, view: View, endBehind: boolean): Ord
  * (LedgerLine.paused), or null when nothing draws on it or that is the hands' tap (it ends). */
 export function largestDrain(line: LedgerLine, view: View): string | null {
   let most: { runner: string; per_hour: number } | null = null;
-  for (const c of [...line.contributions, ...(line.paused ?? [])]) if (c.per_hour < 0 && (most === null || c.per_hour < most.per_hour)) most = c;
+  for (const c of [...line.contributions, ...line.paused]) if (c.per_hour < 0 && (most === null || c.per_hour < most.per_hour)) most = c;
   const tapped = view.lanes.find((l) => l.lane === "hands")?.running_card ?? null;
   return most && most.runner !== tapped ? most.runner : null;
 }

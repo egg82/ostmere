@@ -17,7 +17,7 @@ const SMOKE: Order = {
 };
 
 function line(at: number, store: string, items: number, cap: number): LedgerLine {
-  return { store, segment: { start: at, start_value: items * Q, rate: 0, limit: null }, net_per_hour: 0, contributions: [], empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: cap * Q };
+  return { store, segment: { start: at, start_value: items * Q, rate: 0, limit: null }, net_per_hour: 0, contributions: [], empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: cap * Q, paused: [] };
 }
 
 export function guardsStep(_phase: GuardsPhase, at: number, kept: Kept = {}, decisions = 0): Step {

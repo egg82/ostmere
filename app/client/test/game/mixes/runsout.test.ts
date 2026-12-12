@@ -32,7 +32,7 @@ const lean: Card = {
 /** Stone refilling at 2 of 40 while "tend" waits on it, paused dry until `resume` items. */
 const stone = (over: Partial<LedgerLine> = {}): LedgerLine => ({
   store: "stone", segment: { start: AT, start_value: 2 * Q, rate: 1, limit: 40 * Q }, net_per_hour: 128, contributions: [],
-  empties_at: null, fills_at: null, falling: false, covered: true, starved: false, cap: 40 * Q, ...over,
+  empties_at: null, fills_at: null, falling: false, covered: true, starved: false, cap: 40 * Q, paused: [], ...over,
 });
 const paused = (resume: number) => ({ resumes_at: resume * Q, paused: [{ runner: "tend", per_hour: -2540, resume_at: resume * Q }] });
 const ended = fixtureStep("restoffer", AT);

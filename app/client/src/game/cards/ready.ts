@@ -31,7 +31,7 @@ export function runsOutOn(view: View, card: Card): string | null {
   const empty = emptyAt(view, store, view.at);
   if (empty !== null && empty <= at) return store;
   const line = view.ledger.find((l) => l.store === store);
-  return line?.starved === true && (line.paused ?? []).some((p) => p.resume_at < when.value) ? store : null;
+  return line?.starved === true && line.paused.some((p) => p.resume_at < when.value) ? store : null;
 }
 
 /** The store the card's blocker waits on when it asks for the store's whole cap, or null. */

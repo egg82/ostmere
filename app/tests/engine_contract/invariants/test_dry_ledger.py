@@ -5,8 +5,8 @@ it dry again (engine/design/, "Starved line")."""
 from dataclasses import replace
 
 from ashfall_app.engine import (
-    BP, AtLeast, CardDef, CardShare, Flow, LaneDef, LaneId, Mix, PausedDrain, SaveMix, StoreDef, StoreValue, SwitchMix,
-    TapCard, advance, decide, new_save, view,
+    BP, AtLeast, CardDef, CardShare, Flow, LaneDef, LaneId, LedgerLine, Mix, PausedDrain, Rules, Save, SaveMix, StoreDef,
+    StoreValue, SwitchMix, TapCard, advance, decide, new_save, view,
 )
 from ashfall_app.engine.lookahead.forecast import forecast
 from contract_gen import Q, card, card_id, make_rules, mix_id, store_id
@@ -31,7 +31,7 @@ def test_a_paused_stores_line_names_the_level_it_resumes_at_until_the_pause_ends
     assert resumes(4500) is None    # resumed
 
 
-def _stall(need: int, *extra: CardDef):
+def _stall(need: int, *extra: CardDef) -> tuple[Rules, Save]:
     """Store x (cap 8, one item in) made by c0 at 2000 and drawn by c1 at 10000, each at half share: c1 runs x dry at 900
     and pauses until an hour of its cost (5 items), while c0, given c1's share, refills it at 2000. c2 waits on x
     holding `need` items: the shape of #941's stalled visit."""
@@ -43,7 +43,7 @@ def _stall(need: int, *extra: CardDef):
     return rules, decide(decide(new_save(rules), rules, 0, SaveMix(mix)), rules, 0, SwitchMix(mix_id(0)))
 
 
-def _line(save, rules):
+def _line(save: Save, rules: Rules) -> LedgerLine:
     return next(ln for ln in view(save, rules).ledger if ln.store == X)
 
 
