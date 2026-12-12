@@ -1606,6 +1606,11 @@ export interface components {
             cap: number;
             /** Resumes At */
             resumes_at?: number | null;
+            /**
+             * Paused
+             * @default []
+             */
+            paused: components["schemas"]["PausedDrain"][];
         };
         /**
          * LessonEnd
@@ -2033,6 +2038,15 @@ export interface components {
             at: number;
             /** Key */
             key: string;
+        };
+        /** PausedDrain */
+        PausedDrain: {
+            /** Runner */
+            runner: string;
+            /** Per Hour */
+            per_hour: number;
+            /** Resume At */
+            resume_at: number;
         };
         /**
          * PeopleBand

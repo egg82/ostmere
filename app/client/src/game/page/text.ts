@@ -47,7 +47,7 @@ export const UI = {
   needsHave: "ui.card.have", needsResume: "ui.card.resume", // "{have}" added after a short need; "{store} {n}": where a dry-paused card starts again (Need.resume), not a cost
   perStage: "ui.card.per_stage", stage: "ui.card.stage", campRate: "ui.rate.camp", // "{n}": a staged card's needs are per stage, n to go; the tooltip on a camp rate
   reach: "ui.card.reach", // "{store} {have}, next reach at {n}": the store a reach stake fills, against its next stop
-  opensIn: "ui.card.opens_in", // "{d}": the foot of a card waiting to open, apart from a running card's bare timer
+  opensIn: "ui.card.opens_in", runsOut: "ui.card.runs_out", // "{d}": the foot of a card waiting to open, apart from a running card's bare timer; "{store}": in its place where that store keeps running out
   takesNothing: "ui.card.takes_nothing", // a card that takes from no store: its only price is its share of time
   noRoom: "ui.card.no_room", // "{store}": a full-paused card's face: every store it fills is full (contract/cards/full-output.txt, "FULL OUTPUT")
   held: "ui.card.held", // "{ask}": a card an open dilemma holds: its face names the ask it waits on (contract/cards/offers.txt)
@@ -143,7 +143,7 @@ export const UI = {
   campHeld: "ui.camp.held", // "{level}": a held Camp level whose lifting card is not unlocked yet; it says only that the level waits
   campLifted: "ui.camp.lifted", // "{level} {card}": a held Camp level the bar is filled to, and the unlocked card whose finish lifts it
   campPays: "ui.camp.pays", // "{level} {pays}": the next Camp level and its pays words, their own {from} and {to} filled
-  starved: "ui.ledger.starved",
+  starved: "ui.ledger.starved", redry: "ui.ledger.redry", // redry "{n}{store}": a starved line refilling, a paused drain to run it dry again at n
   paused: "ui.ledger.paused", // "{n}{store}": a line whose runner a dry store paused, below the level it resumes at
   unfed: "ui.ledger.unfed", // "{pct}": a dry store that only feeds a bonus (StoreInfo.bonus_bp), the bonus it holds back
   queueWhenReady: "ui.queue.when_ready", // a step's button that lines up its tap for when it turns ready

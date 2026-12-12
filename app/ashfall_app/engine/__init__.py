@@ -61,7 +61,7 @@ from .read.view import View, view
 from .read.fightview import FightView
 from .combat.chains import ChainView, chain_views
 from .read.viewparts import (
-    AnswerShift, AnswerView, CardView, CompletedCard, Contribution, GuardView, HeldView, LaneBar, LedgerLine, MenuNode, Need, OfferView, RunBy,
+    AnswerShift, AnswerView, CardView, CompletedCard, Contribution, GuardView, HeldView, LaneBar, LedgerLine, MenuNode, Need, OfferView, PausedDrain, RunBy,
     SkillBar, SkillPhase, StandingBar,
 )
 
@@ -99,7 +99,7 @@ __all__ = [
     "Unlock", "UnlockKind", "unlock_key",
     "BP", "QUANTITY_SCALE", "RATE_SCALE", "SECONDS_PER_HOUR", "ceil_div", "per_hour", "units",
     "DeleteMix", "SaveMix", "SetOrders", "SetQueue", "Verb",
-    "CardView", "CompletedCard", "Contribution", "GuardView", "HeldView", "LaneBar", "LedgerLine", "MenuNode", "Need", "RunBy", "SkillBar", "SkillPhase",
+    "CardView", "CompletedCard", "Contribution", "GuardView", "HeldView", "LaneBar", "LedgerLine", "MenuNode", "Need", "PausedDrain", "RunBy", "SkillBar", "SkillPhase",
     "StandingBar",
     "AnswerKind", "AnswerOffer", "AnswerShift", "AnswerView", "OfferView", "FightView",
     "View", "store_need", "view", "Pending", "pending", "spent_stores",

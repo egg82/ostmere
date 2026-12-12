@@ -155,7 +155,7 @@ export class Cards implements Part {
       if (row.done) continue;
       row.fill.style.transform = `scaleX(${barFraction(card, t)})`;
       const wait = waitAt(this.ctx, this.view, card);
-      if (!levelShown(row, performance.now())) setText(row.foot, footWords(this.ctx, wait, card, t));
+      if (!levelShown(row, performance.now())) setText(row.foot, footWords(this.ctx, this.view, wait, card, t));
       this.markClock(row, wait !== null && this.view !== null && waitsOnUnseen(this.view, card));
       row.needs.tick(card, this.view, t);
     }

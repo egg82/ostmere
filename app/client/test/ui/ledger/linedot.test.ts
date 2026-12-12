@@ -19,7 +19,7 @@ const mid = fixtureStep("mid", AT).view;
 const net = -120 * R;
 const red: LedgerLine = {   // falling with nothing covering it; the fixture's wood order card answers it
   store: "wood", segment: { start: AT, start_value: 14 * Q, rate: net, limit: 0 }, net_per_hour: net,
-  contributions: [{ runner: "tend", per_hour: net }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q,
+  contributions: [{ runner: "tend", per_hour: net }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q, paused: [],
 };
 const view: View = { ...mid, ledger: [red, ...mid.ledger.filter((l) => l.store === "camp")] };
 

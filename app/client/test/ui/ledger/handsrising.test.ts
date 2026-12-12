@@ -26,7 +26,7 @@ const view = (line: LedgerLine): View => ({ ...base, unlocked: [...base.unlocked
 function stoneLine(items: number, perHour: number): LedgerLine {
   return {
     store: "stone", segment: { start: 100, start_value: items * Q, rate: perHour * 1000, limit: perHour > 0 ? 6 * Q : null },
-    net_per_hour: perHour * 1000, contributions: [], empties_at: null, fills_at: null, falling: perHour < 0, covered: false, starved: false, cap: 6 * Q,
+    net_per_hour: perHour * 1000, contributions: [], empties_at: null, fills_at: null, falling: perHour < 0, covered: false, starved: false, cap: 6 * Q, paused: [],
   };
 }
 

@@ -188,9 +188,9 @@ export class Ledger implements Part {
   private eta(line: LedgerLine, t: number): string {
     const { text, format } = this.ctx.catalog;
     const bonus = this.ctx.catalog.stores.get(line.store)?.bonus_bp;
-    if (line.starved) return bonus == null ? text.get(UI.starved) : text.fill(UI.unfed, format.figures([bonus]));
-    const need = pauseNeeds(line, t, this.ctx.catalog.content.scales.quantity_per_item);
-    if (need !== null) return text.fill(UI.paused, { n: String(need), store: this.ctx.catalog.storeLabel(line.store) });
+    const need = pauseNeeds(line, t, this.ctx.catalog.content.scales.quantity_per_item);   // starved and refilling: it runs dry again
+    if (line.starved && (need === null || bonus != null || sample(line.segment, t) <= 0)) return bonus == null ? text.get(UI.starved) : text.fill(UI.unfed, format.figures([bonus]));
+    if (need !== null) return text.fill(line.starved ? UI.redry : UI.paused, { n: String(need), store: this.ctx.catalog.storeLabel(line.store) });
     const view = this.view;   // the times are the forecast's: a rule that tops up or takes from the store first leaves none
     const empty = line.falling && view ? emptyAt(view, line.store, t) : null;
     if (empty !== null) return text.fill(UI.empties, { d: format.duration(empty - t) });

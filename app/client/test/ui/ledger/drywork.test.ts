@@ -21,7 +21,7 @@ const AT = 100;
 const catalog = new Catalog(fixtureContent);
 const mid = fixtureStep("mid", AT).view;   // the hands run gather and tend: neither takes stone; look takes stone
 const dry: LedgerLine = { store: "stone", segment: { start: AT, start_value: 0, rate: 0, limit: null }, net_per_hour: 0, contributions: [],
-  empties_at: null, fills_at: null, falling: false, covered: false, starved: true, cap: 20 * Q };
+  empties_at: null, fills_at: null, falling: false, covered: false, starved: true, cap: 20 * Q, paused: [] };
 const base: View = { ...mid, ledger: [dry, ...mid.ledger.filter((l) => l.store === "camp")] };
 const queued: View = { ...base, queue: [{ verb: { kind: "tap_card", card: "look" }, until: { kind: "after_time", at: 0 } }] };
 const inMix: View = { ...base, mixes: base.mixes.map((m) => (m.id === base.running_mix_id ? { ...m, components: [...m.components, { kind: "card_share" as const, card: "look", share_bp: 1000 }] } : m)) };

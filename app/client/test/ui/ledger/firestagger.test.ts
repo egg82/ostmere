@@ -26,7 +26,7 @@ const mid = fixtureStep("mid", 100).view;
 function falling(store: string, value: number): LedgerLine {
   return {
     store, segment: { start: 100, start_value: value, rate: -120_000, limit: 0 }, net_per_hour: -120_000,
-    contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000,
+    contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000, paused: [],
   };
 }
 const others = mid.ledger.filter((l) => l.store !== "wood" && l.store !== "stone");

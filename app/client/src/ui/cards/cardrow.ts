@@ -2,7 +2,7 @@
 import type { Card, View } from "../../api/types";
 import type { Catalog } from "../../game/page/catalog";
 import { sample } from "../../game/page/clock";
-import { keptReadyAt } from "../../game/cards/ready";
+import { keptReadyAt, runsOutOn } from "../../game/cards/ready";
 import { Bonus } from "./bonus";
 import { CardNeeds } from "./cardneeds";
 import { UI } from "../../game/page/text";
@@ -116,9 +116,13 @@ export function waitAt(ctx: PartContext, view: View | null, card: Card): number 
 }
 
 /** The card's foot at `t`: a running tap's timer bare; a card waiting to open, "Opens in" and the time (never the same
- * words as a timer); else its tap time. */
-export function footWords(ctx: PartContext, wait: number | null, card: Card, t: number): string {
-  const { format, text } = ctx.catalog;
+ * words as a timer); a card whose store keeps running out before its need (ready.runsOutOn), that in words, no time;
+ * else its tap time. */
+export function footWords(ctx: PartContext, view: View | null, wait: number | null, card: Card, t: number): string {
+  const { catalog } = ctx;
+  const { format, text } = catalog;
+  const out = wait === null && view !== null ? runsOutOn(view, card) : null;
+  if (out !== null) return text.fill(UI.runsOut, { store: catalog.storeLabel(out) });
   if (wait === null) return card.tap_s !== null ? format.duration(card.tap_s) : "";
   const left = format.duration(wait - t);
   return card.by === "tap" ? left : text.fill(UI.opensIn, { d: left });

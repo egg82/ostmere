@@ -78,7 +78,7 @@ check("a rule stopping short: no countdown", () => {
 // hands' tap rules make it a few minutes late). None when the forecast has no fill by its horizon.
 const full: Card = { ...lean, blocker: { ...lean.blocker!, ready_at: AT + 52 } };
 const line = { store: "stone", segment: { start: AT, start_value: 2 * Q, rate: 1, limit: 10 * Q }, net_per_hour: 1,
-  contributions: [], empties_at: null, fills_at: AT + 52, falling: false, covered: false, starved: false, cap: 10 * Q };
+  contributions: [], empties_at: null, fills_at: AT + 52, falling: false, covered: false, starved: false, cap: 10 * Q, paused: [] };
 const capped = (fills: { store: string; at: number }[], cap = 10): View => ({
   ...viewWith([], []), cards: [...ended.view.cards, full], ledger: [{ ...line, cap: cap * Q }],
   forecast: { horizon_at: AT + 3600, level_ups: [], tops_out: [], fills, empties: [] },

@@ -55,7 +55,9 @@ def test_no_store_is_ever_negative_and_paused_cards_contribute_nothing(sc: Scena
 @given(sc=scenario_st())
 def test_a_line_is_starved_exactly_when_its_empty_store_has_a_card_paused_on_it(sc: Scenario):
     """Invariant 41 (starved): a ledger line is starved iff its store is at 0 and some runner that is not a spent card
-    is paused on it (the scenarios issue no taps, so no tap waits); all_covered is false while any line is starved."""
+    is paused on it (the scenarios issue no taps, so no tap waits), or such a runner would cost it once its pause lifts
+    and the line's net with the store's pauses lifted is below 0 (it runs dry again); all_covered is false while any
+    line is starved."""
     s = play(sc)
     for t in probe_times(s, sc.rules, sc.offsets):
         a = advance(s, sc.rules, t)
@@ -64,8 +66,11 @@ def test_a_line_is_starved_exactly_when_its_empty_store_has_a_card_paused_on_it(
         spent = {p.runner for p in a.pauses
                  if explain(a, sc.rules, RateRef(p.runner, FlowKind.XP)).run.kind is RunKind.SPENT}
         for ln in v.ledger:
-            want = value(a, sc.rules, ln.store, t) == 0 and any(
-                p.store == ln.store and p.runner not in spent for p in a.pauses)
+            held = [p.runner for p in a.pauses if p.store == ln.store and p.runner not in spent]
+            lifted = next(x for x in view(replace(a, pauses=tuple(p for p in a.pauses if p.store != ln.store)),
+                                          sc.rules).ledger if x.store == ln.store)
+            again = any(c.runner in held and c.per_hour < 0 for c in lifted.contributions) and lifted.net_per_hour < 0
+            want = (value(a, sc.rules, ln.store, t) == 0 and bool(held)) or again
             assert ln.starved == want, (ln.store, t)
         if any(ln.starved for ln in v.ledger):
             assert not v.all_covered
@@ -105,9 +110,9 @@ def test_dry_pauses_last_in_mix_first_until_net_is_not_negative(c0: int, d: int,
     ledger = {ln.store: ln for ln in view(s, rules).ledger}
     assert ledger[X].starved and not view(s, rules).all_covered  # empty, and the last consumer is paused on it
     if net > 0:
-        later = advance(s, rules, 1)  # still paused (hysteresis), but the store holds something: not starved
-        assert later.pauses != () and value(later, rules, X, 1) > 0
-        assert not view(later, rules).ledger[0].starved
+        later = advance(s, rules, 1)  # still paused (hysteresis), the store holds something, but m < c0 + c1:
+        assert later.pauses != () and value(later, rules, X, 1) > 0  # c1 resumed runs it dry again, so still starved
+        assert view(later, rules).ledger[0].starved
     for t in (0, 10, 10_000):
         assert value(s, rules, X, t) >= 0
 

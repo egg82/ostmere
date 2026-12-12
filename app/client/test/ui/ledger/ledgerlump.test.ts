@@ -22,7 +22,7 @@ function wood(by: Array<[string, number]>): LedgerLine {
   return {
     store: "wood", segment: { start: AT, start_value: 14 * Q, rate: net, limit: 0 }, net_per_hour: net,
     contributions: by.map(([runner, n]) => ({ runner, per_hour: n * R })),
-    empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q,
+    empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q, paused: [],
   };
 }
 
