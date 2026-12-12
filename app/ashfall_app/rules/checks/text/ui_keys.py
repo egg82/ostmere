@@ -61,7 +61,7 @@ UI_KEYS: tuple[str, ...] = (
     "ui.mix.named_by_order",
     "ui.mix.nested",
     "ui.card.count", "ui.card.levelled",
-    "ui.card.retired",
+    "ui.card.retired", "ui.card.not_done",
     "ui.ledger.full",
     "ui.camp.pays", "ui.camp.lifted", "ui.camp.held",
     "ui.goal.in", "ui.goal.while", "ui.goal.paused", "ui.goal.stopped", "ui.goal.lost", "ui.goal.count", "ui.next.later",

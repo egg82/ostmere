@@ -317,6 +317,7 @@ const text: Record<string, string> = {
   "ui.mix.nested": "inside another mix",
   "ui.card.count": "{n}/{cap}",
   "ui.card.retired": "retired",
+  "ui.card.not_done": "not done yet",
   "ui.ledger.full": "full",
   "ui.camp.pays": "level {level}: {pays}",
   "ui.camp.lifted": "level {level}: finish {card}",
