@@ -23,7 +23,8 @@ from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share, fir
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane
-from tests.weektwo.policy import as_edited, sole_lanes
+from tests.rules.play.edits import as_edited
+from tests.weektwo.policy import sole_lanes
 
 TYPICAL = "typical"
 
@@ -212,10 +213,10 @@ def _saved(mix: Mix, save: Save) -> bool:
 def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str, sole: frozenset[str]) -> Mix:
     if not str(mix.id).startswith("town:"):
         return mix
+    saved = as_edited(save, rules, tuple(x for m in save.mixes if m.id == mix.id for x in m.components if isinstance(x, CardShare)))
     for c in casts:
         lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-        if lane is not None and lane not in sole and bp > 0 and any(
-                isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
+        if lane is not None and lane not in sole and bp > 0 and any(x.card == c.card_on(lane) for x in saved):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
         if lane is not None:
             mix = without(mix, c.off(lane, sole))

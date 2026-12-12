@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from ashfall_app.engine import (
     BP, CardId, CardShare, Mix, Rules, Save, SaveMix, Unlock, UnlockKind, View,
 )
-from ashfall_app.engine.cards.counts import completed_cards
 from tests.dayone.player.policy import Move
+from tests.rules.play.edits import as_edited
 
 
 @dataclass(frozen=True)
@@ -44,13 +44,6 @@ def lane_of(rules: Rules) -> dict[str, str]:
 def due_splits(save: Save, knobs: WeekTwoKnobs) -> dict[str, Split]:
     held = set(save.unlocked)
     return {s.lane: s for s in knobs.splits if s.after in held}
-
-
-def as_edited(save: Save, rules: Rules, shares: tuple[CardShare, ...]) -> tuple[CardShare, ...]:
-    """`shares` as the page's editor starts from them: a completed card left out, as the town editor leaves out a card
-    the view no longer has (client game/town/town.ts, townEdit), so no saved mix holds one (verbs.SaveMix)."""
-    done = completed_cards(save, rules)
-    return tuple(s for s in shares if s.card not in done)
 
 
 def split_move(save: Save, rules: Rules, knobs: WeekTwoKnobs, sole: frozenset[str]) -> Move | None:

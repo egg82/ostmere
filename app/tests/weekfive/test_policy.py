@@ -257,3 +257,31 @@ def test_a_card_retired_in_the_town_mix_is_left_out_when_the_role_card_is_put_in
         assert next(b.sole_card for b in view(s, r).lanes if b.lane == "t_b") == "t_b_lead", "the role is taken up"
     assert CardShare(CardId("t_b_chop"), 7500) in found[False].components
     assert not any(isinstance(c, CardShare) and c.card == "t_b_chop" for c in found[True].components)
+
+
+def test_a_cast_card_retired_in_the_town_mix_is_not_kept_on_when_an_earlier_move_saves_the_mix(tmp_path: Path):
+    """t_b, cast as the lead, holds the cast card t_b_chop in the town mix and no other card to run; it retires after the
+    cast and the mix keeps it, idle, so t_b works no card and keep_casts reads their lane as one to hold the card on. An
+    earlier week's move saves the mix again as the page edits it (t_b_chop left out, t_a_chop turned): keep_casts must
+    not put the retired card back at the route's share, which the engine refuses. The control: with no retirement the
+    same move keeps t_b_chop in the mix."""
+    chop = CastCard("lead", "{lane}_chop", {"typical": 2500})
+    found: dict[bool, Mix] = {}
+    for retired in (False, True):
+        r = casting.rules_of(tmp_path, withheld=("t_b_haul",), extra=RETIRE_CHOP * retired)
+        s = casting.at(r, dict(t_a_chop=1000, t_b_chop=3000, t_c_chop=1000, t_m_chop=1000))
+        assert casting.held(s, r) == ["t_b"]
+
+        def turns_t_a(v: object, save: Save, rules: Rules) -> Move | None:
+            now = running_town_mix(save, rules)
+            assert now is not None
+            edited = policy.as_edited(save, rules, flatten_shares(save.mixes, now.id))
+            return "decision", (SaveMix(Mix(now.id, tuple(CardShare(c.card, 500) if c.card == "t_a_chop" else c
+                                                          for c in edited))),)
+        _, verbs = policy.keep_casts(turns_t_a, (chop,), "typical")(view(s, r), s, r) or ("", ())
+        found[retired] = next(v.mix for v in verbs if isinstance(v, SaveMix))
+        for verb in verbs:
+            s = decide(s, r, s.time, verb)
+        assert CardShare(CardId("t_a_chop"), 500) in flatten_shares(s.mixes, found[retired].id)
+    assert any(isinstance(c, CardShare) and c.card == "t_b_chop" for c in found[False].components)
+    assert not any(isinstance(c, CardShare) and c.card == "t_b_chop" for c in found[True].components)
