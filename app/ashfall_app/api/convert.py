@@ -72,7 +72,8 @@ def _ledger(lines: Iterable[e.LedgerLine]) -> list[w.LedgerLine]:
         store=ln.store, segment=segment(ln.segment), net_per_hour=ln.net_per_hour,
         contributions=[w.Contribution(runner=c.runner, per_hour=c.per_hour) for c in ln.contributions],
         empties_at=ln.empties_at, fills_at=ln.fills_at, falling=ln.falling, covered=ln.covered, starved=ln.starved,
-        cap=ln.cap, resumes_at=ln.resumes_at)
+        cap=ln.cap, resumes_at=ln.resumes_at,
+        paused=[w.PausedDrain(runner=p.runner, per_hour=p.per_hour, resume_at=p.resume_at) for p in ln.paused])
         for ln in lines]
 
 

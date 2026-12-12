@@ -35,6 +35,6 @@ export function pickFace(ctx: PartContext, card: Card, view: View, pick?: () => 
 /** The face at `t`: its bar's fill, its countdown (a running tap's landing, else when it turns ready), its needs. */
 export function tickFace(ctx: PartContext, row: Row, view: View, t: number): void {
   row.fill.style.transform = `scaleX(${barFraction(row.card, t)})`;
-  setText(row.foot, footWords(ctx, waitAt(ctx, view, row.card), row.card, t));
+  setText(row.foot, footWords(ctx, view, waitAt(ctx, view, row.card), row.card, t));
   row.needs.tick(row.card, view, t);
 }

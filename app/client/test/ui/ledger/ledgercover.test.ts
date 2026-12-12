@@ -30,7 +30,7 @@ function line(store: string, items: number, by: Array<[string, number]>, over: P
   return {
     store, segment: { start: AT, start_value: items * Q, rate: net, limit: net < 0 ? 0 : net > 0 ? 6 * Q : null },
     net_per_hour: net, contributions: by.map(([runner, n]) => ({ runner, per_hour: n * R })),
-    empties_at: null, fills_at: null, falling: net < 0, covered: false, starved: false, cap: 6 * Q, ...over,
+    empties_at: null, fills_at: null, falling: net < 0, covered: false, starved: false, cap: 6 * Q, paused: [], ...over,
   };
 }
 

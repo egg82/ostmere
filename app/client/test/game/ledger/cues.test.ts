@@ -64,12 +64,17 @@ expect("offered once unlocked", offeredCard(later, view({ unlocked: [{ category:
 // The largest drain, unless it is the hands' tap.
 const line: LedgerLine = {
   store: "wood", segment: still, net_per_hour: -9, contributions: [{ runner: "gather", per_hour: 3 }, { runner: "tend", per_hour: -2 },
-    { runner: "shelter", per_hour: -10 }], empties_at: 10, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q,
+    { runner: "shelter", per_hour: -10 }], empties_at: 10, fills_at: null, falling: true, covered: false, starved: false, cap: 40 * Q, paused: [],
 };
 expect("the largest drain", largestDrain(line, view()), "shelter");
 const tapping = view({ lanes: [{ lane: "hands", running_card: "shelter", completes_at: 5, order: null, own_split: null, sole_card: null }] });
 expect("not the hands' tap", largestDrain(line, tapping), null);
 expect("nothing draws", largestDrain({ ...line, contributions: [{ runner: "gather", per_hour: 3 }] }, view()), null);
+// A drain paused dry on the line counts at what it draws once it resumes (LedgerLine.paused), against the drawing ones.
+const pausedDrain = { runner: "look", per_hour: -12, resume_at: 6 * Q };
+expect("a paused drain drawing most", largestDrain({ ...line, paused: [pausedDrain] }, view()), "look");
+expect("a paused drain drawing less", largestDrain({ ...line, paused: [{ ...pausedDrain, per_hour: -5 }] }, view()), "shelter");
+expect("only a paused drain", largestDrain({ ...line, contributions: [{ runner: "gather", per_hour: 3 }], paused: [pausedDrain] }, view()), "look");
 
 // A step's completions.
 const done = view({ cards: [card("gather", { completions: 2 })], completed: [{ card: "stand", completions: 3 }] });

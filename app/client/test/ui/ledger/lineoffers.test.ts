@@ -26,7 +26,7 @@ const unlock = (v: View, category: "feature" | "card", id: string): View => ({ .
 function catchLine(items: number, perHour: number): LedgerLine {
   return {
     store: "catch", segment: { start: 100, start_value: items * Q, rate: perHour * 1000, limit: perHour > 0 ? 6 * Q : null },
-    net_per_hour: perHour * 1000, contributions: [], empties_at: null, fills_at: null, falling: perHour < 0, covered: false, starved: false, cap: 6 * Q,
+    net_per_hour: perHour * 1000, contributions: [], empties_at: null, fills_at: null, falling: perHour < 0, covered: false, starved: false, cap: 6 * Q, paused: [],
   };
 }
 
@@ -86,7 +86,7 @@ const marks = (root: HTMLElement): number => root.querySelectorAll(".new-dot").l
       store: "wood", segment: { start: 100, start_value: 14 * Q, rate: by === null ? 0 : -120_000, limit: by === null ? null : 0 },
       net_per_hour: by === null ? 0 : -120_000,
       contributions: by === null ? [] : [{ runner: by, per_hour: -120_000 }], empties_at: null, fills_at: null,
-      falling: by !== null, covered: false, starved: false, cap: 40 * Q,
+      falling: by !== null, covered: false, starved: false, cap: 40 * Q, paused: [],
     }],
   });
   const r = rig();

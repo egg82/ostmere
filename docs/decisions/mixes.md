@@ -69,7 +69,8 @@ and you tune it, then hit go.
 - Running dry never stalls the mix: a dry card's share goes to the rest of the mix until its store refills (the dry
   store's handover). Nothing answers the dry store for the player; a rule the player writes can ("if food runs low,
   more foraging"), and so can a maker of the store in the same mix, which takes the dry card's share and refills it.
-  The ledger shows the line as starved until something does. The first time a mix card stops on a store a card in play
+  The ledger shows the line as starved until something does; a refill the dry card would drain again on resuming
+  does not count (#941). The first time a mix card stops on a store a card in play
   could refill, the line gets the hint dot and a lesson walks adding that maker to the mix.
 - **A rule that cannot let go says so, and nothing more.** "Under 6 wattle, until 15 -> Weave wattle" with damp wood
   gone never reaches 15 and holds the hands. The game does not release it, change the defaults or block Save

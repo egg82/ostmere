@@ -10,7 +10,7 @@ import { planCards, queueFull, queueStint, whenReady } from "../../game/mixes/qu
 import { isTownMix } from "../../game/town/town";
 import { UI } from "../../game/page/text";
 import { waitWords } from "../../game/cards/needwords";
-import { keptReadyAt } from "../../game/cards/ready";
+import { keptReadyAt, runsOutOn } from "../../game/cards/ready";
 import { el, tapFeedback } from "../dom";
 import type { PartContext } from "../part";
 import { sectionHead } from "../condition/condrows";
@@ -66,7 +66,9 @@ export class StintPlan {
   /** What a card waits on in its face's words, when the page cannot see a ready time kept for it; else null. */
   private words(view: View, card: Card): string | null {
     const { catalog } = this.ctx;
-    return card.blocker !== null && keptReadyAt(view, card, catalog.content.scales.quantity_per_item) === null ? waitWords(catalog, view, card) : null;
+    if (card.blocker === null || keptReadyAt(view, card, catalog.content.scales.quantity_per_item) !== null) return null;
+    const out = runsOutOn(view, card);
+    return out !== null ? catalog.text.fill(UI.runsOut, { store: catalog.storeLabel(out) }) : waitWords(catalog, view, card);
   }
 
   /** A card's row, picked through the card's own path (When ready): a waiting entry says what it waits on. */

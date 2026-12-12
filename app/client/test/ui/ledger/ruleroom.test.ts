@@ -36,7 +36,7 @@ expect("repeat: full", hintedSwitch(catalog, filled(mid, max_orders), [repeat], 
 // The ledger's offer under a rising line.
 const line: LedgerLine = {
   store: "catch", segment: { start: 100, start_value: 2 * Q, rate: 3000, limit: 6 * Q },
-  net_per_hour: 3000, contributions: [], empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: 6 * Q,
+  net_per_hour: 3000, contributions: [], empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: 6 * Q, paused: [],
 };
 const smoking0 = fixtureStep("covered", 100).view;
 const smoking: View = { ...smoking0, unlocked: [...smoking0.unlocked, { category: "feature", id: "ledger" }, { category: "card", id: "smoke_catch" }] };

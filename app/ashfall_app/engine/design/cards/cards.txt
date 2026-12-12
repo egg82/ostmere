@@ -173,7 +173,12 @@ CHOICES (cards)
 - Starved line (LedgerLine.starved): the store is at 0 and something waits on it: a runner paused on it, or a tap a
   true order or the queue's controlling entry names, blocked by an AtLeast on its value. Shown as a problem whether
   covered or not; all_covered is false while any line is starved. Why: a dry store with a waiting order read as
-  covered and white, so the opening needed a spare unit to make its end wait on the right order.
+  covered and white, so the opening needed a spare unit to make its end wait on the right order. Above 0 it is
+  starved while a drain paused dry on it (PAUSED, not spent: LedgerLine.paused, rates.paused_drains) would run it dry
+  again: with every pause on the store lifted, its net is below 0 (rates.runs_dry_again). LedgerLine.paused names each
+  such drain with what it costs once resumed and its Pause.resume_at; none of them is in contributions. Why (#941): a
+  store refilling between dry pauses read +net, covered and white while the forecast emptied it again and again, and a
+  card waiting on it showed a ready time that never came.
 - Card panel (view.py): View.cards (unlocked, not completed: completions, cap, the one bar with who runs it and when
   it next fills, share and Run in the running mix, blocker, needs, tap_s; needs are one whole completion's inputs under
   the modifiers aimed at them, constant while the bar runs, and the blocker asks only for the rest of the current

@@ -116,7 +116,7 @@ function store(at: number, id: string, items: number, perHour: number, cap: numb
     net_per_hour: rate, contributions: rate > 0 ? [{ runner: "gather", per_hour: rate }] : [{ runner: "tend", per_hour: rate }],
     empties_at: rate < 0 ? at + Math.ceil(value / -rate) : null,
     fills_at: rate > 0 ? at + Math.ceil((cap * Q - value) / rate) : null,
-    falling: rate < 0, covered, starved: false, cap: cap * Q,
+    falling: rate < 0, covered, starved: false, cap: cap * Q, paused: [],
   };
 }
 

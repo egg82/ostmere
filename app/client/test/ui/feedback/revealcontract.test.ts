@@ -88,7 +88,7 @@ const unlockOf = (category: Unlock["category"], id: string): Unlock => ({ catego
 {
   const flat = (items: number): LedgerLine => ({
     store: "camp", segment: { start: AT, start_value: items * Q, rate: 0, limit: null }, net_per_hour: 0, contributions: [],
-    empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: 1000 * Q,
+    empties_at: null, fills_at: null, falling: false, covered: false, starved: false, cap: 1000 * Q, paused: [],
   });
   const at = (items: number, t = AT): View => ({ ...mid.view, at: t, ledger: mid.view.ledger.map((l) => (l.store === "camp" ? flat(items) : l)) });
   const first = fixtureContent.camp?.camp_levels[0];
@@ -198,7 +198,7 @@ const unlockOf = (category: Unlock["category"], id: string): Unlock => ({ catego
 {
   const flat = (store: string, over: Partial<LedgerLine> = {}): LedgerLine => ({
     store, segment: { start: AT, start_value: 10 * Q, rate: 0, limit: null }, net_per_hour: 0, contributions: [], empties_at: null, fills_at: null,
-    falling: false, covered: false, starved: false, cap: 100 * Q, ...over,
+    falling: false, covered: false, starved: false, cap: 100 * Q, paused: [], ...over,
   });
   const falling = (store: string, runner: string, extraRunners: string[] = []): LedgerLine => flat(store, {
     segment: { start: AT, start_value: 50 * Q, rate: -60 * R, limit: 0 }, net_per_hour: -60 * R, falling: true,

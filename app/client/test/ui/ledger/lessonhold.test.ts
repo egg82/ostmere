@@ -121,7 +121,7 @@ function afterAddRule(r: ReturnType<typeof rig>): HTMLElement {
 /** The red wood line the fixture's wood order card answers, so the ledger offers that card as a rule. */
 const red: LedgerLine = {
   store: "wood", segment: { start: 100, start_value: 14_000, rate: -120_000, limit: 0 }, net_per_hour: -120_000,
-  contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000,
+  contributions: [{ runner: "tend", per_hour: -120_000 }], empties_at: null, fills_at: null, falling: true, covered: false, starved: false, cap: 40_000, paused: [],
 };
 const redView: View = { ...withMix, ledger: [red, ...withMix.ledger.filter((l) => l.store !== "wood")] };
 
