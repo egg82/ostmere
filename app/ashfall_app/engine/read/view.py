@@ -30,7 +30,7 @@ from ..orders.plan import (
 from ..mixes.groups import group_crew
 from ..mixes.mixruns import mix_entries, mix_gains, town_entries
 from ..mixes.spent import drawn_out
-from ..loop.rates import Running, contributions, lane_state, running, unlocked_standing
+from ..loop.rates import Running, contributions, lane_state, paused_drains, running, unlocked_standing
 from ..core.rules import Rules
 from ..validate.unlock_known import features
 from ..core.segments import Segment, reach_time
@@ -45,8 +45,8 @@ from ..offers.offers import OfferDef
 from ..offers.offerstate import answer_card, answer_given, is_shown
 from ..unlocks.unlocks import PRESENT_ONLY, Unlock, UnlockKind, unlock_key
 from .viewparts import (
-    AnswerView, CardView, CompletedCard, Contribution, GuardView, HeldView, LaneBar, LedgerLine, Need, OfferView, RunBy,
-    SkillBar, StandingBar,
+    AnswerView, CardView, CompletedCard, Contribution, GuardView, HeldView, LaneBar, LedgerLine, Need, OfferView, PausedDrain,
+    RunBy, SkillBar, StandingBar,
 )
 from ..orders.decisions import cuts_in
 from ..cards.inputs import input_whole
@@ -161,7 +161,8 @@ def _ledger(save: Save, rules: Rules, now: Running) -> tuple[LedgerLine, ...]:
             reach_time(seg, 0) if seg.rate < 0 or seg.start_value == 0 else None,
             reach_time(seg, cap) if seg.rate > 0 or seg.start_value == cap else None,
             seg.rate < 0, covered(save, rules, d.id), starved(save, rules, d.id), cap,
-            min((p.resume_at for p in save.pauses if p.store == d.id), default=None)))
+            min((p.resume_at for p in save.pauses if p.store == d.id), default=None),
+            tuple(PausedDrain(r, c, at) for r, c, at in paused_drains(save, rules, d.id))))
     return tuple(lines)
 
 

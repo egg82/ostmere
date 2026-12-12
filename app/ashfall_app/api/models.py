@@ -114,6 +114,14 @@ class Contribution(BaseModel):
     """Signed: + makes, - costs, in rate units."""
 
 
+class PausedDrain(BaseModel):
+    runner: str
+    per_hour: int
+    """What it costs the store per hour once its pause lifts, signed as a Contribution (< 0), in rate units."""
+    resume_at: int
+    """The level its pause waits for."""
+
+
 class LedgerLine(BaseModel):
     store: str
     segment: Segment
@@ -126,12 +134,16 @@ class LedgerLine(BaseModel):
     """Some order or the queue head makes this store. A falling, uncovered line is the one to offer an order card."""
     starved: bool
     """The store has run dry while something waits on it (a card paused on it that is not spent, or a tap an order or
-    the queue is waiting to make): a problem to draw red whether covered or not."""
+    the queue is waiting to make), or a drain paused on it would run it dry again once it resumes (its net, with
+    `paused` drawing again, is below 0): a problem to draw red whether covered or not."""
     cap: int
     """What the store holds now: StoreInfo.cap as raised by any level that raises it."""
     resumes_at: int | None = None
     """A runner on this store is paused and waits for it to reach this level (the nearest, if several); null while none is
     paused. Below it the line says what the pause needs, whether or not the store is dry (starved)."""
+    paused: list[PausedDrain] = []
+    """Each runner paused dry on this store (not a spent card) that will draw on it again, none of them in
+    contributions: what each costs once its pause lifts and the level it waits for."""
 
 
 class SkillBar(BaseModel):

@@ -22,14 +22,27 @@ class Contribution:
 
 
 @dataclass(frozen=True)
+class PausedDrain:
+    """A runner paused dry on a store that costs it once its pause lifts (rates.paused_drains): per_hour is what it adds
+    to the store then (< 0, signed as a Contribution), read with every pause on the store lifted; resume_at is the level
+    its Pause waits for."""
+
+    runner: Runner
+    per_hour: int
+    resume_at: int
+
+
+@dataclass(frozen=True)
 class LedgerLine:
     """One unlocked store (engine/design/, "Read model"). net_per_hour: the sum of contributions, unclamped (overflow at a
     cap shows). falling: the segment's rate < 0. empties_at: reach_time(segment, 0) when falling or at 0, else None.
     fills_at: reach_time(segment, cap) when rising or at the cap, else None. covered: some standing order's verb
     (latched or not) or the queue head's makes this store, following Outcome.starts; a dead verb covers nothing. starved: the store has run dry
-    while something waits on it (work.starved; design/cards/cards.txt, "Starved line"), shown as a problem whether covered or
-    not. cap: what the store holds now, StoreDef.cap under its StoreCap modifiers (design/core/core.txt, "Store caps").
-    resumes_at: the level the nearest paused runner on this store waits for (Pause.resume_at), None while none is paused."""
+    while something waits on it, or while a drain paused on it would run it dry again once resumed (work.starved;
+    design/cards/cards.txt, "Starved line"), shown as a problem whether covered or not.
+    cap: what the store holds now, StoreDef.cap under its StoreCap modifiers (design/core/core.txt, "Store caps").
+    resumes_at: the level the nearest paused runner on this store waits for (Pause.resume_at), None while none is paused.
+    paused: each drain paused dry on this store (not a spent card), in pause order; none of them is in contributions."""
 
     store: StoreId
     segment: Segment
@@ -42,6 +55,7 @@ class LedgerLine:
     starved: bool
     cap: int
     resumes_at: int | None = None
+    paused: tuple[PausedDrain, ...] = field(default=(), repr=False)
 
 
 @dataclass(frozen=True)

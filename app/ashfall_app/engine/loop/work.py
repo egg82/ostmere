@@ -27,7 +27,7 @@ from ..cards.full import refusing_pause
 from ..cards.inputs import input_rest
 from ..modifiers.modifiers import Modifier, RunKind
 from ..orders.orders import AtLeast, Condition, DiscreteSubject, StoreValue
-from .rates import FULL, lane_state, running, store_value, work_line
+from .rates import FULL, lane_state, running, runs_dry_again, store_value, work_line
 from .rebuild import rebuild
 from ..cards.rotation import bagged
 from ..core.rules import Rules
@@ -172,10 +172,10 @@ def greyed(save: Save, rules: Rules, mix: MixId) -> bool:
 
 
 def starved(save: Save, rules: Rules, store: StoreId) -> bool:
-    """The store has run dry while something waits on it: a runner that is not a spent card is paused on it, or a tap a
-    true order or the queue head names is blocked by an AtLeast on its value (engine/design/, "Starved line", "SPENT")."""
+    """At 0 something waits on it (a runner paused on it that is not spent, a tap a true order or the queue head names
+    blocked by an AtLeast on its value), or a drain paused on it runs it dry again once resumed (engine/design/, "Starved line")."""
     if store_value(save, store) != 0:
-        return False
+        return runs_dry_again(save, rules, store)
     paused = [p.runner for p in save.pauses if p.store == store]
     if paused and any(running(save, rules).runs.get(r, FULL).kind is not RunKind.SPENT for r in paused):
         return True

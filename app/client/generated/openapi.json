@@ -4736,6 +4736,14 @@
               }
             ],
             "title": "Resumes At"
+          },
+          "paused": {
+            "items": {
+              "$ref": "#/components/schemas/PausedDrain"
+            },
+            "type": "array",
+            "title": "Paused",
+            "default": []
           }
         },
         "type": "object",
@@ -5954,6 +5962,29 @@
           "key"
         ],
         "title": "PastLine"
+      },
+      "PausedDrain": {
+        "properties": {
+          "runner": {
+            "type": "string",
+            "title": "Runner"
+          },
+          "per_hour": {
+            "type": "integer",
+            "title": "Per Hour"
+          },
+          "resume_at": {
+            "type": "integer",
+            "title": "Resume At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "runner",
+          "per_hour",
+          "resume_at"
+        ],
+        "title": "PausedDrain"
       },
       "PeopleBand": {
         "properties": {

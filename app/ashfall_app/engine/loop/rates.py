@@ -204,6 +204,25 @@ def exact_net(save: Save, rules: Rules, now: Running, store: StoreId) -> Fractio
                 if a in touch), Fraction(0))
 
 
+def paused_drains(save: Save, rules: Rules, store: StoreId) -> tuple[tuple[Runner, int, int], ...]:
+    """Each runner paused dry on `store` (PAUSED, so not spent) that costs it once its pause lifts, in pause order: the
+    runner, its contribution with every pause on the store lifted (< 0), and its Pause.resume_at."""
+    runs = running(save, rules).runs
+    held = [p for p in save.pauses if p.store == store and runs.get(p.runner, FULL).kind is RunKind.PAUSED]
+    lifted = replace(save, pauses=tuple(p for p in save.pauses if p.store != store)) if held else save
+    after = running(lifted, rules)
+    return tuple((p.runner, c, p.resume_at) for p in held if p.runner in after.shares
+                 and (c := contribution(lifted, rules, p.runner, store, after.shares[p.runner], after.runs[p.runner])) < 0)
+
+
+def runs_dry_again(save: Save, rules: Rules, store: StoreId) -> bool:
+    """Some drain paused dry on `store` resumes into a fall: with the store's pauses lifted its net is below 0."""
+    if not paused_drains(save, rules, store):
+        return False
+    lifted = replace(save, pauses=tuple(p for p in save.pauses if p.store != store))
+    return sum(c for _, c in contributions(lifted, rules, running(lifted, rules), store)) < 0
+
+
 def lane_state(save: Save, lane: LaneId) -> LaneState:
     return next(ls for ls in save.lanes if ls.lane == lane)
 
