@@ -27,7 +27,7 @@ from ..orders.blocked import Blocked, order_blocked
 from ..orders.plan import (
     OrderState, lane_order, mix_order, order_doing, order_states, running_mix_id, running_town_mix_id, town_mix_order,
 )
-from ..mixes.groups import group_crew
+from ..mixes.groups import group_crew, taken_roles
 from ..mixes.mixruns import mix_entries, mix_gains, town_entries
 from ..mixes.spent import drawn_out
 from ..loop.rates import Running, contributions, lane_state, running, unlocked_standing
@@ -188,10 +188,11 @@ def lane_bars(save: Save, rules: Rules) -> tuple[LaneBar, ...]:
     """View.lanes alone, for a reader that needs no other part of the read model."""
     bars: list[LaneBar] = []
     ix = index(rules)
+    taken = taken_roles(save, rules)
     for ls in save.lanes:
         if not _lane_shown(save, rules, ls.lane) or is_left(save, ls.lane):
             continue
-        mark = ls.own_split if ls.lane in ix.ruled and ls.lane not in ix.pooled else None
+        mark = (ls.own_split or ls.lane in taken) if ls.lane in ix.ruled and ls.lane not in ix.pooled else None
         seg = None if ls.card is None else work_segment(save, ls.card)
         ends = None if ls.card is None or seg is None else landing(save, rules, ls.card, None if seg.limit is None else reach_time(seg, seg.limit))
         bars.append(LaneBar(ls.lane, ls.card, ends, lane_order(save, rules, ls.lane), mark, sole_card(save, rules, ls.lane)))

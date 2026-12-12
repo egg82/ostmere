@@ -7,11 +7,11 @@ from ashfall_app.api.service import Game
 from ashfall_app.engine import CardId, FeatureId, LaneId
 from ashfall_app.rules.expand import convert
 from ashfall_app.rules.checks.people.cast_checks import check_cast_text, check_casts
-from ashfall_app.rules.casts import candidates, with_cast_picks
+from ashfall_app.rules.casts import candidates, casts, with_cast_picks
 from ashfall_app.rules.checks.run import check_content, check_opening
 from ashfall_app.rules.entries.entries import ConditionEntry, OutcomeEntry, TriggerEntry, UnlockEntry
 from ashfall_app.rules.entries.lane_entries import LaneLabelEntry
-from ashfall_app.rules.entries.move_entries import CastEntry
+from ashfall_app.rules.entries.move_entries import CastEntry, LeaveEntry
 from ashfall_app.rules.schema import Opening
 from ashfall_app.saves.ruleset import ruleset
 from tests.shipped_ruleset import ShippedRuleset
@@ -43,15 +43,50 @@ def test_a_cast_passes_the_checks_and_the_loader_gives_it_every_person_and_their
     o = casting(shipped_opening)
     check_opening(o)
     (cast,) = [c for t in o.triggers if t.id == "t_cast_test" for c in t.outcome.casts]
-    people = [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None]
-    assert candidates(o) == people and people[:3] == ["n1", "n2", "n3"] and "g_field" not in people and "pot" not in people
-    assert [p.lane for p in cast.picks] == people and cast.picks[1].feature == "scout_n2"
+    people = [x.id for x in o.lanes if x.ruled and not x.pooled and not x.station and x.name_key is not None
+              and not x.notable and x.id != "n25"]
+    assert candidates(o) == people and people[:2] == ["n2", "n4"] and "g_field" not in people and "pot" not in people
+    assert [p.lane for p in cast.picks] == people and cast.picks[1].feature == "scout_n4"
     counted = {p.lane: p.counted for p in cast.picks}
-    assert counted["n2"] == ["n2_forage", "n2_gather"] and counted["n1"] == [None, None]
+    assert counted["n2"] == ["n2_forage", "n2_gather"] and counted["n4"] == ["n4_forage", None]
     engine = convert.build_rules(o)
     made = next(t for t in engine.triggers if t.id == "t_cast_test").outcome.casts[0]
-    assert made.role == "scout" and made.picks[1].counted == (CardId("n2_forage"), CardId("n2_gather"))
-    assert made.picks[1].feature == FeatureId("scout_n2") and made.picks[0].lane == LaneId("n1")
+    assert made.role == "scout" and made.picks[0].counted == (CardId("n2_forage"), CardId("n2_gather"))
+    assert made.picks[1].feature == FeatureId("scout_n4") and made.picks[0].lane == LaneId("n2")
+
+
+NOTABLES = ["n1", "n3", "n13", "n23", "n26", "n43"]
+
+
+def test_no_cast_may_pick_a_notable_or_a_lane_whose_death_is_decided(shipped_opening: Opening):
+    """Canon C-cast-1/2: a notable is fixed and never dies. The shipped data decides who: the `notable` lanes, and any lane an
+    outcome's leave marks `dies` (n25's burning), with plain lanes as controls (n11 leaves without dying)."""
+    people = candidates(shipped_opening)
+    assert {x.id for x in shipped_opening.lanes if x.notable} >= set(NOTABLES)
+    assert not {*NOTABLES, "n25"} & set(people) and {"n2", "n4", "n11"} <= set(people)
+
+
+def test_a_planted_notable_or_a_planted_death_is_passed_over_and_a_plain_lane_is_not(shipped_opening: Opening):
+    """Control with planted data: the same lane is a candidate until it is marked notable, or an outcome's leave has it die; a leave alone changes nothing."""
+    assert "n5" in candidates(shipped_opening)
+    marked = [x.model_copy(update={"notable": True}) if x.id == "n5" else x for x in shipped_opening.lanes]
+    assert "n5" not in candidates(shipped_opening.model_copy(update={"lanes": marked}))
+    out = OutcomeEntry(leaves=[LeaveEntry(lane="n6", dies=True), LeaveEntry(lane="n7")])
+    gone = TriggerEntry(id="t_leave_test", when=ConditionEntry(test="after_time", value=1), outcome=out)
+    o = shipped_opening.model_copy(update={"triggers": [*shipped_opening.triggers, gone]})
+    assert "n6" in candidates(shipped_opening) and "n6" not in candidates(o) and "n7" in candidates(o)
+
+
+def test_a_crew_member_is_credited_the_groups_card_the_pattern_names(shipped_opening: Opening):
+    """n27 digs on g_field's shared card, so the smith's pattern also counts that card for them; n4 is on a crew with no such
+    card. The shipped smith lists neither, so the cast is read with its `lanes` lifted."""
+    o = shipped_opening
+    unlisted = [t.model_copy(update={"outcome": t.outcome.model_copy(update={
+        "casts": [c.model_copy(update={"lanes": None}) for c in t.outcome.casts]})}) for t in o.triggers]
+    (smith,) = [c for _, c in casts(with_cast_picks(o.model_copy(update={"triggers": unlisted}))) if c.role == "smith"]
+    shared = {p.lane: p.shared for p in smith.picks}
+    assert shared["n27"][0] == "g_field_dig_ore" and next(x for x in o.lanes if x.id == "n27").group == "g_field"
+    assert shared["n4"][0] is None and next(x for x in o.lanes if x.id == "n4").group == "g_hearth"
 
 
 def test_a_group_or_a_station_is_never_a_candidate_whatever_it_is_named(shipped_opening: Opening):
@@ -66,7 +101,7 @@ def test_the_content_serves_each_role_with_its_lanes_in_join_order(shipped_openi
     o = casting(shipped_opening)
     infos = Game(o, ruleset(o, "test", 1)).content().cast_infos
     assert [i.role for i in infos] == ["tracker", "smith", "scribe", "scout"]
-    assert [(x.lane, x.feature) for x in infos[3].lanes][:2] == [("n1", "scout_n1"), ("n2", "scout_n2")]
+    assert [(x.lane, x.feature) for x in infos[3].lanes][:2] == [("n2", "scout_n2"), ("n4", "scout_n4")]
     assert infos[3].label_key == LABEL
     shipped_game = shipped_ruleset.make_game(shipped_opening, shipped_ruleset.rs)
     assert [i.role for i in shipped_game.content().cast_infos] == ["tracker", "smith", "scribe"]

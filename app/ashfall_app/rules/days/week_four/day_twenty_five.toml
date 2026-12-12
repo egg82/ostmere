@@ -642,6 +642,7 @@ group = "g_road"
 by_day = { off_scene = "goes from door to door, which no card's site shows; the scene draws one fixed place for them already" }
 label_key = "lane_n23"
 ruled = true
+notable = true
 told = "line"
 
 [[standing]]

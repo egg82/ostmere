@@ -219,7 +219,7 @@ joins = [
   { lane = "n29", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
   { lane = "n30", mix = "town:camp", card = "g_field_dig_ore", own_split = false },
 ]
-casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"] }]
+casts = [{ role = "smith", label_key = "role_smith", patterns = ["{lane}_dig_ore", "{lane}_walk_seams"], lanes = ["n2", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"] }]
 whereabouts = [
   { person = "n26", layer = "figure_n26_by_fire" },
   { person = "n29", layer = "figure_n29_at_the_forge" },
@@ -264,6 +264,7 @@ by_day = { at_fire = "waits at the camp fire: his work at the forge is week seve
 group = "g_hearth"
 label_key = "lane_n26"
 ruled = true
+notable = true
 told = "line"
 later_labels = [{ after = { unlock_kind = "answered", id = "o_first_iron" }, label_key = "lane_n26_named" }]
 name_key = "name_n26"

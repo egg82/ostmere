@@ -19,10 +19,12 @@ from ashfall_app.engine import BP, AnswerId, CardId, CardShare, ChipId, Mix, Off
 from ashfall_app.engine.mixes.mixes import flatten_shares
 from ashfall_app.engine.mixes.mixruns import running_town_mix
 from tests.daythree.play import moves
-from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share
+from tests.daythree.play.chapter import ChipRule, Keep, Later, Offer, Share, fired_ids
 from tests.dayone.player.policy import Move
 from tests.dayone.player.sinks import SINKS, Chapter, Trip
 from tests.weekfive.reads import cast_lane
+from tests.rules.play.edits import as_edited
+from tests.weektwo.policy import sole_lanes
 
 TYPICAL = "typical"
 
@@ -53,19 +55,23 @@ class CastCard:
     """A town card on the cast lane of `role`, `pattern` as the content writes its id with {lane}, in the mix at a share
     set by route once the cast has happened; a share of 0 keeps it off the line. With `lanes`, the card is held instead
     on the lane named by route from the visit it shows, before the role is cast (the counts a cast reads), and kept at no
-    share on the other lanes `lanes` names, where a join may have put it, so the count leads on the route's lane."""
+    share on the other lanes `lanes` names, where a join may have put it, so the count leads on the route's lane. With
+    `line`, the card waits after the cast until a fired trigger's outcome holds that line key, the line naming the role:
+    the player puts the person to the role when the story names them (api/contract/town/casting.txt, "The pick")."""
 
     role: str
     pattern: str
     bp: Mapping[str, int]
     lanes: Mapping[str, str] = field(default_factory=dict[str, str])
+    line: str | None = None
 
     def card_on(self, lane: str) -> CardId:
         return CardId(self.pattern.replace("{lane}", lane))
 
-    def off(self, held: str) -> frozenset[CardId]:
-        """The card on every lane `lanes` names but `held`."""
-        return frozenset(self.card_on(lane) for lane in self.lanes.values() if lane != held)
+    def off(self, held: str, sole: frozenset[str]) -> frozenset[CardId]:
+        """The card on every lane `lanes` names but `held` and those in `sole` (sole_lanes), whose person works one card
+        whole: kept at no share, the engine would give it their whole time back after every save."""
+        return frozenset(self.card_on(lane) for lane in self.lanes.values() if lane != held and lane not in sole)
 
 
 @dataclass(frozen=True)
@@ -99,8 +105,18 @@ class Week:
 
 
 def held_lane(c: CastCard, save: Save, rules: Rules, route: str) -> str | None:
-    """The lane `c` is held on: the route's from `lanes`, else the lane its role was cast on (None before the cast)."""
-    return by_route(c.lanes, route) if c.lanes else cast_lane(save, rules, c.role)
+    """The lane `c` is held on: the route's from `lanes`, else the lane its role was cast on (None before the cast, and
+    before its `line` has fired)."""
+    if c.lanes:
+        return by_route(c.lanes, route)
+    if c.line is not None and not _line_fired(save, rules, c.line):
+        return None
+    return cast_lane(save, rules, c.role)
+
+
+def _line_fired(save: Save, rules: Rules, line: str) -> bool:
+    fired = fired_ids(save, rules)
+    return any(line in t.outcome.lines for t in rules.triggers if t.id in fired)
 
 
 def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, Rules], Move | None]:
@@ -108,10 +124,10 @@ def cast_move(casts: tuple[CastCard, ...], route: str) -> Callable[[View, Save, 
     in the hands' mix (chapter.Share's move); one on a person's lane in the running town mix, at that share of the
     person's own time, their other shares scaled to leave it (engine design/mixes/towns-mix.txt, "Town share")."""
     def move(v: View, save: Save, rules: Rules) -> Move | None:
-        shown = {c.card for c in v.cards}
+        shown, sole = {c.card for c in v.cards}, sole_lanes(v)
         for c in casts:
             lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-            if lane is not None and (found := town_off(save, rules, c.off(lane))) is not None:
+            if lane is not None and (found := town_off(save, rules, c.off(lane, sole))) is not None:
                 return found
             if lane is None or bp <= 0 or c.card_on(lane) not in shown:
                 continue
@@ -131,7 +147,7 @@ def town_share(save: Save, rules: Rules, card: CardId, lane: str, bp: int) -> Mo
     mix = running_town_mix(save, rules)
     if mix is None:
         return None
-    flat = flatten_shares(save.mixes, mix.id)
+    flat = as_edited(save, rules, flatten_shares(save.mixes, mix.id))
     if any(s.card == card for s in flat):
         return None
     return "decision", (SaveMix(with_share(Mix(mix.id, flat), rules, card, lane, bp)),)
@@ -143,7 +159,7 @@ def town_off(save: Save, rules: Rules, off: frozenset[CardId]) -> Move | None:
     mix = running_town_mix(save, rules)
     if mix is None:
         return None
-    flat = flatten_shares(save.mixes, mix.id)
+    flat = as_edited(save, rules, flatten_shares(save.mixes, mix.id))
     if not any(s.card in off and s.share_bp > 0 for s in flat):
         return None
     return "decision", (SaveMix(without(Mix(mix.id, flat), off)),)
@@ -174,12 +190,15 @@ def keep_casts(prev: Callable[[View, Save, Rules], Move | None] | None, casts: t
                route: str) -> Callable[[View, Save, Rules], Move | None]:
     """The earlier weeks' moves with the cast cards kept on: a town mix those moves save again (the week-two splits set a
     lane's shares whole) keeps each cast card at its share, and a save that would change nothing else is no move, so the
-    split and the cast card never undo each other. Then the cast move itself."""
+    split and the cast card never undo each other. A cast card its person works whole (sole_lanes) is left as it stands.
+    Then the cast move itself."""
     def move(v: View, save: Save, rules: Rules) -> Move | None:
         found = prev(v, save, rules) if prev is not None else None
         if found is not None:
             kind, verbs = found
-            kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route)) if isinstance(x, SaveMix) else x for x in verbs)
+            sole = sole_lanes(v)
+            kept = tuple(SaveMix(_casts_on(x.mix, save, rules, casts, route, sole)) if isinstance(x, SaveMix) else x
+                         for x in verbs)
             if any(not isinstance(x, SaveMix) or not _saved(x.mix, save) for x in kept):
                 return kind, kept
         return cast_move(casts, route)(v, save, rules)
@@ -191,16 +210,16 @@ def _saved(mix: Mix, save: Save) -> bool:
     return any(m.id == mix.id and m.layer == mix.layer and set(m.components) == set(mix.components) for m in save.mixes)
 
 
-def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str) -> Mix:
+def _casts_on(mix: Mix, save: Save, rules: Rules, casts: tuple[CastCard, ...], route: str, sole: frozenset[str]) -> Mix:
     if not str(mix.id).startswith("town:"):
         return mix
+    saved = as_edited(save, rules, tuple(x for m in save.mixes if m.id == mix.id for x in m.components if isinstance(x, CardShare)))
     for c in casts:
         lane, bp = held_lane(c, save, rules, route), by_route(c.bp, route)
-        if lane is not None and bp > 0 and any(
-                isinstance(x, CardShare) and x.card == c.card_on(lane) for m in save.mixes if m.id == mix.id for x in m.components):
+        if lane is not None and lane not in sole and bp > 0 and any(x.card == c.card_on(lane) for x in saved):
             mix = with_share(mix, rules, c.card_on(lane), lane, bp)
         if lane is not None:
-            mix = without(mix, c.off(lane))
+            mix = without(mix, c.off(lane, sole))
     return mix
 
 

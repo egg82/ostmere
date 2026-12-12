@@ -166,7 +166,7 @@ fight = { side = "camp", threat = "raider", lost = "camp_lost", fought = "camp_f
 [[town_cards]]
 id = "{lane}_keep_camp"
 site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
-lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+lanes = ["n2", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"]
 kinds = []
 requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
 presentation = "action"
@@ -179,7 +179,7 @@ while_running = [{ side = "camp", amount_bp = 10000 }]
 [[town_cards]]
 id = "{lane}_keep_camp"
 site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
-lanes = ["n23"]
+lanes = ["n1", "n3", "n13", "n23"]
 kinds = ["field", "road"]
 presentation = "action"
 label_key = "c_keep_camp"
@@ -406,7 +406,7 @@ while_running = [{ side = "camp", amount_bp = 10000 }]
 id = "{lane}_light_camp"
 site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
 twin_of = "light_camp"
-lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+lanes = ["n2", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"]
 kinds = []
 requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
 presentation = "action"
@@ -421,7 +421,7 @@ while_running = [{ side = "camp", amount_bp = 10000 }]
 id = "{lane}_light_camp"
 site = { no_site = "the camp is at the spring in the Warm's gallery under the far hill, off the scene" }
 twin_of = "light_camp"
-lanes = ["n23"]
+lanes = ["n1", "n3", "n13", "n23"]
 kinds = ["field", "road"]
 presentation = "action"
 label_key = "c_light_camp"

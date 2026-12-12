@@ -5,9 +5,9 @@ cast not yet resolved counts that card, working it or idling it steers the cast,
 from dataclasses import replace
 
 from ashfall_app.engine import (
-    QUANTITY_SCALE as Q, AfterTime, CardDef, CardId, CardShare, Cast, CastPick, FeatureId, Flow, Join, LaneDef, LaneId,
+    QUANTITY_SCALE as Q, AfterTime, AtLeast, CardDef, CardId, CardShare, Cast, CastPick, FeatureId, Flow, Join, LaneDef, LaneId,
     Mix, MixId, Outcome, PacingCurve, Rules, Save, SaveMix, StoreDef, StoreId, TriggerDef, TriggerId, Unlock, UnlockKind,
-    advance, decide, encode, new_save, rebase, validate_rules, view,
+    Unlocked, advance, decide, encode, new_save, rebase, validate_rules, view,
 )
 
 X = StoreId("x")
@@ -19,8 +19,10 @@ B1_AT, RETIRE_AT, CAST_AT = 1000, 2000, 600
 
 def world(*, retire: CardId | None = None, extra: bool = False, cast: bool = False) -> Rules:
     """p1 joins at 1 on a1, with a one-off (capped) beside it; b1 unlocks at B1_AT; `retire` retires at RETIRE_AT. p2 never
-    joins. `extra` adds a store, so the rules' digest differs and a save rebases. `cast`: a cast at CAST_AT counts a1 on p1."""
-    cards = (CardDef(A1, 100, lane=P1, makes=(Flow(X, Q),)), CardDef(B1, 100, lane=P1, makes=(Flow(X, Q),)),
+    joins. `extra` adds a store, so the rules' digest differs and a save rebases. `cast`: a cast at CAST_AT counts a1 on p1,
+    and b1 requires its feature, so b1 is p1's one role card."""
+    role = (AtLeast(Unlocked(Unlock(UnlockKind.FEATURE, "lead_p1")), 1, 1),) if cast else ()
+    cards = (CardDef(A1, 100, lane=P1, makes=(Flow(X, Q),)), CardDef(B1, 100, lane=P1, makes=(Flow(X, Q),), requires=role),
              CardDef(ONE, 500, lane=P1, cap=1), CardDef(A2, 100, lane=P2, makes=(Flow(X, Q),)))
     steps = [(1, Outcome(joins=(Join(P1, TOWN, A1),))), (B1_AT, Outcome(unlocks=(Unlock(UnlockKind.CARD, B1),)))]
     if retire is not None:
@@ -82,6 +84,8 @@ def test_a_person_whose_card_the_player_took_off_stays_off_and_a_share_of_0_is_r
 
 
 def test_while_a_pending_cast_counts_the_card_the_split_is_the_players_even_at_0_and_the_cast_ends_it():
+    """The cast changes nothing p1 does: a1 is their one card again once no cast reads it. b1, their one role card, is
+    offered when it unlocks and leaves a1 sole; a share on b1 takes the role up, and b1 takes all of their time."""
     r = world(cast=True)
     s = save_mix(r, at(r, 500), (A1, 0))
     assert sole(s, r)[P1] is None and shares(s) == [(A1, 0)]
@@ -89,6 +93,10 @@ def test_while_a_pending_cast_counts_the_card_the_split_is_the_players_even_at_0
     cast = advance(s, r, CAST_AT + 1)
     assert Unlock(UnlockKind.FEATURE, "lead_p1") in cast.unlocked
     assert sole(cast, r)[P1] == A1 and shares(cast) == [(A1, 10000)]
+    offered = advance(cast, r, B1_AT + 1)
+    assert sole(offered, r)[P1] == A1 and shares(offered) == [(A1, 10000)]
+    taken = save_mix(r, offered, (A1, 5000), (B1, 5000))
+    assert sole(taken, r)[P1] == B1 and shares(taken) == [(B1, 10000)]
 
 
 def test_a_retired_card_passes_its_share_to_the_one_left_and_its_run_ends():

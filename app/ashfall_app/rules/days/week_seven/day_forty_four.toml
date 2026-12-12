@@ -333,7 +333,7 @@ fight = { side = "party", threat = "salamander", lost = "deep_lost", fought = "d
 [[town_cards]]
 id = "{lane}_go_down"
 site = { no_site = "the deep galleries are past the spring under the far hill, off the scene" }
-lanes = ["n1", "n2", "n3", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n13", "n14", "n15"]
+lanes = ["n2", "n5", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"]
 kinds = []
 requires = [{ test = "at_most", subject_kind = "unlocked", unlock_kind = "feature", id = "tracker_{lane}", value = 0 }]
 presentation = "action"
@@ -346,7 +346,7 @@ while_running = [{ side = "party", amount_bp = 10000 }]
 [[town_cards]]
 id = "{lane}_go_down"
 site = { no_site = "the deep galleries are past the spring under the far hill, off the scene" }
-lanes = ["n23"]
+lanes = ["n1", "n3", "n13", "n23"]
 kinds = ["field", "road"]
 presentation = "action"
 label_key = "c_go_down"
@@ -513,7 +513,7 @@ outcome = { stores = [{ store = "iron", items = 1 }] }
 id = "{lane}_forge_iron"
 site = { layer = "forge_pit" }
 twin_of = "forge_iron"
-lanes = ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "n15", "n24", "n25", "n27", "n28", "n26"]
+lanes = ["n2", "n6", "n7", "n8", "n9", "n10", "n12", "n14", "n15"]
 kinds = []
 requires = [{ test = "at_least", subject_kind = "unlocked", unlock_kind = "feature", id = "smith_{lane}", value = 1 }]
 presentation = "action"
@@ -593,26 +593,15 @@ unlocks = [
   { unlock_kind = "store", id = "iron" },
   { unlock_kind = "card", id = "forge_iron" },
   { unlock_kind = "card", id = "iron_tyres" },
-  { unlock_kind = "card", id = "n1_forge_iron" },
   { unlock_kind = "card", id = "n2_forge_iron" },
-  { unlock_kind = "card", id = "n3_forge_iron" },
-  { unlock_kind = "card", id = "n4_forge_iron" },
-  { unlock_kind = "card", id = "n5_forge_iron" },
   { unlock_kind = "card", id = "n6_forge_iron" },
   { unlock_kind = "card", id = "n7_forge_iron" },
   { unlock_kind = "card", id = "n8_forge_iron" },
   { unlock_kind = "card", id = "n9_forge_iron" },
   { unlock_kind = "card", id = "n10_forge_iron" },
-  { unlock_kind = "card", id = "n11_forge_iron" },
   { unlock_kind = "card", id = "n12_forge_iron" },
-  { unlock_kind = "card", id = "n13_forge_iron" },
   { unlock_kind = "card", id = "n14_forge_iron" },
   { unlock_kind = "card", id = "n15_forge_iron" },
-  { unlock_kind = "card", id = "n24_forge_iron" },
-  { unlock_kind = "card", id = "n25_forge_iron" },
-  { unlock_kind = "card", id = "n27_forge_iron" },
-  { unlock_kind = "card", id = "n28_forge_iron" },
-  { unlock_kind = "card", id = "n26_forge_iron" },
 ]
 
 # ---------- A50 and B31 ----------

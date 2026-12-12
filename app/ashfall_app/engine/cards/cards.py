@@ -136,11 +136,13 @@ class Leave:
 @dataclass(frozen=True)
 class CastPick:
     """A lane a role may go to: `feature` is what its cast unlocks, `counted` the card each of the cast's patterns
-    counts on this lane, in pattern order (None: the pattern names no card on this lane, which counts 0)."""
+    counts on this lane, in pattern order (None: the pattern names no card on this lane, which counts 0); `shared`, per
+    pattern, the card of the lane's group that its unmarked members' work lands on (None: none), counted as the lane's share."""
 
     lane: LaneId
     feature: FeatureId
     counted: tuple[CardId | None, ...]
+    shared: tuple[CardId | None, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -275,7 +277,8 @@ class LaneState:
     speed: tuple[Modifier, ...] | None = None
     own_split: bool = True
     """A person's mark: True runs their own split, False leaves it to their group (engine/design/, "GROUPS (pooled
-    lanes)"). Written only by a join and a Mark; the codec leaves it out while True."""
+    lanes)"). Written only by a join and a Mark; a cast writes nothing, and a person who took up their role runs their
+    own split whatever it says (mixes/groups.py, taken_roles). The codec leaves it out while True."""
 
 
 @dataclass(frozen=True)
