@@ -486,6 +486,12 @@ text_key = "aim_latch"
 after = { unlock_kind = "feature", id = "larder_raided" }
 
 [[aims]]
+id = "aim_hill"
+text_key = "aim_hill"
+after = { unlock_kind = "feature", id = "pack_called" }
+until = { unlock_kind = "feature", id = "hill_walked" }
+
+[[aims]]
 id = "aim_house"
 text_key = "aim_house"
 after = { unlock_kind = "feature", id = "house_found" }
@@ -761,6 +767,7 @@ c_new_pins = "Whittle new cart pins"
 up_new_pins = "longer cart pins, and some cord besides"
 l_new_pins = "a pile of new pins by the carts, long enough to need two hands to draw."
 aim_latch = "a latch the cats can't lift."
+aim_hill = "walk out to the far hill."
 aim_house = "clear out the house on the hill."
 e_waystation_title = "The house on the hill"
 n_house_1 = "dressed stone. a door with no hinges. nothing nests in it"
