@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import functools
 import operator
 import re
 from collections.abc import Callable, Iterator
@@ -93,6 +94,7 @@ def _atom(word: str, op: str | None, val: str | None, text: str) -> Atom:
     return Atom(kind or "state", name, op, val)
 
 
+@functools.lru_cache(maxsize=None)
 def parse(text: str) -> Node:
     """The condition as a tree. Raises BadCondition."""
     if text.strip() == "always":
