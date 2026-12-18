@@ -333,6 +333,14 @@ guard place is his night watch; by day he drives the first cart, and Walter, the
 of his own until Ulric makes him the one he promised. Lucy promises Ulric a bed at the last lamp. Ambrose speaks of his
 wife in the present tense, and nobody corrects him. The far table, and where Isabella and Hugh live, are settled at B37.
 
+**L99. Names for the finale queue, drawn (`cast/draw-finale/`, seed 20261230, method of L97).** Davy's people from before the
+Black Drift: Samuel and Anthony; he never gives them, and no line says them (a note for writers in the act-5 queue table).
+Marian's older dead: Cornelius and Arthur. The scribes' kin's own dead, brought by Winifred: Michael and Augustine. Two names
+a set is the cast writer's count; act-5 gives none, and relations (father, brother, husband) are unset. The women's table is
+spent: 33 of its 35 names are in use, and Margery (near Mary, Martin, Marian) and Barbara (near Barnard) fail the near check,
+so all six are men. Needs a ruling if any of the dead should be women. Output and script: `cast/draw-finale/` in the scratch
+tree (`draw-output.txt`).
+
 ## Disagreements
 1. Baldwin at B28. act-2 Cast needs: "On a push his wrist is hurt, and his notches are shallow from then on", his reason "The
    day you came back, I asked you a thing and you couldn't tell me. I'd like to go down and look for myself.", hurts table

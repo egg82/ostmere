@@ -87,7 +87,7 @@ messages instead, in the same breath he used to ask to be sent; he limps from th
 smaller odds. The next time John goes below, Davy asks to be sent, hears himself, and makes it a message run (S45:
 his one relapse). If he is not sent, or the party doesn't push, he stays whole and eager. Lucy keeps him inside the
 lamps on the cold road ("Not past the lamps. Not you."). Florence's young apprentice candidate (ledger L48): a limping
-Davy asks for the bench himself. Fates: lives, limping runner or whole and eager. Voice: eager, asks to be sent. Teach: combat (top: he
+Davy asks for the bench himself. His people from before the Black Drift were Samuel and Anthony (L99); he never says either name, and no line may. Fates: lives, limping runner or whole and eager. Voice: eager, asks to be sent. Teach: combat (top: he
 leads the gate guard when the player is out).
 
 **19. Lettice** (the walkers' old "cook", named, L3), about 60. Fed the other walkers on the road from anything; still
@@ -202,7 +202,7 @@ her "ours and not ours" loses "ours" for good, and at later burnings she stands 
 he was brought out alive (the walkers carried him, or the player sat the last night), the sacks froze and her open
 tally is lost, and her terms harden, which a later line
 of hers reads (S3). If the post ends outside the Rim, finale 1 names her and she gets the line: "Ours. Not ours."
-(S54). Fates: lives; under E-d keeps Nicholas back. Voice: trader's terms, "ours" and "not ours". Act V (r4-N55): she goes
+(S54). Her older dead, for the queue under E-d: Cornelius and Arthur (L99). Fates: lives; under E-d keeps Nicholas back. Voice: trader's terms, "ours" and "not ours". Act V (r4-N55): she goes
 to the cold if asked in person, on one condition, that somebody sits her clamp at the logging post every day she is out;
 if Nicholas died at B32 and the player told her whose fuel it was, also that the player is not on the walk. She brings
 the one thing only she has, a banked charcoal fire in a clay pot: her party melts its ice past the last lamp, and it

@@ -243,7 +243,7 @@ to the far wall, and says nothing (S51). Fates: lives. Teach: none (L30).
 **42. Winifred** (renamed from Emma, L2), about 40. Kate's mother; arrives thin from the fever. Wants Kate to need her
 for something. Secret (ledger L39): she cannot read, in a family of scribes, and has hidden it from Kate all her life.
 She notices Kate squint (ruling r1-58), and from then she knows the day is coming when Kate will need someone to read to her and
-she can't. Fates: lives. Voice: asks after Kate and answers herself; thanks too early; never sorry (S61). Teach:
+she can't. The scribes' kin's own dead, which she brings under E-d: Michael and Augustine (L99). Fates: lives. Voice: asks after Kate and answers herself; thanks too early; never sorry (S61). Teach:
 none.
 
 **43. Ursula** (renamed from Martha, L2), about 45. Net-maker and fisher from a cold mere a week up the fog road, fed by
