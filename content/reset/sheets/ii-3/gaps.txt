@@ -1,0 +1,16 @@
+1. The second spans of the B20 hurts (john_cant, martin_cant, elizabeth_cant, edith_cant) are not cleared here. They go to III-1 by the table in path/act-2/hands-on-to-the-next-act.md.
+2. No ring, or the boar gone for good: the cache isn't on the list and nothing stands in for it. The list is then the weir and the drag-marks, with the stakes and the bedding where they are true.
+   With Marian's patch as the post and the boar gone it can be the weir alone, or the weir and the bedding. Proposed: let it be that short. A third job would have to be invented.
+3. Bedding: the list comes about the fourth day, when John (2) and Edith (3) are already up, so only Elizabeth and Martin ever have it. Proposed: keep it so.
+4. The walkers sleep in town the first night on every answer. go_post moves them the morning after the first fire. A changed answer moves them at once.
+5. The list's odds: stakes 60 for the player and 70 for John or Martin, cache 75, drag-marks 70. Proposed, worked out by nobody. The second time is certain, and the card shows that.
+6. Davy can go once from this list; after that leaves_out keeps him off it, which is Lucy's "not again yet". So his times sent is 0 or 1 here, and the path's "four times" can't be reached. The line's numbers are blanks.
+7. Combat: once o_fight=davy, ii-2's practice_combat card should go from the screen. An earlier sheet can't read a later state. The build closes it; nothing in the story leans on it.
+8. One lesson in Building only. The path's second lesson (palisade and roofs keep themselves) has no place before the Drift. Proposed: II-4 or II-5 offers it.
+9. After meat_burned, ii-1's o_walk_food can still say walked strips if it can be changed then. The build greys it: there are none left.
+10. pot_thin after Sow it all lasts four days from the answer, not from the digging, unless stores_full. The real game reads the pot itself.
+11. Seed: 64, or 48 if bag_way=grind, and the half kept is 32 either way. II-1's warm_ground also sows from Mary's bag; the maths counts these 64 after it. The build checks the store.
+12. A yes to the names can be stopped, and a no asked again, at each burning after this. That is II-4's and later, read off names_way.
+13. list_filled comes three days after the list, which is usually in II-4. Its lines and the jobs must be true there. Every job but the bedding closes when the season turns.
+14. If the player, or John, is laid up from the list, the burning and the names wait for them, two days at most.
+15. The four who are at the post come in for the burning and the names with one line in `doors`. Davy's and Baldwin's other scenes after go_post say it in a clause.
