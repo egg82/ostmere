@@ -82,7 +82,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
-  Every price in a line is a blank, so a changed cost never makes a line untrue. Spoken numbers come out as words.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
 
 | Slot | Speaks |
 |---|---|

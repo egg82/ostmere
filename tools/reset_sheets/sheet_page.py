@@ -73,7 +73,7 @@ class Page:
         text = line["text"]
         for blank, source in line.get("fills", {}).items():
             value = self.filled(source)
-            if line["who"] not in ("telling", "journal") and value.isdigit():
+            if line["who"] != "telling" and value.isdigit():
                 value = spoken(int(value))
             text = text.replace("{" + blank + "}", value)
         return text[:1].upper() + text[1:]
