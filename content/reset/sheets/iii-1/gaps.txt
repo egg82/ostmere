@@ -68,3 +68,6 @@
 27. Richard is to hold the gate while Davy is on the road, but with the yard lit he is at the lift head every night.
    Proposed: Richard asks for the gate when the yard is dark, and Edith has it when the yard is lit.
    Ruled (design session 17): as proposed.
+28. Davy's and Baldwin's settled lines at the lift head say the third walker had the lamp and saw it all. In B28 the second walker or the player has it, and the third takes it only on the way out.
+   Proposed: "I was right behind them, so I saw all of it!" and "I was right behind, and I watched it."
+   Ruled (design session 17): as proposed. The path is changed to match. Where the player is the second walker John is behind by himself, so there both say "I looked round when you did" (carried_up.11b and .11.v3b, added by the page reader).

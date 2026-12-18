@@ -41,7 +41,7 @@
 {"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The morning has nearly gone by the time the cart gets to the gate. It's full of ore.", "from": "new"}
 {"id": "cart_night.2", "in": "cart_night", "seq": 2, "who": "telling", "when": "cart_with=davy", "text": "Davy is pulling it.", "from": "new"}
 {"id": "cart_night.2b", "in": "cart_night", "seq": 2, "who": "telling", "when": "always", "text": "Baldwin is pulling it.", "from": "new"}
-{"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & spear_with=davy", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}
+{"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & spear_with=davy & colony_way!=lit", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}
 {"id": "cart_night.4", "in": "cart_night", "seq": 4, "who": "lucy", "when": "always", "text": "Where did you spend the night?", "from": "new"}
 {"id": "cart_night.5", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=bed", "text": "I slept in the waystation! You've kept the fire in up there, so I could see the door from the road, and there was a bed, and my boots are dry. Can I take the next one?", "from": "path"}
 {"id": "cart_night.5b", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=let_go", "text": "I went up to the waystation, and then I remembered you'd let the fire go out, so I slept under the cart instead. I've eaten, and I'm nearly dry. Can I take the next one?", "from": "path"}
@@ -55,6 +55,7 @@
 {"id": "cart_night.6b", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_slept=bare", "text": "Go and lie down. We'll empty it.", "from": "new"}
 {"id": "cart_night.6c", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_with=davy & cart_slept=burned_out", "text": "You can. Get those boots off, and sit by the fire.", "from": "new"}
 {"id": "cart_night.6d", "in": "cart_night", "seq": 6, "who": "lucy", "when": "always", "text": "Get those boots off, and sit by the fire. It can go out again tomorrow.", "from": "new"}
+{"id": "cart_night.7b", "in": "cart_night", "seq": 7, "who": "telling", "when": "colony_way=lit", "text": "Lucy picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
 {"id": "cart_night.7", "in": "cart_night", "seq": 7, "who": "telling", "when": "always", "text": "Richard picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
 {"id": "first_bait.1", "in": "first_bait", "seq": 1, "who": "telling", "when": "always", "text": "The stones under the lamps are covered in woodlice. They're lying so close together that every one of them is touching the next.", "from": "new"}
 {"id": "first_bait.2", "in": "first_bait", "seq": 2, "who": "telling", "when": "always", "text": "You kneel down and put your hand on the nearest one. It's smooth, and it's warm from the stone. You can feel its legs moving a little, underneath.", "from": "new"}
@@ -130,7 +131,7 @@
 {"id": "their_work.1b", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=cold", "text": "Sybil is standing in the gallery with the palm of her hand flat against the wall.", "from": "new"}
 {"id": "their_work.1c", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=kitchen", "text": "Sybil is at Mary's fire, peeling turnips.", "from": "new", "silent": true}
 {"id": "their_work.2e", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=peat & !done:peat_cut", "text": "I'm still taking the turf off. There's good peat under it.", "from": "new"}
-{"id": "their_work.2", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=peat", "text": "This row's nearly ready. Leave that one another week.", "from": "new"}
+{"id": "their_work.2", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=peat", "text": "This row wants turning. Leave that one another week.", "from": "new"}
 {"id": "their_work.2b", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=cold & done:cold_store", "text": "It's looked in here every night since I put the shelves up. You can bring the rest of the meat.", "from": "new"}
 {"id": "their_work.2c", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=cold", "text": "It's this one. Put your hand there. Don't hang any meat up until I've got the shelves in.", "from": "new"}
 {"id": "their_work.2d", "in": "their_work", "seq": 2, "who": "mary", "when": "sybil_at=kitchen", "text": "She's done a whole sack since breakfast. Look how thin she gets the peel.", "from": "new", "silent": true}
@@ -140,7 +141,7 @@
 {"id": "their_work.3c", "in": "their_work", "seq": 3, "who": "telling", "when": "ralph_at=flats", "text": "Ralph is out on the wet ground with water up to his knees. There's a line of pegs behind him.", "from": "new", "silent": true}
 {"id": "their_work.4", "in": "their_work", "seq": 4, "who": "ralph", "when": "ralph_at=sump", "text": "It comes in up there, and it runs along here, and it goes out by the old drain.", "from": "new"}
 {"id": "their_work.4b", "in": "their_work", "seq": 4, "who": "ralph", "when": "ralph_at=flats", "text": "It's firm as far as that last peg. After that it's water with grass on it.", "from": "new", "silent": true}
-{"id": "their_work.5", "in": "their_work", "seq": 5, "who": "telling", "when": "always", "text": "Joan has come up at the end of a shift, and she's sitting on the ground with her head in her hands.", "from": "new"}
+{"id": "their_work.5", "in": "their_work", "seq": 5, "who": "telling", "when": "always", "text": "Ralph is with you when Joan comes up at the end of a shift. She sits down on the ground with her head in her hands.", "from": "new"}
 {"id": "their_work.6", "in": "their_work", "seq": 6, "who": "joan", "when": "always", "text": "My head's so heavy. Everybody's is, by the end of the day.", "from": "new"}
 {"id": "their_work.7", "in": "their_work", "seq": 7, "who": "ralph", "when": "o_ralph=left", "text": "There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "new"}
 {"id": "their_work.7b", "in": "their_work", "seq": 7, "who": "ralph", "when": "always", "text": "You'll want to know why their heads are heavy. There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "path"}
