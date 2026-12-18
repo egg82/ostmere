@@ -23,10 +23,10 @@
 {"id": "btn_told_tell", "in": "card:o_told=tell", "seq": 1, "who": "telling", "when": "always", "text": "Tell Lucy it was Elizabeth", "from": "new"}
 {"id": "card_told_tell", "in": "card:o_told=tell", "seq": 2, "who": "telling", "when": "always", "text": "The strips go back on the rack. Lucy decides what happens after that.", "from": "new"}
 {"id": "btn_told_rats", "in": "card:o_told=rats", "seq": 1, "who": "telling", "when": "always", "text": "Say it was rats", "from": "new"}
-{"id": "card_told_rats", "in": "card:o_told=rats", "seq": 2, "who": "telling", "when": "fat_way & !tub_empty", "text": "Lucy will grease the legs of the rack so nothing can climb it. That takes a little fat. The strips stay where they are.", "from": "new"}
+{"id": "card_told_rats", "in": "card:o_told=rats", "seq": 2, "who": "telling", "when": "!no_fat", "text": "Lucy will grease the legs of the rack so nothing can climb it. That takes a little fat. The strips stay where they are.", "from": "new"}
 {"id": "card_told_rats.2", "in": "card:o_told=rats", "seq": 2, "who": "telling", "when": "always", "text": "Lucy will see to the legs of the rack so nothing can climb it. The strips stay where they are.", "from": "new"}
 {"id": "o_told_tell.1", "in": "o_told=tell", "seq": 1, "who": "lucy", "when": "always", "text": "All of them still there, and none eaten? Then she can put them back, and do the morning count for me from now on.", "from": "new"}
-{"id": "o_told_rats.1", "in": "o_told=rats", "seq": 1, "who": "lucy", "when": "fat_way & !tub_empty", "text": "Rats, then. I'll grease the legs of the rack today. Go and lie down until noon.", "from": "new"}
+{"id": "o_told_rats.1", "in": "o_told=rats", "seq": 1, "who": "lucy", "when": "!no_fat", "text": "Rats, then. I'll grease the legs of the rack today. Go and lie down until noon.", "from": "new"}
 {"id": "o_told_rats.1.2", "in": "o_told=rats", "seq": 1, "who": "lucy", "when": "always", "text": "Rats, then. I'll tie thorn round the legs of the rack today. Go and lie down until noon.", "from": "new"}
 {"id": "o_told_left.1", "in": "o_told=left", "seq": 1, "who": "lucy", "when": "always", "text": "You sat out there all night. What was it?", "from": "new"}
 {"id": "o_told_left.2", "in": "o_told=left", "seq": 2, "who": "telling", "when": "always", "text": "It's breakfast, and you go on eating. Lucy waits for a while. Then she looks along the table at who is eating and who isn't.", "from": "new"}
@@ -38,7 +38,7 @@
 {"id": "rack_after.2.3", "in": "rack_after", "seq": 2, "who": "elizabeth", "when": "o_told=left", "text": "Lucy says you were up all night and never told her what you saw. Eat that while it's hot.", "from": "new"}
 {"id": "rack_after.2.4", "in": "rack_after", "seq": 2, "who": "telling", "when": "always", "text": "Lucy looks at him for a while and asks him nothing. When the bowls come round, Elizabeth's is fuller than it was yesterday.", "from": "new"}
 {"id": "rack_after.3", "in": "rack_after", "seq": 3, "who": "elizabeth", "when": "o_told=tell", "text": "I've got to count again before bed. Lucy wants it done twice.", "from": "new"}
-{"id": "rack_after.3.2", "in": "rack_after", "seq": 3, "who": "telling", "when": "o_told=rats & fat_way & !tub_empty", "text": "Outside, the legs of the rack are shiny with grease. By the wall there's still a lump under Elizabeth's blanket.", "from": "new"}
+{"id": "rack_after.3.2", "in": "rack_after", "seq": 3, "who": "telling", "when": "o_told=rats & !no_fat", "text": "Outside, the legs of the rack are shiny with grease. By the wall there's still a lump under Elizabeth's blanket.", "from": "new"}
 {"id": "rack_after.3.2b", "in": "rack_after", "seq": 3, "who": "telling", "when": "o_told=rats", "text": "Outside, nothing could climb the legs of the rack now. By the wall there's still a lump under Elizabeth's blanket.", "from": "new"}
 {"id": "rack_after.3.3", "in": "rack_after", "seq": 3, "who": "telling", "when": "o_told=left", "text": "Lucy sees which bowl went down first. She doesn't say anything about it.", "from": "new"}
 {"id": "rack_after.3.4", "in": "rack_after", "seq": 3, "who": "martin", "when": "always", "text": "Elizabeth's portion was too small. It's been put right.", "from": "path"}

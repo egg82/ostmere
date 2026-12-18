@@ -128,7 +128,7 @@
 {"id": "built_bay.1", "in": "built:bay", "seq": 1, "who": "lucy", "when": "always", "text": "The bay's finished.", "from": "new"}
 {"id": "built_field_track.1", "in": "built:field_track", "seq": 1, "who": "lucy", "when": "always", "text": "The track's been walked to its end.", "from": "new"}
 {"id": "built_walk_edge.1", "in": "built:walk_edge", "seq": 1, "who": "lucy", "when": "always", "text": "You've been round the edge of the camp.", "from": "new"}
-{"id": "screen_still", "in": "screen", "seq": 1, "who": "telling", "when": "seen:K1", "text": "The Still. There's no wind, and fog is coming. Wood dries slowly in fog.", "from": "new", "silent": true}
+{"id": "screen_still", "in": "screen", "seq": 1, "who": "telling", "when": "seen:K1", "text": "The Still is a season with no wind. Fog is coming, and wood dries slowly in fog.", "from": "new", "silent": true}
 {"id": "screen_crafting", "in": "screen", "seq": 2, "who": "telling", "when": "done:clay_hearth", "text": "Crafting can go up three more levels. The next thing it teaches is hafting, which is fixing a head onto a shaft.", "from": "new", "silent": true}
 {"id": "card_o_stay.1", "in": "card:o_stay", "seq": 1, "who": "telling", "when": "always", "text": "Martin asks if he can stay. Where does he sleep?", "from": "new"}
 {"id": "card_stay_told", "in": "card:o_stay", "seq": 2, "who": "telling", "when": "always", "text": "Martin will remember where you put him.", "from": "path"}

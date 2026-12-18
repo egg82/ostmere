@@ -7,8 +7,7 @@
 4. The road can be changed until stage 3 of road_robert or stage 2 of road_mine, the first past half of the whole road. Going back to a way already begun picks up its own lengths again.
 5. The ruin has no beams left (I-5 gap 5), so the bench's beam is a birch Robert felled. bench_ask gives the beam, and the player or Robert uses it.
 6. Ruled: the rats answer costs nothing, so it is never grey. rack_after takes 1 fat for the grease. With none to take, Lucy ties thorn round the legs.
-   No state says the store has fat, so the grease is named only while the bear's tub has some (fat_way & !tub_empty).
-   I-5 now declares no_fat. At the rebase these should read !no_fat in place of that: card_told_rats, o_told_rats.1, rack_after.3.2. The version after each is for no_fat.
+   card_told_rats, o_told_rats.1 and rack_after.3.2 name the grease on !no_fat; the version after each is for a store with none.
 7. After rats, or no answer, a strip still goes missing each night (r_strips_gone), and Lucy doesn't raise it again here. I-7 or III-7 may.
 8. Ruled, as starting sizes nobody has worked out: an ashed bed yields 1.25 times next Clear, and food keeps 1.5 times as long in a limed larder.
    Owed to II-6: Act II's maths puts 5 ash on a bed, and Act I's puts 12.5.
