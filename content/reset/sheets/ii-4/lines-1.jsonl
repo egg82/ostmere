@@ -60,6 +60,12 @@
 {"id": "quiet_ask.6", "in": "quiet_ask", "seq": 6, "who": "bedesman", "when": "names_way=cut", "text": "The names on the board can stay where they are. It's only the saying of them.", "from": "new", "silent": true}
 {"id": "quiet_ask.7", "in": "quiet_ask", "seq": 7, "who": "anne", "when": "always", "text": "The road crew sing when they're digging. I'll tell them.", "from": "new"}
 {"id": "quiet_ask.8", "in": "quiet_ask", "seq": 8, "who": "bedesman", "when": "always", "text": "Thank you. I won't ask again. Once is enough for the asking.", "from": "new"}
+{"id": "cord_down.1", "in": "cord_down", "seq": 1, "who": "telling", "when": "always", "text": "The thatch on the wood store is ticking, though there's still no wind. Edward is untying his cord from the gatepost.", "from": "new"}
+{"id": "cord_down.2", "in": "cord_down", "seq": 2, "who": "edward", "when": "always", "text": "That was for the fog. It'll only blow about now.", "from": "new"}
+{"id": "cord_down.3", "in": "cord_down", "seq": 3, "who": "nest", "when": "always", "text": "Can I have it? The wood store roof wants tying down.", "from": "new"}
+{"id": "cord_down.4", "in": "cord_down", "seq": 4, "who": "edward", "when": "always", "text": "How much of it?", "from": "new"}
+{"id": "cord_down.5", "in": "cord_down", "seq": 5, "who": "nest", "when": "always", "text": "All of it.", "from": "new"}
+{"id": "cord_down.6", "in": "cord_down", "seq": 6, "who": "telling", "when": "always", "text": "He finishes winding it round his arm, and hands it over.", "from": "new"}
 {"id": "turn.1", "in": "turn", "seq": 1, "who": "telling", "when": "always", "text": "There's a wind this morning, and it's warm. The light is brown. Black ash is coming in over the palisade, and it's already lying deep in the corners of the yard.", "from": "new"}
 {"id": "turn.2", "in": "turn", "seq": 2, "who": "telling", "when": "martin_is=town & !martin_cant", "text": "Martin is up on the wood store roof with a shovel, and a cloth tied over his mouth. He was up there before anybody else was awake.", "from": "new"}
 {"id": "turn.2.2", "in": "turn", "seq": 2, "who": "telling", "when": "always", "text": "Lucy is up on the wood store roof with a shovel, and a cloth tied over her mouth. She was up there before anybody else was awake.", "from": "new"}
@@ -132,7 +138,11 @@
 {"id": "fall_after.8", "in": "fall_after", "seq": 8, "who": "lucy", "when": "roof_hurt", "text": "Lie back down. There's a bowl coming for you.", "from": "new"}
 {"id": "fall_after.8.2", "in": "fall_after", "seq": 8, "who": "lucy", "when": "nest_way=shore", "text": "Breakfast's at the fire. It's small, because the rest of it is under there.", "from": "new"}
 {"id": "fall_after.8.3", "in": "fall_after", "seq": 8, "who": "lucy", "when": "always", "text": "Breakfast's at the fire. The bowls are under the second hide.", "from": "new"}
-{"id": "fall_after.9", "in": "fall_after", "seq": 9, "who": "richard", "when": "always", "text": "What do you want to see there when it goes back up?", "from": "new"}
+{"id": "fall_after.9", "in": "fall_after", "seq": 9, "who": "nest", "when": "o_nest=leave & nest_way!=leave", "text": "You were going to leave it, the first time I asked you.", "from": "new"}
+{"id": "fall_after.9.2", "in": "fall_after", "seq": 9, "who": "lucy", "when": "o_nest=empty & nest_way=shore", "text": "You'd said to carry it all out, to start with.", "from": "new"}
+{"id": "fall_after.9.3", "in": "fall_after", "seq": 9, "who": "richard", "when": "o_nest=shore & nest_way=empty & !done:shore_hall", "text": "Would the props have held it, Nest?", "from": "new", "silent": true}
+{"id": "fall_after.10", "in": "fall_after", "seq": 10, "who": "nest", "when": "o_nest=shore & nest_way=empty & !done:shore_hall", "text": "For an hour.", "from": "new", "silent": true}
+{"id": "fall_after.11", "in": "fall_after", "seq": 11, "who": "richard", "when": "always", "text": "What do you want to see there when it goes back up?", "from": "new"}
 {"id": "salvage.1", "in": "salvage", "seq": 1, "who": "telling", "when": "always", "text": "Mary and Nest are on their knees on either side of what was the roof. They're sorting it into two heaps.", "from": "new"}
 {"id": "salvage.2", "in": "salvage", "seq": 2, "who": "nest", "when": "nest_way=shore", "text": "This one's sound. Put it with the others, that's {s}.", "from": "new", "fills": {"s": {"from": "what shore_hall pays, in long poles", "example": "fourteen"}}}
 {"id": "salvage.2.2", "in": "salvage", "seq": 2, "who": "nest", "when": "always", "text": "Split. This one's split as well. They can all go for the fire.", "from": "new"}
@@ -170,8 +180,8 @@
 {"id": "flux_first.4", "in": "flux_first", "seq": 4, "who": "lucy", "when": "always", "text": "It's out of the stream, where it always is.", "from": "new"}
 {"id": "flux_first.5", "in": "flux_first", "seq": 5, "who": "mary", "when": "always", "text": "There are twice as many of us living beside that stream now. The wet ash washes everything off the yard into it, above where we draw.", "from": "new"}
 {"id": "flux_first.6", "in": "flux_first", "seq": 6, "who": "elizabeth", "when": "elizabeth_is=town", "text": "How many of us drank it this morning?", "from": "new", "silent": true}
-{"id": "flux_first.7", "in": "flux_first", "seq": 7, "who": "mary", "when": "elizabeth_is=town", "text": "All of us.", "from": "new", "silent": true}
-{"id": "flux_first.8", "in": "flux_first", "seq": 8, "who": "mary", "when": "always", "text": "It wants cleaning before anybody else lies down here.", "from": "new"}
+{"id": "flux_first.7", "in": "flux_first", "seq": 7, "who": "mary", "when": "elizabeth_is=town", "text": "All of us did. It wants cleaning before anybody else lies down here.", "from": "new"}
+{"id": "flux_first.7.2", "in": "flux_first", "seq": 7, "who": "mary", "when": "always", "text": "It wants cleaning before anybody else lies down here.", "from": "new"}
 {"id": "card_flux", "in": "card:o_flux", "seq": 1, "who": "telling", "when": "always", "text": "How should the water be cleaned?", "from": "new"}
 {"id": "card_flux_told", "in": "card:o_flux", "seq": 2, "who": "telling", "when": "always", "text": "The sick sleep round a fire of their own, away from everyone else. That's the sick-fire.", "from": "path"}
 {"id": "card_flux_holds", "in": "card:o_flux", "seq": 3, "who": "telling", "when": "always", "text": "Two people are sick at a time until this is settled, and they can't work. After three days Mary will do something about it herself.", "from": "new"}
@@ -311,6 +321,13 @@
 {"id": "card_ash_hand.1001", "in": "screen", "seq": 1001, "who": "telling", "when": "seen:bucket", "text": "Only from your own hand: the pale ash left when you move heat or air yourself.", "from": "path", "silent": true}
 {"id": "card_orders.1002", "in": "screen", "seq": 1002, "who": "telling", "when": "seen:orders", "text": "You can now set a rule for who fills a job with one place, such as the most rested person who's willing, or never the same person twice running. A job the rule can't fill waits on the party board and says why.", "from": "new", "silent": true}
 {"id": "card_way.1003", "in": "screen", "seq": 1003, "who": "telling", "when": "seen:B22", "text": "Wayfinding can rise further now. Nobody else can learn this from you yet. You only just learned this yourself.", "from": "new", "silent": true}
+{"id": "chatter_ii4.1001", "in": "chatter", "seq": 1001, "who": "lucy", "when": "seen:hall_back & o_hall=steep & hall_kind=steep", "text": "That's two people I've got back off the roofs.", "from": "new", "silent": true}
+{"id": "chatter_ii4.1002", "in": "chatter", "seq": 1002, "who": "mary", "when": "seen:hall_back & o_hall=under & hall_kind=under", "text": "It's cold enough down there for the meat. Would you take the next crock with you?", "from": "new", "silent": true}
+{"id": "chatter_ii4.1003", "in": "chatter", "seq": 1003, "who": "ivo", "when": "seen:hall_back & o_hall=loft & hall_kind=loft", "text": "There's a ladder in the hall! I've been up it four times!", "from": "new", "silent": true}
+{"id": "chatter_ii4.1004", "in": "chatter", "seq": 1004, "who": "alice", "when": "seen:flux_after & o_flux=boil & flux_way=boil", "text": "It tastes of the pot. Drink it anyway, and have something with it.", "from": "new", "silent": true}
+{"id": "chatter_ii4.1005", "in": "chatter", "seq": 1005, "who": "ivo", "when": "done:filter_bed & o_flux=filter & flux_way=filter", "text": "It goes in dirty and it comes out clean! I watched it!", "from": "new", "silent": true}
+{"id": "chatter_ii4.1006", "in": "chatter", "seq": 1006, "who": "alice", "when": "seen:flux_after & o_flux=hand & flux_way=hand & player_is=town", "text": "Your hands are greyer than they were. Have you eaten?", "from": "new", "silent": true}
+{"id": "chatter_ii4.1007", "in": "chatter", "seq": 1007, "who": "edith", "when": "done:practice_wood & (o_wood=lucy | o_wood=left)", "text": "Lucy's stacked that woodshed by length. I found what I wanted in it this morning, first time.", "from": "new", "silent": true}
 {"id": "post_stands.1", "in": "post_stands", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
 {"id": "prints.1", "in": "prints", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
 {"id": "pin.1", "in": "pin", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
