@@ -41,7 +41,7 @@
 {"id": "pin.5", "in": "pin", "seq": 5, "who": "ulric", "when": "walkers_way=post", "text": "There are four people living out at that post who walked in from nowhere. Has anybody asked them?", "from": "new"}
 {"id": "pin.5.2", "in": "pin", "seq": 5, "who": "ulric", "when": "always", "text": "Four people walked in here from nowhere, and we gave them bowls. Has anybody asked them?", "from": "new"}
 {"id": "pin.6", "in": "pin", "seq": 6, "who": "marian", "when": "walkers_way=post", "text": "I'll tell you now. Nicholas sleeps across the post's doorway, and nobody stepped over him.", "from": "new"}
-{"id": "pin.6.2", "in": "pin", "seq": 6, "who": "baldwin", "when": "always", "text": "All four of us were asleep last night, in the same row as you, Ulric.", "from": "new"}
+{"id": "pin.6.2", "in": "pin", "seq": 6, "who": "baldwin", "when": "always", "text": "Davy and Lettice and I were asleep last night, in the same row as you, Ulric.", "from": "new"}
 {"id": "pin.7", "in": "pin", "seq": 7, "who": "mary", "when": "o_book=give", "text": "Sorrel, you sleep by the fire nearest the stores. Did you hear anybody go out?", "from": "new"}
 {"id": "pin.7.2", "in": "pin", "seq": 7, "who": "mary", "when": "always", "text": "Sorrel sleeps by the fire nearest the stores. Nobody ever asks what Sorrel's doing up at night.", "from": "new"}
 {"id": "pin.8", "in": "pin", "seq": 8, "who": "sorrel", "when": "o_book=give", "text": "I wrote down that I was going to sleep. There's nothing after that.", "from": "new"}
