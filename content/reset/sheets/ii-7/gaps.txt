@@ -55,3 +55,7 @@
    Ruled: keep.
 27. Nothing says where the dog's warm stone is put. Proposed, in scene.jsonl only: the shelf over the player's bed, until B30.
    Ruled: yes, the shelf over the player's bed, until B30.
+28. Two settled lines of the lift night can't be true there: the door has died open, and the night is a day or more after B26. lift_night.3.2 (Martin) and woke_short.5 (Baldwin, moved to the morning after) are the changed words.
+   Ruled: changed by the design session. lift_night.3.2 and woke_short.5 win over cast/voices.md.
+29. Lucy's line for sung=no says nobody down here knew the player was late, because whoever was at the shaft did. Her short line in woke_short has no settled words.
+   Ruled: both stand as written.
