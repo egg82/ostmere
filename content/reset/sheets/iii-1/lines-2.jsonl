@@ -3,6 +3,7 @@
 {"id": "second_lamp.1", "in": "second_lamp@1", "seq": 1, "who": "john", "when": "!o_way", "text": "Nobody's said how we go out, so everybody does it their own way. I read our prints coming home last time, and it looked like four different walks.", "from": "path"}
 {"id": "second_lamp@1.1.v2", "in": "second_lamp@1", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "second_lamp.1b", "in": "second_lamp@1", "seq": 2, "who": "telling", "when": "always", "text": "The first lamp is up, a little way into the gallery. John holds his own lamp close to the floor.", "from": "new"}
+{"id": "second_lamp.1d", "in": "second_lamp@1", "seq": 3, "who": "john", "when": "o_way=alone", "text": "Bare feet. They're all going in. I can't find one coming out.", "from": "new"}
 {"id": "second_lamp.1c", "in": "second_lamp@1", "seq": 3, "who": "john", "when": "always", "text": "Bare feet again, the same as at the spring. They're all going in. I can't find one coming out.", "from": "new"}
 {"id": "second_lamp.2", "in": "second_lamp@2", "seq": 1, "who": "telling", "when": "always", "text": "The second lamp is up. The footprints go on past it.", "from": "new"}
 {"id": "built_second_lamp", "in": "built:second_lamp", "seq": 1, "who": "telling", "when": "always", "text": "There are two lamps up in the gallery with the footprints.", "from": "new"}
