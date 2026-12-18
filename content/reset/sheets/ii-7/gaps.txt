@@ -48,6 +48,10 @@
    Ruled: still_turn clears ward_gate, ward_walk and ward_post.
 24. Which sheet of the waystation's map comes when. Proposed, after path II-6's list: the lift's place on the first night, a warm patch on each of the next two days, the player's own, then the old road.
    The screen lines count days from B24, so a house let go dark and lit again gets its sheets early; the real game should count lit days.
+   Ruled: that order, and the lines as written. The real game counts lit days.
 25. dog_crew's settled line says four went to lift the beam, with Martin and Edith among them. martin_cant or edith_cant would make that untrue (no save has either). Proposed: they're named as they are, and only steadied it.
+   Ruled: no. Martin's calf lasts to day 54 and Edith's arm to day 47 (cast/roster, hurts), so both can hold here. dog_crew has a version for either. At the hill Martin has come up on the cart.
 26. John's settled "It's only warm. Give me the bar, I'll go first." plays in Y12, before the bar bends. The handover had it in B25, where the door is already open. Proposed: keep.
+   Ruled: keep.
 27. Nothing says where the dog's warm stone is put. Proposed, in scene.jsonl only: the shelf over the player's bed, until B30.
+   Ruled: yes, the shelf over the player's bed, until B30.
