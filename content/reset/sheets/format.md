@@ -58,8 +58,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
-- `gives` and `takes` are what a scene puts in the stores or takes out, as `{"pelts": 1}` or `{"smoked strips": "all"}`. `reopens` lists
-  finished cards it undoes, which start again from nothing.
+- `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
+  with `"all"` for an emptied store. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
+  scene undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
@@ -96,6 +97,8 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
+- `cost` is paid once, when the answer is given. What an answer costs every day or night is a rate that reads how things stand now, so it
+  holds for a changed answer and for `left` as well.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one

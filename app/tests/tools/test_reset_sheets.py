@@ -48,7 +48,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a blank with no filling": (lambda s: line(s, "K1.1").update(text="{x} ways out."), "don't match its fills"),
     "two records with one id": (lambda s: s["beats"].append(s["beats"][0]), "declared 2 times"),
     "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
-    "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=["barn"]), "reopens no card: barn"),
+    "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=[{"when": "always", "card": "barn"}]), "reopens no card: barn"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
@@ -197,7 +197,7 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
 
 def test_a_scene_can_undo_a_finished_card() -> None:
     sheet = copy.deepcopy(SHEETS[0])
-    next(b for b in sheet["beats"] if b["id"] == "SL1")["reopens"] = ["walk_edge"]
+    next(b for b in sheet["beats"] if b["id"] == "SL1")["reopens"] = [{"when": "always", "card": "walk_edge"}]
     run = Run()
     play(run, ["walk_edge"], sheets=[sheet])
     assert run.value("done", "walk_edge")
