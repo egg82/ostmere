@@ -51,7 +51,9 @@ decision, and never talks about the road or Thomasina. Where it slips: every nig
 person there how their feet are, and he listens to the whole answer.
 > "Who set the three posts on the east side, and did they see them lean? Where do you want the spoil?"
 
-**7. John.** At first only short exact questions about how a thing is done, asked while copying it. From act II he
+**7. John.** In act I he copies whoever is working, and says what he's doing as he does it: what he has seen, what he tried, what
+went wrong. He asks something exact in about one line in four, and never two questions together; Richard is the one who only asks
+(both readers of I-4 mixed the two up when John asked everything too). From act II he
 talks like any young man of nineteen: about tracks, about what he saw on the line, and about Elizabeth when he thinks
 nobody's listening. He never talks about carrying his mother, and he won't say her name at the ring, because he is
 sure she is alive. Where it slips: he asks every woman who comes in at the gate which road she walked, and whether she
