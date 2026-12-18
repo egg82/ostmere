@@ -19,3 +19,7 @@
 15. Dropped: the hall's pelts sit on a second card, hall_door, and two cards are fine.
 16. Ruled: an answer may have `gives`, the same list as a beat's. o_sun's cellar answer and its left give the 48, and the two rates that said "once" are gone.
 17. Gaps 2, 4, 5, 6, 7 and 12 are ruled to stand as proposed.
+18. A laid-up player isn't taken to the deer, so T2 waits for player_is=town. Being laid up is over long before B14, so Richard's question there reads who the bear hurt.
+19. A player who never moves Mary's ground meets SL22.4.2 or SL22.4.3. The random players all move her sooner or later, so check lists those two as unmet.
+20. T2.3 (the door hung before the deer are seen) needs somebody who looks in every two or three days. The reader puts up one stage a visit, so check lists it as unmet.
+21. Cooking's and Building's tops have a screen note each, at B14 and hall_paced. What the new tops are is for the math.
