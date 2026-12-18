@@ -1,0 +1,11 @@
+{
+  "id": "i-1",
+  "title": "From the cart's news to the glow under the hearth (B4 to B5)",
+  "opens": "always",
+  "ends": "seen:B5",
+  "hands_per_visit": 24,
+  "hands_source": "math/act-1.md I-1: 2.0 free hand-hours an hour, 12 h between visits",
+  "limit": "Stones. Four builds want them, and day two's mix of wood and roots brings in about 5 an hour. The hearth also burns dry wood beside the camp fire, so dry wood goes from 1 an hour to 3 (S1).",
+  "tinker": "The split between stones and wood, whose hands go on which, and which build gets the next load.",
+  "starts_with": "The end of day two: Lucy, the lean-to, the larder, the smoking rack, the drying wall, Lucy's shelter or the woodstack (or both), and the cart gone from the ridge."
+}

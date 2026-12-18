@@ -1,0 +1,14 @@
+1. Two racks. The path says "the rack" for the drying wood (the fog, I-2) and for the smoking rack (the wolves strip it, B7). On screen
+   the first is "the drying wood" and the second "the smoking rack". The roof stands over the drying wall, not over the smoking rack
+   where today's art puts it. Touches I-2 and I-3's lines.
+2. How long Lucy stays cool with Martin: until the hearth is finished.
+3. The stream bed's load: 60 stones a walk. It is five hours' gathering at the shared 12 a hand-hour, less the walk. Not in any math file.
+4. How many trees stand near the camp (Q17). No number yet. Whoever writes II-1 sizes it.
+5. If the field's far end is never walked there is no ploughshare, and I-2's spear needs iron (GA5). I-2 must give it a second way.
+6. "Courses" of the hearth are "layers" on screen.
+7. Told "No", Martin still eats with them. The pot's count goes to three that morning. The [Taboo] mark is a note for us and never shows.
+8. No number yet for how much further stew goes than roasted roots, or how much longer roots keep on the floor.
+9. The bay moves from the lean-to to the gap, because the track can't be seen from the lean-to. Step 12 places it.
+10. I-2's last beat sets martin_settled, which closes the question of where Martin sleeps.
+11. Words for a full store and for a fire with no dry wood are owed by I-2, where wood first runs short. Nothing in I-1 can starve a fire at the
+    paper rates (6 dry wood an hour made, at most 4 burned).

@@ -1,0 +1,120 @@
+"""Load the build sheets into plain records, in story order, and keep a run's state over them."""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import sheet_conditions as conditions
+
+Record = dict[str, Any]
+Value = str | int | bool | list[str] | None
+FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen")
+ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
+
+
+def story_order(folder: str) -> tuple[int, int, str]:
+    act, _, number = folder.partition("-")
+    return ROMAN.get(act, 9), int(number) if number.isdigit() else 99, folder
+
+
+@dataclass
+class Sheet:
+    id: str
+    head: Record
+    records: dict[str, list[Record]]
+
+    def __getitem__(self, kind: str) -> list[Record]:
+        return self.records[kind]
+
+
+def change_of(offer: Record) -> Record:
+    """What an offer's answer can be changed to, and until when. No answers if it can't be."""
+    none: Record = {"answers": [], "until": "always"}
+    return offer.get("change") or none
+
+
+def _jsonl(folder: Path, kind: str) -> list[Record]:
+    """`kind.jsonl` and any `kind-*.jsonl` beside it: a long sheet splits its lines over several files."""
+    out: list[Record] = []
+    for path in sorted([*folder.glob(f"{kind}.jsonl"), *folder.glob(f"{kind}-*.jsonl")]):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError as e:
+                    raise SystemExit(f"{path}:{n}: {e}") from e
+    return out
+
+
+def load(root: Path, upto: str | None = None) -> list[Sheet]:
+    """Every sheet under `root` in story order, stopping after `upto`."""
+    sheets: list[Sheet] = []
+    for folder in sorted((p.parent for p in root.glob("*/stretch.json")), key=lambda p: story_order(p.name)):
+        head = json.loads((folder / "stretch.json").read_text(encoding="utf-8"))
+        sheets.append(Sheet(folder.name, head, {k: _jsonl(folder, k) for k in FILES}))
+        if folder.name == upto:
+            break
+    if not sheets:
+        raise SystemExit(f"no sheets under {root}")
+    return sheets
+
+
+@dataclass
+class Run:
+    """One player's game so far. Everything here goes in the save file."""
+
+    states: dict[str, Value] = field(default_factory=dict[str, Value])
+    rules: dict[str, list[Record]] = field(default_factory=dict[str, list[Record]])
+    """States worked out from others: the first rule whose `when` holds gives the value."""
+    seen: list[str] = field(default_factory=list[str])
+    stages: dict[str, int] = field(default_factory=dict[str, int])
+    full: dict[str, int] = field(default_factory=dict[str, int])
+    sent: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    asked: dict[str, float] = field(default_factory=dict[str, float])
+    """Each question on screen, and the day it was first shown."""
+    said: list[str] = field(default_factory=list[str])
+    effort: dict[str, float] = field(default_factory=dict[str, float])
+    """Hand-hours put into each card's next stage."""
+    owed: dict[str, int] = field(default_factory=dict[str, int])
+    """Stones each card's next stage still waits for."""
+    at: dict[str, tuple[float, int]] = field(default_factory=dict[str, tuple[float, int]])
+    """When each beat, card and question first happened: the day, and the count of days visited."""
+    day: float = -0.5
+    visited: list[int] = field(default_factory=list[int])
+    stones: int = 0
+    """Stones carried home and not yet used."""
+
+    def value(self, kind: str, name: str) -> Value:
+        if kind == "state":
+            if name in self.rules:
+                return next((r["value"] for r in self.rules[name] if conditions.parse(r["when"]).holds(self)), None)
+            return self.states.get(name)
+        if kind in ("days", "visited"):
+            day, count = self.at.get(name, (None, 0))
+            return None if day is None else int(self.day - day) if kind == "days" else len(self.visited) - count
+        stage = self.stages.get(name, 0)
+        return {"seen": name in self.seen, "stage": stage, "open": name in self.asked,
+                "done": 0 < self.full.get(name, 0) <= stage, "sent": self.sent.get(name, [])}[kind]
+
+    def mark(self, name: str) -> None:
+        self.at.setdefault(name, (self.day, len(self.visited)))
+
+    def put(self, sets: Record) -> None:
+        """Store what a beat, an answer or an outcome sets. "+1" adds to a count."""
+        for name, value in sets.items():
+            adds = isinstance(value, str) and value[:1] in "+-" and value[1:].isdigit()
+            self.states[name] = int(str(self.states.get(name) or 0)) + int(value) if adds else value
+
+    def add(self, sheets: list[Sheet]) -> None:
+        """Take in what the sheets declare: each state's start or rule, each card's stages."""
+        self.states.setdefault("away", 0)
+        for sheet in sheets:
+            for s in sheet["states"]:
+                if "rule" in s:
+                    self.rules[s["id"]] = s["rule"]
+                else:
+                    self.states.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
+            for c in sheet["play"]:
+                self.full[c["id"]] = c["stages"] or 0
