@@ -83,7 +83,7 @@
 {"id": "btn_smoker_john", "in": "card:o_smoker=john", "seq": 1, "who": "telling", "when": "always", "text": "John", "from": "new"}
 {"id": "card_smoker_john", "in": "card:o_smoker=john", "seq": 2, "who": "telling", "when": "always", "text": "He has learned how from watching the others.", "from": "new"}
 {"id": "o_smoker_elizabeth.1", "in": "o_smoker=elizabeth", "seq": 1, "who": "elizabeth", "when": "always", "text": "All right. Don't tell Alice it was me until it's finished.", "from": "new"}
-{"id": "o_smoker_martin.1", "in": "o_smoker=martin", "seq": 1, "who": "martin", "when": "always", "text": "It'll want a day and a night. Keep the children on the other side of the hall.", "from": "new"}
+{"id": "o_smoker_martin.1", "in": "o_smoker=martin", "seq": 1, "who": "martin", "when": "always", "text": "It'll want watching the whole time it's on the rack. Keep Ivo on the other side of the hall.", "from": "new"}
 {"id": "o_smoker_john.1", "in": "o_smoker=john", "seq": 1, "who": "john", "when": "always", "text": "I'll cut it thin, the way Mary does. Is it all right to use my own knife, if I burn the handle after?", "from": "new"}
 {"id": "o_smoker_left.1", "in": "o_smoker=left", "seq": 1, "who": "elizabeth", "when": "always", "text": "Nobody else was going to do it, so I've started. It's only meat.", "from": "new"}
 {"id": "card_smoke_walked.1", "in": "card:smoke_walked", "seq": 1, "who": "telling", "when": "always", "text": "Smoke the walked meat", "from": "new"}
@@ -102,13 +102,14 @@
 {"id": "o_walk_food_to_walked.1", "in": "o_walk_food>walked", "seq": 1, "who": "lucy", "when": "always", "text": "It's on the high shelf. You'll have to get it down yourself.", "from": "new"}
 {"id": "elk_after.1", "in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=burn", "text": "There's a black ring on the ground beyond the racks, with the antlers in the middle. They wouldn't burn. Mary has swept all round it.", "from": "new"}
 {"id": "elk_after.1.2", "in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=render", "text": "There's a black ring on the ground beyond the racks. Alice has the new fat in a lamp, and it burns with a clean, steady flame.", "from": "new"}
-{"id": "elk_after.1.3", "in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=smoke", "text": "There's a second rack beyond the first one now, with a low fire under it. Whoever has the job eats standing up beside it. Mary sends the bowl out with Alice.", "from": "new"}
+{"id": "elk_after.1.6", "in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=smoke & done:smoke_walked", "text": "There's a second rack beyond the first one now. It's empty, and its fire is out. Whoever smoked the meat still eats out there, and Mary sends the bowl with Alice.", "from": "new"}
+{"id": "elk_after.1.3","in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=smoke", "text": "There's a second rack beyond the first one now, with a low fire under it. Whoever has the job eats standing up beside it. Mary sends the bowl out with Alice.", "from": "new"}
 {"id": "elk_after.1.4", "in": "elk_after", "seq": 1, "who": "telling", "when": "o_walked=walk", "text": "The elk got up at dusk and went out through the gate by itself. There's a line dragged in the ash behind it, going off into the fog.", "from": "new"}
 {"id": "elk_after.1.5", "in": "elk_after", "seq": 1, "who": "telling", "when": "always", "text": "There's a flat place in the ash beyond the racks, and a dragged line from there to the gate and out into the fog.", "from": "new"}
 {"id": "elk_after.2", "in": "elk_after", "seq": 2, "who": "mary", "when": "o_walked=burn", "text": "Thank you for that. I slept.", "from": "new"}
 {"id": "elk_after.2.2", "in": "elk_after", "seq": 2, "who": "alice", "when": "o_walked=render", "text": "It doesn't smell of anything. I've sewn a whole sleeve by it and my eyes don't hurt.", "from": "new"}
 {"id": "elk_after.2.3", "in": "elk_after", "seq": 2, "who": "martin", "when": "walked_smoker=martin & martin_is=town", "text": "Ninety strips, near enough. She hasn't looked at me since yesterday.", "from": "new"}
-{"id": "elk_after.2.4", "in": "elk_after", "seq": 2, "who": "john", "when": "walked_smoker=john & john_is=town", "text": "I said good morning to Mary, and she said it to the pot. Have I got to stay out here till it's done?", "from": "new"}
+{"id": "elk_after.2.4", "in": "elk_after", "seq": 2, "who": "john", "when": "walked_smoker=john & john_is=town", "text": "I said good morning to Mary, and she said it back to the pot. How long is she going to do that?", "from": "new"}
 {"id": "elk_after.2.5", "in": "elk_after", "seq": 2, "who": "elizabeth", "when": "o_walked=smoke", "text": "She won't have me near the pot. I asked what I'd done, and she gave Alice the spoon.", "from": "new"}
 {"id": "elk_after.2.6", "in": "elk_after", "seq": 2, "who": "lucy", "when": "elk_came=yard & !done:walk_1", "text": "Nobody followed it, so we don't know where it went. A walk could go and look.", "from": "new"}
 {"id": "elk_after.2.7", "in": "elk_after", "seq": 2, "who": "lucy", "when": "always", "text": "It's gone the same way as the others. You can put that warm ground on the map.", "from": "new"}
@@ -239,7 +240,7 @@
 {"id": "walk_2_1", "in": "walk_2@1", "seq": 1, "who": "telling", "when": "always", "text": "The walk has brought back a squared stone with letters and a number cut in it. Edward says it's a road marker. The Chequer ran the roads before the Breaking, and they put one up every mile.", "from": "new"}
 {"id": "I6.1", "in": "I6", "seq": 1, "who": "telling", "when": "sent:walk_2=player", "text": "The food sack isn't on its branch. It's on the ground, torn open and empty. The ash is dug up all round it, right down to the soil.", "from": "new"}
 {"id": "I6.1.2", "in": "I6", "seq": 1, "who": "telling", "when": "always", "text": "The walkers have brought the food sack back with them. It's torn open and empty. They found it on the ground, with the ash dug up all round it.", "from": "new"}
-{"id": "I6.2", "in": "I6", "seq": 2, "who": "john", "when": "sent:walk_2=john", "text": "Those are pig tracks. Boar, and big ones. They've pulled the branch down to get at it.", "from": "new"}
+{"id": "I6.2", "in": "I6", "seq": 2, "who": "john", "when": "sent:walk_2=john", "text": "It was pigs. Boar, and big ones, going by the tracks. They've pulled the branch down to get at it.", "from": "new"}
 {"id": "I6.2.2", "in": "I6", "seq": 2, "who": "edith", "when": "sent:walk_2=edith", "text": "That's pigs. I know what a pig does to a sack. These were big.", "from": "new"}
 {"id": "I6.2.3", "in": "I6", "seq": 2, "who": "elizabeth", "when": "sent:walk_2=elizabeth", "text": "Pigs did that. You can see their feet all over it. They didn't leave a crumb.", "from": "new"}
 {"id": "I6.2.4", "in": "I6", "seq": 2, "who": "martin", "when": "always", "text": "Boar. Four or five, by the tracks. A sack on a branch won't stop them.", "from": "new"}
@@ -261,7 +262,7 @@
 {"id": "woke.2", "in": "woke", "seq": 2, "who": "john", "when": "ate_john", "text": "Did I walk there? Asleep, like that?", "from": "path"}
 {"id": "woke.2.2", "in": "woke", "seq": 2, "who": "elizabeth", "when": "ate_elizabeth", "text": "I sleepwalk. Singers do. Ask anyone.", "from": "path"}
 {"id": "woke.2.3", "in": "woke", "seq": 2, "who": "martin", "when": "ate_martin", "text": "I lay down by the door last night. It's twelve steps from there to here.", "from": "new"}
-{"id": "woke.2.4", "in": "woke", "seq": 2, "who": "edith", "when": "always", "text": "\"Would you get up out of my meat, Edith?\" That's what she'll say. What am I doing out here, Walter?", "from": "new"}
+{"id": "woke.2.4", "in": "woke", "seq": 2, "who": "edith", "when": "always", "text": "\"Would you get up out of my meat, Edith?\" That's what Mary's going to say. What am I doing out here, Walter?", "from": "new"}
 {"id": "B19.1", "in": "B19", "seq": 1, "who": "telling", "when": "done:walk_3 & sent:walk_3=player", "text": "It's dusk when you come in at the gate. Somebody has walked in behind you, a few steps back, with their sleeves pulled down over their hands.", "from": "new"}
 {"id": "B19.1.2", "in": "B19", "seq": 1, "who": "telling", "when": "done:walk_3", "text": "The walkers come in at the gate at dusk, and there's one more of them than went out. The last one is a few steps behind, with their sleeves pulled down over their hands.", "from": "new"}
 {"id": "B19.1.3", "in": "B19", "seq": 1, "who": "telling", "when": "always", "text": "At dusk somebody walks in from the trees alone, with their sleeves pulled down over their hands. They're carrying Mary's bowl. They've rinsed it.", "from": "new"}

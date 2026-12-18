@@ -7,10 +7,10 @@
 {"id": "late.1", "in": "late_walk", "seq": 1, "who": "telling", "when": "sent:walk_1=player", "text": "You're home from the Ashwood. The trees past the hill are all dead and still standing, with fungus growing up them in shelves like stairs. The lowest shelf is higher than your head.", "from": "new"}
 {"id": "late.1.2", "in": "late_walk", "seq": 1, "who": "telling", "when": "always", "text": "The walkers are home from the Ashwood. They've brought a piece of shelf fungus as wide as the table.", "from": "new"}
 {"id": "late.2", "in": "late_walk", "seq": 2, "who": "john", "when": "sent:walk_1=john", "text": "We found where that elk came from. There are dragged lines all over the ash out there, and they go from one warm patch to the next.", "from": "new"}
-{"id": "late.2.2", "in": "late_walk", "seq": 2, "who": "elizabeth", "when": "sent:walk_1=elizabeth", "text": "There's more of them out there. We didn't see one, but there are dragged lines all over the place, going from one warm patch to the next.", "from": "new"}
+{"id": "late.2.2", "in": "late_walk", "seq": 2, "who": "elizabeth", "when": "sent:walk_1=elizabeth", "text": "There's more of those elk out there. We didn't see one, but there are dragged lines all over the place, going from one warm patch to the next.", "from": "new"}
 {"id": "late.2.3", "in": "late_walk", "seq": 2, "who": "martin", "when": "always", "text": "Eleven dragged lines, going from one warm patch to the next. So there are more elk like that one.", "from": "new"}
 {"id": "late.3", "in": "late_walk", "seq": 3, "who": "telling", "when": "o_walked=walk | o_walked=left", "text": "One of the lines was fresh, and it stopped at warm ground. You put that on the map.", "from": "new"}
-{"id": "late.3.2", "in": "late_walk", "seq": 3, "who": "ivo", "when": "always", "text": "Did you see another one? Did it have a name?", "from": "new"}
+{"id": "late.3.2", "in": "late_walk", "seq": 3, "who": "ivo", "when": "always", "text": "Do they all live out there? Have they got names?", "from": "new"}
 {"id": "bowl_near.1", "in": "bowl_near", "seq": 1, "who": "telling", "when": "always", "text": "The bowl has been out again. This time it's inside the gate, a few steps nearer the fire. It's rinsed, and it's upside down.", "from": "new"}
 {"id": "bowl_near.2", "in": "bowl_near", "seq": 2, "who": "lucy", "when": "always", "text": "Who put that out?", "from": "new"}
 {"id": "bowl_near.3", "in": "bowl_near", "seq": 3, "who": "ivo", "when": "always", "text": "Me! But I put it outside! I didn't put it there!", "from": "new"}
