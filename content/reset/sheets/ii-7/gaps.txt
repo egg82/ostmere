@@ -68,3 +68,5 @@
    Ruled: structure rulings, item 11.
 33. o_palisade waits for o_wood_from to be answered or left, or for poles_enough, so that the gap's first visit asks for the timber alone.
    Ruled: structure rulings, item 12.
+34. ask_o_strip is a settled line and its words have changed: "They're small feet" is "They're Elizabeth's feet", as in its second version. Nobody was named in it, so a player who read it cold couldn't tell whose feet they were, and the answer "Ask her" had no one to point to. content/reset/path/act-2/ii-7.md still has the old words.
+   Ruled: changed by the design session.

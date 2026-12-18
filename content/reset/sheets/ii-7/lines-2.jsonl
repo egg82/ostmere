@@ -46,7 +46,7 @@
 {"id": "cage_hung.4", "in": "cage_hung", "seq": 4, "who": "telling", "when": "always", "text": "John gets into the cage and puts his hand on the floor of it.", "from": "new"}
 {"id": "cage_hung.5", "in": "cage_hung", "seq": 5, "who": "john", "when": "always", "text": "This is freezing, and there's all that warm air coming up underneath it. I think it wants heating, the way the hearthstone did.", "from": "new"}
 {"id": "cage_hung.6", "in": "cage_hung", "seq": 6, "who": "davy", "when": "always", "text": "You could do it, then! You did the hearthstone.", "from": "new"}
-{"id": "cage_hung.7", "in": "cage_hung", "seq": 7, "who": "lucy", "when": "always", "text": "They can have something to eat first.", "from": "new"}
+{"id": "cage_hung.7", "in": "cage_hung", "seq": 7, "who": "lucy", "when": "always", "text": "You can have something to eat first.", "from": "new"}
 {"id": "ask_o_ride", "in": "card:o_ride", "seq": 1, "who": "davy", "when": "always", "text": "Are you going to ride in it? I'll carry your coat up to the shaft for you.", "from": "new"}
 {"id": "card_ride_told", "in": "card:o_ride", "seq": 2, "who": "telling", "when": "always", "text": "Nobody here has ever seen the lift working. What comes of waking it will matter for a long time.", "from": "new"}
 {"id": "card_ride_holds", "in": "card:o_ride", "seq": 3, "who": "telling", "when": "always", "text": "The lift stays where it is until you ride in it. No new sign of a season will be read until then.", "from": "new"}
@@ -55,7 +55,7 @@
 {"id": "card_ride_ride.1.2", "in": "card:card_ride_ride", "seq": 1, "who": "telling", "when": "always", "text": "You get into the cage and put your hands on the floor of it. Waking the lift will take the heat of {d} of yours. It will draw on whatever is in the black door as well, and that will be the end of the door's ward.", "from": "new", "fills": {"d": {"from": "what o_ride costs with the ward whole", "example": "a whole day"}}}
 {"id": "o_ride_ride.1", "in": "o_ride=ride", "seq": 1, "who": "edward", "when": "always", "text": "Keep your hands inside the cage. I'll be up here with the rope.", "from": "new"}
 {"id": "cage_refused.1", "in": "cage_refused", "seq": 1, "who": "telling", "when": "always", "text": "Davy has got into the cage with his pack on. He puts one arm up.", "from": "new"}
-{"id": "cage_refused.2", "in": "cage_refused", "seq": 2, "who": "davy", "when": "always", "text": "I'm going down now, and I've eaten. If I'm not back by supper, Lettice can have mine.", "from": "new"}
+{"id": "cage_refused.2", "in": "cage_refused", "seq": 2, "who": "davy", "when": "always", "text": "I'm going down now. If I'm not back by supper, Lettice can have mine.", "from": "new"}
 {"id": "cage_refused.3", "in": "cage_refused", "seq": 3, "who": "telling", "when": "always", "text": "The cage stays where it is. He waits a bit longer, and then he gets out.", "from": "new"}
 {"id": "cage_refused.4", "in": "cage_refused", "seq": 4, "who": "john", "when": "always", "text": "Let me have a go. You didn't put your hands on the floor.", "from": "new"}
 {"id": "cage_refused.5", "in": "cage_refused", "seq": 5, "who": "telling", "when": "martin_is!=hurt", "text": "John puts his hands on the floor, and nothing happens. Martin stands in the middle with his arms folded, and nothing happens. Then Ivo is in there, and has to be lifted out.", "from": "new"}
