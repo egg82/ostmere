@@ -1,4 +1,4 @@
-{"id": "goal.601", "in": "goal", "seq": 601, "who": "telling", "when": "open:o_search", "text": "Tell Lucy whether to look for Robert tonight or wait until it's light.", "from": "new"}
+{"id": "goal.601", "in": "goal", "seq": 601, "who": "telling", "when": "open:o_search & !seen:T12 & (player_is=town | martin_is=town | john_is=town)", "text": "Tell Lucy whether to look for Robert tonight or wait until it's light.", "from": "new"}
 {"id": "goal.601.2", "in": "goal", "seq": 601, "who": "telling", "when": "o_search=search & !axe_found & !seen:T12", "text": "Send at least two people out along the road to look for Robert.", "from": "new"}
 {"id": "goal.601.3", "in": "goal", "seq": 601, "who": "telling", "when": "open:o_lamp", "text": "Decide whether you'll go out and sit with Anne tonight.", "from": "new"}
 {"id": "goal.601.4", "in": "goal", "seq": 601, "who": "telling", "when": "o_lamp=sit & !seen:T12", "text": "Go out to the end of the road and sit with Anne.", "from": "new"}
@@ -44,7 +44,7 @@
 {"id": "chatter.613", "in": "chatter", "seq": 613, "who": "telling", "when": "seen:T13 & season=clear", "text": "Edward has tied a cord from the hall door to the gatepost, for finding the way in the fog. Anne walks along it with her eyes shut and tells him where it's slack.", "from": "new", "silent": true}
 {"id": "chatter.614", "in": "chatter", "seq": 614, "who": "anne", "when": "o_lead & days:T13>=1", "text": "The edge is straight as far as the birch. Past that it wanders. I'll cut it again tomorrow.", "from": "new", "silent": true}
 {"id": "chatter.615", "in": "chatter", "seq": 615, "who": "mary", "when": "seen:T12", "text": "The road crew's bowls are on the left, with the cloth over them. The one with the lid is Anne's, and it's to go on the fire when she comes in.", "from": "new", "silent": true}
-{"id": "chatter.616", "in": "chatter", "seq": 616, "who": "telling", "when": "days:T13>=1", "text": "Ivo goes out to the gate at dusk with Anne and holds the lamp while she ties it up.", "from": "new", "silent": true}
+{"id": "chatter.616", "in": "chatter", "seq": 616, "who": "telling", "when": "days:T13>=1 & !no_fat", "text": "Ivo goes out to the gate at dusk with Anne and holds the lamp while she ties it up.", "from": "new", "silent": true}
 {"id": "chatter.621", "in": "chatter", "seq": 621, "who": "telling", "when": "!seen:T10 & robert_is=town & john_is=town", "text": "Robert is putting an edge on the axes, and John turns the grindstone for him. John asks if he's going too fast. Robert says no.", "from": "new", "silent": true}
 {"id": "chatter.622", "in": "chatter", "seq": 622, "who": "richard", "when": "!seen:T10 & robert_is=town", "text": "Is anybody using the long pole? Can Robert and I have it until supper?", "from": "new", "silent": true}
 {"id": "chatter.623", "in": "chatter", "seq": 623, "who": "lucy", "when": "seen:T10 & !seen:B17", "text": "Split wood goes in under the roof tonight. The round logs can stay out, because the sun hasn't got to the middle of them yet.", "from": "new", "silent": true}
@@ -88,7 +88,7 @@
 {"id": "journal.605", "in": "journal", "seq": 605, "who": "journal", "when": "seen:map_sheet", "text": "I've drawn the road on a hide, from the gate to the far side of the first hill. I don't know what to draw after that.", "from": "new", "silent": true}
 {"id": "screen.601", "in": "screen", "seq": 601, "who": "telling", "when": "o_light=press & !days:o_light>=1", "text": "The road crew is working at half pace this morning.", "from": "new", "silent": true}
 {"id": "screen.602", "in": "screen", "seq": 602, "who": "telling", "when": "seen:T13", "text": "The road crew has one person fewer from today.", "from": "new", "silent": true}
-{"id": "return.i7.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_search", "text": "Nobody's gone out for Robert yet. Tell me if we go now, or when it's light.", "from": "new"}
+{"id": "return.i7.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_search & !seen:T12 & (player_is=town | martin_is=town | john_is=town)", "text": "Nobody's gone out for Robert yet. Tell me if we go now, or when it's light.", "from": "new"}
 {"id": "return.i7.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B17 & !seen:T12", "text": "Anne's still out at the end of the road.", "from": "new"}
 {"id": "return.i7.3.3", "in": "return", "seq": 3, "who": "lucy", "when": "seen:T12 & !seen:T13", "text": "Anne's home. I'll want you in the hall in the morning.", "from": "new"}
 {"id": "return.i7.3.4", "in": "return", "seq": 3, "who": "lucy", "when": "player_is=hurt", "text": "Let me see that arm. Don't lift anything with it yet.", "from": "new"}
