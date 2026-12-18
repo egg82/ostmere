@@ -1,0 +1,30 @@
+1. Two racks, two names (I-1 gap 1). On screen here they are "the drying wood" or "the drying wall", and "the smoking rack". The path's line for the fog left
+   alone says "the wood on the rack", so it is reworded to "the drying wood" (o_fog_left). No other settled line is changed.
+2. The spear's second iron (I-1 gap 5, GA5). If nobody has walked to the field a day after CO2, Edward gives his iron splicing spike. It costs him: he twists
+   2 cord an hour with it gone, where he would twist 3. Needs a ruling on the 2. Touches I-3's ridge side, and Edward's tools later on.
+3. Odds. Hunt: won 40%, got away 20%, knocked down 40%. That keeps the math file's even odds between a win (worth about 18 hand-hours) and a day laid up (24), so it
+   loses a little and waiting for the spear is sound. Fight: wolf killed 35%, driven off 45%, knocked down 20%. The fight's numbers are a proposal with no sum behind them.
+4. FORMAT: after a won hunt the pack is one fewer, so the fight should be safer (proposed: 5 points from knocked down to wolf killed). An outcome has one `odds`.
+   Smallest change: let `odds` be a list of {"when", "odds"}, first that holds. Until then only the scene shows the missing wolf.
+5. FORMAT: `check`'s random players never use --send, so every line for the one who isn't `if_empty` is listed as never met. Smallest change: send somebody at
+   random when a job opens.
+6. FORMAT: a later stretch's `return` lines replace the earlier ones whole, so the settled openers are copied here from I-1 and will be copied again in I-3.
+   Smallest change: let the openers and the {built} line carry over, and replace only the waiting line.
+7. FORMAT: no condition can read a store, so o_fog can't grey out "Cover it with pelts" when there aren't 2. The game greys it by its cost. o_pelt waits for SL13,
+   whose scene brings the one pelt, so it can always be paid.
+8. A fight never ends while the player is away. Both jobs say `away<3`, so their cards open again on the visit after the coming-home scene.
+9. Who can be sent: the player or Martin, one at a time. Lucy keeps the fire high. Nobody else is sent before B20 in this sheet.
+10. Laid up for a day: player_is and martin_is go to `hurt`, and up_hunt or up_stand sets them back at the first light a day later (GB1). I-3 can open with one of them
+    in bed, so its first beats read both states. up_stand belongs here and plays in I-3.
+11. The quick cover is 2 pelts and brings the wall back to 6 dry wood an hour (math file). After it, only the mix card is left for drying by hand.
+12. Mary can be moved once, until I-5 sets seed_sown. How many beds she has on "left" isn't worked out: the path says she has half a bed when she tells you.
+13. martin_settled (I-1 gap 10) is set by B7. On martin_sleeps=outside, Lucy moves his blanket in, so martin_sleeps becomes `far`. o_stay stays `no`.
+14. Full store and no dry wood (I-1 gap 11): card_full, card_wood_out and the beat fire_out. Order when wood runs out: smoking rack, fire at the gap, hearth, camp fire.
+15. The path gives no GA3 line for an unfilled smoking rack. Mary's is proposed (nag.102).
+16. Rats: I-1's larder floor says they can't dig in here. The path gives them no scene, so Mary remarks either way. No number yet for what they take.
+17. How much meat a wolf gives isn't worked out.
+18. Pace. The quickest run of the reader takes 3.5 days from B5 to B7, and math/act-1.md has about 2 at two visits a day. The reader puts one stage up a visit and holds a scene
+    that another opens until the next visit. If it is slow in the game, play CO2 in the same visit as CO1.
+19. G1 in I-3: the wolf brought back is starving. Nobody killed one on stand_went=driven_off or knocked_down without a won hunt, so G1 needs another way to a dead wolf.
+20. I-1's offer to move Martin to the fire still says he helps with the hearth until it is finished, after it is finished. I-1's file needs a version for done:clay_hearth.
+21. Mary and Edward are never asked where they sleep. Edward has a pole cot and Mary the warm ground, both beside the hearth. Step 12 places them.
