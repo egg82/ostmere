@@ -58,3 +58,5 @@
    Ruled: yes.
 41. Six earlier states named this sheet as a reader and nothing here reads them: o_barley, barley_way, hair_known, book_opened, richard_twice, raid_took.
    Ruled (design session 16): off the list. The frost treats the barley as any other new bed, and the rest change nothing here.
+42. A settled line was changed: o_rut_left.1 said "you should have seen the size of them!", and o_rut opens only after rut, where the player was standing there. It now says that neither of them would shift, and its `from` is `new`. The path file still has the old words.
+   Ruled (design session 16): changed, as written.

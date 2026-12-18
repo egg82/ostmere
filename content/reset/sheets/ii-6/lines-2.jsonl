@@ -1,6 +1,6 @@
 {"id": "card_walk_steam", "in": "card:walk_steam", "seq": 1, "who": "telling", "when": "always", "text": "Walk to the steam on the hill", "from": "new"}
 {"id": "card_walk_steam.2", "in": "card:walk_steam", "seq": 2, "who": "telling", "when": "always", "text": "You'll go yourself, and up to {n} people can go with you. It's a night out.", "from": "new", "fills": {"n": {"from": "walk_steam's slots", "example": "three"}}}
-{"id": "card_walk_steam.3", "in": "card:walk_steam", "seq": 3, "who": "telling", "when": "always", "text": "Nobody will see a sign of the next season until you've been.", "from": "new"}
+{"id": "card_walk_steam.3", "in": "card:walk_steam", "seq": 3, "who": "telling", "when": "always", "text": "The season won't turn until after you've been.", "from": "new"}
 {"id": "walk_steam_1.1", "in": "walk_steam@1", "seq": 1, "who": "telling", "when": "always", "text": "You leave before it's light, and go on past the Ashwood post without stopping. The steam is straight ahead of you all day, and it doesn't seem to get any nearer.", "from": "new"}
 {"id": "built_walk_steam", "in": "built:walk_steam", "seq": 1, "who": "telling", "when": "always", "text": "You've been to the steam on the hill. There's a house up there.", "from": "new"}
 {"id": "card_load_house", "in": "card:load_house", "seq": 1, "who": "telling", "when": "always", "text": "Carry loads to the waystation on the hill", "from": "new"}
@@ -8,7 +8,8 @@
 {"id": "card_load_house.3", "in": "card:load_house", "seq": 3, "who": "telling", "when": "always", "text": "It needs {n} loads to make it fit to stay in. Each one is {c} charwood, {s} stones and {r} measures of cord.", "from": "new", "fills": {"n": {"from": "load_house's stages", "example": "four"}, "c": "input:load_house.charwood", "s": "input:load_house.stones", "r": "input:load_house.cord"}}
 {"id": "load_house_1.1", "in": "load_house@1", "seq": 1, "who": "telling", "when": "loads_first=house", "text": "The first load has gone to the house, and the post's cart waited for it. The stones have made half a ramp up to the door, so that a cart can get close.", "from": "new"}
 {"id": "load_house_1.1.2", "in": "load_house@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load has gone to the house, the day after the post had its own. The stones have made half a ramp up to the door, so that a cart can get close.", "from": "new"}
-{"id": "load_house_1.2", "in": "load_house@1", "seq": 2, "who": "telling", "when": "always", "text": "The walkers stopped the night there. They tried to light a fire, but the wood went out as soon as they put it on the hearth.", "from": "new"}
+{"id": "load_house_1.2", "in": "load_house@1", "seq": 2, "who": "telling", "when": "!(hunter_down & hunt_hurt=baldwin)", "text": "Baldwin and Nest took it, and they stopped the night there. They tried to light a fire, but the wood went out as soon as they put it on the hearth.", "from": "new"}
+{"id": "load_house_1.2.2", "in": "load_house@1", "seq": 2, "who": "telling", "when": "always", "text": "Nest took it, with whoever could be spared, and they stopped the night there. They tried to light a fire, but the wood went out as soon as they put it on the hearth.", "from": "new"}
 {"id": "load_house_2.1", "in": "load_house@2", "seq": 1, "who": "telling", "when": "always", "text": "The second load is in. The ramp goes all the way up to the door now, and there's a loop of cord on the door to pull it shut by.", "from": "new"}
 {"id": "load_house_2.2", "in": "load_house@2", "seq": 2, "who": "telling", "when": "loads_first=house", "text": "There was one person fewer beside the post's cart.", "from": "new", "silent": true}
 {"id": "load_house_3.1", "in": "load_house@3", "seq": 1, "who": "telling", "when": "always", "text": "The third load is in. There's charwood stacked as high as your waist beside the hearth, and rolls of bedding in the room upstairs.", "from": "new"}
@@ -25,10 +26,10 @@
 {"id": "card_loads_house", "in": "card:card_loads_house", "seq": 1, "who": "telling", "when": "always", "text": "A load goes to the house every {h} hours. Until the house has had them all, {p} person fewer walks beside each cart to the Ashwood post, so a raid is harder to drive off.", "from": "new", "fills": {"h": {"from": "r_load_house", "example": "18"}, "p": {"from": "r_house_thin", "example": "one"}}}
 {"id": "btn_loads_line", "in": "card:btn_loads_line", "seq": 1, "who": "telling", "when": "always", "text": "The post's carts first", "from": "new"}
 {"id": "card_loads_line", "in": "card:card_loads_line", "seq": 1, "who": "telling", "when": "always", "text": "The post's carts keep everybody they have now. A load goes to the house every {h} hours, with whoever's free.", "from": "new", "fills": {"h": {"from": "r_load_line", "example": "36"}}}
-{"id": "o_loads_house.1", "in": "o_loads=house", "seq": 1, "who": "lucy", "when": "always", "text": "I'll take one person off every cart to the post, then. The drivers won't like it, but they can come and tell me so.", "from": "new"}
+{"id": "o_loads_house.1", "in": "o_loads=house", "seq": 1, "who": "lucy", "when": "always", "text": "I'll take one person off every cart to the post. The drivers won't like it, but they can come and tell me so.", "from": "new"}
 {"id": "o_loads_line.1", "in": "o_loads=line", "seq": 1, "who": "lucy", "when": "always", "text": "The house can have the cart when the post's finished with it. I'll tell the drivers.", "from": "new"}
-{"id": "o_loads_to_house.1", "in": "o_loads>house", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send the next cart up to the house, then. The post can wait a day.", "from": "new"}
-{"id": "o_loads_to_line.1", "in": "o_loads>line", "seq": 1, "who": "lucy", "when": "always", "text": "The next cart's for the post, then. What's up at the house already can stay there.", "from": "new"}
+{"id": "o_loads_to_house.1", "in": "o_loads>house", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send the next cart up to the house. The post can wait a day.", "from": "new"}
+{"id": "o_loads_to_line.1", "in": "o_loads>line", "seq": 1, "who": "lucy", "when": "always", "text": "The next cart's for the post. What's up at the house already can stay there.", "from": "new"}
 {"id": "o_loads_left.1", "in": "o_loads=left", "seq": 1, "who": "lucy", "when": "always", "text": "Nobody told me which, so the post's carts are going first. The house gets a cart when there's one free.", "from": "new"}
 {"id": "card_o_sing", "in": "card:o_sing", "seq": 1, "who": "joan", "when": "always", "text": "There's a verse for each of you who's out, and all it says is the name and the place. On the nights you're out, do I sing you?", "from": "path"}
 {"id": "card_sing_told", "in": "card:o_sing", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing, and you can tell her the other thing on any evening. People here will remember which you chose.", "from": "new"}
@@ -78,7 +79,7 @@
 {"id": "o_rut_hunt.1", "in": "o_rut=hunt", "seq": 1, "who": "john", "when": "always", "text": "Wait until they've got their antlers locked. They can't see anything else then, and you can walk right up to them.", "from": "new"}
 {"id": "o_rut_round.1", "in": "o_rut=round", "seq": 1, "who": "john", "when": "always", "text": "I'll walk in front of the next cart and show them the way. It's soft ground, so they'll want to keep the loads small.", "from": "new"}
 {"id": "o_rut_to_hunt.1", "in": "o_rut>hunt", "seq": 1, "who": "john", "when": "always", "text": "They're still at it. I heard them last night. Take the long spears.", "from": "new"}
-{"id": "o_rut_left.1", "in": "o_rut=left", "seq": 1, "who": "john", "when": "always", "text": "There were two of them in there roaring at each other, and you should have seen the size of them! So we went the long way round.", "from": "path"}
+{"id": "o_rut_left.1", "in": "o_rut=left", "seq": 1, "who": "john", "when": "always", "text": "There were two of them in there roaring at each other, and neither of them would shift! So we went the long way round.", "from": "new"}
 {"id": "card_hunt_rut", "in": "card:hunt_rut", "seq": 1, "who": "telling", "when": "always", "text": "Hunt one of the bull elk", "from": "new"}
 {"id": "card_hunt_rut.2", "in": "card:hunt_rut", "seq": 2, "who": "telling", "when": "always", "text": "Send at least {l} people. They get one try a night. A bull makes {m} meals, and there's a hide and the antlers as well. At worst, it gets away.", "from": "new", "fills": {"l": {"from": "hunt_rut's least", "example": "two"}, "m": {"from": "hunt_rut's meals", "example": "120"}}}
 {"id": "hunt_rut_1.1", "in": "hunt_rut@1", "seq": 1, "who": "telling", "when": "sent:hunt_rut=player", "text": "You lie in the ash with the others until it's nearly dark, and the two bulls come back to their ring.", "from": "new"}
@@ -93,7 +94,8 @@
 {"id": "card_swarm_told", "in": "card:o_swarm", "seq": 2, "who": "telling", "when": "always", "text": "If you drop the swarm, there will be hardly any moths next Drift.", "from": "path"}
 {"id": "btn_swarm_drop", "in": "card:btn_swarm_drop", "seq": 1, "who": "telling", "when": "always", "text": "Drop the swarm", "from": "new"}
 {"id": "card_swarm_drop", "in": "card:card_swarm_drop", "seq": 1, "who": "telling", "when": "always", "text": "You put heat into one moth, and it runs through all the others. It kills them. You get {d} measures of moth dust at once. It takes the whole of your day, and it can't be undone.", "from": "new", "fills": {"d": {"from": "o_swarm.drop's moth dust", "example": "80"}}}
-{"id": "card_swarm_grey", "in": "card:card_swarm_grey", "seq": 1, "who": "telling", "when": "always", "text": "Only you can do this, and you're off your feet.", "from": "new"}
+{"id": "card_swarm_grey", "in": "card:card_swarm_grey", "seq": 1, "who": "telling", "when": "player_is!=town", "text": "Only you can do this, and you're off your feet.", "from": "new"}
+{"id": "card_swarm_grey.1.2", "in": "card:card_swarm_grey", "seq": 1, "who": "telling", "when": "always", "text": "Only you can do this, and it takes a whole day of yours.", "from": "new"}
 {"id": "btn_swarm_leave", "in": "card:btn_swarm_leave", "seq": 1, "who": "telling", "when": "always", "text": "Leave them", "from": "new"}
 {"id": "card_swarm_leave", "in": "card:card_swarm_leave", "seq": 1, "who": "telling", "when": "always", "text": "About {d} measures of moth dust can be swept up under them every night until the Clear ends. Anybody who sleeps in the house will come home tired. You can still drop the swarm before then.", "from": "new", "fills": {"d": {"from": "r_swarm_dust", "example": "eight"}}}
 {"id": "o_swarm_drop.1", "in": "o_swarm=drop", "seq": 1, "who": "telling", "when": "always", "text": "You stand on the cellar stairs with one moth in your hand, and put heat into it. Nothing happens for a moment. Then the whole ceiling comes down.", "from": "new"}
@@ -103,7 +105,7 @@
 {"id": "o_swarm_to_drop.2", "in": "o_swarm>drop", "seq": 2, "who": "telling", "when": "always", "text": "You don't hear it land. It's over your boots, and it's still coming down past the lamp.", "from": "new"}
 {"id": "o_swarm_to_drop.3", "in": "o_swarm>drop", "seq": 3, "who": "telling", "when": "always", "text": "Nest goes down and gets her crock, and then she goes back up for some sacks.", "from": "new"}
 {"id": "o_swarm_leave.1", "in": "o_swarm=leave", "seq": 1, "who": "nest", "when": "always", "text": "I'll sweep under them in the mornings. I'm moving my blanket up by the door.", "from": "new"}
-{"id": "o_swarm_left.1", "in": "o_swarm=left", "seq": 1, "who": "nest", "when": "always", "text": "Nobody said, so I've left them hanging there and swept up underneath. There's a crock of it for Lucy.", "from": "new"}
+{"id": "o_swarm_left.1", "in": "o_swarm=left", "seq": 1, "who": "nest", "when": "always", "text": "I've left them hanging there and swept up underneath. There's a crock of it for Lucy.", "from": "new"}
 {"id": "card_o_scav", "in": "card:o_scav", "seq": 1, "who": "lucy", "when": "martin_is=hurt", "text": "Martin says there's more iron like that about, if you know how to look. Who's he to show?", "from": "new"}
 {"id": "card_o_scav.1.2", "in": "card:o_scav", "seq": 1, "who": "martin", "when": "always", "text": "There's more iron like that about, for anybody who knows how to look. Who's to learn it?", "from": "new"}
 {"id": "card_scav_told", "in": "card:o_scav", "seq": 2, "who": "telling", "when": "always", "text": "Whoever learns will be better at scavenging for good. There's one lesson.", "from": "new"}
@@ -115,10 +117,10 @@
 {"id": "card_scav_third", "in": "card:card_scav_third", "seq": 1, "who": "telling", "when": "always", "text": "The lesson waits for them.", "from": "new"}
 {"id": "card_scav_third_grey", "in": "card:card_scav_third_grey", "seq": 1, "who": "telling", "when": "always", "text": "This is for someone who isn't here yet.", "from": "new"}
 {"id": "o_scav_me.1", "in": "o_scav=me", "seq": 1, "who": "lucy", "when": "martin_is=hurt", "text": "Go in and see him after supper, then. Take one of the bars with you.", "from": "new"}
-{"id": "o_scav_me.1.2", "in": "o_scav=me", "seq": 1, "who": "martin", "when": "always", "text": "After supper, then, at the bench. Bring one of the bars.", "from": "new"}
+{"id": "o_scav_me.1.2", "in": "o_scav=me", "seq": 1, "who": "martin", "when": "always", "text": "After supper, at the bench. Bring one of the bars.", "from": "new"}
 {"id": "o_scav_nest.1", "in": "o_scav=nest", "seq": 1, "who": "nest", "when": "always", "text": "I'm up on the roofs anyway. I might as well know what I'm standing on.", "from": "new"}
 {"id": "o_scav_third.1", "in": "o_scav=third", "seq": 1, "who": "telling", "when": "always", "text": "The lesson waits.", "from": "new"}
-{"id": "o_scav_left.1", "in": "o_scav=left", "seq": 1, "who": "nest", "when": "always", "text": "Nobody had said who, so I asked Martin to show me. He's got the bars laid out in there already.", "from": "new"}
+{"id": "o_scav_left.1", "in": "o_scav=left", "seq": 1, "who": "nest", "when": "always", "text": "I asked Martin to show me. He's got the bars laid out in there already.", "from": "new"}
 {"id": "card_practice_scav", "in": "card:practice_scav", "seq": 1, "who": "telling", "when": "o_scav=me", "text": "Learn to find good iron", "from": "new"}
 {"id": "card_practice_scav.1.2", "in": "card:practice_scav", "seq": 1, "who": "telling", "when": "always", "text": "Nest learns to find good iron", "from": "new"}
 {"id": "card_practice_scav.2", "in": "card:practice_scav", "seq": 2, "who": "telling", "when": "o_scav=me", "text": "One evening of yours.", "from": "new"}
@@ -139,7 +141,7 @@
 {"id": "built_wake_stone", "in": "built:wake_stone", "seq": 1, "who": "telling", "when": "always", "text": "The hearth at the house on the hill is alight.", "from": "new"}
 {"id": "card_o_lit", "in": "card:o_lit", "seq": 1, "who": "anne", "when": "always", "text": "Are we to keep that fire in, up at the house?", "from": "new"}
 {"id": "card_lit_told", "in": "card:o_lit", "seq": 2, "who": "telling", "when": "always", "text": "Anyone caught on that road after dark will look for this fire.", "from": "path"}
-{"id": "card_lit_told.3", "in": "card:o_lit", "seq": 3, "who": "telling", "when": "always", "text": "You've copied one sheet of the map off the wall. You keep that whichever you choose.", "from": "new"}
+{"id": "card_lit_told.3", "in": "card:o_lit", "seq": 3, "who": "telling", "when": "always", "text": "You've copied one part of the wall onto a sheet, so you have the first sheet of the old road's map. You keep it whichever you choose.", "from": "new"}
 {"id": "btn_lit_keep", "in": "card:btn_lit_keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep it lit", "from": "new"}
 {"id": "card_lit_keep", "in": "card:card_lit_keep", "seq": 1, "who": "telling", "when": "always", "text": "It burns {n} charwood a day. There's a light for people to walk to after dark, and the map on the wall can still be read. One more sheet of it comes clear each day, until you have {s}.", "from": "new", "fills": {"n": {"from": "r_lit_fuel", "example": "12"}, "s": {"from": "sheets of the map in all", "example": "five"}}}
 {"id": "btn_lit_dark", "in": "card:btn_lit_dark", "seq": 1, "who": "telling", "when": "always", "text": "Let it go out", "from": "new"}
@@ -149,7 +151,7 @@
 {"id": "o_lit_dark.1", "in": "o_lit=dark", "seq": 1, "who": "anne", "when": "always", "text": "Then nobody's to count on it. I'll tell them all tonight to turn back at the post.", "from": "new"}
 {"id": "o_lit_dark.2", "in": "o_lit=dark", "seq": 2, "who": "telling", "when": "always", "text": "You've got the first sheet of the map, and the wall has gone dark.", "from": "new"}
 {"id": "o_lit_to_lit.1", "in": "o_lit>lit", "seq": 1, "who": "telling", "when": "always", "text": "You go back to the house and put both hands on the stone. It takes as much out of you as it did the first time.", "from": "new"}
-{"id": "o_lit_to_lit.2", "in": "o_lit>lit", "seq": 2, "who": "anne", "when": "always", "text": "I can tell them to look for it again, then.", "from": "new"}
+{"id": "o_lit_to_lit.2", "in": "o_lit>lit", "seq": 2, "who": "anne", "when": "always", "text": "I can tell them to look for it again.", "from": "new"}
 {"id": "o_lit_to_dark.1", "in": "o_lit>dark", "seq": 1, "who": "anne", "when": "always", "text": "I'll stop everyone at the post before it goes out. I don't want anybody up there looking for it.", "from": "new"}
 {"id": "o_lit_to_dark.2", "in": "o_lit>dark", "seq": 2, "who": "telling", "when": "always", "text": "You keep the sheets of the map you've read.", "from": "new"}
 {"id": "o_lit_left.1", "in": "o_lit=left", "seq": 1, "who": "anne", "when": "always", "text": "The waystation's hearth is out, so nobody stops the night there now. Turn back at the Ashwood post, and I'll have the gate lamp lit for you.", "from": "path"}
@@ -177,7 +179,7 @@
 {"id": "Y10.2.5", "in": "Y10", "seq": 2, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "There's no tally of the days anywhere. I'd have cut one.", "from": "new"}
 {"id": "Y10.2.6", "in": "Y10", "seq": 2, "who": "richard", "when": "sent:walk_steam=richard", "text": "It's warm in here.", "from": "new", "silent": true}
 {"id": "Y10.3", "in": "Y10", "seq": 3, "who": "telling", "when": "always", "text": "Stairs go up in one corner, and down in the same corner. You go up. There's another room under the roof, with a plank floor, and the planks are sound.", "from": "new"}
-{"id": "Y10.4", "in": "Y10", "seq": 4, "who": "telling", "when": "party:walk_steam>=1", "text": "When you come down again, you're asked in a whisper what's up there. You whisper back.", "from": "new"}
+{"id": "Y10.4", "in": "Y10", "seq": 4, "who": "telling", "when": "party:walk_steam>=1", "text": "When you come down again, somebody asks you in a whisper what's up there. You whisper back.", "from": "new"}
 {"id": "Y10.4.2", "in": "Y10", "seq": 4, "who": "telling", "when": "always", "text": "You come down again on your toes, and shut the door to the stairs as quietly as you can.", "from": "new"}
 {"id": "Y10.5", "in": "Y10", "seq": 5, "who": "telling", "when": "always", "text": "You run your hand along the back of the hearth and look at it. There's no ash in there at all, and no soot.", "from": "new"}
 {"id": "Y10.6", "in": "Y10", "seq": 6, "who": "richard", "when": "sent:walk_steam=richard", "text": "Did anybody ever light it?", "from": "new"}
@@ -210,8 +212,7 @@
 {"id": "sung_away.9", "in": "sung_away", "seq": 9, "who": "telling", "when": "always", "text": "Joan puts her head back, and sings the next one at the top of her voice.", "from": "new"}
 {"id": "sung_away.10", "in": "sung_away", "seq": 10, "who": "joan", "when": "always", "text": "NICHOLAS IS AWAY TONIGHT, AND HE'S SLEEPING AT THE POST!", "from": "new"}
 {"id": "sung_away.11", "in": "sung_away", "seq": 11, "who": "telling", "when": "always", "text": "Mary laughs so much that she has to put the bread down.", "from": "new"}
-{"id": "sung_away.12", "in": "sung_away", "seq": 12, "who": "john", "when": "john_is=town", "text": "He'll have heard that.", "from": "new"}
-{"id": "sung_away.12.2", "in": "sung_away", "seq": 12, "who": "lucy", "when": "always", "text": "He'll have heard that.", "from": "new"}
+{"id": "sung_away.12", "in": "sung_away", "seq": 12, "who": "john", "when": "john_is=town", "text": "He'll have heard that.", "from": "new", "silent": true}
 {"id": "sung_away.13", "in": "sung_away", "seq": 13, "who": "telling", "when": "always", "text": "Joan puts the ladle back in the pot.", "from": "new"}
 {"id": "sung_away.14", "in": "sung_away", "seq": 14, "who": "ivo", "when": "always", "text": "You forgot Humphrey!", "from": "path"}
 {"id": "sung_away.15", "in": "sung_away", "seq": 15, "who": "telling", "when": "always", "text": "Humphrey burns charcoal at the Ashwood post, with Marian and Nicholas. Joan doesn't answer. She takes the ladle out again, and knocks it twice on the edge of the pot.", "from": "new"}
@@ -236,12 +237,11 @@
 {"id": "post_frost.9.2", "in": "post_frost", "seq": 9, "who": "telling", "when": "davy_is=post", "text": "Davy is asleep beside the store, under all the blankets there are.", "from": "new"}
 {"id": "post_frost.9.3", "in": "post_frost", "seq": 9, "who": "telling", "when": "lettice_is=post", "text": "Lettice is asleep beside the store, under all the blankets there are.", "from": "new", "silent": true}
 {"id": "post_frost.10", "in": "post_frost", "seq": 10, "who": "telling", "when": "ward_post", "text": "When you go out again there's a track in the frost, coming up from the road. It stops one step short of your line of ash, and goes back the way it came.", "from": "new", "silent": true}
-{"id": "post_frost.11", "in": "post_frost", "seq": 11, "who": "humphrey", "when": "always", "text": "Mind your sleeve. It'll have that too.", "from": "new"}
 {"id": "rut.1", "in": "rut", "seq": 1, "who": "telling", "when": "always", "text": "It's nearly dark, and you're on the road to the house on the hill, walking beside a cart. A long way in front of you something roars. It goes up and up, and ends in a whistle.", "from": "new"}
 {"id": "rut.2", "in": "rut", "seq": 2, "who": "nest", "when": "always", "text": "That's it! That's what we heard from the house! I thought it was the chimney.", "from": "new"}
 {"id": "rut.3", "in": "rut", "seq": 3, "who": "walter", "when": "always", "text": "There are two of them. One's lower.", "from": "new"}
 {"id": "rut.4", "in": "rut", "seq": 4, "who": "john", "when": "always", "text": "They're bull elk. It's that time of year. Come and look, and stay behind me.", "from": "new"}
-{"id": "rut.5", "in": "rut", "seq": 5, "who": "telling", "when": "always", "text": "There's a ring trodden in the ash, as wide as the hall. Two bulls are in the middle of it with their antlers locked, pushing each other round. There's steam coming off both of them.", "from": "new"}
+{"id": "rut.5", "in": "rut", "seq": 5, "who": "telling", "when": "always", "text": "There's a ring trodden in the ash, as wide as the yard at home. Two bulls are in the middle of it with their antlers locked, pushing each other round. There's steam coming off both of them.", "from": "new"}
 {"id": "rut.6", "in": "rut", "seq": 6, "who": "nest", "when": "always", "text": "They're right across the road.", "from": "new"}
 {"id": "rut.7", "in": "rut", "seq": 7, "who": "john", "when": "always", "text": "They'll be here every night until the season turns. They hardly eat. They just do this.", "from": "new"}
 {"id": "rut.8", "in": "rut", "seq": 8, "who": "telling", "when": "always", "text": "The antlers come apart with a crack. Both bulls back away, and one of them roars again. Walter hums the same note under his breath.", "from": "new"}
@@ -260,12 +260,11 @@
 {"id": "first_iron.7.3", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=dug", "text": "The larder's a hole in the ground, so it won't want latches. I'd like a proper hook over the fire.", "from": "new"}
 {"id": "first_iron.7.4", "in": "first_iron", "seq": 7, "who": "lucy", "when": "done:larder_ward & larder_kind=ward", "text": "The larder's got its ward, so it won't want latches. I'd like a proper hook over the fire.", "from": "new"}
 {"id": "first_iron.7.5", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=ward", "text": "The larder's to have a ward, so it won't want latches. I'd like a proper hook over the fire.", "from": "new"}
-{"id": "first_iron.7.6", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=nailed", "text": "It's too late for the larder, with that door nailed up. I'd like a proper hook over the fire.", "from": "new"}
-{"id": "first_iron.7.7", "in": "first_iron", "seq": 7, "who": "lucy", "when": "always", "text": "You could have latches for the larder, out of that.", "from": "new"}
+{"id": "first_iron.7.6", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=nailed", "text": "The larder's nailed shut, so it won't want latches. I'd like a proper hook over the fire.", "from": "new", "silent": true}
 {"id": "first_iron.8", "in": "first_iron", "seq": 8, "who": "nest", "when": "done:cut_bend", "text": "We came in by the new stretch. I was still looking out for the bend when I saw the gate.", "from": "new"}
 {"id": "first_iron.8.2", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cut", "text": "They've got the road up at the bend, so we had to pull it round through the ash.", "from": "new"}
 {"id": "first_iron.8.3", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=lamp", "text": "Anne's lamp was lit at the bend. We'd have gone straight on into the ash without it.", "from": "new"}
-{"id": "first_iron.8.4", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cloth", "text": "Both those cloths at the bend have frozen stiff. I thought they were birds.", "from": "new", "silent": true}
+{"id": "first_iron.8.4", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cloth", "text": "That cloth at the bend has frozen stiff. I thought it was a bird.", "from": "new", "silent": true}
 {"id": "first_iron.9", "in": "first_iron", "seq": 9, "who": "lucy", "when": "always", "text": "Get it under cover tonight. It's rusty enough.", "from": "new"}
 {"id": "swarm_cellar.1", "in": "swarm_cellar", "seq": 1, "who": "telling", "when": "always", "text": "Nest wants you to see the cellar of the house on the hill. She goes down the stairs in front of you, and holds the lamp low.", "from": "new"}
 {"id": "swarm_cellar.2", "in": "swarm_cellar", "seq": 2, "who": "telling", "when": "always", "text": "The whole ceiling is pale, like fur. It's moths. They're hanging there with their wings shut, and there's no stone to be seen between them.", "from": "new"}
@@ -280,7 +279,7 @@
 {"id": "swarm_cellar.8", "in": "swarm_cellar", "seq": 8, "who": "baldwin", "when": "!(hunter_down & hunt_hurt=baldwin)", "text": "I said, mind your head.", "from": "new", "silent": true}
 {"id": "swarm_cellar.9", "in": "swarm_cellar", "seq": 9, "who": "lettice", "when": "(lettice_is=town | lettice_is=post)", "text": "They'll hang there until the ash comes back. They don't eat, and you can't eat them.", "from": "new"}
 {"id": "swarm_cellar.9.2", "in": "swarm_cellar", "seq": 9, "who": "nest", "when": "always", "text": "They'll hang there until the ash comes back.", "from": "new"}
-{"id": "swarm_cellar.10", "in": "swarm_cellar", "seq": 10, "who": "nest", "when": "always", "text": "We sleep over that. It comes up through the floor at night. I can't hear anyone breathing, so I lie awake and listen for it.", "from": "new"}
+{"id": "swarm_cellar.10", "in": "swarm_cellar", "seq": 10, "who": "nest", "when": "always", "text": "The quiet comes up through the floor at night. I can't hear anyone breathing, so I lie awake and listen for them.", "from": "new"}
 {"id": "bulls.1", "in": "bulls", "seq": 1, "who": "telling", "when": "done:daub_post", "text": "It's the middle of the night at the Ashwood post, and something is leaning on the wall. A piece of dried ash falls out from between two logs.", "from": "new"}
 {"id": "bulls.1.2", "in": "bulls", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night at the Ashwood post, and something is leaning on the wall. The frost drops off the logs on the inside.", "from": "new"}
 {"id": "bulls.2", "in": "bulls", "seq": 2, "who": "nicholas", "when": "always", "text": "There's something out there.", "from": "new"}
