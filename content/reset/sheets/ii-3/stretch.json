@@ -1,0 +1,11 @@
+{
+  "id": "ii-3",
+  "title": "From the kept to the bedesman (B20 to B21)",
+  "opens": "seen:B20_ash | seen:B20_home",
+  "ends": "seen:names_after",
+  "hands_per_visit": 128,
+  "hands_source": "II-2's 101 is 14 adults and the player, 6.7 each. math/act-2.md People has 21 to 22 adults here; the walkers are in for all of it and the widowers for about half, so 20.5 people make 138. Less 1.5 people hurt or tending (10) is 128",
+  "limit": "The worst jobs go cheapest to the player, so the player's own day runs out before anything else does, and food is short by nine meals a day until new beds come in.",
+  "tinker": "Where the walkers live, how much seed goes in the ground, who does each job on the list, and what can wait a day.",
+  "starts_with": "The end of II-2: the fog has lifted, and the player has either woken on the warm stone or walked home beside somebody hurt."
+}
