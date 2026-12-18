@@ -242,8 +242,6 @@
 {"id": "return.i4.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_guard", "text": "And we've still got one spear and nobody to hold it. Tell Martin or John it's his.", "from": "new"}
 {"id": "return.i4.3.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_vigil", "text": "We've waited for you before we burn him. I'm sitting up with him tonight.", "from": "new"}
 {"id": "return.i4.3.4", "in": "return", "seq": 3, "who": "mary", "when": "open:o_fat", "text": "I've put that tub of fat in the coldest place we have. Tell me what it's for, while it's still good.", "from": "new"}
-{"id": "return.i4.3.5", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_cellar", "text": "And there's an empty cellar with everybody's odds and ends going down into it. Tell me what it's for.", "from": "new"}
-{"id": "return.i4.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B12", "text": "There's food in the cellar, and the ash has nearly stopped.", "from": "new"}
 {"id": "return.i4.3.7", "in": "return", "seq": 3, "who": "richard", "when": "seen:DI1 & richard_is=town", "text": "Do you want to see how far down the hole goes now?", "from": "new"}
 {"id": "return.i4.3.8", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B11", "text": "There are nine of us to feed, and the larder won't hold enough for it. We need somewhere else to put things.", "from": "new"}
 {"id": "return.i4.3.9", "in": "return", "seq": 3, "who": "lucy", "when": "seen:sick_man & behind_is=edge", "text": "And the man by the ruin wall still won't tell me what he's called.", "from": "new"}
@@ -272,6 +270,8 @@
 {"id": "card_guard_john", "in": "card:o_guard.john", "seq": 2, "who": "telling", "when": "always", "text": "He's never stood a watch. The pack gets away with about {n} more strips of smoked meat each time it comes. Martin stays on the wood.", "from": "new", "fills": {"n": {"from": "r_raid_john less r_raid", "example": "8"}}}
 {"id": "card_guard_to_martin", "in": "card:o_guard.to_martin", "seq": 1, "who": "telling", "when": "spear_with=john", "text": "He starts tonight. John goes back to day work in the morning, and the hearth loses Martin.", "from": "new"}
 {"id": "card_guard_to_martin.2", "in": "card:o_guard.to_martin", "seq": 1, "who": "telling", "when": "always", "text": "He starts tonight. The hearth loses him in the morning.", "from": "new"}
+{"id": "card_guard_to_martin_grey", "in": "card:o_guard.to_martin", "seq": 2, "who": "telling", "when": "road_lead=martin", "text": "Martin leads the road crew now, and he can't do both. Give the crew to Anne first, and then he can have the spear.", "from": "new"}
+{"id": "card_guard_to_martin_grey.2", "in": "card:o_guard.to_martin", "seq": 2, "who": "telling", "when": "always", "text": "Martin has the spear now.", "from": "new"}
 {"id": "card_guard_to_john", "in": "card:o_guard.to_john", "seq": 1, "who": "telling", "when": "spear_with=martin", "text": "He starts tonight. Martin is back at the hearth in the morning.", "from": "new"}
 {"id": "card_guard_to_john.2", "in": "card:o_guard.to_john", "seq": 1, "who": "telling", "when": "always", "text": "He starts tonight. He's never stood a watch, so the pack gets away with more than it would with Martin.", "from": "new"}
 {"id": "card_o_vigil.1", "in": "card:o_vigil", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is going to sit up with the dead man until he's burned. Will you sit with her?", "from": "new"}

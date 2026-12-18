@@ -1,8 +1,7 @@
 {"id": "hall_paced.1", "in": "hall_paced", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is walking in a straight line across the open ground with her arms held out, counting under her breath. She stops and pushes a peg in with her foot.", "from": "old:l_floor_paced"}
 {"id": "hall_paced.2", "in": "hall_paced", "seq": 2, "who": "lucy", "when": "always", "text": "That's one wall. I want everybody under one roof with one door, so there's only one fire to feed at night.", "from": "new"}
 {"id": "hall_paced.3", "in": "hall_paced", "seq": 3, "who": "richard", "when": "always", "text": "Did you know there are sound beams in the ruin by the wall, under the char? Who'll help me lift them?", "from": "old:l_beams"}
-{"id": "hall_paced.4", "in": "hall_paced", "seq": 4, "who": "edward", "when": "!seen:T7", "text": "There are nine of us to build a hall, and Lucy wants a road as well. I'll make the cord for the hall, since I can do that sitting down.", "from": "new"}
-{"id": "hall_paced.4.2", "in": "hall_paced", "seq": 4, "who": "edward", "when": "always", "text": "There are twelve of us to build a hall, and Lucy wants a road as well. I'll make the cord for the hall, since I can do that sitting down.", "from": "new"}
+{"id": "hall_paced.4", "in": "hall_paced", "seq": 4, "who": "edward", "when": "always", "text": "There are nine of us to build a hall, and Lucy wants a road as well. I'll make the cord for the hall, since I can do that sitting down.", "from": "new"}
 {"id": "B13.1", "in": "B13", "seq": 1, "who": "telling", "when": "always", "text": "The wind goes round in the night, and in the morning there's no ash coming down. A pale disc is shining over the ridge. The stakes in the palisade have shadows, and you've got one too.", "from": "old:l_b13_2"}
 {"id": "B13.2", "in": "B13", "seq": 2, "who": "ivo", "when": "always", "text": "I've got my shadow back! It's longer than Richard!", "from": "new"}
 {"id": "B13.3", "in": "B13", "seq": 3, "who": "mary", "when": "always", "text": "I thought this blanket was brown. It's red.", "from": "new"}
@@ -102,18 +101,14 @@
 {"id": "hall_rope.3", "in": "hall_rope", "seq": 3, "who": "edward", "when": "always", "text": "My mother did. She made rope all her life, and I held the end for her, the way you're doing.", "from": "new"}
 {"id": "hall_rope.4", "in": "hall_rope", "seq": 4, "who": "joan", "when": "always", "text": "What was her name?", "from": "new"}
 {"id": "hall_rope.5", "in": "hall_rope", "seq": 5, "who": "edward", "when": "always", "text": "It's a long time since anybody asked me that. Pull it a bit tighter, would you?", "from": "new"}
-{"id": "hall_roof.1", "in": "hall_roof", "seq": 1, "who": "telling", "when": "john_is=town", "text": "Elizabeth is sitting up on the long beam, tying the roof to it. John is passing the cord up to her, and Alice has come out with a bowl.", "from": "new"}
-{"id": "hall_roof.1.2", "in": "hall_roof", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth is sitting up on the long beam, tying the roof to it. Alice has come out with a bowl.", "from": "new"}
+{"id": "hall_roof.1", "in": "hall_roof", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth is sitting up on the long beam, tying the roof to it. John is passing the cord up to her, and Alice has come out with a bowl.", "from": "new"}
 {"id": "hall_roof.2", "in": "hall_roof", "seq": 2, "who": "elizabeth", "when": "always", "text": "I can see a bog from up here, out past the open ground. Your road could go round by that, or straight on through the trees.", "from": "new"}
-{"id": "hall_roof.3", "in": "hall_roof", "seq": 3, "who": "john", "when": "john_is=town", "text": "Which way's shorter?", "from": "new"}
-{"id": "hall_roof.3.2", "in": "hall_roof", "seq": 3, "who": "john", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "hall_roof.3", "in": "hall_roof", "seq": 3, "who": "john", "when": "always", "text": "Which way's shorter?", "from": "new"}
 {"id": "hall_roof.4", "in": "hall_roof", "seq": 4, "who": "elizabeth", "when": "always", "text": "Through the trees is shorter. I can't see the ground in there, though, it's too dark.", "from": "new"}
-{"id": "hall_roof.5", "in": "hall_roof", "seq": 5, "who": "alice", "when": "john_is=town", "text": "Come down and eat this, Elizabeth. John can tie the next one.", "from": "new"}
-{"id": "hall_roof.5.2", "in": "hall_roof", "seq": 5, "who": "alice", "when": "always", "text": "Come down and eat this, Elizabeth. The roof can wait until you've finished.", "from": "new"}
+{"id": "hall_roof.5", "in": "hall_roof", "seq": 5, "who": "alice", "when": "always", "text": "Come down and eat this, Elizabeth. John can tie the next one.", "from": "new"}
 {"id": "hall_places.1", "in": "hall_places", "seq": 1, "who": "telling", "when": "always", "text": "The long table is in, though the roof isn't tied down yet. Mary is going round it, putting a bowl at every place.", "from": "new"}
 {"id": "hall_places.2", "in": "hall_places", "seq": 2, "who": "mary", "when": "always", "text": "Would you sit at the end there, by the door? I want to see if I can get past you with a full pot.", "from": "new"}
-{"id": "hall_places.3", "in": "hall_places", "seq": 3, "who": "martin", "when": "martin_is=town", "text": "Five down each side and one at each end. That's twelve.", "from": "new"}
-{"id": "hall_places.3.2", "in": "hall_places", "seq": 3, "who": "martin", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "hall_places.3", "in": "hall_places", "seq": 3, "who": "martin", "when": "always", "text": "Five down each side and one at each end. That's twelve.", "from": "new"}
 {"id": "hall_places.4", "in": "hall_places", "seq": 4, "who": "ivo", "when": "always", "text": "I've sat in all of them! I want the one next to my mother!", "from": "new"}
 {"id": "B14.1", "in": "B14", "seq": 1, "who": "telling", "when": "always", "text": "The hall has a roof and a door, and tonight everybody eats indoors. Twelve of you sit down at one long table. Lucy takes the seat that faces the door.", "from": "old:l_b14_1"}
 {"id": "B14.2", "in": "B14", "seq": 2, "who": "telling", "when": "o_sun=lamp & door_lamp=lit & !no_fat", "text": "The lamp you asked for is burning in the doorway, and people can see what's in their bowls.", "from": "new"}
@@ -151,9 +146,9 @@
 {"id": "o_sun_left.1", "in": "o_sun=left", "seq": 1, "who": "alice", "when": "always", "text": "Well. You were still thinking, so I got on and filled the cellar. There's a supper down there now for anybody who comes in late.", "from": "path"}
 {"id": "o_sun_out.1", "in": "o_sun>out", "seq": 1, "who": "alice", "when": "always", "text": "I've pinched it out. Mind the bench as you go past, all of you.", "from": "new"}
 {"id": "o_sun_lit.1", "in": "o_sun>lit", "seq": 1, "who": "alice", "when": "always", "text": "There. Come and sit on this side, where you can see what you're eating.", "from": "new"}
-{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that, once I can stand on this leg.", "from": "new"}
+{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that, once I'm mended.", "from": "new"}
 {"id": "o_deer_hunt.1.2", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "always", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that.", "from": "new"}
-{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I'll go on watching them, then, once I can stand on this leg. You can see the grass from here if you sit up.", "from": "new"}
+{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I'll go on watching them, then, once I'm mended. You can see the grass from here if you sit up.", "from": "new"}
 {"id": "o_deer_leave.1.2", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "always", "text": "I'll go on watching them, then. I sat by the stream yesterday without moving, and they came closer.", "from": "new"}
 {"id": "o_deer_to_hunt.1", "in": "o_deer>hunt", "seq": 1, "who": "john", "when": "always", "text": "Whoever goes should go before it's light, and come up on them from the stream.", "from": "new"}
 {"id": "o_deer_to_leave.1", "in": "o_deer>leave", "seq": 1, "who": "john", "when": "always", "text": "I'll put the spear back, then, and go on watching them.", "from": "new"}
@@ -169,8 +164,7 @@
 {"id": "hall_1", "in": "hall@1", "seq": 1, "who": "telling", "when": "always", "text": "Four corner posts are up on the open ground.", "from": "old:l_stage_hall_1"}
 {"id": "hall_2", "in": "hall@2", "seq": 1, "who": "telling", "when": "always", "text": "There's a row of stakes along the first wall of the hall.", "from": "old:l_stage_hall_2"}
 {"id": "hall_3", "in": "hall@3", "seq": 1, "who": "telling", "when": "always", "text": "Both long walls of the hall are in.", "from": "old:l_stage_hall_3"}
-{"id": "hall_4.2", "in": "hall@4", "seq": 1, "who": "telling", "when": "seen:T7", "text": "The two ends of the hall are filled in, and the wind doesn't come through any more. The three singers have carried their blankets inside.", "from": "old:l_stage_hall_4"}
-{"id": "hall_4", "in": "hall@4", "seq": 1, "who": "telling", "when": "always", "text": "The two ends of the hall are filled in, and the wind doesn't come through any more.", "from": "old:l_stage_hall_4"}
+{"id": "hall_4.2", "in": "hall@4", "seq": 1, "who": "telling", "when": "always", "text": "The two ends of the hall are filled in, and the wind doesn't come through any more. The three singers have carried their blankets inside.", "from": "old:l_stage_hall_4"}
 {"id": "hall_5", "in": "hall@5", "seq": 1, "who": "telling", "when": "always", "text": "The first roof beam drops into its notches.", "from": "old:l_stage_hall_5"}
 {"id": "hall_6", "in": "hall@6", "seq": 1, "who": "telling", "when": "always", "text": "The long beam is up along the top of the hall. There's a gap in the front for a door, and it wants hides.", "from": "old:l_stage_hall_6"}
 {"id": "hall_7", "in": "hall@7", "seq": 1, "who": "lucy", "when": "roof_way=steep", "text": "We've made it steep, like the others, so nobody has to go up there with a shovel.", "from": "new"}

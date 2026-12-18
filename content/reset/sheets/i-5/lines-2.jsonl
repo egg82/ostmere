@@ -101,8 +101,6 @@
 {"id": "return.i5.3.5", "in": "return", "seq": 3, "who": "mary", "when": "open:o_fat", "text": "That tub of bear fat's still sitting in the cold. Tell me whether we're eating it or burning it.", "from": "new"}
 {"id": "return.i5.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "player_is=hurt", "text": "Let me see that leg before you stand on it. The work's gone on without you, and it can go on a bit longer.", "from": "new"}
 {"id": "return.i5.3.7", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:hall_paced", "text": "I've been pacing out some of the open ground. Come and see it when you've eaten.", "from": "new"}
-{"id": "return.i5.3.8.2", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B14 & stores_full & !no_meal", "text": "That's twelve at one table every night, and there's been food left in the pot.", "from": "new"}
-{"id": "return.i5.3.8", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B14", "text": "That's twelve at one table every night, and the pot only just gets round.", "from": "new"}
 {"id": "return.i5.3.9", "in": "return", "seq": 3, "who": "lucy", "when": "done:hall & done:hall_door", "text": "There's a hall out there with a door on it. We've put off the first supper in it until you were here.", "from": "new"}
 {"id": "return.i5.3.10", "in": "return", "seq": 3, "who": "lucy", "when": "done:hall", "text": "The hall's up, but there's only a hole where the door goes. That wants {p} pelts.", "from": "new", "fills": {"p": "input:hall_door.pelts"}}
 {"id": "return.i5.3.11", "in": "return", "seq": 3, "who": "john", "when": "open:o_deer & john_is=town", "text": "The deer are still there. I've been counting them for you.", "from": "new"}
