@@ -340,6 +340,10 @@ a set; relations are set by V-6's sheet. The women's table is nearly spent and t
 Arthur by ruling: she is near only Barnard, who is never on screen. Output and script: `cast/draw-finale/` in the scratch
 tree (`draw-output.txt`).
 
+**L100. Three dead the widowers name (`cast/draw-ii3/`, seed 20261218, method of L99).** Oliver's wife is Isolda, Ulric's wife is Tabitha, and the
+neighbour Ambrose names at I12 is Fulk. Ulric's one word at the fire on a Drift's first day is "Tabitha". Ambrose's wife stays unnamed until Act IV.
+Both old tables were spent, so the draw used a new list of English names in use before 1600. Bennet was passed over by ear.
+
 ## Disagreements
 1. Baldwin at B28. act-2 Cast needs: "On a push his wrist is hurt, and his notches are shallow from then on", his reason "The
    day you came back, I asked you a thing and you couldn't tell me. I'd like to go down and look for myself.", hurts table

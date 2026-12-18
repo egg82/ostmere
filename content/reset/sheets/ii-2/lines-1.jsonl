@@ -184,6 +184,11 @@
 {"id": "smoke.10", "in": "smoke", "seq": 10, "who": "marian", "when": "post_begun", "text": "Nicholas has seen your stakes going by. Put them here, and you'd have a fire that's already lit. I'd take one basket of charcoal in three.", "from": "new"}
 {"id": "smoke.10.2", "in": "smoke", "seq": 10, "who": "marian", "when": "always", "text": "If you people ever want to build out here, there's a fire lit already. I'd take one basket of charcoal in three.", "from": "new"}
 {"id": "smoke.11", "in": "smoke", "seq": 11, "who": "telling", "when": "always", "text": "Elizabeth asks if they'd like to come in for supper. The woman says that the fire can't be left. Her name is Marian, and the young man is her son, Nicholas. She gives you a piece of charcoal to take home.", "from": "new"}
+{"id": "charcoal.1", "in": "charcoal", "seq": 1, "who": "telling", "when": "always", "text": "You've put the piece of charcoal on the table. Ivo taps it with his spoon, and it rings like a cup.", "from": "new"}
+{"id": "charcoal.2", "in": "charcoal", "seq": 2, "who": "martin", "when": "always", "text": "That's good stuff. One piece that size burns as long as two logs. Where did you get it?", "from": "new"}
+{"id": "charcoal.3", "in": "charcoal", "seq": 3, "who": "elizabeth", "when": "always", "text": "From a woman who won't leave her fire, and a boy who can't talk quietly.", "from": "new"}
+{"id": "charcoal.4", "in": "charcoal", "seq": 4, "who": "ivo", "when": "always", "text": "GOOD MORNING!", "from": "new"}
+{"id": "charcoal.5", "in": "charcoal", "seq": 5, "who": "mary", "when": "always", "text": "Not at the table, Ivo. Would somebody put that on the fire, and we'll see how long it lasts?", "from": "new"}
 {"id": "shout.1", "in": "shout", "seq": 1, "who": "telling", "when": "always", "text": "Everybody is at supper. Somebody shouts from outside, so loudly that Lucy gets up to see if they're in the yard. They aren't. They're over at the edge of the trees.", "from": "new"}
 {"id": "shout.2", "in": "shout", "seq": 2, "who": "nicholas", "when": "always", "text": "Mother says, are you building anything in these woods or not!", "from": "path"}
 {"id": "shout.3", "in": "shout", "seq": 3, "who": "lucy", "when": "always", "text": "There are people out there? Who's got their boots on?", "from": "new"}

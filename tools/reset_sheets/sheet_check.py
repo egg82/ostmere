@@ -154,6 +154,11 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         if not isinstance(card["who"], str):
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
+        inputs: Record | list[Record] = card["inputs"]
+        listed: list[Record] = inputs if isinstance(inputs, list) else [{"when": "always"}]
+        yield from (f"card {card['id']}: {w}" for i in listed for w in names.wrong(i["when"]))
+        if listed[-1]["when"] != "always":
+            yield f"card {card['id']}: no inputs that always fit"
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
         for o in card.get("outcomes", []):

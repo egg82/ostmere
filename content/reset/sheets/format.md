@@ -74,6 +74,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 - `in` is where a line plays: a beat (`K1`), a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
   (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
+- All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
   `when: always`, or `"silent": true` where nothing need be said.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
@@ -122,11 +123,13 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - A build puts up about one stage every twelve hours, and its card shows what each stage takes, so the order is a bet the player can
   see.
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
-  inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
+  inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
+  first that holds is used and the last is `always`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
-  `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`.
+  `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
+  as many of them as there are slots, the first named first.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.

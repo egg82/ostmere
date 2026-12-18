@@ -75,8 +75,10 @@ class Table(Page):
         return [c for c in self.every("play") if not self.run.value("done", c["id"]) and holds(c["when"], self.run)]
 
     def work(self, order: list[str], hours: float) -> None:
-        """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours."""
-        rank = {c: n for n, c in enumerate(order)}
+        """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours.
+
+        Whoever was sent on a job has gone, so those jobs come first, named in the order or not."""
+        rank = {c: n for n, c in enumerate([*self.run.sent, *(c for c in order if c not in self.run.sent)])}
         for card in sorted((c for c in self.cards() if c["id"] in rank), key=lambda c: rank[c["id"]]):
             if self.waits(card):
                 continue
@@ -109,7 +111,7 @@ class Table(Page):
             self.built.append(card["id"])
             if not isinstance(card["who"], str):
                 party: Record = card["who"]
-                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)])
+                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)][:party["slots"]])
             if card.get("outcomes"):
                 self.outcome(card)
             for mark in card.get("marks", []):
@@ -131,14 +133,12 @@ class Table(Page):
         here = f"card:{card['id']}@{self.run.stages.get(card['id'], 0)}"
         return any(b["lands"] == here and b["id"] not in self.run.seen for b in self.every("beats"))
 
-    @staticmethod
-    def cost(card: Record) -> float:
-        return card["work_hh"] + sum(card["inputs"].values()) / GATHER
+    def cost(self, card: Record) -> float:
+        return card["work_hh"] + sum(self.inputs(card).values()) / GATHER
 
     def supplied(self, card: Record) -> bool:
         """Carry what stones there are to the build's own pile. False while it still waits for more."""
-        inputs: dict[str, int] = card["inputs"]
-        owed = self.run.owed.get(card["id"], inputs.get("stones", 0))
+        owed = self.run.owed.get(card["id"], self.inputs(card).get("stones", 0))
         self.run.owed[card["id"]] = owed - self.take(owed)
         return self.run.owed[card["id"]] == 0
 
@@ -277,7 +277,7 @@ class Table(Page):
             label, *rest = self.slot("card:" + card["id"])
             stage, owed = self.run.stages.get(card["id"], 0), self.run.owed.get(card["id"], 0)
             done = f" ({stage} of {card['stages']} done)" if (card["stages"] or 1) > 1 else ""
-            takes = ", ".join(f"{n} {item.replace('_', ' ')}" for item, n in card["inputs"].items())
+            takes = ", ".join(f"{n} {item.replace('_', ' ')}" for item, n in self.inputs(card).items())
             short = (f" Each stage takes {takes}." if takes else "") + (f" Waiting for {owed} more stones." if owed else "")
             says = " ".join(self.words(x) for x in rest) + short + self.risk(card)
             self.page.append(f"CARD  {card['id']}: {self.words(label)}{done}. {says}")
