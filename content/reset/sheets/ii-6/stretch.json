@@ -1,0 +1,11 @@
+{
+  "id": "ii-6",
+  "title": "From the larder door to the map on the wall (B23 to B24)",
+  "opens": "seen:Y8",
+  "ends": "seen:B24",
+  "hands_per_visit": 141,
+  "hands_source": "math/act-2.md People: 24 adults besides the player, less one sick or tending, less three on the roofs, which have no card: 20, and the player, at 6.7 a person-visit (ii-4's figure) is 141. proposed by the sheet writer, worked out by nobody beyond that",
+  "limit": "The larder's door no longer keeps anything out, so food needs a new place. The line has two far ends, the post and the house, and wants the same walkers for both. The frost burns twice the wood, and the ash pile is asked for three times.",
+  "tinker": "What the larder is rebuilt as, where a ward goes, which of three uses gets the ash first, and whether the house or the line is loaded first.",
+  "starts_with": "The morning the larder's bar was found leaning by the door. The Clear may not have come yet, and the hall may still be down."
+}

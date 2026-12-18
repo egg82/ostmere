@@ -1,0 +1,62 @@
+1. Ruled (design session 12): three cards with one name (cat_hunt_1 to 3) and cat_alone once, as written. The real game lets both hunts, the mourner's and the rut's, be tried every night, and their `source` says so.
+   Each hunt has its own words on screen for the night and the result. Smallest change: a card may have `again`, a condition that starts it afresh with nobody sent. hunt_rut wants it too: the ruling keeps that hunt on the board until the Clear turns, and here it is tried once.
+2. Closed: o_ward opens only with 40 pale ash in the store (the flag is ash_forty, because i-3 already has an ash_short that means something else), so `left` can always pay.
+3. Closed: format.md lets a `takes` say "half", with `leaves` for what is always left; F3 says it so.
+4. Closed: cart_size is no longer a state. It is a setting of the real game's, as the standing orders are: two screen lines (screen.jsonl, cart_sizes) and its three rates, which read nothing.
+5. FORMAT: a card that only shows something (the ash page: mortar, ward and beds beside what is in the store) has no file. Written on ash_late_beds and lay_* (three lines). daub_post wants the same three. With no new beds it names two jobs and not three.
+6. FORMAT: a greyed name nobody can ever pick needs an answer that never opens. o_scav's `third` is that, and its reply line can never play.
+7. The play tool can't slow a stage, so load_house goes up one load a visit on both answers. r_load_house and r_load_line hold the real pace.
+8. Covers are what every town has from Act I unless it chose otherwise (frost_now has no "nothing"). So the new beds lose three in ten only where the pelts have run out. Otherwise the ash saves pelts or the player's day (r_frost_covers, r_frost_stones, r_frost_hand). Proposed: keep, and the card says which it saves.
+9. Two people at least on the hunt, and a player who goes alone can be killed. Both hold only as two cards: cat_hunt_* take two or three, cat_alone takes the player. Proposed: the board shows them as one job.
+10. One in five that somebody is hurt is taken as one in five of all tries, not of the failed ones: 45 killed, 35 away, 20 hurt. Once somebody has been hurt, nobody else is in this stretch, and those 20 go to getting away.
+11. Closed: nobody is put to bed by a cat. The hurt is a torn arm, two days with one hand (hunter_down, r_hurt_hunter), and nobody's own state changes. hunt_hurt still names who, and whoever it is stays out of the hunts and walks for those two days.
+12. The four pelts are r_far_packs' two packs, and the 12 hair of an early jump or a spear is those and r_jump_5's two. They are this season's, not more on top. At seven wolves r_jump_7 gives one pelt, too little for a second ward, so it stays at 8 hair.
+13. r_gate_free already gives back the people from the gate fight. r_ward_gate's one person is the last watcher for lone wolves. Proposed: keep both.
+14. ash_to=beds feeds the old beds by itself (S22). Proposed: the beds sown since the last Clear are only fed by ash_late_beds, or the card would be paid twice.
+15. A larder kind once finished can't be gone back to here, because a card is done once. The ruling's "at the new one's full price" should let it.
+16. New and not in the path: bar_tied, between Y8 and F3, which stays. house_ready is gone: the made-ready room is in the last load's stage line and in B24's picture.
+17. Closed: the stretch ends at seen:B24. o_lit hangs over into II-7, whose first scene waits a day after B24.
+18. A player who answers late can meet three new questions on one visit, in about 1 play of 20. o_half or an older question is then still waiting. Proposed: keep.
+19. No hours were given for longer walks round the bulls (6), for sleep lost over the moths (3), for waking the hearth (48) or waking it again (a whole day of the player's). All are the sheet writer's, worked out by nobody.
+20. Done: larder_burned is declared in i-6's states, and i-6's r_ash_larder and r_ash_larder_keep and ii-5's r_larder_one, r_larder_half, r_half_film and r_worth_larder_* stop on it (`& !larder_burned`), as do ii-1's chatter.704.2 and ii-3's chatter.907. r_burned_film, r_covers_worth, r_larder_off and r_ash_store are what takes their place.
+21. ward_post undoes ii-5's r_lone_5. r_dust_night must also read swarm_way!=drop in the next Drift. The steep hall, the filter and the second guards are untouched.
+22. Handed on to Act III: the cats dig at the dug store's air shaft a season later. Handed on to II-7: the other sheets of the map, carts stopping the night at the house, and a guard on that road.
+23. The antlers go up against the wood store, under a hide, when no hall stands (rut_went=killed & !hall_up).
+24. Humphrey's settled line about the full clamp (path II-4, Systems) is the daily writer's here, once, after he has been named in sung_away.
+25. Where the ruling says `ash_short`, the flag here is ash_forty and it is true when there are 40 or more. i-3's ash_short is fewer than ten of the player's own, and the same id can't mean both.
+26. o_ward opens with 40 ash in the store, but the ash can be spent (mortar, beds) in the day before `left`. Then left cannot pay. The real game decides what that does.
+27. With every question answered, the third load landed a visit late and that visit had no scene.
+   Ruled (design session 13): first_iron comes the visit after rut, or with the third load, whichever is first. The iron is found while the second load is being put in.
+28. A player hurt alone at the hunt is off their feet for two days, and nothing new can play while they are.
+   Ruled: stands. They chose to go alone, the daily lines carry it, and one of them is somebody sitting by the bed.
+29. Why was a lamp alight in the larder? Written: Mary has left one lit there every night since the bar was found off (bar_tied, larder_after). Nobody is blamed.
+   Ruled: yes, as written.
+30. How does the town learn what a wolf-ward does? Written in pelts_in: the player lays a few hairs on pale ash, and the pelts slide back from it. New, not in the path.
+   Ruled: yes, as written.
+31. The cat's hair on the larder is laid with heat and no ash, and nobody is shown testing it. Proposed: the card's word is enough.
+   Ruled: yes. The larder_ward card says why it needs no ash.
+32. Who brought in the farther packs' pelts? Written: two packs came at Baldwin and Nest over the ridge, and they killed two or three out of each.
+   Ruled: yes: one on the way out and one on the way home.
+33. A settled line needs Martin for o_larder=left. If he's in bed, the telling says that Richard nailed the door.
+   Ruled: yes.
+34. ii-5's cut_caps and caps_known are about fresh caps. In the Clear they are dried, so Edith soaks them first. Proposed: those lines stand.
+   Ruled: those lines stand.
+35. Why does nobody light the house's hearth before wake_stone, with a stack of wood beside it? Written: wood goes out as soon as it's put on that stone (load_house@1, card_wake_stone), and burns after B24.
+   Proposed: yes, as written. New, not in the path, and nobody says why.
+   Ruled: yes, as written.
+36. post_frost, rut, swarm_cellar, first_iron and bulls all have the player standing there, so each now waits for player_is=town, as sung_away does. Davy is in bulls' `who`, for the one line of his where he lives at the post.
+   Proposed: keep.
+   Ruled: keep.
+37. The picture for B24 has bedding in the big room, and the ruling puts it upstairs. Written: rolls of it go upstairs with the third load, and some is along the wall downstairs by the fourth.
+   Proposed: both.
+   Ruled: both.
+38. "For each one killed, the next hunt is less likely" could never matter: a kill sets cat_hair, and that ends the hunts for the season. The sentence is cut from the three cat_hunt cards (cat_alone never had it) and r_hunt_less is gone.
+   Ruled (design session 15): cut.
+39. The player can go alone to wake_stone in the real game. Here it waits for the player and the town never sends anybody unasked, as walk_steam does.
+   Ruled: yes.
+40. When the house's charwood runs out, its fire goes out as the path says (GA10). The flag is charwood_out, which the real game sets; screen.1404 sets lit_way to dark and says so. Lighting it again takes the player's heat, as o_lit's change card says.
+   Ruled: yes.
+41. Six earlier states named this sheet as a reader and nothing here reads them: o_barley, barley_way, hair_known, book_opened, richard_twice, raid_took.
+   Ruled (design session 16): off the list. The frost treats the barley as any other new bed, and the rest change nothing here.
+42. A settled line was changed: o_rut_left.1 said "you should have seen the size of them!", and o_rut opens only after rut, where the player was standing there. It now says that neither of them would shift, and so does the path file.
+   Ruled (design session 16): changed, as written.
