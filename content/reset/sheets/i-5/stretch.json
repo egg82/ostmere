@@ -1,0 +1,11 @@
+{
+  "id": "i-5",
+  "title": "From the cellar to the first supper (B12 to B14)",
+  "opens": "seen:B12 | (seen:DI3 & days:B11>=2)",
+  "ends": "seen:B14",
+  "hands_per_visit": 58,
+  "hands_source": "math/act-1.md section 0: 4.8 free hand-hours an hour, 12 h between visits",
+  "limit": "Pelts, then meals. The hall's hides, the bed covers and the new covers after each hard frost want more than the snares bring in. At B14 everybody sees how far one pot goes.",
+  "tinker": "Which of the hall, the beds, the covers and the deer gets the hands first, and where three new people work until the Still.",
+  "starts_with": "The end of I-4, with the cellar found or still being dug. The Clear turns at B13, after DI1 and DI3."
+}
