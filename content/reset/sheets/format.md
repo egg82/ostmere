@@ -82,13 +82,14 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `screen` | each once, as a note on screen |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
-For `goal`, `return` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. The same
+For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
+`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
 goes for a person's records in `people.jsonl`. Chatter and journal lines from earlier stretches can still play.
 
 ## Offers
 
 - An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
-  `when`, with `grey` naming the line shown while it can't be picked.
+  `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
 - `told` is the line that says something follows (S23). It never says what.
@@ -104,7 +105,8 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
-- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it.
+- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
+  or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
 - Sizes are starting sizes. `source` names the file each came from.

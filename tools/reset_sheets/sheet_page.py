@@ -6,9 +6,6 @@ from collections.abc import Iterator
 from sheet_model import Record, Run, Sheet
 from sheet_words import holds, picked, spoken
 
-LATEST = ("goal", "return")
-"""Slots, with `built:`, that a later stretch takes over from an earlier one as soon as it has a line for them."""
-
 
 class Page:
     """Every sheet's records for one run, and the page being written for this visit."""
@@ -25,10 +22,25 @@ class Page:
             yield from sheet[kind]
 
     def slot(self, where: str) -> list[Record]:
-        if where in LATEST or where.startswith("built:"):
+        if where == "return":
+            return self.coming_home()
+        if where == "goal" or where.startswith("built:"):
             mine = ([x for x in s["lines"] if x["in"] == where] for s in reversed(self.sheets))
             return picked(next((x for x in mine if x), list[Record]()), self.run)
         return picked((x for x in self.every("lines") if x["in"] == where), self.run)
+
+    def coming_home(self) -> list[Record]:
+        """The coming-home scene. A later stretch takes over only the `seq` it has lines for, so the openers carry on."""
+        latest: dict[int, list[Record]] = {}
+        for sheet in self.sheets:
+            mine = [x for x in sheet["lines"] if x["in"] == "return"]
+            latest |= {n: [x for x in mine if x["seq"] == n] for n in {x["seq"] for x in mine}}
+        return picked((x for lines in latest.values() for x in lines), self.run)
+
+    def odds(self, outcome: Record) -> float:
+        """An outcome's odds now: one number, or the first of a list whose `when` holds."""
+        odds: float | list[Record] = outcome["odds"]
+        return next(o["odds"] for o in odds if holds(o["when"], self.run)) if isinstance(odds, list) else odds
 
     def words(self, line: Record) -> str:
         text = line["text"]
@@ -84,5 +96,5 @@ class Page:
             return out
         if not holds(card.get("odds_known", "always"), self.run):
             return out + " Nobody knows the odds."
-        whole = sum(o["odds"] for o in outcomes)
-        return out + " Odds: " + ", ".join(f"{o['id'].replace('_', ' ')} {round(100 * o['odds'] / whole)}%" for o in outcomes) + "."
+        whole = sum(self.odds(o) for o in outcomes)
+        return out + " Odds: " + ", ".join(f"{o['id'].replace('_', ' ')} {round(100 * self.odds(o) / whole)}%" for o in outcomes) + "."

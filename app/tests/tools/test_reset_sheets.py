@@ -52,6 +52,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
     "an outcome with nothing to roll": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": None, "sets": {}}]), "no odds to roll"),
+    "odds that can run out": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": [{"when": "seen:K1", "odds": 1}], "sets": {}}]),
+                              "no odds that always fit"),
     "odds known from nowhere": (lambda s: s["play"][0].update(odds_known="seen:K99"), "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
@@ -184,6 +186,25 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
     assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "%" not in page
     run.seen.append("K1")
     assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
+
+
+def test_odds_can_follow_the_story() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(outcomes=[{"id": "won", "odds": [{"when": "seen:K1", "odds": 9}, {"when": "always", "odds": 1}], "sets": {}},
+                                      {"id": "lost", "odds": 1, "sets": {}}])
+    run = Run()
+    assert "won 50%, lost 50%" in play(run, [], sheets=[sheet])
+    run.seen.append("K1")
+    assert "won 90%, lost 10%" in play(run, [], sheets=[sheet])
+
+
+def test_a_later_stretch_replaces_only_the_coming_home_lines_it_writes() -> None:
+    later = copy.deepcopy(SHEETS[0])
+    later.id, later.head = "i-2", {**later.head, "opens": "always"}
+    waiting = {**line(later, "goal.1"), "id": "later_wait", "in": "return", "seq": 3, "when": "always", "text": "The fog is in."}
+    later.records = {k: [] for k in later.records} | {"lines": [waiting]}
+    page = play(Run(), [], away=5, sheets=[*SHEETS, later])
+    assert "worked five days" in page and "The fog is in." in page and "walk round the outside" not in page
 
 
 def test_a_later_stretch_takes_over_the_goal() -> None:

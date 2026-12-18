@@ -106,9 +106,9 @@ class Table(Page):
                 self.outcome(card)
 
     def outcome(self, card: Record) -> None:
-        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(o["odds"] for o in card["outcomes"]))
+        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(self.odds(o) for o in card["outcomes"]))
         for o in card["outcomes"]:
-            roll -= o["odds"]
+            roll -= self.odds(o)
             if roll <= 0 or o is card["outcomes"][-1]:
                 self.run.put(o["sets"])
                 self.say(f"{card['id']}={o['id']}")

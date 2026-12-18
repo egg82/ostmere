@@ -139,8 +139,10 @@
 {"id": "btn_stay_no", "in": "card:o_stay.no", "seq": 1, "who": "telling", "when": "always", "text": "No", "from": "new"}
 {"id": "card_stay_no", "in": "card:o_stay.no", "seq": 2, "who": "telling", "when": "always", "text": "Tell Martin he can't stay.", "from": "new"}
 {"id": "btn_move_fire", "in": "card:o_stay.fire", "seq": 1, "who": "telling", "when": "always", "text": "Move Martin in to the fire", "from": "new"}
-{"id": "card_move_fire", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "martin_sleeps=bay", "text": "He stops looking out for wolves at night. He helps with the hearth until it's finished. The poles he's used stay where they are.", "from": "new"}
-{"id": "card_move_fire.2", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "always", "text": "He helps with the hearth until it's finished.", "from": "new"}
+{"id": "card_move_fire", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "martin_sleeps=bay & !done:clay_hearth", "text": "He stops looking out for wolves at night. He helps with the hearth until it's finished. The poles he's used stay where they are.", "from": "new"}
+{"id": "card_move_fire.2", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "!done:clay_hearth", "text": "He helps with the hearth until it's finished.", "from": "new"}
+{"id": "card_move_fire.3", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "martin_sleeps=bay", "text": "He stops looking out for wolves at night. The poles he's used stay where they are.", "from": "new"}
+{"id": "card_move_fire.4", "in": "card:o_stay.fire", "seq": 2, "who": "telling", "when": "always", "text": "He sleeps in the warm, and his work in the day doesn't change.", "from": "new"}
 {"id": "btn_move_bay", "in": "card:o_stay.move", "seq": 1, "who": "telling", "when": "always", "text": "Move Martin out to a bay by the gap", "from": "new"}
 {"id": "card_move_bay", "in": "card:o_stay.move", "seq": 2, "who": "telling", "when": "done:bay", "text": "His bay is still there. He looks out for wolves at night, and he stops helping with the hearth.", "from": "new"}
 {"id": "card_move_bay.2", "in": "card:o_stay.move", "seq": 2, "who": "telling", "when": "always", "text": "He builds a low roof there first, with {n} poles. Then he looks out for wolves at night.", "from": "new", "fills": {"n": "input:bay.poles"}}
