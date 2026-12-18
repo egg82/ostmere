@@ -1,0 +1,16 @@
+{"id": "player_is", "kind": "choice", "values": ["town", "road", "hurt"], "start": "town", "about": "Where the player is. hurt: knocked down and laid up for a day."}
+{"id": "mary_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Mary is."}
+{"id": "edward_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Edward is."}
+{"id": "o_fog", "kind": "choice", "values": ["cover", "hand", "left"], "about": "The first answer to wet wood in the fog. Nobody is asked if the roof was already up."}
+{"id": "fog_way", "kind": "choice", "values": ["cover", "hand", "none"], "about": "What is done about the drying wood now. none: Lucy turns the worst of it by her own fire."}
+{"id": "o_mary", "kind": "choice", "values": ["stone", "stream", "left"], "about": "The first answer to where Mary may dig. It never changes after that.", "read_later": ["i-5", "ii-1"]}
+{"id": "mary_digs", "kind": "choice", "values": ["stone", "stream"], "about": "Where Mary is digging now. This is where the seed goes."}
+{"id": "mary_moved", "kind": "flag", "about": "Mary has been sent to dig in the other place. The first beds stay dug. It happens once at most."}
+{"id": "seed_sown", "kind": "flag", "about": "Mary has sown her seed, so her ground can't be moved. I-5 sets it."}
+{"id": "o_edward", "kind": "choice", "values": ["fire", "cord", "left"], "about": "The first answer to Edward's sitting work. It never changes after that.", "read_later": ["i-3"]}
+{"id": "edward_work", "kind": "choice", "values": ["fire", "cord", "both"], "about": "Edward's work now. both: he does each badly, and neither gain comes."}
+{"id": "o_pelt", "kind": "choice", "values": ["ground", "cot", "left"], "about": "Where the pelt went. left: Mary gave it to Edward. It can't be changed.", "read_later": ["i-5"]}
+{"id": "spear_iron", "kind": "choice", "values": ["blade", "spike"], "about": "What the spear's head is made from: the ploughshare, or Edward's splicing spike if nobody walked to the field (GA5).", "read_later": ["i-3"]}
+{"id": "hunt_went", "kind": "choice", "values": ["won", "got_away", "knocked_down"], "about": "How hunt_wolf ended, if anyone went. won: the starving wolf is dead and the pack is one fewer (GA35).", "read_later": ["i-3"]}
+{"id": "stand_went", "kind": "choice", "values": ["wolf_killed", "driven_off", "knocked_down"], "about": "How the fight at B7 ended. The rack is stripped whichever it was.", "read_later": ["i-3"]}
+{"id": "wood_out", "kind": "flag", "odd": true, "about": "There is no dry wood. The smoking rack stops first, then the fire at the gap, then the hearth. The camp fire goes last."}

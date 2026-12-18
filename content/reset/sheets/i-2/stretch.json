@@ -1,0 +1,11 @@
+{
+  "id": "i-2",
+  "title": "From the glow to the wolves at the edge (B5 to B7)",
+  "opens": "seen:B5",
+  "ends": "seen:B7",
+  "hands_per_visit": 27,
+  "hands_source": "math/act-1.md section 0: 2.3 free hand-hours an hour, 12 h between visits",
+  "limit": "Dry wood. Fog halves the drying wall from 6 an hour to 3, and the fires and the smoking rack burn 5. The player's hand on the stone makes 12 a hand-hour and costs their share. B7 then moves the limit to smoked meat.",
+  "tinker": "How much of the player's day goes on the stone, who hangs meat, and whether pelts cover the wood.",
+  "starts_with": "The end of I-1, with 36 dry wood in store, so the fire dies because B6 says so and not because the player slept (math/act-1.md I-2)."
+}
