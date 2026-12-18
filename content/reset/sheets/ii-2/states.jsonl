@@ -1,6 +1,6 @@
 {"id": "marian_is", "kind": "choice", "values": ["unmet", "patch", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Marian is. patch: she has been met and is at her own fire in the Ashwood."}
 {"id": "nicholas_is", "kind": "choice", "values": ["unmet", "patch", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nicholas is. patch: as marian_is."}
-{"id": "met_by", "kind": "choice", "values": ["smoke", "shout"], "about": "How the town met Marian and Nicholas. smoke: somebody followed the smoke to their patch. shout: nobody had gone, so Nicholas came to the trunk line.", "read_later": ["ii-3", "ii-4"]}
+{"id": "met_by", "kind": "choice", "values": ["smoke", "shout"], "about": "How the town met Marian and Nicholas. smoke: somebody followed the smoke to their patch. shout: nobody had gone, so Nicholas came to the trunk line.", "read_later": ["ii-4"]}
 {"id": "o_site", "kind": "choice", "values": ["road", "elk", "patch"], "about": "The first answer to where the Ashwood post goes. Never left."}
 {"id": "site", "kind": "choice", "values": ["road", "elk", "patch"], "about": "Where the post is being built now.", "read_later": ["ii-3", "ii-4", "the-close"]}
 {"id": "post_begun", "kind": "flag", "rule": [{"when": "stage:post_road>=1 | stage:post_elk>=1 | stage:post_patch>=1", "value": true}], "about": "At least one load of stones and stakes is at a site."}
@@ -16,13 +16,13 @@
 {"id": "edith_hauls", "kind": "flag", "rule": [{"when": "(site=road & !done:post_road & sent:post_road=edith | site=elk & !done:post_elk & sent:post_elk=edith | site=patch & !done:post_patch & sent:post_patch=edith) & edith_is=town & !edith_cant", "value": true}], "about": "As player_hauls, for Edith."}
 {"id": "o_first_cart", "kind": "choice", "values": ["yes", "no", "left"], "about": "Whether the player promised to take the post its first cart of food.", "read_later": ["ii-4"]}
 {"id": "o_cache", "kind": "choice", "values": ["ring", "carry", "left"], "about": "The first answer to a store at the trunk line. left: they carry everything."}
-{"id": "cache_way", "kind": "choice", "values": ["ring", "carry"], "about": "What the town does now: keep a ringed cache at the trunk line, or carry full packs.", "read_later": ["ii-3", "ii-4"]}
+{"id": "cache_way", "kind": "choice", "values": ["ring", "carry"], "about": "What the town does now: keep a ringed cache at the trunk line, or carry full packs.", "read_later": ["ii-4"]}
 {"id": "o_book_2", "kind": "choice", "values": ["give", "no", "left"], "about": "The second asking about Sorrel's book. left counts as a no."}
 {"id": "o_book_3", "kind": "choice", "values": ["give", "no", "left"], "about": "The third asking. After a no or left, nobody asks again (GA46)."}
-{"id": "book_made", "kind": "flag", "rule": [{"when": "o_book=give | o_book_3=no | o_book_3=left", "value": true}], "about": "Edward has sewn the book. If o_book isn't give, it lies on the spoon shelf with no name on it.", "read_later": ["ii-3", "the-close"]}
+{"id": "book_made", "kind": "flag", "rule": [{"when": "o_book=give | o_book_3=no | o_book_3=left", "value": true}], "about": "Edward has sewn the book. If o_book isn't give, it lies on the spoon shelf with no name on it.", "read_later": ["the-close"]}
 {"id": "o_stone", "kind": "choice", "values": ["true", "stone", "left"], "about": "The first answer about Ivo's stone. true: let it find things. stone: tell him it's only a stone. left: Mary collects the things each morning.", "read_later": ["ii-7", "iii-7", "the-close"]}
 {"id": "stone_way", "kind": "choice", "values": ["true", "stone", "left"], "about": "What the flat stone is now. With true, after four mornings it is where the town leaves anything lent or lost.", "read_later": ["ii-7", "iii-7", "the-close"]}
-{"id": "o_boar", "kind": "choice", "values": ["now", "wait", "left"], "about": "When to go after the boar (A39). left: they wait.", "read_later": ["ii-3"]}
+{"id": "o_boar", "kind": "choice", "values": ["now", "wait", "left"], "about": "When to go after the boar (A39). left: they wait.", "read_later": []}
 {"id": "boar_went", "kind": "choice", "values": ["scattered", "player_hurt", "john_hurt", "martin_hurt"], "about": "How the told fight on the morning of SL33 came out. Never set if o_boar isn't now."}
 {"id": "boar_laid", "kind": "flag", "rule": [{"when": "(boar_went=player_hurt | boar_went=john_hurt | boar_went=martin_hurt) & !seen:up_boar", "value": true}], "about": "Somebody is laid up from the told fight. No hunt goes out and the fog scene waits until they are up."}
 {"id": "boar_many", "kind": "flag", "rule": [{"when": "post_up & boar_went!=scattered", "value": true}], "about": "The sounder has grown round the post's warm ground and food. A won fight on the first morning stops this."}
@@ -30,7 +30,7 @@
 {"id": "fog_long", "kind": "flag", "about": "The player took more than a day to answer in the fog, and John wasn't there to say so. He says it at the gate."}
 {"id": "hunt_picks", "kind": "choice", "values": ["two", "one", "none"], "rule": [{"when": "!party:hunt_boar>=1", "value": "none"}, {"when": "party:hunt_boar>=2 & !sent:hunt_boar=edith & (!sent:hunt_boar=martin | spear_with=martin)", "value": "two"}, {"when": "sent:hunt_boar=john | sent:hunt_boar=elizabeth | sent:hunt_boar=martin & spear_with=martin", "value": "one"}, {"when": "always", "value": "none"}], "about": "How many of the player's two companions make the hunt's odds better: John, Elizabeth, and Martin if he has the spear."}
 {"id": "boar_hunt_went", "kind": "choice", "values": ["brought_down", "got_away"], "about": "Whether the hunt had killed a boar before the fog closed in. The kill is lost on every answer."}
-{"id": "fog_at", "kind": "choice", "values": ["hunt", "stakes", "trunk"], "about": "Where B20 comes. hunt: on the hunt. stakes: at the post's stakes. trunk: at the near trunk line.", "read_later": ["ii-3", "the-close"]}
+{"id": "fog_at", "kind": "choice", "values": ["hunt", "stakes", "trunk"], "about": "Where B20 comes. hunt: on the hunt. stakes: at the post's stakes. trunk: at the near trunk line.", "read_later": ["the-close"]}
 {"id": "john_there", "kind": "flag", "rule": [{"when": "fog_at=stakes | fog_at=trunk | done:hunt_boar & sent:hunt_boar=john", "value": true}], "about": "John was with the player in the fog."}
 {"id": "martin_there", "kind": "flag", "rule": [{"when": "done:hunt_boar & sent:hunt_boar=martin", "value": true}], "about": "Martin was with the player in the fog."}
 {"id": "elizabeth_there", "kind": "flag", "rule": [{"when": "fog_at=stakes | done:hunt_boar & sent:hunt_boar=elizabeth", "value": true}], "about": "Elizabeth was with the player in the fog."}

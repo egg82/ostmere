@@ -39,10 +39,10 @@
 {"id": "stand_listed", "kind": "flag", "rule": [{"when": "!done:ring_cache | boar_gone | stand_fail | sent:last_stand=player | sent:last_stand=martin | sent:last_stand=elizabeth | sent:last_stand=davy", "value": true}], "about": "The last tall trees are on Lucy's list: whenever the cache isn't, and once somebody has gone to them."}
 {"id": "stand_felled", "kind": "flag", "about": "The last tall trees of the near stand were felled before the wind came. The near stands are cut out either way.", "read_later": ["ii-4"]}
 {"id": "list_news", "kind": "flag", "rule": [{"when": "stakes_fail & !seen:stakes_again | cache_fail & !seen:cache_again | marks_fail & !seen:marks_again | stand_fail & !seen:stand_again | davy_out & !seen:davy_back | (stakes_fail=killed | cache_fail=killed | marks_fail=killed) & !seen:late_wake", "value": true}], "about": "Somebody has come home from the list and the town hasn't heard about it yet. The burning and the names wait for that."}
-{"id": "player_list_hurt", "kind": "flag", "about": "The player came home hurt from a job on the list. It happens to one person once."}
-{"id": "john_list_hurt", "kind": "flag", "about": "As player_list_hurt, for John."}
-{"id": "martin_list_hurt", "kind": "flag", "about": "As player_list_hurt, for Martin."}
-{"id": "elizabeth_list_hurt", "kind": "flag", "about": "As player_list_hurt, for Elizabeth."}
+{"id": "player_list_hurt", "kind": "choice", "values": ["stakes", "cache", "marks", "stand"], "about": "The player came home hurt from a job on the list, and which job it was. It happens to one person once, so the person's own getting up counts from that job's again-beat."}
+{"id": "john_list_hurt", "kind": "choice", "values": ["stakes", "cache", "marks"], "about": "As player_list_hurt, for John."}
+{"id": "martin_list_hurt", "kind": "choice", "values": ["stakes", "stand"], "about": "As player_list_hurt, for Martin."}
+{"id": "elizabeth_list_hurt", "kind": "choice", "values": ["cache", "marks", "stand"], "about": "As player_list_hurt, for Elizabeth."}
 {"id": "bed_late", "kind": "count", "start": 0, "about": "Days the hurt one's bedding waited on the list, two at most. Each keeps them off their feet a day longer."}
 {"id": "steam_marked", "kind": "flag", "about": "The steam on the hill is on the map. II-6 pays it.", "read_later": ["ii-6"]}
 {"id": "o_ring", "kind": "choice", "values": ["kneel", "outside", "left"], "about": "Whether the player knelt at the ring. Asked once ever. left: neither in nor out.", "read_later": ["ii-5", "ii-7", "the-close"]}

@@ -18,7 +18,7 @@
 {"id": "ate_martin", "kind": "flag", "about": "Martin ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
 {"id": "ate_edith", "kind": "flag", "about": "Edith ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
 {"id": "o_film", "kind": "choice", "values": ["wash", "air", "left"], "about": "The first answer to the ash on the meat. left: Mary has it washed."}
-{"id": "film_way", "kind": "choice", "values": ["wash", "air"], "about": "How the meat is kept clean now. It runs by itself every Still day.", "read_later": ["ii-2", "ii-3", "iii-1"]}
+{"id": "film_way", "kind": "choice", "values": ["wash", "air"], "about": "How the meat is kept clean now. It runs by itself every Still day.", "read_later": ["ii-2", "iii-1"]}
 {"id": "o_fish", "kind": "choice", "values": ["all", "some", "left"], "about": "The first answer about the fish. left: Edward fishes for the pot and puts the small ones back."}
 {"id": "fish_way", "kind": "choice", "values": ["all", "some"], "about": "How the pool is fished now. all, with done:fish_all, means the stream is empty for good.", "read_later": ["ii-3", "iii-1", "the-close"]}
 {"id": "o_fiddle", "kind": "choice", "values": ["racks", "walks", "no", "left"], "about": "The first answer to Walter and Edith. no is open only to a player who never said no to an arrival (GA6). no and left: she is at the racks next morning.", "read_later": ["ii-5", "the-close"]}

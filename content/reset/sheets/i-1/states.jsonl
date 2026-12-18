@@ -10,3 +10,4 @@
 {"id": "heap", "kind": "count", "start": 264, "about": "Stones left in the near stone heap. It falls when a hand picks them up, for a build or for the 12 a night. Nothing puts them back."}
 {"id": "told_by", "kind": "choice", "values": ["lucy", "martin"], "about": "Who told the last coming-home scene, so the next one is somebody else's."}
 {"id": "no_meal", "kind": "flag", "odd": true, "about": "The pot has run dry (GA10). Crews leave their jobs to dig until everyone has a thin bowl."}
+{"id": "walkers_in", "kind": "flag", "about": "The four walkers have come in. II-3's walk_in sets it; from then on II-3's pot_two is the scene for an empty pot.", "read_later": ["ii-3"]}
