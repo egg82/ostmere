@@ -67,9 +67,10 @@
 {"id": "hearthstone.2", "in": "hearthstone", "seq": 2, "who": "edward", "when": "always", "text": "Who's lit it?", "from": "new"}
 {"id": "hearthstone.3", "in": "hearthstone", "seq": 3, "who": "martin", "when": "always", "text": "Nobody. The bellows aren't built yet. That's only what comes up the pipe by itself.", "from": "new"}
 {"id": "hearthstone.4", "in": "hearthstone", "seq": 4, "who": "edward", "when": "always", "text": "Before, you had to light a fire first.", "from": "new"}
-{"id": "hearthstone.5", "in": "hearthstone", "seq": 5, "who": "martin", "when": "house_way=build & !done:second_house", "text": "It took three people off the second house to move that stone. They can go back to the house now.", "from": "new"}
-{"id": "hearthstone.5.2", "in": "hearthstone", "seq": 5, "who": "martin", "when": "house_way=crowd & hall_down", "text": "There's room for two beds along there. It's warmer than the ground under the racks, and nobody would have to step over them.", "from": "new"}
-{"id": "hearthstone.5.3", "in": "hearthstone", "seq": 5, "who": "martin", "when": "house_way=crowd", "text": "There's room for two beds along there. It's warmer than the far end of the hall, and nobody would have to step over them.", "from": "new", "silent": true}
+{"id": "hearthstone.5", "in": "hearthstone", "seq": 5, "who": "martin", "when": "o_house=build & house_way=build & !done:second_house", "text": "It took three people off the second house to move that stone. They can go back to the house now.", "from": "new"}
+{"id": "hearthstone.5.2", "in": "hearthstone", "seq": 5, "who": "martin", "when": "o_house=left & house_way=crowd", "text": "Nobody has said where people should sleep. There's room for two beds along there, and it's dry.", "from": "new"}
+{"id": "hearthstone.5.3", "in": "hearthstone", "seq": 5, "who": "martin", "when": "o_house=crowd & house_way=crowd & hall_down", "text": "There's room for two beds along there. It's warmer than the ground under the racks, and nobody would have to step over them.", "from": "new"}
+{"id": "hearthstone.5.4", "in": "hearthstone", "seq": 5, "who": "martin", "when": "o_house=crowd & house_way=crowd", "text": "There's room for two beds along there. It's warmer than the far end of the hall, and nobody would have to step over them.", "from": "new", "silent": true}
 {"id": "hearthstone.6", "in": "hearthstone", "seq": 6, "who": "telling", "when": "always", "text": "Sorrel comes across the yard, steps onto the bare ground with both feet, and stays there.", "from": "new"}
 {"id": "fire_2.1", "in": "fire_2", "seq": 1, "who": "telling", "when": "john_is=town", "text": "The fire's back, and it's a lot nearer. You can see it from the gate, and it has flames now.", "from": "new"}
 {"id": "fire_2.1.2", "in": "fire_2", "seq": 1, "who": "telling", "when": "hall_down", "text": "The fire's back, and it's a lot nearer. John has seen it from his bed, and he's sitting up. It has flames now.", "from": "new"}
@@ -104,8 +105,11 @@
 {"id": "pot.7", "in": "pot", "seq": 7, "who": "telling", "when": "always", "text": "Lucy turns it over. There's still soot on the bottom, and somebody has written in it with a finger. It's one short row of marks, all joined together, and you don't know any of the letters.", "from": "new"}
 {"id": "pot.8", "in": "pot", "seq": 8, "who": "anne", "when": "always", "text": "It might be a name.", "from": "new"}
 {"id": "pot.9", "in": "pot", "seq": 9, "who": "lucy", "when": "always", "text": "It's my pot. They can put their name on their own.", "from": "new"}
-{"id": "pot.10", "in": "pot", "seq": 10, "who": "anne", "when": "meet_way=send", "text": "You said we'd send somebody out to them, and nobody's gone.", "from": "new"}
-{"id": "pot.10.2", "in": "pot", "seq": 10, "who": "anne", "when": "meet_way=come", "text": "We said they could come by themselves. They've been as far as this post, and they've gone back to their fire.", "from": "new", "silent": true}
+{"id": "pot.10", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=come & meet_way=send", "text": "You said they could come by themselves, and then you said we'd send somebody. Nobody's gone.", "from": "new"}
+{"id": "pot.10.2", "in": "pot", "seq": 10, "who": "anne", "when": "meet_way=send", "text": "You said we'd send somebody out to them, and nobody's gone.", "from": "new"}
+{"id": "pot.10.3", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=send", "text": "You were going to send somebody, and then you changed your mind. They've been as far as this post by themselves.", "from": "new"}
+{"id": "pot.10.4", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=left", "text": "I'd have gone out to them if anybody had asked me to. They've been as far as this post by themselves.", "from": "new"}
+{"id": "pot.10.5", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=come", "text": "You said they could come by themselves. They've been as far as this post, and they've gone back to their fire.", "from": "new", "silent": true}
 {"id": "pot.11", "in": "pot", "seq": 11, "who": "telling", "when": "always", "text": "Lucy takes the pot in, and makes breakfast in it. It sticks.", "from": "new"}
 {"id": "met_home.1", "in": "met_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO met_home.1", "from": "new"}
 {"id": "B29.1", "in": "B29", "seq": 1, "who": "telling", "when": "always", "text": "TODO B29.1", "from": "new"}
@@ -181,6 +185,7 @@
 {"id": "forge_4.2.4", "in": "forge@4", "seq": 2, "who": "telling", "when": "always", "text": "Martin will be at the forge from now on.", "from": "new"}
 {"id": "forge_4.3", "in": "forge@4", "seq": 3, "who": "telling", "when": "road_lead=martin", "text": "Anne is taking over the road crew from him. Lucy still looks after the hearth.", "from": "new"}
 {"id": "forge_4.3.2", "in": "forge@4", "seq": 3, "who": "telling", "when": "always", "text": "Anne still has the road crew, and Lucy still looks after the hearth.", "from": "new"}
+{"id": "forge_4.4", "in": "forge@4", "seq": 4, "who": "telling", "when": "o_house=left & house_way=crowd", "text": "Nobody ever said where people should sleep, and two of them have put their beds down next to the warm ground.", "from": "new", "silent": true}
 {"id": "card_second_house.1", "in": "card:second_house", "seq": 1, "who": "telling", "when": "always", "text": "Build a second house", "from": "new"}
 {"id": "card_second_house.2", "in": "card:second_house", "seq": 2, "who": "telling", "when": "!done:forge", "text": "It goes up across the yard from the hall, and {b} people can sleep in it. It takes timber that the forge wants too. If you build both at once, the forge is lit {d} later.", "from": "new", "fills": {"b": {"from": "r_house_beds, in words", "example": "sixteen"}, "d": {"from": "r_forge_late, in days", "example": "a day"}}}
 {"id": "card_second_house.2.2", "in": "card:second_house", "seq": 2, "who": "telling", "when": "always", "text": "It goes up across the yard from the hall, and {b} people can sleep in it.", "from": "new", "fills": {"b": {"from": "r_house_beds, in words", "example": "sixteen"}}}
