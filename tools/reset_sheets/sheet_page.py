@@ -74,7 +74,11 @@ class Page:
         who, text = line["who"], self.words(line)
         if not text:
             return
-        self.page.append({"telling": text, "journal": f"(Your journal) {text}"}.get(who, f'{who.capitalize()}: "{text}"'))
+        self.page.append({"telling": text, "journal": f"(Your journal) {text}"}.get(who, f'{self.name(who)}: "{text}"'))
+
+    def name(self, who: str) -> str:
+        """What a speaker is called on screen: the person's `name`, for somebody who never gives one."""
+        return next((p["name"] for p in self.every("people") if p["person"] == who and "name" in p), who.capitalize())
 
     def say(self, where: str) -> None:
         for line in self.slot(where):
@@ -90,7 +94,8 @@ class Page:
         out = ""
         if not isinstance(card["who"], str):
             party: Record = card["who"]
-            out = f" Up to {party['slots']} can go, from: {', '.join(party['from'])}."
+            least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
+            out = f" {least}{party['slots']} can go, from: {', '.join(party['from'])}."
         outcomes: list[Record] = card.get("outcomes", [])
         if not outcomes:
             return out

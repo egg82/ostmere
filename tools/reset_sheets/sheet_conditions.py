@@ -1,10 +1,11 @@
 """The build sheets' condition language: parse a `when` string, list the names it reads, and test it against a run.
 
-    always | seen:K1 | done:card | stage:card>=2 | open:offer | days:K1>=3 | visited:card>=7 | sent:card=person
+    always | seen:K1 | done:card | stage:card>=2 | open:offer | days:K1>=3 | visited:card>=7 | sent:card=person | party:card>=3
     state | state=value | state>=3 | !x | a & b | a | b | (...)
 """
 from __future__ import annotations
 
+import functools
 import operator
 import re
 from collections.abc import Callable, Iterator
@@ -14,8 +15,8 @@ from typing import Protocol
 TOKEN = re.compile(r"\s*(?:(?P<sym>[&|!()](?!=))|(?P<atom>[A-Za-z_][\w.\-]*(?::[A-Za-z_][\w.\-]*)?)"
                    r"(?:\s*(?P<op>!=|>=|<=|=|<|>)\s*(?P<val>[\w.\-]+))?)")
 OPS: dict[str, Callable[[int, int], bool]] = {">=": operator.ge, "<=": operator.le, "<": operator.lt, ">": operator.gt}
-KINDS = ("seen", "done", "stage", "open", "days", "visited", "sent")
-NUMBERS = ("stage", "days", "visited")
+KINDS = ("seen", "done", "stage", "open", "days", "visited", "sent", "party")
+NUMBERS = ("stage", "days", "visited", "party")
 
 
 class BadCondition(ValueError):
@@ -93,6 +94,7 @@ def _atom(word: str, op: str | None, val: str | None, text: str) -> Atom:
     return Atom(kind or "state", name, op, val)
 
 
+@functools.lru_cache(maxsize=None)
 def parse(text: str) -> Node:
     """The condition as a tree. Raises BadCondition."""
     if text.strip() == "always":

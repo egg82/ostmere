@@ -37,7 +37,7 @@ A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each un
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question |
 | `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
-| `sent:walk=davy` | Davy went on that job |
+| `sent:walk=davy`, `party:walk>=3` | Davy went on that job; three or more did |
 | `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
 | `away>=3` | this visit comes after three days away |
 
@@ -58,10 +58,12 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
-- `gives` and `takes` are what a scene puts in the stores or takes out, as `{"pelts": 1}` or `{"smoked strips": "all"}`. `reopens` lists
-  finished cards it undoes, which start again from nothing.
+- `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
+  with `"all"` for an emptied store. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
+  scene undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it.
+- Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
 
 ## Lines
@@ -95,6 +97,8 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
+- `cost` is paid once, when the answer is given. What an answer costs every day or night is a rate that reads how things stand now, so it
+  holds for a changed answer and for `left` as well.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
@@ -114,7 +118,7 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
-- A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
+- A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.

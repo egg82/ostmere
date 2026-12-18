@@ -1,0 +1,11 @@
+{
+  "id": "i-4",
+  "title": "From the family at the gate to the cellar (B10 to B12)",
+  "opens": "seen:B10",
+  "ends": "seen:B12",
+  "hands_per_visit": 28,
+  "hands_source": "math/act-1.md section 0: 2.4 free hand-hours an hour, 12 h between visits",
+  "limit": "Meals. Ten people eat, then nine, the falling ash halves what digging and hunting bring in, and the bear ends the mushrooms. The guard eats and does no day's work.",
+  "tinker": "Who guards, who goes after the bear and what is left undone for it, and how many hands go on the dig while the pot is short.",
+  "starts_with": "The end of I-3: the palisade closed on three sides with a gate, the spear made, and a family and a sick man just let in."
+}

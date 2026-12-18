@@ -52,7 +52,7 @@ class Table(Page):
         if isinstance(who, str):
             raise SystemExit(f"{card} is {who}'s")
         party: Record = who
-        if len(people) > party["slots"] or not set(people) <= set(party["from"]):
+        if not party.get("least", 1) <= len(people) <= party["slots"] or not set(people) <= set(party["from"]):
             raise SystemExit(f"{card} takes {party}")
         self.run.sent[card] = people
 
@@ -192,7 +192,8 @@ class Table(Page):
             self.run.mark(beat["id"])
             self.run.put(beat["sets"])
             for card in beat.get("reopens", []):
-                self.run.stages[card] = 0
+                if holds(card["when"], self.run):
+                    self.run.stages[card["card"]] = 0
 
     def talk(self) -> None:
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):

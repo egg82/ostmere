@@ -48,7 +48,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a blank with no filling": (lambda s: line(s, "K1.1").update(text="{x} ways out."), "don't match its fills"),
     "two records with one id": (lambda s: s["beats"].append(s["beats"][0]), "declared 2 times"),
     "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
-    "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=["barn"]), "reopens no card: barn"),
+    "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=[{"when": "always", "card": "barn"}]), "reopens no card: barn"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
@@ -84,6 +84,7 @@ def test_a_line_that_can_never_play_is_reported() -> None:
     ("always", True), ("a", True), ("!a", False), ("n>=3", True), ("n<3", False), ("c=x|c=y", True), ("!(a&n<3)", True),
     ("c!=x", False), ("missing", False), ("!missing & (c=y | n>2)", True), ("days:K1>=2", True), ("days:K1>=3", False),
     ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
+    ("party:walk>=1", True), ("party:walk>=2", False), ("party:hunt>=1", False),
 ])
 def test_conditions(text: str, want: bool) -> None:
     run = Run(states={"a": True, "n": 3, "c": "x"}, at={"K1": (1.0, 1)}, day=3.5, sent={"walk": ["davy"]})
@@ -187,13 +188,16 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
     run = Run()
     page = play(run, [], sheets=[sheet])
     assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "%" not in page
+    with pytest.raises(SystemExit):
+        sheet["play"][0]["who"].update(slots=2, least=2)
+        Table([sheet], run).send("walk_edge", ["lucy"])
     run.seen.append("K1")
     assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
 
 
 def test_a_scene_can_undo_a_finished_card() -> None:
     sheet = copy.deepcopy(SHEETS[0])
-    next(b for b in sheet["beats"] if b["id"] == "SL1")["reopens"] = ["walk_edge"]
+    next(b for b in sheet["beats"] if b["id"] == "SL1")["reopens"] = [{"when": "always", "card": "walk_edge"}]
     run = Run()
     play(run, ["walk_edge"], sheets=[sheet])
     assert run.value("done", "walk_edge")

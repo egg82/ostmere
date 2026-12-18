@@ -1,0 +1,10 @@
+{
+  "id": "i-3",
+  "title": "From the first wolves to the palisade closed (B7 to B10)",
+  "opens": "seen:B7",
+  "ends": "seen:B10",
+  "hands_per_visit": 22,
+  "hands_source": "math/act-1.md section 0: 1.8 free hand-hours an hour in the Drift at the proposed yields, 12 h between visits",
+  "limit": "Hands, through food. The Drift halves what hunting and digging bring in, so food takes about half of everyone's work (51%) unless the mushrooms are being eaten, when it takes about 5% (math/act-1.md I-3).",
+  "tinker": "Which side is being built, who shovels, whether the mushrooms go in the pot, how full the smoking rack is when the pack comes, and whether there is meat out at the edge of the light."
+}

@@ -15,7 +15,8 @@ SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 RUNS = 400
-VISITS = 60
+VISITS = 30
+"""Visits a random player has for each sheet."""
 
 
 class Names:
@@ -29,7 +30,7 @@ class Names:
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
-        for kind, ids in (("seen", beats), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards),
+        for kind, ids in (("seen", beats), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
                           ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"})):
             self.by[kind] |= ids
         self.plays |= beats | {f"built:{c}" for c in cards}
@@ -141,7 +142,12 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         if beat["id"] not in said:
             yield f"beat {beat['id']} has no words"
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
-        yield from (f"beat {beat['id']} reopens no card: {c}" for c in beat.get("reopens", []) if c not in names.by["stage"])
+        for undone in beat.get("reopens", []):
+            yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
+            if undone["card"] not in names.by["stage"]:
+                yield f"beat {beat['id']} reopens no card: {undone['card']}"
+        for case in [*beat.get("takes", []), *beat.get("gives", [])]:
+            yield from (f"beat {beat['id']}: {w}" for w in names.wrong(case["when"]))
 
 
 def _play(sheet: Sheet, names: Names) -> Iterator[str]:
@@ -176,16 +182,18 @@ def walk(sheets: list[Sheet], seed: int) -> Run:
     go, put one card off, leave another after its first stage, and go away."""
     rng, run = random.Random(seed), Run()
     order = [c["id"] for s in sheets for c in s["play"]]
+    # Every other player leaves one card after its first stage. They take the cards in turn, so none is missed as the list grows.
+    dropped = order[seed // 2 % len(order)] if seed % 2 else None
     rng.shuffle(order)
     lazy = rng.random()
     shunned = rng.choice(order) if rng.random() < 0.3 else None
-    dropped = rng.choice(order) if rng.random() < 0.3 else None
-    for n in range(VISITS):
+    visits = VISITS * len(sheets)
+    for n in range(visits):
         table = Table(sheets, run)
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
         _send(table, rng)
-        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > VISITS / 2)
+        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
                      and not (c == dropped and run.stages.get(c))], away)
         _odd(table, rng)
         if holds(sheets[-1].head["ends"], run) and rng.random() < 0.3:
@@ -209,7 +217,7 @@ def _send(table: Table, rng: random.Random) -> None:
     for card in table.cards():
         if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
             party: Record = card["who"]
-            table.send(card["id"], [rng.choice(party["from"])])
+            table.send(card["id"], rng.sample(party["from"], rng.randint(party.get("least", 1), party["slots"])))
 
 
 def _odd(table: Table, rng: random.Random) -> None:

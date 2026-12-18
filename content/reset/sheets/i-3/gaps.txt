@@ -1,0 +1,21 @@
+1. WA2 is two fights. The path has the pack come through an open side, and also says the last side open is where it's sure to come. So it comes once after
+   the first side closes (its loss is certain: the gap if open, or else the stream) and once at the last side (better odds, and holding it loses nothing).
+2. No second side is finished before WA2's fight, and the last stops halfway until the fight there. side_up in states.jsonl does it. Crews go on to another side.
+3. Odds for all three jobs are proposals with no sum behind them. Bait: a lone wolf 45% to 80%; the pack's knock-downs 20% to 40%; holding the last side 65% to 45%.
+4. How the player finds out about the note: bait_night, the odds on the cards (hidden with meat out until tried), a journal line for each, then the bait card.
+5. Mushrooms: 120 meals is the math file's, in four loads of 30. 3 hours a day to dry them and 2 meat a night for bait are proposals, and are rates now.
+   Settled: caps_dried is gone; later acts read o_bloom and pick_bloom. I-4's SL20 must set bloom_over, which ends pick_bloom.
+6. Settled: a night's wood is 48 dry wood everywhere. At the ridge the pack can't eat wood, so it knocks the pile into the ash and it needs drying again.
+7. The path has no left line for the gate. Proposed: Lucy opens it, "Nobody was telling them yes or no, and it was getting cold out there."
+8. Settled: ten ash cures every pelt in the store that day, once, and a cured pelt covers one and a half beds (r_lye_cover, for I-5).
+9. at_gate is a new beat before B10, so the family's question is asked and answered inside this stretch and o_gate is always set when B10 plays. B10 sets edge.
+10. Settled: Lucy drags a thorn bush across the gap side's space until the gate is hung (wall_gap@2). Step 12 draws it.
+11. rack_bare and the card read the strips on the rack in the real game, which the pack drains by 2 a night. The reader only empties it at WA2.
+12. Lucy's snares by the stream were never shown before. WA1 shows them, because WA2 and I-6 lean on them.
+13. FORMAT A: a card's inputs can't follow a state, so Edward's full basket (the ridge side for 2 hand-hours, not 18) is said on the card and not counted.
+14. Every loss in `takes` is what there is, if there's less. Pelts are never counted below none.
+15. Owed by I-2: fill_rack needs `& !seen:B7` and bare_rack needs `& !stage:refill_rack>=1`, or the smoking rack has two cards and two pictures here.
+16. Settled: on o_roof=left Martin shovels out of his own share until the roofs are steep or the Drift ends. Lucy does it while he's laid up.
+17. Settled: a half-built side that waits for a fight has a card of its own, wall_waits, that says why. No work goes into it.
+18. o_side_left.1, for an Edward who keeps the fire, is new text beside the path's line.
+19. The ridge side, and the spots for Edward and Lucy there, have no coordinates yet.
