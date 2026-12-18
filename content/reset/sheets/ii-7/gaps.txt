@@ -46,3 +46,8 @@
    Ruled: stands as proposed.
 23. r_ward_gate, _walk and _post, r_frost_*, r_home_frost and r_post_frost end with the Clear by their own `when` or r_ward_lasts. ii-6's wards have no state that clears: III-1 must read r_ward_lasts, or clear ward_* at the turn.
    Ruled: still_turn clears ward_gate, ward_walk and ward_post.
+24. Which sheet of the waystation's map comes when. Proposed, after path II-6's list: the lift's place on the first night, a warm patch on each of the next two days, the player's own, then the old road.
+   The screen lines count days from B24, so a house let go dark and lit again gets its sheets early; the real game should count lit days.
+25. dog_crew's settled line says four went to lift the beam, with Martin and Edith among them. martin_cant or edith_cant would make that untrue (no save has either). Proposed: they're named as they are, and only steadied it.
+26. John's settled "It's only warm. Give me the bar, I'll go first." plays in Y12, before the bar bends. The handover had it in B25, where the door is already open. Proposed: keep.
+27. Nothing says where the dog's warm stone is put. Proposed, in scene.jsonl only: the shelf over the player's bed, until B30.
