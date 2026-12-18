@@ -76,3 +76,13 @@
 26. Older rates that stop being true here: ii-2's gate_by (11); iii-1's r_colony_fat, r_colony_hand and r_colony_chitin once done:cage_gate; r_face_hands stands, but r_ore_* are half as much again once done:iron_picks.
    Proposed: the real game reads the later record where one says "in place of" (III-1's gap 16).
    Ruled (design session 17): yes.
+27. Nothing says where the seam comes nearest the surface, so nobody knows where the forge's trench starts.
+   Proposed: no line says. forge_1.1 gives only where it crosses the yard.
+28. Where the second house stands, and where the three sleep. Nobody gave either.
+   Proposed: across the yard from the hall; by the hall door (the racks with no hall), then the second house once it's done.
+29. With o_house left, forge_4.4 has two people putting their beds along the warm ground. It's a picture, with no rate.
+   Proposed: keep, with r_crowd_sleep as it is.
+30. The sheet had no line asking o_house or o_meet, only the told line at seq 1.
+   Proposed: ask_o_house and ask_o_meet at seq 0, so the told lines keep their seq. o_iron and o_tools want the same.
+31. With somebody sent, pot never plays, so no scene of the first writer's names o_meet=send again.
+   Proposed: met_home names it.
