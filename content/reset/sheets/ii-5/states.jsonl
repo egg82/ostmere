@@ -31,3 +31,4 @@
 {"id": "half_way", "kind": "choice", "values": ["yes"], "about": "Half the food is to be carried out of the larder, as it stands now.", "read_later": ["ii-6"]}
 {"id": "larder_burned", "kind": "flag", "about": "The larder has burned. II-6 sets it, and nothing here does.", "read_later": ["ii-6", "ii-7"]}
 {"id": "half_out", "kind": "flag", "rule": [{"when": "done:carry_half", "value": true}], "about": "Half the food is outside the larder, under covers.", "read_later": ["ii-6"]}
+{"id": "raid_took", "kind": "choice", "values": ["food", "wood", "larder"], "about": "What the last raid took: the food going out, the wood coming home, or the larder. The real game sets it, for the raid lines.", "read_later": ["ii-6", "ii-7"]}

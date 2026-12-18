@@ -132,12 +132,14 @@
 {"id": "up_spear.2", "in": "up_spear", "seq": 2, "who": "thomasina", "when": "edith_is=town", "text": "We'll go back by the racks, and you can sit down halfway. Edith has put something by for you.", "from": "new"}
 {"id": "up_spear.2.2", "in": "up_spear", "seq": 2, "who": "thomasina", "when": "always", "text": "We'll go back by the racks, and you can sit down halfway.", "from": "new"}
 {"id": "up_spear.3", "in": "up_spear", "seq": 3, "who": "telling", "when": "always", "text": "You can work again.", "from": "new"}
+{"id": "john_finds.1.hurt", "in": "john_finds", "seq": 1, "who": "telling", "when": "player_is=hurt", "text": "John has come straight to your bed from the road, with his hood still up. Lucy is behind him.", "from": "new"}
 {"id": "john_finds.1", "in": "john_finds", "seq": 1, "who": "telling", "when": "always", "text": "John has come straight to you from the road, with his hood still up. Lucy is behind him.", "from": "new"}
 {"id": "john_finds.2", "in": "john_finds", "seq": 2, "who": "john", "when": "always", "text": "I followed our wolves as far as the ridge. They ran the whole way, and they never stopped to look back.", "from": "new"}
 {"id": "john_finds.3", "in": "john_finds", "seq": 3, "who": "telling", "when": "always", "text": "He holds up five fingers.", "from": "new"}
 {"id": "john_finds.4", "in": "john_finds", "seq": 4, "who": "john", "when": "always", "text": "There's another pack past there, lying up in the trees. It's a day's walk.", "from": "new"}
 {"id": "john_finds.5", "in": "john_finds", "seq": 5, "who": "lucy", "when": "always", "text": "What are they doing?", "from": "new"}
 {"id": "john_finds.6", "in": "john_finds", "seq": 6, "who": "john", "when": "always", "text": "They're sitting down.", "from": "new"}
+{"id": "clear_turn.1.post", "in": "clear_turn", "seq": 1, "who": "telling", "when": "lettice_is=post", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough. Lettice has walked in from the Ashwood post to see if she was right.", "from": "new"}
 {"id": "clear_turn.1", "in": "clear_turn", "seq": 1, "who": "telling", "when": "always", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough.", "from": "new"}
 {"id": "clear_turn.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "pack_sits", "text": "The wolves have white backs.", "from": "new"}
 {"id": "clear_turn.2.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
