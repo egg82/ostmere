@@ -13,13 +13,13 @@
 {"id": "barley_way", "kind": "choice", "values": ["sow", "half", "eat"], "about": "What was done with the seed on the day it was asked. Frost reads it in II-6.", "read_later": ["ii-6", "the-close"]}
 {"id": "barley_rest", "kind": "choice", "values": ["kept", "sown", "eaten"], "about": "What became of the half that was tied up. Set only with barley_way=half.", "read_later": ["ii-4", "ii-6"]}
 {"id": "pot_thin", "kind": "flag", "rule": [{"when": "no_meal | barley_way=sow & !days:o_barley>=4 & !stores_full", "value": true}], "about": "The bowls are thin: the pot has run dry, or all the seed went into the ground less than four days ago and the stores don't cover it."}
-{"id": "meat_walked", "kind": "flag", "rule": [{"when": "ate_john | ate_elizabeth | ate_martin | ate_edith | ate_baldwin | ate_nest", "value": true}], "about": "Anybody but the player has eaten walked meat on a walk.", "read_later": ["ii-4", "ii-5"]}
-{"id": "ate_baldwin", "kind": "flag", "about": "Baldwin ate walked meat on a walk. He wakes on the warm stone, or beside the day-pole.", "read_later": ["ii-5"]}
-{"id": "ate_nest", "kind": "flag", "about": "Nest ate walked meat on a walk. She wakes inside the hall, under a roof she hasn't walked.", "read_later": ["ii-5"]}
+{"id": "meat_walked", "kind": "flag", "rule": [{"when": "ate_john | ate_elizabeth | ate_martin | ate_edith | ate_baldwin | ate_nest", "value": true}], "about": "Anybody but the player has eaten walked meat on a walk.", "read_later": ["ii-4"]}
+{"id": "ate_baldwin", "kind": "flag", "about": "Baldwin ate walked meat on a walk. He wakes on the warm stone, or beside the day-pole.", "read_later": []}
+{"id": "ate_nest", "kind": "flag", "about": "Nest ate walked meat on a walk. She wakes inside the hall, under a roof she hasn't walked.", "read_later": []}
 {"id": "o_meat_burn", "kind": "choice", "values": ["burn", "keep"], "about": "The first answer to Mary about the walked meat on the far rack. Never left: it is open while the meat hangs."}
 {"id": "meat_burned", "kind": "flag", "about": "The walked meat that was hanging has been burned (GA40)."}
-{"id": "walked_meat", "kind": "choice", "values": ["burned", "carried", "hanging", "gone"], "rule": [{"when": "o_walked=burn | o_walked=render | meat_burned", "value": "burned"}, {"when": "o_walked=smoke & meat_walked", "value": "carried"}, {"when": "o_walked=smoke", "value": "hanging"}, {"when": "always", "value": "gone"}], "about": "What became of the walked elk's meat.", "read_later": ["ii-4", "ii-5"]}
-{"id": "ulric_asks", "kind": "flag", "about": "Ulric knows what the walkers eat, and asks who cooked each bowl from now on.", "read_later": ["ii-4", "ii-5"]}
+{"id": "walked_meat", "kind": "choice", "values": ["burned", "carried", "hanging", "gone"], "rule": [{"when": "o_walked=burn | o_walked=render | meat_burned", "value": "burned"}, {"when": "o_walked=smoke & meat_walked", "value": "carried"}, {"when": "o_walked=smoke", "value": "hanging"}, {"when": "always", "value": "gone"}], "about": "What became of the walked elk's meat.", "read_later": ["ii-4"]}
+{"id": "ulric_asks", "kind": "flag", "about": "Ulric knows what the walkers eat, and asks who cooked each bowl from now on.", "read_later": ["ii-4"]}
 {"id": "o_fight", "kind": "choice", "values": ["me", "davy", "left"], "about": "Who has the evening's lesson in fighting. Asked only while practice_combat isn't done."}
 {"id": "o_build", "kind": "choice", "values": ["me", "richard", "left"], "about": "Who has the evening's lesson in building. left: Richard takes it.", "read_later": ["ii-4"]}
 {"id": "player_job", "kind": "flag", "rule": [{"when": "sent:night_stakes=player & !done:night_stakes | sent:weir=player & !done:weir | sent:clear_cache=player & !done:clear_cache | sent:drag_marks=player & !done:drag_marks | sent:bedding=player & !done:bedding | sent:last_stand=player & !done:last_stand", "value": true}], "about": "The player is down for a job on Lucy's list. One person, one job at a time."}
@@ -45,8 +45,8 @@
 {"id": "elizabeth_list_hurt", "kind": "choice", "values": ["cache", "marks", "stand"], "about": "As player_list_hurt, for Elizabeth."}
 {"id": "bed_late", "kind": "count", "start": 0, "about": "Days the hurt one's bedding waited on the list, two at most. Each keeps them off their feet a day longer."}
 {"id": "steam_marked", "kind": "flag", "about": "The steam on the hill is on the map. II-6 pays it.", "read_later": ["ii-6"]}
-{"id": "o_ring", "kind": "choice", "values": ["kneel", "outside", "left"], "about": "Whether the player knelt at the ring. Asked once ever. left: neither in nor out.", "read_later": ["ii-5", "ii-7", "the-close"]}
+{"id": "o_ring", "kind": "choice", "values": ["kneel", "outside", "left"], "about": "Whether the player knelt at the ring. Asked once ever. left: neither in nor out.", "read_later": ["ii-7", "the-close"]}
 {"id": "o_names", "kind": "choice", "values": ["yes", "no", "left"], "about": "The first answer about cutting the names on the tally board.", "read_later": ["ii-4", "the-close"]}
-{"id": "names_way", "kind": "choice", "values": ["cut", "spoken", "lapsed"], "about": "How the names stand now. II-4 and later ask again at each burning while it isn't cut, and can stop a cut one.", "read_later": ["ii-4", "ii-5", "ii-7", "the-close"]}
-{"id": "thanked", "kind": "flag", "about": "The bedesman has said the faith's one rule, to Thomasina.", "read_later": ["ii-5"]}
+{"id": "names_way", "kind": "choice", "values": ["cut", "spoken", "lapsed"], "about": "How the names stand now. II-4 and later ask again at each burning while it isn't cut, and can stop a cut one.", "read_later": ["ii-4", "ii-7", "the-close"]}
+{"id": "thanked", "kind": "flag", "about": "The bedesman has said the faith's one rule, to Thomasina.", "read_later": []}
 {"id": "home_by", "kind": "choice", "values": ["nest", "baldwin", "davy", "lucy", "martin"], "about": "Who told the last coming-home scene from this stretch on, so the next one is somebody else."}

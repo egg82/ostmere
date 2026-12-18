@@ -61,6 +61,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
+- A scene waits while somebody who speaks in the version that would play is out on a job. (`sheets.py play` finishes every job by the next visit, so it never meets this.)
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
   with `"all"` for an emptied store. A number takes only what the store has. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
   scene undoes, which start again from nothing, with nobody sent.
@@ -81,7 +82,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
-  Every price in a line is a blank, so a changed cost never makes a line untrue. Spoken numbers come out as words.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
 
 | Slot | Speaks |
 |---|---|
@@ -105,7 +106,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
   One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.
-- `cost` is paid once, when the answer is given. What an answer costs every day or night is a rate that reads how things stand now, so it
+- `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
@@ -138,6 +139,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   At least one outcome must always be possible.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
+  Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.
 - Sizes are starting sizes. `source` names the file each came from.
 
 ## Rules for writers

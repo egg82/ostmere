@@ -64,6 +64,10 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a price that can run out": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K1", "inputs": {"stones": 1}}]), "no inputs that always fit"),
     "a price read from nowhere": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K99", "inputs": {}}, {"when": "always", "inputs": {}}]),
                                   "no seen called 'K99'"),
+    "a cost that can run out": (lambda s: s["offers"][0]["answers"][0].update(cost=[{"when": "seen:K1", "cost": {"stones": 1}}]),
+                                "no cost that always fits"),
+    "a cost read from nowhere": (lambda s: s["offers"][0]["answers"][0].update(cost=[{"when": "seen:K99", "cost": {}}, {"when": "always", "cost": {}}]),
+                                 "no seen called 'K99'"),
     "waits on nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": ["lucy"], "waits": "seen:K99"}),
                          "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
@@ -269,6 +273,25 @@ def test_a_scene_can_undo_a_finished_card() -> None:
     assert "SL1" in run.seen and not run.value("done", "walk_edge")
 
 
+def test_a_job_shows_the_odds_of_each_party_that_could_go() -> None:
+    """A hurt to somebody who isn't on the job yet is still part of what the player is told before choosing."""
+    sheet = copy.deepcopy(SHEETS[0])
+    hurt: list[Record] = [{"id": f"{p}_hurt", "when": f"sent:{ALL[0]}={p}", "odds": 0.3, "sets": {}} for p in ("player", "martin")]
+    sheet["play"][0].update(who={"slots": 1, "from": ["player", "martin", "lucy"], "if_empty": ["lucy"]},
+                            outcomes=[{"id": "won", "odds": 0.7, "sets": {}}, *hurt])
+    run = Run()
+    assert "Odds: You: won 70%, player hurt 30%; Martin: won 70%, martin hurt 30%; Lucy: won 100%." in play(run, [], sheets=[sheet])
+    assert ALL[0] not in run.sent
+
+
+def test_a_job_shows_the_odds_of_each_number_that_could_go() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(who={"slots": 3, "from": ["player", "martin", "lucy"], "if_empty": []},
+                            outcomes=[{"id": "won", "odds": [{"when": f"party:{ALL[0]}>=3", "odds": 3}, {"when": "always", "odds": 1}], "sets": {}},
+                                      {"id": "lost", "odds": 1, "sets": {}}])
+    assert "Odds: 1 or 2 going: won 50%, lost 50%; 3 going: won 75%, lost 25%." in play(Run(), [], sheets=[sheet])
+
+
 def test_odds_can_follow_the_story() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     sheet["play"][0].update(outcomes=[{"id": "won", "odds": [{"when": "seen:K1", "odds": 9}, {"when": "always", "odds": 1}], "sets": {}},
@@ -388,3 +411,15 @@ def test_a_price_follows_its_condition() -> None:
     assert "takes 16 poles" in play(run, [], sheets=[sheet])
     run.seen.append("K99")
     assert "takes 2 poles" in play(run, [], sheets=[sheet])
+
+
+def test_a_cost_follows_its_condition() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    offer = sheet["offers"][0]
+    answer = offer["answers"][0]
+    answer["cost"] = [{"when": "seen:K99", "cost": {"dust": 60}}, {"when": "always", "cost": {"dust": 30}}]
+    source = f"cost:{offer['id']}.{answer['id']}.dust"
+    run = Run()
+    assert Table([sheet], run).filled(source) == "30"
+    run.seen.append("K99")
+    assert Table([sheet], run).filled(source) == "60"
