@@ -37,11 +37,11 @@
 {"id": "o_site_to_elk.1.2", "in": "o_site>elk", "seq": 1, "who": "lucy", "when": "always", "text": "Where the elk went, then. I'll tell the haulers to follow the line.", "from": "new"}
 {"id": "o_site_to_patch.1", "in": "o_site>patch", "seq": 1, "who": "lucy", "when": "always", "text": "Marian's, then. I'll tell the haulers it's farther than they thought.", "from": "new"}
 {"id": "card_post_road.1", "in": "card:post_road", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, by the old road", "from": "new"}
-{"id": "card_post_road.2", "in": "card:post_road", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "card_post_road.2", "in": "card:post_road", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't go on the walks while they haul. Each load that lands stays there.", "from": "new"}
 {"id": "card_post_elk.1", "in": "card:post_elk", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, where the elk went", "from": "new"}
-{"id": "card_post_elk.2", "in": "card:post_elk", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "card_post_elk.2", "in": "card:post_elk", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't go on the walks while they haul. Each load that lands stays there.", "from": "new"}
 {"id": "card_post_patch.1", "in": "card:post_patch", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, on Marian's patch", "from": "new"}
-{"id": "card_post_patch.2", "in": "card:post_patch", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "card_post_patch.2", "in": "card:post_patch", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't go on the walks while they haul. Each load that lands stays there.", "from": "new"}
 {"id": "post_road_1", "in": "post_road@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load is on the ground by the old road, and the first stakes are in.", "from": "new"}
 {"id": "post_road_2", "in": "post_road@2", "seq": 1, "who": "telling", "when": "always", "text": "Another load has gone down by the old road. The stakes make a curve now.", "from": "new"}
 {"id": "post_road_3", "in": "post_road@3", "seq": 1, "who": "telling", "when": "always", "text": "Half the ring of stakes is up by the old road, with the stones stacked inside it.", "from": "new"}

@@ -1,4 +1,4 @@
-1. The three ways to B20. hunt: hunt_boar is finished, which waits for SL33, an answer to o_boar, Marian met, and nobody laid up from the told fight. stakes: the first stage stands and two days
+1. The three ways to B20 (the stakes way stands after `grown` has taken its stakes). hunt: hunt_boar is finished, which waits for SL33, an answer to o_boar, Marian met, and nobody laid up from the told fight. stakes: the first stage stands and two days
    have passed since `grown`, or a load is out, the first stage never gets finished and a week of visits has passed since SL33. trunk: no load has gone out and a week of visits has passed since SL33.
    Checked: the plain random players send everything that can go, so `check` never meets the trunk. With the hunt left alone, and the loads as well, all three ways are met and end. Nobody stalls: whoever hasn't finished is at o_hold, which is never left.
 2. Nicholas's shout. The path gives it a week of visits. Here it also comes the day after SL33 once o_boar is answered or left, so nobody reaches B20 without having met them. Proposed: keep it.
@@ -10,7 +10,7 @@
 6. The told fight: 50 percent is the path's. The other half is shared between whoever went, and a won fight keeps the hunt at 50 when the post rises. Proposed, worked out by nobody. Two days laid up, as hunt_bear.
 7. The run: you 40 percent and each companion 30. Proposed, worked out by nobody. The path asks only that each chance is shown.
 8. Ruled. The kill is lost on every answer, so what the hunt's odds buy is boar_gone: a boar brought down, or a won told fight, and they stop coming to the post.
-   OWED BY II-3: where boar_gone isn't true, the boar come to the post once more and root up 20 stakes, unless seen:grown, which has already cost that (20 is the most they ever cost).
+   OWED BY II-3: where boar_gone isn't true and not seen:grown, the boar come to the post once more at the stakes, and root up 10 a night. `grown` has already taken its stakes (20 at the most), so they don't come again after it.
 9. Combat's practice card can't offer its second pupil, because Davy isn't declared until II-3. FORMAT: none needed; the card says somebody else can learn it later, and II-3 makes it a question.
 10. Done: after the third no the book is sewn (book_sewn, declared in II-1), and o_book's change then costs nothing.
 11. Who is nearest: John and Elizabeth at the stakes, John and Edith at the near trunk line. Fixed, so a hurt that follows can't change who was there. Martin is in the fog only if he was picked.
@@ -19,4 +19,4 @@
 14. The limit (walkers) can't be seen by the reader, which counts hand-hours only. Haulers are kept off the walks by leaves_out; the hunt may take them, and r_haul_short says what that costs.
 15. The post's first stage may stand after II-2 has ended. Its scene plays then, and its lines are true in II-3 too. SL33, grown and up_boar don't play once the fog has come.
 16. Ruled and done: in_fog has `hushes` (format.md, States). While it holds, no daily line plays and the coming-home scene says only what is waiting. The build must do the same.
-17. Ruled 2026-12-18: r_stakes_again is 20, and r_stakes_few 6 after a won told fight. Both read boar_went and not boar_gone, because a hunt after `grown` can set boar_gone and must not change what was lost.
+17. Ruled 2026-12-18: `grown` takes 20 stakes, or 6 after a won told fight (one `takes`, no rates). It reads boar_went and not boar_gone, because a hunt after `grown` can set boar_gone and must not change what was lost.

@@ -47,8 +47,8 @@
 {"id": "grown.1", "in": "grown", "seq": 1, "who": "telling", "when": "always", "text": "John is at the gate with a stick, drawing the tracks he found round the post.", "from": "new"}
 {"id": "grown.2", "in": "grown", "seq": 2, "who": "john", "when": "boar_many", "text": "They were at the post last night. There were eight of them before, and there's twice that now. They walked right up to the fire.", "from": "new"}
 {"id": "grown.2.2", "in": "grown", "seq": 2, "who": "john", "when": "always", "text": "There aren't many left. I think it was three. They still got some of the stakes out.", "from": "new"}
-{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} stakes to set again? Is that what you make it?", "from": "new", "fills": {"n": {"from": "r_stakes_few", "example": "6"}}}
-{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} stakes to set again? Is that what you make it?", "from": "new", "fills": {"n": {"from": "r_stakes_again", "example": "20"}}}
+{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} stakes to set again? Is that what you make it?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "6"}}}
+{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} stakes to set again? Is that what you make it?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "20"}}}
 {"id": "grown.4", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=wait", "text": "We said we'd hunt them properly. When are we going?", "from": "new"}
 {"id": "grown.4.2", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=left", "text": "Nobody's said what we're doing about the boar. Are we going after them?", "from": "new"}
 {"id": "grown.4.3", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=now & boar_went=scattered", "text": "You chased most of them off. Do you want to go after the last few?", "from": "new"}
@@ -64,8 +64,8 @@
 {"id": "card_hunt_boar.5", "in": "card:hunt_boar", "seq": 5, "who": "telling", "when": "always", "text": "John reads the ground, so you'd see them sooner. Elizabeth finds the trail faster. Each of them makes the odds better.", "from": "new"}
 {"id": "card_hunt_boar.6", "in": "card:hunt_boar", "seq": 6, "who": "telling", "when": "spear_with=martin", "text": "Martin has the spear, and that makes the odds better too.", "from": "new"}
 {"id": "card_hunt_boar.6.2", "in": "card:hunt_boar", "seq": 6, "who": "telling", "when": "always", "text": "Martin hasn't got the spear, so he doesn't change the odds.", "from": "new"}
-{"id": "card_hunt_boar.7", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "edith_at=racks", "text": "Edith doesn't change the odds, but you could carry more home. If she goes, Walter has the racks to himself that day.", "from": "new"}
-{"id": "card_hunt_boar.7.2", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "always", "text": "Edith doesn't change the odds, but you could carry more home.", "from": "new"}
+{"id": "card_hunt_boar.7", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "edith_at=racks", "text": "Edith doesn't change the odds. If she goes, Walter has the racks to himself that day.", "from": "new"}
+{"id": "card_hunt_boar.7.2", "in": "card:hunt_boar", "seq": 7, "who": "telling", "when": "always", "text": "Edith doesn't change the odds.", "from": "new"}
 {"id": "card_hunt_boar.8", "in": "card:hunt_boar", "seq": 8, "who": "telling", "when": "spear_with!=martin", "text": "John has the spear. If he goes, there's nobody at the gate that night.", "from": "new"}
 {"id": "card_hunt_boar.8.2", "in": "card:hunt_boar", "seq": 8, "who": "telling", "when": "spear_with=martin", "text": "If Martin goes, there's nobody at the gate that night.", "from": "new", "silent": true}
 {"id": "card_hunt_boar.9", "in": "card:hunt_boar", "seq": 9, "who": "telling", "when": "site & !post_up", "text": "Anybody you take off the hauling makes the post's loads a day later.", "from": "new", "silent": true}
@@ -100,7 +100,7 @@
 {"id": "B20_stakes.5", "in": "B20_stakes", "seq": 5, "who": "telling", "when": "always", "text": "The three of you stand with your backs against the stakes that are up. The boar stop at the edge of what you can see, and they stay there.", "from": "new"}
 {"id": "B20_trunk.1", "in": "B20_trunk", "seq": 1, "who": "telling", "when": "always", "text": "You're at the near trunk line with John and Edith, tying up cut wood to carry home. The fog comes down while you're doing it.", "from": "new"}
 {"id": "B20_trunk.2", "in": "B20_trunk", "seq": 2, "who": "telling", "when": "always", "text": "Boar come out of it between the stacks. There are more behind you.", "from": "new"}
-{"id": "B20_trunk.3", "in": "B20_trunk", "seq": 3, "who": "john", "when": "film_way", "text": "It's our racks the boar are after. I could smell the meat myself, all the way out here.", "from": "path"}
+{"id": "B20_trunk.3", "in": "B20_trunk", "seq": 3, "who": "john", "when": "!rack_bare", "text": "It's our racks the boar are after. I could smell the meat myself, all the way out here.", "from": "path"}
 {"id": "B20_trunk.3.2", "in": "B20_trunk", "seq": 3, "who": "john", "when": "always", "text": "It's our pot the boar are after. I could smell the stew myself, all the way out here.", "from": "path"}
 {"id": "B20_trunk.4", "in": "B20_trunk", "seq": 4, "who": "edith", "when": "always", "text": "Put the wood down and get over here. Backs to the stack.", "from": "new"}
 {"id": "B20_trunk.5", "in": "B20_trunk", "seq": 5, "who": "telling", "when": "always", "text": "The three of you stand with your backs against the wood. The boar stop at the edge of what you can see, and they stay there.", "from": "new"}
