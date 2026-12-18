@@ -145,6 +145,7 @@ def test_an_answer_can_be_changed_and_the_first_is_remembered() -> None:
     page = play(run, [], o_stay="bay")
     assert (run.states["o_stay"], run.states["martin_sleeps"]) == ("room", "bay")
     assert "The blanket goes out to the gap" in page
+    assert "CAN STILL CHANGE o_stay\n  Now: Move Martin out to a bay by the gap" in page
 
 
 def asked_twice() -> list[Sheet]:
