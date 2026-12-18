@@ -153,7 +153,7 @@ shown and what the season changes. A sign is a line of talk plus the season card
 **Act I (path-v1)**
 - "The acts on the clock" and the ladder's S4 paragraph: replace with a pointer to this file. Strike "Act III runs to about eight seasons" (six) and the stale II-1 line. "One played day is one world day"
   stays; "a season is seven played days" is true only after the lighting.
-- I-3: E1 moves to the morning after B7 (ruled). Pack nights after day 8 play in the Drift.
+- I-3: WA1 moves to the morning after B7 (ruled). Pack nights after day 8 play in the Drift.
 - I-4: open the bear before B11, so it has two full days after the sign. Its card shows the days left.
 - I-5: drop "usually" from the Clear falling inside it. B13 is the turn, half a day in.
 - I-7: T10 gives pick 1 and the sign together; the barley choice reads the sign. "Stores for the next Still" now has a date.

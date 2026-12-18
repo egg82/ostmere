@@ -9,7 +9,7 @@
 | the warm stone | The camp stone in the Hollow, where the player wakes after a death. | |
 | kept | Folk's word for somebody who died and was found sitting by the fire next morning. Lucy brings it in and says so, and the second run-in (the lift, B26) says it again. To the player's face it is "you"; "the kept one" only where the same line shows who is meant. Canon's "holder" is the Chequer's word, which the town does not know. | a quiet day; food put by, which is "saved" |
 | a share | A person's part of the day's work in the mix. "The player's share" is the player's own. The opening's mix lessons teach it. | food, which is "a portion" |
-| before | Before the Breaking. Edward says it in full once, when he first sits down (M1, I-2); after that "Before," is enough. | |
+| before | Before the Breaking. Edward says it in full once, when he first sits down (CO1, I-2); after that "Before," is enough. | |
 | a working | Heat or air moved by the player's hand. The card says what the hand does first and the word second; taught at B15 (I-6). No card uses two of working, ward, link, hold and reach where one hasn't been explained in that act. | a job or a shift |
 | ash | One store, filled only by the player's own hand: what a working done by hand leaves is fine and pale, and it takes to beds, mortar and lye. A held working leaves none, and its card says so (r4-N25). Beds, mortar, lye, banking the post's fire, wards and seam work use it (Q7). Fallen Drift ash, on roofs or in the dunes, is black and coarse, and hearth ash is black from the soaked wood; neither does any of those jobs. Mary says both the first time someone brings her Drift ash, and the ash card reads "only from your own hand" (r3-M6, r4-N25). | a working's running cost (a great working may be paid in a stated ash sum, r3-M7); fallen Drift ash |
 | pages | The player's journal pages only, the coin of great workings (Q6). | Chequer paper |
@@ -296,19 +296,19 @@ kept is in `step1/*.jsonl` (search for the id).
 | P1 to P14 | Projects; each act names its own (P1 the palisade, P2 the hall, P4 the Ashwood post, P10 the causeway, P12 the cold road) | every file |
 | N1 to N10 | Canon's named roles (N1 Lucy, N2 Mary the cook, N3 Sorrel, N4 the bedesman, N5 the tracker, N6 Thompson, N7 the smith, N8 the scribe, N9 Bridget, N10 the far table's leader) | every file |
 | K1 to K5 | Day three's beats (old `day-three.md`) | Act I, this file |
-| G, L1 to L3, M | Days four to seven's beats | Act I, this file |
-| E1 to E3, S1 to S3, U, Z | Week two's beats | Act I, this file |
+| G, FO1 to FO3, CO1, CO2 | Days four to seven's beats: the fog (FO, once L) and the company that comes with it (CO, once M) | Act I, this file |
+| WA1 to WA3, DI1 to DI3, U, Z | Week two's beats: the wall (WA, once E) and the dig (DI, once S) | Act I, this file |
 | T | Week three's beats | Act I, this file |
 | SL | Side lines and small offers from the old week files | this file, act-2, act-3 |
 | I1 to I13, Y | Weeks four and five's beats (I without a hyphen) | act-2 |
 | X | Week six's beats | act-2, act-3 |
 | W, V1 to V16 | Weeks seven and eight's beats (V without a hyphen; V-1 with one is an Act V stretch) | act-3 |
 | A plus a number | An old game mechanic (A22, A39); in act-2's asks, A2 to A5 mean the act files | act-2 |
-| S1 to S22 | Outside Act I's beat lines: a ruling in `step1/sort.md` | every file |
-| L4 onward | Outside Act I's beat lines: a row of `cast/ledger.md` | every file |
+| S1 to S23 | A ruling in `step1/sort.md` | every file |
+| L1 onward | A row of `cast/ledger.md` | every file |
 | ruling r1-9 | A ruling in `rulings-r1.md` (older text wrote "R9" or "ruling 9"), written out so it is never read as a region (Q93) | every file |
 | Q1 to Q118 | An item in `reconcile-r2.md` | every file |
-| r3-M1 to r3-M73, r3-S1 to r3-S63 | An item in `reconcile-r3-m.md` or `reconcile-r3-s.md`. The "r3-" keeps them apart from Act I's M beats and sort.md's S rulings | this file |
+| r3-M1 to r3-M73, r3-S1 to r3-S63 | An item in `reconcile-r3-m.md` or `reconcile-r3-s.md`. The "r3-" keeps them apart from sort.md's S rulings; a bare M number is a round 3 item too | this file |
 | r4-N1 to r4-N75 | An item in `reconcile-r4.md`. The "r4-" keeps them apart from canon's named roles N1 to N10 | every file |
 | r5- plus a name (r5-raids, r5-cases, r5-rim places) or an N number (r5-N32) | An entry in `rulings-r5.md`; the N number is the r4 item it changes | every file |
 | GA1 to GA50 | An item in `math/reconcile-lgio-A.md`. GA1 to GA12 are rules, stated in full under "Rules every act keeps" | every file |

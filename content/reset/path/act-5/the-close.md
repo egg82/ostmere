@@ -109,7 +109,7 @@ already said it (the group's skip list). Each has a base line, so it always says
 **The epilogue pool.** Six lines shown, and the same save always shows the same six. Unlike the finale, a pool
 group has **no base line**: it holds on a yes or a spoken no, and only left doesn't hold it (GB8), so different runs
 surface different lines. A no has its own line wherever it changed somebody's day. For an act's slot, a group holds on an answer given in that act. Twenty-six groups (ruling r1-77 adds epi-25 and epi-26), listed below in id order, epi-1 to
-epi-26 (renamed from E1-E26, Q100, so they never read as an old beat id).
+epi-26 (renamed from E1-E26, Q100).
 
 **One slot per act, and one joy slot (r3-M61, r3-S60, r4-N7).** Five of the six slots belong to the acts, one each, Act I
 to Act V. Each shows the first group that holds in its own act's list below, and that no earlier slot has shown. Each list
