@@ -45,7 +45,7 @@
 {"id": "o_second.davy.v2", "in": "o_second=davy", "seq": 1, "who": "lucy", "when": "always", "text": "I said not yet. He can carry the spare oil, and tell him I want the can back.", "from": "new"}
 {"id": "o_second.davy.b", "in": "o_second=davy", "seq": 2, "who": "davy", "when": "always", "text": "Did it really pick Anne up? Did it use both hands?", "from": "new"}
 {"id": "o_second.oliver", "in": "o_second=oliver", "seq": 1, "who": "oliver", "when": "always", "text": "I'll get my coat. Is there anything in there that wants lifting?", "from": "new"}
-{"id": "o_second.baldwin", "in": "o_second=baldwin", "seq": 1, "who": "baldwin", "when": "always", "text": "I'll cut today's notch before we go down, and then there'll be one I'm sure of.", "from": "new"}
+{"id": "o_second.baldwin", "in": "o_second=baldwin", "seq": 1, "who": "baldwin", "when": "always", "text": "Good. How low is the roof in there? I'd like to know which stick to bring.", "from": "new"}
 {"id": "o_second.player", "in": "o_second=player", "seq": 1, "who": "john", "when": "always", "text": "Good. You take the lamp, and I'll read the floor.", "from": "new"}
 {"id": "o_second.player.b", "in": "o_second=player", "seq": 2, "who": "telling", "when": "davy_can & o_way!=party", "text": "Davy has already got his boots on. He looks at you, and then he goes back to loading the cart.", "from": "new"}
 {"id": "o_second=player.2.v2", "in": "o_second=player", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -54,7 +54,9 @@
 {"id": "o_second.left.v3", "in": "o_second=left", "seq": 1, "who": "baldwin", "when": "baldwin_can", "text": "I asked about the days they lose count of, and nobody told me no. I've brought my stick.", "from": "new"}
 {"id": "o_second.left.v4", "in": "o_second=left", "seq": 1, "who": "telling", "when": "always", "text": "John is still sitting by the cage, waiting for somebody to go with him.", "from": "new"}
 {"id": "o_second.to_davy", "in": "o_second>davy", "seq": 1, "who": "lucy", "when": "always", "text": "Davy, then. See that he eats something before the cage goes.", "from": "new"}
+{"id": "o_second.to_oliver.v2", "in": "o_second>oliver", "seq": 1, "who": "oliver", "when": "o_second=left & !davy_can", "text": "All right. I've got my coat on already.", "from": "new"}
 {"id": "o_second.to_oliver", "in": "o_second>oliver", "seq": 1, "who": "oliver", "when": "always", "text": "All right. I'll finish this hoop, and then I'll get my coat.", "from": "new"}
+{"id": "o_second.to_baldwin.v2", "in": "o_second>baldwin", "seq": 1, "who": "baldwin", "when": "o_second=left & !davy_can & !oliver_can", "text": "Good. I've got my stick here.", "from": "new"}
 {"id": "o_second.to_baldwin", "in": "o_second>baldwin", "seq": 1, "who": "baldwin", "when": "always", "text": "I'll fetch my stick. Don't let the cage go without me.", "from": "new"}
 {"id": "o_second.to_player", "in": "o_second>player", "seq": 1, "who": "john", "when": "always", "text": "You're coming in beside me, then? Bring the good lamp.", "from": "new"}
 {"id": "into_gallery_label", "in": "card:into_gallery", "seq": 1, "who": "telling", "when": "always", "text": "Go into the keepers' gallery", "from": "new"}
