@@ -91,7 +91,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
-goes for a person's records in `people.jsonl`. Chatter and journal lines from earlier stretches can still play.
+goes for a person's records in `people.jsonl`. Journal lines from earlier stretches can still play,
+and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
 
 ## Offers
 

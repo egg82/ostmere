@@ -87,7 +87,7 @@ class Page:
 
     def name(self, who: str) -> str:
         """What a speaker is called on screen: the person's `name`, for somebody who never gives one."""
-        return next((p["name"] for p in self.every("people") if p["person"] == who and "name" in p), who.capitalize())
+        return next((p["name"] for p in self.every("people") if p["person"] == who and "name" in p and holds(p["when"], self.run)), who.capitalize())
 
     def say(self, where: str) -> None:
         for line in self.slot(where):
