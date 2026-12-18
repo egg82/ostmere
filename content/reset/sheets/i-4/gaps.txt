@@ -1,16 +1,13 @@
-1. RULING: the Clear can fall due before the cellar is dug. Path says a late dig finds it under a clear sky, but I-5 opens at B12, so its turn (B13) can't play until then.
-   Proposed: I-5 opens at seen:B12, or once DI3 is seen and two days have passed since B11. Nothing here names the sky at B12. den_empty waits here for that turn.
+1. Ruled: I-5 opens at `seen:B12 | (seen:DI3 & days:B11>=2)`, so a late dig is found under a clear sky. Nothing here names the sky at B12. den_empty waits here for the turn.
 2. DI1 is marked, so it can't hang on a card the player may never start. It comes by itself the visit after B11 and opens the dig card. I-5's turning beat names DI1 and DI3.
 3. Who is hurt by the bear is whoever goes in first: John, then the player, then Martin. The card says so. Richard is never first, so he is never hurt.
 4. Odds: math gives hurt 45% for two and 15% for four. Proposed: two 40/45/15 (killed, one hurt, got away), three 55/30/15, four 75/15/10. The odds are shown.
 5. The bare gate happens when the guard is sent, whatever the party's size, so four always bares it. It costs 12 strips (I-3's raid); with a bare rack I-3's rule for pelts applies.
 6. The bear can't be hunted while the spear leans on the gatepost, or while anybody who could go is laid up. Laid up is two days: a proposal.
-7. FORMAT: a job needs `least` (2 here) beside `slots`. The script ignores it, and its random players send one person, so nobody random ever sends four.
-8. FORMAT: the story reader prints the sick man as "Behind". On screen he is "The man who walked behind them".
 9. The path has no hut before this. Proposed: Richard builds it overnight from leftover stakes, which is why it lets the ash in.
 10. Pelts hung in the hut go with the family either way (GB12), so hut_pelts is done once. stores_full and raid_took_pelts are for the real game to set.
 11. The vigil's length: Z3 in the morning, the burning at the first light a full day later. A player who answers late lengthens it, and nobody remarks on it.
 12. The fat can change its use for four days after it is asked, and never once Mary has put it in the pot herself.
 13. Combat's and Foraging's tops have a screen note each. The practice card itself is I-3's, and its form isn't in the contract.
 14. Nobody says what the board or the stool means. Who cut the stool's leg is the close's business (rulings/last-act.md).
-15. The stub's B10 doesn't set behind_is. Here sick_man sets it to edge.
+15. I-3's B10 doesn't set behind_is. sick_man sets it to edge.

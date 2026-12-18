@@ -29,7 +29,7 @@ class Names:
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
-        for kind, ids in (("seen", beats), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards),
+        for kind, ids in (("seen", beats), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
                           ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"})):
             self.by[kind] |= ids
         self.plays |= beats | {f"built:{c}" for c in cards}
@@ -209,7 +209,7 @@ def _send(table: Table, rng: random.Random) -> None:
     for card in table.cards():
         if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
             party: Record = card["who"]
-            table.send(card["id"], [rng.choice(party["from"])])
+            table.send(card["id"], rng.sample(party["from"], rng.randint(party.get("least", 1), party["slots"])))
 
 
 def _odd(table: Table, rng: random.Random) -> None:

@@ -52,7 +52,7 @@ class Table(Page):
         if isinstance(who, str):
             raise SystemExit(f"{card} is {who}'s")
         party: Record = who
-        if len(people) > party["slots"] or not set(people) <= set(party["from"]):
+        if not party.get("least", 1) <= len(people) <= party["slots"] or not set(people) <= set(party["from"]):
             raise SystemExit(f"{card} takes {party}")
         self.run.sent[card] = people
 

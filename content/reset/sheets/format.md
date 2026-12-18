@@ -37,7 +37,7 @@ A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each un
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question |
 | `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
-| `sent:walk=davy` | Davy went on that job |
+| `sent:walk=davy`, `party:walk>=3` | Davy went on that job; three or more did |
 | `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
 | `away>=3` | this visit comes after three days away |
 
@@ -62,6 +62,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   finished cards it undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it.
+- Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
 
 ## Lines
@@ -114,7 +115,7 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
-- A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
+- A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.

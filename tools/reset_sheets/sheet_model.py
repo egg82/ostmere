@@ -98,7 +98,8 @@ class Run:
             return None if day is None else int(self.day - day) if kind == "days" else len(self.visited) - count
         stage = self.stages.get(name, 0)
         return {"seen": name in self.seen, "stage": stage, "open": name in self.asked,
-                "done": 0 < self.full.get(name, 0) <= stage, "sent": self.sent.get(name, [])}[kind]
+                "done": 0 < self.full.get(name, 0) <= stage, "sent": self.sent.get(name, []),
+                "party": len(self.sent.get(name, []))}[kind]
 
     def mark(self, name: str) -> None:
         self.at.setdefault(name, (self.day, len(self.visited)))

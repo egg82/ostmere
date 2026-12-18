@@ -84,6 +84,7 @@ def test_a_line_that_can_never_play_is_reported() -> None:
     ("always", True), ("a", True), ("!a", False), ("n>=3", True), ("n<3", False), ("c=x|c=y", True), ("!(a&n<3)", True),
     ("c!=x", False), ("missing", False), ("!missing & (c=y | n>2)", True), ("days:K1>=2", True), ("days:K1>=3", False),
     ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
+    ("party:walk>=1", True), ("party:walk>=2", False), ("party:hunt>=1", False),
 ])
 def test_conditions(text: str, want: bool) -> None:
     run = Run(states={"a": True, "n": 3, "c": "x"}, at={"K1": (1.0, 1)}, day=3.5, sent={"walk": ["davy"]})
@@ -187,6 +188,9 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
     run = Run()
     page = play(run, [], sheets=[sheet])
     assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "%" not in page
+    with pytest.raises(SystemExit):
+        sheet["play"][0]["who"].update(slots=2, least=2)
+        Table([sheet], run).send("walk_edge", ["lucy"])
     run.seen.append("K1")
     assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
 
