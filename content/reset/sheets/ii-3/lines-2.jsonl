@@ -114,3 +114,116 @@
 {"id": "up_list_martin.2", "in": "up_list_martin", "seq": 2, "who": "martin", "when": "always", "text": "Two days in bed is two days of work somebody else did. Who was it?", "from": "new"}
 {"id": "up_list_elizabeth.1", "in": "up_list_elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth is up, and she's at the pot already, with a bowl in her hand.", "from": "new"}
 {"id": "up_list_elizabeth.2", "in": "up_list_elizabeth", "seq": 2, "who": "elizabeth", "when": "always", "text": "I'm fine. I was fine yesterday. Is anybody having that last bit?", "from": "new"}
+{"id": "baldwin_asks.1", "in": "baldwin_asks", "seq": 1, "who": "telling", "when": "always", "text": "Baldwin is standing by the warm stone with his hands in his pockets. He waits until you've put the water down.", "from": "new"}
+{"id": "baldwin_asks.2", "in": "baldwin_asks", "seq": 2, "who": "baldwin", "when": "always", "text": "Is this where they found you? The morning after?", "from": "new"}
+{"id": "baldwin_asks.3", "in": "baldwin_asks", "seq": 3, "who": "telling", "when": "always", "text": "You tell him it is.", "from": "new"}
+{"id": "baldwin_asks.4", "in": "baldwin_asks", "seq": 4, "who": "baldwin", "when": "always", "text": "My wife and my daughter died of the damp lung. My daughter was first, by four days. If I'd had them here, next to this, would it have kept them?", "from": "new"}
+{"id": "baldwin_asks.5", "in": "baldwin_asks", "seq": 5, "who": "telling", "when": "always", "text": "You don't know, and you tell him so.", "from": "new"}
+{"id": "baldwin_asks.6", "in": "baldwin_asks", "seq": 6, "who": "baldwin", "when": "always", "text": "No. I'll take one of those pails in for you.", "from": "new"}
+{"id": "alice_says.1", "in": "alice_says", "seq": 1, "who": "telling", "when": "always", "text": "Alice is by the fire with your torn coat across her knees. She's halfway down the tear.", "from": "new"}
+{"id": "alice_says.2", "in": "alice_says", "seq": 2, "who": "alice", "when": "player_times>=1 | player_job", "text": "Lucy's always so sure of you. You haven't sat down since that list went up.", "from": "new"}
+{"id": "alice_says.2.2", "in": "alice_says", "seq": 2, "who": "alice", "when": "always", "text": "Lucy's always so sure of you, and here you are by the fire. Are you warm enough?", "from": "path"}
+{"id": "alice_says.3", "in": "alice_says", "seq": 3, "who": "alice", "when": "always", "text": "This won't be done before dinner. There's a blanket behind me, so put that round you. Have you eaten?", "from": "new"}
+{"id": "ulric_counts.1", "in": "ulric_counts", "seq": 1, "who": "telling", "when": "always", "text": "Ulric's place at supper is next to yours tonight. He looks at it, and takes his bowl farther down the bench.", "from": "new"}
+{"id": "ulric_counts.2", "in": "ulric_counts", "seq": 2, "who": "ulric", "when": "player_times=0 & !player_job & davy_times>=1 & john_times>=1", "text": "Lucy said the worst jobs would go to you, because you can't die. Davy's been sent out {d} and John {j}, and you haven't been sent once.", "from": "new", "fills": {"d": {"from": "davy_times, said as once or twice", "example": "once"}, "j": {"from": "john_times, said as once or twice", "example": "once"}}}
+{"id": "ulric_counts.2.2", "in": "ulric_counts", "seq": 2, "who": "ulric", "when": "player_times=0 & !player_job & davy_times>=1", "text": "Lucy said the worst jobs would go to you, because you can't die. Davy's been sent out {d}, and you haven't been sent once.", "from": "new", "fills": {"d": {"from": "davy_times, said as once or twice", "example": "once"}}}
+{"id": "ulric_counts.2.3", "in": "ulric_counts", "seq": 2, "who": "ulric", "when": "player_times=0 & !player_job & john_times>=1", "text": "Lucy said the worst jobs would go to you, because you can't die. John's been sent out {j}, and you haven't been sent once.", "from": "new", "fills": {"j": {"from": "john_times, said as once or twice", "example": "once"}}, "silent": true}
+{"id": "ulric_counts.3", "in": "ulric_counts", "seq": 3, "who": "ambrose", "when": "player_times=0 & !player_job & (davy_times>=1 | john_times>=1)", "text": "Your soup's going cold, Ulric.", "from": "new", "silent": true}
+{"id": "bedesman_in.1", "in": "bedesman_in", "seq": 1, "who": "telling", "when": "always", "text": "Somebody in a long grey coat is kneeling at the warm stone, on one knee, with the other leg out stiff to the side. They've got both hands flat on it. Nobody saw them come in.", "from": "new"}
+{"id": "bedesman_in.2", "in": "bedesman_in", "seq": 2, "who": "ivo", "when": "always", "text": "They did all the other warm places first! I followed them! This is the last one!", "from": "new"}
+{"id": "bedesman_in.3", "in": "bedesman_in", "seq": 3, "who": "bedesman", "when": "always", "text": "I'm the bedesman. I go from one warm place to the next, and I say the names of the dead when they're burned. Will one of you give me a hand up? It's the left knee.", "from": "new"}
+{"id": "bedesman_in.4", "in": "bedesman_in", "seq": 4, "who": "ivo", "when": "kept_known", "text": "That's the one who died! They got up again!", "from": "new", "silent": true}
+{"id": "bedesman_in.5", "in": "bedesman_in", "seq": 5, "who": "telling", "when": "kept_known", "text": "The bedesman looks at you for a long time.", "from": "new", "silent": true}
+{"id": "bedesman_in.6", "in": "bedesman_in", "seq": 6, "who": "bedesman", "when": "kept_known", "text": "The warmth sends a few back, and not many. It sent you. I'd call that a blessing.", "from": "new", "silent": true}
+{"id": "bedesman_in.7", "in": "bedesman_in", "seq": 7, "who": "lucy", "when": "always", "text": "There's a board in the hall with a mark for everybody who's died here. You can see it after you've eaten.", "from": "new"}
+{"id": "bedesman_in.8", "in": "bedesman_in", "seq": 8, "who": "telling", "when": "always", "text": "Thomasina has brought a cup of water. She puts her other hand on the stone.", "from": "new"}
+{"id": "bedesman_in.9", "in": "bedesman_in", "seq": 9, "who": "thomasina", "when": "always", "text": "Thank you. We all slept last night.", "from": "new"}
+{"id": "bedesman_in.10", "in": "bedesman_in", "seq": 10, "who": "telling", "when": "always", "text": "The bedesman lifts her hand off it.", "from": "new"}
+{"id": "bedesman_in.11", "in": "bedesman_in", "seq": 11, "who": "bedesman", "when": "always", "text": "Never thank the warmth. It keeps accounts. Lay your hand on it and say nothing.", "from": "new"}
+{"id": "bedesman_in.12", "in": "bedesman_in", "seq": 12, "who": "thomasina", "when": "always", "text": "We've thanked it every night since we came.", "from": "new"}
+{"id": "bedesman_in.13", "in": "bedesman_in", "seq": 13, "who": "bedesman", "when": "always", "text": "Then leave it out tonight. Is that water for me?", "from": "new"}
+{"id": "ring.1", "in": "ring", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire outside the hall tonight. People are kneeling round it with their hands joined, and there's a space next to the bedesman.", "from": "new"}
+{"id": "ring.2", "in": "ring", "seq": 2, "who": "bedesman", "when": "always", "text": "There's a burning to come, for Robert. This is what we do beforehand. Take hold of whoever's next to you, and stay until the fire's low.", "from": "new"}
+{"id": "ring.3", "in": "ring", "seq": 3, "who": "ivo", "when": "always", "text": "My knees hurt.", "from": "new"}
+{"id": "ring.4", "in": "ring", "seq": 4, "who": "bedesman", "when": "always", "text": "So do mine. Lean on your mother.", "from": "new"}
+{"id": "ring.5", "in": "ring", "seq": 5, "who": "telling", "when": "always", "text": "Thomasina holds out her hand to Sorrel, who is standing just outside the light.", "from": "new"}
+{"id": "ring.6", "in": "ring", "seq": 6, "who": "sorrel", "when": "always", "text": "No. Thank you. I'm all right here.", "from": "new"}
+{"id": "card_o_ring.1", "in": "card:o_ring", "seq": 1, "who": "telling", "when": "always", "text": "Will you kneel in the ring?", "from": "new"}
+{"id": "card_ring_told", "in": "card:o_ring", "seq": 2, "who": "telling", "when": "always", "text": "You're asked this once. It can't be changed afterwards, and people will remember where you were. It costs nothing.", "from": "new"}
+{"id": "btn_ring_kneel", "in": "card:o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "Kneel in the ring", "from": "new"}
+{"id": "card_ring_kneel", "in": "card:o_ring=kneel", "seq": 2, "who": "telling", "when": "always", "text": "You take the space next to the bedesman.", "from": "new"}
+{"id": "btn_ring_outside", "in": "card:o_ring=outside", "seq": 1, "who": "telling", "when": "always", "text": "Stand outside it, with Sorrel", "from": "new"}
+{"id": "card_ring_outside", "in": "card:o_ring=outside", "seq": 2, "who": "telling", "when": "always", "text": "The space next to the bedesman stays empty.", "from": "new"}
+{"id": "o_ring_kneel.1", "in": "o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "You kneel down in the space. The bedesman takes one of your hands and Anne takes the other, and you stay until the fire's low.", "from": "new"}
+{"id": "o_ring_outside.1", "in": "o_ring=outside", "seq": 1, "who": "sorrel", "when": "always", "text": "You too?", "from": "path"}
+{"id": "o_ring_left.1", "in": "o_ring=left", "seq": 1, "who": "telling", "when": "always", "text": "The ring closed without you that night, with a space still in it. Sorrel stood outside by themselves.", "from": "new"}
+{"id": "ring_after.1", "in": "ring_after", "seq": 1, "who": "telling", "when": "always", "text": "In the morning the bedesman is raking out the ashes, with one leg stuck out to the side.", "from": "new"}
+{"id": "ring_after.2", "in": "ring_after", "seq": 2, "who": "bedesman", "when": "o_ring=kneel", "text": "You stayed until it was low. Sit here, this side's out of the smoke. Have you got any names for me?", "from": "new"}
+{"id": "ring_after.2.2", "in": "ring_after", "seq": 2, "who": "telling", "when": "o_ring=outside", "text": "They look up at you, and they go on looking. Sorrel is holding the bucket for them.", "from": "new"}
+{"id": "ring_after.2.3", "in": "ring_after", "seq": 2, "who": "bedesman", "when": "o_ring=left", "text": "There was a space beside me all night. I put my bad knee in it.", "from": "path", "silent": true}
+{"id": "ring_after.3", "in": "ring_after", "seq": 3, "who": "sorrel", "when": "always", "text": "May I ask what you do with the ashes?", "from": "new"}
+{"id": "ring_after.4", "in": "ring_after", "seq": 4, "who": "bedesman", "when": "always", "text": "They go on the beds. Hold it a bit lower.", "from": "new"}
+{"id": "burning.1", "in": "burning", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire built at the ring tonight, as long as a man. There's nobody on it. Anne is standing beside it.", "from": "new"}
+{"id": "burning.2", "in": "burning", "seq": 2, "who": "telling", "when": "axe_found", "text": "The road crew are standing with her. One of them has Robert's axe.", "from": "new"}
+{"id": "burning.2.2", "in": "burning", "seq": 2, "who": "telling", "when": "always", "text": "Nothing of Robert's was ever found out there, so there's nothing of his to put on it.", "from": "new"}
+{"id": "burning.3", "in": "burning", "seq": 3, "who": "telling", "when": "always", "text": "Before anybody says anything, Anne looks round for you.", "from": "new"}
+{"id": "burning.4", "in": "burning", "seq": 4, "who": "anne", "when": "o_lamp=sit", "text": "You sat up with me at the lamp, so you've done the cold part already. Stand by me for this, and I'll walk home with you after. It's darker out here than it looks.", "from": "path"}
+{"id": "burning.4.2", "in": "burning", "seq": 4, "who": "anne", "when": "always", "text": "Lucy stood behind me at the lamp all that night, and thought I hadn't seen her. She's standing beside me for this. Come and stand on my other side. That's the side the path is on, so you won't have to look for it in the dark.", "from": "path"}
+{"id": "burning.5", "in": "burning", "seq": 5, "who": "bedesman", "when": "always", "text": "This is for Robert, who cut the road. He hasn't been burned, so I say his name and I say where he is. Robert, out past the end of the road.", "from": "new"}
+{"id": "burning.6", "in": "burning", "seq": 6, "who": "telling", "when": "always", "text": "They light it. Nobody talks while it burns.", "from": "new"}
+{"id": "burning.7", "in": "burning", "seq": 7, "who": "anne", "when": "always", "text": "It's stacked too tight at that end. I'll open it up.", "from": "new"}
+{"id": "burning.8", "in": "burning", "seq": 8, "who": "telling", "when": "always", "text": "Afterwards the bedesman goes in to Lucy's board and puts a finger under the first mark.", "from": "new"}
+{"id": "burning.9", "in": "burning", "seq": 9, "who": "bedesman", "when": "always", "text": "Who's this?", "from": "new"}
+{"id": "burning.10", "in": "burning", "seq": 10, "who": "lucy", "when": "always", "text": "That's the man who walked in behind Thomasina's family. He never told us his name. He had a cough.", "from": "path"}
+{"id": "doors.1", "in": "doors", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "Baldwin, Nest, Davy and Lettice have walked in from the post for tonight. The bedesman goes from door to door with a lamp, asking for the names of the dead.", "from": "new"}
+{"id": "doors.1.2", "in": "doors", "seq": 1, "who": "telling", "when": "always", "text": "The bedesman goes from door to door with a lamp, asking for the names of the dead.", "from": "new"}
+{"id": "doors.2", "in": "doors", "seq": 2, "who": "telling", "when": "always", "text": "Oliver gives his wife's name, and then says it again, slower. Ulric gives his wife's, and goes back in.", "from": "new"}
+{"id": "doors.3", "in": "doors", "seq": 3, "who": "ambrose", "when": "always", "text": "There was a man two doors along from us. I'll give you his.", "from": "new"}
+{"id": "doors.4", "in": "doors", "seq": 4, "who": "telling", "when": "always", "text": "The bedesman waits. Ambrose gives the one name, and wishes them good night.", "from": "new"}
+{"id": "doors.5", "in": "doors", "seq": 5, "who": "nest", "when": "always", "text": "My husband was Leonard, and he lies at home under our own roof, where it came down on him, and nobody has burned him.", "from": "path"}
+{"id": "doors.6", "in": "doors", "seq": 6, "who": "bedesman", "when": "always", "text": "Leonard, under his own roof.", "from": "new"}
+{"id": "doors.7", "in": "doors", "seq": 7, "who": "telling", "when": "always", "text": "Lucy gives three names. She opens her mouth again, and then she says she has the wood to see to.", "from": "new"}
+{"id": "doors.8", "in": "doors", "seq": 8, "who": "telling", "when": "john_is=hurt", "text": "At the last door it's Thomasina. John is sitting up on his bed behind her.", "from": "new"}
+{"id": "doors.8.2", "in": "doors", "seq": 8, "who": "telling", "when": "always", "text": "At the last door it's Thomasina. John is in the doorway behind her.", "from": "new"}
+{"id": "doors.9", "in": "doors", "seq": 9, "who": "thomasina", "when": "always", "text": "We have one. It's our mother.", "from": "new"}
+{"id": "doors.10", "in": "doors", "seq": 10, "who": "telling", "when": "john_is=hurt", "text": "John gets hold of his stick, and goes past her and out across the yard.", "from": "new"}
+{"id": "doors.10.2", "in": "doors", "seq": 10, "who": "telling", "when": "always", "text": "John goes past her and out across the yard.", "from": "new"}
+{"id": "doors.11", "in": "doors", "seq": 11, "who": "thomasina", "when": "always", "text": "Grace. We lost her on the way here.", "from": "new"}
+{"id": "doors.12", "in": "doors", "seq": 12, "who": "telling", "when": "john_is=hurt", "text": "You find him at the gate, leaning on the stick, with his back to the town.", "from": "new"}
+{"id": "doors.12.2", "in": "doors", "seq": 12, "who": "telling", "when": "always", "text": "You find him at the gate, with his back to the town.", "from": "new"}
+{"id": "doors.13", "in": "doors", "seq": 13, "who": "john", "when": "always", "text": "She couldn't walk any more. I carried her. It was four days.", "from": "new"}
+{"id": "doors.14", "in": "doors", "seq": 14, "who": "john", "when": "always", "text": "Then there was a fire by the road, and she was put down next to it. I put my blanket round her. We were told", "from": "new"}
+{"id": "doors.15", "in": "doors", "seq": 15, "who": "telling", "when": "always", "text": "He stops. You wait, and he doesn't go on with it.", "from": "new"}
+{"id": "doors.16", "in": "doors", "seq": 16, "who": "john", "when": "always", "text": "It was a good fire. There was wood there for another day.", "from": "new"}
+{"id": "doors.17", "in": "doors", "seq": 17, "who": "telling", "when": "always", "text": "They're calling people to the ring.", "from": "new"}
+{"id": "doors.18", "in": "doors", "seq": 18, "who": "john", "when": "always", "text": "You go. I'll stay out here a bit.", "from": "new"}
+{"id": "i13.1", "in": "I13", "seq": 1, "who": "telling", "when": "always", "text": "Everybody is round the embers. There's no wind at all. The bedesman stands up.", "from": "new"}
+{"id": "i13.2", "in": "I13", "seq": 2, "who": "telling", "when": "always", "text": "They start with the first mark on the board. For as long as it takes to say a name, nobody says anything.", "from": "new"}
+{"id": "i13.3", "in": "I13", "seq": 3, "who": "bedesman", "when": "always", "text": "Robert, out past the end of the road.", "from": "new"}
+{"id": "i13.4", "in": "I13", "seq": 4, "who": "bedesman", "when": "always", "text": "Leonard, under his own roof.", "from": "new"}
+{"id": "i13.5", "in": "I13", "seq": 5, "who": "telling", "when": "always", "text": "They say Oliver's wife's name, and Ulric's wife's, and the name of the man two doors along. They say Lucy's three.", "from": "new"}
+{"id": "i13.6", "in": "I13", "seq": 6, "who": "bedesman", "when": "always", "text": "Grace.", "from": "new"}
+{"id": "i13.7", "in": "I13", "seq": 7, "who": "telling", "when": "always", "text": "There are more, from every house. When they've said the last one they sit down.", "from": "new"}
+{"id": "card_o_names.1", "in": "card:o_names", "seq": 1, "who": "baldwin", "when": "always", "text": "I could cut their names next to Lucy's marks. I can't read, but the bedesman would draw them for me. Shall I?", "from": "new"}
+{"id": "card_names_told", "in": "card:o_names", "seq": 2, "who": "telling", "when": "always", "text": "It's for any house that wants its dead on the board, and for the ones who died on the road. If it isn't done now, it can be asked again at the next burning.", "from": "new"}
+{"id": "btn_names_yes", "in": "card:o_names=yes", "seq": 1, "who": "telling", "when": "always", "text": "Cut the names", "from": "new"}
+{"id": "card_names_yes", "in": "card:o_names=yes", "seq": 2, "who": "telling", "when": "always", "text": "{n} planks for a wider board, and Baldwin's evenings for a while. Names that are cut stay cut.", "from": "new", "fills": {"n": {"from": "cost:o_names.yes.planks", "example": "12"}}}
+{"id": "btn_names_no", "in": "card:o_names=no", "seq": 1, "who": "telling", "when": "always", "text": "Leave them spoken", "from": "new"}
+{"id": "card_names_no", "in": "card:o_names=no", "seq": 2, "who": "telling", "when": "always", "text": "The bedesman keeps them, and the board stays as it is. It costs nothing.", "from": "new"}
+{"id": "o_names_yes.1", "in": "o_names=yes", "seq": 1, "who": "baldwin", "when": "always", "text": "I'll start tonight, then. I want the first ones done on the day they were said.", "from": "new"}
+{"id": "o_names_no.1", "in": "o_names=no", "seq": 1, "who": "baldwin", "when": "always", "text": "All right. I'll go and cut today's notch.", "from": "new"}
+{"id": "o_names_left.1", "in": "o_names=left", "seq": 1, "who": "telling", "when": "always", "text": "Nobody has given Baldwin an answer. He's stopped asking for now.", "from": "new"}
+{"id": "names_after.1", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=yes", "text": "There are new planks on either side of Lucy's marks. The bedesman draws a name on one in ash, and Baldwin cuts over it.", "from": "new"}
+{"id": "names_after.1.2", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=no", "text": "The board by the hall door is as it was, with Lucy's marks on it and nothing else. The bedesman is going over the names on their fingers.", "from": "new"}
+{"id": "names_after.1.3", "in": "names_after", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "The food pack is back from the post. Whoever carried it says Baldwin has cut three names on his day-pole out there, and then stopped.", "from": "new"}
+{"id": "names_after.1.4", "in": "names_after", "seq": 1, "who": "telling", "when": "always", "text": "There are three names cut on Baldwin's day-pole this morning, under the notch. He's put his knife away.", "from": "new"}
+{"id": "names_after.2", "in": "names_after", "seq": 2, "who": "oliver", "when": "o_names=yes", "text": "That's hers. Ulric's wife can go under it, there's room.", "from": "new"}
+{"id": "names_after.2.2", "in": "names_after", "seq": 2, "who": "bedesman", "when": "o_names=no", "text": "Oliver, say your wife's again for me. I want to be sure I have it right.", "from": "new"}
+{"id": "names_after.2.3", "in": "names_after", "seq": 2, "who": "bedesman", "when": "o_names=left", "text": "I drew those three for him. He didn't want any more.", "from": "new", "silent": true}
+{"id": "names_after.3", "in": "names_after", "seq": 3, "who": "lucy", "when": "o_names=yes", "text": "That one says Rodert.", "from": "new", "silent": true}
+{"id": "names_after.3.2", "in": "names_after", "seq": 3, "who": "telling", "when": "o_names=no", "text": "Oliver says it twice, slowly.", "from": "new", "silent": true}
+{"id": "names_after.4", "in": "names_after", "seq": 4, "who": "baldwin", "when": "o_names=yes", "text": "Does it? I cut what was drawn.", "from": "new", "silent": true}
+{"id": "names_after.5", "in": "names_after", "seq": 5, "who": "oliver", "when": "o_names=yes", "text": "There's a space for your wife, Ambrose.", "from": "new", "silent": true}
+{"id": "names_after.6", "in": "names_after", "seq": 6, "who": "ambrose", "when": "o_names=yes", "text": "We'll see.", "from": "path", "silent": true}
+{"id": "names_after.7", "in": "names_after", "seq": 7, "who": "telling", "when": "o_names=yes", "text": "Lucy takes the knife and cuts her own three. She leaves a space under them, one name wide, and walks off.", "from": "new", "silent": true}
+{"id": "screen.903", "in": "screen", "seq": 903, "who": "telling", "when": "seen:burning", "text": "Robert's burning took a night's wood from the stack.", "from": "path", "silent": true}

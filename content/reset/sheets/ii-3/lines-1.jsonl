@@ -257,35 +257,3 @@
 {"id": "practice_building_1.2", "in": "practice_building@1", "seq": 1, "who": "richard", "when": "o_build=richard | o_build=left", "text": "Did you know there's one prop in there that's holding up nothing at all?", "from": "new", "silent": true}
 {"id": "card_waiting.1", "in": "screen", "seq": 901, "who": "telling", "when": "seen:first_fire", "text": "There's a new page in the Book, called Waiting on you. It lists every question you haven't answered yet, oldest first, and who asked it.", "from": "new", "silent": true}
 {"id": "card_share.1", "in": "screen", "seq": 902, "who": "telling", "when": "seen:first_list", "text": "The bar beside your name shows how much of your day is taken: jobs off the list, cards you do yourself, and practice. If it's over, it says what won't get done.", "from": "new", "silent": true}
-{"id": "todo.1", "in": "baldwin_asks", "seq": 1, "who": "telling", "when": "always", "text": "TODO baldwin_asks", "from": "new"}
-{"id": "todo.2", "in": "alice_says", "seq": 1, "who": "telling", "when": "always", "text": "TODO alice_says", "from": "new"}
-{"id": "todo.4", "in": "bedesman_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO bedesman_in", "from": "new"}
-{"id": "todo.5", "in": "ring", "seq": 1, "who": "telling", "when": "always", "text": "TODO ring", "from": "new"}
-{"id": "todo.6", "in": "ring_after", "seq": 1, "who": "telling", "when": "o_ring=kneel", "text": "TODO ring_after, knelt", "from": "new"}
-{"id": "todo.6.2", "in": "ring_after", "seq": 1, "who": "telling", "when": "o_ring=outside", "text": "TODO ring_after, outside", "from": "new"}
-{"id": "todo.6.3", "in": "ring_after", "seq": 1, "who": "telling", "when": "o_ring=left", "text": "TODO ring_after, left", "from": "new", "silent": true}
-{"id": "todo.7", "in": "ulric_counts", "seq": 1, "who": "telling", "when": "always", "text": "TODO ulric_counts", "from": "new"}
-{"id": "todo.8", "in": "burning", "seq": 1, "who": "telling", "when": "always", "text": "TODO burning", "from": "new"}
-{"id": "todo.9", "in": "doors", "seq": 1, "who": "telling", "when": "always", "text": "TODO doors", "from": "new"}
-{"id": "todo.10", "in": "I13", "seq": 1, "who": "telling", "when": "always", "text": "TODO I13", "from": "new"}
-{"id": "todo.11", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=yes", "text": "TODO names_after, yes", "from": "new"}
-{"id": "todo.11.2", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=no", "text": "TODO names_after, no", "from": "new"}
-{"id": "todo.11.3", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=left", "text": "TODO names_after, left", "from": "new", "silent": true}
-{"id": "todo.22", "in": "card:o_ring", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ring, the question", "from": "new"}
-{"id": "card_ring_told", "in": "card:o_ring", "seq": 2, "who": "telling", "when": "always", "text": "TODO o_ring, told: it can't be answered again", "from": "new"}
-{"id": "btn_ring_kneel", "in": "card:o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "TODO kneel", "from": "new"}
-{"id": "card_ring_kneel", "in": "card:o_ring=kneel", "seq": 2, "who": "telling", "when": "always", "text": "TODO kneel, the card", "from": "new"}
-{"id": "btn_ring_outside", "in": "card:o_ring=outside", "seq": 1, "who": "telling", "when": "always", "text": "TODO outside", "from": "new"}
-{"id": "card_ring_outside", "in": "card:o_ring=outside", "seq": 2, "who": "telling", "when": "always", "text": "TODO outside, the card", "from": "new"}
-{"id": "todo.23", "in": "o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ring=kneel", "from": "new"}
-{"id": "todo.24", "in": "o_ring=outside", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ring=outside", "from": "new"}
-{"id": "todo.25", "in": "o_ring=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ring=left", "from": "new"}
-{"id": "todo.26", "in": "card:o_names", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names, the question", "from": "new"}
-{"id": "card_names_told", "in": "card:o_names", "seq": 2, "who": "telling", "when": "always", "text": "TODO o_names, told", "from": "new"}
-{"id": "btn_names_yes", "in": "card:o_names=yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO yes", "from": "new"}
-{"id": "card_names_yes", "in": "card:o_names=yes", "seq": 2, "who": "telling", "when": "always", "text": "TODO yes, the card", "from": "new"}
-{"id": "btn_names_no", "in": "card:o_names=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO no", "from": "new"}
-{"id": "card_names_no", "in": "card:o_names=no", "seq": 2, "who": "telling", "when": "always", "text": "TODO no, the card", "from": "new"}
-{"id": "todo.27", "in": "o_names=yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=yes", "from": "new"}
-{"id": "todo.28", "in": "o_names=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=no", "from": "new"}
-{"id": "todo.29", "in": "o_names=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=left", "from": "new"}
