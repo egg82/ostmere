@@ -51,6 +51,9 @@ class Page:
         odds: float | list[Record] = outcome["odds"]
         return next(o["odds"] for o in odds if holds(o["when"], self.run)) if isinstance(odds, list) else odds
 
+    def can_happen(self, card: Record) -> list[Record]:
+        return [o for o in card.get("outcomes", []) if holds(o.get("when", "always"), self.run)]
+
     def words(self, line: Record) -> str:
         text = line["text"]
         for blank, source in line.get("fills", {}).items():
@@ -105,7 +108,7 @@ class Page:
             party: Record = card["who"]
             least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
             out = f" {least}{party['slots']} can go, from: {', '.join(self.able(party))}."
-        outcomes: list[Record] = card.get("outcomes", [])
+        outcomes = self.can_happen(card)
         if not outcomes:
             return out
         if not holds(card.get("odds_known", "always"), self.run):

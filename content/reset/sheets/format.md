@@ -127,6 +127,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
+  An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
+  At least one outcome must always be possible.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
 - Sizes are starting sizes. `source` names the file each came from.
