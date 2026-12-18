@@ -1,0 +1,9 @@
+{"id": "season_card", "when": "seen:K1", "lines": ["screen_still"], "why": "Lucy has just said it (S17)"}
+{"id": "heap_count", "when": "always", "lines": ["card_heap"], "why": "The order of the builds is a bet, and the stake is in view"}
+{"id": "trees_count", "when": "seen:K1", "lines": ["card_trees"], "why": "Q17: a pool that runs out in Act II"}
+{"id": "martins_row", "when": "martin_is=town", "lines": ["card_row_martin"], "why": "A second person's share: a third row in the mix, set to roots, which glows until it has been opened once"}
+{"id": "which_is_short", "when": "seen:K1", "lines": ["card_ready_in", "card_waiting_for"], "why": "S3: on every open build"}
+{"id": "crafting_top", "when": "done:clay_hearth", "lines": ["screen_crafting"], "why": "I-1 lifts Crafting's top; on the skill page, with a mark on its tab"}
+{"id": "snd_howls", "when": "seen:SL1 & !seen:K3", "sound": "missing: one wolf far off and one nearer, then nothing", "why": "With K3"}
+{"id": "snd_glow", "when": "seen:B5", "sound": "missing: a very low hum, under every night in camp from now on; the fire's crackle drops out once, as it starts", "why": "With B5"}
+{"id": "music", "when": "always", "sound": "as day two", "why": "The Still has one mood until B7"}

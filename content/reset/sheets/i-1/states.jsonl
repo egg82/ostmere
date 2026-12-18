@@ -1,0 +1,12 @@
+{"id": "season", "kind": "choice", "values": ["still", "drift", "clear"], "start": "still", "about": "The season now. Only a beat turns it."}
+{"id": "martin_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "dead"], "start": "unmet", "about": "Where Martin is. edge: he has asked and hasn't been settled. town: he lives and works in the camp."}
+{"id": "o_stay", "kind": "choice", "values": ["room", "bay", "no", "left"], "about": "The first answer to Martin. It never changes after that.", "read_later": ["i-2", "iii-2", "the-close"]}
+{"id": "martin_sleeps", "kind": "choice", "values": ["fire", "bay", "far", "outside"], "about": "Where Martin sleeps now. Lines about tonight read this one, and lines about his first night read o_stay."}
+{"id": "martin_settled", "kind": "flag", "about": "Martin's bed can't be moved any more. I-2's last beat sets it."}
+{"id": "o_bank", "kind": "choice", "values": ["hers", "his", "left"], "about": "Whose way was picked the first time. It never changes after that.", "read_later": ["v-5", "the-close"]}
+{"id": "bank_way", "kind": "choice", "values": ["hers", "his"], "about": "Whose way is picked now."}
+{"id": "short_night", "kind": "flag", "nightly": {"when": "bank_way=his & seen:B5", "stones": 12}, "about": "Last night there were fewer than 12 stones at home or in the heap, so the hearth was banked Lucy's way."}
+{"id": "bank_now", "kind": "choice", "values": ["hers", "his"], "rule": [{"when": "bank_way=his & !short_night", "value": "his"}, {"when": "bank_way=his | bank_way=hers", "value": "hers"}], "about": "How the hearth was really banked last night."}
+{"id": "heap", "kind": "count", "start": 264, "about": "Stones left in the near stone heap. It falls when a hand picks them up, for a build or for the 12 a night. Nothing puts them back."}
+{"id": "told_by", "kind": "choice", "values": ["lucy", "martin"], "about": "Who told the last coming-home scene, so the next one is somebody else's."}
+{"id": "no_meal", "kind": "flag", "odd": true, "about": "The pot has run dry (GA10). Crews leave their jobs to dig until everyone has a thin bowl."}

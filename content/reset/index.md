@@ -8,6 +8,8 @@ those files differ about the new game, this folder wins.
   `act-5/after-the-ending.md`. Start with `act-1/the-arc-in-one-page.md`; `act-1/words-and-ids.md` explains the ids.
 - `cast/`: who everyone is (`roster/`), how they speak (`voices.md`), and what was decided about them (`ledger.md`).
 - `numbers/`: the paper calendar and the units the sizes are counted in. Every size marked "starting size" is a sum on paper.
+- `sheets/`: the build sheets, one folder a stretch, written from `path/`. `format.md` says what each file holds, and
+  `tools/reset_sheets/sheets.py` checks them or plays them as a story. Where a sheet and the path differ, the sheet wins.
 - `rulings/`: the decisions the rest cites. `standing-rulings.md` holds S1 to S23, `r1.md` to `r5.md` the review rounds,
   `lgio.md` the read for odd play (GA, GB), `last-act.md` CL1 on, and `returning-choices.md` which choices come back and where.
 

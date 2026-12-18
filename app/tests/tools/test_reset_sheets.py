@@ -1,0 +1,157 @@
+"""The checker finds each planted fault, and a run keeps the rules the sheets rely on."""
+from __future__ import annotations
+
+import copy
+from collections.abc import Callable
+
+import pytest
+import sheet_check as check
+import sheet_conditions as conditions
+from sheet_model import Record, Run, Sheet, load
+from sheet_play import Table
+from sheet_words import spoken
+from sheets import ROOT
+
+SHEETS = load(ROOT, "i-1")
+ALL = [c["id"] for c in SHEETS[0]["play"]]
+
+
+def line(sheet: Sheet, name: str) -> Record:
+    return next(x for x in sheet["lines"] if x["id"] == name)
+
+
+def without(sheet: Sheet, where: str) -> None:
+    sheet.records["lines"] = [x for x in sheet["lines"] if x["in"] != where]
+
+
+def play(run: Run, order: list[str], away: int = 0, sheets: list[Sheet] = SHEETS, **answers: str) -> str:
+    table = Table(sheets, run)
+    for offer, answer in answers.items():
+        table.answer(offer, answer)
+    return table.visit(order, away)
+
+
+PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
+    "a beat that isn't there": (lambda s: s["beats"][1].update(when="seen:K99"), "no seen called 'K99'"),
+    "a value no choice has": (lambda s: s["people"][1].update(when="o_stay=roof"), "never 'roof'"),
+    "a broken condition": (lambda s: s["scene"][1].update(when="(seen:K1"), "don't match"),
+    "a rule that reads nothing": (lambda s: s["states"][8]["rule"][0].update(when="gone"), "no state called 'gone'"),
+    "an answer nobody reacts to": (lambda s: without(s, "o_stay=no"), "nobody reacts to no"),
+    "left with no reaction": (lambda s: without(s, "o_bank=left"), "nobody reacts to left"),
+    "a change nobody notices": (lambda s: without(s, "o_bank>his"), "nobody reacts to his as a change"),
+    "an answer storing nonsense": (lambda s: s["offers"][0]["answers"][0]["sets"].update(o_stay="roof"), "sets o_stay=roof"),
+    "never left, and no reason": (lambda s: s["offers"][0].update(left=None), "no line says what waits"),
+    "a version nothing can reach": (lambda s: line(s, "K3.2").update(when="always"), "hides the versions after it"),
+    "no version that always fits": (lambda s: line(s, "K1.1").update(when="o_stay=no"), "no version that always fits"),
+    "a line with no place": (lambda s: line(s, "K1.1").update({"in": "K77"}), "plays nowhere"),
+    "somebody who isn't in the scene": (lambda s: line(s, "K2.3").update(who="lucy"), "lucy isn't in that scene"),
+    "a blank with no filling": (lambda s: line(s, "K1.1").update(text="{x} ways out."), "don't match its fills"),
+    "two records with one id": (lambda s: s["beats"].append(s["beats"][0]), "declared 2 times"),
+    "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
+    "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
+    "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
+    "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
+}
+
+
+def test_the_sheets_are_sound() -> None:
+    assert check.problems(load(ROOT)) == []
+
+
+@pytest.mark.parametrize("name", PLANTS)
+def test_a_planted_fault_is_found(name: str) -> None:
+    plant, says = PLANTS[name]
+    sheet = copy.deepcopy(SHEETS[0])
+    plant(sheet)
+    found = check.problems([sheet])
+    assert any(says in p for p in found), (name, found)
+
+
+def test_a_line_that_can_never_play_is_reported() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    line(sheet, "chatter.3").update(when="o_stay=no & o_stay=room")
+    assert any("nobody ever met line chatter.3" in x for x in check.coverage([sheet], 60))
+
+
+@pytest.mark.parametrize(("text", "want"), [
+    ("always", True), ("a", True), ("!a", False), ("n>=3", True), ("n<3", False), ("c=x|c=y", True), ("!(a&n<3)", True),
+    ("c!=x", False), ("missing", False), ("!missing & (c=y | n>2)", True), ("days:K1>=2", True), ("days:K1>=3", False),
+    ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
+])
+def test_conditions(text: str, want: bool) -> None:
+    run = Run(states={"a": True, "n": 3, "c": "x"}, at={"K1": (1.0, 1)}, day=3.5, sent={"walk": ["davy"]})
+    assert conditions.parse(text).holds(run) is want
+
+
+@pytest.mark.parametrize("text", ["", "a &", "(a", "a b", "near:a", "n>=x", "stage:a", "days:a=3"])
+def test_bad_conditions_are_refused(text: str) -> None:
+    with pytest.raises(conditions.BadCondition):
+        conditions.parse(text)
+
+
+def test_a_question_is_left_a_day_after_it_was_seen() -> None:
+    run = Run()
+    for _ in range(3):
+        play(run, ["walk_edge"])
+    assert (run.asked, run.states["o_stay"]) == ({"o_stay": 0.5}, None)
+    play(run, [])
+    assert run.states["o_stay"] == "left"
+
+
+def test_being_away_leaves_nothing_and_brings_the_coming_home_scene() -> None:
+    run = Run()
+    play(run, ["walk_edge"])
+    play(run, [])
+    page = play(run, [], away=5)
+    assert "worked five days" in page and "waiting to hear where he can sleep" in page
+    assert run.states["o_stay"] is None
+
+
+def test_a_scene_opened_by_another_waits_for_the_next_visit() -> None:
+    run = Run()
+    play(run, ["walk_edge"])
+    assert run.seen == ["K1"]
+    play(run, [])
+    assert run.seen == ["K1", "SL1", "K5"]
+
+
+def test_the_heap_can_run_out_and_the_builds_then_wait_for_the_stream() -> None:
+    run = Run()
+    builds = [c for c in ALL if c != "stream_bed"]
+    for _ in range(12):
+        play(run, builds)
+        if "o_bank" in run.asked:
+            play(run, builds, o_bank="hers")
+    assert run.states["heap"] == 0
+    carried = {"clay_hearth": 30, "larder_floor": 48, "rack_roof": 24, "watch_fire": 36}
+    assert sum(n * run.stages.get(c, 0) for c, n in carried.items()) <= 264
+    unbuilt = [c for c in carried if not run.value("done", c)]
+    assert unbuilt
+    for _ in range(4):
+        play(run, ["stream_bed", *builds])
+    assert all(run.value("done", c) for c in carried)
+
+
+def test_an_answer_can_be_changed_and_the_first_is_remembered() -> None:
+    run = Run()
+    play(run, ["walk_edge"])
+    play(run, [])
+    play(run, [], o_stay="room")
+    page = play(run, [], o_stay="bay")
+    assert (run.states["o_stay"], run.states["martin_sleeps"]) == ("room", "bay")
+    assert "The blanket goes out to the gap" in page
+
+
+def test_a_later_stretch_takes_over_the_goal() -> None:
+    later = copy.deepcopy(SHEETS[0])
+    later.id, later.head = "i-2", {**later.head, "opens": "seen:K1", "ends": "seen:B5"}
+    goal = {**line(later, "goal.1"), "id": "later_goal", "when": "always", "text": "A later goal."}
+    later.records = {k: [] for k in later.records} | {"lines": [goal]}
+    run = Run()
+    assert "A later goal." not in play(run, [], sheets=[*SHEETS, later])
+    play(run, ["walk_edge"], sheets=[*SHEETS, later])
+    assert "GOAL  A later goal." in play(run, [], sheets=[*SHEETS, later])
+
+
+def test_numbers_are_spoken_as_words() -> None:
+    assert [spoken(n) for n in (0, 12, 20, 24, 61, 120)] == ["no", "twelve", "twenty", "twenty-four", "sixty-one", "120"]

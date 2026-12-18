@@ -1,0 +1,124 @@
+# Build sheets: the format
+
+A build sheet holds everything the build needs for one stretch of the story: who is there, what happens, what is
+offered, what it costs, what is drawn and every word on screen. One folder a stretch, named for it (`i-1/`). Records are
+JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
+
+`python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through and lists the lines
+none of them met. `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
+
+## The files
+
+| File | One record is | Fields |
+|---|---|---|
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust) |
+| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states; `read_later` (stretch ids) |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves` |
+| `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
+| `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
+| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets` |
+| `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
+| `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
+| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
+| `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
+
+A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB.
+
+## Conditions
+
+`when`, `until`, `opens` and `ends` share one small language.
+
+| Written | Holds when |
+|---|---|
+| `always` | always |
+| `seen:K1` | that beat has played |
+| `stage:clay_hearth>=2`, `done:clay_hearth` | that many stages are built; all of them are |
+| `open:o_bank` | the question is on screen and unanswered |
+| `days:B5>=3` | three days have passed since that beat, card or question |
+| `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
+| `sent:walk=davy` | Davy went on that job |
+| `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
+| `away>=3` | this visit comes after three days away |
+
+Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only records in itself or an earlier sheet.
+
+## States
+
+- A person who matters has one state that says where they are, such as `martin_is`, with values like `town`, `post`,
+  `road`, `hurt`, `hollowed`, `dead`. Beats and outcomes set it, and lines read it before that person speaks (GA9).
+- Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
+- `sets` gives a state a value, and `"+1"` adds to a count.
+- `season` is a state that only a beat turns. The beat that reads the sign and the beat that turns it are ordinary beats.
+  A scene the turn must wait for is named in the turning beat's `when`.
+
+## Beats
+
+- `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
+  `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
+- A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
+  waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
+- `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
+- `who` is everyone there. Nobody else may speak in it.
+- `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
+
+## Lines
+
+- `in` is where a line plays: a beat (`K1`), a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
+  (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
+- Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
+  `when: always`, or `"silent": true` where nothing need be said.
+- `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
+- `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
+- A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
+  `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
+  Every price in a line is a blank, so a changed cost never makes a line untrue. Spoken numbers come out as words.
+
+| Slot | Speaks |
+|---|---|
+| `goal` | the goal line; always one |
+| `chatter` | at most two a visit, each once in a game |
+| `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
+| `journal` | each once, when it becomes true |
+| `screen` | each once, as a note on screen |
+| `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
+
+For `goal`, `return` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. The same
+goes for a person's records in `people.jsonl`. Chatter and journal lines from earlier stretches can still play.
+
+## Offers
+
+- An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
+  `when`, with `grey` naming the line shown while it can't be picked.
+- `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
+  reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
+- `told` is the line that says something follows (S23). It never says what.
+- `change` lists what the answer can be changed to, in the same shape, and `until` when (GB12). Somebody remarks the first time.
+- `again` is a condition that asks the question once more.
+
+## Cards
+
+- A build puts up about one stage every twelve hours, and its card shows what each stage takes, so the order is a bet the player can
+  see.
+- `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
+  inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
+- `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
+- A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
+- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Odds nobody in town could know are `null`, and the card says so.
+- Sizes are starting sizes. `source` names the file each came from.
+
+## Rules for writers
+
+- Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`
+  and the `writing-craft` skill, and are read cold by somebody who didn't write them.
+- Every line reads in one pass, and is true in every state it can play in.
+- **A speech habit is salt.** Lucy's "Somebody has to" comes at most once a scene, and only when she is putting a job to
+  somebody. The pilot's first draft had it in 28 of her 41 lines, and it read as a tic. The same goes for Martin's counts.
+- One name for one thing: the stone heap holds stones, the scrap pile holds iron.
+- Every choice is read again after its first reply, in its own stretch. `check` lists the ones that aren't.
+- Every beat and offer names the beat or ruling it serves.
+- Paid art is named by pack and file and never copied. What we don't own is `missing: <what is needed>`.
+- Anything that would move the spine stops and goes to the design session.
+
+## What a story read can't judge
+
+Waiting, pacing in real hours, the screen, and whether tinkering is fun. Never report those from `sheets.py play`.
