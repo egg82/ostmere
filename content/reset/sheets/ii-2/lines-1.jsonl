@@ -242,7 +242,7 @@
 {"id": "road_up.2", "in": "road_up", "seq": 2, "who": "anne", "when": "always", "text": "From the top of the road you can see the light. I've stood there with a lamp for other people, and it's good to see one lit at the far end.", "from": "new"}
 {"id": "road_up.3", "in": "road_up", "seq": 3, "who": "lucy", "when": "o_first_cart=yes", "text": "It needs a roof before it's any use to you. They all know it's you taking the first cart.", "from": "new"}
 {"id": "road_up.3.2", "in": "road_up", "seq": 3, "who": "lucy", "when": "always", "text": "It needs a roof next. Then we'll see about a cart.", "from": "new"}
-{"id": "elk_up.1", "in": "elk_up", "seq": 1, "who": "telling", "when": "always", "text": "The haulers come in at the gate with their packs full after all. The ring of stakes is closed where the elk went, and they filled up on the pale fungus that grows there.", "from": "new"}
+{"id": "elk_up.1", "in": "elk_up", "seq": 1, "who": "telling", "when": "always", "text": "The haulers come in at the gate with their packs full. The ring of stakes is closed where the elk went, and they filled up on the pale fungus that grows there.", "from": "new"}
 {"id": "elk_up.2", "in": "elk_up", "seq": 2, "who": "mary", "when": "always", "text": "It's clean, and it smells of nuts. Would somebody cut the ends off these? They'll go in tonight.", "from": "new"}
 {"id": "elk_up.3", "in": "elk_up", "seq": 3, "who": "telling", "when": "always", "text": "Mary eats one raw, and people wait a minute, and then they start cutting.", "from": "new"}
 {"id": "elk_up.4", "in": "elk_up", "seq": 4, "who": "lucy", "when": "o_first_cart=yes", "text": "There's no track for a cart yet. They all know it's you taking the first one, when there is.", "from": "new"}
