@@ -59,3 +59,12 @@
    Ruled: changed by the design session. lift_night.3.2 and woke_short.5 win over cast/voices.md.
 29. Lucy's line for sung=no says nobody down here knew the player was late, because whoever was at the shaft did. Her short line in woke_short has no settled words.
    Ruled: both stand as written.
+30. Thirty states name ii-7 in read_later and nothing here reads them. 29 come off, one stays. Off: i-4 o_family, family_sleeps; i-6 larder_burned; ii-2 o_stone (stone_way is the one read); ii-3 walkers_way, john_times, names_way; ii-5 guard_food, guard_wood, dust_full, ashcap_known, jumped, edith_house, book_opened, raid_took; ii-6 larder_bare, o_larder, cat_hair, hair_two (o_palisade's card shows the hair in the store), o_ward, late_beds, o_bend, o_loads, loads_first, o_sing, o_swarm, swarm_way, o_scav, o_caps_2.
+   larder_kind and larder_safe stay, and are read in chatter.1704, for a larder still going up. hunt_hurt stays too: the dog's cards and the wedge leave out whoever a cat hunt tore the arm of, through hunter_down, which gets ii-7 in its read_later.
+   Ruled: structure rulings, item 7. hunt_hurt differs: its ruling gave the hair as the reason, and the hair has nothing to do with it.
+31. The dog's hurt is dog_hurt_now, worked out as ii-6's hunter_down is, two days from the try that did it (dog_hurt_on). A second hurt marks whoever is hurt then; if the party has both Martin and Richard in it, Martin is the one. Richard's burn in leaves_out has r_burned_hand's three days.
+   Ruled: structure rulings, item 1.
+32. Cut because no state plays them: nag.1602.2 (every wait on the lift is answered or left within a day, and the rest takes under seven days), return.ii7.3.7 (the wedge is done inside any three days away, with Richard at home), return.ii7.3.14 (o_palisade is left after a day, and the lift's line before it holds until the lift is done). chatter.1644 is cut as nothing takes a washing line. nag.1602 is the last version of its slot now, so it is silent.
+   Ruled: structure rulings, item 11.
+33. o_palisade waits for o_wood_from to be answered or left, or for poles_enough, so that the gap's first visit asks for the timber alone.
+   Ruled: structure rulings, item 12.
