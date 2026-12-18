@@ -320,6 +320,12 @@ def test_a_state_that_hushes_stops_the_towns_daily_talk() -> None:
     assert not any(f"{x} speaks." in hushed for x in ("return 1", "chatter 900", "nag 900", "journal 900", "screen 900"))
 
 
+def test_a_raid_line_is_allowed_and_never_expected_in_a_play() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["lines"].append({**line(sheet, "goal.1"), "id": "raid.1", "in": "raid", "seq": 1, "when": "always", "text": "They took the wood."})
+    assert not any("raid" in x for x in [*check.problems([sheet]), *walk.coverage([sheet], 5)])
+
+
 JOB = ALL[0]
 """A real card, so it has its label."""
 

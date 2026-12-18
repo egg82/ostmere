@@ -134,7 +134,7 @@ def coverage(sheets: list[Sheet], runs: int = RUNS, cache: Path | None = None) -
             out.append(f"nobody reached the end of {act[-1].id}, so nothing after it was walked")
             break
     for sheet in sheets:
-        spoken = [x for x in sheet["lines"] if not x["in"].startswith(("card:", "built:", "goal"))]
+        spoken = [x for x in sheet["lines"] if not x["in"].startswith(("card:", "built:", "goal", "raid"))]
         out += [f"{sheet.id}: nobody ever met line {x['id']} ({x['when']})" for x in spoken if x["id"] not in said]
         read = {(a.name, a.val) for k in ("lines", "scene", "people") for x in sheet[k] for a in conditions.atoms(conditions.parse(x["when"]))}
         for offer in sheet["offers"]:
