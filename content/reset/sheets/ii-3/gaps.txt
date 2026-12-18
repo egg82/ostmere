@@ -13,7 +13,11 @@
 13. list_filled comes three days after the list, which is usually in II-4. Its lines and the jobs must be true there. Every job but the bedding closes when the season turns.
 14. The burning and the names wait for the player, hurt from the list, one day. They don't wait for John, who goes to the gate on a stick.
 15. The four who are at the post come in for the burning and the names with one line in `doors`. Davy's and Baldwin's other scenes after go_post say it in a clause.
-18. A player hurt from the list, or one who leaves O-names unanswered, can have a visit with no scene in it. The days between (writer B) should fill it.
+18. Closed: a visit with no scene in it has two lines from lines-3, and a player in bed off the list has lines of their own.
 19. On a yes the name that comes out wrong is Robert's, cut as Rodert. The path doesn't say whose. Later sheets and the board's art should keep it.
 20. On a morning visit a scene lit `night` plays before one lit `dusk`, so I13 is lit `dusk` to stay after the burning and the doors. It's drawn as night.
 16. Done: the three dead named at the doors are Isolda (Oliver's wife), Tabitha (Ulric's) and Fulk (two doors from Ambrose), ledger L100.
+21. Coming home: Nest, Baldwin and Davy tell it from here on, and home_by keeps one from telling it twice running. Until the walkers come in, Lucy and Martin still do.
+   Nest's opener here is the wood store one. The path's other one, with ash on the roof, belongs to the Drift, so II-4 writes it.
+22. At the post, a teller has come in for cord or with the pack. The path doesn't say how they tell it from there.
+23. The goal has a second sentence (seq 902) once the wind is late. format.md says the goal is always one. If the build shows only one, join them there.
