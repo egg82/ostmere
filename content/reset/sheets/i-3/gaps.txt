@@ -1,0 +1,15 @@
+1. WA2 is two fights. The path has the pack come through an open side, and also says the last side open is where it's sure to come. So it comes once after
+   the first side closes (its loss is certain: the gap if open, or else the stream) and once at the last side (better odds, and holding it loses nothing).
+2. No second side is finished before WA2's fight, and the last stops halfway until the fight there. side_up in states.jsonl does it. Crews go on to another side.
+3. Odds for all three jobs are proposals with no sum behind them. Bait: a lone wolf 45% to 80%; the pack's knock-downs 20% to 40%; holding the last side 65% to 45%.
+4. How the player finds out about the note: bait_night, the odds on the cards (hidden with meat out until tried), a journal line for each, then the bait card.
+5. Mushrooms: 120 meals is the math file's. Four loads, 3 hours a day to dry them and 2 meat a night for bait are proposals. Nothing sets caps_dried (FORMAT B).
+6. At the ridge the pack can't eat wood, so it knocks the pile into the ash and a night's wood needs drying again. The path says only that the stack loses a night.
+7. The path has no left line for the gate. Proposed: Lucy opens it, "Nobody was telling them yes or no, and it was getting cold out there."
+8. How much more cover a pelt makes after the lye has no number in the path or the math file.
+9. at_gate is a new beat before B10, so the family's question is asked and answered inside this stretch and o_gate is always set when B10 plays. B10 sets edge.
+10. The gap side needs something across it until the gate is hung. No words for it here. Step 12 draws it.
+11. The refilled smoking rack doesn't go back down in the reader after a raid. The real store does.
+12. Lucy's snares by the stream were never shown before. WA1 shows them, because WA2 and I-6 lean on them.
+13. FORMAT A: a card's inputs can't follow a state, so Edward's full basket (the ridge side for 2 hand-hours, not 18) is said on the card and not counted.
+14. FORMAT B: a finished stage can't set a state. Smallest change: an optional `sets` on a stage, for caps_dried.
