@@ -182,10 +182,11 @@ def walk(sheets: list[Sheet], seed: int) -> Run:
     go, put one card off, leave another after its first stage, and go away."""
     rng, run = random.Random(seed), Run()
     order = [c["id"] for s in sheets for c in s["play"]]
+    # Every other player leaves one card after its first stage. They take the cards in turn, so none is missed as the list grows.
+    dropped = order[seed // 2 % len(order)] if seed % 2 else None
     rng.shuffle(order)
     lazy = rng.random()
     shunned = rng.choice(order) if rng.random() < 0.3 else None
-    dropped = rng.choice(order) if rng.random() < 0.3 else None
     visits = VISITS * len(sheets)
     for n in range(visits):
         table = Table(sheets, run)
