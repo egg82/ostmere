@@ -363,7 +363,7 @@
 {"id": "Y11.7", "in": "Y11", "seq": 7, "who": "john", "when": "larder_kind=nailed | !larder_kind", "text": "It doesn't want him. It wants to see where we put the food.", "from": "new"}
 {"id": "Y11.7.2", "in": "Y11", "seq": 7, "who": "john", "when": "always", "text": "It doesn't want him. It wants to see how the new one's made.", "from": "new"}
 {"id": "Y11.8", "in": "Y11", "seq": 8, "who": "telling", "when": "always", "text": "Ivo waves at it with both arms. The cat looks at him, and then it goes back to looking at Richard.", "from": "new"}
-{"id": "Y11.9", "in": "Y11", "seq": 9, "who": "richard", "when": "always", "text": "Does somebody else want a turn at this?", "from": "new"}
+{"id": "Y11.9", "in": "Y11", "seq": 9, "who": "richard", "when": "always", "text": "It can come down and hold the other end, if it likes.", "from": "new"}
 {"id": "Y11.10", "in": "Y11", "seq": 10, "who": "telling", "when": "always", "text": "It sits there all afternoon. When people next look up, it has gone.", "from": "new"}
 {"id": "hair_in.1", "in": "hair_in", "seq": 1, "who": "telling", "when": "always", "text": "There's a long grey pelt over the rail by the racks. Edith is drawing a comb down it, and John has come to look.", "from": "new"}
 {"id": "hair_in.2", "in": "hair_in", "seq": 2, "who": "edith", "when": "always", "text": "This is softer than anything I've had off a wolf. It won't stay in the comb.", "from": "new"}
@@ -394,8 +394,8 @@
 {"id": "X1.2", "in": "X1", "seq": 2, "who": "ivo", "when": "always", "text": "It did me first! I stood on a stone!", "from": "new"}
 {"id": "X1.3", "in": "X1", "seq": 3, "who": "telling", "when": "steam_marked", "text": "The steam is there, over the hill in the Ashwood where you marked it on the map. It's a straight white line, and nothing else out there is moving.", "from": "new"}
 {"id": "X1.3.2", "in": "X1", "seq": 3, "who": "telling", "when": "always", "text": "A long way off, over a hill in the Ashwood, there's a straight white line going up into the sky.", "from": "new"}
-{"id": "X1.4", "in": "X1", "seq": 4, "who": "richard", "when": "steam_marked", "text": "Is that the hill you put on the map?", "from": "new"}
-{"id": "X1.4.2", "in": "X1", "seq": 4, "who": "richard", "when": "always", "text": "Is that smoke?", "from": "new"}
+{"id": "X1.4", "in": "X1", "seq": 4, "who": "richard", "when": "steam_marked", "text": "That's the hill you put on the map.", "from": "new"}
+{"id": "X1.4.2", "in": "X1", "seq": 4, "who": "richard", "when": "always", "text": "There's something on fire over there.", "from": "new"}
 {"id": "X1.5", "in": "X1", "seq": 5, "who": "john", "when": "steam_marked", "text": "That's the one. I didn't know you could see it from here.", "from": "new"}
 {"id": "X1.5.2", "in": "X1", "seq": 5, "who": "john", "when": "always", "text": "It's too white. That's steam, and there's a lot of it.", "from": "new"}
 {"id": "X1.6", "in": "X1", "seq": 6, "who": "telling", "when": "herd_left=all", "text": "Below you there are twelve deer on the grass. There were six, the last time the sky was clear.", "from": "new"}
@@ -407,8 +407,8 @@
 {"id": "X1.10", "in": "X1", "seq": 10, "who": "john", "when": "ward_walk", "text": "It's a night out, there and back. I'd go. No wolf's coming near us with that cord on.", "from": "new"}
 {"id": "X1.10.2", "in": "X1", "seq": 10, "who": "john", "when": "always", "text": "It's a night out, there and back. I'd go.", "from": "new"}
 {"id": "bend.1", "in": "bend", "seq": 1, "who": "telling", "when": "always", "text": "It's another clear morning. Everybody on the ridge is looking at the steam except Anne. She has her back to it.", "from": "new"}
-{"id": "bend.2", "in": "bend", "seq": 2, "who": "richard", "when": "always", "text": "What's down there?", "from": "new"}
-{"id": "bend.3", "in": "bend", "seq": 3, "who": "anne", "when": "always", "text": "The road. You can see the old one from up here, while the sun's low.", "from": "new"}
+{"id": "bend.2", "in": "bend", "seq": 2, "who": "richard", "when": "always", "text": "You're looking the wrong way, Anne.", "from": "new"}
+{"id": "bend.3", "in": "bend", "seq": 3, "who": "anne", "when": "always", "text": "I'm looking at the road. You can see the old one from up here, while the sun's low.", "from": "new"}
 {"id": "bend.4", "in": "bend", "seq": 4, "who": "telling", "when": "always", "text": "It shows through the ash as a pale line, and it's perfectly straight. Your own road lies on top of it. In one place yours swings out to the side, and then it comes back.", "from": "new"}
 {"id": "bend.5", "in": "bend", "seq": 5, "who": "telling", "when": "road_way=robert", "text": "There's a stump on the bend, standing by itself. It's the last one Robert was working on.", "from": "new"}
 {"id": "bend.5.2", "in": "bend", "seq": 5, "who": "telling", "when": "always", "text": "There's a stake on the bend, standing by itself, with a cloth on it. It's where the wolves' paths used to cross.", "from": "new"}
@@ -416,7 +416,7 @@
 {"id": "bend.6.2", "in": "bend", "seq": 6, "who": "anne", "when": "always", "text": "That bend is where you took the road through the wolves' runs. Robert walked the road every night, and he told me it wandered there, but he never would tell you.", "from": "path"}
 {"id": "bend.7", "in": "bend", "seq": 7, "who": "anne", "when": "axe_found & road_way=robert", "text": "They found his axe in that stump.", "from": "new"}
 {"id": "bend.7.2", "in": "bend", "seq": 7, "who": "anne", "when": "axe_found", "text": "They found his axe there, by the stake.", "from": "new", "silent": true}
-{"id": "bend.8", "in": "bend", "seq": 8, "who": "richard", "when": "always", "text": "Does every cart go round it?", "from": "new"}
+{"id": "bend.8", "in": "bend", "seq": 8, "who": "richard", "when": "always", "text": "And every cart goes round it.", "from": "new"}
 {"id": "bend.9", "in": "bend", "seq": 9, "who": "anne", "when": "always", "text": "Every one. It's an hour longer that way.", "from": "new"}
 {"id": "Y9.1", "in": "Y9", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y9", "from": "new"}
 {"id": "Y10.1", "in": "Y10", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y10", "from": "new"}
