@@ -20,7 +20,8 @@
 15. warm_ground is two stages of two beds, one bag each, and r_bag_beds adds two on bag_way=sow. That makes 14 beds on grind, which is the math file's figure for II-3, and 16 on sow.
 16. o_book's later refusals (the second and third no) are II-2's. Here no can be changed to give on any day.
 17. Not met by the 400 random players: I5.4.3 (nobody at the gate), woke.1.4 and 2.4 (only Edith ate), woke.3.4, nag.703 and 706 (a week's wait),
-   return.ii1.3.2 and 3.11 (nobody here is hurt), and late.1.2, 2.3 and 3 (a late first walk without the player or the talkers). Each is a rare mix, not a dead one.
+   return.ii1.3.2 and 3.11 (nobody here is hurt), late.1.2, 2.3 and 3 (a late first walk without the player or the talkers), o_film_wash.1.2 and o_film_left.1.2
+   (the film question left until Edith is on the racks) and bowl_fill.3.2 (Martin away). Each is a rare mix, not a dead one.
 18. John and Martin can walk while one of them is the gate guard. Both are home by dusk, so nothing here reads it.
 19. Owed to II-2 by o_walked on walk and left: the 36 strips the spores spoil in the first cache, and the 60-meal fungus glut at the marked patch.
 20. On left, the path has Edith note the drag-marks. Lucy says it here, because Edith may not have come in yet.

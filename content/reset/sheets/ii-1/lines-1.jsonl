@@ -213,7 +213,7 @@
 {"id": "o_fiddle_walks.1", "in": "o_fiddle=walks", "seq": 1, "who": "edith", "when": "always", "text": "Good. Meat's heavy with the bones in, so I'll take them out where it drops, and Walter can carry the rest.", "from": "new"}
 {"id": "o_fiddle_no.1", "in": "o_fiddle=no", "seq": 1, "who": "walter", "when": "always", "text": "That's all right. Thank you for the stew.", "from": "new"}
 {"id": "o_fiddle_left.1", "in": "o_fiddle=left", "seq": 1, "who": "edith", "when": "always", "text": "I've sat in here a whole day being funny. I'm going to go and find some work.", "from": "new"}
-{"id": "o_fiddle_to_racks.1", "in": "o_fiddle>racks", "seq": 1, "who": "edith", "when": "always", "text": "Let me see what they've done to that rack while I was out. Oh, no. Who tied this?", "from": "new"}
+{"id": "o_fiddle_to_racks.1", "in": "o_fiddle>racks", "seq": 1, "who": "edith", "when": "always", "text": "Let me see what they've done to that rack while I was out. Who tied this?", "from": "new"}
 {"id": "o_fiddle_to_walks.1", "in": "o_fiddle>walks", "seq": 1, "who": "edith", "when": "always", "text": "Walter, get your boots on. Nobody touches the big knife while I'm gone.", "from": "new"}
 {"id": "fiddle_after.1", "in": "fiddle_after", "seq": 1, "who": "telling", "when": "o_fiddle=no", "text": "Walter and Edith are ten steps past the stones this morning, sitting on their blankets. Lucy is carrying them a bowl.", "from": "new"}
 {"id": "fiddle_after.1.2", "in": "fiddle_after", "seq": 1, "who": "telling", "when": "edith_at=walks", "text": "Edith is at the gate with a knife on her belt before anybody else is up. Walter has the empty bags over one shoulder and his bundle over the other.", "from": "new"}
