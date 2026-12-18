@@ -93,11 +93,6 @@
 {"id": "caps_known.5.3", "in": "caps_known", "seq": 5, "who": "mary", "when": "always", "text": "If it's going in my pot it wants a name. They come up in the ash, and they're caps. They can be ash-caps.", "from": "new"}
 {"id": "caps_known.6", "in": "caps_known", "seq": 6, "who": "telling", "when": "ashcap_went=poison", "text": "", "from": "new", "silent": true}
 {"id": "caps_known.6.2", "in": "caps_known", "seq": 6, "who": "telling", "when": "always", "text": "In a Drift, the walks can eat ash-caps as they go. They need {n} fewer smoked strips a day from home.", "from": "new", "fills": {"n": {"from": "smoked strips a day the walks don't need", "example": "twelve"}}}
-{"id": "wolves_1.1", "in": "wolves_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO wolves_1", "from": "new"}
-{"id": "sign_clear.1", "in": "sign_clear", "seq": 1, "who": "telling", "when": "always", "text": "TODO sign_clear", "from": "new"}
-{"id": "hair.1", "in": "hair", "seq": 1, "who": "telling", "when": "always", "text": "TODO hair", "from": "new"}
-{"id": "wolves_2.1", "in": "wolves_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO wolves_2", "from": "new"}
-{"id": "count_1.1", "in": "count_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO count_1", "from": "new"}
 {"id": "john_right.1", "in": "john_right", "seq": 1, "who": "telling", "when": "always", "text": "John's stick is still standing at the bend. There are wide tracks all over the road past it, and a full cart on this side of it. Walter is sitting on the shaft.", "from": "new"}
 {"id": "john_right.2", "in": "john_right", "seq": 2, "who": "walter", "when": "always", "text": "He had us stop here and wait. I counted four of them. They sat there half the morning.", "from": "new"}
 {"id": "john_right.3", "in": "john_right", "seq": 3, "who": "lucy", "when": "always", "text": "Are they still there?", "from": "new"}
@@ -118,18 +113,6 @@
 {"id": "bedesman_walk.5", "in": "bedesman_walk", "seq": 5, "who": "bedesman", "when": "always", "text": "The first. After that it was only walking.", "from": "new"}
 {"id": "bedesman_walk.6", "in": "bedesman_walk", "seq": 6, "who": "thomasina", "when": "always", "text": "Thank you.", "from": "new"}
 {"id": "bedesman_walk.7", "in": "bedesman_walk", "seq": 7, "who": "telling", "when": "always", "text": "The bedesman puts their hat back on. She keeps hold of their elbow, and they go home by the road.", "from": "new"}
-{"id": "wolves_3.1", "in": "wolves_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO wolves_3", "from": "new"}
-{"id": "count_2.1", "in": "count_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO count_2", "from": "new"}
-{"id": "count_3.1", "in": "count_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO count_3", "from": "new"}
-{"id": "speared_night.1", "in": "speared_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO speared_night", "from": "new"}
-{"id": "up_spear.1", "in": "up_spear", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_spear", "from": "new"}
-{"id": "john_finds.1", "in": "john_finds", "seq": 1, "who": "telling", "when": "always", "text": "TODO john_finds", "from": "new"}
-{"id": "game_night.1", "in": "game_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO game_night", "from": "new"}
-{"id": "clear_turn.1", "in": "clear_turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_turn", "from": "new"}
-{"id": "eve.1", "in": "eve", "seq": 1, "who": "telling", "when": "always", "text": "TODO eve", "from": "new"}
-{"id": "B23.1", "in": "B23", "seq": 1, "who": "telling", "when": "always", "text": "TODO B23", "from": "new"}
-{"id": "B23_far.1", "in": "B23_far", "seq": 1, "who": "telling", "when": "always", "text": "TODO B23_far", "from": "new"}
-{"id": "Y8.1", "in": "Y8", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y8", "from": "new"}
 {"id": "book_after.1", "in": "book_after", "seq": 1, "who": "telling", "when": "always", "text": "Mary is standing at the spoon shelf with Sorrel's book open flat on her hand. There's a grey thumb mark on the page.", "from": "new"}
 {"id": "book_after.2", "in": "book_after", "seq": 2, "who": "mary", "when": "always", "text": "If you'd asked Sorrel, they would have read it to you.", "from": "new"}
 {"id": "book_after.3", "in": "book_after", "seq": 3, "who": "telling", "when": "always", "text": "She shuts the book and puts it back.", "from": "new"}
@@ -297,15 +280,6 @@
 {"id": "o_spear_to_martin.1", "in": "o_spear>martin", "seq": 1, "who": "martin", "when": "always", "text": "The gate has me from tonight. Whoever had it can go to bed.", "from": "new"}
 {"id": "o_spear_to_edith.1", "in": "o_spear>edith", "seq": 1, "who": "edith", "when": "always", "text": "All right, I'll do it. Nobody's to wake me before noon.", "from": "new"}
 {"id": "o_spear_left.1", "in": "o_spear=left", "seq": 1, "who": "richard", "when": "always", "text": "Is this spear mine until somebody asks for it back? Then who's on the roofs?", "from": "path"}
-{"id": "card_jump_told", "in": "card:o_jump", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_jump", "from": "new"}
-{"id": "card_jump_holds", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "always", "text": "TODO holds o_jump", "from": "new"}
-{"id": "btn_jump_tomorrow", "in": "card:btn_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_jump_tomorrow", "from": "new"}
-{"id": "card_jump_tomorrow", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_jump_tomorrow", "from": "new"}
-{"id": "o_jump_tomorrow.1", "in": "o_jump=tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_jump=tomorrow", "from": "new"}
-{"id": "btn_jump_off", "in": "card:btn_jump_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_jump_off", "from": "new"}
-{"id": "card_jump_off", "in": "card:card_jump_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_jump_off", "from": "new"}
-{"id": "o_jump_to_off.1", "in": "o_jump>off", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_jump>off", "from": "new"}
-{"id": "o_jump_to_tomorrow.1", "in": "o_jump>tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_jump>tomorrow", "from": "new"}
 {"id": "card_build_2_ask", "in": "card:o_build_2", "seq": 1, "who": "richard", "when": "always", "text": "Have you looked at how the new roof sits on those old walls? Do you want to come up and see, or shall I go by myself?", "from": "new"}
 {"id": "card_build_2_told", "in": "card:o_build_2", "seq": 2, "who": "telling", "when": "always", "text": "This is the second lesson in building, and it's an evening's work for you or for Richard. Whoever has it can get better at building than before.", "from": "new"}
 {"id": "btn_build_2_me", "in": "card:btn_build_2_me", "seq": 1, "who": "telling", "when": "always", "text": "Go up with Richard", "from": "new"}
@@ -327,15 +301,6 @@
 {"id": "card_open_book_shelf", "in": "card:card_open_book_shelf", "seq": 1, "who": "telling", "when": "always", "text": "It goes next to the spoons, where Sorrel will see it in the morning.", "from": "new"}
 {"id": "o_open_book_shelf.1", "in": "o_open_book=shelf", "seq": 1, "who": "telling", "when": "always", "text": "You put the book next to the spoons. In the morning Sorrel takes it down and has it under one arm all day.", "from": "new"}
 {"id": "o_open_book_left.1", "in": "o_open_book=left", "seq": 1, "who": "telling", "when": "always", "text": "In the morning there's nothing on the bench. Sorrel has the book under one arm.", "from": "new"}
-{"id": "card_half_told", "in": "card:o_half", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_half", "from": "new"}
-{"id": "btn_half_yes", "in": "card:btn_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_half_yes", "from": "new"}
-{"id": "card_half_yes", "in": "card:card_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_half_yes", "from": "new"}
-{"id": "o_half_yes.1", "in": "o_half=yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_half=yes", "from": "new"}
-{"id": "btn_half_no", "in": "card:btn_half_no", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_half_no", "from": "new"}
-{"id": "card_half_no", "in": "card:card_half_no", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_half_no", "from": "new"}
-{"id": "o_half_no.1", "in": "o_half=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_half=no", "from": "new"}
-{"id": "o_half_left.1", "in": "o_half=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_half=left", "from": "new"}
-{"id": "o_half_to_yes.1", "in": "o_half>yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_half>yes", "from": "new"}
 {"id": "card_reed_roof", "in": "card:reed_roof", "seq": 1, "who": "telling", "when": "always", "text": "Cut reed for Edith and Walter's roof", "from": "new"}
 {"id": "card_reed_roof.2", "in": "card:reed_roof", "seq": 2, "who": "telling", "when": "always", "text": "Two people from the stream crew, for two days. Nest thatches it as the reed comes up.", "from": "new"}
 {"id": "reed_roof_1.1", "in": "reed_roof@1", "seq": 1, "who": "telling", "when": "always", "text": "The reed is cut and lying by the rack in bundles. Nest has the poles up.", "from": "new"}
@@ -356,30 +321,6 @@
 {"id": "pick_caps_poison.1", "in": "pick_caps=poison", "seq": 1, "who": "telling", "when": "always", "text": "Lettice finishes the bowl. In the night she gets up twice and goes outside.", "from": "new"}
 {"id": "built_pick_caps", "in": "built:pick_caps", "seq": 1, "who": "lucy", "when": "ashcap_went=poison", "text": "Lettice is in bed. It was the caps you picked out for the pot.", "from": "new"}
 {"id": "built_pick_caps.2", "in": "built:pick_caps", "seq": 1, "who": "lucy", "when": "always", "text": "Lettice ate the first bowl of what you picked out of that basket.", "from": "new"}
-{"id": "card_meat_1", "in": "card:meat_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO label meat_1", "from": "new"}
-{"id": "card_meat_1.2", "in": "card:meat_1", "seq": 2, "who": "telling", "when": "always", "text": "TODO text meat_1", "from": "new"}
-{"id": "meat_1_1.1", "in": "meat_1@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO meat_1 stage 1", "from": "new"}
-{"id": "built_meat_1", "in": "built:meat_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO built meat_1", "from": "new"}
-{"id": "card_meat_2", "in": "card:meat_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO label meat_2", "from": "new"}
-{"id": "card_meat_2.2", "in": "card:meat_2", "seq": 2, "who": "telling", "when": "always", "text": "TODO text meat_2", "from": "new"}
-{"id": "meat_2_1.1", "in": "meat_2@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO meat_2 stage 1", "from": "new"}
-{"id": "built_meat_2", "in": "built:meat_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO built meat_2", "from": "new"}
-{"id": "card_meat_3", "in": "card:meat_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO label meat_3", "from": "new"}
-{"id": "card_meat_3.2", "in": "card:meat_3", "seq": 2, "who": "telling", "when": "always", "text": "TODO text meat_3", "from": "new"}
-{"id": "meat_3_1.1", "in": "meat_3@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO meat_3 stage 1", "from": "new"}
-{"id": "built_meat_3", "in": "built:meat_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO built meat_3", "from": "new"}
-{"id": "card_spear_pack", "in": "card:spear_pack", "seq": 1, "who": "telling", "when": "always", "text": "TODO label spear_pack", "from": "new"}
-{"id": "card_spear_pack.2", "in": "card:spear_pack", "seq": 2, "who": "telling", "when": "always", "text": "TODO text spear_pack", "from": "new"}
-{"id": "spear_pack_1.1", "in": "spear_pack@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_pack stage 1", "from": "new"}
-{"id": "spear_pack_one_wolf_killed.1", "in": "spear_pack=one_wolf_killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_pack one_wolf_killed", "from": "new"}
-{"id": "spear_pack_you_hurt.1", "in": "spear_pack=you_hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_pack you_hurt", "from": "new"}
-{"id": "spear_pack_you_killed.1", "in": "spear_pack=you_killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_pack you_killed", "from": "new"}
-{"id": "spear_pack_driven_off.1", "in": "spear_pack=driven_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_pack driven_off", "from": "new"}
-{"id": "built_spear_pack", "in": "built:spear_pack", "seq": 1, "who": "telling", "when": "always", "text": "TODO built spear_pack", "from": "new"}
-{"id": "card_far_pack", "in": "card:far_pack", "seq": 1, "who": "telling", "when": "always", "text": "TODO label far_pack", "from": "new"}
-{"id": "card_far_pack.2", "in": "card:far_pack", "seq": 2, "who": "telling", "when": "always", "text": "TODO text far_pack", "from": "new"}
-{"id": "far_pack_1.1", "in": "far_pack@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_pack stage 1", "from": "new"}
-{"id": "built_far_pack", "in": "built:far_pack", "seq": 1, "who": "telling", "when": "always", "text": "TODO built far_pack", "from": "new"}
 {"id": "card_practice_building_2", "in": "card:practice_building_2", "seq": 1, "who": "telling", "when": "o_build_2=me", "text": "Learn what holds up the hall's new roof", "from": "new"}
 {"id": "card_practice_building_2.1.2", "in": "card:practice_building_2", "seq": 1, "who": "telling", "when": "always", "text": "Richard learns what holds up the hall's new roof", "from": "new"}
 {"id": "card_practice_building_2.2", "in": "card:practice_building_2", "seq": 2, "who": "telling", "when": "o_build_2=me", "text": "One evening of yours, up under the roof with Richard.", "from": "new"}
@@ -388,10 +329,6 @@
 {"id": "practice_building_2_1.1.2", "in": "practice_building_2@1", "seq": 1, "who": "telling", "when": "richard_twice", "text": "Richard comes down with black hands. He goes straight out to the palisade and moves one prop by the width of his thumb.", "from": "new"}
 {"id": "practice_building_2_1.1.3", "in": "practice_building_2@1", "seq": 1, "who": "telling", "when": "always", "text": "Richard comes down with black hands, and puts one more wedge in over the door.", "from": "new"}
 {"id": "built_practice_building_2", "in": "built:practice_building_2", "seq": 1, "who": "lucy", "when": "always", "text": "There's been another evening spent up under the hall roof.", "from": "new"}
-{"id": "card_carry_half", "in": "card:carry_half", "seq": 1, "who": "telling", "when": "always", "text": "TODO label carry_half", "from": "new"}
-{"id": "card_carry_half.2", "in": "card:carry_half", "seq": 2, "who": "telling", "when": "always", "text": "TODO text carry_half", "from": "new"}
-{"id": "carry_half_1.1", "in": "carry_half@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO carry_half stage 1", "from": "new"}
-{"id": "built_carry_half", "in": "built:carry_half", "seq": 1, "who": "telling", "when": "always", "text": "TODO built carry_half", "from": "new"}
 {"id": "goal_ii5.1", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal", "from": "new"}
 {"id": "chatter_ii5.1101", "in": "chatter", "seq": 1101, "who": "martin", "when": "dust_full & martin_is=town", "text": "That was forty measures of moth dust counted, and after that nobody in there could hear the counting, so the count stops at forty.", "from": "path", "silent": true}
 {"id": "card_line.1101", "in": "screen", "seq": 1101, "who": "telling", "when": "seen:raid_2", "text": "The road to the Ashwood post now shows where the next raid would go, and what would be lost there.", "from": "new", "silent": true}
