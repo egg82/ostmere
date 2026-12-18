@@ -52,8 +52,9 @@ class Table(Page):
         if isinstance(who, str):
             raise SystemExit(f"{card} is {who}'s")
         party: Record = who
-        if not party.get("least", 1) <= len(people) <= party["slots"] or not set(people) <= set(party["from"]):
-            raise SystemExit(f"{card} takes {party}")
+        able = self.able(party)
+        if not party.get("least", 1) <= len(people) <= party["slots"] or not set(people) <= set(able):
+            raise SystemExit(f"{card} takes {party.get('least', 1)} to {party['slots']} of {', '.join(able)}")
         self.run.sent[card] = people
 
     def pass_over(self) -> None:
@@ -101,7 +102,7 @@ class Table(Page):
             self.built.append(card["id"])
             if not isinstance(card["who"], str):
                 party: Record = card["who"]
-                self.run.sent.setdefault(card["id"], party["if_empty"])
+                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)])
             if card.get("outcomes"):
                 self.outcome(card)
 

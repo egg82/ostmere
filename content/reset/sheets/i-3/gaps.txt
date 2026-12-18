@@ -19,3 +19,5 @@
 17. Settled: a half-built side that waits for a fight has a card of its own, wall_waits, that says why. No work goes into it.
 18. o_side_left.1, for an Edward who keeps the fire, is new text beside the path's line.
 19. The ridge side, and the spots for Edward and Lucy there, have no coordinates yet.
+20. SL17 comes before the Drift, two visits after the wolves, because four testers found those visits had only weather in them. o_wire asks who hears
+    about the knot: G2's visit has the reply, SL16 reads it, and B16 in I-6 reads it again.

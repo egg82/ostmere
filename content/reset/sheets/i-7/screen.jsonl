@@ -1,0 +1,7 @@
+{"id": "still_count", "when": "seen:T10 & season=clear", "lines": ["card_sign.1", "card_sign.2", "card_sign.3"], "why": "The season card shows what is coming, the days left and what it changes"}
+{"id": "cooking_top", "when": "seen:T10", "lines": ["card_cooking_top.1"], "why": "Cooking's top lifts whether the pick is made or not"}
+{"id": "row_anne", "when": "seen:B17", "lines": ["card_row_anne.1"], "why": "Robert's name leaves the row they shared in the mix"}
+{"id": "map_opens", "when": "seen:map_sheet", "lines": ["card_map.1", "card_map.2"], "why": "The map and the Ashwood open"}
+{"id": "scavenging_top", "when": "seen:map_sheet", "lines": ["card_scavenging_top.1"], "why": "Packs and loads for the first walk"}
+{"id": "snd_quern", "when": "bag_way=grind & !seen:B17", "sound": "missing: a hand quern turning, slow", "why": "The last bag"}
+{"id": "snd_axe_stops", "when": "seen:B17", "sound": "i-6's snd_axe stops, and nothing takes its place by day", "why": "Robert"}

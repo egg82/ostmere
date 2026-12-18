@@ -82,7 +82,9 @@ def _send(table: Table, rng: random.Random) -> None:
     for card in table.cards():
         if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
             party: Record = card["who"]
-            table.send(card["id"], rng.sample(party["from"], rng.randint(party.get("least", 1), party["slots"])))
+            able, least = table.able(party), party.get("least", 1)
+            if len(able) >= least:
+                table.send(card["id"], rng.sample(able, rng.randint(least, min(party["slots"], len(able)))))
 
 
 def _odd(table: Table, rng: random.Random) -> None:

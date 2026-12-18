@@ -151,6 +151,8 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         if f"card:{card['id']}" not in said:
             yield f"card {card['id']} has no label"
         yield from (f"card {card['id']}: {w}" for w in names.wrong(card.get("odds_known", "always")))
+        if not isinstance(card["who"], str):
+            yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
         for o in card.get("outcomes", []):
             yield from (f"card {card['id']}: {o['id']}: {w}" for w in _odds(o["odds"], names))
             if f"{card['id']}={o['id']}" not in said:
