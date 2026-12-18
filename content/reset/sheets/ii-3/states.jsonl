@@ -49,3 +49,4 @@
 {"id": "o_names", "kind": "choice", "values": ["yes", "no", "left"], "about": "The first answer about cutting the names on the tally board.", "read_later": ["ii-4", "the-close"]}
 {"id": "names_way", "kind": "choice", "values": ["cut", "spoken", "lapsed"], "about": "How the names stand now. II-4 and later ask again at each burning while it isn't cut, and can stop a cut one.", "read_later": ["ii-4", "ii-5", "ii-7", "the-close"]}
 {"id": "thanked", "kind": "flag", "about": "The bedesman has said the faith's one rule, to Thomasina.", "read_later": ["ii-5"]}
+{"id": "home_by", "kind": "choice", "values": ["nest", "baldwin", "davy", "lucy", "martin"], "about": "Who told the last coming-home scene from this stretch on, so the next one is somebody else."}
