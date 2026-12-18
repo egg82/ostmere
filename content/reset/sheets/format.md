@@ -62,7 +62,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
-  with `"all"` for an emptied store. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
+  with `"all"` for an emptied store. A number takes only what the store has. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
   scene undoes, which start again from nothing, with nobody sent.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
@@ -90,6 +90,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
+| `raid` | one a raid on the road, when somebody next looks in. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by

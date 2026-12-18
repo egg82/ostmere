@@ -8,7 +8,7 @@ from collections.abc import Iterator
 import sheet_conditions as conditions
 from sheet_model import Record, Sheet, change_of
 
-SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
+SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 

@@ -1,0 +1,11 @@
+{
+  "id": "ii-4",
+  "title": "From the bedesman to the first cart lost (B21 to B22)",
+  "opens": "seen:names_after",
+  "ends": "seen:john_reads",
+  "hands_per_visit": 114,
+  "hands_source": "math/act-2.md People has 24 adults besides the player here; Marian and Nicholas are at their own fire until the post stands, so 22 and the player, 23 at 6.7 is 154. Less two sick and one tending (20), and less three on the roofs (20), because the roof rota has no card: 114",
+  "limit": "People: the roofs, the sick, the hall and the post all want the same hands, three or four more than there are.",
+  "tinker": "How the hall is rebuilt, how the water is cleaned, what order the hall and the post go up in, and who drives.",
+  "starts_with": "The end of II-3: the last of the Still, the morning after the names. Nest has said the hall's roof will go first."
+}

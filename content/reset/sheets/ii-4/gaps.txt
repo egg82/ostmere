@@ -1,0 +1,25 @@
+1. The second half is written, in lines-2.jsonl, and the daily lines in lines-3.jsonl.
+2. The plain roof isn't here. o_hall is never left in this stretch, and the path's "left until the Drift ends" falls at II-5's season turn. Proposed: II-5 puts up the plain roof.
+3. Shoring saves fourteen poles, so the shored hall takes 10 or 2. A stage's input can't differ from the next stage's, so the list says 2.5 or 0.5 a stage. The build must round so that the total is 10 or 2, or the format needs inputs by stage.
+4. `fall` sets the hurts on one of its leave lines, because a beat's `sets` has no `when`. Ruled right as it is.
+5. Marian's terms can change once season=clear. Ruled.
+6. The first cart's two drivers are fixed by who is hurt, so the player picks whether to send, not whom. Ruled.
+7. The post that runs dry before any cart goes (GA10) has no beat in this stretch. Ruled.
+8. No burning happens in this stretch. A names_way that isn't cut is asked again at the next one, in a later sheet. Ruled.
+9. Emptying and then shoring, or the other way, is allowed and both costs stay spent. The cards say what goes in or out again.
+10. The told fight's odds are ii-2's, 50 in 100. Cord and hours for the hall, and the hours for the filter, are proposed by the sheet writer, worked out by nobody. Ruled to stand.
+11. New and not in the path: cord_down, a short dusk scene on the last evening of the Still. Without it some runs had a visit with nothing in it.
+12. On "leave it" Edward says why he is moving, Oliver stays, and the rest of the hearth end goes to the huts. Ruled.
+13. Nest is drawn in town from nest_asks to hall_back. Ruled.
+14. up_list_martin (ii-3) plays in the hall after the hall is down. See leftovers.
+15. up_oliver comes five days after the fall, and the three plays ended before that. It will usually play in II-5.
+16. The flux is cured outright by the player's hand here, as by boiling. The path calls it a third cure and gives no sick count for it.
+
+17. No card cuts the track that the elk site needs before a cart can reach it. Here post_stands says it is cut. Proposed: it is part of post_roof's 96 hours.
+18. B22 plays at night in the yard, and John reads the tracks next morning in the yard, from a print he draws. The path has him at the road, but Ulric can't walk there. Proposed: keep it.
+19. Going over to the town's terms in the Clear has no slow days for anybody, even if nobody learned to watch the clamp. The ruling only says so for whoever learned. Proposed: keep it, since no state knows the day of a change.
+20. On a death, Nicholas had come down the road to meet the cart and brings it home, with the thirty-two meals and the player's lamp. Ruled: keep it.
+21. The first cart goes on the visit after it is answered for, unless the food is short. The waiting lines for it (chatter.1041, nag.1003) only play when the stores can't fill it, which the random players never reach.
+22. Humphrey's line about the full clamp (the path's "Clamp's full of charcoal. I'd light no more till a cart takes the last lot away.") is II-6's: he is not named before II-6 (ledger L93). Nothing here reads r_clamp_room.
+23. How many carts a week Marian sells under burner_terms=hers is one setting the real game owns. The sheet gives only the cart: 96 charcoal for 24 meals (r_hers_cart), and the post's own fire at 24 a day (r_hers_fire), both proposed by the design session and worked out by nobody.
+24. hall_kind=plain is set by II-5, with hall_down cleared, and then hall_back plays. Nothing in this stretch sets plain, so `check` never meets hall_back's plain line (hall_back.1.4).
