@@ -76,6 +76,8 @@ class Run:
     """Each question on screen, and the day it was first shown."""
     again: list[str] = field(default_factory=list[str])
     """Questions asked a second time."""
+    changeable: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
+    """What each answered question could be changed to when it was last shown in full."""
     said: list[str] = field(default_factory=list[str])
     effort: dict[str, float] = field(default_factory=dict[str, float])
     """Hand-hours put into each card's next stage."""

@@ -208,12 +208,20 @@ class Table(Page):
             elif self.asks_again(offer):
                 self.run.again.append(offer["id"])
                 self.run.asked[offer["id"]] = self.run.day
+        same: list[str] = []
         for offer in self.every("offers"):
             change = change_of(offer)
             if offer["id"] in self.run.asked:
                 self.question("QUESTION", offer, offer["answers"])
             elif change["answers"] and self.run.value("state", offer["id"]) and holds(change["until"], self.run):
-                self.question("CAN STILL CHANGE", offer, change["answers"])
+                able = [a["id"] for a in change["answers"] if holds(a.get("when", "always"), self.run)]
+                if self.run.changeable.get(offer["id"]) == able:
+                    same.append(offer["id"])
+                else:
+                    self.run.changeable[offer["id"]] = able
+                    self.question("CAN STILL CHANGE", offer, change["answers"])
+        if same:
+            self.page.append(f"\nCan still be changed, as before: {', '.join(same)}")
 
     def standing(self, offer: Record) -> list[Record]:
         """The answer that holds now, if one of the offer's own gives exactly what is so."""
