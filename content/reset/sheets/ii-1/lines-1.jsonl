@@ -108,7 +108,7 @@
 {"id": "elk_after.1.5", "in": "elk_after", "seq": 1, "who": "telling", "when": "always", "text": "There's a flat place in the ash beyond the racks, and a dragged line from there to the gate and out into the fog.", "from": "new"}
 {"id": "elk_after.2", "in": "elk_after", "seq": 2, "who": "mary", "when": "o_walked=burn", "text": "Thank you for that. I slept.", "from": "new"}
 {"id": "elk_after.2.2", "in": "elk_after", "seq": 2, "who": "alice", "when": "o_walked=render", "text": "It doesn't smell of anything. I've sewn a whole sleeve by it and my eyes don't hurt.", "from": "new"}
-{"id": "elk_after.2.3", "in": "elk_after", "seq": 2, "who": "martin", "when": "walked_smoker=martin & martin_is=town", "text": "Ninety strips, near enough. She hasn't looked at me since yesterday.", "from": "new"}
+{"id": "elk_after.2.3", "in": "elk_after", "seq": 2, "who": "martin", "when": "walked_smoker=martin & martin_is=town", "text": "Ninety strips, near enough. Mary hasn't looked at me since I started.", "from": "new"}
 {"id": "elk_after.2.4", "in": "elk_after", "seq": 2, "who": "john", "when": "walked_smoker=john & john_is=town", "text": "I said good morning to Mary, and she said it back to the pot. How long is she going to do that?", "from": "new"}
 {"id": "elk_after.2.5", "in": "elk_after", "seq": 2, "who": "elizabeth", "when": "o_walked=smoke", "text": "She won't have me near the pot. I asked what I'd done, and she gave Alice the spoon.", "from": "new"}
 {"id": "elk_after.2.6", "in": "elk_after", "seq": 2, "who": "lucy", "when": "elk_came=yard & !done:walk_1", "text": "Nobody followed it, so we don't know where it went. A walk could go and look.", "from": "new"}
