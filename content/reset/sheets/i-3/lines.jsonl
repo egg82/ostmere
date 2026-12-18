@@ -24,8 +24,7 @@
 {"id": "B8.1", "in": "B8", "seq": 1, "who": "telling", "when": "always", "text": "The wind gets up before it's light. It's warm, and all of it comes from one side.", "from": "new"}
 {"id": "B8.2", "in": "B8", "seq": 2, "who": "telling", "when": "always", "text": "By noon it's dark. Ash is coming down thick and brown, and Lucy has to carry a burning stick to find the woodpile.", "from": "new"}
 {"id": "B8.3", "in": "B8", "seq": 3, "who": "telling", "when": "always", "text": "There's a row of crows along the roof. They're saying numbers under their breath, one after another. They get to five, and then they start again.", "from": "new"}
-{"id": "B8.4", "in": "B8", "seq": 4, "who": "martin", "when": "martin_is=town", "text": "Five. That's everyone here, and nobody told them.", "from": "new"}
-{"id": "B8.4.2", "in": "B8", "seq": 4, "who": "edward", "when": "always", "text": "There are five of us. I went round and checked.", "from": "new"}
+{"id": "B8.4", "in": "B8", "seq": 4, "who": "martin", "when": "always", "text": "There are five of us. Nobody told them that.", "from": "new"}
 {"id": "B8.5", "in": "B8", "seq": 5, "who": "telling", "when": "always", "text": "There are mushrooms on every stump. They weren't there last night.", "from": "new"}
 {"id": "B8.6", "in": "B8", "seq": 6, "who": "mary", "when": "days:sign_drift>=4", "text": "I said two days, and it's been a good deal longer than that. I'd nearly put the bag away.", "from": "new", "silent": true}
 {"id": "B8.7", "in": "B8", "seq": 7, "who": "mary", "when": "always", "text": "Don't anybody eat one of those until I've looked at it. I mean you, Edward.", "from": "new"}
@@ -36,9 +35,9 @@
 {"id": "U3.1", "in": "U3", "seq": 1, "who": "telling", "when": "done:wall_gap", "text": "There's a row of wolves outside the gap tonight, on the far side of the stakes. You can see their eyes in between.", "from": "new"}
 {"id": "U3.1.2", "in": "U3", "seq": 1, "who": "telling", "when": "always", "text": "There's a row of wolves across the gap tonight, just past where the light stops.", "from": "new"}
 {"id": "U3.2", "in": "U3", "seq": 2, "who": "telling", "when": "always", "text": "Lucy throws a burning stick at them. The nearest one gets up, moves back a step and sits down again. They're all facing the fire.", "from": "new"}
-{"id": "U3.3", "in": "U3", "seq": 3, "who": "martin", "when": "hunt_went=won & stand_went=wolf_killed", "text": "Four of them, and there were six. They still think that's enough.", "from": "new"}
-{"id": "U3.3.2", "in": "U3", "seq": 3, "who": "martin", "when": "hunt_went=won | stand_went=wolf_killed", "text": "Five of them, and there were six. They still think that's enough.", "from": "new"}
-{"id": "U3.3.3", "in": "U3", "seq": 3, "who": "martin", "when": "always", "text": "Six of them, and not one is making a sound.", "from": "new"}
+{"id": "U3.3", "in": "U3", "seq": 3, "who": "martin", "when": "hunt_went=won & stand_went=wolf_killed", "text": "There were six of them, and now there are four. They still think that's enough.", "from": "new"}
+{"id": "U3.3.2", "in": "U3", "seq": 3, "who": "martin", "when": "hunt_went=won | stand_went=wolf_killed", "text": "There were six of them, and now there are five. They still think that's enough.", "from": "new"}
+{"id": "U3.3.3", "in": "U3", "seq": 3, "who": "martin", "when": "always", "text": "That's six of them, and not one is making a sound.", "from": "new"}
 {"id": "B9.1", "in": "B9", "seq": 1, "who": "telling", "when": "always", "text": "You can't sleep, so you write about the wolves in your journal. When you turn the page, there's something in the margin already, in pencil.", "from": "new"}
 {"id": "B9.2", "in": "B9", "seq": 2, "who": "journal", "when": "always", "text": "sat facing the fire like they were waiting to be asked in. put meat down at the edge of the light and one will come for it on its own", "from": "path"}
 {"id": "B9.3", "in": "B9", "seq": 3, "who": "telling", "when": "always", "text": "The pencil is so faint that you have to tilt the page to the fire. It's your handwriting. You don't remember writing it.", "from": "new"}
@@ -52,7 +51,7 @@
 {"id": "bait_night.2", "in": "bait_night", "seq": 2, "who": "telling", "when": "always", "text": "It doesn't look up once while it's eating. Anybody with a spear could walk right up to it.", "from": "new"}
 {"id": "WA2.1", "in": "WA2", "seq": 1, "who": "telling", "when": "!done:wall_gap", "text": "The wolves come in at the gap, where the wall isn't finished. This time they don't stop at the light.", "from": "new", "sets": {"came_by": "gap"}}
 {"id": "WA2.1.2", "in": "WA2", "seq": 1, "who": "telling", "when": "always", "text": "The wolves find stakes across the gap, so they go round by the stream, where the wall isn't finished. This time they don't stop at the light.", "from": "new", "sets": {"came_by": "stream"}}
-{"id": "WA2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "came_by=stream", "text": "They've eaten everything in Lucy's snares, and pulled down two pelts that were drying there.", "from": "new"}
+{"id": "WA2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "done:wall_gap", "text": "They've eaten everything in Lucy's snares, and pulled down two pelts that were drying there.", "from": "new"}
 {"id": "WA2.2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "stage:refill_rack>=1", "text": "They go straight to the smoking rack, and {n} strips are gone before anybody's standing up.", "from": "new", "fills": {"n": {"from": "strips taken: 12, or all there are if that's fewer", "example": "12"}}}
 {"id": "WA2.2.3", "in": "WA2", "seq": 2, "who": "telling", "when": "always", "text": "They go straight to the smoking rack. There's nothing on it, so they pull down the pelts hanging next to it.", "from": "new"}
 {"id": "WA2.3", "in": "WA2", "seq": 3, "who": "telling", "when": "bait_now=out", "text": "The meat you put out is gone too. All of them came for it together.", "from": "new", "silent": true}
@@ -83,7 +82,7 @@
 {"id": "WA2_last.3", "in": "WA2_last", "seq": 3, "who": "martin", "when": "always", "text": "This is the only way they could come, and the spear's here before them.", "from": "new"}
 {"id": "up_last.1", "in": "up_last", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "Martin gets up before it's light and goes to look at the wall.", "from": "new"}
 {"id": "up_last.1.2", "in": "up_last", "seq": 1, "who": "telling", "when": "always", "text": "You can stand up this morning. You go and look at the wall.", "from": "new"}
-{"id": "up_last.2", "in": "up_last", "seq": 2, "who": "lucy", "when": "sides_up=3", "text": "It's shut, all the way round. You slept through the last bit of hammering.", "from": "new"}
+{"id": "up_last.2", "in": "up_last", "seq": 2, "who": "lucy", "when": "sides_up=3", "text": "It's shut, all the way round. You slept through the end of it.", "from": "new"}
 {"id": "up_last.2.2", "in": "up_last", "seq": 2, "who": "lucy", "when": "always", "text": "Good, you're up. There's half a side left, and I'm not finishing it by myself.", "from": "new"}
 {"id": "at_gate.1", "in": "at_gate", "seq": 1, "who": "telling", "when": "always", "text": "The gate shuts for the first time, and the wall goes all the way round. Then somebody knocks on it.", "from": "new"}
 {"id": "at_gate.2", "in": "at_gate", "seq": 2, "who": "telling", "when": "always", "text": "There's a woman outside, holding her coat shut. A big man, a young man and a small boy are with her. There's a space between her and the big man, and nobody's standing in it.", "from": "new"}
@@ -100,7 +99,7 @@
 {"id": "B10.2.3", "in": "B10", "seq": 2, "who": "thomasina", "when": "always", "text": "Thank you, Lucy. We weren't sure if anyone had heard us ask.", "from": "new"}
 {"id": "B10.3", "in": "B10", "seq": 3, "who": "ivo", "when": "always", "text": "John says there's wolves! Are they outside or inside?", "from": "new"}
 {"id": "B10.4", "in": "B10", "seq": 4, "who": "edward", "when": "last_went=held", "text": "Outside. We've just been into that.", "from": "new"}
-{"id": "B10.4.2", "in": "B10", "seq": 4, "who": "edward", "when": "always", "text": "Outside, since the day before yesterday. You've picked a good week.", "from": "new"}
+{"id": "B10.4.2", "in": "B10", "seq": 4, "who": "edward", "when": "always", "text": "Outside. It took us some time to arrange.", "from": "new"}
 {"id": "B10.5", "in": "B10", "seq": 5, "who": "richard", "when": "last_by=gap", "text": "Was the gap side the last one up? Has anyone leaned on it since?", "from": "new"}
 {"id": "B10.5.2", "in": "B10", "seq": 5, "who": "richard", "when": "last_by=stream", "text": "Was the stream side the last one up? Has anyone leaned on it since?", "from": "new"}
 {"id": "B10.5.3", "in": "B10", "seq": 5, "who": "richard", "when": "always", "text": "Was the ridge side the last one up? Has anyone leaned on it since?", "from": "new"}
@@ -113,8 +112,8 @@
 {"id": "stand_open_driven_off.1", "in": "stand_open=driven_off", "seq": 1, "who": "telling", "when": "sent:stand_open=martin", "text": "Martin goes at them with the spear, and he doesn't stop until they're back out past Lucy's line.", "from": "new"}
 {"id": "stand_open_driven_off.1.2", "in": "stand_open=driven_off", "seq": 1, "who": "telling", "when": "always", "text": "You go at them with the spear, and you don't stop until they're back out past Lucy's line.", "from": "new"}
 {"id": "stand_open_driven_off.2", "in": "stand_open=driven_off", "seq": 2, "who": "lucy", "when": "always", "text": "Nobody's hurt. I'll look at the rest of it when it's light.", "from": "new"}
-{"id": "stand_open_knocked_down.1", "in": "stand_open=knocked_down", "seq": 1, "who": "telling", "when": "sent:stand_open=martin", "text": "One of them runs straight into Martin and knocks him flat. By the time he's got his breath back, they've gone.", "from": "new"}
-{"id": "stand_open_knocked_down.1.2", "in": "stand_open=knocked_down", "seq": 1, "who": "telling", "when": "always", "text": "One of them runs straight into you and knocks you flat. By the time you've got your breath back, they've gone.", "from": "new"}
+{"id": "stand_open_knocked_down.1", "in": "stand_open=knocked_down", "seq": 1, "who": "telling", "when": "sent:stand_open=martin", "text": "One of them runs straight into Martin and knocks him flat. By the time he's got his breath back, they've gone.", "from": "new", "sets": {"martin_is": "hurt"}}
+{"id": "stand_open_knocked_down.1.2", "in": "stand_open=knocked_down", "seq": 1, "who": "telling", "when": "always", "text": "One of them runs straight into you and knocks you flat. By the time you've got your breath back, they've gone.", "from": "new", "sets": {"player_is": "hurt"}}
 {"id": "stand_open_knocked_down.2", "in": "stand_open=knocked_down", "seq": 2, "who": "mary", "when": "always", "text": "Nothing's broken. That's a day lying down, and I don't want to hear about it.", "from": "new"}
 {"id": "stand_last_held.1", "in": "stand_last=held", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "There's only room for one wolf at a time. Martin hits the first one on the nose, and the second one doesn't try.", "from": "new"}
 {"id": "stand_last_held.1.2", "in": "stand_last=held", "seq": 1, "who": "telling", "when": "always", "text": "There's only room for one wolf at a time. You hit the first one on the nose, and the second one doesn't try.", "from": "new"}
@@ -126,8 +125,8 @@
 {"id": "last_lost_a.2", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "last_by=gap", "text": "There's nothing on the smoking rack, so it runs off with the pelts that were hanging next to it.", "from": "new"}
 {"id": "last_lost_a.3", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "last_by=stream", "text": "It empties Lucy's snares and runs off with two pelts that were drying there.", "from": "new"}
 {"id": "last_lost_a.4", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "always", "text": "It knocks the woodpile down into the ash. There's a whole night's wood to dry again.", "from": "new"}
-{"id": "stand_last_knocked_down.1", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "The first wolf knocks Martin down, and one more jumps right over him.", "from": "new"}
-{"id": "stand_last_knocked_down.1.2", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "always", "text": "The first wolf knocks you down, and one more jumps right over you.", "from": "new"}
+{"id": "stand_last_knocked_down.1", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "The first wolf knocks Martin down, and one more jumps right over him.", "from": "new", "sets": {"martin_is": "hurt"}}
+{"id": "stand_last_knocked_down.1.2", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "always", "text": "The first wolf knocks you down, and one more jumps right over you.", "from": "new", "sets": {"player_is": "hurt"}}
 {"id": "last_lost_b", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=gap & stage:refill_rack>=1", "text": "It runs off with a row of meat from the smoking rack.", "from": "new"}
 {"id": "last_lost_b.2", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=gap", "text": "There's nothing on the smoking rack, so it runs off with the pelts that were hanging next to it.", "from": "new"}
 {"id": "last_lost_b.3", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=stream", "text": "It empties Lucy's snares and runs off with two pelts that were drying there.", "from": "new"}
@@ -173,7 +172,7 @@
 {"id": "o_gate_no.1", "in": "o_gate=no", "seq": 1, "who": "lucy", "when": "always", "text": "They've got a child with them, so I've opened the gate. You can be cross by the fire.", "from": "path"}
 {"id": "o_gate_left.1", "in": "o_gate=left", "seq": 1, "who": "lucy", "when": "always", "text": "Nobody was telling them yes or no, and it was getting cold out there. I've opened the gate.", "from": "new"}
 {"id": "chatter.201", "in": "chatter", "seq": 201, "who": "edward", "when": "days:sign_drift>=1 & season=still & edward_is=town", "text": "The Drift will be here any day now.", "from": "path", "silent": true}
-{"id": "chatter.202", "in": "chatter", "seq": 202, "who": "martin", "when": "o_side=gap & done:wall_gap & martin_is=town", "text": "Eight steps across, that gap was. A wolf would have to ask nicely now.", "from": "new", "silent": true}
+{"id": "chatter.202", "in": "chatter", "seq": 202, "who": "martin", "when": "o_side=gap & done:wall_gap & martin_is=town", "text": "A wolf would have to ask nicely to get through that gap now. It used to be eight steps across.", "from": "new", "silent": true}
 {"id": "chatter.203", "in": "chatter", "seq": 203, "who": "lucy", "when": "o_side=stream & done:wall_stream", "text": "I stood on that stream wall this morning and jumped. It didn't move.", "from": "new", "silent": true}
 {"id": "chatter.204", "in": "chatter", "seq": 204, "who": "edward", "when": "o_side=ridge & done:wall_ridge & edward_is=town", "text": "I've tied up a hedge. I was told rope would take me places.", "from": "new", "silent": true}
 {"id": "chatter.205", "in": "chatter", "seq": 205, "who": "edward", "when": "o_side=left & done:wall_ridge & edward_is=town", "text": "Nobody told me which side to start on, and now it's finished. I must try that more often.", "from": "new", "silent": true}
@@ -186,7 +185,7 @@
 {"id": "chatter.212", "in": "chatter", "seq": 212, "who": "lucy", "when": "o_bait=bait & seen:bait_night", "text": "There's a patch out there where you put the meat, and it's nothing but paw marks.", "from": "new", "silent": true}
 {"id": "chatter.213", "in": "chatter", "seq": 213, "who": "edward", "when": "o_bait=leave & days:o_bait>=1 & edward_is=town", "text": "You've read that page so often, I thought somebody had written to you.", "from": "new", "silent": true}
 {"id": "chatter.214", "in": "chatter", "seq": 214, "who": "lucy", "when": "o_bait=left & days:o_bait>=1", "text": "You left your book open by the fire. I shut it. I didn't read it.", "from": "new", "silent": true}
-{"id": "chatter.215", "in": "chatter", "seq": 215, "who": "martin", "when": "bait_now=out & done:stand_open & martin_is=town", "text": "One wolf comes to that meat by itself. A pack all comes at once, and then they're in here.", "from": "new", "silent": true}
+{"id": "chatter.215", "in": "chatter", "seq": 215, "who": "martin", "when": "bait_now=out & done:stand_open & martin_is=town", "text": "That meat brings a lone wolf in by itself. It brings a pack in all at once.", "from": "new", "silent": true}
 {"id": "chatter.216", "in": "chatter", "seq": 216, "who": "edward", "when": "seen:WA3 & edward_is=town", "text": "Before, smoke on a road meant a man with a cart of turnips. I'd be very glad of a turnip.", "from": "new", "silent": true}
 {"id": "nag.201", "in": "nag", "seq": 201, "who": "edward", "when": "visited:WA1>=7 & sides_up!=3 & edward_is=town", "text": "The walls I knew before went all the way round. I thought that was the idea of them.", "from": "path", "silent": true}
 {"id": "journal.201", "in": "journal", "seq": 201, "who": "journal", "when": "seen:WA1", "text": "Lucy has drawn a line round the whole camp with a stick. I stepped over it on my way to bed, and then I went back and stepped over it properly.", "from": "new", "silent": true}
@@ -200,7 +199,7 @@
 {"id": "journal.208.2", "in": "journal", "seq": 208, "who": "journal", "when": "last_went", "text": "They came to the last open side. We knew they would, and one still got past us.", "from": "new", "silent": true}
 {"id": "journal.209", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=yes", "text": "Five people came to the gate, and I said yes. One of them hasn't told us his name.", "from": "new", "silent": true}
 {"id": "journal.209.2", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=no", "text": "Five people came to the gate, and I said no. They're asleep by our fire.", "from": "new", "silent": true}
-{"id": "journal.209.3", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10", "text": "Five people came to the gate, and I didn't say anything. Lucy did.", "from": "new", "silent": true}
+{"id": "journal.209.3", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=left", "text": "Five people came to the gate, and I didn't say anything. Lucy did.", "from": "new", "silent": true}
 {"id": "goal.201", "in": "goal", "seq": 201, "who": "telling", "when": "seen:B10", "text": "Find somewhere for Thomasina's family to sleep.", "from": "new"}
 {"id": "goal.201.2", "in": "goal", "seq": 201, "who": "telling", "when": "seen:at_gate", "text": "There are people at the gate. Tell them if they can come in.", "from": "new"}
 {"id": "goal.201.3", "in": "goal", "seq": 201, "who": "telling", "when": "seen:WA2_last & !done:stand_last", "text": "The wolves are at the last open side. Choose who holds the spear.", "from": "new"}
