@@ -70,7 +70,8 @@
 {"id": "SL16.3.2", "in": "SL16", "seq": 3, "who": "edward", "when": "edward_work=fire", "text": "I'm supposed to be minding the fire. Put a log on it for me, while I finish this one.", "from": "new"}
 {"id": "SL16.3.3", "in": "SL16", "seq": 3, "who": "edward", "when": "always", "text": "Sit down, if you've time, and I'll show you how to hide one.", "from": "new"}
 {"id": "SL16.4", "in": "SL16", "seq": 4, "who": "edward", "when": "o_wire=tell", "text": "Lucy says you've got a knot of your own. Tie it in the end of this, and let me have a look.", "from": "new"}
-{"id": "SL16.4.2", "in": "SL16", "seq": 4, "who": "edward", "when": "o_wire=keep | o_wire=left", "text": "Lucy wanted to know what you were doing at that stake by the track. I said I'd ask you, so now I have.", "from": "new"}
+{"id": "SL16.4.2", "in": "SL16", "seq": 4, "who": "edward", "when": "o_wire=keep", "text": "Lucy wanted to know what you were doing at that stake by the track. I said I'd ask you, so now I have.", "from": "new"}
+{"id": "SL16.4.4", "in": "SL16", "seq": 4, "who": "edward", "when": "o_wire=left", "text": "Lucy says you've been past that stake by the track twice today and never stopped. I said I'd ask you, so now I have.", "from": "new"}
 {"id": "SL16.4.3", "in": "SL16", "seq": 4, "who": "edward", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "SL16.5", "in": "SL16", "seq": 5, "who": "telling", "when": "o_wire=tell", "text": "You tie it. He pulls it one way and then the other, and it doesn't slip.", "from": "new"}
 {"id": "SL16.5.2", "in": "SL16", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -297,7 +298,7 @@
 {"id": "btn_wire_tell", "in": "card:o_wire.tell", "seq": 1, "who": "telling", "when": "always", "text": "Show her the knot", "from": "new"}
 {"id": "card_wire_tell", "in": "card:o_wire.tell", "seq": 2, "who": "telling", "when": "always", "text": "You'd have to say that you don't remember tying it.", "from": "new"}
 {"id": "btn_wire_keep", "in": "card:o_wire.keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep it to yourself", "from": "new"}
-{"id": "card_wire_keep", "in": "card:o_wire.keep", "seq": 2, "who": "telling", "when": "always", "text": "The wire stays on its stake. Nobody else has looked at it.", "from": "new"}
+{"id": "card_wire_keep", "in": "card:o_wire.keep", "seq": 2, "who": "telling", "when": "always", "text": "The wire stays on its stake.", "from": "new"}
 {"id": "card_o_roof.1", "in": "card:o_roof", "seq": 1, "who": "telling", "when": "always", "text": "Ash is piling up on the roofs, and it's heavy. What do you do about it?", "from": "new"}
 {"id": "card_roof_told", "in": "card:o_roof", "seq": 2, "who": "telling", "when": "always", "text": "This won't be the last Drift.", "from": "new"}
 {"id": "btn_roof_shovel", "in": "card:o_roof.shovel", "seq": 1, "who": "telling", "when": "always", "text": "Shovel them every day", "from": "new"}
