@@ -1,12 +1,13 @@
-{"id": "r_covers", "when": "frost_way=covers & season=clear & seen:T4", "what": "pelts a day for new covers, put on by Mary without being asked", "amount": -2, "source": "math/act-1.md I-5"}
+{"id": "r_covers", "when": "frost_way=covers & season=clear & seen:T4 & !no_pelts", "what": "pelts a day for new covers, put on by Mary without being asked; on T6's day these are the two T6 takes, not two more", "amount": -2, "source": "math/act-1.md I-5"}
+{"id": "r_covers_mary", "when": "frost_way=covers & season=clear & seen:T4 & !no_pelts", "what": "hand-hours of Mary's a day, making the new cover", "amount": -1, "source": "numbers/units.md I-5: a cover is 2 pelts and 1 h of Mary's time, and 2 pelts a day go"}
 {"id": "r_stones", "when": "frost_way=stones & season=clear", "what": "percent of the player's day, carrying warm stones; no ash", "amount": -17, "source": "path I-5; 4 hand-hours a night, inside the math file's 12 to 30 for the stretch"}
 {"id": "r_field", "when": "choir_work=field & season!=still", "what": "hand-hours an hour on the beds and the root ground", "amount": 3, "source": "units.md section 2: an adult in a crew works 1"}
 {"id": "r_road", "when": "choir_work=road & season!=still", "what": "hand-hours an hour on the road", "amount": 3, "source": "units.md section 2: an adult in a crew works 1"}
 {"id": "r_singers_eat", "when": "seen:T7", "what": "more people eating from the pot", "amount": 3, "source": "path I-5"}
-{"id": "r_lamp_meals", "when": "door_lamp=lit & seen:B14", "what": "times the good of each meal at the one table the lamp lights", "amount": 1.15, "source": "path I-5, r4-N31"}
-{"id": "r_lamp_fat", "when": "door_lamp=lit & seen:B14", "what": "fat a night", "amount": -1, "source": "math/act-1.md I-5, r3-M35"}
+{"id": "r_lamp_meals", "when": "door_lamp=lit & seen:B14 & !no_fat", "what": "times the good of each meal at the one table the lamp lights", "amount": 1.15, "source": "path I-5, r4-N31"}
+{"id": "r_lamp_fat", "when": "door_lamp=lit & seen:B14 & !no_fat", "what": "fat a night", "amount": -1, "source": "math/act-1.md I-5, r3-M35"}
 {"id": "r_bed", "when": "frost_took=bed", "what": "beds dead until the next sowing", "amount": -1, "source": "math/act-1.md I-2: two stream beds lost"}
 {"id": "r_two_beds", "when": "frost_took=two_beds", "what": "beds dead until the next sowing", "amount": -2, "source": "math/act-1.md I-2: two stream beds lost"}
 {"id": "r_row", "when": "frost_took=row", "what": "beds dead until the next sowing", "amount": -0.25, "source": "Proposed here: one row of a bed's four"}
-{"id": "r_herd", "when": "season=clear & herd_left!=none & days:T2>=14", "what": "times the deer left at the end of the first Clear, twelve deer at most", "amount": 2, "source": "path I-5, r3-M14"}
+{"id": "r_herd", "when": "season!=clear & seen:T2 & herd_left!=none", "what": "times the deer that were left when the Clear ended, twelve at most; the next Clear's first beat (II-6) puts them on the grass, once", "amount": 2, "source": "path I-5, r3-M14"}
 {"id": "r_table", "when": "seen:B14", "what": "meals an hour the table wants, for twelve", "amount": 3, "source": "math/act-1.md I-5, moving limit"}
