@@ -15,3 +15,4 @@
 {"id": "bier_fire", "at": "the ring", "when": "seen:burning", "until": "days:burning>=1", "day": "a long bed of ash", "night": "a fire as long as a man, with nobody on it", "art": "missing: a long fire"}
 {"id": "tally_board", "at": "the hall, beside the door", "when": "seen:burning", "day": "Lucy's marks; with new planks, cut names and a gap one name wide once seen:names_after & names_way=cut", "night": "the same", "art": "as before, with a wider version with names"}
 {"id": "steam_hill", "at": "past the last warm patch, seen from the map only", "when": "steam_marked", "day": "a white thread over a hill", "night": "not seen", "art": "missing: steam on a hill"}
+{"id": "near_stand", "at": "the near stand of trees", "when": "seen:first_list & stand_listed", "day": "a few tall dead trees, leaning; stumps and six long poles once stand_felled", "night": "the same", "art": "missing: leaning dead trees, and the same place as stumps"}

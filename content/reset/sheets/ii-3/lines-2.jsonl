@@ -1,0 +1,8 @@
+{"id": "todo2.1", "in": "stand_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO stand_again", "from": "new"}
+{"id": "todo2.2", "in": "card:last_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO card:last_stand", "from": "new"}
+{"id": "todo2.3", "in": "last_stand=felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=felled", "from": "new"}
+{"id": "todo2.4", "in": "last_stand=you hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=you hurt", "from": "new"}
+{"id": "todo2.5", "in": "last_stand=you killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=you killed", "from": "new"}
+{"id": "todo2.6", "in": "last_stand=Martin hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=Martin hurt", "from": "new"}
+{"id": "todo2.7", "in": "last_stand=Elizabeth hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=Elizabeth hurt", "from": "new"}
+{"id": "todo2.8", "in": "last_stand=scared off", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stand=scared off", "from": "new"}
