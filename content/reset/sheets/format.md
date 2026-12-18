@@ -121,6 +121,7 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
+  `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.

@@ -59,6 +59,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "odds that can run out": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": [{"when": "seen:K1", "odds": 1}], "sets": {}}]),
                               "no odds that always fit"),
     "odds known from nowhere": (lambda s: s["play"][0].update(odds_known="seen:K99"), "no seen called 'K99'"),
+    "left out for nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": [], "leaves_out": [
+        {"person": "lucy", "when": "seen:K99"}]}), "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
 
@@ -237,6 +239,19 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
         Table([sheet], run).send("walk_edge", ["lucy"])
     run.seen.append("K1")
     assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
+
+
+def test_a_job_leaves_out_whoever_cannot_go() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(who={"slots": 1, "from": ["lucy", "martin"], "if_empty": ["lucy", "martin"],
+                                 "leaves_out": [{"person": "lucy", "when": "seen:K1"}]},
+                            outcomes=[{"id": "won", "odds": 1, "sets": {}}])
+    run = Run(seen=["K1"])
+    with pytest.raises(SystemExit):
+        Table([sheet], run).send("walk_edge", ["lucy"])
+    assert "from: martin." in play(run, [], sheets=[sheet])
+    play(run, ["walk_edge"], sheets=[sheet])
+    assert run.sent["walk_edge"] == ["martin"]
 
 
 def test_a_scene_can_undo_a_finished_card() -> None:

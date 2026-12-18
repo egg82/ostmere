@@ -41,6 +41,11 @@ class Page:
             latest |= {n: [x for x in mine if x["seq"] == n] for n in {x["seq"] for x in mine}}
         return picked((x for lines in latest.values() for x in lines), self.run)
 
+    def able(self, party: Record) -> list[str]:
+        """Who a job can take now: everybody in `from` but those it leaves out while their `when` holds."""
+        out = {x["person"] for x in party.get("leaves_out", []) if holds(x["when"], self.run)}
+        return [p for p in party["from"] if p not in out]
+
     def odds(self, outcome: Record) -> float:
         """An outcome's odds now: one number, or the first of a list whose `when` holds."""
         odds: float | list[Record] = outcome["odds"]
@@ -99,7 +104,7 @@ class Page:
         if not isinstance(card["who"], str):
             party: Record = card["who"]
             least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
-            out = f" {least}{party['slots']} can go, from: {', '.join(party['from'])}."
+            out = f" {least}{party['slots']} can go, from: {', '.join(self.able(party))}."
         outcomes: list[Record] = card.get("outcomes", [])
         if not outcomes:
             return out

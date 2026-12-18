@@ -8,7 +8,6 @@
 4. Owed to II-1: bag_sown is declared here and II-1 must set it. Until it does, a bag tied up can always be ground.
 5. The search is 12 hand-hours, proposed. Its odds of a hurt are hunt_bear's by how many go (45, 30, 15 percent). Hurt order: John, the player, Martin. Two days laid up.
    Ruled: anyone laid up is left out of the party (search_dark's leaves_out). With fewer than two on their feet, or once T12 has played, the question offers only waiting.
-   The story reader doesn't read leaves_out, so it can still send somebody laid up; the lines then treat them as not there.
    A search nobody works by the second day after B17 is dropped: T12 plays and nothing was found. Sending John or Martin has no cost at the gate here.
 6. Martin leads one length more in eight, proposed. Ruled: carts take 1.1 times as long over the lengths he led (r_lead_rough), a starting size nobody has worked out.
    Ruled: picking Martin gives the gate spear to John, so it needs both on their feet. John sleeps until the afternoon after a night at the gate, and splits what wood he can after that.
