@@ -247,7 +247,6 @@
 {"id": "flats_drain.2", "in": "flats_drain@2", "seq": 1, "who": "telling", "when": "always", "text": "There's water running in the drain. It's brown, and it's going the right way.", "from": "new"}
 {"id": "flats_drain.3", "in": "flats_drain@3", "seq": 1, "who": "telling", "when": "always", "text": "The drain has got as far as the last of the pegs. You can walk beside it without sinking.", "from": "new"}
 {"id": "flats_drain.4", "in": "flats_drain@4", "seq": 1, "who": "telling", "when": "always", "text": "The drain's finished. Ralph has stopped digging, and he's walking up and down on the ground next to it.", "from": "new"}
-{"id": "goal.iii1", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal iii-1", "from": "new"}
 {"id": "first_shift.91", "in": "first_shift", "seq": 91, "who": "telling", "when": "martin_cant & (days:B20_hunt>=35 | days:B20_stakes>=35 | days:B20_trunk>=35)", "text": "", "from": "new", "sets": {"martin_cant": false}, "silent": true}
 {"id": "first_shift.92", "in": "first_shift", "seq": 92, "who": "telling", "when": "elizabeth_cant & (days:B20_hunt>=26 | days:B20_stakes>=26 | days:B20_trunk>=26)", "text": "", "from": "new", "sets": {"elizabeth_cant": false}, "silent": true}
 {"id": "first_shift.93", "in": "first_shift", "seq": 93, "who": "telling", "when": "edith_cant & (days:B20_hunt>=24 | days:B20_stakes>=24 | days:B20_trunk>=24)", "text": "", "from": "new", "sets": {"edith_cant": false}, "silent": true}
