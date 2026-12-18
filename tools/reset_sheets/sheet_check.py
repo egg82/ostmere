@@ -123,6 +123,7 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                 wrong = [*names.unset(a["sets"]), *names.wrong(a.get("when", "always"))]
                 yield from (f"offer {offer['id']}: {w}" for w in wrong)
                 yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], a.get("grey")] if i and i not in ids)
+                yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
         if offer["told"] not in ids:
             yield f"offer {offer['id']}: no line {offer['told']}"
 
@@ -154,11 +155,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         if not isinstance(card["who"], str):
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
-        inputs: Record | list[Record] = card["inputs"]
-        listed: list[Record] = inputs if isinstance(inputs, list) else [{"when": "always"}]
-        yield from (f"card {card['id']}: {w}" for i in listed for w in names.wrong(i["when"]))
-        if listed[-1]["when"] != "always":
-            yield f"card {card['id']}: no inputs that always fit"
+        yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
         for o in card.get("outcomes", []):
@@ -168,6 +165,15 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for w in names.unset(o["sets"]))
     for s in sheet["screen"]:
         yield from (f"screen {s['id']}: no line {i}" for i in s.get("lines", []) if i not in ids)
+
+
+def _cases(price: Record | list[Record], what: str, names: Names) -> Iterator[str]:
+    """A price is one set of items, or a list of {"when", what} whose last always holds."""
+    listed: list[Record] = price if isinstance(price, list) else [{"when": "always"}]
+    for case in listed:
+        yield from names.wrong(case["when"])
+    if not listed or listed[-1]["when"] != "always":
+        yield f"no {what} that always {'fits' if what == 'cost' else 'fit'}"
 
 
 def _odds(odds: float | list[Record] | None, names: Names) -> Iterator[str]:

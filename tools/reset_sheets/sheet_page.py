@@ -89,7 +89,8 @@ class Page:
         if kind == "cost":
             offer, answer, item = name.split(".")
             answers = next(o for o in self.every("offers") if o["id"] == offer)["answers"]
-            return str(next(a for a in answers if a["id"] == answer)["cost"][item])
+            cost: Record | list[Record] = next(a for a in answers if a["id"] == answer)["cost"]
+            return str((next(c["cost"] for c in cost if holds(c["when"], self.run)) if isinstance(cost, list) else cost)[item])
         if source == "built":
             return " ".join(self.words(x) for c in self.built for x in self.slot(f"built:{c}"))
         return str(self.run.value("state", source))

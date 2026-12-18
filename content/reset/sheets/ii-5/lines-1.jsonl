@@ -5,7 +5,6 @@
 {"id": "caps_ask.1", "in": "caps_ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO caps_ask", "from": "new"}
 {"id": "raid_2.1", "in": "raid_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO raid_2", "from": "new"}
 {"id": "john_dust.1", "in": "john_dust", "seq": 1, "who": "telling", "when": "always", "text": "TODO john_dust", "from": "new"}
-{"id": "john_escort.1", "in": "john_escort", "seq": 1, "who": "telling", "when": "always", "text": "TODO john_escort", "from": "new"}
 {"id": "john_ahead.1", "in": "john_ahead", "seq": 1, "who": "telling", "when": "always", "text": "TODO john_ahead", "from": "new"}
 {"id": "caps_known.1", "in": "caps_known", "seq": 1, "who": "telling", "when": "always", "text": "TODO caps_known", "from": "new"}
 {"id": "wolves_1.1", "in": "wolves_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO wolves_1", "from": "new"}

@@ -64,6 +64,10 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a price that can run out": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K1", "inputs": {"stones": 1}}]), "no inputs that always fit"),
     "a price read from nowhere": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K99", "inputs": {}}, {"when": "always", "inputs": {}}]),
                                   "no seen called 'K99'"),
+    "a cost that can run out": (lambda s: s["offers"][0]["answers"][0].update(cost=[{"when": "seen:K1", "cost": {"stones": 1}}]),
+                                "no cost that always fits"),
+    "a cost read from nowhere": (lambda s: s["offers"][0]["answers"][0].update(cost=[{"when": "seen:K99", "cost": {}}, {"when": "always", "cost": {}}]),
+                                 "no seen called 'K99'"),
     "waits on nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": ["lucy"], "waits": "seen:K99"}),
                          "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
@@ -388,3 +392,15 @@ def test_a_price_follows_its_condition() -> None:
     assert "takes 16 poles" in play(run, [], sheets=[sheet])
     run.seen.append("K99")
     assert "takes 2 poles" in play(run, [], sheets=[sheet])
+
+
+def test_a_cost_follows_its_condition() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    offer = sheet["offers"][0]
+    answer = offer["answers"][0]
+    answer["cost"] = [{"when": "seen:K99", "cost": {"dust": 60}}, {"when": "always", "cost": {"dust": 30}}]
+    source = f"cost:{offer['id']}.{answer['id']}.dust"
+    run = Run()
+    assert Table([sheet], run).filled(source) == "30"
+    run.seen.append("K99")
+    assert Table([sheet], run).filled(source) == "60"
