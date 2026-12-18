@@ -9,8 +9,8 @@
 {"id": "B13.5", "in": "B13", "seq": 5, "who": "lucy", "when": "always", "text": "I can see every gap in that palisade from here. Well, come on. It won't stay light for us.", "from": "new"}
 {"id": "T7.1", "in": "T7", "seq": 1, "who": "telling", "when": "always", "text": "At dusk somebody is singing outside the gate. It's three women with bundles on their backs. They finish the verse before they knock.", "from": "old:l_choir_1"}
 {"id": "T7.2", "in": "T7", "seq": 2, "who": "martin", "when": "spear_with=martin & martin_is=town", "text": "Three voices, three bundles and no knives. The gate's open.", "from": "new"}
-{"id": "T7.2.2", "in": "T7", "seq": 2, "who": "john", "when": "spear_with=john & john_is=town & o_guard=left", "text": "Nobody said I'd have to do this part. Do I open it now, or do I wait for the end of the song?", "from": "new"}
-{"id": "T7.2.3", "in": "T7", "seq": 2, "who": "john", "when": "spear_with=john & john_is=town", "text": "Do I open it now, or do I wait for the end of the song?", "from": "new"}
+{"id": "T7.2.2", "in": "T7", "seq": 2, "who": "john", "when": "spear_with=john & john_is=town & o_guard=left", "text": "Nobody told me I'd have to do this part. I've got the bar off the gate, and I'm waiting for the end of the song.", "from": "new"}
+{"id": "T7.2.3", "in": "T7", "seq": 2, "who": "john", "when": "spear_with=john & john_is=town", "text": "I've got the bar off the gate. I didn't like to open it in the middle of the song.", "from": "new"}
 {"id": "T7.2.4", "in": "T7", "seq": 2, "who": "lucy", "when": "always", "text": "Let them in, before the frost gets to them. The water's on.", "from": "new"}
 {"id": "T7.3", "in": "T7", "seq": 3, "who": "alice", "when": "always", "text": "Well. I'm Alice, this is Elizabeth, and that's Joan behind us. We'll sing for a supper, and we'll wash up after it.", "from": "new"}
 {"id": "T7.4", "in": "T7", "seq": 4, "who": "elizabeth", "when": "done:tallow_lamps & fat_way=lamps", "text": "We saw your two lamps from the top of the ridge. I thought it was a house with eyes. Is that pot full?", "from": "new"}
@@ -33,7 +33,7 @@
 {"id": "ridge_sun.4", "in": "ridge_sun", "seq": 4, "who": "richard", "when": "always", "text": "Is that all of it up, or is there more to come? Who'll wake us tomorrow?", "from": "new"}
 {"id": "ridge_sun.5", "in": "ridge_sun", "seq": 5, "who": "thomasina", "when": "always", "text": "Thank you for fetching us, Ivo. We'd like to do this whenever there's a sun to see.", "from": "new"}
 {"id": "T2.1", "in": "T2", "seq": 1, "who": "telling", "when": "always", "text": "Where the warm ground meets the frost, the ice melts every morning and there's a strip of wet grass. Six small deer are eating it.", "from": "old:l_deer"}
-{"id": "T2.2", "in": "T2", "seq": 2, "who": "john", "when": "john_is=town", "text": "How close could I get before that one puts her head up? Is it further if I crawl?", "from": "new"}
+{"id": "T2.2", "in": "T2", "seq": 2, "who": "john", "when": "john_is=town", "text": "I got as far as that stump on my stomach, and then I sneezed. How does Martin keep his breath from showing?", "from": "new"}
 {"id": "T2.2.2", "in": "T2", "seq": 2, "who": "richard", "when": "always", "text": "Are those deer? How long have they been coming here without anybody seeing them?", "from": "new"}
 {"id": "T2.3", "in": "T2", "seq": 3, "who": "martin", "when": "done:hall_door", "text": "Six deer, and six hides on them. The snares take days over that many.", "from": "new"}
 {"id": "T2.3.2", "in": "T2", "seq": 3, "who": "martin", "when": "always", "text": "Six deer, and six hides on them. The hall's door wants {n} hides by itself.", "from": "new", "fills": {"n": "input:hall_door.pelts"}}
@@ -60,13 +60,13 @@
 {"id": "T4.1.4", "in": "T4", "seq": 1, "who": "telling", "when": "o_pelt=ground & done:bed_stones", "sets": {"frost_took": "none"}, "text": "The hardest frost yet comes in the night. In the morning all the beds by the stream are white at the edges, and everything in them is still green.", "from": "new"}
 {"id": "T4.1.5", "in": "T4", "seq": 1, "who": "telling", "when": "o_pelt=ground | done:bed_stones", "sets": {"frost_took": "bed"}, "text": "The hardest frost yet comes in the night. In the morning the bed nearest the stream has gone black from end to end.", "from": "old:l_rows_black_2"}
 {"id": "T4.1.6", "in": "T4", "seq": 1, "who": "telling", "when": "always", "sets": {"frost_took": "two_beds"}, "text": "The hardest frost yet comes in the night. In the morning the two beds nearest the stream have gone black from end to end.", "from": "old:l_rows_black_2"}
-{"id": "T4.2", "in": "T4", "seq": 2, "who": "mary", "when": "frost_took=none & o_pelt=ground", "text": "That pelt you gave me for the first bed is frozen like a board, and the beans under it haven't noticed. Good.", "from": "new"}
-{"id": "T4.2.2", "in": "T4", "seq": 2, "who": "mary", "when": "frost_took=none", "text": "Those stones you had set round them kept the wind off. I've lost beds in better ground than this.", "from": "new"}
-{"id": "T4.2.3", "in": "T4", "seq": 2, "who": "mary", "when": "frost_took=row", "text": "It's one row of barley. By the stream it would have been whole beds, so I won't hear a word against this ground.", "from": "new"}
+{"id": "T4.2", "in": "T4", "seq": 2, "who": "mary", "when": "o_pelt=ground & (mary_digs=stone | done:bed_stones)", "text": "That pelt you gave me for the first bed is frozen like a board, and the beans under it haven't noticed. Good.", "from": "new"}
+{"id": "T4.2.2", "in": "T4", "seq": 2, "who": "mary", "when": "mary_digs=stone & done:bed_stones", "text": "Those stones you had set round them kept the wind off. I've lost beds in better ground than this.", "from": "new"}
+{"id": "T4.2.3", "in": "T4", "seq": 2, "who": "mary", "when": "mary_digs=stone", "text": "It's one row of barley. By the stream it would have been whole beds, so I won't hear a word against this ground.", "from": "new"}
 {"id": "T4.2.4", "in": "T4", "seq": 2, "who": "mary", "when": "frost_way=stones", "text": "You can only carry enough stones for four beds in a night, and there are six by the stream. Would you pull those up with me?", "from": "new"}
 {"id": "T4.2.5", "in": "T4", "seq": 2, "who": "mary", "when": "always", "text": "I can only cover four beds, and there are six by the stream. Would you pull those up with me?", "from": "new"}
-{"id": "T4.3", "in": "T4", "seq": 3, "who": "edward", "when": "o_pelt=cot & frost_took!=none", "text": "There was a pelt that might have gone out here. I had it. I slept very well, and I'd like to apologise to the barley.", "from": "new"}
-{"id": "T4.3.2", "in": "T4", "seq": 3, "who": "edward", "when": "o_pelt=left & frost_took!=none", "text": "Mary gave me the pelt that was meant for this. I did fold it up and give it back. She's very quick.", "from": "new"}
+{"id": "T4.3", "in": "T4", "seq": 3, "who": "edward", "when": "o_pelt=cot & !(mary_digs=stone & done:bed_stones)", "text": "There was a pelt that might have gone out here. I had it. I slept very well, and I'd like to apologise to the barley.", "from": "new"}
+{"id": "T4.3.2", "in": "T4", "seq": 3, "who": "edward", "when": "o_pelt=left & !(mary_digs=stone & done:bed_stones)", "text": "Mary gave me the pelt that was meant for this. I did fold it up and give it back. She's very quick.", "from": "new"}
 {"id": "T4.3.3", "in": "T4", "seq": 3, "who": "edward", "when": "o_pelt=ground", "text": "My blanket was like a board as well this morning, and nobody's come to look at that.", "from": "new"}
 {"id": "T4.3.4", "in": "T4", "seq": 3, "who": "edward", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "T5.1", "in": "T5", "seq": 1, "who": "telling", "when": "always", "text": "There's frost on every stone in sight this morning. It stops a hand short of the warm stone, all the way round, in a clean ring.", "from": "old:l_rime_stone_2"}
@@ -77,7 +77,7 @@
 {"id": "T6.3", "in": "T6", "seq": 3, "who": "alice", "when": "always", "text": "Well, don't burn those. There's a pair of boots in the good half, and I've seen what John has on his feet.", "from": "new"}
 {"id": "herd_near.1", "in": "herd_near", "seq": 1, "who": "telling", "when": "always", "text": "The deer have come closer, now that nobody goes after them. Their prints are in the frost all along the outside of the palisade.", "from": "new"}
 {"id": "herd_near.2", "in": "herd_near", "seq": 2, "who": "ivo", "when": "always", "text": "One looked at me through the stakes! Its nose was wet!", "from": "new"}
-{"id": "herd_near.3", "in": "herd_near", "seq": 3, "who": "john", "when": "john_is=town", "text": "Is that one carrying a fawn? Does she bring it back to the same place?", "from": "new"}
+{"id": "herd_near.3", "in": "herd_near", "seq": 3, "who": "john", "when": "john_is=town", "text": "I lay out there till it got light, as still as I could. One of them's carrying a fawn. She walked right past my boots.", "from": "new"}
 {"id": "herd_near.3.2", "in": "herd_near", "seq": 3, "who": "john", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "cellar_full.1", "in": "cellar_full", "seq": 1, "who": "telling", "when": "cellar_use=roots", "text": "The roots are heaped up to your knees along three walls of the cellar, with the earth still on them.", "from": "new"}
 {"id": "cellar_full.1.2", "in": "cellar_full", "seq": 1, "who": "telling", "when": "always", "text": "Smoked meat hangs in rows all the way across the cellar. You have to duck to get in.", "from": "old:l_last_sun_cellar"}
@@ -122,10 +122,10 @@
 {"id": "o_sun_left.1", "in": "o_sun=left", "seq": 1, "who": "alice", "when": "always", "text": "Well. You were still thinking, so I got on and filled the cellar. There's a supper down there now for anybody who comes in late.", "from": "path"}
 {"id": "o_sun_out.1", "in": "o_sun>out", "seq": 1, "who": "alice", "when": "always", "text": "I've pinched it out. Mind the bench as you go past, all of you.", "from": "new"}
 {"id": "o_sun_lit.1", "in": "o_sun>lit", "seq": 1, "who": "alice", "when": "always", "text": "There. I can see your face again, and you look as if you need your bed.", "from": "new"}
-{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "always", "text": "Which way's the wind? Do I throw at the nearest one, or the one that isn't looking?", "from": "new"}
-{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "always", "text": "So I just watch them? Can I get closer, if I don't take anything with me?", "from": "new"}
-{"id": "o_deer_to_hunt.1", "in": "o_deer>hunt", "seq": 1, "who": "john", "when": "always", "text": "Today? Won't it be easier, now they're used to us?", "from": "new"}
-{"id": "o_deer_to_leave.1", "in": "o_deer>leave", "seq": 1, "who": "john", "when": "always", "text": "Do I stop now? Will the rest of them stay, after that?", "from": "new"}
+{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "always", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that.", "from": "new"}
+{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "always", "text": "I'll go on watching them, then. I sat by the stream yesterday without moving, and they came closer.", "from": "new"}
+{"id": "o_deer_to_hunt.1", "in": "o_deer>hunt", "seq": 1, "who": "john", "when": "always", "text": "They're used to me now. I don't think the first one will even run.", "from": "new"}
+{"id": "o_deer_to_leave.1", "in": "o_deer>leave", "seq": 1, "who": "john", "when": "always", "text": "I'll put the spear back, then. Does the rest of a herd stay, after that?", "from": "new"}
 {"id": "o_frost_covers.1", "in": "o_frost=covers", "seq": 1, "who": "mary", "when": "always", "text": "I'll put them on at dusk and lift them in the morning. They'll freeze stiff, and some of them will tear.", "from": "new"}
 {"id": "o_frost_stones.1", "in": "o_frost=stones", "seq": 1, "who": "mary", "when": "always", "text": "Put them between the rows, not on them. Would you bring them back in the morning? They'll need warming again.", "from": "new"}
 {"id": "o_frost_left.1", "in": "o_frost=left", "seq": 1, "who": "mary", "when": "no_pelts", "text": "Would you have let the beds freeze? I've put my own blanket over them.", "from": "path"}
