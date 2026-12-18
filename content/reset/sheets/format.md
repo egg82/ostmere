@@ -116,8 +116,13 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`
   and the `writing-craft` skill, and are read cold by somebody who didn't write them.
 - Every line reads in one pass, and is true in every state it can play in.
-- **A speech habit is salt.** Lucy's "Somebody has to" comes at most once a scene, and only when she is putting a job to
-  somebody. The pilot's first draft had it in 28 of her 41 lines, and it read as a tic. The same goes for Martin's counts.
+- **A speech habit is salt.** In one stretch, a person's signature (Lucy's "Somebody has to", a count that opens Martin's line, Mary's
+  "Would you", Edward's "Before") is in at most a quarter of their new lines, and never twice in a scene. Lucy says hers only when she is
+  putting a job to somebody. Cold readers counted it in 28 of her 41 lines, then Mary's in 21 of 22, and each read as a tic. The rest
+  of a voice is what the person notices and what they leave out.
+- The same goes for shapes everybody shares: a "so ..." clause that gives the reason, two flat sentences and a third with ", and".
+- A scene's lines are read together in every mix of versions. Each answers the one before it, whichever version that was.
+- A thing is seen, or somebody says what it is, before anybody leans on it: the shovel, the cot, the pelt.
 - One name for one thing: the stone heap holds stones, the scrap pile holds iron.
 - Every choice is read again after its first reply, in its own stretch. `check` lists the ones that aren't.
 - Every beat and offer names the beat or ruling it serves.
