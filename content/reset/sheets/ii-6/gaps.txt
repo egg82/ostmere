@@ -1,9 +1,9 @@
 1. Ruled (design session 12): three cards with one name (cat_hunt_1 to 3) and cat_alone once, as written. The real game lets both hunts, the mourner's and the rut's, be tried every night, and their `source` says so.
-   Smallest change: a card may have `again`, a condition that starts it afresh with nobody sent. hunt_rut wants it too: the ruling keeps that hunt on the board until the Clear turns, and here it is tried once.
+   Each hunt has its own words on screen for the night and the result. Smallest change: a card may have `again`, a condition that starts it afresh with nobody sent. hunt_rut wants it too: the ruling keeps that hunt on the board until the Clear turns, and here it is tried once.
 2. Closed: o_ward opens only with 40 pale ash in the store (the flag is ash_forty, because i-3 already has an ash_short that means something else), so `left` can always pay.
 3. Closed: format.md lets a `takes` say "half", with `leaves` for what is always left; F3 says it so.
 4. Closed: cart_size is no longer a state. It is a setting of the real game's, as the standing orders are: two screen lines (screen.jsonl, cart_sizes) and its three rates, which read nothing.
-5. FORMAT: a card that only shows something (the ash page: mortar, ward and beds beside what is in the store) has no file. Proposed: the same three-line text goes on ash_late_beds, daub_post and lay_*, written once.
+5. FORMAT: a card that only shows something (the ash page: mortar, ward and beds beside what is in the store) has no file. Written on ash_late_beds and lay_* (three lines). daub_post wants the same three. With no new beds it names two jobs and not three.
 6. FORMAT: a greyed name nobody can ever pick needs an answer that never opens. o_scav's `third` is that, and its reply line can never play.
 7. The play tool can't slow a stage, so load_house goes up one load a visit on both answers. r_load_house and r_load_line hold the real pace.
 8. Covers are what every town has from Act I unless it chose otherwise (frost_now has no "nothing"). So the new beds lose three in ten only where the pelts have run out. Otherwise the ash saves pelts or the player's day (r_frost_covers, r_frost_stones, r_frost_hand). Proposed: keep, and the card says which it saves.
@@ -29,3 +29,9 @@
    Ruled (design session 13): first_iron comes the visit after rut, or with the third load, whichever is first. The iron is found while the second load is being put in.
 28. A player hurt alone at the hunt is off their feet for two days, and nothing new can play while they are.
    Ruled: stands. They chose to go alone, the daily lines carry it, and one of them is somebody sitting by the bed.
+29. Why was a lamp alight in the larder? Written: Mary has left one lit there every night since the bar was found off (bar_tied, larder_after). Nobody is blamed.
+30. How does the town learn what a wolf-ward does? Written in pelts_in: the player lays a few hairs on pale ash, and the pelts slide back from it. New, not in the path.
+31. The cat's hair on the larder is laid with heat and no ash, and nobody is shown testing it. Proposed: the card's word is enough.
+32. Who brought in the farther packs' pelts? Written: two packs came at Baldwin and Nest over the ridge, and they killed two or three out of each.
+33. A settled line needs Martin for o_larder=left. If he's in bed, the telling says that Richard nailed the door.
+34. ii-5's cut_caps and caps_known are about fresh caps. In the Clear they are dried, so Edith soaks them first. Proposed: those lines stand.
