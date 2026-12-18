@@ -91,7 +91,8 @@
 {"id": "pole_town.1", "in": "pole_town", "seq": 1, "who": "telling", "when": "always", "text": "There's a pole standing in the yard this morning, as high as Baldwin. He's cutting a notch in it.", "from": "new"}
 {"id": "pole_town.2", "in": "pole_town", "seq": 2, "who": "baldwin", "when": "o_walkers=left & kept_known", "text": "We seem to be staying, so I've put my day-pole up here in the yard. It gets a notch every morning, and the first one is for the day we walked in and Nest asked about your torn coat.", "from": "path"}
 {"id": "pole_town.2.2", "in": "pole_town", "seq": 2, "who": "baldwin", "when": "o_walkers=left", "text": "We seem to be staying, so I've put my day-pole up here in the yard. It gets a notch every morning, and the first one is for the day we walked in and Nest asked about your grey hands.", "from": "path"}
-{"id": "pole_town.2.3", "in": "pole_town", "seq": 2, "who": "baldwin", "when": "always", "text": "This is my day-pole. It gets a notch every morning. The bottom one is for the day we walked in.", "from": "new"}
+{"id": "pole_town.2.3", "in": "pole_town", "seq": 2, "who": "baldwin", "when": "o_walkers=town", "text": "This is my day-pole. It gets a notch every morning. The bottom one is for the day we walked in.", "from": "new"}
+{"id": "pole_town.2.4", "in": "pole_town", "seq": 2, "who": "baldwin", "when": "always", "text": "I was going to stand this at the post. It can stand here. It gets a notch every morning.", "from": "new"}
 {"id": "pole_town.3", "in": "pole_town", "seq": 3, "who": "ivo", "when": "always", "text": "What happens when you get to the top?", "from": "new"}
 {"id": "pole_town.4", "in": "pole_town", "seq": 4, "who": "baldwin", "when": "always", "text": "I start another pole.", "from": "new"}
 {"id": "pole_town.5", "in": "pole_town", "seq": 5, "who": "davy", "when": "always", "text": "Is there anything going out today? I've slept, I've eaten, and Nest's finished with me.", "from": "new"}
@@ -195,8 +196,7 @@
 {"id": "up_martin.3", "in": "up_martin", "seq": 3, "who": "edward", "when": "always", "text": "Under you.", "from": "new"}
 {"id": "new_beds.1", "in": "new_beds", "seq": 1, "who": "telling", "when": "o_barley=sow", "text": "Mary has brought Ulric out to the new beds. The barley is up, a hand high, on every bit of warm ground there is.", "from": "new"}
 {"id": "new_beds.1.2", "in": "new_beds", "seq": 1, "who": "telling", "when": "o_barley=left", "text": "Mary has brought Ulric out to the new beds. The half she sowed by herself is up, a hand high.", "from": "new"}
-{"id": "new_beds.1.3", "in": "new_beds", "seq": 1, "who": "telling", "when": "o_barley=half", "text": "Mary has brought Ulric out to the new beds. The half you had sown is up, a hand high.", "from": "new"}
-{"id": "new_beds.1.4", "in": "new_beds", "seq": 1, "who": "telling", "when": "always", "text": "Mary has brought Ulric out to the new beds. The barley is up, a hand high.", "from": "new"}
+{"id": "new_beds.1.3", "in": "new_beds", "seq": 1, "who": "telling", "when": "always", "text": "Mary has brought Ulric out to the new beds. The half you had sown is up, a hand high.", "from": "new"}
 {"id": "new_beds.2", "in": "new_beds", "seq": 2, "who": "mary", "when": "always", "text": "That's the barley. We start cutting it today.", "from": "new"}
 {"id": "new_beds.3", "in": "new_beds", "seq": 3, "who": "ulric", "when": "o_barley=sow", "text": "Mary said four days, and here it is. All right.", "from": "new"}
 {"id": "new_beds.3.2", "in": "new_beds", "seq": 3, "who": "ulric", "when": "always", "text": "How many bowls is that?", "from": "new"}
@@ -237,6 +237,7 @@
 {"id": "chat_fight.2", "in": "chatter", "seq": 302, "who": "davy", "when": "o_fight=left & davy_is=town", "text": "John says nobody came to his lesson. I'd have come. Nobody told me there was one.", "from": "new", "silent": true}
 {"id": "chat_meat.1", "in": "chatter", "seq": 303, "who": "ivo", "when": "o_meat_burn=keep & walked_meat=hanging", "text": "Why has that meat got a rag on it?", "from": "new", "silent": true}
 {"id": "chat_meat.2", "in": "chatter", "seq": 304, "who": "oliver", "when": "o_meat_burn=burn & days:o_meat_burn>=1", "text": "That far rack's empty now. I could put a tub under it for the drips, if you're hanging deer.", "from": "new", "silent": true}
+{"id": "chat_post.1", "in": "chatter", "seq": 305, "who": "lucy", "when": "o_walkers=post & baldwin_is=post", "text": "There's a pack of food by the gate for the post. It goes out on the back of whoever goes next.", "from": "new", "silent": true}
 {"id": "card_build", "in": "card:o_build", "seq": 1, "who": "richard", "when": "always", "text": "Which of these roof props would you take out, if you wanted the roof on the floor?", "from": "path"}
 {"id": "card_build_told", "in": "card:o_build", "seq": 2, "who": "telling", "when": "always", "text": "Somebody should spend an evening learning how a roof stands up: you, or Richard. Either way the roofs want one person fewer all through the next Drift.", "from": "new"}
 {"id": "btn_build_me", "in": "card:o_build=me", "seq": 1, "who": "telling", "when": "always", "text": "I'll learn it", "from": "new"}
