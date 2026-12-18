@@ -298,9 +298,11 @@
 {"id": "card_book_told", "in": "card:o_book", "seq": 2, "who": "telling", "when": "always", "text": "What's written in it will start from the day you give it.", "from": "new"}
 {"id": "card_book_holds", "in": "card:o_book", "seq": 3, "who": "telling", "when": "always", "text": "This can wait as long as you like. Until then Sorrel has nothing to write in.", "from": "new"}
 {"id": "btn_book_give", "in": "card:o_book=give", "seq": 1, "who": "telling", "when": "always", "text": "Make the book", "from": "new"}
+{"id": "card_book_give.s", "in": "card:o_book=give", "seq": 2, "who": "telling", "when": "book_sewn", "text": "It's sewn already, and lying on the spoon shelf. It only has to be handed over.", "from": "new"}
 {"id": "card_book_give", "in": "card:o_book=give", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} cord and Edward's whole evening.", "from": "new", "fills": {"n": "cost:o_book.give.cord"}}
 {"id": "btn_book_no", "in": "card:o_book=no", "seq": 1, "who": "telling", "when": "always", "text": "Not now", "from": "new"}
 {"id": "card_book_no", "in": "card:o_book=no", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing, and you can still change your mind.", "from": "new"}
 {"id": "o_book_give.1", "in": "o_book=give", "seq": 1, "who": "edward", "when": "always", "text": "I'll start after supper. Ask Alice if I can have her good needle.", "from": "new"}
 {"id": "o_book_no.1", "in": "o_book=no", "seq": 1, "who": "edward", "when": "always", "text": "All right. I'll tell Sorrel there isn't one yet.", "from": "new"}
+{"id": "o_book_to_give.1.s", "in": "o_book>give", "seq": 1, "who": "edward", "when": "book_sewn", "text": "Good. I'll get it down off the shelf.", "from": "new"}
 {"id": "o_book_to_give.1", "in": "o_book>give", "seq": 1, "who": "edward", "when": "always", "text": "Good. I've already cut the bark.", "from": "new"}

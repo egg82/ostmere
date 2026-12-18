@@ -50,6 +50,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `road`, `hurt`, `hollowed`, `dead`. Beats and outcomes set it, and lines read it before that person speaks (GA9).
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
 - `sets` gives a state a value, and `"+1"` adds to a count.
+- `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
+  journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
 - `season` is a state that only a beat turns. The beat that reads the sign and the beat that turns it are ordinary beats.
   A scene the turn must wait for is named in the turning beat's `when`.
 
@@ -61,7 +63,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
   with `"all"` for an emptied store. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
-  scene undoes, which start again from nothing.
+  scene undoes, which start again from nothing, with nobody sent.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
   everybody else is at their own spot in `people.jsonl`.
@@ -124,9 +126,12 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
+  `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
+  An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
+  At least one outcome must always be possible.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
 - Sizes are starting sizes. `source` names the file each came from.

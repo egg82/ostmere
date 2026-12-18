@@ -7,6 +7,9 @@ from collections.abc import Iterator
 from sheet_model import Record, Run, Sheet
 from sheet_words import holds, picked, spoken
 
+WAITING = 3
+"""The `seq` of the coming-home scene that says what is waiting."""
+
 
 class Page:
     """Every sheet's records for one run, and the page being written for this visit."""
@@ -39,7 +42,13 @@ class Page:
         for sheet in self.sheets:
             mine = [x for x in sheet["lines"] if x["in"] == "return"]
             latest |= {n: [x for x in mine if x["seq"] == n] for n in {x["seq"] for x in mine}}
+        if self.hushed():
+            latest = {n: lines for n, lines in latest.items() if n == WAITING}
         return picked((x for lines in latest.values() for x in lines), self.run)
+
+    def hushed(self) -> bool:
+        """The player is somewhere the town's daily talk can't reach: a state that `hushes` holds."""
+        return any(s.get("hushes") and self.run.value("state", s["id"]) for s in self.every("states"))
 
     def able(self, party: Record) -> list[str]:
         """Who a job can take now: everybody in `from` but those it leaves out while their `when` holds."""
@@ -50,6 +59,9 @@ class Page:
         """An outcome's odds now: one number, or the first of a list whose `when` holds."""
         odds: float | list[Record] = outcome["odds"]
         return next(o["odds"] for o in odds if holds(o["when"], self.run)) if isinstance(odds, list) else odds
+
+    def can_happen(self, card: Record) -> list[Record]:
+        return [o for o in card.get("outcomes", []) if holds(o.get("when", "always"), self.run)]
 
     def words(self, line: Record) -> str:
         text = line["text"]
@@ -105,7 +117,7 @@ class Page:
             party: Record = card["who"]
             least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
             out = f" {least}{party['slots']} can go, from: {', '.join(self.able(party))}."
-        outcomes: list[Record] = card.get("outcomes", [])
+        outcomes = self.can_happen(card)
         if not outcomes:
             return out
         if not holds(card.get("odds_known", "always"), self.run):

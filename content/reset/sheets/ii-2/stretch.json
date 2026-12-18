@@ -1,0 +1,11 @@
+{
+  "id": "ii-2",
+  "title": "From the stranger's name to the fog (SL31 to B20)",
+  "opens": "seen:SL31",
+  "ends": "seen:B20_ash | seen:B20_home",
+  "hands_per_visit": 101,
+  "hands_source": "II-1's 101, kept: math/act-2.md II-2 has nobody spare, and what Sorrel adds is dry wood",
+  "limit": "The same few people haul for the post, walk and hunt, so the food that held in II-1 is enough and the walkers aren't.",
+  "tinker": "Who hauls and who walks, where the post goes, whether the cache is worth its stakes, and who goes on the hunt.",
+  "starts_with": "The end of II-1: the stranger has a name to answer to, the Still is in, and the walks go out as far as the trunk line."
+}

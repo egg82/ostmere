@@ -57,7 +57,7 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
         table = Table(sheets, run)
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
-        _send(table, rng)
+        _send(table, rng, lazy)
         table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
                      and not (c == dropped and run.stages.get(c))], away)
         _odd(table, rng)
@@ -77,12 +77,14 @@ def _answer(table: Table, rng: random.Random, lazy: float) -> None:
             table.answer(offer["id"], rng.choice(able))
 
 
-def _send(table: Table, rng: random.Random) -> None:
-    """Somebody who can go is picked for each open job."""
+def _send(table: Table, rng: random.Random, lazy: float) -> None:
+    """Somebody who can go is picked for each open job, though a job that waits for the player may be left waiting."""
     for card in table.cards():
         if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
             party: Record = card["who"]
             able, least = table.able(party), party.get("least", 1)
+            if "waits" in party and rng.random() < lazy:
+                continue
             if len(able) >= least:
                 table.send(card["id"], rng.sample(able, rng.randint(least, min(party["slots"], len(able)))))
 

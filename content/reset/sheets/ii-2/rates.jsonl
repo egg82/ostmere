@@ -1,0 +1,32 @@
+{"id": "r_haul_road", "when": "site=road & !done:post_road", "what": "people who can't go on the walks while they haul for the post, for 3 days", "amount": 3, "source": "math/act-2.md II-2"}
+{"id": "r_haul_elk", "when": "site=elk & !done:post_elk", "what": "people who can't go on the walks while they haul for the post, for 2 days", "amount": 3, "source": "math/act-2.md II-2"}
+{"id": "r_haul_patch", "when": "site=patch & !done:post_patch", "what": "people who can't go on the walks while they haul for the post, for 5 days", "amount": 3, "source": "math/act-2.md II-2"}
+{"id": "r_haul_eats", "when": "site & !post_up", "what": "smoked strips a day each person hauling eats", "amount": 6, "source": "math/act-2.md units"}
+{"id": "r_haul_short", "when": "site & !post_up & sent:hunt_boar=john & john_hauls | site & !post_up & sent:hunt_boar=martin & martin_hauls | site & !post_up & sent:hunt_boar=elizabeth & elizabeth_hauls | site & !post_up & sent:hunt_boar=edith & edith_hauls", "what": "days later the post's loads land, for each hauler taken for the hunt", "amount": 1, "source": "path II-2: the hunt wants the walkers; one day is the hunt's own length"}
+{"id": "r_site_road", "when": "site=road & post_up", "what": "carts can reach the post (1 is yes)", "amount": 1, "source": "path II-2: carts from then on"}
+{"id": "r_site_road_raids", "when": "site=road & post_up", "what": "the first post the raids of II-4 can reach (1 is yes)", "amount": 1, "source": "path II-2: raids begin earliest here"}
+{"id": "r_site_elk_spoils", "when": "site=elk & post_up & season=still", "what": "share of the post's stores that spoil each Still", "amount": 0.25, "source": "path II-2"}
+{"id": "r_site_elk_track", "when": "site=elk", "what": "hand-hours to cut a track before carts can reach the post", "amount": 96, "source": "path II-2: four people's days. The track is II-3's or II-4's card"}
+{"id": "r_site_patch_coal", "when": "site=patch & stage:post_patch>=1", "what": "charcoal a day burned at the post; each piece is worth two of charwood", "amount": 72, "source": "math/act-2.md II-2"}
+{"id": "r_site_patch_share", "when": "patch_terms=taken", "what": "share of what is burned at the post that is Marian's", "amount": 0.33, "source": "voices.md, Marian: one basket in three"}
+{"id": "r_patch_used", "when": "left_patch", "what": "stones and stakes left on Marian's patch that can be fetched back", "amount": 0, "source": "path II-2, GA37: she puts them to use"}
+{"id": "r_cache_reach", "when": "done:ring_cache", "what": "steps farther on the map a day's walk can go", "amount": 1, "source": "math/act-2.md II-2"}
+{"id": "r_cache_food", "when": "done:ring_cache", "what": "smoked strips a cart crew that has lost its load can eat from the cache", "amount": 24, "source": "path II-2"}
+{"id": "r_cache_post", "when": "done:ring_cache", "what": "days sooner the post's first stage stands", "amount": 0, "source": "Ruled: the cache buys reach and nothing else"}
+{"id": "r_book_evening", "when": "o_book=give & o_book_2!=give & o_book_3!=give & !days:o_book>=1 | o_book_2=give & !days:o_book_2>=1 | o_book_3=give & !days:o_book_3>=1", "what": "hand-hours of rope Edward doesn't make, once", "amount": 4, "source": "path II-2: his whole evening, counted from whichever question gave the book. 4 is proposed by the sheet writer, worked out by nobody"}
+{"id": "r_stone_late", "when": "stone_way=true & !days:o_stone>=4", "what": "hours late the first crew starts each morning", "amount": 1, "source": "path II-2: four mornings"}
+{"id": "r_stone_mary", "when": "stone_way=left", "what": "hours late the first crew starts each morning, because Mary has fetched the things in", "amount": 0, "source": "path II-2"}
+{"id": "r_boar_thin", "when": "boar_went=scattered", "what": "percent the post's first stage takes off the hunt's odds, in place of 15", "amount": 0, "source": "Ruled that A39 thins the sounder; what that is worth is proposed by the sheet writer, worked out by nobody (gap 6)"}
+{"id": "r_combat_top", "when": "done:fight_boar | seen:B20_woke | seen:B20_home", "what": "levels Combat can rise past its old top", "amount": 3, "source": "path II-2, Practice; 3 as in i-6's r_arcana_top"}
+{"id": "r_gate_out", "when": "sent:hunt_boar=john & spear_with!=martin & !done:hunt_boar | sent:hunt_boar=martin & spear_with=martin & !done:hunt_boar", "what": "people at the gate at night while the spear is out on the hunt", "amount": 0, "source": "path II-2, the party board"}
+{"id": "r_fog_food", "when": "done:hunt_boar & fog_at=hunt", "what": "smoked strips the hunt carried that come home", "amount": 0, "source": "path II-2, B20: the kill and the carried food are lost on every answer"}
+{"id": "r_caught_john", "when": "caught=john", "what": "days off his feet", "amount": 2, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_john", "when": "caught=john", "what": "days after he is up with no spear and no carrying", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_martin", "when": "caught=martin", "what": "days off his feet", "amount": 7, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_martin", "when": "caught=martin", "what": "days after he is up with bench work only", "amount": 28, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_elizabeth", "when": "caught=elizabeth", "what": "days off her feet", "amount": 5, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_elizabeth", "when": "caught=elizabeth", "what": "days after she is up with no loads", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_edith", "when": "caught=edith", "what": "days off her feet", "amount": 3, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_edith", "when": "caught=edith", "what": "days after she is up with no cutting up kills and no walks", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_tender", "when": "caught & caught!=player", "what": "hand-hours a day out of Thomasina's crew while she tends the hurt one", "amount": 6, "source": "path II-2: a share of the tender's crew. 6 is proposed by the sheet writer, worked out by nobody"}
+{"id": "r_mark", "when": "caught & caught!=player", "what": "percent off the odds of the caught one's place on the party board, for good", "amount": 5, "source": "path II-2 names the effect; 5 is proposed by the sheet writer, worked out by nobody"}
