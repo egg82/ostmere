@@ -17,6 +17,7 @@ none of them met. `play` runs the sheets as a story, one visit at a time. Start 
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets` |
+| `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
@@ -57,6 +58,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
+- `gives` and `takes` are what a scene puts in the stores or takes out, as `{"pelts": 1}` or `{"smoked strips": "all"}`. `reopens` lists
+  finished cards it undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
@@ -93,9 +96,16 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
 - `told` is the line that says something follows (S23). It never says what.
-- `change` lists what the answer can be changed to, in the same shape, and `until` when (GB12). Somebody remarks the first time.
+- `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
   is given, and going past the second asking changes nothing.
+
+## Rates
+
+- Anything that stays changed is a record in `rates.jsonl`, true while its `when` holds: a drying wall that is a quarter smaller, an
+  hour more in somebody's day, a fire that saves wood, a pack that takes meat each night. `what` is plain words with the unit, and
+  `amount` the number. A line or a card may say the number, but this is where the build reads it.
+- An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
 
 ## Cards
 

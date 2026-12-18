@@ -10,7 +10,7 @@ import sheet_conditions as conditions
 
 Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
-FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen")
+FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 
 

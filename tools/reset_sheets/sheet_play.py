@@ -191,6 +191,8 @@ class Table(Page):
             self.run.seen.append(beat["id"])
             self.run.mark(beat["id"])
             self.run.put(beat["sets"])
+            for card in beat.get("reopens", []):
+                self.run.stages[card] = 0
 
     def talk(self) -> None:
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):

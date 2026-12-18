@@ -12,7 +12,7 @@ from sheet_play import Table
 from sheet_words import holds
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
-CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen")
+CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 RUNS = 400
 VISITS = 60
@@ -141,6 +141,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         if beat["id"] not in said:
             yield f"beat {beat['id']} has no words"
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
+        yield from (f"beat {beat['id']} reopens no card: {c}" for c in beat.get("reopens", []) if c not in names.by["stage"])
 
 
 def _play(sheet: Sheet, names: Names) -> Iterator[str]:
