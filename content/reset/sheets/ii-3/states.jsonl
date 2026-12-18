@@ -9,8 +9,8 @@
 {"id": "o_walkers", "kind": "choice", "values": ["post", "town", "left"], "about": "The first answer to where the four walkers live. left: they stay in town.", "read_later": ["ii-4", "the-close"]}
 {"id": "walkers_way", "kind": "choice", "values": ["post", "town"], "about": "Where the four walkers are to live now. The first night is in town on every answer, so with o_walkers=post their own states change when go_post plays.", "read_later": ["ii-4", "ii-5", "ii-7"]}
 {"id": "drift_sign", "kind": "flag", "about": "Nest has read the sign of the Drift and said three days at most. II-4's first beat turns the season.", "read_later": ["ii-4"]}
-{"id": "o_barley", "kind": "choice", "values": ["sow", "half", "eat", "left"], "about": "The first answer about Mary's barley seed. left: she sows half and says so.", "read_later": ["ii-4", "ii-6", "the-close"]}
-{"id": "barley_way", "kind": "choice", "values": ["sow", "half", "eat"], "about": "What was done with the seed on the day it was asked. Frost reads it in II-6.", "read_later": ["ii-6", "the-close"]}
+{"id": "o_barley", "kind": "choice", "values": ["sow", "half", "eat", "left"], "about": "The first answer about Mary's barley seed. left: she sows half and says so.", "read_later": ["ii-4", "the-close"]}
+{"id": "barley_way", "kind": "choice", "values": ["sow", "half", "eat"], "about": "What was done with the seed on the day it was asked. Frost reads it in II-6.", "read_later": ["the-close"]}
 {"id": "barley_rest", "kind": "choice", "values": ["kept", "sown", "eaten"], "about": "What became of the half that was tied up. Set only with barley_way=half.", "read_later": ["ii-4"]}
 {"id": "pot_thin", "kind": "flag", "rule": [{"when": "no_meal | barley_way=sow & !days:o_barley>=4 & !stores_full", "value": true}], "about": "The bowls are thin: the pot has run dry, or all the seed went into the ground less than four days ago and the stores don't cover it."}
 {"id": "meat_walked", "kind": "flag", "rule": [{"when": "ate_john | ate_elizabeth | ate_martin | ate_edith | ate_baldwin | ate_nest", "value": true}], "about": "Anybody but the player has eaten walked meat on a walk.", "read_later": ["ii-4"]}
