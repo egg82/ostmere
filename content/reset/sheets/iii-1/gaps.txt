@@ -20,5 +20,8 @@
 15. Numbers nobody gave, all the sheet writer's: hours of most cards, 12 planks for the cold store, 24 timber for the sump, half the player's day or 12 meals for John's care, ten points for a lasting mark, one step on Marian's price.
 16. Older records that stop being true here: ii-7's r_rope_half once done:splice (r_rope_whole), r_floor_stop once done:floor_again (r_floor_back), ii-4's r_oliver_weeks once oliver_fit, ii-5's r_guard_renew, which reads only the Clear (r_guard_still).
    Proposed: the real game reads the later sheet's record where one says "in place of".
-17. Robert's axe has no beat here. Proposed: closed if II-6's bend says it by axe_found; nobody has checked that line's words yet.
+17. Robert's axe: II-6's bend.7 says where it was found. With axe_found unset nothing there says it is still missing.
+   Proposed: closed for a found axe; one daily line here (B's) for a missing one, with !axe_found.
 18. Left open by the path: what the player pays to change o_sybil or o_ralph. Proposed: nothing but the days already worked.
+19. Davy's settled lines in cart_night say "waystation". No line on screen in Acts I and II uses that word.
+   Proposed: "the house on the hill", in all three. It changes settled words, so it needs a ruling.
