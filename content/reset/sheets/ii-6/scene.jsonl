@@ -21,6 +21,7 @@
 {"id": "bend_lamp", "at": "the bend in the road", "when": "bend_way=lamp", "day": "a lamp, not lit", "night": "the same, lit", "art": "as the gate lamp, small"}
 {"id": "bend_cloth", "at": "the bend in the road", "when": "bend_way=cloth", "day": "a second cloth, tied low", "night": "the same", "art": "as i-7's cloths"}
 {"id": "stone_house", "at": "a hill in the Ashwood", "when": "seen:Y9", "day": "a whole house of dressed stone, a door with no hinges, and steam behind it", "night": "the same", "art": "missing: a dressed stone house"}
+{"id": "house_room", "at": "the house on the hill, inside", "when": "seen:Y10", "day": "one big room; a hearth as wide as a cart, swept clean, with no ash in it; fine straight lines cut into the wall above it; stairs going down in the corner", "night": "the same", "art": "missing: a bare stone room with a wide hearth and lines cut in the wall"}
 {"id": "house_loads", "at": "the house on the hill, inside", "when": "stage:load_house>=1", "day": "charwood stacked beside the hearth, higher with each load; bedding along one wall at the last", "night": "the same", "art": "missing: a big stone room in four stages"}
 {"id": "house_map", "at": "the house on the hill, the wall over the hearth", "when": "seen:B24 & lit_way!=dark", "day": "thin white lines of light: roads, and marks along them", "night": "the same", "art": "missing: a wall of lit lines"}
 {"id": "post_rime", "at": "the Ashwood post's walls", "when": "season=clear & !done:daub_post", "day": "white rime on every log", "night": "the same", "art": "missing: the post with rime"}
@@ -30,3 +31,4 @@
 {"id": "antlers_store", "at": "against the wood store", "when": "rut_went=killed & !hall_up", "day": "antler points sticking out from under a hide", "night": "the same", "art": "as antlers_hall, under a hide"}
 {"id": "iron_heap", "at": "the gate, inside", "when": "seen:first_iron & !done:latches", "day": "a heap of brown bars and straps", "night": "the same", "art": "missing: rusted road-iron"}
 {"id": "post_bulls", "at": "the Ashwood post, outside the wall", "when": "seen:bulls & season=clear", "day": "pressed places in the ash along the wall", "night": "elk lying close along the wall", "art": "missing: bull elk lying down"}
+{"id": "rut_ring", "at": "the road to the house", "when": "seen:rut & season=clear & rut_went!=killed", "day": "two bull elk with their antlers locked, in a trampled ring of ash", "night": "the same", "art": "missing: two bull elk, antlers locked"}

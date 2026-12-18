@@ -9,8 +9,8 @@
 {"id": "bear_hurt", "kind": "choice", "values": ["john", "player", "martin"], "about": "Who the bear hurt: whoever was in front, which is John if he went, then the player, then Martin."}
 {"id": "o_fat", "kind": "choice", "values": ["pot", "lamps", "left"], "about": "The first answer to the bear's fat.", "read_later": ["i-5", "the-close"]}
 {"id": "fat_way", "kind": "choice", "values": ["pot", "lamps"], "about": "Where the fat in the tub is going now. What was eaten or burned is gone.", "read_later": ["i-5"]}
-{"id": "o_cellar", "kind": "choice", "values": ["cold", "roots", "left"], "about": "The first answer to what the cellar is for.", "read_later": ["i-5", "ii-6"]}
-{"id": "cellar_use", "kind": "choice", "values": ["cold", "roots"], "about": "What the cellar is used for now.", "read_later": ["i-5", "i-6", "ii-1", "ii-6"]}
+{"id": "o_cellar", "kind": "choice", "values": ["cold", "roots", "left"], "about": "The first answer to what the cellar is for.", "read_later": ["i-5"]}
+{"id": "cellar_use", "kind": "choice", "values": ["cold", "roots"], "about": "What the cellar is used for now.", "read_later": ["i-5", "i-6", "ii-1"]}
 {"id": "stores_full", "kind": "flag", "odd": true, "about": "Every food store is full, so the pot isn't what is short (GA8, GB11)."}
 {"id": "raid_took_pelts", "kind": "flag", "odd": true, "about": "The pack came last night, found nothing on the smoking rack, and took a pelt out of the hut (r3-M16). The cellar was holding the meat. The real game sets it."}
 {"id": "guard_now", "kind": "choice", "values": ["martin", "john", "bare"], "rule": [{"when": "spear_with=post", "value": "bare"}, {"when": "martin_is=town & (spear_with=martin | spear_with=john & john_is!=town)", "value": "martin"}, {"when": "john_is=town & (spear_with=john | spear_with=martin & martin_is!=town)", "value": "john"}, {"when": "spear_with=martin | spear_with=john", "value": "bare"}], "about": "Who really stands at the gate tonight. While the one with the spear is laid up, the other of Martin and John stands there. bare: the spear is on the gatepost, or both are laid up."}
