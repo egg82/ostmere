@@ -20,3 +20,6 @@
 19. Going over to the town's terms in the Clear has no slow days for anybody, even if nobody learned to watch the clamp. The ruling only says so for whoever learned. Proposed: keep it, since no state knows the day of a change.
 20. On a death, Nicholas had come down the road to meet the cart and brings it home, with the thirty-two meals and the player's lamp. Ruled: keep it.
 21. The first cart goes on the visit after it is answered for, unless the food is short. The waiting lines for it (chatter.1041, nag.1003) only play when the stores can't fill it, which the random players never reach.
+22. Humphrey's line about the full clamp (the path's "Clamp's full of charcoal. I'd light no more till a cart takes the last lot away.") is II-6's: he is not named before II-6 (ledger L93). Nothing here reads r_clamp_room.
+23. How many carts a week Marian sells under burner_terms=hers is one setting the real game owns. The sheet gives only the cart: 96 charcoal for 24 meals (r_hers_cart), and the post's own fire at 24 a day (r_hers_fire), both proposed by the design session and worked out by nobody.
+24. hall_kind=plain is set by II-5, with hall_down cleared, and then hall_back plays. Nothing in this stretch sets plain, so `check` never meets hall_back's plain line (hall_back.1.4).

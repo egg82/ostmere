@@ -39,3 +39,5 @@
 {"id": "r_run_hurt", "when": "run_went=hurt & !seen:up_run", "what": "days the player is off their feet", "amount": 2, "source": "rulings-0 (II-4)"}
 {"id": "r_run_late", "when": "run_went=killed & !days:B22>=1", "what": "hours until the player wakes, from the road to the post", "amount": 24, "source": "math/act-2.md II-3: at the post, about 24 h"}
 {"id": "r_way_top", "when": "seen:B22", "what": "levels Wayfinding can rise past its old top", "amount": 3, "source": "path II-4, Practice; 3 as ii-2's r_combat_top"}
+{"id": "r_hers_fire", "when": "seen:post_stands & burner_terms=hers", "what": "charcoal a day the post's own fire burns for the town, free", "amount": 24, "source": "rulings-structure 4 (design session 12): proposed by the design session, worked out by nobody"}
+{"id": "r_hers_cart", "when": "seen:post_stands & burner_terms=hers", "what": "charcoal in a cart Marian sells, for 24 meals", "amount": 96, "source": "rulings-structure 4 (design session 12): proposed by the design session, worked out by nobody"}
