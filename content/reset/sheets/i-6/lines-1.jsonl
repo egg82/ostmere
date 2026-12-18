@@ -92,11 +92,9 @@
 {"id": "road_line.3.5", "in": "road_line", "seq": 3, "who": "robert", "when": "always", "text": "It's as good as the road by the gate. I'll have the stumps out next.", "from": "new"}
 {"id": "road_line.4", "in": "road_line", "seq": 4, "who": "anne", "when": "always", "text": "If you're ever out here after dark, follow the edge stones on your left. They'll bring you to the gate, and my lamp is on the post.", "from": "new"}
 {"id": "card_road_robert.1", "in": "card:road_robert", "seq": 1, "who": "telling", "when": "always", "text": "Cut the road round by the bog", "from": "new"}
-{"id": "card_road_robert.2", "in": "card:road_robert", "seq": 2, "who": "telling", "when": "seen:bench_done", "text": "The three lengths from the gate are already counted. These are the rest of the twelve, and the bridge comes after them.", "from": "new"}
-{"id": "card_road_robert.2.2", "in": "card:road_robert", "seq": 2, "who": "telling", "when": "always", "text": "The three lengths from the gate are already counted. These are the rest of the twelve, and the bridge comes after them. The last two wait until everybody in the hall has a seat.", "from": "new"}
+{"id": "card_road_robert.2", "in": "card:road_robert", "seq": 2, "who": "telling", "when": "always", "text": "The three lengths from the gate are already counted. These are the rest of the twelve, all but the last two.", "from": "new"}
 {"id": "card_road_mine.1", "in": "card:road_mine", "seq": 1, "who": "telling", "when": "always", "text": "Cut the road straight through", "from": "new"}
-{"id": "card_road_mine.2", "in": "card:road_mine", "seq": 2, "who": "telling", "when": "seen:bench_done", "text": "The three lengths from the gate are already counted. These are the rest of the nine, with one of the crew always standing guard.", "from": "new"}
-{"id": "card_road_mine.2.2", "in": "card:road_mine", "seq": 2, "who": "telling", "when": "always", "text": "The three lengths from the gate are already counted. These are the rest of the nine, with one of the crew always standing guard. The last two wait until everybody in the hall has a seat.", "from": "new"}
+{"id": "card_road_mine.2", "in": "card:road_mine", "seq": 2, "who": "telling", "when": "always", "text": "The three lengths from the gate are already counted. These are the rest of the nine, all but the last two, with one of the crew always standing guard.", "from": "new"}
 {"id": "road_robert_1", "in": "road_robert@1", "seq": 1, "who": "telling", "when": "always", "text": "The first length of Robert's way is down. The open ground is behind it, and the hill starts here.", "from": "new"}
 {"id": "road_robert_2", "in": "road_robert@2", "seq": 1, "who": "telling", "when": "always", "text": "Another length is down. From the end of it you can smell the bog.", "from": "new"}
 {"id": "road_robert_3", "in": "road_robert@3", "seq": 1, "who": "telling", "when": "always", "text": "Half the road is cut. It goes round by the bog, and it's too late to change that now.", "from": "new"}
@@ -235,7 +233,7 @@
 {"id": "bench_done.2.2", "in": "bench_done", "seq": 2, "who": "robert", "when": "o_bench=long", "text": "That's level. I'll put the crew's tools under it.", "from": "new"}
 {"id": "bench_done.2.3", "in": "bench_done", "seq": 2, "who": "robert", "when": "always", "text": "That leg's short. I'll trim it tomorrow.", "from": "path"}
 {"id": "bench_done.3", "in": "bench_done", "seq": 3, "who": "ivo", "when": "bench_is=low", "text": "It's my bench! Edward can sit on it too, because he's got a bad leg!", "from": "new"}
-{"id": "bench_done.3.2", "in": "bench_done", "seq": 3, "who": "elizabeth", "when": "o_bench=long", "text": "Is there room for one more? Anne, have you had any bread yet?", "from": "new"}
+{"id": "bench_done.3.2", "in": "bench_done", "seq": 3, "who": "elizabeth", "when": "o_bench=long", "text": "Is there room for one more? Anne, have you had your bowl yet?", "from": "new"}
 {"id": "bench_done.3.3", "in": "bench_done", "seq": 3, "who": "anne", "when": "o_bench=left", "text": "It's steady if you sit in the middle. If you're at the end, tell the others before you stand up.", "from": "new"}
 {"id": "bench_done.3.4", "in": "bench_done", "seq": 3, "who": "ivo", "when": "always", "text": "It goes up and down! Anne, sit on the other end! Do it again!", "from": "new"}
 {"id": "bench_done.4", "in": "bench_done", "seq": 4, "who": "lucy", "when": "always", "text": "That's everybody sitting down. Pass the bowls along.", "from": "new"}
