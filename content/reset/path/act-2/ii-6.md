@@ -104,7 +104,7 @@
   - **The rut:** hunt a rutting bull (the party board; odds shown and poor, start: 40%; 120 meals, about what the frost
     takes from the table over the whole Clear, and a hide, and the antlers are a trophy for the hall wall, nothing more)
     or route the walks round the elk grounds until the rut ends (longer walks). *Left,* they go round. John: "There were
-    two of them in there roaring at each other, and you should have seen the size of them! So we went the long way round." The hunt stays on the
+    two of them in there roaring at each other, and neither of them would shift! So we went the long way round." The hunt stays on the
     board until the Clear turns, and the last visit before the turn is the last chance at it (GA1).
   - **Beside B24, keep the waystation lit (S9):** the hearthstone is the old network's own working, not the player's:
     the player's heat wakes it, and after that it burns charwood like a hearth. The card says, "Anyone caught on that road
