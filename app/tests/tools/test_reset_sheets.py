@@ -341,6 +341,20 @@ def test_a_job_that_waits_goes_only_when_somebody_is_sent_or_the_wait_ends() -> 
     assert left.value("done", JOB) and left.sent[JOB] == ["lucy"]
 
 
+def test_a_job_somebody_was_sent_on_goes_before_the_towns_other_work() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    card = {**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 12, "who": "anyone"}
+    sheet.records["play"] = [{**card, "id": "barn"}, {**card, "who": {"slots": 1, "from": ["lucy"], "if_empty": ["lucy"]}}]
+    nobody, sent = Table([sheet], Run()), Table([sheet], Run())
+    sent.send(JOB, ["lucy"])
+    for table in (nobody, sent):
+        table.work(["barn", JOB], 12)
+    assert (nobody.built, sent.built) == (["barn"], [JOB])
+    unnamed = Table([sheet], Run(sent={JOB: ["lucy"]}))
+    unnamed.work(["barn"], 12)
+    assert unnamed.built == [JOB]
+
+
 def test_a_reopened_job_has_nobody_sent() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,

@@ -75,8 +75,10 @@ class Table(Page):
         return [c for c in self.every("play") if not self.run.value("done", c["id"]) and holds(c["when"], self.run)]
 
     def work(self, order: list[str], hours: float) -> None:
-        """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours."""
-        rank = {c: n for n, c in enumerate(order)}
+        """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours.
+
+        Whoever was sent on a job has gone, so those jobs come first, named in the order or not."""
+        rank = {c: n for n, c in enumerate([*self.run.sent, *(c for c in order if c not in self.run.sent)])}
         for card in sorted((c for c in self.cards() if c["id"] in rank), key=lambda c: rank[c["id"]]):
             if self.waits(card):
                 continue
