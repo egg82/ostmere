@@ -105,6 +105,7 @@
 {"id": "o_rope_from_loft.1", "in": "o_rope_from=loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=loft", "from": "new"}
 {"id": "btn_rope_from_new", "in": "card:btn_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_new", "from": "new"}
 {"id": "card_rope_from_new", "in": "card:card_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_new", "from": "new"}
+{"id": "o_rope_from_new.1", "in": "o_rope_from=new", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=new", "from": "new"}
 {"id": "o_rope_from_to_new.1", "in": "o_rope_from>new", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from>new", "from": "new"}
 {"id": "o_rope_from_left.1", "in": "o_rope_from=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_rope_from", "from": "new"}
 {"id": "ask_o_rope_from", "in": "card:o_rope_from", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_rope_from", "from": "new"}
