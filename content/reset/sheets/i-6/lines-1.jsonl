@@ -247,8 +247,7 @@
 {"id": "stranger_in.5", "in": "stranger_in", "seq": 5, "who": "stranger", "when": "always", "text": "The knot on those near snares slips in the wet.", "from": "path"}
 {"id": "stranger_in.6", "in": "stranger_in", "seq": 6, "who": "lucy", "when": "always", "text": "I tied those. There's a blanket by the wall for you, and I'll find you some work in the morning.", "from": "new"}
 {"id": "B16.1", "in": "B16", "seq": 1, "who": "telling", "when": "always", "text": "In the morning his blanket is still folded, and his bowl is on the floor, unwashed. Nobody heard him go. Lucy calls you down to the stream, and Alice comes with you.", "from": "new"}
-{"id": "B16.2", "in": "B16", "seq": 2, "who": "telling", "when": "seen:SL17", "text": "Every one of the near snares has been tied again in the night. It's the knot you found on the stake by the track. It's your own.", "from": "new"}
-{"id": "B16.2.2", "in": "B16", "seq": 2, "who": "telling", "when": "always", "text": "Every one of the near snares has been tied again in the night. It isn't Lucy's knot. It's yours, and your fingers know how it goes.", "from": "new"}
+{"id": "B16.2", "in": "B16", "seq": 2, "who": "telling", "when": "always", "text": "Every one of the near snares has been tied again in the night. It's the knot you found on the stake by the track. It's your own.", "from": "new"}
 {"id": "B16.3.2", "in": "B16", "seq": 3, "who": "lucy", "when": "o_wire=tell", "text": "That's the knot you showed me on the old wire. These were tied my way when I came down at dusk. Was it you?", "from": "new"}
 {"id": "B16.3", "in": "B16", "seq": 3, "who": "lucy", "when": "always", "text": "These were tied my way when I came down at dusk. Was it you?", "from": "new"}
 {"id": "B16.4.2", "in": "B16", "seq": 4, "who": "telling", "when": "o_wire=keep | o_wire=left", "text": "You tell her it wasn't. Then you have to tell her whose knot it is. She looks at it, and then at your hands.", "from": "new"}

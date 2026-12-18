@@ -242,8 +242,6 @@
 {"id": "return.i4.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_guard", "text": "And we've still got one spear and nobody to hold it. Tell Martin or John it's his.", "from": "new"}
 {"id": "return.i4.3.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_vigil", "text": "We've waited for you before we burn him. I'm sitting up with him tonight.", "from": "new"}
 {"id": "return.i4.3.4", "in": "return", "seq": 3, "who": "mary", "when": "open:o_fat", "text": "I've put that tub of fat in the coldest place we have. Tell me what it's for, while it's still good.", "from": "new"}
-{"id": "return.i4.3.5", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_cellar", "text": "And there's an empty cellar with everybody's odds and ends going down into it. Tell me what it's for.", "from": "new"}
-{"id": "return.i4.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B12", "text": "There's food in the cellar, and the ash has nearly stopped.", "from": "new"}
 {"id": "return.i4.3.7", "in": "return", "seq": 3, "who": "richard", "when": "seen:DI1 & richard_is=town", "text": "Do you want to see how far down the hole goes now?", "from": "new"}
 {"id": "return.i4.3.8", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B11", "text": "There are nine of us to feed, and the larder won't hold enough for it. We need somewhere else to put things.", "from": "new"}
 {"id": "return.i4.3.9", "in": "return", "seq": 3, "who": "lucy", "when": "seen:sick_man & behind_is=edge", "text": "And the man by the ruin wall still won't tell me what he's called.", "from": "new"}

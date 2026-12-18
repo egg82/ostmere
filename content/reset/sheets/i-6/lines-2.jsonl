@@ -115,17 +115,14 @@
 {"id": "return.i6.3.5", "in": "return", "seq": 3, "who": "telling", "when": "open:o_fork", "text": "John still wants an answer about going on past the fork.", "from": "new"}
 {"id": "return.i6.3.6", "in": "return", "seq": 3, "who": "mary", "when": "open:o_ash", "text": "There's a bowl of your pale ash on my shelf. Is it for the beds or the larder?", "from": "new"}
 {"id": "return.i6.3.7", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_bench", "text": "And Robert and Anne are still standing up to eat, because nobody's made that bench.", "from": "new"}
-{"id": "return.i6.3.8", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_knot", "text": "And the near snares are still tied in your knot. I won't touch them until you say.", "from": "new"}
 {"id": "return.i6.3.9", "in": "return", "seq": 3, "who": "alice", "when": "open:o_sun", "text": "We never did settle what that day of sun was for, and don't tell me you forgot. Which is it?", "from": "new"}
 {"id": "return.i6.3.10", "in": "return", "seq": 3, "who": "lucy", "when": "o_rack=yes & !seen:rack_night", "text": "You were going to sit up by the rack for me. I've left the thick blanket out, so you can do it tonight.", "from": "new"}
 {"id": "return.i6.3.11", "in": "return", "seq": 3, "who": "john", "when": "o_cart=yes & !seen:cart_fork & john_is=town", "text": "I haven't been for the cart yet. I said I'd wait for you.", "from": "new"}
 {"id": "return.i6.3.12", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:rack_ask & !seen:T9", "text": "Come and look at the smoking rack when you've eaten. I don't like the count.", "from": "new"}
 {"id": "return.i6.3.13", "in": "return", "seq": 3, "who": "lucy", "when": "!seen:T9", "text": "That's twelve people who need feeding tonight, and the roots near camp are going fast.", "from": "new"}
 {"id": "return.i6.3.14", "in": "return", "seq": 3, "who": "mary", "when": "seen:B15 & !stage:warm_beds>=1 & season=clear", "text": "The frost's been down on the beds every night. Come and try your hand on them again, now you're home.", "from": "new"}
-{"id": "return.i6.3.15", "in": "return", "seq": 3, "who": "lucy", "when": "seen:B16", "text": "And nobody's seen that man again. I've asked at the gate every night.", "from": "new"}
 {"id": "return.i6.3.16", "in": "return", "seq": 3, "who": "lucy", "when": "(stage:road_robert>=1 | stage:road_mine>=1) & robert_is=town", "text": "The road's gone on while you were out. Robert starts before I'm up.", "from": "new"}
-{"id": "return.i6.3.17", "in": "return", "seq": 3, "who": "lucy", "when": "robert_is=town", "text": "There are fourteen of us to feed now, and there's a road to cut.", "from": "new"}
-{"id": "return.i6.3.18", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "The pot's on, and there's work for everybody in the morning.", "from": "new"}
+{"id": "return.i6.3.17", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "There are fourteen of us to feed now, and there's a road to cut.", "from": "new"}
 {"id": "built_hall_hearth.1", "in": "built:hall_hearth", "seq": 1, "who": "lucy", "when": "always", "text": "There's a hearth at the inner end of the hall.", "from": "new"}
 {"id": "built_more_beds.1", "in": "built:more_beds", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's four new beds are dug and planted.", "from": "new"}
 {"id": "built_road_robert.1", "in": "built:road_robert", "seq": 1, "who": "lucy", "when": "always", "text": "The road goes nearly the whole way round the bog.", "from": "new"}
