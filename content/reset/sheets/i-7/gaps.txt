@@ -11,7 +11,7 @@
    A search nobody works by the second day after B17 is dropped: T12 plays and nothing was found. Sending John or Martin has no cost at the gate here.
 6. Martin leads one length more in eight, proposed. Ruled: carts take 1.1 times as long over the lengths he led (r_lead_rough), a starting size nobody has worked out.
    Ruled: picking Martin gives the gate spear to John, so it needs both on their feet. John sleeps until the afternoon after a night at the gate, and splits what wood he can after that.
-   No rate is written for the wood. Open: while Martin leads, i-4's o_guard can still hand him the spear back, which would put him on two crews. The build should grey it.
+   No rate is written for the wood. While Martin leads, i-4's o_guard greys him, so road_lead is declared in i-4. Picking Anne again opens it.
 7. Robert's hands lost are 8 hand-hours a day, proposed. Sitting at the lamp costs 25 percent of a day, once, as a night at the rack does.
 8. Both B17 questions are on screen at once, and the player can do both. If the search hurt them, Richard brings them out in the handcart.
 9. With no fat, Anne has a small fire of sticks at the road's end, and the settled line about the lamp's fat doesn't play.
