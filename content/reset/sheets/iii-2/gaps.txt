@@ -1,1 +1,52 @@
-TODO
+1. II-7's o_strip can be changed to ask for good, and its strip_supper would still play after B28. This sheet can't close either.
+   Proposed: II-7 declares strip_over (as II-3 does old_list_over), adds it to o_strip's `until` and strip_supper's `when`, and john_asks sets it here.
+2. strip_form freezes how the strips stood as John is carried up, so a change after that moves nothing here. III-8, III-9 and the close should read it and not strip_way.
+   Proposed: told to ask and never got to (strip_way=ask, no strip_supper) counts as left, because the strips never stopped.
+3. strip_missed is set by a line without words in this sheet, on the lift night's own visit. It works only if the real game loads every sheet from the start.
+   Proposed: II-7 declares it and sets it in lift_night; until then, this line.
+4. The path puts the second strip scene on John's last morning, and rulings-0 on the last evening. The late one is in front of the whole room, so it's a supper.
+   Proposed: strip_shut in the morning, strip_broth in the evening. No run meets both.
+5. With the player's hands John has one night in bed. Asked late, that one scene is strip_broth; otherwise it's strip_1.
+   Proposed: keep.
+6. John's days are counted from carried_up, by the care he has now. Changed to the player's hands on the fifth day, he's up the same day.
+   Proposed: keep.
+7. The pipe is stage two, laid before anybody can have been met, so the 120 clay can't be in the forge's price.
+   Proposed: B29 takes it, packed round the pipe's joints, because the glazed collars for them broke in the crate. With `met` it takes none.
+8. No store of clay exists: the one card that used any is I-1's hearth, with 18 a stage from the stream's bank. The forge wants 720, and B29 120 more.
+   Proposed: clay is a store from here on, dug at the stream at 24 a hand-hour (math/act-3.md, Units), and the forge's card says where.
+9. If the pot is back and the forge isn't built, the three have nowhere to be: B29 brings them, and it waits for the forge.
+   Proposed: not met, their fire stays where it was on the third night, with one daily line about it. Met, they're in town already.
+10. With somebody sent, met_home is where the three first speak, so Vincent's and Florence's names and trades are said there and not in B29.
+   Proposed: A2 writes met_home with B29. The word on the pot is the same in pot and met_home.
+11. II-2's gate_by stops being true at carried_up: it gives the gate to Davy in bed, and to Martin at his forge.
+   Proposed: later sheets read gate_now. Where the spear's owner can't stand it, Richard does, and Edith if he can't.
+12. A limping Davy is up after five days, with messages only for three weeks (III-1's r_davy_after). Does that bar him from the gate too?
+   Proposed: yes. Richard stands it for those weeks and the spear stays Davy's, so III-3's offer names Davy as its holder.
+13. With spear_with=john nobody on the gate owns the spear: the path says he never goes back there. Richard stands it.
+   Proposed: the spear stays John's until Giles comes and takes it, with no offer.
+14. B29 gives the road crew to Anne, but I-7's o_lead can be changed for ever, and its martin answer also hands the spear to John.
+   Proposed: I-7 declares lead_over, o_lead's `until` reads it, and B29 sets it.
+15. III-1's o_ralph is to close when the forge is lit, and its `until` is `always`.
+   Proposed: III-1 declares ralph_over, o_ralph's `until` is !ralph_over, and B29 sets it.
+16. I-1's martin_sleeps has no value for the forge, so any older line about where he sleeps is untrue after seen:blanket.
+   Proposed: later lines read seen:blanket.
+17. Pins are a guard that a leg can have, and II-5's guard_food and guard_wood have no such value.
+   Proposed: iron_pins makes the first leg's, and after that pins are on the line's page at each season turn (r_pins_*), as cart size is.
+18. Nobody said what the iron tools cost. Math's queue of 120, less 12 and 24, leaves 84: 28 each, which burns 56 charcoal a tool.
+   Proposed: keep until the numbers are played.
+19. The path says axes raise charcoal as well as wood, and no source says by how much. The clamp's size sets the charcoal, not the axe.
+   Proposed: the card promises timber only (r_axe_wood), and says what charcoal the axes cost.
+20. anne_axe has three settled versions: found, waited, nobody answered. I-7 also allows a search that was chosen and never finished (o_search=search & !axe_found).
+   Proposed: A2 writes a fourth.
+21. The new spear head, and the old ploughshare in Mary's beds, have no effect that anybody gave.
+   Proposed: none, and no line promises one.
+22. Iron cards list iron only. Its ore and charcoal are in r_iron_ore and r_iron_charcoal, so a card can't print them from its own inputs.
+   Proposed: the cards say the charcoal as a blank from the real count.
+23. FORMAT: the story reader puts both builds up side by side, so r_forge_late and the nails' six hours never show in `play`.
+   Smallest change: none. format.md says already that a story read can't judge waiting.
+24. cart_lost is the real game's count, as II-6's ash_forty is, because no sheet knows of a raid.
+   Proposed: keep, for "how many carts were taken" against "were any taken".
+25. Numbers nobody gave, all the sheet writer's: a tenth off everybody's rest, 16 beds in the second house, the hours of the iron cards, six loads of feed and half the chitin unfed, three levels each on Crafting and Smithing.
+   Proposed: keep until they're played.
+26. Older rates that stop being true here: ii-2's gate_by (11); iii-1's r_colony_fat, r_colony_hand and r_colony_chitin once done:cage_gate; r_face_hands stands, but r_ore_* are half as much again once done:iron_picks.
+   Proposed: the real game reads the later record where one says "in place of" (III-1's gap 16).
