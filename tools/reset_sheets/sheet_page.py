@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterator
+from itertools import combinations
 
 from sheet_model import Record, Run, Sheet
 from sheet_words import holds, picked, spoken
@@ -123,10 +124,43 @@ class Page:
             party: Record = card["who"]
             least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
             out = f" {least}{party['slots']} can go, from: {', '.join(self.able(party))}."
-        outcomes = self.can_happen(card)
-        if not outcomes:
+        if not card.get("outcomes"):
             return out
         if not holds(card.get("odds_known", "always"), self.run):
             return out + " Nobody knows the odds."
+        parties = {who: self.chances(card, who) for who in self.parties(card)}
+        told = list(dict.fromkeys(parties.values()))
+        if len(told) < 2:
+            return out + "".join(f" Odds: {x}." for x in told)
+        return out + " Odds: " + "; ".join(f"{_company([w for w in parties if parties[w] == x], list(parties))}: {x}" for x in told) + "."
+
+    def parties(self, card: Record) -> list[tuple[str, ...]]:
+        """Everybody who could go together on a job: the party already sent, or every one the player could send."""
+        if isinstance(card["who"], str) or card["id"] in self.run.sent:
+            return [tuple(self.run.sent.get(card["id"], []))]
+        party: Record = card["who"]
+        able = self.able(party)
+        return [who for n in range(party.get("least", 1), party["slots"] + 1) for who in combinations(able, n)]
+
+    def chances(self, card: Record, who: tuple[str, ...]) -> str:
+        """The odds if these people go. An outcome can hang on who went, so they are worked out with the party sent."""
+        before = dict(self.run.sent)
+        if who:
+            self.run.sent[card["id"]] = list(who)
+        outcomes = self.can_happen(card)
         whole = sum(self.odds(o) for o in outcomes)
-        return out + " Odds: " + ", ".join(f"{o['id'].replace('_', ' ')} {round(100 * self.odds(o) / whole)}%" for o in outcomes) + "."
+        said = ", ".join(f"{o['id'].replace('_', ' ')} {round(100 * self.odds(o) / whole)}%" for o in outcomes)
+        self.run.sent = before
+        return said
+
+
+def _company(mine: list[tuple[str, ...]], every: list[tuple[str, ...]]) -> str:
+    """The plainest words for which parties these are: how many go, whether the player does, or their names."""
+    sizes = {len(w) for w in mine}
+    if len({len(w) for w in every}) > 1 and {w for w in every if len(w) in sizes} == set(mine):
+        return " or ".join(map(str, sorted(sizes))) + " going"
+    if max(map(len, every)) > 1 and len({"player" in w for w in every}) > 1:
+        for goes, words in ((True, "with you"), (False, "without you")):
+            if {w for w in every if ("player" in w) == goes} == set(mine):
+                return words
+    return ", ".join(" and ".join("You" if p == "player" else p.capitalize() for p in w) for w in mine)

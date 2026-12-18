@@ -273,6 +273,25 @@ def test_a_scene_can_undo_a_finished_card() -> None:
     assert "SL1" in run.seen and not run.value("done", "walk_edge")
 
 
+def test_a_job_shows_the_odds_of_each_party_that_could_go() -> None:
+    """A hurt to somebody who isn't on the job yet is still part of what the player is told before choosing."""
+    sheet = copy.deepcopy(SHEETS[0])
+    hurt: list[Record] = [{"id": f"{p}_hurt", "when": f"sent:{ALL[0]}={p}", "odds": 0.3, "sets": {}} for p in ("player", "martin")]
+    sheet["play"][0].update(who={"slots": 1, "from": ["player", "martin", "lucy"], "if_empty": ["lucy"]},
+                            outcomes=[{"id": "won", "odds": 0.7, "sets": {}}, *hurt])
+    run = Run()
+    assert "Odds: You: won 70%, player hurt 30%; Martin: won 70%, martin hurt 30%; Lucy: won 100%." in play(run, [], sheets=[sheet])
+    assert ALL[0] not in run.sent
+
+
+def test_a_job_shows_the_odds_of_each_number_that_could_go() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(who={"slots": 3, "from": ["player", "martin", "lucy"], "if_empty": []},
+                            outcomes=[{"id": "won", "odds": [{"when": f"party:{ALL[0]}>=3", "odds": 3}, {"when": "always", "odds": 1}], "sets": {}},
+                                      {"id": "lost", "odds": 1, "sets": {}}])
+    assert "Odds: 1 or 2 going: won 50%, lost 50%; 3 going: won 75%, lost 25%." in play(Run(), [], sheets=[sheet])
+
+
 def test_odds_can_follow_the_story() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     sheet["play"][0].update(outcomes=[{"id": "won", "odds": [{"when": "seen:K1", "odds": 9}, {"when": "always", "odds": 1}], "sets": {}},

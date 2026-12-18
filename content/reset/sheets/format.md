@@ -139,6 +139,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   At least one outcome must always be possible.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
+  Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.
 - Sizes are starting sizes. `source` names the file each came from.
 
 ## Rules for writers
