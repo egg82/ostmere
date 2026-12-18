@@ -6,15 +6,20 @@
    The bridge is I-7's card, and so are the words for road_robert@5 to @9 and road_mine@4 to @6. The last two lengths wait for bench_done.
 4. The road can be changed until stage 3 of road_robert or stage 2 of road_mine, the first past half of the whole road. Going back to a way already begun picks up its own lengths again.
 5. The ruin has no beams left (I-5 gap 5), so the bench's beam is a birch Robert felled. bench_ask gives the beam, and the player or Robert uses it.
-6. o_told=rats costs 1 fat, so the game greys it in a camp with none. Leaving the question plays the same way without the grease. If a grey lie is wrong, drop the cost.
+6. Ruled: the rats answer costs nothing, so it is never grey. rack_after takes 1 fat for the grease. With none to take, Lucy ties thorn round the legs.
+   No state says the store has fat, so the grease is named only while the bear's tub has some (fat_way & !tub_empty).
 7. After rats, or no answer, a strip still goes missing each night (r_strips_gone), and Lucy doesn't raise it again here. I-7 or III-7 may.
-8. Two amounts are null, because nobody has worked them out: what an ashed bed yields next Clear, and how much longer food keeps in a limed larder.
+8. Ruled, as starting sizes nobody has worked out: an ashed bed yields 1.25 times next Clear, and food keeps 1.5 times as long in a limed larder.
+   Owed to II-6: Act II's maths puts 5 ash on a bed, and Act I's puts 12.5.
 9. frost_now goes by whether warm_beds was ever done. The real game should read whether it has its share of the mix tonight, and fall back to I-5's frost_way when it hasn't.
    r_working replaces I-5's r_stones and r_covers, whose own `when` doesn't know about the working.
 10. B15 reads o_frost and frost_way for "carried stones". A player who changed to stones and back to covers gets the covers version, which is still true for them.
 11. The path doesn't say whether the player's own bench rocks. Here it doesn't: only Robert's has the short leg (bench_by=robert). I-7 must read that before Anne sits at the short end.
-12. The new beds are planted with root tops, because I-5's SL22 empties Mary's seed cloth. I-7's barley seed needs a word about where it was.
+    I-7 also needs a version of Anne's seat for a bench with no short end.
+12. The new beds are planted with root tops, because I-5's SL22 empties Mary's seed cloth of barley and beans. I-7's three bags of barley are her mother's, kept apart,
+    and nobody mentions them here. No line may say that there is no seed left, only that the cloth's is sown.
 13. The song plays after the first working, or two days after B15 if nobody has done one, so it hangs on nothing optional.
 14. The snares' first result (snares_after) comes after B16, which ends the stretch, so it can play over I-7's opening.
-15. Proposed sizes: hall_hearth, r_bigger_bowl, r_ash_carry, 8 hand-hours for a share short, 4 strips back on tell.
-16. The stranger's name is never on screen. Nobody says why he knows the knot.
+15. Of Robert's new lines only T9.6 (and T9.6.2, the same slot) and cart_home.4 end on "tomorrow", besides his four settled ones.
+16. Proposed sizes: hall_hearth, r_bigger_bowl, r_ash_carry, 8 hand-hours for a share short, 4 strips back on tell.
+17. The stranger's name is never on screen. Nobody says why he knows the knot.

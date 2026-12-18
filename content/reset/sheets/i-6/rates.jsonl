@@ -13,10 +13,10 @@
 {"id": "r_spellcraft", "when": "seen:B15", "what": "Spellcraft is open", "amount": 1, "source": "path I-6"}
 {"id": "r_arcana_top", "when": "seen:SL27", "what": "levels Arcana can rise past its old top", "amount": 3, "source": "path I-6, tops; 3 as in r_crafting_top"}
 {"id": "r_ash_beds", "when": "ash_to=beds", "what": "handfuls of pale ash a bed takes before the next Clear; past that the ash piles up", "amount": 12.5, "source": "math/act-1.md I-6: 100 for eight beds"}
-{"id": "r_ash_beds_crop", "when": "ash_to=beds", "what": "times what an ashed bed yields next Clear", "amount": null, "source": "Nobody has worked it out (gap 8)"}
+{"id": "r_ash_beds_crop", "when": "ash_to=beds", "what": "times what an ashed bed yields next Clear", "amount": 1.25, "source": "Starting size proposed by the design session and worked out by nobody"}
 {"id": "r_ash_carry", "when": "o_ash=beds & ash_to=beds", "what": "percent of the player's day, carrying ash to the beds. On left Mary carries the first lot", "amount": -2, "source": "Proposed here: half a hand-hour a day"}
 {"id": "r_ash_larder", "when": "ash_to=larder", "what": "handfuls of pale ash the larder's lime takes in all; past that the ash piles up", "amount": 100, "source": "math/act-1.md I-6"}
-{"id": "r_ash_larder_keep", "when": "ash_to=larder", "what": "times as long as food keeps in the larder, once the lime is on", "amount": null, "source": "Nobody has worked it out (gap 8)"}
+{"id": "r_ash_larder_keep", "when": "ash_to=larder", "what": "times as long as food keeps in the larder, once the lime is on", "amount": 1.5, "source": "Starting size proposed by the design session and worked out by nobody"}
 {"id": "r_strips_gone", "when": "seen:B14 & !o_told=tell & !o_rack=no & !o_rack=left", "what": "smoked strips missing from the rack a night, if any are hanging there", "amount": -1, "source": "path I-6: one strip a night"}
 {"id": "r_bigger_bowl", "when": "o_rack=no | o_rack=left", "what": "meals a day more in one bowl", "amount": -0.5, "source": "Proposed here"}
 {"id": "r_martin_up", "when": "(o_rack=no | o_rack=left) & !seen:rack_after", "what": "hand-hours short on Martin's crew the next day", "amount": -8, "source": "path I-6: a share short; 8 is proposed"}
