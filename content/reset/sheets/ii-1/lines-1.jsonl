@@ -96,7 +96,7 @@
 {"id": "btn_walk_food_walked", "in": "card:o_walk_food=walked", "seq": 1, "who": "telling", "when": "always", "text": "The walked meat", "from": "new"}
 {"id": "card_walk_food_walked", "in": "card:o_walk_food=walked", "seq": 2, "who": "telling", "when": "always", "text": "Anyone who eats this walked meat may never sleep properly again, for as long as they live.", "from": "path"}
 {"id": "o_walk_food_plain.1", "in": "o_walk_food=plain", "seq": 1, "who": "lucy", "when": "always", "text": "The other sack's going on the high shelf, at the back, so nobody packs from it by mistake.", "from": "new"}
-{"id": "o_walk_food_walked.1", "in": "o_walk_food=walked", "seq": 1, "who": "lucy", "when": "always", "text": "I'll hand it out at the gate myself and say what it is. Anybody who doesn't want it can carry their own.", "from": "new"}
+{"id": "o_walk_food_walked.1", "in": "o_walk_food=walked", "seq": 1, "who": "lucy", "when": "always", "text": "I'll hand it out at the gate myself. Everybody who takes some is going to hear what it is first, every time.", "from": "new"}
 {"id": "o_walk_food_left.1", "in": "o_walk_food=left", "seq": 1, "who": "lucy", "when": "always", "text": "I've packed the plain strips. You didn't say, and I wasn't going to guess with that sack.", "from": "new"}
 {"id": "o_walk_food_to_plain.1", "in": "o_walk_food>plain", "seq": 1, "who": "lucy", "when": "always", "text": "Good. I'll unpack those bags now, before anybody's hungry.", "from": "new"}
 {"id": "o_walk_food_to_walked.1", "in": "o_walk_food>walked", "seq": 1, "who": "lucy", "when": "always", "text": "It's on the high shelf. You'll have to get it down yourself.", "from": "new"}
