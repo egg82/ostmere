@@ -41,7 +41,18 @@
    Ruled: ii-4's hall_back gets a version for plain from II-4's editors. It plays the visit after plain_roof.
 23. Closed: john_escort is gone. John's line about two people is II-6's, at a later turn.
 24. After the first two raids, each raid has one line of John's, drawn from a small set (rulings-0). No slot plays a line when a raid lands between visits. Proposed: a slot `raid`, one line a raid, read by what was taken. Not written.
+   Ruled: yes. One line a raid, spoken by John. The daily writer writes it, once the tool has the slot.
 25. o_open_book=open shows a real question of Sorrel's, who answered it and what they said, and one the player answered. The sheets don't record any answer of the player's to Sorrel. Proposed: the real game keeps them; the examples in the fills are made up by the sheet writer.
+   Ruled: the real game keeps the answers. If it has none of the player's, that page isn't shown.
 26. card_ashcap_pick says the two kinds look the same when they're cut small. The path gives no reason why a cap picked at random could be the wrong one, when Lettice can tell them apart. Proposed: keep.
+   Ruled: keep.
 27. The card for the food's guard says the larder would lose as much in a raid. The path says it is worth about as much as either half of the road, and the rates say a little less. Proposed: keep.
+   Ruled: "nearly as much" is gone from the card.
 28. Martin's settled line about the dust plays as chatter at dust_full, which the plays never set.
+   Ruled: stands as proposed.
+29. The game's rules are settled words, but with the pointing done in front of everybody there's nothing left to guess. Written as settled. Proposed: everybody else shuts their eyes, and Walter tells Edith the name.
+30. Davy isn't in the room when he has the spear, so his two settled lines can't play in that run. Written: Edith does Mary instead. Proposed: keep.
+31. At eleven the path has the last wolf or two drop unsinged, and the ruling has two left up. Written: two are still sitting when the rest are down, and then they lie down too, which is where the two good pelts come from. Proposed: keep.
+32. The jump is set for tomorrow, but it waits for game_night, and the visit after that may be eve. Written: the card and Edith's reply say her evening comes first. Proposed: keep.
+33. B23 and B23_far each take one measure of wolf hair, and nothing checks that one is left. Proposed: the store holds one back from hair_known until jumped.
+34. speared_night plays the same night with spear_went=killed, and r_wake_spear says the player wakes after 24 hours. Proposed: in that run the scene is the night after.
