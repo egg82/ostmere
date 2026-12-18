@@ -1,0 +1,225 @@
+{"id": "Y12.1", "in": "Y12", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y12", "from": "new"}
+{"id": "others_try.1", "in": "others_try", "seq": 1, "who": "telling", "when": "always", "text": "TODO others_try", "from": "new"}
+{"id": "B25.1", "in": "B25", "seq": 1, "who": "telling", "when": "always", "text": "TODO B25", "from": "new"}
+{"id": "copy_fails.1", "in": "copy_fails", "seq": 1, "who": "telling", "when": "always", "text": "TODO copy_fails", "from": "new"}
+{"id": "ulric_sign.1", "in": "ulric_sign", "seq": 1, "who": "telling", "when": "always", "text": "TODO ulric_sign", "from": "new"}
+{"id": "wedged.1", "in": "wedged", "seq": 1, "who": "telling", "when": "always", "text": "TODO wedged", "from": "new"}
+{"id": "first_wake.1", "in": "first_wake", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_wake", "from": "new"}
+{"id": "X3.1", "in": "X3", "seq": 1, "who": "telling", "when": "always", "text": "TODO X3", "from": "new"}
+{"id": "F1.1", "in": "F1", "seq": 1, "who": "telling", "when": "always", "text": "TODO F1", "from": "new"}
+{"id": "gap.1", "in": "gap", "seq": 1, "who": "telling", "when": "always", "text": "TODO gap", "from": "new"}
+{"id": "poles_in.1", "in": "poles_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO poles_in", "from": "new"}
+{"id": "dog_crew.1", "in": "dog_crew", "seq": 1, "who": "telling", "when": "always", "text": "TODO dog_crew", "from": "new"}
+{"id": "strip_supper.1", "in": "strip_supper", "seq": 1, "who": "telling", "when": "always", "text": "TODO strip_supper", "from": "new"}
+{"id": "strip_back.1", "in": "strip_back", "seq": 1, "who": "telling", "when": "always", "text": "TODO strip_back", "from": "new"}
+{"id": "rope_laid.1", "in": "rope_laid", "seq": 1, "who": "telling", "when": "always", "text": "TODO rope_laid", "from": "new"}
+{"id": "cage_hung.1", "in": "cage_hung", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_hung", "from": "new"}
+{"id": "cage_refused.1", "in": "cage_refused", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_refused", "from": "new"}
+{"id": "B26.1", "in": "B26", "seq": 1, "who": "telling", "when": "always", "text": "TODO B26", "from": "new"}
+{"id": "woke_full.1", "in": "woke_full", "seq": 1, "who": "telling", "when": "always", "text": "TODO woke_full", "from": "new"}
+{"id": "woke_short.1", "in": "woke_short", "seq": 1, "who": "telling", "when": "always", "text": "TODO woke_short", "from": "new"}
+{"id": "kept_stone.1", "in": "kept_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_stone", "from": "new"}
+{"id": "kept_chair.1", "in": "kept_chair", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_chair", "from": "new"}
+{"id": "still_turn.1", "in": "still_turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO still_turn", "from": "new"}
+{"id": "lift_night.1", "in": "lift_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO lift_night", "from": "new"}
+{"id": "card_hollow_told", "in": "card:card_hollow_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_hollow", "from": "new"}
+{"id": "btn_hollow_wrist", "in": "card:btn_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hollow_wrist", "from": "new"}
+{"id": "card_hollow_wrist", "in": "card:card_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hollow_wrist", "from": "new"}
+{"id": "o_hollow_wrist.1", "in": "o_hollow=wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hollow=wrist", "from": "new"}
+{"id": "card_hollow_holds", "in": "card:card_hollow_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO holds o_hollow", "from": "new"}
+{"id": "ask_o_hollow", "in": "card:o_hollow", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_hollow", "from": "new"}
+{"id": "card_strip_told", "in": "card:card_strip_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_strip", "from": "new"}
+{"id": "btn_strip_ask", "in": "card:btn_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_strip_ask", "from": "new"}
+{"id": "card_strip_ask", "in": "card:card_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strip_ask", "from": "new"}
+{"id": "o_strip_ask.1", "in": "o_strip=ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip=ask", "from": "new"}
+{"id": "btn_strip_leave", "in": "card:btn_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_strip_leave", "from": "new"}
+{"id": "card_strip_leave", "in": "card:card_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strip_leave", "from": "new"}
+{"id": "o_strip_leave.1", "in": "o_strip=leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip=leave", "from": "new"}
+{"id": "o_strip_to_ask.1", "in": "o_strip>ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip>ask", "from": "new"}
+{"id": "o_strip_left.1", "in": "o_strip=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_strip", "from": "new"}
+{"id": "ask_o_strip", "in": "card:o_strip", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_strip", "from": "new"}
+{"id": "card_door_told", "in": "card:card_door_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_door", "from": "new"}
+{"id": "btn_door_keep", "in": "card:btn_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_door_keep", "from": "new"}
+{"id": "card_door_keep", "in": "card:card_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_door_keep", "from": "new"}
+{"id": "o_door_keep.1", "in": "o_door=keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door=keep", "from": "new"}
+{"id": "btn_door_wedge", "in": "card:btn_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_door_wedge", "from": "new"}
+{"id": "card_door_wedge", "in": "card:card_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_door_wedge", "from": "new"}
+{"id": "o_door_wedge.1", "in": "o_door=wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door=wedge", "from": "new"}
+{"id": "o_door_to_wedge.1", "in": "o_door>wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door>wedge", "from": "new"}
+{"id": "o_door_left.1", "in": "o_door=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_door", "from": "new"}
+{"id": "ask_o_door", "in": "card:o_door", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_door", "from": "new"}
+{"id": "card_hound_told", "in": "card:card_hound_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_hound", "from": "new"}
+{"id": "btn_hound_stay", "in": "card:btn_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_stay", "from": "new"}
+{"id": "card_hound_stay", "in": "card:card_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_stay", "from": "new"}
+{"id": "o_hound_stay.1", "in": "o_hound=stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=stay", "from": "new"}
+{"id": "btn_hound_off", "in": "card:btn_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_off", "from": "new"}
+{"id": "card_hound_off", "in": "card:card_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_off", "from": "new"}
+{"id": "o_hound_off.1", "in": "o_hound=off", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=off", "from": "new"}
+{"id": "btn_hound_kill", "in": "card:btn_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_kill", "from": "new"}
+{"id": "card_hound_kill", "in": "card:card_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_kill", "from": "new"}
+{"id": "o_hound_kill.1", "in": "o_hound=kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=kill", "from": "new"}
+{"id": "o_hound_to_stay.1", "in": "o_hound>stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>stay", "from": "new"}
+{"id": "o_hound_to_off.1", "in": "o_hound>off", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>off", "from": "new"}
+{"id": "o_hound_to_kill.1", "in": "o_hound>kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>kill", "from": "new"}
+{"id": "o_hound_left.1", "in": "o_hound=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_hound", "from": "new"}
+{"id": "ask_o_hound", "in": "card:o_hound", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_hound", "from": "new"}
+{"id": "card_palisade_told", "in": "card:card_palisade_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_palisade", "from": "new"}
+{"id": "btn_palisade_stone", "in": "card:btn_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_stone", "from": "new"}
+{"id": "card_palisade_stone", "in": "card:card_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_stone", "from": "new"}
+{"id": "o_palisade_stone.1", "in": "o_palisade=stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=stone", "from": "new"}
+{"id": "btn_palisade_hedge", "in": "card:btn_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_hedge", "from": "new"}
+{"id": "card_palisade_hedge", "in": "card:card_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_hedge", "from": "new"}
+{"id": "o_palisade_hedge.1", "in": "o_palisade=hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=hedge", "from": "new"}
+{"id": "btn_palisade_stakes", "in": "card:btn_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_stakes", "from": "new"}
+{"id": "card_palisade_stakes", "in": "card:card_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_stakes", "from": "new"}
+{"id": "card_palisade_grey", "in": "card:card_palisade_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_grey", "from": "new"}
+{"id": "o_palisade_stakes.1", "in": "o_palisade=stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=stakes", "from": "new"}
+{"id": "o_palisade_to_stone.1", "in": "o_palisade>stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>stone", "from": "new"}
+{"id": "o_palisade_to_hedge.1", "in": "o_palisade>hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>hedge", "from": "new"}
+{"id": "o_palisade_to_stakes.1", "in": "o_palisade>stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>stakes", "from": "new"}
+{"id": "o_palisade_left.1", "in": "o_palisade=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_palisade", "from": "new"}
+{"id": "ask_o_palisade", "in": "card:o_palisade", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_palisade", "from": "new"}
+{"id": "card_wood_from_told", "in": "card:card_wood_from_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_wood_from", "from": "new"}
+{"id": "btn_wood_from_floor", "in": "card:btn_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_floor", "from": "new"}
+{"id": "card_wood_from_floor", "in": "card:card_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_floor", "from": "new"}
+{"id": "o_wood_from_floor.1", "in": "o_wood_from=floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=floor", "from": "new"}
+{"id": "btn_wood_from_stakes", "in": "card:btn_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_stakes", "from": "new"}
+{"id": "card_wood_from_stakes", "in": "card:card_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_stakes", "from": "new"}
+{"id": "o_wood_from_stakes.1", "in": "o_wood_from=stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=stakes", "from": "new"}
+{"id": "btn_wood_from_felled", "in": "card:btn_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_felled", "from": "new"}
+{"id": "card_wood_from_felled", "in": "card:card_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_felled", "from": "new"}
+{"id": "o_wood_from_felled.1", "in": "o_wood_from=felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=felled", "from": "new"}
+{"id": "o_wood_from_to_felled.1", "in": "o_wood_from>felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from>felled", "from": "new"}
+{"id": "o_wood_from_left.1", "in": "o_wood_from=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_wood_from", "from": "new"}
+{"id": "ask_o_wood_from", "in": "card:o_wood_from", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_wood_from", "from": "new"}
+{"id": "card_rope_from_told", "in": "card:card_rope_from_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_rope_from", "from": "new"}
+{"id": "btn_rope_from_traces", "in": "card:btn_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_traces", "from": "new"}
+{"id": "card_rope_from_traces", "in": "card:card_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_traces", "from": "new"}
+{"id": "o_rope_from_traces.1", "in": "o_rope_from=traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=traces", "from": "new"}
+{"id": "btn_rope_from_edward", "in": "card:btn_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_edward", "from": "new"}
+{"id": "card_rope_from_edward", "in": "card:card_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_edward", "from": "new"}
+{"id": "o_rope_from_edward.1", "in": "o_rope_from=edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=edward", "from": "new"}
+{"id": "btn_rope_from_loft", "in": "card:btn_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_loft", "from": "new"}
+{"id": "card_rope_from_loft", "in": "card:card_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_loft", "from": "new"}
+{"id": "card_rope_from_grey", "in": "card:card_rope_from_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_grey", "from": "new"}
+{"id": "o_rope_from_loft.1", "in": "o_rope_from=loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=loft", "from": "new"}
+{"id": "btn_rope_from_new", "in": "card:btn_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_new", "from": "new"}
+{"id": "card_rope_from_new", "in": "card:card_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_new", "from": "new"}
+{"id": "o_rope_from_to_new.1", "in": "o_rope_from>new", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from>new", "from": "new"}
+{"id": "o_rope_from_left.1", "in": "o_rope_from=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_rope_from", "from": "new"}
+{"id": "ask_o_rope_from", "in": "card:o_rope_from", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_rope_from", "from": "new"}
+{"id": "card_evening_told", "in": "card:card_evening_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_evening", "from": "new"}
+{"id": "btn_evening_give", "in": "card:btn_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_evening_give", "from": "new"}
+{"id": "card_evening_give", "in": "card:card_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_evening_give", "from": "new"}
+{"id": "o_evening_give.1", "in": "o_evening=give", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening=give", "from": "new"}
+{"id": "btn_evening_hang", "in": "card:btn_evening_hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_evening_hang", "from": "new"}
+{"id": "card_evening_hang", "in": "card:card_evening_hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_evening_hang", "from": "new"}
+{"id": "o_evening_hang.1", "in": "o_evening=hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening=hang", "from": "new"}
+{"id": "o_evening_to_give.1", "in": "o_evening>give", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening>give", "from": "new"}
+{"id": "o_evening_to_hang.1", "in": "o_evening>hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening>hang", "from": "new"}
+{"id": "o_evening_left.1", "in": "o_evening=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_evening", "from": "new"}
+{"id": "ask_o_evening", "in": "card:o_evening", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_evening", "from": "new"}
+{"id": "card_ride_told", "in": "card:card_ride_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_ride", "from": "new"}
+{"id": "btn_ride_ride", "in": "card:btn_ride_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ride_ride", "from": "new"}
+{"id": "card_ride_ride", "in": "card:card_ride_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ride_ride", "from": "new"}
+{"id": "o_ride_ride.1", "in": "o_ride=ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ride=ride", "from": "new"}
+{"id": "card_ride_holds", "in": "card:card_ride_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO holds o_ride", "from": "new"}
+{"id": "ask_o_ride", "in": "card:o_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_ride", "from": "new"}
+{"id": "card_way_told", "in": "card:card_way_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_way", "from": "new"}
+{"id": "btn_way_alone", "in": "card:btn_way_alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_alone", "from": "new"}
+{"id": "card_way_alone", "in": "card:card_way_alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_alone", "from": "new"}
+{"id": "o_way_alone.1", "in": "o_way=alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=alone", "from": "new"}
+{"id": "btn_way_party", "in": "card:btn_way_party", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_party", "from": "new"}
+{"id": "card_way_party", "in": "card:card_way_party", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_party", "from": "new"}
+{"id": "o_way_party.1", "in": "o_way=party", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=party", "from": "new"}
+{"id": "btn_way_line", "in": "card:btn_way_line", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_line", "from": "new"}
+{"id": "card_way_line", "in": "card:card_way_line", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_line", "from": "new"}
+{"id": "o_way_line.1", "in": "o_way=line", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=line", "from": "new"}
+{"id": "card_way_holds", "in": "card:card_way_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO holds o_way", "from": "new"}
+{"id": "ask_o_way", "in": "card:o_way", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_way", "from": "new"}
+{"id": "card_craft_told", "in": "card:card_craft_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_craft", "from": "new"}
+{"id": "btn_craft_me", "in": "card:btn_craft_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_me", "from": "new"}
+{"id": "card_craft_me", "in": "card:card_craft_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_me", "from": "new"}
+{"id": "o_craft_me.1", "in": "o_craft=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=me", "from": "new"}
+{"id": "btn_craft_oliver", "in": "card:btn_craft_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_oliver", "from": "new"}
+{"id": "card_craft_oliver", "in": "card:card_craft_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_oliver", "from": "new"}
+{"id": "o_craft_oliver.1", "in": "o_craft=oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=oliver", "from": "new"}
+{"id": "btn_craft_third", "in": "card:btn_craft_third", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_third", "from": "new"}
+{"id": "card_craft_third", "in": "card:card_craft_third", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_third", "from": "new"}
+{"id": "card_craft_third_grey", "in": "card:card_craft_third_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_third_grey", "from": "new"}
+{"id": "o_craft_third.1", "in": "o_craft=third", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=third", "from": "new"}
+{"id": "o_craft_left.1", "in": "o_craft=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_craft", "from": "new"}
+{"id": "ask_o_craft", "in": "card:o_craft", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_craft", "from": "new"}
+{"id": "card_wayfind_told", "in": "card:card_wayfind_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_wayfind", "from": "new"}
+{"id": "btn_wayfind_me", "in": "card:btn_wayfind_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_me", "from": "new"}
+{"id": "card_wayfind_me", "in": "card:card_wayfind_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_me", "from": "new"}
+{"id": "o_wayfind_me.1", "in": "o_wayfind=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=me", "from": "new"}
+{"id": "btn_wayfind_john", "in": "card:btn_wayfind_john", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_john", "from": "new"}
+{"id": "card_wayfind_john", "in": "card:card_wayfind_john", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_john", "from": "new"}
+{"id": "o_wayfind_john.1", "in": "o_wayfind=john", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=john", "from": "new"}
+{"id": "btn_wayfind_anne", "in": "card:btn_wayfind_anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_anne", "from": "new"}
+{"id": "card_wayfind_anne", "in": "card:card_wayfind_anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_anne", "from": "new"}
+{"id": "o_wayfind_anne.1", "in": "o_wayfind=anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=anne", "from": "new"}
+{"id": "o_wayfind_left.1", "in": "o_wayfind=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_wayfind", "from": "new"}
+{"id": "ask_o_wayfind", "in": "card:o_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_wayfind", "from": "new"}
+{"id": "second_copy_label", "in": "card:second_copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO label second_copy", "from": "new"}
+{"id": "second_copy_text", "in": "card:second_copy", "seq": 2, "who": "telling", "when": "always", "text": "TODO text second_copy", "from": "new"}
+{"id": "second_copy.1", "in": "second_copy@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage second_copy@1", "from": "new"}
+{"id": "wedge_label", "in": "card:wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wedge", "from": "new"}
+{"id": "wedge_text", "in": "card:wedge", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wedge", "from": "new"}
+{"id": "wedge.1", "in": "wedge@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wedge@1", "from": "new"}
+{"id": "wedge_out.1", "in": "wedge=nobody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: nobody is hurt", "from": "new"}
+{"id": "wedge_out.2", "in": "wedge=Richard is burned", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: Richard is burned", "from": "new"}
+{"id": "wedge_out.3", "in": "wedge=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: you're killed", "from": "new"}
+{"id": "reline_label", "in": "card:reline", "seq": 1, "who": "telling", "when": "always", "text": "TODO label reline", "from": "new"}
+{"id": "reline_text", "in": "card:reline", "seq": 2, "who": "telling", "when": "always", "text": "TODO text reline", "from": "new"}
+{"id": "reline.1", "in": "reline@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage reline@1", "from": "new"}
+{"id": "lift_label", "in": "card:lift", "seq": 1, "who": "telling", "when": "always", "text": "TODO label lift", "from": "new"}
+{"id": "lift_text", "in": "card:lift", "seq": 2, "who": "telling", "when": "always", "text": "TODO text lift", "from": "new"}
+{"id": "lift.1", "in": "lift@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@1", "from": "new"}
+{"id": "lift.2", "in": "lift@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@2", "from": "new"}
+{"id": "lift.3", "in": "lift@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@3", "from": "new"}
+{"id": "lift.4", "in": "lift@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@4", "from": "new"}
+{"id": "dog_off_1_label", "in": "card:dog_off_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_off_1", "from": "new"}
+{"id": "dog_off_1_text", "in": "card:dog_off_1", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_off_1", "from": "new"}
+{"id": "dog_off_1.1", "in": "dog_off_1@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_off_1@1", "from": "new"}
+{"id": "dog_off_1_out.1", "in": "dog_off_1=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: it goes back down the shaft", "from": "new"}
+{"id": "dog_off_1_out.2", "in": "dog_off_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: you're killed", "from": "new"}
+{"id": "dog_off_1_out.3", "in": "dog_off_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: somebody is hurt", "from": "new"}
+{"id": "dog_off_2_label", "in": "card:dog_off_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_off_2", "from": "new"}
+{"id": "dog_off_2_text", "in": "card:dog_off_2", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_off_2", "from": "new"}
+{"id": "dog_off_2.1", "in": "dog_off_2@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_off_2@1", "from": "new"}
+{"id": "dog_off_2_out.1", "in": "dog_off_2=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: it goes back down the shaft", "from": "new"}
+{"id": "dog_off_2_out.2", "in": "dog_off_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: you're killed", "from": "new"}
+{"id": "dog_off_2_out.3", "in": "dog_off_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: somebody is hurt", "from": "new"}
+{"id": "dog_kill_1_label", "in": "card:dog_kill_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_kill_1", "from": "new"}
+{"id": "dog_kill_1_text", "in": "card:dog_kill_1", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_kill_1", "from": "new"}
+{"id": "dog_kill_1.1", "in": "dog_kill_1@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_kill_1@1", "from": "new"}
+{"id": "dog_kill_1_out.1", "in": "dog_kill_1=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: the dog is killed", "from": "new"}
+{"id": "dog_kill_1_out.2", "in": "dog_kill_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: you're killed", "from": "new"}
+{"id": "dog_kill_1_out.3", "in": "dog_kill_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: somebody is hurt", "from": "new"}
+{"id": "dog_kill_2_label", "in": "card:dog_kill_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_kill_2", "from": "new"}
+{"id": "dog_kill_2_text", "in": "card:dog_kill_2", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_kill_2", "from": "new"}
+{"id": "dog_kill_2.1", "in": "dog_kill_2@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_kill_2@1", "from": "new"}
+{"id": "dog_kill_2_out.1", "in": "dog_kill_2=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: the dog is killed", "from": "new"}
+{"id": "dog_kill_2_out.2", "in": "dog_kill_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: you're killed", "from": "new"}
+{"id": "dog_kill_2_out.3", "in": "dog_kill_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: somebody is hurt", "from": "new"}
+{"id": "wall_stone_label", "in": "card:wall_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_stone", "from": "new"}
+{"id": "wall_stone_text", "in": "card:wall_stone", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_stone", "from": "new"}
+{"id": "wall_stone.1", "in": "wall_stone@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@1", "from": "new"}
+{"id": "wall_stone.2", "in": "wall_stone@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@2", "from": "new"}
+{"id": "wall_stone.3", "in": "wall_stone@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@3", "from": "new"}
+{"id": "wall_stone.4", "in": "wall_stone@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@4", "from": "new"}
+{"id": "wall_hedge_label", "in": "card:wall_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_hedge", "from": "new"}
+{"id": "wall_hedge_text", "in": "card:wall_hedge", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_hedge", "from": "new"}
+{"id": "wall_hedge.1", "in": "wall_hedge@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_hedge@1", "from": "new"}
+{"id": "wall_stakes_label", "in": "card:wall_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_stakes", "from": "new"}
+{"id": "wall_stakes_text", "in": "card:wall_stakes", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_stakes", "from": "new"}
+{"id": "wall_stakes.1", "in": "wall_stakes@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stakes@1", "from": "new"}
+{"id": "practice_craft_label", "in": "card:practice_craft", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_craft", "from": "new"}
+{"id": "practice_craft_text", "in": "card:practice_craft", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_craft", "from": "new"}
+{"id": "practice_craft.1", "in": "practice_craft@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_craft@1", "from": "new"}
+{"id": "practice_wayfind_label", "in": "card:practice_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_wayfind", "from": "new"}
+{"id": "practice_wayfind_text", "in": "card:practice_wayfind", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_wayfind", "from": "new"}
+{"id": "practice_wayfind.1", "in": "practice_wayfind@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_wayfind@1", "from": "new"}
+{"id": "goal.ii7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal ii-7", "from": "new"}
