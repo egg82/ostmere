@@ -8,8 +8,8 @@
 5. Marian's patch takes ten loads of 5 stones and 6 stakes, which is 50 stones for the path's 48. Two stones so that the loads come out even. On every site a stage is half a day's hauling, not one trip.
 6. The told fight: 50 percent is the path's. The other half is shared between whoever went, and a won fight keeps the hunt at 50 when the post rises. Proposed, worked out by nobody. Two days laid up, as hunt_bear.
 7. The run: you 40 percent and each companion 30. Proposed, worked out by nobody. The path asks only that each chance is shown.
-8. hunt_boar's odds are for bringing a boar down. B20 plays whichever way they fall, and the kill is lost on every answer, so the odds change only what the party has with them when the fog closes. Needs a ruling:
-   a player who picked well for 65 percent gets nothing from it. Smallest change: a boar brought down first means one fewer in II-3's count, or a hide that comes home.
+8. Ruled. The kill is lost on every answer, so what the hunt's odds buy is boar_gone: a boar brought down, or a won told fight, and they stop coming to the post.
+   OWED BY II-3: where boar_gone isn't true, the boar come to the post once more and root up 20 stakes, unless seen:grown, which has already cost that (20 is the most they ever cost).
 9. Combat's practice card can't offer its second pupil, because Davy isn't declared until II-3. FORMAT: none needed; the card says somebody else can learn it later, and II-3 makes it a question.
 10. o_book's change in II-1 still asks 12 cord after the third no, when the book is already sewn. r_book_made makes it nothing. The build must read the rate.
 11. Who is nearest: John and Elizabeth at the stakes, John and Edith at the near trunk line. Fixed, so a hurt that follows can't change who was there. Martin is in the fog only if he was picked.
