@@ -106,9 +106,9 @@ class Table(Page):
                 self.outcome(card)
 
     def outcome(self, card: Record) -> None:
-        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(o["odds"] for o in card["outcomes"]))
+        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(self.odds(o) for o in card["outcomes"]))
         for o in card["outcomes"]:
-            roll -= o["odds"]
+            roll -= self.odds(o)
             if roll <= 0 or o is card["outcomes"][-1]:
                 self.run.put(o["sets"])
                 self.say(f"{card['id']}={o['id']}")
@@ -191,6 +191,8 @@ class Table(Page):
             self.run.seen.append(beat["id"])
             self.run.mark(beat["id"])
             self.run.put(beat["sets"])
+            for card in beat.get("reopens", []):
+                self.run.stages[card] = 0
 
     def talk(self) -> None:
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):
@@ -212,6 +214,14 @@ class Table(Page):
             elif change["answers"] and self.run.value("state", offer["id"]) and holds(change["until"], self.run):
                 self.question("CAN STILL CHANGE", offer, change["answers"])
 
+    def standing(self, offer: Record) -> list[Record]:
+        """The answer that holds now, if one of the offer's own gives exactly what is so."""
+        for a in [*change_of(offer)["answers"], *offer["answers"]]:
+            now = {k: v for k, v in a["sets"].items() if k != offer["id"] and v is not True}
+            if now and all(self.run.value("state", k) == v for k, v in now.items()):
+                return [a]
+        return []
+
     def asks_again(self, offer: Record) -> bool:
         """An answered question comes back once, when its `again` holds."""
         name = offer["id"]
@@ -221,6 +231,8 @@ class Table(Page):
         self.page.append(f"\n{title} {offer['id']}")
         if title == "QUESTION":
             self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"])]
+        else:
+            self.page += [f"  Now: {self.card_line(a['card'][0])}" for a in self.standing(offer)]
         for a in answers:
             if holds(a.get("when", "always"), self.run):
                 self.page.append(f"  [{a['id']}] " + " / ".join(self.card_line(i) for i in a["card"]))

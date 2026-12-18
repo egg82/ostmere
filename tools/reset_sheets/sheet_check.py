@@ -12,10 +12,10 @@ from sheet_play import Table
 from sheet_words import holds
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
-CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen")
+CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 RUNS = 400
-VISITS = 40
+VISITS = 60
 
 
 class Names:
@@ -141,6 +141,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         if beat["id"] not in said:
             yield f"beat {beat['id']} has no words"
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
+        yield from (f"beat {beat['id']} reopens no card: {c}" for c in beat.get("reopens", []) if c not in names.by["stage"])
 
 
 def _play(sheet: Sheet, names: Names) -> Iterator[str]:
@@ -151,8 +152,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield f"card {card['id']} has no label"
         yield from (f"card {card['id']}: {w}" for w in names.wrong(card.get("odds_known", "always")))
         for o in card.get("outcomes", []):
-            if not isinstance(o["odds"], (int, float)) or o["odds"] <= 0:
-                yield f"card {card['id']}: {o['id']} has no odds to roll"
+            yield from (f"card {card['id']}: {o['id']}: {w}" for w in _odds(o["odds"], names))
             if f"{card['id']}={o['id']}" not in said:
                 yield f"card {card['id']}: nobody tells {o['id']}"
             yield from (f"card {card['id']}: {w}" for w in names.unset(o["sets"]))
@@ -160,18 +160,33 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"screen {s['id']}: no line {i}" for i in s.get("lines", []) if i not in ids)
 
 
+def _odds(odds: float | list[Record] | None, names: Names) -> Iterator[str]:
+    """`odds` is a number, or a list of {"when", "odds"} whose last always holds."""
+    listed: list[Record] = odds if isinstance(odds, list) else [{"when": "always", "odds": odds}]
+    for entry in listed:
+        yield from names.wrong(entry["when"])
+        if not isinstance(entry["odds"], (int, float)) or entry["odds"] <= 0:
+            yield "no odds to roll"
+    if not listed or listed[-1]["when"] != "always":
+        yield "no odds that always fit"
+
+
 def walk(sheets: list[Sheet], seed: int) -> Run:
-    """One random player to the end of the last sheet, who may answer late or never, change answers, and go away."""
+    """One random player to the end of the last sheet, who may answer late or never, change answers, send anybody who can
+    go, put one card off, leave another after its first stage, and go away."""
     rng, run = random.Random(seed), Run()
     order = [c["id"] for s in sheets for c in s["play"]]
     rng.shuffle(order)
     lazy = rng.random()
     shunned = rng.choice(order) if rng.random() < 0.3 else None
+    dropped = rng.choice(order) if rng.random() < 0.3 else None
     for n in range(VISITS):
         table = Table(sheets, run)
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
-        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > VISITS / 2)], away)
+        _send(table, rng)
+        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > VISITS / 2)
+                     and not (c == dropped and run.stages.get(c))], away)
         _odd(table, rng)
         if holds(sheets[-1].head["ends"], run) and rng.random() < 0.3:
             break
@@ -187,6 +202,14 @@ def _answer(table: Table, rng: random.Random, lazy: float) -> None:
         able: list[str] = [a["id"] for a in answers if holds(a.get("when", "always"), table.run)]
         if able and rng.random() > (lazy if open_now else 0.8):
             table.answer(offer["id"], rng.choice(able))
+
+
+def _send(table: Table, rng: random.Random) -> None:
+    """Somebody who can go is picked for each open job."""
+    for card in table.cards():
+        if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
+            party: Record = card["who"]
+            table.send(card["id"], [rng.choice(party["from"])])
 
 
 def _odd(table: Table, rng: random.Random) -> None:

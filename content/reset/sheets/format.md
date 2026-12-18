@@ -17,6 +17,7 @@ none of them met. `play` runs the sheets as a story, one visit at a time. Start 
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets` |
+| `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
@@ -57,6 +58,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
+- `gives` and `takes` are what a scene puts in the stores or takes out, as `{"pelts": 1}` or `{"smoked strips": "all"}`. `reopens` lists
+  finished cards it undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
@@ -82,19 +85,27 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `screen` | each once, as a note on screen |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
-For `goal`, `return` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. The same
+For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
+`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
 goes for a person's records in `people.jsonl`. Chatter and journal lines from earlier stretches can still play.
 
 ## Offers
 
 - An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
-  `when`, with `grey` naming the line shown while it can't be picked.
+  `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
 - `told` is the line that says something follows (S23). It never says what.
-- `change` lists what the answer can be changed to, in the same shape, and `until` when (GB12). Somebody remarks the first time.
+- `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
   is given, and going past the second asking changes nothing.
+
+## Rates
+
+- Anything that stays changed is a record in `rates.jsonl`, true while its `when` holds: a drying wall that is a quarter smaller, an
+  hour more in somebody's day, a fire that saves wood, a pack that takes meat each night. `what` is plain words with the unit, and
+  `amount` the number. A line or a card may say the number, but this is where the build reads it.
+- An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
 
 ## Cards
 
@@ -104,7 +115,8 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
-- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it.
+- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
+  or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
 - Sizes are starting sizes. `source` names the file each came from.
@@ -114,8 +126,13 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`
   and the `writing-craft` skill, and are read cold by somebody who didn't write them.
 - Every line reads in one pass, and is true in every state it can play in.
-- **A speech habit is salt.** Lucy's "Somebody has to" comes at most once a scene, and only when she is putting a job to
-  somebody. The pilot's first draft had it in 28 of her 41 lines, and it read as a tic. The same goes for Martin's counts.
+- **A speech habit is salt.** In one stretch, a person's signature (Lucy's "Somebody has to", a count that opens Martin's line, Mary's
+  "Would you", Edward's "Before") is in at most a quarter of their new lines, and never twice in a scene. Lucy says hers only when she is
+  putting a job to somebody. Cold readers counted it in 28 of her 41 lines, then Mary's in 21 of 22, and each read as a tic. The rest
+  of a voice is what the person notices and what they leave out.
+- The same goes for shapes everybody shares: a "so ..." clause that gives the reason, two flat sentences and a third with ", and".
+- A scene's lines are read together in every mix of versions. Each answers the one before it, whichever version that was.
+- A thing is seen, or somebody says what it is, before anybody leans on it: the shovel, the cot, the pelt.
 - One name for one thing: the stone heap holds stones, the scrap pile holds iron.
 - Every choice is read again after its first reply, in its own stretch. `check` lists the ones that aren't.
 - Every beat and offer names the beat or ruling it serves.

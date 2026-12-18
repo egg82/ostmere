@@ -1,0 +1,32 @@
+1. Two racks, two names (I-1 gap 1). On screen here they are "the drying wood" or "the drying wall", and "the smoking rack". The path's line for the fog left
+   alone says "the wood on the rack", so it is reworded to "the drying wood" (o_fog_left). No other settled line is changed.
+2. The spear's second iron (I-1 gap 5, GA5), ruled: if nobody has walked to the field a day after CO2, Edward gives his iron splicing spike, and twists
+   2 cord an hour with it gone, where he would twist 3. I-3's ridge side reads it.
+3. Odds. Hunt: won 40%, got away 20%, knocked down 40%. That keeps the math file's even odds between a win (worth about 18 hand-hours) and a day laid up (24), so it
+   loses a little and waiting for the spear is sound. Fight: wolf killed 35%, driven off 45%, knocked down 20%. The fight's numbers are a proposal with no sum behind them.
+4. Settled: `odds` can be a list of {when, odds}. After a won hunt the fight is 40 / 45 / 15.
+8. A fight never ends while the player is away. Both jobs say `away<3`, so their cards open again on the visit after the coming-home scene.
+9. Who can be sent: the player or Martin, one at a time. Lucy keeps the fire high. Nobody else is sent before B20 in this sheet.
+10. Laid up for a day: player_is and martin_is go to `hurt`, and up_hunt or up_stand sets them back at the first light a day later (GB1). I-3 can open with one of them
+    in bed, so its first beats read both states. up_stand belongs here and plays in I-3.
+11. Settled: the cover is 2 pelts, also as a change, and the roof gives them back (pelts_back). From the cover there is nothing to change to but the roof. Left changes
+    no rate. Drying by hand starts at 17% of the player's day, and at 0 on cover and left; the math file's 10% is an average over a longer fog.
+12. Settled: on "left" Mary gets 4 beds, 2 a stage; half a bed is where she is that day, and the day she waited is the day she is late. She can be moved once, until
+    I-5 sets seed_sown; the second digging is the whole work again, and the wall has its quarter back as soon as she leaves the stone.
+13. martin_settled (I-1 gap 10) is set by B7. On martin_sleeps=outside, Lucy moves his blanket in, so martin_sleeps becomes `far`. o_stay stays `no`.
+14. Settled: card_full, card_wood_out and the beat fire_out (I-1 gap 11). Order when wood runs out: smoking rack, fire at the gap, hearth, camp fire.
+    While Edward keeps the hearth, it goes out last of all, after the camp fire.
+15. The path gives no GA3 line for an unfilled smoking rack. Mary's is proposed (nag.102).
+16. Settled: the rats are a line only (chatter.114). No roots are lost, whether the larder has a floor or not.
+17. How much meat a wolf gives isn't worked out.
+18. Pace, ruled: the story reader takes 3.5 days from B5 to B7 at its quickest, and the calendar has 2. The reader's clock isn't the game's (one stage a visit,
+   and an opened scene waits a visit), so nothing is cut here. The calendar's next pass allows 3 to 4.
+19. Owed by I-3: on a run where nobody has killed a wolf, G1's starving wolf is found dead past the thorn, not brought back.
+21. Mary and Edward are never asked where they sleep. Edward's pole cot is to the right of the hearth, and Mary is on the warm ground behind it. Step 12 places them.
+22. Settled: B7 takes every strip, and fill_rack starts again from nothing. The drain on smoked meat after that is I-3's to set.
+23. Settled: ash has no cap until I-6, where it first has a use.
+24. Settled: the pot counts everybody whose `_is` state is town or hurt, so a meal is for five once Mary and Edward are in.
+25. Settled: SL13's pelt is the hide of FO2's deer. Either answer spends it, and so does leaving the question.
+26. Settled: the quick cover's 2 pelts come from the snares, at the maths file's 10 hand-hours for the two. The game greys the answer if there aren't two.
+27. Settled: Martin in a finished bay sees the wolves a night sooner, so `knocked_down` at stand_wolves falls by 5 and `driven_off` gains it.
+28. Wood left against the warm stone dries by itself, slowly (SL9). The math file has no rate for it. Proposed: a line only.
