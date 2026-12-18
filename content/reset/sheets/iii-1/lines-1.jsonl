@@ -125,7 +125,6 @@
 {"id": "plan_up.6", "in": "plan_up", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "Nobody, yet.", "from": "new", "silent": true}
 {"id": "plan_up.7", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=lit", "text": "Two of the woodlice have come up early, and they're lying on the stones under the lamps. Edward walks round them on his way in.", "from": "new"}
 {"id": "plan_up.7b", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=dark", "text": "The yard lamps are standing in a row inside the door, all out. The last cage of the day comes up while you're looking at the board.", "from": "new", "silent": true}
-{"id": "first_keeper.1", "in": "first_keeper", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_keeper", "from": "new"}
 {"id": "their_work.1", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=peat", "text": "There are rows of wet peat behind the wood store, stacked on end to dry. Sybil is turning them round.", "from": "new"}
 {"id": "their_work.1b", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=cold", "text": "Sybil is standing in the gallery with the palm of her hand flat against the wall.", "from": "new"}
 {"id": "their_work.1c", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=kitchen", "text": "Sybil is at Mary's fire, peeling turnips.", "from": "new", "silent": true}
@@ -142,8 +141,6 @@
 {"id": "their_work.6", "in": "their_work", "seq": 6, "who": "joan", "when": "always", "text": "My head's so heavy. Everybody's is, by the end of the day.", "from": "new"}
 {"id": "their_work.7", "in": "their_work", "seq": 7, "who": "ralph", "when": "o_ralph=left", "text": "There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "new"}
 {"id": "their_work.7b", "in": "their_work", "seq": 7, "who": "ralph", "when": "always", "text": "You'll want to know why their heads are heavy. There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "path"}
-{"id": "B28.1", "in": "B28", "seq": 1, "who": "telling", "when": "always", "text": "TODO B28", "from": "new"}
-{"id": "carried_up.1", "in": "carried_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO carried_up", "from": "new"}
 {"id": "ask_o_colony", "in": "card:o_colony", "seq": 1, "who": "telling", "when": "always", "text": "Should the yard at the lift head be lit at night?", "from": "new"}
 {"id": "card_colony_told", "in": "card:o_colony", "seq": 2, "who": "telling", "when": "always", "text": "You can change this at any dusk. What you choose now will still matter when there's a forge.", "from": "new"}
 {"id": "btn_colony_lit", "in": "card:btn_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "Keep the yard lit", "from": "new"}
@@ -193,48 +190,6 @@
 {"id": "o_sacks.left", "in": "o_sacks=left", "seq": 1, "who": "marian", "when": "always", "text": "I'm taking them a sack every second trip, out of what's at the post. If you want it done some other way, tell me.", "from": "new"}
 {"id": "o_sacks.to_each", "in": "o_sacks>each", "seq": 1, "who": "marian", "when": "always", "text": "A sack each time, then. Nicholas can carry it.", "from": "new"}
 {"id": "o_sacks.to_none", "in": "o_sacks>none", "seq": 1, "who": "marian", "when": "always", "text": "No more sacks, then. What they've had, they've had.", "from": "new"}
-{"id": "ask_o_second", "in": "card:o_second", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_second", "from": "new"}
-{"id": "card_second_told", "in": "card:o_second", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_second_told", "from": "new"}
-{"id": "btn_second_davy", "in": "card:btn_second_davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_davy", "from": "new"}
-{"id": "card_second_davy", "in": "card:card_second_davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_davy", "from": "new"}
-{"id": "card_second_davy_grey", "in": "card:card_second_davy_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_davy_grey", "from": "new"}
-{"id": "o_second.davy", "in": "o_second=davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_second=davy", "from": "new"}
-{"id": "btn_second_oliver", "in": "card:btn_second_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_oliver", "from": "new"}
-{"id": "card_second_oliver", "in": "card:card_second_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_oliver", "from": "new"}
-{"id": "card_second_oliver_grey", "in": "card:card_second_oliver_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_oliver_grey", "from": "new"}
-{"id": "o_second.oliver", "in": "o_second=oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_second=oliver", "from": "new"}
-{"id": "btn_second_baldwin", "in": "card:btn_second_baldwin", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_baldwin", "from": "new"}
-{"id": "card_second_baldwin", "in": "card:card_second_baldwin", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_baldwin", "from": "new"}
-{"id": "o_second.baldwin", "in": "o_second=baldwin", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_second=baldwin", "from": "new"}
-{"id": "btn_second_player", "in": "card:btn_second_player", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_player", "from": "new"}
-{"id": "card_second_player", "in": "card:card_second_player", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_player", "from": "new"}
-{"id": "card_second_player_grey", "in": "card:card_second_player_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_player_grey", "from": "new"}
-{"id": "o_second.player", "in": "o_second=player", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_second=player", "from": "new"}
-{"id": "o_second.left", "in": "o_second=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_second=left", "from": "new"}
-{"id": "o_second.to_davy", "in": "o_second>davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>davy", "from": "new"}
-{"id": "o_second.to_oliver", "in": "o_second>oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>oliver", "from": "new"}
-{"id": "o_second.to_baldwin", "in": "o_second>baldwin", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>baldwin", "from": "new"}
-{"id": "o_second.to_player", "in": "o_second>player", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>player", "from": "new"}
-{"id": "ask_o_stand", "in": "card:o_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_stand", "from": "new"}
-{"id": "card_stand_told", "in": "card:o_stand", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_stand_told", "from": "new"}
-{"id": "card_stand_holds", "in": "card:o_stand", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_stand_holds", "from": "new"}
-{"id": "btn_stand_stand", "in": "card:btn_stand_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_stand_stand", "from": "new"}
-{"id": "card_stand_stand", "in": "card:card_stand_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_stand", "from": "new"}
-{"id": "o_stand.stand", "in": "o_stand=stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_stand=stand", "from": "new"}
-{"id": "btn_stand_push", "in": "card:btn_stand_push", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_stand_push", "from": "new"}
-{"id": "card_stand_push", "in": "card:card_stand_push", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_push", "from": "new"}
-{"id": "o_stand.push", "in": "o_stand=push", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_stand=push", "from": "new"}
-{"id": "ask_o_care", "in": "card:o_care", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_care", "from": "new"}
-{"id": "card_care_told", "in": "card:o_care", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_care_told", "from": "new"}
-{"id": "btn_care_hands", "in": "card:btn_care_hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_care_hands", "from": "new"}
-{"id": "card_care_hands", "in": "card:card_care_hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_care_hands", "from": "new"}
-{"id": "o_care.hands", "in": "o_care=hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_care=hands", "from": "new"}
-{"id": "btn_care_broth", "in": "card:btn_care_broth", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_care_broth", "from": "new"}
-{"id": "card_care_broth", "in": "card:card_care_broth", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_care_broth", "from": "new"}
-{"id": "o_care.broth", "in": "o_care=broth", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_care=broth", "from": "new"}
-{"id": "o_care.left", "in": "o_care=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_care=left", "from": "new"}
-{"id": "o_care.to_hands", "in": "o_care>hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_care>hands", "from": "new"}
-{"id": "o_care.to_broth", "in": "o_care>broth", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_care>broth", "from": "new"}
 {"id": "splice_label", "in": "card:splice", "seq": 1, "who": "telling", "when": "always", "text": "Splice the lift's rope", "from": "new"}
 {"id": "splice_text", "in": "card:splice", "seq": 2, "who": "telling", "when": "always", "text": "One strand of the rope has parted, so the lift carries only half a load. It's a day's work for Edward.", "from": "new"}
 {"id": "splice.1", "in": "splice@1", "seq": 1, "who": "telling", "when": "always", "text": "The strand is back in the rope. You have to run it through your hands to find the place. The lift carries whole loads now.", "from": "new"}
@@ -292,18 +247,6 @@
 {"id": "flats_drain.2", "in": "flats_drain@2", "seq": 1, "who": "telling", "when": "always", "text": "There's water running in the drain. It's brown, and it's going the right way.", "from": "new"}
 {"id": "flats_drain.3", "in": "flats_drain@3", "seq": 1, "who": "telling", "when": "always", "text": "The drain has got as far as the last of the pegs. You can walk beside it without sinking.", "from": "new"}
 {"id": "flats_drain.4", "in": "flats_drain@4", "seq": 1, "who": "telling", "when": "always", "text": "The drain's finished. Ralph has stopped digging, and he's walking up and down on the ground next to it.", "from": "new"}
-{"id": "second_lamp_label", "in": "card:second_lamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO label second_lamp", "from": "new"}
-{"id": "second_lamp_text", "in": "card:second_lamp", "seq": 2, "who": "telling", "when": "always", "text": "TODO text second_lamp", "from": "new"}
-{"id": "second_lamp.1", "in": "second_lamp@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage second_lamp@1", "from": "new"}
-{"id": "second_lamp.2", "in": "second_lamp@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage second_lamp@2", "from": "new"}
-{"id": "into_gallery_label", "in": "card:into_gallery", "seq": 1, "who": "telling", "when": "always", "text": "TODO label into_gallery", "from": "new"}
-{"id": "into_gallery_text", "in": "card:into_gallery", "seq": 2, "who": "telling", "when": "always", "text": "TODO text into_gallery", "from": "new"}
-{"id": "into_gallery.1", "in": "into_gallery@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage into_gallery@1", "from": "new"}
-{"id": "push_gallery_label", "in": "card:push_gallery", "seq": 1, "who": "telling", "when": "always", "text": "TODO label push_gallery", "from": "new"}
-{"id": "push_gallery_text", "in": "card:push_gallery", "seq": 2, "who": "telling", "when": "always", "text": "TODO text push_gallery", "from": "new"}
-{"id": "push_gallery.1", "in": "push_gallery@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage push_gallery@1", "from": "new"}
-{"id": "push_gallery.o1", "in": "push_gallery=the far gallery is reached", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome the far gallery is reached", "from": "new"}
-{"id": "push_gallery.o2", "in": "push_gallery=they're driven back", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome they're driven back", "from": "new"}
 {"id": "goal.iii1", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal iii-1", "from": "new"}
 {"id": "first_shift.91", "in": "first_shift", "seq": 91, "who": "telling", "when": "martin_cant & (days:B20_hunt>=35 | days:B20_stakes>=35 | days:B20_trunk>=35)", "text": "", "from": "new", "sets": {"martin_cant": false}, "silent": true}
 {"id": "first_shift.92", "in": "first_shift", "seq": 92, "who": "telling", "when": "elizabeth_cant & (days:B20_hunt>=26 | days:B20_stakes>=26 | days:B20_trunk>=26)", "text": "", "from": "new", "sets": {"elizabeth_cant": false}, "silent": true}

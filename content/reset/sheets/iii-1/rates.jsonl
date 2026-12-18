@@ -44,7 +44,8 @@
 {"id": "r_john_alone", "when": "seen:carried_up & care_way=alone", "what": "days John is off his feet", "amount": 7, "source": "path III-1"}
 {"id": "r_john_worse", "when": "seen:carried_up & second_is=player & stand_way=push", "what": "days more that John is off his feet", "amount": 2, "source": "path III-1 and rulings-0 (III-1)"}
 {"id": "r_john_weeks", "when": "seen:carried_up", "what": "days from the hurt with no digging, no spear and no carrying", "amount": 21, "source": "path III-1"}
-{"id": "r_john_lettice", "when": "seen:carried_up & care_way=broth & john_is=hurt", "what": "share of Lettice's day that goes to John's bed", "amount": 1, "source": "path III-1 (S4)"}
+{"id": "r_john_lettice", "when": "seen:carried_up & care_way=broth & john_is=hurt & lettice_is=town", "what": "share of Lettice's day that goes to John's bed", "amount": 1, "source": "path III-1 (S4)"}
+{"id": "r_john_thomasina", "when": "seen:carried_up & care_way=broth & john_is=hurt & lettice_is!=town", "what": "share of Thomasina's day that goes to John's bed", "amount": 1, "source": "path III-1 (S4) and rulings-a2: hers where Lettice is ill or at the post"}
 {"id": "r_john_legs", "when": "seen:carried_up & care_way=broth & john_is=hurt", "what": "raids fewer that the line turns away, on the legs he is away from", "amount": 1, "source": "path III-1: the raiders get away with more. One is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_mark_odds", "when": "seen:carried_up", "what": "points in a hundred off the odds for each person with a lasting mark from the keepers (john_arm, davy_limp, oliver_knee, baldwin_thumb)", "amount": -10, "source": "path III-1 (Q51): smaller odds. Ten is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_davy_down", "when": "davy_limp", "what": "days Davy is off his feet", "amount": 5, "source": "path III-1"}
