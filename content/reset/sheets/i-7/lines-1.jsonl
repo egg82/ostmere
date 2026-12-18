@@ -5,7 +5,7 @@
 {"id": "T10.5", "in": "T10", "seq": 5, "who": "john", "when": "john_is=town & seen:T2 & !o_deer", "text": "The deer are still on the wet grass. I've been down to count them. If we want to hunt them it has to be before the fog, because they won't be here after it.", "from": "new", "silent": true}
 {"id": "T10.6", "in": "T10", "seq": 6, "who": "mary", "when": "always", "text": "People will be going a long way down that road, and they'll have to eat when they get there. I can make a kitchen of my end of the hall, but it'll only do one thing well. Would you think about which?", "from": "new"}
 {"id": "card_sign.1", "in": "card:sign", "seq": 1, "who": "telling", "when": "always", "text": "The Still is coming back", "from": "new"}
-{"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Three days at most. The fog will come in and sit.", "from": "new"}
+{"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Before the week is out, and three days at most. The fog will come in and sit.", "from": "new"}
 {"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, wood dries at half the pace, and nobody can see the pack coming.", "from": "new"}
 {"id": "card_cooking_top.1", "in": "card:cooking_top", "seq": 1, "who": "telling", "when": "always", "text": "Cooking can go {n} levels higher than before.", "from": "new", "fills": {"n": {"from": "r_cooking_top", "example": "3"}}}
 {"id": "card_kitchen", "in": "card:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "Pick how the kitchen cooks from now on. You can only pick once.", "from": "path"}
@@ -40,7 +40,7 @@
 {"id": "pot_stew_1", "in": "pot_stew@1", "seq": 1, "who": "telling", "when": "always", "text": "Everything in the kitchen goes into one pot for the first time.", "from": "new"}
 {"id": "pot_fat_1", "in": "pot_fat@1", "seq": 1, "who": "telling", "when": "always", "text": "The first pan of fat is melted down and poured off.", "from": "new"}
 {"id": "bag_ask.1", "in": "bag_ask", "seq": 1, "who": "telling", "when": "always", "text": "Mary has the quern out on the floor, the two flat stones she grinds with. There are three small bags on the table. You haven't seen them before.", "from": "new"}
-{"id": "bag_ask.2", "in": "bag_ask", "seq": 2, "who": "mary", "when": "always", "text": "These are my mother's barley. I didn't sow them with the rest. Two of the bags are for the warm ground when the fog's in, and I'm not asking you about those.", "from": "new"}
+{"id": "bag_ask.2", "in": "bag_ask", "seq": 2, "who": "mary", "when": "always", "text": "This is my mother's barley. I didn't sow it with the rest. Two of the bags are for the warm ground when the fog's in, and I'm not asking you about those.", "from": "new"}
 {"id": "bag_ask.3", "in": "bag_ask", "seq": 3, "who": "mary", "when": "always", "text": "Would you tell me what to do with this last bag of barley? I can grind it for bread, or I can tie it up again and sow it, and I've had the string in my hand since noon.", "from": "path"}
 {"id": "bag_ask.4", "in": "bag_ask", "seq": 4, "who": "mary", "when": "near_roots<1", "text": "There's hardly a root left near the camp, so people would be glad of bread. They'd be glad of two more beds as well.", "from": "new"}
 {"id": "bag_ask.4.2", "in": "bag_ask", "seq": 4, "who": "mary", "when": "ash_to=beds", "text": "If it's sown, it'll go by the beds that had the ash. The soil there is better already.", "from": "new"}
@@ -101,7 +101,7 @@
 {"id": "T11.1.2", "in": "T11", "seq": 1, "who": "telling", "when": "always", "text": "You stand in the hall door before bed. There are stars out, and the road shows under them as a pale line, going away from the gate.", "from": "new"}
 {"id": "T11.2", "in": "T11", "seq": 2, "who": "telling", "when": "choir_work=road", "text": "The three singers are coming home along it, late, with their shovels. You can see Joan's white scarf before you can hear them.", "from": "new"}
 {"id": "T11.2.2", "in": "T11", "seq": 2, "who": "telling", "when": "always", "text": "The three singers have come in from the beds and are washing their hands. They stop and look at it with you.", "from": "new"}
-{"id": "T11.3", "in": "T11", "seq": 3, "who": "thomasina", "when": "always", "text": "We came in by the old road, and we couldn't see our own feet.", "from": "new"}
+{"id": "T11.3", "in": "T11", "seq": 3, "who": "thomasina", "when": "always", "text": "We came in by the old road, and we couldn't see our own feet. You can see this one from the door.", "from": "new"}
 {"id": "T11.4", "in": "T11", "seq": 4, "who": "joan", "when": "always", "text": "There's a walking song with a road in it. I'll teach it to Ivo.", "from": "new"}
 {"id": "T11.5", "in": "T11", "seq": 5, "who": "alice", "when": "always", "text": "Well, look at it in the morning. You're letting the heat out.", "from": "new"}
 {"id": "cloths.1", "in": "cloths", "seq": 1, "who": "telling", "when": "always", "text": "You walk out along the road, past the stump near the gate, as far as it goes. Marker stakes stand along the edge, and they've got cloths tied to them. Anne has been round and asked each person for theirs.", "from": "new"}
@@ -128,7 +128,7 @@
 {"id": "btn_light_press", "in": "card:o_light=press", "seq": 1, "who": "telling", "when": "always", "text": "Press on", "from": "new"}
 {"id": "card_light_press.2", "in": "card:o_light=press", "seq": 2, "who": "telling", "when": "always", "text": "One of the two goes down tonight, and the road ends half a day sooner, and that's half a day more for drying wood before the fog. The crew sleeps badly and works at half pace in the morning, and the food at the road's end is left out for the pack.", "from": "new"}
 {"id": "btn_light_stop", "in": "card:o_light=stop", "seq": 1, "who": "telling", "when": "always", "text": "Stop at sundown", "from": "new"}
-{"id": "card_light_stop.2", "in": "card:o_light=stop", "seq": 2, "who": "telling", "when": "always", "text": "Everybody walks home and sleeps, with both lengths still to do. The fog will be half a day nearer.", "from": "new"}
+{"id": "card_light_stop.2", "in": "card:o_light=stop", "seq": 2, "who": "telling", "when": "always", "text": "Everybody walks home and sleeps, with both lengths still to do. That's half a day less for drying wood before the fog.", "from": "new"}
 {"id": "o_light_press.1.2", "in": "o_light=press", "seq": 1, "who": "anne", "when": "no_fat", "text": "I'll light a branch and stand at the far end with it. Work toward it, and nobody goes past it.", "from": "new"}
 {"id": "o_light_press.1", "in": "o_light=press", "seq": 1, "who": "anne", "when": "always", "text": "I'll stand at the far end with the lamp. Work toward it, and nobody goes past it.", "from": "new"}
 {"id": "o_light_stop.1.2", "in": "o_light=stop", "seq": 1, "who": "telling", "when": "no_fat", "text": "They carry the tools home behind Anne and her burning branch. Robert walks in last, and he looks back twice.", "from": "new"}
@@ -168,9 +168,9 @@
 {"id": "B17.4.2", "in": "B17", "seq": 4, "who": "john", "when": "guard_now=john", "text": "I let him out at sundown and left the bar off for him. He hasn't come back past me.", "from": "new", "silent": true}
 {"id": "B17.5", "in": "B17", "seq": 5, "who": "telling", "when": "no_fat", "text": "Anne puts her spoon down. There's no fat for the lamp, so she lights a pine branch at the hearth and goes out with that. Richard gets his coat and goes with her.", "from": "new"}
 {"id": "B17.5.2", "in": "B17", "seq": 5, "who": "telling", "when": "always", "text": "Anne puts her spoon down. She takes the lamp off the gatepost and goes out along the road with it. Richard gets his coat and goes with her.", "from": "new"}
-{"id": "B17.6", "in": "B17", "seq": 6, "who": "telling", "when": "always", "text": "Mary puts a cloth over his bowl and moves it next to the fire. Thomasina takes Ivo to bed. After a long time Richard comes back by himself.", "from": "new"}
+{"id": "B17.6", "in": "B17", "seq": 6, "who": "telling", "when": "always", "text": "Mary puts a cloth over Robert's bowl and moves it next to the fire. Thomasina takes Ivo to bed. After a long time Richard comes back by himself.", "from": "new"}
 {"id": "B17.7", "in": "B17", "seq": 7, "who": "richard", "when": "road_way=robert", "text": "Did anybody else go over the bridge tonight? Whose prints would those be, on the other side?", "from": "new"}
-{"id": "B17.7.2", "in": "B17", "seq": 7, "who": "richard", "when": "always", "text": "Did anybody else go out to the end of the road tonight? Whose prints would those be, on both sides of it?", "from": "new"}
+{"id": "B17.7.2", "in": "B17", "seq": 7, "who": "richard", "when": "always", "text": "Did anybody else go out to the end of the road tonight? Whose prints would those be, on both sides of the road?", "from": "new"}
 {"id": "B17.7.3", "in": "B17", "seq": 8, "who": "telling", "when": "road_way=robert", "text": "He has seen wolf prints, on either side of the last stump.", "from": "new"}
 {"id": "B17.7.4", "in": "B17", "seq": 8, "who": "telling", "when": "always", "text": "He has seen wolf prints, where the wolves' paths cross the road.", "from": "new"}
 {"id": "B17.8", "in": "B17", "seq": 9, "who": "thomasina", "when": "always", "text": "Where's Anne?", "from": "new"}
@@ -188,7 +188,7 @@
 {"id": "o_search_wait.1", "in": "o_search=wait", "seq": 1, "who": "lucy", "when": "always", "text": "All right. The boots are by the door. I'll wake Richard when I can see the gate.", "from": "new"}
 {"id": "o_search_left.1", "in": "o_search=left", "seq": 1, "who": "john", "when": "o_lamp!=sit | seen:T13", "text": "We waited for you to say. Then it was light.", "from": "path", "silent": true}
 {"id": "card_search_dark.1", "in": "card:search_dark", "seq": 1, "who": "telling", "when": "always", "text": "Search for Robert in the dark", "from": "path"}
-{"id": "card_search_dark.2", "in": "card:search_dark", "seq": 2, "who": "telling", "when": "always", "text": "Send at least two. The more who go, the less likely it is that one of them gets hurt. It would be whoever goes in front: John if he's there, then you, then Martin.", "from": "new"}
+{"id": "card_search_dark.2", "in": "card:search_dark", "seq": 2, "who": "telling", "when": "always", "text": "Send at least two. The more who go, the less likely it is that one of them gets hurt. The one hurt would be whoever walks in front: John if he goes, then you if you go, then Martin.", "from": "new"}
 {"id": "card_search_dark.3", "in": "card:search_dark", "seq": 3, "who": "telling", "when": "always", "text": "At worst, one person is hurt and laid up for {d} days. None of the searchers can die.", "from": "new", "fills": {"d": {"from": "days laid up by the pack", "example": "2"}}}
 {"id": "search_dark_1", "in": "search_dark@1", "seq": 1, "who": "telling", "when": "sent:search_dark=player & player_is=town", "text": "You go out along the road in the dark, close together, with the cloths on your left. Nobody talks.", "from": "new"}
 {"id": "search_dark_1.2", "in": "search_dark@1", "seq": 1, "who": "telling", "when": "always", "text": "They go out along the road in the dark, close together, with the cloths on their left. From the gate you can hear them calling his name.", "from": "new"}
@@ -255,6 +255,7 @@
 {"id": "card_lead", "in": "card:o_lead", "seq": 1, "who": "telling", "when": "always", "text": "Who leads the road crew now?", "from": "new"}
 {"id": "card_lead_told", "in": "card:o_lead", "seq": 2, "who": "telling", "when": "always", "text": "Every road the town cuts from here will be cut their way. You can hand it to the other one on any morning.", "from": "new"}
 {"id": "btn_lead_anne", "in": "card:o_lead=anne", "seq": 1, "who": "telling", "when": "always", "text": "Anne", "from": "new"}
+{"id": "card_lead_anne.2", "in": "card:o_lead=anne", "seq": 2, "who": "telling", "when": "no_fat", "text": "She works on the road already, and she walks everybody in at dusk. Steady, and the road comes out even.", "from": "new"}
 {"id": "card_lead_anne", "in": "card:o_lead=anne", "seq": 2, "who": "telling", "when": "always", "text": "She works on the road already, and she looks after the gate lamp. Steady, and the road comes out even.", "from": "new"}
 {"id": "btn_lead_martin", "in": "card:o_lead=martin", "seq": 1, "who": "telling", "when": "always", "text": "Martin", "from": "new"}
 {"id": "card_lead_martin.2", "in": "card:o_lead=martin", "seq": 2, "who": "telling", "when": "guard_now=martin", "text": "He has the gate at night now, and John would take the spear in his place. Faster by about one length, and the road comes out rougher.", "from": "new"}
@@ -274,12 +275,12 @@
 {"id": "map_sheet.2.4", "in": "map_sheet", "seq": 2, "who": "edward", "when": "hill_name=loaf", "text": "That's the Loaf. Write it small.", "from": "new"}
 {"id": "map_sheet.2.5", "in": "map_sheet", "seq": 2, "who": "ivo", "when": "always", "text": "That's the Frog! You changed it back! Do the eyes!", "from": "new"}
 {"id": "map_sheet.3", "in": "map_sheet", "seq": 3, "who": "telling", "when": "axe_found", "text": "You mark the place where the prints went into the trees, and which way they were going.", "from": "new"}
-{"id": "map_sheet.3.2", "in": "map_sheet", "seq": 3, "who": "telling", "when": "o_search=search", "text": "You put a cross where the prints were. Nobody went after them that night, so you can't draw which way they went.", "from": "new"}
+{"id": "map_sheet.3.2", "in": "map_sheet", "seq": 3, "who": "telling", "when": "o_search=search", "text": "You put a cross where the prints were. The searchers lost them in the trees, so you can't draw which way they went.", "from": "new"}
 {"id": "map_sheet.3.3", "in": "map_sheet", "seq": 3, "who": "telling", "when": "always", "text": "You put a cross where the prints were. By the time it was light, nobody could tell which way they went from there.", "from": "new"}
 {"id": "map_sheet.4", "in": "map_sheet", "seq": 4, "who": "anne", "when": "(o_lamp=no | o_lamp=left) & !no_fat", "text": "The lamp burned until the fat ran out, and by then it was light enough to walk home.", "from": "path"}
 {"id": "map_sheet.4.2", "in": "map_sheet", "seq": 4, "who": "anne", "when": "o_lamp=sit", "text": "Draw the stakes in as well, with the cloths. Somebody might have to come home by this. Is your back still stiff from that night on the stone?", "from": "new"}
 {"id": "map_sheet.4.3", "in": "map_sheet", "seq": 4, "who": "anne", "when": "always", "text": "Draw the stakes in as well, with the cloths. Somebody might have to come home by this.", "from": "new"}
-{"id": "map_sheet.5", "in": "map_sheet", "seq": 5, "who": "martin", "when": "o_lead=martin & road_lead=martin & martin_is=town", "text": "The stone's all moved. The edge wants straightening, and that can wait.", "from": "new"}
+{"id": "map_sheet.5", "in": "map_sheet", "seq": 5, "who": "martin", "when": "o_lead=martin & road_lead=martin & martin_is=town", "text": "The stone's all moved. The edge is crooked, and that can wait.", "from": "new"}
 {"id": "map_sheet.5.2", "in": "map_sheet", "seq": 5, "who": "anne", "when": "o_lead=anne & road_lead=anne", "text": "That corner by the gate was cut too tight for a cart. We're taking it back.", "from": "new"}
 {"id": "map_sheet.5.3", "in": "map_sheet", "seq": 5, "who": "telling", "when": "o_lead=left & road_lead=anne", "text": "Anne's boots are wet to the ankle. She's had the road crew on the soft place by the gate since morning.", "from": "new", "silent": true}
 {"id": "map_sheet.6", "in": "map_sheet", "seq": 6, "who": "lucy", "when": "always", "text": "Past that hill it's all the Ashwood, as far as anybody could see from the ridge. Take food when you go, and don't go by yourself.", "from": "new"}
@@ -291,4 +292,4 @@
 {"id": "up_search.1.3", "in": "up_search", "seq": 1, "who": "telling", "when": "always", "text": "Martin is up. He's stacking wood with one hand, and Thomasina is standing next to him with a clean cloth.", "from": "new"}
 {"id": "up_search.2", "in": "up_search", "seq": 2, "who": "thomasina", "when": "search_hurt=player", "text": "It's clean. We'd like you to use the other hand until we say.", "from": "new"}
 {"id": "up_search.2.2", "in": "up_search", "seq": 2, "who": "john", "when": "search_hurt=john", "text": "It only hurts when I put it over my head. I tried that twice, to make sure.", "from": "new"}
-{"id": "up_search.2.3", "in": "up_search", "seq": 2, "who": "martin", "when": "always", "text": "Nothing's been split for {d} days. The big logs want doing first.", "from": "new", "fills": {"d": {"from": "days laid up by the pack", "example": "2"}}}
+{"id": "up_search.2.3", "in": "up_search", "seq": 2, "who": "martin", "when": "always", "text": "Nothing's been split for {d} days. The big logs come first.", "from": "new", "fills": {"d": {"from": "days laid up by the pack", "example": "2"}}}
