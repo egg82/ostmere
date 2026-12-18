@@ -1,8 +1,8 @@
 {"id": "fogbound_chip", "when": "seen:FO1 & season=still", "lines": ["card_fogbound.1", "card_fogbound.2"], "why": "A chip that names its cure"}
 {"id": "arcana_opens", "when": "seen:B6", "lines": ["screen_arcana"], "why": "Arcana's tab and its first card open with B6"}
 {"id": "ash_store", "when": "stage:hand_on_stone>=1", "lines": ["card_ash"], "why": "A new store, shown from the first ash that goes in it (Q7)"}
-{"id": "marys_row", "when": "mary_is=town", "lines": ["card_row_mary"], "why": "Her share in the mix, once she has rested a day"}
-{"id": "edwards_row", "when": "edward_is=town", "lines": ["card_row_edward"], "why": "His share, which is half a person's"}
+{"id": "marys_row", "when": "mary_is=town & days:CO1>=1", "lines": ["card_row_mary"], "why": "Her share in the mix, once she has rested a day"}
+{"id": "edwards_row", "when": "edward_is=town & days:CO1>=1", "lines": ["card_row_edward"], "why": "His share, which is half a person's"}
 {"id": "two_goals", "when": "seen:CO2 & !seen:wolves_near", "lines": ["card_goal_spear", "card_goal_rack"], "why": "B7's two goals, both in view, and that the wolves wait for both (GA4, S2)"}
 {"id": "combat_opens", "when": "done:hunt_wolf | done:stand_wolves", "lines": ["screen_combat"], "why": "The first fight opens Combat's page"}
 {"id": "store_full", "when": "seen:B5", "lines": ["card_full"], "why": "GA8, on any mix row whose store is full (I-1 gap 11)"}

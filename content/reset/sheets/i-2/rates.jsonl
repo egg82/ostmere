@@ -1,0 +1,10 @@
+{"id": "r_fog_wall", "when": "seen:FO1 & season=still & !done:rack_roof & fog_way!=cover", "what": "share of the drying wall's dry wood lost to fog, taken from what is left after Mary's beds", "amount": 0.5, "source": "math/act-1.md I-2: 6 an hour falls to 3"}
+{"id": "r_mary_wall", "when": "mary_digs=stone", "what": "share of the drying wall lost to Mary's beds, from the moment she is told; it comes back when she moves", "amount": 0.25, "source": "math/act-1.md I-2: 6 an hour falls to 4.5"}
+{"id": "r_hand_share", "when": "fog_way=hand", "what": "percent of the player's day on hand_on_stone to start with; the player can move it after", "amount": 17, "source": "math/act-1.md I-2, moving limit"}
+{"id": "r_hand_share_none", "when": "fog_way!=hand", "what": "percent of the player's day on hand_on_stone to start with; the player can move it after", "amount": 0, "source": "ruling, o_fog"}
+{"id": "r_rack_smoke", "when": "!done:fill_rack", "what": "dry wood burned an hour by the smoking rack while it has meat to smoke", "amount": 1, "source": "math/act-1.md I-2"}
+{"id": "r_edward_fire", "when": "edward_work=fire & edward_is=town", "what": "dry wood saved a day on all the fires; the hearth is also the last fire to go out", "amount": 12, "source": "math/act-1.md I-2: half of one an hour"}
+{"id": "r_edward_cord", "when": "edward_work=cord & edward_is=town & spear_iron!=spike", "what": "cord an hour, until his basket holds 48", "amount": 3, "source": "math/act-1.md I-2"}
+{"id": "r_edward_cord_spike", "when": "edward_work=cord & edward_is=town & spear_iron=spike", "what": "cord an hour, until his basket holds 48", "amount": 2, "source": "gap 2"}
+{"id": "r_edward_hour", "when": "(o_pelt=cot | o_pelt=left) & edward_is=town", "what": "working hours more a day for Edward", "amount": 1, "source": "math/act-1.md I-2, o_pelt"}
+{"id": "r_bed_pelt", "when": "o_pelt=ground", "what": "covers against frost that Mary's first bed doesn't need at I-5", "amount": 1, "source": "math/act-1.md I-2, o_pelt"}
