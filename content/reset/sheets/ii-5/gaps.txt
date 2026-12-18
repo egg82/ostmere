@@ -62,3 +62,7 @@
    Ruled: stands as proposed. The store holds one measure back from hair_known until jumped.
 34. speared_night plays the same night with spear_went=killed, and r_wake_spear says the player wakes after 24 hours. Proposed: in that run the scene is the night after.
    Ruled: in that run the scene waits a day.
+35. raid_took (food, wood, larder) is set by the real game, so that John's line after a raid fits what was taken.
+   Ruled: yes. Its lines about the larder wait for Y8, because nothing gets past the bar before that. A larder raid before it has raid.1208.
+36. About 36 chatter lines of the Drift were met by none of the random players, who look in twice a day.
+   Ruled: they stay. A player who looks in more often meets them.
