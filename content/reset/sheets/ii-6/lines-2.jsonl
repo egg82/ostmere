@@ -10,7 +10,7 @@
 {"id": "load_house_1.1.2", "in": "load_house@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load has gone to the house, the day after the post had its own. The stones have made half a ramp up to the door, so that a cart can get close.", "from": "new"}
 {"id": "load_house_1.2", "in": "load_house@1", "seq": 2, "who": "telling", "when": "always", "text": "The walkers stopped the night there. They tried to light a fire, but the wood went out as soon as they put it on the hearth.", "from": "new"}
 {"id": "load_house_2.1", "in": "load_house@2", "seq": 1, "who": "telling", "when": "always", "text": "The second load is in. The ramp goes all the way up to the door now, and there's a loop of cord on the door to pull it shut by.", "from": "new"}
-{"id": "load_house_2.2", "in": "load_house@2", "seq": 2, "who": "telling", "when": "loads_first=house", "text": "There was one person fewer beside the post's cart again.", "from": "new", "silent": true}
+{"id": "load_house_2.2", "in": "load_house@2", "seq": 2, "who": "telling", "when": "loads_first=house", "text": "There was one person fewer beside the post's cart.", "from": "new", "silent": true}
 {"id": "load_house_3.1", "in": "load_house@3", "seq": 1, "who": "telling", "when": "always", "text": "The third load is in. There's charwood stacked as high as your waist beside the hearth, and rolls of bedding in the room upstairs.", "from": "new"}
 {"id": "load_house_3.2", "in": "load_house@3", "seq": 2, "who": "telling", "when": "rut_way=round", "text": "The cart went round by the elk grounds, and got there after dark.", "from": "new", "silent": true}
 {"id": "load_house_4.1", "in": "load_house@4", "seq": 1, "who": "telling", "when": "always", "text": "The last load is in. The big room has been swept, and there's bedding along one wall. The wood beside the hearth is stacked up to your shoulder. There's still nothing on the hearth.", "from": "new"}
@@ -160,9 +160,9 @@
 {"id": "Y9.2.3", "in": "Y9", "seq": 2, "who": "nest", "when": "sent:walk_steam=nest", "text": "There isn't one slate gone off that roof.", "from": "new"}
 {"id": "Y9.2.4", "in": "Y9", "seq": 2, "who": "john", "when": "sent:walk_steam=john", "text": "Nobody's been up here. There isn't a print on the whole hill.", "from": "new"}
 {"id": "Y9.2.5", "in": "Y9", "seq": 2, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "We'd have been glad of that, on the road here.", "from": "new"}
-{"id": "Y9.2.6", "in": "Y9", "seq": 2, "who": "richard", "when": "sent:walk_steam=richard", "text": "Who carried all that up here?", "from": "new", "silent": true}
+{"id": "Y9.2.6", "in": "Y9", "seq": 2, "who": "richard", "when": "sent:walk_steam=richard", "text": "Somebody carried all that up here.", "from": "new", "silent": true}
 {"id": "Y9.3", "in": "Y9", "seq": 3, "who": "telling", "when": "always", "text": "The door is shut. You look down one side of it for the hinges, and then down the other. It hasn't got any.", "from": "new"}
-{"id": "Y9.4", "in": "Y9", "seq": 4, "who": "richard", "when": "sent:walk_steam=richard", "text": "What's holding it up?", "from": "new"}
+{"id": "Y9.4", "in": "Y9", "seq": 4, "who": "richard", "when": "sent:walk_steam=richard", "text": "It'll fall on you if you touch it.", "from": "new"}
 {"id": "Y9.4.2", "in": "Y9", "seq": 4, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "There's no latch on it either.", "from": "new"}
 {"id": "Y9.4.3", "in": "Y9", "seq": 4, "who": "john", "when": "sent:walk_steam=john", "text": "There's no latch. Try pushing it.", "from": "new"}
 {"id": "Y9.4.4", "in": "Y9", "seq": 4, "who": "nest", "when": "sent:walk_steam=nest", "text": "I can't see what's holding it up.", "from": "new"}
@@ -175,13 +175,13 @@
 {"id": "Y10.2.3", "in": "Y10", "seq": 2, "who": "nest", "when": "sent:walk_steam=nest", "text": "It's not let a drop of water in. Look at the walls.", "from": "new"}
 {"id": "Y10.2.4", "in": "Y10", "seq": 2, "who": "john", "when": "sent:walk_steam=john", "text": "There are no prints on this floor either.", "from": "new"}
 {"id": "Y10.2.5", "in": "Y10", "seq": 2, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "There's no tally of the days anywhere. I'd have cut one.", "from": "new"}
-{"id": "Y10.2.6", "in": "Y10", "seq": 2, "who": "richard", "when": "sent:walk_steam=richard", "text": "Is it warm in here, or is that the walk?", "from": "new", "silent": true}
+{"id": "Y10.2.6", "in": "Y10", "seq": 2, "who": "richard", "when": "sent:walk_steam=richard", "text": "It's warm in here.", "from": "new", "silent": true}
 {"id": "Y10.3", "in": "Y10", "seq": 3, "who": "telling", "when": "always", "text": "Stairs go up in one corner, and down in the same corner. You go up. There's another room under the roof, with a plank floor, and the planks are sound.", "from": "new"}
 {"id": "Y10.4", "in": "Y10", "seq": 4, "who": "telling", "when": "party:walk_steam>=1", "text": "When you come down again, you're asked in a whisper what's up there. You whisper back.", "from": "new"}
 {"id": "Y10.4.2", "in": "Y10", "seq": 4, "who": "telling", "when": "always", "text": "You come down again on your toes, and shut the door to the stairs as quietly as you can.", "from": "new"}
 {"id": "Y10.5", "in": "Y10", "seq": 5, "who": "telling", "when": "always", "text": "You run your hand along the back of the hearth and look at it. There's no ash in there at all, and no soot.", "from": "new"}
 {"id": "Y10.6", "in": "Y10", "seq": 6, "who": "richard", "when": "sent:walk_steam=richard", "text": "Did anybody ever light it?", "from": "new"}
-{"id": "Y10.6.2", "in": "Y10", "seq": 6, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "How long is it since anybody lit that?", "from": "new"}
+{"id": "Y10.6.2", "in": "Y10", "seq": 6, "who": "baldwin", "when": "sent:walk_steam=baldwin", "text": "Nobody's burned anything in that.", "from": "new"}
 {"id": "Y10.6.3", "in": "Y10", "seq": 6, "who": "john", "when": "sent:walk_steam=john", "text": "I can't tell when it was last lit. I can always tell.", "from": "new"}
 {"id": "Y10.6.4", "in": "Y10", "seq": 6, "who": "nest", "when": "sent:walk_steam=nest", "text": "That's a good chimney. You'd think there'd be soot in it.", "from": "new"}
 {"id": "Y10.6.5", "in": "Y10", "seq": 6, "who": "anne", "when": "sent:walk_steam=anne", "text": "A fire in that would show from the road.", "from": "new"}
@@ -192,7 +192,7 @@
 {"id": "Y10.8.3", "in": "Y10", "seq": 8, "who": "elizabeth", "when": "sent:walk_steam=elizabeth", "text": "Is it writing?", "from": "new"}
 {"id": "Y10.8.4", "in": "Y10", "seq": 8, "who": "anne", "when": "sent:walk_steam=anne", "text": "Robert would have liked how straight they are.", "from": "new"}
 {"id": "Y10.8.5", "in": "Y10", "seq": 8, "who": "john", "when": "sent:walk_steam=john", "text": "It isn't writing, is it?", "from": "new"}
-{"id": "Y10.8.6", "in": "Y10", "seq": 8, "who": "richard", "when": "sent:walk_steam=richard", "text": "Is it meant to be writing?", "from": "new", "silent": true}
+{"id": "Y10.8.6", "in": "Y10", "seq": 8, "who": "richard", "when": "sent:walk_steam=richard", "text": "That's not writing.", "from": "new", "silent": true}
 {"id": "Y10.9", "in": "Y10", "seq": 9, "who": "telling", "when": "always", "text": "It gets dark. You eat what you've brought with you, and lie down to sleep on the floor in front of the hearth.", "from": "new"}
 {"id": "sung_away.1", "in": "sung_away", "seq": 1, "who": "telling", "when": "hall_down", "text": "Supper's round the fire in the yard, and everybody has nearly finished. Joan is standing beside the pot with the ladle.", "from": "new"}
 {"id": "sung_away.1.2", "in": "sung_away", "seq": 1, "who": "telling", "when": "always", "text": "Supper's in the hall, and everybody has nearly finished. Joan is standing beside the pot with the ladle.", "from": "new"}
@@ -298,7 +298,7 @@
 {"id": "B24.3", "in": "B24", "seq": 3, "who": "telling", "when": "always", "text": "It's the lines. They're thin and white, and they go all the way across the wall. There are marks along them: one here and one there, two close together, and a ring of them far over at the dark end, with nothing in the middle.", "from": "new"}
 {"id": "B24.4", "in": "B24", "seq": 4, "who": "anne", "when": "sent:wake_stone=anne", "text": "That's the old road. That's it, there, the long one.", "from": "new"}
 {"id": "B24.4.2", "in": "B24", "seq": 4, "who": "john", "when": "sent:wake_stone=john", "text": "That's the old road! Look, it goes straight past the trunks!", "from": "new"}
-{"id": "B24.4.3", "in": "B24", "seq": 4, "who": "richard", "when": "sent:wake_stone=richard", "text": "Isn't that the old road?", "from": "new"}
+{"id": "B24.4.3", "in": "B24", "seq": 4, "who": "richard", "when": "sent:wake_stone=richard", "text": "That's the old road.", "from": "new"}
 {"id": "B24.4.4", "in": "B24", "seq": 4, "who": "nest", "when": "sent:wake_stone=nest", "text": "That long one's the old road. There's where it turns up the hill.", "from": "new"}
 {"id": "B24.4.5", "in": "B24", "seq": 4, "who": "baldwin", "when": "sent:wake_stone=baldwin", "text": "That's the old road. We've had a cart up and down that often enough.", "from": "new"}
 {"id": "B24.4.6", "in": "B24", "seq": 4, "who": "elizabeth", "when": "sent:wake_stone=elizabeth", "text": "That's the old road! It goes right off the end!", "from": "new"}
@@ -306,7 +306,7 @@
 {"id": "B24.5", "in": "B24", "seq": 5, "who": "elizabeth", "when": "sent:wake_stone=elizabeth", "text": "Then this one's here. That's this house.", "from": "new"}
 {"id": "B24.5.2", "in": "B24", "seq": 5, "who": "baldwin", "when": "sent:wake_stone=baldwin", "text": "Then that mark's this house.", "from": "new"}
 {"id": "B24.5.3", "in": "B24", "seq": 5, "who": "nest", "when": "sent:wake_stone=nest", "text": "So that mark's this house.", "from": "new"}
-{"id": "B24.5.4", "in": "B24", "seq": 5, "who": "richard", "when": "sent:wake_stone=richard", "text": "Is that one this house, then?", "from": "new"}
+{"id": "B24.5.4", "in": "B24", "seq": 5, "who": "richard", "when": "sent:wake_stone=richard", "text": "Then this one's the house.", "from": "new"}
 {"id": "B24.5.5", "in": "B24", "seq": 5, "who": "john", "when": "sent:wake_stone=john", "text": "Then that one's the house. We're there.", "from": "new"}
 {"id": "B24.5.6", "in": "B24", "seq": 5, "who": "anne", "when": "sent:wake_stone=anne", "text": "Then that mark is this house.", "from": "new"}
 {"id": "B24.5.7", "in": "B24", "seq": 5, "who": "telling", "when": "always", "text": "The mark at the top of a short line is this house.", "from": "new"}
@@ -314,11 +314,11 @@
 {"id": "B24.7", "in": "B24", "seq": 7, "who": "nest", "when": "sent:wake_stone=nest", "text": "Go back along it. What's that one?", "from": "new"}
 {"id": "B24.7.2", "in": "B24", "seq": 7, "who": "john", "when": "sent:wake_stone=john", "text": "Go back the way we came. There's another one.", "from": "new"}
 {"id": "B24.7.3", "in": "B24", "seq": 7, "who": "anne", "when": "sent:wake_stone=anne", "text": "Follow it home. There's one more, look.", "from": "new"}
-{"id": "B24.7.4", "in": "B24", "seq": 7, "who": "baldwin", "when": "sent:wake_stone=baldwin", "text": "There's another, a day's walk back.", "from": "new"}
+{"id": "B24.7.4", "in": "B24", "seq": 7, "who": "baldwin", "when": "sent:wake_stone=baldwin", "text": "There's another one, farther back.", "from": "new"}
 {"id": "B24.7.5", "in": "B24", "seq": 7, "who": "richard", "when": "sent:wake_stone=richard", "text": "What's that one, by itself?", "from": "new"}
 {"id": "B24.7.6", "in": "B24", "seq": 7, "who": "elizabeth", "when": "sent:wake_stone=elizabeth", "text": "What's that one, all by itself?", "from": "new"}
 {"id": "B24.7.7", "in": "B24", "seq": 7, "who": "telling", "when": "always", "text": "You follow the road back with your finger, the way you came.", "from": "new"}
-{"id": "B24.8", "in": "B24", "seq": 8, "who": "telling", "when": "always", "text": "There's one mark by itself, on the near side of the trunks, where the stream would be. You know how far it is from here, because you've just walked it.", "from": "new"}
+{"id": "B24.8", "in": "B24", "seq": 8, "who": "telling", "when": "always", "text": "There's one mark by itself, on the near side of the trunks, where the stream would be.", "from": "new"}
 {"id": "B24.9", "in": "B24", "seq": 9, "who": "elizabeth", "when": "sent:wake_stone=elizabeth", "text": "That's us.", "from": "new"}
 {"id": "B24.9.2", "in": "B24", "seq": 9, "who": "richard", "when": "sent:wake_stone=richard", "text": "That's us.", "from": "new"}
 {"id": "B24.9.3", "in": "B24", "seq": 9, "who": "baldwin", "when": "sent:wake_stone=baldwin", "text": "That's us.", "from": "new"}
