@@ -1,0 +1,23 @@
+1. Who saw it. B18 plays with the player only if they walked; B18_told is the party telling it at home. I6 has two versions of its first line, at the trunk line or with the sack
+   brought back. I4 is seen from the road or from the gate, so it needs no telling. B19 happens at the gate and the fire in every way. late_walk has both versions.
+2. Nobody walks: I3 comes on the second morning, B18_yard from the third day if no walk is done, then bowl_near, bowl_fill and B19. The same bowl scenes bring B19 to a town that
+   walks once or twice and stops. A late first walk plays late_walk instead of B18. It leaves no sack, so I6 never plays there, and I4 and walk_3 stop once B19 has played or the walks go on.
+3. The walk opens once the Still is in (seen:I1), not at map_sheet as the path has it. The wait is one visit at most, and it keeps B18 in the fog.
+4. The first walk's odds of being chased are 30, 20 and 10 percent for two, three and four people, and a chase costs 36 of the 48 carried. Proposed, worked out by nobody.
+   Nobody is hurt. Later walks have no roll: the walkers know the pack's runs by then. Needs a ruling if walks should stay risky until II-2.
+5. Smoking the walked meat takes 12 dry wood and 8 hand-hours, and Mary's back costs 2 meals a day for 4 days. Proposed. Burning what is left after the fat is melted costs the same 12 wood.
+6. What the film working does while the player is out: washing covers it at 12 hand-hours (math section 2's proposal). Needs a ruling, because II-2 to II-4 have the same question.
+7. Left on the film: Mary has it washed, so the quarter that spoils lasts only until the answer or the day after the asking.
+8. The fish come out one stage a visit, which is twice the path's 12 a day. The build should cap the day. If the player changes from all to some, the build counts what is left:
+   fish_some can't take more than is in the pool, and under 20 left in means a smaller pool next Still. 2 hand-hours a stage is proposed.
+9. The Cooking lesson has no size for learning it yourself. 1.5 times the pace is proposed. The path's practice card is written as a question (o_lesson) that is never left.
+10. FORMAT: a card can't remember what its walkers carried. ate_john and the others are worked out from walk_food and who was sent, so o_walk_food closes at walk_2.
+   Smallest change: an outcome or a card's end can set a state by who was sent. Then the food could be changed before any walk, as GB12 wants, and II-2's walks would count too.
+11. FORMAT: an answer can't name a person from a list, so who smokes the meat is a second question (o_smoker) with three names. The player can't smoke it, as the path says.
+12. The warm patch is on the map at once if a walk has been out, and only after a first walk if the elk came to the yard (patch_marked).
+13. The near trees (I-1 gap 4): nothing in this stretch needs the number, so it isn't sized.
+14. The herd coming back and how much ash a bed takes are II-6's. Nothing here says either.
+15. warm_ground is two stages of two beds, one bag each, and r_bag_beds adds two on bag_way=sow. That makes 14 beds on grind, which is the math file's figure for II-3, and 16 on sow.
+16. o_book's later refusals (the second and third no) are II-2's. Here no can be changed to give on any day.
+17. The four lines of woke for Martin and Edith, late.2.3, I2.1 (a bare rack) and I5.4.3 (nobody at the gate) weren't met by the random players. Each is a rare mix, not a dead one.
+18. John and Martin can walk while one of them is the gate guard. Both are home by dusk, so nothing here reads it.

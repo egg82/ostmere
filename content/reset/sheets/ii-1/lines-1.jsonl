@@ -168,7 +168,7 @@
 {"id": "fish_after.1", "in": "fish_after", "seq": 1, "who": "telling", "when": "done:fish_all", "text": "The pool is quite still. Edward winds his line round two fingers, ties it off, and gives it to Ivo.", "from": "new"}
 {"id": "fish_after.1.2", "in": "fish_after", "seq": 1, "who": "telling", "when": "always", "text": "Edward is still out on the bank in the fog, with no line in the water. Mary has sent his bowl down to him.", "from": "new"}
 {"id": "fish_after.2", "in": "fish_after", "seq": 2, "who": "edward", "when": "done:fish_all", "text": "That'll do for a snare. It's good cord.", "from": "new"}
-{"id": "fish_after.2.2", "in": "fish_after", "seq": 2, "who": "edward", "when": "always", "text": "I'm only watching them. Is that the end of the loaf or the middle?", "from": "new"}
+{"id": "fish_after.2.2", "in": "fish_after", "seq": 2, "who": "edward", "when": "always", "text": "I'm only watching them. You can put the bowl down there.", "from": "new"}
 {"id": "card_warm_ground.1", "in": "card:warm_ground", "seq": 1, "who": "telling", "when": "always", "text": "Sow barley on warm ground", "from": "new"}
 {"id": "card_warm_ground.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "mary_digs=stream", "text": "New beds by the warm stream, from Mary's seed. Each one feeds a person, from the fourth day.", "from": "new"}
 {"id": "card_warm_ground.2.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "always", "text": "New beds round the warm stone, from Mary's seed. Each one feeds a person, from the fourth day.", "from": "new"}
@@ -207,7 +207,7 @@
 {"id": "card_fiddle_to_walks", "in": "card:o_fiddle>walks", "seq": 2, "who": "telling", "when": "always", "text": "Each walk brings home about {n} meals of fresh meat. The racks go back to what they gave before, and somebody else does the washing.", "from": "new", "fills": {"n": {"from": "r_edith_walks", "example": "8"}}}
 {"id": "o_fiddle_racks.1", "in": "o_fiddle=racks", "seq": 1, "who": "edith", "when": "always", "text": "I'll want a better knife than that one, and a stone to put an edge on it. Walter, coats.", "from": "new"}
 {"id": "o_fiddle_walks.1", "in": "o_fiddle=walks", "seq": 1, "who": "edith", "when": "always", "text": "Good. Meat's heavy with the bones in, so I'll take them out where it drops, and Walter can carry the rest.", "from": "new"}
-{"id": "o_fiddle_no.1", "in": "o_fiddle=no", "seq": 1, "who": "walter", "when": "always", "text": "That's all right. Thank you for the soup.", "from": "new"}
+{"id": "o_fiddle_no.1", "in": "o_fiddle=no", "seq": 1, "who": "walter", "when": "always", "text": "That's all right. Thank you for the stew.", "from": "new"}
 {"id": "o_fiddle_left.1", "in": "o_fiddle=left", "seq": 1, "who": "edith", "when": "always", "text": "I've sat in here a whole day being funny. I'm going to go and find some work.", "from": "new"}
 {"id": "o_fiddle_to_racks.1", "in": "o_fiddle>racks", "seq": 1, "who": "edith", "when": "always", "text": "Let me see what they've done to that rack while I was out. Oh, no. Who tied this?", "from": "new"}
 {"id": "o_fiddle_to_walks.1", "in": "o_fiddle>walks", "seq": 1, "who": "edith", "when": "always", "text": "Walter, get your boots on. Nobody touches the big knife while I'm gone.", "from": "new"}
@@ -236,7 +236,7 @@
 {"id": "card_walk_2.1", "in": "card:walk_2", "seq": 1, "who": "telling", "when": "always", "text": "Walk into the Ashwood again", "from": "new"}
 {"id": "card_walk_2.2", "in": "card:walk_2", "seq": 2, "who": "telling", "when": "always", "text": "A day out and back, for charwood and shelf fungus. The walkers know where the wolves run now, and they keep away from it.", "from": "new"}
 {"id": "card_walk_2.3", "in": "card:walk_2", "seq": 3, "who": "telling", "when": "walk_food=walked", "text": "Anyone who eats this walked meat may never sleep properly again, for as long as they live.", "from": "path", "silent": true}
-{"id": "walk_2_1", "in": "walk_2@1", "seq": 1, "who": "telling", "when": "always", "text": "The walk has brought back a squared stone with letters and a number cut in it. Edward says it's a road marker, and that the Chequer used to put one up every mile.", "from": "new"}
+{"id": "walk_2_1", "in": "walk_2@1", "seq": 1, "who": "telling", "when": "always", "text": "The walk has brought back a squared stone with letters and a number cut in it. Edward says it's a road marker. The Chequer ran the roads before the Breaking, and they put one up every mile.", "from": "new"}
 {"id": "I6.1", "in": "I6", "seq": 1, "who": "telling", "when": "sent:walk_2=player", "text": "The food sack isn't on its branch. It's on the ground, torn open and empty. The ash is dug up all round it, right down to the soil.", "from": "new"}
 {"id": "I6.1.2", "in": "I6", "seq": 1, "who": "telling", "when": "always", "text": "The walkers have brought the food sack back with them. It's torn open and empty. They found it on the ground, with the ash dug up all round it.", "from": "new"}
 {"id": "I6.2", "in": "I6", "seq": 2, "who": "john", "when": "sent:walk_2=john", "text": "Those are pig tracks. Boar, and big ones. They've pulled the branch down to get at it.", "from": "new"}
