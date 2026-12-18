@@ -1,0 +1,11 @@
+{
+  "id": "iii-2",
+  "title": "From the keepers to the forge lit (B28 to B29)",
+  "opens": "seen:carried_up",
+  "ends": "seen:stool_foot",
+  "hands_per_visit": 141,
+  "hands_source": "as iii-1: math/act-3.md People has 24 working hands here with John down, against III-1's 22. proposed by the sheet writer, worked out by nobody",
+  "limit": "Charcoal and ore. Every piece of iron burns charcoal that the post's own fire and the sacks want too.",
+  "tinker": "Which of the timber goes to the forge, the props and a second house; what the first iron is for; which tools are iron first; where the charcoal goes while the forge is hungry.",
+  "starts_with": "John is in bed with a torn shoulder, and the question of who looks after him may still be open. Whoever went with him may be in bed too. The ore is in the yard and nothing has been built for it. It is still the Still."
+}
