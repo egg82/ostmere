@@ -63,7 +63,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   with `"all"` for an emptied store. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
   scene undoes, which start again from nothing.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
-- `who` is everyone there. Nobody else may speak in it.
+- `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and
+  everybody else is at their own spot in `people.jsonl`.
 - Somebody who never gives a name has a `name` in `people.jsonl`, which is what the screen calls them.
 - `where` is a plain place name that the story reader prints. `picture` is for whoever draws it, and no player reads it.
 

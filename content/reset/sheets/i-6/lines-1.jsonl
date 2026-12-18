@@ -249,7 +249,9 @@
 {"id": "B16.1", "in": "B16", "seq": 1, "who": "telling", "when": "always", "text": "In the morning his blanket is still folded, and his bowl is on the floor, unwashed. Nobody heard him go. Lucy calls you down to the stream, and Alice comes with you.", "from": "new"}
 {"id": "B16.2", "in": "B16", "seq": 2, "who": "telling", "when": "seen:SL17", "text": "Every one of the near snares has been tied again in the night. It's the knot you found on the stake by the track. It's your own.", "from": "new"}
 {"id": "B16.2.2", "in": "B16", "seq": 2, "who": "telling", "when": "always", "text": "Every one of the near snares has been tied again in the night. It isn't Lucy's knot. It's yours, and your fingers know how it goes.", "from": "new"}
+{"id": "B16.3.2", "in": "B16", "seq": 3, "who": "lucy", "when": "o_wire=tell", "text": "That's the knot you showed me on the old wire. These were tied my way when I came down at dusk. Was it you?", "from": "new"}
 {"id": "B16.3", "in": "B16", "seq": 3, "who": "lucy", "when": "always", "text": "These were tied my way when I came down at dusk. Was it you?", "from": "new"}
+{"id": "B16.4.2", "in": "B16", "seq": 4, "who": "telling", "when": "o_wire=keep | o_wire=left", "text": "You tell her it wasn't. Then you have to tell her whose knot it is. She looks at it, and then at your hands.", "from": "new"}
 {"id": "B16.4", "in": "B16", "seq": 4, "who": "telling", "when": "always", "text": "You tell her it wasn't. She looks at the knot, and then at your hands.", "from": "new"}
 {"id": "B16.5", "in": "B16", "seq": 5, "who": "alice", "when": "always", "text": "He's gone out with nothing inside him. He left his whole supper.", "from": "new"}
 {"id": "card_knot", "in": "card:o_knot", "seq": 1, "who": "telling", "when": "always", "text": "Somebody tied the near snares again in the night. They're in your knot, the one your hands already knew. You never showed it to him.", "from": "path"}

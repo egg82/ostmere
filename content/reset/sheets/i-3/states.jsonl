@@ -10,6 +10,7 @@
 {"id": "last_went", "kind": "choice", "values": ["held", "got_past", "knocked_down"], "about": "How the fight at the last open side ended. held: nothing was lost."}
 {"id": "lone_went", "kind": "choice", "values": ["wolf_killed", "got_away"], "about": "How hunt_lone ended, if anyone went."}
 {"id": "o_bait", "kind": "choice", "values": ["bait", "leave", "left"], "about": "The first answer to the note in the margin."}
+{"id": "o_wire", "kind": "choice", "values": ["tell", "keep", "left"], "about": "Whether the player showed Lucy the knot on the old snare wire. left: nobody was told.", "read_later": ["i-6"]}
 {"id": "bait_now", "kind": "choice", "values": ["out", "in"], "about": "Whether meat is being put down at the edge of the light. The fights' odds read this one."}
 {"id": "o_roof", "kind": "choice", "values": ["shovel", "steep", "left"], "about": "The first answer to the ash on the roofs. left: Martin shovels."}
 {"id": "roof_way", "kind": "choice", "values": ["shovel", "steep"], "about": "How the roofs are kept now. Roofs already rebuilt stay steep whichever it is; done:steep_roofs says that all of them are.", "read_later": ["i-4", "i-5"]}
