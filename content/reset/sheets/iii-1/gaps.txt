@@ -1,27 +1,46 @@
 1. Is the player always in the keepers' gallery, or only when they are the second? The path has the keepers step round them on every answer.
    Proposed: always there. Naming the player means nobody else comes with John. into_gallery needs the player on their feet.
+   Ruled: yes, always there.
 2. Every brass-and-fat number here is a size, not a result: the three thirds are a setting on the store's page, and the tool can't show fat running out.
    Proposed: r_fat_in_* replace ii-4's r_fat_pot and i-7's r_fat_made from here on, or the same fat is counted twice.
+   Ruled: yes.
 3. FORMAT: an answer can't print the odds of a card that comes later, so o_second's buttons can't show what each person is worth. push_gallery prints them once John's party is down and o_stand is open.
    Smallest change: `fills` may say odds:<card>.<outcome>. Until then A2 writes the odds as words, to match push_gallery.
+   Ruled: no change to the tool: the button gives the odds as a blank.
 4. FORMAT: `left` sets one fixed thing, so who goes when nobody is named is worked out in into_gallery's `marks` (Davy, then Oliver, then Baldwin). second_way stays unset. Nothing needs changing.
+   Ruled: stands as proposed.
 5. FORMAT: a standing rule can't set a state, so the wards laid again by the season's works (r_ward_again_*) don't turn ward_gate, ward_walk or ward_post back on. The real game must.
+   Ruled: stands as proposed.
 6. oliver_cant and ulric_cant are never cleared; read oliver_fit and ulric_fit. The weeks are counted from `fall`: 5 days and six weeks, 4 days and three weeks.
    martin_cant, elizabeth_cant, edith_cant and john_cant are cleared by silent lines in first_shift and carried_up, by the day of the hunt. Nothing before this sheet cleared them.
+   Ruled: stands as proposed.
 7. Whoever the push hurts has no beat here that gets them up: davy_is, oliver_is or baldwin_is stays hurt, and john_is too. III-2 gets John up and whoever else is due (3, 5 or 7 days).
+   Ruled: stands as proposed.
 8. The first cart waits for the first face, and the house's floor can be laid before it goes. So `bare` is met only by a player who puts the floor off.
+   Ruled: stands as proposed.
 9. their_work plays only while o_second hangs, or that visit would be empty. A player who answers at once reads the same news in the two replies and the cards' stages.
+   Ruled: stands as proposed.
 10. The path puts Sybil and Ralph after Lucy tastes the brine; here both fall on one visit, the one after the walk. Neither may lean on the other.
+   Ruled: stands as proposed.
 11. charcoal_down leaves the first sack before the question is asked, so there is one notch on every run, with `none` as well.
    Proposed: keep. III-8 reads notches, and none means no more than one.
+   Ruled: keep.
 12. With o_way=alone, John and Anne aren't on the walk to the spring. They are at the second lamp, which is work and not a walk.
+   Ruled: stands as proposed.
 13. forge_plan can't be built here. It leaves the screen at seen:carried_up, and III-2's own card takes its place, with 240 ore already counted.
+   Ruled: stands as proposed.
 14. Where the post's store is washed by Humphrey, the share of the hand-hours is ii-1's for the racks, the most it can be. film_way=air is the player's own trick and can't reach the post: the card says so.
+   Ruled: stands as proposed.
 15. Numbers nobody gave, all the sheet writer's: hours of most cards, 12 planks for the cold store, 24 timber for the sump, half the player's day or 12 meals for John's care, ten points for a lasting mark, one step on Marian's price.
+   Ruled: stands as proposed.
 16. Older records that stop being true here: ii-7's r_rope_half once done:splice (r_rope_whole), r_floor_stop once done:floor_again (r_floor_back), ii-4's r_oliver_weeks once oliver_fit, ii-5's r_guard_renew, which reads only the Clear (r_guard_still).
    Proposed: the real game reads the later sheet's record where one says "in place of".
+   Ruled: stands as proposed.
 17. Robert's axe: II-6's bend.7 says where it was found. With axe_found unset nothing there says it is still missing.
    Proposed: closed for a found axe; one daily line here (B's) for a missing one, with !axe_found.
+   Ruled: the daily writer's, one line, with !axe_found.
 18. Left open by the path: what the player pays to change o_sybil or o_ralph. Proposed: nothing but the days already worked.
+   Ruled: nothing but the days already worked.
 19. Davy's settled lines in cart_night say "waystation". No line on screen in Acts I and II uses that word.
    Proposed: "the house on the hill", in all three. It changes settled words, so it needs a ruling.
+   Ruled: the settled words stand. II-6's cards and goals use the word.

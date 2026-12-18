@@ -12,7 +12,7 @@
 {"id": "B28.1", "in": "B28", "seq": 1, "who": "telling", "when": "always", "text": "TODO B28", "from": "new"}
 {"id": "carried_up.1", "in": "carried_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO carried_up", "from": "new"}
 {"id": "ask_o_colony", "in": "card:o_colony", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_colony", "from": "new"}
-{"id": "card_colony_told", "in": "card:card_colony_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_colony_told", "from": "new"}
+{"id": "card_colony_told", "in": "card:o_colony", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_colony_told", "from": "new"}
 {"id": "btn_colony_lit", "in": "card:btn_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_colony_lit", "from": "new"}
 {"id": "card_colony_lit", "in": "card:card_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_colony_lit", "from": "new"}
 {"id": "o_colony.lit", "in": "o_colony=lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_colony=lit", "from": "new"}
@@ -23,7 +23,7 @@
 {"id": "o_colony.to_lit", "in": "o_colony>lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_colony>lit", "from": "new"}
 {"id": "o_colony.to_dark", "in": "o_colony>dark", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_colony>dark", "from": "new"}
 {"id": "ask_o_sybil", "in": "card:o_sybil", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_sybil", "from": "new"}
-{"id": "card_sybil_told", "in": "card:card_sybil_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sybil_told", "from": "new"}
+{"id": "card_sybil_told", "in": "card:o_sybil", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_sybil_told", "from": "new"}
 {"id": "btn_sybil_peat", "in": "card:btn_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sybil_peat", "from": "new"}
 {"id": "card_sybil_peat", "in": "card:card_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sybil_peat", "from": "new"}
 {"id": "o_sybil.peat", "in": "o_sybil=peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sybil=peat", "from": "new"}
@@ -34,7 +34,7 @@
 {"id": "o_sybil.to_peat", "in": "o_sybil>peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sybil>peat", "from": "new"}
 {"id": "o_sybil.to_cold", "in": "o_sybil>cold", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sybil>cold", "from": "new"}
 {"id": "ask_o_ralph", "in": "card:o_ralph", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_ralph", "from": "new"}
-{"id": "card_ralph_told", "in": "card:card_ralph_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ralph_told", "from": "new"}
+{"id": "card_ralph_told", "in": "card:o_ralph", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_ralph_told", "from": "new"}
 {"id": "btn_ralph_sump", "in": "card:btn_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ralph_sump", "from": "new"}
 {"id": "card_ralph_sump", "in": "card:card_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ralph_sump", "from": "new"}
 {"id": "o_ralph.sump", "in": "o_ralph=sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ralph=sump", "from": "new"}
@@ -45,7 +45,7 @@
 {"id": "o_ralph.to_sump", "in": "o_ralph>sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_ralph>sump", "from": "new"}
 {"id": "o_ralph.to_flats", "in": "o_ralph>flats", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_ralph>flats", "from": "new"}
 {"id": "ask_o_sacks", "in": "card:o_sacks", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_sacks", "from": "new"}
-{"id": "card_sacks_told", "in": "card:card_sacks_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sacks_told", "from": "new"}
+{"id": "card_sacks_told", "in": "card:o_sacks", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_sacks_told", "from": "new"}
 {"id": "btn_sacks_each", "in": "card:btn_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sacks_each", "from": "new"}
 {"id": "card_sacks_each", "in": "card:card_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sacks_each", "from": "new"}
 {"id": "o_sacks.each", "in": "o_sacks=each", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sacks=each", "from": "new"}
@@ -56,7 +56,7 @@
 {"id": "o_sacks.to_each", "in": "o_sacks>each", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sacks>each", "from": "new"}
 {"id": "o_sacks.to_none", "in": "o_sacks>none", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sacks>none", "from": "new"}
 {"id": "ask_o_second", "in": "card:o_second", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_second", "from": "new"}
-{"id": "card_second_told", "in": "card:card_second_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_told", "from": "new"}
+{"id": "card_second_told", "in": "card:o_second", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_second_told", "from": "new"}
 {"id": "btn_second_davy", "in": "card:btn_second_davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_davy", "from": "new"}
 {"id": "card_second_davy", "in": "card:card_second_davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_davy", "from": "new"}
 {"id": "card_second_davy_grey", "in": "card:card_second_davy_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_second_davy_grey", "from": "new"}
@@ -78,8 +78,8 @@
 {"id": "o_second.to_baldwin", "in": "o_second>baldwin", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>baldwin", "from": "new"}
 {"id": "o_second.to_player", "in": "o_second>player", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_second>player", "from": "new"}
 {"id": "ask_o_stand", "in": "card:o_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_stand", "from": "new"}
-{"id": "card_stand_told", "in": "card:card_stand_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_told", "from": "new"}
-{"id": "card_stand_holds", "in": "card:card_stand_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_holds", "from": "new"}
+{"id": "card_stand_told", "in": "card:o_stand", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_stand_told", "from": "new"}
+{"id": "card_stand_holds", "in": "card:o_stand", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_stand_holds", "from": "new"}
 {"id": "btn_stand_stand", "in": "card:btn_stand_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_stand_stand", "from": "new"}
 {"id": "card_stand_stand", "in": "card:card_stand_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_stand", "from": "new"}
 {"id": "o_stand.stand", "in": "o_stand=stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_stand=stand", "from": "new"}
@@ -87,7 +87,7 @@
 {"id": "card_stand_push", "in": "card:card_stand_push", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_push", "from": "new"}
 {"id": "o_stand.push", "in": "o_stand=push", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_stand=push", "from": "new"}
 {"id": "ask_o_care", "in": "card:o_care", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_care", "from": "new"}
-{"id": "card_care_told", "in": "card:card_care_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_care_told", "from": "new"}
+{"id": "card_care_told", "in": "card:o_care", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_care_told", "from": "new"}
 {"id": "btn_care_hands", "in": "card:btn_care_hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_care_hands", "from": "new"}
 {"id": "card_care_hands", "in": "card:card_care_hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_care_hands", "from": "new"}
 {"id": "o_care.hands", "in": "o_care=hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_care=hands", "from": "new"}
