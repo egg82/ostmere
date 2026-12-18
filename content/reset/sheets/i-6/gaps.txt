@@ -24,3 +24,7 @@
 15. Of Robert's new lines only T9.6 (and T9.6.2, the same slot) and cart_home.4 end on "tomorrow", besides his four settled ones.
 16. Proposed sizes: hall_hearth, r_bigger_bowl, r_ash_carry, 8 hand-hours for a share short, 4 strips back on tell.
 17. The stranger's name is never on screen. Nobody says why he knows the knot.
+18. B15 now waits until the fork is answered (or the cart is somebody else's job), so the player isn't out on the old road and at the beds on one night.
+19. chatter.509 lets the player hear Robert hum, with Anne shaking her head. Act V's line, where she says she never told him, pays it off. Drop it if that line should be the first anybody hears of it.
+20. Nobody here eats or mentions bread: I-7's cakes are the first in the Hollow.
+21. No job in this stretch can lay anybody up, and everybody is on their feet long before B14, so there is no laid-up goal here.

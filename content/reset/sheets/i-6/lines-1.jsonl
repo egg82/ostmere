@@ -43,14 +43,14 @@
 {"id": "rack_after.3.3", "in": "rack_after", "seq": 3, "who": "telling", "when": "o_told=left", "text": "Lucy sees which bowl went down first. She doesn't say anything about it.", "from": "new"}
 {"id": "rack_after.3.4", "in": "rack_after", "seq": 3, "who": "martin", "when": "always", "text": "Elizabeth's portion was too small. It's been put right.", "from": "path"}
 {"id": "SL26.1", "in": "SL26", "seq": 1, "who": "telling", "when": "always", "text": "There's a pale sun out. Martin has taken his shirt off to split wood, and he's turned his back to the light.", "from": "old:l_sun_back"}
-{"id": "SL26.2", "in": "SL26", "seq": 2, "who": "alice", "when": "always", "text": "Martin, there's frost on that log you're splitting. Put your shirt on, and come in for something hot when you've finished.", "from": "new"}
+{"id": "SL26.2", "in": "SL26", "seq": 2, "who": "alice", "when": "always", "text": "Martin, there's frost on that log you're splitting. Put your shirt on, and come in by the fire when you've finished.", "from": "new"}
 {"id": "SL26.3", "in": "SL26", "seq": 3, "who": "martin", "when": "always", "text": "One hour of sun. Then the shirt goes back on, and there's half a day's wood to carry in.", "from": "new"}
 {"id": "SL26.4", "in": "SL26", "seq": 4, "who": "ivo", "when": "always", "text": "I've got mine off too! It's really, really cold!", "from": "new"}
 {"id": "SL25.1", "in": "SL25", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire in the hall now, inside a ring of flat stones at the inner end. The clay hearth outside by the warm stone stays lit as well, because that's where the stones are warmed.", "from": "new"}
 {"id": "SL25.2", "in": "SL25", "seq": 2, "who": "mary", "when": "always", "text": "I'll serve from this end. Would you pass the bowls down the table as I fill them?", "from": "new"}
 {"id": "SL25.3", "in": "SL25", "seq": 3, "who": "elizabeth", "when": "always", "text": "Who's sitting by the door? They'll get theirs last, and it'll be cold.", "from": "new"}
 {"id": "SL25.4", "in": "SL25", "seq": 4, "who": "lucy", "when": "always", "text": "There'll be no second fire at that end, because we haven't the wood for it. Anybody who's cold can move up here.", "from": "new"}
-{"id": "SL25.5", "in": "SL25", "seq": 5, "who": "edward", "when": "always", "text": "I'm moved up as far as I go. One more place and I'm in the soup.", "from": "new"}
+{"id": "SL25.5", "in": "SL25", "seq": 5, "who": "edward", "when": "always", "text": "I'm as far up as I go. Anybody who's cold can have this stool, and I'll stand for a bit.", "from": "new"}
 {"id": "hall_hearth_1", "in": "hall_hearth@1", "seq": 1, "who": "telling", "when": "always", "text": "The last flat stone goes into the ring, and the hall has its own hearth.", "from": "old:l_stage_hall_hearth"}
 {"id": "card_hall_hearth.1", "in": "card:hall_hearth", "seq": 1, "who": "telling", "when": "always", "text": "Lay a hearth in the hall", "from": "old:c_hall_hearth"}
 {"id": "card_hall_hearth.2", "in": "card:hall_hearth", "seq": 2, "who": "telling", "when": "always", "text": "A ring of stones at the inner end, so people can sit by a fire indoors. The end by the door stays cold.", "from": "new"}
@@ -105,8 +105,8 @@
 {"id": "near_thin.1", "in": "near_thin", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina puts two sacks down by the pot. One of them is full, and the other is nearly empty.", "from": "new"}
 {"id": "near_thin.2", "in": "near_thin", "seq": 2, "who": "thomasina", "when": "always", "text": "We went as far as the birch today, Mary, and thank you for the second sack. We didn't fill it.", "from": "path"}
 {"id": "near_thin.3", "in": "near_thin", "seq": 3, "who": "mary", "when": "always", "text": "The ground this side of the stream is picked over. These are the small bitter ones I left behind the first time.", "from": "new"}
-{"id": "near_thin.4", "in": "near_thin", "seq": 4, "who": "mary", "when": "stage:more_beds>=1", "text": "The new beds won't feed anybody this Clear. The diggers will have to start further out tomorrow.", "from": "new"}
-{"id": "near_thin.4.2", "in": "near_thin", "seq": 4, "who": "mary", "when": "always", "text": "It'll be a longer walk for every sack until the beds give something. Would you find me hands to dig four more?", "from": "new"}
+{"id": "near_thin.4", "in": "near_thin", "seq": 4, "who": "thomasina", "when": "stage:more_beds>=1", "text": "We'll start further out in the morning, then. We know the new beds won't feed anybody this Clear.", "from": "new"}
+{"id": "near_thin.4.2", "in": "near_thin", "seq": 4, "who": "thomasina", "when": "always", "text": "We'll start further out in the morning, then. Is there any more ground you could dig for beds, Mary?", "from": "new"}
 {"id": "card_near.1", "in": "card:near_ground", "seq": 1, "who": "telling", "when": "always", "text": "The near ground", "from": "new"}
 {"id": "card_near.2", "in": "card:near_ground", "seq": 2, "who": "telling", "when": "always", "text": "About {n} roots are left close to camp. When they're gone, people have to walk further for every one until the beds yield.", "from": "new", "fills": {"n": {"from": "near_roots, which the digging for the pot runs down", "example": "400"}}}
 {"id": "card_more_beds.1", "in": "card:more_beds", "seq": 1, "who": "telling", "when": "always", "text": "Dig four more beds", "from": "new"}
@@ -205,9 +205,9 @@
 {"id": "ask_elizabeth_1", "in": "ask_elizabeth@1", "seq": 1, "who": "elizabeth", "when": "always", "text": "That line of the song? We dropped it on the road, and nobody would go back for it. It was only a short one.", "from": "path"}
 {"id": "ask_joan_1", "in": "ask_joan@1", "seq": 1, "who": "telling", "when": "always", "text": "Joan doesn't answer. She sings that verse again, more slowly, so you can hear where the missing line comes. The other two watch her and not you.", "from": "new"}
 {"id": "bench_ask.1", "in": "bench_ask", "seq": 1, "who": "telling", "when": "always", "text": "Fourteen people live here now, and there are seats at the table for twelve. Robert and Anne eat standing up by the door.", "from": "new"}
-{"id": "bench_ask.2", "in": "bench_ask", "seq": 2, "who": "telling", "when": "o_ash=beds & ash_to=beds", "text": "You come in late from the beds. The ash you've put down shows pale between the rows.", "from": "new"}
-{"id": "bench_ask.2.2", "in": "bench_ask", "seq": 2, "who": "telling", "when": "o_ash=larder & ash_to=larder", "text": "Mary has put the first pale coat on the larder wall, and it's still wet.", "from": "new"}
-{"id": "bench_ask.2.3", "in": "bench_ask", "seq": 2, "who": "telling", "when": "o_ash=left & ash_to=beds", "text": "Mary comes in late from the beds with the empty ash bowl, and puts it down next to yours.", "from": "new", "silent": true}
+{"id": "bench_done.0", "in": "bench_done", "seq": 0, "who": "telling", "when": "o_ash=beds & ash_to=beds", "text": "You come in late from the beds. The ash you've put down shows pale between the rows.", "from": "new"}
+{"id": "bench_done.0.2", "in": "bench_done", "seq": 0, "who": "telling", "when": "o_ash=larder & ash_to=larder", "text": "Mary has put the first pale coat on the larder wall, and it's still wet.", "from": "new"}
+{"id": "bench_done.0.3", "in": "bench_done", "seq": 0, "who": "telling", "when": "o_ash=left & ash_to=beds", "text": "Mary comes in late from the beds with the empty ash bowl, and puts it down next to yours.", "from": "new", "silent": true}
 {"id": "bench_ask.3", "in": "bench_ask", "seq": 3, "who": "anne", "when": "always", "text": "Don't move up for us. We're near the door here, so we'll hear if anybody knocks.", "from": "new"}
 {"id": "bench_ask.4", "in": "bench_ask", "seq": 4, "who": "lucy", "when": "always", "text": "Somebody has to make a bench, so people stop eating like they're about to leave.", "from": "path"}
 {"id": "bench_ask.5", "in": "bench_ask", "seq": 5, "who": "lucy", "when": "asks_way=no", "text": "I've asked Robert to make it. I'm only telling you so you can say no.", "from": "path"}
@@ -234,7 +234,7 @@
 {"id": "bench_done.2.3", "in": "bench_done", "seq": 2, "who": "robert", "when": "always", "text": "That leg's short. I'll trim it tomorrow.", "from": "path"}
 {"id": "bench_done.3", "in": "bench_done", "seq": 3, "who": "ivo", "when": "bench_is=low", "text": "It's my bench! Edward can sit on it too, because he's got a bad leg!", "from": "new"}
 {"id": "bench_done.3.2", "in": "bench_done", "seq": 3, "who": "elizabeth", "when": "o_bench=long", "text": "Is there room for one more? Anne, have you had your bowl yet?", "from": "new"}
-{"id": "bench_done.3.3", "in": "bench_done", "seq": 3, "who": "anne", "when": "o_bench=left", "text": "It's steady if you sit in the middle. If you're at the end, tell the others before you stand up.", "from": "new"}
+{"id": "bench_done.3.3", "in": "bench_done", "seq": 3, "who": "anne", "when": "o_bench=left", "text": "It's steady in the middle. Tell the others before you stand up from the end.", "from": "new"}
 {"id": "bench_done.3.4", "in": "bench_done", "seq": 3, "who": "ivo", "when": "always", "text": "It goes up and down! Anne, sit on the other end! Do it again!", "from": "new"}
 {"id": "bench_done.4", "in": "bench_done", "seq": 4, "who": "lucy", "when": "always", "text": "That's everybody sitting down. Pass the bowls along.", "from": "new"}
 {"id": "stranger_in.1", "in": "stranger_in", "seq": 1, "who": "telling", "when": "door_lamp=lit", "text": "A man comes to the hall door at supper, and steps out from under the lamp there as soon as he's in. Alice gives him a bowl. He sits down on the floor past the end of the table, at the edge of the light.", "from": "new"}
