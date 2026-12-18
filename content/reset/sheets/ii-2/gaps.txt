@@ -20,3 +20,5 @@
 15. The post's first stage may stand after II-2 has ended. Its scene plays then, and its lines are true in II-3 too. SL33, grown and up_boar don't play once the fog has come.
 16. Ruled and done: in_fog has `hushes` (format.md, States). While it holds, no daily line plays and the coming-home scene says only what is waiting. The build must do the same.
 17. Ruled 2026-12-18: `grown` takes 20 stakes, or 6 after a won told fight (one `takes`, no rates). It reads boar_went and not boar_gone, because a hunt after `grown` can set boar_gone and must not change what was lost.
+18. Getting up: the one caught at B20 is still in bed when II-2 ends. II-3 gets them up by the days in r_caught_*, and the `*_cant` states go on to III-1.
+19. The path's mark on anyone who opens the book has no question here. Whichever sheet first lets the player open it declares it.
