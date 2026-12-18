@@ -22,8 +22,9 @@
 17. Gaps 2, 4, 5, 6, 7 and 12 are ruled to stand as proposed.
 18. A laid-up player isn't taken to the deer, so T2 waits for player_is=town. Being laid up is over long before B14, so Richard's question there reads who the bear hurt.
 19. A player who never moves Mary's ground meets SL22.4.2 or SL22.4.3. The random players all move her sooner or later, so check lists those two as unmet.
-20. Not met by the random players: T2.3 wants the door hung before the deer are seen, and the versions for somebody laid up want a hurt that outlasts
-   its two days. The reader's pace never gets there, and the real game can.
+20. Not met by the random players: T2.3 wants the door hung before the deer are seen, and the versions for somebody laid up want
+   the bear hunted in the two days between B11 and this stretch. Players made to do that met all but goal.401.6 and o_deer_hunt.1, which need a rarer mix of the same.
+   The two for a player still laid up at ridge_sun are cut: the leg is mended by then.
 21. Cooking's and Building's tops have a screen note each, at B14 and hall_paced. What the new tops are is for the math.
 22. Settled: the hall once it stands. The seats are in scene.jsonl, long_table; the beds are in people.jsonl on seen:B14. The px along the inner wall are proposals.
 23. Settled: bed_stones stay where they were set (stones_round). If Mary is moved they save nothing at the new beds, and a half-built ring is left as it is.

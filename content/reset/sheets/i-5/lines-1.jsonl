@@ -30,7 +30,6 @@
 {"id": "T1.3.3", "in": "T1", "seq": 3, "who": "thomasina", "when": "always", "text": "We're all out. May we sit by your fire until morning?", "from": "new"}
 {"id": "T1.4", "in": "T1", "seq": 4, "who": "lucy", "when": "always", "text": "It'll freeze every night now until the fog comes back. I want that hall up, so there's only one door to keep from freezing, with a fire next to it.", "from": "new"}
 {"id": "ridge_sun.1", "in": "ridge_sun", "seq": 1, "who": "telling", "when": "always", "text": "Before it's light, Ivo goes round asking everybody if they're coming up the ridge to see the sun. Nobody has to. Most of them go.", "from": "new"}
-{"id": "ridge_sun.2", "in": "ridge_sun", "seq": 2, "who": "telling", "when": "player_is=hurt", "text": "You can't climb on that leg, so you watch from the gate. They're standing in a row along the top, and the light gets to Richard first.", "from": "new"}
 {"id": "ridge_sun.2.2", "in": "ridge_sun", "seq": 2, "who": "telling", "when": "always", "text": "You all stand in a row along the top with your hands in your sleeves. The sun comes over the far hills, and it gets to Richard first.", "from": "new"}
 {"id": "ridge_sun.3", "in": "ridge_sun", "seq": 3, "who": "ivo", "when": "always", "text": "It did his head! Now it's doing Mary! It hasn't done me yet!", "from": "new"}
 {"id": "ridge_sun.4", "in": "ridge_sun", "seq": 4, "who": "richard", "when": "always", "text": "Is that all of it up, or is there more to come?", "from": "new"}
