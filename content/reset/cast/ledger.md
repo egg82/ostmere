@@ -335,10 +335,9 @@ wife in the present tense, and nobody corrects him. The far table, and where Isa
 
 **L99. Names for the finale queue, drawn (`cast/draw-finale/`, seed 20261230, method of L97).** Davy's people from before the
 Black Drift: Samuel and Anthony; he never gives them, and no line says them (a note for writers in the act-5 queue table).
-Marian's older dead: Cornelius and Arthur. The scribes' kin's own dead, brought by Winifred: Michael and Augustine. Two names
-a set is the cast writer's count; act-5 gives none, and relations (father, brother, husband) are unset. The women's table is
-spent: 33 of its 35 names are in use, and Margery (near Mary, Martin, Marian) and Barbara (near Barnard) fail the near check,
-so all six are men. Needs a ruling if any of the dead should be women. Output and script: `cast/draw-finale/` in the scratch
+Marian's older dead: Cornelius and Barbara. The scribes' kin's own dead, brought by Winifred: Michael and Augustine. Two names
+a set; relations are set by V-6's sheet. The women's table is nearly spent and the draw gave six men, so Barbara takes the place of
+Arthur by ruling: she is near only Barnard, who is never on screen. Output and script: `cast/draw-finale/` in the scratch
 tree (`draw-output.txt`).
 
 ## Disagreements

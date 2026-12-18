@@ -202,7 +202,7 @@ her "ours and not ours" loses "ours" for good, and at later burnings she stands 
 he was brought out alive (the walkers carried him, or the player sat the last night), the sacks froze and her open
 tally is lost, and her terms harden, which a later line
 of hers reads (S3). If the post ends outside the Rim, finale 1 names her and she gets the line: "Ours. Not ours."
-(S54). Her older dead, for the queue under E-d: Cornelius and Arthur (L99). Fates: lives; under E-d keeps Nicholas back. Voice: trader's terms, "ours" and "not ours". Act V (r4-N55): she goes
+(S54). Her older dead, for the queue under E-d: Cornelius and Barbara (L99). Fates: lives; under E-d keeps Nicholas back. Voice: trader's terms, "ours" and "not ours". Act V (r4-N55): she goes
 to the cold if asked in person, on one condition, that somebody sits her clamp at the logging post every day she is out;
 if Nicholas died at B32 and the player told her whose fuel it was, also that the player is not on the walk. She brings
 the one thing only she has, a banked charcoal fire in a clay pot: her party melts its ice past the last lamp, and it
