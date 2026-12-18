@@ -35,7 +35,7 @@
 {"id": "martin_there", "kind": "flag", "rule": [{"when": "done:hunt_boar & sent:hunt_boar=martin", "value": true}], "about": "Martin was with the player in the fog."}
 {"id": "elizabeth_there", "kind": "flag", "rule": [{"when": "fog_at=stakes | done:hunt_boar & sent:hunt_boar=elizabeth", "value": true}], "about": "Elizabeth was with the player in the fog."}
 {"id": "edith_there", "kind": "flag", "rule": [{"when": "fog_at=trunk | done:hunt_boar & sent:hunt_boar=edith", "value": true}], "about": "Edith was with the player in the fog."}
-{"id": "in_fog", "kind": "flag", "rule": [{"when": "fog_at & !seen:B20_ash & !seen:B20_home", "value": true}], "about": "The fog has closed in, and not everybody who was in it is home yet. Scenes and jobs at home wait."}
+{"id": "in_fog", "kind": "flag", "hushes": true, "rule": [{"when": "fog_at & !seen:B20_ash & !seen:B20_home", "value": true}], "about": "The fog has closed in, and not everybody who was in it is home yet. Scenes and jobs at home wait."}
 {"id": "o_hold", "kind": "choice", "values": ["hold", "run"], "about": "B20: hold them, or all run. Never left.", "read_later": ["ii-3", "the-close"]}
 {"id": "caught", "kind": "choice", "values": ["player", "john", "martin", "elizabeth", "edith"], "about": "Who was caught when they all ran. Anybody but the player carries a lasting mark, which the party board and the close read.", "read_later": ["ii-3", "ii-5", "the-close"]}
 {"id": "kept_known", "kind": "flag", "about": "The town knows the player died and woke at the warm stone. The word kept is said only once this is set. If it isn't set here, B26 sets it.", "read_later": ["ii-3", "ii-7"]}

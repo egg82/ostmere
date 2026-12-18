@@ -18,6 +18,5 @@
 13. The reader finishes a card without anybody sent if too few can go. The build must not: two people is the least for a load, and a load waits for them.
 14. The limit (walkers) can't be seen by the reader, which counts hand-hours only. Haulers are kept off the walks by leaves_out; the hunt may take them, and r_haul_short says what that costs.
 15. The post's first stage may stand after II-2 has ended. Its scene plays then, and its lines are true in II-3 too. SL33, grown and up_boar don't play once the fog has come.
-16. FORMAT: while in_fog holds, II-1's chatter, nags and journal still play, and so does the coming-home opener with Lucy or Martin in the hall, though the player is out in the fog. This sheet's own lines wait for !in_fog.
-   Proposed: the daily slots take one condition for the whole game that silences them (in_fog here), and the coming-home scene then says only its seq 3. It touches sheets.py and the build, and no line.
+16. Ruled and done: in_fog has `hushes` (format.md, States). While it holds, no daily line plays and the coming-home scene says only what is waiting. The build must do the same.
 17. Ruled 2026-12-18: r_stakes_again is 20, and r_stakes_few 6 after a won told fight. Both read boar_went and not boar_gone, because a hunt after `grown` can set boar_gone and must not change what was lost.

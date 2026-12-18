@@ -201,6 +201,8 @@ class Table(Page):
                     self.run.stages[card["card"]] = 0
 
     def talk(self) -> None:
+        if self.hushed():
+            return
         act = max(story_order(s.id)[0] for s in self.sheets if holds(s.head["opens"], self.run))
         mine = {x["id"]: n for n, s in enumerate(self.sheets) if story_order(s.id)[0] == act for x in s["lines"] if x["in"] == "chatter"}
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):

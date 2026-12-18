@@ -296,3 +296,20 @@ def test_a_later_stretch_takes_over_the_goal() -> None:
 
 def test_numbers_are_spoken_as_words() -> None:
     assert [spoken(n) for n in (0, 12, 20, 24, 61, 120)] == ["no", "twelve", "twenty", "twenty-four", "sixty-one", "120"]
+
+
+def test_a_state_that_hushes_stops_the_towns_daily_talk() -> None:
+    def daily(hushes: bool) -> str:
+        sheet = copy.deepcopy(SHEETS[0])
+        plain = {**line(sheet, "goal.1"), "when": "always"}
+        for where in ("chatter", "nag", "journal", "screen", "return"):
+            without(sheet, where)
+        sheet["lines"].extend({**plain, "id": f"x_{where}_{seq}", "in": where, "seq": seq, "text": f"Now {where} {seq} speaks."}
+                              for where, seq in (("chatter", 900), ("nag", 900), ("journal", 900), ("screen", 900), ("return", 1), ("return", 3)))
+        sheet["states"].append({"id": "out", "kind": "flag", "start": True, "about": "x", **({"hushes": True} if hushes else {})})
+        run = Run()
+        return play(run, [], 4, [sheet]) + play(run, [], 0, [sheet])
+    spoken_now, hushed = daily(False), daily(True)
+    assert all(f"{x} speaks." in spoken_now for x in ("return 1", "return 3", "journal 900", "screen 900"))
+    assert "return 3 speaks." in hushed
+    assert not any(f"{x} speaks." in hushed for x in ("return 1", "chatter 900", "nag 900", "journal 900", "screen 900"))

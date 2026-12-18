@@ -50,6 +50,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `road`, `hurt`, `hollowed`, `dead`. Beats and outcomes set it, and lines read it before that person speaks (GA9).
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
 - `sets` gives a state a value, and `"+1"` adds to a count.
+- `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
+  journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
 - `season` is a state that only a beat turns. The beat that reads the sign and the beat that turns it are ordinary beats.
   A scene the turn must wait for is named in the turning beat's `when`.
 
