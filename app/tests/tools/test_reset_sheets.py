@@ -43,6 +43,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a change nobody notices": (lambda s: without(s, "o_bank>his"), "nobody reacts to his as a change"),
     "an answer storing nonsense": (lambda s: s["offers"][0]["answers"][0]["sets"].update(o_stay="roof"), "sets o_stay=roof"),
     "never left, and no reason": (lambda s: s["offers"][0].update(left=None), "no line says what waits"),
+    "a told line nobody sees": (lambda s: line(s, s["offers"][0]["told"]).update({"in": "card:bay"}), "where nobody sees it"),
     "a version nothing can reach": (lambda s: line(s, "K3.2").update(when="always"), "hides the versions after it"),
     "no version that always fits": (lambda s: line(s, "K1.1").update(when="o_stay=no"), "no version that always fits"),
     "a line with no place": (lambda s: line(s, "K1.1").update({"in": "K77"}), "plays nowhere"),

@@ -106,8 +106,11 @@ def _lines(sheet: Sheet, names: Names) -> Iterator[str]:
 
 def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
     said = {line["in"] for line in sheet["lines"]}
-    ids = {line["id"] for line in sheet["lines"]}
+    ids = {line["id"]: line["in"] for line in sheet["lines"]}
     for offer in sheet["offers"]:
+        for key in ("told", "holds"):
+            if ids.get(offer.get(key), f"card:{offer['id']}") != f"card:{offer['id']}":
+                yield f"offer {offer['id']}: its {key} line is in {ids[offer[key]]!r}, where nobody sees it"
         change = change_of(offer)
         for when in (change["until"], offer.get("again", "always")):
             yield from (f"offer {offer['id']}: {w}" for w in names.wrong(when))
