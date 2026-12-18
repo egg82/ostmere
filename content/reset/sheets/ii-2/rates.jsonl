@@ -20,9 +20,13 @@
 {"id": "r_combat_top", "when": "done:fight_boar | seen:B20_woke | seen:B20_home", "what": "levels Combat can rise past its old top", "amount": 3, "source": "path II-2, Practice; 3 as in i-6's r_arcana_top"}
 {"id": "r_gate_out", "when": "sent:hunt_boar=john & spear_with!=martin & !done:hunt_boar | sent:hunt_boar=martin & spear_with=martin & !done:hunt_boar", "what": "people at the gate at night while the spear is out on the hunt", "amount": 0, "source": "path II-2, the party board"}
 {"id": "r_fog_food", "when": "done:hunt_boar & fog_at=hunt", "what": "smoked strips the hunt carried that come home", "amount": 0, "source": "path II-2, B20: the kill and the carried food are lost on every answer"}
-{"id": "r_caught_john", "when": "caught=john", "what": "days off his feet, then three weeks with no spear and no carrying", "amount": 2, "source": "hands-on-to-the-next-act.md, The hurts, both spans"}
-{"id": "r_caught_martin", "when": "caught=martin", "what": "days off his feet, then four weeks of bench work only", "amount": 7, "source": "hands-on-to-the-next-act.md, The hurts, both spans"}
-{"id": "r_caught_elizabeth", "when": "caught=elizabeth", "what": "days off her feet, then three weeks with no loads", "amount": 5, "source": "hands-on-to-the-next-act.md, The hurts, both spans"}
-{"id": "r_caught_edith", "when": "caught=edith", "what": "days off her feet, then three weeks with no cutting up kills and no walks", "amount": 3, "source": "hands-on-to-the-next-act.md, The hurts, both spans"}
+{"id": "r_caught_john", "when": "caught=john", "what": "days off his feet", "amount": 2, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_john", "when": "caught=john", "what": "days after he is up with no spear and no carrying", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_martin", "when": "caught=martin", "what": "days off his feet", "amount": 7, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_martin", "when": "caught=martin", "what": "days after he is up with bench work only", "amount": 28, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_elizabeth", "when": "caught=elizabeth", "what": "days off her feet", "amount": 5, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_elizabeth", "when": "caught=elizabeth", "what": "days after she is up with no loads", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
+{"id": "r_caught_edith", "when": "caught=edith", "what": "days off her feet", "amount": 3, "source": "hands-on-to-the-next-act.md, The hurts"}
+{"id": "r_cant_edith", "when": "caught=edith", "what": "days after she is up with no cutting up kills and no walks", "amount": 21, "source": "hands-on-to-the-next-act.md, The hurts, the second span"}
 {"id": "r_tender", "when": "caught & caught!=player", "what": "hand-hours a day out of Thomasina's crew while she tends the hurt one", "amount": 6, "source": "path II-2: a share of the tender's crew. 6 is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_mark", "when": "caught & caught!=player", "what": "percent off the odds of the caught one's place on the party board, for good", "amount": 5, "source": "path II-2 names the effect; 5 is proposed by the sheet writer, worked out by nobody"}
