@@ -1,0 +1,111 @@
+{"id": "site_ask.1", "in": "site_ask", "seq": 1, "who": "telling", "when": "always", "text": "After supper Lucy stands in front of the map. She puts a pebble on it, out in the blank part past the end of the road.", "from": "new"}
+{"id": "site_ask.2", "in": "site_ask", "seq": 2, "who": "lucy", "when": "always", "text": "Anybody who goes out there has to be home by dark, and that's as far as we'll ever get. Somebody has to build a place in the Ashwood with a roof and a fire, so people can stay the night.", "from": "new"}
+{"id": "site_ask.3", "in": "site_ask", "seq": 3, "who": "martin", "when": "road_lead=martin & martin_is=town", "text": "It's 48 stones and 60 stakes for the first part. All of it goes out on people's backs.", "from": "new"}
+{"id": "site_ask.3.2", "in": "site_ask", "seq": 3, "who": "anne", "when": "always", "text": "I can have the stones and the stakes cut and stacked in a day. Getting them out there is the slow part. It's all on people's backs.", "from": "new"}
+{"id": "site_ask.4", "in": "site_ask", "seq": 4, "who": "elizabeth", "when": "always", "text": "Whose backs? It's the same four of us for everything that's past the gate.", "from": "new"}
+{"id": "site_ask.5", "in": "site_ask", "seq": 5, "who": "lucy", "when": "always", "text": "Then fewer of you walk while it's being built.", "from": "new"}
+{"id": "site_ask.6", "in": "site_ask", "seq": 6, "who": "ivo", "when": "always", "text": "Is that pebble us?", "from": "new"}
+{"id": "site_ask.7", "in": "site_ask", "seq": 7, "who": "lucy", "when": "always", "text": "It's going to be. You can move it when we know where.", "from": "new"}
+{"id": "card_site", "in": "card:o_site", "seq": 1, "who": "telling", "when": "always", "text": "Where should the Ashwood post go?", "from": "new"}
+{"id": "card_site_told", "in": "card:o_site", "seq": 2, "who": "telling", "when": "always", "text": "The people who live out there will have to live with the ground you pick.", "from": "path"}
+{"id": "card_site_holds", "in": "card:o_site", "seq": 3, "who": "telling", "when": "always", "text": "This can wait as long as you like. Nothing goes out of the gate for the post until you pick. If you change your mind after that, whatever you've built stays where it is.", "from": "new"}
+{"id": "btn_site_road", "in": "card:o_site=road", "seq": 1, "who": "telling", "when": "always", "text": "By the old road", "from": "path"}
+{"id": "card_site_road", "in": "card:o_site=road", "seq": 2, "who": "telling", "when": "always", "text": "A day out. Three days of hauling, and after that carts can reach it. The charwood there is middling. Something out here cries at night and steals from carts.", "from": "new"}
+{"id": "btn_site_elk", "in": "card:o_site=elk", "seq": 1, "who": "telling", "when": "always", "text": "Where the walked elk went", "from": "path"}
+{"id": "card_site_elk", "in": "card:o_site=elk", "seq": 2, "who": "telling", "when": "always", "text": "Two days of hauling, and about 60 meals of good fungus growing there, once. Food stored there spoils faster in a Still. No cart can reach it until somebody cuts a track.", "from": "new"}
+{"id": "card_site_elk_grey", "in": "card:o_site=elk", "seq": 3, "who": "telling", "when": "o_walked=burn | o_walked=render", "text": "The walked elk was going somewhere warm. You burned it, so nobody saw where.", "from": "new"}
+{"id": "card_site_elk_grey.2", "in": "card:o_site=elk", "seq": 3, "who": "telling", "when": "o_walked=smoke", "text": "The walked elk was going somewhere warm. You had it smoked, so nobody saw where.", "from": "new"}
+{"id": "card_site_elk_grey.3", "in": "card:o_site=elk", "seq": 3, "who": "telling", "when": "o_walked", "text": "The elk you let go left a line in the ash, and it runs out past the gate. Nobody has walked along it yet.", "from": "new"}
+{"id": "card_site_elk_grey.4", "in": "card:o_site=elk", "seq": 3, "who": "telling", "when": "always", "text": "Nobody knows where the walked elk go.", "from": "new"}
+{"id": "btn_site_patch", "in": "card:o_site=patch", "seq": 1, "who": "telling", "when": "always", "text": "Marian's patch", "from": "path"}
+{"id": "card_site_patch", "in": "card:o_site=patch", "seq": 2, "who": "telling", "when": "always", "text": "The farthest. Five days of hauling, but the post burns charcoal from the first load, and charcoal is twice as hot as charwood. You take Marian's terms now: one basket in three is hers.", "from": "new"}
+{"id": "card_site_patch_grey", "in": "card:o_site=patch", "seq": 3, "who": "telling", "when": "always", "text": "There's more Ashwood past the old road. Nobody has been that far.", "from": "new"}
+{"id": "card_site_to_road", "in": "card:o_site>road", "seq": 1, "who": "telling", "when": "left_road", "text": "The stones and stakes you left there are still there. What you've built since stays behind.", "from": "new"}
+{"id": "card_site_to_road.2", "in": "card:o_site>road", "seq": 1, "who": "telling", "when": "post_begun", "text": "Three days of hauling from the start, and carts after that. What you've built so far stays behind.", "from": "new"}
+{"id": "card_site_to_road.3", "in": "card:o_site>road", "seq": 1, "who": "telling", "when": "always", "text": "Three days of hauling, and carts after that. Nothing has gone out yet, so nothing is lost.", "from": "new"}
+{"id": "card_site_to_elk", "in": "card:o_site>elk", "seq": 1, "who": "telling", "when": "left_elk", "text": "The stones and stakes you left there are still there. What you've built since stays behind.", "from": "new"}
+{"id": "card_site_to_elk.2", "in": "card:o_site>elk", "seq": 1, "who": "telling", "when": "post_begun", "text": "Two days of hauling from the start, and no carts until there's a track. What you've built so far stays behind.", "from": "new"}
+{"id": "card_site_to_elk.3", "in": "card:o_site>elk", "seq": 1, "who": "telling", "when": "always", "text": "Two days of hauling, and no carts until there's a track. Nothing has gone out yet, so nothing is lost.", "from": "new"}
+{"id": "card_site_to_patch", "in": "card:o_site>patch", "seq": 1, "who": "telling", "when": "post_begun", "text": "Five days of hauling from the start, with charcoal from the first load. One basket in three is Marian's. What you've built so far stays behind.", "from": "new"}
+{"id": "card_site_to_patch.2", "in": "card:o_site>patch", "seq": 1, "who": "telling", "when": "always", "text": "Five days of hauling, with charcoal from the first load. One basket in three is Marian's. Nothing has gone out yet, so nothing is lost.", "from": "new"}
+{"id": "o_site_road.1", "in": "o_site=road", "seq": 1, "who": "lucy", "when": "always", "text": "By the road, then. I'll want three people for three days, and nobody else is to ask them for anything.", "from": "new"}
+{"id": "o_site_elk.1", "in": "o_site=elk", "seq": 1, "who": "elizabeth", "when": "always", "text": "I'm not eating anything that grows there until Mary's eaten some. It's near, though. I'll say that for it.", "from": "new"}
+{"id": "o_site_patch.1", "in": "o_site=patch", "seq": 1, "who": "lucy", "when": "always", "text": "It's a long way to carry a stone. I'll send word to Marian that we'll keep to her terms.", "from": "new"}
+{"id": "o_site_to_road.1", "in": "o_site>road", "seq": 1, "who": "lucy", "when": "left_patch", "text": "I'll turn the haulers round. Marian will have our stakes in her own fence by tonight, and I can't say I'd do different.", "from": "new"}
+{"id": "o_site_to_road.1.2", "in": "o_site>road", "seq": 1, "who": "lucy", "when": "always", "text": "By the road instead. I'll move the pebble, and I'll tell the haulers before they lift anything.", "from": "new"}
+{"id": "o_site_to_elk.1", "in": "o_site>elk", "seq": 1, "who": "lucy", "when": "left_patch", "text": "I'll turn the haulers round. Marian will have our stakes in her own fence by tonight, and I can't say I'd do different.", "from": "new"}
+{"id": "o_site_to_elk.1.2", "in": "o_site>elk", "seq": 1, "who": "lucy", "when": "always", "text": "Where the elk went, then. I'll tell the haulers to follow the line.", "from": "new"}
+{"id": "o_site_to_patch.1", "in": "o_site>patch", "seq": 1, "who": "lucy", "when": "always", "text": "Marian's, then. I'll tell the haulers it's farther than they thought.", "from": "new"}
+{"id": "card_post_road.1", "in": "card:post_road", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, by the old road", "from": "new"}
+{"id": "card_post_road.2", "in": "card:post_road", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "card_post_elk.1", "in": "card:post_elk", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, where the elk went", "from": "new"}
+{"id": "card_post_elk.2", "in": "card:post_elk", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "card_post_patch.1", "in": "card:post_patch", "seq": 1, "who": "telling", "when": "always", "text": "Haul to the Ashwood post, on Marian's patch", "from": "new"}
+{"id": "card_post_patch.2", "in": "card:post_patch", "seq": 2, "who": "telling", "when": "always", "text": "Two or three people, and they can't walk or stand at the gate while they haul. Each load that lands stays there.", "from": "new"}
+{"id": "post_road_1", "in": "post_road@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load is on the ground by the old road, and the first ten stakes are in.", "from": "new"}
+{"id": "post_road_2", "in": "post_road@2", "seq": 1, "who": "telling", "when": "always", "text": "Another load has gone down by the old road. The stakes make a curve now.", "from": "new"}
+{"id": "post_road_3", "in": "post_road@3", "seq": 1, "who": "telling", "when": "always", "text": "Half the ring of stakes is up by the old road, with the stones stacked inside it.", "from": "new"}
+{"id": "post_road_5", "in": "post_road@5", "seq": 1, "who": "telling", "when": "always", "text": "There's one gap left in the ring by the old road. The last load will close it.", "from": "new"}
+{"id": "post_elk_1", "in": "post_elk@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load is down where the elk went. The haulers say the ground is warm through their boots.", "from": "new"}
+{"id": "post_elk_2", "in": "post_elk@2", "seq": 1, "who": "telling", "when": "always", "text": "Half the ring of stakes is up where the elk went. There's pale fungus on the ground all round it.", "from": "new"}
+{"id": "post_elk_3", "in": "post_elk@3", "seq": 1, "who": "telling", "when": "always", "text": "One more load will close the ring where the elk went.", "from": "new"}
+{"id": "post_patch_1", "in": "post_patch@1", "seq": 1, "who": "telling", "when": "always", "text": "The first load is down at Marian's patch. Nicholas took the stones off the haulers' backs before they could sit down, and gave them a basket of charcoal to bring home.", "from": "new"}
+{"id": "post_patch_2", "in": "post_patch@2", "seq": 1, "who": "telling", "when": "always", "text": "Two loads are in at Marian's patch. She's paced out where the stakes may go and where they may not.", "from": "new"}
+{"id": "post_patch_4", "in": "post_patch@4", "seq": 1, "who": "telling", "when": "always", "text": "Four loads are in at Marian's patch, and the stakes have begun to curve.", "from": "new"}
+{"id": "post_patch_6", "in": "post_patch@6", "seq": 1, "who": "telling", "when": "always", "text": "More than half the ring is up at Marian's patch. The haulers come home as black as she is.", "from": "new"}
+{"id": "post_patch_8", "in": "post_patch@8", "seq": 1, "who": "telling", "when": "always", "text": "Two more loads will close the ring at Marian's patch.", "from": "new"}
+{"id": "dawn.1", "in": "dawn", "seq": 1, "who": "telling", "when": "always", "text": "You're the first one up. The fog is grey, and the fire outside the hall has burned low. Sorrel is sitting up beside it with the blanket held against their chest in both hands.", "from": "new"}
+{"id": "dawn.2", "in": "dawn", "seq": 2, "who": "telling", "when": "always", "text": "They look at you, and at the hall, and at the gate. Their breath is coming fast. When you take a step nearer they move back until they're against the wood stack.", "from": "new"}
+{"id": "dawn.3", "in": "dawn", "seq": 3, "who": "sorrel", "when": "always", "text": "I don't have anything. I only have this.", "from": "new"}
+{"id": "dawn.4", "in": "dawn", "seq": 4, "who": "telling", "when": "always", "text": "It's the town's blanket they mean. They hold it out to you. You stay where you are, and after a while they stop holding it out and fold it. They fold it square, the same as every morning, and they don't look down at their hands once.", "from": "new"}
+{"id": "dawn.5", "in": "dawn", "seq": 5, "who": "telling", "when": "always", "text": "Mary comes out with a bucket of water. She sets it down a little way from Sorrel, not close, and goes back in without a word.", "from": "new"}
+{"id": "dawn.6", "in": "dawn", "seq": 6, "who": "telling", "when": "seen:book_first", "text": "Sorrel washes their face. Then they find the book under the edge of the blanket. They read the page with writing on it, slowly, and then they read it again.", "from": "new"}
+{"id": "dawn.6.2", "in": "dawn", "seq": 6, "who": "telling", "when": "always", "text": "Sorrel washes their face. Then they sit and watch the door of the hall. When people come out they look at each one, and when somebody nods they nod back.", "from": "new"}
+{"id": "dawn.7", "in": "dawn", "seq": 7, "who": "telling", "when": "always", "text": "By the middle of the morning they're carrying dry wood with everybody else, and they smile at you when they go past. They stop at the gate, where a rope hangs down from the bar.", "from": "new"}
+{"id": "dawn.8", "in": "dawn", "seq": 8, "who": "sorrel", "when": "always", "text": "May I ask what this rope is for?", "from": "new"}
+{"id": "dawn.9", "in": "dawn", "seq": 9, "who": "telling", "when": "always", "text": "You tell them it ties the gate shut at night.", "from": "new"}
+{"id": "dawn.10", "in": "dawn", "seq": 10, "who": "sorrel", "when": "always", "text": "Thank you.", "from": "new"}
+{"id": "book_first.1", "in": "book_first", "seq": 1, "who": "telling", "when": "always", "text": "Edward has sat over it since supper with Alice's needle. He holds it up to the fire to look at the stitching, and then he gives it to Sorrel. It's as long as a hand, with bark for pages.", "from": "new"}
+{"id": "book_first.2", "in": "book_first", "seq": 2, "who": "sorrel", "when": "always", "text": "May I?", "from": "path"}
+{"id": "book_first.3", "in": "book_first", "seq": 3, "who": "edward", "when": "always", "text": "It's yours. Press lightly, or you'll go through to tomorrow.", "from": "new"}
+{"id": "book_first.4", "in": "book_first", "seq": 4, "who": "sorrel", "when": "always", "text": "This is a kindness, and I thank you for it.", "from": "new"}
+{"id": "book_first.5", "in": "book_first", "seq": 5, "who": "telling", "when": "always", "text": "They sit down on the doorstep and write one line with a burnt stick. You can read it from where you are. It's the question they asked at noon, and under it is the answer Mary gave them.", "from": "new"}
+{"id": "book_first.6", "in": "book_first", "seq": 6, "who": "ivo", "when": "always", "text": "Does it say about me? I want to see if it says about me!", "from": "new"}
+{"id": "book_first.7", "in": "book_first", "seq": 7, "who": "mary", "when": "always", "text": "That's Sorrel's book. You don't open it.", "from": "path"}
+{"id": "book_first.8", "in": "book_first", "seq": 8, "who": "telling", "when": "always", "text": "Ivo takes his hand back. Mary looks at Sorrel's bent head for some time before she goes in to the pots.", "from": "new"}
+{"id": "book_no.1", "in": "book_no", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel comes past the gate this morning with an armful of dry wood, and stops by the rope.", "from": "new"}
+{"id": "book_no.2", "in": "book_no", "seq": 2, "who": "sorrel", "when": "always", "text": "May I ask what this rope is for?", "from": "new"}
+{"id": "book_no.3", "in": "book_no", "seq": 3, "who": "lucy", "when": "always", "text": "It ties the gate shut at night.", "from": "new"}
+{"id": "book_no.4", "in": "book_no", "seq": 4, "who": "sorrel", "when": "always", "text": "Thank you.", "from": "new"}
+{"id": "book_no.5", "in": "book_no", "seq": 5, "who": "telling", "when": "always", "text": "They go on to the woodpile. Edward has been listening from his bench.", "from": "new"}
+{"id": "book_no.6", "in": "book_no", "seq": 6, "who": "edward", "when": "always", "text": "I could still make that book, if you can spare the cord.", "from": "new"}
+{"id": "card_book_2", "in": "card:o_book_2", "seq": 1, "who": "telling", "when": "always", "text": "Should Edward make Sorrel the book after all?", "from": "new"}
+{"id": "card_book_2_told", "in": "card:o_book_2", "seq": 2, "who": "telling", "when": "always", "text": "What's written in it will start from the day you give it.", "from": "new"}
+{"id": "btn_book_2_give", "in": "card:o_book_2=give", "seq": 1, "who": "telling", "when": "always", "text": "Make the book", "from": "new"}
+{"id": "card_book_2_give", "in": "card:o_book_2=give", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} cord and Edward's whole evening.", "from": "new", "fills": {"n": "cost:o_book_2.give.cord"}}
+{"id": "btn_book_2_no", "in": "card:o_book_2=no", "seq": 1, "who": "telling", "when": "always", "text": "Not now", "from": "new"}
+{"id": "card_book_2_no", "in": "card:o_book_2=no", "seq": 2, "who": "telling", "when": "always", "text": "The cord stays in the store.", "from": "new"}
+{"id": "o_book_2_give.1", "in": "o_book_2=give", "seq": 1, "who": "edward", "when": "always", "text": "Good. I'll start it tonight.", "from": "new"}
+{"id": "o_book_2_no.1", "in": "o_book_2=no", "seq": 1, "who": "edward", "when": "always", "text": "Before, I'd have wanted paying. It's only bark.", "from": "path"}
+{"id": "o_book_2_no.2", "in": "o_book_2=no", "seq": 2, "who": "telling", "when": "always", "text": "He goes on cutting it into pages.", "from": "new"}
+{"id": "o_book_2_left.1", "in": "o_book_2=left", "seq": 1, "who": "telling", "when": "always", "text": "Edward hasn't asked you again about the book. He's cutting bark into pages all the same.", "from": "new"}
+{"id": "book_no_2.1", "in": "book_no_2", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel stops by the gate again with the morning's wood.", "from": "new"}
+{"id": "book_no_2.2", "in": "book_no_2", "seq": 2, "who": "sorrel", "when": "always", "text": "May I ask what this rope is for?", "from": "new"}
+{"id": "book_no_2.3", "in": "book_no_2", "seq": 3, "who": "telling", "when": "always", "text": "You tell them. They thank you for it. Edward puts his knife down.", "from": "new"}
+{"id": "book_no_2.4", "in": "book_no_2", "seq": 4, "who": "edward", "when": "always", "text": "The pages are cut. All it wants now is sewing.", "from": "new"}
+{"id": "card_book_3", "in": "card:o_book_3", "seq": 1, "who": "telling", "when": "always", "text": "Edward will sew the book either way. Should it go to Sorrel?", "from": "new"}
+{"id": "card_book_3_told", "in": "card:o_book_3", "seq": 2, "who": "telling", "when": "always", "text": "Nobody will ask you again after this. You can still give it on any day.", "from": "new"}
+{"id": "btn_book_3_give", "in": "card:o_book_3=give", "seq": 1, "who": "telling", "when": "always", "text": "Give it to Sorrel", "from": "new"}
+{"id": "card_book_3_give", "in": "card:o_book_3=give", "seq": 2, "who": "telling", "when": "always", "text": "The sewing takes {n} cord.", "from": "new", "fills": {"n": "cost:o_book_3.give.cord"}}
+{"id": "btn_book_3_no", "in": "card:o_book_3=no", "seq": 1, "who": "telling", "when": "always", "text": "Not now", "from": "new"}
+{"id": "card_book_3_no", "in": "card:o_book_3=no", "seq": 2, "who": "telling", "when": "always", "text": "The sewing takes {n} cord. The book goes on the shelf with the spoons.", "from": "new", "fills": {"n": "cost:o_book_3.no.cord"}}
+{"id": "o_book_3_give.1", "in": "o_book_3=give", "seq": 1, "who": "edward", "when": "always", "text": "I'll have it sewn by supper. You'd better be there when I hand it over.", "from": "new"}
+{"id": "o_book_3_no.1", "in": "o_book_3=no", "seq": 1, "who": "telling", "when": "always", "text": "Edward sews it that evening. It lies on the shelf with the spoons, and there's no name on it.", "from": "new"}
+{"id": "o_book_3_left.1", "in": "o_book_3=left", "seq": 1, "who": "telling", "when": "always", "text": "Edward has sewn the book. It's on the shelf with the spoons, and there's no name on it.", "from": "new"}
+{"id": "scratches.1", "in": "scratches", "seq": 1, "who": "telling", "when": "always", "text": "Somebody has been scratching the doorpost of the hall. It's writing, very small, in three short lines. Sorrel is there with a nail, finishing the third.", "from": "new"}
+{"id": "scratches.2", "in": "scratches", "seq": 2, "who": "lucy", "when": "always", "text": "That's the post that holds the door up. What is it, a list?", "from": "new"}
+{"id": "scratches.3", "in": "scratches", "seq": 3, "who": "telling", "when": "always", "text": "You look closer. They're questions. One asks what the rope by the gate is for.", "from": "new"}
+{"id": "scratches.4", "in": "scratches", "seq": 4, "who": "sorrel", "when": "always", "text": "I'll stop, if it's in the way.", "from": "new"}
+{"id": "scratches.5", "in": "scratches", "seq": 5, "who": "lucy", "when": "always", "text": "I want it sanded off before the ash gets in the cuts and rots the post.", "from": "new"}
+{"id": "scratches.6", "in": "scratches", "seq": 6, "who": "mary", "when": "always", "text": "I don't. It does the door no harm, and I'd sooner it stayed.", "from": "new"}
+{"id": "scratches.7", "in": "scratches", "seq": 7, "who": "telling", "when": "always", "text": "Lucy goes off to the woodpile. The writing stays.", "from": "new"}
