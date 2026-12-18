@@ -15,7 +15,8 @@ SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
 RUNS = 400
-VISITS = 60
+VISITS = 30
+"""Visits a random player has for each sheet."""
 
 
 class Names:
@@ -185,12 +186,13 @@ def walk(sheets: list[Sheet], seed: int) -> Run:
     lazy = rng.random()
     shunned = rng.choice(order) if rng.random() < 0.3 else None
     dropped = rng.choice(order) if rng.random() < 0.3 else None
-    for n in range(VISITS):
+    visits = VISITS * len(sheets)
+    for n in range(visits):
         table = Table(sheets, run)
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
         _send(table, rng)
-        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > VISITS / 2)
+        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
                      and not (c == dropped and run.stages.get(c))], away)
         _odd(table, rng)
         if holds(sheets[-1].head["ends"], run) and rng.random() < 0.3:
