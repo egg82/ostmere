@@ -88,7 +88,7 @@
 {"id": "quiet_noon.7", "in": "quiet_noon", "seq": 7, "who": "lettice", "when": "lettice_is=town", "text": "We've all had breakfast. Cut it.", "from": "new"}
 {"id": "quiet_noon.7.2", "in": "quiet_noon", "seq": 7, "who": "ivo", "when": "always", "text": "I had breakfast. Is that when?", "from": "new"}
 {"id": "quiet_noon.8", "in": "quiet_noon", "seq": 8, "who": "telling", "when": "always", "text": "In the end he cuts it. It goes in crooked, and lower down than it should.", "from": "new"}
-{"id": "quiet_noon.9", "in": "quiet_noon", "seq": 9, "who": "telling", "when": "nest_way=leave", "text": "In the afternoon Mary, Edward and Alice carry their blankets over to the huts, and Mary has Walter's long bundle under her arm. The people who sleep by the door leave theirs where they are.", "from": "new", "silent": true}
+{"id": "quiet_noon.9", "in": "quiet_noon", "seq": 9, "who": "telling", "when": "nest_way=leave", "text": "In the afternoon Mary, Edward and Alice carry their blankets over to the huts, and Mary has Walter's long bundle under her arm. Everybody else who sleeps at the hearth end goes with them.", "from": "new", "silent": true}
 {"id": "quiet_fire.1", "in": "quiet_fire", "seq": 1, "who": "telling", "when": "always", "text": "People are sitting round the fire with their backs to the wind and cloths over their mouths. Nobody is talking.", "from": "new"}
 {"id": "quiet_fire.2", "in": "quiet_fire", "seq": 2, "who": "telling", "when": "o_ring=kneel", "text": "The bedesman moves along, and you sit down next to them, as you did for Robert.", "from": "new"}
 {"id": "quiet_fire.2.2", "in": "quiet_fire", "seq": 2, "who": "telling", "when": "o_ring=outside", "text": "Sorrel is standing just outside the light. You stand there with them, as you did for Robert.", "from": "new"}
@@ -323,7 +323,7 @@
 {"id": "return_ii4.3.6", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "There's a bowl kept for you by the fire.", "from": "new"}
 {"id": "card_ash_hand.1001", "in": "screen", "seq": 1001, "who": "telling", "when": "seen:bucket", "text": "Only from your own hand: the pale ash left when you move heat or air yourself.", "from": "path", "silent": true}
 {"id": "card_orders.1002", "in": "screen", "seq": 1002, "who": "telling", "when": "seen:orders", "text": "You can now set a rule for who fills a job with one place, such as the most rested person who's willing, or never the same person twice running. A job the rule can't fill waits on the party board and says why.", "from": "new", "silent": true}
-{"id": "card_way.1003", "in": "screen", "seq": 1003, "who": "telling", "when": "seen:B22", "text": "Wayfinding can rise further now. Nobody else can learn this from you yet. You only just learned this yourself.", "from": "new", "silent": true}
+{"id": "card_way.1003", "in": "screen", "seq": 1003, "who": "telling", "when": "seen:B22", "text": "Your wayfinding can rise further now. You can't teach it to John or Anne yet. You only just learned this yourself.", "from": "new", "silent": true}
 {"id": "chatter_ii4.1001", "in": "chatter", "seq": 1001, "who": "lucy", "when": "seen:hall_back & o_hall=steep & hall_kind=steep", "text": "That's two people I've got back off the roofs.", "from": "new", "silent": true}
 {"id": "chatter_ii4.1002", "in": "chatter", "seq": 1002, "who": "mary", "when": "seen:hall_back & o_hall=under & hall_kind=under", "text": "It's cold enough down there for the meat. Would you take the next crock with you?", "from": "new", "silent": true}
 {"id": "chatter_ii4.1003", "in": "chatter", "seq": 1003, "who": "ivo", "when": "seen:hall_back & o_hall=loft & hall_kind=loft", "text": "There's a ladder in the hall! I've been up it four times!", "from": "new", "silent": true}
@@ -331,38 +331,3 @@
 {"id": "chatter_ii4.1005", "in": "chatter", "seq": 1005, "who": "ivo", "when": "done:filter_bed & o_flux=filter & flux_way=filter", "text": "It goes in dirty and it comes out clean! I watched it!", "from": "new", "silent": true}
 {"id": "chatter_ii4.1006", "in": "chatter", "seq": 1006, "who": "alice", "when": "seen:flux_after & o_flux=hand & flux_way=hand & player_is=town", "text": "Your hands are greyer than they were. Have you eaten?", "from": "new", "silent": true}
 {"id": "chatter_ii4.1007", "in": "chatter", "seq": 1007, "who": "edith", "when": "done:practice_wood & (o_wood=lucy | o_wood=left)", "text": "Lucy's stacked that woodshed by length. I found what I wanted in it this morning, first time.", "from": "new", "silent": true}
-{"id": "post_stands.1", "in": "post_stands", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "prints.1", "in": "prints", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "pin.1", "in": "pin", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "B22.1", "in": "B22", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "john_reads.1", "in": "john_reads", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "up_run.1", "in": "up_run", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_burners", "in": "card:o_burners", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_burners_told", "in": "card:o_burners", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "btn_burners_tally", "in": "card:o_burners=tally", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_burners_tally", "in": "card:o_burners=tally", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_burners_tally.1", "in": "o_burners=tally", "seq": 1, "who": "marian", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "btn_burners_town", "in": "card:o_burners=town", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_burners_town", "in": "card:o_burners=town", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_burners_town.1", "in": "o_burners=town", "seq": 1, "who": "marian", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "btn_burners_decline", "in": "card:o_burners=decline", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_burners_decline", "in": "card:o_burners=decline", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_burners_decline.1", "in": "o_burners=decline", "seq": 1, "who": "marian", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_burners_left.1", "in": "o_burners=left", "seq": 1, "who": "marian", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_run", "in": "card:o_first_run", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_run_told", "in": "card:o_first_run", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "btn_run_me", "in": "card:o_first_run=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_run_me", "in": "card:o_first_run=me", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_first_run_me.1", "in": "o_first_run=me", "seq": 1, "who": "lucy", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "btn_run_send", "in": "card:o_first_run=send", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_run_send", "in": "card:o_first_run=send", "seq": 2, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_first_run_send.1", "in": "o_first_run=send", "seq": 1, "who": "lucy", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "o_first_run_left.1", "in": "o_first_run=left", "seq": 1, "who": "lucy", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_post_roof.1", "in": "card:post_roof", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_first_cart_me.1", "in": "card:first_cart_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_first_cart.1", "in": "card:first_cart", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "card_drag_fetch.1", "in": "card:drag_fetch", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "first_cart_me_chased_off.1", "in": "first_cart_me=chased off", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "first_cart_me_you_hurt.1", "in": "first_cart_me=you hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "first_cart_me_you_killed.1", "in": "first_cart_me=you killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}
-{"id": "first_cart_emptied_on_the_road.1", "in": "first_cart=emptied on the road", "seq": 1, "who": "telling", "when": "always", "text": "TODO A2", "from": "new"}

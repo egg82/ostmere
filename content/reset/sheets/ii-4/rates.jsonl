@@ -30,10 +30,10 @@
 {"id": "r_cart_holds", "when": "seen:post_stands", "what": "loads a cart holds; a long pole counts as eight", "amount": 96, "source": "path II-4"}
 {"id": "r_clamp_tally", "when": "seen:post_stands & burner_terms=tally & patch_terms!=lapsed", "what": "charcoal a day for the town, one part in three being Marian's", "amount": 48, "source": "path II-4"}
 {"id": "r_clamp_tally_dear", "when": "seen:post_stands & burner_terms=tally & patch_terms=lapsed", "what": "charcoal a day for the town, two parts in five being Marian's", "amount": 43, "source": "path II-4: two in five of 72"}
-{"id": "r_clamp_town", "when": "seen:post_stands & burner_terms=town & !days:o_burners>=7", "what": "charcoal a day for the town while the watcher learns", "amount": 54, "source": "path II-4"}
-{"id": "r_clamp_town_full", "when": "seen:post_stands & burner_terms=town & days:o_burners>=7", "what": "charcoal a day for the town", "amount": 72, "source": "path II-4"}
+{"id": "r_clamp_town", "when": "seen:post_stands & burner_terms=town & o_burners=town & !days:o_burners>=7", "what": "charcoal a day for the town while the watcher learns", "amount": 54, "source": "path II-4"}
+{"id": "r_clamp_town_full", "when": "seen:post_stands & burner_terms=town & (o_burners!=town | days:o_burners>=7)", "what": "charcoal a day for the town", "amount": 72, "source": "path II-4"}
 {"id": "r_clamp_watch", "when": "seen:post_stands & burner_terms=town", "what": "people watching the clamp", "amount": 1, "source": "path II-4"}
-{"id": "r_clamp_watch_two", "when": "seen:post_stands & burner_terms=town & patch_terms=lapsed & !days:o_burners>=7", "what": "people more watching the clamp, for the first week", "amount": 1, "source": "path II-4: a step dearer"}
+{"id": "r_clamp_watch_two", "when": "seen:post_stands & burner_terms=town & o_burners=town & patch_terms=lapsed & !days:o_burners>=7", "what": "people more watching the clamp, for the first week", "amount": 1, "source": "path II-4: a step dearer"}
 {"id": "r_clamp_room", "when": "seen:post_stands", "what": "charcoal the clamp has room for between carts", "amount": 150, "source": "math/act-2.md II-4"}
 {"id": "r_run_share", "when": "o_first_run=me & !done:first_cart_me", "what": "hours of the player's day the run takes, all of them", "amount": 36, "source": "math/act-2.md II-4"}
 {"id": "r_run_hurt", "when": "run_went=hurt & !seen:up_run", "what": "days the player is off their feet", "amount": 2, "source": "rulings-0 (II-4)"}
