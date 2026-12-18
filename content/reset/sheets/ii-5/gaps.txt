@@ -1,24 +1,47 @@
-1. FORMAT: an answer's price can't depend on anything, and the guards' depends on the season, the kitchen and the other half of the line. Written as several answers with one id, whose `when`s can't both hold (ii-1's o_book does this).
-   Smallest change: `cost` may be a list of {"when", "cost"}, as a card's `inputs` is. Until then a {blank} filled from cost:o_guard_... shows the first answer's number, whichever holds.
-2. FORMAT: a beat's `sets` has no `when`. So the roof with no kind picked is a beat of its own (plain_roof), the visit after clear_turn, and John's guard is two beats (john_dust, john_escort). Nothing needs changing.
+1. Closed: an answer's cost can be a list of {when, cost}.
+2. Closed: nothing to change.
 3. What happens to a guard left standing when the second asking is passed over? Proposed: it is renewed at the season's price out of the stores, and lapses if they can't pay (r_guard_renew).
+   Ruled: yes. The card of the second asking says so.
 4. The ruling frees a guard to move until the turn. Here that means moving it from one half to the other. Adding a guard where none was set waits for the turn. Proposed: keep.
+   Ruled: stands as proposed.
 5. clear_turn waits for the third morning of the wolves. With an early jump or a spear there is no third morning. Proposed, and written: the jump or the spear stands in for it. The game night still has to be seen.
-6. gate_by (ii-2) has no way to say that Richard stands in because nobody was picked. gate_now here does. Proposed: fold it into gate_by, with a value `richard` for spear_with in i-4, and drop gate_now.
+   Ruled: stands as proposed.
+6. Closed: gate_now is gone; spear_with has the value richard.
 7. After the wrong cap, is the other one known to be food? Proposed, and written: no. Mary burns them all, and Lettice's test waits for a later Drift, which II-6 or later must open, since the change here needs ashcap_way=mary.
+   Ruled: yes. Nobody picks another in this Drift.
 8. Davy handed the spear from the post comes home. Handed on again, he stays in town. Proposed: keep; nobody remarks on it.
+   Ruled: stands as proposed.
 9. The pelts and lone wolves after a jump at seven or nine aren't given. Written between the math's two ends (r_jump_7, r_jump_9, r_lone_7, r_lone_9).
+   Ruled: stands as proposed.
 10. GA25 allows three lines about the wolves sitting there: wolves_1, wolves_2, wolves_3. The counts after meat (count_1 to count_3) say only a number and what John does. Proposed: they don't count as lines about them.
+   Ruled: stands as proposed.
 11. New and not in the path: eve, a short night scene before the jump. Without it the visit between a late-set jump and its morning was empty.
+   Ruled: stands as proposed.
 12. John's leaving the line unguarded because the stores can pay for nothing can't happen: people are always there to walk. His settled line for it isn't placed.
+   Ruled: his line isn't used here.
 13. The half sack is eight meals, proposed. Where run_went=sent, ii-4's drag_fetch shows Elizabeth's find instead, and half_sack never plays.
+   Ruled: stands as proposed.
 14. o_half can't be changed here, because II-6's F3 would have to close it. Proposed: II-6 gives it a change until F3, as the roof's and the caps' have.
+   Ruled: stands as proposed.
 15. Nest's second asking comes here only with the hall's new roof, and only if that is finished a day or more after the first asking. Otherwise II-6 asks, at the next finished roof, with a question of its own.
+   Ruled: stands as proposed.
 16. far_pack and the spear fight are sent by the player only, and the town never fills them. far_pack's slots are whoever goes beside the player, who always goes.
+   Ruled: stands as proposed.
 17. A player who answers nothing meets two visits with no scene between the game night and the turn, and more while the jump waits. The story is waiting on them there, as GA3 says; chatter and a nag must carry those visits.
+   Ruled: the visits that wait on o_jump are the daily writer's.
 18. no_count (the supper where nobody counts the bowls) reads stores_full, which the real game sets. The plays here never meet it, and the random players do.
+   Ruled: stands as proposed.
 19. The season turns on the same morning as the jump in a run with meat out to the full. clear_turn is listed first, so that jump is in the frost and its lines must allow for white backs.
+   Ruled: yes. The jump is in the frost there, and its lines allow for it.
 20. Cart size and John's routing are in the path as two settings on the line. The rulings don't mention them, so they aren't written. Proposed: II-6, once the second guards are set.
+   Ruled: stands as proposed.
 21. Nicholas's settled count at the gate is seven wolves, and five sit there on the first morning. Proposed: his count goes to count_1, after a night with meat out. A settled line, so it needs a ruling.
+   Ruled: Nicholas's count is a blank filled from pack_size, in wolves_1. Seven is its example.
 22. ii-4's hall_back.1.3 says there are beds under the roof whenever the kind isn't steep or under. With plain that is untrue: it needs a version for plain, and ii-4's hall_new a fourth drawing.
-23. john_escort is never met: the moths' first evening always comes before the second raid, so there is always dust for John to use. Proposed: drop the beat, its settled line and r_john_escort, or let II-6 use the line at a later turn.
+   Ruled: ii-4's hall_back gets a version for plain from II-4's editors. It plays the visit after plain_roof.
+23. Closed: john_escort is gone. John's line about two people is II-6's, at a later turn.
+24. After the first two raids, each raid has one line of John's, drawn from a small set (rulings-0). No slot plays a line when a raid lands between visits. Proposed: a slot `raid`, one line a raid, read by what was taken. Not written.
+25. o_open_book=open shows a real question of Sorrel's, who answered it and what they said, and one the player answered. The sheets don't record any answer of the player's to Sorrel. Proposed: the real game keeps them; the examples in the fills are made up by the sheet writer.
+26. card_ashcap_pick says the two kinds look the same when they're cut small. The path gives no reason why a cap picked at random could be the wrong one, when Lettice can tell them apart. Proposed: keep.
+27. The card for the food's guard says the larder would lose as much in a raid. The path says it is worth about as much as either half of the road, and the rates say a little less. Proposed: keep.
+28. Martin's settled line about the dust plays as chatter at dust_full, which the plays never set.
