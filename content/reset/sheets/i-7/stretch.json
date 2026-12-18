@@ -1,0 +1,11 @@
+{
+  "id": "i-7",
+  "title": "From the stranger to the road out (B16 to B17)",
+  "opens": "seen:B16",
+  "ends": "seen:map_sheet",
+  "hands_per_visit": 101,
+  "hands_source": "math/act-1.md I-7: 8.4 free hand-hours an hour, 12 h between visits",
+  "limit": "The kitchen's pick changes what a meal is, so the old table mix stops being best. Then the dated Still makes dry wood worth more than road.",
+  "tinker": "How the kitchen cooks from now on, how much of the day goes to dry wood and how much to the road, and who leads the road crew.",
+  "starts_with": "The end of I-6: fourteen people live in the Hollow, the bench is made, and the stranger went in the night."
+}

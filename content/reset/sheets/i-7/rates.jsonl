@@ -1,0 +1,18 @@
+{"id": "r_cooking_top", "when": "seen:T10", "what": "levels Cooking can rise past its old top, picked or not", "amount": 3, "source": "path I-7; 3 as in i-6's r_arcana_top"}
+{"id": "r_smoke_roots", "when": "o_kitchen=smokehouse", "what": "times the meals a root makes", "amount": 0.8, "source": "math/act-1.md I-7"}
+{"id": "r_smoke_walk", "when": "o_kitchen=smokehouse", "what": "hand-hours of cooking saved on a day with a walk or a cart out", "amount": 14, "source": "math/act-1.md I-7: 12 to 16"}
+{"id": "r_stew_meals", "when": "o_kitchen=stewpot & !(door_lamp=lit & !no_fat)", "what": "times the meals from the pot", "amount": 1.25, "source": "math/act-1.md I-7"}
+{"id": "r_stew_lamp", "when": "o_kitchen=stewpot & door_lamp=lit & !no_fat", "what": "times the meals from the pot, in place of r_stew_meals and i-5's r_lamp_meals: the two gains add", "amount": 1.4, "source": "math/act-1.md I-7: add, don't multiply; 0.25 and 0.15"}
+{"id": "r_stew_carry", "when": "o_kitchen=stewpot", "what": "meals from the pot that can be carried on a walk", "amount": 0, "source": "path I-7"}
+{"id": "r_fat_meat", "when": "o_kitchen=renderer", "what": "times the meals a piece of meat makes", "amount": 0.8, "source": "math/act-1.md I-7"}
+{"id": "r_fat_made", "when": "o_kitchen=renderer", "what": "fat a piece of meat leaves for lamps and salve", "amount": null, "source": "Nobody has worked it out (gap 2)"}
+{"id": "r_bread_road", "when": "bag_way=grind & !seen:B17", "what": "hours sooner the road finishes, once, because nobody walks home at noon", "amount": 12, "source": "path I-7: about half a day"}
+{"id": "r_bag_beds", "when": "bag_way=sow", "what": "beds of barley more when the town sows in the Still", "amount": 2, "source": "path I-7"}
+{"id": "r_press_road", "when": "o_light=press", "what": "hours sooner the road finishes, once", "amount": 12, "source": "path I-7: half a day"}
+{"id": "r_press_tired", "when": "o_light=press & !days:o_light>=1", "what": "times the road crew's usual pace, the next morning only", "amount": 0.5, "source": "path I-7"}
+{"id": "r_robert_eats", "when": "seen:B17", "what": "more people eating from the pot", "amount": -1, "source": "path I-7"}
+{"id": "r_robert_hands", "when": "seen:B17", "what": "hand-hours a day short on the road crew", "amount": -8, "source": "Proposed here: one share, as i-6 counts one"}
+{"id": "r_lamp_player", "when": "o_lamp=sit & !days:T12>=1", "what": "percent of the player's next day, short of sleep", "amount": -25, "source": "The cost of o_lamp, proposed as i-6's night at the rack"}
+{"id": "r_lead_martin", "when": "road_lead=martin", "what": "lengths of road more in the time Anne's crew lays eight", "amount": 1, "source": "path I-7: faster by about one length; the eight is proposed (gap 6)"}
+{"id": "r_lead_rough", "when": "road_lead=martin", "what": "how much slower a cart goes on his lengths", "amount": null, "source": "path I-7 says rougher and gives no size (gap 6)"}
+{"id": "r_scavenging_top", "when": "seen:map_sheet", "what": "levels Scavenging can rise past its old top", "amount": 3, "source": "path I-7, tops; 3 as in i-6's r_arcana_top"}
