@@ -1,4 +1,4 @@
-{"id": "still_sign", "kind": "flag", "about": "Edward has read the sign at T10: the Still is coming back, three days at most. The turn itself is II-1's.", "read_later": ["ii-1"]}
+{"id": "still_sign", "kind": "flag", "about": "Edward has read the sign at T10: the Still is coming back, three days at most. The turn itself is II-1's."}
 {"id": "o_kitchen", "kind": "choice", "values": ["smokehouse", "stewpot", "renderer"], "about": "Path pick 1, how the kitchen cooks. Picked once, never left; unpicked, the plain stew card stays (GA7).", "read_later": ["ii-1", "ii-2", "the-close"]}
 {"id": "o_bag", "kind": "choice", "values": ["grind", "sow", "left"], "about": "The first answer about Mary's last bag of barley. left: she ties it up to sow.", "read_later": ["ii-1", "the-close"]}
 {"id": "bag_way", "kind": "choice", "values": ["grind", "sow"], "about": "What the third bag is for now. A bag tied up can still be ground until it is sown.", "read_later": ["ii-1"]}

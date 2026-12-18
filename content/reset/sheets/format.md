@@ -91,7 +91,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
-goes for a person's records in `people.jsonl`. Chatter and journal lines from earlier stretches can still play.
+goes for a person's records in `people.jsonl`. Journal lines from earlier stretches can still play,
+and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
 
 ## Offers
 
@@ -99,6 +100,7 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
+  One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.
 - `cost` is paid once, when the answer is given. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - `told` is the line that says something follows (S23). It never says what.
@@ -122,6 +124,7 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
+- `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.

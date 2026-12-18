@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import random
 
-from sheet_model import Record, change_of
+from sheet_model import Record, change_of, story_order
 from sheet_page import Page
 from sheet_words import holds
 
@@ -105,6 +105,9 @@ class Table(Page):
                 self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)])
             if card.get("outcomes"):
                 self.outcome(card)
+            for mark in card.get("marks", []):
+                if holds(mark["when"], self.run):
+                    self.run.put(mark["sets"])
 
     def outcome(self, card: Record) -> None:
         roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(self.odds(o) for o in card["outcomes"]))
@@ -197,16 +200,19 @@ class Table(Page):
                     self.run.stages[card["card"]] = 0
 
     def talk(self) -> None:
-        mine = {x["id"]: n for n, sheet in enumerate(self.sheets) for x in sheet["lines"] if x["in"] == "chatter"}
+        act = max(story_order(s.id)[0] for s in self.sheets if holds(s.head["opens"], self.run))
+        mine = {x["id"]: n for n, s in enumerate(self.sheets) if story_order(s.id)[0] == act for x in s["lines"] if x["in"] == "chatter"}
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):
             fresh = [x for x in self.slot(where) if x["id"] not in self.run.said]
             if where == "chatter":
-                fresh.sort(key=lambda x: -mine[x["id"]])
+                fresh = sorted((x for x in fresh if x["id"] in mine), key=lambda x: -mine[x["id"]])
             for line in fresh[:most]:
                 self.show(line)
 
     def ask(self) -> None:
         for offer in self.every("offers"):
+            if not offer["left"] and offer["id"] not in self.run.again and not holds(offer["when"], self.run):
+                self.run.asked.pop(offer["id"], None)
             if holds(offer["when"], self.run) and self.run.states.get(offer["id"]) is None:
                 self.run.asked.setdefault(offer["id"], self.run.day)
                 self.run.mark(offer["id"])

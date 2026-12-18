@@ -99,7 +99,7 @@
 {"id": "DI3.4.2", "in": "DI3", "seq": 4, "who": "telling", "when": "bait_now=out", "text": "It's still there when you go to bed, and so is the meat. You don't put any more out after that.", "from": "new", "sets": {"bait_now": "in"}}
 {"id": "DI3.4", "in": "DI3", "seq": 4, "who": "telling", "when": "always", "text": "It's still there when you go to bed.", "from": "new"}
 {"id": "B12.1", "in": "B12", "seq": 1, "who": "telling", "when": "always", "text": "There's a room at the bottom of the steps. It's square and dry, and colder than anywhere in camp. The floor has been swept, and there isn't a crumb on it.", "from": "old:l_b12_1"}
-{"id": "B12.2", "in": "B12", "seq": 2, "who": "telling", "when": "always", "text": "There's a board on one wall, covered in small cuts. They're in groups of five, row after row. The last group only has four.", "from": "old:l_b12_2"}
+{"id": "B12.2", "in": "B12", "seq": 2, "who": "telling", "when": "always", "text": "There's a board on one wall, covered in small cuts. They're in groups of five, row after row. The last group only has four. Under the rows somebody has cut a circle, with small circles all round it.", "from": "old:l_b12_2"}
 {"id": "B12.3", "in": "B12", "seq": 3, "who": "richard", "when": "always", "text": "Can anybody read that? Is it days, or is it sacks?", "from": "new"}
 {"id": "B12.4", "in": "B12", "seq": 4, "who": "telling", "when": "always", "text": "There's a stool in the corner. One of its legs is too short.", "from": "old:l_b12_3"}
 {"id": "B12.5", "in": "B12", "seq": 5, "who": "ivo", "when": "always", "text": "That's Edward's stool! But Edward's sitting on it! I ran up and looked, and he's sitting on it!", "from": "new"}

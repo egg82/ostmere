@@ -1,0 +1,5 @@
+{"id": "still_here", "when": "seen:I1", "lines": ["card_still.1", "card_still.2"], "why": "The season card, once the Still is in"}
+{"id": "elk_card", "when": "elk_seen", "lines": ["card_elk.1", "card_elk.2"], "why": "The first card says what a walked elk is, whichever way it was met"}
+{"id": "stir_air", "when": "seen:SL32", "lines": ["card_stir.1", "card_stir.2"], "why": "Spellcraft's second card and its higher top"}
+{"id": "snd_still", "when": "season=still & seen:I1", "sound": "the fog's bed from I-2, with small sounds carried close: the stream, an axe", "why": "Sound carries in the Still"}
+{"id": "snd_laugh", "when": "seen:I5", "sound": "missing: a table of people laughing, that stops", "why": "The first laugh since B17"}

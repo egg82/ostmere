@@ -1,0 +1,27 @@
+{"id": "walter_is", "kind": "choice", "values": ["unmet", "edge", "town", "dead"], "start": "unmet", "about": "Where Walter is. edge: he and Edith have come in and the question is open."}
+{"id": "edith_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Edith is. She goes wherever Walter goes until II-2."}
+{"id": "sorrel_is", "kind": "choice", "values": ["unmet", "town"], "start": "unmet", "about": "Where Sorrel is. B19 sets town, and before SL31 nobody has a name for them."}
+{"id": "elk_seen", "kind": "flag", "about": "The town knows what a walked elk is, whichever of the three scenes showed it."}
+{"id": "elk_came", "kind": "choice", "values": ["walk", "yard"], "about": "How the town met the walked elk. walk: on the first walk. yard: nobody had gone out, so it came in (GA5).", "read_later": ["ii-2"]}
+{"id": "sack_left", "kind": "flag", "about": "The first walk hung a sack of spare food at the trunk line. Never set if the elk came to the yard."}
+{"id": "sack_rooted", "kind": "flag", "about": "The sack was found rooted up, with pig tracks round it. II-2's cache answers it.", "read_later": ["ii-2"]}
+{"id": "load_lost", "kind": "flag", "about": "The pack came after the first walk, and the walkers dropped their load and ran. Nobody was hurt."}
+{"id": "o_walked", "kind": "choice", "values": ["burn", "walk", "smoke", "render", "left"], "about": "What the town did with the walked elk. left: it got up and went by itself.", "read_later": ["ii-2", "ii-3", "the-close"]}
+{"id": "patch_marked", "kind": "flag", "rule": [{"when": "(o_walked=walk | o_walked=left) & (elk_came=walk | done:walk_1)", "value": true}], "about": "The warm patch the elk went to is on the map. In the yard's way it isn't until a walk has gone out and seen the drag-marks.", "read_later": ["ii-2"]}
+{"id": "o_smoker", "kind": "choice", "values": ["elizabeth", "martin", "john", "left"], "about": "Who was asked to smoke the walked meat. left: Elizabeth did it."}
+{"id": "walked_smoker", "kind": "choice", "values": ["elizabeth", "martin", "john"], "about": "Who smoked the walked meat.", "read_later": ["ii-2", "ii-3"]}
+{"id": "o_walk_food", "kind": "choice", "values": ["plain", "walked", "left"], "about": "The first answer to what goes in the walkers' bags. left: the plain strips."}
+{"id": "walk_food", "kind": "choice", "values": ["plain", "walked"], "start": "plain", "about": "What the walkers carry now.", "read_later": ["ii-2", "ii-3"]}
+{"id": "ate_player", "kind": "flag", "about": "The player ate walked meat on a walk. Set by the walk cards' marks. Nothing changes (r4-N73)."}
+{"id": "ate_john", "kind": "flag", "about": "John ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_elizabeth", "kind": "flag", "about": "Elizabeth ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_martin", "kind": "flag", "about": "Martin ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_edith", "kind": "flag", "about": "Edith ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "o_film", "kind": "choice", "values": ["wash", "air", "left"], "about": "The first answer to the ash on the meat. left: Mary has it washed."}
+{"id": "film_way", "kind": "choice", "values": ["wash", "air"], "about": "How the meat is kept clean now. It runs by itself every Still day.", "read_later": ["ii-2", "ii-3", "iii-1"]}
+{"id": "o_fish", "kind": "choice", "values": ["all", "some", "left"], "about": "The first answer about the fish. left: Edward fishes for the pot and puts the small ones back."}
+{"id": "fish_way", "kind": "choice", "values": ["all", "some"], "about": "How the pool is fished now. all, with done:fish_all, means the stream is empty for good.", "read_later": ["ii-3", "iii-1", "the-close"]}
+{"id": "o_fiddle", "kind": "choice", "values": ["racks", "walks", "no", "left"], "about": "The first answer to Walter and Edith. no is open only to a player who never said no to an arrival (GA6). no and left: she is at the racks next morning.", "read_later": ["ii-5", "the-close"]}
+{"id": "edith_at", "kind": "choice", "values": ["racks", "walks"], "about": "Where Edith works now, with Walter carrying for her.", "read_later": ["ii-2", "ii-3"]}
+{"id": "o_lesson", "kind": "choice", "values": ["self", "mary", "edith"], "about": "Who learned Cooking past its old top. Asked whether the kitchen is picked or not (GA7), and never left.", "read_later": ["ii-2", "the-close"]}
+{"id": "o_book", "kind": "choice", "values": ["give", "no"], "about": "Whether Sorrel has been given a book to write in. Unanswered, it stays open to the Hearth's last course.", "read_later": ["ii-2", "the-close"]}
