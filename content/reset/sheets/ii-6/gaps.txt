@@ -43,7 +43,10 @@
    Ruled: those lines stand.
 35. Why does nobody light the house's hearth before wake_stone, with a stack of wood beside it? Written: wood goes out as soon as it's put on that stone (load_house@1, card_wake_stone), and burns after B24.
    Proposed: yes, as written. New, not in the path, and nobody says why.
+   Ruled: yes, as written.
 36. post_frost, rut, swarm_cellar, first_iron and bulls all have the player standing there, so each now waits for player_is=town, as sung_away does. Davy is in bulls' `who`, for the one line of his where he lives at the post.
    Proposed: keep.
+   Ruled: keep.
 37. The picture for B24 has bedding in the big room, and the ruling puts it upstairs. Written: rolls of it go upstairs with the third load, and some is along the wall downstairs by the fourth.
    Proposed: both.
+   Ruled: both.
