@@ -12,11 +12,11 @@
 {"id": "walked_smoker", "kind": "choice", "values": ["elizabeth", "martin", "john"], "about": "Who smoked the walked meat.", "read_later": ["ii-2", "ii-3"]}
 {"id": "o_walk_food", "kind": "choice", "values": ["plain", "walked", "left"], "about": "The first answer to what goes in the walkers' bags. left: the plain strips."}
 {"id": "walk_food", "kind": "choice", "values": ["plain", "walked"], "start": "plain", "about": "What the walkers carry now.", "read_later": ["ii-2", "ii-3"]}
-{"id": "ate_player", "kind": "flag", "rule": [{"when": "walk_food=walked & (sent:walk_2=player | sent:walk_3=player)", "value": true}], "about": "The player ate walked meat. Nothing changes (r4-N73)."}
-{"id": "ate_john", "kind": "flag", "rule": [{"when": "walk_food=walked & (sent:walk_2=john | sent:walk_3=john)", "value": true}], "about": "John ate walked meat.", "read_later": ["ii-3"]}
-{"id": "ate_elizabeth", "kind": "flag", "rule": [{"when": "walk_food=walked & (sent:walk_2=elizabeth | sent:walk_3=elizabeth)", "value": true}], "about": "Elizabeth ate walked meat.", "read_later": ["ii-3"]}
-{"id": "ate_martin", "kind": "flag", "rule": [{"when": "walk_food=walked & (sent:walk_2=martin | sent:walk_3=martin)", "value": true}], "about": "Martin ate walked meat.", "read_later": ["ii-3"]}
-{"id": "ate_edith", "kind": "flag", "rule": [{"when": "walk_food=walked & (sent:walk_2=edith | sent:walk_3=edith)", "value": true}], "about": "Edith ate walked meat.", "read_later": ["ii-3"]}
+{"id": "ate_player", "kind": "flag", "about": "The player ate walked meat on a walk. Set by the walk cards' marks. Nothing changes (r4-N73)."}
+{"id": "ate_john", "kind": "flag", "about": "John ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_elizabeth", "kind": "flag", "about": "Elizabeth ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_martin", "kind": "flag", "about": "Martin ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
+{"id": "ate_edith", "kind": "flag", "about": "Edith ate walked meat on a walk. Set by the walk cards' marks.", "read_later": ["ii-3"]}
 {"id": "o_film", "kind": "choice", "values": ["wash", "air", "left"], "about": "The first answer to the ash on the meat. left: Mary has it washed."}
 {"id": "film_way", "kind": "choice", "values": ["wash", "air"], "about": "How the meat is kept clean now. It runs by itself every Still day.", "read_later": ["ii-2", "ii-3", "iii-1"]}
 {"id": "o_fish", "kind": "choice", "values": ["all", "some", "left"], "about": "The first answer about the fish. left: Edward fishes for the pot and puts the small ones back."}
