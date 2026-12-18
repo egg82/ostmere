@@ -204,8 +204,8 @@
     Everyone lives. *Keep the post:* the post's own clamp still burns, but it warms its own burners first, so the card
     shows the charcoal made, the charcoal eaten and the gap the carts have to fill. The sacks are food: the
     roots and barley the town has paid Marian, which the frost will ruin and which nobody could burn. The post's fuel
-    is a store counted in nights (about 600 charcoal when this Clear begins, burning 240 a night while the frost lasts, and it
-    holds at most 1,000), and carts refill it; a cart takes a day to get there (Q3). The editor shows the nights left against the carts on the road, with raids counted in ("nights left: 3,
+    is a store counted in nights (about 480 charcoal when this Clear begins, burning 192 a night while the frost lasts, and it
+    holds at most 1,000; one cart a day carries 96), and carts refill it; a cart takes a day to get there (Q3). The editor shows the nights left against the carts on the road, with raids counted in ("nights left: 3,
     or 2 if one cart is taken"), and says plainly that the people at the post may die if the store reaches zero. The
     fuel leg's guard can be set the day the leg opens. The starting store covers one lost cart, so whether a raid costs a life follows from the standing order and the guard on
     that leg, never from whether the player happened to look in (M68). The carts run on a standing order the player sets

@@ -1,9 +1,9 @@
 ## Open questions (with proposed answers)
 
-1. **Does the Unpaid's draw pass over the player?** Proposed yes: a holder's mind is sealed to its keel, so the Unpaid
+1. **Does the Unpaid's draw pass over the player?** Settled: yes. A holder's mind is sealed to its keel, so the Unpaid
    turn toward the player and away, as the keepers stepped round them (B28). It makes the player's share the act's
-   binding line and Lucy's sum unbearable. It needs a world-fact line in `world.md` (rule 5) and must not contradict
-   B47 (every source gives less for a day, which is a different draw). Design session to confirm. (Moved
+   binding line and Lucy's sum unbearable. The world-fact line is in `world.md` after rule 5, and B47 (every source
+   gives less for a day) is a different loss, as it says. (Moved
    here from IV-2's prose, Q99. Act IV has no system of its own: its cases are content, and the game's two systems
    are the party board and a working's reach (rulings r3). This world fact is stated once in `world.md` and read by
    the city's cases, the warm street slot and the keepers.)

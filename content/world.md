@@ -72,6 +72,11 @@ problem magic solves is solved inside the rules the player has by then.
    Chequer paid its great workings in memory, why holders forget, and why the Unpaid (liches) feed on it. It is the
    edge of the craft: mages know *that* it works and roughly *what* it buys. Where spent memory goes, nobody knows.
 
+**The Unpaid pass over a holder.** The seal shuts a holder's mind to a draw (see "The ending, as world fact"), and an
+Unpaid feeds by drawing sense, so its draw turns toward the player and away, as the keepers step round them, and
+falls on whoever stands near instead. The dimming at B47 is a different loss: lamps and walkers alike give less
+warmth for a day, sealed or not, and nobody's mind is drawn on.
+
 **Spell grammar (for Arcana and Spellcraft):** what is moved (heat, light, motion, quick, shape; sense only at the
 end) + how it moves (a line, a spread, a jump, a hold) + the link (a reagent, a name, a place). Arcana teaches each
 piece; Spellcraft combines them. A held working is a "hold" shape plus an anchor.

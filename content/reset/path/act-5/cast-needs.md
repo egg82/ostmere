@@ -11,8 +11,7 @@
   if Sybil was lost. His lines for asking after each name, and for Alice's letter if she sends one. Barnard stays the
   man out west he trades news with, off screen; Judith is cut (M36, S21).
 - **One image or line per household at the queue** (B51, the table above, now with rows for every household with
-  dead, ruling r1-58): names for Davy's people, the scribes' kin, Nest's husband (and whether he was burned), Marian's older
-  dead, and whether Martin ever learned the young man's name; whether Anne gets a husband. Toby and Maud's parents
+  dead, ruling r1-58): names for Nest's husband (and whether he was burned), and whether Martin ever learned the young man's name; whether Anne gets a husband. Toby and Maud's parents
   are settled in the queue table (Catherine asks them, Toby says no, Maud gives the hen's name; Q57, Q114).
 - **Sorrel's Book page facts (ruling r1-79):** the plain lines per route (drafts in `path-v1.md`, E-c), in Sorrel's
   voice.

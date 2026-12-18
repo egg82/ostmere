@@ -6,10 +6,10 @@ order the player gave, and a build waits for its stones. Nothing here can judge 
 from __future__ import annotations
 
 import random
-from collections.abc import Iterator
 
-from sheet_model import Record, Run, Sheet, change_of
-from sheet_words import holds, picked, spoken
+from sheet_model import Record, change_of
+from sheet_page import Page
+from sheet_words import holds
 
 GATHER = 12
 """Items of any raw store one hand-hour brings in (numbers/units.md, the shared scale)."""
@@ -19,63 +19,10 @@ CHATTER = 2
 """The most chatter lines shown in one visit."""
 AWAY = 3
 """Days away that bring the coming-home scene (GA12)."""
-LATEST = ("goal", "return")
-"""Slots, with `built:`, that a later stretch takes over from an earlier one as soon as it has a line for them."""
-class Table:
-    """Every sheet's records for one run, and the page being written for this visit."""
 
-    def __init__(self, sheets: list[Sheet], run: Run) -> None:
-        self.run, self.page, self.built = run, list[str](), list[str]()
-        run.add(sheets)
-        self.sheets = [s for s in sheets if s is sheets[0] or holds(s.head["opens"], run)]
 
-    def every(self, kind: str) -> Iterator[Record]:
-        for sheet in self.sheets:
-            yield from sheet[kind]
-
-    def slot(self, where: str) -> list[Record]:
-        if where in LATEST or where.startswith("built:"):
-            mine = ([x for x in s["lines"] if x["in"] == where] for s in reversed(self.sheets))
-            return picked(next((x for x in mine if x), list[Record]()), self.run)
-        return picked((x for x in self.every("lines") if x["in"] == where), self.run)
-
-    def words(self, line: Record) -> str:
-        text = line["text"]
-        for blank, source in line.get("fills", {}).items():
-            value = self.filled(source)
-            if line["who"] not in ("telling", "journal") and value.isdigit():
-                value = spoken(int(value))
-            text = text.replace("{" + blank + "}", value)
-        return text[:1].upper() + text[1:]
-
-    def filled(self, source: str | Record) -> str:
-        if isinstance(source, dict):
-            return source["example"]
-        kind, _, name = source.partition(":")
-        if kind == "stage":
-            return str(self.run.stages.get(name, 0))
-        if kind == "input":
-            card, _, item = name.partition(".")
-            return str(next(c for c in self.every("play") if c["id"] == card)["inputs"][item])
-        if kind == "cost":
-            offer, answer, item = name.split(".")
-            answers = next(o for o in self.every("offers") if o["id"] == offer)["answers"]
-            return str(next(a for a in answers if a["id"] == answer)["cost"][item])
-        if source == "built":
-            return " ".join(self.words(x) for c in self.built for x in self.slot(f"built:{c}"))
-        return str(self.run.value("state", source))
-
-    def show(self, line: Record) -> None:
-        self.run.said.append(line["id"])
-        self.run.put(line.get("sets", {}))
-        who, text = line["who"], self.words(line)
-        if not text:
-            return
-        self.page.append({"telling": text, "journal": f"(Your journal) {text}"}.get(who, f'{who.capitalize()}: "{text}"'))
-
-    def say(self, where: str) -> None:
-        for line in self.slot(where):
-            self.show(line)
+class Table(Page):
+    """One run, and what the player and the camp do to it in a visit."""
 
     # ---- the player's side of a visit ----
 
@@ -110,9 +57,15 @@ class Table:
         self.run.sent[card] = people
 
     def pass_over(self) -> None:
-        """A question seen a day ago and gone past again is left (GA2), unless it is one that never is."""
+        """A question seen a day ago and gone past again is left (GA2), unless it is one that never is.
+
+        Going past a second asking changes nothing: the first answer stands."""
         for offer in self.every("offers"):
-            if offer["left"] and self.run.day - self.run.asked.get(offer["id"], self.run.day) >= 1:
+            if self.run.day - self.run.asked.get(offer["id"], self.run.day) < 1:
+                continue
+            if offer["id"] in self.run.again:
+                self.run.asked.pop(offer["id"])
+            elif offer["left"]:
                 self.settle(offer["id"], "left", offer["left"]["sets"])
 
     # ---- what the camp gets done ----
@@ -153,9 +106,9 @@ class Table:
                 self.outcome(card)
 
     def outcome(self, card: Record) -> None:
-        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(o["odds"] or 1 for o in card["outcomes"]))
+        roll = random.Random(f"{card['id']} {self.run.day}").uniform(0, sum(o["odds"] for o in card["outcomes"]))
         for o in card["outcomes"]:
-            roll -= o["odds"] or 1
+            roll -= o["odds"]
             if roll <= 0 or o is card["outcomes"][-1]:
                 self.run.put(o["sets"])
                 self.say(f"{card['id']}={o['id']}")
@@ -249,12 +202,20 @@ class Table:
             if holds(offer["when"], self.run) and self.run.states.get(offer["id"]) is None:
                 self.run.asked.setdefault(offer["id"], self.run.day)
                 self.run.mark(offer["id"])
+            elif self.asks_again(offer):
+                self.run.again.append(offer["id"])
+                self.run.asked[offer["id"]] = self.run.day
         for offer in self.every("offers"):
             change = change_of(offer)
             if offer["id"] in self.run.asked:
                 self.question("QUESTION", offer, offer["answers"])
             elif change["answers"] and self.run.value("state", offer["id"]) and holds(change["until"], self.run):
                 self.question("CAN STILL CHANGE", offer, change["answers"])
+
+    def asks_again(self, offer: Record) -> bool:
+        """An answered question comes back once, when its `again` holds."""
+        name = offer["id"]
+        return "again" in offer and name not in self.run.asked and name not in self.run.again and holds(offer["again"], self.run)
 
     def question(self, title: str, offer: Record, answers: list[Record]) -> None:
         self.page.append(f"\n{title} {offer['id']}")
@@ -266,11 +227,6 @@ class Table:
             elif "grey" in a:
                 self.page.append("  (not now) " + self.card_line(a["grey"]))
 
-    def card_line(self, name: str) -> str:
-        """The version that holds now of the line called `name`."""
-        line = next(x for x in self.every("lines") if x["id"] == name)
-        return next(self.words(x) for x in self.slot(line["in"]) if x["seq"] == line["seq"])
-
     def close(self) -> None:
         self.page.append("\nGOAL  " + " ".join(self.words(x) for x in self.slot("goal")))
         self.page += [self.words(x) for x in self.slot("card:heap")]
@@ -280,4 +236,5 @@ class Table:
             done = f" ({stage} of {card['stages']} done)" if (card["stages"] or 1) > 1 else ""
             takes = ", ".join(f"{n} {item.replace('_', ' ')}" for item, n in card["inputs"].items())
             short = (f" Each stage takes {takes}." if takes else "") + (f" Waiting for {owed} more stones." if owed else "")
-            self.page.append(f"CARD  {card['id']}: {self.words(label)}{done}. " + " ".join(self.words(x) for x in rest) + short)
+            says = " ".join(self.words(x) for x in rest) + short + self.risk(card)
+            self.page.append(f"CARD  {card['id']}: {self.words(label)}{done}. {says}")

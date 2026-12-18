@@ -93,7 +93,8 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape, and `until` when (GB12). Somebody remarks the first time.
-- `again` is a condition that asks the question once more.
+- `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
+  is given, and going past the second asking changes nothing.
 
 ## Cards
 
@@ -103,7 +104,9 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   inputs at the rates in `numbers/units.md`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 2, "from": [...], "if_empty": [...]}`.
-- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Odds nobody in town could know are `null`, and the card says so.
+- A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it.
+  `odds_known` is the condition for showing it (leave it out if the town always knows). Until then the card says that nobody knows.
+  Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
 - Sizes are starting sizes. `source` names the file each came from.
 
 ## Rules for writers
