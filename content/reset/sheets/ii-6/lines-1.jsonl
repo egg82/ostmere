@@ -192,7 +192,6 @@
 {"id": "cut_bend_2.2", "in": "cut_bend@2", "seq": 2, "who": "anne", "when": "o_bend=lamp", "text": "I've brought the lamp home. It can hang by the gate until somebody wants it.", "from": "new", "silent": true}
 {"id": "built_cut_bend", "in": "built:cut_bend", "seq": 1, "who": "telling", "when": "done:cut_bend", "text": "The bend in the road has been cut straight.", "from": "new"}
 {"id": "built_cut_bend.1.2", "in": "built:cut_bend", "seq": 1, "who": "telling", "when": "always", "text": "The road crew has cut half of the bend.", "from": "new"}
-{"id": "goal_ii6.1", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal", "from": "new"}
 {"id": "bar_tied.1", "in": "bar_tied", "seq": 1, "who": "telling", "when": "martin_is=hurt", "text": "Edward is on his knees at the larder door, tying the wooden bar down with a great deal of cord.", "from": "new"}
 {"id": "bar_tied.1.2", "in": "bar_tied", "seq": 1, "who": "telling", "when": "martin_cant", "text": "Edward is on his knees at the larder door, tying the wooden bar down with a great deal of cord. Martin is on a bench beside him, holding the other end.", "from": "new"}
 {"id": "bar_tied.1.3", "in": "bar_tied", "seq": 1, "who": "telling", "when": "always", "text": "Edward is on his knees at the larder door, tying the wooden bar down with a great deal of cord. Martin is standing over him, holding the other end.", "from": "new"}
