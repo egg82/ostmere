@@ -44,7 +44,7 @@
 {"id": "wolves_3.1", "in": "wolves_3", "seq": 1, "who": "telling", "when": "always", "text": "There's a clean path round the wolves now, where everybody has been walking.", "from": "new"}
 {"id": "wolves_3.2", "in": "wolves_3", "seq": 2, "who": "mary", "when": "always", "text": "Who left this bucket here? I nearly went over it.", "from": "new"}
 {"id": "wolves_3.3.1", "in": "wolves_3", "seq": 3, "who": "richard", "when": "gate_by=richard", "text": "", "from": "new", "silent": true}
-{"id": "wolves_3.3", "in": "wolves_3", "seq": 3, "who": "richard", "when": "always", "text": "Isn't it Ivo's?", "from": "new"}
+{"id": "wolves_3.3", "in": "wolves_3", "seq": 3, "who": "richard", "when": "always", "text": "That's Ivo's.", "from": "new"}
 {"id": "wolves_3.4.1", "in": "wolves_3", "seq": 4, "who": "mary", "when": "gate_by=richard", "text": "Ivo's. He's been bringing them water. I've told him they can use the trough.", "from": "new"}
 {"id": "wolves_3.4", "in": "wolves_3", "seq": 4, "who": "mary", "when": "always", "text": "He's been bringing them water. I've told him they can use the trough.", "from": "new"}
 {"id": "wolves_3.5", "in": "wolves_3", "seq": 5, "who": "telling", "when": "always", "text": "She takes the bucket in with her. You're all the way across the yard before you remember to count them.", "from": "new"}
@@ -88,7 +88,7 @@
 {"id": "B23.5", "in": "B23", "seq": 5, "who": "telling", "when": "pack_size=5", "text": "The wolf under your hand lies down. The one beside it lies down, and then the next. It goes round the half ring like that, and the last one goes down by the trough.", "from": "new"}
 {"id": "B23.5.2", "in": "B23", "seq": 5, "who": "telling", "when": "pack_size=7", "text": "The wolf under your hand lies down. The one beside it lies down, and then the next. It goes round the half ring faster than you can turn your head, until all {n} are down.", "from": "new", "fills": {"n": {"from": "pack_size", "example": "seven"}}}
 {"id": "B23.5.3", "in": "B23", "seq": 5, "who": "telling", "when": "pack_size=9", "text": "The wolf under your hand lies down. The one beside it lies down, and then the next. It goes round the half ring and back along the row behind, and the last one goes down right beside you.", "from": "new"}
-{"id": "B23.5.4", "in": "B23", "seq": 5, "who": "telling", "when": "always", "text": "The wolf under your hand lies down. The one beside it lies down, and then the next. It goes all the way down the yard, from the wood store to the gate.", "from": "new"}
+{"id": "B23.5.4", "in": "B23", "seq": 5, "who": "telling", "when": "always", "text": "The wolf under your hand lies down. The one beside it lies down, and then the next. It goes on like that down the yard, from the wood store toward the gate.", "from": "new"}
 {"id": "B23.6", "in": "B23", "seq": 6, "who": "telling", "when": "pack_size=11", "text": "The heat was nearly spent by the time it got to the last of the wolves. Two of them are still sitting up at the gate. They look round at you, and then they lie down as well.", "from": "new"}
 {"id": "B23.6.2", "in": "B23", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B23.7", "in": "B23", "seq": 7, "who": "telling", "when": "season=clear", "text": "Nothing in the yard is moving.", "from": "new"}
@@ -129,8 +129,10 @@
 {"id": "Y8.11", "in": "Y8", "seq": 11, "who": "telling", "when": "always", "text": "Mary comes out and puts the bar back across the door. She lifts it off with one hand, and puts it back again.", "from": "new"}
 {"id": "speared_night.1", "in": "speared_night", "seq": 1, "who": "telling", "when": "spear_went=hurt", "text": "You're in bed, and you can't put any weight on your leg. Lucy comes and stands at the foot of the bed with a lamp. She's been out to look at the yard, and there's nothing in it.", "from": "new"}
 {"id": "speared_night.1.2", "in": "speared_night", "seq": 1, "who": "telling", "when": "spear_went=killed", "text": "You're at the warm stone, with a blanket round you. The yard is empty. Lucy is standing over you with a lamp.", "from": "new"}
+{"id": "speared_night.1.clear", "in": "speared_night", "seq": 1, "who": "telling", "when": "season=clear", "text": "The yard is empty. There are round places in the frost, where they were sitting. Lucy is holding a lamp over one of them.", "from": "new"}
 {"id": "speared_night.1.3", "in": "speared_night", "seq": 1, "who": "telling", "when": "always", "text": "The yard is empty. There are round places pressed into the ash, where they were sitting. Lucy is holding a lamp over one of them.", "from": "new"}
-{"id": "speared_night.2", "in": "speared_night", "seq": 2, "who": "lucy", "when": "always", "text": "They were sitting down. They were sitting down, and you threw something.", "from": "path"}
+{"id": "speared_night.2", "in": "speared_night", "seq": 2, "who": "lucy", "when": "sent:spear_pack=player", "text": "They were sitting down. They were sitting down, and you threw something.", "from": "path"}
+{"id": "speared_night.2.2", "in": "speared_night", "seq": 2, "who": "lucy", "when": "always", "text": "They were sitting down. They were sitting down, and you sent people out with a spear.", "from": "new"}
 {"id": "speared_night.3", "in": "speared_night", "seq": 3, "who": "telling", "when": "spear_went=hurt | spear_went=killed", "text": "She leaves you the lamp.", "from": "new"}
 {"id": "speared_night.3.2", "in": "speared_night", "seq": 3, "who": "telling", "when": "always", "text": "She goes in, and takes the lamp with her.", "from": "new"}
 {"id": "up_spear.1", "in": "up_spear", "seq": 1, "who": "telling", "when": "always", "text": "You're on your feet. Thomasina has walked you as far as the trough, with your hand on her shoulder.", "from": "new"}
@@ -148,6 +150,7 @@
 {"id": "clear_turn.1", "in": "clear_turn", "seq": 1, "who": "telling", "when": "always", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough.", "from": "new"}
 {"id": "clear_turn.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "pack_sits", "text": "The wolves have white backs.", "from": "new"}
 {"id": "clear_turn.2.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "clear_turn.3.bed", "in": "clear_turn", "seq": 3, "who": "telling", "when": "lettice_is=hurt", "text": "Lettice calls out from her bed, \"That's the frost. I'd know it with my eyes shut.\"", "from": "new"}
 {"id": "clear_turn.3", "in": "clear_turn", "seq": 3, "who": "lettice", "when": "always", "text": "That's the frost. I'd know it with my eyes shut.", "from": "new"}
 {"id": "clear_turn.4", "in": "clear_turn", "seq": 4, "who": "mary", "when": "always", "text": "Would somebody bring that crock in? It'll split.", "from": "new"}
 {"id": "clear_turn.5", "in": "clear_turn", "seq": 5, "who": "edward", "when": "always", "text": "I'd forgotten how much sky there was.", "from": "new"}
@@ -182,8 +185,8 @@
 {"id": "game_night.14", "in": "game_night", "seq": 14, "who": "telling", "when": "always", "text": "She takes it. Ivo points at you, and shouts, \"Now do this one!\"", "from": "new"}
 {"id": "game_night.15", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=no", "text": "Edith does your voice. All she says is, \"No.\" Everybody gets it at once.", "from": "new"}
 {"id": "game_night.15.2", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=left & edith_cant", "text": "Edith opens her mouth. Then she pulls her blanket up over her head.", "from": "new"}
-{"id": "game_night.15.3", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=left & edith_house", "text": "Edith opens her mouth. She looks over at the bed, and walks off.", "from": "new"}
-{"id": "game_night.15.4", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=left", "text": "Edith opens her mouth. She looks over at the beds, and walks off.", "from": "new"}
+{"id": "game_night.15.3", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=left & edith_house", "text": "Edith opens her mouth. She looks over at her own bed, and walks off.", "from": "new"}
+{"id": "game_night.15.4", "in": "game_night", "seq": 15, "who": "telling", "when": "act2_way=left", "text": "Edith opens her mouth. She looks over at where she sleeps, and walks off.", "from": "new"}
 {"id": "game_night.15.5", "in": "game_night", "seq": 15, "who": "telling", "when": "always", "text": "Edith listens for a while. \"No, I can't do you,\" she says. \"I haven't got your voice yet.\"", "from": "new"}
 {"id": "game_night.16", "in": "game_night", "seq": 16, "who": "telling", "when": "pack_sits", "text": "Edward scrapes his bowl. When people go home, the wolves are sitting where they were.", "from": "new"}
 {"id": "game_night.16.2", "in": "game_night", "seq": 16, "who": "telling", "when": "always", "text": "Edward scrapes his bowl. When people go home, the yard is empty.", "from": "new"}
