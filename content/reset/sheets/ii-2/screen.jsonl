@@ -1,0 +1,5 @@
+{"id": "clamp_card", "when": "marian_is!=unmet", "lines": ["card_clamp.1", "card_clamp.2"], "why": "The first card says what a charcoal clamp is, whichever way Marian was met"}
+{"id": "party_board", "when": "o_boar & seen:SL33", "lines": ["card_party.1", "card_party.2"], "why": "The party board's first use (S17)"}
+{"id": "snd_clamp", "when": "seen:smoke", "sound": "missing: a slow crackle under turf", "why": "Marian's clamp"}
+{"id": "snd_rooting", "when": "seen:SL33", "sound": "missing: snorting and wood being knocked about, far off", "why": "SL33, the night before it"}
+{"id": "snd_fog", "when": "in_fog", "sound": "nothing but the fog's bed from I-2, and breathing", "why": "B20 holds still until the player chooses"}
