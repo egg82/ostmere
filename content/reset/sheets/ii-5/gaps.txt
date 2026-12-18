@@ -51,8 +51,14 @@
 28. Martin's settled line about the dust plays as chatter at dust_full, which the plays never set.
    Ruled: stands as proposed.
 29. The game's rules are settled words, but with the pointing done in front of everybody there's nothing left to guess. Written as settled. Proposed: everybody else shuts their eyes, and Walter tells Edith the name.
+   Ruled: Walter whispers Edith the name, so there's something to guess. The path's sentence is changed to match.
 30. Davy isn't in the room when he has the spear, so his two settled lines can't play in that run. Written: Edith does Mary instead. Proposed: keep.
+   Ruled: stands as proposed.
 31. At eleven the path has the last wolf or two drop unsinged, and the ruling has two left up. Written: two are still sitting when the rest are down, and then they lie down too, which is where the two good pelts come from. Proposed: keep.
+   Ruled: stands as proposed.
 32. The jump is set for tomorrow, but it waits for game_night, and the visit after that may be eve. Written: the card and Edith's reply say her evening comes first. Proposed: keep.
+   Ruled: stands as proposed.
 33. B23 and B23_far each take one measure of wolf hair, and nothing checks that one is left. Proposed: the store holds one back from hair_known until jumped.
+   Ruled: stands as proposed. The store holds one measure back from hair_known until jumped.
 34. speared_night plays the same night with spear_went=killed, and r_wake_spear says the player wakes after 24 hours. Proposed: in that run the scene is the night after.
+   Ruled: in that run the scene waits a day.

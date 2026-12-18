@@ -67,7 +67,7 @@
   the jump for the next day, or on the third evening the wolves sit in the yard, whichever is first. After a speared
   wolf it falls on the evening before the walk out. It is in Edith's own house if she has a roof, and otherwise round
   whatever fire the town has. On a run where nobody has asked for the roof it is played only this once. Edith sits with
-  her back to the room. Somebody points at somebody, she does that person's voice, and the last to guess fetches the
+  her back to the room. Walter whispers a name to her, she does that person's voice, and the last to guess fetches the
   morning's water (the card gives these rules first). She does Alice, and Edward answers the question she has asked him. She does Davy asking to be sent,
   and Davy (who has come in for it if he lives at the post) says "That's not me" and then "When, though?" Walter taps
   the bench for time. Ulric comes to say it's late and stays in the doorway till the end. Then she does Lucy, "Somebody
