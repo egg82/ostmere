@@ -74,6 +74,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 - `in` is where a line plays: a beat (`K1`), a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
   (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
+- All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
   `when: always`, or `"silent": true` where nothing need be said.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).

@@ -5,7 +5,7 @@
 4. The walkers sleep in town the first night on every answer. go_post moves them the morning after the first fire. A changed answer moves them at once.
 5. The list's odds: stakes 60 for the player and 70 for John or Martin, cache 75, drag-marks 70. Proposed, worked out by nobody. The second time is certain, and the card shows that.
 6. Davy can go once from this list, so his times sent is 0 or 1 here. The path's "four times" can't be reached, and Ulric's numbers are blanks.
-8. One lesson in Building only. The path's second lesson (palisade and roofs keep themselves) has no place before the Drift. Proposed: II-4 or II-5 offers it.
+8. One lesson in Building only. Ruled: the path's second lesson (palisade and roofs keep themselves) is II-5's.
 9. After meat_burned, ii-1's o_walk_food can still say walked strips if it can be changed then. The build greys it: there are none left.
 10. pot_thin after Sow it all lasts four days from the answer, not from the digging, unless stores_full. The real game reads the pot itself.
 11. Seed: 64, or 48 if bag_way=grind, and the half kept is 32 either way. II-1's warm_ground also sows from Mary's bag; the maths counts these 64 after it. The build checks the store.
@@ -19,5 +19,7 @@
 16. Done: the three dead named at the doors are Isolda (Oliver's wife), Tabitha (Ulric's) and Fulk (two doors from Ambrose), ledger L100.
 21. Coming home: Nest, Baldwin and Davy tell it from here on, and home_by keeps one from telling it twice running. Until the walkers come in, Lucy and Martin still do.
    Nest's opener here is the wood store one. The path's other one, with ash on the roof, belongs to the Drift, so II-4 writes it.
-22. At the post, a teller has come in for cord or with the pack. The path doesn't say how they tell it from there.
-23. The goal has a second sentence (seq 902) once the wind is late. format.md says the goal is always one. If the build shows only one, join them there.
+22. Ruled: a teller who lives at the post has come in for cord or with the pack.
+23. Ruled: one goal sentence. The late wind is in versions of goal 901.
+24. II-1's `film_way` isn't read here. The hand goes on moving the air until the Drift, and II-1's r_film_away covers a day away.
+25. Each person's `*_list_hurt` keeps which job hurt them, so that two people hurt from the list get up on their own days.
