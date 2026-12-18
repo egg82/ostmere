@@ -260,7 +260,7 @@
 {"id": "card_knot_lucy", "in": "card:o_knot=lucy", "seq": 2, "who": "telling", "when": "always", "text": "They'll catch what they used to. It takes a morning, about {p}% of your day.", "from": "new", "fills": {"p": "cost:o_knot.lucy.percent_of_your_day"}}
 {"id": "btn_knot_mine", "in": "card:o_knot>mine", "seq": 1, "who": "telling", "when": "always", "text": "Tie them in your own knot", "from": "new"}
 {"id": "card_knot_mine", "in": "card:o_knot>mine", "seq": 2, "who": "telling", "when": "always", "text": "They'll catch about {c}% more. It takes a morning, about {p}% of your day.", "from": "new", "fills": {"c": {"from": "r_knot, as a share more than the usual catch", "example": "30"}, "p": "cost:o_knot.lucy.percent_of_your_day"}}
-{"id": "o_knot_keep.1", "in": "o_knot=keep", "seq": 1, "who": "lucy", "when": "always", "text": "Then you'll have to check them yourself. I don't know how to undo that.", "from": "new"}
+{"id": "o_knot_keep.1", "in": "o_knot=keep", "seq": 1, "who": "lucy", "when": "always", "text": "Then you'll have to check them yourself. You can undo that knot, and I can't.", "from": "new"}
 {"id": "o_knot_lucy.1", "in": "o_knot=lucy", "seq": 1, "who": "lucy", "when": "always", "text": "That's right, over and then under. You can do the ones by the palisade as well.", "from": "new"}
 {"id": "o_knot_left.1", "in": "o_knot=left", "seq": 1, "who": "lucy", "when": "always", "text": "The snares are catching, so I've left them. That's your knot he's tied them with, though, not mine. When did you show him?", "from": "path"}
 {"id": "o_knot_to_mine.1", "in": "o_knot>mine", "seq": 1, "who": "lucy", "when": "always", "text": "Then they're yours to check from now on. Start with the ones nearest the water.", "from": "new"}
