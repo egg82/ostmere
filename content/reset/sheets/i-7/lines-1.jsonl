@@ -18,7 +18,7 @@
 {"id": "btn_kitchen_fat", "in": "card:o_kitchen=renderer", "seq": 1, "who": "telling", "when": "always", "text": "Renderer", "from": "path"}
 {"id": "card_kitchen_fat", "in": "card:o_kitchen=renderer", "seq": 2, "who": "telling", "when": "always", "text": "The fat is melted down first, for lamps and for salve. Meat feeds about a fifth fewer people.", "from": "new"}
 {"id": "o_kitchen_smoke.1", "in": "o_kitchen=smokehouse", "seq": 1, "who": "mary", "when": "always", "text": "Would you ask John for birch, then? Pine makes it bitter. I'll hang the first lot tonight.", "from": "new"}
-{"id": "o_kitchen_stew.1", "in": "o_kitchen=stewpot", "seq": 1, "who": "mary", "when": "always", "text": "Then I need a bigger pot than this one, and the fire moved back from the wall. Would you clear those sacks out of the way?", "from": "new"}
+{"id": "o_kitchen_stew.1", "in": "o_kitchen=stewpot", "seq": 1, "who": "mary", "when": "always", "text": "Then I need a bigger pot than this one, and the fire moved back from the wall. Those sacks will have to move.", "from": "new"}
 {"id": "o_kitchen_fat.1", "in": "o_kitchen=renderer", "seq": 1, "who": "mary", "when": "always", "text": "Good. I'll want every crock that has a lid. The stew will be leaner, and people can tell me about it if they like.", "from": "new"}
 {"id": "kitchen_after.1", "in": "kitchen_after", "seq": 1, "who": "telling", "when": "o_kitchen=smokehouse", "text": "Mary has hung the strips close together over a low fire at her end of the hall. The smoke goes out under the eaves, and some of it doesn't.", "from": "new"}
 {"id": "kitchen_after.1.2", "in": "kitchen_after", "seq": 1, "who": "telling", "when": "o_kitchen=stewpot", "text": "There's a pot on Mary's fire that a child could sit in. She's stirring it with a tent pole that she has peeled and scrubbed.", "from": "new"}
@@ -27,7 +27,7 @@
 {"id": "kitchen_after.2.2", "in": "kitchen_after", "seq": 2, "who": "mary", "when": "o_kitchen=stewpot", "text": "It has to be stirred from the bottom, or it catches. Would you hold this while I get the salt?", "from": "new"}
 {"id": "kitchen_after.2.3", "in": "kitchen_after", "seq": 2, "who": "mary", "when": "always", "text": "The left-hand crocks are for lamps. The right-hand ones are cleaner, and they're for hands and feet. Don't mix them up.", "from": "new"}
 {"id": "kitchen_after.3", "in": "kitchen_after", "seq": 3, "who": "elizabeth", "when": "o_kitchen=smokehouse", "text": "There's less in the bowls than there was yesterday. Did everybody get some? Ivo, show me yours.", "from": "new"}
-{"id": "kitchen_after.3.2", "in": "kitchen_after", "seq": 3, "who": "martin", "when": "o_kitchen=stewpot & martin_is=town", "text": "Fourteen full portions, and three more in the bottom of the pot.", "from": "new"}
+{"id": "kitchen_after.3.2", "in": "kitchen_after", "seq": 3, "who": "martin", "when": "o_kitchen=stewpot & martin_is=town", "text": "Everybody's had a full portion, and there's three more in the bottom of the pot.", "from": "new"}
 {"id": "kitchen_after.3.3", "in": "kitchen_after", "seq": 3, "who": "elizabeth", "when": "o_kitchen=stewpot", "text": "Is that for anybody, what's left in the bottom? I'll take it round.", "from": "new"}
 {"id": "kitchen_after.3.4", "in": "kitchen_after", "seq": 3, "who": "elizabeth", "when": "always", "text": "My hands have stopped splitting, look. What do you put in it besides the fat?", "from": "new"}
 {"id": "card_pot_smoke.1", "in": "card:pot_smoke", "seq": 1, "who": "telling", "when": "always", "text": "Cook and smoke", "from": "new"}
@@ -56,7 +56,7 @@
 {"id": "o_bag_grind.1", "in": "o_bag=grind", "seq": 1, "who": "mary", "when": "always", "text": "Would you take the other handle? It goes round to the left. Stop when it stops sounding like gravel.", "from": "new"}
 {"id": "o_bag_sow.1", "in": "o_bag=sow", "seq": 1, "who": "mary", "when": "always", "text": "All right. Put your finger there while I tie the knot.", "from": "new"}
 {"id": "o_bag_left.1", "in": "o_bag=left", "seq": 1, "who": "mary", "when": "always", "text": "I've tied the barley up for sowing. It was only one bag, but I'd have liked to be told.", "from": "path"}
-{"id": "o_bag_to_grind.1", "in": "o_bag>grind", "seq": 1, "who": "mary", "when": "always", "text": "I'll untie it, then. Would you get the quern down again?", "from": "new"}
+{"id": "o_bag_to_grind.1", "in": "o_bag>grind", "seq": 1, "who": "mary", "when": "always", "text": "I'll untie it, then. The quern's on the floor behind you.", "from": "new"}
 {"id": "bag_after.1", "in": "bag_after", "seq": 1, "who": "telling", "when": "bag_way=grind", "text": "Mary carries the first flat cakes out to the road under a cloth, still hot. The crew sits down along the edge stones. Nobody has had bread since they came to the Hollow.", "from": "new"}
 {"id": "bag_after.1.2", "in": "bag_after", "seq": 1, "who": "telling", "when": "o_bag=left", "text": "At noon the road crew walks home for the pot. The three bags are on the shelf over Mary's fire, all tied with the same string. Robert comes in last and sits down with his bowl.", "from": "new"}
 {"id": "bag_after.1.3", "in": "bag_after", "seq": 1, "who": "telling", "when": "always", "text": "At noon the road crew puts down its tools and walks home for the pot. Robert comes in last and sits down with his bowl.", "from": "new"}
@@ -97,7 +97,7 @@
 {"id": "o_hill_loaf.1", "in": "o_hill=loaf", "seq": 1, "who": "edward", "when": "always", "text": "Thank you. I'll tell Ivo it's a loaf with a frog in it.", "from": "new"}
 {"id": "o_hill_left.1", "in": "o_hill=left", "seq": 1, "who": "ivo", "when": "always", "text": "You didn't say, so I told everybody it's the Frog! Even Robert!", "from": "new"}
 {"id": "o_hill_to_frog.1", "in": "o_hill>frog", "seq": 1, "who": "ivo", "when": "always", "text": "I knew it was a frog! I said!", "from": "new"}
-{"id": "o_hill_to_loaf.1", "in": "o_hill>loaf", "seq": 1, "who": "edward", "when": "always", "text": "You'd better tell the boy yourself. He's been croaking at it since breakfast.", "from": "new"}
+{"id": "o_hill_to_loaf.1", "in": "o_hill>loaf", "seq": 1, "who": "edward", "when": "always", "text": "You'd better tell the boy yourself.", "from": "new"}
 {"id": "T11.1", "in": "T11", "seq": 1, "who": "telling", "when": "season!=clear", "text": "You stand in the hall door before bed. The fog is thin tonight, and the road shows through it as a pale line, going away from the gate.", "from": "new"}
 {"id": "T11.1.2", "in": "T11", "seq": 1, "who": "telling", "when": "always", "text": "You stand in the hall door before bed. There are stars out, and the road shows under them as a pale line, going away from the gate.", "from": "new"}
 {"id": "T11.2", "in": "T11", "seq": 2, "who": "telling", "when": "choir_work=road", "text": "The three singers are coming home along it, late, with their shovels. You can see Joan's white scarf a long time before you can hear them.", "from": "new"}
@@ -138,7 +138,7 @@
 {"id": "light_after.1", "in": "light_after", "seq": 1, "who": "telling", "when": "o_light=press", "text": "Something got into the food that was left at the road's end last night. The bag is torn open, and there are wolf prints all round it.", "from": "new"}
 {"id": "light_after.1.2", "in": "light_after", "seq": 1, "who": "telling", "when": "o_light=left", "text": "Nobody told the road crew to go on last night, so they stopped. They're out again at first light, and when you get to the road's end they're already on the next length.", "from": "new"}
 {"id": "light_after.1.3", "in": "light_after", "seq": 1, "who": "telling", "when": "always", "text": "The road crew slept the whole night. They've eaten and gone out before you're up, and when you get to the road's end they're already on the next length.", "from": "new"}
-{"id": "light_after.2", "in": "light_after", "seq": 2, "who": "martin", "when": "o_light=press", "text": "That was {n} strips. The crew gets a full portion from the pot before anybody lifts a stone.", "from": "new", "fills": {"n": {"from": "strips the pack took at the road's end", "example": "12"}}}
+{"id": "light_after.2", "in": "light_after", "seq": 2, "who": "martin", "when": "o_light=press", "text": "The pack had {n} strips out of that bag. The crew gets a full portion from the pot before anybody lifts a stone.", "from": "new", "fills": {"n": {"from": "strips the pack took at the road's end", "example": "12"}}}
 {"id": "light_after.2.3", "in": "light_after", "seq": 2, "who": "anne", "when": "always", "text": "There's frost on the edge stones, so walk in the middle until the sun gets to them.", "from": "new"}
 {"id": "light_after.3", "in": "light_after", "seq": 3, "who": "richard", "when": "o_light=press", "text": "Who slept? Who's steady enough to hold a wedge?", "from": "new"}
 {"id": "light_after.3.2", "in": "light_after", "seq": 3, "who": "richard", "when": "o_light=stop", "text": "How many stones does this bit want? Is that cart full or half full?", "from": "new"}
@@ -253,7 +253,7 @@
 {"id": "card_lead_martin_grey", "in": "card:o_lead=martin", "seq": 3, "who": "telling", "when": "martin_is=hurt", "text": "Martin is laid up. You can ask him when he's on his feet.", "from": "new"}
 {"id": "card_lead_martin_grey.2", "in": "card:o_lead=martin", "seq": 3, "who": "telling", "when": "always", "text": "Martin has the gate at night, and he can't do both. Give the spear to John, and then you can ask him.", "from": "new"}
 {"id": "o_lead_anne.1", "in": "o_lead=anne", "seq": 1, "who": "anne", "when": "always", "text": "I'll have them out at first light. If you want us, we'll be at the last stake, and I'll leave word at the gate if we go past it.", "from": "new"}
-{"id": "o_lead_martin.1", "in": "o_lead=martin", "seq": 1, "who": "martin", "when": "always", "text": "Four on the stones and two on the stumps. The crew eats first and goes out after.", "from": "new"}
+{"id": "o_lead_martin.1", "in": "o_lead=martin", "seq": 1, "who": "martin", "when": "always", "text": "The crew eats first and goes out after. Four on the stones, and two on the stumps.", "from": "new"}
 {"id": "o_lead_left.1", "in": "o_lead=left", "seq": 1, "who": "anne", "when": "always", "text": "Nobody had said, so I took the crew out this morning. We've started on the soft place by the gate. Walk round it until it's dry.", "from": "new"}
 {"id": "o_lead_to_anne.1", "in": "o_lead>anne", "seq": 1, "who": "anne", "when": "always", "text": "I'll take them from the morning. Ask Martin to leave the shovels by the gate, where people can find them in the dark.", "from": "new"}
 {"id": "o_lead_to_martin.1", "in": "o_lead>martin", "seq": 1, "who": "martin", "when": "always", "text": "The crew's six, and the shovels are five. That wants seeing to first.", "from": "new"}
@@ -261,7 +261,7 @@
 {"id": "map_sheet.1.2", "in": "map_sheet", "seq": 1, "who": "telling", "when": "always", "text": "You spread a scraped hide on the table after supper and draw the road on it with a burnt stick. It goes from the gate straight through the trees, and stops past the first hill.", "from": "new"}
 {"id": "map_sheet.2", "in": "map_sheet", "seq": 2, "who": "ivo", "when": "hill_name=frog & o_hill=left", "text": "That's the Frog! I told you its name! Do the eyes!", "from": "new"}
 {"id": "map_sheet.2.2", "in": "map_sheet", "seq": 2, "who": "ivo", "when": "o_hill=frog & hill_name=frog", "text": "You have to put eyes on it, or nobody will know it's the Frog!", "from": "new"}
-{"id": "map_sheet.2.3", "in": "map_sheet", "seq": 2, "who": "edward", "when": "o_hill=loaf & hill_name=loaf", "text": "That's the Loaf. You've made it a bit tall. He never got them to rise like that.", "from": "new"}
+{"id": "map_sheet.2.3", "in": "map_sheet", "seq": 2, "who": "edward", "when": "o_hill=loaf & hill_name=loaf", "text": "That's the Loaf. You've made it a bit tall.", "from": "new"}
 {"id": "map_sheet.2.4", "in": "map_sheet", "seq": 2, "who": "edward", "when": "hill_name=loaf", "text": "Write it small, the Loaf. The boy still isn't speaking to me about it.", "from": "new"}
 {"id": "map_sheet.2.5", "in": "map_sheet", "seq": 2, "who": "ivo", "when": "always", "text": "That's the Frog! You changed it back! Do the eyes!", "from": "new"}
 {"id": "map_sheet.3", "in": "map_sheet", "seq": 3, "who": "telling", "when": "axe_found", "text": "You mark the place where the prints went into the trees, and which way they were going.", "from": "new"}
@@ -282,4 +282,4 @@
 {"id": "up_search.1.3", "in": "up_search", "seq": 1, "who": "telling", "when": "always", "text": "Martin is up. He's stacking wood with one hand, and Thomasina is standing next to him with a clean cloth.", "from": "new"}
 {"id": "up_search.2", "in": "up_search", "seq": 2, "who": "thomasina", "when": "search_hurt=player", "text": "It's clean. We'd like you to use the other hand until we say.", "from": "new"}
 {"id": "up_search.2.2", "in": "up_search", "seq": 2, "who": "john", "when": "search_hurt=john", "text": "It only hurts when I put it over my head. I tried that twice, to make sure.", "from": "new"}
-{"id": "up_search.2.3", "in": "up_search", "seq": 2, "who": "martin", "when": "always", "text": "Two days off, and there's {n} logs still to split.", "from": "new", "fills": {"n": {"from": "logs waiting to be split", "example": "40"}}}
+{"id": "up_search.2.3", "in": "up_search", "seq": 2, "who": "martin", "when": "always", "text": "There's {n} logs still to split, after two days off.", "from": "new", "fills": {"n": {"from": "logs waiting to be split", "example": "40"}}}
