@@ -146,9 +146,9 @@
 {"id": "o_sun_left.1", "in": "o_sun=left", "seq": 1, "who": "alice", "when": "always", "text": "Well. You were still thinking, so I got on and filled the cellar. There's a supper down there now for anybody who comes in late.", "from": "path"}
 {"id": "o_sun_out.1", "in": "o_sun>out", "seq": 1, "who": "alice", "when": "always", "text": "I've pinched it out. Mind the bench as you go past, all of you.", "from": "new"}
 {"id": "o_sun_lit.1", "in": "o_sun>lit", "seq": 1, "who": "alice", "when": "always", "text": "There. Come and sit on this side, where you can see what you're eating.", "from": "new"}
-{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that, once I can stand on this leg.", "from": "new"}
+{"id": "o_deer_hunt.1", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that, once I'm mended.", "from": "new"}
 {"id": "o_deer_hunt.1.2", "in": "o_deer=hunt", "seq": 1, "who": "john", "when": "always", "text": "I've watched how Martin holds the spear, low down and near the back. I'll try it like that.", "from": "new"}
-{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I'll go on watching them, then, once I can stand on this leg. You can see the grass from here if you sit up.", "from": "new"}
+{"id": "o_deer_leave.1", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "john_is=hurt", "text": "I'll go on watching them, then, once I'm mended. You can see the grass from here if you sit up.", "from": "new"}
 {"id": "o_deer_leave.1.2", "in": "o_deer=leave", "seq": 1, "who": "john", "when": "always", "text": "I'll go on watching them, then. I sat by the stream yesterday without moving, and they came closer.", "from": "new"}
 {"id": "o_deer_to_hunt.1", "in": "o_deer>hunt", "seq": 1, "who": "john", "when": "always", "text": "Whoever goes should go before it's light, and come up on them from the stream.", "from": "new"}
 {"id": "o_deer_to_leave.1", "in": "o_deer>leave", "seq": 1, "who": "john", "when": "always", "text": "I'll put the spear back, then, and go on watching them.", "from": "new"}
