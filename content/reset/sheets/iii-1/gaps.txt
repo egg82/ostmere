@@ -44,3 +44,9 @@
 19. Davy's settled lines in cart_night say "waystation". No line on screen in Acts I and II uses that word.
    Proposed: "the house on the hill", in all three. It changes settled words, so it needs a ruling.
    Ruled: the settled words stand. II-6's cards and goals use the word.
+20. The heavy heads are said only in their_work, which a player who answers o_second at once never meets, so III-3 would lean on nothing.
+   Proposed: the daily writer says it once more, in Joan's and Ralph's words, with !seen:their_work & seen:peat_smoke & done:first_face.
+21. o_sacks is named again in no scene of the first half: charcoal_down opens it and their_work may play while it hangs.
+   Proposed: one daily line for each sacks_way.
+22. Invented here: Sybil and Ralph walked sixteen days; the name said at the spring is Cecily; Joan is the one who calls them the Warm folk.
+   Proposed: keep all three.
