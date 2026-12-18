@@ -1,0 +1,10 @@
+1. Not run yet: `check` and both plays. There are no lines, people, scene or screen records. Every wait between beats is worked out on paper only.
+2. The plain roof isn't here. o_hall is never left in this stretch, and the path's "left until the Drift ends" falls at II-5's season turn. Proposed: II-5 puts up the plain roof.
+3. FORMAT: a card's `inputs` can't change with a state. Shoring saves 14 poles of the rebuild, so r_shore_saved says it and the card still lists them all. Smallest change: `inputs` may be a list of {"when", "inputs"}.
+4. FORMAT: a beat's `sets` has no `when`. The line in `fall` that plays on nest_way=leave must carry the sets itself: oliver_is and ulric_is hurt, oliver_cant and ulric_cant true.
+5. The path lets Marian's terms change at a season's turn. o_burners has no change here. Proposed: II-5 offers it.
+6. The first cart's two drivers are fixed by who is hurt, so the player picks whether to send, not whom. Proposed: keep it.
+7. The path's post that runs dry before any cart goes (GA10) has no beat. Proposed: none in this stretch, because the cart always goes a day after the question.
+8. No burning happens in this stretch. A names_way that isn't cut is asked again at the next one, in a later sheet.
+9. Emptying and then shoring, or the other way, is allowed and both costs stay spent. The second card's text must say that the props come out, or that the stores go back in.
+10. The told fight's odds are ii-2's, 50 in 100. Cord and hours for the hall, and the hours for the filter, are proposed by the sheet writer, worked out by nobody.
