@@ -1,5 +1,6 @@
 1. The three ways to B20. hunt: hunt_boar is finished, which waits for SL33, an answer to o_boar, Marian met, and nobody laid up from the told fight. stakes: the first stage stands and two days
    have passed since `grown`, or a load is out, the first stage never gets finished and a week of visits has passed since SL33. trunk: no load has gone out and a week of visits has passed since SL33.
+   Checked: the plain random players send everything that can go, so `check` never meets the trunk. With the hunt left alone, and the loads as well, all three ways are met and end. Nobody stalls: whoever hasn't finished is at o_hold, which is never left.
 2. Nicholas's shout. The path gives it a week of visits. Here it also comes the day after SL33 once o_boar is answered or left, so nobody reaches B20 without having met them. Proposed: keep it.
    His settled line is still true then. A week's nag for a post nobody has begun is half B's.
 3. Smoke comes after Ivo's stone, as the path orders it, so a player who picks a site on the first visit hasn't seen Marian's patch. o_site is never left and its card says there is more to see, and the

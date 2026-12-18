@@ -58,7 +58,7 @@
 {"id": "card_hunt_boar.1", "in": "card:hunt_boar", "seq": 1, "who": "telling", "when": "always", "text": "Hunt the boar", "from": "new"}
 {"id": "card_hunt_boar.2", "in": "card:hunt_boar", "seq": 2, "who": "telling", "when": "always", "text": "You go, and you pick two to go with you. It takes a day, and {n} smoked strips between you.", "from": "new", "fills": {"n": "input:hunt_boar.smoked_strips"}}
 {"id": "card_hunt_boar.3", "in": "card:hunt_boar", "seq": 3, "who": "telling", "when": "!boar_gone", "text": "Bring one down, and the rest will leave the post alone.", "from": "new"}
-{"id": "card_hunt_boar.3.2", "in": "card:hunt_boar", "seq": 3, "who": "telling", "when": "always", "text": "They've scattered, and they'll leave the post alone now. One boar is still a lot of meat, if you can get it home.", "from": "new"}
+{"id": "card_hunt_boar.3.2", "in": "card:hunt_boar", "seq": 3, "who": "telling", "when": "always", "text": "They've scattered, and the few that are left won't bother the post for much longer. One boar is still a lot of meat, if you can get it home.", "from": "new"}
 {"id": "card_hunt_boar.4", "in": "card:hunt_boar", "seq": 4, "who": "telling", "when": "boar_many", "text": "There are more of them since the post's first stage went up, so the odds are worse.", "from": "new", "silent": true}
 {"id": "card_hunt_boar.5", "in": "card:hunt_boar", "seq": 5, "who": "telling", "when": "always", "text": "John reads the ground, so you'd see them sooner. Elizabeth finds the trail faster. Each of them makes the odds better.", "from": "new"}
 {"id": "card_hunt_boar.6", "in": "card:hunt_boar", "seq": 6, "who": "telling", "when": "spear_with=martin", "text": "Martin has the spear, and that makes the odds better too.", "from": "new"}
