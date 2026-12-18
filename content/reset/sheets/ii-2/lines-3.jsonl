@@ -103,7 +103,7 @@
 {"id": "B20_trunk.3.2", "in": "B20_trunk", "seq": 3, "who": "john", "when": "always", "text": "It's our pot the boar are after. I could smell the stew myself, all the way out here.", "from": "path"}
 {"id": "B20_trunk.4", "in": "B20_trunk", "seq": 4, "who": "edith", "when": "always", "text": "Put the wood down and get over here. Backs to the stack.", "from": "new"}
 {"id": "B20_trunk.5", "in": "B20_trunk", "seq": 5, "who": "telling", "when": "always", "text": "The three of you stand with your backs against the wood. The boar stop at the edge of what you can see, and they stay there.", "from": "new"}
-{"id": "card_b20", "in": "card:o_hold", "seq": 1, "who": "telling", "when": "always", "text": "The boar are all round you", "from": "new"}
+{"id": "card_b20", "in": "card:o_hold", "seq": 1, "who": "telling", "when": "always", "text": "The boar are all round you. Do you hold them, or do you all run?", "from": "new"}
 {"id": "card_b20_told", "in": "card:o_hold", "seq": 2, "who": "telling", "when": "always", "text": "Nobody can carry you out of the fog.", "from": "path"}
 {"id": "card_b20_holds", "in": "card:o_hold", "seq": 3, "who": "telling", "when": "always", "text": "Nothing in the fog moves until you choose. Take as long as you like.", "from": "path"}
 {"id": "card_b20_chances", "in": "card:o_hold", "seq": 4, "who": "telling", "when": "always", "text": "If you all run, the boar catch one of you. The chances are:", "from": "new"}
