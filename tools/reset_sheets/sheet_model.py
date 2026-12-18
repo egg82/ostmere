@@ -74,6 +74,8 @@ class Run:
     sent: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     asked: dict[str, float] = field(default_factory=dict[str, float])
     """Each question on screen, and the day it was first shown."""
+    again: list[str] = field(default_factory=list[str])
+    """Questions asked a second time."""
     said: list[str] = field(default_factory=list[str])
     effort: dict[str, float] = field(default_factory=dict[str, float])
     """Hand-hours put into each card's next stage."""

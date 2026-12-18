@@ -51,6 +51,9 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
+    "an outcome with nothing to roll": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": None, "sets": {}}]), "no odds to roll"),
+    "odds known from nowhere": (lambda s: s["play"][0].update(odds_known="seen:K99"), "no seen called 'K99'"),
+    "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
 
 
@@ -140,6 +143,47 @@ def test_an_answer_can_be_changed_and_the_first_is_remembered() -> None:
     page = play(run, [], o_stay="bay")
     assert (run.states["o_stay"], run.states["martin_sleeps"]) == ("room", "bay")
     assert "The blanket goes out to the gap" in page
+
+
+def asked_twice() -> list[Sheet]:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["offers"][0]["again"] = "days:o_stay>=2"
+    return [sheet]
+
+
+def test_a_question_comes_back_once_and_going_past_it_changes_nothing() -> None:
+    run, sheets = Run(), asked_twice()
+    play(run, ["walk_edge"], sheets=sheets)
+    play(run, [], sheets=sheets)
+    play(run, [], sheets=sheets, o_stay="room")
+    asked: list[bool] = []
+    for _ in range(12):
+        asked.append("QUESTION o_stay" in play(run, [], sheets=sheets))
+    assert asked.count(True) == 2 and not any(asked[-6:])
+    assert run.states["o_stay"] == "room"
+
+
+def test_a_question_that_comes_back_can_be_answered_the_other_way() -> None:
+    run, sheets = Run(), asked_twice()
+    play(run, ["walk_edge"], sheets=sheets)
+    play(run, [], sheets=sheets)
+    play(run, [], sheets=sheets, o_stay="room")
+    while "o_stay" not in run.asked:
+        play(run, [], sheets=sheets)
+    assert run.states["o_stay"] == "room"
+    play(run, [], sheets=sheets, o_stay="no")
+    assert run.states["o_stay"] == "no"
+
+
+def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(who={"slots": 1, "from": ["lucy", "martin"], "if_empty": ["lucy"]}, odds_known="seen:K1",
+                            outcomes=[{"id": "knocked_down", "odds": 1, "sets": {}}, {"id": "won", "odds": 3, "sets": {}}])
+    run = Run()
+    page = play(run, [], sheets=[sheet])
+    assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "%" not in page
+    run.seen.append("K1")
+    assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
 
 
 def test_a_later_stretch_takes_over_the_goal() -> None:

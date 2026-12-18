@@ -114,7 +114,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
     ids = {line["id"] for line in sheet["lines"]}
     for offer in sheet["offers"]:
         change = change_of(offer)
-        yield from (f"offer {offer['id']}: {w}" for w in names.wrong(change["until"]))
+        for when in (change["until"], offer.get("again", "always")):
+            yield from (f"offer {offer['id']}: {w}" for w in names.wrong(when))
         groups: list[tuple[str, list[Record]]] = [("=", offer["answers"]), (">", change["answers"])]
         if offer["left"]:
             groups.append(("=", [{"id": "left", "card": [], **offer["left"]}]))
@@ -148,7 +149,10 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
     for card in sheet["play"]:
         if f"card:{card['id']}" not in said:
             yield f"card {card['id']} has no label"
+        yield from (f"card {card['id']}: {w}" for w in names.wrong(card.get("odds_known", "always")))
         for o in card.get("outcomes", []):
+            if not isinstance(o["odds"], (int, float)) or o["odds"] <= 0:
+                yield f"card {card['id']}: {o['id']} has no odds to roll"
             if f"{card['id']}={o['id']}" not in said:
                 yield f"card {card['id']}: nobody tells {o['id']}"
             yield from (f"card {card['id']}: {w}" for w in names.unset(o["sets"]))
