@@ -16,3 +16,5 @@
 13. Not met by the reader's pace: cloths.3 to 5 (the walk first taken after B17), bag_ask.4 (the reader doesn't count near_roots down), ridge.7.2 (stones still carried),
    kitchen_after.3.3 (a stewpot picked while Martin is laid up), bag_after.3.3 (a bag untied before the next visit), up_search.1.3 and 2.3 (Martin hurt, and the stretch still going two days on).
 14. The kitchen's three pot cards have no work_hh, because the pot's hands are outside hands_per_visit.
+15. If the search is left and the player sits with Anne, John's settled "Then it was light" plays just before the night at the lamp. Proposed: the build holds his line until T13.
+    Where Lucy sat instead, T12 is told as the night before.
