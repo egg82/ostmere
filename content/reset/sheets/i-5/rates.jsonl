@@ -10,5 +10,5 @@
 {"id": "r_bed", "when": "frost_took=bed", "what": "beds dead until the next sowing", "amount": -1, "source": "math/act-1.md I-2: two stream beds lost"}
 {"id": "r_two_beds", "when": "frost_took=two_beds", "what": "beds dead until the next sowing", "amount": -2, "source": "math/act-1.md I-2: two stream beds lost"}
 {"id": "r_row", "when": "frost_took=row", "what": "beds dead until the next sowing", "amount": -0.25, "source": "Proposed here: one row of a bed's four"}
-{"id": "r_herd", "when": "season=clear & herd_left!=none & seen:deer_gone", "what": "times the deer left at the end of the first Clear, twelve deer at most", "amount": 2, "source": "path I-5, r3-M14"}
+{"id": "r_herd", "when": "season=clear & herd_left!=none & days:T2>=14", "what": "times the deer left at the end of the first Clear, twelve deer at most", "amount": 2, "source": "path I-5, r3-M14"}
 {"id": "r_table", "when": "seen:B14", "what": "meals an hour the table wants, for twelve", "amount": 3, "source": "math/act-1.md I-5, moving limit"}
