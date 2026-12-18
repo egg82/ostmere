@@ -15,6 +15,9 @@
 {"id": "G1.2.3", "in": "G1", "seq": 2, "who": "mary", "when": "always", "text": "Look at its teeth. It's been eating bark.", "from": "new"}
 {"id": "G1.3", "in": "G1", "seq": 3, "who": "mary", "when": "hunt_went=won", "text": "The one we had was starving, and it was one of theirs. I don't suppose the others are doing any better.", "from": "new"}
 {"id": "G1.3.2", "in": "G1", "seq": 3, "who": "lucy", "when": "always", "text": "If that's how hungry they are, they'll be back. I want that wall up.", "from": "new"}
+{"id": "blankets_in.1", "in": "blankets_in", "seq": 1, "who": "telling", "when": "always", "text": "There isn't a breath of wind, but Mary has taken all the blankets in off the thorn. Lucy is going round putting stones on anything that could blow away.", "from": "new"}
+{"id": "blankets_in.2", "in": "blankets_in", "seq": 2, "who": "lucy", "when": "always", "text": "If Mary's wrong, I've carried all these stones for nothing. I'd like that.", "from": "new"}
+{"id": "blankets_in.3", "in": "blankets_in", "seq": 3, "who": "edward", "when": "always", "text": "There's one on my stool. I only got up for a minute.", "from": "new"}
 {"id": "G2.1", "in": "G2", "seq": 1, "who": "telling", "when": "always", "text": "It's a quiet night. The fog has gone thin, and the smoke from the fire is leaning over to one side.", "from": "new"}
 {"id": "G2.2", "in": "G2", "seq": 2, "who": "lucy", "when": "done:refill_rack", "text": "The smoking rack's full again. I went and counted it before I sat down.", "from": "new"}
 {"id": "G2.2.2", "in": "G2", "seq": 2, "who": "lucy", "when": "stage:refill_rack>=1", "text": "There's meat on the smoking rack again. It isn't what it was, but I've stopped looking away when I walk past.", "from": "new"}
@@ -52,8 +55,8 @@
 {"id": "WA2.1", "in": "WA2", "seq": 1, "who": "telling", "when": "!done:wall_gap", "text": "The wolves come in at the gap, where the wall isn't finished. This time they don't stop at the light.", "from": "new", "sets": {"came_by": "gap"}}
 {"id": "WA2.1.2", "in": "WA2", "seq": 1, "who": "telling", "when": "always", "text": "The wolves find stakes across the gap, so they go round by the stream, where the wall isn't finished. This time they don't stop at the light.", "from": "new", "sets": {"came_by": "stream"}}
 {"id": "WA2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "done:wall_gap", "text": "They've eaten everything in Lucy's snares, and pulled down two pelts that were drying there.", "from": "new"}
-{"id": "WA2.2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "stage:refill_rack>=1", "text": "They go straight to the smoking rack, and {n} strips are gone before anybody's standing up.", "from": "new", "fills": {"n": {"from": "strips taken: 12, or all there are if that's fewer", "example": "12"}}}
-{"id": "WA2.2.3", "in": "WA2", "seq": 2, "who": "telling", "when": "always", "text": "They go straight to the smoking rack. There's nothing on it, so they pull down the pelts hanging next to it.", "from": "new"}
+{"id": "WA2.2.2", "in": "WA2", "seq": 2, "who": "telling", "when": "!rack_bare", "text": "They go straight to the smoking rack, and {n} strips are gone before anybody's standing up.", "from": "new", "fills": {"n": {"from": "strips taken: 12, or all there are if that's fewer", "example": "12"}}}
+{"id": "WA2.2.3", "in": "WA2", "seq": 2, "who": "telling", "when": "always", "text": "They go straight to the smoking rack. There's nothing on it, so they pull down two pelts that are hanging next to it.", "from": "new"}
 {"id": "WA2.3", "in": "WA2", "seq": 3, "who": "telling", "when": "bait_now=out", "text": "The meat you put out is gone too. All of them came for it together.", "from": "new", "silent": true}
 {"id": "WA2.4", "in": "WA2", "seq": 4, "who": "martin", "when": "always", "text": "They're still in here. Who's got the spear?", "from": "new"}
 {"id": "up_open.1", "in": "up_open", "seq": 1, "who": "telling", "when": "sent:stand_open=martin", "text": "Martin is back on his feet. He's moved the spear to where he can reach it from his blanket.", "from": "new"}
@@ -80,6 +83,9 @@
 {"id": "WA2_last.1.3", "in": "WA2_last", "seq": 1, "who": "telling", "when": "always", "text": "There's one way in left, through the thorn on the ridge side. The wolves are standing in it.", "from": "new", "sets": {"last_by": "ridge"}}
 {"id": "WA2_last.2", "in": "WA2_last", "seq": 2, "who": "telling", "when": "bait_now=out", "text": "They've finished the meat you put out, and every one of them is still here.", "from": "new", "silent": true}
 {"id": "WA2_last.3", "in": "WA2_last", "seq": 3, "who": "martin", "when": "always", "text": "This is the only way they could come, and the spear's here before them.", "from": "new"}
+{"id": "wall_walk.1", "in": "wall_walk", "seq": 1, "who": "telling", "when": "always", "text": "Lucy walks along the inside of the wall with one hand on it. It goes from stakes to stones, and from stones to thorn, and then she comes to the stakes again.", "from": "new"}
+{"id": "wall_walk.2", "in": "wall_walk", "seq": 2, "who": "lucy", "when": "always", "text": "It's out of the wind behind those stones. We could stack the dry wood there.", "from": "new"}
+{"id": "wall_walk.3", "in": "wall_walk", "seq": 3, "who": "edward", "when": "always", "text": "That's the second time she's been round. I don't believe she's thinking about wood.", "from": "new"}
 {"id": "up_last.1", "in": "up_last", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "Martin gets up before it's light and goes to look at the wall.", "from": "new"}
 {"id": "up_last.1.2", "in": "up_last", "seq": 1, "who": "telling", "when": "always", "text": "You can stand up this morning. You go and look at the wall.", "from": "new"}
 {"id": "up_last.2", "in": "up_last", "seq": 2, "who": "lucy", "when": "sides_up=3", "text": "It's shut, all the way round. You slept through the end of it.", "from": "new"}
@@ -121,17 +127,15 @@
 {"id": "stand_last_held.2.2", "in": "stand_last=held", "seq": 2, "who": "lucy", "when": "always", "text": "They didn't get anything. I'm going to walk round and look at all of it, just to see it there.", "from": "new"}
 {"id": "stand_last_got_past.1", "in": "stand_last=got_past", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "Two of them go for Martin together, and a third gets past while he's busy.", "from": "new"}
 {"id": "stand_last_got_past.1.2", "in": "stand_last=got_past", "seq": 1, "who": "telling", "when": "always", "text": "Two of them go for you together, and a third gets past while you're busy.", "from": "new"}
-{"id": "last_lost_a", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "last_by=gap & stage:refill_rack>=1", "text": "It runs off with a row of meat from the smoking rack.", "from": "new"}
-{"id": "last_lost_a.2", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "last_by=gap", "text": "There's nothing on the smoking rack, so it runs off with the pelts that were hanging next to it.", "from": "new"}
-{"id": "last_lost_a.3", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "last_by=stream", "text": "It empties Lucy's snares and runs off with two pelts that were drying there.", "from": "new"}
-{"id": "last_lost_a.4", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "always", "text": "It knocks the woodpile down into the ash. There's a whole night's wood to dry again.", "from": "new"}
+{"id": "last_lost_a", "in": "last_loss", "seq": 1, "who": "telling", "when": "last_by=gap & !rack_bare", "text": "It runs off with {n} strips from the smoking rack.", "from": "new", "fills": {"n": {"from": "strips taken: 8, or all there are if that's fewer", "example": "8"}}}
+{"id": "last_lost_a.2", "in": "last_loss", "seq": 1, "who": "telling", "when": "last_by=gap", "text": "There's nothing on the smoking rack, so it runs off with two pelts that were hanging next to it.", "from": "new"}
+{"id": "last_lost_a.3", "in": "last_loss", "seq": 1, "who": "telling", "when": "last_by=stream", "text": "It empties Lucy's snares and runs off with two pelts that were drying there.", "from": "new"}
+{"id": "last_lost_a.4", "in": "last_loss", "seq": 1, "who": "telling", "when": "always", "text": "It knocks the woodpile down into the ash. There's a whole night's wood to dry again.", "from": "new"}
 {"id": "stand_last_knocked_down.1", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "The first wolf knocks Martin down, and one more jumps right over him.", "from": "new", "sets": {"martin_is": "hurt"}}
 {"id": "stand_last_knocked_down.1.2", "in": "stand_last=knocked_down", "seq": 1, "who": "telling", "when": "always", "text": "The first wolf knocks you down, and one more jumps right over you.", "from": "new", "sets": {"player_is": "hurt"}}
-{"id": "last_lost_b", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=gap & stage:refill_rack>=1", "text": "It runs off with a row of meat from the smoking rack.", "from": "new"}
-{"id": "last_lost_b.2", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=gap", "text": "There's nothing on the smoking rack, so it runs off with the pelts that were hanging next to it.", "from": "new"}
-{"id": "last_lost_b.3", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "last_by=stream", "text": "It empties Lucy's snares and runs off with two pelts that were drying there.", "from": "new"}
-{"id": "last_lost_b.4", "in": "stand_last=knocked_down", "seq": 2, "who": "telling", "when": "always", "text": "It knocks the woodpile down into the ash. There's a whole night's wood to dry again.", "from": "new"}
-{"id": "stand_last_knocked_down.3", "in": "stand_last=knocked_down", "seq": 3, "who": "mary", "when": "always", "text": "Let me see. No, that'll mend. You can get up tomorrow.", "from": "new"}
+{"id": "stand_last_knocked_down.3", "in": "last_loss", "seq": 2, "who": "mary", "when": "last_went=knocked_down & sent:stand_last=martin", "text": "Let me see. No, that'll mend. He can get up tomorrow.", "from": "new"}
+{"id": "last_loss.2.2", "in": "last_loss", "seq": 2, "who": "mary", "when": "last_went=knocked_down", "text": "Let me see. No, that'll mend. You can get up tomorrow.", "from": "new"}
+{"id": "last_loss.2.3", "in": "last_loss", "seq": 2, "who": "martin", "when": "always", "text": "One got in, and it went out by the same hole. That's the only one left.", "from": "new"}
 {"id": "hunt_lone_wolf_killed.1", "in": "hunt_lone=wolf_killed", "seq": 1, "who": "telling", "when": "sent:hunt_lone=martin & bait_now=out", "text": "Martin waits by the meat, and the wolf never looks up. He's home again before it's light.", "from": "new"}
 {"id": "hunt_lone_wolf_killed.1.2", "in": "hunt_lone=wolf_killed", "seq": 1, "who": "telling", "when": "sent:hunt_lone=martin", "text": "Martin is gone most of the night. He comes back with a wolf over his shoulders.", "from": "new"}
 {"id": "hunt_lone_wolf_killed.1.3", "in": "hunt_lone=wolf_killed", "seq": 1, "who": "telling", "when": "bait_now=out", "text": "You wait by the meat, and the wolf never looks up. You're home again before it's light.", "from": "new"}
@@ -141,6 +145,24 @@
 {"id": "hunt_lone_got_away.1.2", "in": "hunt_lone=got_away", "seq": 1, "who": "telling", "when": "always", "text": "The wolf hears you coming, and it's gone before you're close enough.", "from": "new"}
 {"id": "hunt_lone_got_away.2", "in": "hunt_lone=got_away", "seq": 2, "who": "edward", "when": "bait_now=out", "text": "And it's had its supper. I call that a good evening, for the wolf.", "from": "new"}
 {"id": "hunt_lone_got_away.2.2", "in": "hunt_lone=got_away", "seq": 2, "who": "edward", "when": "always", "text": "They've got very good ears. I used to have a pair myself.", "from": "new"}
+{"id": "wall_gap_1.1", "in": "wall_gap@1", "seq": 1, "who": "telling", "when": "always", "text": "Half the gap side is up. The stakes still have their bark on, because Lucy says a wolf won't mind.", "from": "new"}
+{"id": "wall_gap_2.1", "in": "wall_gap@2", "seq": 1, "who": "telling", "when": "always", "text": "The gap side is finished, with a space left in it for a gate. Lucy has dragged a thorn bush across the space for now.", "from": "new"}
+{"id": "wall_stream_1.1", "in": "wall_stream@1", "seq": 1, "who": "telling", "when": "always", "text": "Half the stream side is up, with the biggest stones at the bottom. The mud has pulled Lucy's left boot off twice.", "from": "new"}
+{"id": "wall_stream_2.1", "in": "wall_stream@2", "seq": 1, "who": "telling", "when": "always", "text": "The stream side is finished. It's as high as your chest, and you can't see daylight between the stones.", "from": "new"}
+{"id": "wall_ridge_1.1", "in": "wall_ridge@1", "seq": 1, "who": "telling", "when": "always", "text": "Half the thorn on the ridge side is tied up. Edward does the knots, and everybody else gets the scratches.", "from": "new"}
+{"id": "wall_ridge_2.1", "in": "wall_ridge@2", "seq": 1, "who": "telling", "when": "always", "text": "The ridge side is finished. The thorn is tied so tight that a crow can walk along the top of it, and one is.", "from": "new"}
+{"id": "wall_gate_1.1", "in": "wall_gate@1", "seq": 1, "who": "telling", "when": "always", "text": "The gate is hung. It opens outwards, because the ground slopes up on the inside.", "from": "new"}
+{"id": "refill_rack_1.1", "in": "refill_rack@1", "seq": 1, "who": "telling", "when": "always", "text": "There's a row of strips on the smoking rack again. Lucy has put the fallen pole back up.", "from": "new"}
+{"id": "refill_rack_2.1", "in": "refill_rack@2", "seq": 1, "who": "telling", "when": "always", "text": "The second row is full. Somebody has hung bits of scrap iron along the poles, so that they rattle if anything pulls at the meat.", "from": "new"}
+{"id": "refill_rack_3.1", "in": "refill_rack@3", "seq": 1, "who": "telling", "when": "always", "text": "The third row is full. The whole camp smells of smoke and dinner.", "from": "new"}
+{"id": "steep_roofs_1.1", "in": "steep_roofs@1", "seq": 1, "who": "telling", "when": "always", "text": "The first steep roof is up. Ash lands on it and slides straight off.", "from": "new"}
+{"id": "steep_roofs_2.1", "in": "steep_roofs@2", "seq": 1, "who": "telling", "when": "always", "text": "Two of the roofs are steep. In the night you can hear the ash come off them, and it sounds like somebody sitting down.", "from": "new"}
+{"id": "steep_roofs_3.1", "in": "steep_roofs@3", "seq": 1, "who": "telling", "when": "always", "text": "Three of the roofs are steep. There's one left to do.", "from": "new"}
+{"id": "steep_roofs_4.1", "in": "steep_roofs@4", "seq": 1, "who": "telling", "when": "always", "text": "The last roof is steep. Lucy takes the wet cloth off the shovel and hangs it up to dry.", "from": "new"}
+{"id": "shovel_roofs_1.1", "in": "shovel_roofs@1", "seq": 1, "who": "telling", "when": "always", "text": "The ash comes off the roofs by the bucket. By the time the last roof is clear, the first one has gone grey again.", "from": "new"}
+{"id": "pick_bloom_1.1", "in": "pick_bloom@1", "seq": 1, "who": "telling", "when": "always", "text": "You pick the first load of mushrooms off the stumps by the woodpile. It fills Mary's apron and both your pockets.", "from": "new"}
+{"id": "pick_bloom_2.1", "in": "pick_bloom@2", "seq": 1, "who": "telling", "when": "always", "text": "The second load comes off the logs by the stream. Something small has been there first, and it has only left the stalks on the lowest ones.", "from": "new"}
+{"id": "pick_bloom_3.1", "in": "pick_bloom@3", "seq": 1, "who": "telling", "when": "always", "text": "The third load takes longer. You have to brush the ash off each lump to find out if it's a mushroom or a stone.", "from": "new"}
 {"id": "pick_bloom_4.1", "in": "pick_bloom@4", "seq": 1, "who": "mary", "when": "caps_way=dry", "text": "That's the last of the mushrooms. Leave those strings alone until somebody's got a long walk to make.", "from": "new"}
 {"id": "pick_bloom_4.1.2", "in": "pick_bloom@4", "seq": 1, "who": "mary", "when": "always", "text": "That's the last of the mushrooms. It's roots again tomorrow, and not many of them.", "from": "new"}
 {"id": "make_lye_1.1", "in": "make_lye@1", "seq": 1, "who": "mary", "when": "always", "text": "Feel this one. It's soft right to the edge, so I don't have to cut the edge off.", "from": "new"}
@@ -208,7 +230,7 @@
 {"id": "goal.201.6", "in": "goal", "seq": 201, "who": "telling", "when": "!seen:WA1", "text": "Close the camp in before the wolves come back.", "from": "new"}
 {"id": "goal.201.7", "in": "goal", "seq": 201, "who": "telling", "when": "sides_up=3 & !done:wall_gate", "text": "The palisade goes all the way round. Hang the gate in it.", "from": "new"}
 {"id": "goal.201.8", "in": "goal", "seq": 201, "who": "telling", "when": "sides_up=3", "text": "The palisade is closed. Get everyone back on their feet.", "from": "new"}
-{"id": "goal.201.9", "in": "goal", "seq": 201, "who": "telling", "when": "sides_up=2 & !done:stand_last", "text": "Two sides of the palisade are closed. The wolves will come to the last one, so be ready for them.", "from": "new"}
+{"id": "goal.201.9", "in": "goal", "seq": 201, "who": "telling", "when": "sides_up=2 & !done:stand_last", "text": "Two sides of the palisade are closed. The wolves will come to the last one when it's half up, so be ready for them.", "from": "new"}
 {"id": "goal.201.10", "in": "goal", "seq": 201, "who": "telling", "when": "sides_up=1 & !done:stand_open", "text": "Build the palisade. Sides closed: {n} of 3. The wolves will try a side that's still open.", "from": "new", "fills": {"n": "sides_up"}}
 {"id": "goal.201.11", "in": "goal", "seq": 201, "who": "telling", "when": "always", "text": "Build the palisade. Sides closed: {n} of 3.", "from": "new", "fills": {"n": "sides_up"}}
 {"id": "return.203", "in": "return", "seq": 3, "who": "telling", "when": "seen:at_gate & !o_gate", "text": "There are people sitting outside the gate. They're waiting to hear if they can come in.", "from": "new"}
@@ -243,7 +265,7 @@
 {"id": "card_o_roof.1", "in": "card:o_roof", "seq": 1, "who": "telling", "when": "always", "text": "Ash is piling up on the roofs, and it's heavy. What do you do about it?", "from": "new"}
 {"id": "card_roof_told", "in": "card:o_roof", "seq": 2, "who": "telling", "when": "always", "text": "This won't be the last Drift.", "from": "new"}
 {"id": "btn_roof_shovel", "in": "card:o_roof.shovel", "seq": 1, "who": "telling", "when": "always", "text": "Shovel them every day", "from": "new"}
-{"id": "card_roof_shovel", "in": "card:o_roof.shovel", "seq": 2, "who": "telling", "when": "always", "text": "It takes about {n} hours of somebody's time, every day of the Drift. Whoever does it wears a wet cloth over their mouth.", "from": "new", "fills": {"n": "cost:o_roof.shovel.hours_a_day"}}
+{"id": "card_roof_shovel", "in": "card:o_roof.shovel", "seq": 2, "who": "telling", "when": "always", "text": "It takes about {n} hours of somebody's time, every day of the Drift. Whoever does it wears a wet cloth over their mouth.", "from": "new", "fills": {"n": {"from": "rate r_roof_shovel", "example": "4"}}}
 {"id": "btn_roof_steep", "in": "card:o_roof.steep", "seq": 1, "who": "telling", "when": "always", "text": "Rebuild them steep", "from": "new"}
 {"id": "card_roof_steep", "in": "card:o_roof.steep", "seq": 2, "who": "telling", "when": "always", "text": "The ash slides off a steep roof and piles up on the ground next to it. Each roof takes {s} stakes and {c} cord, and the palisade wants those too. Until a roof is rebuilt, it still needs shovelling.", "from": "new", "fills": {"s": "input:steep_roofs.stakes", "c": "input:steep_roofs.cord"}}
 {"id": "card_roof_change", "in": "card:o_roof.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day. A roof that's been rebuilt stays steep.", "from": "new"}
@@ -252,15 +274,15 @@
 {"id": "btn_bloom_eat", "in": "card:o_bloom.eat", "seq": 1, "who": "telling", "when": "always", "text": "Eat them now", "from": "new"}
 {"id": "card_bloom_eat", "in": "card:o_bloom.eat", "seq": 2, "who": "telling", "when": "always", "text": "The pot stays full while they last. Hardly anybody has to hunt or dig, so there are more hands for the wall.", "from": "new"}
 {"id": "btn_bloom_dry", "in": "card:o_bloom.dry", "seq": 1, "who": "telling", "when": "always", "text": "Dry them", "from": "new"}
-{"id": "card_bloom_dry", "in": "card:o_bloom.dry", "seq": 2, "who": "telling", "when": "always", "text": "Somebody spends about {n} hours a day stringing them up. Dried mushrooms keep, and you can carry them on a long walk.", "from": "new", "fills": {"n": "cost:o_bloom.dry.hours_a_day"}}
+{"id": "card_bloom_dry", "in": "card:o_bloom.dry", "seq": 2, "who": "telling", "when": "always", "text": "Somebody spends about {n} hours a day stringing them up. Dried mushrooms keep, and you can carry them on a long walk.", "from": "new", "fills": {"n": {"from": "rate r_caps_string", "example": "3"}}}
 {"id": "card_bloom_change", "in": "card:o_bloom.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change this until they've all been picked. Dried ones stay dried.", "from": "new"}
 {"id": "card_o_bait.1", "in": "card:o_bait", "seq": 1, "who": "telling", "when": "always", "text": "The note says to put meat down at the edge of the light. Do you try it?", "from": "new"}
 {"id": "card_bait_told", "in": "card:o_bait", "seq": 2, "who": "telling", "when": "always", "text": "The note was right about how the wolves sit. You don't know if it's right about the rest.", "from": "new"}
 {"id": "btn_bait_out", "in": "card:o_bait.bait", "seq": 1, "who": "telling", "when": "always", "text": "Put meat out", "from": "new"}
-{"id": "card_bait_out", "in": "card:o_bait.bait", "seq": 2, "who": "telling", "when": "done:stand_open & seen:bait_night", "text": "It takes {n} meat a night. It brings one wolf on its own right up to you. It brings a pack in all together.", "from": "new", "fills": {"n": "cost:o_bait.bait.meat_a_night"}}
-{"id": "card_bait_out.2", "in": "card:o_bait.bait", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} meat a night. Nobody knows what it will do to a fight. You can stop on any night.", "from": "new", "fills": {"n": "cost:o_bait.bait.meat_a_night"}}
+{"id": "card_bait_out", "in": "card:o_bait.bait", "seq": 2, "who": "telling", "when": "done:stand_open & seen:bait_night", "text": "It takes {n} meat a night. It brings one wolf on its own right up to you. It brings a pack in all together.", "from": "new", "fills": {"n": {"from": "rate r_bait_meat", "example": "2"}}}
+{"id": "card_bait_out.2", "in": "card:o_bait.bait", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} meat a night. Nobody knows what it will do to a fight. You can stop on any night.", "from": "new", "fills": {"n": {"from": "rate r_bait_meat", "example": "2"}}}
 {"id": "btn_bait_in", "in": "card:o_bait.leave", "seq": 1, "who": "telling", "when": "always", "text": "Don't put meat out", "from": "new"}
-{"id": "card_bait_in", "in": "card:o_bait.leave", "seq": 2, "who": "telling", "when": "always", "text": "The meat stays at home. You can try it on any night until the wall is closed.", "from": "new"}
+{"id": "card_bait_in", "in": "card:o_bait.leave", "seq": 2, "who": "telling", "when": "always", "text": "The meat stays at home. You can try it on any night.", "from": "new"}
 {"id": "card_o_gate.1", "in": "card:o_gate", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina asks if they can come in. What do you tell them?", "from": "new"}
 {"id": "card_gate_told", "in": "card:o_gate", "seq": 2, "who": "telling", "when": "always", "text": "They can all hear you.", "from": "new"}
 {"id": "btn_gate_yes", "in": "card:o_gate.yes", "seq": 1, "who": "telling", "when": "always", "text": "Yes", "from": "new"}
@@ -287,6 +309,11 @@
 {"id": "card_wall_ridge.1", "in": "card:wall_ridge", "seq": 1, "who": "telling", "when": "always", "text": "Build the ridge side", "from": "new"}
 {"id": "card_wall_ridge.2", "in": "card:wall_ridge", "seq": 2, "who": "telling", "when": "spear_iron=spike", "text": "The thorn there gets tied together until nothing can push through it. Edward twists 2 cord an hour without his spike.", "from": "new"}
 {"id": "card_wall_ridge.2.2", "in": "card:wall_ridge", "seq": 2, "who": "telling", "when": "always", "text": "The thorn there gets tied together until nothing can push through it. Edward twists 3 cord an hour.", "from": "new"}
+{"id": "card_wall_waits.1", "in": "card:wall_waits", "seq": 1, "who": "telling", "when": "always", "text": "A side that has to wait", "from": "new"}
+{"id": "card_wall_waits.2", "in": "card:wall_waits", "seq": 2, "who": "telling", "when": "stage:wall_gap>=1 & !done:wall_gap", "text": "The gap side is half up.", "from": "new", "silent": true}
+{"id": "card_wall_waits.3", "in": "card:wall_waits", "seq": 3, "who": "telling", "when": "stage:wall_stream>=1 & !done:wall_stream", "text": "The stream side is half up.", "from": "new", "silent": true}
+{"id": "card_wall_waits.4", "in": "card:wall_waits", "seq": 4, "who": "telling", "when": "stage:wall_ridge>=1 & !done:wall_ridge", "text": "The ridge side is half up.", "from": "new", "silent": true}
+{"id": "card_wall_waits.5", "in": "card:wall_waits", "seq": 5, "who": "telling", "when": "always", "text": "The crew won't finish it while the pack is about. They'll go back to it once the wolves have come and been driven off.", "from": "new"}
 {"id": "card_wall_gate.1", "in": "card:wall_gate", "seq": 1, "who": "telling", "when": "always", "text": "Hang a gate", "from": "new"}
 {"id": "card_wall_gate.2", "in": "card:wall_gate", "seq": 2, "who": "telling", "when": "always", "text": "It goes in the gap side.", "from": "new"}
 {"id": "card_refill_rack.1", "in": "card:refill_rack", "seq": 1, "who": "telling", "when": "always", "text": "Fill the smoking rack again", "from": "new"}
