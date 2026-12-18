@@ -170,6 +170,7 @@
 {"id": "screen.2031", "in": "screen", "seq": 2031, "who": "telling", "when": "done:cold_store & season=still", "text": "Meat in the cold store doesn't spoil in the Still.", "from": "new", "silent": true}
 {"id": "screen.2032", "in": "screen", "seq": 2032, "who": "telling", "when": "done:sump", "text": "There's a second ore face now, at the bottom of the gallery. It takes {n} more people.", "from": "new", "fills": {"n": {"from": "r_face_hands", "example": "two"}}, "silent": true}
 {"id": "return.iii1.1", "in": "return", "seq": 1, "who": "telling", "when": "open:o_stand", "text": "Nothing has moved. John is on the floor, and all three lanterns are turned toward the lamp.", "from": "new"}
+{"id": "return.iii1.1.3", "in": "return", "seq": 1, "who": "telling", "when": "done:into_gallery & !seen:B28", "text": "You're in the gallery with the footprints, and the lift's a long way behind you.", "from": "new"}
 {"id": "return.iii1.1.2", "in": "return", "seq": 1, "who": "telling", "when": "seen:B28 & !seen:carried_up", "text": "It's a long way back to the lift from the keepers' gallery, and John has to keep stopping.", "from": "new"}
 {"id": "return.iii1.1.4", "in": "return", "seq": 1, "who": "davy", "when": "away>=60 & davy_is=town & home_by!=davy", "text": "I asked to go and look for you every single morning, and I had my boots on!", "from": "path", "sets": {"home_by": "davy"}}
 {"id": "return.iii1.1.5", "in": "return", "seq": 1, "who": "davy", "when": "away>=60 & davy_is=post & home_by!=davy", "text": "I've come in from the post to ask if I can go and look for you. I've got my boots on!", "from": "new", "sets": {"home_by": "davy"}}
@@ -177,12 +178,13 @@
 {"id": "return.iii1.1.7", "in": "return", "seq": 1, "who": "baldwin", "when": "baldwin_is=town & home_by!=baldwin & done:first_face & season=still", "text": "I came up in the cage, and there you were in the fog. Sit down on this box and get your breath.", "from": "new", "sets": {"home_by": "baldwin"}}
 {"id": "return.iii1.1.8", "in": "return", "seq": 1, "who": "lucy", "when": "dog_is=here", "text": "You and that dog have been gone {days} days. Come in, the pair of you, and shut the gate.", "from": "new", "fills": {"days": "away"}, "sets": {"home_by": "lucy"}}
 {"id": "return.iii1.1.9", "in": "return", "seq": 1, "who": "lucy", "when": "always", "text": "You've been gone {days} days. Come in, and get yourself something hot.", "from": "new", "fills": {"days": "away"}, "sets": {"home_by": "lucy"}}
-{"id": "return.iii1.2", "in": "return", "seq": 2, "who": "telling", "when": "seen:B28 & !seen:carried_up", "text": "{built}", "from": "new", "fills": {"built": "built"}}
+{"id": "return.iii1.2", "in": "return", "seq": 2, "who": "telling", "when": "done:into_gallery & !seen:carried_up", "text": "{built}", "from": "new", "fills": {"built": "built"}}
 {"id": "return.iii1.2.2", "in": "return", "seq": 2, "who": "lucy", "when": "away>=60 & davy_is=town & home_by!=davy & player_is!=hurt", "text": "That was {days} mornings, and I said not yet to every one of them. {built}", "from": "new", "fills": {"days": "away", "built": "built"}}
 {"id": "return.iii1.2.3", "in": "return", "seq": 2, "who": "davy", "when": "away>=60 & davy_is=post & home_by!=davy & player_is!=hurt", "text": "{built}", "from": "new", "fills": {"built": "built"}}
 {"id": "return.iii1.2.4", "in": "return", "seq": 2, "who": "baldwin", "when": "baldwin_is=town & home_by!=baldwin & player_is!=hurt & (away>=14 | done:first_face & season=still)", "text": "{built}", "from": "new", "fills": {"built": "built"}}
 {"id": "return.iii1.2.5", "in": "return", "seq": 2, "who": "lucy", "when": "always", "text": "{built}", "from": "new", "fills": {"built": "built"}}
 {"id": "return.iii1.3", "in": "return", "seq": 3, "who": "telling", "when": "open:o_stand", "text": "John is looking up at you.", "from": "new"}
+{"id": "return.iii1.3.4", "in": "return", "seq": 3, "who": "john", "when": "done:into_gallery & !seen:B28", "text": "They still go on. Bring the light a bit closer.", "from": "new"}
 {"id": "return.iii1.3.2", "in": "return", "seq": 3, "who": "john", "when": "seen:B28 & !seen:carried_up", "text": "Is that the cage? I can't see it from here.", "from": "new"}
 {"id": "return.iii1.3.3", "in": "return", "seq": 3, "who": "mary", "when": "no_meal", "text": "The pot's empty. I need food in before anything else.", "from": "new"}
 {"id": "return.iii1.3.5", "in": "return", "seq": 3, "who": "thomasina", "when": "open:o_care", "text": "John's shoulder still hasn't been seen to. Who's going to do it?", "from": "new"}

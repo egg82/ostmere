@@ -64,7 +64,7 @@
 {"id": "into_gallery_text", "in": "card:into_gallery", "seq": 2, "who": "telling", "when": "!second_way", "text": "John will go first, to read the footprints, and you'll go in with him. You can still name somebody to go beside him, until the cage goes down.", "from": "new"}
 {"id": "into_gallery_text.v2", "in": "card:into_gallery", "seq": 2, "who": "telling", "when": "always", "text": "John will go first, to read the footprints, and you'll go in with him. You can change who goes beside him until the cage goes down.", "from": "new"}
 {"id": "into_gallery.1", "in": "into_gallery@1", "seq": 1, "who": "telling", "when": "always", "text": "John goes first, bent over, with his face close to the floor. You pass the two lamps. The keeper isn't standing there any more.", "from": "new"}
-{"id": "built_into_gallery", "in": "built:into_gallery", "seq": 1, "who": "telling", "when": "always", "text": "You've been into the keepers' gallery with John.", "from": "new"}
+{"id": "built_into_gallery", "in": "built:into_gallery", "seq": 1, "who": "telling", "when": "always", "text": "You and John have gone in past the second lamp.", "from": "new"}
 {"id": "B28.1", "in": "B28", "seq": 1, "who": "telling", "when": "always", "text": "John stops where the gallery gets wider, and pushes up his left sleeve. He's drawn the marks from the black door on his arm again, in charcoal.", "from": "new"}
 {"id": "B28.2", "in": "B28", "seq": 2, "who": "telling", "when": "always", "text": "The footprints turn off to one side here. They go into a crack in the wall, and it's too narrow for any of you.", "from": "new"}
 {"id": "B28.3", "in": "B28", "seq": 3, "who": "davy", "when": "second_is=davy", "text": "I can get my arm in. There's air coming out.", "from": "new"}
