@@ -30,3 +30,4 @@
 {"id": "o_caps_2", "kind": "choice", "values": ["test", "edith", "burn", "left"], "about": "The second answer to Lettice about the caps, when a sack of them comes from the post. left: Mary burns them.", "read_later": ["ii-7"]}
 {"id": "o_lit", "kind": "choice", "values": ["lit", "dark", "left"], "about": "The first answer about the fire in the house on the hill. left: it burns what was carried up, and goes dark.", "read_later": ["ii-7", "the-close"]}
 {"id": "lit_way", "kind": "choice", "values": ["lit", "dark"], "about": "Whether the house's hearth is kept burning now.", "read_later": ["ii-7", "iii-1", "the-close"]}
+{"id": "sung_home", "kind": "flag", "about": "Lucy has told the player, on coming home, that their name was in Joan's song every night they were gone.", "read_later": []}
