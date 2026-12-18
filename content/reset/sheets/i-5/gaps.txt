@@ -30,3 +30,5 @@
 24. Settled: r_covers on T6's day is T6's two pelts, not two more. Mary's hour a day on covers is r_covers_mary, from numbers/units.md.
 25. No question was added to the hall's middle stages: the path has none to spare, and the deer stay open through them. hall_roof shows the two ways I-6's O-cutter asks about.
 26. For I-4: chatter.317 has prints round the slab a day after the cellar question was asked, which can be the visit it was answered. It wants days:o_cellar>=2.
+27. For I-4: card_cellar_cold's "Anything over that still goes on the smoking rack" confused a tester. It should say that meat the cellar has no room for goes there.
+28. hall_paced.4.2 is for a camp that meets the singers before the marking out. The reader's order never does it, so check lists it as unmet.
