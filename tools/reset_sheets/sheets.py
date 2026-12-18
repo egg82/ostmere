@@ -17,6 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import sheet_check as check
+import sheet_walk as walk
 from sheet_model import Run, Sheet, load
 from sheet_play import Table
 from sheet_words import holds
@@ -63,7 +64,7 @@ def main() -> int:
     wrong = check.problems(sheets)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
-        print("\n".join(check.coverage(sheets)))
+        print("\n".join(walk.coverage(sheets, cache=walk.CACHE)))
     return 1 if wrong else 0
 
 

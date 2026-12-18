@@ -5,7 +5,8 @@ offered, what it costs, what is drawn and every word on screen. One folder a str
 JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
 
 `python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through and lists the lines
-none of them met. `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
+none of them met. An act is walked from where the one before it ended, and walked again only when one of them changes.
+`play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
 
 ## The files
 

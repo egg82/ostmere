@@ -1,6 +1,7 @@
 """What one visit's page says: which lines play now, with their blanks filled."""
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Iterator
 
 from sheet_model import Record, Run, Sheet
@@ -16,6 +17,9 @@ class Page:
         self.built: list[str] = []
         run.add(sheets)
         self.sheets = [s for s in sheets if s is sheets[0] or holds(s.head["opens"], run)]
+        self.lines = defaultdict[str, list[Record]](list)
+        for line in self.every("lines"):
+            self.lines[line["in"]].append(line)
 
     def every(self, kind: str) -> Iterator[Record]:
         for sheet in self.sheets:
@@ -27,7 +31,7 @@ class Page:
         if where == "goal" or where.startswith("built:"):
             mine = ([x for x in s["lines"] if x["in"] == where] for s in reversed(self.sheets))
             return picked(next((x for x in mine if x), list[Record]()), self.run)
-        return picked((x for x in self.every("lines") if x["in"] == where), self.run)
+        return picked(self.lines[where] if where in self.lines else [], self.run)
 
     def coming_home(self) -> list[Record]:
         """The coming-home scene. A later stretch takes over only the `seq` it has lines for, so the openers carry on."""
