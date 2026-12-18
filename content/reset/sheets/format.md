@@ -97,13 +97,14 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
 `seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
-goes for a person's records in `people.jsonl`. Journal lines from earlier stretches can still play,
+goes for a person's records in `people.jsonl`. Of a person's records in one stretch, the first whose `when` holds is the one used. Journal lines from earlier stretches can still play,
 and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
 
 ## Offers
 
 - An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
   `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
+- `who` is who asks the question, not everybody who speaks in the replies.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
   One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.

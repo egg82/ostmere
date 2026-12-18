@@ -50,3 +50,9 @@
 37. The picture for B24 has bedding in the big room, and the ruling puts it upstairs. Written: rolls of it go upstairs with the third load, and some is along the wall downstairs by the fourth.
    Proposed: both.
    Ruled: both.
+38. "For each one killed, the next hunt is less likely" could never matter: a kill sets cat_hair, and that ends the hunts for the season. The sentence is cut from the three cat_hunt cards (cat_alone never had it) and r_hunt_less is gone.
+   Ruled (design session 15): cut.
+39. The player can go alone to wake_stone in the real game. Here it waits for the player and the town never sends anybody unasked, as walk_steam does.
+   Ruled: yes.
+40. When the house's charwood runs out, its fire goes out as the path says (GA10). The flag is charwood_out, which the real game sets; screen.1404 sets lit_way to dark and says so. Lighting it again takes the player's heat, as o_lit's change card says.
+   Ruled: yes.

@@ -3,7 +3,6 @@
 {"id": "r_larder_off", "when": "larder_safe", "what": "raids that go to the larder; they go to the carts instead, so r_worth_larder stops", "amount": 0, "source": "rulings-0 (II-6)"}
 {"id": "r_dug_cellar", "when": "larder_kind=dug & done:dig_store", "what": "share of what the cellar held that it still holds", "amount": 0.67, "source": "math/act-2.md II-6: a third off, on r_cellar_meat or r_cellar_roots"}
 {"id": "r_larder_ward_lasts", "when": "larder_kind=ward & done:larder_ward", "what": "seasons the ward on the larder lasts before it wants new hair", "amount": 1, "source": "path II-6"}
-{"id": "r_hunt_less", "when": "cat_went=killed", "what": "points in a hundred off the next hunt's odds this season, for each one killed", "amount": 10, "source": "math/act-2.md II-6"}
 {"id": "r_hurt_hunter", "when": "hunter_down", "what": "share of a day's hands that whoever has a torn arm from the hunt gives for two days, working with one hand", "amount": 0.5, "source": "rulings-a1 (II-6): two days with one hand. Half is proposed by the sheet mender, worked out by nobody"}
 {"id": "r_wake_hunt", "when": "cat_went=died & !days:cat_alone>=1", "what": "hours until the player wakes at the warm stone", "amount": 24, "source": "as ii-5's r_wake_spear; proposed by the sheet writer, worked out by nobody"}
 {"id": "r_ward_gate", "when": "ward_gate", "what": "people back from the gate's night watch for lone wolves", "amount": 1, "source": "math/act-2.md II-6: 1. What r_gate_free gave back was the fight's people, and this is the last watcher"}
