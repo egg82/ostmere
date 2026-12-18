@@ -1,0 +1,11 @@
+{
+  "id": "i-6",
+  "title": "From the first supper to the stranger (B14 to B16)",
+  "opens": "seen:B14",
+  "ends": "seen:B16",
+  "hands_per_visit": 92,
+  "hands_source": "math/act-1.md section 0: 7.7 free hand-hours an hour, 12 h between visits",
+  "limit": "The near ground is picked thin, so a meal's cost climbs by about half. Carrying warm stones grows with the beds, until the working covers the whole plot for less.",
+  "tinker": "How much of the day goes to the road, how much to the new beds, what cures the frost, and where the pale ash goes.",
+  "starts_with": "The end of I-5: the hall has its door, twelve people eat at one table, and the Clear has begun."
+}

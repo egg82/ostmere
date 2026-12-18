@@ -1,0 +1,25 @@
+{"id": "r_two_eat", "when": "seen:T9", "what": "more people eating from the pot", "amount": 2, "source": "path I-6"}
+{"id": "r_two_rest", "when": "seen:T9 & !days:T9>=1", "what": "hand-hours Robert and Anne bring on their first day", "amount": 0, "source": "words-and-ids, starting sizes for the pot: newcomers rest a day"}
+{"id": "r_stranger_eats", "when": "stranger_is=town", "what": "more people eating from the pot, for one supper", "amount": 1, "source": "path I-6"}
+{"id": "r_near_dug", "when": "seen:B14 & season=clear & near_roots>=1", "what": "near_roots a day, dug for the pot", "amount": -156, "source": "math/act-1.md section 0: 13 people at 0.25 meals an hour, 2 roots a meal"}
+{"id": "r_near_full", "when": "seen:B14 & season=clear & near_roots>=200", "what": "roots a hand-hour", "amount": 6, "source": "math/act-1.md section 0: a meal costs 1.0 hand-hours"}
+{"id": "r_near_thin", "when": "seen:B14 & season=clear & near_roots<200 & near_roots>=1", "what": "roots a hand-hour", "amount": 4, "source": "Proposed here: a meal costs about 1.2 hand-hours"}
+{"id": "r_near_gone", "when": "seen:B14 & season=clear & near_roots<1", "what": "roots a hand-hour, from further out, until the beds yield", "amount": 2.4, "source": "math/act-1.md I-6: a meal costs 1.5 hand-hours"}
+{"id": "r_stones_bed", "when": "frost_now=stones & season=clear & !working_on", "what": "percent of the player's day for each bed of more_beds, on top of r_stones", "amount": -5, "source": "math/act-1.md I-6: 5 percent a bed, so 20 more for the four new beds, and 37 in all with I-5's r_stones"}
+{"id": "r_covers_bed", "when": "frost_now=covers & season=clear & !working_on", "what": "pelts a day for each bed of more_beds, on top of r_covers", "amount": -0.5, "source": "I-5's r_covers: 2 a day for four beds"}
+{"id": "r_working", "when": "frost_now=working & season=clear", "what": "percent of the player's day for the whole plot, as warm_beds' share of the mix", "amount": -15, "source": "math/act-1.md I-6. r_stones, r_covers, r_covers_mary, r_stones_bed and r_covers_bed all stop at working_on"}
+{"id": "r_b15_row", "when": "b15_by=covers", "what": "beds dead until the next sowing: one outer row", "amount": -0.25, "source": "path I-6, GA5; a row is a quarter of a bed, as in I-5"}
+{"id": "r_spellcraft", "when": "seen:B15", "what": "Spellcraft is open", "amount": 1, "source": "path I-6"}
+{"id": "r_arcana_top", "when": "seen:SL27", "what": "levels Arcana can rise past its old top", "amount": 3, "source": "path I-6, tops; 3 as in r_crafting_top"}
+{"id": "r_ash_beds", "when": "ash_to=beds", "what": "handfuls of pale ash a bed takes before the next Clear; past that the ash piles up", "amount": 12.5, "source": "math/act-1.md I-6: 100 for eight beds"}
+{"id": "r_ash_beds_crop", "when": "ash_to=beds", "what": "times what an ashed bed yields next Clear", "amount": 1.25, "source": "Starting size proposed by the design session and worked out by nobody"}
+{"id": "r_ash_carry", "when": "o_ash & ash_to=beds", "what": "percent of the player's day, carrying ash to the beds. On left Mary has carried the first lot only, and has asked the player for the next", "amount": -2, "source": "Proposed here: half a hand-hour a day"}
+{"id": "r_ash_larder", "when": "ash_to=larder", "what": "handfuls of pale ash the larder's lime takes in all; past that the ash piles up", "amount": 100, "source": "math/act-1.md I-6"}
+{"id": "r_ash_larder_keep", "when": "ash_to=larder", "what": "times as long as food keeps in the larder, once the lime is on", "amount": 1.5, "source": "Starting size proposed by the design session and worked out by nobody"}
+{"id": "r_strips_gone", "when": "seen:B14 & !o_told=tell & !o_rack=no & !o_rack=left", "what": "smoked strips missing from the rack a night, if any are hanging there", "amount": -1, "source": "path I-6: one strip a night"}
+{"id": "r_bigger_bowl", "when": "o_rack=no | o_rack=left", "what": "meals in the pot a day (below nothing: the pot loses them, because one bowl is fuller)", "amount": -0.5, "source": "Proposed here"}
+{"id": "r_martin_up", "when": "(o_rack=no | o_rack=left) & !seen:rack_after", "what": "hand-hours short on Martin's crew the next day", "amount": -8, "source": "path I-6: a share short; 8 is proposed"}
+{"id": "r_richard_away", "when": "(o_cart=no | o_cart=left) & !seen:cart_home", "what": "hand-hours short on the palisade that day", "amount": -8, "source": "path I-6: a share short; 8 is proposed"}
+{"id": "r_cart", "when": "cart_in", "what": "times the work a length of road wants", "amount": 0.9, "source": "path I-6"}
+{"id": "r_robert_bench", "when": "bench_by=robert & !seen:bench_done", "what": "hours the road waits while Robert makes the bench", "amount": 12, "source": "path I-6: half a day"}
+{"id": "r_knot", "when": "seen:B16 & (!o_knot | knot_now=mine)", "what": "times the usual catch in the near snares", "amount": 1.3, "source": "math/act-1.md I-6"}

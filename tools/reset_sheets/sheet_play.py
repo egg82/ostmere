@@ -196,8 +196,12 @@ class Table(Page):
                     self.run.stages[card["card"]] = 0
 
     def talk(self) -> None:
+        mine = {x["id"]: n for n, sheet in enumerate(self.sheets) for x in sheet["lines"] if x["in"] == "chatter"}
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):
-            for line in [x for x in self.slot(where) if x["id"] not in self.run.said][:most]:
+            fresh = [x for x in self.slot(where) if x["id"] not in self.run.said]
+            if where == "chatter":
+                fresh.sort(key=lambda x: -mine[x["id"]])
+            for line in fresh[:most]:
                 self.show(line)
 
     def ask(self) -> None:

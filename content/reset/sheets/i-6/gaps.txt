@@ -1,0 +1,35 @@
+1. The moving limit. The near ground: near_roots starts at 400 and loses about 156 a day, so a meal costs 1.0 hand-hours, then about 1.2 under 200 roots, then 1.5 at none.
+   The cure: carrying stones is 17 percent of the player for four beds and 5 more for each new one: 20 more for the four new beds, 37 in all. The working is 15 for any number, so it wins at once and by more with each bed.
+   Covers go from 2 pelts a day to 4. The 400, and the step at 200, are proposals.
+2. asks_way counts three answers, two out of three: the family at the gate (o_gate) and Lucy's first two asks. If all three differ, the cart's answer counts.
+3. road_start's 3 lengths come off both ways: Robert's has 9 lengths left at 40 hand-hours and a bridge of 60 (540 in all), the short way 6 left at 55 (450 in all).
+   Ruled: road_robert has 7 stages here and road_mine 4. The last two lengths of either and the bridge are I-7's cards, and so are the words for road_robert@5 to @7 and road_mine@4.
+4. The road can be changed until stage 3 of road_robert or stage 2 of road_mine, the first past half of the whole road. Going back to a way already begun picks up its own lengths again.
+5. The ruin has no beams left (I-5 gap 5), so the bench's beam is a birch Robert felled. bench_ask gives the beam, and the player or Robert uses it.
+6. Ruled: the rats answer costs nothing, so it is never grey. rack_after takes 1 fat for the grease. With none to take, Lucy ties thorn round the legs.
+   card_told_rats, o_told_rats.1 and rack_after.3.2 name the grease on !no_fat; the version after each is for a store with none.
+7. After rats, or no answer, a strip still goes missing each night (r_strips_gone), and Lucy doesn't raise it again here. I-7 or III-7 may.
+8. Ruled, as starting sizes nobody has worked out: an ashed bed yields 1.25 times next Clear, and food keeps 1.5 times as long in a limed larder.
+   Owed to II-6: Act II's maths puts 5 ash on a bed, and Act I's puts 12.5.
+9. frost_now goes by whether warm_beds was ever done, and so does working_on, which SL27 sets. From then on I-5's r_stones, r_covers and r_covers_mary,
+   and r_stones_bed and r_covers_bed here, all stop. warm_beds is a line in the player's mix that brings the ash, and r_working is its share.
+   What a night costs when the working has no share in the mix isn't settled, because nothing else covers the beds by then.
+10. B15 reads o_frost and frost_way for "carried stones". A player who changed to stones and back to covers gets the covers version, which is still true for them.
+11. The path doesn't say whether the player's own bench rocks. Here it doesn't: only Robert's has the short leg (bench_by=robert). I-7 must read that before Anne sits at the short end.
+    I-7 also needs a version of Anne's seat for a bench with no short end.
+12. The new beds are planted with root tops, because I-5's SL22 empties Mary's seed cloth of barley and beans. I-7's three bags of barley are her mother's, kept apart,
+    and nobody mentions them here. No line may say that there is no seed left, only that the cloth's is sown.
+13. The song plays after the first working, or two days after B15 if nobody has done one, so it hangs on nothing optional.
+14. The snares' first result (snares_after) comes after B16, which ends the stretch, so it can play over I-7's opening.
+15. Robert's "tomorrow": four settled lines, and two new ones (cart_home.4 and T9.6's slot). At most half of his new lines say what he'll do next; the rest are the verdict alone.
+16. Proposed sizes: hall_hearth, r_bigger_bowl, r_ash_carry, 8 hand-hours for a share short, 4 strips back on tell.
+   Proposed by the design session: 25 percent of the day for a morning tying the near snares again (o_knot), the same quarter as a night at the rack.
+17. The stranger's name is never on screen. Nobody says why he knows the knot.
+18. B15 now waits until the fork is answered (or the cart is somebody else's job), so the player isn't out on the old road and at the beds on one night.
+19. chatter.509 lets the player hear Robert hum, with Anne shaking her head. Act V's line, where she says she never told him, pays it off. Drop it if that line should be the first anybody hears of it.
+20. Nobody here eats or mentions bread: I-7's cakes are the first in the Hollow.
+21. No job in this stretch can lay anybody up, and everybody is on their feet long before B14, so there is no laid-up goal here.
+22. card:near_ground shows a store's count (near_roots), as I-1's card:heap does. It isn't a job, nobody can be put on it, and it has no record in play.jsonl.
+23. Robert and Anne sleep on the hall's inner wall between Martin, inside the door, and Alice, a place each, 12 px apart like the others there. The two spots are proposals.
+24. Talk set at the road or the gate waits while the player is out on the old road with John (o_cart=yes and no o_fork yet), and so does road_line.
+25. When the road card is done here, the goal says the last two lengths wait for a clear morning. I-7 says which one.
