@@ -1,8 +1,8 @@
-{"id": "guards_again", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "lines": ["screen.1301"], "why": "r_guard_still: the Still's turn renewed what stood, or let it lapse"}
-{"id": "fat_three", "when": "done:first_face", "lines": ["screen.1302"], "why": "Fat's three uses are a setting on the store's page, a third each until it's moved"}
+{"id": "guards_again", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "lines": ["screen.1901"], "why": "r_guard_still: the Still's turn renewed what stood, or let it lapse"}
+{"id": "fat_three", "when": "done:first_face", "lines": ["screen.1902"], "why": "Fat's three uses are a setting on the store's page, a third each until it's moved"}
 {"id": "store_ore", "when": "done:first_face", "why": "A new store: ore, with the forge's plan counting it"}
-{"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1303"], "why": "A new store"}
-{"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1304"], "why": "A new store, beside the charcoal"}
+{"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1903"], "why": "A new store"}
+{"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1904"], "why": "A new store, beside the charcoal"}
 {"id": "snd_cage_slow", "when": "seen:first_shift & !days:first_shift>=1", "sound": "missing: a drum turning slowly and a rope creaking", "why": "first_shift"}
 {"id": "snd_rope_run", "when": "done:splice & !days:splice>=1", "sound": "as snd_cage_slow, without the knock", "why": "The whole rope"}
 {"id": "snd_woodlice", "when": "seen:crawlers & (open:o_colony | colony_way=lit)", "sound": "missing: a great many small hard feet on stone", "why": "The yard at night while it's lit"}
