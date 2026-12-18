@@ -129,6 +129,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
   first that holds is used and the last is `always`. `"stages": null` can be done as often as the player likes, and `brings` says what for.
+- `needs` is a list of `{"stage", "until"}`: that stage doesn't start until its condition holds, such as a question being answered. The
+  card stays on screen and says so.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.

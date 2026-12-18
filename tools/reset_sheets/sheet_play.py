@@ -129,9 +129,14 @@ class Table(Page):
                 return
 
     def stops(self, card: Record) -> bool:
-        """A build waits at a mark until the scene on it has been seen (GB1)."""
+        """A build waits at a mark until the scene on it has been seen (GB1), and for what its next stage `needs`."""
         here = f"card:{card['id']}@{self.run.stages.get(card['id'], 0)}"
-        return any(b["lands"] == here and b["id"] not in self.run.seen for b in self.every("beats"))
+        return self.needs(card) or any(b["lands"] == here and b["id"] not in self.run.seen for b in self.every("beats"))
+
+    def needs(self, card: Record) -> bool:
+        """The card's next stage can't start yet, because its `until` doesn't hold."""
+        following = self.run.stages.get(card["id"], 0) + 1
+        return any(n["stage"] == following and not holds(n["until"], self.run) for n in card.get("needs", []))
 
     def cost(self, card: Record) -> float:
         return card["work_hh"] + sum(self.inputs(card).values()) / GATHER
@@ -279,5 +284,6 @@ class Table(Page):
             done = f" ({stage} of {card['stages']} done)" if (card["stages"] or 1) > 1 else ""
             takes = ", ".join(f"{n} {item.replace('_', ' ')}" for item, n in self.inputs(card).items())
             short = (f" Each stage takes {takes}." if takes else "") + (f" Waiting for {owed} more stones." if owed else "")
+            short += " The next stage can't start yet." if self.needs(card) else ""
             says = " ".join(self.words(x) for x in rest) + short + self.risk(card)
             self.page.append(f"CARD  {card['id']}: {self.words(label)}{done}. {says}")
