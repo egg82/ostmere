@@ -15,12 +15,12 @@
 {"id": "T7.2.4", "in": "T7", "seq": 2, "who": "lucy", "when": "always", "text": "Let them in, before the frost gets to them. The water's on.", "from": "new"}
 {"id": "T7.3", "in": "T7", "seq": 3, "who": "alice", "when": "always", "text": "Well. I'm Alice, this is Elizabeth, and that's Joan behind us. We'll sing for a supper, and we'll wash up after it.", "from": "new"}
 {"id": "T7.4", "in": "T7", "seq": 4, "who": "elizabeth", "when": "done:tallow_lamps & fat_way=lamps", "text": "We saw your two lamps from the top of the ridge. Is that pot full?", "from": "new"}
-{"id": "T7.4.2", "in": "T7", "seq": 4, "who": "elizabeth", "when": "o_fat=pot & fat_way=pot", "text": "I'm not hungry. I could smell bear fat in that pot from the top of the ridge, that's all.", "from": "new"}
+{"id": "T7.4.2", "in": "T7", "seq": 4, "who": "elizabeth", "when": "o_fat=pot & fat_way=pot", "text": "That's bear fat in that pot. I could smell it from the top of the ridge.", "from": "new"}
 {"id": "T7.4.3", "in": "T7", "seq": 4, "who": "elizabeth", "when": "always", "text": "How many does that pot do? I'm not hungry, I'm only asking.", "from": "new"}
 {"id": "T7.5", "in": "T7", "seq": 5, "who": "joan", "when": "always", "text": "We learned that song in a hall a long way from here. I'd like to know all your names tonight, so I can put them in a verse of it.", "from": "new"}
 {"id": "T7.6", "in": "T7", "seq": 6, "who": "edward", "when": "always", "text": "You'll have to speak up. I'm deaf on the side that gets asked to do things.", "from": "new"}
 {"id": "T7.7", "in": "T7", "seq": 7, "who": "alice", "when": "always", "text": "Then come round to this side of me, and bring your bowl. You look as if you haven't had yours yet.", "from": "new"}
-{"id": "T7.8", "in": "T7", "seq": 8, "who": "joan", "when": "always", "text": "What's your name, the man with the bowl? I want to have everybody's before I go to sleep.", "from": "new"}
+{"id": "T7.8", "in": "T7", "seq": 8, "who": "joan", "when": "always", "text": "You with the bowl, what's your name? I want to have everybody's before I go to sleep.", "from": "new"}
 {"id": "T7.9", "in": "T7", "seq": 9, "who": "elizabeth", "when": "always", "text": "Can we stand nearer the fire while Joan does the names? My boots let the water in.", "from": "new"}
 {"id": "T1.1", "in": "T1", "seq": 1, "who": "telling", "when": "always", "text": "There's no cloud after dark, and it gets cold fast. By midnight the ground is white everywhere the fires don't reach.", "from": "old:l_frost_1"}
 {"id": "T1.2", "in": "T1", "seq": 2, "who": "telling", "when": "family_sleeps=warm", "text": "The hut by the gate has frozen shut with nobody in it. The family are asleep beside the hearth, where you put them.", "from": "new"}
