@@ -21,3 +21,4 @@
 20. Cart size and John's routing are in the path as two settings on the line. The rulings don't mention them, so they aren't written. Proposed: II-6, once the second guards are set.
 21. Nicholas's settled count at the gate is seven wolves, and five sit there on the first morning. Proposed: his count goes to count_1, after a night with meat out. A settled line, so it needs a ruling.
 22. ii-4's hall_back.1.3 says there are beds under the roof whenever the kind isn't steep or under. With plain that is untrue: it needs a version for plain, and ii-4's hall_new a fourth drawing.
+23. john_escort is never met: the moths' first evening always comes before the second raid, so there is always dust for John to use. Proposed: drop the beat, its settled line and r_john_escort, or let II-6 use the line at a later turn.
