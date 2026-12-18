@@ -1,7 +1,7 @@
 {"id": "gate_moth", "at": "the gatepost, by the lamp", "when": "seen:moths & season=drift", "day": "gone", "night": "a pale moth as wide as two hands, opening and shutting its wings", "art": "missing: a very large moth"}
 {"id": "trunk_moths", "at": "the trunks at the edge of the Ashwood", "when": "seen:moths & season=drift", "day": "pale shapes flat against the bark", "night": "the same, moving a little", "art": "missing: moths on bark"}
 {"id": "dust_crock", "at": "the store, on the floor", "when": "seen:moths", "day": "a crock with a lid; four of them once dust_full", "night": "the same", "art": "as the larder's crocks"}
-{"id": "larder_bar", "at": "the larder door", "when": "seen:caps_ask & !seen:Y8", "day": "a wooden bar lying across the shut door", "night": "the same", "art": "missing: a plank door with a wooden bar in two brackets"}
+{"id": "larder_bar", "at": "the larder door", "when": "seen:caps_ask & !larder_burned & (!seen:Y8 | days:Y8>=1)", "day": "a wooden bar lying across the shut door", "night": "the same", "art": "missing: a plank door with a wooden bar in two brackets"}
 {"id": "larder_bar_off", "at": "against the wall beside the larder door", "when": "seen:Y8", "until": "days:Y8>=1", "day": "the bar leaning very straight on the first morning, and back across the door after that", "night": "across the door", "art": "as larder_bar"}
 {"id": "caps_basket", "at": "beside the larder door", "when": "seen:caps_ask & !o_ashcap", "day": "a basket of pale caps", "night": "the same", "art": "missing: a basket of caps"}
 {"id": "reed_bundles", "at": "past the end of the smoking rack", "when": "stage:reed_roof>=1 & !done:reed_roof", "day": "cut reed in bundles, and roof poles on four low walls", "night": "the same", "art": "missing: reed bundles and a house frame"}
@@ -24,3 +24,6 @@
 {"id": "plain_hall", "at": "where the hall stands", "when": "hall_kind=plain & hall_up", "day": "the old walls under a low plain roof", "night": "the same, lit at the door", "art": "missing: a fourth finished hall, the plain one"}
 {"id": "covered_food", "at": "the yard, by the wood store", "when": "half_out", "day": "sacks and crocks under tied-down hides", "night": "the same", "art": "as ii-4's hall_stores_out"}
 {"id": "book_bench", "at": "a bench by the fire", "when": "open:o_open_book", "day": "a small sewn book", "night": "the same", "art": "as ii-2's book"}
+{"id": "chopping_block", "at": "behind the racks", "when": "seen:count_2", "day": "a chopping block, rolled out of the yard", "night": "the same", "art": "missing: a chopping block"}
+{"id": "ash_line", "at": "the yard, from the corner of the wood store to the racks", "when": "seen:eve", "until": "days:B23>=1", "day": "a line scraped in the ash", "night": "the same, by lamplight", "art": "missing: a scraped line in ash"}
+{"id": "coat_pegs", "at": "the pegs by the hall door, or on the wood store wall if hall_down", "when": "seen:john_coat", "day": "a row of pegs, with the town's coats on them", "night": "the same", "art": "missing: a row of wall pegs with coats"}

@@ -66,3 +66,7 @@
    Ruled: yes. Its lines about the larder wait for Y8, because nothing gets past the bar before that. A larder raid before it has raid.1208.
 36. About 36 chatter lines of the Drift were met by none of the random players, who look in twice a day.
    Ruled: they stay. A player who looks in more often meets them.
+37. return.ii5.1.7 (Nest on the wood store roof) reads season=drift and has no condition on the hall. With the hall up .6 plays first, so it is the line for the hall still down. The path's second case, out of the Drift, is overruled: Nest tells it in the ash only.
+   Ruled: yes.
+38. Lucy's bucket (B23, wolves_3) and Ulric's stick (wolves_2) are in somebody's hand and drawn with their beats, so they get no scene records.
+   Ruled: yes.

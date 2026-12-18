@@ -7,6 +7,7 @@
 {"id": "wolves_1.6", "in": "wolves_1", "seq": 6, "who": "ivo", "when": "always", "text": "That one's Button, and that's Button's mother! No, that one is!", "from": "path"}
 {"id": "wolves_1.7", "in": "wolves_1", "seq": 7, "who": "telling", "when": "always", "text": "Alice comes across with the washing. There's a wolf in her way, and she steps over it.", "from": "new"}
 {"id": "wolves_1.8", "in": "wolves_1", "seq": 8, "who": "alice", "when": "always", "text": "Excuse me, dear. Don't get up.", "from": "path"}
+{"id": "wolves_1.9.1", "in": "wolves_1", "seq": 9, "who": "richard", "when": "gate_by=richard", "text": "", "from": "new", "silent": true}
 {"id": "wolves_1.9", "in": "wolves_1", "seq": 9, "who": "richard", "when": "always", "text": "Which of these wolves is meant to be minding the gate?", "from": "path"}
 {"id": "wolves_1.10", "in": "wolves_1", "seq": 10, "who": "lucy", "when": "always", "text": "Leave the cart there, Nicholas. And somebody take hold of Ivo.", "from": "new"}
 {"id": "wolves_1.11", "in": "wolves_1", "seq": 11, "who": "telling", "when": "always", "text": "While the wolves are here, every load is carried in from the gate by hand. That's {n} hours of somebody's day for each cart.", "from": "new", "fills": {"n": {"from": "r_yard_carts", "example": "six"}}}
@@ -42,7 +43,9 @@
 {"id": "wolves_2.5", "in": "wolves_2", "seq": 5, "who": "ulric", "when": "always", "text": "Thank you, Alice.", "from": "new"}
 {"id": "wolves_3.1", "in": "wolves_3", "seq": 1, "who": "telling", "when": "always", "text": "There's a clean path round the wolves now, where everybody has been walking.", "from": "new"}
 {"id": "wolves_3.2", "in": "wolves_3", "seq": 2, "who": "mary", "when": "always", "text": "Who left this bucket here? I nearly went over it.", "from": "new"}
+{"id": "wolves_3.3.1", "in": "wolves_3", "seq": 3, "who": "richard", "when": "gate_by=richard", "text": "", "from": "new", "silent": true}
 {"id": "wolves_3.3", "in": "wolves_3", "seq": 3, "who": "richard", "when": "always", "text": "Isn't it Ivo's?", "from": "new"}
+{"id": "wolves_3.4.1", "in": "wolves_3", "seq": 4, "who": "mary", "when": "gate_by=richard", "text": "Ivo's. He's been bringing them water. I've told him they can use the trough.", "from": "new"}
 {"id": "wolves_3.4", "in": "wolves_3", "seq": 4, "who": "mary", "when": "always", "text": "He's been bringing them water. I've told him they can use the trough.", "from": "new"}
 {"id": "wolves_3.5", "in": "wolves_3", "seq": 5, "who": "telling", "when": "always", "text": "She takes the bucket in with her. You're all the way across the yard before you remember to count them.", "from": "new"}
 {"id": "count_1.1", "in": "count_1", "seq": 1, "who": "telling", "when": "always", "text": "The meat's gone from beside the gate. Two more wolves are sitting in the yard.", "from": "new"}
@@ -57,8 +60,8 @@
 {"id": "card_jump_told.2", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "always", "text": "There are {n} wolves in the yard. How many are here when you do it will matter on the road afterwards.", "from": "new", "fills": {"n": {"from": "pack_size", "example": "five"}}}
 {"id": "card_jump_holds", "in": "card:o_jump", "seq": 3, "who": "telling", "when": "always", "text": "The wolves will sit there until you put a hand on one of them. No new sign of a season will be read while they do.", "from": "new"}
 {"id": "btn_jump_tomorrow", "in": "card:btn_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "Do it tomorrow", "from": "new"}
-{"id": "card_jump_tomorrow", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "!seen:game_night", "text": "Edith wants one evening for her voices first. The morning after that, you put your hand on one wolf, and the heat goes through all of them.", "from": "new"}
-{"id": "card_jump_tomorrow.1.2", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "In the morning you put your hand on one wolf, and the heat goes through all of them.", "from": "new"}
+{"id": "card_jump_tomorrow", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "!seen:game_night", "text": "Edith wants one evening for her voices first. The morning after that, you put your hand on one wolf, and the heat goes through all of them and kills them.", "from": "new"}
+{"id": "card_jump_tomorrow.1.2", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "In the morning you put your hand on one wolf, and the heat goes through all of them and kills them.", "from": "new"}
 {"id": "card_jump_tomorrow.2", "in": "card:card_jump_tomorrow", "seq": 2, "who": "telling", "when": "always", "text": "It will work, because they sit still, and because a pack moves like one animal. A boar that's charging or a cat that's running won't wait for your hand.", "from": "new"}
 {"id": "card_jump_tomorrow.3", "in": "card:card_jump_tomorrow", "seq": 3, "who": "telling", "when": "pack_size=11", "text": "It takes {n} measure of wolf hair. The heat will run thin by the far end, so the last {m} will come out with good pelts. The other coats will be singed. They'll do for bedding and for trade, and they can't be combed.", "from": "new", "fills": {"n": {"from": "wolf hair B23 takes", "example": "one"}, "m": {"from": "unsinged pelts at eleven", "example": "two"}}}
 {"id": "card_jump_tomorrow.3.2", "in": "card:card_jump_tomorrow", "seq": 3, "who": "telling", "when": "always", "text": "It takes {n} measure of wolf hair. The coats will all be singed. They'll do for bedding and for trade, and they can't be combed.", "from": "new", "fills": {"n": {"from": "wolf hair B23 takes", "example": "one"}}}
@@ -90,6 +93,8 @@
 {"id": "B23.6.2", "in": "B23", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B23.7", "in": "B23", "seq": 7, "who": "telling", "when": "season=clear", "text": "Nothing in the yard is moving.", "from": "new"}
 {"id": "B23.7.2", "in": "B23", "seq": 7, "who": "telling", "when": "always", "text": "Nothing in the yard is moving except the ash coming down.", "from": "new"}
+{"id": "B23.8.1", "in": "B23", "seq": 8, "who": "john", "when": "gate_by=richard & john_is=town", "text": "Where do you want them put?", "from": "new"}
+{"id": "B23.8.2", "in": "B23", "seq": 8, "who": "richard", "when": "gate_by=richard", "text": "", "from": "new", "silent": true}
 {"id": "B23.8", "in": "B23", "seq": 8, "who": "richard", "when": "always", "text": "Where do you want them put?", "from": "new"}
 {"id": "B23.9", "in": "B23", "seq": 9, "who": "telling", "when": "pack_size=11", "text": "There are {n} singed coats on the rail by the racks, and {m} good pelts that can be combed.", "from": "new", "fills": {"n": {"from": "singed coats from the yard", "example": "nine"}, "m": {"from": "unsinged pelts from the yard", "example": "two"}}}
 {"id": "B23.9.2", "in": "B23", "seq": 9, "who": "telling", "when": "pack_size=9", "text": "There are {n} singed coats on the rail by the racks.", "from": "new", "fills": {"n": {"from": "singed coats from the yard", "example": "nine"}}}
@@ -218,8 +223,8 @@
 {"id": "spear_pack_driven_off.1", "in": "spear_pack=the wolves run off", "seq": 1, "who": "telling", "when": "always", "text": "The spear goes into the ground. The wolves run straight past everybody and out through the gate. People are knocked down, and nobody is bitten.", "from": "new"}
 {"id": "built_spear_pack", "in": "built:spear_pack", "seq": 1, "who": "telling", "when": "always", "text": "There was a fight with the wolves, and they've left the yard.", "from": "new"}
 {"id": "card_far_pack", "in": "card:far_pack", "seq": 1, "who": "telling", "when": "always", "text": "Walk out to the other pack", "from": "new"}
-{"id": "card_far_pack.2", "in": "card:far_pack", "seq": 2, "who": "telling", "when": "always", "text": "You go, and you pick at least one person to go with you. It's a day's walk, and it takes {n} meat and {m} measure of wolf hair.", "from": "new", "fills": {"n": "input:far_pack.meat", "m": {"from": "wolf hair B23_far takes", "example": "one"}}}
-{"id": "card_far_pack.3", "in": "card:far_pack", "seq": 3, "who": "telling", "when": "always", "text": "You'll put your hand on one wolf, and the heat will go through all {n}. It will work, because they sit still, and because a pack moves like one animal. A boar that's charging won't wait for your hand.", "from": "new", "fills": {"n": {"from": "wolves in the far pack", "example": "five"}}}
+{"id": "card_far_pack.2", "in": "card:far_pack", "seq": 2, "who": "telling", "when": "always", "text": "You go, and you pick at least one person to go with you. It's a day's walk, and it takes {n} meat and {m} measure of wolf hair.", "from": "new", "fills": {"n": "input:far_pack.meat", "m": "input:far_pack.wolf_hair"}}
+{"id": "card_far_pack.3", "in": "card:far_pack", "seq": 3, "who": "telling", "when": "always", "text": "You'll put your hand on one wolf, and the heat will go through all {n} and kill them. It will work, because they sit still, and because a pack moves like one animal. A boar that's charging won't wait for your hand.", "from": "new", "fills": {"n": {"from": "wolves in the far pack", "example": "five"}}}
 {"id": "card_far_pack.4", "in": "card:far_pack", "seq": 4, "who": "telling", "when": "always", "text": "Their coats will be singed. They'll do for bedding and for trade, and they can't be combed.", "from": "new"}
 {"id": "far_pack_1.1", "in": "far_pack@1", "seq": 1, "who": "telling", "when": "always", "text": "You leave by the gate in the dark, with the meat in a sack.", "from": "new"}
 {"id": "built_far_pack", "in": "built:far_pack", "seq": 1, "who": "telling", "when": "always", "text": "You've walked out to the other pack.", "from": "new"}

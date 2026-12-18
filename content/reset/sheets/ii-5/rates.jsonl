@@ -38,6 +38,7 @@
 {"id": "r_gate_free", "when": "jumped", "what": "people back from the gate: whoever had the spear, and whoever slept by day after a night there", "amount": 1.5, "source": "math/act-2.md II-5; act2-debts: the player's 15 percent isn't written"}
 {"id": "r_hair_pelt", "when": "hair_known", "what": "wolf hair from one unsinged pelt", "amount": 2, "source": "math/act-2.md, Units"}
 {"id": "r_hair_ward", "when": "hair_known", "what": "wolf hair one ward takes", "amount": 6, "source": "math/act-2.md II-5"}
+{"id": "r_hair_hold", "when": "hair_known & !jumped", "what": "measure of wolf hair the store holds back from every other use, for the working on the wolves", "amount": 1, "source": "gap 33, ruled"}
 {"id": "r_arcana_top_2", "when": "jumped", "what": "levels Arcana can rise past its old top", "amount": 3, "source": "path II-5, Practice; 3 as ii-2's r_combat_top"}
 {"id": "r_forage_top_2", "when": "seen:moths", "what": "levels Foraging can rise past its old top", "amount": 3, "source": "path II-5, Practice; 3 as ii-2's r_combat_top"}
 {"id": "r_building_top_2", "when": "o_build_2", "what": "levels Building can rise past its second top, for whoever had the lesson", "amount": 3, "source": "as ii-3's r_building_top"}
