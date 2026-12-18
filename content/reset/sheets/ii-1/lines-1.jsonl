@@ -23,7 +23,7 @@
 {"id": "B18.2", "in": "B18", "seq": 2, "who": "telling", "when": "always", "text": "Fungus grows out of the trunks in shelves, one over another like stairs. The lowest is higher than your head.", "from": "new"}
 {"id": "B18.3", "in": "B18", "seq": 3, "who": "john", "when": "sent:walk_1=john", "text": "I've hit this one with the axe handle and it didn't mark. I think it'd hold me if I climbed on it.", "from": "new"}
 {"id": "B18.3.2", "in": "B18", "seq": 3, "who": "elizabeth", "when": "sent:walk_1=elizabeth", "text": "You could sleep three people on that one. Not me, though.", "from": "new"}
-{"id": "B18.3.3", "in": "B18", "seq": 3, "who": "martin", "when": "always", "text": "Two people could carry one of those between them. The small ones will go in a pack.", "from": "new"}
+{"id": "B18.3.3", "in": "B18", "seq": 3, "who": "martin", "when": "always", "text": "The big ones want two people to carry them. The small ones will go in a pack.", "from": "new"}
 {"id": "B18.4", "in": "B18", "seq": 4, "who": "telling", "when": "caps_way=dry", "text": "At noon you sit on a root and eat the mushrooms you dried after the rain. The ash hasn't stuck to them at all.", "from": "new"}
 {"id": "B18.4.2", "in": "B18", "seq": 4, "who": "telling", "when": "o_kitchen=stewpot", "text": "At noon you stop and light a fire, because Mary's pot doesn't travel. Cooking takes two hours out of the day.", "from": "new"}
 {"id": "B18.4.3", "in": "B18", "seq": 4, "who": "telling", "when": "always", "text": "At noon you sit on a root and eat smoked strips. You have to wipe the ash off each one first.", "from": "new"}
@@ -43,7 +43,7 @@
 {"id": "B18t.5.2", "in": "B18_told", "seq": 5, "who": "elizabeth", "when": "always", "text": "It left a line in the ash behind it. There were lots of lines out there, and they all went to the same bit of warm ground.", "from": "new"}
 {"id": "B18t.6", "in": "B18_told", "seq": 6, "who": "lucy", "when": "always", "text": "Did you leave anything out there?", "from": "new"}
 {"id": "B18t.7", "in": "B18_told", "seq": 7, "who": "elizabeth", "when": "sent:walk_1=elizabeth", "text": "A sack of food, up on a branch where the road goes into the trees. It's for whoever goes next. It was his idea.", "from": "new"}
-{"id": "B18t.7.2", "in": "B18_told", "seq": 7, "who": "martin", "when": "always", "text": "One sack of food, on a branch where the road goes into the trees. That's for the next walk.", "from": "new"}
+{"id": "B18t.7.2", "in": "B18_told", "seq": 7, "who": "martin", "when": "always", "text": "There's a sack of food on a branch, where the road goes into the trees. That's for the next walk.", "from": "new"}
 {"id": "I3.1", "in": "I3", "seq": 1, "who": "telling", "when": "always", "text": "There's a bowl on the flat stone outside the gate this morning. It's one of Mary's. Somebody has rinsed it and set it upside down.", "from": "new"}
 {"id": "I3.2", "in": "I3", "seq": 2, "who": "ivo", "when": "always", "text": "I left that there! I had some supper left, and I put it out for the frogs!", "from": "new"}
 {"id": "I3.3", "in": "I3", "seq": 3, "who": "mary", "when": "always", "text": "Frogs don't rinse a bowl. Who was out there last night?", "from": "new"}
@@ -132,7 +132,7 @@
 {"id": "o_film_air.1", "in": "o_film=air", "seq": 1, "who": "mary", "when": "always", "text": "Start at that end, with the older strips. If it goes wrong I'd sooner lose those.", "from": "new"}
 {"id": "o_film_left.1", "in": "o_film=left", "seq": 1, "who": "mary", "when": "always", "text": "I've put Alice on washing the meat. It couldn't wait any longer.", "from": "new"}
 {"id": "o_film_to_wash.1", "in": "o_film>wash", "seq": 1, "who": "mary", "when": "always", "text": "All right. I'll get the pails out.", "from": "new"}
-{"id": "o_film_to_air.1", "in": "o_film>air", "seq": 1, "who": "mary", "when": "always", "text": "Then Alice can have her hands dry. Would you do it before noon, while I'm not cutting?", "from": "new"}
+{"id": "o_film_to_air.1", "in": "o_film>air", "seq": 1, "who": "mary", "when": "always", "text": "Then Alice can have her hands dry. Do it before noon, while I'm not cutting.", "from": "new"}
 {"id": "SL32.1", "in": "SL32", "seq": 1, "who": "telling", "when": "film_way=wash", "text": "It's the third day of washing. You flap the wet cloth at the last rack to shake it out, and the ash lifts off the meat before the cloth touches it.", "from": "new"}
 {"id": "SL32.1.2", "in": "SL32", "seq": 1, "who": "telling", "when": "always", "text": "You hold your hand flat over the strips, the way you do to warm a stone, and nothing gets warm. Then you move your hand, and the air goes with it. The ash lifts off the meat in one sheet.", "from": "new"}
 {"id": "SL32.2", "in": "SL32", "seq": 2, "who": "ivo", "when": "always", "text": "Do me! Do my hair!", "from": "new"}
@@ -178,7 +178,7 @@
 {"id": "warm_ground_2.2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "always", "text": "Both of Mary's last bags of barley are in the ground.", "from": "new"}
 {"id": "sown.1", "in": "sown", "seq": 1, "who": "telling", "when": "mary_digs=stream", "text": "The new beds are on the bank of the warm stream, where the fog is thickest. The soil is warm when you put your hand in it.", "from": "new"}
 {"id": "sown.1.2", "in": "sown", "seq": 1, "who": "telling", "when": "always", "text": "The new beds go round the warm stone in a ring. The soil nearest to it is warm when you put your hand in.", "from": "new"}
-{"id": "sown.2", "in": "sown", "seq": 2, "who": "mary", "when": "bag_way=sow", "text": "That's the bag you told me to tie up. Would you hold it open? I've not got a hand free.", "from": "new"}
+{"id": "sown.2", "in": "sown", "seq": 2, "who": "mary", "when": "bag_way=sow", "text": "That's the bag you told me to tie up. Hold it open for me, I've not got a hand free.", "from": "new"}
 {"id": "sown.2.2", "in": "sown", "seq": 2, "who": "mary", "when": "always", "text": "This is all the seed there is now. The other bag was bread. It was good bread.", "from": "new"}
 {"id": "sown.3", "in": "sown", "seq": 3, "who": "alice", "when": "always", "text": "How deep do you want them, Mary? To the first knuckle?", "from": "new"}
 {"id": "sown.4", "in": "sown", "seq": 4, "who": "mary", "when": "always", "text": "The second. And a hand apart.", "from": "new"}
@@ -269,7 +269,7 @@
 {"id": "B19.2", "in": "B19", "seq": 2, "who": "telling", "when": "always", "text": "They stop at the gate, where the sour leaf grows, and eat a handful of it. Their coat is made out of three or four other coats.", "from": "new"}
 {"id": "B19.3", "in": "B19", "seq": 3, "who": "sorrel", "when": "done:walk_3", "text": "Good evening. May I sit by your fire? I don't need to come inside.", "from": "new"}
 {"id": "B19.3.2", "in": "B19", "seq": 3, "who": "sorrel", "when": "always", "text": "Good evening. I think this bowl is yours. May I sit by your fire?", "from": "new"}
-{"id": "B19.4", "in": "B19", "seq": 4, "who": "mary", "when": "always", "text": "There's stew. Would you take this while it's hot? Mind, it's full.", "from": "new"}
+{"id": "B19.4", "in": "B19", "seq": 4, "who": "mary", "when": "always", "text": "There's stew. Take this while it's hot, and keep your sleeves out of it.", "from": "new"}
 {"id": "B19.5", "in": "B19", "seq": 5, "who": "lucy", "when": "always", "text": "What do we call you?", "from": "new"}
 {"id": "B19.6", "in": "B19", "seq": 6, "who": "sorrel", "when": "always", "text": "I'm sorry. I don't have a name to give you.", "from": "new"}
 {"id": "B19.7", "in": "B19", "seq": 7, "who": "ivo", "when": "always", "text": "Everybody's got a name! The hill's got a name!", "from": "new"}
