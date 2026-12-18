@@ -1,6 +1,6 @@
 {"id": "family_rows", "when": "days:Z1>=1", "lines": ["card_row_thomasina.1", "card_row_richard.1", "card_row_john.1"], "why": "Their shares in the mix, once they have rested a day"}
 {"id": "clear_sign", "when": "seen:B11", "lines": ["card_clear.1", "card_clear.2", "card_clear.3"], "why": "The season card, read from Mary's sign. It shows the days left and asks for nothing"}
-{"id": "night_of_wood", "when": "seen:B11", "lines": ["card_wood_burning"], "why": "The burning is one line on the wood card (r3-S36)"}
+{"id": "night_of_wood", "when": "seen:B11", "lines": ["card_wood_burning"], "why": "The burning is one line on the dry wood's own store card, which is the engine's and not a card in play.jsonl (r3-S36). The wood itself is B11's takes"}
 {"id": "tally_board_opens", "when": "seen:B11", "lines": ["card_tally_board.1", "card_tally_board.2"], "why": "Lucy's board of the dead, apart from the cellar's scored board"}
 {"id": "combat_top", "when": "seen:Z2", "lines": ["screen.301"], "why": "Combat's first top"}
 {"id": "foraging_top", "when": "seen:B12", "lines": ["screen.302"], "why": "Foraging's first top"}
