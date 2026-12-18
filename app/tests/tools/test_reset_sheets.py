@@ -61,6 +61,9 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "odds known from nowhere": (lambda s: s["play"][0].update(odds_known="seen:K99"), "no seen called 'K99'"),
     "left out for nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": [], "leaves_out": [
         {"person": "lucy", "when": "seen:K99"}]}), "no seen called 'K99'"),
+    "a price that can run out": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K1", "inputs": {"stones": 1}}]), "no inputs that always fit"),
+    "a price read from nowhere": (lambda s: s["play"][0].update(inputs=[{"when": "seen:K99", "inputs": {}}, {"when": "always", "inputs": {}}]),
+                                  "no seen called 'K99'"),
     "waits on nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": ["lucy"], "waits": "seen:K99"}),
                          "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
@@ -346,3 +349,22 @@ def test_a_reopened_job_has_nobody_sent() -> None:
     run = Run()
     play(run, [JOB], sheets=[sheet])
     assert run.value("done", JOB) is False and JOB not in run.sent
+
+
+def test_the_town_sends_no_more_people_than_a_job_has_slots() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,
+                              "who": {"slots": 1, "from": ["lucy", "player"], "if_empty": ["player", "lucy"]}}]
+    run = Run()
+    play(run, [JOB], sheets=[sheet])
+    assert run.sent[JOB] == ["player"]
+
+
+def test_a_price_follows_its_condition() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "work_hh": 500,
+                              "inputs": [{"when": "seen:K99", "inputs": {"poles": 2}}, {"when": "always", "inputs": {"poles": 16}}]}]
+    run = Run()
+    assert "takes 16 poles" in play(run, [], sheets=[sheet])
+    run.seen.append("K99")
+    assert "takes 2 poles" in play(run, [], sheets=[sheet])

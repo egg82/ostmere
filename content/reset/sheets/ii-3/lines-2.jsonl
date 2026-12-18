@@ -120,10 +120,10 @@
 {"id": "baldwin_asks.4", "in": "baldwin_asks", "seq": 4, "who": "baldwin", "when": "always", "text": "My wife and my daughter died of the damp lung. My daughter was first, by four days. If I'd had them here, next to this, would it have kept them?", "from": "new"}
 {"id": "baldwin_asks.5", "in": "baldwin_asks", "seq": 5, "who": "telling", "when": "always", "text": "You don't know, and you tell him so.", "from": "new"}
 {"id": "baldwin_asks.6", "in": "baldwin_asks", "seq": 6, "who": "baldwin", "when": "always", "text": "No. I'll take one of those pails in for you.", "from": "new"}
-{"id": "alice_says.1", "in": "alice_says", "seq": 1, "who": "telling", "when": "always", "text": "Alice is by the fire with your torn coat across her knees. She's halfway down the tear.", "from": "new"}
+{"id": "alice_says.1", "in": "alice_says", "seq": 1, "who": "telling", "when": "always", "text": "Alice is by the fire with somebody's blanket across her knees, hemming the end of it.", "from": "new"}
 {"id": "alice_says.2", "in": "alice_says", "seq": 2, "who": "alice", "when": "player_times>=1 | player_job", "text": "Lucy's always so sure of you. You haven't sat down since that list went up.", "from": "new"}
 {"id": "alice_says.2.2", "in": "alice_says", "seq": 2, "who": "alice", "when": "always", "text": "Lucy's always so sure of you, and here you are by the fire. Are you warm enough?", "from": "path"}
-{"id": "alice_says.3", "in": "alice_says", "seq": 3, "who": "alice", "when": "always", "text": "This won't be done before dinner. There's a blanket behind me, so put that round you. Have you eaten?", "from": "new"}
+{"id": "alice_says.3", "in": "alice_says", "seq": 3, "who": "alice", "when": "always", "text": "There's a blanket behind me, so put that round you. Have you eaten?", "from": "new"}
 {"id": "ulric_counts.1", "in": "ulric_counts", "seq": 1, "who": "telling", "when": "always", "text": "Ulric's place at supper is next to yours tonight. He looks at it, and takes his bowl farther down the bench.", "from": "new"}
 {"id": "ulric_counts.2", "in": "ulric_counts", "seq": 2, "who": "ulric", "when": "player_times=0 & !player_job & davy_times>=1 & john_times>=1", "text": "Lucy said the worst jobs would go to you, because you can't die. Davy's been sent out {d} and John {j}, and you haven't been sent once.", "from": "new", "fills": {"d": {"from": "davy_times, said as once or twice", "example": "once"}, "j": {"from": "john_times, said as once or twice", "example": "once"}}}
 {"id": "ulric_counts.2.2", "in": "ulric_counts", "seq": 2, "who": "ulric", "when": "player_times=0 & !player_job & davy_times>=1", "text": "Lucy said the worst jobs would go to you, because you can't die. Davy's been sent out {d}, and you haven't been sent once.", "from": "new", "fills": {"d": {"from": "davy_times, said as once or twice", "example": "once"}}}
@@ -177,9 +177,9 @@
 {"id": "burning.10", "in": "burning", "seq": 10, "who": "lucy", "when": "always", "text": "That's the man who walked in behind Thomasina's family. He never told us his name. He had a cough.", "from": "path"}
 {"id": "doors.1", "in": "doors", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "Baldwin, Nest, Davy and Lettice have walked in from the post for tonight. The bedesman goes from door to door with a lamp, asking for the names of the dead.", "from": "new"}
 {"id": "doors.1.2", "in": "doors", "seq": 1, "who": "telling", "when": "always", "text": "The bedesman goes from door to door with a lamp, asking for the names of the dead.", "from": "new"}
-{"id": "doors.2", "in": "doors", "seq": 2, "who": "telling", "when": "always", "text": "Oliver gives his wife's name, and then says it again, slower. Ulric gives his wife's, and goes back in.", "from": "new"}
-{"id": "doors.3", "in": "doors", "seq": 3, "who": "ambrose", "when": "always", "text": "There was a man two doors along from us. I'll give you his.", "from": "new"}
-{"id": "doors.4", "in": "doors", "seq": 4, "who": "telling", "when": "always", "text": "The bedesman waits. Ambrose gives the one name, and wishes them good night.", "from": "new"}
+{"id": "doors.2", "in": "doors", "seq": 2, "who": "telling", "when": "always", "text": "Oliver gives his wife's name, Isolda, and then says it again, slower. Ulric gives his wife's, Tabitha, and goes back in.", "from": "new"}
+{"id": "doors.3", "in": "doors", "seq": 3, "who": "ambrose", "when": "always", "text": "There was a man two doors along from us. I'll give you his. Fulk.", "from": "new"}
+{"id": "doors.4", "in": "doors", "seq": 4, "who": "telling", "when": "always", "text": "The bedesman waits. Ambrose wishes them good night.", "from": "new"}
 {"id": "doors.5", "in": "doors", "seq": 5, "who": "nest", "when": "always", "text": "My husband was Leonard, and he lies at home under our own roof, where it came down on him, and nobody has burned him.", "from": "path"}
 {"id": "doors.6", "in": "doors", "seq": 6, "who": "bedesman", "when": "always", "text": "Leonard, under his own roof.", "from": "new"}
 {"id": "doors.7", "in": "doors", "seq": 7, "who": "telling", "when": "always", "text": "Lucy gives three names. She opens her mouth again, and then she says she has the wood to see to.", "from": "new"}
@@ -201,9 +201,10 @@
 {"id": "i13.2", "in": "I13", "seq": 2, "who": "telling", "when": "always", "text": "They start with the first mark on the board. For as long as it takes to say a name, nobody says anything.", "from": "new"}
 {"id": "i13.3", "in": "I13", "seq": 3, "who": "bedesman", "when": "always", "text": "Robert, out past the end of the road.", "from": "new"}
 {"id": "i13.4", "in": "I13", "seq": 4, "who": "bedesman", "when": "always", "text": "Leonard, under his own roof.", "from": "new"}
-{"id": "i13.5", "in": "I13", "seq": 5, "who": "telling", "when": "always", "text": "They say Oliver's wife's name, and Ulric's wife's, and the name of the man two doors along. They say Lucy's three.", "from": "new"}
-{"id": "i13.6", "in": "I13", "seq": 6, "who": "bedesman", "when": "always", "text": "Grace.", "from": "new"}
-{"id": "i13.7", "in": "I13", "seq": 7, "who": "telling", "when": "always", "text": "There are more, from every house. When they've said the last one they sit down.", "from": "new"}
+{"id": "i13.5n", "in": "I13", "seq": 5, "who": "bedesman", "when": "always", "text": "Isolda. Tabitha. Fulk.", "from": "new"}
+{"id": "i13.5", "in": "I13", "seq": 6, "who": "telling", "when": "always", "text": "They say Lucy's three.", "from": "new"}
+{"id": "i13.6", "in": "I13", "seq": 7, "who": "bedesman", "when": "always", "text": "Grace.", "from": "new"}
+{"id": "i13.7", "in": "I13", "seq": 8, "who": "telling", "when": "always", "text": "There are more, from every house. When they've said the last one they sit down.", "from": "new"}
 {"id": "card_o_names.1", "in": "card:o_names", "seq": 1, "who": "baldwin", "when": "always", "text": "I could cut their names next to Lucy's marks. I can't read, but the bedesman would draw them for me. Shall I?", "from": "new"}
 {"id": "card_names_told", "in": "card:o_names", "seq": 2, "who": "telling", "when": "always", "text": "It's for any house that wants its dead on the board, and for the ones who died on the road. If it isn't done now, it can be asked again at the next burning.", "from": "new"}
 {"id": "btn_names_yes", "in": "card:o_names=yes", "seq": 1, "who": "telling", "when": "always", "text": "Cut the names", "from": "new"}
@@ -217,7 +218,7 @@
 {"id": "names_after.1.2", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=no", "text": "The board by the hall door is as it was, with Lucy's marks on it and nothing else. The bedesman is going over the names on their fingers.", "from": "new"}
 {"id": "names_after.1.3", "in": "names_after", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "The food pack is back from the post. Whoever carried it says Baldwin has cut three names on his day-pole out there, and then stopped.", "from": "new"}
 {"id": "names_after.1.4", "in": "names_after", "seq": 1, "who": "telling", "when": "always", "text": "There are three names cut on Baldwin's day-pole this morning, under the notch. He's put his knife away.", "from": "new"}
-{"id": "names_after.2", "in": "names_after", "seq": 2, "who": "oliver", "when": "o_names=yes", "text": "That's hers. Ulric's wife can go under it, there's room.", "from": "new"}
+{"id": "names_after.2", "in": "names_after", "seq": 2, "who": "oliver", "when": "o_names=yes", "text": "That's hers. Tabitha can go under it, there's room.", "from": "new"}
 {"id": "names_after.2.2", "in": "names_after", "seq": 2, "who": "bedesman", "when": "o_names=no", "text": "Oliver, say your wife's again for me. I want to be sure I have it right.", "from": "new"}
 {"id": "names_after.2.3", "in": "names_after", "seq": 2, "who": "bedesman", "when": "o_names=left", "text": "I drew those three for him. He didn't want any more.", "from": "new", "silent": true}
 {"id": "names_after.3", "in": "names_after", "seq": 3, "who": "lucy", "when": "o_names=yes", "text": "That one says Rodert.", "from": "new", "silent": true}

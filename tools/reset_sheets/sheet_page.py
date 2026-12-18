@@ -55,6 +55,11 @@ class Page:
         out = {x["person"] for x in party.get("leaves_out", []) if holds(x["when"], self.run)}
         return [p for p in party["from"] if p not in out]
 
+    def inputs(self, card: Record) -> dict[str, int]:
+        """What a stage takes now: one set of items, or the first of a list whose `when` holds."""
+        inputs: dict[str, int] | list[Record] = card["inputs"]
+        return next(i["inputs"] for i in inputs if holds(i["when"], self.run)) if isinstance(inputs, list) else inputs
+
     def odds(self, outcome: Record) -> float:
         """An outcome's odds now: one number, or the first of a list whose `when` holds."""
         odds: float | list[Record] = outcome["odds"]
@@ -80,7 +85,7 @@ class Page:
             return str(self.run.stages.get(name, 0))
         if kind == "input":
             card, _, item = name.partition(".")
-            return str(next(c for c in self.every("play") if c["id"] == card)["inputs"][item])
+            return str(self.inputs(next(c for c in self.every("play") if c["id"] == card))[item])
         if kind == "cost":
             offer, answer, item = name.split(".")
             answers = next(o for o in self.every("offers") if o["id"] == offer)["answers"]

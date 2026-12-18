@@ -5,7 +5,6 @@
 4. The walkers sleep in town the first night on every answer. go_post moves them the morning after the first fire. A changed answer moves them at once.
 5. The list's odds: stakes 60 for the player and 70 for John or Martin, cache 75, drag-marks 70. Proposed, worked out by nobody. The second time is certain, and the card shows that.
 6. Davy can go once from this list, so his times sent is 0 or 1 here. The path's "four times" can't be reached, and Ulric's numbers are blanks.
-7. Combat: once o_fight=davy, ii-2's practice_combat card should go from the screen. An earlier sheet can't read a later state. The build closes it; nothing in the story leans on it.
 8. One lesson in Building only. The path's second lesson (palisade and roofs keep themselves) has no place before the Drift. Proposed: II-4 or II-5 offers it.
 9. After meat_burned, ii-1's o_walk_food can still say walked strips if it can be changed then. The build greys it: there are none left.
 10. pot_thin after Sow it all lasts four days from the answer, not from the digging, unless stores_full. The real game reads the pot itself.
@@ -14,9 +13,7 @@
 13. list_filled comes three days after the list, which is usually in II-4. Its lines and the jobs must be true there. Every job but the bedding closes when the season turns.
 14. The burning and the names wait for the player, hurt from the list, one day. They don't wait for John, who goes to the gate on a stick.
 15. The four who are at the post come in for the burning and the names with one line in `doors`. Davy's and Baldwin's other scenes after go_post say it in a clause.
-16. NAMES WANTED: Oliver's wife, Ulric's wife, and the man Ambrose names. None is in the cast, and the draw's women's table is spent, so the telling reports them.
-    Once they're drawn, the bedesman should say them in I13, and Oliver and Ulric at their doors.
-17. FORMAT: a job left to the town is sent everybody in if_empty who is able, even with one slot. The outcomes here count only the first of them.
 18. A player hurt from the list, or one who leaves O-names unanswered, can have a visit with no scene in it. The days between (writer B) should fill it.
 19. On a yes the name that comes out wrong is Robert's, cut as Rodert. The path doesn't say whose. Later sheets and the board's art should keep it.
 20. On a morning visit a scene lit `night` plays before one lit `dusk`, so I13 is lit `dusk` to stay after the burning and the doors. It's drawn as night.
+16. Done: the three dead named at the doors are Isolda (Oliver's wife), Tabitha (Ulric's) and Fulk (two doors from Ambrose), ledger L100.
