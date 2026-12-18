@@ -135,7 +135,7 @@
 {"id": "run_fog_Martin.2", "in": "run_fog=Martin", "seq": 2, "who": "martin", "when": "always", "text": "It's the calf. Tie it tight, and it'll take some weight.", "from": "new"}
 {"id": "run_fog_Elizabeth.1", "in": "run_fog=Elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "A boar runs into Elizabeth, and its tusk goes along her ribs. She's up again before you get to her. The three of you run until there's nothing behind you.", "from": "new"}
 {"id": "run_fog_Elizabeth.2", "in": "run_fog=Elizabeth", "seq": 2, "who": "elizabeth", "when": "always", "text": "Not that side. Hold me on the other side.", "from": "new"}
-{"id": "run_fog_Edith.1", "in": "run_fog=Edith", "seq": 1, "who": "telling", "when": "always", "text": "Edith puts her arm up, and a boar's tusk opens it from the wrist to the elbow. You pull her along with you. The three of you run until there's nothing behind you.", "from": "new"}
+{"id": "run_fog_Edith.1", "in": "run_fog=Edith", "seq": 1, "who": "telling", "when": "always", "text": "Edith puts her arm up, and a boar's tusk opens it below the elbow. You pull her along with you. The three of you run until there's nothing behind you.", "from": "new"}
 {"id": "run_fog_Edith.2", "in": "run_fog=Edith", "seq": 2, "who": "edith", "when": "always", "text": "Tie it above the elbow. Tighter than that.", "from": "new"}
 {"id": "B20_woke.1", "in": "B20_woke", "seq": 1, "who": "telling", "when": "always", "text": "You're sitting on the warm stone. It's just getting light. Your coat is torn open all the way down the back.", "from": "new"}
 {"id": "B20_woke.2", "in": "B20_woke", "seq": 2, "who": "telling", "when": "always", "text": "Lucy is sitting across from you with her hands in her lap. She's been there for some time.", "from": "new"}
@@ -160,7 +160,7 @@
 {"id": "B20_ash.3.6", "in": "B20_ash", "seq": 3, "who": "martin", "when": "always", "text": "Three went out, Lucy, and two saw the third go down. This is what was left. Who is that with you?", "from": "new"}
 {"id": "B20_ash.4", "in": "B20_ash", "seq": 4, "who": "lucy", "when": "always", "text": "It's them. They were on the warm stone this morning. They're kept, and I've told them so.", "from": "new"}
 {"id": "B20_ash.5", "in": "B20_ash", "seq": 5, "who": "telling", "when": "o_hold=hold", "text": "The two of them look at the cloak, and at Lucy. It takes them a while to look at you.", "from": "new"}
-{"id": "B20_ash.5.2", "in": "B20_ash", "seq": 5, "who": "telling", "when": "always", "text": "The two of them look at your back, where the coat was torn, and then at your face.", "from": "new"}
+{"id": "B20_ash.5.2", "in": "B20_ash", "seq": 5, "who": "telling", "when": "always", "text": "The two of them look at you for a long time.", "from": "new"}
 {"id": "B20_ash.6", "in": "B20_ash", "seq": 6, "who": "edith", "when": "edith_there & o_hold=hold", "text": "I'm glad. I am. Where do I put this?", "from": "new"}
 {"id": "B20_ash.6.2", "in": "B20_ash", "seq": 6, "who": "edith", "when": "edith_there", "text": "We couldn't get to you. I'm glad you're here. Where do I put this?", "from": "new"}
 {"id": "B20_ash.6.3", "in": "B20_ash", "seq": 6, "who": "martin", "when": "martin_there & (john_there | elizabeth_there) & o_hold=hold", "text": "It's good to see you. Where should this go?", "from": "new"}
@@ -198,8 +198,8 @@
 {"id": "B20_home.8.3", "in": "B20_home", "seq": 8, "who": "edith", "when": "edith_there & caught!=edith", "text": "Sit down before you fall down. Are you hurt anywhere?", "from": "new"}
 {"id": "B20_home.8.4", "in": "B20_home", "seq": 8, "who": "martin", "when": "always", "text": "Are you hurt? Sit down and let somebody look.", "from": "new"}
 {"id": "B20_home.9", "in": "B20_home", "seq": 9, "who": "john", "when": "caught=john", "text": "You pulled me up. Thank you.", "from": "new"}
-{"id": "B20_home.9.2", "in": "B20_home", "seq": 9, "who": "martin", "when": "caught=martin", "text": "You could have gone on ahead, and you didn't. Thank you.", "from": "new"}
-{"id": "B20_home.9.3", "in": "B20_home", "seq": 9, "who": "elizabeth", "when": "caught=elizabeth", "text": "It could have been any of us. Go and eat something.", "from": "new"}
+{"id": "B20_home.9.2", "in": "B20_home", "seq": 9, "who": "martin", "when": "caught=martin", "text": "That was a long way with a man's arm round your neck. Thank you.", "from": "new"}
+{"id": "B20_home.9.3", "in": "B20_home", "seq": 9, "who": "elizabeth", "when": "caught=elizabeth", "text": "You can let go now, I'm home. Go and eat something.", "from": "new"}
 {"id": "B20_home.9.4", "in": "B20_home", "seq": 9, "who": "edith", "when": "always", "text": "That's a good knot you tied. Go and get some supper.", "from": "new"}
 {"id": "B20_home.10", "in": "B20_home", "seq": 10, "who": "telling", "when": "fog_at=hunt & boar_hunt_went=brought_down", "text": "The boar is still out there on its pole, and so is the food you took.", "from": "new"}
 {"id": "B20_home.10.2", "in": "B20_home", "seq": 10, "who": "telling", "when": "fog_at=hunt", "text": "The food you took is still out there.", "from": "new", "silent": true}
