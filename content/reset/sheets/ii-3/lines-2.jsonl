@@ -159,10 +159,10 @@
 {"id": "o_ring_left.1", "in": "o_ring=left", "seq": 1, "who": "telling", "when": "always", "text": "The ring closed without you that night, with a space still in it. Sorrel stood outside by themselves.", "from": "new"}
 {"id": "ring_after.1", "in": "ring_after", "seq": 1, "who": "telling", "when": "always", "text": "In the morning the bedesman is raking out the ashes, with one leg stuck out to the side.", "from": "new"}
 {"id": "ring_after.2", "in": "ring_after", "seq": 2, "who": "bedesman", "when": "o_ring=kneel", "text": "You stayed until it was low. Sit here, this side's out of the smoke. Have you got any names for me?", "from": "new"}
-{"id": "ring_after.2.2", "in": "ring_after", "seq": 2, "who": "telling", "when": "o_ring=outside", "text": "They look up at you, and they go on looking. Sorrel is holding the bucket for them.", "from": "new"}
+{"id": "ring_after.2.2", "in": "ring_after", "seq": 2, "who": "telling", "when": "o_ring=outside", "text": "They look up at you, and they go on looking.", "from": "new"}
 {"id": "ring_after.2.3", "in": "ring_after", "seq": 2, "who": "bedesman", "when": "o_ring=left", "text": "There was a space beside me all night. I put my bad knee in it.", "from": "path", "silent": true}
 {"id": "ring_after.3", "in": "ring_after", "seq": 3, "who": "sorrel", "when": "always", "text": "May I ask what you do with the ashes?", "from": "new"}
-{"id": "ring_after.4", "in": "ring_after", "seq": 4, "who": "bedesman", "when": "always", "text": "They go on the beds. Hold it a bit lower.", "from": "new"}
+{"id": "ring_after.4", "in": "ring_after", "seq": 4, "who": "bedesman", "when": "always", "text": "They go on the beds. Pass me that bucket.", "from": "new"}
 {"id": "burning.1", "in": "burning", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire built at the ring tonight, as long as a man. There's nobody on it. Anne is standing beside it.", "from": "new"}
 {"id": "burning.2", "in": "burning", "seq": 2, "who": "telling", "when": "axe_found", "text": "The road crew are standing with her. One of them has Robert's axe.", "from": "new"}
 {"id": "burning.2.2", "in": "burning", "seq": 2, "who": "telling", "when": "always", "text": "Nothing of Robert's was ever found out there, so there's nothing of his to put on it.", "from": "new"}
@@ -192,7 +192,7 @@
 {"id": "doors.12", "in": "doors", "seq": 12, "who": "telling", "when": "john_is=hurt", "text": "You find him at the gate, leaning on the stick, with his back to the town.", "from": "new"}
 {"id": "doors.12.2", "in": "doors", "seq": 12, "who": "telling", "when": "always", "text": "You find him at the gate, with his back to the town.", "from": "new"}
 {"id": "doors.13", "in": "doors", "seq": 13, "who": "john", "when": "always", "text": "She couldn't walk any more. I carried her. It was four days.", "from": "new"}
-{"id": "doors.14", "in": "doors", "seq": 14, "who": "john", "when": "always", "text": "Then there was a fire by the road, and she was put down next to it. I put my blanket round her. We were told", "from": "new"}
+{"id": "doors.14", "in": "doors", "seq": 14, "who": "john", "when": "always", "text": "Then there was a fire by the road, and she was put down next to it. I put my blanket round her. We were told...", "from": "new"}
 {"id": "doors.15", "in": "doors", "seq": 15, "who": "telling", "when": "always", "text": "He stops. You wait, and he doesn't go on with it.", "from": "new"}
 {"id": "doors.16", "in": "doors", "seq": 16, "who": "john", "when": "always", "text": "It was a good fire. There was wood there for another day.", "from": "new"}
 {"id": "doors.17", "in": "doors", "seq": 17, "who": "telling", "when": "always", "text": "They're calling people to the ring.", "from": "new"}
