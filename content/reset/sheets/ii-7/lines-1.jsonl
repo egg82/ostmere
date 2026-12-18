@@ -122,20 +122,11 @@
 {"id": "strip_back.4", "in": "strip_back", "seq": 4, "who": "elizabeth", "when": "seen:john_coat", "text": "It's a sock.", "from": "new"}
 {"id": "strip_back.4.2", "in": "strip_back", "seq": 4, "who": "elizabeth", "when": "always", "text": "It's nothing. It's a bit of string.", "from": "new"}
 {"id": "strip_back.5", "in": "strip_back", "seq": 5, "who": "telling", "when": "always", "text": "She eats it on her way across the yard.", "from": "new"}
-{"id": "rope_laid.1", "in": "rope_laid", "seq": 1, "who": "telling", "when": "always", "text": "TODO rope_laid", "from": "new"}
-{"id": "cage_hung.1", "in": "cage_hung", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_hung", "from": "new"}
-{"id": "cage_refused.1", "in": "cage_refused", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_refused", "from": "new"}
-{"id": "B26.1", "in": "B26", "seq": 1, "who": "telling", "when": "always", "text": "TODO B26", "from": "new"}
-{"id": "woke_full.1", "in": "woke_full", "seq": 1, "who": "telling", "when": "always", "text": "TODO woke_full", "from": "new"}
-{"id": "woke_short.1", "in": "woke_short", "seq": 1, "who": "telling", "when": "always", "text": "TODO woke_short", "from": "new"}
-{"id": "kept_stone.1", "in": "kept_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_stone", "from": "new"}
-{"id": "kept_chair.1", "in": "kept_chair", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_chair", "from": "new"}
 {"id": "still_turn.1", "in": "still_turn", "seq": 1, "who": "telling", "when": "always", "text": "The fog is back. It's up to the tops of the gateposts, and there's water running off the racks.", "from": "new"}
 {"id": "still_turn.2", "in": "still_turn", "seq": 2, "who": "ulric", "when": "ulric_is=town", "text": "I said it would be back. Did that wood ever get covered?", "from": "new", "silent": true}
 {"id": "still_turn.3", "in": "still_turn", "seq": 3, "who": "mary", "when": "always", "text": "There's film on that end row already. Would you help me turn it?", "from": "new"}
 {"id": "still_turn.4", "in": "still_turn", "seq": 4, "who": "telling", "when": "ward_gate | ward_walk | ward_post", "text": "The season has turned, so the wolf-ward has stopped working. A new one will take fresh hair and pale ash.", "from": "new", "silent": true}
 {"id": "still_turn.5", "in": "still_turn", "seq": 5, "who": "lucy", "when": "always", "text": "Nobody goes out of the gate without a lamp from now on. I want to see them coming back.", "from": "new"}
-{"id": "lift_night.1", "in": "lift_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO lift_night", "from": "new"}
 {"id": "card_hollow_told", "in": "card:o_hollow", "seq": 2, "who": "telling", "when": "always", "text": "The hollow is the width of a wrist. Yours has that old mark on the inside, the row of small shapes.", "from": "path"}
 {"id": "btn_hollow_wrist", "in": "card:btn_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "Put your wrist in the hollow", "from": "new"}
 {"id": "card_hollow_wrist", "in": "card:card_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. You'll be changing what the town can get at, and what can get at the town.", "from": "new"}
@@ -237,60 +228,6 @@
 {"id": "o_rope_from_to_new.1", "in": "o_rope_from>new", "seq": 1, "who": "edward", "when": "always", "text": "It can all go back where it was, then. I'll want more bark, and a lamp.", "from": "new"}
 {"id": "o_rope_from_left.1", "in": "o_rope_from=left", "seq": 1, "who": "edward", "when": "always", "text": "I've started twisting it new, then. It's four days altogether, and I wasn't going anywhere.", "from": "path"}
 {"id": "ask_o_rope_from", "in": "card:o_rope_from", "seq": 1, "who": "edward", "when": "always", "text": "That's {c} cord for the lift, and the store hasn't got it. What can you do without for a while?", "from": "new", "fills": {"c": {"from": "cord the lift takes", "example": "480"}}}
-{"id": "card_evening_told", "in": "card:o_evening", "seq": 2, "who": "telling", "when": "always", "text": "TODO told o_evening", "from": "new"}
-{"id": "btn_evening_give", "in": "card:btn_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_evening_give", "from": "new"}
-{"id": "card_evening_give", "in": "card:card_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_evening_give", "from": "new"}
-{"id": "o_evening_give.1", "in": "o_evening=give", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening=give", "from": "new"}
-{"id": "btn_evening_hang", "in": "card:btn_evening_hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_evening_hang", "from": "new"}
-{"id": "card_evening_hang", "in": "card:card_evening_hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_evening_hang", "from": "new"}
-{"id": "o_evening_hang.1", "in": "o_evening=hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening=hang", "from": "new"}
-{"id": "o_evening_to_give.1", "in": "o_evening>give", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening>give", "from": "new"}
-{"id": "o_evening_to_hang.1", "in": "o_evening>hang", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_evening>hang", "from": "new"}
-{"id": "o_evening_left.1", "in": "o_evening=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_evening", "from": "new"}
-{"id": "ask_o_evening", "in": "card:o_evening", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_evening", "from": "new"}
-{"id": "card_ride_told", "in": "card:o_ride", "seq": 2, "who": "telling", "when": "always", "text": "TODO told o_ride", "from": "new"}
-{"id": "btn_ride_ride", "in": "card:btn_ride_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ride_ride", "from": "new"}
-{"id": "card_ride_ride", "in": "card:card_ride_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ride_ride", "from": "new"}
-{"id": "o_ride_ride.1", "in": "o_ride=ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ride=ride", "from": "new"}
-{"id": "card_ride_holds", "in": "card:o_ride", "seq": 3, "who": "telling", "when": "always", "text": "TODO holds o_ride", "from": "new"}
-{"id": "ask_o_ride", "in": "card:o_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_ride", "from": "new"}
-{"id": "card_way_told", "in": "card:o_way", "seq": 2, "who": "telling", "when": "always", "text": "TODO told o_way", "from": "new"}
-{"id": "btn_way_alone", "in": "card:btn_way_alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_alone", "from": "new"}
-{"id": "card_way_alone", "in": "card:card_way_alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_alone", "from": "new"}
-{"id": "o_way_alone.1", "in": "o_way=alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=alone", "from": "new"}
-{"id": "btn_way_party", "in": "card:btn_way_party", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_party", "from": "new"}
-{"id": "card_way_party", "in": "card:card_way_party", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_party", "from": "new"}
-{"id": "o_way_party.1", "in": "o_way=party", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=party", "from": "new"}
-{"id": "btn_way_line", "in": "card:btn_way_line", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_way_line", "from": "new"}
-{"id": "card_way_line", "in": "card:card_way_line", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_way_line", "from": "new"}
-{"id": "o_way_line.1", "in": "o_way=line", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_way=line", "from": "new"}
-{"id": "card_way_holds", "in": "card:o_way", "seq": 3, "who": "telling", "when": "always", "text": "TODO holds o_way", "from": "new"}
-{"id": "ask_o_way", "in": "card:o_way", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_way", "from": "new"}
-{"id": "card_craft_told", "in": "card:o_craft", "seq": 2, "who": "telling", "when": "always", "text": "TODO told o_craft", "from": "new"}
-{"id": "btn_craft_me", "in": "card:btn_craft_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_me", "from": "new"}
-{"id": "card_craft_me", "in": "card:card_craft_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_me", "from": "new"}
-{"id": "o_craft_me.1", "in": "o_craft=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=me", "from": "new"}
-{"id": "btn_craft_oliver", "in": "card:btn_craft_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_oliver", "from": "new"}
-{"id": "card_craft_oliver", "in": "card:card_craft_oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_oliver", "from": "new"}
-{"id": "o_craft_oliver.1", "in": "o_craft=oliver", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=oliver", "from": "new"}
-{"id": "btn_craft_third", "in": "card:btn_craft_third", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_craft_third", "from": "new"}
-{"id": "card_craft_third", "in": "card:card_craft_third", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_third", "from": "new"}
-{"id": "card_craft_third_grey", "in": "card:card_craft_third_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_craft_third_grey", "from": "new"}
-{"id": "o_craft_third.1", "in": "o_craft=third", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_craft=third", "from": "new"}
-{"id": "o_craft_left.1", "in": "o_craft=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_craft", "from": "new"}
-{"id": "ask_o_craft", "in": "card:o_craft", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_craft", "from": "new"}
-{"id": "card_wayfind_told", "in": "card:o_wayfind", "seq": 2, "who": "telling", "when": "always", "text": "TODO told o_wayfind", "from": "new"}
-{"id": "btn_wayfind_me", "in": "card:btn_wayfind_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_me", "from": "new"}
-{"id": "card_wayfind_me", "in": "card:card_wayfind_me", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_me", "from": "new"}
-{"id": "o_wayfind_me.1", "in": "o_wayfind=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=me", "from": "new"}
-{"id": "btn_wayfind_john", "in": "card:btn_wayfind_john", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_john", "from": "new"}
-{"id": "card_wayfind_john", "in": "card:card_wayfind_john", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_john", "from": "new"}
-{"id": "o_wayfind_john.1", "in": "o_wayfind=john", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=john", "from": "new"}
-{"id": "btn_wayfind_anne", "in": "card:btn_wayfind_anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wayfind_anne", "from": "new"}
-{"id": "card_wayfind_anne", "in": "card:card_wayfind_anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wayfind_anne", "from": "new"}
-{"id": "o_wayfind_anne.1", "in": "o_wayfind=anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=anne", "from": "new"}
-{"id": "o_wayfind_left.1", "in": "o_wayfind=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_wayfind", "from": "new"}
-{"id": "ask_o_wayfind", "in": "card:o_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_wayfind", "from": "new"}
 {"id": "second_copy_label", "in": "card:second_copy", "seq": 1, "who": "telling", "when": "always", "text": "Let John draw the marks again", "from": "new"}
 {"id": "second_copy_text", "in": "card:second_copy", "seq": 2, "who": "telling", "when": "always", "text": "The charcoal has rubbed off John's arm. He wants to copy the marks off your wrist again, with more care, and try the black door with them this evening.", "from": "new"}
 {"id": "second_copy.1", "in": "second_copy@1", "seq": 1, "who": "telling", "when": "always", "text": "You hold your arm still while John copies the marks off it. He goes over every line twice, and he asks you to turn your wrist to the light.", "from": "new"}
@@ -315,8 +252,6 @@
 {"id": "lift_text.4.2", "in": "card:lift", "seq": 4, "who": "telling", "when": "always", "text": "The fog that Ulric spoke of will come whether the lift is finished or not. No sign after that will be read until it is.", "from": "new"}
 {"id": "lift.1", "in": "lift@1", "seq": 1, "who": "telling", "when": "always", "text": "The old rope has been swept out from under the drum. It fills two buckets, and it's too fine to be any use.", "from": "new"}
 {"id": "lift.2", "in": "lift@2", "seq": 1, "who": "telling", "when": "always", "text": "The new timber is up round the shaft, pegged and wedged.", "from": "new"}
-{"id": "lift.3", "in": "lift@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@3", "from": "new"}
-{"id": "lift.4", "in": "lift@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@4", "from": "new"}
 {"id": "dog_off_1_label", "in": "card:dog_off_1", "seq": 1, "who": "telling", "when": "always", "text": "Drive the dog off", "from": "new"}
 {"id": "dog_off_1_text", "in": "card:dog_off_1", "seq": 2, "who": "telling", "when": "always", "text": "One or two people take spears to it, out on the ridge, and try to turn it back to the shaft. They get one try a night.", "from": "new"}
 {"id": "dog_off_1_text.3", "in": "card:dog_off_1", "seq": 3, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
@@ -369,12 +304,6 @@
 {"id": "wall_stakes_label", "in": "card:wall_stakes", "seq": 1, "who": "telling", "when": "always", "text": "Put new stakes in the gap", "from": "new"}
 {"id": "wall_stakes_text", "in": "card:wall_stakes", "seq": 2, "who": "telling", "when": "always", "text": "Set the stakes, and lay wolf hair along the foot of them. The gap is shut as soon as they're in.", "from": "new"}
 {"id": "wall_stakes.1", "in": "wall_stakes@1", "seq": 1, "who": "telling", "when": "always", "text": "The gap is shut. The new stakes are much paler than the old ones, and there's a line of grey hair along the foot of them.", "from": "new"}
-{"id": "practice_craft_label", "in": "card:practice_craft", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_craft", "from": "new"}
-{"id": "practice_craft_text", "in": "card:practice_craft", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_craft", "from": "new"}
-{"id": "practice_craft.1", "in": "practice_craft@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_craft@1", "from": "new"}
-{"id": "practice_wayfind_label", "in": "card:practice_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_wayfind", "from": "new"}
-{"id": "practice_wayfind_text", "in": "card:practice_wayfind", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_wayfind", "from": "new"}
-{"id": "practice_wayfind.1", "in": "practice_wayfind@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_wayfind@1", "from": "new"}
 {"id": "goal.ii7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal ii-7", "from": "new"}
 {"id": "map_sheet.1202", "in": "screen", "seq": 1202, "who": "telling", "when": "lit_way=lit & days:B24>=1", "text": "A second sheet of the waystation's map has come clear. There's a patch of warm ground on it, farther out than anybody has been.", "from": "new", "silent": true}
 {"id": "map_sheet.1203", "in": "screen", "seq": 1203, "who": "telling", "when": "lit_way=lit & days:B24>=2", "text": "A third sheet of the waystation's map has come clear. It has another warm patch on it, farther out than the first.", "from": "new", "silent": true}
