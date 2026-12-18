@@ -1,22 +1,16 @@
 """What is wrong with the sheets: names that don't exist, answers nobody reacts to, lines that can't play."""
 from __future__ import annotations
 
-import random
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sheet_conditions as conditions
-from sheet_model import Record, Run, Sheet, change_of
-from sheet_play import Table
-from sheet_words import holds
+from sheet_model import Record, Sheet, change_of
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 NOBODY = ("telling", "journal")
-RUNS = 400
-VISITS = 30
-"""Visits a random player has for each sheet."""
 
 
 class Names:
@@ -175,71 +169,3 @@ def _odds(odds: float | list[Record] | None, names: Names) -> Iterator[str]:
             yield "no odds to roll"
     if not listed or listed[-1]["when"] != "always":
         yield "no odds that always fit"
-
-
-def walk(sheets: list[Sheet], seed: int) -> Run:
-    """One random player to the end of the last sheet, who may answer late or never, change answers, send anybody who can
-    go, put one card off, leave another after its first stage, and go away."""
-    rng, run = random.Random(seed), Run()
-    order = [c["id"] for s in sheets for c in s["play"]]
-    # Every other player leaves one card after its first stage. They take the cards in turn, so none is missed as the list grows.
-    dropped = order[seed // 2 % len(order)] if seed % 2 else None
-    rng.shuffle(order)
-    lazy = rng.random()
-    shunned = rng.choice(order) if rng.random() < 0.3 else None
-    visits = VISITS * len(sheets)
-    for n in range(visits):
-        table = Table(sheets, run)
-        _answer(table, rng, lazy)
-        away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
-        _send(table, rng)
-        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
-                     and not (c == dropped and run.stages.get(c))], away)
-        _odd(table, rng)
-        if holds(sheets[-1].head["ends"], run) and rng.random() < 0.3:
-            break
-    return run
-
-
-def _answer(table: Table, rng: random.Random, lazy: float) -> None:
-    for offer in list(table.every("offers")):
-        change, open_now = change_of(offer), offer["id"] in table.run.asked
-        if not open_now and not (table.run.value("state", offer["id"]) and holds(change["until"], table.run)):
-            continue
-        answers: list[Record] = offer["answers"] if open_now else change["answers"]
-        able: list[str] = [a["id"] for a in answers if holds(a.get("when", "always"), table.run)]
-        if able and rng.random() > (lazy if open_now else 0.8):
-            table.answer(offer["id"], rng.choice(able))
-
-
-def _send(table: Table, rng: random.Random) -> None:
-    """Somebody who can go is picked for each open job."""
-    for card in table.cards():
-        if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
-            party: Record = card["who"]
-            table.send(card["id"], rng.sample(party["from"], rng.randint(party.get("least", 1), party["slots"])))
-
-
-def _odd(table: Table, rng: random.Random) -> None:
-    """States the reader's plain numbers never reach (a bare pot) come up now and then."""
-    for state in table.every("states"):
-        if state.get("odd"):
-            table.run.states[state["id"]] = rng.random() < 0.1
-
-
-def coverage(sheets: list[Sheet], runs: int = RUNS) -> list[str]:
-    """Lines many random players never met, and answers nothing in their own stretch reads after the first reply."""
-    said, ended = set[str](), 0
-    for seed in range(runs):
-        run = walk(sheets, seed)
-        said |= set(run.said)
-        ended += holds(sheets[-1].head["ends"], run)
-    out = [f"{ended} of {runs} random players reached the end"]
-    for sheet in sheets:
-        spoken = [x for x in sheet["lines"] if not x["in"].startswith(("card:", "built:", "goal"))]
-        out += [f"{sheet.id}: nobody ever met line {x['id']} ({x['when']})" for x in spoken if x["id"] not in said]
-        read = {(a.name, a.val) for k in ("lines", "scene", "people") for x in sheet[k] for a in conditions.atoms(conditions.parse(x["when"]))}
-        for offer in sheet["offers"]:
-            unread = [a for a in [*(a["id"] for a in offer["answers"]), *(["left"] if offer["left"] else [])] if (offer["id"], a) not in read]
-            out += [f"{sheet.id}: after the reply, nothing here names {offer['id']}={a}" for a in unread]
-    return out

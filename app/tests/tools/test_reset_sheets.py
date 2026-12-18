@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Callable
+from pathlib import Path
 
 import pytest
 import sheet_check as check
 import sheet_conditions as conditions
+import sheet_walk as walk
 from sheet_model import Record, Run, Sheet, load
 from sheet_play import Table
 from sheet_words import spoken
@@ -77,7 +79,48 @@ def test_a_planted_fault_is_found(name: str) -> None:
 def test_a_line_that_can_never_play_is_reported() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     line(sheet, "chatter.3").update(when="o_stay=no & o_stay=room")
-    assert any("nobody ever met line chatter.3" in x for x in check.coverage([sheet], 60))
+    assert any("nobody ever met line chatter.3" in x for x in walk.coverage([sheet], 60))
+
+
+def second_act() -> Sheet:
+    """An act whose one scene waits for the first act's end."""
+    later = copy.deepcopy(SHEETS[0])
+    ends = later.head["ends"]
+    later.id, later.head = "ii-1", {**later.head, "opens": ends, "ends": "seen:later"}
+    beat: Record = {**later["beats"][0], "id": "later", "when": ends, "lands": "visit", "sets": {}}
+    words = {**line(later, "K1.1"), "id": "later.1", "in": "later", "when": "always", "text": "Act two.", "from": "new"}
+    card = {**later["play"][0], "id": "later_card", "when": "never_met", "stages": 1}
+    later.records = {k: [] for k in later.records} | {"beats": [beat], "lines": [words], "play": [card],
+                                                     "states": [{"id": "never_met", "kind": "flag", "about": "Never set."}]}
+    return later
+
+
+def test_an_act_is_walked_from_where_the_one_before_it_ended() -> None:
+    out = walk.coverage([*SHEETS, second_act()], 20)
+    assert "20 of 20 random players went from ii-1 to the end of ii-1" in out
+    assert not any("later.1" in x for x in out)
+
+
+def test_a_walked_act_is_kept_until_something_it_depends_on_changes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    walked: list[str] = []
+    real = walk.walk
+
+    def counted(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet] | None = None) -> Run:
+        walked.append((act or sheets)[0].id)
+        return real(sheets, seed, run, act)
+
+    monkeypatch.setattr(walk, "walk", counted)
+    first, second = copy.deepcopy(SHEETS[0]), second_act()
+    before = walk.coverage([first, second], 4, tmp_path)
+    assert walk.coverage([first, second], 4, tmp_path) == before and walked == ["i-1"] * 4 + ["ii-1"] * 4
+    walked.clear()
+    line(second, "later.1")["text"] = "Act two, reworded."
+    walk.coverage([first, second], 4, tmp_path)
+    assert walked == ["ii-1"] * 4
+    walked.clear()
+    line(first, "K1.1")["text"] += " Again."
+    walk.coverage([first, second], 4, tmp_path)
+    assert walked == ["i-1"] * 4 + ["ii-1"] * 4
 
 
 @pytest.mark.parametrize(("text", "want"), [
@@ -149,6 +192,7 @@ def test_an_answer_can_be_changed_and_the_first_is_remembered() -> None:
     assert (run.states["o_stay"], run.states["martin_sleeps"]) == ("room", "bay")
     assert "The blanket goes out to the gap" in page
     assert "CAN STILL CHANGE o_stay\n  Now: Move Martin out to a bay by the gap" in page
+    assert "as before: o_stay" in play(run, [])
 
 
 def asked_twice() -> list[Sheet]:

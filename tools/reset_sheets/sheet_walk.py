@@ -1,0 +1,139 @@
+"""Send random players through the sheets and say which lines none of them met.
+
+An act is walked from where the players ended the act before it, so a check costs what its own acts cost. Walked acts are
+kept in a cache named by the content of their sheets and of this reader: an act is walked again only when it, an earlier
+act or the reader has changed.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import time
+from dataclasses import asdict, dataclass
+from itertools import groupby
+from pathlib import Path
+
+import sheet_conditions as conditions
+from sheet_model import Record, Run, Sheet, change_of, story_order
+from sheet_play import Table
+from sheet_words import holds
+
+RUNS = 400
+VISITS = 30
+"""Visits a random player has for each sheet."""
+CACHE = Path.home() / ".cache/reset-sheets"
+CACHE_DAYS = 7
+
+
+@dataclass
+class Walked:
+    """What the random players did in one act."""
+
+    said: set[str]
+    ended: int
+    ends: list[Record]
+    """The runs that reached the act's end, for the next act to start from."""
+
+
+def acts(sheets: list[Sheet]) -> list[list[Sheet]]:
+    return [list(group) for _, group in groupby(sheets, key=lambda s: story_order(s.id)[0])]
+
+
+def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet] | None = None) -> Run:
+    """One random player to the end of the last sheet, who may answer late or never, change answers, send anybody who can
+    go, put one card off, leave another after its first stage, and go away. `act` is the part of the sheets walked here."""
+    act, run = act or sheets, run or Run()
+    rng = random.Random(f"{seed} {act[0].id}")
+    mine = [c["id"] for s in act for c in s["play"]]
+    # Every other player leaves one card after its first stage. They take the cards in turn, so none is missed as the list grows.
+    dropped = mine[seed // 2 % len(mine)] if seed % 2 else None
+    order = [c["id"] for s in sheets for c in s["play"]]
+    rng.shuffle(order)
+    lazy = rng.random()
+    shunned = rng.choice(mine) if rng.random() < 0.3 else None
+    visits = VISITS * len(act)
+    for n in range(visits):
+        table = Table(sheets, run)
+        _answer(table, rng, lazy)
+        away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
+        _send(table, rng)
+        table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
+                     and not (c == dropped and run.stages.get(c))], away)
+        _odd(table, rng)
+        if holds(sheets[-1].head["ends"], run) and rng.random() < 0.3:
+            break
+    return run
+
+
+def _answer(table: Table, rng: random.Random, lazy: float) -> None:
+    for offer in list(table.every("offers")):
+        change, open_now = change_of(offer), offer["id"] in table.run.asked
+        if not open_now and not (table.run.value("state", offer["id"]) and holds(change["until"], table.run)):
+            continue
+        answers: list[Record] = offer["answers"] if open_now else change["answers"]
+        able: list[str] = [a["id"] for a in answers if holds(a.get("when", "always"), table.run)]
+        if able and rng.random() > (lazy if open_now else 0.8):
+            table.answer(offer["id"], rng.choice(able))
+
+
+def _send(table: Table, rng: random.Random) -> None:
+    """Somebody who can go is picked for each open job."""
+    for card in table.cards():
+        if not isinstance(card["who"], str) and card["id"] not in table.run.sent:
+            party: Record = card["who"]
+            table.send(card["id"], rng.sample(party["from"], rng.randint(party.get("least", 1), party["slots"])))
+
+
+def _odd(table: Table, rng: random.Random) -> None:
+    """States the reader's plain numbers never reach (a bare pot) come up now and then."""
+    for state in table.every("states"):
+        if state.get("odd"):
+            table.run.states[state["id"]] = rng.random() < 0.1
+
+
+def _walk_act(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int) -> Walked:
+    walked = [walk(upto, n, Run(**json.loads(json.dumps(starts[n % len(starts)]))) if starts else None, act) for n in range(runs)]
+    ends = [r for r in walked if holds(upto[-1].head["ends"], r)]
+    return Walked({x for r in walked for x in r.said}, len(ends), [asdict(r) | {"rules": {}} for r in ends])
+
+
+def _kept(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, cache: Path) -> Walked:
+    """The same walk, from the cache if nothing it depends on has changed."""
+    code = "".join(p.read_text(encoding="utf-8") for p in sorted(Path(__file__).parent.glob("sheet_*.py")))
+    name = hashlib.sha256(json.dumps([runs, code, [[s.id, s.head, s.records] for s in upto]]).encode()).hexdigest()[:24]
+    cache.mkdir(parents=True, exist_ok=True)
+    for old in cache.glob("*.json"):
+        if time.time() - old.stat().st_mtime > CACHE_DAYS * 86400:
+            old.unlink()
+    file = cache / f"{name}.json"
+    if file.exists():
+        kept = json.loads(file.read_text(encoding="utf-8"))
+        return Walked(set(kept["said"]), kept["ended"], kept["ends"])
+    out = _walk_act(upto, act, starts, runs)
+    part = file.with_suffix(".part")
+    part.write_text(json.dumps({"said": sorted(out.said), "ended": out.ended, "ends": out.ends}), encoding="utf-8")
+    part.replace(file)
+    return out
+
+
+def coverage(sheets: list[Sheet], runs: int = RUNS, cache: Path | None = None) -> list[str]:
+    """Lines many random players never met, and answers nothing in their own stretch reads after the first reply."""
+    said, starts, upto, out = set[str](), list[Record](), list[Sheet](), list[str]()
+    for act in acts(sheets):
+        upto += act
+        walked = _kept(upto, act, starts, runs, cache) if cache else _walk_act(upto, act, starts, runs)
+        said |= walked.said
+        starts = walked.ends
+        out.append(f"{walked.ended} of {runs} random players went from {act[0].id} to the end of {act[-1].id}")
+        if not starts:
+            out.append(f"nobody reached the end of {act[-1].id}, so nothing after it was walked")
+            break
+    for sheet in sheets:
+        spoken = [x for x in sheet["lines"] if not x["in"].startswith(("card:", "built:", "goal"))]
+        out += [f"{sheet.id}: nobody ever met line {x['id']} ({x['when']})" for x in spoken if x["id"] not in said]
+        read = {(a.name, a.val) for k in ("lines", "scene", "people") for x in sheet[k] for a in conditions.atoms(conditions.parse(x["when"]))}
+        for offer in sheet["offers"]:
+            unread = [a for a in [*(a["id"] for a in offer["answers"]), *(["left"] if offer["left"] else [])] if (offer["id"], a) not in read]
+            out += [f"{sheet.id}: after the reply, nothing here names {offer['id']}={a}" for a in unread]
+    return out

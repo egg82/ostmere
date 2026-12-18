@@ -5,7 +5,8 @@ offered, what it costs, what is drawn and every word on screen. One folder a str
 JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
 
 `python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through and lists the lines
-none of them met. `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
+none of them met. An act is walked from where the one before it ended, and walked again only when one of them changes.
+`play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
 
 ## The files
 
@@ -135,6 +136,9 @@ goes for a person's records in `people.jsonl`. Chatter and journal lines from ea
   putting a job to somebody. Cold readers counted it in 28 of her 41 lines, then Mary's in 21 of 22, and each read as a tic. The rest
   of a voice is what the person notices and what they leave out.
 - The same goes for shapes everybody shares: a "so ..." clause that gives the reason, two flat sentences and a third with ", and".
+- **Most lines just say the thing.** At most one line in four ends on a joke, a turn or a neat last sentence, and never two running in a
+  scene. People answer, ask for something, tell somebody where a thing is, and stop. A cold reader of I-5 found a quip at the end of
+  nearly every line, and every dry speaker sounded like the same one. A joke belongs to the person whose joke it is.
 - A scene's lines are read together in every mix of versions. Each answers the one before it, whichever version that was.
 - A thing is seen, or somebody says what it is, before anybody leans on it: the shovel, the cot, the pelt.
 - One name for one thing: the stone heap holds stones, the scrap pile holds iron.
