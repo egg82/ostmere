@@ -1,13 +1,19 @@
-1. Ruled: I-5 opens at `seen:B12 | (seen:DI3 & days:B11>=2)`, so a late dig is found under a clear sky. Nothing here names the sky at B12. den_empty waits here for the turn.
+1. Ruled: I-5 opens at `seen:B12 | (seen:DI3 & days:B11>=2)`, so a late dig is found under a clear sky. This sheet still ends at B12, as the path does.
+   den_empty needs the Clear, so it is never met until I-5 is loaded.
 2. DI1 is marked, so it can't hang on a card the player may never start. It comes by itself the visit after B11 and opens the dig card. I-5's turning beat names DI1 and DI3.
 3. Who is hurt by the bear is whoever goes in first: John, then the player, then Martin. The card says so. Richard is never first, so he is never hurt.
 4. Odds: math gives hurt 45% for two and 15% for four. Proposed: two 40/45/15 (killed, one hurt, got away), three 55/30/15, four 75/15/10. The odds are shown.
-5. The bare gate happens when the guard is sent, whatever the party's size, so four always bares it. It costs 12 strips (I-3's raid); with a bare rack I-3's rule for pelts applies.
-6. The bear can't be hunted while the spear leans on the gatepost, or while anybody who could go is laid up. Laid up is two days: a proposal.
+5. Settled: sending the guard bares the gate that night, whatever the party's size. bear_home takes 12 strips, or 2 pelts when the rack is bare.
+6. Settled: no hunt while the spear is on the gatepost, while anybody who could go is laid up, or once the two days after B11 are gone. Laid up is two days: a proposal.
+   While the guard is laid up the other of Martin and John stands there (guard_now).
 9. The path has no hut before this. Proposed: Richard builds it overnight from leftover stakes, which is why it lets the ash in.
-10. Pelts hung in the hut go with the family either way (GB12), so hut_pelts is done once. stores_full and raid_took_pelts are for the real game to set.
+10. Settled: pelts hung in the hut go with the family either way (GB12), and a raid that pulls one out doesn't undo hut_pelts. One pelt is a proposal.
+   stores_full, raid_took_pelts and rack_bare are for the real game to set.
 11. The vigil's length: Z3 in the morning, the burning at the first light a full day later. A player who answers late lengthens it, and nobody remarks on it.
-12. The fat can change its use for four days after it is asked, and never once Mary has put it in the pot herself.
-13. Combat's and Foraging's tops have a screen note each. The practice card itself is I-3's, and its form isn't in the contract.
+12. Settled: the pot uses 4 fat a day and the lamps 1 a night, and it can change until the tub is empty. On left it all goes in at once. Open: how much less the next Still bites (r_fat_still).
+13. Combat's and Foraging's tops have a screen note each. The practice card has no words anywhere yet, so the notes no longer mention it.
 14. Nobody says what the board or the stool means. Who cut the stool's leg is the close's business (rulings/last-act.md).
-15. I-3's B10 doesn't set behind_is. sick_man sets it to edge.
+15. Settled: I-3's B10 sets behind_is, so sick_man doesn't.
+16. Proposed numbers: 8 hand-hours to move the family, 1 stake a week lost with nobody walking the palisade, 6 hours of the player's for the vigil. Ivo's cough costs nothing but Thomasina's half day.
+17. Owed by I-3: SL20 ends the mushrooms (r_bloom_over), but pick_bloom can't name a later beat. If I-3 declares a flag for it, SL20 can set it and the card can read it.
+18. The rule the vigil founds needs no state of its own: later stretches read seen:B11.
