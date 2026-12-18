@@ -1,0 +1,15 @@
+{"id": "guards_again", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "lines": ["screen.1301"], "why": "r_guard_still: the Still's turn renewed what stood, or let it lapse"}
+{"id": "fat_three", "when": "done:first_face", "lines": ["screen.1302"], "why": "Fat's three uses are a setting on the store's page, a third each until it's moved"}
+{"id": "store_ore", "when": "done:first_face", "why": "A new store: ore, with the forge's plan counting it"}
+{"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1303"], "why": "A new store"}
+{"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1304"], "why": "A new store, beside the charcoal"}
+{"id": "snd_cage_slow", "when": "seen:first_shift & !days:first_shift>=1", "sound": "missing: a drum turning slowly and a rope creaking", "why": "first_shift"}
+{"id": "snd_rope_run", "when": "done:splice & !days:splice>=1", "sound": "as snd_cage_slow, without the knock", "why": "The whole rope"}
+{"id": "snd_woodlice", "when": "seen:crawlers & (open:o_colony | colony_way=lit)", "sound": "missing: a great many small hard feet on stone", "why": "The yard at night while it's lit"}
+{"id": "snd_shells", "when": "seen:first_bait & !days:first_bait>=1", "sound": "missing: the feet stopping, and then a shell pulled loose", "why": "first_bait, after the heat has gone through"}
+{"id": "snd_names", "when": "seen:B27", "sound": "missing: one quiet voice that doesn't stop, too low to make out words, and water", "why": "At the spring, all the while anybody is there"}
+{"id": "snd_picks", "when": "done:first_face", "sound": "missing: two picks on rock, a long way down", "why": "The mine, by day; by night as well if colony_way=lit"}
+{"id": "snd_drain", "when": "done:sump", "sound": "missing: water running away in a channel", "why": "The bottom of the gallery"}
+{"id": "snd_keeper", "when": "seen:first_keeper & !days:first_keeper>=1", "sound": "missing: stone turning on stone, slowly", "why": "first_keeper"}
+{"id": "snd_slate", "when": "seen:B28 & !days:B28>=1", "sound": "missing: one scratch on slate", "why": "B28: each time it makes a mark"}
+{"id": "snd_cage_up", "when": "seen:carried_up & !days:carried_up>=1", "sound": "as snd_cage_slow, winding up", "why": "carried_up"}

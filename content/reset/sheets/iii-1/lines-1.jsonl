@@ -1,60 +1,196 @@
-{"id": "first_shift.1", "in": "first_shift", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_shift", "from": "new"}
-{"id": "crawlers.1", "in": "crawlers", "seq": 1, "who": "telling", "when": "always", "text": "TODO crawlers", "from": "new"}
-{"id": "cart_night.1", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO cart_night", "from": "new"}
-{"id": "first_bait.1", "in": "first_bait", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_bait", "from": "new"}
-{"id": "B27.1", "in": "B27", "seq": 1, "who": "telling", "when": "always", "text": "TODO B27", "from": "new"}
-{"id": "brine.1", "in": "brine", "seq": 1, "who": "telling", "when": "always", "text": "TODO brine", "from": "new"}
-{"id": "peat_smoke.1", "in": "peat_smoke", "seq": 1, "who": "telling", "when": "always", "text": "TODO peat_smoke", "from": "new"}
-{"id": "charcoal_down.1", "in": "charcoal_down", "seq": 1, "who": "telling", "when": "always", "text": "TODO charcoal_down", "from": "new"}
-{"id": "plan_up.1", "in": "plan_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO plan_up", "from": "new"}
+{"id": "first_shift.1", "in": "first_shift", "seq": 1, "who": "telling", "when": "season=still", "text": "It's early, and the fog has come right up to the black door. Everybody who's going down the lift is here already, stamping their feet.", "from": "new"}
+{"id": "first_shift.1b", "in": "first_shift", "seq": 1, "who": "telling", "when": "always", "text": "It's early. Everybody who's going down the lift is here already, stamping their feet.", "from": "new"}
+{"id": "first_shift.2", "in": "first_shift", "seq": 2, "who": "telling", "when": "done:wedge & !done:reline", "text": "The walls of the room behind the door are still scorched brown. Lucy is standing next to the cage, counting people in.", "from": "new"}
+{"id": "first_shift.2b", "in": "first_shift", "seq": 2, "who": "telling", "when": "done:reline", "text": "The room behind the door smells of new planks. Lucy is standing next to the cage, counting people in.", "from": "new"}
+{"id": "first_shift.2c", "in": "first_shift", "seq": 2, "who": "telling", "when": "always", "text": "Lucy is standing next to the cage, in the room behind the door, counting people in.", "from": "new"}
+{"id": "first_shift.3", "in": "first_shift", "seq": 3, "who": "lucy", "when": "always", "text": "There are {n} of us, now that Marian and Nicholas have come. I'd like to count the same at supper.", "from": "new", "fills": {"n": {"from": "people living here, the player among them", "example": "twenty-seven"}}}
+{"id": "first_shift.4", "in": "first_shift", "seq": 4, "who": "joan", "when": "always", "text": "What did anybody use it for, a thing this size?", "from": "new"}
+{"id": "first_shift.5", "in": "first_shift", "seq": 5, "who": "edward", "when": "always", "text": "Fetching something up. Go and see what it was.", "from": "new"}
+{"id": "first_shift.6", "in": "first_shift", "seq": 6, "who": "davy", "when": "davy_can", "text": "If it's heavy, can I have the first cart home?", "from": "new", "silent": true}
+{"id": "first_shift.7", "in": "first_shift", "seq": 7, "who": "lucy", "when": "davy_can", "text": "Yes. You can have the first cart.", "from": "new", "silent": true}
+{"id": "first_shift.8", "in": "first_shift", "seq": 8, "who": "telling", "when": "rope_parted", "text": "Edward is sitting on a box by the drum, with the rope over his knees. There's one strand sticking out of it, as long as his arm.", "from": "new", "silent": true}
+{"id": "first_shift.9", "in": "first_shift", "seq": 9, "who": "davy", "when": "rope_parted & davy_can", "text": "Edward, when you asked for that evening, was it because you thought it might", "from": "new"}
+{"id": "first_shift.9b", "in": "first_shift", "seq": 9, "who": "joan", "when": "rope_parted", "text": "Edward, when you asked for that evening, was it because you thought it might", "from": "new", "silent": true}
+{"id": "first_shift.10", "in": "first_shift", "seq": 10, "who": "edward", "when": "rope_parted", "text": "Pass me that lamp. No, the other one. Half of you go down now, and the other half when it comes back up.", "from": "new", "silent": true}
+{"id": "first_shift.11", "in": "first_shift", "seq": 11, "who": "baldwin", "when": "baldwin_can", "text": "The day-pole's taller than the cage, so I've cut myself a short stick to use down there.", "from": "new", "silent": true}
+{"id": "first_shift.12", "in": "first_shift", "seq": 12, "who": "telling", "when": "dog_is=here", "text": "The dog has lain down at the edge of the shaft, and everybody has to go round it to get in. It stays there when the cage starts to move.", "from": "new", "silent": true}
+{"id": "first_shift.13", "in": "first_shift", "seq": 13, "who": "telling", "when": "always", "text": "The cage goes down slowly this time. The air gets warmer and warmer, and by the time the floor bumps on rock, John has taken his coat off.", "from": "new"}
+{"id": "first_shift.14", "in": "first_shift", "seq": 14, "who": "telling", "when": "always", "text": "You're in a long, low gallery. There's a dull red light a long way off, and steam in between. Joan holds her lamp up.", "from": "new"}
+{"id": "first_shift.15", "in": "first_shift", "seq": 15, "who": "telling", "when": "always", "text": "Something scrapes on the rock. There are woodlice all along the gallery, and they're the size of cats. Every one of them is turning round to face the lamp.", "from": "new"}
+{"id": "first_shift.16", "in": "first_shift", "seq": 16, "who": "joan", "when": "always", "text": "They're coming over here.", "from": "new"}
+{"id": "first_shift.17", "in": "first_shift", "seq": 17, "who": "john", "when": "always", "text": "It's the lamp they want. Put it out.", "from": "new"}
+{"id": "first_shift.18", "in": "first_shift", "seq": 18, "who": "telling", "when": "always", "text": "Joan puts it out. You all stand still in the dark. Something walks over your boots, and then something else does, and then the scraping moves away down the gallery.", "from": "new"}
+{"id": "first_shift.19", "in": "first_shift", "seq": 19, "who": "telling", "when": "always", "text": "You feel your way along the wall until you come to a place where somebody has been digging. The rock there is very heavy, and it comes off on your hands like rust.", "from": "new"}
+{"id": "first_shift.20", "in": "first_shift", "seq": 20, "who": "baldwin", "when": "baldwin_can", "text": "That's iron ore. I've seen carts of it go by on the road.", "from": "new"}
+{"id": "first_shift.20b", "in": "first_shift", "seq": 20, "who": "john", "when": "always", "text": "That's iron ore. I've seen carts of it go by on the road.", "from": "new"}
+{"id": "first_shift.21", "in": "first_shift", "seq": 21, "who": "joan", "when": "always", "text": "Then we'll want a lamp to dig by. Can we hang it up high, where they can't get at it?", "from": "new"}
+{"id": "crawlers.1", "in": "crawlers", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night, and Joan is shouting. She's outside the black door, standing up in a cart.", "from": "new"}
+{"id": "crawlers.2", "in": "crawlers", "seq": 2, "who": "joan", "when": "always", "text": "They've come up the shaft! They've followed us home!", "from": "new"}
+{"id": "crawlers.3", "in": "crawlers", "seq": 3, "who": "telling", "when": "always", "text": "The woodlice are coming out through the door in a line. Richard holds a shovel out in front of him with both hands. The first one walks under it and goes on between his feet.", "from": "new"}
+{"id": "crawlers.4", "in": "crawlers", "seq": 4, "who": "richard", "when": "always", "text": "Where's it going?", "from": "new"}
+{"id": "crawlers.5", "in": "crawlers", "seq": 5, "who": "telling", "when": "dog_is=here", "text": "It's going to the two new lamps. So are all the rest. One of them climbs up one side of the dog and down the other, and the dog watches it go.", "from": "new"}
+{"id": "crawlers.5b", "in": "crawlers", "seq": 5, "who": "telling", "when": "always", "text": "It's going to the two new lamps. So are all the rest.", "from": "new"}
+{"id": "crawlers.6", "in": "crawlers", "seq": 6, "who": "telling", "when": "always", "text": "The stones under the lamps have been lit since dusk, and they're warm. The woodlice lie down on them, side by side, and stop moving.", "from": "new"}
+{"id": "crawlers.7", "in": "crawlers", "seq": 7, "who": "joan", "when": "always", "text": "Are they dead?", "from": "new"}
+{"id": "crawlers.8", "in": "crawlers", "seq": 8, "who": "marian", "when": "always", "text": "They're asleep. Those crawlers have been in and out of my charcoal since it got dark. Get down, you're standing on it.", "from": "new"}
+{"id": "crawlers.9", "in": "crawlers", "seq": 9, "who": "telling", "when": "always", "text": "Joan gets down. There are a dozen of them on the stones by now, and you can walk right up to them.", "from": "new"}
+{"id": "crawlers.10", "in": "crawlers", "seq": 10, "who": "richard", "when": "always", "text": "Do we want them up here every night?", "from": "new"}
+{"id": "crawlers.11", "in": "crawlers", "seq": 11, "who": "marian", "when": "always", "text": "If the lamps are out, they'll stay down there. If the lamps are lit, somebody will have to sit up with them, and I've got a cart to take home in the morning.", "from": "new"}
+{"id": "cart_night.1", "in": "cart_night", "seq": 1, "who": "telling", "when": "(cart_slept=bed | cart_slept=bare) & season=still", "text": "It's only just light. A cart comes up to the gate out of the fog, full of ore.", "from": "new"}
+{"id": "cart_night.1b", "in": "cart_night", "seq": 1, "who": "telling", "when": "cart_slept=bed | cart_slept=bare", "text": "It's only just light. A cart comes up to the gate, full of ore.", "from": "new"}
+{"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The morning has nearly gone by the time the cart gets to the gate. It's full of ore.", "from": "new"}
+{"id": "cart_night.2", "in": "cart_night", "seq": 2, "who": "telling", "when": "cart_with=davy", "text": "Davy is pulling it.", "from": "new"}
+{"id": "cart_night.2b", "in": "cart_night", "seq": 2, "who": "telling", "when": "always", "text": "Baldwin is pulling it.", "from": "new"}
+{"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & spear_with=davy", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}
+{"id": "cart_night.4", "in": "cart_night", "seq": 4, "who": "lucy", "when": "always", "text": "Where did you spend the night?", "from": "new"}
+{"id": "cart_night.5", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=bed", "text": "I slept in the waystation! You've kept the fire in up there, so I could see the door from the road, and there was a bed, and my boots are dry. Can I take the next one?", "from": "path"}
+{"id": "cart_night.5b", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=let_go", "text": "I went up to the waystation, and then I remembered you'd let the fire go out, so I slept under the cart instead. I've eaten, and I'm nearly dry. Can I take the next one?", "from": "path"}
+{"id": "cart_night.5c", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=burned_out", "text": "The wood we carried up to the waystation has all burned, and the fire's out, so I slept under the cart. I've eaten, and it's only one boot that's wet. If you ever want it lit again, can I be the one who takes the wood up?", "from": "path"}
+{"id": "cart_night.5d", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy", "text": "I stopped at the waystation. The fire was in, so I found the door all right, and the cart's fine. Only there isn't a floor upstairs any more, so I couldn't lie down, and I walked round and round the hearth until it got light. Can I take the next one?", "from": "new"}
+{"id": "cart_night.5e", "in": "cart_night", "seq": 5, "who": "baldwin", "when": "cart_slept=bed", "text": "At the waystation. The fire was lit, so I saw the door in good time, and I slept in a bed. I cut the day's notch before I set out.", "from": "new"}
+{"id": "cart_night.5f", "in": "cart_night", "seq": 5, "who": "baldwin", "when": "cart_slept=let_go", "text": "Under the cart. The fire's out at the waystation, so there was no sense in climbing up to it. My blanket will need a day by the fire.", "from": "new"}
+{"id": "cart_night.5g", "in": "cart_night", "seq": 5, "who": "baldwin", "when": "cart_slept=burned_out", "text": "Under the cart. I did go up to the waystation, but all its wood has burned and the hearth's cold. My blanket will need a day by the fire.", "from": "new"}
+{"id": "cart_night.5h", "in": "cart_night", "seq": 5, "who": "baldwin", "when": "always", "text": "At the waystation. The fire was lit and the cart was safe, but there's no floor upstairs to sleep on. I sat up by the hearth all night.", "from": "new"}
+{"id": "cart_night.6", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_slept=bed", "text": "Get something to eat first. It can go out again as soon as it's empty.", "from": "new"}
+{"id": "cart_night.6b", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_slept=bare", "text": "Go and lie down. We'll empty it.", "from": "new"}
+{"id": "cart_night.6c", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_with=davy & cart_slept=burned_out", "text": "You can. Get those boots off, and sit by the fire.", "from": "new"}
+{"id": "cart_night.6d", "in": "cart_night", "seq": 6, "who": "lucy", "when": "always", "text": "Get those boots off, and sit by the fire. It can go out again tomorrow.", "from": "new"}
+{"id": "cart_night.7", "in": "cart_night", "seq": 7, "who": "telling", "when": "always", "text": "Richard picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
+{"id": "first_bait.1", "in": "first_bait", "seq": 1, "who": "telling", "when": "always", "text": "The stones under the lamps are covered in woodlice. They're lying so close together that every one of them is touching the next.", "from": "new"}
+{"id": "first_bait.2", "in": "first_bait", "seq": 2, "who": "telling", "when": "always", "text": "You kneel down and put your hand on the nearest one. It's smooth, and it's warm from the stone. You can feel its legs moving a little, underneath.", "from": "new"}
+{"id": "first_bait.3", "in": "first_bait", "seq": 3, "who": "joan", "when": "always", "text": "I think that one's dreaming.", "from": "new"}
+{"id": "first_bait.4", "in": "first_bait", "seq": 4, "who": "telling", "when": "always", "text": "You let the heat go. It runs from one to the next, all the way back to the wall, and the legs stop.", "from": "new"}
+{"id": "first_bait.5", "in": "first_bait", "seq": 5, "who": "telling", "when": "always", "text": "Richard takes hold of the nearest shell by its edge and pulls. It comes away in his hand, and it's wet inside.", "from": "new"}
+{"id": "first_bait.6", "in": "first_bait", "seq": 6, "who": "richard", "when": "always", "text": "Is it only the shells you want? What do I do with the rest?", "from": "new"}
+{"id": "first_bait.7", "in": "first_bait", "seq": 7, "who": "marian", "when": "always", "text": "Bury it, and not where anybody's going to dig.", "from": "new"}
+{"id": "first_bait.8", "in": "first_bait", "seq": 8, "who": "telling", "when": "always", "text": "It takes the four of you until it's nearly light. Joan carries the shells in, and she doesn't sing.", "from": "new"}
+{"id": "B27.1", "in": "B27", "seq": 1, "who": "telling", "when": "always", "text": "The mud on the floor of the gallery is warm, and there are footprints in it. Whoever made them had bare feet.", "from": "new"}
+{"id": "B27.2", "in": "B27", "seq": 2, "who": "john", "when": "o_way!=alone", "text": "Somebody's cooking fish.", "from": "new"}
+{"id": "B27.2b", "in": "B27", "seq": 2, "who": "telling", "when": "dog_is=here", "text": "The dog puts its nose down into one of the prints, and then goes on ahead of you. After a while you can smell fish cooking.", "from": "new"}
+{"id": "B27.2c", "in": "B27", "seq": 2, "who": "telling", "when": "always", "text": "You follow them, and after a while you can smell fish cooking.", "from": "new"}
+{"id": "B27.3", "in": "B27", "seq": 3, "who": "telling", "when": "always", "text": "Then you hear a voice. It's saying people's names, one after another, and it doesn't stop.", "from": "new"}
+{"id": "B27.4", "in": "B27", "seq": 4, "who": "telling", "when": "always", "text": "The gallery opens out, and it's full of steam. There's a pool, and some thin people are sitting next to it, by a crack in the rock. One of them, a woman, is saying the names into the crack. A man is turning fish on a hot stone.", "from": "new"}
+{"id": "B27.5", "in": "B27", "seq": 5, "who": "telling", "when": "always", "text": "The man looks up, and moves along to make room. The woman goes on with the names.", "from": "new"}
+{"id": "B27.6", "in": "B27", "seq": 6, "who": "anne", "when": "o_way!=alone", "text": "Whose name was that?", "from": "new"}
+{"id": "B27.6b", "in": "B27", "seq": 6, "who": "telling", "when": "always", "text": "You ask her whose name that was.", "from": "new"}
+{"id": "B27.7", "in": "B27", "seq": 7, "who": "telling", "when": "always", "text": "\"Cecily,\" the woman says. Then she turns back to the crack and says the next one.", "from": "new"}
+{"id": "B27.8", "in": "B27", "seq": 8, "who": "telling", "when": "o_way!=alone", "text": "Anne holds out the bread she brought. The man shakes his head. He gives a fish to the woman, and takes over the names while she eats.", "from": "new"}
+{"id": "B27.8b", "in": "B27", "seq": 8, "who": "telling", "when": "always", "text": "You hold out the bread you brought. The man shakes his head. He gives a fish to the woman, and takes over the names while she eats.", "from": "new"}
+{"id": "B27.9", "in": "B27", "seq": 9, "who": "telling", "when": "always", "text": "You fill a crock at the pool before you go. The water's cloudy, and so hot that you have to wrap your coat round the crock to carry it.", "from": "new"}
+{"id": "brine.1", "in": "brine", "seq": 1, "who": "telling", "when": "hall_down", "text": "Supper's nearly ready at the fire in the yard. You put the crock from the hot spring down on a log, and Lucy takes the lid off it.", "from": "new"}
+{"id": "brine.1b", "in": "brine", "seq": 1, "who": "telling", "when": "always", "text": "Supper's nearly ready. You put the crock from the hot spring down on the table, and Lucy takes the lid off it.", "from": "new"}
+{"id": "brine.2", "in": "brine", "seq": 2, "who": "telling", "when": "always", "text": "She dips a finger in and licks it. Then she does it again.", "from": "new"}
+{"id": "brine.3", "in": "brine", "seq": 3, "who": "lucy", "when": "always", "text": "That's brine. There's salt in that, if it's boiled for long enough.", "from": "new"}
+{"id": "brine.4", "in": "brine", "seq": 4, "who": "mary", "when": "always", "text": "Would it do for the meat?", "from": "new"}
+{"id": "brine.5", "in": "brine", "seq": 5, "who": "lucy", "when": "always", "text": "It might have to. Have you looked in the sack lately?", "from": "new"}
+{"id": "brine.6", "in": "brine", "seq": 6, "who": "telling", "when": "always", "text": "Mary tips up the salt sack. What's left in it doesn't cover the bottom.", "from": "new"}
+{"id": "brine.7", "in": "brine", "seq": 7, "who": "mary", "when": "always", "text": "Who lives down there? Would they mind?", "from": "new"}
+{"id": "brine.8", "in": "brine", "seq": 8, "who": "telling", "when": "always", "text": "You tell them about the people by the pool, and how they say names into the crack in the rock, all day long.", "from": "new"}
+{"id": "brine.9", "in": "brine", "seq": 9, "who": "telling", "when": "always", "text": "The bedesman has put his bread down. He sits with his hands in his sleeves, and he doesn't say anything else that evening.", "from": "new"}
+{"id": "brine.10", "in": "brine", "seq": 10, "who": "lucy", "when": "always", "text": "I'll leave this on the back of the fire tonight, and we'll see what's in the bottom of it in the morning.", "from": "new"}
+{"id": "peat_smoke.1", "in": "peat_smoke", "seq": 1, "who": "telling", "when": "season=still", "text": "Two people come up to the gate out of the fog, from the north. They've each got a long, narrow spade, and their clothes smell of smoke.", "from": "new"}
+{"id": "peat_smoke.1b", "in": "peat_smoke", "seq": 1, "who": "telling", "when": "always", "text": "Two people come up to the gate from the north. They've each got a long, narrow spade, and their clothes smell of smoke.", "from": "new"}
+{"id": "peat_smoke.2", "in": "peat_smoke", "seq": 2, "who": "john", "when": "john_is=town", "text": "That isn't wood smoke. What have you been burning?", "from": "new"}
+{"id": "peat_smoke.2b", "in": "peat_smoke", "seq": 2, "who": "lucy", "when": "always", "text": "That isn't wood smoke. What have you been burning?", "from": "new"}
+{"id": "peat_smoke.3", "in": "peat_smoke", "seq": 3, "who": "sybil", "when": "always", "text": "Peat. I cut it, up on the Moss. I'm Sybil.", "from": "new"}
+{"id": "peat_smoke.4", "in": "peat_smoke", "seq": 4, "who": "telling", "when": "always", "text": "The man with her feels for the gatepost, and puts his hand flat on it.", "from": "new"}
+{"id": "peat_smoke.5", "in": "peat_smoke", "seq": 5, "who": "ralph", "when": "always", "text": "Ralph. I dig drains. There's water under this post. It comes down off your road, and it stops here because it can't get any further.", "from": "new"}
+{"id": "peat_smoke.6", "in": "peat_smoke", "seq": 6, "who": "lucy", "when": "always", "text": "How long have you been walking?", "from": "new"}
+{"id": "peat_smoke.7", "in": "peat_smoke", "seq": 7, "who": "sybil", "when": "always", "text": "{n} days. We had a roof for some of them. It looked in on us anyway.", "from": "new", "fills": {"n": {"from": "days Sybil and Ralph walked from the Moss", "example": "Sixteen"}}}
+{"id": "peat_smoke.8", "in": "peat_smoke", "seq": 8, "who": "lucy", "when": "always", "text": "What did?", "from": "new"}
+{"id": "peat_smoke.9", "in": "peat_smoke", "seq": 9, "who": "sybil", "when": "always", "text": "The cold.", "from": "new"}
+{"id": "peat_smoke.10", "in": "peat_smoke", "seq": 10, "who": "lucy", "when": "always", "text": "Well, come in to the fire. There's soup.", "from": "new"}
+{"id": "peat_smoke.11", "in": "peat_smoke", "seq": 11, "who": "sybil", "when": "always", "text": "Is there work?", "from": "new"}
+{"id": "peat_smoke.12", "in": "peat_smoke", "seq": 12, "who": "lucy", "when": "always", "text": "There's nothing but work.", "from": "new"}
+{"id": "peat_smoke.13", "in": "peat_smoke", "seq": 13, "who": "ralph", "when": "always", "text": "The lowest ground you've got is where I'd go. The water will be there already.", "from": "new"}
+{"id": "charcoal_down.1", "in": "charcoal_down", "seq": 1, "who": "telling", "when": "always", "text": "Marian has carried a sack of charcoal down to the hot spring on her back. Nicholas has come with her to look at it.", "from": "new"}
+{"id": "charcoal_down.2", "in": "charcoal_down", "seq": 2, "who": "nicholas", "when": "always", "text": "Is this them? Joan calls them the Warm folk.", "from": "new"}
+{"id": "charcoal_down.3", "in": "charcoal_down", "seq": 3, "who": "telling", "when": "always", "text": "They're all in the same places by the pool, and somebody is saying names into the crack. Marian puts the sack down. One of them gets up, carries it over to the others, and sits down again.", "from": "new"}
+{"id": "charcoal_down.4", "in": "charcoal_down", "seq": 4, "who": "nicholas", "when": "always", "text": "He never gave you anything for it!", "from": "new"}
+{"id": "charcoal_down.5", "in": "charcoal_down", "seq": 5, "who": "marian", "when": "always", "text": "I never asked him to. Give me your knife.", "from": "new"}
+{"id": "charcoal_down.6", "in": "charcoal_down", "seq": 6, "who": "telling", "when": "always", "text": "She cuts one notch across the middle of a stick, and splits the stick down its length. Half of it goes in her belt. She puts the other half on the stone next to the man.", "from": "new"}
+{"id": "charcoal_down.7", "in": "charcoal_down", "seq": 7, "who": "john", "when": "john_is=town", "text": "What if he burns it?", "from": "new", "silent": true}
+{"id": "charcoal_down.8", "in": "charcoal_down", "seq": 8, "who": "marian", "when": "john_is=town", "text": "Then he's burned it.", "from": "new", "silent": true}
+{"id": "charcoal_down.9", "in": "charcoal_down", "seq": 9, "who": "telling", "when": "always", "text": "The man looks at the notch, and puts his half up on a ledge where the steam won't get at it.", "from": "new"}
+{"id": "charcoal_down.10", "in": "charcoal_down", "seq": 10, "who": "marian", "when": "always", "text": "Come on, Nicholas. That lift won't wait for us.", "from": "new"}
+{"id": "plan_up.1", "in": "plan_up", "seq": 1, "who": "telling", "when": "always", "text": "There's a lean-to outside the black door now, with a heap of ore under it. A board is propped up against the heap, and somebody has drawn on it in charcoal.", "from": "new"}
+{"id": "plan_up.2", "in": "plan_up", "seq": 2, "who": "martin", "when": "martin_is!=hurt", "text": "That's a forge. The fire goes there, and the bellows go behind it.", "from": "new"}
+{"id": "plan_up.2b", "in": "plan_up", "seq": 2, "who": "edward", "when": "always", "text": "That's a forge. Martin drew it. The fire goes there, and the bellows go behind it.", "from": "new"}
+{"id": "plan_up.3", "in": "plan_up", "seq": 3, "who": "edward", "when": "martin_is!=hurt", "text": "How much ore does it want?", "from": "new", "silent": true}
+{"id": "plan_up.4", "in": "plan_up", "seq": 4, "who": "martin", "when": "martin_is!=hurt", "text": "{n}. Every load that comes up gets marked on the side of the board.", "from": "new", "fills": {"n": {"from": "input:forge_plan.ore, in words", "example": "Two hundred and forty"}}}
+{"id": "plan_up.4b", "in": "plan_up", "seq": 4, "who": "edward", "when": "always", "text": "It wants {n} of ore. Every load that comes up gets marked on the side of the board.", "from": "new", "fills": {"n": {"from": "input:forge_plan.ore, in words", "example": "two hundred and forty"}}}
+{"id": "plan_up.5", "in": "plan_up", "seq": 5, "who": "edward", "when": "martin_is!=hurt", "text": "And who's going to build it?", "from": "new", "silent": true}
+{"id": "plan_up.6", "in": "plan_up", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "Nobody, yet.", "from": "new", "silent": true}
+{"id": "plan_up.7", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=lit", "text": "Two of the woodlice have come up early, and they're lying on the stones under the lamps. Edward walks round them on his way in.", "from": "new"}
+{"id": "plan_up.7b", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=dark", "text": "The yard lamps are standing in a row inside the door, all out. The last cage of the day comes up while you're looking at the board.", "from": "new", "silent": true}
 {"id": "first_keeper.1", "in": "first_keeper", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_keeper", "from": "new"}
-{"id": "their_work.1", "in": "their_work", "seq": 1, "who": "telling", "when": "always", "text": "TODO their_work", "from": "new"}
+{"id": "their_work.1", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=peat", "text": "There are rows of wet peat behind the wood store, stacked on end to dry. Sybil is turning them round.", "from": "new"}
+{"id": "their_work.1b", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=cold", "text": "Sybil is standing in the gallery with the palm of her hand flat against the wall.", "from": "new"}
+{"id": "their_work.1c", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=kitchen", "text": "Sybil is at Mary's fire, peeling turnips.", "from": "new", "silent": true}
+{"id": "their_work.2", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=peat", "text": "This row's nearly ready. Leave that one another week.", "from": "new"}
+{"id": "their_work.2b", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=cold & done:cold_store", "text": "It's looked in here every night since I put the shelves up. You can bring the rest of the meat.", "from": "new"}
+{"id": "their_work.2c", "in": "their_work", "seq": 2, "who": "sybil", "when": "sybil_at=cold", "text": "It's this one. Put your hand there. Don't hang any meat up until I've got the shelves in.", "from": "new"}
+{"id": "their_work.2d", "in": "their_work", "seq": 2, "who": "mary", "when": "sybil_at=kitchen", "text": "She's done a whole sack since breakfast. Look how thin she gets the peel.", "from": "new", "silent": true}
+{"id": "their_work.3", "in": "their_work", "seq": 3, "who": "telling", "when": "ralph_at=sump & done:sump", "text": "The miners' boots are dry. Ralph has cut a channel along the foot of the gallery wall, and he's down at the far end of it, listening to the water go.", "from": "new"}
+{"id": "their_work.3b", "in": "their_work", "seq": 3, "who": "telling", "when": "ralph_at=sump", "text": "Ralph is at the bottom of the gallery with water up to his knees, cutting a channel along the foot of the wall.", "from": "new"}
+{"id": "their_work.3c", "in": "their_work", "seq": 3, "who": "telling", "when": "ralph_at=flats", "text": "Ralph is out on the wet ground with water up to his knees. There's a line of pegs behind him.", "from": "new", "silent": true}
+{"id": "their_work.4", "in": "their_work", "seq": 4, "who": "ralph", "when": "ralph_at=sump", "text": "It comes in up there, and it runs along here, and it goes out by the old drain.", "from": "new"}
+{"id": "their_work.4b", "in": "their_work", "seq": 4, "who": "ralph", "when": "ralph_at=flats", "text": "It's firm as far as that last peg. After that it's water with grass on it.", "from": "new", "silent": true}
+{"id": "their_work.5", "in": "their_work", "seq": 5, "who": "telling", "when": "always", "text": "Joan has come up at the end of a shift, and she's sitting on the ground with her head in her hands.", "from": "new"}
+{"id": "their_work.6", "in": "their_work", "seq": 6, "who": "joan", "when": "always", "text": "My head's so heavy. Everybody's is, by the end of the day.", "from": "new"}
+{"id": "their_work.7", "in": "their_work", "seq": 7, "who": "ralph", "when": "o_ralph=left", "text": "There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "new"}
+{"id": "their_work.7b", "in": "their_work", "seq": 7, "who": "ralph", "when": "always", "text": "You'll want to know why their heads are heavy. There's bad air down in the galleries. With no wind to shift it, it stays there, and so do the people digging.", "from": "path"}
 {"id": "B28.1", "in": "B28", "seq": 1, "who": "telling", "when": "always", "text": "TODO B28", "from": "new"}
 {"id": "carried_up.1", "in": "carried_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO carried_up", "from": "new"}
-{"id": "ask_o_colony", "in": "card:o_colony", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_colony", "from": "new"}
-{"id": "card_colony_told", "in": "card:o_colony", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_colony_told", "from": "new"}
-{"id": "btn_colony_lit", "in": "card:btn_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_colony_lit", "from": "new"}
-{"id": "card_colony_lit", "in": "card:card_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_colony_lit", "from": "new"}
-{"id": "o_colony.lit", "in": "o_colony=lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_colony=lit", "from": "new"}
-{"id": "btn_colony_dark", "in": "card:btn_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_colony_dark", "from": "new"}
-{"id": "card_colony_dark", "in": "card:card_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_colony_dark", "from": "new"}
-{"id": "o_colony.dark", "in": "o_colony=dark", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_colony=dark", "from": "new"}
-{"id": "o_colony.left", "in": "o_colony=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_colony=left", "from": "new"}
-{"id": "o_colony.to_lit", "in": "o_colony>lit", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_colony>lit", "from": "new"}
-{"id": "o_colony.to_dark", "in": "o_colony>dark", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_colony>dark", "from": "new"}
-{"id": "ask_o_sybil", "in": "card:o_sybil", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_sybil", "from": "new"}
-{"id": "card_sybil_told", "in": "card:o_sybil", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_sybil_told", "from": "new"}
-{"id": "btn_sybil_peat", "in": "card:btn_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sybil_peat", "from": "new"}
-{"id": "card_sybil_peat", "in": "card:card_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sybil_peat", "from": "new"}
-{"id": "o_sybil.peat", "in": "o_sybil=peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sybil=peat", "from": "new"}
-{"id": "btn_sybil_cold", "in": "card:btn_sybil_cold", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sybil_cold", "from": "new"}
-{"id": "card_sybil_cold", "in": "card:card_sybil_cold", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sybil_cold", "from": "new"}
-{"id": "o_sybil.cold", "in": "o_sybil=cold", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sybil=cold", "from": "new"}
-{"id": "o_sybil.left", "in": "o_sybil=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sybil=left", "from": "new"}
-{"id": "o_sybil.to_peat", "in": "o_sybil>peat", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sybil>peat", "from": "new"}
-{"id": "o_sybil.to_cold", "in": "o_sybil>cold", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sybil>cold", "from": "new"}
-{"id": "ask_o_ralph", "in": "card:o_ralph", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_ralph", "from": "new"}
-{"id": "card_ralph_told", "in": "card:o_ralph", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_ralph_told", "from": "new"}
-{"id": "btn_ralph_sump", "in": "card:btn_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ralph_sump", "from": "new"}
-{"id": "card_ralph_sump", "in": "card:card_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ralph_sump", "from": "new"}
-{"id": "o_ralph.sump", "in": "o_ralph=sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ralph=sump", "from": "new"}
-{"id": "btn_ralph_flats", "in": "card:btn_ralph_flats", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ralph_flats", "from": "new"}
-{"id": "card_ralph_flats", "in": "card:card_ralph_flats", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ralph_flats", "from": "new"}
-{"id": "o_ralph.flats", "in": "o_ralph=flats", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ralph=flats", "from": "new"}
-{"id": "o_ralph.left", "in": "o_ralph=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ralph=left", "from": "new"}
-{"id": "o_ralph.to_sump", "in": "o_ralph>sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_ralph>sump", "from": "new"}
-{"id": "o_ralph.to_flats", "in": "o_ralph>flats", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_ralph>flats", "from": "new"}
-{"id": "ask_o_sacks", "in": "card:o_sacks", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_sacks", "from": "new"}
-{"id": "card_sacks_told", "in": "card:o_sacks", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_sacks_told", "from": "new"}
-{"id": "btn_sacks_each", "in": "card:btn_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sacks_each", "from": "new"}
-{"id": "card_sacks_each", "in": "card:card_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sacks_each", "from": "new"}
-{"id": "o_sacks.each", "in": "o_sacks=each", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sacks=each", "from": "new"}
-{"id": "btn_sacks_none", "in": "card:btn_sacks_none", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sacks_none", "from": "new"}
-{"id": "card_sacks_none", "in": "card:card_sacks_none", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_sacks_none", "from": "new"}
-{"id": "o_sacks.none", "in": "o_sacks=none", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sacks=none", "from": "new"}
-{"id": "o_sacks.left", "in": "o_sacks=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_sacks=left", "from": "new"}
-{"id": "o_sacks.to_each", "in": "o_sacks>each", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sacks>each", "from": "new"}
-{"id": "o_sacks.to_none", "in": "o_sacks>none", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_sacks>none", "from": "new"}
+{"id": "ask_o_colony", "in": "card:o_colony", "seq": 1, "who": "telling", "when": "always", "text": "Should the yard at the lift head be lit at night?", "from": "new"}
+{"id": "card_colony_told", "in": "card:o_colony", "seq": 2, "who": "telling", "when": "always", "text": "You can change this at any dusk. What you choose now will still matter when there's a forge.", "from": "new"}
+{"id": "btn_colony_lit", "in": "card:btn_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "Keep the yard lit", "from": "new"}
+{"id": "card_colony_lit", "in": "card:card_colony_lit", "seq": 1, "who": "telling", "when": "always", "text": "The lift works all night. It takes {f} fat a night, and one person in the yard. The woodlice will come up and lie still on the warm stones, so you can put your hand on one and send heat through them all. It kills them, and their shells are chitin, which makes panes for lamps.", "from": "new", "fills": {"f": {"from": "r_colony_fat", "example": "12"}}}
+{"id": "o_colony.lit", "in": "o_colony=lit", "seq": 1, "who": "richard", "when": "always", "text": "Who's sitting up with them, then? Shall I do tonight?", "from": "new"}
+{"id": "o_colony.lit.2", "in": "o_colony=lit", "seq": 2, "who": "marian", "when": "always", "text": "Keep them out of the charcoal.", "from": "new"}
+{"id": "btn_colony_dark", "in": "card:btn_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "Put the lamps out at dusk", "from": "new"}
+{"id": "card_colony_dark", "in": "card:card_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "The woodlice stay down the shaft. The lift works only by day, so the mine gives half as much ore, and there's no chitin. It takes no fat.", "from": "new"}
+{"id": "o_colony.dark", "in": "o_colony=dark", "seq": 1, "who": "telling", "when": "always", "text": "Richard takes both the lamps down. The stones get cold, and the woodlice wake up one at a time and go back in through the black door.", "from": "new"}
+{"id": "o_colony.dark.2", "in": "o_colony=dark", "seq": 2, "who": "marian", "when": "always", "text": "Good. Is there anywhere up here that I can sleep?", "from": "new"}
+{"id": "o_colony.left", "in": "o_colony=left", "seq": 1, "who": "telling", "when": "always", "text": "The lamps in the yard are out. Marian did it, and the woodlice have gone back down the shaft, apart from one.", "from": "new"}
+{"id": "o_colony.left.2", "in": "o_colony=left", "seq": 2, "who": "marian", "when": "always", "text": "There's a crawler asleep in that cart. The cart's yours and the crawler's not mine, so you can have the cart back when you've got the crawler out of it.", "from": "path"}
+{"id": "o_colony.to_lit", "in": "o_colony>lit", "seq": 1, "who": "richard", "when": "always", "text": "Are we having the lamps again? Who's going to sit up?", "from": "new"}
+{"id": "o_colony.to_dark", "in": "o_colony>dark", "seq": 1, "who": "richard", "when": "always", "text": "Shall I put them out now, or when it gets dark?", "from": "new"}
+{"id": "ask_o_sybil", "in": "card:o_sybil", "seq": 1, "who": "telling", "when": "always", "text": "Where should Sybil work first?", "from": "new"}
+{"id": "card_sybil_told", "in": "card:o_sybil", "seq": 2, "who": "telling", "when": "always", "text": "She can change to the other work at any dawn, and whatever she's begun will stay as she left it. Where she's working will matter later on.", "from": "new"}
+{"id": "btn_sybil_peat", "in": "card:btn_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "Cutting peat on the moss", "from": "new"}
+{"id": "card_sybil_peat", "in": "card:card_sybil_peat", "seq": 1, "who": "telling", "when": "always", "text": "Peat is a second fuel for the post and the forge, so charcoal won't be the only one. It smokes, and a load of it burns for fewer nights than a load of charcoal. The forge's best iron will still need charcoal.", "from": "new"}
+{"id": "o_sybil.peat", "in": "o_sybil=peat", "seq": 1, "who": "sybil", "when": "always", "text": "Good. I'll cut it wet and stack it to dry. Don't burn any until I say.", "from": "new"}
+{"id": "btn_sybil_cold", "in": "card:btn_sybil_cold", "seq": 1, "who": "telling", "when": "always", "text": "Digging a cold store in the gallery wall", "from": "new"}
+{"id": "card_sybil_cold", "in": "card:card_sybil_cold", "seq": 1, "who": "telling", "when": "always", "text": "It takes {p} planks, and she'll be working underground. An old drain lets the cold in through one wall down there. Meat and roots will keep behind it, and the Still won't spoil any more of the meat.", "from": "new", "fills": {"p": {"from": "planks for both stages of cold_store", "example": "12"}}}
+{"id": "o_sybil.cold", "in": "o_sybil=cold", "seq": 1, "who": "sybil", "when": "always", "text": "One of those walls will be colder than the others. I'll go along with my hand on them until I find it.", "from": "new"}
+{"id": "o_sybil.left", "in": "o_sybil=left", "seq": 1, "who": "sybil", "when": "always", "text": "I'll peel turnips, then. There's a wall down in the gallery where the cold looks in. I'd have dug you a meat store there, if anyone had said.", "from": "path"}
+{"id": "o_sybil.to_peat", "in": "o_sybil>peat", "seq": 1, "who": "sybil", "when": "always", "text": "The moss, then. I'll take my own spade.", "from": "new"}
+{"id": "o_sybil.to_cold", "in": "o_sybil>cold", "seq": 1, "who": "sybil", "when": "always", "text": "I'll go down with the next cage and look for that wall.", "from": "new"}
+{"id": "ask_o_ralph", "in": "card:o_ralph", "seq": 1, "who": "telling", "when": "always", "text": "What should Ralph drain first?", "from": "new"}
+{"id": "card_ralph_told", "in": "card:o_ralph", "seq": 2, "who": "telling", "when": "always", "text": "You can move him until there's a forge, and whatever he's dug will stay dug. After that he can still be sent to the gallery, but not to the wet ground.", "from": "new"}
+{"id": "btn_ralph_sump", "in": "card:btn_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "The bottom of the gallery", "from": "new"}
+{"id": "card_ralph_sump", "in": "card:card_ralph_sump", "seq": 1, "who": "telling", "when": "always", "text": "The miners are standing in water. When it's gone there'll be a second place to dig ore, below the first. It takes {t} timber, and bad air gathers down there in a Still.", "from": "new", "fills": {"t": "input:sump.timber"}}
+{"id": "o_ralph.sump", "in": "o_ralph=sump", "seq": 1, "who": "ralph", "when": "always", "text": "It's over their boots because it's got nowhere lower to go. I'll dig it somewhere lower.", "from": "new"}
+{"id": "btn_ralph_flats", "in": "card:btn_ralph_flats", "seq": 1, "who": "telling", "when": "always", "text": "The wet ground toward the flats", "from": "new"}
+{"id": "card_ralph_flats", "in": "card:card_ralph_flats", "seq": 1, "who": "telling", "when": "always", "text": "It takes him {d} days, and you get nothing for it now. It's a long bet on something that nobody can see yet.", "from": "new", "fills": {"d": {"from": "stages of flats_drain, a day each", "example": "four"}}}
+{"id": "o_ralph.flats", "in": "o_ralph=flats", "seq": 1, "who": "ralph", "when": "always", "text": "That's all one water, from the stream to the flats. I'll cut it a way out at the far end, and the near end will follow.", "from": "new"}
+{"id": "o_ralph.left", "in": "o_ralph=left", "seq": 1, "who": "ralph", "when": "always", "text": "You'll want to know why I drained the gallery first. It was the nearest water, and it was over the miners' boots.", "from": "path"}
+{"id": "o_ralph.to_sump", "in": "o_ralph>sump", "seq": 1, "who": "ralph", "when": "always", "text": "Down the shaft, then. What I've cut out there will go on running.", "from": "new"}
+{"id": "o_ralph.to_flats", "in": "o_ralph>flats", "seq": 1, "who": "ralph", "when": "always", "text": "Out to the wet ground, then. The gallery's water knows its way by now.", "from": "new"}
+{"id": "ask_o_sacks", "in": "card:o_sacks", "seq": 1, "who": "telling", "when": "always", "text": "How often should Marian leave charcoal for the Warm folk?", "from": "new"}
+{"id": "card_sacks_told", "in": "card:o_sacks", "seq": 2, "who": "telling", "when": "always", "text": "Marian cuts a notched stick for each sack and leaves the Warm folk half of it, so both sides have the count.", "from": "path"}
+{"id": "ask_o_sacks.3", "in": "card:o_sacks", "seq": 3, "who": "telling", "when": "always", "text": "You can change this before any of her trips. Every notch that's been cut stays cut.", "from": "new"}
+{"id": "btn_sacks_each", "in": "card:btn_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "A sack on every trip", "from": "new"}
+{"id": "card_sacks_each", "in": "card:card_sacks_each", "seq": 1, "who": "telling", "when": "burner_terms=town", "text": "She goes every second day, and leaves {n} charcoal each time. It comes out of the town's share, and the forge will want charcoal before long.", "from": "new", "fills": {"n": {"from": "r_sack_town", "example": "40"}}}
+{"id": "card_sacks_eachb", "in": "card:card_sacks_each", "seq": 1, "who": "telling", "when": "always", "text": "She goes every second day, and leaves {n} charcoal each time. It's her own, so in any week she leaves a sack, she'll want more food for the rest. The forge will want charcoal before long.", "from": "new", "fills": {"n": {"from": "r_sack_hers", "example": "40"}}}
+{"id": "o_sacks.each", "in": "o_sacks=each", "seq": 1, "who": "marian", "when": "always", "text": "Every trip, then. I'll cut some more sticks.", "from": "new"}
+{"id": "btn_sacks_none", "in": "card:btn_sacks_none", "seq": 1, "who": "telling", "when": "always", "text": "Nothing", "from": "new"}
+{"id": "card_sacks_none", "in": "card:card_sacks_none", "seq": 1, "who": "telling", "when": "always", "text": "The charcoal stays here for the forge, and Marian stops going down to the spring.", "from": "new"}
+{"id": "o_sacks.none", "in": "o_sacks=none", "seq": 1, "who": "marian", "when": "always", "text": "Then I won't go down again. They can keep the half they've got.", "from": "new"}
+{"id": "o_sacks.left", "in": "o_sacks=left", "seq": 1, "who": "marian", "when": "always", "text": "I'm taking them a sack every second trip, out of what's at the post. If you want it done some other way, tell me.", "from": "new"}
+{"id": "o_sacks.to_each", "in": "o_sacks>each", "seq": 1, "who": "marian", "when": "always", "text": "A sack each time, then. Nicholas can carry it.", "from": "new"}
+{"id": "o_sacks.to_none", "in": "o_sacks>none", "seq": 1, "who": "marian", "when": "always", "text": "No more sacks, then. What they've had, they've had.", "from": "new"}
 {"id": "ask_o_second", "in": "card:o_second", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_second", "from": "new"}
 {"id": "card_second_told", "in": "card:o_second", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_second_told", "from": "new"}
 {"id": "btn_second_davy", "in": "card:btn_second_davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_second_davy", "from": "new"}
@@ -97,54 +233,63 @@
 {"id": "o_care.left", "in": "o_care=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_care=left", "from": "new"}
 {"id": "o_care.to_hands", "in": "o_care>hands", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_care>hands", "from": "new"}
 {"id": "o_care.to_broth", "in": "o_care>broth", "seq": 1, "who": "telling", "when": "always", "text": "TODO change o_care>broth", "from": "new"}
-{"id": "splice_label", "in": "card:splice", "seq": 1, "who": "telling", "when": "always", "text": "TODO label splice", "from": "new"}
-{"id": "splice_text", "in": "card:splice", "seq": 2, "who": "telling", "when": "always", "text": "TODO text splice", "from": "new"}
-{"id": "splice.1", "in": "splice@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage splice@1", "from": "new"}
-{"id": "floor_again_label", "in": "card:floor_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO label floor_again", "from": "new"}
-{"id": "floor_again_text", "in": "card:floor_again", "seq": 2, "who": "telling", "when": "always", "text": "TODO text floor_again", "from": "new"}
-{"id": "floor_again.1", "in": "floor_again@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage floor_again@1", "from": "new"}
-{"id": "lift_yard_label", "in": "card:lift_yard", "seq": 1, "who": "telling", "when": "always", "text": "TODO label lift_yard", "from": "new"}
-{"id": "lift_yard_text", "in": "card:lift_yard", "seq": 2, "who": "telling", "when": "always", "text": "TODO text lift_yard", "from": "new"}
-{"id": "lift_yard.1", "in": "lift_yard@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift_yard@1", "from": "new"}
-{"id": "lift_yard.2", "in": "lift_yard@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift_yard@2", "from": "new"}
-{"id": "lift_yard.3", "in": "lift_yard@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift_yard@3", "from": "new"}
-{"id": "lift_yard.4", "in": "lift_yard@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift_yard@4", "from": "new"}
-{"id": "first_face_label", "in": "card:first_face", "seq": 1, "who": "telling", "when": "always", "text": "TODO label first_face", "from": "new"}
-{"id": "first_face_text", "in": "card:first_face", "seq": 2, "who": "telling", "when": "always", "text": "TODO text first_face", "from": "new"}
-{"id": "first_face.1", "in": "first_face@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage first_face@1", "from": "new"}
-{"id": "ore_cart_label", "in": "card:ore_cart", "seq": 1, "who": "telling", "when": "always", "text": "TODO label ore_cart", "from": "new"}
-{"id": "ore_cart_text", "in": "card:ore_cart", "seq": 2, "who": "telling", "when": "always", "text": "TODO text ore_cart", "from": "new"}
-{"id": "ore_cart.1", "in": "ore_cart@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage ore_cart@1", "from": "new"}
-{"id": "forge_plan_label", "in": "card:forge_plan", "seq": 1, "who": "telling", "when": "always", "text": "TODO label forge_plan", "from": "new"}
-{"id": "forge_plan_text", "in": "card:forge_plan", "seq": 2, "who": "telling", "when": "always", "text": "TODO text forge_plan", "from": "new"}
-{"id": "post_wash_label", "in": "card:post_wash", "seq": 1, "who": "telling", "when": "always", "text": "TODO label post_wash", "from": "new"}
-{"id": "post_wash_text", "in": "card:post_wash", "seq": 2, "who": "telling", "when": "always", "text": "TODO text post_wash", "from": "new"}
-{"id": "post_wash.1", "in": "post_wash@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage post_wash@1", "from": "new"}
-{"id": "bait_first_label", "in": "card:bait_first", "seq": 1, "who": "telling", "when": "always", "text": "TODO label bait_first", "from": "new"}
-{"id": "bait_first_text", "in": "card:bait_first", "seq": 2, "who": "telling", "when": "always", "text": "TODO text bait_first", "from": "new"}
-{"id": "bait_first.1", "in": "bait_first@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage bait_first@1", "from": "new"}
-{"id": "practice_mine_label", "in": "card:practice_mine", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_mine", "from": "new"}
-{"id": "practice_mine_text", "in": "card:practice_mine", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_mine", "from": "new"}
-{"id": "practice_mine.1", "in": "practice_mine@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_mine@1", "from": "new"}
-{"id": "spring_walk_label", "in": "card:spring_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO label spring_walk", "from": "new"}
-{"id": "spring_walk_text", "in": "card:spring_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO text spring_walk", "from": "new"}
-{"id": "spring_walk.1", "in": "spring_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage spring_walk@1", "from": "new"}
-{"id": "peat_cut_label", "in": "card:peat_cut", "seq": 1, "who": "telling", "when": "always", "text": "TODO label peat_cut", "from": "new"}
-{"id": "peat_cut_text", "in": "card:peat_cut", "seq": 2, "who": "telling", "when": "always", "text": "TODO text peat_cut", "from": "new"}
-{"id": "peat_cut.1", "in": "peat_cut@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage peat_cut@1", "from": "new"}
-{"id": "cold_store_label", "in": "card:cold_store", "seq": 1, "who": "telling", "when": "always", "text": "TODO label cold_store", "from": "new"}
-{"id": "cold_store_text", "in": "card:cold_store", "seq": 2, "who": "telling", "when": "always", "text": "TODO text cold_store", "from": "new"}
-{"id": "cold_store.1", "in": "cold_store@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage cold_store@1", "from": "new"}
-{"id": "cold_store.2", "in": "cold_store@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage cold_store@2", "from": "new"}
-{"id": "sump_label", "in": "card:sump", "seq": 1, "who": "telling", "when": "always", "text": "TODO label sump", "from": "new"}
-{"id": "sump_text", "in": "card:sump", "seq": 2, "who": "telling", "when": "always", "text": "TODO text sump", "from": "new"}
-{"id": "sump.1", "in": "sump@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage sump@1", "from": "new"}
-{"id": "flats_drain_label", "in": "card:flats_drain", "seq": 1, "who": "telling", "when": "always", "text": "TODO label flats_drain", "from": "new"}
-{"id": "flats_drain_text", "in": "card:flats_drain", "seq": 2, "who": "telling", "when": "always", "text": "TODO text flats_drain", "from": "new"}
-{"id": "flats_drain.1", "in": "flats_drain@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage flats_drain@1", "from": "new"}
-{"id": "flats_drain.2", "in": "flats_drain@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage flats_drain@2", "from": "new"}
-{"id": "flats_drain.3", "in": "flats_drain@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage flats_drain@3", "from": "new"}
-{"id": "flats_drain.4", "in": "flats_drain@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage flats_drain@4", "from": "new"}
+{"id": "splice_label", "in": "card:splice", "seq": 1, "who": "telling", "when": "always", "text": "Splice the lift's rope", "from": "new"}
+{"id": "splice_text", "in": "card:splice", "seq": 2, "who": "telling", "when": "always", "text": "One strand of the rope has parted, so the lift carries only half a load. It takes {c} cord, and a day of Edward's work.", "from": "new", "fills": {"c": "input:splice.cord"}}
+{"id": "splice.1", "in": "splice@1", "seq": 1, "who": "telling", "when": "always", "text": "The strand is back in the rope. You have to run it through your hands to find the place. The lift carries whole loads now.", "from": "new"}
+{"id": "floor_again_label", "in": "card:floor_again", "seq": 1, "who": "telling", "when": "always", "text": "Put the upstairs floor back in the waystation", "from": "new"}
+{"id": "floor_again_text", "in": "card:floor_again", "seq": 2, "who": "telling", "when": "always", "text": "The floor was taken up to build the lift, so nobody can sleep there. It takes {p} planks and a day's work.", "from": "new", "fills": {"p": "input:floor_again.planks"}}
+{"id": "floor_again.1", "in": "floor_again@1", "seq": 1, "who": "telling", "when": "always", "text": "The waystation has an upstairs floor again, and a bed on it.", "from": "new"}
+{"id": "lift_yard_label", "in": "card:lift_yard", "seq": 1, "who": "telling", "when": "always", "text": "Build a yard at the lift head", "from": "new"}
+{"id": "lift_yard_text", "in": "card:lift_yard", "seq": 2, "who": "telling", "when": "always", "text": "The yard is the ground outside the black door. It will have props for the galleries, a roof for the ore and a rack for the lamps. Each of its {s} stages takes {t} timber and {l} lamps.", "from": "new", "fills": {"s": {"from": "stages of lift_yard", "example": "four"}, "t": "input:lift_yard.timber", "l": "input:lift_yard.lamps"}}
+{"id": "lift_yard.1", "in": "lift_yard@1", "seq": 1, "who": "telling", "when": "always", "text": "The ground outside the black door has been cleared. There are two posts up, with a lamp on each, and flat stones underneath.", "from": "new"}
+{"id": "lift_yard.2", "in": "lift_yard@2", "seq": 1, "who": "telling", "when": "always", "text": "There's a lean-to up for the ore, and the first props have gone down the shaft.", "from": "new"}
+{"id": "lift_yard.3", "in": "lift_yard@3", "seq": 1, "who": "telling", "when": "always", "text": "There are props along the gallery as far as the place where it divides.", "from": "new"}
+{"id": "lift_yard.4", "in": "lift_yard@4", "seq": 1, "who": "telling", "when": "always", "text": "The yard's finished. There's a rack inside the black door, with a hook for every lamp that goes down.", "from": "new"}
+{"id": "first_face_label", "in": "card:first_face", "seq": 1, "who": "telling", "when": "always", "text": "Open the first ore face", "from": "new"}
+{"id": "first_face_text", "in": "card:first_face", "seq": 2, "who": "telling", "when": "always", "text": "An ore face is a place in the gallery wall where the ore can be dug. Two people can work at it. It takes {l} lamps to see by, hung up high where the woodlice can't reach them, and the lamps burn fat for as long as anybody's digging.", "from": "new", "fills": {"l": "input:first_face.lamps"}}
+{"id": "first_face.1", "in": "first_face@1", "seq": 1, "who": "telling", "when": "always", "text": "The first ore has come up in the cage. It's red and very heavy, and it has left a mark on everybody who's touched it.", "from": "new"}
+{"id": "ore_cart_label", "in": "card:ore_cart", "seq": 1, "who": "telling", "when": "davy_can", "text": "Send the first cart of ore home with Davy", "from": "new"}
+{"id": "ore_cart_labelb", "in": "card:ore_cart", "seq": 1, "who": "telling", "when": "always", "text": "Send the first cart of ore home with Baldwin", "from": "new"}
+{"id": "ore_cart_text", "in": "card:ore_cart", "seq": 2, "who": "telling", "when": "season=still", "text": "In this fog the cart won't be home before dark, and the waystation is the only roof on the road.", "from": "new"}
+{"id": "ore_cart_textb", "in": "card:ore_cart", "seq": 2, "who": "telling", "when": "always", "text": "The cart won't be home before dark, and the waystation is the only roof on the road.", "from": "new"}
+{"id": "ore_cart.1", "in": "ore_cart@1", "seq": 1, "who": "telling", "when": "always", "text": "The first cart of ore is on the road.", "from": "new"}
+{"id": "forge_plan_label", "in": "card:forge_plan", "seq": 1, "who": "telling", "when": "always", "text": "A forge", "from": "new"}
+{"id": "forge_plan_text", "in": "card:forge_plan", "seq": 2, "who": "telling", "when": "always", "text": "It will take {n} ore, and the ore you dig is counted toward it from now on. Nothing can be built of it yet.", "from": "new", "fills": {"n": "input:forge_plan.ore"}}
+{"id": "post_wash_label", "in": "card:post_wash", "seq": 1, "who": "telling", "when": "always", "text": "Have the Ashwood post's stores washed", "from": "new"}
+{"id": "post_wash_text", "in": "card:post_wash", "seq": 2, "who": "telling", "when": "film_way=air", "text": "In a Still, ash from the fog settles on the post's food and spoils it. You move the air over the racks at home, and you can't do that from here. Humphrey can wash the post's meat every day, and it takes about {h} hours of work from him.", "from": "new", "fills": {"h": {"from": "r_post_wash, or r_post_wash_smoke", "example": "12"}}}
+{"id": "post_wash_textb", "in": "card:post_wash", "seq": 2, "who": "telling", "when": "always", "text": "In a Still, ash from the fog settles on the post's food and spoils it. The meat at home is washed every day, but nobody does it at the post. Humphrey can, and it takes about {h} hours of work from him each day.", "from": "new", "fills": {"h": {"from": "r_post_wash, or r_post_wash_smoke", "example": "12"}}}
+{"id": "post_wash.1", "in": "post_wash@1", "seq": 1, "who": "telling", "when": "always", "text": "Humphrey is washing the post's meat every morning now, before he goes out to the charcoal.", "from": "new"}
+{"id": "bait_first_label", "in": "card:bait_first", "seq": 1, "who": "telling", "when": "always", "text": "Put heat through the woodlice on the stones", "from": "new"}
+{"id": "bait_first_text", "in": "card:bait_first", "seq": 2, "who": "telling", "when": "jumped", "text": "You put your hand on one of them, and the heat goes through all of them and kills them.", "from": "new"}
+{"id": "bait_first_textb", "in": "card:bait_first", "seq": 2, "who": "telling", "when": "always", "text": "They lie so close that they're all touching. You put your hand on one of them, and the heat goes from that one through all the others, and kills them.", "from": "new"}
+{"id": "bait_first_label.3", "in": "card:bait_first", "seq": 3, "who": "telling", "when": "jumped", "text": "It will work because they lie still on the warm stones, as the wolves sat still for you. Anything that's running won't wait for your hand.", "from": "new"}
+{"id": "bait_first_label.3b", "in": "card:bait_first", "seq": 3, "who": "telling", "when": "always", "text": "It will work because they lie still on the warm stones. Anything that's running won't wait for your hand.", "from": "new"}
+{"id": "bait_first_label.4", "in": "card:bait_first", "seq": 4, "who": "telling", "when": "always", "text": "It takes {f} fat for the lamps, and the shells give {c} chitin. {p} chitin makes a pane for a lamp. After the first time it's done every night that the yard is lit, without you being asked.", "from": "new", "fills": {"f": "input:bait_first.fat", "c": {"from": "r_colony_chitin", "example": "6"}, "p": {"from": "r_chitin_pane, in words", "example": "Four"}}}
+{"id": "bait_first.1", "in": "bait_first@1", "seq": 1, "who": "telling", "when": "always", "text": "There are shells stacked inside the black door, washed and drying. That's {c} chitin.", "from": "new", "fills": {"c": {"from": "r_colony_chitin", "example": "6"}}}
+{"id": "practice_mine_label", "in": "card:practice_mine", "seq": 1, "who": "telling", "when": "always", "text": "Practise digging ore", "from": "new"}
+{"id": "practice_mine_text", "in": "card:practice_mine", "seq": 2, "who": "telling", "when": "always", "text": "You only just learned this yourself, so you can't teach it to anybody yet. If you practise, you can get better at it than you can now.", "from": "new"}
+{"id": "practice_mine.1", "in": "practice_mine@1", "seq": 1, "who": "telling", "when": "always", "text": "You've dug until your arms ache, and the last hour's ore came away in bigger pieces than the first.", "from": "new"}
+{"id": "spring_walk_label", "in": "card:spring_walk", "seq": 1, "who": "telling", "when": "o_way=alone", "text": "Follow the warm gallery, on your own", "from": "new"}
+{"id": "spring_walk_labelb", "in": "card:spring_walk", "seq": 1, "who": "telling", "when": "always", "text": "Follow the warm gallery, with John and Anne", "from": "new"}
+{"id": "spring_walk_text", "in": "card:spring_walk", "seq": 2, "who": "telling", "when": "dog_is=here & o_way!=alone", "text": "One of the galleries gets warmer the further in you go. The dog won't go with other people, so it will wait for you at the top of the shaft.", "from": "new"}
+{"id": "spring_walk_textb", "in": "card:spring_walk", "seq": 2, "who": "telling", "when": "always", "text": "One of the galleries gets warmer the further in you go, and nobody has been to the end of it.", "from": "new"}
+{"id": "spring_walk.1", "in": "spring_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "You've been to the end of the warm gallery. There's a hot spring there.", "from": "new"}
+{"id": "peat_cut_label", "in": "card:peat_cut", "seq": 1, "who": "telling", "when": "always", "text": "Open a peat bank on the moss", "from": "new"}
+{"id": "peat_cut_text", "in": "card:peat_cut", "seq": 2, "who": "telling", "when": "always", "text": "It takes a day to open. After that Sybil cuts about {n} peat a day, for as long as she works there.", "from": "new", "fills": {"n": {"from": "r_peat", "example": "190"}}}
+{"id": "peat_cut.1", "in": "peat_cut@1", "seq": 1, "who": "telling", "when": "always", "text": "Sybil has taken the turf off a long strip of the moss. The peat under it is black, and it cuts like butter.", "from": "new"}
+{"id": "cold_store_label", "in": "card:cold_store", "seq": 1, "who": "telling", "when": "always", "text": "Dig a cold store in the gallery wall", "from": "new"}
+{"id": "cold_store_text", "in": "card:cold_store", "seq": 2, "who": "telling", "when": "always", "text": "Each of the two stages takes {p} planks. When it's finished, the Still won't spoil any more of the meat.", "from": "new", "fills": {"p": "input:cold_store.planks"}}
+{"id": "cold_store.1", "in": "cold_store@1", "seq": 1, "who": "telling", "when": "always", "text": "Sybil has found the wall she wanted, and she's dug a hole in it as big as a cupboard.", "from": "new"}
+{"id": "cold_store.2", "in": "cold_store@2", "seq": 1, "who": "telling", "when": "always", "text": "The cold store has shelves and a door. There's a draught at the back that never stops.", "from": "new"}
+{"id": "sump_label", "in": "card:sump", "seq": 1, "who": "telling", "when": "always", "text": "Drain the bottom of the gallery", "from": "new"}
+{"id": "sump_text", "in": "card:sump", "seq": 2, "who": "telling", "when": "always", "text": "There's more ore under the water. It takes {t} timber, and a day of Ralph's work.", "from": "new", "fills": {"t": "input:sump.timber"}}
+{"id": "sump.1", "in": "sump@1", "seq": 1, "who": "telling", "when": "always", "text": "The water's gone from the bottom of the gallery, and there's a second ore face where it was.", "from": "new"}
+{"id": "flats_drain_label", "in": "card:flats_drain", "seq": 1, "who": "telling", "when": "always", "text": "Cut a drain in the wet ground", "from": "new"}
+{"id": "flats_drain_text", "in": "card:flats_drain", "seq": 2, "who": "telling", "when": "always", "text": "It takes Ralph a day for each of its {s} stages. Nothing will come of it for a long time.", "from": "new", "fills": {"s": {"from": "stages of flats_drain", "example": "four"}}}
+{"id": "flats_drain.1", "in": "flats_drain@1", "seq": 1, "who": "telling", "when": "always", "text": "Ralph has put in a line of pegs, and cut the first stretch of the drain.", "from": "new"}
+{"id": "flats_drain.2", "in": "flats_drain@2", "seq": 1, "who": "telling", "when": "always", "text": "There's water running in the drain. It's brown, and it's going the right way.", "from": "new"}
+{"id": "flats_drain.3", "in": "flats_drain@3", "seq": 1, "who": "telling", "when": "always", "text": "The drain has got as far as the last of the pegs. You can walk beside it without sinking.", "from": "new"}
+{"id": "flats_drain.4", "in": "flats_drain@4", "seq": 1, "who": "telling", "when": "always", "text": "The drain's finished. Ralph has stopped digging, and he's walking up and down on the ground next to it.", "from": "new"}
 {"id": "second_lamp_label", "in": "card:second_lamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO label second_lamp", "from": "new"}
 {"id": "second_lamp_text", "in": "card:second_lamp", "seq": 2, "who": "telling", "when": "always", "text": "TODO text second_lamp", "from": "new"}
 {"id": "second_lamp.1", "in": "second_lamp@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage second_lamp@1", "from": "new"}
@@ -165,3 +310,7 @@
 {"id": "carried_up.91", "in": "carried_up", "seq": 91, "who": "telling", "when": "martin_cant & (days:B20_hunt>=35 | days:B20_stakes>=35 | days:B20_trunk>=35)", "text": "", "from": "new", "sets": {"martin_cant": false}, "silent": true}
 {"id": "carried_up.92", "in": "carried_up", "seq": 92, "who": "telling", "when": "elizabeth_cant & (days:B20_hunt>=26 | days:B20_stakes>=26 | days:B20_trunk>=26)", "text": "", "from": "new", "sets": {"elizabeth_cant": false}, "silent": true}
 {"id": "carried_up.93", "in": "carried_up", "seq": 93, "who": "telling", "when": "edith_cant & (days:B20_hunt>=24 | days:B20_stakes>=24 | days:B20_trunk>=24)", "text": "", "from": "new", "sets": {"edith_cant": false}, "silent": true}
+{"id": "screen.1301", "in": "screen", "seq": 1301, "who": "telling", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "text": "The guards you had standing have been paid for again for the Still. Any that the stores couldn't pay for have stopped.", "from": "new", "silent": true}
+{"id": "screen.1302", "in": "screen", "seq": 1302, "who": "telling", "when": "done:first_face", "text": "Lamps below ground burn fat, and so does the pot, and so does salve. They get an equal share each. You can change that on the store's page.", "from": "new", "silent": true}
+{"id": "screen.1303", "in": "screen", "seq": 1303, "who": "telling", "when": "done:bait_first", "text": "Chitin has a place in the stores now. It can be made into lamp panes.", "from": "new", "silent": true}
+{"id": "screen.1304", "in": "screen", "seq": 1304, "who": "telling", "when": "done:peat_cut", "text": "Peat has a place in the stores now, next to the charcoal.", "from": "new", "silent": true}
