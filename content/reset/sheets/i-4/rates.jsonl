@@ -5,7 +5,7 @@
 {"id": "r_lamps", "when": "season=drift & sides_up=3 & done:wall_gate & spear_with!=post & fat_way=lamps & done:tallow_lamps & !tub_empty", "what": "share of a raid's strips the lamps save, worked out after John's 8 are added", "amount": 0.5, "source": "rulings.md, Raids; math/act-1.md I-4"}
 {"id": "r_lamps_burn", "when": "fat_way=lamps & done:tallow_lamps & !tub_empty", "what": "fat burned a night by the two lamps", "amount": 1, "source": "math/act-1.md I-4"}
 {"id": "r_fat_pot", "when": "fat_way=pot & o_fat!=left & !tub_empty", "what": "fat that goes into the pot a day, each one a richer meal. On left, the whole tub goes in at once", "amount": 4, "source": "rulings.md, o_fat"}
-{"id": "r_fat_still", "when": "o_fat=pot | o_fat=left", "what": "how much less the next Still wears down somebody who ate the fat", "amount": null, "source": "path I-4, the fat; no number yet, gap 12"}
+{"id": "r_fat_still", "when": "o_fat=pot | o_fat=left", "what": "times as far each meal goes in the next Still", "amount": 1.1, "source": "proposed; gap 12"}
 {"id": "r_cellar_meat", "when": "cellar_use=cold", "what": "meat the cellar keeps where no raid can take it. Only what hangs on the smoking rack counts in a raid", "amount": 48, "source": "math/act-1.md I-4; rulings.md, Raids"}
 {"id": "r_cellar_roots", "when": "cellar_use=roots", "what": "meals of roots that keep through the next Still. Without it half of them are lost", "amount": 48, "source": "math/act-1.md I-4"}
 {"id": "r_raid_hut_pelt", "when": "raid_took_pelts & family_sleeps=hut & done:hut_pelts", "what": "pelts a raid takes out of the hut when the cellar has the meat and the rack is bare. The household hangs one from the store in its place, and hut_pelts stays done", "amount": 1, "source": "r3-M16; proposed, gap 10"}
@@ -18,4 +18,3 @@
 {"id": "r_four_mouths", "when": "behind_is=dead", "what": "meals an hour eaten by the family, in place of r_five_mouths", "amount": 1, "source": "math/act-1.md I-4: nine eat 2.25 an hour"}
 {"id": "r_family_rests", "when": "seen:B10 & !days:Z1>=1", "what": "hand-hours the family bring on their first day", "amount": 0, "source": "math/act-1.md I-4, moving limit; Z1.6"}
 {"id": "r_bear_laid_up", "when": "bear_went=one_hurt & (player_is=hurt | martin_is=hurt | john_is=hurt)", "what": "hand-hours a day from whoever the bear hurt, for two days", "amount": 0, "source": "gap 6"}
-{"id": "r_bloom_over", "when": "seen:SL20", "what": "loads of mushrooms still to be picked, however many were left. pick_bloom and the bloom's scene end here", "amount": 0, "source": "SL20; rulings.md, I-3; gap 17"}
