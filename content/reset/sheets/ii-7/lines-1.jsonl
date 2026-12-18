@@ -1,17 +1,124 @@
-{"id": "Y12.1", "in": "Y12", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y12", "from": "new"}
-{"id": "others_try.1", "in": "others_try", "seq": 1, "who": "telling", "when": "always", "text": "TODO others_try", "from": "new"}
-{"id": "B25.1", "in": "B25", "seq": 1, "who": "telling", "when": "always", "text": "TODO B25", "from": "new"}
-{"id": "copy_fails.1", "in": "copy_fails", "seq": 1, "who": "telling", "when": "always", "text": "TODO copy_fails", "from": "new"}
-{"id": "ulric_sign.1", "in": "ulric_sign", "seq": 1, "who": "telling", "when": "always", "text": "TODO ulric_sign", "from": "new"}
-{"id": "wedged.1", "in": "wedged", "seq": 1, "who": "telling", "when": "always", "text": "TODO wedged", "from": "new"}
-{"id": "first_wake.1", "in": "first_wake", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_wake", "from": "new"}
-{"id": "X3.1", "in": "X3", "seq": 1, "who": "telling", "when": "always", "text": "TODO X3", "from": "new"}
-{"id": "F1.1", "in": "F1", "seq": 1, "who": "telling", "when": "always", "text": "TODO F1", "from": "new"}
-{"id": "gap.1", "in": "gap", "seq": 1, "who": "telling", "when": "always", "text": "TODO gap", "from": "new"}
-{"id": "poles_in.1", "in": "poles_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO poles_in", "from": "new"}
-{"id": "dog_crew.1", "in": "dog_crew", "seq": 1, "who": "telling", "when": "always", "text": "TODO dog_crew", "from": "new"}
-{"id": "strip_supper.1", "in": "strip_supper", "seq": 1, "who": "telling", "when": "always", "text": "TODO strip_supper", "from": "new"}
-{"id": "strip_back.1", "in": "strip_back", "seq": 1, "who": "telling", "when": "always", "text": "TODO strip_back", "from": "new"}
+{"id": "Y12.1", "in": "Y12", "seq": 1, "who": "telling", "when": "always", "text": "Behind the house on the hill the rock has been cut back flat, and there's a black door in it. Steam is coming out of a crack above.", "from": "new"}
+{"id": "Y12.2", "in": "Y12", "seq": 2, "who": "davy", "when": "always", "text": "There's no handle! How do you open it if there's no handle?", "from": "new"}
+{"id": "Y12.3", "in": "Y12", "seq": 3, "who": "telling", "when": "always", "text": "John puts his palm flat on the door. There's frost on the rock all round it, and none on the door.", "from": "new"}
+{"id": "Y12.4", "in": "Y12", "seq": 4, "who": "john", "when": "always", "text": "It's only warm. Give me the bar, I'll go first.", "from": "path"}
+{"id": "Y12.5", "in": "Y12", "seq": 5, "who": "telling", "when": "john_cant", "text": "He gets the end of the bar into the edge of the door and leans on it with his good side, and Richard leans with him. The bar bends. The door doesn't move.", "from": "new"}
+{"id": "Y12.5.2", "in": "Y12", "seq": 5, "who": "telling", "when": "always", "text": "He gets the end of the bar into the edge of the door and leans on it with all his weight. The bar bends. The door doesn't move.", "from": "new"}
+{"id": "Y12.6", "in": "Y12", "seq": 6, "who": "richard", "when": "always", "text": "Is that the only bar we brought?", "from": "new"}
+{"id": "Y12.7", "in": "Y12", "seq": 7, "who": "martin", "when": "martin_is!=hurt", "text": "There are no hinges on this side. The door's all one piece.", "from": "new", "silent": true}
+{"id": "Y12.8", "in": "Y12", "seq": 8, "who": "davy", "when": "always", "text": "There's a little hollow here, at the side. It goes in about as far as my hand.", "from": "new"}
+{"id": "others_try.1", "in": "others_try", "seq": 1, "who": "telling", "when": "always", "text": "John, Davy and Richard are lined up at the black door with their sleeves pushed up. Davy has his wrist in the hollow.", "from": "new"}
+{"id": "others_try.2", "in": "others_try", "seq": 2, "who": "davy", "when": "always", "text": "I've tried both arms now. I tried my foot, but it won't go in.", "from": "new"}
+{"id": "others_try.3", "in": "others_try", "seq": 3, "who": "telling", "when": "always", "text": "Richard puts his wrist in, and waits, and takes it out again. The door stays shut.", "from": "new"}
+{"id": "others_try.4", "in": "others_try", "seq": 4, "who": "richard", "when": "always", "text": "Has anybody knocked?", "from": "new"}
+{"id": "others_try.5", "in": "others_try", "seq": 5, "who": "telling", "when": "always", "text": "He knocks. They all listen for a while.", "from": "new"}
+{"id": "others_try.6", "in": "others_try", "seq": 6, "who": "john", "when": "always", "text": "I've pushed it and I've pulled it. There's a hollow there the width of a wrist, so I put mine in it and nothing happened. Have you tried yours?", "from": "path"}
+{"id": "B25.1", "in": "B25", "seq": 1, "who": "telling", "when": "always", "text": "You put your wrist in the hollow, and the door swings open.", "from": "new"}
+{"id": "B25.2", "in": "B25", "seq": 2, "who": "davy", "when": "always", "text": "It's a room! There's a whole room in here!", "from": "new"}
+{"id": "B25.3", "in": "B25", "seq": 3, "who": "telling", "when": "always", "text": "Everybody goes in past you. It's a dry room, cut out of the rock. At the back there's a cage big enough for six people, and beside it a drum taller than Richard. Under the drum there's a long heap of grey dust.", "from": "new"}
+{"id": "B25.4", "in": "B25", "seq": 4, "who": "martin", "when": "martin_is!=hurt", "text": "It's a lift. The cage goes down on a rope, and the rope winds round that drum. That dust was the rope.", "from": "new"}
+{"id": "B25.4.2", "in": "B25", "seq": 4, "who": "richard", "when": "always", "text": "Isn't that a lift? Didn't the cage go down on a rope, and the rope wind round that drum?", "from": "new"}
+{"id": "B25.5", "in": "B25", "seq": 5, "who": "telling", "when": "always", "text": "John holds a lamp out past the cage. There's a shaft under it, and warm, wet air is coming up. He drops a stone in.", "from": "new"}
+{"id": "B25.6", "in": "B25", "seq": 6, "who": "richard", "when": "always", "text": "Did anybody hear that land?", "from": "new"}
+{"id": "B25.7", "in": "B25", "seq": 7, "who": "telling", "when": "always", "text": "Nobody did. While they're all listening, the door shuts behind you. There's a hollow on the inside too, and you have to use it to let everybody out.", "from": "new"}
+{"id": "B25.8", "in": "B25", "seq": 8, "who": "john", "when": "always", "text": "Is it that mark on your wrist? Hold still, I want to draw it on mine.", "from": "new"}
+{"id": "B25.9", "in": "B25", "seq": 9, "who": "telling", "when": "always", "text": "He does it in charcoal, with his tongue between his teeth. Then he puts his own wrist in the hollow, and the door opens.", "from": "new"}
+{"id": "B25.10", "in": "B25", "seq": 10, "who": "john", "when": "always", "text": "Look at that! It thinks I'm you!", "from": "new"}
+{"id": "B25.11", "in": "B25", "seq": 11, "who": "telling", "when": "always", "text": "He lets it shut, so that he can do it again. This time it stays shut. He tries it four more times.", "from": "new"}
+{"id": "B25.12", "in": "B25", "seq": 12, "who": "john", "when": "always", "text": "I've smudged it, that's all. I'll draw it again tonight, and I'll take more care over it.", "from": "new"}
+{"id": "copy_fails.1", "in": "copy_fails", "seq": 1, "who": "telling", "when": "always", "text": "It's nearly dark at the black door. John has put a lamp on the ground and tied his sleeve up out of the way. The marks on his arm are very neat. He puts his wrist in the hollow.", "from": "new"}
+{"id": "copy_fails.2", "in": "copy_fails", "seq": 2, "who": "telling", "when": "always", "text": "The door stays shut. He takes his arm out and looks at it, and he puts it back in.", "from": "new"}
+{"id": "copy_fails.3", "in": "copy_fails", "seq": 3, "who": "john", "when": "always", "text": "I drew it the same. I drew it better than the first one. It knows it's me.", "from": "path"}
+{"id": "copy_fails.4", "in": "copy_fails", "seq": 4, "who": "telling", "when": "always", "text": "You put your own wrist in, and the door opens.", "from": "new"}
+{"id": "copy_fails.5", "in": "copy_fails", "seq": 5, "who": "john", "when": "always", "text": "No, let it shut. There's nothing I want in there.", "from": "new"}
+{"id": "copy_fails.6", "in": "copy_fails", "seq": 6, "who": "telling", "when": "always", "text": "He picks up the lamp and walks in front, so that you can see where you're putting your feet.", "from": "new"}
+{"id": "ulric_sign.1", "in": "ulric_sign", "seq": 1, "who": "telling", "when": "ulric_cant | ulric_is=hurt", "text": "Ulric is sitting on a box by the gate, with his bad foot out in front of him and one hand flat on the gatepost. The frost has already gone from the top half of it.", "from": "new"}
+{"id": "ulric_sign.1.2", "in": "ulric_sign", "seq": 1, "who": "telling", "when": "always", "text": "Ulric is sitting on a box by the gate, with one hand flat on the gatepost. The frost has already gone from the top half of it.", "from": "new"}
+{"id": "ulric_sign.2", "in": "ulric_sign", "seq": 2, "who": "lucy", "when": "always", "text": "What have you found wrong with that post?", "from": "new"}
+{"id": "ulric_sign.3", "in": "ulric_sign", "seq": 3, "who": "ulric", "when": "always", "text": "Lucy said the clear mornings would last a good while yet, and they won't. The frost has left the gatepost an hour sooner each morning, four mornings now. There are three more mornings like that to come, and then the fog's back.", "from": "path"}
+{"id": "ulric_sign.4", "in": "ulric_sign", "seq": 4, "who": "lucy", "when": "always", "text": "That's three days to get the wood under cover, then. I'll want everybody who isn't on the road.", "from": "new"}
+{"id": "ulric_sign.5", "in": "ulric_sign", "seq": 5, "who": "telling", "when": "always", "text": "In the fog, film will settle on the meat again, the carts will go slower, and bad air will lie in the low places.", "from": "new"}
+{"id": "wedged.1", "in": "wedged", "seq": 1, "who": "telling", "when": "wedge_went=burned", "text": "The black door is jammed open, and the rock round it is scorched brown. Richard is holding one hand out in front of him.", "from": "new"}
+{"id": "wedged.1.2", "in": "wedged", "seq": 1, "who": "telling", "when": "wedge_went=killed", "text": "The black door is jammed open, and the rock round it is scorched brown. John is standing where you were.", "from": "new"}
+{"id": "wedged.1.3", "in": "wedged", "seq": 1, "who": "telling", "when": "always", "text": "The black door is jammed open, and the rock round it is scorched brown. Richard is looking at what's left of the bar.", "from": "new"}
+{"id": "wedged.2", "in": "wedged", "seq": 2, "who": "richard", "when": "wedge_went=burned", "text": "Is the door open? Then who's got water for this hand?", "from": "path"}
+{"id": "wedged.2.2", "in": "wedged", "seq": 2, "who": "richard", "when": "wedge_went=killed & kept_known", "text": "How long will they be, getting back?", "from": "new"}
+{"id": "wedged.2.3", "in": "wedged", "seq": 2, "who": "richard", "when": "wedge_went=killed", "text": "Where did they go?", "from": "new"}
+{"id": "wedged.2.4", "in": "wedged", "seq": 2, "who": "richard", "when": "always", "text": "Is anybody hurt?", "from": "new"}
+{"id": "wedged.3", "in": "wedged", "seq": 3, "who": "john", "when": "wedge_went=burned", "text": "I have. Sit down, and hold it out.", "from": "new"}
+{"id": "wedged.3.2", "in": "wedged", "seq": 3, "who": "john", "when": "wedge_went=killed & kept_known", "text": "About a day. I'll go down and tell Lucy, so there's somebody at the stone.", "from": "new"}
+{"id": "wedged.3.3", "in": "wedged", "seq": 3, "who": "john", "when": "wedge_went=killed", "text": "They were here. I was looking right at them.", "from": "new"}
+{"id": "wedged.3.4", "in": "wedged", "seq": 3, "who": "john", "when": "always", "text": "No. You can walk straight in, look. It's still hot underfoot.", "from": "new"}
+{"id": "wedged.4", "in": "wedged", "seq": 4, "who": "martin", "when": "martin_is!=hurt & (wedge_went!=killed | kept_known)", "text": "The frost will get in here now. It wants {p} planks round the walls before we put any food in it.", "from": "new", "fills": {"p": "input:reline.planks"}}
+{"id": "wedged.4.2", "in": "wedged", "seq": 4, "who": "telling", "when": "wedge_went=killed & !kept_known", "text": "Nobody goes into the room. They pick up the tools and start for home.", "from": "new", "silent": true}
+{"id": "first_wake.1", "in": "first_wake", "seq": 1, "who": "telling", "when": "wedge_went=killed", "text": "You're sitting on the warm stone, and it's getting dark. The front of your coat is burned black. Lucy is standing in front of you with nothing in her hands.", "from": "new"}
+{"id": "first_wake.1.2", "in": "first_wake", "seq": 1, "who": "telling", "when": "always", "text": "You're sitting on the warm stone, and it's getting dark. One sleeve of your coat is gone. Lucy is standing in front of you with nothing in her hands.", "from": "new"}
+{"id": "first_wake.2", "in": "first_wake", "seq": 2, "who": "mary", "when": "always", "text": "Would somebody bring a blanket? Any blanket.", "from": "new"}
+{"id": "first_wake.3", "in": "first_wake", "seq": 3, "who": "lucy", "when": "always", "text": "You died. I heard of that once, when I was carting. Somebody died, and the next morning they were found sitting by the fire, and folk called them kept. Kept, are you.", "from": "path"}
+{"id": "first_wake.4", "in": "first_wake", "seq": 4, "who": "telling", "when": "always", "text": "Mary puts a cup in your hands, and keeps her own hands round it until she's sure you've got hold of it.", "from": "new"}
+{"id": "first_wake.5", "in": "first_wake", "seq": 5, "who": "telling", "when": "always", "text": "The bedesman was on the way past. They've stopped, and they look at you for a long time.", "from": "new"}
+{"id": "first_wake.6", "in": "first_wake", "seq": 6, "who": "bedesman", "when": "always", "text": "The warmth sends a few back, and not many. It sent you. I'd call that a blessing.", "from": "new"}
+{"id": "first_wake.7", "in": "first_wake", "seq": 7, "who": "lucy", "when": "always", "text": "Sit there until you can feel your feet. Nobody's going to ask you for anything tonight.", "from": "new"}
+{"id": "X3.1", "in": "X3", "seq": 1, "who": "telling", "when": "done:wedge", "text": "Nobody has to wait for you at the black door now, and half the crew are at the shaft before you. The cage is stuck an arm's length down.", "from": "new"}
+{"id": "X3.1.2", "in": "X3", "seq": 1, "who": "telling", "when": "always", "text": "You open the black door to let the crew in, and you open it again for Davy, who went back for the lamp. The cage is stuck an arm's length down the shaft.", "from": "new"}
+{"id": "X3.2", "in": "X3", "seq": 2, "who": "telling", "when": "always", "text": "Davy lies on his front and lets a lamp down on a cord, until it's standing on the floor of the cage.", "from": "new"}
+{"id": "X3.3", "in": "X3", "seq": 3, "who": "edward", "when": "always", "text": "That floor's sound. It looks better than mine.", "from": "new"}
+{"id": "X3.4", "in": "X3", "seq": 4, "who": "telling", "when": "always", "text": "John leans a hand on the drum to see past it. The drum turns, about the width of his hand.", "from": "new"}
+{"id": "X3.5", "in": "X3", "seq": 5, "who": "telling", "when": "always", "text": "The whole hill groans. You can feel it in your teeth. Dust comes down off the roof, and the lamp goes out.", "from": "new"}
+{"id": "X3.6", "in": "X3", "seq": 6, "who": "telling", "when": "martin_is!=hurt", "text": "Martin sits down on the ground.", "from": "new", "silent": true}
+{"id": "X3.7", "in": "X3", "seq": 7, "who": "davy", "when": "always", "text": "What was that?", "from": "new"}
+{"id": "X3.8", "in": "X3", "seq": 8, "who": "john", "when": "always", "text": "I only leaned on it.", "from": "new"}
+{"id": "X3.9", "in": "X3", "seq": 9, "who": "martin", "when": "martin_is!=hurt", "text": "That's enough for one day.", "from": "new"}
+{"id": "X3.9.2", "in": "X3", "seq": 9, "who": "edward", "when": "always", "text": "I think we'll leave it there for today.", "from": "new"}
+{"id": "F1.1", "in": "F1", "seq": 1, "who": "telling", "when": "always", "text": "Something has followed you home from the lift. It's a dog as big as a calf, made of brass ribs and bone, and it has its nose down in your footprints.", "from": "new"}
+{"id": "F1.2", "in": "F1", "seq": 2, "who": "telling", "when": "always", "text": "You go round by the gate. It doesn't. It walks straight through the palisade on the ridge side, and the stakes don't move.", "from": "new"}
+{"id": "F1.3", "in": "F1", "seq": 3, "who": "ivo", "when": "always", "text": "There's a dog! You can see right through it!", "from": "new"}
+{"id": "F1.4", "in": "F1", "seq": 4, "who": "telling", "when": "always", "text": "Then they do move. A whole length of the palisade leans out, slowly, and falls down flat.", "from": "new"}
+{"id": "F1.5", "in": "F1", "seq": 5, "who": "richard", "when": "always", "text": "Was that the dog, or was it the hill shaking?", "from": "new"}
+{"id": "F1.6", "in": "F1", "seq": 6, "who": "telling", "when": "always", "text": "The dog sits down against your leg. It weighs about as much as a cart, and you have to hold on to Richard.", "from": "new"}
+{"id": "F1.7", "in": "F1", "seq": 7, "who": "lucy", "when": "always", "text": "Whose is that?", "from": "new"}
+{"id": "F1.8", "in": "F1", "seq": 8, "who": "telling", "when": "always", "text": "It stands up again, and it pushes in between you and Richard until he lets go and steps back. Then it sits down.", "from": "new"}
+{"id": "F1.9", "in": "F1", "seq": 9, "who": "edith", "when": "always", "text": "It's yours, by the look of it.", "from": "new"}
+{"id": "gap.1", "in": "gap", "seq": 1, "who": "telling", "when": "always", "text": "By daylight you can see how much of the palisade is down. Four people could walk in through it side by side. Richard is measuring it in steps, with Ivo behind him.", "from": "new"}
+{"id": "gap.2", "in": "gap", "seq": 2, "who": "ivo", "when": "always", "text": "It's eleven! It's eleven of mine!", "from": "new"}
+{"id": "gap.3", "in": "gap", "seq": 3, "who": "richard", "when": "always", "text": "How long before somebody else finds this?", "from": "new"}
+{"id": "gap.4", "in": "gap", "seq": 4, "who": "telling", "when": "always", "text": "Until it's shut, the town's own stores are one of the places a raid might go.", "from": "new"}
+{"id": "gap.5", "in": "gap", "seq": 5, "who": "telling", "when": "poles_enough & cord_enough", "text": "By the wood store, Edward and Martin have put together the poles and the cord for the lift. They make two very big heaps.", "from": "new"}
+{"id": "gap.5.2", "in": "gap", "seq": 5, "who": "telling", "when": "poles_enough", "text": "By the wood store, Edward and Martin have put together what there is for the lift. There's a big heap of poles, and a very small one of cord.", "from": "new"}
+{"id": "gap.5.3", "in": "gap", "seq": 5, "who": "telling", "when": "cord_enough", "text": "By the wood store, Edward and Martin have put together what there is for the lift. There's a big heap of cord, and a very small one of poles.", "from": "new"}
+{"id": "gap.5.4", "in": "gap", "seq": 5, "who": "telling", "when": "always", "text": "By the wood store, Edward and Martin have put together what there is for the lift. It makes two very small heaps.", "from": "new"}
+{"id": "gap.6", "in": "gap", "seq": 6, "who": "martin", "when": "martin_is!=hurt & poles_enough & cord_enough", "text": "That's {p} long poles and {c} cord. The lift takes the lot.", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}, "c": {"from": "cord the lift takes", "example": "480"}}}
+{"id": "gap.6.2", "in": "gap", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "The lift wants {p} long poles and {c} cord. The stores have never held that much of both.", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}, "c": {"from": "cord the lift takes", "example": "480"}}, "silent": true}
+{"id": "gap.7", "in": "gap", "seq": 7, "who": "edward", "when": "always", "text": "Before, I'd have called anybody who wanted that much cord greedy. Hand me the end of it.", "from": "path"}
+{"id": "poles_in.1", "in": "poles_in", "seq": 1, "who": "telling", "when": "wood_from=floor", "text": "The new timber is standing round the shaft. Half of it is floor beams, worn smooth along one side.", "from": "new"}
+{"id": "poles_in.1.2", "in": "poles_in", "seq": 1, "who": "telling", "when": "wood_from=stakes", "text": "The new timber is standing round the shaft. Half of it is sharpened at one end.", "from": "new"}
+{"id": "poles_in.1.3", "in": "poles_in", "seq": 1, "who": "telling", "when": "always", "text": "The new timber is standing round the shaft. It all still has the bark on.", "from": "new"}
+{"id": "poles_in.2", "in": "poles_in", "seq": 2, "who": "nest", "when": "wood_from=floor", "text": "We got the cart as far as the house last night and went up to bed, and there wasn't an upstairs. We slept on the steps.", "from": "new"}
+{"id": "poles_in.2.2", "in": "poles_in", "seq": 2, "who": "marian", "when": "wood_from=stakes", "text": "I went to hang my wet coat on the ring this morning, and I dropped it in the ash. There's no ring.", "from": "new"}
+{"id": "poles_in.2.3", "in": "poles_in", "seq": 2, "who": "nicholas", "when": "always", "text": "Mother says you can smell the sap from the road!", "from": "new"}
+{"id": "poles_in.3", "in": "poles_in", "seq": 3, "who": "baldwin", "when": "wood_from=floor", "text": "I had the top step.", "from": "new"}
+{"id": "poles_in.3.2", "in": "poles_in", "seq": 3, "who": "nicholas", "when": "wood_from=stakes", "text": "You can see right into our beds from the trees!", "from": "new"}
+{"id": "poles_in.3.3", "in": "poles_in", "seq": 3, "who": "telling", "when": "always", "text": "Everybody at the shaft looks round. He says it again, more quietly.", "from": "new"}
+{"id": "poles_in.4", "in": "poles_in", "seq": 4, "who": "martin", "when": "martin_is!=hurt & wood_from!=floor & wood_from!=stakes", "text": "It's all sound, and it's all one length. The cord's next.", "from": "new"}
+{"id": "poles_in.4.2", "in": "poles_in", "seq": 4, "who": "martin", "when": "martin_is!=hurt", "text": "It's holding. The cord's next.", "from": "new", "silent": true}
+{"id": "dog_crew.1", "in": "dog_crew", "seq": 1, "who": "telling", "when": "always", "text": "There's a long beam in the middle of the yard with the dog standing on it. Martin, Richard and Edith have gone back as far as the wood store.", "from": "new"}
+{"id": "dog_crew.2", "in": "dog_crew", "seq": 2, "who": "martin", "when": "always", "text": "Four of us went to lift that beam and your dog stood on it.", "from": "path"}
+{"id": "dog_crew.3", "in": "dog_crew", "seq": 3, "who": "edith", "when": "always", "text": "It was good as gold until you took hold of the other end.", "from": "new"}
+{"id": "dog_crew.4", "in": "dog_crew", "seq": 4, "who": "richard", "when": "always", "text": "What does it do if you go and stand over there?", "from": "new"}
+{"id": "dog_crew.5", "in": "dog_crew", "seq": 5, "who": "telling", "when": "always", "text": "You go and stand over there. The dog gets down and comes after you, and the three of them pick up the beam.", "from": "new"}
+{"id": "dog_crew.6", "in": "dog_crew", "seq": 6, "who": "martin", "when": "always", "text": "It's heavier with three. It'll have to be three from now on, though.", "from": "new"}
+{"id": "dog_crew.7", "in": "dog_crew", "seq": 7, "who": "telling", "when": "always", "text": "For as long as the dog is here, you can't be put on a job with anybody else.", "from": "new"}
+{"id": "strip_supper.1", "in": "strip_supper", "seq": 1, "who": "telling", "when": "always", "text": "In the middle of supper John stands up, with a strip of smoked meat in his hand.", "from": "new"}
+{"id": "strip_supper.2", "in": "strip_supper", "seq": 2, "who": "john", "when": "always", "text": "Elizabeth, why do you keep putting these in my coat?", "from": "new"}
+{"id": "strip_supper.3", "in": "strip_supper", "seq": 3, "who": "elizabeth", "when": "always", "text": "Your coat looked hungry.", "from": "path"}
+{"id": "strip_supper.4", "in": "strip_supper", "seq": 4, "who": "telling", "when": "always", "text": "Everybody laughs, and John laughs too, and sits down. Elizabeth is looking into her bowl.", "from": "new"}
+{"id": "strip_back.1", "in": "strip_back", "seq": 1, "who": "telling", "when": "hall_up", "text": "It's early. Elizabeth takes her coat down from its peg by the hall door and puts her hand in the pocket.", "from": "new"}
+{"id": "strip_back.1.2", "in": "strip_back", "seq": 1, "who": "telling", "when": "always", "text": "It's early. Elizabeth takes her coat down from its peg on the wood store wall and puts her hand in the pocket.", "from": "new"}
+{"id": "strip_back.2", "in": "strip_back", "seq": 2, "who": "telling", "when": "always", "text": "There's half a strip of smoked meat in it. Somebody has bitten off the other half.", "from": "new"}
+{"id": "strip_back.3", "in": "strip_back", "seq": 3, "who": "joan", "when": "always", "text": "What have you found?", "from": "new"}
+{"id": "strip_back.4", "in": "strip_back", "seq": 4, "who": "elizabeth", "when": "seen:john_coat", "text": "It's a sock.", "from": "new"}
+{"id": "strip_back.4.2", "in": "strip_back", "seq": 4, "who": "elizabeth", "when": "always", "text": "It's nothing. It's a bit of string.", "from": "new"}
+{"id": "strip_back.5", "in": "strip_back", "seq": 5, "who": "telling", "when": "always", "text": "She eats it on her way across the yard.", "from": "new"}
 {"id": "rope_laid.1", "in": "rope_laid", "seq": 1, "who": "telling", "when": "always", "text": "TODO rope_laid", "from": "new"}
 {"id": "cage_hung.1", "in": "cage_hung", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_hung", "from": "new"}
 {"id": "cage_refused.1", "in": "cage_refused", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_refused", "from": "new"}
@@ -20,95 +127,125 @@
 {"id": "woke_short.1", "in": "woke_short", "seq": 1, "who": "telling", "when": "always", "text": "TODO woke_short", "from": "new"}
 {"id": "kept_stone.1", "in": "kept_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_stone", "from": "new"}
 {"id": "kept_chair.1", "in": "kept_chair", "seq": 1, "who": "telling", "when": "always", "text": "TODO kept_chair", "from": "new"}
-{"id": "still_turn.1", "in": "still_turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO still_turn", "from": "new"}
+{"id": "still_turn.1", "in": "still_turn", "seq": 1, "who": "telling", "when": "always", "text": "The fog is back. It's up to the tops of the gateposts, and there's water running off the racks.", "from": "new"}
+{"id": "still_turn.2", "in": "still_turn", "seq": 2, "who": "ulric", "when": "ulric_is=town", "text": "I said it would be back. Did that wood ever get covered?", "from": "new", "silent": true}
+{"id": "still_turn.3", "in": "still_turn", "seq": 3, "who": "mary", "when": "always", "text": "There's film on that end row already. Would you help me turn it?", "from": "new"}
+{"id": "still_turn.4", "in": "still_turn", "seq": 4, "who": "telling", "when": "ward_gate | ward_walk | ward_post", "text": "The season has turned, so the wolf-ward has stopped working. A new one will take fresh hair and pale ash.", "from": "new", "silent": true}
+{"id": "still_turn.5", "in": "still_turn", "seq": 5, "who": "lucy", "when": "always", "text": "Nobody goes out of the gate without a lamp from now on. I want to see them coming back.", "from": "new"}
 {"id": "lift_night.1", "in": "lift_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO lift_night", "from": "new"}
-{"id": "card_hollow_told", "in": "card:card_hollow_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_hollow", "from": "new"}
-{"id": "btn_hollow_wrist", "in": "card:btn_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hollow_wrist", "from": "new"}
-{"id": "card_hollow_wrist", "in": "card:card_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hollow_wrist", "from": "new"}
-{"id": "o_hollow_wrist.1", "in": "o_hollow=wrist", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hollow=wrist", "from": "new"}
-{"id": "card_hollow_holds", "in": "card:card_hollow_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO holds o_hollow", "from": "new"}
-{"id": "ask_o_hollow", "in": "card:o_hollow", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_hollow", "from": "new"}
-{"id": "card_strip_told", "in": "card:card_strip_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_strip", "from": "new"}
-{"id": "btn_strip_ask", "in": "card:btn_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_strip_ask", "from": "new"}
-{"id": "card_strip_ask", "in": "card:card_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strip_ask", "from": "new"}
-{"id": "o_strip_ask.1", "in": "o_strip=ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip=ask", "from": "new"}
-{"id": "btn_strip_leave", "in": "card:btn_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_strip_leave", "from": "new"}
-{"id": "card_strip_leave", "in": "card:card_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strip_leave", "from": "new"}
-{"id": "o_strip_leave.1", "in": "o_strip=leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip=leave", "from": "new"}
-{"id": "o_strip_to_ask.1", "in": "o_strip>ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_strip>ask", "from": "new"}
-{"id": "o_strip_left.1", "in": "o_strip=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_strip", "from": "new"}
-{"id": "ask_o_strip", "in": "card:o_strip", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_strip", "from": "new"}
-{"id": "card_door_told", "in": "card:card_door_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_door", "from": "new"}
-{"id": "btn_door_keep", "in": "card:btn_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_door_keep", "from": "new"}
-{"id": "card_door_keep", "in": "card:card_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_door_keep", "from": "new"}
-{"id": "o_door_keep.1", "in": "o_door=keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door=keep", "from": "new"}
-{"id": "btn_door_wedge", "in": "card:btn_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_door_wedge", "from": "new"}
-{"id": "card_door_wedge", "in": "card:card_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_door_wedge", "from": "new"}
-{"id": "o_door_wedge.1", "in": "o_door=wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door=wedge", "from": "new"}
-{"id": "o_door_to_wedge.1", "in": "o_door>wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_door>wedge", "from": "new"}
-{"id": "o_door_left.1", "in": "o_door=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_door", "from": "new"}
-{"id": "ask_o_door", "in": "card:o_door", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_door", "from": "new"}
-{"id": "card_hound_told", "in": "card:card_hound_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_hound", "from": "new"}
-{"id": "btn_hound_stay", "in": "card:btn_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_stay", "from": "new"}
-{"id": "card_hound_stay", "in": "card:card_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_stay", "from": "new"}
-{"id": "o_hound_stay.1", "in": "o_hound=stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=stay", "from": "new"}
-{"id": "btn_hound_off", "in": "card:btn_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_off", "from": "new"}
-{"id": "card_hound_off", "in": "card:card_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_off", "from": "new"}
-{"id": "o_hound_off.1", "in": "o_hound=off", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=off", "from": "new"}
-{"id": "btn_hound_kill", "in": "card:btn_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_hound_kill", "from": "new"}
-{"id": "card_hound_kill", "in": "card:card_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_hound_kill", "from": "new"}
-{"id": "o_hound_kill.1", "in": "o_hound=kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound=kill", "from": "new"}
-{"id": "o_hound_to_stay.1", "in": "o_hound>stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>stay", "from": "new"}
-{"id": "o_hound_to_off.1", "in": "o_hound>off", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>off", "from": "new"}
-{"id": "o_hound_to_kill.1", "in": "o_hound>kill", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_hound>kill", "from": "new"}
-{"id": "o_hound_left.1", "in": "o_hound=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_hound", "from": "new"}
-{"id": "ask_o_hound", "in": "card:o_hound", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_hound", "from": "new"}
-{"id": "card_palisade_told", "in": "card:card_palisade_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_palisade", "from": "new"}
-{"id": "btn_palisade_stone", "in": "card:btn_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_stone", "from": "new"}
-{"id": "card_palisade_stone", "in": "card:card_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_stone", "from": "new"}
-{"id": "o_palisade_stone.1", "in": "o_palisade=stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=stone", "from": "new"}
-{"id": "btn_palisade_hedge", "in": "card:btn_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_hedge", "from": "new"}
-{"id": "card_palisade_hedge", "in": "card:card_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_hedge", "from": "new"}
-{"id": "o_palisade_hedge.1", "in": "o_palisade=hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=hedge", "from": "new"}
-{"id": "btn_palisade_stakes", "in": "card:btn_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_palisade_stakes", "from": "new"}
-{"id": "card_palisade_stakes", "in": "card:card_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_stakes", "from": "new"}
-{"id": "card_palisade_grey", "in": "card:card_palisade_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_palisade_grey", "from": "new"}
-{"id": "o_palisade_stakes.1", "in": "o_palisade=stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade=stakes", "from": "new"}
-{"id": "o_palisade_to_stone.1", "in": "o_palisade>stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>stone", "from": "new"}
-{"id": "o_palisade_to_hedge.1", "in": "o_palisade>hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>hedge", "from": "new"}
-{"id": "o_palisade_to_stakes.1", "in": "o_palisade>stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_palisade>stakes", "from": "new"}
-{"id": "o_palisade_left.1", "in": "o_palisade=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_palisade", "from": "new"}
-{"id": "ask_o_palisade", "in": "card:o_palisade", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_palisade", "from": "new"}
-{"id": "card_wood_from_told", "in": "card:card_wood_from_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_wood_from", "from": "new"}
-{"id": "btn_wood_from_floor", "in": "card:btn_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_floor", "from": "new"}
-{"id": "card_wood_from_floor", "in": "card:card_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_floor", "from": "new"}
-{"id": "o_wood_from_floor.1", "in": "o_wood_from=floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=floor", "from": "new"}
-{"id": "btn_wood_from_stakes", "in": "card:btn_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_stakes", "from": "new"}
-{"id": "card_wood_from_stakes", "in": "card:card_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_stakes", "from": "new"}
-{"id": "o_wood_from_stakes.1", "in": "o_wood_from=stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=stakes", "from": "new"}
-{"id": "btn_wood_from_felled", "in": "card:btn_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wood_from_felled", "from": "new"}
-{"id": "card_wood_from_felled", "in": "card:card_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wood_from_felled", "from": "new"}
-{"id": "o_wood_from_felled.1", "in": "o_wood_from=felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from=felled", "from": "new"}
-{"id": "o_wood_from_to_felled.1", "in": "o_wood_from>felled", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wood_from>felled", "from": "new"}
-{"id": "o_wood_from_left.1", "in": "o_wood_from=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_wood_from", "from": "new"}
-{"id": "ask_o_wood_from", "in": "card:o_wood_from", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_wood_from", "from": "new"}
-{"id": "card_rope_from_told", "in": "card:card_rope_from_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_rope_from", "from": "new"}
-{"id": "btn_rope_from_traces", "in": "card:btn_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_traces", "from": "new"}
-{"id": "card_rope_from_traces", "in": "card:card_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_traces", "from": "new"}
-{"id": "o_rope_from_traces.1", "in": "o_rope_from=traces", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=traces", "from": "new"}
-{"id": "btn_rope_from_edward", "in": "card:btn_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_edward", "from": "new"}
-{"id": "card_rope_from_edward", "in": "card:card_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_edward", "from": "new"}
-{"id": "o_rope_from_edward.1", "in": "o_rope_from=edward", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=edward", "from": "new"}
-{"id": "btn_rope_from_loft", "in": "card:btn_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_loft", "from": "new"}
-{"id": "card_rope_from_loft", "in": "card:card_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_loft", "from": "new"}
-{"id": "card_rope_from_grey", "in": "card:card_rope_from_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_grey", "from": "new"}
-{"id": "o_rope_from_loft.1", "in": "o_rope_from=loft", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=loft", "from": "new"}
-{"id": "btn_rope_from_new", "in": "card:btn_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_rope_from_new", "from": "new"}
-{"id": "card_rope_from_new", "in": "card:card_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_rope_from_new", "from": "new"}
-{"id": "o_rope_from_new.1", "in": "o_rope_from=new", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from=new", "from": "new"}
-{"id": "o_rope_from_to_new.1", "in": "o_rope_from>new", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_rope_from>new", "from": "new"}
-{"id": "o_rope_from_left.1", "in": "o_rope_from=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_rope_from", "from": "new"}
-{"id": "ask_o_rope_from", "in": "card:o_rope_from", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_rope_from", "from": "new"}
+{"id": "card_hollow_told", "in": "card:o_hollow", "seq": 2, "who": "telling", "when": "always", "text": "The hollow is the width of a wrist. Yours has that old mark on the inside, the row of small shapes.", "from": "path"}
+{"id": "btn_hollow_wrist", "in": "card:btn_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "Put your wrist in the hollow", "from": "new"}
+{"id": "card_hollow_wrist", "in": "card:card_hollow_wrist", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. You'll be changing what the town can get at, and what can get at the town.", "from": "new"}
+{"id": "o_hollow_wrist.1", "in": "o_hollow=wrist", "seq": 1, "who": "john", "when": "always", "text": "Push your sleeve right up first, so it doesn't catch.", "from": "new"}
+{"id": "card_hollow_holds", "in": "card:o_hollow", "seq": 3, "who": "telling", "when": "always", "text": "The door stays shut until somebody finds out how it opens. No new sign of a season will be read until then.", "from": "new"}
+{"id": "ask_o_hollow", "in": "card:o_hollow", "seq": 1, "who": "john", "when": "always", "text": "The hollow's smooth all the way in, and it's warmer than the rest of the door. What's it for?", "from": "new"}
+{"id": "card_strip_told", "in": "card:o_strip", "seq": 2, "who": "telling", "when": "seen:john_coat", "text": "Each time John goes out on the line, there's a strip of smoked meat in his coat pocket. You've seen Elizabeth put one there. He'll do what you tell him.", "from": "new"}
+{"id": "card_strip_told.2.2", "in": "card:o_strip", "seq": 2, "who": "telling", "when": "always", "text": "Each time John goes out on the line, there's a strip of smoked meat in his coat pocket. He'll do what you tell him.", "from": "new"}
+{"id": "btn_strip_ask", "in": "card:btn_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "\"Ask her.\"", "from": "new"}
+{"id": "card_strip_ask", "in": "card:card_strip_ask", "seq": 1, "who": "telling", "when": "always", "text": "He'll ask Elizabeth at supper, in front of everyone. There will be no more strips after that, and it can't be unasked.", "from": "new"}
+{"id": "o_strip_ask.1", "in": "o_strip=ask", "seq": 1, "who": "john", "when": "always", "text": "I'll do it at supper, then. If I wait until she's by herself I won't do it.", "from": "new"}
+{"id": "btn_strip_leave", "in": "card:btn_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "\"Leave it.\"", "from": "new"}
+{"id": "card_strip_leave", "in": "card:card_strip_leave", "seq": 1, "who": "telling", "when": "always", "text": "He'll go on finding a strip in his coat each time he goes out. They come out of Mary's count. You can still tell him to ask her later on.", "from": "new"}
+{"id": "o_strip_leave.1", "in": "o_strip=leave", "seq": 1, "who": "john", "when": "always", "text": "All right. I do eat them, you know. They're good.", "from": "new"}
+{"id": "o_strip_to_ask.1", "in": "o_strip>ask", "seq": 1, "who": "john", "when": "always", "text": "I've had another one since we talked. I'll ask her at supper.", "from": "new"}
+{"id": "o_strip_left.1", "in": "o_strip=left", "seq": 1, "who": "john", "when": "always", "text": "It doesn't matter about the meat in my coat. I only wondered what you'd say.", "from": "new"}
+{"id": "ask_o_strip", "in": "card:o_strip", "seq": 1, "who": "john", "when": "seen:john_coat", "text": "I've read the ash by the pegs. They're small feet, and she stood there a good while. I can read all that, and I still don't know what she means by it. What would you do?", "from": "path"}
+{"id": "ask_o_strip.1.2", "in": "card:o_strip", "seq": 1, "who": "john", "when": "always", "text": "Somebody keeps putting smoked meat in my coat, so I've read the ash by the pegs. They're Elizabeth's feet, and she stood there a good while. I can read all that, and I still don't know what she means by it. What would you do?", "from": "new"}
+{"id": "card_door_told", "in": "card:o_door", "seq": 2, "who": "telling", "when": "always", "text": "Heat somebody put in this door long ago holds it shut. That's the door's ward.", "from": "path"}
+{"id": "card_door_told.3", "in": "card:o_door", "seq": 3, "who": "telling", "when": "always", "text": "A wolf-ward stops wolves, and it lasts a season. This one stops everybody but you, and nobody knows how old it is.", "from": "new"}
+{"id": "card_door_told.4", "in": "card:o_door", "seq": 4, "who": "telling", "when": "always", "text": "It will end when you wake the lift, whichever you choose. To start, the lift needs a lot of heat from your hand. It will draw on whatever is in the door as well.", "from": "new"}
+{"id": "btn_door_keep", "in": "card:btn_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep the ward", "from": "new"}
+{"id": "card_door_keep", "in": "card:card_door_keep", "seq": 1, "who": "telling", "when": "always", "text": "Only you can open the door. The dry room behind it holds {n} meals, and no raid, mourner or frost can get at them. Opening it for the carts takes {s} in a hundred of your day.", "from": "new", "fills": {"n": {"from": "r_room_store", "example": "100"}, "s": {"from": "r_room_share", "example": "5"}}}
+{"id": "card_door_keep.2", "in": "card:card_door_keep", "seq": 2, "who": "telling", "when": "always", "text": "Waking the lift will take the heat of {d} of yours. Until then you can still change your mind and break the ward.", "from": "new", "fills": {"d": {"from": "what o_ride costs with the ward whole", "example": "a whole day"}}}
+{"id": "o_door_keep.1", "in": "o_door=keep", "seq": 1, "who": "john", "when": "always", "text": "Then whenever a cart comes up I'll have to come and find you.", "from": "new"}
+{"id": "btn_door_wedge", "in": "card:btn_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "Wedge the door open", "from": "new"}
+{"id": "card_door_wedge", "in": "card:card_door_wedge", "seq": 1, "who": "telling", "when": "always", "text": "Jam the door open and the ward breaks, and all the heat in it comes out at once.", "from": "path"}
+{"id": "card_door_wedge.2", "in": "card:card_door_wedge", "seq": 2, "who": "telling", "when": "always", "text": "That heat could burn whoever holds the bar, and it could kill you. It scorches the room, so no food will keep there until it's lined again, with {p} planks and a day's work.", "from": "new", "fills": {"p": "input:reline.planks"}}
+{"id": "card_door_wedge.3", "in": "card:card_door_wedge", "seq": 3, "who": "telling", "when": "always", "text": "After that anybody can use the door. So can the mourners, if there's food behind it. Waking the lift will take {h} of your heat, where it would have taken {d}. A broken ward can't be put back.", "from": "new", "fills": {"h": {"from": "what o_ride costs with the ward broken", "example": "half a day"}, "d": {"from": "what o_ride costs with the ward whole", "example": "a whole day"}}}
+{"id": "o_door_wedge.1", "in": "o_door=wedge", "seq": 1, "who": "richard", "when": "always", "text": "Who wants to be standing here when this lets go, if it isn't me?", "from": "path"}
+{"id": "o_door_to_wedge.1", "in": "o_door>wedge", "seq": 1, "who": "richard", "when": "always", "text": "Are we opening it after all? Where did that bent bar go?", "from": "new"}
+{"id": "o_door_left.1", "in": "o_door=left", "seq": 1, "who": "john", "when": "always", "text": "It's shut itself again. If it was up to me I'd jam a bar in it.", "from": "path"}
+{"id": "ask_o_door", "in": "card:o_door", "seq": 1, "who": "richard", "when": "always", "text": "Do we want that door shutting itself behind us every time, or do we want it jammed open?", "from": "new"}
+{"id": "card_hound_told", "in": "card:o_hound", "seq": 2, "who": "telling", "when": "always", "text": "It came up the lift's shaft when the drum turned. It goes wherever you go, and it won't have anybody else beside you. What you do about it will matter on every walk you take.", "from": "new"}
+{"id": "btn_hound_stay", "in": "card:btn_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "Let it stay", "from": "new"}
+{"id": "card_hound_stay", "in": "card:card_hound_stay", "seq": 1, "who": "telling", "when": "always", "text": "It guards you. When you walk alone, your odds are {g} in a hundred better, and its nose finds {f} more thing each time.", "from": "new", "fills": {"g": {"from": "r_dog_guard", "example": "20"}, "f": {"from": "r_dog_nose", "example": "one"}}}
+{"id": "card_hound_stay.2", "in": "card:card_hound_stay", "seq": 2, "who": "telling", "when": "always", "text": "It fights anybody who stands next to you, so you can't take a place on any job that needs more than one person. You can drive it off or kill it later.", "from": "new"}
+{"id": "o_hound_stay.1", "in": "o_hound=stay", "seq": 1, "who": "lucy", "when": "always", "text": "Then it sleeps where you sleep. I won't have it near the pot.", "from": "new"}
+{"id": "btn_hound_off", "in": "card:btn_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "Drive it off", "from": "new"}
+{"id": "card_hound_off", "in": "card:card_hound_off", "seq": 1, "who": "telling", "when": "always", "text": "Fight it until it goes back down the shaft. There are two tries at it, and nobody goes until you send them.", "from": "new"}
+{"id": "card_hound_off.2", "in": "card:card_hound_off", "seq": 2, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "card_hound_off.2.2", "in": "card:card_hound_off", "seq": 2, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "o_hound_off.1", "in": "o_hound=off", "seq": 1, "who": "lucy", "when": "always", "text": "Do it out on the ridge, then. We've lost enough palisade.", "from": "new"}
+{"id": "btn_hound_kill", "in": "card:btn_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "Kill it", "from": "new"}
+{"id": "card_hound_kill", "in": "card:card_hound_kill", "seq": 1, "who": "telling", "when": "always", "text": "This is harder than driving it off. There are two tries at it, and nobody goes until you send them. Its brass ribs would make {n} road-iron, enough for a set of latches.", "from": "new", "fills": {"n": {"from": "road-iron in the dog's ribs", "example": "12"}}}
+{"id": "card_hound_kill.2", "in": "card:card_hound_kill", "seq": 2, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "card_hound_kill.2.2", "in": "card:card_hound_kill", "seq": 2, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "o_hound_kill.1", "in": "o_hound=kill", "seq": 1, "who": "lucy", "when": "always", "text": "Take the long spears, then, and don't let it get you against a wall.", "from": "new"}
+{"id": "o_hound_to_stay.1", "in": "o_hound>stay", "seq": 1, "who": "lucy", "when": "always", "text": "It's staying, is it? Then I'll tell people to leave a space round you.", "from": "new"}
+{"id": "o_hound_to_off.1", "in": "o_hound>off", "seq": 1, "who": "lucy", "when": "always", "text": "If it's going, do it out on the ridge. There are children in the yard.", "from": "new"}
+{"id": "o_hound_to_kill.1", "in": "o_hound>kill", "seq": 1, "who": "lucy", "when": "always", "text": "Are you sure? Then take the long spears, and do it while there's light.", "from": "new"}
+{"id": "o_hound_left.1", "in": "o_hound=left", "seq": 1, "who": "lucy", "when": "always", "text": "Nobody's said what's to be done with that dog, so it's yours. Keep it away from the pot.", "from": "new"}
+{"id": "ask_o_hound", "in": "card:o_hound", "seq": 1, "who": "lucy", "when": "always", "text": "What are you going to do about that dog? It's eating nothing, I'll say that for it.", "from": "new"}
+{"id": "card_palisade_told", "in": "card:o_palisade", "seq": 2, "who": "telling", "when": "always", "text": "Whatever goes in the gap decides how long the town's stores are there for a raid to take, and what the palisade will cost you each season.", "from": "new"}
+{"id": "btn_palisade_stone", "in": "card:btn_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "A stone wall", "from": "new"}
+{"id": "card_palisade_stone", "in": "card:card_palisade_stone", "seq": 1, "who": "telling", "when": "always", "text": "{s} stones and {d} days of work, in four stages. The gap is shut when the last one's finished. It never needs mending, but after every Drift it takes a day to dig the ash away from the foot of it.", "from": "new", "fills": {"s": {"from": "stones for the whole of wall_stone", "example": "1,200"}, "d": {"from": "people's days for the whole of wall_stone", "example": "four"}}}
+{"id": "o_palisade_stone.1", "in": "o_palisade=stone", "seq": 1, "who": "richard", "when": "always", "text": "How high do you want it? As high as the stakes were?", "from": "new"}
+{"id": "btn_palisade_hedge", "in": "card:btn_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "A thorn hedge", "from": "new"}
+{"id": "card_palisade_hedge", "in": "card:card_palisade_hedge", "seq": 1, "who": "telling", "when": "always", "text": "It takes a day of Richard's time, and nothing from the stores. It's thin at first, so a raid could still come in for the town's stores. There's less chance of that each season, and none by the fourth. It can be dug up later for a stone wall.", "from": "new"}
+{"id": "o_palisade_hedge.1", "in": "o_palisade=hedge", "seq": 1, "who": "richard", "when": "always", "text": "Will somebody come and hold the string, so it goes in straight?", "from": "new"}
+{"id": "btn_palisade_stakes", "in": "card:btn_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "New stakes, with a wolf-ward along them", "from": "new"}
+{"id": "card_palisade_stakes", "in": "card:card_palisade_stakes", "seq": 1, "who": "telling", "when": "always", "text": "{n} stakes and {h} measures of wolf hair, and the gap is shut the soonest. The ward stops wolves and nothing else. Stakes rot, so each season after this one takes {m} more stakes, and the ward takes {h} more hair.", "from": "new", "fills": {"n": "input:wall_stakes.stakes", "h": "input:wall_stakes.wolf_hair", "m": {"from": "r_stakes_rot", "example": "100"}}}
+{"id": "card_palisade_stakes.2", "in": "card:card_palisade_stakes", "seq": 2, "who": "telling", "when": "always", "text": "The same hair would lay a wolf-ward across the gate, or round the Ashwood post, or make one for the walkers to carry.", "from": "new"}
+{"id": "card_palisade_grey", "in": "card:card_palisade_grey", "seq": 1, "who": "telling", "when": "always", "text": "This takes {h} measures of wolf hair, and there isn't that much in the store.", "from": "new", "fills": {"h": "input:wall_stakes.wolf_hair"}}
+{"id": "o_palisade_stakes.1", "in": "o_palisade=stakes", "seq": 1, "who": "richard", "when": "always", "text": "Who's cutting them, and can they be all one length this time?", "from": "new"}
+{"id": "o_palisade_to_stone.1", "in": "o_palisade>stone", "seq": 1, "who": "richard", "when": "done:wall_hedge", "text": "Do you want the thorns out, then? Will you leave that to me?", "from": "new"}
+{"id": "o_palisade_to_stone.1.2", "in": "o_palisade>stone", "seq": 1, "who": "richard", "when": "always", "text": "Stone, is it? How many carts can I have?", "from": "new"}
+{"id": "o_palisade_to_hedge.1", "in": "o_palisade>hedge", "seq": 1, "who": "richard", "when": "always", "text": "Thorns, is it? You know it'll be gappy for a year or two?", "from": "new"}
+{"id": "o_palisade_to_stakes.1", "in": "o_palisade>stakes", "seq": 1, "who": "richard", "when": "always", "text": "Stakes again, is it? Are there enough cut?", "from": "new"}
+{"id": "o_palisade_left.1", "in": "o_palisade=left", "seq": 1, "who": "richard", "when": "always", "text": "Can you wait two years for a hedge to grow into a wall? Then who wants to hold the string while I mark out the line?", "from": "path"}
+{"id": "ask_o_palisade", "in": "card:o_palisade", "seq": 1, "who": "richard", "when": "always", "text": "What do you want in that gap, and how soon do you want it?", "from": "new"}
+{"id": "card_wood_from_told", "in": "card:o_wood_from", "seq": 2, "who": "telling", "when": "always", "text": "One thing that's already built can give half of them, and the other half is felled. You'll be doing without whatever you take down. It can still go back until the lift's rope is laid, and not after that.", "from": "new"}
+{"id": "btn_wood_from_floor", "in": "card:btn_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "The upstairs floor at the waystation", "from": "new"}
+{"id": "card_wood_from_floor", "in": "card:card_wood_from_floor", "seq": 1, "who": "telling", "when": "always", "text": "The upper room of the house on the hill has {n} good beams under its floor. The other {n} poles are felled.", "from": "new", "fills": {"n": {"from": "half of the lift's long poles", "example": "12"}}}
+{"id": "card_wood_from_floor.2", "in": "card:card_wood_from_floor", "seq": 2, "who": "telling", "when": "always", "text": "Those are the only dry boards to sleep on up there, so no cart can stop the night until the floor is laid again. That will take {p} planks and a day. The roof, the hearth and the map on the wall all stay.", "from": "new", "fills": {"p": {"from": "planks to lay the floor again", "example": "12"}}}
+{"id": "o_wood_from_floor.1", "in": "o_wood_from=floor", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "Those are on the right side of the hill already. That's a whole cartload nobody has to haul.", "from": "new"}
+{"id": "o_wood_from_floor.1.2", "in": "o_wood_from=floor", "seq": 1, "who": "telling", "when": "always", "text": "A crew has gone up to the house with bars to lift the floor.", "from": "new"}
+{"id": "btn_wood_from_stakes", "in": "card:btn_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "The stakes round the Ashwood post", "from": "new"}
+{"id": "card_wood_from_stakes", "in": "card:card_wood_from_stakes", "seq": 1, "who": "telling", "when": "always", "text": "The ring of stakes gives {n} poles. The other {n} are felled.", "from": "new", "fills": {"n": {"from": "half of the lift's long poles", "example": "12"}}}
+{"id": "card_wood_from_stakes.2", "in": "card:card_wood_from_stakes", "seq": 2, "who": "telling", "when": "always", "text": "Those stakes are what stops a raid walking into the post. Until somebody cuts a new ring, the post's stores are one of the places a raid might go.", "from": "new"}
+{"id": "o_wood_from_stakes.1", "in": "o_wood_from=stakes", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "That's one cartload. Marian wants telling before anybody starts pulling.", "from": "new"}
+{"id": "o_wood_from_stakes.1.2", "in": "o_wood_from=stakes", "seq": 1, "who": "telling", "when": "always", "text": "A cart has gone out to the post for the stakes.", "from": "new"}
+{"id": "btn_wood_from_felled", "in": "card:btn_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "Fell them all", "from": "new"}
+{"id": "card_wood_from_felled", "in": "card:card_wood_from_felled", "seq": 1, "who": "telling", "when": "always", "text": "Nothing is taken down. All {p} are felled, and that takes the longest. The crew who do it will eat {s} smoked strips. They'd eat {h} if they only had half to fell.", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}, "s": {"from": "smoked strips to fell 24 poles", "example": "72"}, "h": {"from": "smoked strips to fell 12 poles", "example": "36"}}}
+{"id": "o_wood_from_felled.1", "in": "o_wood_from=felled", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "That's six people with axes, and two cartloads.", "from": "new"}
+{"id": "o_wood_from_felled.1.2", "in": "o_wood_from=felled", "seq": 1, "who": "telling", "when": "always", "text": "Six people have gone out with axes.", "from": "new"}
+{"id": "o_wood_from_to_felled.1", "in": "o_wood_from>felled", "seq": 1, "who": "martin", "when": "martin_is!=hurt & stage:lift>=2", "text": "Then {n} of those go back where they came from, and {n} more are felled.", "from": "new", "fills": {"n": {"from": "half of the lift's long poles", "example": "12"}}}
+{"id": "o_wood_from_to_felled.1.2", "in": "o_wood_from>felled", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "Then nothing comes down, and the axes go out again.", "from": "new"}
+{"id": "o_wood_from_to_felled.1.3", "in": "o_wood_from>felled", "seq": 1, "who": "telling", "when": "always", "text": "What was taken is to go back, and the axes have gone out again.", "from": "new"}
+{"id": "o_wood_from_left.1", "in": "o_wood_from=left", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "Nobody said to take anything down, so the poles are all being felled. That's six people with axes.", "from": "new"}
+{"id": "o_wood_from_left.1.2", "in": "o_wood_from=left", "seq": 1, "who": "telling", "when": "always", "text": "Nobody said to take anything down, so a crew has gone out to fell all the poles.", "from": "new"}
+{"id": "ask_o_wood_from", "in": "card:o_wood_from", "seq": 1, "who": "martin", "when": "martin_is!=hurt", "text": "The lift wants {p} long poles. Where do they come from?", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}}}
+{"id": "ask_o_wood_from.1.2", "in": "card:o_wood_from", "seq": 1, "who": "telling", "when": "always", "text": "The lift takes {p} long poles, and the store hasn't got them. Where do they come from?", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}}}
+{"id": "card_rope_from_told", "in": "card:o_rope_from", "seq": 2, "who": "telling", "when": "always", "text": "One thing can give half of it, and the other half is twisted new. You'll be doing without whatever you take it from. It can still go back until the lift's rope is laid, and not after that.", "from": "new"}
+{"id": "btn_rope_from_traces", "in": "card:btn_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "The ropes off the carts", "from": "new"}
+{"id": "card_rope_from_traces", "in": "card:card_rope_from_traces", "seq": 1, "who": "telling", "when": "always", "text": "The ropes the carts are pulled by, and the ones tied round the Ashwood post's stores, come to {n} cord. The other {n} is twisted new.", "from": "new", "fills": {"n": {"from": "half of the lift's cord", "example": "240"}}}
+{"id": "card_rope_from_traces.2", "in": "card:card_rope_from_traces", "seq": 2, "who": "telling", "when": "always", "text": "Half the carts stop for {d} days, and the post's food lasts {m} fewer nights until they're roped again.", "from": "new", "fills": {"d": {"from": "days r_traces_off lasts", "example": "three"}, "m": {"from": "r_traces_post", "example": "two"}}}
+{"id": "o_rope_from_traces.1", "in": "o_rope_from=traces", "seq": 1, "who": "edward", "when": "always", "text": "I'll untie those myself. I know how I tied them.", "from": "new"}
+{"id": "btn_rope_from_edward", "in": "card:btn_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "The cord Edward has put by", "from": "new"}
+{"id": "card_rope_from_edward", "in": "card:card_rope_from_edward", "seq": 1, "who": "telling", "when": "always", "text": "Edward has {n} cord put by, for tying down the bed covers and for snares. The other {n} is twisted new.", "from": "new", "fills": {"n": {"from": "half of the lift's cord", "example": "240"}}}
+{"id": "card_rope_from_edward.2", "in": "card:card_rope_from_edward", "seq": 2, "who": "telling", "when": "always", "text": "Until he has twisted that much again, the beds give a tenth less, and no new snares are set.", "from": "new"}
+{"id": "o_rope_from_edward.1", "in": "o_rope_from=edward", "seq": 1, "who": "edward", "when": "always", "text": "It's in the box I sit on. You'll have to wait while I get up.", "from": "new"}
+{"id": "btn_rope_from_loft", "in": "card:btn_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "The cords that hold up the hall's loft", "from": "new"}
+{"id": "card_rope_from_loft", "in": "card:card_rope_from_loft", "seq": 1, "who": "telling", "when": "always", "text": "The sleeping loft is lashed together with {n} cord. The other {n} is twisted new.", "from": "new", "fills": {"n": {"from": "half of the lift's cord", "example": "240"}}}
+{"id": "card_rope_from_loft.2", "in": "card:card_rope_from_loft", "seq": 2, "who": "telling", "when": "always", "text": "The {p} people who sleep up there go back to the floor. They'll sleep badly, and get a twentieth less done each day for a week.", "from": "new", "fills": {"p": {"from": "people who sleep in the loft", "example": "eight"}}}
+{"id": "card_rope_from_grey", "in": "card:card_rope_from_grey", "seq": 1, "who": "telling", "when": "always", "text": "The hall has no finished loft to take it from.", "from": "new"}
+{"id": "o_rope_from_loft.1", "in": "o_rope_from=loft", "seq": 1, "who": "edward", "when": "always", "text": "Have them bring their bedding down first. I don't want to untie anybody.", "from": "new"}
+{"id": "btn_rope_from_new", "in": "card:btn_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "Twist it all new", "from": "new"}
+{"id": "card_rope_from_new", "in": "card:card_rope_from_new", "seq": 1, "who": "telling", "when": "always", "text": "Nothing is taken apart. It's about {h} hours of twisting for one person. It would be half that if something else gave the rest.", "from": "new", "fills": {"h": {"from": "r_twist_wait", "example": "80"}}}
+{"id": "o_rope_from_new.1", "in": "o_rope_from=new", "seq": 1, "who": "edward", "when": "always", "text": "All of it? Then somebody had better bring my supper over to the bench.", "from": "new"}
+{"id": "o_rope_from_to_new.1", "in": "o_rope_from>new", "seq": 1, "who": "edward", "when": "always", "text": "It can all go back where it was, then. I'll want more bark, and a lamp.", "from": "new"}
+{"id": "o_rope_from_left.1", "in": "o_rope_from=left", "seq": 1, "who": "edward", "when": "always", "text": "I've started twisting it new, then. It's four days altogether, and I wasn't going anywhere.", "from": "path"}
+{"id": "ask_o_rope_from", "in": "card:o_rope_from", "seq": 1, "who": "edward", "when": "always", "text": "That's {c} cord for the lift, and the store hasn't got it. What can you do without for a while?", "from": "new", "fills": {"c": {"from": "cord the lift takes", "example": "480"}}}
 {"id": "card_evening_told", "in": "card:card_evening_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO told o_evening", "from": "new"}
 {"id": "btn_evening_give", "in": "card:btn_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_evening_give", "from": "new"}
 {"id": "card_evening_give", "in": "card:card_evening_give", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_evening_give", "from": "new"}
@@ -163,60 +300,84 @@
 {"id": "o_wayfind_anne.1", "in": "o_wayfind=anne", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_wayfind=anne", "from": "new"}
 {"id": "o_wayfind_left.1", "in": "o_wayfind=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO left o_wayfind", "from": "new"}
 {"id": "ask_o_wayfind", "in": "card:o_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "TODO question o_wayfind", "from": "new"}
-{"id": "second_copy_label", "in": "card:second_copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO label second_copy", "from": "new"}
-{"id": "second_copy_text", "in": "card:second_copy", "seq": 2, "who": "telling", "when": "always", "text": "TODO text second_copy", "from": "new"}
-{"id": "second_copy.1", "in": "second_copy@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage second_copy@1", "from": "new"}
-{"id": "wedge_label", "in": "card:wedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wedge", "from": "new"}
-{"id": "wedge_text", "in": "card:wedge", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wedge", "from": "new"}
-{"id": "wedge.1", "in": "wedge@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wedge@1", "from": "new"}
-{"id": "wedge_out.1", "in": "wedge=nobody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: nobody is hurt", "from": "new"}
-{"id": "wedge_out.2", "in": "wedge=Richard is burned", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: Richard is burned", "from": "new"}
-{"id": "wedge_out.3", "in": "wedge=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome wedge: you're killed", "from": "new"}
-{"id": "reline_label", "in": "card:reline", "seq": 1, "who": "telling", "when": "always", "text": "TODO label reline", "from": "new"}
-{"id": "reline_text", "in": "card:reline", "seq": 2, "who": "telling", "when": "always", "text": "TODO text reline", "from": "new"}
-{"id": "reline.1", "in": "reline@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage reline@1", "from": "new"}
-{"id": "lift_label", "in": "card:lift", "seq": 1, "who": "telling", "when": "always", "text": "TODO label lift", "from": "new"}
-{"id": "lift_text", "in": "card:lift", "seq": 2, "who": "telling", "when": "always", "text": "TODO text lift", "from": "new"}
-{"id": "lift.1", "in": "lift@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@1", "from": "new"}
-{"id": "lift.2", "in": "lift@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@2", "from": "new"}
+{"id": "second_copy_label", "in": "card:second_copy", "seq": 1, "who": "telling", "when": "always", "text": "Let John draw the marks again", "from": "new"}
+{"id": "second_copy_text", "in": "card:second_copy", "seq": 2, "who": "telling", "when": "always", "text": "The charcoal has rubbed off John's arm. He wants to copy the marks off your wrist again, with more care, and try the black door with them this evening.", "from": "new"}
+{"id": "second_copy.1", "in": "second_copy@1", "seq": 1, "who": "telling", "when": "always", "text": "You hold your arm still while John copies the marks off it. He goes over every line twice, and he asks you to turn your wrist to the light.", "from": "new"}
+{"id": "wedge_label", "in": "card:wedge", "seq": 1, "who": "telling", "when": "always", "text": "Wedge the black door open", "from": "new"}
+{"id": "wedge_text", "in": "card:wedge", "seq": 2, "who": "telling", "when": "always", "text": "One person jams the bar under the door and holds it there until the ward breaks. If nobody's sent, Richard does it.", "from": "new"}
+{"id": "wedge_text.3", "in": "card:wedge", "seq": 3, "who": "telling", "when": "always", "text": "If it goes wrong for Richard, he burns his hand, and he works with the other one for {d} days.", "from": "new", "fills": {"d": {"from": "days r_burned_hand lasts", "example": "three"}}}
+{"id": "wedge_text.4", "in": "card:wedge", "seq": 4, "who": "telling", "when": "kept_known", "text": "If it goes wrong for you, it will kill you, and you'll wake at the warm stone about {h} hours later.", "from": "new", "fills": {"h": {"from": "r_wake_wedge", "example": "24"}}}
+{"id": "wedge_text.4.2", "in": "card:wedge", "seq": 4, "who": "telling", "when": "always", "text": "If it goes wrong for you, it will kill you.", "from": "new"}
+{"id": "wedge.1", "in": "wedge@1", "seq": 1, "who": "telling", "when": "sent:wedge=player", "text": "You open the door with your wrist, jam the bar under it, and stand on the end. The door pushes back. It's getting hotter.", "from": "new"}
+{"id": "wedge.1.2", "in": "wedge@1", "seq": 1, "who": "telling", "when": "always", "text": "You open the door with your wrist. Richard jams the bar under it and stands on the end. The door pushes back.", "from": "new"}
+{"id": "wedge_out.1", "in": "wedge=nobody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "All the heat comes out at once, over the top of everybody's heads. There's no frost left on the trees for a long way down the hill.", "from": "new"}
+{"id": "wedge_out.2", "in": "wedge=Richard is burned", "seq": 1, "who": "telling", "when": "always", "text": "All the heat comes out at once, along the bar. Richard holds on until the door stops pushing. His hand is burned, and that's {d} days with the other one.", "from": "new", "fills": {"d": {"from": "days r_burned_hand lasts", "example": "three"}}}
+{"id": "wedge_out.3", "in": "wedge=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "All the heat comes out at once, and you're standing in front of it.", "from": "new"}
+{"id": "reline_label", "in": "card:reline", "seq": 1, "who": "telling", "when": "always", "text": "Line the room behind the black door", "from": "new"}
+{"id": "reline_text", "in": "card:reline", "seq": 2, "who": "telling", "when": "always", "text": "The room is scorched and it lets the frost in, so no food keeps there. With planks round the walls it will hold {n} meals, and anybody can open it.", "from": "new", "fills": {"n": {"from": "r_room_open", "example": "100"}}}
+{"id": "reline.1", "in": "reline@1", "seq": 1, "who": "telling", "when": "always", "text": "The room behind the black door has new planks all the way round. It's dry again, and food will keep there.", "from": "new"}
+{"id": "lift_label", "in": "card:lift", "seq": 1, "who": "telling", "when": "always", "text": "Rebuild the lift", "from": "new"}
+{"id": "lift_text", "in": "card:lift", "seq": 2, "who": "telling", "when": "always", "text": "Behind the black door there's a cage that goes down into the hill, and it has no rope. First clear out the old rope. Then put up new timber round the shaft, then bring the cord in, and then hang the cage.", "from": "new"}
+{"id": "lift_text.3", "in": "card:lift", "seq": 3, "who": "telling", "when": "poles_enough & cord_enough", "text": "It takes {p} long poles and {c} cord, and the stores can cover both.", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}, "c": {"from": "cord the lift takes", "example": "480"}}}
+{"id": "lift_text.3.2", "in": "card:lift", "seq": 3, "who": "telling", "when": "always", "text": "It takes {p} long poles and {c} cord. What's in the stores goes in first. If that isn't enough, you'll be asked where the rest comes from.", "from": "new", "fills": {"p": {"from": "long poles the lift takes", "example": "24"}, "c": {"from": "cord the lift takes", "example": "480"}}}
+{"id": "lift_text.4", "in": "card:lift", "seq": 4, "who": "telling", "when": "season!=clear", "text": "No new sign of a season will be read while the lift is unfinished.", "from": "new"}
+{"id": "lift_text.4.2", "in": "card:lift", "seq": 4, "who": "telling", "when": "always", "text": "The fog that Ulric spoke of will come whether the lift is finished or not. No sign after that will be read until it is.", "from": "new"}
+{"id": "lift.1", "in": "lift@1", "seq": 1, "who": "telling", "when": "always", "text": "The old rope has been swept out from under the drum. It fills two buckets, and it's too fine to be any use.", "from": "new"}
+{"id": "lift.2", "in": "lift@2", "seq": 1, "who": "telling", "when": "always", "text": "The new timber is up round the shaft, pegged and wedged.", "from": "new"}
 {"id": "lift.3", "in": "lift@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@3", "from": "new"}
 {"id": "lift.4", "in": "lift@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage lift@4", "from": "new"}
-{"id": "dog_off_1_label", "in": "card:dog_off_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_off_1", "from": "new"}
-{"id": "dog_off_1_text", "in": "card:dog_off_1", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_off_1", "from": "new"}
-{"id": "dog_off_1.1", "in": "dog_off_1@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_off_1@1", "from": "new"}
-{"id": "dog_off_1_out.1", "in": "dog_off_1=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: it goes back down the shaft", "from": "new"}
-{"id": "dog_off_1_out.2", "in": "dog_off_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: you're killed", "from": "new"}
-{"id": "dog_off_1_out.3", "in": "dog_off_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_1: somebody is hurt", "from": "new"}
-{"id": "dog_off_2_label", "in": "card:dog_off_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_off_2", "from": "new"}
-{"id": "dog_off_2_text", "in": "card:dog_off_2", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_off_2", "from": "new"}
-{"id": "dog_off_2.1", "in": "dog_off_2@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_off_2@1", "from": "new"}
-{"id": "dog_off_2_out.1", "in": "dog_off_2=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: it goes back down the shaft", "from": "new"}
-{"id": "dog_off_2_out.2", "in": "dog_off_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: you're killed", "from": "new"}
-{"id": "dog_off_2_out.3", "in": "dog_off_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_off_2: somebody is hurt", "from": "new"}
-{"id": "dog_kill_1_label", "in": "card:dog_kill_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_kill_1", "from": "new"}
-{"id": "dog_kill_1_text", "in": "card:dog_kill_1", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_kill_1", "from": "new"}
-{"id": "dog_kill_1.1", "in": "dog_kill_1@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_kill_1@1", "from": "new"}
-{"id": "dog_kill_1_out.1", "in": "dog_kill_1=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: the dog is killed", "from": "new"}
-{"id": "dog_kill_1_out.2", "in": "dog_kill_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: you're killed", "from": "new"}
-{"id": "dog_kill_1_out.3", "in": "dog_kill_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_1: somebody is hurt", "from": "new"}
-{"id": "dog_kill_2_label", "in": "card:dog_kill_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO label dog_kill_2", "from": "new"}
-{"id": "dog_kill_2_text", "in": "card:dog_kill_2", "seq": 2, "who": "telling", "when": "always", "text": "TODO text dog_kill_2", "from": "new"}
-{"id": "dog_kill_2.1", "in": "dog_kill_2@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage dog_kill_2@1", "from": "new"}
-{"id": "dog_kill_2_out.1", "in": "dog_kill_2=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: the dog is killed", "from": "new"}
-{"id": "dog_kill_2_out.2", "in": "dog_kill_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: you're killed", "from": "new"}
-{"id": "dog_kill_2_out.3", "in": "dog_kill_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO outcome dog_kill_2: somebody is hurt", "from": "new"}
-{"id": "wall_stone_label", "in": "card:wall_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_stone", "from": "new"}
-{"id": "wall_stone_text", "in": "card:wall_stone", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_stone", "from": "new"}
-{"id": "wall_stone.1", "in": "wall_stone@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@1", "from": "new"}
-{"id": "wall_stone.2", "in": "wall_stone@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@2", "from": "new"}
-{"id": "wall_stone.3", "in": "wall_stone@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@3", "from": "new"}
-{"id": "wall_stone.4", "in": "wall_stone@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stone@4", "from": "new"}
-{"id": "wall_hedge_label", "in": "card:wall_hedge", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_hedge", "from": "new"}
-{"id": "wall_hedge_text", "in": "card:wall_hedge", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_hedge", "from": "new"}
-{"id": "wall_hedge.1", "in": "wall_hedge@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_hedge@1", "from": "new"}
-{"id": "wall_stakes_label", "in": "card:wall_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO label wall_stakes", "from": "new"}
-{"id": "wall_stakes_text", "in": "card:wall_stakes", "seq": 2, "who": "telling", "when": "always", "text": "TODO text wall_stakes", "from": "new"}
-{"id": "wall_stakes.1", "in": "wall_stakes@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage wall_stakes@1", "from": "new"}
+{"id": "dog_off_1_label", "in": "card:dog_off_1", "seq": 1, "who": "telling", "when": "always", "text": "Drive the dog off", "from": "new"}
+{"id": "dog_off_1_text", "in": "card:dog_off_1", "seq": 2, "who": "telling", "when": "always", "text": "One or two people take spears to it, out on the ridge, and try to turn it back to the shaft. If it doesn't work, you can try once more.", "from": "new"}
+{"id": "dog_off_1_text.3", "in": "card:dog_off_1", "seq": 3, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_1_text.3.2", "in": "card:dog_off_1", "seq": 3, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_1.1", "in": "dog_off_1@1", "seq": 1, "who": "telling", "when": "sent:dog_off_1=player", "text": "You walk out along the ridge with a spear, and the dog comes with you. It seems to think it's an ordinary walk.", "from": "new"}
+{"id": "dog_off_1.1.2", "in": "dog_off_1@1", "seq": 1, "who": "telling", "when": "always", "text": "You walk the dog out along the ridge, and you come back without it.", "from": "new"}
+{"id": "dog_off_1_out.1", "in": "dog_off_1=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "The spears ring on its ribs, and it doesn't seem to feel them. After a long time it turns round, puts its nose to the ground and goes back the way it came, over the hill to the shaft.", "from": "new"}
+{"id": "dog_off_1_out.2", "in": "dog_off_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "It goes straight over the spear. You hear it land, and it lands on you.", "from": "new"}
+{"id": "dog_off_1_out.3", "in": "dog_off_1=somebody is hurt", "seq": 1, "who": "telling", "when": "sent:dog_off_1=martin", "text": "Martin gets his arm in front of his face just in time. It's torn from the wrist to the elbow, and he has one good arm for {d} days. The dog walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_1_out.3.1.2", "in": "dog_off_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "Richard gets his arm in front of his face just in time. It's torn from the wrist to the elbow, and he has one good arm for {d} days. The dog walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_2_label", "in": "card:dog_off_2", "seq": 1, "who": "telling", "when": "always", "text": "Drive the dog off: the second try", "from": "new"}
+{"id": "dog_off_2_text", "in": "card:dog_off_2", "seq": 2, "who": "telling", "when": "always", "text": "One or two people take spears to it, out on the ridge, and try to turn it back to the shaft. There won't be another try after this one.", "from": "new"}
+{"id": "dog_off_2_text.3", "in": "card:dog_off_2", "seq": 3, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_2_text.3.2", "in": "card:dog_off_2", "seq": 3, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_2.1", "in": "dog_off_2@1", "seq": 1, "who": "telling", "when": "sent:dog_off_2=player", "text": "You take the spear out along the ridge again. The dog is there before you.", "from": "new"}
+{"id": "dog_off_2.1.2", "in": "dog_off_2@1", "seq": 1, "who": "telling", "when": "always", "text": "You walk the dog out along the ridge a second time, and leave it there with the spears.", "from": "new"}
+{"id": "dog_off_2_out.1", "in": "dog_off_2=it goes back down the shaft", "seq": 1, "who": "telling", "when": "always", "text": "This time it backs away from the spears, one step and then another. Then it puts its nose to the ground and goes back the way it came, over the hill to the shaft.", "from": "new"}
+{"id": "dog_off_2_out.2", "in": "dog_off_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "It knows about the spear now. It comes round the side of it.", "from": "new"}
+{"id": "dog_off_2_out.3", "in": "dog_off_2=somebody is hurt", "seq": 1, "who": "telling", "when": "sent:dog_off_2=martin", "text": "It has Martin by the arm, and it lets go when he drops the spear. He has one good arm for {d} days. It walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_off_2_out.3.1.2", "in": "dog_off_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "It has Richard by the arm, and it lets go when he drops the spear. He has one good arm for {d} days. It walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_1_label", "in": "card:dog_kill_1", "seq": 1, "who": "telling", "when": "always", "text": "Kill the dog", "from": "new"}
+{"id": "dog_kill_1_text", "in": "card:dog_kill_1", "seq": 2, "who": "telling", "when": "always", "text": "One or two people take spears to it, out on the ridge, and go for the joints between its ribs. If it doesn't work, you can try once more.", "from": "new"}
+{"id": "dog_kill_1_text.3", "in": "card:dog_kill_1", "seq": 3, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_1_text.3.2", "in": "card:dog_kill_1", "seq": 3, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_1.1", "in": "dog_kill_1@1", "seq": 1, "who": "telling", "when": "sent:dog_kill_1=player", "text": "You walk out along the ridge with a spear, and the dog comes with you. It seems to think it's an ordinary walk.", "from": "new"}
+{"id": "dog_kill_1.1.2", "in": "dog_kill_1@1", "seq": 1, "who": "telling", "when": "always", "text": "You walk the dog out along the ridge, and you come back without it.", "from": "new"}
+{"id": "dog_kill_1_out.1", "in": "dog_kill_1=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "It goes on getting up until one of the spears finds the gap between two ribs. Then it falls apart. There's a stone the size of a fist in among the brass, and it's warm. It warms whatever is touching it, and nothing else.", "from": "new"}
+{"id": "dog_kill_1_out.2", "in": "dog_kill_1=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "It goes straight over the spear. You hear it land, and it lands on you.", "from": "new"}
+{"id": "dog_kill_1_out.3", "in": "dog_kill_1=somebody is hurt", "seq": 1, "who": "telling", "when": "sent:dog_kill_1=martin", "text": "Martin gets his arm in front of his face just in time. It's torn from the wrist to the elbow, and he has one good arm for {d} days. The dog walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_1_out.3.1.2", "in": "dog_kill_1=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "Richard gets his arm in front of his face just in time. It's torn from the wrist to the elbow, and he has one good arm for {d} days. The dog walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_2_label", "in": "card:dog_kill_2", "seq": 1, "who": "telling", "when": "always", "text": "Kill the dog: the second try", "from": "new"}
+{"id": "dog_kill_2_text", "in": "card:dog_kill_2", "seq": 2, "who": "telling", "when": "always", "text": "One or two people take spears to it, out on the ridge, and go for the joints between its ribs. There won't be another try after this one.", "from": "new"}
+{"id": "dog_kill_2_text.3", "in": "card:dog_kill_2", "seq": 3, "who": "telling", "when": "kept_known", "text": "It can kill you. If it does, you'll wake at the warm stone about {h} hours later. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"h": {"from": "r_wake_dog", "example": "12"}, "d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_2_text.3.2", "in": "card:dog_kill_2", "seq": 3, "who": "telling", "when": "always", "text": "It can kill you. Anybody else it catches has one good arm for {d} days.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_2.1", "in": "dog_kill_2@1", "seq": 1, "who": "telling", "when": "sent:dog_kill_2=player", "text": "You take the spear out along the ridge again. The dog is there before you.", "from": "new"}
+{"id": "dog_kill_2.1.2", "in": "dog_kill_2@1", "seq": 1, "who": "telling", "when": "always", "text": "You walk the dog out along the ridge a second time, and leave it there with the spears.", "from": "new"}
+{"id": "dog_kill_2_out.1", "in": "dog_kill_2=the dog is killed", "seq": 1, "who": "telling", "when": "always", "text": "A spear goes in under its ribs, and it lies down on the ash and comes to pieces. There's a stone the size of a fist in among the brass, and it's warm. It warms whatever is touching it, and nothing else.", "from": "new"}
+{"id": "dog_kill_2_out.2", "in": "dog_kill_2=you're killed", "seq": 1, "who": "telling", "when": "always", "text": "It knows about the spear now. It comes round the side of it.", "from": "new"}
+{"id": "dog_kill_2_out.3", "in": "dog_kill_2=somebody is hurt", "seq": 1, "who": "telling", "when": "sent:dog_kill_2=martin", "text": "It has Martin by the arm, and it lets go when he drops the spear. He has one good arm for {d} days. It walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "dog_kill_2_out.3.1.2", "in": "dog_kill_2=somebody is hurt", "seq": 1, "who": "telling", "when": "always", "text": "It has Richard by the arm, and it lets go when he drops the spear. He has one good arm for {d} days. It walks home and sits down beside you.", "from": "new", "fills": {"d": {"from": "days with a torn arm", "example": "two"}}}
+{"id": "wall_stone_label", "in": "card:wall_stone", "seq": 1, "who": "telling", "when": "always", "text": "Build a stone wall in the gap", "from": "new"}
+{"id": "wall_stone_text", "in": "card:wall_stone", "seq": 2, "who": "telling", "when": "always", "text": "The town's stores are one of the places a raid might go until the last stage is finished.", "from": "new"}
+{"id": "wall_stone.1", "in": "wall_stone@1", "seq": 1, "who": "telling", "when": "always", "text": "The footings are in. There's a row of big stones across the gap, sunk into the ground.", "from": "new"}
+{"id": "wall_stone.2", "in": "wall_stone@2", "seq": 1, "who": "telling", "when": "always", "text": "The stone wall is up to your knees.", "from": "new"}
+{"id": "wall_stone.3", "in": "wall_stone@3", "seq": 1, "who": "telling", "when": "always", "text": "The stone wall is up to your chest. Ivo can't see over it any more.", "from": "new"}
+{"id": "wall_stone.4", "in": "wall_stone@4", "seq": 1, "who": "telling", "when": "always", "text": "The stone wall is as high as the palisade on both sides of it, and the gap is shut.", "from": "new"}
+{"id": "wall_hedge_label", "in": "card:wall_hedge", "seq": 1, "who": "telling", "when": "always", "text": "Plant a thorn hedge in the gap", "from": "new"}
+{"id": "wall_hedge_text", "in": "card:wall_hedge", "seq": 2, "who": "telling", "when": "always", "text": "Richard plants two rows of young thorns. They'll be a hedge one day, and for now anybody could step over them.", "from": "new"}
+{"id": "wall_hedge.1", "in": "wall_hedge@1", "seq": 1, "who": "telling", "when": "always", "text": "There are two rows of young thorns across the gap, about as high as your boots. Richard has tied a string along each side, to keep Ivo off them.", "from": "new"}
+{"id": "wall_stakes_label", "in": "card:wall_stakes", "seq": 1, "who": "telling", "when": "always", "text": "Put new stakes in the gap", "from": "new"}
+{"id": "wall_stakes_text", "in": "card:wall_stakes", "seq": 2, "who": "telling", "when": "always", "text": "Set the stakes, and lay wolf hair along the foot of them. The gap is shut as soon as they're in.", "from": "new"}
+{"id": "wall_stakes.1", "in": "wall_stakes@1", "seq": 1, "who": "telling", "when": "always", "text": "The gap is shut. The new stakes are much paler than the old ones, and there's a line of grey hair along the foot of them.", "from": "new"}
 {"id": "practice_craft_label", "in": "card:practice_craft", "seq": 1, "who": "telling", "when": "always", "text": "TODO label practice_craft", "from": "new"}
 {"id": "practice_craft_text", "in": "card:practice_craft", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_craft", "from": "new"}
 {"id": "practice_craft.1", "in": "practice_craft@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_craft@1", "from": "new"}
@@ -224,3 +385,8 @@
 {"id": "practice_wayfind_text", "in": "card:practice_wayfind", "seq": 2, "who": "telling", "when": "always", "text": "TODO text practice_wayfind", "from": "new"}
 {"id": "practice_wayfind.1", "in": "practice_wayfind@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO stage practice_wayfind@1", "from": "new"}
 {"id": "goal.ii7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal ii-7", "from": "new"}
+{"id": "map_sheet.1202", "in": "screen", "seq": 1202, "who": "telling", "when": "lit_way=lit & days:B24>=1", "text": "A second sheet of the waystation's map has come clear. There's a patch of warm ground on it, farther out than anybody has been.", "from": "new", "silent": true}
+{"id": "map_sheet.1203", "in": "screen", "seq": 1203, "who": "telling", "when": "lit_way=lit & days:B24>=2", "text": "A third sheet of the waystation's map has come clear. It has another warm patch on it, farther out than the first.", "from": "new", "silent": true}
+{"id": "map_sheet.1204", "in": "screen", "seq": 1204, "who": "telling", "when": "lit_way=lit & days:B24>=3", "text": "A fourth sheet of the waystation's map will show whatever part of it you stand a lamp under. You can choose where the lamp goes on the map's page, and move it whenever you like.", "from": "new", "silent": true}
+{"id": "map_sheet.1205", "in": "screen", "seq": 1205, "who": "telling", "when": "lit_way=lit & days:B24>=4", "text": "The fifth sheet of the waystation's map has come clear, and it's the last. It shows the old road from one end to the other.", "from": "new", "silent": true}
+{"id": "map_sheet.1206", "in": "screen", "seq": 1206, "who": "telling", "when": "seen:F1", "text": "The palisade has a gap in it. The page for the road now shows the town's stores too, and what a raid would take from them.", "from": "new", "silent": true}

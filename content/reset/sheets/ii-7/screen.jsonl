@@ -1,0 +1,9 @@
+{"id": "map_sheets", "when": "seen:B24", "lines": ["map_sheet.1202", "map_sheet.1203", "map_sheet.1204", "map_sheet.1205"], "why": "One sheet a day while the house is lit, five with the first night's (r_lit_sheets). The fourth is a setting on the map's page: where the lamp stands"}
+{"id": "town_on_line", "when": "seen:F1", "lines": ["map_sheet.1206"], "why": "palisade_gap: the town's stores are a place on the line until it's shut"}
+{"id": "snd_door", "when": "seen:B25 & !days:B25>=1", "sound": "missing: heavy stone moving easily, and a draught of warm air", "why": "B25"}
+{"id": "snd_drum", "when": "seen:X3 & !days:X3>=1", "sound": "missing: a very low groan, all round, for as long as a breath", "why": "X3"}
+{"id": "snd_palisade", "when": "seen:F1 & !days:F1>=1", "sound": "missing: many stakes going over slowly", "why": "F1"}
+{"id": "snd_dog", "when": "dog_is=here", "sound": "missing: brass feet on frozen ground, keeping pace with the player", "why": "The dog, all the while it's here"}
+{"id": "snd_rope_road", "when": "seen:rope_laid & !days:rope_laid>=1", "sound": "missing: a great many feet shuffling backwards, and one song", "why": "rope_laid"}
+{"id": "snd_cage", "when": "seen:B26 & !days:B26>=1", "sound": "missing: a drum running out, and then nothing", "why": "B26"}
+{"id": "snd_still_back", "when": "seen:still_turn & season=still", "sound": "as i-1's fog: everything close and dull, and water dripping", "why": "The Still, all through"}
