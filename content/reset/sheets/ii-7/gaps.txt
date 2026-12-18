@@ -1,0 +1,25 @@
+1. Older scenes that were waiting on kept_known or on a Still wake up here by themselves: ii-3's baldwin_asks, ulric_counts and alice_says, and ii-4's cord_down.
+   Proposed: each gets `& !seen:B24`. Until then kept_stone and kept_chair can double them, and the town's answers are more than the three scenes ruled.
+2. The turn (still_turn) makes `season=still` true again, so ii-3's list comes back wherever a job on it was never done: night_stakes, clear_cache, drag_marks, last_stand, weir, walk_6, and the scene list_filled; ii-4's empty_hall and shore_hall too.
+   Proposed: each gets `& !seen:B24`.
+3. The first visit after B24 has no scene, because the ruling has Y12 wait a day. Proposed: keep, and the map's second sheet (if lit) and the daily lines carry it. Or Y12 comes as soon as o_lit is answered: `seen:B24 & (o_lit | days:B24>=1)`.
+4. The Still always turns before the lift night: the sign is at least seven visits before it and the turn is six after the sign. So III-1 never has to hold the turn unless the player is off their feet that morning. Proposed: keep; from cage_hung on, every line is true in both seasons.
+5. After an evening B25 the sign and the second copy fall on one visit; after a morning B25 the copy is that evening and the sign the next morning, as the path has it. No line in either may lean on the other.
+6. kept_known is set the morning after B26 (woke_full), not in B26, so that the two mornings can be told apart. kept_deaths goes up in B26.
+7. A player not known before who dies on the wedge or against the dog has the reveal there (first_wake), with Lucy's settled words and the blessing, and then woke_short after B26. The words are written in both first_wake and woke_full; no run meets both.
+8. The player's odds of dying on the wedge are in no source. Three in ten, the same as Richard's burn, is proposed by the sheet writer. If nobody is sent, Richard holds it.
+9. FORMAT: a card can't be tried again, so each fight with the dog is two cards (dog_off_1 and _2, dog_kill_1 and _2), and after two failures neither can be tried. Smallest change: ii-6's gap 1, a card's `again`.
+10. FORMAT: a card can't wait at a stage for an answer. The lift's `when` stops holding instead, so its card leaves the screen while o_wood_from, o_rope_from or o_evening is open. Smallest change: `holds_at`, a list of {"stage", "until"}, with the card still shown.
+11. FORMAT: the odds of "you're killed" show only once the player is the one sent, because an outcome's `when` reads `sent`. The card's text should say it beforehand.
+12. Which side of the palisade falls: nobody says. The ridge side is proposed, because the dog follows the player home from the house.
+13. "Made new" isn't a button for the cord, only `left`, as the ruling lists it. Felled is a button for the timber. A player who wants to strip nothing waits a day for it. Proposed: keep.
+14. Twelve felled poles feed on 36 strips (math). All 24 felled is taken as 72 strips. Proposed: keep.
+15. Carrying the floor or the stakes back after the timber stage costs 12 poles at once. Cord can only be carried back before the cord stage, which is also when the rope is laid.
+16. Where a wedge is chosen, the lift's first stage waits for it, which adds a visit. A player who wedges later, up to B26, waits for nothing.
+17. reline is a card here (12 planks and a day), so lift_room can be `relined` before III-1 opens. Proposed: keep; III-1's own reline reads done:reline.
+18. o_craft is asked when the cage is hung and o_wayfind with o_way the morning after B26, so that no visit asks more than two and neither hangs over into III-1. The ruling has both after the pick.
+19. dog_crew plays the visit after the gap whether or not a crew was sent, because the tool doesn't know who is on a crew. The real game plays it the first time the player is put on one.
+20. Nobody owns these numbers, all the sheet writer's: hours of each lift stage (24), the wedge (12), a dog fight (12), Oliver's carts (a quarter more), Anne's lamp (2 h), Line's slower walks (6 h), Richard's burned hand (3 days at half), the dog's hurt (2 days at half).
+21. The brass ribs have no amount (`null` on dog_kill_*). Proposed: 12 road-iron, one set of latches, as ii-6's.
+22. r_lit_fuel and r_lit_sheets (ii-6) go on as written. With wood_from=floor the house still burns wood and gives sheets; only the night's stop is lost (path II-7 ended the sheets too; the ruling keeps them).
+23. r_ward_gate, _walk and _post, r_frost_*, r_home_frost and r_post_frost end with the Clear by their own `when` or r_ward_lasts. ii-6's wards have no state that clears: III-1 must read r_ward_lasts, or clear ward_* at the turn.
