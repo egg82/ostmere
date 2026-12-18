@@ -259,7 +259,6 @@
 {"id": "card_share.1", "in": "screen", "seq": 902, "who": "telling", "when": "seen:first_list", "text": "The bar beside your name shows how much of your day is taken: jobs off the list, cards you do yourself, and practice. If it's over, it says what won't get done.", "from": "new", "silent": true}
 {"id": "todo.1", "in": "baldwin_asks", "seq": 1, "who": "telling", "when": "always", "text": "TODO baldwin_asks", "from": "new"}
 {"id": "todo.2", "in": "alice_says", "seq": 1, "who": "telling", "when": "always", "text": "TODO alice_says", "from": "new"}
-{"id": "todo.3", "in": "first_list", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_list", "from": "new"}
 {"id": "todo.4", "in": "bedesman_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO bedesman_in", "from": "new"}
 {"id": "todo.5", "in": "ring", "seq": 1, "who": "telling", "when": "always", "text": "TODO ring", "from": "new"}
 {"id": "todo.6", "in": "ring_after", "seq": 1, "who": "telling", "when": "o_ring=kneel", "text": "TODO ring_after, knelt", "from": "new"}
@@ -272,16 +271,6 @@
 {"id": "todo.11", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=yes", "text": "TODO names_after, yes", "from": "new"}
 {"id": "todo.11.2", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=no", "text": "TODO names_after, no", "from": "new"}
 {"id": "todo.11.3", "in": "names_after", "seq": 1, "who": "telling", "when": "o_names=left", "text": "TODO names_after, left", "from": "new", "silent": true}
-{"id": "todo.12", "in": "stakes_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO stakes_again", "from": "new"}
-{"id": "todo.13", "in": "cache_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO cache_again", "from": "new"}
-{"id": "todo.14", "in": "marks_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO marks_again", "from": "new"}
-{"id": "todo.15", "in": "late_wake", "seq": 1, "who": "telling", "when": "always", "text": "TODO late_wake", "from": "new"}
-{"id": "todo.16", "in": "davy_back", "seq": 1, "who": "telling", "when": "always", "text": "TODO davy_back", "from": "new"}
-{"id": "todo.17", "in": "list_filled", "seq": 1, "who": "telling", "when": "always", "text": "TODO list_filled", "from": "new"}
-{"id": "todo.18", "in": "up_list_player", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_list_player", "from": "new"}
-{"id": "todo.19", "in": "up_list_john", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_list_john", "from": "new"}
-{"id": "todo.20", "in": "up_list_martin", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_list_martin", "from": "new"}
-{"id": "todo.21", "in": "up_list_elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_list_elizabeth", "from": "new"}
 {"id": "todo.22", "in": "card:o_ring", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ring, the question", "from": "new"}
 {"id": "card_ring_told", "in": "card:o_ring", "seq": 2, "who": "telling", "when": "always", "text": "TODO o_ring, told: it can't be answered again", "from": "new"}
 {"id": "btn_ring_kneel", "in": "card:o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "TODO kneel", "from": "new"}
@@ -300,26 +289,3 @@
 {"id": "todo.27", "in": "o_names=yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=yes", "from": "new"}
 {"id": "todo.28", "in": "o_names=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=no", "from": "new"}
 {"id": "todo.29", "in": "o_names=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_names=left", "from": "new"}
-{"id": "todo.30", "in": "card:night_stakes", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes", "from": "new"}
-{"id": "todo.31", "in": "card:clear_cache", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache", "from": "new"}
-{"id": "todo.32", "in": "card:drag_marks", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks", "from": "new"}
-{"id": "todo.33", "in": "card:weir", "seq": 1, "who": "telling", "when": "always", "text": "TODO weir", "from": "new"}
-{"id": "todo.34", "in": "card:bedding", "seq": 1, "who": "telling", "when": "always", "text": "TODO bedding", "from": "new"}
-{"id": "todo.35", "in": "night_stakes=sat through", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, sat through", "from": "new"}
-{"id": "todo.36", "in": "night_stakes=you hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, you hurt", "from": "new"}
-{"id": "todo.37", "in": "night_stakes=you killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, you killed", "from": "new"}
-{"id": "todo.38", "in": "night_stakes=John hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, John hurt", "from": "new"}
-{"id": "todo.39", "in": "night_stakes=Martin hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, Martin hurt", "from": "new"}
-{"id": "todo.40", "in": "night_stakes=chased off", "seq": 1, "who": "telling", "when": "always", "text": "TODO night_stakes, chased off", "from": "new"}
-{"id": "todo.41", "in": "clear_cache=cleared", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, cleared", "from": "new"}
-{"id": "todo.42", "in": "clear_cache=you hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, you hurt", "from": "new"}
-{"id": "todo.43", "in": "clear_cache=you killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, you killed", "from": "new"}
-{"id": "todo.44", "in": "clear_cache=John hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, John hurt", "from": "new"}
-{"id": "todo.45", "in": "clear_cache=Elizabeth hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, Elizabeth hurt", "from": "new"}
-{"id": "todo.46", "in": "clear_cache=chased off", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_cache, chased off", "from": "new"}
-{"id": "todo.47", "in": "drag_marks=followed", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, followed", "from": "new"}
-{"id": "todo.48", "in": "drag_marks=you hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, you hurt", "from": "new"}
-{"id": "todo.49", "in": "drag_marks=you killed", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, you killed", "from": "new"}
-{"id": "todo.50", "in": "drag_marks=John hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, John hurt", "from": "new"}
-{"id": "todo.51", "in": "drag_marks=Elizabeth hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, Elizabeth hurt", "from": "new"}
-{"id": "todo.52", "in": "drag_marks=chased off", "seq": 1, "who": "telling", "when": "always", "text": "TODO drag_marks, chased off", "from": "new"}
