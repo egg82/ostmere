@@ -1,7 +1,7 @@
-{"id": "B18y.1", "in": "B18_yard", "seq": 1, "who": "telling", "when": "always", "text": "At noon an elk walks in through the gate, very slowly. There are shelves of fungus all down its back, and its back feet drag. Everybody in the yard stops where they are.", "from": "new"}
+{"id": "B18y.1", "in": "B18_yard", "seq": 1, "who": "telling", "when": "always", "text": "At noon an elk walks in through the gate, very slowly. There are shelves of fungus all down its back, and its back feet drag. Everybody in the camp stops where they are.", "from": "new"}
 {"id": "B18y.2", "in": "B18_yard", "seq": 2, "who": "thomasina", "when": "always", "text": "Ivo. Come here to me. Walk, don't run.", "from": "new"}
 {"id": "B18y.3", "in": "B18_yard", "seq": 3, "who": "john", "when": "john_is=town", "text": "It isn't breathing. I've been watching its sides, and they haven't moved.", "from": "new", "silent": true}
-{"id": "B18y.4", "in": "B18_yard", "seq": 4, "who": "telling", "when": "always", "text": "It crosses the whole yard and goes past the racks, close enough to touch. On the far side of them it folds its legs and lies down.", "from": "new"}
+{"id": "B18y.4", "in": "B18_yard", "seq": 4, "who": "telling", "when": "always", "text": "It crosses the whole camp and goes past the racks, close enough to touch. On the far side of them it folds its legs and lies down.", "from": "new"}
 {"id": "B18y.5", "in": "B18_yard", "seq": 5, "who": "ivo", "when": "always", "text": "Is it asleep?", "from": "new"}
 {"id": "B18y.6", "in": "B18_yard", "seq": 6, "who": "lucy", "when": "always", "text": "Nobody went out to the Ashwood, so now a dead elk's come walking in here. Somebody has to go and look, so we know what else is out there.", "from": "path"}
 {"id": "late.1", "in": "late_walk", "seq": 1, "who": "telling", "when": "sent:walk_1=player", "text": "You're home from the Ashwood. The trees past the hill are all dead and still standing, with fungus growing up them in shelves like stairs. The lowest shelf is higher than your head.", "from": "new"}
@@ -16,4 +16,5 @@
 {"id": "bowl_near.3", "in": "bowl_near", "seq": 3, "who": "ivo", "when": "always", "text": "Me! But I put it outside! I didn't put it there!", "from": "new"}
 {"id": "bowl_fill.1", "in": "bowl_fill", "seq": 1, "who": "telling", "when": "always", "text": "Mary fills the bowl tonight, right up, and carries it out herself. She puts it on a stone just past the light of the fire.", "from": "new"}
 {"id": "bowl_fill.2", "in": "bowl_fill", "seq": 2, "who": "martin", "when": "martin_is=town", "text": "That's a full portion.", "from": "new", "silent": true}
-{"id": "bowl_fill.3", "in": "bowl_fill", "seq": 3, "who": "mary", "when": "always", "text": "It is. Would you all come in and leave it alone?", "from": "new"}
+{"id": "bowl_fill.3", "in": "bowl_fill", "seq": 3, "who": "mary", "when": "martin_is=town", "text": "It is. Come in, all of you, and leave it alone.", "from": "new"}
+{"id": "bowl_fill.3.2", "in": "bowl_fill", "seq": 3, "who": "mary", "when": "always", "text": "That's a full bowl, and it's staying there. Come in, all of you, and leave it alone.", "from": "new"}
