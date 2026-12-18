@@ -8,7 +8,7 @@
 {"id": "SL33.3.3", "in": "SL33", "seq": 3, "who": "john", "when": "always", "text": "It's boar. A boar has a split hoof, and it digs with its nose. I counted eight sets of tracks.", "from": "new"}
 {"id": "SL33.4", "in": "SL33", "seq": 4, "who": "richard", "when": "post_begun", "text": "Will they be back tonight for the rest?", "from": "new"}
 {"id": "SL33.4.2", "in": "SL33", "seq": 4, "who": "richard", "when": "always", "text": "Was it worms they wanted, under the wood?", "from": "new"}
-{"id": "SL33.5", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town & post_begun", "text": "All of those have to be set again before anybody hauls another load.", "from": "new"}
+{"id": "SL33.5", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town & post_begun", "text": "All those stakes have to be set again.", "from": "new"}
 {"id": "SL33.5.2", "in": "SL33", "seq": 5, "who": "martin", "when": "martin_is=town", "text": "That wood was cut and stacked. Now it's a morning's work to stack it again.", "from": "new", "silent": true}
 {"id": "SL33.6", "in": "SL33", "seq": 6, "who": "ivo", "when": "always", "text": "Can I see the footprints? Are they big?", "from": "new"}
 {"id": "SL33.7", "in": "SL33", "seq": 7, "who": "lucy", "when": "always", "text": "You can go after them now, with whoever's awake, or we can wait and do it properly. Which is it?", "from": "new"}
@@ -95,11 +95,11 @@
 {"id": "B20_stakes.1.3", "in": "B20_stakes", "seq": 1, "who": "telling", "when": "always", "text": "You're at the post on Marian's patch with John and Elizabeth, setting stakes. The fog comes down before you've finished, and you can't see her smoke any more.", "from": "new"}
 {"id": "B20_stakes.2", "in": "B20_stakes", "seq": 2, "who": "telling", "when": "always", "text": "One side of the ring is still open. Boar are coming in through it out of the fog, one behind another.", "from": "new"}
 {"id": "B20_stakes.3", "in": "B20_stakes", "seq": 3, "who": "john", "when": "boar_went=scattered", "text": "These can't be the ones you chased off. There are too many of them.", "from": "new"}
-{"id": "B20_stakes.3.3", "in": "B20_stakes", "seq": 3, "who": "john", "when": "o_boar=wait", "text": "And we hadn't even gone hunting them yet. They're outside the stakes as well. I can hear them all the way round.", "from": "new"}
+{"id": "B20_stakes.3.3", "in": "B20_stakes", "seq": 3, "who": "john", "when": "o_boar=wait", "text": "We were still getting ready to hunt these. They're outside the stakes as well. I can hear them all the way round.", "from": "new"}
 {"id": "B20_stakes.3.2", "in": "B20_stakes", "seq": 3, "who": "john", "when": "always", "text": "They're outside the stakes as well. I can hear them all the way round.", "from": "new"}
 {"id": "B20_stakes.4", "in": "B20_stakes", "seq": 4, "who": "elizabeth", "when": "always", "text": "Leave the stakes. Come and stand here by me, both of you.", "from": "new"}
 {"id": "B20_stakes.5", "in": "B20_stakes", "seq": 5, "who": "telling", "when": "always", "text": "The three of you stand with your backs against the stakes that are up. The boar stop at the edge of what you can see, and they stay there.", "from": "new"}
-{"id": "B20_trunk.1", "in": "B20_trunk", "seq": 1, "who": "telling", "when": "always", "text": "You're at the near trunk line with John and Edith, tying up cut wood to carry home. The fog comes down while you're doing it.", "from": "new"}
+{"id": "B20_trunk.1", "in": "B20_trunk", "seq": 1, "who": "telling", "when": "always", "text": "You're at the trunk line with John and Edith, tying up cut wood to carry home. The fog comes down while you're doing it.", "from": "new"}
 {"id": "B20_trunk.2", "in": "B20_trunk", "seq": 2, "who": "telling", "when": "always", "text": "Boar come out of it between the stacks. There are more behind you.", "from": "new"}
 {"id": "B20_trunk.3", "in": "B20_trunk", "seq": 3, "who": "john", "when": "!rack_bare", "text": "It's our racks the boar are after. I could smell the meat myself, all the way out here.", "from": "path"}
 {"id": "B20_trunk.3.2", "in": "B20_trunk", "seq": 3, "who": "john", "when": "always", "text": "It's our pot the boar are after. I could smell the stew myself, all the way out here.", "from": "path"}
