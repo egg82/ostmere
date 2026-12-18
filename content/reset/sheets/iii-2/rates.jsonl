@@ -8,7 +8,7 @@
 {"id": "r_crate_broken", "when": "seen:B29 & !met", "what": "clay more that the pipe took, packed round its joints at the lighting, because the glazed collars for them broke on the last hill", "amount": 120, "source": "math/act-3.md III-2: 120 clay. B29 takes it. That it goes on the joints is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_forge_hand", "when": "done:forge", "what": "people who work at the forge and nowhere else: Martin, who leads no other crew now", "amount": 1, "source": "path III-2 (ruling r1-84)"}
 {"id": "r_iron_rate", "when": "seen:B29", "what": "iron made in a hand-hour at the forge", "amount": 3, "source": "math/act-3.md, Units"}
-{"id": "r_iron_ore", "when": "seen:B29", "what": "ore that each iron takes", "amount": -2, "source": "math/act-3.md, Units"}
+{"id": "r_iron_ore", "when": "seen:B29", "what": "ore that each iron takes", "amount": -4, "source": "math/act-3.md III-3: 4 ore an iron, in place of the Units' 2, because at 2 ore never binds"}
 {"id": "r_iron_charcoal", "when": "seen:B29", "what": "charcoal that each iron takes", "amount": -2, "source": "math/act-3.md, Units"}
 {"id": "r_craft_lift", "when": "seen:B29", "what": "levels Crafting can rise past its last top, with a forge in the town", "amount": 3, "source": "path III-2: Crafting's top lifts. 3 as ii-4's r_wood_top; proposed by the sheet writer, worked out by nobody"}
 {"id": "r_smith_top", "when": "done:practice_smith", "what": "levels Smithing can rise past its first top", "amount": 3, "source": "as iii-1's r_mine_top; proposed by the sheet writer, worked out by nobody"}
