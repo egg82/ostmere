@@ -63,7 +63,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
 - A scene waits while somebody who speaks in the version that would play is out on a job. (`sheets.py play` finishes every job by the next visit, so it never meets this.)
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
-  with `"all"` for an emptied store. A number takes only what the store has. An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
+  with `"all"` for an emptied store or `"half"` for half of one, and `leaves` for the least that is always left. A number takes only what the store has.
+  An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
   scene undoes, which start again from nothing, with nobody sent.
 - `light` is how the scene looks: `night`, `morning`, `day` or `dusk`. It follows the story, not the player's clock.
 - `who` is everyone there. Nobody else may speak in it. While a scene plays, the people in it are where its `picture` puts them, and

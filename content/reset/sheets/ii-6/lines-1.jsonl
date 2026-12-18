@@ -18,7 +18,6 @@
 {"id": "o_ward_gate.1", "in": "o_ward=gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ward=gate", "from": "new"}
 {"id": "btn_ward_gate", "in": "card:btn_ward_gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ward_gate", "from": "new"}
 {"id": "card_ward_gate", "in": "card:card_ward_gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ward_gate", "from": "new"}
-{"id": "card_ward_grey", "in": "card:card_ward_grey", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ward_grey", "from": "new"}
 {"id": "o_ward_walk.1", "in": "o_ward=walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO reply o_ward=walk", "from": "new"}
 {"id": "btn_ward_walk", "in": "card:btn_ward_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_ward_walk", "from": "new"}
 {"id": "card_ward_walk", "in": "card:card_ward_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ward_walk", "from": "new"}
@@ -203,8 +202,6 @@
 {"id": "load_house_2.1", "in": "load_house@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO load_house stage 2", "from": "new"}
 {"id": "load_house_3.1", "in": "load_house@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO load_house stage 3", "from": "new"}
 {"id": "load_house_4.1", "in": "load_house@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO load_house stage 4", "from": "new"}
-{"id": "load_house_5.1", "in": "load_house@5", "seq": 1, "who": "telling", "when": "always", "text": "TODO load_house stage 5", "from": "new"}
-{"id": "load_house_6.1", "in": "load_house@6", "seq": 1, "who": "telling", "when": "always", "text": "TODO load_house stage 6", "from": "new"}
 {"id": "built_load_house", "in": "built:load_house", "seq": 1, "who": "telling", "when": "always", "text": "TODO built load_house", "from": "new"}
 {"id": "card_hunt_rut", "in": "card:hunt_rut", "seq": 1, "who": "telling", "when": "always", "text": "TODO label hunt_rut", "from": "new"}
 {"id": "card_hunt_rut.2", "in": "card:hunt_rut", "seq": 2, "who": "telling", "when": "always", "text": "TODO text hunt_rut", "from": "new"}
@@ -227,7 +224,6 @@
 {"id": "larder_after.1", "in": "larder_after", "seq": 1, "who": "telling", "when": "always", "text": "TODO larder_after", "from": "new"}
 {"id": "Y11.1", "in": "Y11", "seq": 1, "who": "telling", "when": "always", "text": "TODO Y11", "from": "new"}
 {"id": "hair_in.1", "in": "hair_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO hair_in", "from": "new"}
-{"id": "up_hunter.1", "in": "up_hunter", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_hunter", "from": "new"}
 {"id": "up_alone.1", "in": "up_alone", "seq": 1, "who": "telling", "when": "always", "text": "TODO up_alone", "from": "new"}
 {"id": "pelts_in.1", "in": "pelts_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO pelts_in", "from": "new"}
 {"id": "X1.1", "in": "X1", "seq": 1, "who": "telling", "when": "always", "text": "TODO X1", "from": "new"}
@@ -241,5 +237,6 @@
 {"id": "bulls.1", "in": "bulls", "seq": 1, "who": "telling", "when": "always", "text": "TODO bulls", "from": "new"}
 {"id": "first_iron.1", "in": "first_iron", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_iron", "from": "new"}
 {"id": "caps_sack.1", "in": "caps_sack", "seq": 1, "who": "telling", "when": "always", "text": "TODO caps_sack", "from": "new"}
-{"id": "house_ready.1", "in": "house_ready", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_ready", "from": "new"}
 {"id": "B24.1", "in": "B24", "seq": 1, "who": "telling", "when": "always", "text": "TODO B24", "from": "new"}
+{"id": "cart_size.1001", "in": "screen", "seq": 1001, "who": "telling", "when": "seen:Y8", "text": "TODO cart size, big", "from": "new", "silent": true}
+{"id": "cart_size.1002", "in": "screen", "seq": 1002, "who": "telling", "when": "seen:Y8", "text": "TODO cart size, small", "from": "new", "silent": true}
