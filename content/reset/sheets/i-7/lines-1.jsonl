@@ -5,7 +5,7 @@
 {"id": "T10.5", "in": "T10", "seq": 5, "who": "john", "when": "john_is=town & seen:T2 & !o_deer", "text": "The deer are still on the wet grass. I've been down to count them. If we want to hunt them it has to be before the fog, because they won't be here after it.", "from": "new", "silent": true}
 {"id": "T10.6", "in": "T10", "seq": 6, "who": "mary", "when": "always", "text": "People will be going a long way down that road, and they'll have to eat when they get there. I can make a kitchen of my end of the hall, but it'll only do one thing well. Would you think about which?", "from": "new"}
 {"id": "card_sign.1", "in": "card:sign", "seq": 1, "who": "telling", "when": "always", "text": "The Still is coming back", "from": "new"}
-{"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Before the week is out, and three days at most. The fog will come in and sit.", "from": "new"}
+{"id": "card_sign.2", "in": "card:sign", "seq": 2, "who": "telling", "when": "always", "text": "Three days at most, and then the fog will come in and sit.", "from": "new"}
 {"id": "card_sign.3", "in": "card:sign", "seq": 3, "who": "telling", "when": "always", "text": "In fog, wood dries at half the pace, and nobody can see the pack coming.", "from": "new"}
 {"id": "card_cooking_top.1", "in": "card:cooking_top", "seq": 1, "who": "telling", "when": "always", "text": "Cooking can go {n} levels higher than before.", "from": "new", "fills": {"n": {"from": "r_cooking_top", "example": "3"}}}
 {"id": "card_kitchen", "in": "card:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "Pick how the kitchen cooks from now on. You can only pick once.", "from": "path"}
@@ -170,7 +170,7 @@
 {"id": "B17.5.2", "in": "B17", "seq": 5, "who": "telling", "when": "always", "text": "Anne puts her spoon down. She takes the lamp off the gatepost and goes out along the road with it. Richard gets his coat and goes with her.", "from": "new"}
 {"id": "B17.6", "in": "B17", "seq": 6, "who": "telling", "when": "always", "text": "Mary puts a cloth over Robert's bowl and moves it next to the fire. Thomasina takes Ivo to bed. After a long time Richard comes back by himself.", "from": "new"}
 {"id": "B17.7", "in": "B17", "seq": 7, "who": "richard", "when": "road_way=robert", "text": "Did anybody else go over the bridge tonight? Whose prints would those be, on the other side?", "from": "new"}
-{"id": "B17.7.2", "in": "B17", "seq": 7, "who": "richard", "when": "always", "text": "Did anybody else go out to the end of the road tonight? Whose prints would those be, on both sides of the road?", "from": "new"}
+{"id": "B17.7.2", "in": "B17", "seq": 7, "who": "richard", "when": "always", "text": "Did anybody else go out to the end of the road tonight? Whose prints would those be, on both sides?", "from": "new"}
 {"id": "B17.7.3", "in": "B17", "seq": 8, "who": "telling", "when": "road_way=robert", "text": "He has seen wolf prints, on either side of the last stump.", "from": "new"}
 {"id": "B17.7.4", "in": "B17", "seq": 8, "who": "telling", "when": "always", "text": "He has seen wolf prints, where the wolves' paths cross the road.", "from": "new"}
 {"id": "B17.8", "in": "B17", "seq": 9, "who": "thomasina", "when": "always", "text": "Where's Anne?", "from": "new"}

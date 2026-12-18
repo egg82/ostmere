@@ -152,7 +152,7 @@
 {"id": "cart_home.1", "in": "cart_home", "seq": 1, "who": "telling", "when": "o_cart=yes & o_fork=back", "text": "The cart is inside the gate with one wheel off, and Robert is looking at the axle.", "from": "new"}
 {"id": "cart_home.1.2", "in": "cart_home", "seq": 1, "who": "telling", "when": "o_cart=yes", "text": "The cart is inside the gate with the rope still round its axle. Robert takes one of the wheels off to look at it.", "from": "new"}
 {"id": "cart_home.1.3", "in": "cart_home", "seq": 1, "who": "telling", "when": "always", "text": "Richard brings the cart in by himself at dusk. He met nobody. John has been standing at the gate since noon.", "from": "new"}
-{"id": "cart_home.2", "in": "cart_home", "seq": 2, "who": "lucy", "when": "o_cart=yes & o_fork=back", "text": "The road crew have had it since noon. John, go in and eat something.", "from": "new"}
+{"id": "cart_home.2", "in": "cart_home", "seq": 2, "who": "lucy", "when": "o_cart=yes & o_fork=back", "text": "The road crew's had it since noon. John, go in and eat something.", "from": "new"}
 {"id": "cart_home.2.2", "in": "cart_home", "seq": 2, "who": "lucy", "when": "o_cart=yes & o_fork=on", "text": "I said half a day, and it's dark. Your bowls are by the fire, both of you.", "from": "new"}
 {"id": "cart_home.2.3", "in": "cart_home", "seq": 2, "who": "lucy", "when": "o_cart=yes", "text": "Your bowls are by the fire, both of you. The cart goes out with the crew at first light.", "from": "new"}
 {"id": "cart_home.2.4", "in": "cart_home", "seq": 2, "who": "john", "when": "always", "text": "Was there anybody on the road?", "from": "path"}
