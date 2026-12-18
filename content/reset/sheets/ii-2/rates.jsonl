@@ -14,7 +14,6 @@
 {"id": "r_cache_food", "when": "done:ring_cache", "what": "smoked strips a cart crew that has lost its load can eat from the cache", "amount": 24, "source": "path II-2"}
 {"id": "r_cache_post", "when": "done:ring_cache", "what": "days sooner the post's first stage stands", "amount": 0, "source": "Ruled: the cache buys reach and nothing else"}
 {"id": "r_book_evening", "when": "o_book=give & !days:o_book>=1", "what": "hand-hours of rope Edward doesn't make, once", "amount": 4, "source": "path II-2: his whole evening. 4 is proposed by the sheet writer, worked out by nobody"}
-{"id": "r_book_made", "when": "(o_book_3=no | o_book_3=left) & o_book=no", "what": "cord the book costs to give once it lies finished on the shelf, in place of 12", "amount": 0, "source": "path II-2: its cord is already spent (gap 10)"}
 {"id": "r_stone_late", "when": "stone_way=true & !days:o_stone>=4", "what": "hours late the first crew starts each morning", "amount": 1, "source": "path II-2: four mornings"}
 {"id": "r_stone_mary", "when": "stone_way=left", "what": "hours late the first crew starts each morning, because Mary has fetched the things in", "amount": 0, "source": "path II-2"}
 {"id": "r_boar_thin", "when": "boar_went=scattered", "what": "percent the post's first stage takes off the hunt's odds, in place of 15", "amount": 0, "source": "Ruled that A39 thins the sounder; what that is worth is proposed by the sheet writer, worked out by nobody (gap 6)"}

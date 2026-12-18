@@ -61,6 +61,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "odds known from nowhere": (lambda s: s["play"][0].update(odds_known="seen:K99"), "no seen called 'K99'"),
     "left out for nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": [], "leaves_out": [
         {"person": "lucy", "when": "seen:K99"}]}), "no seen called 'K99'"),
+    "waits on nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": ["lucy"], "waits": "seen:K99"}),
+                         "no seen called 'K99'"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
 
@@ -313,3 +315,34 @@ def test_a_state_that_hushes_stops_the_towns_daily_talk() -> None:
     assert all(f"{x} speaks." in spoken_now for x in ("return 1", "return 3", "journal 900", "screen 900"))
     assert "return 3 speaks." in hushed
     assert not any(f"{x} speaks." in hushed for x in ("return 1", "chatter 900", "nag 900", "journal 900", "screen 900"))
+
+
+JOB = ALL[0]
+"""A real card, so it has its label."""
+
+
+def test_a_job_that_waits_goes_only_when_somebody_is_sent_or_the_wait_ends() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    job = {**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,
+           "who": {"slots": 1, "from": ["lucy", "player"], "if_empty": ["lucy"], "waits": "!seen:K1"}}
+    sheet.records["play"] = [job]
+    sent, left = Run(), Run()
+    play(left, [JOB], sheets=[sheet])
+    assert left.value("done", JOB) is False
+    table = Table([sheet], sent)
+    table.send(JOB, ["player"])
+    table.visit([JOB])
+    assert sent.value("done", JOB) and sent.sent[JOB] == ["player"]
+    left.seen.append("K1")
+    play(left, [JOB], sheets=[sheet])
+    assert left.value("done", JOB) and left.sent[JOB] == ["lucy"]
+
+
+def test_a_reopened_job_has_nobody_sent() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,
+                              "who": {"slots": 1, "from": ["lucy"], "if_empty": ["lucy"]}}]
+    sheet.records["beats"] = [{**sheet["beats"][0], "when": f"done:{JOB}", "lands": "visit", "reopens": [{"when": "always", "card": JOB}]}]
+    run = Run()
+    play(run, [JOB], sheets=[sheet])
+    assert run.value("done", JOB) is False and JOB not in run.sent

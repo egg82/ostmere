@@ -78,6 +78,8 @@ class Table(Page):
         """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours."""
         rank = {c: n for n, c in enumerate(order)}
         for card in sorted((c for c in self.cards() if c["id"] in rank), key=lambda c: rank[c["id"]]):
+            if self.waits(card):
+                continue
             if card["stages"] is None:
                 if hours >= card["work_hh"]:
                     hours -= card["work_hh"]
@@ -91,6 +93,11 @@ class Table(Page):
                 if not self.run.effort[card["id"]]:
                     self.run.owed.pop(card["id"], None)
                     self.finish(card, self.run.stages.get(card["id"], 0) + 1)
+
+    def waits(self, card: Record) -> bool:
+        """Nobody goes on this job until the player sends somebody, for as long as its `waits` holds."""
+        party: Record = {} if isinstance(card["who"], str) else card["who"]
+        return "waits" in party and card["id"] not in self.run.sent and holds(party["waits"], self.run)
 
     def finish(self, card: Record, stage: int) -> None:
         self.run.stages[card["id"]] = stage
@@ -199,6 +206,7 @@ class Table(Page):
             for card in beat.get("reopens", []):
                 if holds(card["when"], self.run):
                     self.run.stages[card["card"]] = 0
+                    self.run.sent.pop(card["card"], None)
 
     def talk(self) -> None:
         if self.hushed():

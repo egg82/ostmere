@@ -12,7 +12,7 @@
 8. Ruled. The kill is lost on every answer, so what the hunt's odds buy is boar_gone: a boar brought down, or a won told fight, and they stop coming to the post.
    OWED BY II-3: where boar_gone isn't true, the boar come to the post once more and root up 20 stakes, unless seen:grown, which has already cost that (20 is the most they ever cost).
 9. Combat's practice card can't offer its second pupil, because Davy isn't declared until II-3. FORMAT: none needed; the card says somebody else can learn it later, and II-3 makes it a question.
-10. o_book's change in II-1 still asks 12 cord after the third no, when the book is already sewn. r_book_made makes it nothing. The build must read the rate.
+10. Done: after the third no the book is sewn (book_sewn, declared in II-1), and o_book's change then costs nothing.
 11. Who is nearest: John and Elizabeth at the stakes, John and Edith at the near trunk line. Fixed, so a hurt that follows can't change who was there. Martin is in the fog only if he was picked.
 12. A post site's grey lines. The elk's says what the town did with it, so the player can tell why it's closed. The patch's says nobody has looked there yet.
 13. The reader finishes a card without anybody sent if too few can go. The build must not: two people is the least for a load, and a load waits for them.

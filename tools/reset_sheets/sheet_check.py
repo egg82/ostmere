@@ -153,6 +153,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"card {card['id']}: {w}" for w in names.wrong(card.get("odds_known", "always")))
         if not isinstance(card["who"], str):
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
+            yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
         for o in card.get("outcomes", []):
