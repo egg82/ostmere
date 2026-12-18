@@ -61,7 +61,10 @@
    Ruled: leave it.
 25. player_times says how often the player has been sent, and nothing says when. Alice's settled line ("You haven't sat down in a week.") needs to know it was lately.
    Proposed: left out. Her other line plays when player_times is 0. Ulric's two play by the counts; John's count is left out of them, because no state keeps it.
+   Ruled (design session 17): as proposed.
 26. John's settled line says the footprints go "past the second lamp", and it is asked for while that lamp isn't up yet.
    Proposed: "There are footprints going into another gallery down there", and the rest as it was.
+   Ruled (design session 17): as proposed. The path is changed to match.
 27. Richard is to hold the gate while Davy is on the road, but with the yard lit he is at the lift head every night.
    Proposed: Richard asks for the gate when the yard is dark, and Edith has it when the yard is lit.
+   Ruled (design session 17): as proposed.

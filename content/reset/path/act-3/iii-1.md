@@ -103,8 +103,8 @@
     with him tonight so he stays in that bed, and it's you." (If he has been sent before, she says "not again yet";
     GB11.) If Davy can't go, Oliver turns up at
     the cage with his coat on, or Baldwin does, with his question (GA4).
-    *If the walk itself isn't begun* for a week of visits, John says: "There are footprints going into that gallery past
-    the second lamp, and none coming out. I'd like to know why before they fade." (GA3).
+    *If the walk itself isn't begun* for a week of visits, John says: "There are footprints going into another gallery
+    down there, and none coming out. I'd like to know why before they fade." (GA3).
     When the keepers turn on the companions, the player picks:
     *stand between them* (take the lamp to the front; the keepers step round the player; the party backs out behind; John
     is hurt, the second walker comes out whole, the far gallery stays unseen) or *push for the far gallery* (odds shown;
