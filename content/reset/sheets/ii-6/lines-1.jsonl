@@ -215,7 +215,7 @@
 {"id": "built_cat_alone", "in": "built:cat_alone", "seq": 1, "who": "telling", "when": "cat_hair", "text": "You've killed one of the cats, by yourself.", "from": "new"}
 {"id": "built_cat_alone.1.2", "in": "built:cat_alone", "seq": 1, "who": "telling", "when": "always", "text": "You went out after a cat by yourself, and it got away from you.", "from": "new"}
 {"id": "card_larder_ward", "in": "card:larder_ward", "seq": 1, "who": "telling", "when": "always", "text": "Lay the mourner-ward on the larder door", "from": "new"}
-{"id": "card_larder_ward.2", "in": "card:larder_ward", "seq": 2, "who": "telling", "when": "always", "text": "Lay the cat's hair along the doorway, and put heat into it. It takes about {n} hours, and it lasts a season. After that it needs new hair.", "from": "new", "fills": {"n": {"from": "larder_ward's hand-hours", "example": "six"}}}
+{"id": "card_larder_ward.2", "in": "card:larder_ward", "seq": 2, "who": "telling", "when": "always", "text": "Lay the cat's hair along the doorstep, and put heat into it. A step holds it, so it needs no ash. It takes about {n} hours, and it lasts a season. After that it needs new hair.", "from": "new", "fills": {"n": {"from": "larder_ward's hand-hours", "example": "six"}}}
 {"id": "larder_ward_1.1", "in": "larder_ward@1", "seq": 1, "who": "telling", "when": "always", "text": "The larder has a roof again. You lay the grey hair along the doorstep and put heat into it, until every hair lies flat.", "from": "new"}
 {"id": "larder_ward_1.2", "in": "larder_ward@1", "seq": 2, "who": "telling", "when": "always", "text": "Mary looks at the step for a while. Then she walks over it with a crock on her hip, and starts filling the shelves.", "from": "new"}
 {"id": "built_larder_ward", "in": "built:larder_ward", "seq": 1, "who": "telling", "when": "always", "text": "The larder has a roof again, and a mourner-ward on its door.", "from": "new"}
@@ -307,7 +307,7 @@
 {"id": "bar_tied.3", "in": "bar_tied", "seq": 3, "who": "martin", "when": "martin_is!=hurt", "text": "How long did it hold?", "from": "new", "silent": true}
 {"id": "bar_tied.4", "in": "bar_tied", "seq": 4, "who": "edward", "when": "martin_is!=hurt", "text": "He's still there, for all I know.", "from": "new", "silent": true}
 {"id": "bar_tied.5", "in": "bar_tied", "seq": 5, "who": "telling", "when": "always", "text": "You take hold of the bar in both hands and pull. It doesn't move.", "from": "new"}
-{"id": "bar_tied.6", "in": "bar_tied", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "That's four times round and two knots. Mary lights the lamp in there at dusk, so she'll have to undo it.", "from": "new"}
+{"id": "bar_tied.6", "in": "bar_tied", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "Mary lights the lamp in there at dusk, so she'll have to undo it.", "from": "new"}
 {"id": "bar_tied.6.2", "in": "bar_tied", "seq": 6, "who": "edward", "when": "always", "text": "Mary lights the lamp in there at dusk. I'll have to show her how it comes undone.", "from": "new"}
 {"id": "bar_tied.7", "in": "bar_tied", "seq": 7, "who": "edward", "when": "martin_is!=hurt", "text": "I'll show her. Then I'll come back and do it up again.", "from": "new", "silent": true}
 {"id": "bar_tied.8", "in": "bar_tied", "seq": 8, "who": "telling", "when": "always", "text": "Edward takes hold of the bar and pulls himself up off his knees by it.", "from": "new"}
@@ -379,8 +379,8 @@
 {"id": "pelts_in.1", "in": "pelts_in", "seq": 1, "who": "telling", "when": "hair_two", "text": "Baldwin and Nest have come in with six grey pelts between them. Edith has the first one across her knee already, and she's combing it into a bowl.", "from": "new"}
 {"id": "pelts_in.1.2", "in": "pelts_in", "seq": 1, "who": "telling", "when": "always", "text": "Baldwin and Nest have come in with four grey pelts between them. Edith has the first one across her knee already, and she's combing it into a bowl.", "from": "new"}
 {"id": "pelts_in.2", "in": "pelts_in", "seq": 2, "who": "lucy", "when": "always", "text": "Where did those come from?", "from": "new"}
-{"id": "pelts_in.3", "in": "pelts_in", "seq": 3, "who": "baldwin", "when": "hair_two", "text": "Over the ridge. Two packs came at us, one before the frost and one after it. We got three out of each.", "from": "new"}
-{"id": "pelts_in.3.2", "in": "pelts_in", "seq": 3, "who": "baldwin", "when": "always", "text": "Over the ridge. Two packs came at us, one before the frost and one after it. We got two out of each.", "from": "new"}
+{"id": "pelts_in.3", "in": "pelts_in", "seq": 3, "who": "baldwin", "when": "hair_two", "text": "Over the ridge. Two packs came at us, one on the way out and one on the way home. We got three out of each.", "from": "new"}
+{"id": "pelts_in.3.2", "in": "pelts_in", "seq": 3, "who": "baldwin", "when": "always", "text": "Over the ridge. Two packs came at us, one on the way out and one on the way home. We got two out of each.", "from": "new"}
 {"id": "pelts_in.4", "in": "pelts_in", "seq": 4, "who": "nest", "when": "always", "text": "None of these is burned. I thought Edith would want to comb them.", "from": "new"}
 {"id": "pelts_in.5", "in": "pelts_in", "seq": 5, "who": "telling", "when": "always", "text": "You rub some pale ash along the rail with your thumb, and lay a few of the hairs on it. Then you put a little heat into them.", "from": "new"}
 {"id": "pelts_in.6", "in": "pelts_in", "seq": 6, "who": "telling", "when": "always", "text": "The pelts are hanging over the same rail. They slide back along it, away from your hand, and the last one falls off the end.", "from": "new"}

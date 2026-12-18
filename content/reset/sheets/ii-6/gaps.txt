@@ -30,8 +30,14 @@
 28. A player hurt alone at the hunt is off their feet for two days, and nothing new can play while they are.
    Ruled: stands. They chose to go alone, the daily lines carry it, and one of them is somebody sitting by the bed.
 29. Why was a lamp alight in the larder? Written: Mary has left one lit there every night since the bar was found off (bar_tied, larder_after). Nobody is blamed.
+   Ruled: yes, as written.
 30. How does the town learn what a wolf-ward does? Written in pelts_in: the player lays a few hairs on pale ash, and the pelts slide back from it. New, not in the path.
+   Ruled: yes, as written.
 31. The cat's hair on the larder is laid with heat and no ash, and nobody is shown testing it. Proposed: the card's word is enough.
+   Ruled: yes. The larder_ward card says why it needs no ash.
 32. Who brought in the farther packs' pelts? Written: two packs came at Baldwin and Nest over the ridge, and they killed two or three out of each.
+   Ruled: yes: one on the way out and one on the way home.
 33. A settled line needs Martin for o_larder=left. If he's in bed, the telling says that Richard nailed the door.
+   Ruled: yes.
 34. ii-5's cut_caps and caps_known are about fresh caps. In the Clear they are dried, so Edith soaks them first. Proposed: those lines stand.
+   Ruled: those lines stand.
