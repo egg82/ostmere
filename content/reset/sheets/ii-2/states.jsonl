@@ -48,3 +48,4 @@
 {"id": "kept_deaths", "kind": "count", "about": "How many times the player has died and woken. The Wall shows it.", "read_later": ["ii-3"]}
 {"id": "coat_sewn", "kind": "flag", "about": "Alice has sewn up the player's torn coat, so it no longer lies on the flat stone."}
 {"id": "combat_given", "kind": "flag", "about": "Somebody else has the lesson in fighting, so the player's practice card goes. II-3's question about it sets this.", "read_later": ["ii-3"]}
+{"id": "post_done", "kind": "flag", "about": "The Ashwood post has its roof and its store. II-4 sets it, on the day the post stands.", "read_later": ["ii-3", "ii-4", "ii-5"]}
