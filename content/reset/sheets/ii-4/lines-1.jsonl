@@ -143,7 +143,8 @@
 {"id": "fall_after.9.3", "in": "fall_after", "seq": 9, "who": "richard", "when": "o_nest=shore & nest_way=empty & !done:shore_hall", "text": "Would the props have held it, Nest?", "from": "new", "silent": true}
 {"id": "fall_after.10", "in": "fall_after", "seq": 10, "who": "nest", "when": "o_nest=shore & nest_way=empty & !done:shore_hall", "text": "For an hour.", "from": "new", "silent": true}
 {"id": "fall_after.11", "in": "fall_after", "seq": 11, "who": "richard", "when": "always", "text": "What do you want to see there when it goes back up?", "from": "new"}
-{"id": "salvage.1", "in": "salvage", "seq": 1, "who": "telling", "when": "always", "text": "Mary and Nest are on their knees on either side of what was the roof. They're sorting it into two heaps.", "from": "new"}
+{"id": "salvage.1", "in": "salvage", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "Nest hasn't gone back out to the post. She and Mary are on their knees on either side of what was the roof, sorting it into two heaps.", "from": "new"}
+{"id": "salvage.1.2", "in": "salvage", "seq": 1, "who": "telling", "when": "always", "text": "Mary and Nest are on their knees on either side of what was the roof. They're sorting it into two heaps.", "from": "new"}
 {"id": "salvage.2", "in": "salvage", "seq": 2, "who": "nest", "when": "nest_way=shore", "text": "This one's sound. Put it with the others, that's {s}.", "from": "new", "fills": {"s": {"from": "what shore_hall pays, in long poles", "example": "fourteen"}}}
 {"id": "salvage.2.2", "in": "salvage", "seq": 2, "who": "nest", "when": "always", "text": "Split. This one's split as well. They can all go for the fire.", "from": "new"}
 {"id": "salvage.3", "in": "salvage", "seq": 3, "who": "mary", "when": "always", "text": "Would you take that end?", "from": "new"}
@@ -218,7 +219,8 @@
 {"id": "flux_after.3.3", "in": "flux_after", "seq": 3, "who": "lucy", "when": "flux_way=hand", "text": "We've not burned any charwood on it at all. That's all gone to the huts.", "from": "new"}
 {"id": "flux_after.3.4", "in": "flux_after", "seq": 3, "who": "lucy", "when": "done:filter_bed", "text": "I've put the charcoal down on the list, to be changed next Drift.", "from": "new"}
 {"id": "flux_after.3.5", "in": "flux_after", "seq": 3, "who": "lucy", "when": "always", "text": "It's on the list. I'll see who I can move.", "from": "new"}
-{"id": "mixed_table.1", "in": "mixed_table", "seq": 1, "who": "telling", "when": "always", "text": "Supper is round the one fire again. Edward is next to Ambrose, and Ivo has gone to sleep against Nest.", "from": "new"}
+{"id": "mixed_table.1", "in": "mixed_table", "seq": 1, "who": "telling", "when": "baldwin_is=post", "text": "Supper is round the one fire again. Edward is next to Ambrose. Nest is in from the post for the night, and Ivo has gone to sleep against her.", "from": "new"}
+{"id": "mixed_table.1.2", "in": "mixed_table", "seq": 1, "who": "telling", "when": "always", "text": "Supper is round the one fire again. Edward is next to Ambrose, and Ivo has gone to sleep against Nest.", "from": "new"}
 {"id": "mixed_table.2", "in": "mixed_table", "seq": 2, "who": "alice", "when": "always", "text": "Do you think this wind's going to drop, Ambrose?", "from": "new"}
 {"id": "mixed_table.3", "in": "mixed_table", "seq": 3, "who": "ambrose", "when": "always", "text": "We'll see.", "from": "new"}
 {"id": "mixed_table.4", "in": "mixed_table", "seq": 4, "who": "edward", "when": "always", "text": "He means no.", "from": "new"}
@@ -239,7 +241,8 @@
 {"id": "hall_back.1.3", "in": "hall_back", "seq": 1, "who": "telling", "when": "always", "text": "The hall has a roof again. There are beds up under it, and a ladder to get to them.", "from": "new"}
 {"id": "hall_back.2", "in": "hall_back", "seq": 2, "who": "richard", "when": "always", "text": "Will it do, Nest?", "from": "new"}
 {"id": "hall_back.3", "in": "hall_back", "seq": 3, "who": "nest", "when": "always", "text": "It looks sound from the floor, and so did the last one. I'll walk it myself before I sleep under it. A thatcher would.", "from": "path"}
-{"id": "hall_back.4", "in": "hall_back", "seq": 4, "who": "telling", "when": "always", "text": "She goes up, and walks from one end to the other and back. Then she comes down and fetches her blanket.", "from": "new"}
+{"id": "hall_back.4", "in": "hall_back", "seq": 4, "who": "telling", "when": "baldwin_is=post", "text": "She has come in from the post for this. She goes up, and walks from one end to the other and back. Then she comes down and puts the ladder away.", "from": "new"}
+{"id": "hall_back.4.2", "in": "hall_back", "seq": 4, "who": "telling", "when": "always", "text": "She goes up, and walks from one end to the other and back. Then she comes down and fetches her blanket.", "from": "new"}
 {"id": "hall_back.5", "in": "hall_back", "seq": 5, "who": "telling", "when": "hall_kind=loft", "text": "At supper the first fire sit down at the hearth end. The people who came later sit by the ladder.", "from": "new"}
 {"id": "hall_back.5.2", "in": "hall_back", "seq": 5, "who": "telling", "when": "always", "text": "At supper the first fire sit down at the hearth end. The people who came later sit by the door.", "from": "new"}
 {"id": "hall_back.6", "in": "hall_back", "seq": 6, "who": "mary", "when": "always", "text": "They've all gone back to their old ends.", "from": "new"}

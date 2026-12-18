@@ -1,10 +1,16 @@
-1. Not run yet: `check` and both plays. There are no lines, people, scene or screen records. Every wait between beats is worked out on paper only.
+1. The second half (post_stands prints pin B22 john_reads up_run, o_burners, o_first_run, post_roof, first_cart_me, first_cart, drag_fetch) holds TODO lines. Nothing about it has been read.
 2. The plain roof isn't here. o_hall is never left in this stretch, and the path's "left until the Drift ends" falls at II-5's season turn. Proposed: II-5 puts up the plain roof.
-3. FORMAT: a card's `inputs` can't change with a state. Shoring saves 14 poles of the rebuild, so r_shore_saved says it and the card still lists them all. Smallest change: `inputs` may be a list of {"when", "inputs"}.
-4. FORMAT: a beat's `sets` has no `when`. The line in `fall` that plays on nest_way=leave must carry the sets itself: oliver_is and ulric_is hurt, oliver_cant and ulric_cant true.
-5. The path lets Marian's terms change at a season's turn. o_burners has no change here. Proposed: II-5 offers it.
-6. The first cart's two drivers are fixed by who is hurt, so the player picks whether to send, not whom. Proposed: keep it.
-7. The path's post that runs dry before any cart goes (GA10) has no beat. Proposed: none in this stretch, because the cart always goes a day after the question.
-8. No burning happens in this stretch. A names_way that isn't cut is asked again at the next one, in a later sheet.
-9. Emptying and then shoring, or the other way, is allowed and both costs stay spent. The second card's text must say that the props come out, or that the stores go back in.
-10. The told fight's odds are ii-2's, 50 in 100. Cord and hours for the hall, and the hours for the filter, are proposed by the sheet writer, worked out by nobody.
+3. Shoring saves fourteen poles, so the shored hall takes 10 or 2. A stage's input can't differ from the next stage's, so the list says 2.5 or 0.5 a stage. The build must round so that the total is 10 or 2, or the format needs inputs by stage.
+4. `fall` sets the hurts on one of its leave lines, because a beat's `sets` has no `when`. Ruled right as it is.
+5. Marian's terms can't change here. Proposed: II-5 offers it. Ruled.
+6. The first cart's two drivers are fixed by who is hurt, so the player picks whether to send, not whom. Ruled.
+7. The post that runs dry before any cart goes (GA10) has no beat in this stretch. Ruled.
+8. No burning happens in this stretch. A names_way that isn't cut is asked again at the next one, in a later sheet. Ruled.
+9. Emptying and then shoring, or the other way, is allowed and both costs stay spent. The cards say what goes in or out again.
+10. The told fight's odds are ii-2's, 50 in 100. Cord and hours for the hall, and the hours for the filter, are proposed by the sheet writer, worked out by nobody. Ruled to stand.
+11. New and not in the path: cord_down, a short dusk scene on the last evening of the Still. Without it some runs had a visit with nothing in it.
+12. On "leave it" Mary, Edward and Alice move to the huts on the quiet day, with nobody saying why, and the people by the door stay. The path only says that the first fire slept in huts. Joan, Anne, Martin, Walter and Edith aren't placed by any line that night.
+13. If the walkers live at the post, Nest is in town from nest_asks to hall_back by what the lines say, while people.jsonl (ii-3) still draws her at the post. The build should draw her in town while hall_down.
+14. up_list_martin (ii-3) plays in the hall after the hall is down. See leftovers.
+15. up_oliver comes five days after the fall, and the three plays ended before that. It will usually play in II-5.
+16. The flux is cured outright by the player's hand here, as by boiling. The path calls it a third cure and gives no sick count for it.
