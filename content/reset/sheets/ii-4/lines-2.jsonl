@@ -19,7 +19,7 @@
 {"id": "post_stands.10.2", "in": "post_stands", "seq": 10, "who": "marian", "when": "left_patch", "text": "You left me a heap of stones. I've stood the wood on it. What would you want for the heap?", "from": "path"}
 {"id": "post_stands.10.3", "in": "post_stands", "seq": 10, "who": "marian", "when": "left_road", "text": "There are stakes of yours still standing by the old road. I'd fetch them in before they go soft.", "from": "new"}
 {"id": "post_stands.10.4", "in": "post_stands", "seq": 10, "who": "marian", "when": "left_elk", "text": "There are stakes of yours still standing where that elk went. I'd fetch them in before they go soft.", "from": "new", "silent": true}
-{"id": "post_stands.11", "in": "post_stands", "seq": 11, "who": "nicholas", "when": "o_first_cart=yes", "text": "They said at your gate that you're bringing the first cart! Will there be onions on it!", "from": "new"}
+{"id": "post_stands.11", "in": "post_stands", "seq": 11, "who": "nicholas", "when": "o_first_cart=yes", "text": "You're the one who's bringing the first cart! Will there be onions on it!", "from": "new"}
 {"id": "post_stands.11.2", "in": "post_stands", "seq": 11, "who": "nicholas", "when": "always", "text": "Who's bringing the first cart! Will there be onions on it!", "from": "new"}
 {"id": "post_stands.12", "in": "post_stands", "seq": 12, "who": "richard", "when": "always", "text": "Is that everybody who's going to hit my walls?", "from": "new"}
 {"id": "prints.1", "in": "prints", "seq": 1, "who": "telling", "when": "always", "text": "There's fresh ash on the ground this morning, and something has walked in it. The prints go all the way round the store and back into the trees. Each one is as wide as your hand with the fingers spread.", "from": "new"}
@@ -30,7 +30,7 @@
 {"id": "prints.6", "in": "prints", "seq": 6, "who": "davy", "when": "davy_is=post", "text": "I can see where they go in! Can I follow them? Just to that tree?", "from": "new", "silent": true}
 {"id": "prints.7", "in": "prints", "seq": 7, "who": "marian", "when": "davy_is=post", "text": "You can follow them as far as the stakes.", "from": "new", "silent": true}
 {"id": "prints.8", "in": "prints", "seq": 8, "who": "marian", "when": "o_burners=tally", "text": "Nothing's gone. I've counted the baskets against the stick, yours and ours.", "from": "new"}
-{"id": "prints.8.2", "in": "prints", "seq": 8, "who": "marian", "when": "o_burners=town", "text": "Nothing's gone. Your watcher sat up with the clamp all night, ten steps away, and never saw it.", "from": "new"}
+{"id": "prints.8.2", "in": "prints", "seq": 8, "who": "marian", "when": "o_burners=town", "text": "Nothing's gone. Your watcher sat up with the clamp all night and never saw it.", "from": "new"}
 {"id": "prints.8.3", "in": "prints", "seq": 8, "who": "marian", "when": "o_burners=decline | o_burners=left", "text": "Nothing of ours is gone. You'd better look at yours.", "from": "new"}
 {"id": "prints.8.4", "in": "prints", "seq": 8, "who": "marian", "when": "always", "text": "Nothing's gone that I can see.", "from": "new"}
 {"id": "prints.9", "in": "prints", "seq": 9, "who": "telling", "when": "always", "text": "The pin is still in the store's door. There are fresh scratches in the wood on both sides of it.", "from": "new"}
@@ -41,7 +41,7 @@
 {"id": "pin.5", "in": "pin", "seq": 5, "who": "ulric", "when": "walkers_way=post", "text": "There are four people living out at that post who walked in from nowhere. Has anybody asked them?", "from": "new"}
 {"id": "pin.5.2", "in": "pin", "seq": 5, "who": "ulric", "when": "always", "text": "Four people walked in here from nowhere, and we gave them bowls. Has anybody asked them?", "from": "new"}
 {"id": "pin.6", "in": "pin", "seq": 6, "who": "marian", "when": "walkers_way=post", "text": "I'll tell you now. Nicholas sleeps across the post's doorway, and nobody stepped over him.", "from": "new"}
-{"id": "pin.6.2", "in": "pin", "seq": 6, "who": "baldwin", "when": "always", "text": "Davy and Lettice and I were asleep last night, in the same row as you, Ulric.", "from": "new"}
+{"id": "pin.6.2", "in": "pin", "seq": 6, "who": "baldwin", "when": "always", "text": "All four of us were asleep last night, the same as you, Ulric.", "from": "new"}
 {"id": "pin.7", "in": "pin", "seq": 7, "who": "mary", "when": "o_book=give", "text": "Sorrel, you sleep by the fire nearest the stores. Did you hear anybody go out?", "from": "new"}
 {"id": "pin.7.2", "in": "pin", "seq": 7, "who": "mary", "when": "always", "text": "Sorrel sleeps by the fire nearest the stores. Nobody ever asks what Sorrel's doing up at night.", "from": "new"}
 {"id": "pin.8", "in": "pin", "seq": 8, "who": "sorrel", "when": "o_book=give", "text": "I wrote down that I was going to sleep. There's nothing after that.", "from": "new"}
@@ -84,12 +84,13 @@
 {"id": "o_first_run_me.1.2", "in": "o_first_run=me", "seq": 1, "who": "lucy", "when": "player_times>=1", "text": "You've been out on my list already. Get some sleep before you go this time.", "from": "new"}
 {"id": "o_first_run_me.1.3", "in": "o_first_run=me", "seq": 1, "who": "lucy", "when": "always", "text": "Be at the gate when it gets light. I'll have it loaded.", "from": "new"}
 {"id": "o_first_run_send.1", "in": "o_first_run=send", "seq": 1, "who": "lucy", "when": "o_first_cart=yes", "text": "You said yes.", "from": "path"}
-{"id": "o_first_run_send.1.2", "in": "o_first_run=send", "seq": 1, "who": "lucy", "when": "o_first_cart=no", "text": "It's you two, then.", "from": "path"}
+{"id": "o_first_run_send.2.2", "in": "o_first_run=send", "seq": 1, "who": "telling", "when": "o_first_cart=no & oliver_cant", "text": "Lucy turns round to Walter and Joan.", "from": "new"}
+{"id": "o_first_run_send.2.3", "in": "o_first_run=send", "seq": 1, "who": "telling", "when": "o_first_cart=no", "text": "Lucy turns round to Oliver and Ulric.", "from": "new"}
 {"id": "o_first_run_send.1.3", "in": "o_first_run=send", "seq": 1, "who": "lucy", "when": "oliver_cant", "text": "Walter and Joan, then. I'll tell them before supper.", "from": "new"}
 {"id": "o_first_run_send.1.4", "in": "o_first_run=send", "seq": 1, "who": "lucy", "when": "always", "text": "Oliver and Ulric, then. I'll tell them before supper.", "from": "new"}
-{"id": "o_first_run_send.2", "in": "o_first_run=send", "seq": 2, "who": "telling", "when": "o_first_cart=yes", "text": "She chalks another name over yours on the board. The old one shows through.", "from": "new"}
-{"id": "o_first_run_send.2.2", "in": "o_first_run=send", "seq": 2, "who": "telling", "when": "o_first_cart=no & oliver_cant", "text": "She's turned round to Walter and Joan. Joan nods, and Walter goes to look at the cart.", "from": "new"}
-{"id": "o_first_run_send.2.3", "in": "o_first_run=send", "seq": 2, "who": "telling", "when": "o_first_cart=no", "text": "She's turned round to Oliver and Ulric. Oliver goes to look at the cart's wheels.", "from": "new", "silent": true}
+{"id": "o_first_run_send.2.4", "in": "o_first_run=send", "seq": 2, "who": "telling", "when": "o_first_cart=yes & oliver_cant", "text": "She chalks Walter's and Joan's names over yours on the board. Yours shows through.", "from": "new"}
+{"id": "o_first_run_send.2", "in": "o_first_run=send", "seq": 2, "who": "telling", "when": "o_first_cart=yes", "text": "She chalks Oliver's and Ulric's names over yours on the board. Yours shows through.", "from": "new"}
+{"id": "o_first_run_send.1.2", "in": "o_first_run=send", "seq": 2, "who": "lucy", "when": "o_first_cart=no", "text": "It's you two, then.", "from": "path", "silent": true}
 {"id": "o_first_run_send.3", "in": "o_first_run=send", "seq": 3, "who": "lucy", "when": "davy_is=town & davy_by=player", "text": "Davy's asked if he can drive. I've told him not yet, and this time I'm telling you as well.", "from": "new"}
 {"id": "o_first_run_send.3.2", "in": "o_first_run=send", "seq": 3, "who": "lucy", "when": "davy_is=town & davy_times>=1", "text": "Davy's asked if he can drive. I've told him not yet.", "from": "new", "silent": true}
 {"id": "o_first_run_left.1", "in": "o_first_run=left", "seq": 1, "who": "lucy", "when": "o_first_cart=yes & oliver_cant", "text": "You said you'd take that cart, and it's still standing there. Walter and Joan are going.", "from": "new"}
@@ -138,9 +139,8 @@
 {"id": "B22.3.3", "in": "B22", "seq": 3, "who": "joan", "when": "oliver_cant", "text": "No. We both had hold of it, and it just went.", "from": "new"}
 {"id": "B22.3.4", "in": "B22", "seq": 3, "who": "oliver", "when": "always", "text": "No. The cart isn't, either. It was opened the proper way, from the back.", "from": "new"}
 {"id": "B22.4", "in": "B22", "seq": 4, "who": "lucy", "when": "run_went=chased | run_went=hurt", "text": "They're not broken. They've been pulled.", "from": "new"}
-{"id": "B22.4.2", "in": "B22", "seq": 4, "who": "nicholas", "when": "run_went=killed", "text": "I came down the road to meet it, and there was nobody there. The pins were all in a row.", "from": "new"}
-{"id": "B22.4.3", "in": "B22", "seq": 4, "who": "walter", "when": "oliver_cant", "text": "The pins were on the ground. All four, in a row.", "from": "new"}
-{"id": "B22.4.4", "in": "B22", "seq": 4, "who": "ulric", "when": "always", "text": "We were told four pins would hold it. All four were on the ground, in a row.", "from": "new"}
+{"id": "B22.4.3", "in": "B22", "seq": 4, "who": "walter", "when": "run_went=sent & oliver_cant", "text": "The pins were on the ground. All four, in a row.", "from": "new"}
+{"id": "B22.4.4", "in": "B22", "seq": 4, "who": "ulric", "when": "run_went=sent", "text": "We were told four pins would hold it. All four were on the ground, in a row.", "from": "new", "silent": true}
 {"id": "B22.5", "in": "B22", "seq": 5, "who": "joan", "when": "run_went=sent & oliver_cant & done:ring_cache & cache_way=ring", "text": "We sat inside the stakes at the trunk line until Walter's hands stopped shaking.", "from": "new"}
 {"id": "B22.5.2", "in": "B22", "seq": 5, "who": "oliver", "when": "run_went=sent & !oliver_cant & done:ring_cache & cache_way=ring", "text": "We sat inside the stakes at the trunk line for a while before we came on. I wanted something round me.", "from": "new", "silent": true}
 {"id": "B22.6", "in": "B22", "seq": 6, "who": "lucy", "when": "run_went=sent & o_first_run=left", "text": "I put you two on that cart. Go and get warm, and I'll see to it.", "from": "new"}
