@@ -13,6 +13,7 @@
 {"id": "sybil_at", "kind": "choice", "values": ["peat", "cold", "kitchen"], "about": "Where Sybil works now.", "read_later": ["iii-2", "iii-5", "iii-6"]}
 {"id": "o_ralph", "kind": "choice", "values": ["sump", "flats", "left"], "about": "The first answer to what Ralph drains. left: the gallery's sump.", "read_later": ["the-close"]}
 {"id": "ralph_at", "kind": "choice", "values": ["sump", "flats"], "about": "What Ralph is draining now. It can be changed until the forge is lit.", "read_later": ["iii-2", "iii-3", "iii-9"]}
+{"id": "ralph_over", "kind": "flag", "about": "Where Ralph drains can't be changed any more. III-2 sets it. Declared here so that o_ralph can close.", "read_later": ["iii-2"]}
 {"id": "o_sacks", "kind": "choice", "values": ["each", "none", "left"], "about": "The first answer to what Marian leaves the Warm folk. left: she takes one sack every second trip, from the post's stock.", "read_later": ["the-close"]}
 {"id": "sacks_way", "kind": "choice", "values": ["each", "none", "second"], "about": "What Marian leaves at the spring now. each: a sack on every trip. second: one on every second trip.", "read_later": ["iii-2", "iii-8"]}
 {"id": "notches", "kind": "count", "start": 0, "about": "How many sacks have been left at the spring, one notch for each. The real game counts them, and a notch is never taken back.", "read_later": ["iii-8"]}
