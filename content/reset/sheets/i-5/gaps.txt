@@ -1,0 +1,20 @@
+1. The order is a real choice (math/act-1.md I-5). Pelts: the hall's door 6, covers 6 and 2 a day after, against 4.8 a day from one trapper; six deer bring 6 more.
+   Hands, at 58 hand-hours between visits: hall about 170 and 30 of trapping, beds 24, deer 72, road 120. Stones: hall 48, beds 72, road 72.
+2. Order changed from the path, needs a ruling: the singers (T7) come at dusk on the first day of sun, not after T6. O-sun asks about "the first day of sun", and its
+   settled left line is Alice's, so she has to be there for it. B13's beat turns the season a day after B12, or three days after B11.
+3. T1, T3 and SL23 have no words in the path beyond their ids. Read here as the first frost night, the night Mary asks for a cure, and Ivo running the hall at stage 5.
+4. What the first hard frost takes is a proposal. A cure reaches four beds. By the stone (4 beds): one row; by the stream (6): two beds, the math file's number. The pelt on the
+   ground saves one step and bed_stones another. T4's first line sets frost_took, so the order the player built in shows.
+5. The ruin holds 24 beams, exactly the hall's. I-6's bridge and bench need wood from somewhere else. A bigger pool is a ruling for the math.
+6. road_start is three lengths at 40 hand-hours, before the ways split, so they count for either answer to O-cutter in I-6. I-6 should take them off its twelve or nine.
+7. The herd is six; a deer is 12 hand-hours for 12 meat, 1 pelt and 2 fat. The next Clear has twice what is left, 12 at most, none if all were hunted. Owed by II-6.
+8. The deer question has `left: null`, because "left" for it means the season's end and not a day. John's settled line plays in deer_gone when the Clear turns, so no run
+   here meets it. I-7 or II-1 must not write it again.
+9. O-sun waits for o_cellar, so a town still digging is asked later. B14 doesn't wait for it, nor for the deer or the road.
+10. The lamp is paid for before the hall has a door, and burns from B14. With no fat in the store the game greys it.
+11. On o_frost=left with no pelts, Mary's blanket is the cover until there are pelts. T6 doesn't play while no_pelts is set (GB11).
+12. Pace: the hall is 8 stages, one a visit in the reader, so B14 is about 4 days after the opening. The math file has a stage every 7 hours, and the calendar 3 days.
+13. The Clear custom is ridge_sun. I-6 and every later Clear may lean on "up the ridge to see the sun".
+14. Sprites for the three newcomers aren't picked from a pack. people.jsonl says who to look for.
+15. FORMAT: a card's inputs are the same for every stage, so the hall's pelts sit on a second card, hall_door. Smallest change: inputs as a list, one entry a stage.
+16. FORMAT: an answer can't put things in the stores, so the cellar's 48 is a rate that says "once". Smallest change: `gives` on an answer, as beats have.
