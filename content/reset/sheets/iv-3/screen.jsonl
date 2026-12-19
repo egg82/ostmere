@@ -2,3 +2,5 @@
 {"id": "snd_stone_cracks", "when": "done:break_fish | done:break_ewer | done:break_boy", "sound": "missing: a stone cracking, one sharp report and the pieces settling", "why": "A wrong stone broken. Once for each"}
 {"id": "snd_heron_splits", "when": "seen:ward_breaks | seen:basin_falls", "sound": "missing: a long low crack from top to bottom of a big stone, and two heavy halves falling. It isn't snd_stone_cracks", "why": "The booked stone broken, once"}
 {"id": "snd_spout_runs", "when": "seen:mark_stone", "sound": "missing: water rising in a stone basin, then a thin steady spout under ice", "why": "mark_stone: heard just before its seventh line"}
+{"id": "scr_iv3_board", "when": "entry_is=chronicle | entry_is=lucy", "lines": ["screen.iv3.board"], "why": "r_entry_share and r_entry_crews: the board's new order, and what it gives back"}
+{"id": "snd_forms_part", "when": "seen:B40", "sound": "missing: two sheets of frozen paper coming apart", "why": "B40: heard just before its fifth line"}
