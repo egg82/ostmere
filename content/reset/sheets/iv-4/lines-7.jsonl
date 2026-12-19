@@ -95,10 +95,11 @@
 {"id": "o_lens_break.1", "in": "o_lens=break", "seq": 1, "who": "kate", "when": "always", "text": "Half of them are going to crack? Which half?", "from": "new"}
 {"id": "o_lens_break.2", "in": "o_lens=break", "seq": 2, "who": "telling", "when": "always", "text": "You say there's no knowing until it's done.", "from": "new"}
 {"id": "o_lens_unpick.1b", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "vincent_can & vincent_goes=yes", "text": "Then Vincent has to be there on the last day. I'll let him know today, and I'll say 'last' twice.", "from": "new"}
-{"id": "o_lens_unpick.1", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "always", "text": "But who's going to cool the glass, if Vincent can't?", "from": "new"}
+{"id": "o_lens_unpick.1", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "always", "text": "But who's going to cool the glass, if Vincent isn't there?", "from": "new"}
 {"id": "o_lens_unpick.2b", "in": "o_lens=unpick", "seq": 2, "who": "telling", "when": "vincent_can & vincent_goes=yes", "text": "You'll be sleeping at the gatehouse until it's done.", "from": "new"}
 {"id": "o_lens_unpick.2", "in": "o_lens=unpick", "seq": 2, "who": "telling", "when": "always", "text": "You say nobody is. You'll be sleeping at the gatehouse until it's done.", "from": "new"}
-{"id": "o_lens_carry.1", "in": "o_lens=carry", "seq": 1, "who": "kate", "when": "always", "text": "We just walk in and pick them up? Won't the clerks mind?", "from": "new"}
+{"id": "o_lens_carry.1", "in": "o_lens=carry", "seq": 1, "who": "kate", "when": "lenses>=1", "text": "So we go on fetching them? Haven't the clerks minded?", "from": "new"}
+{"id": "o_lens_carry.1.v2", "in": "o_lens=carry", "seq": 1, "who": "kate", "when": "always", "text": "We just walk in and pick them up? Won't the clerks mind?", "from": "new"}
 {"id": "o_lens_carry.2", "in": "o_lens=carry", "seq": 2, "who": "telling", "when": "always", "text": "You say they didn't look up when you were in there before.", "from": "new"}
 {"id": "o_lens_left.1", "in": "o_lens=left", "seq": 1, "who": "kate", "when": "always", "text": "I've put the lens office down as 'not settled'. People can still fetch the crates out, can't they? You haven't said they can't.", "from": "new"}
 {"id": "o_lens_to_break.1", "in": "o_lens>break", "seq": 1, "who": "kate", "when": "always", "text": "You're going to break it after all? I'll rub out what I'd put, then.", "from": "new"}
