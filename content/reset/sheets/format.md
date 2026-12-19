@@ -142,7 +142,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   as many of them as there are slots, the first named first.
   A job somebody has gone on isn't closed when its `when` stops holding.
 - `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
-  `start` until then. `play` leaves it there, and `check`'s random players move it now and then.
+  `start` until then. `play` leaves it there, and `check`'s random players move it now and then. A card with two things to set has a list of them.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
   A card with no stages does its marks each time.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,

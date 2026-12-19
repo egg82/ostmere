@@ -78,6 +78,10 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "greyed by nothing": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "seen:K99", "line": "K1.1"}]), "no seen called 'K99'"),
     "a grey line nobody wrote": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "always", "line": "K77"}]), "no line K77"),
     "a setting no state has": (lambda s: s["play"][0].update(setting={"state": "o_stay", "values": ["roof"]}), "its setting sets o_stay=roof"),
+    "a second setting no state has": (
+        lambda s: s["play"][0].update(setting=[{"state": "o_stay", "values": ["room"]}, {"state": "o_stay", "values": ["roof"]}]),
+        "its setting sets o_stay=roof",
+    ),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
 

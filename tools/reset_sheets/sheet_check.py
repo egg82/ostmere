@@ -161,9 +161,9 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
             yield from (f"card {card['id']}: {w}" for w in _cases(card["who"]["slots"], "slots", names))
-        if "setting" in card:
-            state: str = card["setting"]["state"]
-            yield from (f"card {card['id']}: its setting {w}" for v in card["setting"]["values"] for w in names.unset({state: v}))
+        settings = card.get("setting", [])
+        for s in settings if isinstance(settings, list) else [settings]:
+            yield from (f"card {card['id']}: its setting {w}" for v in s["values"] for w in names.unset({s["state"]: v}))
         yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):

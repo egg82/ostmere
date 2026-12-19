@@ -98,8 +98,10 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
 def _set(table: Table, moves: random.Random) -> None:
     """A card's setting is moved now and then, by dice of its own."""
     for card in table.cards():
-        if "setting" in card and moves.random() < 0.2:
-            table.run.put({card["setting"]["state"]: moves.choice(card["setting"]["values"])})
+        settings = card.get("setting", [])
+        for s in settings if isinstance(settings, list) else [settings]:
+            if moves.random() < 0.2:
+                table.run.put({s["state"]: moves.choice(s["values"])})
 
 
 def _odd(table: Table, rng: random.Random) -> None:
