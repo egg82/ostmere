@@ -25,7 +25,7 @@
 {"id": "gate_house.6.v6", "in": "gate_house", "seq": 6, "who": "prudence", "when": "sent:gate_walk=prudence", "text": "I've read all round the frame, and it doesn't say how you open it.", "from": "new"}
 {"id": "gate_house.6.v7", "in": "gate_house", "seq": 6, "who": "john", "when": "sent:gate_walk=john", "text": "I can't shift it, and I can't get my knife in the edge.", "from": "new"}
 {"id": "gate_house.6.v8", "in": "gate_house", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "gate_house.7", "in": "gate_house", "seq": 7, "who": "telling", "when": "always", "text": "You can feel how it's been done. It's a ward, which is a working that keeps a thing shut, and you could undo it by hand. It would take you a whole day with nothing else to do, so it won't be today.", "from": "new"}
+{"id": "gate_house.7", "in": "gate_house", "seq": 7, "who": "telling", "when": "always", "text": "You can feel how it's been done. It's a ward, which is a working that keeps a thing shut. You feel all round it for whatever's holding it, and it isn't in the door. It won't be opened today.", "from": "new"}
 {"id": "gate_house.8", "in": "gate_house", "seq": 8, "who": "telling", "when": "always", "text": "Next to the arch there's a counter with a little window in it, where people used to hand their papers in. Somebody's gone round behind it.", "from": "new"}
 {"id": "gate_house.9", "in": "gate_house", "seq": 9, "who": "davy", "when": "sent:gate_walk=davy", "text": "Papers! Come on, I haven't got all day.", "from": "new"}
 {"id": "gate_house.9.v2", "in": "gate_house", "seq": 9, "who": "prudence", "when": "sent:gate_walk=prudence", "text": "Next, please. Have you got your papers with you?", "from": "new"}
@@ -99,7 +99,7 @@
 {"id": "gate_home.7", "in": "gate_home", "seq": 7, "who": "telling", "when": "o_haul!=archivist", "text": "You tell her the rest is frozen to the floor.", "from": "new"}
 {"id": "gate_home.7.v2", "in": "gate_home", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_home.8", "in": "gate_home", "seq": 8, "who": "lucy", "when": "always", "text": "Has it got a roof?", "from": "new"}
-{"id": "gate_home.9", "in": "gate_home", "seq": 9, "who": "telling", "when": "always", "text": "You tell her it's got half of one. You tell her about the thick wall, and the dry trough, and the iron door that wants a whole day from you.", "from": "new"}
+{"id": "gate_home.9", "in": "gate_home", "seq": 9, "who": "telling", "when": "always", "text": "You tell her it's got half of one. You tell her about the thick wall, and the dry trough, and the iron door that you couldn't open.", "from": "new"}
 {"id": "gate_home.10", "in": "gate_home", "seq": 10, "who": "lucy", "when": "always", "text": "Then that's a job for another walk. I'll write it down.", "from": "new"}
 {"id": "gate_home.11", "in": "gate_home", "seq": 11, "who": "telling", "when": "always", "text": "You tell them what the clerks do with their papers. Kate stops undoing the string.", "from": "new"}
 {"id": "gate_home.12", "in": "gate_home", "seq": 12, "who": "kate", "when": "always", "text": "They all take them to the same door? Did you see what it said over it?", "from": "new"}
@@ -157,7 +157,7 @@
 {"id": "gate_told.9.v7", "in": "gate_told", "seq": 9, "who": "giles", "when": "sent:gate_walk=giles & ladder_by!=giles", "text": "There's an iron door at the back, and I couldn't get near it. It's been shut by somebody like you.", "from": "new"}
 {"id": "gate_told.9.v8", "in": "gate_told", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_told.10", "in": "gate_told", "seq": 10, "who": "telling", "when": "always", "text": "Somebody draws it for you in the dirt with a stick. It's a plain door, and it hasn't got a handle.", "from": "new"}
-{"id": "gate_told.11", "in": "gate_told", "seq": 11, "who": "lucy", "when": "always", "text": "That's a whole day of yours, by the sound of it. It'll have to be another walk. What about water?", "from": "new"}
+{"id": "gate_told.11", "in": "gate_told", "seq": 11, "who": "lucy", "when": "always", "text": "That's one for you, by the sound of it. It'll have to be another walk. What about water?", "from": "new"}
 {"id": "gate_told.12", "in": "gate_told", "seq": 12, "who": "giles", "when": "sent:gate_walk=giles & ladder_by!=giles", "text": "There's a trough, and it was dry when we came and dry when we left.", "from": "new"}
 {"id": "gate_told.12.v2", "in": "gate_told", "seq": 12, "who": "john", "when": "sent:gate_walk=john & ladder_by!=john", "text": "There isn't any. There's a trough with nothing in it.", "from": "new"}
 {"id": "gate_told.12.v3", "in": "gate_told", "seq": 12, "who": "lewis", "when": "sent:gate_walk=lewis & ladder_by!=lewis", "text": "There's a dry trough, and no pump.", "from": "new"}

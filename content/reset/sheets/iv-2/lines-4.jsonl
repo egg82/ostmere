@@ -19,7 +19,7 @@
 {"id": "card_gate_day", "in": "card:gate_day", "seq": 1, "who": "telling", "when": "always", "text": "A day at the gatehouse", "from": "new"}
 {"id": "card_gate_day_text", "in": "card:gate_day", "seq": 2, "who": "telling", "when": "sent:gate_walk=player", "text": "You go through the outer office for old paper, and then you walk home.", "from": "new"}
 {"id": "card_gate_day_text.v2", "in": "card:gate_day", "seq": 2, "who": "telling", "when": "always", "text": "They go through the place for old paper, and then they walk home.", "from": "new"}
-{"id": "card_gate_day_door", "in": "card:gate_day", "seq": 3, "who": "telling", "when": "sent:gate_walk=player", "text": "The iron door at the back needs your hands for a whole day, so it's a job for another walk.", "from": "new"}
+{"id": "card_gate_day_door", "in": "card:gate_day", "seq": 3, "who": "telling", "when": "sent:gate_walk=player", "text": "You couldn't open the iron door at the back, so that's a job for another walk.", "from": "new"}
 {"id": "card_gate_day_door.v2", "in": "card:gate_day", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_gate_day_clerk", "in": "card:gate_day", "seq": 4, "who": "telling", "when": "clerk_way=home & clerk_is=desk & sent:gate_walk=player", "text": "On the way home you fetch the clerk with the stamp from her desk. Whoever leads her can't carry a load.", "from": "new"}
 {"id": "card_gate_day_clerk.v2", "in": "card:gate_day", "seq": 4, "who": "telling", "when": "clerk_way=home & clerk_is=desk", "text": "On the way home they fetch the clerk with the stamp from her desk. Whoever leads her can't carry a load.", "from": "new"}
@@ -81,7 +81,7 @@
 {"id": "case_day.2", "in": "card:stamp_case", "seq": 7, "who": "telling", "when": "always", "text": "The cupboard of day sheets can be asked, \"Which clerks entered it?\" If it was the Drift's clerks, that fits the upper office and the strongbox. If it was the Clear's clerks, that fits the stamp cellar.", "from": "new"}
 {"id": "case_hers", "in": "card:stamp_case", "seq": 8, "who": "telling", "when": "clerk_is=desk", "text": "The clerk with the stamp, in the office by the square, is filed to this account as well. If the anchor's broken while she's at her desk, she dies with the others. She can be walked home first.", "from": "new"}
 {"id": "case_hers.v2", "in": "card:stamp_case", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "case_no_bed", "in": "card:stamp_case", "seq": 9, "who": "telling", "when": "!(clerk_is=home & clerks_in<3 | clerk_is!=home & clerks_in<4)", "text": "There's no bed to spare in town, so no more clerks can be walked home.", "from": "new"}
+{"id": "case_no_bed", "in": "card:stamp_case", "seq": 9, "who": "telling", "when": "beds_full", "text": "There's no bed to spare in town, so no more clerks can be walked home.", "from": "new"}
 {"id": "case_no_bed.v2", "in": "card:stamp_case", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "case_only_you", "in": "card:stamp_case", "seq": 10, "who": "telling", "when": "always", "text": "Nobody goes in front of the Unpaid but you. Say who holds the corner while you're inside. They don't go in, but their mark goes up slowly while they wait.", "from": "new"}
 {"id": "stamp_case_done", "in": "stamp_case@1", "seq": 1, "who": "telling", "when": "always", "text": "The anchor's broken, and the stamp office street is cold.", "from": "new"}

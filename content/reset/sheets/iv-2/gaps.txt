@@ -86,10 +86,13 @@ FORMAT: a job can't say that one person must be on it (the player, with any one 
 IV-2, the scenes of the gatehouse and the case (gate_house to filed_too).
 35. Why does the doorkeeper go for the player on clerks_first, when a search has no risk (gap 19)? Proposed: it lets people in, and goes for anybody who leads a clerk out. The card says so.
    Touches IV-3's walks into a street, if any of them has a doorkeeper.
+   Ruled (design session 33): yes. IV-3's walks have none.
 36. The path has eleven windows in the street and gap 21 has twelve desks. Proposed: one clerk sits where no window shows, and nobody counts them on screen. The clerk with the stamp isn't in the street: she's on its account, in the office by the square.
    Touches street_cold.9, case_hers, card_street_desks.
+   Ruled (design session 33): yes.
 37. How does the gatehouse's iron door keep people off? Proposed: it's a ward, it pushes a hand away, and the player can feel that it would take a day to undo.
    Touches IV-3's ward, which has to open the same door.
+   Ruled (design session 33): a ward that pushes a hand away, yes. But what holds it isn't in the door, which is IV-3's whole case, so nobody here says how long it would take or that hands alone would do it. gate_house.7, gate_home.9, gate_told.11 and card_gate_day_door are mended.
 
 Older lines and rates this stretch makes untrue once first_case=cold:
 iv-1's o_clerk can still be changed to home while clerk_is=desk, when she is dead (clerk_fell). Proposed: clerk_is gains `fallen` in iv-1 and o_clerk's `until` becomes clerk_is=desk.
