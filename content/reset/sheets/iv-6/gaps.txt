@@ -106,25 +106,44 @@ SORREL'S READING MORNING (page_read). It needs page_ready, something that keeps 
   After it: sorrel_told is true, iv-5's first_light keeps it, told_dawn plays on the next visit and soft_words two days after. unsaid isn't shown while sorrel_told.
 
 20. iv-5's told_dawn would follow page_read and reads as the morning after a telling. Proposed: iv-5 writes it a version for tell_way!=tell (they read it themselves, yesterday). It touches iv-5's wording.
+   Ruled (design session 37): yes. IV-5's editors write it.
 21. rulings-0 say IV-5's daily line shows who has asked for the bench. None does (looked for Florence, lead and apprentice in iv-4's and iv-5's lines). Proposed: florence_no says it, and a daily line of IV-6's shows him at the forge door the day before.
+   Ruled (design session 37): yes. IV-5's daily lines now have him ask once, so florence_no is her answer to him.
 22. The asker is worked out again each visit, so he can be laid up while the question is open. Proposed: press goes grey (grey_pupil_away) till he's up. A left question counts as hers.
+   Ruled (design session 37): yes.
 23. o_pupil's change has no end here, because only IV-7 knows its first housing. Proposed: iv-7 closes it. It touches iv-7's first card.
+   Ruled (design session 37): yes.
 24. asks_way is Act I's, worked out from three answers. Proposed: the real game sets plays_no or plays_left, plays_as reads them first and asks_way otherwise.
+   Ruled (design session 37): yes.
 25. The hall's count (hall_clerks) leaves out the first clerk at her desk, as clerks_in does. Nobody can be walked home from the lens office or the chandlery, so they send nobody. Proposed: yes. Six and twelve need beds built since, which only the real game has.
+   Ruled (design session 37): yes.
 26. "The town does as it did here": cold_way starts as the water office's answer, and where there wasn't one it's a shut door. Proposed: yes. Their strip cards in iv-4 and iv-5 then pay nothing (r_cold_shut).
+   Ruled (design session 37): yes.
 27. The last warm day is seven days looked in on after mark_stone, so nobody away misses the card that says so. Proposed: yes; the lens office and the chandlery count the same way.
+   Ruled (design session 37): yes.
 28. A grown nest cut in the Drift stings two for certain, as the path's card has it; a small one is iv-1's six in ten. Proposed: yes. The small nest's 4 bundles and the door's quarter more time are nobody's numbers.
+   Ruled (design session 37): yes.
 29. Whoever is hurt keeps their *_is as town, and laid_up says who is off their feet for two days. This sheet's cards read it; older cards don't. Proposed: yes, and the tidy pass adds it to theirs.
+   Ruled (design session 37): yes. Being laid up counts as being out on a job, so the general rule keeps them off older cards too, and none of those is edited.
 30. Turning back costs half a day of the player's (12 hand-hours). Nobody's number. Proposed: a starting size.
+   Ruled (design session 37): yes, as a starting size.
 31. Whether Ulric was in town on entry_night isn't kept, so ulric_bowl says far whenever that evening has been. Proposed: yes; a line about it also wants ulric_is=town.
+   Ruled (design session 37): yes.
 32. The entry can still be given to the whole town after letgo. Then iv-3's entry_night has Ulric move away from a man whose years are gone, and ulric_bowl says back. Proposed: iv-7 reads it as far from then, or the tidy pass gives entry_night a version.
+   Ruled (design session 37): iv-7 reads it as far from then on. iv-3 can't name a state of this sheet's, so it isn't edited.
 33. B44 waits for Florence's no and the children's game for the first six days of visits after the sign, and for neither after that. Proposed: yes.
+   Ruled (design session 37): yes.
 34. The watch's hearth in the Drift: 3 sacks, between iv-4's 2 and iv-5's 4. Nobody's number. Proposed: a starting size.
+   Ruled (design session 37): yes, as a starting size.
 35. iv-1's wasps can still be dealt with by its own card in the Drift, where nobody had. Proposed: the tidy pass shuts wasp_cure at the turn, since nest_again takes over.
+   Ruled (design session 37): yes, and IV-6's structure editor does it: wasp_cure wants season!=drift.
 36. A player who goes back to the watch after home_by_cart, and stays, isn't fetched again. Proposed: leave it; o_beds brings them home on any visit, and the goal line says that they're wanted there (goal_iv6_home).
+   Ruled (design session 37): yes.
 37. Where the player is across the flats until late, florence_no, asking_game, names_down, denis_hinges, stamped_rota and line_north play on IV-7's first evenings. In most runs line_north does. Proposed: yes; florence_no goes first there.
+   Ruled (design session 37): yes.
 
 FORMAT: a card that can be done again and again can't roll (only a card with stages does), so worst_load is a card of one stage that stands for every haul at the causeway's worst. Smallest change: `outcomes` on a card without stages rolls each time it's done.
+   Ruled (design session 37): no change. One card in one stretch isn't worth a word in the format.
 
 FOR THE DAYS BETWEEN (B): Giles on the last stand of the night, which eats first, once, where giles_is=town & watch_by!=giles (act4-debts 48). Judith's blank sheet, the day of water_desks, clerk_is=home. Ulric's question about how many, where water_fire hasn't room. Carters saying good evening to the door, water_dead_is=shut. Walter's stool at hall_clerks=six. Florence's shorter lines and the washing, pupil_way=press. Whoever asked for the bench at the forge door, the day before florence_no. Kate's page in her box, a week after o_keep_page=left; the angry mornings, sorrel_told & kept_by=book (both from IV-5).
 
