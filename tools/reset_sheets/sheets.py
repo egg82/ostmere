@@ -64,7 +64,7 @@ def main() -> int:
     wrong = check.problems(sheets)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
-        print("\n".join(walk.coverage(sheets, cache=walk.CACHE)))
+        print("\n".join(walk.coverage(sheets, cache=walk.CACHE, jobs=walk.JOBS)))
     return 1 if wrong else 0
 
 

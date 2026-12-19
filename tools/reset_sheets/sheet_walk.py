@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
 from itertools import groupby
+from multiprocessing import get_context
 from pathlib import Path
 
 import sheet_conditions as conditions
@@ -24,6 +27,8 @@ VISITS = 30
 """Visits a random player has for each sheet."""
 CACHE = Path.home() / ".cache/reset-sheets"
 CACHE_DAYS = 7
+JOBS = max(1, min(8, (os.cpu_count() or 2) // 2))
+"""Processes a check walks with: half the machine at most, since several checks often run at once."""
 
 
 @dataclass
@@ -96,13 +101,28 @@ def _odd(table: Table, rng: random.Random) -> None:
             table.run.states[state["id"]] = rng.random() < 0.1
 
 
-def _walk_act(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int) -> Walked:
-    walked = [walk(upto, n, Run(**json.loads(json.dumps(starts[n % len(starts)]))) if starts else None, act) for n in range(runs)]
+def _one(upto: list[Sheet], size: int, starts: list[Record], n: int) -> Run:
+    """Player `n` through the act made of the last `size` sheets. The seed is all that tells players apart, so order doesn't matter."""
+    return walk(upto, n, Run(**json.loads(json.dumps(starts[n % len(starts)]))) if starts else None, upto[-size:])
+
+
+def _share(upto: list[Sheet], size: int, starts: list[Record], mine: range) -> list[Run]:
+    return [_one(upto, size, starts, n) for n in mine]
+
+
+def _walk_act(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, jobs: int = 1) -> Walked:
+    if jobs == 1:
+        walked = _share(upto, len(act), starts, range(runs))
+    else:
+        with ProcessPoolExecutor(jobs, mp_context=get_context("forkserver")) as pool:
+            shares = [pool.submit(_share, upto, len(act), starts, range(k, runs, jobs)) for k in range(jobs)]
+            by_share = [s.result() for s in shares]
+        walked = [by_share[n % jobs][n // jobs] for n in range(runs)]
     ends = [r for r in walked if holds(upto[-1].head["ends"], r)]
     return Walked({x for r in walked for x in r.said}, len(ends), [asdict(r) | {"rules": {}} for r in ends])
 
 
-def _kept(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, cache: Path) -> Walked:
+def _kept(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, cache: Path, jobs: int) -> Walked:
     """The same walk, from the cache if nothing it depends on has changed."""
     code = "".join(p.read_text(encoding="utf-8") for p in sorted(Path(__file__).parent.glob("sheet_*.py")))
     name = hashlib.sha256(json.dumps([runs, code, [[s.id, s.head, s.records] for s in upto]]).encode()).hexdigest()[:24]
@@ -114,19 +134,19 @@ def _kept(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, 
     if file.exists():
         kept = json.loads(file.read_text(encoding="utf-8"))
         return Walked(set(kept["said"]), kept["ended"], kept["ends"])
-    out = _walk_act(upto, act, starts, runs)
+    out = _walk_act(upto, act, starts, runs, jobs)
     part = file.with_suffix(".part")
     part.write_text(json.dumps({"said": sorted(out.said), "ended": out.ended, "ends": out.ends}), encoding="utf-8")
     part.replace(file)
     return out
 
 
-def coverage(sheets: list[Sheet], runs: int = RUNS, cache: Path | None = None) -> list[str]:
+def coverage(sheets: list[Sheet], runs: int = RUNS, cache: Path | None = None, jobs: int = 1) -> list[str]:
     """Lines many random players never met, and answers nothing in their own stretch reads after the first reply."""
     said, starts, upto, out = set[str](), list[Record](), list[Sheet](), list[str]()
     for act in acts(sheets):
         upto += act
-        walked = _kept(upto, act, starts, runs, cache) if cache else _walk_act(upto, act, starts, runs)
+        walked = _kept(upto, act, starts, runs, cache, jobs) if cache else _walk_act(upto, act, starts, runs, jobs)
         said |= walked.said
         starts = walked.ends
         out.append(f"{walked.ended} of {runs} random players went from {act[0].id} to the end of {act[-1].id}")
