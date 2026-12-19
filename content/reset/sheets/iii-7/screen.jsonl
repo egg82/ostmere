@@ -2,3 +2,5 @@
 {"id": "snd_burnt", "when": "seen:ladle_night & ladle_by=children & !days:ladle_night>=1", "sound": "a spoon scraping the bottom of a pot", "why": "ladle_night, the children's: it's burnt at the bottom"}
 {"id": "snd_spear", "when": "seen:ladle_night & ladle_by=edith & gate_now=edith & !days:ladle_night>=1", "sound": "missing: a long pole falling on a stone floor", "why": "ladle_night, Edith's, its eighth place"}
 {"id": "snd_stones", "when": "bank_by & !done:bank_stones", "sound": "missing: a stone put down on wet mud, by day, now and then", "why": "Somebody is laying the near bank"}
+{"id": "scr_sign", "when": "seen:eel_sign & thin_still", "lines": ["screen.iii7.sign", "screen.iii7.sign.50701.v2"], "why": "The card for the sign: how long there is, and what a Drift brings"}
+{"id": "snd_hush", "when": "seen:johns_bowl & !days:johns_bowl>=1", "sound": "missing: a roomful of spoons stopping, and one pair of boots on a stone floor", "why": "johns_bowl, its first two places"}
