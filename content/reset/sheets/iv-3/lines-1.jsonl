@@ -18,7 +18,7 @@
 {"id": "shelves.1.2", "in": "shelves", "seq": 1, "who": "telling", "when": "count_way=private", "text": "TODO shelves.1.2", "from": "new"}
 {"id": "shelves.1.3", "in": "shelves", "seq": 1, "who": "telling", "when": "always", "text": "TODO shelves.1.3", "from": "new"}
 {"id": "roof_on.1", "in": "roof_on", "seq": 1, "who": "telling", "when": "always", "text": "TODO roof_on.1", "from": "new"}
-{"id": "roof_night.1", "in": "roof_night", "seq": 1, "who": "telling", "when": "nest_from & days:sleep_room>=1", "text": "TODO roof_night.1", "from": "new"}
+{"id": "roof_night.1", "in": "roof_night", "seq": 1, "who": "telling", "when": "nest_from & days:sleep_room>=2", "text": "TODO roof_night.1", "from": "new"}
 {"id": "roof_night.1.2", "in": "roof_night", "seq": 1, "who": "telling", "when": "nest_from", "text": "TODO roof_night.1.2", "from": "new"}
 {"id": "roof_night.1.3", "in": "roof_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO roof_night.1.3", "from": "new"}
 {"id": "roof_told.1", "in": "roof_told", "seq": 1, "who": "telling", "when": "nest_from", "text": "TODO roof_told.1", "from": "new"}
