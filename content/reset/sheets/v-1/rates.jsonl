@@ -1,0 +1,12 @@
+{"id": "r_push_hand", "when": "stage:push_1>=1 & !seen:push_home", "what": "working hands away, for each walker on the push", "amount": -1, "source": "path V-1: each one away is a share missing at home"}
+{"id": "r_push_cold_store", "when": "stage:push_1>=1 & !seen:push_home & sent:push_1=sybil", "what": "hours a day at the cold store, out of Ralph's work, or Mary's where Ralph isn't in town", "amount": 1, "source": "iv-7's r_lost_store"}
+{"id": "r_push_guard", "when": "stage:push_1>=1 & !seen:push_home & sent:push_1=giles", "what": "guards on the carts", "amount": -1, "source": "iv-7's r_lost_guard"}
+{"id": "r_push_lost", "when": "seen:push_home & (o_press=back | o_press=left)", "what": "loads of food lost to the cold, once, with what the push still carried", "amount": 0.5, "source": "path V-1: the stores carried are lost; math/act-5.md, V-1: the night ration is half a load a party"}
+{"id": "r_press_night", "when": "o_press=on", "what": "more nights out for the first push", "amount": 1, "source": "path V-1"}
+{"id": "r_press_gear", "when": "seen:push_home & o_press=on", "what": "pelts or hides that one walker's gear for the second push doesn't cost, once", "amount": 4, "source": "path V-1, a starting size"}
+{"id": "r_led_further", "when": "led_by=player & stage:push_1>=2", "what": "nights further out that the first push gets, for finding the lamp waiting", "amount": 1, "source": "path V-1, M60"}
+{"id": "r_frost_3_mark", "when": "frost_3", "what": "the mark of a lost toe, shown for good beside whoever came home frostbitten", "amount": 1, "source": "path V-1, Q51"}
+{"id": "r_frost_3_days", "when": "frost_3 & frost_3!=player", "what": "days off their feet, so that they miss the second push", "amount": 7, "source": "path V-1: off the second push. The number is proposed by the design session, worked out by nobody"}
+{"id": "r_bed_pelts", "when": "season=clear & seen:clear_lands", "what": "pelts or hides the home's bedding wants, once, this Clear", "amount": 20, "source": "path V-1, a starting size"}
+{"id": "r_boots_hides", "when": "boots_are=dressed", "what": "pelts or hides in each walker's gear, against the four it takes plain", "amount": -1, "source": "path V-1, a starting size"}
+{"id": "r_boots_oil", "when": "boots_are=dressed", "what": "lamp-nights of eel oil in each walker's boots, once", "amount": 3, "source": "path V-1, a starting size"}
