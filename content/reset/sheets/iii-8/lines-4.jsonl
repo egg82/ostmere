@@ -6,7 +6,7 @@
 {"id": "owen_2.5", "in": "owen_2", "seq": 5, "who": "owen", "when": "message_went=ivo", "text": "I did all of it. Edward was at the end.", "from": "new"}
 {"id": "owen_2.5.v2", "in": "owen_2", "seq": 5, "who": "owen", "when": "always", "text": "It's still the same. Nobody's come down yet.", "from": "new"}
 {"id": "owen_2.6", "in": "owen_2", "seq": 6, "who": "mary", "when": "always", "text": "Would you sit down, Owen? That's going cold.", "from": "new"}
-{"id": "owen_3.1", "in": "owen_3", "seq": 1, "who": "telling", "when": "always", "text": "The children have left a space for Owen on their bench. He starts talking before he's got to it.", "from": "new"}
+{"id": "owen_3.1", "in": "owen_3", "seq": 1, "who": "telling", "when": "always", "text": "The children have left a space for Owen on their bench, with a bowl in front of it. He takes a big mouthful before he's even sat down, and starts talking.", "from": "new"}
 {"id": "owen_3.2", "in": "owen_3", "seq": 2, "who": "owen", "when": "always", "text": "The elder will trade. She will trade at the crack in the rock by the hot spring, and only with the one the stone keepers step round.", "from": "new"}
 {"id": "owen_3.3", "in": "owen_3", "seq": 3, "who": "telling", "when": "always", "text": "He points at you without looking round to see where you are.", "from": "new"}
 {"id": "owen_3.4", "in": "owen_3", "seq": 4, "who": "ulric", "when": "always", "text": "He had his mouth full, and he still didn't miss a word.", "from": "new"}
@@ -36,7 +36,7 @@
 {"id": "B35.8.v2", "in": "B35", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B35.9", "in": "B35", "seq": 9, "who": "elder", "when": "message_went=ivo", "text": "We heard about the frog in your water barrel. It may stay.", "from": "path"}
 {"id": "B35.9.v2", "in": "B35", "seq": 9, "who": "elder", "when": "always", "text": "You asked what we are short of. We are short of jars, so we want clay until the jars are made. We are always short of roots.", "from": "new"}
-{"id": "B35.10", "in": "B35", "seq": 10, "who": "telling", "when": "message_went=ivo", "text": "She puts a wrap down next to the sticks. It's been cut to fit somebody about six years old.", "from": "new"}
+{"id": "B35.10", "in": "B35", "seq": 10, "who": "telling", "when": "message_went=ivo", "text": "She puts a wrap down in front of you. It's been cut to fit somebody about six years old.", "from": "new"}
 {"id": "B35.10.v2", "in": "B35", "seq": 10, "who": "elder", "when": "always", "text": "Before each run, Owen will tell you what the next clay is worth to us.", "from": "new"}
 {"id": "B35.11", "in": "B35", "seq": 11, "who": "elder", "when": "message_went=ivo", "text": "That is not in the price.", "from": "new"}
 {"id": "B35.11.v2", "in": "B35", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -46,7 +46,8 @@
 {"id": "B35.15", "in": "B35", "seq": 15, "who": "elder", "when": "always", "text": "Give me her name.", "from": "new"}
 {"id": "B35.16", "in": "B35", "seq": 16, "who": "telling", "when": "always", "text": "He's glad to be asked, and he tells her.", "from": "new"}
 {"id": "B35.17", "in": "B35", "seq": 17, "who": "telling", "when": "b35_by=elder", "text": "She scratches the name on the rock at the edge of the shaft. She leans over and says it, down into the rock. Then she picks up her bowl, and Owen brings you the oil and the ruddle.", "from": "new"}
-{"id": "B35.17.v2", "in": "B35", "seq": 17, "who": "telling", "when": "always", "text": "She scratches the name on the lip of the crack. She leans in and says it, into the rock. Then she gathers up the sticks, and Owen brings you the oil and the ruddle.", "from": "new"}
+{"id": "B35.17.v2", "in": "B35", "seq": 17, "who": "telling", "when": "notches<2", "text": "She scratches the name on the lip of the crack. She leans in and says it, into the rock. Then she picks up the stick, and Owen brings you the oil and the ruddle.", "from": "new"}
+{"id": "B35.17.v3", "in": "B35", "seq": 17, "who": "telling", "when": "always", "text": "She scratches the name on the lip of the crack. She leans in and says it, into the rock. Then she gathers up the sticks, and Owen brings you the oil and the ruddle.", "from": "new"}
 {"id": "face_lost.1", "in": "face_lost", "seq": 1, "who": "telling", "when": "pair_at=gate", "text": "Supper's nearly over. Isabella has come up from the gate with the bowl William took out to them. She's stopped at the edge of the light with it, because nobody's asked her in.", "from": "new"}
 {"id": "face_lost.1.v2", "in": "face_lost", "seq": 1, "who": "telling", "when": "pair_at=camp", "text": "Isabella has brought the ruddle down from the camp, and stayed to supper. She's across from William, and Helen's next to him.", "from": "new"}
 {"id": "face_lost.1.v3", "in": "face_lost", "seq": 1, "who": "telling", "when": "always", "text": "Supper's nearly over. Isabella is across from William, and Helen's next to him.", "from": "new"}
