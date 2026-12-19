@@ -91,3 +91,17 @@
 31. With somebody sent, pot never plays, so no scene of the first writer's names o_meet=send again.
    Proposed: met_home names it.
    Ruled (design session 18): yes.
+32. The found version of anne_axe hangs the axe inside the hall door, and there may be no hall.
+   Proposed: with hall_down, the same words and "by the gate" (anne_axe.4).
+33. The lift has a cage already, so "a gate for the colony's cage" would read as the lift's own.
+   Proposed: on screen it's the pen, at the lift head, and the gate is the pen's. The ids keep "cage".
+34. practice_smith opened at seen:B29, so its hook came out of the forge before the spear head, which is the first thing to.
+   Proposed: it opens at seen:spear_head. Changed in play.jsonl.
+35. The path says Martin tells what the spear weighs, and nothing in the town is weighed in a unit.
+   Proposed: in loaves, nine with the ploughshare and six with the new head.
+36. With met, the three are in town when Lucy finds the writing on her pot, and nobody asks them what it says.
+   Proposed: keep. She's cross about the scrubbing, and Florence owns up to that.
+37. No source says which way the cart was going, or what was in it.
+   Proposed: no line says. The driver was about an hour out, at dusk, on whichever road it was.
+38. anne_axe's fourth version has to cover searchers who went and were hurt as well as a search nobody went on.
+   Proposed: it says only that you told people to look in the dark, and that the axe was never found.
