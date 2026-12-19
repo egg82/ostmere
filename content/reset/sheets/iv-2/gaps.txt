@@ -88,3 +88,10 @@ iv-1's o_clerk can still be changed to home while clerk_is=desk, when she is dea
 iv-1's r_clerk_bread and r_clerk_emptier (r_cold_bread stands in their place), r_mark_room and r_mark_mouth in this one street (r_cold_safe).
    Ruled (design session 31): yes to `fallen`, set by street_cold where she was still there. It goes into iv-1 when its scene writer is in. The rates stay as gap 14 has it.
 iv-1's wasp_cure opens on walks whose people are on the road. clerks_first and clerks_home are done in one go and set nobody to road, so a nest left after the gatehouse waits for IV-3's walks.
+
+IV-2, the scenes of the house (own_work to ladder_up).
+32. How does anybody know there's a gatehouse? Proposed: Kate has read of it ("People's papers got looked at there before they were let in"), past the square, by a road that isn't the warm street.
+   Touches gate_list, gate_waits, gate_house: nobody knows whether it has a roof until somebody has been.
+33. Where does his own people's bed stand? Proposed, from people.jsonl: behind the forge wall (Lewis), beside Isabella (Hugh), beside Florence's bench (Vincent), by the door (Giles).
+   Touches two_places, card_place_kin, scene.jsonl's his_bed_kin.
+34. Lucy can be the one beside him in his_trade, so she's added to its `who`. No random player has met that yet.
