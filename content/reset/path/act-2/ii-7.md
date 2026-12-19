@@ -101,7 +101,7 @@
     in his chair with the last yard of it across his knees. The close reads it in his line (epi-13).
   - **The strip in John's coat (new-2-strip; opens on the evening of B25, after the second copy fails):** each time John
     has gone out on the line since the first raid, he has found a strip of smoked meat in his coat. "I've read the ash
-    by the pegs," he tells the player. "They're small feet, and she stood there a good while. I can read all that,
+    by the pegs," he tells the player. "They're Elizabeth's feet, and she stood there a good while. I can read all that,
     and I still don't know what she means by it. What would you do?" The player has seen whose hand it was (II-5). *"Ask her.":* he asks at supper, in front of
     everyone. Elizabeth says, "Your coat looked hungry," and the hall laughs. The strips stop. On the lift night she walks up
     and hands him one, and neither of them makes a joke. *"Leave it.":* the strips go on (one from Mary's count each
