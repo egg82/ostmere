@@ -121,9 +121,13 @@ The card has every room's marks and every answer side by side. It never strikes 
 
 FROM THE SCENES, first part (cough to burning_far). Proposed by their writer, not ruled.
 37. Did Ambrose go out with the men he sent? The path only says he sent them. Proposed: yes, as headman, so he hadn't seen it cooked and didn't eat it. last_sat and journal_iv4_ambrose say so.
+   Ruled (design session 35): yes, he went out with them.
 38. His wife has no name in the cast, and no line says one. Proposed: leave it; the board has it and the bedesman says it, and no line quotes it. Touches a later stretch that reads the board out.
+   Ruled (design session 35): yes, nobody quotes it, here or later.
 39. With neither Ulric nor Oliver in town, two carters nobody names sit up with him. Proposed: yes. Touches last_town, o_sit_up.
+   Ruled (design session 35): yes.
 40. Whoever sits in at first light is told by one line after the death, Bridget's or Francisca's (seq moved to the end of each last evening, its sets unchanged). Proposed: yes.
+   Ruled (design session 35): yes.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
