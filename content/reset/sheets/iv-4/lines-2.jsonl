@@ -169,6 +169,7 @@
 {"id": "last_sat.13.v4", "in": "last_sat", "seq": 11, "who": "telling", "when": "oliver_is=town", "text": "Oliver doesn't say anything for a while. Then he gets up, and straightens the blankets, one side and then the other.", "from": "new", "silent": true}
 {"id": "last_sat.14", "in": "last_sat", "seq": 12, "who": "telling", "when": "ulric_is=town & table_way=reserve", "text": "He takes Ambrose's hand. He's still got the piece of wood in his other one.", "from": "new"}
 {"id": "last_sat.14.v2", "in": "last_sat", "seq": 12, "who": "telling", "when": "ulric_is=town & table_way=grown", "text": "Then he comes back, and sits down where he was.", "from": "new"}
+{"id": "last_sat.14.v4", "in": "last_sat", "seq": 12, "who": "telling", "when": "ulric_is=town & hall_down", "text": "He puts the piece of wood down on the ground, and walks off.", "from": "new"}
 {"id": "last_sat.14.v3", "in": "last_sat", "seq": 12, "who": "telling", "when": "ulric_is=town", "text": "He puts the piece of wood down on the ground, and goes out.", "from": "new", "silent": true}
 {"id": "last_sat.15", "in": "last_sat", "seq": 13, "who": "ambrose", "when": "ulric_is=town & (table_way=reserve | table_way=grown)", "text": "You can put that on now, Ulric. It's going out.", "from": "new"}
 {"id": "last_sat.15.v2", "in": "last_sat", "seq": 13, "who": "ambrose", "when": "ulric_is=town", "text": "Somebody pick that wood up. I'll fall over it.", "from": "new"}
