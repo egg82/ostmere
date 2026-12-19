@@ -52,7 +52,7 @@
 {"id": "B40.11", "in": "B40", "seq": 11, "who": "prudence", "when": "prudence_knows", "text": "I'd have held it closer to the lamp. But she's read it right. I'm certain of every word.", "from": "new"}
 {"id": "B40.11.2", "in": "B40", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B40.12", "in": "B40", "seq": 12, "who": "kate", "when": "always", "text": "I put everything that happens in the chronicle. Do I put this in?", "from": "new"}
-{"id": "which_way.1", "in": "which_way", "seq": 1, "who": "telling", "when": "always", "text": "The bedesman's on the low stool by the fire this evening, turning a ring over and over, and looking at you.", "from": "new"}
+{"id": "which_way.1", "in": "which_way", "seq": 1, "who": "telling", "when": "always", "text": "The bedesman's on the low stool by the fire this evening, with one boot off, and he's looking at you.", "from": "new"}
 {"id": "which_way.2", "in": "which_way", "seq": 2, "who": "bedesman", "when": "always", "text": "I hear that iron door's open. Which way did you do it?", "from": "new"}
 {"id": "which_way.3", "in": "which_way", "seq": 3, "who": "telling", "when": "ward_is=lifted", "text": "You say you unpicked the stone, and it came out whole. The clerks in the water office are still sitting at their desks.", "from": "new"}
 {"id": "which_way.3.2", "in": "which_way", "seq": 3, "who": "telling", "when": "stage:lift_long>=1 | stage:lift_short>=1", "text": "You say you began by unpicking the stone, and then you broke it.", "from": "new"}
@@ -63,10 +63,10 @@
 {"id": "which_way.5", "in": "which_way", "seq": 5, "who": "bedesman", "when": "ward_is=lifted", "text": "If I were one of those clerks, I'd sooner go sitting down than drop where I stood. I'd like to have been told it was coming, and I'd like it to be my own chair.", "from": "path"}
 {"id": "which_way.5.2", "in": "which_way", "seq": 5, "who": "telling", "when": "broken_n>=2", "text": "You say it was a whole office, and there was somebody at nearly every desk.", "from": "new"}
 {"id": "which_way.5.3", "in": "which_way", "seq": 5, "who": "telling", "when": "always", "text": "Everybody by the fire gets up. Denis gives the bedesman a hand off the stool.", "from": "new"}
-{"id": "which_way.6", "in": "which_way", "seq": 6, "who": "telling", "when": "ward_is=lifted", "text": "Denis thinks about it. The bedesman puts the ring away.", "from": "new"}
+{"id": "which_way.6", "in": "which_way", "seq": 6, "who": "telling", "when": "ward_is=lifted", "text": "Denis thinks about it. The bedesman puts his boot back on.", "from": "new"}
 {"id": "which_way.6.2", "in": "which_way", "seq": 6, "who": "bedesman", "when": "broken_n>=2", "text": "Then I'll say the words for them now, and I'll go slowly.", "from": "new"}
-{"id": "which_way.6.3", "in": "which_way", "seq": 6, "who": "telling", "when": "always", "text": "The words are the same ones that are said for anybody in the town. There aren't any rings to give out afterwards, and the bedesman puts that one away.", "from": "new"}
-{"id": "which_way.7", "in": "which_way", "seq": 7, "who": "telling", "when": "broken_n>=2 & ward_is=broken", "text": "Everybody by the fire stands up for it. There aren't any rings to give out afterwards, and the bedesman puts that one away.", "from": "new"}
+{"id": "which_way.6.3", "in": "which_way", "seq": 6, "who": "telling", "when": "always", "text": "The words are the same ones that are said for anybody in the town. There's no burning to go with them, and afterwards the bedesman puts his boot back on.", "from": "new"}
+{"id": "which_way.7", "in": "which_way", "seq": 7, "who": "telling", "when": "broken_n>=2 & ward_is=broken", "text": "Everybody by the fire stands up for it. There's no burning to go with them, and afterwards the bedesman puts his boot back on.", "from": "new"}
 {"id": "which_way.7.2", "in": "which_way", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "snares.1", "in": "snares", "seq": 1, "who": "telling", "when": "always", "text": "It's late. There's a lamp out at the snare runs, and it's going along them from stake to stake, stopping at every one.", "from": "new"}
 {"id": "snares.2", "in": "snares", "seq": 2, "who": "telling", "when": "always", "text": "You walk out there. It's Bridget. She does the snares at first light every day, and she's doing them now.", "from": "new"}
