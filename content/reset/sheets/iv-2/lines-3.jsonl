@@ -110,7 +110,7 @@
 {"id": "gate_home.13.v5", "in": "gate_home", "seq": 13, "who": "john", "when": "sent:gate_walk=john & ladder_by!=john", "text": "It had a stamp painted on it.", "from": "new"}
 {"id": "gate_home.13.v6", "in": "gate_home", "seq": 13, "who": "hugh", "when": "sent:gate_walk=hugh & ladder_by!=hugh", "text": "There's a stamp over it. Not a word, just the picture.", "from": "new"}
 {"id": "gate_home.13.v7", "in": "gate_home", "seq": 13, "who": "davy", "when": "sent:gate_walk=davy & ladder_by!=davy", "text": "There's a big stamp painted on it!", "from": "new"}
-{"id": "gate_home.13.v8", "in": "gate_home", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "gate_home.13.v8", "in": "gate_home", "seq": 13, "who": "telling", "when": "always", "text": "You tell her there aren't any words. There's a stamp painted over it.", "from": "new"}
 {"id": "gate_home.14", "in": "gate_home", "seq": 14, "who": "telling", "when": "taken_is=lewis & taken_way=light", "text": "Lewis has come over to see who it is. He asks if you've come far.", "from": "new"}
 {"id": "gate_home.14.v2", "in": "gate_home", "seq": 14, "who": "telling", "when": "taken_is=hugh & taken_way=light", "text": "Hugh has come over to see who it is. He asks if you've come far.", "from": "new"}
 {"id": "gate_home.14.v3", "in": "gate_home", "seq": 14, "who": "telling", "when": "taken_is=vincent & taken_way=light", "text": "Vincent has come over to see who it is. He asks if you've come far.", "from": "new"}
