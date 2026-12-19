@@ -1,0 +1,5 @@
+{"id": "scr_season_iv6_sign", "when": "seen:wasps_mend & season=still", "lines": ["season_iv6_sign"], "why": "GA1: the season card warns of the Drift, three days ahead. The words are the path's"}
+{"id": "scr_season_iv6", "when": "seen:drift_in & season=drift", "lines": ["season_iv6"], "why": "GA1: the season card turns to the Drift. Its count is the real game's"}
+{"id": "snd_wasps", "when": "seen:wasps_mend & season=still", "sound": "missing: many small jaws scraping dry paper, close and quiet", "why": "wasps_mend; afterwards by any doorway of the Tallyhouse, till the ash comes"}
+{"id": "snd_quiet_day", "when": "seen:drift_in & hush_day", "sound": "missing: ash on a roof, and one broom on stone, with no voices", "why": "drift_in, the quiet day: no work songs till the next morning"}
+{"id": "snd_deep_pens", "when": "done:oldest_desk & oldest_is=there", "sound": "missing: a hundred pens on paper in a low room", "why": "desk_found; afterwards whenever the player is in the deep stacks"}

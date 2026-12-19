@@ -1,12 +1,3 @@
-{"id": "wasps_mend.1", "in": "wasps_mend", "seq": 1, "who": "telling", "when": "always", "text": "TODO wasps_mend.1", "from": "new"}
-{"id": "wasps_mend.2", "in": "wasps_mend", "seq": 2, "who": "telling", "when": "always", "text": "TODO wasps_mend.2", "from": "new"}
-{"id": "oldest_named.1", "in": "oldest_named", "seq": 1, "who": "telling", "when": "always", "text": "TODO oldest_named.1", "from": "new"}
-{"id": "thompson_stair.1.v2", "in": "thompson_stair", "seq": 1, "who": "telling", "when": "done:deep_strip", "text": "TODO thompson_stair.1.v2", "from": "new", "sets": {"paper_in": true}}
-{"id": "thompson_stair.1", "in": "thompson_stair", "seq": 1, "who": "telling", "when": "always", "text": "TODO thompson_stair.1", "from": "new"}
-{"id": "desk_found.1", "in": "desk_found", "seq": 1, "who": "telling", "when": "always", "text": "TODO desk_found.1", "from": "new"}
-{"id": "oldest_asked.1", "in": "oldest_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO oldest_asked.1", "from": "new"}
-{"id": "drift_in.1", "in": "drift_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO drift_in.1", "from": "new"}
-{"id": "drift_in.2", "in": "drift_in", "seq": 2, "who": "telling", "when": "always", "text": "TODO drift_in.2", "from": "new"}
 {"id": "four_shelves.1", "in": "four_shelves", "seq": 1, "who": "telling", "when": "always", "text": "TODO four_shelves.1", "from": "new"}
 {"id": "copy_mark_1.1", "in": "copy_mark_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO copy_mark_1.1", "from": "new"}
 {"id": "copy_mark_2.1", "in": "copy_mark_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO copy_mark_2.1", "from": "new"}
@@ -25,71 +16,6 @@
 {"id": "hundred_words.1", "in": "hundred_words", "seq": 1, "who": "telling", "when": "always", "text": "TODO hundred_words.1", "from": "new"}
 {"id": "left_down_there.1", "in": "left_down_there", "seq": 1, "who": "telling", "when": "always", "text": "TODO left_down_there.1", "from": "new"}
 {"id": "ruled_page.1", "in": "ruled_page", "seq": 1, "who": "telling", "when": "always", "text": "TODO ruled_page.1", "from": "new"}
-{"id": "btn_oldest_burn", "in": "card:o_oldest", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_oldest_burn", "from": "new"}
-{"id": "card_oldest_burn", "in": "card:o_oldest", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_oldest_burn", "from": "new"}
-{"id": "o_oldest_burn.1", "in": "o_oldest=burn", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_burn.1", "from": "new"}
-{"id": "o_oldest_to_burn.1", "in": "o_oldest>burn", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_to_burn.1", "from": "new"}
-{"id": "btn_oldest_copy", "in": "card:o_oldest", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_oldest_copy", "from": "new"}
-{"id": "card_oldest_copy", "in": "card:o_oldest", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_oldest_copy", "from": "new"}
-{"id": "o_oldest_copy.1", "in": "o_oldest=copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_copy.1", "from": "new"}
-{"id": "o_oldest_to_copy.1", "in": "o_oldest>copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_to_copy.1", "from": "new"}
-{"id": "btn_oldest_leave", "in": "card:o_oldest", "seq": 14, "who": "telling", "when": "always", "text": "TODO btn_oldest_leave", "from": "new"}
-{"id": "card_oldest_leave", "in": "card:o_oldest", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_oldest_leave", "from": "new"}
-{"id": "o_oldest_leave.1", "in": "o_oldest=leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_leave.1", "from": "new"}
-{"id": "o_oldest_to_leave.1", "in": "o_oldest>leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_to_leave.1", "from": "new"}
-{"id": "card_oldest_told", "in": "card:o_oldest", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_told", "from": "new"}
-{"id": "oldest_q_carry", "in": "card:o_oldest", "seq": 2, "who": "telling", "when": "always", "text": "TODO oldest_q_carry", "from": "new"}
-{"id": "oldest_q_alight", "in": "card:o_oldest", "seq": 3, "who": "telling", "when": "always", "text": "TODO oldest_q_alight", "from": "new"}
-{"id": "oldest_q_after", "in": "card:o_oldest", "seq": 4, "who": "telling", "when": "always", "text": "TODO oldest_q_after", "from": "new"}
-{"id": "oldest_q_walk", "in": "card:o_oldest", "seq": 5, "who": "telling", "when": "always", "text": "TODO oldest_q_walk", "from": "new"}
-{"id": "oldest_sum", "in": "card:o_oldest", "seq": 6, "who": "telling", "when": "always", "text": "TODO oldest_sum", "from": "new"}
-{"id": "grey_oldest_desk", "in": "card:o_oldest", "seq": 16, "who": "telling", "when": "always", "text": "TODO grey_oldest_desk", "from": "new"}
-{"id": "grey_oldest_food", "in": "card:o_oldest", "seq": 17, "who": "telling", "when": "always", "text": "TODO grey_oldest_food", "from": "new"}
-{"id": "o_oldest_left.1", "in": "o_oldest=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_oldest_left.1", "from": "new"}
-{"id": "card_causeway_works", "in": "card:causeway_works", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_causeway_works", "from": "new"}
-{"id": "card_causeway_works_text", "in": "card:causeway_works", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_causeway_works_text", "from": "new"}
-{"id": "works_now", "in": "card:causeway_works", "seq": 3, "who": "telling", "when": "season=drift", "text": "TODO works_now", "from": "new"}
-{"id": "works_coming", "in": "card:causeway_works", "seq": 3, "who": "telling", "when": "always", "text": "TODO works_coming", "from": "new"}
-{"id": "works_sunk", "in": "card:causeway_works", "seq": 4, "who": "telling", "when": "sunk_n>=1", "text": "TODO works_sunk", "from": "new", "silent": true}
-{"id": "card_press_seating", "in": "card:press_seating", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_seating", "from": "new"}
-{"id": "card_press_seating_text", "in": "card:press_seating", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_press_seating_text", "from": "new"}
-{"id": "card_press_entry", "in": "card:press_entry", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_entry", "from": "new"}
-{"id": "card_press_entry_text", "in": "card:press_entry", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_press_entry_text", "from": "new"}
-{"id": "card_press_opened", "in": "card:press_opened", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_opened", "from": "new"}
-{"id": "card_press_opened_text", "in": "card:press_opened", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_press_opened_text", "from": "new"}
-{"id": "card_oldest_hall", "in": "card:oldest_hall", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_hall", "from": "new"}
-{"id": "card_oldest_hall_text", "in": "card:oldest_hall", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_hall_text", "from": "new"}
-{"id": "card_oldest_seals", "in": "card:oldest_seals", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_seals", "from": "new"}
-{"id": "card_oldest_seals_text", "in": "card:oldest_seals", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_seals_text", "from": "new"}
-{"id": "card_oldest_orders", "in": "card:oldest_orders", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_orders", "from": "new"}
-{"id": "card_oldest_orders_text", "in": "card:oldest_orders", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_orders_text", "from": "new"}
-{"id": "card_oldest_strong", "in": "card:oldest_strong", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_strong", "from": "new"}
-{"id": "card_oldest_strong_text", "in": "card:oldest_strong", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_strong_text", "from": "new"}
-{"id": "card_oldest_desk", "in": "card:oldest_desk", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_desk", "from": "new"}
-{"id": "card_oldest_desk_text", "in": "card:oldest_desk", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_desk_text", "from": "new"}
-{"id": "card_oldest_case", "in": "card:oldest_case", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_oldest_case", "from": "new"}
-{"id": "card_oldest_case_text", "in": "card:oldest_case", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_oldest_case_text", "from": "new"}
-{"id": "oldest_hall_marks_done", "in": "card:oldest_case", "seq": 3, "who": "telling", "when": "done:oldest_hall", "text": "TODO oldest_hall_marks_done", "from": "new"}
-{"id": "oldest_hall_marks", "in": "card:oldest_case", "seq": 3, "who": "telling", "when": "always", "text": "TODO oldest_hall_marks", "from": "new"}
-{"id": "oldest_seals_marks_done", "in": "card:oldest_case", "seq": 4, "who": "telling", "when": "done:oldest_seals", "text": "TODO oldest_seals_marks_done", "from": "new"}
-{"id": "oldest_seals_marks", "in": "card:oldest_case", "seq": 4, "who": "telling", "when": "always", "text": "TODO oldest_seals_marks", "from": "new"}
-{"id": "oldest_orders_marks_done", "in": "card:oldest_case", "seq": 5, "who": "telling", "when": "done:oldest_orders", "text": "TODO oldest_orders_marks_done", "from": "new"}
-{"id": "oldest_orders_marks", "in": "card:oldest_case", "seq": 5, "who": "telling", "when": "always", "text": "TODO oldest_orders_marks", "from": "new"}
-{"id": "oldest_strong_marks_done", "in": "card:oldest_case", "seq": 6, "who": "telling", "when": "done:oldest_strong", "text": "TODO oldest_strong_marks_done", "from": "new"}
-{"id": "oldest_strong_marks", "in": "card:oldest_case", "seq": 6, "who": "telling", "when": "always", "text": "TODO oldest_strong_marks", "from": "new"}
-{"id": "oldest_desk_marks_done", "in": "card:oldest_case", "seq": 7, "who": "telling", "when": "done:oldest_desk", "text": "TODO oldest_desk_marks_done", "from": "new"}
-{"id": "oldest_desk_marks", "in": "card:oldest_case", "seq": 7, "who": "telling", "when": "always", "text": "TODO oldest_desk_marks", "from": "new"}
-{"id": "press_seating_says", "in": "card:oldest_case", "seq": 8, "who": "telling", "when": "done:press_seating", "text": "TODO press_seating_says", "from": "new"}
-{"id": "press_seating_says.2", "in": "card:oldest_case", "seq": 8, "who": "telling", "when": "always", "text": "TODO press_seating_says.2", "from": "new"}
-{"id": "press_entry_says", "in": "card:oldest_case", "seq": 9, "who": "telling", "when": "done:press_entry", "text": "TODO press_entry_says", "from": "new"}
-{"id": "press_entry_says.2", "in": "card:oldest_case", "seq": 9, "who": "telling", "when": "always", "text": "TODO press_entry_says.2", "from": "new"}
-{"id": "press_opened_says", "in": "card:oldest_case", "seq": 10, "who": "telling", "when": "done:press_opened", "text": "TODO press_opened_says", "from": "new"}
-{"id": "press_opened_says.2", "in": "card:oldest_case", "seq": 10, "who": "telling", "when": "always", "text": "TODO press_opened_says.2", "from": "new"}
-{"id": "oldest_case_sum", "in": "card:oldest_case", "seq": 11, "who": "telling", "when": "done:oldest_desk", "text": "TODO oldest_case_sum", "from": "new"}
-{"id": "oldest_case_sum.2", "in": "card:oldest_case", "seq": 11, "who": "telling", "when": "always", "text": "TODO oldest_case_sum.2", "from": "new"}
-{"id": "oldest_unmake", "in": "card:oldest_case", "seq": 12, "who": "telling", "when": "deep_keeper", "text": "TODO oldest_unmake", "from": "new", "silent": true}
-{"id": "oldest_case_waits", "in": "card:oldest_case", "seq": 13, "who": "telling", "when": "oldest_way=burn & (hush_day | quiet_days)", "text": "TODO oldest_case_waits", "from": "new", "silent": true}
-{"id": "oldest_case_lost", "in": "card:oldest_case", "seq": 14, "who": "telling", "when": "oldest_way=burn & shelves_n<4", "text": "TODO oldest_case_lost", "from": "new", "silent": true}
 {"id": "card_copy_ewer", "in": "card:copy_ewer", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_copy_ewer", "from": "new"}
 {"id": "card_copy_ewer_text", "in": "card:copy_ewer", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_copy_ewer_text", "from": "new"}
 {"id": "copy_ewer_known", "in": "card:copy_ewer", "seq": 3, "who": "telling", "when": "always", "text": "TODO copy_ewer_known", "from": "new"}
@@ -102,38 +28,14 @@
 {"id": "card_copy_boy", "in": "card:copy_boy", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_copy_boy", "from": "new"}
 {"id": "card_copy_boy_text", "in": "card:copy_boy", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_copy_boy_text", "from": "new"}
 {"id": "copy_boy_known", "in": "card:copy_boy", "seq": 3, "who": "telling", "when": "always", "text": "TODO copy_boy_known", "from": "new"}
-{"id": "card_deep_haul", "in": "card:deep_haul", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_deep_haul", "from": "new"}
-{"id": "card_deep_haul_text", "in": "card:deep_haul", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_deep_haul_text", "from": "new"}
-{"id": "deep_steps", "in": "card:deep_haul", "seq": 3, "who": "telling", "when": "always", "text": "TODO deep_steps", "from": "new"}
-{"id": "deep_walk_still", "in": "card:deep_haul", "seq": 4, "who": "telling", "when": "deep_still", "text": "TODO deep_walk_still", "from": "new"}
-{"id": "deep_walk_marks", "in": "card:deep_haul", "seq": 4, "who": "telling", "when": "always", "text": "TODO deep_walk_marks", "from": "new"}
-{"id": "deep_hundred", "in": "card:deep_haul", "seq": 5, "who": "telling", "when": "always", "text": "TODO deep_hundred", "from": "new"}
-{"id": "deep_paper", "in": "card:deep_haul", "seq": 6, "who": "telling", "when": "seen:thompson_stair & !paper_in", "text": "TODO deep_paper", "from": "new", "silent": true}
-{"id": "card_deep_strip", "in": "card:deep_strip", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_deep_strip", "from": "new"}
-{"id": "card_deep_strip_text", "in": "card:deep_strip", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_deep_strip_text", "from": "new"}
-{"id": "deep_strip_paper", "in": "card:deep_strip", "seq": 3, "who": "telling", "when": "seen:thompson_stair & !paper_in", "text": "TODO deep_strip_paper", "from": "new", "silent": true}
-{"id": "card_deep_clerks", "in": "card:deep_clerks", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_deep_clerks", "from": "new"}
-{"id": "card_deep_clerks_text", "in": "card:deep_clerks", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_deep_clerks_text", "from": "new"}
-{"id": "card_keeper_deep", "in": "card:keeper_deep", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_keeper_deep", "from": "new"}
-{"id": "card_keeper_deep_text", "in": "card:keeper_deep", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_keeper_deep_text", "from": "new"}
 {"id": "goal_iv6_ledger", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_ledger", "text": "TODO goal_iv6_ledger", "from": "new"}
 {"id": "goal_iv6_after", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B44", "text": "TODO goal_iv6_after", "from": "new"}
-{"id": "goal_iv6_home", "in": "goal", "seq": 1, "who": "telling", "when": "seen:lucy_word & at_watch", "text": "TODO goal_iv6_home", "from": "new"}
+{"id": "goal_iv6_home", "in": "goal", "seq": 1, "who": "telling", "when": "seen:lucy_word & at_watch", "text": "Go home across the flats. Lucy's asked you to come for an evening.", "from": "new"}
 {"id": "goal_iv6_copy", "in": "goal", "seq": 1, "who": "telling", "when": "oldest_way=copy & oldest_is=there", "text": "TODO goal_iv6_copy", "from": "new"}
-{"id": "goal_iv6_ask", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_oldest", "text": "TODO goal_iv6_ask", "from": "new"}
-{"id": "goal_iv6_burn", "in": "goal", "seq": 1, "who": "telling", "when": "oldest_way=burn & oldest_is=there", "text": "TODO goal_iv6_burn", "from": "new"}
-{"id": "goal_iv6_done", "in": "goal", "seq": 1, "who": "telling", "when": "oldest_done", "text": "TODO goal_iv6_done", "from": "new"}
-{"id": "goal_iv6_case", "in": "goal", "seq": 1, "who": "telling", "when": "seen:oldest_named", "text": "TODO goal_iv6_case", "from": "new"}
-{"id": "goal_iv6_last", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal_iv6_last", "from": "new"}
 {"id": "return_iv6_ledger", "in": "return", "seq": 3, "who": "telling", "when": "open:o_ledger", "text": "TODO return_iv6_ledger", "from": "new"}
 {"id": "return_iv6_after", "in": "return", "seq": 3, "who": "telling", "when": "seen:B44", "text": "TODO return_iv6_after", "from": "new"}
-{"id": "return_iv6_home", "in": "return", "seq": 3, "who": "telling", "when": "seen:lucy_word & at_watch", "text": "TODO return_iv6_home", "from": "new"}
+{"id": "return_iv6_home", "in": "return", "seq": 3, "who": "telling", "when": "seen:lucy_word & at_watch", "text": "Lucy's asked you to come home for an evening. The cart can take you over.", "from": "new"}
 {"id": "return_iv6_copy", "in": "return", "seq": 3, "who": "telling", "when": "oldest_way=copy & oldest_is=there", "text": "TODO return_iv6_copy", "from": "new"}
-{"id": "return_iv6_ask", "in": "return", "seq": 3, "who": "telling", "when": "open:o_oldest", "text": "TODO return_iv6_ask", "from": "new"}
-{"id": "return_iv6_burn", "in": "return", "seq": 3, "who": "telling", "when": "oldest_way=burn & oldest_is=there", "text": "TODO return_iv6_burn", "from": "new"}
-{"id": "return_iv6_done", "in": "return", "seq": 3, "who": "telling", "when": "oldest_done", "text": "TODO return_iv6_done", "from": "new"}
-{"id": "return_iv6_case", "in": "return", "seq": 3, "who": "telling", "when": "seen:oldest_named", "text": "TODO return_iv6_case", "from": "new"}
-{"id": "return_iv6_last", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "TODO return_iv6_last", "from": "new"}
 {"id": "page_read.1", "in": "page_read", "seq": 1, "who": "telling", "when": "always", "text": "TODO page_read.1", "from": "new"}
 {"id": "water_sits.1.v2", "in": "water_sits", "seq": 1, "who": "telling", "when": "lawrence_is=desk", "text": "TODO water_sits.1.v2", "from": "new", "sets": {"lawrence_is": "dead"}}
 {"id": "water_sits.1", "in": "water_sits", "seq": 1, "who": "telling", "when": "always", "text": "TODO water_sits.1", "from": "new"}
@@ -171,34 +73,6 @@
 {"id": "cold_row_eve", "in": "card:cold_streets", "seq": 5, "who": "telling", "when": "row_is=lifted & !row_cold & visited:row_lifted>=6", "text": "TODO cold_row_eve", "from": "new", "silent": true}
 {"id": "cold_row_done", "in": "card:cold_streets", "seq": 6, "who": "telling", "when": "row_cold", "text": "TODO cold_row_done", "from": "new", "silent": true}
 {"id": "denis_hinges.1", "in": "denis_hinges", "seq": 1, "who": "telling", "when": "always", "text": "TODO denis_hinges.1", "from": "new"}
-{"id": "duty_roster.1", "in": "duty_roster", "seq": 1, "who": "telling", "when": "always", "text": "TODO duty_roster.1", "from": "new"}
-{"id": "card_nest_again", "in": "card:nest_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_nest_again", "from": "new"}
-{"id": "card_nest_again_text", "in": "card:nest_again", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_nest_again_text", "from": "new"}
-{"id": "nest_again_smoke", "in": "card:nest_again", "seq": 3, "who": "telling", "when": "always", "text": "TODO nest_again_smoke", "from": "new"}
-{"id": "nest_again_cut", "in": "card:nest_again", "seq": 4, "who": "telling", "when": "always", "text": "TODO nest_again_cut", "from": "new"}
-{"id": "nest_again_1.1", "in": "nest_again=the wasps are smoked and nobody is stung", "seq": 1, "who": "telling", "when": "always", "text": "TODO nest_again_1.1", "from": "new"}
-{"id": "nest_again_2.1", "in": "nest_again=two walkers are stung, and one comes off the ladder", "seq": 1, "who": "telling", "when": "always", "text": "TODO nest_again_2.1", "from": "new"}
-{"id": "nest_again_3.1", "in": "nest_again=nobody is stung", "seq": 1, "who": "telling", "when": "always", "text": "TODO nest_again_3.1", "from": "new"}
-{"id": "nest_again_4.1", "in": "nest_again=one walker is stung, and comes off the ladder", "seq": 1, "who": "telling", "when": "always", "text": "TODO nest_again_4.1", "from": "new"}
-{"id": "nest_again.1", "in": "nest_again@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO nest_again.1", "from": "new"}
-{"id": "card_worst_load", "in": "card:worst_load", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_worst_load", "from": "new"}
-{"id": "card_worst_load_text", "in": "card:worst_load", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_worst_load_text", "from": "new"}
-{"id": "worst_load_1.1", "in": "worst_load=everybody gets over with dry feet", "seq": 1, "who": "telling", "when": "always", "text": "TODO worst_load_1.1", "from": "new"}
-{"id": "worst_load_2.1", "in": "worst_load=somebody goes off the planks with a load, and is hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO worst_load_2.1", "from": "new"}
-{"id": "worst_load_3.1", "in": "worst_load=the load gets over", "seq": 1, "who": "telling", "when": "always", "text": "TODO worst_load_3.1", "from": "new"}
-{"id": "worst_load.1", "in": "worst_load@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO worst_load.1", "from": "new"}
-{"id": "kate_wet.1", "in": "kate_wet", "seq": 1, "who": "telling", "when": "always", "text": "TODO kate_wet.1", "from": "new"}
-{"id": "fresh_hurt.1", "in": "fresh_hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO fresh_hurt.1", "from": "new"}
-{"id": "card_fresh_told", "in": "card:o_fresh", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_fresh_told", "from": "new"}
-{"id": "btn_fresh_turn", "in": "card:o_fresh", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_fresh_turn", "from": "new"}
-{"id": "card_fresh_turn", "in": "card:o_fresh", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_fresh_turn", "from": "new"}
-{"id": "btn_fresh_finish", "in": "card:o_fresh", "seq": 4, "who": "telling", "when": "always", "text": "TODO btn_fresh_finish", "from": "new"}
-{"id": "card_fresh_finish", "in": "card:o_fresh", "seq": 5, "who": "telling", "when": "always", "text": "TODO card_fresh_finish", "from": "new"}
-{"id": "o_fresh_turn.1", "in": "o_fresh=turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_fresh_turn.1", "from": "new"}
-{"id": "o_fresh_finish.1", "in": "o_fresh=finish", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_fresh_finish.1", "from": "new"}
-{"id": "o_fresh_left.1", "in": "o_fresh=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_fresh_left.1", "from": "new"}
-{"id": "card_fresh_rule", "in": "card:fresh_rule", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_fresh_rule", "from": "new"}
-{"id": "card_fresh_rule_text", "in": "card:fresh_rule", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_fresh_rule_text", "from": "new"}
 {"id": "florence_no.1", "in": "florence_no", "seq": 1, "who": "telling", "when": "always", "text": "TODO florence_no.1", "from": "new"}
 {"id": "card_pupil_told", "in": "card:o_pupil", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_pupil_told", "from": "new"}
 {"id": "btn_pupil_press", "in": "card:o_pupil", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_pupil_press", "from": "new"}
