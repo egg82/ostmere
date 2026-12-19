@@ -22,8 +22,10 @@ class Page:
         run.add(sheets)
         self.sheets = [s for s in sheets if s is sheets[0] or holds(s.head["opens"], run)]
         self.lines = defaultdict[str, list[Record]](list)
+        self.named: dict[str, Record] = {}
         for line in self.every("lines"):
             self.lines[line["in"]].append(line)
+            self.named.setdefault(line["id"], line)
 
     def every(self, kind: str) -> Iterator[Record]:
         for sheet in self.sheets:
@@ -119,7 +121,7 @@ class Page:
 
     def card_line(self, name: str) -> str:
         """The version that holds now of the line called `name`."""
-        line = next(x for x in self.every("lines") if x["id"] == name)
+        line = self.named[name]
         return next(self.words(x) for x in self.slot(line["in"]) if x["seq"] == line["seq"])
 
     def risk(self, card: Record) -> str:

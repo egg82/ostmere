@@ -119,6 +119,10 @@ def test_an_act_is_walked_from_where_the_one_before_it_ended() -> None:
     assert not any("later.1" in x for x in out)
 
 
+def test_players_walked_in_several_processes_meet_what_they_meet_in_one() -> None:
+    assert walk.coverage([*SHEETS, second_act()], 20, jobs=3) == walk.coverage([*SHEETS, second_act()], 20)
+
+
 def test_a_walked_act_is_kept_until_something_it_depends_on_changes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     walked: list[str] = []
     real = walk.walk
