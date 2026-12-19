@@ -143,6 +143,7 @@
 {"id": "o_lay.left", "in": "o_lay=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lay.left", "from": "new"}
 {"id": "first_section.1", "in": "first_section", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_section.1", "from": "new"}
 {"id": "the_posts.1", "in": "the_posts", "seq": 1, "who": "telling", "when": "always", "text": "TODO the_posts.1", "from": "new"}
+{"id": "road_end.1", "in": "road_end", "seq": 1, "who": "telling", "when": "always", "text": "TODO road_end.1", "from": "new"}
 {"id": "btn_posts_follow", "in": "card:btn_posts_follow", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_posts_follow", "from": "new"}
 {"id": "card_posts_follow", "in": "card:card_posts_follow", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_posts_follow", "from": "new"}
 {"id": "o_posts.follow", "in": "o_posts=follow", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_posts.follow", "from": "new"}

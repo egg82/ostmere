@@ -87,3 +87,156 @@ every trip, 12 sticks or more  elder in    42.9 /  47.9  52.8  57.8  62.7  67.6 
 clay, points a run: {1: [20, 18, 17, 16, 15, 15], 2: [34, 24, 19, 16, 15, 15], 3: [44, 24, 18, 15, 14, 14]}
 16 runs at the floor: ask 864, refused always 1138, Baldwin once 838 to 1138 by which run he is on
 refusing costs more than asking from run 5, day 12
+
+24. The near bank's card from III-7 (bank_stones) stays up here until it's done, so a run can lay two sections in one night. want_here counts whatever it has finished.
+   Proposed: keep. The sum of sections is the same either way.
+25. Iron-shod piles with the forge down: the format can't grey one value of a setting, so section takes stone's price and lays stone until the forge is up, and its card says so.
+   Proposed: keep. Only o_lay greys the button.
+26. Sections wait while o_posts is on screen, or until the posts are found, because that answer can change only until the next one is laid.
+   Proposed: keep. It costs a day at most.
+27. o_posts' change closes on laid_here>=3. Where only two ordinary sections were wanted and the answer was straight, it stays open until III-9's deep sections.
+   Proposed: III-9 closes it when the first deep section is laid.
+28. road_end is a scene of mine that no path line asks for: the ordinary sections are done, and the road stops at the deep water. It fills the visit after O-price on the runs where everything is left.
+   Proposed: keep. It says nothing the causeway's card hasn't said since the first day.
+29. Thirteen visits answered early, fourteen at most in the plays after twenty days away, and 23 or 24 with everything left, because Owen's third visit, the third morning and each question's day come one after another.
+   Proposed: let the neglectful run be long. No two visits running have neither a scene nor a question.
+30. twelfth_sheet should play when the next deep walk is home, and the format can't see a second walk of a card that is done once.
+   Proposed: the real game waits for the walk. Here it is two days after the clerks.
+31. The second hold's card is offered whenever something on the list is short and wasn't set low, with or without the fifth thing.
+   Proposed: keep. Once it's built, it stays, and hold_2 can't go back to no.
+32. Given no number anywhere: Ralph's 3 ore an hour, Hugh's 12 cut stone, the pans' 15 charcoal, the hides' 4 and 2, the trade bed's 12 and 6 roots, Ulric's 6 hand-hours.
+   Proposed: as marked in each source, worked out by nobody.
+33. A camp never begun, or given away before its ore came home, gives no second mining lesson, and Mining's second top doesn't lift (r_mine_top reads done:camp).
+   Proposed: keep for the lesson. The top should lift at III-9's opening whatever was built: the build session decides.
+34. Gate lamps are on no earlier sheet's rates, so what they burn isn't known.
+   Proposed: 6 fat a night, half the camp's, worked out by nobody. Not in rates.jsonl until ruled.
+35. Ulric's job is stakes (II-3's people.jsonl) and nothing since has changed it, so that is what he leaves for two days.
+   Proposed: r_ulric_stakes. Only the second of the two settled lines is used.
+36. The furthest any walk has got (below_far) is a count the real game keeps, and its row's line is card_below_far, on card:below_far, which isn't a card.
+   Proposed: the build puts it on the Book's row for the road below.
+37. A second refused run, a name given on a later run, and o_price changed to ask after runs were refused are only in the rates: trade_run is done once in the reader.
+   Proposed: keep. no_notch and two_notches read name_given, so they follow whenever he gives it.
+38. The first run is named by first_run whoever goes. William is on the road by then on every run played, so he never refuses the elder in a scene.
+   Proposed: keep his settled refusal for the run's card, as a greyed carrier's line.
+39. o_mine_2 and r_mine_hugh lean on Hugh living in town. If the pair are moved to the camp afterwards, his stone stops and the lesson isn't paid back.
+   Proposed: the card for that change says so.
+
+OLDER RECORDS UNTRUE FROM THE SECOND HALF
+iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.
+iii-7 fourth_can stays true after the turn: read it only with thin_still.
+
+THE TRADE AGAIN, FOR O-PRICE (price.py, run again: the same figures as the first writer's, above)
+ask is in the table's last column. A run refused adds 13 percent of the base each time; asked after refusals, only the half more stands, since r_price_refused needs price_way=stand.
+
+THE FIFTH THING IN A DRIFT AND A CLEAR (chain5.py; it first gives III-6's table in 39 of 39 rows and III-7's thin Still in 110 of 110; the rules in states.jsonl match the arithmetic in 5952 of 5952 cases)
+pans stands for the salt pans and the hides, watch for the camp's lamps and the gate's, bed for the trade's. the list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_2 at feeds 0-3 | Clear, the same
+forge > pans (forge) | lW Wc Wl WW ; nothing nothing nothing nothing | Wl WW WW WW ; nothing nothing nothing nothing
+pans > forge (forge) | Wl Wl Wl WW ; nothing forge forge nothing | Wl WW WW WW ; forge nothing nothing nothing
+wall > pans (wall) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+pans > wall (wall) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+wall > floor > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > wall > floor (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+floor > wall > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > floor > wall (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+floor > wall > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > floor > wall (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+forge > wall > pans (forge_wall) | lWc Wlc WWc WWl ; nothing nothing nothing nothing | WWc WWW WWW WWW ; nothing nothing nothing nothing
+pans > forge > wall (forge_wall) | Wlc WlW WlW WWc ; wall forge forge wall | WlW WWW WWW WWW ; forge nothing nothing nothing
+forge > wall > floor > pans (forge_wall) | lWWc Wlcc WWlc WWWc ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > forge > wall > floor (forge_wall) | Wlcc WlWl WlWW WWcl ; floor forge forge floor | WlWl WWWc WWWl WWWW ; forge floor floor nothing
+forge > floor > wall > pans (forge_wall) | lWWc WWcc WWlc WWWc ; nothing nothing nothing nothing | Wlcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > forge > floor > wall (forge_wall) | Wlcc WlWl WlWW WWlc ; wall forge forge wall | WlWc WWll WWWl WWWW ; forge wall wall nothing
+floor > forge > wall > pans (forge_wall) | WlWc WWcc WWlc WWWc ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > floor > forge > wall (forge_wall) | WWcW WWll WWlW WWlW ; forge forge forge forge | WWlc WWlW WWWl WWWW ; wall forge wall nothing
+wall > forge > pans (wall_forge) | Wlc WlW WWc WWl ; nothing nothing nothing nothing | WWc WWW WWW WWW ; nothing nothing nothing nothing
+pans > wall > forge (wall_forge) | WWc WWl WWl WWl ; forge nothing forge forge | WWl WWW WWW WWW ; forge nothing nothing nothing
+wall > forge > floor > pans (wall_forge) | WlWc WlWl WWlc WWWc ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > wall > forge > floor (wall_forge) | WWcW WWll WWlW WWlW ; forge floor forge forge | WWll WWWc WWWl WWWW ; forge floor floor nothing
+wall > floor > forge > pans (wall_forge) | WWlc WWll WWlW WWWc ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > wall > floor > forge (wall_forge) | WWWc WWWc WWWl WWWl ; forge forge nothing forge | WWWc WWWl WWWl WWWW ; forge forge forge nothing
+floor > wall > forge > pans (wall_forge) | WWlc WWll WWlW WWWc ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > floor > wall > forge (wall_forge) | WWWc WWWc WWWl WWWl ; forge forge nothing forge | WWWc WWWl WWWl WWWW ; forge forge forge nothing
+forge* > wall* > pans (forge_wall_low) | lll llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+pans > forge* > wall* (forge_wall_low) | Wlc Wll Wll Wll ; wall nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+forge* > wall* > floor > pans (forge_wall_low) | llWc llWW llWW llWW ; nothing nothing nothing nothing | llWl llWW llWW llWW ; nothing nothing nothing nothing
+pans > forge* > wall* > floor (forge_wall_low) | Wlcc WllW WllW WllW ; floor nothing nothing nothing | Wlll WllW WllW WllW ; floor nothing nothing nothing
+forge* > floor > wall* > pans (forge_wall_low) | lWlc lWlW lWlW lWlW ; nothing nothing nothing nothing | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing
+pans > forge* > floor > wall* (forge_wall_low) | Wlcc WlWl WlWl WlWl ; wall nothing nothing nothing | WlWc WlWl WlWl WlWl ; wall nothing nothing nothing
+floor > forge* > wall* > pans (forge_wall_low) | Wllc WllW WllW WllW ; nothing nothing nothing nothing | Wlll WllW WllW WllW ; nothing nothing nothing nothing
+pans > floor > forge* > wall* (forge_wall_low) | WWcl WWll WWll WWll ; forge nothing nothing nothing | WWlc WWll WWll WWll ; wall nothing nothing nothing
+post > forge* > wall > pans (post_forge) | WcWc Wlcc WlWc WlWc ; nothing nothing nothing nothing | llcc WcWc WcWl Wllc ; nothing nothing nothing nothing
+pans > post > forge* > wall (post_forge) | WlcW WWcW WWcW WWlc ; post forge forge wall | WlcW Wlll WWcl WWcW ; forge wall wall forge
+post > forge* > wall > floor > pans (post_forge) | WcWlc Wlclc WlWcc WlWWc ; nothing nothing nothing nothing | llccc WcWcc WcWlc Wllcc ; nothing nothing nothing nothing
+pans > post > forge* > wall > floor (post_forge) | WlcWc WWcWc WWcWW WWlcc ; floor floor forge floor | WlcWc Wlllc WWclc WWcWc ; forge wall floor forge
+post > forge* > floor > wall > pans (post_forge) | WcWlc Wllcc WlWcc WlWWc ; nothing nothing nothing nothing | llccc Wclcc WcWcc Wlclc ; nothing nothing nothing nothing
+pans > post > forge* > floor > wall (post_forge) | WlcWc WWcWc WWcWW WWlcc ; wall forge forge wall | Wlclc Wllcl WWccl WWcll ; forge floor floor forge
+floor > post > forge* > wall > pans (post_forge) | WWclc WWcWl WWlcc WWlWc ; nothing nothing nothing nothing | Wlclc Wllcc WWccc WWcWc ; nothing nothing nothing nothing
+pans > floor > post > forge* > wall (post_forge) | WWlcc WWWcc WWWcW WWWcW ; wall wall forge forge | WWclc WWlcW WWlcW WWlll ; wall forge post wall
+forge > post > wall > pans (forge_post) | llcc Wclc Wlcc Wllc ; nothing nothing nothing nothing | WcWc WcWW Wllc WlWc ; nothing nothing nothing nothing
+pans > forge > post > wall (forge_post) | Wlcc Wllc Wlll WWcc ; post wall forge wall | WlcW WWcW WWcW WWlc ; forge nothing post wall
+forge > post > wall > floor > pans (forge_post) | llclc Wclcc Wlccc Wllcc ; nothing nothing nothing nothing | WcWcc WcWWc Wllcc WlWcc ; nothing nothing nothing nothing
+pans > forge > post > wall > floor (forge_post) | Wlccc Wllcc Wlllc WWccl ; floor wall forge wall | WlcWl WWcWc WWcWl WWlcc ; forge floor post wall
+forge > post > floor > wall > pans (forge_post) | lllcc WcWcc Wlccc WlWcc ; nothing nothing nothing nothing | Wclcc WcWWc Wlclc Wlllc ; nothing nothing nothing nothing
+pans > forge > post > floor > wall (forge_post) | Wlccc Wllcc WllWc WWclc ; floor floor forge floor | WlcWc WWcll WWcWl WWlcc ; forge wall post wall
+floor > forge > post > wall > pans (forge_post) | WlcWc WWccc WWclc WWlcc ; nothing nothing nothing nothing | WlcWc WWcWc WWcWl WWcWW ; nothing nothing nothing nothing
+pans > floor > forge > post > wall (forge_post) | WWclc WWlcl WWllc WWlll ; wall forge wall forge | WWlcc WWlcW WWWcl WWWcW ; wall forge wall nothing
+forge* > post* > wall > pans (forge_post_low) | llcc llWc llWl llWW ; nothing nothing nothing nothing | llcc llWl llWW llWW ; nothing nothing nothing nothing
+pans > forge* > post* > wall (forge_post_low) | Wlcc Wllc Wlll WllW ; post wall wall nothing | WlcW Wlll WllW WllW ; post wall nothing nothing
+forge* > post* > wall > floor > pans (forge_post_low) | llclc llWWc llWWc llWWl ; nothing nothing nothing nothing | llccc llWlc llWWc llWWl ; nothing nothing nothing nothing
+pans > forge* > post* > wall > floor (forge_post_low) | Wlccc Wllcc Wlllc WllWl ; floor floor floor floor | WlcWl Wlllc WllWc WllWl ; post floor floor floor
+forge* > post* > floor > wall > pans (forge_post_low) | lllcc llWWc llWWc llWWl ; nothing nothing nothing nothing | llccc llWcc llWWc llWWl ; nothing nothing nothing nothing
+pans > forge* > post* > floor > wall (forge_post_low) | Wlccc Wllcc WllWc WllWl ; floor wall wall wall | WlcWc Wllcl Wllll WllWl ; post floor wall wall
+floor > forge* > post* > wall > pans (forge_post_low) | WlcWc WllWc WllWc WllWl ; nothing nothing nothing nothing | WlcWc Wllcc WllWc WllWl ; nothing nothing nothing nothing
+pans > floor > forge* > post* > wall (forge_post_low) | WWclc WWlcl WWllc WWlll ; wall wall wall wall | WWlcc WWlcW WWlcW WWlll ; wall post post wall
+gallery > watch (gallery) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+watch > gallery (gallery) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+gallery > yard > watch (gallery_yard) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wll WWl WWW WWW ; nothing nothing nothing nothing
+watch > gallery > yard (gallery_yard) | WWl WWW WWW WWW ; yard nothing nothing nothing | WWc WWl WWW WWW ; yard yard nothing nothing
+gallery > yard > reading > watch (gallery_yard) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > gallery > yard > reading (gallery_yard) | WWlc WWWl WWWl WWWW ; yard reading reading nothing | WWcW WWlW WWWl WWWW ; yard yard reading nothing
+gallery > reading > yard > watch (gallery_yard) | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > gallery > reading > yard (gallery_yard) | WWlc WWWc WWWl WWWW ; reading yard yard nothing | WWWc WWWl WWWl WWWW ; yard yard yard nothing
+reading > gallery > yard > watch (gallery_yard) | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > reading > gallery > yard (gallery_yard) | WWlc WWWc WWWl WWWW ; gallery yard yard nothing | WWWc WWWl WWWl WWWW ; yard yard yard nothing
+yard > gallery > watch (yard_gallery) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+watch > yard > gallery (yard_gallery) | WWl WWW WWW WWW ; gallery nothing nothing nothing | WWc WWl WWW WWW ; gallery gallery nothing nothing
+yard > gallery > reading > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | Wllc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > yard > gallery > reading (yard_gallery) | WWlc WWWl WWWl WWWW ; gallery reading reading nothing | WWcl WWlW WWWl WWWW ; gallery gallery reading nothing
+yard > reading > gallery > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > yard > reading > gallery (yard_gallery) | WWlc WWWl WWWl WWWW ; reading gallery gallery nothing | WWlc WWWl WWWl WWWW ; reading gallery gallery nothing
+reading > yard > gallery > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > reading > yard > gallery (yard_gallery) | WWlc WWWl WWWl WWWW ; yard gallery gallery nothing | WWll WWWl WWWl WWWW ; yard gallery gallery nothing
+gallery* > yard* > watch (gallery_yard_low) | llW llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+watch > gallery* > yard* (gallery_yard_low) | Wll Wll Wll Wll ; nothing nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+gallery* > yard* > reading > watch (gallery_yard_low) | llWc llWW llWW llWW ; nothing nothing nothing nothing | llWW llWW llWW llWW ; nothing nothing nothing nothing
+watch > gallery* > yard* > reading (gallery_yard_low) | Wlll WllW WllW WllW ; reading nothing nothing nothing | WllW WllW WllW WllW ; nothing nothing nothing nothing
+gallery* > reading > yard* > watch (gallery_yard_low) | lWlc lWlW lWlW lWlW ; nothing nothing nothing nothing | lWlW lWlW lWlW lWlW ; nothing nothing nothing nothing
+watch > gallery* > reading > yard* (gallery_yard_low) | WlWc WlWl WlWl WlWl ; yard nothing nothing nothing | WlWl WlWl WlWl WlWl ; nothing nothing nothing nothing
+reading > gallery* > yard* > watch (gallery_yard_low) | Wllc WllW WllW WllW ; nothing nothing nothing nothing | WllW WllW WllW WllW ; nothing nothing nothing nothing
+watch > reading > gallery* > yard* (gallery_yard_low) | WWlc WWll WWll WWll ; yard nothing nothing nothing | WWll WWll WWll WWll ; nothing nothing nothing nothing
+beds > bed (beds) | WW WW WW WW ; nothing nothing nothing nothing | Wl WW WW WW ; nothing nothing nothing nothing
+bed > beds (beds) | WW WW WW WW ; nothing nothing nothing nothing | Wl WW WW WW ; beds nothing nothing nothing
+beds > greens > bed (beds_greens) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+bed > beds > greens (beds_greens) | WWl WWW WWW WWW ; greens nothing nothing nothing | Wll WWl WWW WWW ; beds greens nothing nothing
+beds > greens > small > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | Wllc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > beds > greens > small (beds_greens) | WWlc WWWl WWWW WWWW ; small small nothing nothing | Wllc WWlc WWWc WWWW ; small small small nothing
+beds > small > greens > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > beds > small > greens (beds_greens) | WWWc WWWl WWWW WWWW ; greens greens nothing nothing | WlWc WWWc WWWl WWWW ; beds greens greens nothing
+small > beds > greens > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > small > beds > greens (beds_greens) | WWWc WWWl WWWW WWWW ; greens greens nothing nothing | WWlc WWWc WWWl WWWW ; beds greens greens nothing
+greens > beds > bed (greens_beds) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wll WWl WWW WWW ; nothing nothing nothing nothing
+bed > greens > beds (greens_beds) | WWl WWW WWW WWW ; beds nothing nothing nothing | WWc WWl WWW WWW ; beds beds nothing nothing
+greens > beds > small > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > greens > beds > small (greens_beds) | WWlc WWWl WWWW WWWW ; small small nothing nothing | WWcW WWlW WWWc WWWW ; beds beds small nothing
+greens > small > beds > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > greens > small > beds (greens_beds) | WWWc WWWl WWWW WWWW ; beds beds nothing nothing | WWWc WWWl WWWl WWWW ; beds beds beds nothing
+small > greens > beds > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > small > greens > beds (greens_beds) | WWWc WWWl WWWW WWWW ; beds beds nothing nothing | WWWc WWWl WWWl WWWW ; beds beds beds nothing
+beds* > greens* > bed (beds_greens_low) | llW llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+bed > beds* > greens* (beds_greens_low) | Wll Wll Wll Wll ; nothing nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+beds* > greens* > small > bed (beds_greens_low) | llWl llWW llWW llWW ; nothing nothing nothing nothing | llWl llWW llWW llWW ; nothing nothing nothing nothing
+bed > beds* > greens* > small (beds_greens_low) | Wlll WllW WllW WllW ; small nothing nothing nothing | Wllc WllW WllW WllW ; small nothing nothing nothing
+beds* > small > greens* > bed (beds_greens_low) | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing
+bed > beds* > small > greens* (beds_greens_low) | WlWc WlWl WlWl WlWl ; greens nothing nothing nothing | WlWc WlWl WlWl WlWl ; greens nothing nothing nothing
+small > beds* > greens* > bed (beds_greens_low) | Wlll WllW WllW WllW ; nothing nothing nothing nothing | Wlll WllW WllW WllW ; nothing nothing nothing nothing
+bed > small > beds* > greens* (beds_greens_low) | WWlc WWll WWll WWll ; greens nothing nothing nothing | WWlc WWll WWll WWll ; greens nothing nothing nothing
