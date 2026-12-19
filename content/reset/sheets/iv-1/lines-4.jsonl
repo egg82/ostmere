@@ -70,7 +70,7 @@
 {"id": "run_back.5.v2", "in": "run_back", "seq": 5, "who": "lucy", "when": "price_way=ask", "text": "Good. Then get it all in before the frost's on it.", "from": "new"}
 {"id": "run_back.5.v3", "in": "run_back", "seq": 5, "who": "lucy", "when": "name_given & (baldwin_is=town | baldwin_is=post)", "text": "Will she do that every time?", "from": "new"}
 {"id": "run_back.5.v4", "in": "run_back", "seq": 5, "who": "lucy", "when": "name_given", "text": "Then nobody needs to come off the list. Get it all in before the frost's on it.", "from": "new"}
-{"id": "run_back.5.v5", "in": "run_back", "seq": 5, "who": "telling", "when": "always", "text": "You ask her if it's too late to do anything about it.", "from": "new"}
+{"id": "run_back.5.v5", "in": "run_back", "seq": 5, "who": "telling", "when": "always", "text": "You ask Lucy if it's too late to do anything about it.", "from": "new"}
 {"id": "run_back.6", "in": "run_back", "seq": 6, "who": "baldwin", "when": "name_given & price_way!=ask & (baldwin_is=town | baldwin_is=post)", "text": "She did today. I'll cut it a deep one.", "from": "new"}
 {"id": "run_back.6.v2", "in": "run_back", "seq": 6, "who": "telling", "when": "price_way=ask | name_given", "text": "", "from": "new", "silent": true}
 {"id": "run_back.6.v3", "in": "run_back", "seq": 6, "who": "lucy", "when": "always", "text": "It isn't. We can still ask the elder to stop. She'll want more roots every run if we do.", "from": "new"}
