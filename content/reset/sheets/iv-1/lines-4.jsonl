@@ -131,14 +131,14 @@
 {"id": "clerk_supper.22.v2", "in": "clerk_supper", "seq": 22, "who": "telling", "when": "always", "text": "She takes hold of the clerk's other hand, puts the spoon in it, and shuts her fingers round it one at a time. The clerk eats. When the bowl's empty she goes on, down to the bowl and up again, until Mary takes it away.", "from": "new"}
 {"id": "clerk_supper.23", "in": "clerk_supper", "seq": 23, "who": "lucy", "when": "always", "text": "Who's got her tonight?", "from": "new"}
 {"id": "clerk_supper.24", "in": "clerk_supper", "seq": 24, "who": "bedesman", "when": "bedesman_is=town", "text": "I have. My knees keep me up till midnight anyway.", "from": "new"}
-{"id": "clerk_supper.24.v2", "in": "clerk_supper", "seq": 24, "who": "mary", "when": "always", "text": "I have. She can go on the side by the wall.", "from": "new"}
+{"id": "clerk_supper.24.v2", "in": "clerk_supper", "seq": 24, "who": "mary", "when": "always", "text": "I have. She can go on the side nearest the fire.", "from": "new"}
 {"id": "clerk_supper.25", "in": "clerk_supper", "seq": 25, "who": "kate", "when": "always", "text": "Can I have her tomorrow? There's room at the end of my table, and I've got a whole pile that wants copying!", "from": "new"}
 {"id": "clerk_supper.26", "in": "clerk_supper", "seq": 26, "who": "lucy", "when": "always", "text": "If she's eaten first. Toby, go and wash that hand.", "from": "new"}
 {"id": "clerk_supper.27", "in": "clerk_supper", "seq": 27, "who": "toby", "when": "always", "text": "I have washed it.", "from": "new"}
-{"id": "up_again.1", "in": "up_again", "seq": 1, "who": "telling", "when": "lewis_is=hurt & walk_hurt=lewis", "text": "Lewis is up. He's been to the door and back with one boot on, and he's looking under things for the other.", "from": "new"}
+{"id": "up_again.1", "in": "up_again", "seq": 1, "who": "telling", "when": "lewis_is=hurt & walk_hurt=lewis", "text": "Lewis is up. He's been to the gate and back with one boot on, and he's looking under things for the other.", "from": "new"}
 {"id": "up_again.1.v2", "in": "up_again", "seq": 1, "who": "telling", "when": "hugh_is=hurt & walk_hurt=hugh", "text": "Hugh's up. He's got his coat on as far as one elbow.", "from": "new"}
 {"id": "up_again.1.v3", "in": "up_again", "seq": 1, "who": "telling", "when": "vincent_is=hurt & walk_hurt=vincent", "text": "Vincent's up. He's at the table, doing up his buttons very slowly.", "from": "new"}
-{"id": "up_again.1.v4", "in": "up_again", "seq": 1, "who": "telling", "when": "giles_is=hurt & walk_hurt=giles", "text": "Giles is up. He's in the doorway with a hand on the post, looking out at the yard.", "from": "new"}
+{"id": "up_again.1.v4", "in": "up_again", "seq": 1, "who": "telling", "when": "giles_is=hurt & walk_hurt=giles", "text": "Giles is up. He's at the way in with a hand on the post, looking out at the yard.", "from": "new"}
 {"id": "up_again.1.v5", "in": "up_again", "seq": 1, "who": "telling", "when": "john_is=hurt & walk_hurt=john", "text": "John's up. He's got his coat on one arm and round his neck, and he's on his way out.", "from": "new"}
 {"id": "up_again.1.v6", "in": "up_again", "seq": 1, "who": "telling", "when": "prudence_is=hurt & walk_hurt=prudence", "text": "Prudence is up. She's going round the table, holding on to it.", "from": "new"}
 {"id": "up_again.1.v7", "in": "up_again", "seq": 1, "who": "telling", "when": "lewis_is=hurt & stung_first=lewis", "text": "Lewis is up, and the swelling's gone down. Catherine has him by the chin, and she's turning his face to the light.", "from": "new"}
@@ -169,7 +169,7 @@
 {"id": "up_again.10.v5", "in": "up_again", "seq": 10, "who": "telling", "when": "walk_hurt!=john & stung_first=john & john_is=hurt & walk_hurt", "text": "John's up as well, and he can see out of both eyes again.", "from": "new"}
 {"id": "up_again.10.v6", "in": "up_again", "seq": 10, "who": "telling", "when": "walk_hurt!=prudence & stung_first=prudence & prudence_is=hurt & walk_hurt", "text": "Prudence is up as well, and she can see out of both eyes again.", "from": "new"}
 {"id": "up_again.10.v7", "in": "up_again", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "up_again.11", "in": "up_again", "seq": 11, "who": "telling", "when": "always", "text": "She has a bowl ready in her other hand. Nobody's getting out of the door until it's empty.", "from": "new"}
+{"id": "up_again.11", "in": "up_again", "seq": 11, "who": "telling", "when": "always", "text": "She has a bowl ready in her other hand. Nobody's going anywhere until it's empty.", "from": "new"}
 {"id": "up_second.1", "in": "up_second", "seq": 1, "who": "telling", "when": "second_hurt=lewis & lewis_is=hurt", "text": "Lewis is up and dressed. He's holding one arm against his front with the other.", "from": "new"}
 {"id": "up_second.1.v2", "in": "up_second", "seq": 1, "who": "telling", "when": "second_hurt=hugh & hugh_is=hurt", "text": "Hugh's up and dressed. He's holding one arm against his front with the other.", "from": "new"}
 {"id": "up_second.1.v3", "in": "up_second", "seq": 1, "who": "telling", "when": "second_hurt=vincent & vincent_is=hurt", "text": "Vincent's up and dressed. He's holding one arm against his front with the other.", "from": "new"}
@@ -186,6 +186,7 @@
 {"id": "pot_dry_4.2", "in": "pot_dry_4", "seq": 2, "who": "mary", "when": "!seen:pot_bare & !seen:pot_two", "text": "Would you leave those bowls as they are? They stay upside down until there's enough in the pot for everyone.", "from": "path"}
 {"id": "pot_dry_4.2.v2", "in": "pot_dry_4", "seq": 2, "who": "mary", "when": "always", "text": "Leave them as they are, please. I've scraped it twice.", "from": "new"}
 {"id": "pot_dry_4.3", "in": "pot_dry_4", "seq": 3, "who": "telling", "when": "clerk_is=home", "sets": {"bowls_stamped": true}, "text": "The clerk takes the row of bowls for a row of papers. She comes along the table with her stamp and does the bottom of every one.", "from": "new"}
+{"id": "pot_dry_4.3.down", "in": "pot_dry_4", "seq": 3, "who": "elizabeth", "when": "elizabeth_is=town & hall_down", "text": "I know every place a person can hide food in this town, and don't ask me how. I've been through all of them, down to the socks, and there isn't any. So I'm digging.", "from": "new"}
 {"id": "pot_dry_4.3.v2", "in": "pot_dry_4", "seq": 3, "who": "elizabeth", "when": "elizabeth_is=town", "text": "I know every place a person can hide food in this hall, and don't ask me how. I've been through all of them, down to the socks, and there isn't any. So I'm digging.", "from": "path"}
 {"id": "pot_dry_4.3.v3", "in": "pot_dry_4", "seq": 3, "who": "ulric", "when": "ulric_is=town", "text": "I've got a spade. Who else has?", "from": "new"}
 {"id": "pot_dry_4.3.v4", "in": "pot_dry_4", "seq": 3, "who": "lucy", "when": "always", "text": "I've got a spade. Who else has?", "from": "new"}
@@ -228,7 +229,7 @@
 {"id": "grey_hugh_press", "in": "card:o_hugh.press.grey", "seq": 1, "who": "telling", "when": "always", "text": "You can't ask him while one of you is away.", "from": "new"}
 {"id": "btn_hugh_leave", "in": "card:o_hugh.leave", "seq": 1, "who": "telling", "when": "always", "text": "Leave him alone", "from": "new"}
 {"id": "card_hugh_leave", "in": "card:o_hugh.leave", "seq": 2, "who": "telling", "when": "always", "text": "You don't ask, and he doesn't say. It takes none of your day, and you won't know if anything's the matter.", "from": "new"}
-{"id": "o_hugh_press.1", "in": "o_hugh=press", "seq": 1, "who": "telling", "when": "hugh_is=hurt", "text": "Hugh's sitting up in bed. He looks at the door when you sit down, and then at your boots.", "from": "new"}
+{"id": "o_hugh_press.1", "in": "o_hugh=press", "seq": 1, "who": "telling", "when": "hugh_is=hurt", "text": "Hugh's sitting up in bed. He looks past you when you sit down, and then at your boots.", "from": "new"}
 {"id": "o_hugh_press.1.v2", "in": "o_hugh=press", "seq": 1, "who": "telling", "when": "always", "text": "Hugh's sitting behind the pile, where nobody can see him. He gets up when you come round the end of it, and then he sits down again.", "from": "new"}
 {"id": "o_hugh_press.2", "in": "o_hugh=press", "seq": 2, "who": "hugh", "when": "hugh_is=hurt", "text": "It's nothing. I only wondered how high it was.", "from": "new"}
 {"id": "o_hugh_press.2.v2", "in": "o_hugh=press", "seq": 2, "who": "hugh", "when": "always", "text": "It's nothing. It's out of the wind here.", "from": "new"}
@@ -360,7 +361,7 @@
 {"id": "hugh_owns.3", "in": "hugh_owns", "seq": 3, "who": "hugh", "when": "o_hugh=leave", "text": "I knew they'd come for the new end. It's my father, and it's what he does. You saw there was something the matter, and I was glad when you left me alone. I should have said.", "from": "new"}
 {"id": "hugh_owns.3.v2", "in": "hugh_owns", "seq": 3, "who": "hugh", "when": "always", "text": "I knew they'd come for the new end. It's my father, and it's what he does. I knew for days. Nobody asked me, and I should have said it anyway.", "from": "new"}
 {"id": "hugh_owns.4", "in": "hugh_owns", "seq": 4, "who": "giles", "when": "giles_is=town", "text": "The night you came in, I said I'd answer for you. This morning I'm not saying it.", "from": "new"}
-{"id": "hugh_owns.4.v2", "in": "hugh_owns", "seq": 4, "who": "telling", "when": "always", "text": "Nobody says anything for a while. Hugh looks at the floor.", "from": "new"}
+{"id": "hugh_owns.4.v2", "in": "hugh_owns", "seq": 4, "who": "telling", "when": "always", "text": "Nobody says anything for a while. Hugh looks at his hands.", "from": "new"}
 {"id": "hugh_owns.5", "in": "hugh_owns", "seq": 5, "who": "ulric", "when": "ulric_is=town", "text": "Did Isabella know they were coming as well, then?", "from": "path"}
 {"id": "hugh_owns.5.v2", "in": "hugh_owns", "seq": 5, "who": "telling", "when": "always", "text": "From the far end of the table somebody says, \"Did Isabella know they were coming as well, then?\"", "from": "new"}
 {"id": "hugh_owns.6", "in": "hugh_owns", "seq": 6, "who": "mary", "when": "pair_at=camp", "text": "Isabella sent up the salt in that bowl you're eating. Would you like me to take it out again?", "from": "path"}
