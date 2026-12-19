@@ -158,11 +158,11 @@
 {"id": "far_shore.4.v7", "in": "far_shore", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "far_shore.5", "in": "far_shore", "seq": 5, "who": "telling", "when": "always", "text": "From the town the towers look like one thing. When you get near they come apart from each other, with streets in between, and they're nearly all windows. Some of the windows are open.", "from": "new"}
 {"id": "far_shore.6", "in": "far_shore", "seq": 6, "who": "lewis", "when": "sent:city_walk=lewis", "text": "Somebody had to make a catch for every one of those. Two for the big ones.", "from": "new"}
-{"id": "far_shore.6.v2", "in": "far_shore", "seq": 6, "who": "prudence", "when": "sent:city_walk=prudence", "text": "Forty on this side. I'm sure of forty. I'm not sure that one isn't a door.", "from": "new"}
+{"id": "far_shore.6.v2", "in": "far_shore", "seq": 6, "who": "prudence", "when": "sent:city_walk=prudence", "text": "Sixty on this side. I'm sure of sixty. I'm not sure that one isn't a door.", "from": "new"}
 {"id": "far_shore.6.v3", "in": "far_shore", "seq": 6, "who": "hugh", "when": "sent:city_walk=hugh", "text": "How did they sleep? With all that glare coming in.", "from": "new"}
 {"id": "far_shore.6.v4", "in": "far_shore", "seq": 6, "who": "john", "when": "sent:city_walk=john", "text": "There's no smoke from any of them. I've been looking since the last stake.", "from": "new"}
 {"id": "far_shore.6.v5", "in": "far_shore", "seq": 6, "who": "vincent", "when": "sent:city_walk=vincent", "text": "That's old glass, up in the third row. It's thicker at the bottom, so it throws the light down into the street.", "from": "new"}
-{"id": "far_shore.6.v6", "in": "far_shore", "seq": 6, "who": "giles", "when": "sent:city_walk=giles", "text": "Forty windows on the near side. Four of them are open, and they're all on the top floor.", "from": "new"}
+{"id": "far_shore.6.v6", "in": "far_shore", "seq": 6, "who": "giles", "when": "sent:city_walk=giles", "text": "Sixty windows on the near side. Four of them are open, and they're all on the top floor.", "from": "new"}
 {"id": "far_shore.6.v7", "in": "far_shore", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "far_shore.7", "in": "far_shore", "seq": 7, "who": "telling", "when": "always", "text": "Steam's coming up from somewhere behind the first row. It goes up the sides of the towers, and there's no frost where it's been.", "from": "new"}
 {"id": "far_shore.8", "in": "far_shore", "seq": 8, "who": "telling", "when": "always", "text": "The bells are loud here. You can see two of them, high up where the wall's open, and they're both swinging. Their ropes hang right down into the street, and there's nobody on the ends.", "from": "new"}
@@ -224,7 +224,7 @@
 {"id": "road_office.6.v3", "in": "road_office", "seq": 6, "who": "vincent", "when": "near_clerk=vincent", "text": "Good day to you. What a good window you've got here. You must get the sun until three.", "from": "new"}
 {"id": "road_office.6.v4", "in": "road_office", "seq": 6, "who": "giles", "when": "near_clerk=giles", "text": "Good day. We came over the causeway this morning, and we mean to leave before dark.", "from": "new"}
 {"id": "road_office.6.v5", "in": "road_office", "seq": 6, "who": "john", "when": "near_clerk=john", "text": "Hello. I'm John. We're from the town over the flats. Are you busy?", "from": "new"}
-{"id": "road_office.6.v6", "in": "road_office", "seq": 6, "who": "prudence", "when": "near_clerk=prudence", "text": "Good morning. I'm Prudence. I read papers like those, at home. Well, I read ones with writing on.", "from": "new"}
+{"id": "road_office.6.v6", "in": "road_office", "seq": 6, "who": "prudence", "when": "near_clerk=prudence", "text": "Good afternoon. I'm Prudence. I read papers like those, at home. Well, I read ones with writing on.", "from": "new"}
 {"id": "road_office.6.v7", "in": "road_office", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "road_office.7", "in": "road_office", "seq": 7, "who": "telling", "when": "always", "text": "She stamps the next sheet. When the pile on the left's all gone, she changes the two piles over, and starts again at the top.", "from": "new"}
 {"id": "road_office.8", "in": "road_office", "seq": 8, "who": "telling", "when": "near_clerk=lewis", "text": "Lewis puts a piece of bread down next to her hand. She eats all of it, without looking to see what it is, and she goes on stamping with the other hand.", "from": "new"}
