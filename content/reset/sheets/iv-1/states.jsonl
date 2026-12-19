@@ -1,4 +1,3 @@
-{"id": "hugh_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "town", "about": "Where Hugh is. town covers the camp too: pair_at says which of the two he lives in.", "read_later": ["iv-2", "iv-3"]}
 {"id": "prudence_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "town", "about": "Where Prudence is.", "read_later": ["iv-2"]}
 {"id": "o_relay", "kind": "choice", "values": ["richard", "sybil", "left"], "about": "The first answer about who looks after the causeway's stones. left: Richard, who was doing it already.", "read_later": ["the-close"]}
 {"id": "relay_way", "kind": "choice", "values": ["richard", "sybil"], "about": "Who looks after the causeway's stones now. It can change any morning.", "read_later": ["iv-2", "iv-4", "iv-6"]}
@@ -37,7 +36,6 @@
 {"id": "street_out", "kind": "flag", "rule": [{"when": "party:street_walk>=1 & !seen:street_home", "value": true}], "about": "The party is out at the warm street, or is back and hasn't been met yet.", "read_later": []}
 {"id": "street_hush", "kind": "flag", "rule": [{"when": "party:street_walk>=1 & (!clerks_said | !stone_end)", "value": true}], "about": "From the party's setting out for the warm street until the bedesman's words are said and Hugh's stone is settled, the ordinary scenes of this stretch wait.", "read_later": []}
 {"id": "taken_is", "kind": "choice", "values": ["lewis", "hugh", "vincent", "giles"], "about": "Who the warm street took. One of the four, in every run. He is called by his name.", "read_later": ["iv-2", "iv-3", "iv-4", "iv-5", "iv-6", "iv-7", "the-close"]}
-{"id": "taken_way", "kind": "choice", "values": ["light", "deep"], "about": "How much of him it took. light: he has his trade and his life from before, and knows nobody here. deep: he has his trade.", "read_later": ["iv-2", "iv-3", "iv-4", "iv-5", "iv-6", "iv-7", "the-close"]}
 {"id": "o_way_out", "kind": "choice", "values": ["run", "finish", "left"], "about": "How the party got away from the warm street. left: the food ran out and they ran.", "read_later": ["iv-2", "the-close"]}
 {"id": "second_hurt", "kind": "choice", "values": ["player", "lewis", "hugh", "vincent", "giles"], "about": "Who was hurt when the party ran without the player's word. It never changes back. The player isn't laid up by it.", "read_later": ["iv-2", "the-close"]}
 {"id": "ward_stone", "kind": "flag", "about": "The ward-stone from the warm street's archive door is in town.", "read_later": ["iv-2", "iv-7"]}
