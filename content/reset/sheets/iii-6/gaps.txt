@@ -63,10 +63,13 @@
    Ruled (design session 24): Kate is 15 (the roster). The kin have no sprites yet: missing, as marked.
 22. Kate's settled "Not yet..." is only for a player who asks her, and nothing on the sheet lets the player ask.
    Proposed: the Book's page on Kate has the question from seen:B33. The line sits on card:ask_kate, which isn't a card, so the build has to place it.
+   Ruled (design session 25): yes.
 23. The o_third cards (lines-4, from chain.py) work out a Clear and a thin Still, each with the season after. In a Drift or a full Still they give only the needs and the place.
    Proposed: the real game works the whole list out from the needs table, and III-7 and III-8 write no more versions.
+   Ruled (design session 25): yes. III-7's and III-8's own questions still give their own place in the list.
 24. The Book's row for the road below says only that it has been walked: deep_walk and iii-5's deep_again each count apart, and nothing says how far down a walk got.
    Proposed: III-8 gives it a distance.
+   Ruled (design session 25): yes. The real game keeps the furthest any walk has got, and III-8's row says it.
 
 OLDER RECORDS UNTRUE FROM HERE
 after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal; o_flux's change should close.
