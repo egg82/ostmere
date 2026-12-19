@@ -24,6 +24,7 @@
 {"id": "wasps_stung", "kind": "choice", "values": ["none", "one", "two"], "about": "How many walkers were stung when the nest was cut down.", "read_later": []}
 {"id": "stung_first", "kind": "choice", "values": ["lewis", "hugh", "vincent", "giles", "john", "prudence"], "about": "Who was stung at the nest on the first walk, and is laid up once the party is home. It never changes back.", "read_later": []}
 {"id": "run_load", "kind": "choice", "values": ["more", "same", "less"], "about": "What the first trade run after the causeway brought, beside a usual one.", "read_later": ["iv-5"]}
+{"id": "run_gut", "kind": "flag", "about": "The first trade run after the causeway brought the gut for Walter's fiddle in place of its usual goods."}
 {"id": "act4_empty", "kind": "flag", "about": "The act's one scene of an empty pot has played.", "read_later": ["iv-2", "iv-3", "iv-4", "iv-5"]}
 {"id": "table_said", "kind": "flag", "about": "Ulric has said at a short week what was broken up with the far table. If it isn't so, IV-5 plays it.", "read_later": ["iv-5"]}
 {"id": "bowl_said", "kind": "flag", "about": "The clerk's bowl has been counted aloud at a short week, and answered. If it isn't so, IV-5 plays it.", "read_later": ["iv-5"]}
