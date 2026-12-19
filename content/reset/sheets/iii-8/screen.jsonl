@@ -3,3 +3,4 @@
 {"id": "snd_wet_stone", "when": "laid_here>=1 & !road_waits & !road_done & laid_stone>=1", "sound": "missing: a stone put down on wet mud, by day, now and then", "why": "Somebody is laying the causeway in stone"}
 {"id": "snd_fiddle_pours", "when": "seen:the_tune & !days:the_tune>=1", "sound": "missing: a fiddle tune, and then the same tune at half the speed, with a hand beating on a bench", "why": "the_tune. Walter slows down to Isabella's hand"}
 {"id": "snd_camp_cut", "when": "done:camp & pair_at!=camp", "sound": "as iii-1's picks, far off, by day", "why": "The camp's cutting ore"}
+{"id": "snd_run_home", "when": "seen:first_run & !days:first_run>=1", "sound": "missing: jars knocking together in a pack, coming up in the lift", "why": "first_run. The oil or the wraps are home"}
