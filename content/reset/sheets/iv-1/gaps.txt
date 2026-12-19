@@ -1,0 +1,20 @@
+IV-1, first half (to the trade run). Each: the question, the proposed answer, what it touches.
+
+1. FORMAT: a card has one `setting`, so the player can name who goes in front and not who goes second. Smallest change: `setting` may be a list of settings. Until then lead_pick is set on the card and first_second falls to the town's order (Giles, Hugh, Vincent, Lewis, the player, Prudence, John).
+   Touches city_walk, and more so the second walk, where the second slot is the one taken if the player leads.
+2. FORMAT: the random players and rp.py never move a setting, so lead_pick's own marks are never walked; the town's order is. Smallest change: sheet_walk picks a value for a card's setting before it sends.
+   Touches first_lead and every line by it.
+3. How is the first walk told to a player who stayed? Two scenes at home while the party is away (road_lamp, lamp_answer), then told_city in place of far_shore and road_office.
+4. Is a question asked in the city held for an answer? No: the party doesn't wait. Unanswered when they leave, it goes on at home and is carried out on the next walk, as the player at home has it.
+   Touches o_clerk, o_wasps, and the second half's walk, whose marks have to carry both out.
+5. The nest is o_wasps, wasps_way, wasps_late and wasp_cure here, because o_nest and nest_way are ii-3's, about Nest's roof. IV-6 reads wasps_way. stone_way is ii's too, so Hugh's stone needs another name: pile_way proposed.
+6. What does Richard or Sybil on the stones cost? The path gives no difference but who is missing: a day's building or a day's turf (r_relay_richard, r_relay_sybil). Worked out by nobody.
+7. What are the odds at the stairhead? Seven in ten that nobody is hurt, six in a hundred for each who goes, ten worse for John's stiff arm. Not shown before this walk. Worked out by nobody.
+8. Does a hurt on the first walk keep somebody off the city for a season, as the path has it? Proposed no: a day or two, and ten in a hundred worse after. Otherwise it could empty the second walk of its four.
+9. How much is a walker's load? The path gives kinds and no number: four of one kind, or three thin ones with pick 4 open (r_find_*). Worked out by nobody.
+10. Who is stung? Whoever holds the ladder, and that is near_clerk, never the player. Cut late, the second of the two is named by nobody and isn't laid up in a state.
+11. The trade run goes by itself with the usual carriers once the first walk is home, or two days after the sheet if nobody has gone. Asked since counts as asked: a load more.
+12. Once nobody has been sent, the visits between windows_counted, run_back and whose_road have no scene, and nor do those after it. GA3 wants it so; the daily lines carry them.
+13. More clerks walked home later (as many as there are beds, one a walk) has no card here, because only a warm street has them. The second half's, or IV-2's.
+14. Older lines that stop being true, to be closed at their own stretch: i-1's pot_empty and iii-4's pot_bare can still play in Act IV if the pot never ran dry before. Proposed: `& !city_open` on both. pot_bare's bowls_up goes with it.
+15. iii-9's r_shoes_slip covers shoes let slip only after the Clear; r_shoes_late covers them during it. The path's 2 iron and 1 charcoal a section isn't used (ruled).
