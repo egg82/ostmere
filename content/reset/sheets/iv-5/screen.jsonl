@@ -1,0 +1,3 @@
+{"id": "scr_season_iv5", "when": "seen:fog_turn & season=still", "lines": ["season_iv5"], "why": "GA1: the season card turns to the Still. Its count is the real game's"}
+{"id": "snd_fog_bell", "when": "seen:fog_turn & season=still", "sound": "missing: one bell struck once, a long way off, and left to ring", "why": "fog_turn, at its fourth line; afterwards whenever a cart crosses the city, never two together"}
+{"id": "snd_fog_wheels", "when": "seen:fog_turn & season=still", "sound": "missing: cart wheels on stone, close, with nothing to see", "why": "fog_turn's last line; afterwards now and then at the near bank and the gatehouse"}
