@@ -9,4 +9,6 @@
 {"id": "snd_ring", "when": "seen:what_they_bring & !days:what_they_bring>=1", "sound": "missing: three blows on an anvil", "why": "what_they_bring. Martin bends the nail"}
 {"id": "snd_bowls", "when": "seen:wedding_eel & !seen:wedding", "sound": "missing: a stack of wooden bowls dropped on a floor, and rolling", "why": "wedding_eel. Martin drops every bowl he has"}
 {"id": "snd_wedding", "when": "seen:wedding & !days:wedding>=1", "sound": "missing: a fiddle and dancing feet, then one string breaking, and the fiddle going on", "why": "wedding. Walter plays outside the Drift"}
+{"id": "snd_stamp", "when": "seen:lucy_stamps & !days:lucy_stamps>=1", "sound": "missing: two stamps of a boot, a little way off, on wet stone, on brush or on timber by deep_new", "why": "lucy_stamps. She is trying the newest section"}
+{"id": "snd_wasp", "when": "seen:B37 & !seen:wasp_table", "sound": "missing: one wasp at a window", "why": "wasp_table is the next thing to look in on"}
 {"id": "snd_toll", "when": "seen:toll & !seen:B37", "sound": "missing: a child whistling through a gap in his teeth, now and then on fine mornings", "why": "toll. Ivo has seen somebody coming"}
