@@ -1,6 +1,7 @@
 {"id": "o_hollow", "kind": "choice", "values": ["wrist"], "about": "The player put their wrist in the hollow of the black door. The question is never left.", "read_later": []}
 {"id": "still_read", "kind": "flag", "about": "Ulric has read the sign of the Still, so the town knows that the fog is coming.", "read_later": ["iii-1"]}
 {"id": "o_strip", "kind": "choice", "values": ["ask", "leave", "left"], "about": "The first answer to John about the strips of meat in his coat. left: nobody tells him anything.", "read_later": ["the-close"]}
+{"id": "strip_over", "kind": "flag", "about": "Asking Elizabeth about the strips is over. III-2 sets it. Declared here so that o_strip can close.", "read_later": ["iii-2"]}
 {"id": "strip_way", "kind": "choice", "values": ["ask", "leave"], "about": "Whether John has been told to ask Elizabeth about the strips, as it stands now. ask is for good.", "read_later": ["iii-1", "iii-2", "iii-9", "the-close"]}
 {"id": "o_door", "kind": "choice", "values": ["keep", "wedge", "left"], "about": "The first answer about the black door's ward. left: it stays shut, the same as keeping it.", "read_later": ["the-close"]}
 {"id": "door_way", "kind": "choice", "values": ["keep", "wedge"], "about": "Whether the door's ward is to be kept or broken, as it stands now. done:wedge says that it has been broken.", "read_later": []}

@@ -13,4 +13,5 @@
 {"id": "pack_way_known", "kind": "flag", "about": "The searchers saw which way the pack ran, so the first walk in the Ashwood shows its odds (r4-N43).", "read_later": ["ii-1"]}
 {"id": "o_lamp", "kind": "choice", "values": ["sit", "no", "left"], "about": "Whether the player sat with Anne at the road's end. no and left: Lucy went.", "read_later": ["ii-1", "ii-3", "the-close"]}
 {"id": "o_lead", "kind": "choice", "values": ["anne", "martin", "left"], "about": "The first answer to who leads the road crew. left: Anne.", "read_later": ["ii-1"]}
+{"id": "lead_over", "kind": "flag", "about": "Who leads the road crew can't be changed any more. III-2 sets it. Declared here so that o_lead can close.", "read_later": ["iii-2"]}
 {"id": "map_open", "kind": "flag", "about": "The map's first sheet is drawn, and the Ashwood is open on it.", "read_later": ["ii-1"]}
