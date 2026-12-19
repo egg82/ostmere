@@ -39,7 +39,6 @@
 {"id": "r_down_escort", "when": "keepers_way=down", "what": "people free of guarding the mine", "amount": 2, "source": "path IV-4; math/act-4.md, IV-4, B41"}
 {"id": "r_mine_escort", "when": "seen:B41 & keepers_way!=down", "what": "people who go down with the miners, keepers at work or not", "amount": 2, "source": "path IV-4, M18; math/act-4.md, IV-4, B41"}
 {"id": "r_keeper_walk", "when": "lens_still", "what": "on the mark of everybody who goes past the lens street's mouth, on the one walk the keeper buys", "amount": 0, "source": "path IV-4, r5"}
-{"id": "r_keeper_unmake_stamp", "when": "stamp_keeper & first_case=warm", "what": "hand-hours more of the player's, if the stamp office street is ever broken", "amount": 24, "source": "path IV-4, r4-N14; math/act-4.md, IV-4: a day"}
 {"id": "r_keeper_unmake_lens", "when": "lens_keeper & lens_is=warm", "what": "hand-hours more of the player's, if the lens office is ever broken or unpicked", "amount": 24, "source": "path IV-4, r4-N14; math/act-4.md, IV-4: a day"}
 {"id": "r_lens_crates", "when": "seen:lens_opens", "what": "crates of finished lenses in the lens office at the start", "amount": 16, "source": "path IV-4; math/act-4.md, IV-4, The lens office"}
 {"id": "r_lens_blanks", "when": "seen:lens_opens & lens_is=warm", "what": "blanks left on the clerks' benches when the case opens. The map counts them down, two a day", "amount": 120, "source": "path IV-4 gives no number, and the case never lapses. Sixty days of work: proposed by the sheet writer, worked out by nobody"}

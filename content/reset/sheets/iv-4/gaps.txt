@@ -83,25 +83,44 @@ None: five rooms. Order and seal: proving. Builder and seal: proving. Order and 
 The card has every room's marks and every answer side by side. It never strikes a room off.
 
 19. B41 is across the flats for everybody, as the rulings' table has it. For a player at home it's a day's walk with Kate and costs nothing. Proposed: yes, as the scene itself.
+   Ruled (design session 34): yes.
 20. Where the keepers work and who keeps the watch touch. Proposed: keepers_at=watch puts them beside whoever keeps it, and one person from town goes home; watch_by=keepers is the watch itself, and takes two of the six whatever the card says.
+   Ruled (design session 34): yes. The crew card says it when the watch is picked with watch_by=keepers.
 21. The crew card opens with none at work (keepers_out 0), so nothing is taken from the forge or the player's share until the player sets it. Proposed: yes.
+   Ruled (design session 34): yes.
 22. All three places are cold, so every keeper at work wants a chest stone: 5 in a hundred of the player's share each, or none of it with Ember. Its hours are nobody's number: 24 proposed, twice the crossing.
+   Ruled (design session 34): yes, 24 as a starting size.
 23. A keeper can be sent into the stamp office street as well, but nothing is fetched from there, so it buys nothing, and its card says so. The water office is left out, because its anchor is gone. Proposed: keep the card, or drop it.
+   Ruled (design session 34): drop it, done. Nobody should be offered a thing that buys nothing. Only the lens office street has the card, so the line about a second one goes too.
 24. keepers_lost takes from the six, and the crew card's setting has to stop at what is left. See FORMAT.
+   Ruled (design session 34): yes, by the change under FORMAT.
 25. The unpicking is five half-day marks ("most of three days"), with a line at each and no question. It keeps the player across the flats, and lens_lifted brings them home. Proposed: yes.
+   Ruled (design session 34): yes.
 26. Vincent: kept home is a setting on the card (vincent_goes). Taken lightly, he can still cool the lenses, because he has his trade; deep, hurt, or away, he can't.
+   Ruled (design session 34): yes.
 27. An unpicking once begun can be broken and can't go back to carrying. Proposed: yes; the card says so.
+   Ruled (design session 34): yes.
 28. Blanks: no number in the path. Proposed 120, two a day, which is past the act's end, because the case never lapses. Nothing here happens when they run out.
+   Ruled (design session 34): yes, 120, as a starting size.
 29. The path's days (2, 4, 6) are for a room already found, and each room still to search is a day more (math has 3, 5 and 8, with a day each way on the flats). Proposed: the path's.
+   Ruled (design session 34): the path's.
 30. After an unpicking the strip waits for the Drift, as iv-3's water office does. Somebody who unpicks it in the Drift can strip it at once. Proposed: leave it.
+   Ruled (design session 34): yes, leave it.
 31. The hearth: three stages of 12 stones, 8 clay and 12 hand-hours; two sacks of charcoal a season in the Clear. Worked out by nobody. IV-5's four for the Still stand in its place.
+   Ruled (design session 34): yes, as starting sizes.
 32. Watson can find a name in a day of his (watson_name), beside iv-3's clerk_name and never on the same day, so that they don't both look for the same one. It turns office_trust.
+   Ruled (design session 34): yes.
 33. Watson doesn't come to town, so at home the register comes on the cart and he has no line in that scene. Proposed: yes.
+   Ruled (design session 34): yes.
 34. rumour_is is worked out, never asked: hard with keepers at work and the entry in the chronicle, soft with one of them, faded where none is at work and the player has gone past a warm mouth.
+   Ruled (design session 34): yes.
 35. The path's fresh hurt across the flats (Quick only) is in neither half: no card here can hurt anybody. Proposed: the stretch that next has a roll over there takes it.
+   Ruled (design session 34): yes. IV-5 is told.
 36. scrap and register can come after the stretch has ended, in IV-5's first two visits, and so can the lens office. IV-5's writer leaves those visits light.
+   Ruled (design session 34): yes. IV-5 is told.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
+   Ruled (design session 34): yes, at this branch's next rebase, when a card can have two settings.
 
 OLDER RECORDS that this half makes untrue (not edited)
 iv-3's r_break_lens once seal_read. iv-3's goal lines from seen:B41 on (a later stretch's speak first, so nothing to do). iv-1's r_mark_room on the one walk with lens_still (r_keeper_walk stands against it). r_watch_hands while keepers_at=watch (r_keeper_watch_beside stands against it).

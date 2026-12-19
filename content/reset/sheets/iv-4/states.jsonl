@@ -31,7 +31,6 @@
 {"id": "keepers_out", "kind": "count", "start": 0, "about": "How many stone keepers the player has at work, as the crew card is set. It can't be more than six less keepers_lost.", "read_later": ["iv-5", "iv-6", "iv-7"]}
 {"id": "keepers_at", "kind": "choice", "values": ["causeway", "paper", "watch"], "start": "causeway", "about": "Where the working stone keepers are sent, as the crew card is set. watch: they stand beside whoever keeps it.", "read_later": ["iv-5", "iv-6", "iv-7"]}
 {"id": "keepers_lost", "kind": "count", "about": "How many stone keepers have been sent into warm streets. None of them comes back.", "read_later": ["iv-5", "iv-6", "iv-7", "the-close"]}
-{"id": "stamp_keeper", "kind": "flag", "about": "A stone keeper has sat down in the stamp office street.", "read_later": ["iv-5", "iv-6"]}
 {"id": "lens_keeper", "kind": "flag", "about": "A stone keeper has sat down among the lens office's clerks.", "read_later": ["iv-5", "iv-6"]}
 {"id": "lens_still", "kind": "flag", "about": "The lens street is feeding on a stone keeper, so the next walk there brings its loads out at no mark.", "read_later": []}
 {"id": "keepers_due", "kind": "flag", "rule": [{"when": "(keepers_way=work | keepers_way=down) & !seen:keepers_morning", "value": true}], "about": "The stone keepers have been told something, and the first morning of it hasn't been seen.", "read_later": []}

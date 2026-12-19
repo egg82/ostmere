@@ -143,14 +143,8 @@
 {"id": "keepers_crew_six", "in": "card:keepers_crew", "seq": 3, "who": "telling", "when": "always", "text": "TODO keepers_crew_six", "from": "new"}
 {"id": "keepers_crew_watch", "in": "card:keepers_crew", "seq": 4, "who": "telling", "when": "watch_by=keepers", "text": "TODO keepers_crew_watch", "from": "new"}
 {"id": "keepers_crew_free", "in": "card:keepers_crew", "seq": 4, "who": "telling", "when": "always", "text": "TODO keepers_crew_free", "from": "new"}
-{"id": "card_keeper_stamp", "in": "card:keeper_stamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_keeper_stamp", "from": "new"}
-{"id": "card_keeper_stamp_text", "in": "card:keeper_stamp", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_keeper_stamp_text", "from": "new"}
-{"id": "keeper_stamp_second", "in": "card:keeper_stamp", "seq": 3, "who": "telling", "when": "keepers_lost>=1", "text": "TODO keeper_stamp_second", "from": "new"}
-{"id": "keeper_stamp_first", "in": "card:keeper_stamp", "seq": 3, "who": "telling", "when": "always", "text": "TODO keeper_stamp_first", "from": "new"}
-{"id": "keeper_stamp_1", "in": "keeper_stamp@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO keeper_stamp_1", "from": "new"}
 {"id": "card_keeper_lens", "in": "card:keeper_lens", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_keeper_lens", "from": "new"}
 {"id": "card_keeper_lens_text", "in": "card:keeper_lens", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_keeper_lens_text", "from": "new"}
-{"id": "keeper_lens_second", "in": "card:keeper_lens", "seq": 3, "who": "telling", "when": "keepers_lost>=1", "text": "TODO keeper_lens_second", "from": "new"}
 {"id": "keeper_lens_first", "in": "card:keeper_lens", "seq": 3, "who": "telling", "when": "always", "text": "TODO keeper_lens_first", "from": "new"}
 {"id": "keeper_lens_1", "in": "keeper_lens@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO keeper_lens_1", "from": "new"}
 {"id": "card_press_order", "in": "card:press_order", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_order", "from": "new"}
