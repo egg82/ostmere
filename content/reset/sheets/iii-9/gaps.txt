@@ -154,8 +154,10 @@
    Ruled (design session 29): the sacks win, because the player has counted them: thirty-four of 48 meals, 1,632, in o_far_table's `gives`, r_hoard_back and r_reserve_kept. The math's 200 goes. It comes once, and the reserve holds the same food.
 50. What a long run is counted from at the wedding. `days:` needs a scene, so `days:start` is an error in the check.
    Proposed: the first scene of the game, `days:K1>=114`. Done in wedding.39 and .40, and in the beat's `serves`.
+   Ruled (design session 29): yes.
 51. Ulric hurt: with ulric_is=hurt set by hand, far_asked never plays and the wedding never comes. No random player met it, and Constance had the same fault (gap 42).
    Proposed: far_asked plays with him hurt, as it does with her. I haven't changed it: the beat isn't mine.
+   Ruled (design session 29): no change. No sheet ever sets ulric_is to hurt, and one that does must look here.
 
 THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
 hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
