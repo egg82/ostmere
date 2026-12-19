@@ -112,8 +112,9 @@ class Page:
         self.page.append({"telling": text, "journal": f"(Your journal) {text}"}.get(who, f'{self.name(who)}: "{text}"'))
 
     def name(self, who: str) -> str:
-        """What a speaker is called on screen: the person's `name`, for somebody who never gives one."""
-        return next((p["name"] for p in self.every("people") if p["person"] == who and "name" in p and holds(p["when"], self.run)), who.capitalize())
+        """What a speaker is called on screen: the latest stretch's `name` for them, which somebody has until they give their own."""
+        people = (p for sheet in reversed(self.sheets) for p in sheet["people"])
+        return next((p["name"] for p in people if p["person"] == who and "name" in p and holds(p["when"], self.run)), who.capitalize())
 
     def say(self, where: str) -> None:
         for line in self.slot(where):
