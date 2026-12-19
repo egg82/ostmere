@@ -134,7 +134,7 @@
 {"id": "B45.why_giles", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=giles", "text": "TODO B45.why_giles", "from": "new"}
 {"id": "B45.why_anne", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=anne", "text": "TODO B45.why_anne", "from": "new"}
 {"id": "B45.why_richard", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=richard", "text": "TODO B45.why_richard", "from": "new"}
-{"id": "B45.why_none", "in": "B45", "seq": 3, "when": "always", "silent": true}
+{"id": "B45.why_none", "in": "B45", "seq": 3, "who": "telling", "when": "always", "text": "TODO B45.why_none", "from": "new", "silent": true}
 {"id": "card_floor_told", "in": "card:o_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_floor_told", "from": "new"}
 {"id": "btn_floor_count", "in": "card:o_floor", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_floor_count", "from": "new"}
 {"id": "card_floor_count", "in": "card:o_floor", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_floor_count", "from": "new"}
@@ -169,4 +169,4 @@
 {"id": "card_far_davy", "in": "card:road_3", "seq": 10, "who": "telling", "when": "always", "text": "TODO card_far_davy", "from": "new"}
 {"id": "card_far_anne", "in": "card:road_3", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_far_anne", "from": "new"}
 {"id": "card_far_taken", "in": "card:road_3", "seq": 12, "who": "telling", "when": "taken_is", "text": "TODO card_far_taken", "from": "new"}
-{"id": "card_far_taken_silent", "in": "card:road_3", "seq": 12, "when": "always", "silent": true}
+{"id": "card_far_taken_silent", "in": "card:road_3", "seq": 12, "who": "telling", "when": "always", "text": "TODO card_far_taken_silent", "from": "new", "silent": true}
