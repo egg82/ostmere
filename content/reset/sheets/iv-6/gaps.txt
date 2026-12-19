@@ -29,32 +29,54 @@ None: five places. Plan and entries: seals, strongroom, desk. Plan and day book:
 WHERE THE STREETS' NUMBER LANDS: broken_n counts this one too. 1: no other was broken. 2: one was. 3 to 5: two or more before it, the version that says the words once for all of them.
 
 1. `shelves` is a scene of iv-3's, and one name can't be both, so the count is `shelves_n`. Proposed: yes; iv-7, v-4 and the close read it under that name.
+   Ruled (design session 37): yes.
 2. "After six visits" is three days looked in on (visited:oldest_named>=3), because `visited` counts days and not visits. Proposed: yes.
+   Ruled (design session 37): yes.
 3. Somebody who begins the case and drops it would never be asked. Proposed: asked as well, three days of visits after the last piece; seven if a press or a search is still out. Nobody's numbers.
+   Ruled (design session 37): yes.
 4. A press that comes in after oldest_asked still counts, and finding the desk then opens burn and copy on the same card. desk_found has a version. Proposed: yes.
+   Ruled (design session 37): yes.
 5. A shelf's second mark and its reading share a visit, so that a shelf is a day (the rulings' table), and nothing else does. Proposed: yes.
+   Ruled (design session 37): yes.
 6. One shelf is open at a time. A half-done one is finished before another is started. Proposed: yes; the card says so.
+   Ruled (design session 37): yes.
 7. The first half-day waits for a short scene, four_shelves, because the player has to see the carvings before picking by them. Proposed: yes.
+   Ruled (design session 37): yes.
 8. The words for the hundred are said at home the evening of the break where the player went from home, and on the next visit where they were at the watch. Proposed: yes.
+   Ruled (design session 37): yes.
 9. Watson's page is 'that evening' in the path. Here it's the visit after the break, so that the evening belongs to the words. Proposed: yes.
+   Ruled (design session 37): yes.
 10. "Five loads each way by the walk" is read as five loads a trip and five trips: 24 loads, one ward-stone, one lens or one of silver each. Proposed: yes. It touches iv-7's lamps.
+   Ruled (design session 37): yes, where five is a full party: one load for each person who goes past the mouth, and one for the player alone.
 11. The deep stacks' six ward-stones aren't added to `ward_stones`, whose `about` says lifted anchors. Proposed: iv-7 reads deep_loads (the first six are ward-stones, then lenses, then silver).
+   Ruled (design session 37): yes.
 12. Keeping the Drift off the causeway: 600 stones or 12 cord, and a crew day, once a Drift for each stretch, an hour more a crossing for each sunk one, four soft stretches at most. Nobody's numbers. Proposed: starting sizes.
+   Ruled (design session 37): yes, as starting sizes.
 13. The setting starts at all, since iv-1's crew has been paying for every stretch. Brush stretches count as soft, after iv-1's four stone ones. Proposed: yes.
+   Ruled (design session 37): yes.
 14. A stretch let go and paid for later in the Drift is laid again at the dearer price (900 stones or 48 cord), and the card shows both prices before the tap. Proposed: yes.
+   Ruled (design session 37): yes.
 15. Clerks can be walked home from the deep stacks as iv-2's were, with a count of their own (deep_in) and beds_gone in place of beds_full. Proposed: yes; the hall full of clerks (IV-6's second half) and the close add deep_in to clerks_in and water_in.
+   Ruled (design session 37): yes.
 16. The heron's, the fish's and the boy's scenes have a version without Thompson, William or Toby, and nobody waits for them. The ewer's has one without Watson. Proposed: yes.
+   Ruled (design session 37): yes.
 17. If the lessons have run to a finish, the boy's sheet saves nothing there. Proposed: yes, and nobody says so.
+   Ruled (design session 37): yes, nobody says so.
 18. Days sooner for Denis (4), hours for the strip (96), streets a Clear (1): nobody's numbers. Proposed: starting sizes.
+   Ruled (design session 37): yes, as starting sizes.
 19. An answer is cheap to turn into burn, so the break's card says what isn't copied and will be gone (oldest_case_lost). Proposed: yes.
+   Ruled (design session 37): yes.
 
 OLDER RECORDS that stop being true at the turn (not edited)
 iv-5: r_old_oil_burn (r_old_oil_burn_clear takes over), r_fog_beds, r_watch_sacks_still, r_hearth_nights, and the card watch_fuel, all reading season=still, so they stop by themselves. season_iv5, scr_season_iv5, snd_fog_bell, snd_fog_wheels, still_fog_flats, lamps_blue and bells_still too. r_oil_* go on, without the fog.
 iv-5: r_sack_back starts (the loan), and row_strip opens where row_is=lifted.
 iv-4: r_still_lamps and r_line_lamps_still stop; r_line_lamps holds again. poles_cut's Still clause stops. iv-4's hearth wood stays iv-4's: it reads season=clear, so the watch's hearth has no rate in the Drift. Proposed: the second half writes one.
+   Ruled (design session 37): yes, the second half writes the watch's hearth a rate for the Drift.
 iv-3: the r_need_*_still_* rates stop.
 iv-1: r_sink goes on under the ash for the stretches that are paid for, and r_ash_keep_stone is on top. A sunk stretch draws nothing, so r_sink counts sinking less sunk_n: it has to be told.
+   Ruled (design session 37): the second half writes a rate here that takes the sunk stretches off it. iv-1 isn't edited.
 iv-2: beds_full doesn't count deep_in, so clerks_home can send one more home than there are beds for. Proposed, at the tidy pass: it adds deep_in.
+   Ruled (design session 37): yes, at the tidy pass. Until then clerks_home's card here stops at the beds that are left, deep_in counted.
 iv-3, iv-4, iv-5: Kate's and the player's own cards for older cases don't list this one's presses and searches in `leaves_out`. This one lists theirs.
 iv-5: soft_words and kate_again can share a visit with the break. The words wait a visit for them.
 After read_ewer: iv-3's scribe day for a clerk's name (r_shelf_ewer takes its place).
