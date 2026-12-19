@@ -173,6 +173,19 @@ def test_bad_conditions_are_refused(text: str) -> None:
         conditions.parse(text)
 
 
+def test_a_beat_waits_while_its_own_when_holds_and_it_has_not_played() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["states"].append({"id": "called", "kind": "flag", "about": "Somebody called."})
+    sheet["beats"].append({**sheet["beats"][0], "id": "late", "when": "called"})
+    run = Run()
+    Table([sheet], run)
+    assert not run.value("waits", "late")
+    run.states["called"] = True
+    assert run.value("waits", "late")
+    run.seen.append("late")
+    assert not run.value("waits", "late")
+
+
 def test_a_question_is_left_a_day_after_it_was_seen() -> None:
     run = Run()
     for _ in range(3):

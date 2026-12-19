@@ -34,6 +34,7 @@ A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each un
 |---|---|
 | `always` | always |
 | `seen:K1` | that beat has played |
+| `waits:K1` | that beat hasn't played and its own `when` holds, so it would play on the next visit it has room on |
 | `stage:clay_hearth>=2`, `done:clay_hearth` | that many stages are built; all of them are |
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question |
