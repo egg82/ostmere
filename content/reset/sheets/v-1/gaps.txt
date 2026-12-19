@@ -43,7 +43,7 @@ sent        | the sign | the ring | the push | the turn | the thaw
 at once     | 1 | 2 | leaves 3, home 6 (7 pressed on) | as it comes in | 7 (8)
 a day late  | 1 | 2 | leaves 5, home 8 (9) | 7 or 8, with it a day short of home or home | 9 (10)
 after a week | 1 | 2 | leaves when sent | 7, three days after the sign, before it has left; Anne's second blanket | four visits after it leaves
-never       | 1 | 2 | pencilled names on 14 or 15; they go on 18 or 19 (gap 2); home three visits later | 7 | 22 or 23
+never       | 1 | 2 | pencilled names on 9; they go on 11 (gap 2, as ruled); home on 14 | 7 | 15
 Twenty days away before the ring: the ring is the next scene, and then as above. With the push out: one mark a visit, o_press is left, and they are home two or three visits after the player is. After it is home: the thaw is the next scene. With the board empty: the twenty days don't count towards the week (GA1).
 A player who was on the road at B45 has IV-7's leftovers first, so the ring is on 3 and everything after it moves on one.
 "A day late", and "after a week" sent by the player, are worked out from the rows beside them and not played.
@@ -89,3 +89,97 @@ GAPS
 
 OLDER RECORDS that stop being true here (not edited)
 iv-7: r_led_lamp ends by itself when grey_night seats the lamp; road_late goes on being read, by empty_ring. iv-6: cold_way can now be set by o_last_street as well as by its card. Nothing else was searched for.
+
+V-1, second half (gear, the seed, the road's oil, the filling in, the cough, the cart, the three who are asked, the second push, the evenings, B46).
+
+GEAR. The figure is whole nights past the last cairn, worked out by night_pelts, night_oil and night_stones from half nights, and it is the one by the walker's name. Half a night over counts for nothing, and the card says so. The table was printed by the sheet's own rules (quick.py).
+A coat of pelts starts at seven half nights, oilcloth and warm stones at six. Bed at the last cairn: one more. Marian's fire: one more, two for stones. Spirit: one less, none for stones. Far lamps out: two less, one for stones. Half a ration: one less. Dressed boots change what the coat costs and not its nights.
+coat | light on the road | ration | neither | her fire | the bed | both
+pelts    | warm lamps    | full | 3 | 4 | 4 | 4
+pelts    | warm lamps    | half | 3 | 3 | 3 | 4
+pelts    | spirit        | full | 3 | 3 | 3 | 4
+pelts    | spirit        | half | 2 | 3 | 3 | 3
+pelts    | far lamps out | full | 2 | 3 | 3 | 3
+pelts    | far lamps out | half | 2 | 2 | 2 | 3
+oilcloth | warm lamps    | full | 3 | 3 | 3 | 4
+oilcloth | warm lamps    | half | 2 | 3 | 3 | 3
+oilcloth | spirit        | full | 2 | 3 | 3 | 3
+oilcloth | spirit        | half | 2 | 2 | 2 | 3
+oilcloth | far lamps out | full | 2 | 2 | 2 | 3
+oilcloth | far lamps out | half | 2 | 2 | 2 | 2 (with neither, the card doesn't offer half)
+stones   | warm lamps    | full | 3 | 4 | 3 | 4
+stones   | warm lamps    | half | 2 | 3 | 3 | 4
+stones   | spirit        | full | 3 | 4 | 3 | 4
+stones   | spirit        | half | 2 | 3 | 3 | 4
+stones   | far lamps out | full | 2 | 3 | 3 | 4
+stones   | far lamps out | half | 2 | 3 | 2 | 3
+What four coats cost, and what home goes short of. Pelts come in at six a day (math), and the beds want twenty.
+coat | plain boots | dressed boots | days of pelts, the beds included | what home goes short of
+pelts    | 16 pelts | 12 and 12 lamp-nights of eel oil | 6, or 5.3 dressed | the beds wait 2.7 days for the last of their pelts, 2 dressed, if the coats go first
+oilcloth | 16 pelts' worth of oilcloth: two coats in town, one city walk for the other two, or none with o_haul=archivist or salvager or a shelf copied | 12 and the oil | 3.3 | two people for a day; nothing off the beds
+stones   | 4 pelts, for boots | 12 lamp-nights of eel oil | 4, or 3.3 dressed | ten in a hundred of the player's share for each walker while they are out
+A light on the road costs: spirit, two bowls a lamp a night, 24 for twelve; warm lamps, 15 in a hundred of one person's day, with the oil they burn; left, nothing but the nights and the lenses. The bed costs one load in five. Half a ration frees a carrying place.
+Somebody is right to want: pelts, when there are pelts laid by or the road is dark. Oilcloth, when the beds are short or the Chequer's cloth is already home. Stones, when the road burns spirit or Marian goes, and the player has share to spare.
+By hand: the plainest set (pelts, plain boots, everything left) is seven less two, and two nights reach the first rise, which is the first night past the cairn, with one to spare. The fewest in any row is two, so no set fails. One coat worn by each walker, pelts first, then stones, then oilcloth: low_night is the poorest coat that is worn.
+
+WHAT SENDS THEM HOME. The first rise is one night past the cairn and the foot of the scarps two.
+turn_at | fewest nights | how far | nights left to spare | hurt | who is marked | home's evening with no light
+one, or unsaid | 2 | rise | 1 | nobody | nobody | no, and home a visit sooner
+one, or unsaid | 3 or 4 | foot | 1 or 2 | nobody | nobody | yes
+last | 2 | foot | 0 | five in ten, shared evenly | one walker, for good; or the player falls and wakes at home | yes
+last | 3 or 4 | foot | 1 or 2 | two in ten, shared evenly | one walker, for good, the player like anyone | yes
+Denis and Constance, any | any | rise | - | nobody | nobody | no; twice the days
+B46 lands on every row. Nobody dies but the player, and only on the third.
+
+THE SECOND PUSH, mark by mark. One visit each. An evening is the first of small_is that can happen.
+visit out | player on it | player at home
+1 | they leave | they leave, seen from the gate
+2 | the last cairn, by cart_is | the pegs; the supper about the record
+3 | the warmer air, the tahr | the setter saw their light; Thomasina in the morning
+4 | the first rise | a light low down; Denis reads
+5 | the foot, or turning | past the rise, or coming back; William's coat
+6 | B46 | foot: the evening with no light. rise: B46
+7 | - | foot: B46
+Sent late, the marks are the same, and evenings already played are not played again. With the fewest (two coats, two people) the same. With the player on it, the supper is told by Kate on the first evening home, and Grace's morning, Denis and William are played after B46, so they are V-2's.
+
+WHO CAN GO on the second push, beside push_1's table, whose rows all stand. Also off it: whoever frost_3_down names, with that reason.
+name | what they bring | what home goes without | can't go when (a grey line each)
+player | comes back from anything | their own day | not in town; they agreed to Marian's hard terms
+edith | dresses a tahr where it falls | a cook on the walks | edith_at=racks and not asked, or refused; edith_cant; not in town
+piers | one more carrying place | a reader | not asked, or refused; Prudence isn't in the hall
+marian | the fire | a hand at her clamp | not asked, or refused; not at the post or in town
+denis, constance | nothing | themselves, twice as long | unless the names were rubbed out and nobody was sent
+The worst run is push_1's with one more off their feet: Oliver and the player always stand. By hand, with the player also barred by Marian's terms, Marian has agreed, so it is Oliver and Marian.
+
+THE EMPTY BOARD. Two coats done: the card waits. Two days looked in on: a nag. Three: names_2, with the names in pencil. Sent, or left a day: they go. Rubbed out: nobody is on the board until the next visit, and the player can still send anybody. Then `nobody`: Anne reads "Nobody", and Denis and Constance are under it. The next day looked in on they go, sent or not, and B46 lands from the first rise. Only o_push_names=rub leads there. A player who forgot, or was away, gets the pencilled names instead.
+
+THE SUPPER. No telling and no speaker in the hall looks at Sorrel. Nobody who was at the fire says what Thompson offered.
+how Sorrel's knowing stands | who asks | Kate in the hall | Kate to the player alone
+sorrel_told (told, and it holds, told_kept or the first day of it) | asks_kate | settled: 'I know they've heard it, and it's for them to tell you, not me.' | settled: 'They all thought I meant you. I meant Sorrel.'
+told and lost again (o_tell=tell or tell_way=tell, not sorrel_told) | the same | settled, untold: 'nobody's told them what it says' is false here. New: 'and it's theirs' and 'not yet' | settled, and new: it was told and it didn't last the night
+read it for themselves (page_ready and sorrel_told by the page) | the same | as told | settled. New: they found it by themselves
+never told, tell_way=not | the same | settled, untold | settled, and 'You asked me not to tell them, so I haven't.'
+never told, never answered (tell_way unset) | the same | settled, untold | settled, and 'I asked you whether to tell them, and you never said.'
+Never said, on any row: whose page it is, in front of the hall; what it says; that the player was offered anything; that Kate was wrong about who they looked at. asks_kate=anne asks in one plain sentence, for a run with none of the three at the table.
+
+GAPS, second half
+16. "When anyone is down to one night" turns a party with three or four nights at the foot of the scarps, with nobody hurt. The path has that answer always turn at the first rise. Proposed: yes, or good coats buy nothing and the card's words aren't true. It touches B46, the evening with no light and V-2's first crossing.
+17. A hurt on the last night: five in ten with two nights, two in ten with three or four. The path gives no number. Proposed: yes, as starting sizes.
+18. The sizes of a step: half a night, with pelts at seven, oilcloth and stones at six, and the dark road at two. The path gives the steps and not the starting figures. Proposed: yes.
+19. Spirit on the road is two bowls a lamp a night (path), and iii-8's r_spirit_bowls is six bowls a lamp-night. Proposed: a road spirit lamp is small and burns a third of a measure, and its card says so.
+20. Warm stones still need boots: a pelt a pair, none when dressed. Proposed: yes, or the thaw's boots mean nothing to a Carry player.
+21. Two oilcloth coats can be cut from what Kate has, and a third waits for a city walk. Debt 52 says "a few sheets". Proposed: yes.
+22. On a bound road nothing is asked about the oil. Where plain lamps stand among the bound ones, iv-7's r_lodge_plain_oil goes on, and the far pair can still go dark (far_lamps). Proposed: yes.
+23. Spacing the lamps wider again has no card here: fill_in puts one at every cairn, as "nobody can stand a gap that long in the Clear". Rulings-0 leaves the spacing to the player. Proposed: V-2's road card has it.
+24. Which load stays home while the cart is a bed is a setting on the push's card (cart_short). Proposed: yes.
+25. Piers, Marian and Edith can be put off and asked again until the push leaves. Marian's hard terms keep the player off this push for as long as the yes stands. Proposed: yes.
+26. A player's fall past the last cairn: sixty hours, from the math's two and a half days out. It can only happen on 'last' with two nights. Proposed: yes.
+27. The pencilled names on the second push come after three days looked in on, not a week, as gap 2 ruled for the first. Proposed: yes.
+28. The cough lasts six days, three more with the beds short and three more unless the sick moved out. No source has a number. Proposed: yes, as starting sizes.
+29. fill_in's price is one of three, and a road can have more mixes of lamps than that. Proposed: the real game counts the cairns.
+30. A player on a push that reaches the foot comes home on the same visit as from the rise; r_foot_day has the day. Proposed: yes, since a mark with nothing in it is worse.
+FORMAT: a party can't say that two people won't go together. Marian's terms bar the player by the answer instead. The smallest change: `leaves_out` read again for each person as the others are picked.
+FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs` holds the last stage instead.
+
+OLDER RECORDS that stop being true here, second half (not edited)
+iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil with road_oil=spirit; r_road_plain_share with road_oil=hand; r_beacon_second starts by itself once fill_in is done; any daily line that counts the road's lamps at four or six. iii-8: r_spirit_bowls for a lamp on the road (gap 19). iii-9 and iv-7: lines that have Constance, Denis, Marian, Piers or Edith at work in town, while they are on the push. The first half: r_bed_pelts is now the card clear_beds, so that twenty pelts aren't taken twice.
