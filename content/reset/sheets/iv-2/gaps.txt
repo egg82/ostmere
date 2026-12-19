@@ -1,0 +1,21 @@
+IV-2, first half (to the party home from the third walk). Each: the question, the proposed answer, what it touches.
+
+1. When does the stretch open? Proposed `clerks_said`, not IV-1's whole end: its first scene is the morning after B38, and the raid can come a visit or two later. Both stretches are then open for up to two visits.
+   Touches raid_*, hugh_owns, isabella_comes, up_again, which share visits 1 to 3. At most two scenes are this stretch's, and IV-1's can make a third.
+2. The ruling has o_retrain also find somebody for the card he had been taught. But a deep one has no o_retrain. Proposed: a small question of its own, o_lesson_again, only where lesson_back is set: deep on visit 2, light on visit 3 if he isn't retrained.
+   Answers: Martin or Ralph takes it up (20 of the player's hours), or the player keeps it. Left: the player keeps it. Taught again himself, he gets it back and nothing is asked.
+3. Ralph's version can hardly play by oil_now: iii-7's ralph_oil ends by setting oil_now=legs. Proposed: with ralph_sees & oil_now=legs, Ralph's version plays and the children's doesn't.
+   Touches oil_race, oil_eyes, gate_home.2, gate_told.2. A player who picked Ralph never has the children's race.
+4. Where does Ralph's line play? Inside the coming home (gate_home, gate_told), not as a scene beside it. oil_eyes is only for a walk that hasn't been sent.
+5. Who goes to the gatehouse? The seven of IV-1's board and Davy, who offers in the settled line. Second and hurt (second_hurt) is greyed, up or not.
+6. Who holds the ladder if the nest is done on this walk? Prudence, then John, Davy, Vincent, Lewis, Hugh, Giles; never the player. Laid up two days, so John may be missing from the case's first street mouth.
+7. IV-1's wasp_cure now also opens while anybody of IV-1's seven is across the flats after street_back, so any later walk can do it. The clerk's coming home needed no change there: gate_day does it.
+8. What does the well cost? 300 stones and 20 hand-hours, half of iii-6's pit_well. Casks: half a cart load a day, and so until the well is dug. Worked out by nobody.
+9. What do the footings cost? 1,000 stones (math/act-4.md), in four stages with 12 timber and 12 hand-hours each. Worked out by nobody but for the stone.
+10. How much paper from the outer office? A cartload is 12 bundles and a bundle is one. Worked out by nobody.
+11. warmth_turns waits for the flag past_mouth, which nothing in this half sets, so no run meets it yet. Every card of the case, and later, that takes the player past a mouth sets it.
+12. A walk never sent: after visit 5 there is no scene until gate_waits, a week of visits on. As IV-1's gap 12: the daily lines carry them.
+13. o_place left is settled a day after it is asked, which is his third night at home, so "two nights" is true. o_retrain's settled "two days" isn't always: it is a blank, or the writer's version.
+14. Rates this stretch makes untrue, if the build doesn't read the new ones in their place: iv-1's r_light_work (r_retrained), r_lost_smith (r_again_lewis, r_again_martin), r_lost_mining (r_again_hugh, r_again_ralph).
+   Proposed: the conditions go on at the tidy pass, as IV-1's gap 32.
+15. o_retrain can go back from teach to leave until it is done; the shift already spent stays spent.
