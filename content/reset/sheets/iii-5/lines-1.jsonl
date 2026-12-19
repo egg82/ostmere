@@ -193,7 +193,7 @@
 {"id": "built_hunt_melt.1", "in": "built:hunt_melt", "seq": 1, "who": "telling", "when": "always", "text": "The deer hunt is over, and the meat is hanging.", "from": "new"}
 {"id": "goal.iii5", "in": "goal", "seq": 1, "who": "telling", "when": "bad_day", "text": "Stay in the town today.", "from": "new"}
 {"id": "goal.iii5.2", "in": "goal", "seq": 1, "who": "telling", "when": "post_way=home & (marian_is=post | nicholas_is=post)", "text": "Get everybody home from the Ashwood post, and as many sacks as will come with them.", "from": "new"}
-{"id": "goal.iii5.3", "in": "goal", "seq": 1, "who": "telling", "when": "post_way=home & seam=held", "text": "Decide what the town is told about the Ashwood post, and keep the stores up.", "from": "new"}
+{"id": "goal.iii5.3", "in": "goal", "seq": 1, "who": "telling", "when": "post_way=home & !o_told_seam & seam=held", "text": "Decide what the town is told about the Ashwood post, and keep the stores up.", "from": "new"}
 {"id": "goal.iii5.4", "in": "goal", "seq": 1, "who": "telling", "when": "far_pending & seam=held", "text": "Cut the stone for the Ashwood post's hearth, and set it.", "from": "new"}
 {"id": "goal.iii5.5", "in": "goal", "seq": 1, "who": "telling", "when": "kept & post_dry", "text": "The Ashwood post's fuel won't last until the sacks are sold. Send more, or call its people home.", "from": "new"}
 {"id": "goal.iii5.6", "in": "goal", "seq": 1, "who": "telling", "when": "kept & nights_left<1", "text": "Keep the Ashwood post's fire in until the sacks are sold. Its store won't see out tonight without a cart.", "from": "new"}
