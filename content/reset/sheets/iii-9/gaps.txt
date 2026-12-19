@@ -223,4 +223,4 @@ barley > beds* > greens* > small > bed (beds_greens_low) | Wlclc Wlllc WllWc Wll
    Ruled (design session 31): yes.
 61. With real jobs a speaker can be away each time, so first_race, cork_rolls or one_long_leg could still be waiting when B37 sets city_open. And one_long_leg could follow only two mornings' racing, where the ridge came the day after first_race.
    Proposed: the three stop at city_open, and so does race_morning; cart_out, cellar_count and cart_goes no longer wait for them then. one_long_leg waits one more day where the ridge took a morning, so it's always three, as the card says.
-   Done in the last read.
+   Ruled (design session 33): yes. Done in the last read.
