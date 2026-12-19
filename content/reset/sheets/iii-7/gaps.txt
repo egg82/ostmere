@@ -87,6 +87,15 @@
    Smallest change: a beat may have `"spare": true`, and waits while any other scene is ready.
    Ruled (design session 24): no change to the format. The long conditions stay, and the build reads them as they are.
 
+30. Settled, Lettice: 'There are brown caps in this... the pale ones after.' On screen in II-5 the pale cap is the food and the white one with the holes is the poison, so the settled words tell the player to eat the wrong one.
+   Proposed: ladle_night.8 says pale for the food and white with the holes for the poison, and keeps every other fact. Marked `new`, not `path`.
+31. The card's line for Sorrel's lessons (Prudence, 'I'm sure Sorrel won't remember the lesson...') is spoken at the end of sorrel_wakes, as the answer to a question of Kate's.
+   Proposed: the card says only how long it takes and what's left by morning. The build can show her line beside it as well.
+32. o_fourth's cards need what fed_sick and went_cold would be with the order the other way round.
+   Proposed: both are blanks that the real game works out from the needs table. chain4.py's table above has the answers.
+33. ladle_by=martin reads no martin_is. If he isn't in town the left answer has nobody at the pot.
+   Proposed: the left answer's reply and ladle_night wait for nobody; the real game brings him in for the evening, as GA9 does.
+
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
 
