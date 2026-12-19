@@ -1,0 +1,92 @@
+{"id": "own_work.1", "in": "own_work", "seq": 1, "who": "telling", "when": "always", "text": "TODO own_work.1", "from": "new"}
+{"id": "lucy_sum.1", "in": "lucy_sum", "seq": 1, "who": "telling", "when": "always", "text": "TODO lucy_sum.1", "from": "new"}
+{"id": "gate_list.1", "in": "gate_list", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_list.1", "from": "new"}
+{"id": "oil_race.1", "in": "oil_race", "seq": 1, "who": "telling", "when": "always", "text": "TODO oil_race.1", "from": "new"}
+{"id": "oil_lamps.1", "in": "oil_lamps", "seq": 1, "who": "telling", "when": "always", "text": "TODO oil_lamps.1", "from": "new"}
+{"id": "oil_eyes.1", "in": "oil_eyes", "seq": 1, "who": "telling", "when": "always", "text": "TODO oil_eyes.1", "from": "new"}
+{"id": "gate_house.1", "in": "gate_house", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_house.1", "from": "new"}
+{"id": "door_tray.1", "in": "door_tray", "seq": 1, "who": "telling", "when": "always", "text": "TODO door_tray.1", "from": "new"}
+{"id": "two_places.1", "in": "two_places", "seq": 1, "who": "telling", "when": "always", "text": "TODO two_places.1", "from": "new"}
+{"id": "gate_home.1", "in": "gate_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_home.1", "from": "new"}
+{"id": "gate_told.1", "in": "gate_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_told.1", "from": "new"}
+{"id": "his_trade.1", "in": "his_trade", "seq": 1, "who": "telling", "when": "always", "text": "TODO his_trade.1", "from": "new"}
+{"id": "gate_waits.1", "in": "gate_waits", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_waits.1", "from": "new"}
+{"id": "ladder_up.1", "in": "ladder_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO ladder_up.1", "from": "new"}
+{"id": "warmth_turns.1", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "always", "text": "TODO warmth_turns.1", "from": "new"}
+{"id": "gate_home.2", "in": "gate_home", "seq": 2, "who": "telling", "when": "oil_now=ralph & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
+{"id": "gate_told.2", "in": "gate_told", "seq": 2, "who": "telling", "when": "oil_now=ralph & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
+{"id": "ladder_up.2", "in": "ladder_up", "seq": 2, "who": "telling", "when": "ladder_by=john & john_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"john_is": "town"}}
+{"id": "ladder_up.3", "in": "ladder_up", "seq": 3, "who": "telling", "when": "ladder_by=prudence & prudence_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"prudence_is": "town"}}
+{"id": "ladder_up.4", "in": "ladder_up", "seq": 4, "who": "telling", "when": "ladder_by=davy & davy_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"davy_is": "town"}}
+{"id": "ladder_up.5", "in": "ladder_up", "seq": 5, "who": "telling", "when": "ladder_by=lewis & lewis_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"lewis_is": "town"}}
+{"id": "ladder_up.6", "in": "ladder_up", "seq": 6, "who": "telling", "when": "ladder_by=hugh & hugh_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"hugh_is": "town"}}
+{"id": "ladder_up.7", "in": "ladder_up", "seq": 7, "who": "telling", "when": "ladder_by=vincent & vincent_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"vincent_is": "town"}}
+{"id": "ladder_up.8", "in": "ladder_up", "seq": 8, "who": "telling", "when": "ladder_by=giles & giles_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"giles_is": "town"}}
+{"id": "card_place", "in": "card:o_place", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_place", "from": "new"}
+{"id": "card_place_told", "in": "card:o_place", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_place_told", "from": "new"}
+{"id": "btn_place_kin", "in": "card:o_place.kin", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_place_kin", "from": "new"}
+{"id": "card_place_kin", "in": "card:o_place.kin", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_place_kin", "from": "new"}
+{"id": "o_place_kin.1", "in": "o_place=kin", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_place_kin.1", "from": "new"}
+{"id": "btn_place_fire", "in": "card:o_place.fire", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_place_fire", "from": "new"}
+{"id": "card_place_fire", "in": "card:o_place.fire", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_place_fire", "from": "new"}
+{"id": "o_place_fire.1", "in": "o_place=fire", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_place_fire.1", "from": "new"}
+{"id": "o_place_left.1", "in": "o_place=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_place_left.1", "from": "new"}
+{"id": "o_place_to_kin.1", "in": "o_place>kin", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_place_to_kin.1", "from": "new"}
+{"id": "o_place_to_fire.1", "in": "o_place>fire", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_place_to_fire.1", "from": "new"}
+{"id": "card_retrain", "in": "card:o_retrain", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_retrain", "from": "new"}
+{"id": "card_retrain_told", "in": "card:o_retrain", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_retrain_told", "from": "new"}
+{"id": "btn_retrain_teach", "in": "card:o_retrain.teach", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_retrain_teach", "from": "new"}
+{"id": "card_retrain_teach", "in": "card:o_retrain.teach", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_retrain_teach", "from": "new"}
+{"id": "o_retrain_teach.1", "in": "o_retrain=teach", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_retrain_teach.1", "from": "new"}
+{"id": "btn_retrain_leave", "in": "card:o_retrain.leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_retrain_leave", "from": "new"}
+{"id": "card_retrain_leave", "in": "card:o_retrain.leave", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_retrain_leave", "from": "new"}
+{"id": "o_retrain_leave.1", "in": "o_retrain=leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_retrain_leave.1", "from": "new"}
+{"id": "o_retrain_left.1", "in": "o_retrain=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_retrain_left.1", "from": "new"}
+{"id": "o_retrain_to_teach.1", "in": "o_retrain>teach", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_retrain_to_teach.1", "from": "new"}
+{"id": "o_retrain_to_leave.1", "in": "o_retrain>leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_retrain_to_leave.1", "from": "new"}
+{"id": "card_lesson_again", "in": "card:o_lesson_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_lesson_again", "from": "new"}
+{"id": "card_lesson_again_told", "in": "card:o_lesson_again", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_lesson_again_told", "from": "new"}
+{"id": "btn_lesson_again_other", "in": "card:o_lesson_again.other", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_lesson_again_other", "from": "new"}
+{"id": "card_lesson_again_other", "in": "card:o_lesson_again.other", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_lesson_again_other", "from": "new"}
+{"id": "o_lesson_again_other.1", "in": "o_lesson_again=other", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lesson_again_other.1", "from": "new"}
+{"id": "grey_lesson_again_other", "in": "card:o_lesson_again.other", "seq": 3, "who": "telling", "when": "always", "text": "TODO grey_lesson_again_other", "from": "new"}
+{"id": "btn_lesson_again_me", "in": "card:o_lesson_again.me", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_lesson_again_me", "from": "new"}
+{"id": "card_lesson_again_me", "in": "card:o_lesson_again.me", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_lesson_again_me", "from": "new"}
+{"id": "o_lesson_again_me.1", "in": "o_lesson_again=me", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lesson_again_me.1", "from": "new"}
+{"id": "o_lesson_again_left.1", "in": "o_lesson_again=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lesson_again_left.1", "from": "new"}
+{"id": "o_lesson_again_to_other.1", "in": "o_lesson_again>other", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lesson_again_to_other.1", "from": "new"}
+{"id": "o_lesson_again_to_me.1", "in": "o_lesson_again>me", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_lesson_again_to_me.1", "from": "new"}
+{"id": "card_water", "in": "card:o_water", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_water", "from": "new"}
+{"id": "card_water_told", "in": "card:o_water", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_water_told", "from": "new"}
+{"id": "btn_water_well", "in": "card:o_water.well", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_water_well", "from": "new"}
+{"id": "card_water_well", "in": "card:o_water.well", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_water_well", "from": "new"}
+{"id": "o_water_well.1", "in": "o_water=well", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_water_well.1", "from": "new"}
+{"id": "btn_water_casks", "in": "card:o_water.casks", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_water_casks", "from": "new"}
+{"id": "card_water_casks", "in": "card:o_water.casks", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_water_casks", "from": "new"}
+{"id": "o_water_casks.1", "in": "o_water=casks", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_water_casks.1", "from": "new"}
+{"id": "o_water_left.1", "in": "o_water=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_water_left.1", "from": "new"}
+{"id": "o_water_to_well.1", "in": "o_water>well", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_water_to_well.1", "from": "new"}
+{"id": "card_gate_walk", "in": "card:gate_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_gate_walk", "from": "new"}
+{"id": "card_gate_walk_text", "in": "card:gate_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_gate_walk_text", "from": "new"}
+{"id": "gate_walk_1", "in": "gate_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_walk_1", "from": "new"}
+{"id": "card_gate_day", "in": "card:gate_day", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_gate_day", "from": "new"}
+{"id": "card_gate_day_text", "in": "card:gate_day", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_gate_day_text", "from": "new"}
+{"id": "gate_day_1", "in": "gate_day@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_day_1", "from": "new"}
+{"id": "card_teach_him", "in": "card:teach_him", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_teach_him", "from": "new"}
+{"id": "card_teach_him_text", "in": "card:teach_him", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_teach_him_text", "from": "new"}
+{"id": "teach_him_1", "in": "teach_him@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO teach_him_1", "from": "new"}
+{"id": "teach_him_2", "in": "teach_him@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO teach_him_2", "from": "new"}
+{"id": "card_lesson_over", "in": "card:lesson_over", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_lesson_over", "from": "new"}
+{"id": "card_lesson_over_text", "in": "card:lesson_over", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_lesson_over_text", "from": "new"}
+{"id": "lesson_over_1", "in": "lesson_over@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO lesson_over_1", "from": "new"}
+{"id": "card_gate_well", "in": "card:gate_well", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_gate_well", "from": "new"}
+{"id": "card_gate_well_text", "in": "card:gate_well", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_gate_well_text", "from": "new"}
+{"id": "gate_well_1", "in": "gate_well@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_well_1", "from": "new"}
+{"id": "gate_well_2", "in": "gate_well@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_well_2", "from": "new"}
+{"id": "card_watch_footings", "in": "card:watch_footings", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_watch_footings", "from": "new"}
+{"id": "card_watch_footings_text", "in": "card:watch_footings", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_watch_footings_text", "from": "new"}
+{"id": "watch_footings_1", "in": "watch_footings@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO watch_footings_1", "from": "new"}
+{"id": "watch_footings_2", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO watch_footings_2", "from": "new"}
+{"id": "watch_footings_3", "in": "watch_footings@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO watch_footings_3", "from": "new"}
+{"id": "watch_footings_4", "in": "watch_footings@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO watch_footings_4", "from": "new"}
+{"id": "goal_gate", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal_gate", "from": "new"}

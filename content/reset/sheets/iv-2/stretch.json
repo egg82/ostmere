@@ -1,0 +1,11 @@
+{
+  "id": "iv-2",
+  "title": "From the one who was taken to the daybook (B38 to B39)",
+  "opens": "clerks_said",
+  "ends": "o_daybook",
+  "hands_per_visit": 240,
+  "hands_source": "iv-1's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "The player's own share: the city's warm streets and its shut door want the player's hands, and so does every card at home that nobody else has been taught.",
+  "tinker": "Where he sleeps and who pays for it; who the practice card goes to; who walks to the gatehouse and what they leave undone; how the watch gets its water.",
+  "starts_with": "The morning after the words for the clerks. One of the four is home and hollowed. It is the Clear, and it stays the Clear. Hugh's stone may not be settled yet, and the second walker may still be laid up."
+}
