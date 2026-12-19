@@ -1,0 +1,328 @@
+1. The first run's goods. The elder names her price at B35 and the second run waits for O-price, so the first is paid on B35's own day, on either road.
+   Proposed: she brings 24 oil and 16 ruddle with her (B35 `gives`); one load of clay and the rest in roots go down that afternoon (r_first_goods, null: the real game works out the roots).
+   Ruled (design session 25): yes, on both roads.
+2. trade_run is one card that is done once and stands for every later run, as iii-4's deep_again does. Its marks count a refusal and set name_given.
+   Proposed: keep. The real game repeats it every three days and does the marks each time.
+   Ruled (design session 25): yes.
+3. r_run_wraps is null: no sheet gives a wrapped coat a price in hides. The only coat with a size is 3 or 6 pelts.
+   Proposed: 4 wraps a run, one lining each, in place of a pelt and a half. The math session sets it.
+   Ruled (design session 25): yes, 4 wraps as a starting size.
+4. r_lamps_chitin is null: the path says the lamps call vent-life, which pays in chitin, and gives no number.
+   Proposed: 2 a night, worked out by nobody. At nothing the stockade is always right for a long game.
+   Ruled (design session 25): yes, 2 a night as a starting size.
+5. The camp given away. Proposed: what was already built stays in it and isn't paid back; what is unspent stays the town's; they put up a stage a day with their own timber (r_camp_theirs). A stockade stays. Its watch, its fat and o_watch go.
+   Ruled (design session 25): yes.
+6. r_camp_ruddle is null: what the two send down from a camp of their own.
+   Proposed: 4 loads a day, about half a deep walk every three days. Worked out by nobody.
+   Ruled (design session 25): yes, 4 loads a day as a starting size.
+7. The ages she asks by, from the roster: William 60, Ralph 55, Isabella 45 ('ours already'), Lewis 45, Baldwin 45, Oliver 40, Giles 35. Three are 'about 45'.
+   Proposed: Isabella, then Lewis, then Baldwin, so that he is reached after the older ones refuse. Giles has buried nobody he'd name. Giles isn't offered with giles_at=gate.
+   Ruled (design session 25): yes: Isabella, Lewis, Baldwin.
+8. O-price=stand with no refusal after a name: math's 840 to 950 for Baldwin once only comes out if refusals start to count again after his name. price.py gives 838 to 1138 by which run he is on.
+   Proposed: keep. name_given stays, refused_runs goes to nothing and starts again.
+   Ruled (design session 25): yes. Refusals count again from his name.
+9. The path has the teller ask the player, after a few dawns, whether to go on saying it in the page's own words. rulings-0 doesn't list it.
+   Proposed: not a question. teller_dawn shows it, only when o_teller and teller_by name the same one.
+   Ruled (design session 25): yes, not a question.
+10. Sorrel's hours. The path gives 'the whole day', 'half', 'most'. Nobody said how long mid-morning is.
+   Proposed: four hours after first light. Bridget 4, Kate 3, Ambrose 2, Ivo 2 on average, half of each with no book. Worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes. The card gives the hours.
+11. The frog in the water barrel is on no earlier sheet, though three beats here lean on it.
+   Proposed: Ivo tells it whole in owen_comes, so it is heard before the elder says it.
+   Ruled (design session 25): yes.
+12. The old ruin-picking card that pick 4 retires is on no sheet. r_haul_old says it and names no card.
+   Proposed: the build session names the old game's card.
+   Ruled (design session 25): yes.
+13. What the picks do is in no file. Six loads' worth of backs each, and 6 loads of old paper, 2 crates of clockwork, or 24 iron and silver.
+   Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
+14. last_in_line (iii-5) is written for a Drift. On a run where the Seams never had one after the first chain it plays on this Drift's first evening.
+   Proposed: let it. road_asked waits a visit for it. Its lines should be read once against a town of 50 and a list of three or four things.
+   Ruled (design session 25): yes. The scene writers read its lines against this town.
+15. retie_runs and iii-7's r_retie are the same 24 hand-hours.
+   Proposed: the card is how r_retie is paid in this Drift. Count it once. Later Drifts need a card that can come back.
+   Ruled (design session 25): yes. The real game brings the card back each Drift.
+16. The player and William go on crack_walk whoever is picked. The format has no way to say that a place is taken.
+   FORMAT: `who` may have `always`, a list of people who go as well, so that `sent:` is true of them and a scene waits for them. Until then the card's text says so; the same for the player on trade_run.
+   Ruled (design session 25): no change to the format. The card says that the player and William go, and this gap tells the build.
+17. FORMAT: two settings on one card. trade_goods exists only to hold the second and has no work of its own.
+   Smallest change: `setting` may be a list. Not needed if the build draws the two cards as one.
+   Ruled (design session 25): no change to the format. The build draws the two as one card.
+18. An offer whose `when` stops holding stays on screen if it can be left, so o_watch can be left after the camp is given away.
+   Proposed: its left reply is silent with pair_at=camp, and the rates read pair_at. No change to the format.
+   Ruled (design session 25): yes.
+19. The step for o_split=in reads season=drift. Changed to in during III-9's Clear, it would cost nothing.
+   Proposed: III-9 gives its own rate until its next turn.
+   Ruled (design session 25): yes.
+20. A player who never goes down meets nothing of this half on visits 5 and 9 (4, 6 and 9 with no working), and three visits between the gate and the third morning.
+   Proposed: the causeway's first sections and the posts go there. See for-a1a2.txt.
+   Ruled (design session 25): yes. No run may have two empty visits running once the second half is in.
+21. Stockade's work (12 hand-hours beyond the gathering), salt's 4 a cask, the still's 8 with 24 clay and 4 iron, 6 bowls a lamp-night, 24 timber for the load that goes.
+   Proposed: as marked, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
+22. Who asks about pick 4, and about the teller, is in no ruling.
+   Proposed: Nest for the pick, since she learns Scavenging if the player doesn't, and Lucy for the teller. nest_is=post: the card has no speaker.
+   Ruled (design session 25): yes: Nest for the pick, Lucy for the teller.
+23. What was true only while thin_still held, and what it says once the turn clears it:
+   iii-6: third_short, fed_floor, fed_reading, fed_small and pushed go back to the full source; r_thin_beds, r_thin_source and thin_still_sign stop.
+   iii-7: pot_short, went_cold, fourth_short, fed_sick and sick_n are unset, so no line here may lean on them. pool_fish, sick_stones, sick_lamps, sick_bed and sit_sick leave the board, done or not. o_sickbeds, o_sickfire, o_bowls, o_oil and o_hoard can't open.
+   iii-7's rates that stop: r_thin_older, the six r_need_* of the sick's own thing, r_sick_hands, r_gums_slow, r_liver, r_fire_coal, r_fire_carer, r_pool_full, r_hoard_draw. People still ill on that day have no rate at all.
+   Proposed: whoever is still ill is up within the days they had left, and the real game counts them.
+   Ruled (design session 25): yes.
+
+THE TRADE'S PRICE (price.py, from rates.jsonl; it asserts the math's 60, 46, 36, 864, run 5 and day 12, and the clay's first two runs)
+points a run (a root is one point), price stands, nobody refused / refused 1 2 3 4 5 times / ask
+none left, one stick           crack camp  58.0 /  65.5  73.1  80.6  88.2  95.7 /  87.0
+none left, one stick           crack in    65.5 /  73.1  80.6  88.2  95.7 103.2 /  94.5
+none left, one stick           elder camp  60.0 /  67.8  75.6  83.4  91.2  99.0 /  90.0
+none left, one stick           elder in    67.8 /  75.6  83.4  91.2  99.0 106.8 /  97.8
+every second trip, 7 sticks    crack camp  46.0 /  52.0  58.0  63.9  69.9  75.9 /  69.0
+every second trip, 7 sticks    crack in    52.0 /  58.0  63.9  69.9  75.9  81.9 /  75.0
+every second trip, 7 sticks    elder camp  48.0 /  54.2  60.5  66.7  73.0  79.2 /  72.0
+every second trip, 7 sticks    elder in    54.2 /  60.5  66.7  73.0  79.2  85.4 /  78.2
+every trip, 12 sticks or more  crack camp  36.0 /  40.7  45.4  50.0  54.7  59.4 /  54.0
+every trip, 12 sticks or more  crack in    40.7 /  45.4  50.0  54.7  59.4  64.1 /  58.7
+every trip, 12 sticks or more  elder camp  38.0 /  42.9  47.9  52.8  57.8  62.7 /  57.0
+every trip, 12 sticks or more  elder in    42.9 /  47.9  52.8  57.8  62.7  67.6 /  61.9
+clay, points a run: {1: [20, 18, 17, 16, 15, 15], 2: [34, 24, 19, 16, 15, 15], 3: [44, 24, 18, 15, 14, 14]}
+16 runs at the floor: ask 864, refused always 1138, Baldwin once 838 to 1138 by which run he is on
+refusing costs more than asking from run 5, day 12
+
+24. The near bank's card from III-7 (bank_stones) stays up here until it's done, so a run can lay two sections in one night. want_here counts whatever it has finished.
+   Proposed: keep. The sum of sections is the same either way.
+   Ruled (design session 25): yes.
+25. Iron-shod piles with the forge down: the format can't grey one value of a setting, so section takes stone's price and lays stone until the forge is up, and its card says so.
+   Proposed: keep. Only o_lay greys the button.
+   Ruled (design session 25): yes.
+26. Sections wait while o_posts is on screen, or until the posts are found, because that answer can change only until the next one is laid.
+   Proposed: keep. It costs a day at most.
+   Ruled (design session 25): yes.
+27. o_posts' change closes on laid_here>=3. Where only two ordinary sections were wanted and the answer was straight, it stays open until III-9's deep sections.
+   Proposed: III-9 closes it when the first deep section is laid.
+   Ruled (design session 25): yes.
+28. road_end is a scene of mine that no path line asks for: the ordinary sections are done, and the road stops at the deep water. It fills the visit after O-price on the runs where everything is left.
+   Proposed: keep. It says nothing the causeway's card hasn't said since the first day.
+   Ruled (design session 25): yes, short. It names one thing the player did for the road.
+   Ruled again (design session 26): road_end goes to III-9. section_due stops with three ordinary sections left, or after two where fewer than five are wanted, until III-9 sets last_three.
+29. Thirteen visits answered early, fourteen at most in the plays after twenty days away, and 23 or 24 with everything left, because Owen's third visit, the third morning and each question's day come one after another.
+   Proposed: let the neglectful run be long. No two visits running have neither a scene nor a question.
+   Ruled (design session 25): yes.
+30. twelfth_sheet should play when the next deep walk is home, and the format can't see a second walk of a card that is done once.
+   Proposed: the real game waits for the walk. Here it is two days after the clerks.
+   Ruled (design session 25): yes.
+31. The second hold's card is offered whenever something on the list is short and wasn't set low, with or without the fifth thing.
+   Proposed: keep. Once it's built, it stays, and hold_2 can't go back to no.
+   Ruled (design session 25): yes.
+32. Given no number anywhere: Ralph's 3 ore an hour, Hugh's 12 cut stone, the pans' 15 charcoal, the hides' 4 and 2, the trade bed's 12 and 6 roots, Ulric's 6 hand-hours.
+   Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
+33. A camp never begun, or given away before its ore came home, gives no second mining lesson, and Mining's second top doesn't lift (r_mine_top reads done:camp).
+   Proposed: keep for the lesson. The top should lift at III-9's opening whatever was built: the build session decides.
+   Ruled (design session 25): yes. It lifts at III-9's opening.
+34. Gate lamps are on no earlier sheet's rates, so what they burn isn't known.
+   Proposed: 6 fat a night, half the camp's, worked out by nobody. Not in rates.jsonl until ruled.
+   Ruled (design session 25): yes, 6, and it goes into rates.jsonl as a starting size.
+35. Ulric's job is stakes (II-3's people.jsonl) and nothing since has changed it, so that is what he leaves for two days.
+   Proposed: r_ulric_stakes. Only the second of the two settled lines is used.
+   Ruled (design session 25): yes.
+36. The furthest any walk has got (below_far) is a count the real game keeps, and its row's line is card_below_far, on card:below_far, which isn't a card.
+   Proposed: the build puts it on the Book's row for the road below.
+   Ruled (design session 25): yes.
+37. A second refused run, a name given on a later run, and o_price changed to ask after runs were refused are only in the rates: trade_run is done once in the reader.
+   Proposed: keep. no_notch and two_notches read name_given, so they follow whenever he gives it.
+   Ruled (design session 25): yes.
+38. The first run is named by first_run whoever goes. William is on the road by then on every run played, so he never refuses the elder in a scene.
+   Proposed: keep his settled refusal for the run's card, as a greyed carrier's line.
+   Ruled (design session 25): yes, as a greyed carrier's line.
+39. o_mine_2 and r_mine_hugh lean on Hugh living in town. If the pair are moved to the camp afterwards, his stone stops and the lesson isn't paid back.
+   Proposed: the card for that change says so.
+   Ruled (design session 25): yes, the card says so.
+40. bridget_hands gives her name, but iii-7's people record has "The woman with the stick" for good, and the reader takes the first name it finds, so it goes on printing that.
+   Proposed: the real game uses the latest stretch's record, as format.md says. No line leans on the label.
+   Ruled (design session 27): yes, and the reader does the same now.
+41. they_ask's settled date line says "you're at the other", and John has eaten beside her at the far end since III-7's johns_bowl.
+   Proposed: she says it to Lucy and the hearth end. they_ask.9 shows that, so the settled words stay.
+   Ruled (design session 27): yes.
+42. No file says where Bridget sleeps once she's been named, or where William does.
+   Proposed: the hall floor, by the door and near Sorrel's fire, or under the rack roof with the hall down.
+   Ruled (design session 27): yes.
+43. Alice and Edward speak in william_bread, each with somebody of their own for the list. They weren't in the beat's who.
+   Proposed: keep. Sybil isn't there: she has scenes about her son in later acts.
+   Ruled (design session 27): yes.
+44. The section card says that a lapsed section costs a quarter more to build again. Nothing in this stretch can lapse.
+   Proposed: keep, so that it is known before the first bundle goes down. III-9 shows each lapse.
+   Ruled (design session 27): yes.
+45. With everything left, the stretch's last two visits (22 and 23 from the home save) have neither a scene nor a question, now that road_end has gone.
+   Proposed: III-9's first scene fills the second of them.
+   Ruled (design session 27): yes.
+46. In the_shout Baldwin names the day he learned that the player wakes, and no sheet says what happened on it. The real game has to give his day-pole an event for every day.
+   Proposed: the day's own beat, in plain words; with none, only the count of days.
+   Ruled (design session 27): yes.
+47. Giles has the watch at the camp in ash_men and o_watch, and with giles_at=gate he has the town's gate as well.
+   Proposed: Richard stands the gate on the nights Giles is at the camp. No line says who has the gate.
+   Ruled (design session 27): yes.
+48. o_mine_2 can open before the pair have come to the gate, so Hugh's greyed answer is on screen only once pair_at is set.
+   Proposed: keep.
+   Ruled (design session 27): yes.
+49. With one stick the elder says "It does not change the price", and r_price_notch still takes 2 points off for it.
+   Proposed: the rate holds from two notches on, so one stick leaves the full 60. The card already says "The elder's full price" there.
+   Ruled (design session 28): yes, but with sticks_why=second one stick counts, because she says there that she asks a little less. Done in r_price_notch and the run's card.
+50. No file names William's wife, and B35 and Baldwin's turn both need a dead wife's name given.
+   Proposed: the telling says that he gives it, and no line prints either name. Draw them only if a later act prints them.
+   Ruled (design session 28): yes.
+51. The path has her ask each carrier whose they are. "Whose are you?" counts once, in B35.
+   Proposed: on a run she says, "You have buried somebody. Give me the name." Baldwin's own name-giving is told in one sentence.
+   Ruled (design session 28): yes.
+52. card_fifth_first has a version for each thing that would get less, and its conditions are pushed_2's own, read as if fifth_at were first.
+   Proposed: keep. If pushed_2's rule changes, these change with it. What goes short on o_hold_2's cards is a blank filled with names.
+   Ruled (design session 28): yes.
+53. The path prints the price only as "Lower than the elder's full price" or "The elder's full price". The run's card adds the roots, and a line for each thing that has put them up.
+   Proposed: keep, or a player can't weigh roots against clay.
+   Ruled (design session 28): yes.
+54. Twenty-odd older states name iii-8 in read_later and no line here reads them: the sick's thing and its beds, the lost pages, bowls_now, hoard_now, letters_done and the like.
+   Proposed: they have nothing to say in this Drift. The Still they belong to is over, and the far table, the traps and the wire are read.
+   Ruled (design session 28): yes.
+55. The trade's goods (trade_take=wraps) are a setting that the reader never changes, so francisca's line and the journal's about wraps are met by nobody in `check`.
+   Proposed: keep both. The real game can set it.
+   Ruled (design session 28): yes.
+56. The still has no yield, and card_camp_near's warning has no size.
+   Proposed: one measure of spirit a day from spoiled food, 6 meals' worth at most, while Isabella lives where the still stands (r_spirit_day, r_spirit_spoiled); and a raid on screen half a day before it lands (r_camp_near_warn).
+   Ruled (design session 28): yes, as starting sizes. That the still stops when she moves away from it is the editor's, from still_at.
+57. math/act-3.md gives a load as 24 jars' clay, and no file says what clay a jar takes out of the town's stores.
+   Proposed: one clay a jar, so r_clay_load is 24. Worked out by nobody. The math session sets it.
+   Ruled (design session 28): one rate says what a load is. The size itself isn't ruled.
+58. Hugh can be sent on a walk wherever he lives, and no job lists him.
+   Proposed: the build adds Hugh to the deep walks' list (iii-4's deep_walk and deep_again) while pair_at is town or camp. The older sheets aren't edited.
+   Ruled (design session 28): yes.
+59. The path gives Sorrel one morning angry at the page, and teller_dawn is always quiet.
+   Proposed: it isn't here. III-9's daily lines have it.
+   Ruled (design session 28): yes.
+60. rulings-b gives Foraging's practice card to Bridget, and iii-7 hands it to Ursula.
+   Proposed: Ursula keeps the card, and Bridget doesn't get a second one.
+   Ruled (design session 28): yes.
+61. The camp's other two on watch, and whoever cuts there, are in no record.
+   Proposed: the real game draws them from the crew. Only Giles at the camp by night, and Richard at the gate with giles_at=gate, are in people.jsonl.
+   Ruled (design session 28): yes.
+62. An offer that can be left stays on screen when its `when` stops holding (gap 18), so o_mine_2, open when the camp is given away, is still left a day later and o_mine_2=left is recorded.
+   Proposed: its reply is silent with pair_at=camp, and the lesson and the rate read pair_at, so nothing comes of it. The real game takes the question off the screen.
+   Ruled (design session 29): yes.
+
+OLDER RECORDS UNTRUE FROM THE SECOND HALF
+iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.
+iii-7 fourth_can stays true after the turn: read it only with thin_still.
+
+THE TRADE AGAIN, FOR O-PRICE (price.py, run again: the same figures as the first writer's, above)
+ask is in the table's last column. A run refused adds 13 percent of the base each time; asked after refusals, only the half more stands, since r_price_refused needs price_way=stand.
+
+THE FIFTH THING IN A DRIFT AND A CLEAR (chain5.py; it first gives III-6's table in 39 of 39 rows and III-7's thin Still in 110 of 110; the rules in states.jsonl match the arithmetic in 5952 of 5952 cases)
+pans stands for the salt pans and the hides, watch for the camp's lamps and the gate's, bed for the trade's. the list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_2 at feeds 0-3 | Clear, the same
+forge > pans (forge) | lW Wc Wl WW ; nothing nothing nothing nothing | Wl WW WW WW ; nothing nothing nothing nothing
+pans > forge (forge) | Wl Wl Wl WW ; nothing forge forge nothing | Wl WW WW WW ; forge nothing nothing nothing
+wall > pans (wall) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+pans > wall (wall) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+wall > floor > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > wall > floor (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+floor > wall > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > floor > wall (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+floor > wall > pans (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+pans > floor > wall (wall) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWW WWW WWW WWW ; nothing nothing nothing nothing
+forge > wall > pans (forge_wall) | lWc Wlc WWc WWl ; nothing nothing nothing nothing | WWc WWW WWW WWW ; nothing nothing nothing nothing
+pans > forge > wall (forge_wall) | Wlc WlW WlW WWc ; wall forge forge wall | WlW WWW WWW WWW ; forge nothing nothing nothing
+forge > wall > floor > pans (forge_wall) | lWWc Wlcc WWlc WWWc ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > forge > wall > floor (forge_wall) | Wlcc WlWl WlWW WWcl ; floor forge forge floor | WlWl WWWc WWWl WWWW ; forge floor floor nothing
+forge > floor > wall > pans (forge_wall) | lWWc WWcc WWlc WWWc ; nothing nothing nothing nothing | Wlcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > forge > floor > wall (forge_wall) | Wlcc WlWl WlWW WWlc ; wall forge forge wall | WlWc WWll WWWl WWWW ; forge wall wall nothing
+floor > forge > wall > pans (forge_wall) | WlWc WWcc WWlc WWWc ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > floor > forge > wall (forge_wall) | WWcW WWll WWlW WWlW ; forge forge forge forge | WWlc WWlW WWWl WWWW ; wall forge wall nothing
+wall > forge > pans (wall_forge) | Wlc WlW WWc WWl ; nothing nothing nothing nothing | WWc WWW WWW WWW ; nothing nothing nothing nothing
+pans > wall > forge (wall_forge) | WWc WWl WWl WWl ; forge nothing forge forge | WWl WWW WWW WWW ; forge nothing nothing nothing
+wall > forge > floor > pans (wall_forge) | WlWc WlWl WWlc WWWc ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > wall > forge > floor (wall_forge) | WWcW WWll WWlW WWlW ; forge floor forge forge | WWll WWWc WWWl WWWW ; forge floor floor nothing
+wall > floor > forge > pans (wall_forge) | WWlc WWll WWlW WWWc ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > wall > floor > forge (wall_forge) | WWWc WWWc WWWl WWWl ; forge forge nothing forge | WWWc WWWl WWWl WWWW ; forge forge forge nothing
+floor > wall > forge > pans (wall_forge) | WWlc WWll WWlW WWWc ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+pans > floor > wall > forge (wall_forge) | WWWc WWWc WWWl WWWl ; forge forge nothing forge | WWWc WWWl WWWl WWWW ; forge forge forge nothing
+forge* > wall* > pans (forge_wall_low) | lll llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+pans > forge* > wall* (forge_wall_low) | Wlc Wll Wll Wll ; wall nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+forge* > wall* > floor > pans (forge_wall_low) | llWc llWW llWW llWW ; nothing nothing nothing nothing | llWl llWW llWW llWW ; nothing nothing nothing nothing
+pans > forge* > wall* > floor (forge_wall_low) | Wlcc WllW WllW WllW ; floor nothing nothing nothing | Wlll WllW WllW WllW ; floor nothing nothing nothing
+forge* > floor > wall* > pans (forge_wall_low) | lWlc lWlW lWlW lWlW ; nothing nothing nothing nothing | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing
+pans > forge* > floor > wall* (forge_wall_low) | Wlcc WlWl WlWl WlWl ; wall nothing nothing nothing | WlWc WlWl WlWl WlWl ; wall nothing nothing nothing
+floor > forge* > wall* > pans (forge_wall_low) | Wllc WllW WllW WllW ; nothing nothing nothing nothing | Wlll WllW WllW WllW ; nothing nothing nothing nothing
+pans > floor > forge* > wall* (forge_wall_low) | WWcl WWll WWll WWll ; forge nothing nothing nothing | WWlc WWll WWll WWll ; wall nothing nothing nothing
+post > forge* > wall > pans (post_forge) | WcWc Wlcc WlWc WlWc ; nothing nothing nothing nothing | llcc WcWc WcWl Wllc ; nothing nothing nothing nothing
+pans > post > forge* > wall (post_forge) | WlcW WWcW WWcW WWlc ; post forge forge wall | WlcW Wlll WWcl WWcW ; forge wall wall forge
+post > forge* > wall > floor > pans (post_forge) | WcWlc Wlclc WlWcc WlWWc ; nothing nothing nothing nothing | llccc WcWcc WcWlc Wllcc ; nothing nothing nothing nothing
+pans > post > forge* > wall > floor (post_forge) | WlcWc WWcWc WWcWW WWlcc ; floor floor forge floor | WlcWc Wlllc WWclc WWcWc ; forge wall floor forge
+post > forge* > floor > wall > pans (post_forge) | WcWlc Wllcc WlWcc WlWWc ; nothing nothing nothing nothing | llccc Wclcc WcWcc Wlclc ; nothing nothing nothing nothing
+pans > post > forge* > floor > wall (post_forge) | WlcWc WWcWc WWcWW WWlcc ; wall forge forge wall | Wlclc Wllcl WWccl WWcll ; forge floor floor forge
+floor > post > forge* > wall > pans (post_forge) | WWclc WWcWl WWlcc WWlWc ; nothing nothing nothing nothing | Wlclc Wllcc WWccc WWcWc ; nothing nothing nothing nothing
+pans > floor > post > forge* > wall (post_forge) | WWlcc WWWcc WWWcW WWWcW ; wall wall forge forge | WWclc WWlcW WWlcW WWlll ; wall forge post wall
+forge > post > wall > pans (forge_post) | llcc Wclc Wlcc Wllc ; nothing nothing nothing nothing | WcWc WcWW Wllc WlWc ; nothing nothing nothing nothing
+pans > forge > post > wall (forge_post) | Wlcc Wllc Wlll WWcc ; post wall forge wall | WlcW WWcW WWcW WWlc ; forge nothing post wall
+forge > post > wall > floor > pans (forge_post) | llclc Wclcc Wlccc Wllcc ; nothing nothing nothing nothing | WcWcc WcWWc Wllcc WlWcc ; nothing nothing nothing nothing
+pans > forge > post > wall > floor (forge_post) | Wlccc Wllcc Wlllc WWccl ; floor wall forge wall | WlcWl WWcWc WWcWl WWlcc ; forge floor post wall
+forge > post > floor > wall > pans (forge_post) | lllcc WcWcc Wlccc WlWcc ; nothing nothing nothing nothing | Wclcc WcWWc Wlclc Wlllc ; nothing nothing nothing nothing
+pans > forge > post > floor > wall (forge_post) | Wlccc Wllcc WllWc WWclc ; floor floor forge floor | WlcWc WWcll WWcWl WWlcc ; forge wall post wall
+floor > forge > post > wall > pans (forge_post) | WlcWc WWccc WWclc WWlcc ; nothing nothing nothing nothing | WlcWc WWcWc WWcWl WWcWW ; nothing nothing nothing nothing
+pans > floor > forge > post > wall (forge_post) | WWclc WWlcl WWllc WWlll ; wall forge wall forge | WWlcc WWlcW WWWcl WWWcW ; wall forge wall nothing
+forge* > post* > wall > pans (forge_post_low) | llcc llWc llWl llWW ; nothing nothing nothing nothing | llcc llWl llWW llWW ; nothing nothing nothing nothing
+pans > forge* > post* > wall (forge_post_low) | Wlcc Wllc Wlll WllW ; post wall wall nothing | WlcW Wlll WllW WllW ; post wall nothing nothing
+forge* > post* > wall > floor > pans (forge_post_low) | llclc llWWc llWWc llWWl ; nothing nothing nothing nothing | llccc llWlc llWWc llWWl ; nothing nothing nothing nothing
+pans > forge* > post* > wall > floor (forge_post_low) | Wlccc Wllcc Wlllc WllWl ; floor floor floor floor | WlcWl Wlllc WllWc WllWl ; post floor floor floor
+forge* > post* > floor > wall > pans (forge_post_low) | lllcc llWWc llWWc llWWl ; nothing nothing nothing nothing | llccc llWcc llWWc llWWl ; nothing nothing nothing nothing
+pans > forge* > post* > floor > wall (forge_post_low) | Wlccc Wllcc WllWc WllWl ; floor wall wall wall | WlcWc Wllcl Wllll WllWl ; post floor wall wall
+floor > forge* > post* > wall > pans (forge_post_low) | WlcWc WllWc WllWc WllWl ; nothing nothing nothing nothing | WlcWc Wllcc WllWc WllWl ; nothing nothing nothing nothing
+pans > floor > forge* > post* > wall (forge_post_low) | WWclc WWlcl WWllc WWlll ; wall wall wall wall | WWlcc WWlcW WWlcW WWlll ; wall post post wall
+gallery > watch (gallery) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+watch > gallery (gallery) | WW WW WW WW ; nothing nothing nothing nothing | WW WW WW WW ; nothing nothing nothing nothing
+gallery > yard > watch (gallery_yard) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wll WWl WWW WWW ; nothing nothing nothing nothing
+watch > gallery > yard (gallery_yard) | WWl WWW WWW WWW ; yard nothing nothing nothing | WWc WWl WWW WWW ; yard yard nothing nothing
+gallery > yard > reading > watch (gallery_yard) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > gallery > yard > reading (gallery_yard) | WWlc WWWl WWWl WWWW ; yard reading reading nothing | WWcW WWlW WWWl WWWW ; yard yard reading nothing
+gallery > reading > yard > watch (gallery_yard) | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > gallery > reading > yard (gallery_yard) | WWlc WWWc WWWl WWWW ; reading yard yard nothing | WWWc WWWl WWWl WWWW ; yard yard yard nothing
+reading > gallery > yard > watch (gallery_yard) | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > reading > gallery > yard (gallery_yard) | WWlc WWWc WWWl WWWW ; gallery yard yard nothing | WWWc WWWl WWWl WWWW ; yard yard yard nothing
+yard > gallery > watch (yard_gallery) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+watch > yard > gallery (yard_gallery) | WWl WWW WWW WWW ; gallery nothing nothing nothing | WWc WWl WWW WWW ; gallery gallery nothing nothing
+yard > gallery > reading > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | Wllc WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > yard > gallery > reading (yard_gallery) | WWlc WWWl WWWl WWWW ; gallery reading reading nothing | WWcl WWlW WWWl WWWW ; gallery gallery reading nothing
+yard > reading > gallery > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > yard > reading > gallery (yard_gallery) | WWlc WWWl WWWl WWWW ; reading gallery gallery nothing | WWlc WWWl WWWl WWWW ; reading gallery gallery nothing
+reading > yard > gallery > watch (yard_gallery) | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing | WWcl WWWc WWWl WWWW ; nothing nothing nothing nothing
+watch > reading > yard > gallery (yard_gallery) | WWlc WWWl WWWl WWWW ; yard gallery gallery nothing | WWll WWWl WWWl WWWW ; yard gallery gallery nothing
+gallery* > yard* > watch (gallery_yard_low) | llW llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+watch > gallery* > yard* (gallery_yard_low) | Wll Wll Wll Wll ; nothing nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+gallery* > yard* > reading > watch (gallery_yard_low) | llWc llWW llWW llWW ; nothing nothing nothing nothing | llWW llWW llWW llWW ; nothing nothing nothing nothing
+watch > gallery* > yard* > reading (gallery_yard_low) | Wlll WllW WllW WllW ; reading nothing nothing nothing | WllW WllW WllW WllW ; nothing nothing nothing nothing
+gallery* > reading > yard* > watch (gallery_yard_low) | lWlc lWlW lWlW lWlW ; nothing nothing nothing nothing | lWlW lWlW lWlW lWlW ; nothing nothing nothing nothing
+watch > gallery* > reading > yard* (gallery_yard_low) | WlWc WlWl WlWl WlWl ; yard nothing nothing nothing | WlWl WlWl WlWl WlWl ; nothing nothing nothing nothing
+reading > gallery* > yard* > watch (gallery_yard_low) | Wllc WllW WllW WllW ; nothing nothing nothing nothing | WllW WllW WllW WllW ; nothing nothing nothing nothing
+watch > reading > gallery* > yard* (gallery_yard_low) | WWlc WWll WWll WWll ; yard nothing nothing nothing | WWll WWll WWll WWll ; nothing nothing nothing nothing
+beds > bed (beds) | WW WW WW WW ; nothing nothing nothing nothing | Wl WW WW WW ; nothing nothing nothing nothing
+bed > beds (beds) | WW WW WW WW ; nothing nothing nothing nothing | Wl WW WW WW ; beds nothing nothing nothing
+beds > greens > bed (beds_greens) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+bed > beds > greens (beds_greens) | WWl WWW WWW WWW ; greens nothing nothing nothing | Wll WWl WWW WWW ; beds greens nothing nothing
+beds > greens > small > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | Wllc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > beds > greens > small (beds_greens) | WWlc WWWl WWWW WWWW ; small small nothing nothing | Wllc WWlc WWWc WWWW ; small small small nothing
+beds > small > greens > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > beds > small > greens (beds_greens) | WWWc WWWl WWWW WWWW ; greens greens nothing nothing | WlWc WWWc WWWl WWWW ; beds greens greens nothing
+small > beds > greens > bed (beds_greens) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWcc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > small > beds > greens (beds_greens) | WWWc WWWl WWWW WWWW ; greens greens nothing nothing | WWlc WWWc WWWl WWWW ; beds greens greens nothing
+greens > beds > bed (greens_beds) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wll WWl WWW WWW ; nothing nothing nothing nothing
+bed > greens > beds (greens_beds) | WWl WWW WWW WWW ; beds nothing nothing nothing | WWc WWl WWW WWW ; beds beds nothing nothing
+greens > beds > small > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WlWc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > greens > beds > small (greens_beds) | WWlc WWWl WWWW WWWW ; small small nothing nothing | WWcW WWlW WWWc WWWW ; beds beds small nothing
+greens > small > beds > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > greens > small > beds (greens_beds) | WWWc WWWl WWWW WWWW ; beds beds nothing nothing | WWWc WWWl WWWl WWWW ; beds beds beds nothing
+small > greens > beds > bed (greens_beds) | WWlc WWWl WWWW WWWW ; nothing nothing nothing nothing | WWlc WWWc WWWl WWWW ; nothing nothing nothing nothing
+bed > small > greens > beds (greens_beds) | WWWc WWWl WWWW WWWW ; beds beds nothing nothing | WWWc WWWl WWWl WWWW ; beds beds beds nothing
+beds* > greens* > bed (beds_greens_low) | llW llW llW llW ; nothing nothing nothing nothing | llW llW llW llW ; nothing nothing nothing nothing
+bed > beds* > greens* (beds_greens_low) | Wll Wll Wll Wll ; nothing nothing nothing nothing | Wll Wll Wll Wll ; nothing nothing nothing nothing
+beds* > greens* > small > bed (beds_greens_low) | llWl llWW llWW llWW ; nothing nothing nothing nothing | llWl llWW llWW llWW ; nothing nothing nothing nothing
+bed > beds* > greens* > small (beds_greens_low) | Wlll WllW WllW WllW ; small nothing nothing nothing | Wllc WllW WllW WllW ; small nothing nothing nothing
+beds* > small > greens* > bed (beds_greens_low) | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing | lWll lWlW lWlW lWlW ; nothing nothing nothing nothing
+bed > beds* > small > greens* (beds_greens_low) | WlWc WlWl WlWl WlWl ; greens nothing nothing nothing | WlWc WlWl WlWl WlWl ; greens nothing nothing nothing
+small > beds* > greens* > bed (beds_greens_low) | Wlll WllW WllW WllW ; nothing nothing nothing nothing | Wlll WllW WllW WllW ; nothing nothing nothing nothing
+bed > small > beds* > greens* (beds_greens_low) | WWlc WWll WWll WWll ; greens nothing nothing nothing | WWlc WWll WWll WWll ; greens nothing nothing nothing

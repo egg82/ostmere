@@ -1,0 +1,11 @@
+{
+  "id": "iii-8",
+  "title": "From Bridget to the Warm folk's price (B34 to B35)",
+  "opens": "seen:B34",
+  "ends": "seen:B35 & o_split & o_price",
+  "hands_per_visit": 218,
+  "hands_source": "iii-6's 206 for 35 working hands, times 37: math/act-3.md, People, has 37 in III-8. proposed by the sheet writer, worked out by nobody",
+  "limit": "Trade goods. Roots and clay the town used itself now leave as a price, and the player's own share goes into every run.",
+  "tinker": "What the run is paid in and what it brings home, and who carries; the camp near or far, and lamps or a stockade; who sits with Sorrel; what the causeway is laid with.",
+  "starts_with": "A woman with a stick tied the last snare back last night. It is the thin Still's last half day. Questions from the stretch before may still be on screen, and people may still be ill."
+}
