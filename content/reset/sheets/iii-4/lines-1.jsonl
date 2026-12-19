@@ -1,5 +1,5 @@
 {"id": "cradle_hall.1", "in": "cradle_hall", "seq": 1, "who": "telling", "when": "hall_up", "text": "There's so much wind on the hall roof tonight that people have to lean in to hear each other. Richard is going down the benches with a bundle of hazel rods under one arm.", "from": "new"}
-{"id": "cradle_hall.1.v2", "in": "cradle_hall", "seq": 1, "who": "telling", "when": "always", "text": "There's so much wind round the racks tonight that people have to lean in to hear each other. Richard is going from one log to the next with a bundle of hazel rods under one arm.", "from": "new"}
+{"id": "cradle_hall.1.v2", "in": "cradle_hall", "seq": 1, "who": "telling", "when": "always", "text": "There's so much wind under the racks tonight that people have to lean in to hear each other. Richard is going from one person to the next with a bundle of hazel rods under one arm.", "from": "new"}
 {"id": "cradle_hall.2", "in": "cradle_hall", "seq": 2, "who": "richard", "when": "oliver_is=town", "text": "How far apart do the rods go in a cradle, Oliver? Should a thumb fit, or shouldn't it?", "from": "new"}
 {"id": "cradle_hall.2.v2", "in": "cradle_hall", "seq": 2, "who": "richard", "when": "always", "text": "How far apart do the rods go in a cradle? Should a thumb fit, or shouldn't it?", "from": "new"}
 {"id": "cradle_hall.3", "in": "cradle_hall", "seq": 3, "who": "oliver", "when": "oliver_is=town", "text": "A thumb, and no more than that. Any wider and they'll get a foot through.", "from": "new"}
@@ -38,11 +38,11 @@
 {"id": "newt_bucket.2.v3", "in": "newt_bucket", "seq": 2, "who": "ivo", "when": "always", "text": "It was in with the red ore! It was on a hot stone, so I put the stone in as well!", "from": "new"}
 {"id": "newt_bucket.3", "in": "newt_bucket", "seq": 3, "who": "telling", "when": "always", "text": "There's a salamander in the bucket. It's black, and about as long as your hand, and it's curled up on the stone with its eyes shut.", "from": "new"}
 {"id": "newt_bucket.4", "in": "newt_bucket", "seq": 4, "who": "ivo", "when": "always", "text": "It's sleeping! Nobody wake it up!", "from": "new"}
-{"id": "newt_bucket.5", "in": "newt_bucket", "seq": 5, "who": "telling", "when": "always", "text": "The bucket goes down by the widowers' bench. When somebody tries to move it out of the way, it's frozen to the ground.", "from": "new"}
+{"id": "newt_bucket.5", "in": "newt_bucket", "seq": 5, "who": "telling", "when": "always", "text": "The bucket goes down by the bench where Ambrose and Ulric sit. When somebody tries to move it out of the way, it's frozen to the ground. Edith puts on Lucy's voice.", "from": "new"}
 {"id": "newt_bucket.6", "in": "newt_bucket", "seq": 6, "who": "edith", "when": "always", "text": "'Who's let all this cold in? I'd only just got that stone warm.'", "from": "new"}
 {"id": "newt_bucket.7", "in": "newt_bucket", "seq": 7, "who": "lucy", "when": "always", "text": "Is that supposed to be me?", "from": "new"}
 {"id": "newt_bucket.8", "in": "newt_bucket", "seq": 8, "who": "ivo", "when": "always", "text": "Yes!", "from": "new"}
-{"id": "newt_bucket.9", "in": "newt_bucket", "seq": 9, "who": "telling", "when": "always", "text": "Ambrose picks up the water jug from the bench and tips it over his cup, and nothing comes out. It's frozen solid.", "from": "new"}
+{"id": "newt_bucket.9", "in": "newt_bucket", "seq": 9, "who": "telling", "when": "always", "text": "Ambrose picks up the water jug from the bench. The water in it is frozen solid.", "from": "new"}
 {"id": "newt_bucket.10", "in": "newt_bucket", "seq": 10, "who": "ambrose", "when": "always", "text": "My wife doesn't like a draught. We'll move along one.", "from": "new"}
 {"id": "newt_bucket.11", "in": "newt_bucket", "seq": 11, "who": "thompson", "when": "always", "text": "It isn't cold. It is taking the heat out of what is near it. Feel the stone.", "from": "path"}
 {"id": "newt_bucket.12", "in": "newt_bucket", "seq": 12, "who": "telling", "when": "always", "text": "You put your hand in. The stone was too hot to hold when it came up, and now it's as cold as the bucket.", "from": "new"}
@@ -62,15 +62,16 @@
 {"id": "quiet_post.8", "in": "quiet_post", "seq": 8, "who": "nicholas", "when": "always", "text": "I shout out there the same as I do in here, and it comes out as a whisper. Mother had to ask me to speak up! She's never had to ask me that in her life. She made me say it twice.", "from": "path"}
 {"id": "quiet_post.9", "in": "quiet_post", "seq": 9, "who": "davy", "when": "davy_is=town", "text": "If you can't hear the clamp, you can't hear anybody coming over the stakes.", "from": "new"}
 {"id": "quiet_post.9.v2", "in": "quiet_post", "seq": 9, "who": "lucy", "when": "always", "text": "If you can't hear the clamp, you can't hear anybody coming over the stakes.", "from": "new"}
-{"id": "quiet_post.10", "in": "quiet_post", "seq": 10, "who": "nicholas", "when": "always", "text": "No! But it's the clamp that keeps me up! I'd only like to go to sleep!", "from": "new"}
+{"id": "quiet_post.10", "in": "quiet_post", "seq": 10, "who": "nicholas", "when": "always", "text": "I know! But it's the clamp that keeps me up! I'd only like to go to sleep!", "from": "new"}
 {"id": "quiet_post.11", "in": "quiet_post", "seq": 11, "who": "davy", "when": "davy_is=town & gate_now!=davy & deep_down!=davy", "text": "I could go and sit up with him.", "from": "new"}
 {"id": "quiet_post.11.v2", "in": "quiet_post", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "greens_day.1", "in": "greens_day", "seq": 1, "who": "telling", "when": "greens_way=table", "text": "There are baskets of cress by the pot, and nearly everybody has wet knees.", "from": "new"}
-{"id": "greens_day.1.v2", "in": "greens_day", "seq": 1, "who": "telling", "when": "greens_way=stream", "text": "There's one basket of cress by the pot. You picked it this morning.", "from": "new"}
+{"id": "greens_day.1.v2", "in": "greens_day", "seq": 1, "who": "telling", "when": "greens_way=stream & stage:greens_hand>=1", "text": "There's one basket of cress by the pot, and you picked it.", "from": "new"}
+{"id": "greens_day.1.v4", "in": "greens_day", "seq": 1, "who": "telling", "when": "greens_way=stream", "text": "There's one basket of cress by the pot.", "from": "new"}
 {"id": "greens_day.1.v3", "in": "greens_day", "seq": 1, "who": "telling", "when": "always", "text": "Mary is unrolling a wet cloth by the pot. The barley in it has sprouted, and it's green from one end to the other.", "from": "new"}
 {"id": "greens_day.2", "in": "greens_day", "seq": 2, "who": "alice", "when": "greens_way=table", "text": "Two handfuls each, and chew it. Edward, I'm watching you.", "from": "new"}
 {"id": "greens_day.2.v2", "in": "greens_day", "seq": 2, "who": "alice", "when": "greens_way=stream", "text": "Edward's goes in first. After that it's for the ones I tell you.", "from": "new"}
-{"id": "greens_day.2.v3", "in": "greens_day", "seq": 2, "who": "mary", "when": "always", "text": "That's a whole sowing, so it has to go round. Would you each take a pinch and pass it on?", "from": "new"}
+{"id": "greens_day.2.v3", "in": "greens_day", "seq": 2, "who": "mary", "when": "always", "text": "That's a whole sowing, so it has to go round. Take a pinch each, and pass it on.", "from": "new"}
 {"id": "greens_day.3", "in": "greens_day", "seq": 3, "who": "mary", "when": "greens_way=table", "text": "I've been down to look at that bank. There isn't a leaf left on it.", "from": "new"}
 {"id": "greens_day.3.v2", "in": "greens_day", "seq": 3, "who": "edward", "when": "greens_way=stream", "text": "There's something in my soup.", "from": "new"}
 {"id": "greens_day.3.v3", "in": "greens_day", "seq": 3, "who": "edward", "when": "o_greens=left", "text": "Is this in the recipe as well?", "from": "new"}
@@ -83,10 +84,12 @@
 {"id": "greens_day.5", "in": "greens_day", "seq": 5, "who": "alice", "when": "greens_way=table & o_greens=stream & (ulric_is=town | ulric_is=post)", "text": "The ones who were bleeding. I said who had it.", "from": "new"}
 {"id": "greens_day.5.v2", "in": "greens_day", "seq": 5, "who": "ulric", "when": "greens_way=stream & (ulric_is=town | ulric_is=post)", "text": "We were told everything goes in the one pot.", "from": "path"}
 {"id": "greens_day.5.v3", "in": "greens_day", "seq": 5, "who": "mary", "when": "greens_way=neither", "text": "Aren't you having any?", "from": "new"}
+{"id": "greens_day.5.v5", "in": "greens_day", "seq": 5, "who": "ulric", "when": "greens_way=table & (ulric_is=town | ulric_is=post)", "text": "I've been past that bank as often as anybody. Why weren't we told it was there?", "from": "new"}
+{"id": "greens_day.5.v6", "in": "greens_day", "seq": 5, "who": "mary", "when": "greens_way=table", "text": "I go past it every morning, and I never saw any.", "from": "new"}
 {"id": "greens_day.5.v4", "in": "greens_day", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "greens_day.6", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "greens_way=table", "text": "I wasn't hiding the cress from anybody, you all walk past it with the buckets.", "from": "path"}
 {"id": "greens_day.6.v2", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "greens_way=stream & (ulric_is=town | ulric_is=post)", "text": "It's one basket, Ulric. You'd want a very small pot.", "from": "new"}
-{"id": "greens_day.6.v3", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "greens_way=stream", "text": "I shouldn't ask. Somebody might give you some.", "from": "new"}
+{"id": "greens_day.6.v3", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "greens_way=stream", "text": "It grows by the stream. There isn't much of it.", "from": "new"}
 {"id": "greens_day.6.v4", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "always", "text": "I had a big breakfast.", "from": "new"}
 {"id": "greens_day.7", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=table & constance_is=town", "text": "She picks up her bowl and carries it to the far end. Constance moves along for her.", "from": "new"}
 {"id": "greens_day.7.v2", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=table", "text": "She picks up her bowl and carries it to the far end.", "from": "new"}
@@ -110,7 +113,7 @@
 {"id": "newt_gone.2", "in": "newt_gone", "seq": 2, "who": "ivo", "when": "always", "text": "The salamander's gone home! I told it which way to go!", "from": "path"}
 {"id": "newt_gone.3", "in": "newt_gone", "seq": 3, "who": "edith", "when": "edith_is=town", "text": "'And nobody gave me any breakfast.'", "from": "new"}
 {"id": "newt_gone.3.v2", "in": "newt_gone", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "newt_gone.4", "in": "newt_gone", "seq": 4, "who": "lucy", "when": "always", "text": "Pour something hot round that bucket, and we can have it back.", "from": "new"}
+{"id": "newt_gone.4", "in": "newt_gone", "seq": 4, "who": "lucy", "when": "always", "text": "That bucket's still stuck to the ground. Pour something hot round the bottom of it.", "from": "new"}
 {"id": "clamp_burns.1", "in": "clamp_burns", "seq": 1, "who": "telling", "when": "o_quiet=no", "text": "The charcoal cart's in the yard, and Marian has come in with it. She's got the tally stick in her hand.", "from": "new"}
 {"id": "clamp_burns.1.v2", "in": "clamp_burns", "seq": 1, "who": "telling", "when": "always", "text": "The charcoal cart's in the yard, and Nicholas has come in with it. He's black right up into his hair.", "from": "new"}
 {"id": "clamp_burns.2", "in": "clamp_burns", "seq": 2, "who": "marian", "when": "o_quiet=no", "text": "This load's forty charcoal short, because the clamp burned through. Nicholas asked you for help watching it and you said no, so the forty comes off what we send you, and not off what's ours to burn.", "from": "path"}
@@ -129,7 +132,7 @@
 {"id": "quiet_last.2.v4", "in": "quiet_last", "seq": 2, "who": "nicholas", "when": "always", "text": "You can hear it now it's been swept! It ticked in the middle of the night, and I put turf on it, and I went back to sleep!", "from": "new"}
 {"id": "quiet_last.3", "in": "quiet_last", "seq": 3, "who": "davy", "when": "quiet_way=davy & davy_is=town", "text": "IS THERE ANY SUPPER LEFT? I'VE COME STRAIGHT FROM THE CART!", "from": "new"}
 {"id": "quiet_last.3.v2", "in": "quiet_last", "seq": 3, "who": "humphrey", "when": "quiet_way=humphrey", "text": "GOOD EVENING! IS ANYBODY SITTING HERE?", "from": "new"}
-{"id": "quiet_last.3.v3", "in": "quiet_last", "seq": 3, "who": "edward", "when": "quiet_way=cord & edward_is=town", "text": "How did the knot do?", "from": "new"}
+{"id": "quiet_last.3.v3", "in": "quiet_last", "seq": 3, "who": "edward", "when": "quiet_way=cord & edward_is=town", "text": "How did the cord do?", "from": "new"}
 {"id": "quiet_last.3.v4", "in": "quiet_last", "seq": 3, "who": "marian", "when": "(quiet_way=moths | quiet_way=broom) & marian_is=post", "text": "That's a full load, and I'll have last week's sacks back for it.", "from": "new"}
 {"id": "quiet_last.3.v5", "in": "quiet_last", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "quiet_last.4", "in": "quiet_last", "seq": 4, "who": "ambrose", "when": "quiet_way=humphrey | quiet_way=davy & davy_is=town", "text": "You can sit here, if you'll say it quieter.", "from": "new"}
@@ -138,8 +141,8 @@
 {"id": "quiet_last.5", "in": "quiet_last", "seq": 5, "who": "nicholas", "when": "always", "text": "Has anybody got a bowl I can use?", "from": "new"}
 {"id": "crunch.1", "in": "crunch", "seq": 1, "who": "telling", "when": "always", "text": "Edward sits down opposite Alice with a crust in his hand. He waits until she's looking at him, and bites it.", "from": "new"}
 {"id": "crunch.2", "in": "crunch", "seq": 2, "who": "edward", "when": "always", "text": "Hear that crunch? That's my own teeth doing that.", "from": "path"}
-{"id": "crunch.3", "in": "crunch", "seq": 3, "who": "alice", "when": "greens_way=neither", "text": "That's Mary's barley doing that. Eat the rest of it.", "from": "new"}
-{"id": "crunch.3.v2", "in": "crunch", "seq": 3, "who": "alice", "when": "always", "text": "That's the cress doing that. Eat the rest of it.", "from": "new"}
+{"id": "crunch.3", "in": "crunch", "seq": 3, "who": "alice", "when": "greens_way=neither", "text": "That's Mary's green barley. Eat the rest of it.", "from": "new"}
+{"id": "crunch.3.v2", "in": "crunch", "seq": 3, "who": "alice", "when": "always", "text": "That's the cress. Eat the rest of it.", "from": "new"}
 {"id": "crunch.4", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=shelf", "text": "And then take this hot stone down to the cold shelf. The salamander's had yesterday's.", "from": "new"}
 {"id": "crunch.4.v2", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=gone & (o_newt=back | o_newt=keep)", "text": "And then go and fetch Ivo in. He's at the lift head again, calling down to that salamander.", "from": "new"}
 {"id": "crunch.4.v3", "in": "crunch", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -201,15 +204,15 @@
 {"id": "btn_newt_keep", "in": "card:btn_newt_keep", "seq": 1, "who": "telling", "when": "always", "text": "Put it on the cold shelf", "from": "new"}
 {"id": "card_newt_keep", "in": "card:card_newt_keep", "seq": 1, "who": "telling", "when": "always", "text": "It sleeps next to the meat, and none of the meat spoils while the ash is falling. It needs a hot stone every day, which takes {c} charcoal. You can send it back down later.", "from": "new", "fills": {"c": {"from": "r_newt_shelf", "example": "12"}}}
 {"id": "btn_newt_back", "in": "card:btn_newt_back", "seq": 1, "who": "telling", "when": "always", "text": "Send it back down", "from": "new"}
-{"id": "card_newt_back", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "davy_is=town", "text": "Davy lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
+{"id": "card_newt_back", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "davy_is=town & deep_down!=davy", "text": "Davy lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
 {"id": "card_newt_back.v2", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "always", "text": "Somebody lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
 {"id": "card_newt_told", "in": "card:o_newt", "seq": 1, "who": "telling", "when": "always", "text": "Where it sleeps will matter later.", "from": "new"}
 {"id": "o_newt.keep", "in": "o_newt=keep", "seq": 1, "who": "mary", "when": "always", "text": "Put it at the far end, next to the big joint. If it wakes up, I want to be told.", "from": "new"}
 {"id": "o_newt.keep.2", "in": "o_newt=keep", "seq": 2, "who": "ivo", "when": "always", "text": "Can I say goodnight to it?", "from": "new"}
-{"id": "o_newt.back", "in": "o_newt=back", "seq": 1, "who": "telling", "when": "davy_is=town", "text": "Davy tips the bucket up at the lift head, and the salamander walks off down the rock. Ivo lies on his front and shouts after it.", "from": "new"}
+{"id": "o_newt.back", "in": "o_newt=back", "seq": 1, "who": "telling", "when": "davy_is=town & deep_down!=davy", "text": "Davy tips the bucket up at the lift head, and the salamander walks off down the rock. Ivo lies on his front and shouts after it.", "from": "new"}
 {"id": "o_newt.back.v2", "in": "o_newt=back", "seq": 1, "who": "telling", "when": "always", "text": "The bucket is tipped up at the lift head, and the salamander walks off down the rock. Ivo lies on his front and shouts after it.", "from": "new"}
 {"id": "o_newt.back.2", "in": "o_newt=back", "seq": 2, "who": "ivo", "when": "always", "text": "Goodbye! Goodbye! It's dark, so mind where you're going! Goodbye!", "from": "new"}
-{"id": "o_newt.back.3", "in": "o_newt=back", "seq": 3, "who": "davy", "when": "davy_is=town", "text": "It went round the corner a long time ago, Ivo.", "from": "new"}
+{"id": "o_newt.back.3", "in": "o_newt=back", "seq": 3, "who": "davy", "when": "davy_is=town & deep_down!=davy", "text": "It went round the corner a long time ago, Ivo.", "from": "new"}
 {"id": "o_newt.back.3.v2", "in": "o_newt=back", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "o_newt.left", "in": "o_newt=left", "seq": 1, "who": "lucy", "when": "always", "text": "If that bucket's staying there, walk round it. There's another jug by the pot.", "from": "new"}
 {"id": "o_newt.to_back", "in": "o_newt>back", "seq": 1, "who": "mary", "when": "always", "text": "Take the stone down with it, then. I want to wipe that shelf.", "from": "new"}
@@ -252,8 +255,8 @@
 {"id": "o_quiet.to_cord", "in": "o_quiet>cord", "seq": 1, "who": "edward", "when": "edward_is=town", "text": "I'll send a cord out on the next cart. Tell him it goes on his wrist, and not on his foot.", "from": "new"}
 {"id": "o_quiet.to_cord.v2", "in": "o_quiet>cord", "seq": 1, "who": "lucy", "when": "always", "text": "The cord's going out on the next cart. Somebody tell him it goes on his wrist.", "from": "new"}
 {"id": "o_quiet.to_davy", "in": "o_quiet>davy", "seq": 1, "who": "davy", "when": "davy_is=town", "text": "I'll go out on the next cart. Have I got time to eat first?", "from": "new"}
-{"id": "o_quiet.to_davy.v2", "in": "o_quiet>davy", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send word to Davy on the next cart. He's out there already.", "from": "new"}
-{"id": "o_quiet.to_humphrey", "in": "o_quiet>humphrey", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send word to Humphrey on the next cart. He'll want his other blanket.", "from": "new"}
+{"id": "o_quiet.to_davy.v2", "in": "o_quiet>davy", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send word to Davy. He's out there already.", "from": "new"}
+{"id": "o_quiet.to_humphrey", "in": "o_quiet>humphrey", "seq": 1, "who": "lucy", "when": "always", "text": "I'll send word to Humphrey tonight. He'll want his other blanket.", "from": "new"}
 {"id": "o_quiet.to_moths", "in": "o_quiet>moths", "seq": 1, "who": "telling", "when": "always", "text": "You go out to the post and put heat into one moth, and every moth there comes down with it.", "from": "new"}
 {"id": "o_quiet.to_moths.2", "in": "o_quiet>moths", "seq": 2, "who": "marian", "when": "marian_is=post", "text": "You can stop shouting now, Nicholas.", "from": "new"}
 {"id": "o_quiet.to_moths.2.v2", "in": "o_quiet>moths", "seq": 2, "who": "telling", "when": "always", "text": "You can hear Nicholas telling somebody about it, from the far side of the stakes.", "from": "new"}
@@ -266,6 +269,6 @@
 {"id": "greens_hand_text.v2", "in": "card:greens_hand", "seq": 2, "who": "telling", "when": "greens_way=stream", "text": "You pick the big leaves off the cress under the bank, and bring them in for the people with the sorest gums. It takes {p} of your day.", "from": "new", "fills": {"p": {"from": "r_greens_share", "example": "a tenth"}}}
 {"id": "greens_hand_text.v3", "in": "card:greens_hand", "seq": 2, "who": "telling", "when": "always", "text": "You cut Mary's sprouted barley, and share it out to the people with the sorest gums. It takes {p} of your day.", "from": "new", "fills": {"p": {"from": "r_greens_share", "example": "a tenth"}}}
 {"id": "chatter.alice_count", "in": "chatter", "seq": 40401, "who": "alice", "when": "(days:bar_2>=1 | days:martin_two>=1) & season=drift & alice_is=town", "text": "Well. If it's going to freeze, I wish it would get on and freeze. I've had my good stockings on since yesterday.", "from": "path", "silent": true}
-{"id": "screen.deep_rota", "in": "screen", "seq": 40401, "who": "telling", "when": "seen:walk_home", "text": "You can leave a standing order for the deep walks now. It says who fills each place, and it never sends the same person twice running.", "from": "new", "silent": true}
+{"id": "screen.deep_rota", "in": "screen", "seq": 40401, "who": "telling", "when": "seen:walk_home", "text": "The deep walks can go by themselves now. The card says who fills each place, and nobody is sent twice running.", "from": "new", "silent": true}
 {"id": "sweep_house.1", "in": "sweep_house@1", "seq": 1, "who": "telling", "when": "always", "text": "The waystation's roof has been swept. There's a heap of ash on either side of the house, as high as the windowsills.", "from": "new"}
 {"id": "built_sweep_house", "in": "built:sweep_house", "seq": 1, "who": "telling", "when": "always", "text": "The waystation's roof has been swept.", "from": "new"}

@@ -25,6 +25,7 @@
 {"id": "anchor_at", "kind": "choice", "values": ["forge", "gallery", "beds", "post"], "about": "Where the first held working stands now.", "read_later": ["iii-5", "iii-6", "iii-7", "iii-9"]}
 {"id": "feeds", "kind": "count", "about": "How many feeds a day the working is given, none to three. A setting on its card.", "read_later": ["iii-5"]}
 {"id": "o_hand", "kind": "choice", "values": ["ember", "lamp", "quick"], "about": "The third path pick, what the player's hand holds first. Unset: not picked yet.", "read_later": ["iii-5", "iii-6", "iii-7", "iii-8", "iii-9", "the-close"]}
+{"id": "ash_some", "kind": "flag", "odd": true, "about": "The store has some of the player's own pale ash. ash_ready is read first. The real game counts it.", "read_later": []}
 {"id": "ash_ready", "kind": "flag", "odd": true, "about": "The store has 300 handfuls of the player's own pale ash, the first sum a great working asks. The real game counts it.", "read_later": []}
 {"id": "o_cradle", "kind": "choice", "values": ["oliver", "richard", "left"], "about": "The first answer about the cradle. left: Richard made it alone, and wondered.", "read_later": ["the-close"]}
 {"id": "cradle_kind", "kind": "choice", "values": ["rocks", "wedged"], "about": "What kind of cradle it is. rocks: Oliver turned the rockers. wedged: it stands still, held level with a peg.", "read_later": ["iv-5", "the-close"]}
