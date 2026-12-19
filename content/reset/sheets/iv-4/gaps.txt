@@ -161,6 +161,7 @@ FROM THE STORY TEST AND THE THREE REVIEWS. Ruled by design session 37.
 54. Nothing in these sheets moves Watson from the watch. If a raid ever does, his lines wait as anybody's do.
 55. With neither Bridget nor Francisca in town when Ambrose dies, nobody sits with Sorrel at first light: his_place is set, teller_by is unset, and o_his_place asks as it would have.
 56. Every crate carried out before the anchor is touched: lens_bare, set by lens_case and lens_lift. Vincent isn't needed then, and the cards don't speak of him.
+57. A blank's number can be one or more (loads, people, days), and the numbers are starting sizes. `play` spells the number only: the build picks the noun's singular or plural to match.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.

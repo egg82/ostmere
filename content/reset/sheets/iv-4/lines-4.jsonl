@@ -1,4 +1,4 @@
-{"id": "filed_also.1", "in": "filed_also", "seq": 1, "who": "telling", "when": "always", "text": "Kate has brought one of the accounts home from the Tallyhouse. She's going down it this evening with her finger, a line at a time.", "from": "new"}
+{"id": "filed_also.1", "in": "filed_also", "seq": 1, "who": "telling", "when": "always", "text": "Kate has brought one of the accounts home from the Tallyhouse. It's a list of who's owed something, and who was used up to pay for it. She's going down it this evening with her finger, a line at a time.", "from": "new"}
 {"id": "filed_also.2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=martin", "text": "Martin has come over with a better lamp for her. He puts it down by her elbow, and doesn't go away.", "from": "new"}
 {"id": "filed_also.2.v2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=francisca", "text": "Francisca has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
 {"id": "filed_also.2.v3", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=isabella", "text": "Isabella has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
@@ -20,13 +20,13 @@
 {"id": "filed_also.4.v10", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=hugh", "text": "No. I need to know if Hugh is in that book.", "from": "new"}
 {"id": "filed_also.4.v11", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=vincent", "text": "No. I need to know if Vincent is in that book.", "from": "new"}
 {"id": "filed_also.4.v12", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=giles", "text": "No. I need to know if Giles is in that book.", "from": "new", "silent": true}
-{"id": "filed_also.5", "in": "filed_also", "seq": 5, "who": "kate", "when": "always", "text": "No. These are all clerks. The city wrote its clerks down to an account, which is a list of who's owed something, and who was used up to pay for it. It never did that with any of us, so there isn't a page for him.", "from": "new"}
+{"id": "filed_also.5", "in": "filed_also", "seq": 5, "who": "kate", "when": "always", "text": "No. These are all clerks. The city wrote its clerks down to an account. It never did that with any of us, so there isn't a page for him.", "from": "new"}
 {"id": "filed_also.6", "in": "filed_also", "seq": 6, "who": "martin", "when": "beside_is=martin", "text": "You'd say, if you found one.", "from": "new"}
 {"id": "filed_also.6.v2", "in": "filed_also", "seq": 6, "who": "francisca", "when": "beside_is=francisca", "text": "And you've been through all of it?", "from": "new"}
 {"id": "filed_also.6.v3", "in": "filed_also", "seq": 6, "who": "isabella", "when": "beside_is=isabella", "text": "You've looked, then.", "from": "new"}
 {"id": "filed_also.6.v4", "in": "filed_also", "seq": 6, "who": "florence", "when": "beside_is=florence", "text": "Have you looked in the others?", "from": "new"}
 {"id": "filed_also.6.v5", "in": "filed_also", "seq": 6, "who": "winifred", "when": "beside_is=winifred", "text": "Did you look in all of them?", "from": "new"}
-{"id": "filed_also.6.v6", "in": "filed_also", "seq": 6, "who": "alice", "when": "beside_is=alice", "text": "Well. You'd already looked.", "from": "new"}
+{"id": "filed_also.6.v6", "in": "filed_also", "seq": 6, "who": "alice", "when": "beside_is=alice", "text": "You'd already looked.", "from": "new"}
 {"id": "filed_also.6.v7", "in": "filed_also", "seq": 6, "who": "constance", "when": "beside_is=constance", "text": "Have you been through the rest of them?", "from": "new"}
 {"id": "filed_also.6.v8", "in": "filed_also", "seq": 6, "who": "lucy", "when": "always", "text": "Have you been through the rest of them?", "from": "new"}
 {"id": "filed_also.7", "in": "filed_also", "seq": 7, "who": "kate", "when": "beside_is=martin", "text": "I'd come and find you. I've been through all of them that we've got, and I looked for him first.", "from": "new"}
@@ -35,14 +35,14 @@
 {"id": "filed_also.8.v2", "in": "filed_also", "seq": 8, "who": "telling", "when": "taken_is=hugh & hugh_is!=dead & hugh_is!=hurt & hugh_is!=road & hugh_is!=post", "text": "Hugh has fallen asleep at the end of the table, with his cheek on his arm.", "from": "new"}
 {"id": "filed_also.8.v3", "in": "filed_also", "seq": 8, "who": "telling", "when": "taken_is=vincent & vincent_is!=dead & vincent_is!=hurt & vincent_is!=road & vincent_is!=post", "text": "Vincent has fallen asleep at the end of the table, with his cheek on his arm.", "from": "new"}
 {"id": "filed_also.8.v4", "in": "filed_also", "seq": 8, "who": "telling", "when": "taken_is=giles & giles_is!=dead & giles_is!=hurt & giles_is!=road & giles_is!=post", "text": "Giles has fallen asleep at the end of the table, with his cheek on his arm.", "from": "new", "silent": true}
-{"id": "filed_also.9", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=martin", "text": "Martin turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v2", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=francisca", "text": "Francisca turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v3", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=isabella", "text": "Isabella turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v4", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=florence", "text": "Florence turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v5", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=winifred", "text": "Winifred turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v6", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=alice", "text": "Alice turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v7", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=constance", "text": "Constance turns the new lamp up for her, and takes the old one away.", "from": "new"}
-{"id": "filed_also.9.v8", "in": "filed_also", "seq": 9, "who": "telling", "when": "always", "text": "Lucy turns the new lamp up for her, and takes the old one away.", "from": "new"}
+{"id": "filed_also.9", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=martin", "text": "Martin takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v2", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=francisca", "text": "Francisca takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v3", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=isabella", "text": "Isabella takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v4", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=florence", "text": "Florence takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v5", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=winifred", "text": "Winifred takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v6", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=alice", "text": "Alice takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v7", "in": "filed_also", "seq": 9, "who": "telling", "when": "beside_is=constance", "text": "Constance takes the old lamp away.", "from": "new"}
+{"id": "filed_also.9.v8", "in": "filed_also", "seq": 9, "who": "telling", "when": "always", "text": "Lucy takes the old lamp away.", "from": "new"}
 {"id": "B41.1", "in": "B41", "seq": 1, "who": "telling", "when": "at_watch", "text": "Kate's had her coat on since it got light. There's one more cupboard she wants you to see in the Tallyhouse, and Denis is coming to get it open.", "from": "new"}
 {"id": "B41.1.v2", "in": "B41", "seq": 1, "who": "telling", "when": "watch_by=giles", "text": "You've walked over the flats for the day with Kate and Denis. Giles is keeping the watch, and he had the gatehouse door open before you got there.", "from": "new"}
 {"id": "B41.1.v3", "in": "B41", "seq": 1, "who": "telling", "when": "watch_by=davy", "text": "You've walked over the flats for the day with Kate and Denis. Davy's keeping the watch, and he's been shouting to you from the gatehouse roof since you were halfway.", "from": "new"}
@@ -51,7 +51,7 @@
 {"id": "B41.2", "in": "B41", "seq": 2, "who": "telling", "when": "always", "text": "The cupboard's next to the registry. It's taller than the others, and all of it is drawers. Denis takes hold of the bottom one and pulls.", "from": "new"}
 {"id": "B41.3", "in": "B41", "seq": 3, "who": "telling", "when": "always", "text": "It comes out, and it keeps coming. Denis walks backwards with it until he's standing in the doorway.", "from": "new"}
 {"id": "B41.4", "in": "B41", "seq": 4, "who": "kate", "when": "always", "text": "It's got dividers! Somebody's cut every one of these by hand, and written along the top. This one says 'standing orders'. Are those the ones you have to stand up for?", "from": "new"}
-{"id": "B41.5", "in": "B41", "seq": 5, "who": "denis", "when": "always", "text": "I'm standing up. I can't put it down.", "from": "new"}
+{"id": "B41.5", "in": "B41", "seq": 5, "who": "denis", "when": "always", "text": "I don't know. Find me something to put this down on, would you?", "from": "new"}
 {"id": "B41.6", "in": "B41", "seq": 6, "who": "telling", "when": "always", "text": "You find him a stool to rest the end on. Kate sits down on the floor with the first bundle.", "from": "new"}
 {"id": "B41.7", "in": "B41", "seq": 7, "who": "kate", "when": "always", "text": "They're for the stone keepers. It says where each lot of them has to stand, and who's allowed past, and ours are on the second page. They're to guard the mine until a holder tells them something else.", "from": "new"}
 {"id": "B41.8", "in": "B41", "seq": 8, "who": "denis", "when": "entry_is=chronicle", "text": "So that's who they've been waiting for. I thought they just didn't like us.", "from": "new"}
@@ -88,13 +88,13 @@
 {"id": "watson_comes.12", "in": "watson_comes", "seq": 12, "who": "telling", "when": "always", "text": "Kate moves her stool round to his side of the table.", "from": "new"}
 {"id": "watson_comes.13", "in": "watson_comes", "seq": 13, "who": "kate", "when": "entry_is=chronicle", "text": "I'll read you one, then. This is where we live. 'Keel at the Hollow. Holder, one. Present, no dependants. Offered self.' And that's the holder, sitting next to you. What's the first word, though? It's on all of them.", "from": "new"}
 {"id": "watson_comes.13.v2", "in": "watson_comes", "seq": 13, "who": "kate", "when": "always", "text": "I'll read you one, then. This is where we live. 'Keel at the Hollow. One hearth, one well, road from the east.' What's the first word, though? It's on all of them.", "from": "new"}
-{"id": "watson_comes.14", "in": "watson_comes", "seq": 14, "who": "telling", "when": "entry_is=chronicle", "text": "Watson gets up and shakes your hand, and sits down again.", "from": "new"}
+{"id": "watson_comes.14", "in": "watson_comes", "seq": 14, "who": "telling", "when": "entry_is=chronicle", "text": "Watson gets up to shake your hand.", "from": "new"}
 {"id": "watson_comes.14.v2", "in": "watson_comes", "seq": 14, "who": "telling", "when": "always", "text": "She's put her thumb over the line underneath.", "from": "new"}
 {"id": "watson_comes.15", "in": "watson_comes", "seq": 15, "who": "watson", "when": "always", "text": "A keel is only a hearthstone. It was usual to give each place one, and to call it that.", "from": "path"}
 {"id": "watson_comes.16", "in": "watson_comes", "seq": 16, "who": "watson", "when": "always", "text": "Now, how many of you are sleeping here tonight?", "from": "new"}
 {"id": "watson_comes.17", "in": "watson_comes", "seq": 17, "who": "denis", "when": "always", "text": "Nobody's written it down.", "from": "new"}
 {"id": "watson_comes.18", "in": "watson_comes", "seq": 18, "who": "telling", "when": "always", "text": "Watson has the book open before Denis gets to the end of that. He asks if there's a table he could have.", "from": "new"}
-{"id": "keepers_morning.1", "in": "keepers_morning", "seq": 1, "who": "telling", "when": "keepers_way=work & at_watch", "text": "The first cart's in from the town. Denis has been standing in the road with the carter, and he comes in to tell you about it.", "from": "new"}
+{"id": "keepers_morning.1", "in": "keepers_morning", "seq": 1, "who": "telling", "when": "keepers_way=work & at_watch", "text": "The first cart's in from the town. Denis has been out in the road with the carter. He comes in to tell you about it.", "from": "new"}
 {"id": "keepers_morning.1.v2", "in": "keepers_morning", "seq": 1, "who": "telling", "when": "keepers_way=work", "text": "Three of the stone keepers are standing in the yard this morning, next to the lift. The rest have stayed down in the galleries.", "from": "new"}
 {"id": "keepers_morning.1.v3", "in": "keepers_morning", "seq": 1, "who": "telling", "when": "keepers_way=down & at_watch", "text": "The first cart's in from the town, and it's loaded higher than usual. Denis has had the news from the carter.", "from": "new"}
 {"id": "keepers_morning.1.v4", "in": "keepers_morning", "seq": 1, "who": "telling", "when": "always", "text": "The miners went down at first light this morning, and they've all come straight back up.", "from": "new"}
@@ -109,7 +109,7 @@
 {"id": "keepers_morning.4.v4", "in": "keepers_morning", "seq": 4, "who": "telling", "when": "ralph_is=town", "text": "You go down with him to look. There's plenty of room to get by, and he goes past each one sideways.", "from": "new"}
 {"id": "keepers_morning.4.v5", "in": "keepers_morning", "seq": 4, "who": "telling", "when": "always", "text": "You go down to look. Each of them has put its slate down on the floor next to it.", "from": "new"}
 {"id": "keepers_morning.5", "in": "keepers_morning", "seq": 5, "who": "kate", "when": "keepers_way=work & at_watch", "text": "Has anybody asked them to move?", "from": "new"}
-{"id": "keepers_morning.5.v2", "in": "keepers_morning", "seq": 5, "who": "telling", "when": "keepers_way=work", "text": "You tell them to move over to the wall, and all three of them go at once.", "from": "new"}
+{"id": "keepers_morning.5.v2", "in": "keepers_morning", "seq": 5, "who": "telling", "when": "keepers_way=work", "text": "You tell them to move over to the wall. All three of them go at once.", "from": "new"}
 {"id": "keepers_morning.5.v3", "in": "keepers_morning", "seq": 5, "who": "kate", "when": "keepers_way=down & at_watch", "text": "'Dismissed.' That's all of them. You could only do that because you'd never given them any work.", "from": "path"}
 {"id": "keepers_morning.5.v4", "in": "keepers_morning", "seq": 5, "who": "telling", "when": "always", "text": "Kate's at the top of the lift when you come up again. She has the slate from the Tallyhouse, and there's one word on it next to 'Holder (1)'.", "from": "new"}
 {"id": "keepers_morning.6", "in": "keepers_morning", "seq": 6, "who": "denis", "when": "keepers_way=work & at_watch", "text": "Lucy has. They're stood where the wood goes. They don't take it from Lucy, so they're waiting for you.", "from": "new"}
@@ -136,7 +136,7 @@
 {"id": "william_home.3", "in": "william_home", "seq": 3, "who": "lucy", "when": "always", "text": "Ambrose died, while you were gone. He was asleep.", "from": "new"}
 {"id": "william_home.4", "in": "william_home", "seq": 4, "who": "william", "when": "always", "text": "I'm sorry for that, and I've got the heel of a rye loaf here that I was bringing him, because he told me he'd never had it made with caraway.", "from": "new"}
 {"id": "william_home.5", "in": "william_home", "seq": 5, "who": "lucy", "when": "always", "text": "Put it down, and the pack. What's the news?", "from": "new"}
-{"id": "william_home.6", "in": "william_home", "seq": 6, "who": "william", "when": "seen:william_west", "text": "It's all from Barnard, and he's the man who walks the seam towns out there, and I met him last time and I met him again this time, and we swap what we've heard. I've one good thing, and one that I don't know yet, and one that's only odd.", "from": "new"}
+{"id": "william_home.6", "in": "william_home", "seq": 6, "who": "william", "when": "seen:william_west", "text": "It's all from a man called Barnard, and he walks the seam towns out there, and I met him last time and I met him again this time, and we swap what we've heard. I've one good thing, and one that I don't know yet, and one that's only odd.", "from": "new"}
 {"id": "william_home.6.v2", "in": "william_home", "seq": 6, "who": "william", "when": "always", "text": "It's all from a man called Barnard, and he walks the seam towns out there, and we sat down in the same barn and swapped what we'd heard. I've one good thing, and one that I don't know yet, and one that's only odd.", "from": "new"}
 {"id": "william_home.7", "in": "william_home", "seq": 7, "who": "william", "when": "alice_is=town", "text": "The good one's yours, Alice. I asked for two brothers whose mother sings low, and one of them's alive, and he's working in a seam town. What I don't know yet is the other one, because nobody there had heard of him.", "from": "new"}
 {"id": "william_home.7.v2", "in": "william_home", "seq": 7, "who": "william", "when": "always", "text": "The good one's for Alice, and you'll have to keep it for her. I asked for two brothers whose mother sings low, and one of them's alive, and he's working in a seam town. What I don't know yet is the other one, because nobody there had heard of him.", "from": "new"}
@@ -169,6 +169,7 @@
 {"id": "thomasina_asks.2.v4", "in": "thomasina_asks", "seq": 2, "who": "telling", "when": "always", "text": "It's the one from the fountain in the city. The last you saw, it was sleeping on the stone heron.", "from": "new"}
 {"id": "thomasina_asks.3", "in": "thomasina_asks", "seq": 3, "who": "maud", "when": "always", "text": "That cat's called Constance now, because she watches every bowl and she doesn't think there'll be enough.", "from": "path"}
 {"id": "thomasina_asks.4", "in": "thomasina_asks", "seq": 4, "who": "toby", "when": "always", "text": "I said Constance first. Maud just said it again, louder.", "from": "new"}
+{"id": "thomasina_asks.5.v2", "in": "thomasina_asks", "seq": 5, "who": "maud", "when": "constance_is=town", "text": "You said she looked like the real Constance, counting the stores. That isn't naming her.", "from": "new"}
 {"id": "thomasina_asks.5", "in": "thomasina_asks", "seq": 5, "who": "maud", "when": "always", "text": "You said she looked like Constance. That isn't naming her.", "from": "new"}
 {"id": "thomasina_asks.6", "in": "thomasina_asks", "seq": 6, "who": "ivo", "when": "ivo_is=town", "text": "She's got something in her mouth! It's a mouse! No, it's a sock!", "from": "new"}
 {"id": "thomasina_asks.6.v2", "in": "thomasina_asks", "seq": 6, "who": "maud", "when": "always", "text": "She's got something in her mouth! It's a sock!", "from": "new"}
@@ -183,7 +184,7 @@
 {"id": "thomasina_asks.11", "in": "thomasina_asks", "seq": 11, "who": "catherine", "when": "days:turn_clear>=15", "text": "I said the baby would be here before the next Still is over, didn't I? Has anybody seen that Still come in yet? Then how can the baby be late?", "from": "path"}
 {"id": "thomasina_asks.11.v2", "in": "thomasina_asks", "seq": 11, "who": "catherine", "when": "thomasina_is=town", "text": "Did I say a day? I said soon. Have you drunk anything since breakfast?", "from": "new", "silent": true}
 {"id": "thomasina_asks.12", "in": "thomasina_asks", "seq": 12, "who": "telling", "when": "thomasina_is=town", "text": "Thomasina's cup is on the floor, and she can't get to it with the cat there. Maud passes it up to her.", "from": "new"}
-{"id": "thomasina_asks.12.v2", "in": "thomasina_asks", "seq": 12, "who": "telling", "when": "always", "text": "You put the cat down by the fire. It's back on the blankets before you are.", "from": "new"}
+{"id": "thomasina_asks.12.v2", "in": "thomasina_asks", "seq": 12, "who": "telling", "when": "always", "text": "You put the cat down by the fire. Maud takes the blankets away to fold them again.", "from": "new"}
 {"id": "poles_cut.1", "in": "poles_cut", "seq": 1, "who": "telling", "when": "at_watch", "text": "The first cart hasn't come. You and Denis walk out along the causeway to look for it. Halfway over, the marker poles stop, and after that there are only stumps.", "from": "new"}
 {"id": "poles_cut.1.v2", "in": "poles_cut", "seq": 1, "who": "telling", "when": "always", "text": "The first cart of the day has stopped at the near bank. The marker poles go out over the flats for a little way, and after that there are only stumps.", "from": "new"}
 {"id": "poles_cut.2", "in": "poles_cut", "seq": 2, "who": "denis", "when": "at_watch", "text": "Those have been sawn. They came in the night, and they've done every one as far as I can see.", "from": "new"}
@@ -230,12 +231,15 @@
 {"id": "register.6.v7", "in": "register", "seq": 6, "who": "lucy", "when": "guard_line=both", "text": "And he wants to know how the carts cross. I'll tell him at night, with a lamp and an escort.", "from": "new"}
 {"id": "register.6.v8", "in": "register", "seq": 6, "who": "lucy", "when": "always", "text": "And he wants to know who guards the carts. I'll tell him nobody does.", "from": "new"}
 {"id": "register.7", "in": "register", "seq": 7, "who": "telling", "when": "at_watch", "text": "You say it is. He puts a small tick next to it.", "from": "new"}
+{"id": "register.7.v3", "in": "register", "seq": 7, "who": "lucy", "when": "keepers_way=work & keepers_out<1", "text": "He'd like the stone keepers put down too, with the hours they work.", "from": "new"}
 {"id": "register.7.v2", "in": "register", "seq": 7, "who": "lucy", "when": "keepers_way=work", "text": "He'd like the stone keepers put down too, with the hours they work.", "from": "new", "silent": true}
 {"id": "register.8", "in": "register", "seq": 8, "who": "watson", "when": "at_watch & keepers_way=work", "text": "And the stone keepers aren't on anybody's roster. What hours do they work?", "from": "new"}
 {"id": "register.8.v2", "in": "register", "seq": 8, "who": "watson", "when": "at_watch", "text": "Lucy has written to say that the duty roster is hers. I've filed the letter.", "from": "new"}
+{"id": "register.8.v4", "in": "register", "seq": 8, "who": "telling", "when": "keepers_way=work & keepers_out<1", "text": "Somebody says they haven't been given any yet.", "from": "new"}
 {"id": "register.8.v3", "in": "register", "seq": 8, "who": "telling", "when": "keepers_way=work", "text": "Somebody says they work all of them.", "from": "new", "silent": true}
+{"id": "register.9.v5", "in": "register", "seq": 9, "who": "denis", "when": "at_watch & keepers_way=work & keepers_out<1", "text": "They haven't been given any yet.", "from": "new"}
 {"id": "register.9", "in": "register", "seq": 9, "who": "denis", "when": "at_watch & keepers_way=work", "text": "All of them.", "from": "new"}
 {"id": "register.9.v2", "in": "register", "seq": 9, "who": "denis", "when": "at_watch", "text": "She'll be pleased.", "from": "new"}
-{"id": "register.9.v3", "in": "register", "seq": 9, "who": "telling", "when": "ulric_is=town", "text": "Lucy wraps the book up again for the next cart, and Ulric holds the string for her.", "from": "new"}
+{"id": "register.9.v3", "in": "register", "seq": 9, "who": "telling", "when": "ulric_is=town", "text": "Ulric holds the string while Lucy wraps the book up for the next cart.", "from": "new"}
 {"id": "register.9.v4", "in": "register", "seq": 9, "who": "telling", "when": "always", "text": "Lucy wraps the book up again for the next cart.", "from": "new"}
 {"id": "keepers_morning.2", "in": "keepers_morning", "seq": 2, "who": "telling", "when": "keepers_way=work & player_is=town & sorrel_is=town", "text": "", "from": "new", "sets": {"round_sorrel": true}, "silent": true}

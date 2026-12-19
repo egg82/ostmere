@@ -25,6 +25,7 @@
 {"id": "o_alice_letter", "kind": "choice", "values": ["send", "not", "left"], "about": "The first answer about Alice's letter west. left: it doesn't go, and she puts the paper away.", "read_later": ["the-close"]}
 {"id": "letter_way", "kind": "choice", "values": ["send", "not"], "about": "Whether Alice's letter goes west on William's next run, as it stands now.", "read_later": ["iv-5", "iv-6", "v-1", "v-4", "the-close"]}
 {"id": "letter_gone", "kind": "flag", "about": "William has set out with Alice's letter, so it can't be taken back. Whichever stretch sends him off with it sets this.", "read_later": ["iv-5", "iv-6", "v-1", "v-4", "the-close"]}
+{"id": "coat_hung", "kind": "flag", "about": "Somebody has hung a wet coat on one of the keepers sitting in the gallery, and the player has been told.", "read_later": []}
 {"id": "cat_in", "kind": "flag", "about": "The city's cat lives in the hall, and the children have named it. From here on iv-3's cat_at isn't where it sleeps.", "read_later": ["iv-5", "the-close"]}
 {"id": "deer_salt", "kind": "flag", "rule": [{"when": "herd_left!=none & !done:hunt_melt & season=clear", "value": true}], "about": "Deer come to the near bank each morning to lick salt off the causeway's poles, because the herd was let be in the last Clear.", "read_later": ["iv-5"]}
 {"id": "o_keepers", "kind": "choice", "values": ["work", "down", "left"], "about": "The first answer about the stone keepers. left: their orders stand, and it can still be answered.", "read_later": ["the-close"]}
