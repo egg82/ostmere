@@ -106,3 +106,8 @@ Daily lines without player_is=town: iv-2's chatter_street_left and chatter_book_
 iv-2's questions without it: o_water, o_street, o_daybook. They can be asked at the gatehouse, so the last one needs it.
 iv-2's search_upper, search_cellar, search_box, stamp_case, clerks_first and clerks_home need player_is=town, so a player staying across the flats can't work the first case from there. Proposed, at the tidy pass: player_is=town | at_watch.
 RATES this stretch makes untrue: iv-2's r_stay_nights once done:sleep_room (r_stay_food), iv-2's r_trip while at_watch (r_stay_trip). Every sheet's line at the post by Nest, from second_week: her nest_is is road.
+
+From the scenes, first part (second_week to door_waits, route_back, stream_morning, oliver_cask)
+31. The path names only the fish's room. Proposed: the ewer holds the robing room and the boy the coal store, both with dust and no jar. They are on ward_case, test_*, break_*.
+32. nag_no_roof is still a TODO: rulings-a2 gives every nag to A2c. Its settled line is Nest's, who is across the flats, so it needs at_watch & nest_from; at home somebody else says it, in new words.
+33. o_beds isn't named again in these scenes, because roof_told can come while it's open. Proposed: the daily lines do it (for-a2 says so).
