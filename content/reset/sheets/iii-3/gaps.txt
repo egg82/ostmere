@@ -1,0 +1,59 @@
+1. spear_with (I-4) and gate_now (III-2) have no value giles, and this sheet can't add one there. Here giles_at=gate says it.
+   Proposed: I-4 and III-2 declare giles; gate_now's rule starts with giles_at=gate; every line from here on reads giles_at first until they do.
+2. dog_is (II-7) has no value door, so dog_door says it here, and dog_is still reads here.
+   Proposed: II-7 declares door and lamp_4 sets it. Then dog_door goes, and II-7's r_dog_guard, r_dog_nose, r_dog_crew and r_way_party_dog stop by themselves. Until then they are untrue once dog_door is set.
+3. Which older lines read the gate or the spear: III-1's cart_night.3 has played before Giles comes. III-1's people record for Richard (colony_way=lit) reads gate_by, which is Act II's.
+   III-2's people records for Davy, Edith and Richard at the gate read gate_now, so they stay there at night until it has giles. Its spear_head is over by then.
+   Proposed: III-1's reads gate_now, and A1b writes records here for whoever gave the gate up, on giles_at=gate.
+4. A plain hall is made into one of three things, and a card has one number for its hours: digging underneath takes 33 a stage and the others 24.
+   Proposed: three records, one for each, of which only one can be on screen. Prices are II-4's exactly, and FORMAT needs nothing.
+5. hall_kind changes when the work is done, and hall_next says what it will be. The old roof stays on until then, and nobody moves out.
+   Proposed: keep. II-4's r_roofs_hall, r_steep_bank, r_under_room and r_loft_rest all read hall_kind, so they follow.
+6. What doesn't follow: II-4's hall_frame and hall_ruin need hall_down, so the new work has no picture; o_hall stays unset; r_crowd_sleep (III-2) takes no notice of a loft's beds.
+   Proposed: A1b draws the work from hall_next and stage:hall_*_2. The loft leaves the crowding as it is, as it does when it was built in Act II.
+7. The hall can still be down here. There is no scene for it, as ruled.
+   Proposed: one daily line with Richard asking, when hall_down.
+8. The gas is keyed to seen:drift_turn and not to the season, so it doesn't wake in the act's next Still.
+   Proposed: III-6's writer decides whether it is asked again there. air_way keeps its last value and means nothing until then.
+9. Nobody priced the draught furnace: 60 stones, 48 clay and 12 hand-hours. The low faces stay shut until it is built.
+   Proposed: keep until it's played.
+10. Nobody priced the second anvil: 36 iron and 12 hand-hours. Until it is done, Lewis adds the same quarter as on his half.
+   Proposed: keep until it's played.
+11. The rulings say nearly twice the iron and twice the charcoal. III-2 counts charcoal by the iron, so 1.9 times the iron is 1.9 times the charcoal and the ore.
+   Proposed: one rate, and the card says "nearly twice" for all three.
+12. o_lewis can be changed at any light, with no end. Something in III-5 (the forge's surge, or a hollowing) should close it.
+   Proposed: III-5's writer says when. A second anvil stays if he goes below, and nobody else uses it.
+13. Two numbers for Giles are mine: one person back at day work from the gate, and half of what raiders would take on the leg he guards.
+   Proposed: keep until they're played.
+14. Wet cloths have a rate and no question: a twentieth of a miner's work. No store of cloth exists, so the cloths themselves cost nothing.
+   Proposed: the mining card says what they do for and that they slow people down, and no line names a price in cloth.
+15. The lampway's lamps burn 6 fat a day each, from the math's gallery lamp. The path doesn't mention it.
+   Proposed: keep, and let III-4 say if they are taken in again.
+16. The math's 36 hours for the lampway are the waiting. Here it is four stages of 28 hand-hours, so it is about two days.
+   Proposed: keep, as the rulings give it.
+17. The path gives no odds for the low door, so there is no roll, though its card shows the hour the player would wake.
+   Proposed: keep. Nothing on the card may say "a risk" with a number.
+18. One state was ruled for what is brought out, but an offer must have a state with its own id.
+   Proposed: later sheets read brought only. o_bring is there for the format.
+19. While the player is past the keepers, gone_below hushes the daily talk. II-6's and III-2's own scenes can still land on that visit (25).
+   Proposed: keep.
+20. drift_turn waits while the player is below, so if it hasn't come by then it lands in III-4, whose path opens in a Drift.
+   Proposed: III-4 opens on seen:door_shut and its first scenes read season, or it waits a visit for the turn.
+21. The question about the second lesson: the path has Martin's first lesson hand over heads and pins, and his second the rest.
+   Proposed: this sheet has the first. Whoever lifts Smithing's next top has the second.
+22. The panes do nothing that anybody gave a number for. They're to look at.
+   Proposed: none, and the card promises light only. "No" costs nothing and gives nothing.
+23. chitin_full is the real game's: the store full for a week. With any other store full there's no question, only Lewis's settled daily line.
+   Proposed: that line needs a flag of its own, declared by whoever writes the daily lines.
+24. The journal's page after door_shut is the player's, if they write one. Nothing reads it.
+   Proposed: one screen line, and a note for the owner's queue.
+25. II-6's swarm_trunks opens on any Drift after Y8, so a run that missed it in Act II meets it here, between B30 and door_shut.
+   Proposed: its `when` gets !old_list_over, as the rest of Act II's have.
+26. Constance's count: the sheet says she is right and early, and never that she counts short.
+   Proposed: III-7 has the margin. It reads count_way: wall is sooner, open and cheaper to mend; private is later and bigger.
+27. Taken off iii-3's list, because nothing here needs them: thompson_is, florence_is, oliver_fit and ulric_fit. One daily line each at most: care_way, suspected, sybil_at, colony_way, davy_passed, met, iron_first, tool_way.
+   Proposed: those older read_later lists lose iii-3 when their sheets are free. ralph_at is read by bad_air.
+28. Martin's line for a full share bar is set off by the real game, the first time a claim fails with nobody taught (o_smith unset).
+   Proposed: one `screen` line with the real thing and the real count as blanks.
+29. sleeper_in leaves Martin out, because he sleeps at the forge since III-2, and leaves out Edith on a night when she has the gate.
+   Proposed: if only Martin was changed, nobody is on the stone, and nothing stands in for it.
