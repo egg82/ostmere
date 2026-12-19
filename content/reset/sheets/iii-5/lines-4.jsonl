@@ -1,10 +1,10 @@
 {"id": "runs_short.1", "in": "runs_short", "seq": 1, "who": "telling", "when": "fuel_way=none", "text": "It's getting dark. Humphrey has brought the cart in from the Ashwood post, and there's nothing on it but a shovel and some empty sacks.", "from": "new"}
 {"id": "runs_short.1.2", "in": "runs_short", "seq": 1, "who": "telling", "when": "always", "text": "It's getting dark. Humphrey has brought the empty cart in from the Ashwood post. He holds the lamp over tomorrow's load, and counts what's there.", "from": "new"}
 {"id": "runs_short.2", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none & cut_short & (cart_gone | carts_gone)", "text": "There are no more carts coming, and the one that did set out never got to us.", "from": "new"}
-{"id": "runs_short.2.2", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none & carts_gone", "text": "There are no more carts coming. Two of the ones that set out never got to us.", "from": "new"}
+{"id": "runs_short.2.2", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none & carts_gone", "text": "There are no more carts coming. More than one that set out never got to us.", "from": "new"}
 {"id": "runs_short.2.3", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none & cart_gone", "text": "There are no more carts coming, and one that set out never got to us.", "from": "new"}
 {"id": "runs_short.2.4", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "fuel_way=none", "text": "There are no more carts coming.", "from": "new"}
-{"id": "runs_short.2.5", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "carts_gone", "text": "Two of the carts never got to us. What's still to come won't make it up.", "from": "new"}
+{"id": "runs_short.2.5", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "carts_gone", "text": "More than one of the carts never got to us. What's still to come won't make it up.", "from": "new"}
 {"id": "runs_short.2.6", "in": "runs_short", "seq": 2, "who": "humphrey", "when": "always", "text": "One of the carts never got to us. What's still to come won't make it up.", "from": "new"}
 {"id": "runs_short.3", "in": "runs_short", "seq": 3, "who": "lucy", "when": "always", "text": "How long does that give you?", "from": "new"}
 {"id": "runs_short.4", "in": "runs_short", "seq": 4, "who": "humphrey", "when": "nights_left<1", "text": "We're at the bottom of the store now. It's {d} until the buyer comes.", "from": "new", "fills": {"d": {"from": "nights until the sixth after the hold", "example": "four nights"}}}
@@ -15,14 +15,14 @@
 {"id": "runs_short.7", "in": "runs_short", "seq": 7, "who": "lucy", "when": "always", "text": "Does Nicholas know that?", "from": "new"}
 {"id": "runs_short.8", "in": "runs_short", "seq": 8, "who": "humphrey", "when": "always", "text": "He's known it since he was small. He says he's staying with the sacks.", "from": "new"}
 {"id": "last_night.1", "in": "last_night", "seq": 1, "who": "humphrey", "when": "always", "text": "The last of the post's fuel goes on the fire tonight.", "from": "new"}
-{"id": "lucy_calls.1", "in": "lucy_calls", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is at the cart with a wet rag. She wipes two names off the tailboard, and chalks up four.", "from": "new"}
+{"id": "lucy_calls.1", "in": "lucy_calls", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is at the cart with a wet rag. She wipes two names off the tailboard, and chalks up two others.", "from": "new"}
 {"id": "lucy_calls.2", "in": "lucy_calls", "seq": 2, "who": "lucy", "when": "always", "text": "The fuel at the post won't last until the buyer comes. I'm calling them in, and I'm doing it now, while a cart can still get there and back.", "from": "new"}
 {"id": "lucy_calls.3", "in": "lucy_calls", "seq": 3, "who": "humphrey", "when": "always", "text": "And the sacks?", "from": "new"}
 {"id": "lucy_calls.4", "in": "lucy_calls", "seq": 4, "who": "lucy", "when": "nights_left>=2", "text": "As many as there's time for. The people come first.", "from": "new"}
 {"id": "lucy_calls.4.2", "in": "lucy_calls", "seq": 4, "who": "lucy", "when": "always", "text": "There isn't time for the sacks. The people come first.", "from": "new"}
 {"id": "lucy_calls.5", "in": "lucy_calls", "seq": 5, "who": "humphrey", "when": "always", "text": "Nicholas won't like it.", "from": "new"}
 {"id": "lucy_calls.6", "in": "lucy_calls", "seq": 6, "who": "lucy", "when": "always", "text": "Tell him it's my order.", "from": "new"}
-{"id": "lucy_calls.7", "in": "lucy_calls", "seq": 7, "who": "telling", "when": "always", "text": "She chalks her own name under the other four, and gives Humphrey the lamp.", "from": "new"}
+{"id": "lucy_calls.7", "in": "lucy_calls", "seq": 7, "who": "telling", "when": "always", "text": "She signs the tailboard under the names, and gives Humphrey the lamp.", "from": "new"}
 {"id": "forty_sacks.1", "in": "forty_sacks", "seq": 1, "who": "telling", "when": "always", "text": "There are {s} sacks against the store's wall at the Ashwood post, and the nearest are white with frost. The cart at the door holds {c}. Nicholas is standing between them.", "from": "new", "fills": {"s": {"from": "r_sacks_all", "example": "forty"}, "c": {"from": "r_sack_cart", "example": "eight"}}}
 {"id": "forty_sacks.2", "in": "forty_sacks", "seq": 2, "who": "nicholas", "when": "always", "text": "MOTHER SAYS ONE CART TAKES {c} SACKS, AND WE'VE GOT {s}!", "from": "path", "fills": {"c": {"from": "r_sack_cart", "example": "EIGHT"}, "s": {"from": "r_sacks_all", "example": "FORTY"}}}
 {"id": "forty_sacks.3", "in": "forty_sacks", "seq": 3, "who": "telling", "when": "always", "text": "Some frost comes down off the roof. Marian has her hands over her ears.", "from": "new"}
@@ -35,6 +35,7 @@
 {"id": "forty_sacks.7.2", "in": "forty_sacks", "seq": 7, "who": "humphrey", "when": "always", "text": "We've been called in.", "from": "new"}
 {"id": "forty_sacks.8", "in": "forty_sacks", "seq": 8, "who": "nicholas", "when": "always", "text": "Then it isn't up to me!", "from": "new"}
 {"id": "forty_sacks.9", "in": "forty_sacks", "seq": 9, "who": "telling", "when": "always", "text": "He tucks the sacking in round the ones that are staying, and shuts the store's door. Then he tries it, to see that it's shut.", "from": "new"}
+{"id": "walked_home.1.0", "in": "walked_home", "seq": 1, "who": "telling", "when": "sacks_out=sixteen", "text": "It's getting dark. Everybody from the Ashwood post is coming in at the gate on foot, behind two carts. Nicholas is last.", "from": "new"}
 {"id": "walked_home.1", "in": "walked_home", "seq": 1, "who": "telling", "when": "always", "text": "It's getting dark. Everybody from the Ashwood post is coming in at the gate on foot, behind a cart. Nicholas is last.", "from": "new"}
 {"id": "walked_home.2", "in": "walked_home", "seq": 2, "who": "telling", "when": "sacks_out=sixteen", "text": "There are {n} sacks with them.", "from": "new", "fills": {"n": {"from": "r_sacks_saved", "example": "sixteen"}}}
 {"id": "walked_home.2.2", "in": "walked_home", "seq": 2, "who": "telling", "when": "sacks_out=eight", "text": "There are {n} sacks with them.", "from": "new", "fills": {"n": {"from": "r_sacks_saved", "example": "eight"}}}
@@ -80,10 +81,10 @@
 {"id": "bedes_asks.1.2", "in": "bedes_asks", "seq": 1, "who": "telling", "when": "always", "text": "It's dusk. The bedesman is on his stone, and Thompson is standing in front of him.", "from": "new"}
 {"id": "bedes_asks.2", "in": "bedes_asks", "seq": 2, "who": "bedesman", "when": "always", "text": "When the heat was taken from under the post, was there a fire lit there, and people at it?", "from": "path"}
 {"id": "bedes_asks.3", "in": "bedes_asks", "seq": 3, "who": "thompson", "when": "always", "text": "There was. That was known.", "from": "path"}
-{"id": "list_book.1", "in": "list_book", "seq": 1, "who": "telling", "when": "always", "text": "It's night, and there's still a lamp lit where Thompson sleeps. He has his list book open on his knee.", "from": "new"}
+{"id": "list_book.1", "in": "list_book", "seq": 1, "who": "telling", "when": "always", "text": "It's night, and there's still a lamp lit where Thompson sleeps. He has the book he keeps his lists in open on his knee.", "from": "new"}
 {"id": "list_book.2", "in": "list_book", "seq": 2, "who": "lucy", "when": "always", "text": "What have we run out of now?", "from": "new"}
 {"id": "list_book.3", "in": "list_book", "seq": 3, "who": "thompson", "when": "always", "text": "Nothing. It is an entry.", "from": "new"}
-{"id": "list_book.4", "in": "list_book", "seq": 4, "who": "telling", "when": "always", "text": "He writes one line, waits for it to dry, and shuts the book.", "from": "new"}
+{"id": "list_book.4", "in": "list_book", "seq": 4, "who": "telling", "when": "always", "text": "He looks at you, and then he writes one line, waits for it to dry, and shuts the book.", "from": "new"}
 {"id": "hall_says.1.0", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged & told_now=whole & !martin_no_hammer", "text": "It's supper. People have stopped talking, and they're looking at you. Martin's eating with his good arm.", "from": "new"}
 {"id": "hall_says.1", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged & told_now=whole", "text": "It's supper. People have stopped talking, and they're looking at you. Martin's eating with one arm tied across his chest.", "from": "new"}
 {"id": "hall_says.1.2", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged", "text": "It's supper, and everybody's talking about the buckets.", "from": "new"}
@@ -97,8 +98,8 @@
 {"id": "hall_says.2.3", "in": "hall_says", "seq": 2, "who": "lewis", "when": "seam=surged", "text": "I must have passed sixty.", "from": "new"}
 {"id": "hall_says.2.4", "in": "hall_says", "seq": 2, "who": "lucy", "when": "told_now=whole & nicholas_is=dead", "text": "There's more in the pot. Pass your bowls up.", "from": "new"}
 {"id": "hall_says.2.5", "in": "hall_says", "seq": 2, "who": "sybil", "when": "told_now=whole", "text": "You took the heat out from under that post. The cold sat down there the same night.", "from": "new"}
-{"id": "hall_says.2.6", "in": "hall_says", "seq": 2, "who": "sybil", "when": "nicholas_is=dead", "text": "I watched the carts go out to that post. The seam went cold there the same night the forge was saved here.", "from": "new"}
-{"id": "hall_says.2.7", "in": "hall_says", "seq": 2, "who": "sybil", "when": "always", "text": "I watched the carts go out to that post. The seam went cold there the same night the forge was saved here.", "from": "new"}
+{"id": "hall_says.2.6", "in": "hall_says", "seq": 2, "who": "sybil", "when": "nicholas_is=dead", "text": "I watched the carts go out to that post. The clamp went cold there the same night the forge was saved here.", "from": "new"}
+{"id": "hall_says.2.7", "in": "hall_says", "seq": 2, "who": "sybil", "when": "always", "text": "I watched the carts go out to that post. The clamp went cold there the same night the forge was saved here.", "from": "new"}
 {"id": "hall_says.3", "in": "hall_says", "seq": 3, "who": "martin", "when": "seam=surged & told_now=whole", "text": "One arm's burned, and everybody at the post is warm. That's a fair price.", "from": "path"}
 {"id": "hall_says.3.2", "in": "hall_says", "seq": 3, "who": "edith", "when": "seam=surged & edith_is=town", "text": "You passed forty, and half of them were empty.", "from": "new"}
 {"id": "hall_says.3.3", "in": "hall_says", "seq": 3, "who": "sybil", "when": "seam=surged", "text": "You passed forty, and half of them were empty.", "from": "new"}
@@ -112,8 +113,8 @@
 {"id": "hall_says.3.11", "in": "hall_says", "seq": 3, "who": "lewis", "when": "told_now=whole", "text": "That fire lived off the back of a cart until the sacks were sold. I lay awake listening for the wheels.", "from": "new"}
 {"id": "hall_says.3.12", "in": "hall_says", "seq": 3, "who": "lewis", "when": "nicholas_is=dead", "text": "What does that mean?", "from": "new"}
 {"id": "hall_says.3.13", "in": "hall_says", "seq": 3, "who": "lewis", "when": "always", "text": "Everything's cold. It's been cold since the frost came.", "from": "new"}
-{"id": "hall_says.4.0", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole & forge_is=rebuilt", "text": "There was no iron until that forge was up again. That's a box of pins a day, and all the nails.", "from": "new"}
-{"id": "hall_says.4", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole", "text": "There's been no iron since it burst. That's {n} days, and a box of pins a day, and all the nails.", "from": "new", "fills": {"n": {"from": "days since the seam burst", "example": "four"}}}
+{"id": "hall_says.4.0", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole & forge_is=rebuilt", "text": "There was no iron until that forge was up again. We lost a box of pins for every day of it, and all the nails.", "from": "new"}
+{"id": "hall_says.4", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole", "text": "There's been no iron since it burst. We've lost a box of pins for every day of it, and all the nails.", "from": "new"}
 {"id": "hall_says.4.2", "in": "hall_says", "seq": 4, "who": "martin", "when": "seam=surged", "text": "Mary passed the most. She didn't stop until it was out.", "from": "new"}
 {"id": "hall_says.4.3", "in": "hall_says", "seq": 4, "who": "lewis", "when": "told_now=whole & nicholas_is=dead", "text": "That forge feeds every mouth in here, and his mother's is one of them. I'd have kept it too.", "from": "path"}
 {"id": "hall_says.4.4", "in": "hall_says", "seq": 4, "who": "lucy", "when": "told_now=whole & called_by=lucy", "text": "It was my order. Eat your supper.", "from": "new"}
@@ -179,7 +180,7 @@
 {"id": "tooth_found.2", "in": "tooth_found", "seq": 2, "who": "ivo", "when": "always", "text": "It goes flat both ways now! Watch! I can do it without my tongue!", "from": "new"}
 {"id": "tooth_found.3", "in": "tooth_found", "seq": 3, "who": "telling", "when": "always", "text": "The tooth flies out. Nobody sees where.", "from": "new"}
 {"id": "tooth_found.4", "in": "tooth_found", "seq": 4, "who": "lucy", "when": "always", "text": "Feet up, everybody. Look under the benches.", "from": "new"}
-{"id": "tooth_found.5", "in": "tooth_found", "seq": 5, "who": "ulric", "when": "always", "text": "I've got a crumb here. No, it's a crumb.", "from": "new"}
+{"id": "tooth_found.5", "in": "tooth_found", "seq": 5, "who": "ulric", "when": "always", "text": "I've got it! No, it's a crumb.", "from": "new"}
 {"id": "tooth_found.6", "in": "tooth_found", "seq": 6, "who": "telling", "when": "always", "text": "Ivo lies down on the floor to look properly. Mary looks at the floor, and at where he was standing, and at the pot.", "from": "new"}
 {"id": "tooth_found.7", "in": "tooth_found", "seq": 7, "who": "telling", "when": "always", "text": "She puts her spoon down. Ulric goes on chewing, but more slowly. One after another, so does everybody else.", "from": "new"}
 {"id": "tooth_found.8", "in": "tooth_found", "seq": 8, "who": "telling", "when": "always", "text": "It's a long supper. Then Edward stops, and takes something small out of his mouth.", "from": "new"}
