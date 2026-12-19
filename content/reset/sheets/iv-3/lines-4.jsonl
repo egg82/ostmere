@@ -151,23 +151,23 @@
 {"id": "kettle_filled.6", "in": "kettle_filled", "seq": 6, "who": "telling", "when": "always", "text": "He's looking at the kettle. She pours out one cup and hangs it up again. He takes it straight down, and goes out to fill it.", "from": "new"}
 {"id": "kettle_filled.7", "in": "kettle_filled", "seq": 7, "who": "lucy", "when": "always", "text": "It's only one cup down!", "from": "new"}
 {"id": "kettle_filled.8", "in": "kettle_filled", "seq": 8, "who": "telling", "when": "always", "text": "He fills it every time anybody's used it. At supper it's still full to the lip.", "from": "new"}
-{"id": "kettle_toby.1", "in": "kettle_toby", "seq": 1, "who": "telling", "when": "always", "text": "The man from the water office has put the kettle down by the door to look at a hen. Toby and Maud have been following him about all morning, so they're looking at it too.", "from": "new"}
+{"id": "kettle_toby.1", "in": "kettle_toby", "seq": 1, "who": "telling", "when": "always", "text": "The man from the water office has put the kettle down to look at a hen. Toby and Maud have been following him about, so they're looking at it too.", "from": "new"}
 {"id": "kettle_toby.2", "in": "kettle_toby", "seq": 2, "who": "maud", "when": "always", "text": "That one's called Oliver. She's big, and she won't come when you call her.", "from": "new"}
 {"id": "kettle_toby.3", "in": "kettle_toby", "seq": 3, "who": "telling", "when": "always", "text": "He picks the kettle up again, and goes out to fill it.", "from": "new"}
 {"id": "kettle_toby.4", "in": "kettle_toby", "seq": 4, "who": "maud", "when": "always", "text": "I've thought of a name for him as well.", "from": "new"}
 {"id": "kettle_toby.5", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "lawrence_named", "text": "You aren't allowed. He's got one. Who's allowed to say what it is?", "from": "new"}
 {"id": "kettle_toby.5.2", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "always", "text": "You aren't allowed. Who is allowed to name him?", "from": "new"}
-{"id": "kettle_toby.6", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "lawrence_named", "text": "He's asking you. You send him to Kate, who's coming in with her arms full of paper.", "from": "new"}
+{"id": "kettle_toby.6", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "lawrence_named", "text": "He's asking you. You send him to Kate, who's coming by with her arms full of paper.", "from": "new"}
 {"id": "kettle_toby.6.2", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "always", "text": "He's asking you. You tell him the man had a name already, before he came here. It'll be in Kate's papers somewhere.", "from": "new"}
 {"id": "kettle_toby.7", "in": "kettle_toby", "seq": 7, "who": "kate", "when": "lawrence_named", "text": "It's Lawrence Betson. I found it. But I haven't tried it on him yet.", "from": "new"}
 {"id": "kettle_toby.7.2", "in": "kettle_toby", "seq": 7, "who": "toby", "when": "always", "text": "Maud's allowed to name the hens. The kettle man's got a name already, so she isn't allowed to give him one. Kate's allowed to go and find it.", "from": "path"}
 {"id": "kettle_toby.8", "in": "kettle_toby", "seq": 8, "who": "toby", "when": "lawrence_named", "text": "Maud's allowed to name the hens. She isn't allowed to change his.", "from": "new"}
-{"id": "kettle_toby.8.2", "in": "kettle_toby", "seq": 8, "who": "telling", "when": "always", "text": "Kate's coming in with her arms full of paper, so he goes and tells her.", "from": "new"}
+{"id": "kettle_toby.8.2", "in": "kettle_toby", "seq": 8, "who": "telling", "when": "always", "text": "Kate's coming by with her arms full of paper, so he goes and tells her.", "from": "new"}
 {"id": "kettle_toby.9", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "lawrence_named", "text": "Nobody's going to change it, Toby.", "from": "new"}
 {"id": "kettle_toby.9.2", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "always", "text": "Am I? It'll take me a whole day!", "from": "new"}
 {"id": "kettle_toby.10", "in": "kettle_toby", "seq": 10, "who": "toby", "when": "!lawrence_named", "text": "You're allowed a day.", "from": "new"}
 {"id": "kettle_toby.10.2", "in": "kettle_toby", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "kettle_named.1", "in": "kettle_named", "seq": 1, "who": "telling", "when": "always", "text": "The kettle's just been filled again. He's hanging it on its hook, with his back to everybody. Kate comes in with ink all over her wrist, and stops behind him.", "from": "new"}
+{"id": "kettle_named.1", "in": "kettle_named", "seq": 1, "who": "telling", "when": "always", "text": "The kettle's just been filled again. He's hanging it on its hook, with his back to everybody. Kate comes up with ink all over her wrist, and stops behind him.", "from": "new"}
 {"id": "kettle_named.2", "in": "kettle_named", "seq": 2, "who": "kate", "when": "always", "text": "Lawrence?", "from": "new"}
 {"id": "kettle_named.3", "in": "kettle_named", "seq": 3, "who": "telling", "when": "always", "text": "He turns round, and looks up.", "from": "new"}
 {"id": "kettle_named.4", "in": "kettle_named", "seq": 4, "who": "lawrence", "when": "always", "text": "Noted.", "from": "path"}

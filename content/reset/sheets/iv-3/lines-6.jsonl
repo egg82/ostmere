@@ -102,7 +102,7 @@
 {"id": "entry_night.11", "in": "entry_night", "seq": 11, "who": "ulric", "when": "ulric_is=town", "text": "You asked first, Kate.", "from": "new"}
 {"id": "entry_night.11.2", "in": "entry_night", "seq": 11, "who": "mary", "when": "mary_is=town", "text": "You asked first, Kate.", "from": "new"}
 {"id": "entry_night.11.3", "in": "entry_night", "seq": 11, "who": "lucy", "when": "always", "text": "You asked first, Kate.", "from": "new"}
-{"id": "entry_night.12", "in": "entry_night", "seq": 12, "who": "telling", "when": "thompson_is=town", "text": "Lucy goes over to the board. She says the next thing loudly enough for the whole room.", "from": "new"}
+{"id": "entry_night.12", "in": "entry_night", "seq": 12, "who": "telling", "when": "thompson_is=town", "text": "Lucy goes over to the board. She says the next thing loudly enough for everybody to hear.", "from": "new"}
 {"id": "entry_night.12.2", "in": "entry_night", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_night.13", "in": "entry_night", "seq": 13, "who": "lucy", "when": "thompson_is=town", "text": "Thompson, the lamp over the gate's gone out. I'm giving that job to you.", "from": "new"}
 {"id": "entry_night.13.2", "in": "entry_night", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -137,7 +137,7 @@
 {"id": "entry_quiet.9.2", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "You read the registry without me. I'd like to know why.", "from": "new"}
 {"id": "entry_quiet.9.3", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=left & prudence_is=town", "text": "I was told you hadn't decided about me. Have you decided now?", "from": "new"}
 {"id": "entry_quiet.9.4", "in": "entry_quiet", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "entry_quiet.10", "in": "entry_quiet", "seq": 10, "who": "prudence", "when": "prudence_knows & prudence_is=town", "text": "I'm not to tell anyone what we read about you. I'm certain I can do that with the hall. With Denis I'm nearly certain.", "from": "path"}
+{"id": "entry_quiet.10", "in": "entry_quiet", "seq": 10, "who": "prudence", "when": "prudence_knows & prudence_is=town", "text": "I'm not to tell anyone what we read about you. I'm certain I can do that with most people. With Denis I'm nearly certain.", "from": "path"}
 {"id": "entry_quiet.10.2", "in": "entry_quiet", "seq": 10, "who": "kate", "when": "o_reader=two & prudence_is=town", "text": "It was the table! It's a very small one. There wasn't room for anybody else's elbows.", "from": "new"}
 {"id": "entry_quiet.10.3", "in": "entry_quiet", "seq": 10, "who": "telling", "when": "o_reader=left & prudence_is=town", "text": "You say the reading's finished.", "from": "new"}
 {"id": "entry_quiet.10.4", "in": "entry_quiet", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
