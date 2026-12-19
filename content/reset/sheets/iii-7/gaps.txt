@@ -102,14 +102,19 @@
 
 34. Settled, Sorrel: 'May I ask what the stones on the bank are for?' With nobody carrying there are no stones on it that morning, only Lucy's peg and string.
    Proposed: with bank_by unset they ask what the string is for, and in ivo_says what 'that stone' is for, and Ivo's answer is in the singular. Marked `new`.
+   Ruled (design session 26): yes.
 35. Constance's two settled lines say 'the far end of the hall', which isn't true with hall_down.
    Proposed: 'this end' on that run, marked `new`. No save of ours reaches it, so nobody has met those versions.
+   Ruled (design session 26): yes.
 36. The far table's two speeches never say how many sacks there are, and heard_own needs the day's number to have been heard.
    Proposed: Constance says thirty-four in table_forms, to the whole hall.
+   Ruled (design session 26): yes. She says it once, and nobody repeats it.
 37. The children's legs take 3 oil of the 8 a day. The card says the rest goes into the store.
    Proposed: yes, and III-8's trade counts it.
+   Ruled (design session 26): yes. Five a day go into the store.
 38. Edward has no settled line where the pool was to be emptied and never was, or where the order was changed to leave the small ones.
    Proposed: pool_door.3 has one for each, marked `new`.
+   Ruled (design session 26): yes.
 
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
