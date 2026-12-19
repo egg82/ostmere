@@ -7,6 +7,42 @@
 {"id": "r_led_further", "when": "led_by=player & stage:push_1>=2", "what": "nights further out that the first push gets, for finding the lamp waiting", "amount": 1, "source": "path V-1, M60"}
 {"id": "r_frost_3_mark", "when": "frost_3", "what": "the mark of a lost toe, shown for good beside whoever came home frostbitten", "amount": 1, "source": "path V-1, Q51"}
 {"id": "r_frost_3_days", "when": "frost_3 & frost_3!=player", "what": "days off their feet, so that they miss the second push", "amount": 7, "source": "path V-1: off the second push. The number is proposed by the design session, worked out by nobody"}
-{"id": "r_bed_pelts", "when": "season=clear & seen:clear_lands", "what": "pelts or hides the home's bedding wants, once, this Clear", "amount": 20, "source": "path V-1, a starting size"}
 {"id": "r_boots_hides", "when": "boots_are=dressed", "what": "pelts or hides in each walker's gear, against the four it takes plain", "amount": -1, "source": "path V-1, a starting size"}
 {"id": "r_boots_oil", "when": "boots_are=dressed", "what": "lamp-nights of eel oil in each walker's boots, once", "amount": 3, "source": "path V-1, a starting size"}
+{"id": "r_beds_short", "when": "season=clear & seen:clear_lands & !done:clear_beds", "what": "steps colder for every bed at home that has no pelt yet. No illness gets worse than the cough", "amount": 1, "source": "rulings-0: beds short is colder nights and a longer cough. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_beds_cough", "when": "seen:cough_starts & !done:clear_beds", "what": "days longer that the cough lasts", "amount": 3, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_stones_share", "when": "coats_stones>=1 & stage:push_2>=1 & !seen:B46", "what": "in a hundred of the player's share, for each walker with warm stones", "amount": 10, "source": "path V-1, a starting size"}
+{"id": "r_stones_place", "when": "coats_stones>=1 & stage:push_2>=1 & !seen:B46", "what": "carrying places free, for each walker with warm stones", "amount": 0.5, "source": "path V-1: light to carry. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_spirit_food", "when": "road_oil=spirit", "what": "bowls of food a night for each lamp on the road", "amount": 2, "source": "path V-1, a starting size (gap 19)"}
+{"id": "r_spirit_oil", "when": "road_oil=spirit", "what": "lamp-nights of oil a night for each lamp on the road, in place of iv-7's", "amount": 0, "source": "path V-1: it burns in place of the oil"}
+{"id": "r_spirit_step", "when": "road_oil=spirit", "what": "half nights less for each walker, but not for warm stones", "amount": -1, "source": "path V-1, r4-N16"}
+{"id": "r_hand_player", "when": "road_oil=hand & o_cold=beacon", "what": "in a hundred of the player's share, warming the far lamps", "amount": 15, "source": "path V-1, a starting size"}
+{"id": "r_hand_setter", "when": "road_oil=hand & o_cold!=beacon", "what": "in a hundred of one setter's day, warming the far lamps", "amount": 15, "source": "path V-1, a starting size"}
+{"id": "r_dark_step", "when": "light_step=2 & seen:lamps_out", "what": "half nights less for each walker, and one for warm stones", "amount": -2, "source": "path V-1: further than under spirit. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_dark_crack", "when": "road_oil=dark", "what": "the chance each cold night that a dark lamp's lens cracks, until the setter takes it in after three nights", "amount": 0.1, "source": "path V-1, M26; the number: proposed by the design session, worked out by nobody"}
+{"id": "r_dark_lens", "when": "road_oil=dark", "what": "dark nights before a lens is taken in, and lighting that lamp again costs a walk", "amount": 3, "source": "path V-1, GB28"}
+{"id": "r_cart_bed_step", "when": "cart_is=bed", "what": "half nights more for each walker", "amount": 1, "source": "path V-1: a step better"}
+{"id": "r_cart_bed_load", "when": "cart_is=bed", "what": "of every five loads for the road, left at home", "amount": 1, "source": "path V-1, a starting size"}
+{"id": "r_cart_bed_lamps", "when": "cart_is=bed & cart_short=lamps", "what": "in a hundred of the far lamps' oil and spirit that comes late", "amount": 20, "source": "path V-1: one load in five"}
+{"id": "r_cart_bed_stores", "when": "cart_is=bed & cart_short=stores", "what": "in a hundred of the walks' stores that come late", "amount": 20, "source": "path V-1: one load in five"}
+{"id": "r_cart_half", "when": "cart_is=half", "what": "loads lost on every trip of that cart", "amount": 0.5, "source": "path V-1"}
+{"id": "r_cart_change", "when": "o_cart_bed", "what": "days of Ulric's work for each change", "amount": 0.5, "source": "path V-1"}
+{"id": "r_half_step", "when": "ration=half & stage:push_2>=1 & !seen:B46", "what": "half nights less for each walker", "amount": -1, "source": "path V-1, a starting size"}
+{"id": "r_full_place", "when": "ration=full & stage:push_2>=1 & !seen:B46", "what": "carrying places taken up by food", "amount": 1, "source": "path V-1"}
+{"id": "r_push2_hand", "when": "stage:push_2>=1 & !seen:B46", "what": "working hands away, for each walker on the push", "amount": -1, "source": "path V-1: each one away is a share missing at home"}
+{"id": "r_push2_cold_store", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=sybil", "what": "hours a day at the cold store, out of Ralph's work, or Mary's where Ralph isn't in town", "amount": 1, "source": "iv-7's r_lost_store"}
+{"id": "r_push2_guard", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=giles", "what": "guards on the carts", "amount": -1, "source": "iv-7's r_lost_guard"}
+{"id": "r_piers_place", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=piers", "what": "carrying places more", "amount": 1, "source": "path V-1"}
+{"id": "r_piers_reader", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=piers", "what": "readers on Kate's crew", "amount": -1, "source": "path V-1"}
+{"id": "r_marian_clamp", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=marian", "what": "hands a day sitting up with her charcoal clamp", "amount": -1, "source": "path V-1"}
+{"id": "r_marian_step", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=marian", "what": "half nights more for each walker, and two for warm stones", "amount": 1, "source": "path V-1: no thirst. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_edith_food", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=edith", "what": "in a hundred of the night ration that a tahr stands in for", "amount": 50, "source": "path V-1; half, because the way home is short of them: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_two_days", "when": "stage:push_2>=1 & !seen:B46 & sent:push_2=constance", "what": "times as long on the road", "amount": 2, "source": "path V-1"}
+{"id": "r_foot_day", "when": "push_reach=foot & stage:push_2>=1", "what": "days more on the road than turning at the first rise", "amount": 1, "source": "path V-1"}
+{"id": "r_fell_hours", "when": "fell_past", "what": "hours from where the player falls until they wake, which the card shows before they go", "amount": 60, "source": "math/act-5.md: the scarp hollow is 2.5 days out, at 24 hours a day, as iv-7's r_led_hours"}
+{"id": "r_frost_4_mark", "when": "frost_4", "what": "the mark of a lost toe, shown for good beside whoever came home frostbitten", "amount": 1, "source": "path V-1, Q51"}
+{"id": "r_cough_claim", "when": "coughing", "what": "hours a day of Catherine's, out of some crew's share", "amount": 3, "source": "path V-1, S4. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_grace_house", "when": "coughing & grace_at=hall & done:second_house", "what": "home fires' wood a night", "amount": 1, "source": "path V-1, a starting size"}
+{"id": "r_grace_readers", "when": "coughing & grace_at=hall & !done:second_house", "what": "in a hundred slower that Kate's crew reads", "amount": 25, "source": "path V-1: more slowly. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_grace_sooner", "when": "coughing & grace_at=hall", "what": "days sooner that the cough ends", "amount": 3, "source": "path V-1: they mend sooner. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_grace_forge", "when": "coughing & grace_at=forge", "what": "night shifts on iron", "amount": 0, "source": "path V-1"}
