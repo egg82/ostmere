@@ -138,14 +138,19 @@ refusing costs more than asking from run 5, day 12
    Ruled (design session 25): yes, the card says so.
 40. bridget_hands gives her name, but iii-7's people record has "The woman with the stick" for good, and the reader takes the first name it finds, so it goes on printing that.
    Proposed: the real game uses the latest stretch's record, as format.md says. No line leans on the label.
+   Ruled (design session 27): yes, and the reader does the same now.
 41. they_ask's settled date line says "you're at the other", and John has eaten beside her at the far end since III-7's johns_bowl.
    Proposed: she says it to Lucy and the hearth end. they_ask.9 shows that, so the settled words stay.
+   Ruled (design session 27): yes.
 42. No file says where Bridget sleeps once she's been named, or where William does.
    Proposed: the hall floor, by the door and near Sorrel's fire, or under the rack roof with the hall down.
+   Ruled (design session 27): yes.
 43. Alice and Edward speak in william_bread, each with somebody of their own for the list. They weren't in the beat's who.
    Proposed: keep. Sybil isn't there: she has scenes about her son in later acts.
+   Ruled (design session 27): yes.
 44. The section card says that a lapsed section costs a quarter more to build again. Nothing in this stretch can lapse.
    Proposed: keep, so that it is known before the first bundle goes down. III-9 shows each lapse.
+   Ruled (design session 27): yes.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.
