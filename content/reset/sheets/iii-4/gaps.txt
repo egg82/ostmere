@@ -1,0 +1,62 @@
+1. drift_turn (III-3) can still be to come here. The walks, the first bar and Lucy's bowl don't wait for it; the cradle, the bread, the quiet, the second bar and Lewis's own trip do.
+   Proposed: the turn stays III-3's beat and isn't declared again. A first deep walk before the wind meets the gas; its card should say so, and no odds change.
+2. FORMAT: a job's `slots` is one number, and o_way=party opens a fourth place.
+   Proposed: `slots` may be a list of {"when", "slots"}, read as odds are. Until then the cards say three, and r_deep_fourth says the fourth.
+3. FORMAT: a card can't have a setting. deep_load (red ore or half paper) and feeds (none to three) are states that nothing in the sheets sets.
+   Proposed: a card's `setting`: {"state", "values"}, changed at any light. `play` leaves it at its start.
+4. FORMAT: a job that can be done again can't roll odds. deep_again is the second walk and stands for every later one.
+   Proposed: the real game repeats it with one name and one text for both cards, as II-6's hunts. deep_hurt_2 is then the latest.
+5. The standing order for the walks (who fills each place, never the same person twice running) is the real game's.
+   Proposed: one screen line after the first walk, screen.deep_rota.
+6. The path doesn't say what keeps a party whole below.
+   Proposed: the lampway, and routes where the keepers aren't. One in twenty a head of being hurt, three in twenty with a lasting mark, never the player. The other two are as safe as without them.
+7. A hurt on a walk is a torn arm for two days, and changes nobody's own state, as II-6's hunt. The gate and the post still count them.
+   Proposed: keep. Whoever holds the gate, and Davy while he sits up at the post, can't go.
+8. John can't go below in this stretch in practice: his 21 days with no digging outlast it, whatever care_way is.
+   Proposed: keep. His place greys with care_way=alone for good, and with john_cant until the days are up.
+9. If Lewis couldn't go for the red ore himself.
+   Proposed: he always can: nothing before III-5 hurts or moves him unless the player sends him, and then a walk has gone. If that changes, Ralph goes.
+10. `left` on bars 2 and 3, and a no to them, aren't in the path. Here Martin puts in the next bar, it breaks in the night, and the rest goes as if refused.
+   Proposed: keep. "You can, and you wouldn't try" is only true with no bar made; after one or two, martin_two needs its own line.
+11. After a no or a left, a bar can still be made until Martin's own iron is in. Once the player's is in the fire it can't be changed.
+   Proposed: keep. The path's "until the iron is in the fire" is the moment it's answered.
+12. Martin's bars cost 12 iron and 8 red ore each, and B31 takes a third bar's worth if the player made none.
+   Proposed: keep; it is the path's "stuff of three bars". With one or two made, only Martin's is added.
+13. B31 is the teaching. The working standing is working_stands, and the pick opens when the anchor is set.
+   Proposed: III-5 opens on seen:working_stands.
+14. iii-3's r_anchor_stone and r_anchor_hours take the price off with brought=stone, so the anchor card has one price. The paper reader still prints 120.
+   Proposed: the real card shows 0. The collar then keeps for the second anchor (r_collar_kept), which III-5 reads.
+15. Without the yes the working settles a day later. If the bars were refused the same day is lost, as the path says.
+   Proposed: keep. o_anchor is set to left there without being asked, and can be changed like any other.
+16. Nobody worked out what a whole need is worth at each place: 1 charcoal an iron, the galleries' fat, all the post's fuel, 1.5 times a bed.
+   Proposed: keep until the reach is played. Needs are the math's table, two rates for each place and season.
+17. Pick 3's Replaces: no sheet has a card for the forge's charcoal heat, or for the galleries' lamps; they are rates (r_iron_charcoal, r_fat_galleries).
+   Proposed: the real game names its two cards and the pick quotes them. greens_hand is here and is Quick's.
+18. Greens by hand takes a tenth of the player's day. Nobody has said how many greens it makes, so pays is null.
+   Proposed: III-7's writer sets it with the thin Still's gum sickness.
+19. The gums ease slowly with the stream or the barley: five days, against two.
+   Proposed: keep until it's played.
+20. When "the moths are gone" is true: swarm_way=drop. Dropped here, quiet_way=moths as well, and swarm_way is set to drop so II-6's rates follow.
+   Proposed: "dropped in Act II" is swarm_way=drop & quiet_way!=moths. A swarm nobody saw counts as left, and no line says "again".
+21. The moths' answer gives no dust. II-6's cellar gave 80.
+   Proposed: none here; it lies over the whole post. The card says so.
+22. Davy can't sit up at the post while he has the gate (gate_now=davy) or a torn arm. The answer greys.
+   Proposed: keep. davy_is isn't changed while he sits there: quiet_way=davy & quiet_on says it, and A1b's people record reads that.
+23. The waystation robbed: a quarter more, against the post's half. The path gives only the order.
+   Proposed: keep until it's played.
+24. The waystation's roof has a scene only if the house was lit (done:load_house).
+   Proposed: none otherwise. wood_from=floor leaves the roof up, so the warning is the same.
+25. The clamp burns through two days after Nicholas asked, with nothing done. It can come after the frost if the sitting was put off.
+   Proposed: keep; the frost waits for it, or for quiet_last, so in practice it comes first.
+26. frost is declared here and usually lands in III-5, which must not turn the season again.
+   Proposed: III-5 reads seen:frost, and its ridge scene comes after it.
+27. Older records that read season=clear without old_list_over may wake at the frost: II-6's o_swarm change, o_rut's change and hunt_rut.
+   Proposed: they get !old_list_over when II-6 is free. Not checked one by one.
+28. The empty pot (pot_bare) can play anywhere in Act III from lift_night, and an act's sheets are all loaded, so III-1 to III-3 reach it as it stands.
+   Proposed: keep. Before the valley four it's Martin's line; with o_count unanswered it's Constance from her seat.
+29. ash_ready means 300 of the player's ash, the math's first sum, and not ash_short's ten handfuls.
+   Proposed: the real game sets it. Without it Thompson says "Start keeping some."
+30. The rulings ask that no small story starts on a visit with a bar's question, and their own order has the salamander and the quiet on two.
+   Proposed: the order wins. The cradle and the bread come before the bars; a small question waits while two are open.
+31. The salamander left in the hall costs nothing while it's there.
+   Proposed: keep; the jug is the price.
