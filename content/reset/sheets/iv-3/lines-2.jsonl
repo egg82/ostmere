@@ -150,8 +150,8 @@
 {"id": "route_back.3.2", "in": "route_back", "seq": 3, "who": "john", "when": "john_is=town", "text": "We never got near it. You could see it over the roofs the whole way round.", "from": "new"}
 {"id": "route_back.3.3", "in": "route_back", "seq": 3, "who": "denis", "when": "route_way=short", "text": "We didn't stop, and we had our scarves up. You can feel it in your teeth, though.", "from": "new"}
 {"id": "route_back.3.4", "in": "route_back", "seq": 3, "who": "denis", "when": "always", "text": "We never got near it. You could see it over the roofs the whole way round.", "from": "new"}
-{"id": "route_back.4", "in": "route_back", "seq": 4, "who": "lucy", "when": "route_way=short", "text": "That's gone on everybody's mark, then. I'll write it down. Hang those coats up outside.", "from": "new"}
-{"id": "route_back.4.2", "in": "route_back", "seq": 4, "who": "lucy", "when": "always", "text": "That's everybody, and nothing to put on anybody's mark. Come and sit down.", "from": "new"}
+{"id": "route_back.4", "in": "route_back", "seq": 4, "who": "lucy", "when": "route_way=short", "text": "That's gone on everybody's bar, then. I'll write it down. Hang those coats up outside.", "from": "new"}
+{"id": "route_back.4.2", "in": "route_back", "seq": 4, "who": "lucy", "when": "always", "text": "That's everybody, and nothing to put on anybody's bar. Come and sit down.", "from": "new"}
 {"id": "route_back.5", "in": "route_back", "seq": 5, "who": "denis", "when": "john_is=town & route_way=short", "text": "Can I hang my boots up as well?", "from": "new"}
 {"id": "route_back.5.2", "in": "route_back", "seq": 5, "who": "denis", "when": "john_is=town", "text": "I can't sit down. If I sit down I'll stay there.", "from": "new"}
 {"id": "route_back.5.3", "in": "route_back", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
