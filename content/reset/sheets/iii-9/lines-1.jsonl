@@ -1,24 +1,8 @@
-{"id": "what_they_bring.1", "in": "what_they_bring", "seq": 1, "who": "telling", "when": "always", "text": "TODO what_they_bring.1", "from": "new"}
-{"id": "green_lamp.1", "in": "green_lamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO green_lamp.1", "from": "new"}
-{"id": "wedding_eel.1", "in": "wedding_eel", "seq": 1, "who": "telling", "when": "always", "text": "TODO wedding_eel.1", "from": "new"}
-{"id": "wedding.1", "in": "wedding", "seq": 1, "who": "telling", "when": "always", "text": "TODO wedding.1", "from": "new"}
-{"id": "toll.1", "in": "toll", "seq": 1, "who": "telling", "when": "always", "text": "TODO toll.1", "from": "new"}
 {"id": "lucy_stamps.1", "in": "lucy_stamps", "seq": 1, "who": "telling", "when": "always", "text": "TODO lucy_stamps.1", "from": "new"}
 {"id": "B37.1", "in": "B37", "seq": 1, "who": "telling", "when": "always", "text": "TODO B37.1", "from": "new"}
 {"id": "wasp_table.1", "in": "wasp_table", "seq": 1, "who": "telling", "when": "always", "text": "TODO wasp_table.1", "from": "new"}
 {"id": "tally_read.1", "in": "tally_read", "seq": 1, "who": "telling", "when": "always", "text": "TODO tally_read.1", "from": "new"}
 {"id": "last_bread.1", "in": "last_bread", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_bread.1", "from": "new"}
-{"id": "wedding.2", "in": "wedding", "seq": 2, "who": "telling", "when": "!william_fed & (william_is=town | days:william_west>=9)", "text": "TODO wedding.2", "from": "new", "sets": {"william_is": "town", "william_fed": true}, "silent": true}
-{"id": "card_table_told", "in": "card:o_table", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_table_told", "from": "new"}
-{"id": "btn_table_full", "in": "card:btn_table_full", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_table_full", "from": "new"}
-{"id": "card_table_full", "in": "card:card_table_full", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_table_full", "from": "new"}
-{"id": "o_table_full.1", "in": "o_table=full", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_table_full.1", "from": "new"}
-{"id": "btn_table_plain", "in": "card:btn_table_plain", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_table_plain", "from": "new"}
-{"id": "card_table_plain", "in": "card:card_table_plain", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_table_plain", "from": "new"}
-{"id": "o_table_plain.1", "in": "o_table=plain", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_table_plain.1", "from": "new"}
-{"id": "o_table_left.1", "in": "o_table=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_table_left.1", "from": "new"}
-{"id": "o_table_to_full.1", "in": "o_table>full", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_table_to_full.1", "from": "new"}
-{"id": "o_table_to_plain.1", "in": "o_table>plain", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_table_to_plain.1", "from": "new"}
 {"id": "card_strings_told", "in": "card:o_strings", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strings_told", "from": "new"}
 {"id": "btn_strings_gut", "in": "card:btn_strings_gut", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_strings_gut", "from": "new"}
 {"id": "card_strings_gut", "in": "card:card_strings_gut", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_strings_gut", "from": "new"}
