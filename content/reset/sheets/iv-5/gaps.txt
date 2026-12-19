@@ -168,3 +168,9 @@ THIRD WRITER'S SCENES (the chandlery)
 
 The birth card's result is rolled before birth_night or night_far plays, so its two result lines are the same words, and neither says which night it was. The build shows nothing of which it was until the scene has played: not on the card, in a log or as days in bed.
    Ruled (design session 38).
+
+THE STRUCTURE EDITOR'S PASS
+43. Kate can be sent to a press on the visit when she has Sorrel's next morning. Her morning (told_dawn, soft_words or kate_again with her in it) is then the first visit she's free, as for anybody who speaks.
+   Ruled (design session 39): yes. No change to a press.
+44. The naming brings home a player with the chandlery's anchor half out. The way back is o_beds (stay), on any visit after the naming, and row_lift goes on at the mark it had got to. goal_iv5_row.v4 says that the anchor is waiting there.
+   Ruled (design session 39): yes.

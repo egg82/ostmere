@@ -26,16 +26,19 @@
 {"id": "o_words_own.1", "in": "o_words=own", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "Right. Then that's what I'll say.", "from": "new"}
 {"id": "o_words_own.1.v2", "in": "o_words=own", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "Then I'll write it down tonight, so that I can't change it again.", "from": "new"}
 {"id": "o_words_own.1.v3", "in": "o_words=own", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Shall I let him go on as he is, then?", "from": "new"}
+{"id": "o_words_own.1.v6", "in": "o_words=own", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Then I'll leave him alone.", "from": "new"}
 {"id": "o_words_own.1.v4", "in": "o_words=own", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "Thank you. I'll tell Ivo that he's got it right.", "from": "new"}
 {"id": "o_words_own.1.v5", "in": "o_words=own", "seq": 1, "who": "telling", "when": "always", "text": "It'll be said in Sorrel's own words in the mornings.", "from": "new"}
 {"id": "o_words_record.1", "in": "o_words=record", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "Right. I'll go back to it tomorrow.", "from": "new"}
 {"id": "o_words_record.1.v2", "in": "o_words=record", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "Then I'll say it letter for letter. I've still got my copy of that line.", "from": "new"}
 {"id": "o_words_record.1.v3", "in": "o_words=record", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Will you say it over to me once, so that I can hear if he's got it?", "from": "new"}
+{"id": "o_words_record.1.v6", "in": "o_words=record", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Then I'll have him say it to me first, while he washes.", "from": "new"}
 {"id": "o_words_record.1.v4", "in": "o_words=record", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "Thank you. I'll go over it with Ivo tonight, until he has it.", "from": "new"}
 {"id": "o_words_record.1.v5", "in": "o_words=record", "seq": 1, "who": "telling", "when": "always", "text": "It'll be said in the record's words in the mornings.", "from": "new"}
 {"id": "o_words_left.1", "in": "o_words=left", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "You didn't say which, so I've kept to Sorrel's own words.", "from": "new"}
 {"id": "o_words_left.1.v2", "in": "o_words=left", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "You didn't say which, so I've gone on with Sorrel's own words. I've written them down, so they'll stay the same.", "from": "new"}
 {"id": "o_words_left.1.v3", "in": "o_words=left", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Did you want it changed? He's still saying it in Sorrel's own words, isn't he?", "from": "new"}
+{"id": "o_words_left.1.v6", "in": "o_words=left", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "You didn't say which, so he's still saying it Sorrel's way.", "from": "new"}
 {"id": "o_words_left.1.v4", "in": "o_words=left", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "You didn't say which, so we've kept to Sorrel's own words, Ivo and I.", "from": "new"}
 {"id": "o_words_left.1.v5", "in": "o_words=left", "seq": 1, "who": "telling", "when": "always", "text": "You didn't say which, so it's still told in Sorrel's own words.", "from": "new"}
 {"id": "card_birth", "in": "card:birth", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina's baby", "from": "new"}
@@ -59,7 +62,7 @@
 {"id": "tell_costs_none", "in": "card:o_tell", "seq": 3, "who": "telling", "when": "kept_by", "text": "If it's kept, Sorrel works {s} hour a day less, because the first hour goes on the page.", "from": "new", "fills": {"s": {"from": "r_told_sorrel", "example": "one"}}}
 {"id": "tell_costs_none.v2", "in": "card:o_tell", "seq": 3, "who": "telling", "when": "always", "text": "As things are, nothing keeps it, so the mornings would cost what they do now.", "from": "new"}
 {"id": "btn_tell_tell", "in": "card:o_tell", "seq": 4, "who": "telling", "when": "always", "text": "Tell Sorrel", "from": "new"}
-{"id": "card_tell_tell", "in": "card:o_tell", "seq": 5, "who": "telling", "when": "always", "text": "Tonight, Sorrel hears what the page says. By morning it's lost, unless their book or Kate keeps it. If it's kept, each morning costs some work. They can be told again on any evening at home.", "from": "new"}
+{"id": "card_tell_tell", "in": "card:o_tell", "seq": 5, "who": "telling", "when": "always", "text": "Tonight, Sorrel hears what the page says. By morning it's lost, unless their book or Kate keeps it. If it's kept, each morning costs some work. If it isn't kept, you can tell them again on another evening.", "from": "new"}
 {"id": "btn_tell_not", "in": "card:o_tell", "seq": 6, "who": "telling", "when": "always", "text": "Don't tell Sorrel", "from": "new"}
 {"id": "card_tell_not", "in": "card:o_tell", "seq": 7, "who": "telling", "when": "always", "text": "Tonight, Sorrel hears nothing about the page. By morning nothing has changed. Their book and Kate have nothing more to keep, and it costs no work. They can be told on any later evening at home.", "from": "new"}
 {"id": "card_keep_page_told", "in": "card:o_keep_page", "seq": 1, "who": "telling", "when": "always", "text": "The page about Sorrel is folded into the back of Sorrel's own book. They can nearly read the Chequer's letters. Does Kate still keep the page from them?", "from": "new"}
