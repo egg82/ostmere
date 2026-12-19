@@ -155,7 +155,7 @@
 {"id": "two_places.3.v2", "in": "two_places", "seq": 3, "who": "francisca", "when": "beside_is=francisca & place_is=kin", "text": "It's nearly finished. He'll want it in the morning.", "from": "new"}
 {"id": "two_places.3.v3", "in": "two_places", "seq": 3, "who": "isabella", "when": "beside_is=isabella & place_is=kin", "text": "He walked in this all day, and he told nobody. It will be done before the first pour.", "from": "new"}
 {"id": "two_places.3.v4", "in": "two_places", "seq": 3, "who": "florence", "when": "beside_is=florence & place_is=kin", "text": "Don't lean on that bench, it's wet. I'll be up until this is done.", "from": "new"}
-{"id": "two_places.3.v5", "in": "two_places", "seq": 3, "who": "winifred", "when": "beside_is=winifred & place_is=kin", "text": "It's nearly done. Kate's finished her page, so I've got her lamp as well.", "from": "new"}
+{"id": "two_places.3.v5", "in": "two_places", "seq": 3, "who": "winifred", "when": "beside_is=winifred & place_is=kin", "text": "It's nearly done. I've got two lamps, so I can see what I'm doing. Thank you for looking in.", "from": "new"}
 {"id": "two_places.3.v6", "in": "two_places", "seq": 3, "who": "alice", "when": "beside_is=alice & place_is=kin", "text": "He's been standing in the wet with that. It won't take me past midnight.", "from": "new"}
 {"id": "two_places.3.v7", "in": "two_places", "seq": 3, "who": "constance", "when": "beside_is=constance & place_is=kin", "text": "This should have been done two days ago, and nobody told me. He'll have it by morning.", "from": "new"}
 {"id": "two_places.3.v8", "in": "two_places", "seq": 3, "who": "lucy", "when": "place_is=kin", "text": "He can't go out in that tomorrow. It'll be done by the time he's up.", "from": "new"}
@@ -218,7 +218,7 @@
 {"id": "his_trade.3.v11", "in": "his_trade", "seq": 3, "who": "lucy", "when": "taken_is=lewis", "text": "Square ones will do for the barn doors. Put them with the others.", "from": "new"}
 {"id": "his_trade.3.v12", "in": "his_trade", "seq": 3, "who": "isabella", "when": "taken_is=hugh", "text": "Up top they do. Take this one, and hold it low. Who was it that you walked into?", "from": "new"}
 {"id": "his_trade.3.v13", "in": "his_trade", "seq": 3, "who": "florence", "when": "beside_is=florence & taken_is=vincent", "text": "We haven't got that lamp, your worship. Wipe your hands, and I'll show you the ones we have got.", "from": "new"}
-{"id": "his_trade.3.v14", "in": "his_trade", "seq": 3, "who": "winifred", "when": "beside_is=winifred & taken_is=vincent", "text": "It's lovely. Kate could read with it, couldn't she? She could.", "from": "new"}
+{"id": "his_trade.3.v14", "in": "his_trade", "seq": 3, "who": "winifred", "when": "beside_is=winifred & taken_is=vincent", "text": "It's lovely. I could thread a needle with it, couldn't I? I could.", "from": "new"}
 {"id": "his_trade.3.v15", "in": "his_trade", "seq": 3, "who": "lucy", "when": "taken_is=vincent", "text": "We haven't got one that size. Kate can have it for her small writing.", "from": "new"}
 {"id": "his_trade.3.v16", "in": "his_trade", "seq": 3, "who": "francisca", "when": "beside_is=francisca", "text": "We'll walk round together tonight, and then we'll both go in to bed.", "from": "new"}
 {"id": "his_trade.3.v17", "in": "his_trade", "seq": 3, "who": "constance", "when": "beside_is=constance", "text": "There's one watch. I've written down the hours for him, and who's on it, so that it won't happen a second time.", "from": "new"}
