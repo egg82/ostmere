@@ -57,20 +57,35 @@ A walker already marked (frost_1, frost_2) can be marked again, and has one clau
 
 GAPS
 1. "Seven visits" and the walk: the last cairn is a day and a half from home, and the table has them past it a visit after they leave. Proposed: the table's order stands, and the real game counts the walk, with the setters' daily lines in between.
+   Ruled (design session 41): yes.
 2. A push that is never sent. The path has the player send the pencilled names or rub them out; the brief has nobody stuck. Proposed: two days looked in on after the names go up, they go by themselves, and Lucy says so as she shows them. Rubbing them out isn't offered.
+   Ruled (design session 41): yes, and a left question works so everywhere. Anybody the player sends first goes instead, and the scene says so. But sooner: names_up after four days looked in on, and they go one looked-in day later (waits: !visited:names_up>=1). A week and more of empty visits is too many. The second half changes both, and plays it.
 3. o_press left counts as soon as the player has gone past it, not a day later as the path has it, because the food is freezing and a player out there would have a visit with nothing in it. Proposed: yes, as iv-7's 21.
+   Ruled (design session 41): yes.
 4. The hurt when they press on: six times in ten. The path says "likely". Proposed by the design session, worked out by nobody.
+   Ruled (design session 41): yes, as a starting size.
 5. Frostbite on the first push: seven days off their feet, so that they miss the second (path). The road's was two. The number is nobody's. Proposed: yes, as a starting size.
+   Ruled (design session 41): yes.
 6. The goat's "three short mornings": word_1, word_2, and the morning they come home. pressed_night carries a fourth, small, at home. Proposed: yes.
+   Ruled (design session 41): yes.
 7. Nobody in any of 373 endings is without Helen's eel bag: eel_bag reads nets_way, which is always set by now. Proposed: keep the branch, since it costs nothing, and don't write for it.
+   Ruled (design session 41): nothing is kept for a state nobody can be in: if no sheet can leave nets_way unset, eel_bag and its branch go, and o_boots opens on seen:thaw.
 8. Is it true that Florence and Giles came after the forge was lit and were served last, with each of lewis, hugh, vincent? Read from iii-3's supper, where Constance lists who goes short, and not checked scene by scene. The ring's writer checks it before using it.
+   Ruled (design session 41): yes, checked by the design session: iii-3's valley_night.9 names Florence and Vincent as served last and the four from the valley after them, table_forms.5 has the far end served last, and Hugh and Isabella came later still.
 9. The guard who speaks at the ring has no name. No sheet has such a speaker under that id. Proposed: a person `guard` in people.jsonl, whose `name` is what the screen calls them.
+   Ruled (design session 41): yes.
 10. An empty board has up to eleven visits with no scene in them. Rulings-0 gives them waiting lines. Proposed: daily lines, and a nag at three days.
+   Ruled (design session 41): a nag at two days, and daily lines (B). With gap 2 it is five or six visits, and the ring, the turn and last_street are among them.
 11. Anne's settled line about the second blanket says "without an answer", and the sign asks nothing. Proposed: it plays where the push hadn't left by the turn.
+   Ruled (design session 41): yes.
 12. o_boots can be changed for as long as the stretch lasts (`until` is always). Proposed: the second half closes it when the second push's boots are sewn.
+   Ruled (design session 41): yes: it closes when the second push leaves.
 13. "Held stones and beds need more" in this Clear has no number in the path or the math. Proposed: none here, and the older Clears' rates go on.
+   Ruled (design session 41): yes.
 14. A player who goes back to the watch after being fetched home has the ring, or the thaw, waiting until they come home, which they can do on any visit. Proposed: the goal line says what waits.
+   Ruled (design session 41): yes.
 15. last_street: no sheet has anybody say anything on the last warm day of the lens office or the chandlery. One scene for both, once. If the second cools later, only its card says so. Proposed: yes.
+   Ruled (design session 41): yes.
 
 OLDER RECORDS that stop being true here (not edited)
 iv-7: r_led_lamp ends by itself when grey_night seats the lamp; road_late goes on being read, by empty_ring. iv-6: cold_way can now be set by o_last_street as well as by its card. Nothing else was searched for.
