@@ -192,3 +192,4 @@
 {"id": "cold_gear_4.pelts", "in": "cold_gear@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO cold_gear_4.pelts", "from": "new", "sets": {"coats_pelts": "+1", "coats_warm": "+1"}}
 {"id": "nag.v1_push_1", "in": "nag", "seq": 1, "who": "telling", "when": "visited:frost_sign>=2 & !party:push_1>=1 & !stage:push_1>=1", "text": "TODO nag.v1_push_1", "from": "new", "silent": true}
 {"id": "nag.v1_push_2", "in": "nag", "seq": 2, "who": "telling", "when": "stage:cold_gear>=2 & visited:cold_gear>=2 & !party:push_2>=1 & !stage:push_2>=1", "text": "TODO nag.v1_push_2", "from": "new", "silent": true}
+{"id": "push_cart.1", "in": "push_cart", "seq": 1, "who": "telling", "when": "always", "text": "TODO push_cart.1", "from": "new"}
