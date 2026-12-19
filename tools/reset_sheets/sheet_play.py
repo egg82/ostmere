@@ -114,6 +114,7 @@ class Table(Page):
                 self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)][:self.places(party)])
             if card.get("outcomes"):
                 self.outcome(card)
+        if card["stages"] is None or self.run.value("done", card["id"]):
             for mark in card.get("marks", []):
                 if holds(mark["when"], self.run):
                     self.run.put(mark["sets"])

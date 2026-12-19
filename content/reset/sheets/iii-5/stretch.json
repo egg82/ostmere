@@ -1,0 +1,11 @@
+{
+  "id": "iii-5",
+  "title": "From the hold to the cold post (B31 to B32)",
+  "opens": "seen:working_stands & (seen:still_warm | days:o_hand>=1)",
+  "ends": "post_settled & visited:o_told_seam>=1",
+  "hands_per_visit": 165,
+  "hands_source": "as iii-4: math/act-3.md, People, 28 working hands until III-6. proposed by the sheet writer, worked out by nobody",
+  "limit": "Fuel for the cold post, or iron while the forge is down. With the post on the forge's working, the limit is the heat one working can move.",
+  "tinker": "What the working feeds, and in what order, and how often it is fed; who hunts; what the forge is rebuilt as; which fuel goes to the post, and how much.",
+  "starts_with": "The first held working stands. It is a Drift with its last days to run, or the Clear has come already. The third pick may still be open."
+}

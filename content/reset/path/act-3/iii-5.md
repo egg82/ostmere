@@ -245,7 +245,7 @@
     When the first fuel cart is loaded, whoever ordered it, Lucy has chalked up its two drivers, and she says why she asked them the
     way she did (S23; the first cart, II-2 and II-4). *Promised it, and took it:* "You said you'd take the first cart of food out to the post,
     and then you took it. So when I asked these two to drive this cart, all they wanted to know was when it's leaving." *Promised it, and sent others:* "I told everybody you'd be on the first
-    cart, and then it was two other people. So this time I've told nobody who's going until the names were up." *Said no,
+    cart, and then it was two other people. So this time I told nobody who was going until the names were up." *Said no,
     and went after all:* "You said no to the first cart, and then you drove it. So I've put two names up for this one, and left room
     under them for yours, in case you do it again." *Said no, and sent others:* "You said no to the first cart before there was a cart, so I had time to find
     somebody. I've asked early for this one as well." *Never said:* "I never heard if you wanted to take the first cart out to the post,
