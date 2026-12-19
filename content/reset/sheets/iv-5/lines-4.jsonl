@@ -118,6 +118,7 @@
 {"id": "same_talk.5", "in": "same_talk", "seq": 5, "who": "sorrel", "when": "always", "text": "Did she want the fire? There's plenty of it.", "from": "new"}
 {"id": "kate_again.1", "in": "kate_again", "seq": 1, "who": "telling", "when": "always", "text": "Kate's at her end of the table with her coat on. She's got a folded sheet in her hand, with Sorrel's letters on it.", "from": "new"}
 {"id": "kate_again.2", "in": "kate_again", "seq": 2, "who": "kate", "when": "always", "text": "They've only got one letter wrong, and that's because they put its tail on backwards.", "from": "new"}
+{"id": "kate_again.3.v0", "in": "kate_again", "seq": 3, "who": "kate", "when": "told_lost>=1", "text": "Sorrel can nearly read that page now, and they've lost what you told them about it. Do I keep it from them?", "from": "new"}
 {"id": "kate_again.3", "in": "kate_again", "seq": 3, "who": "kate", "when": "always", "text": "Sorrel can nearly read that page now, and they haven't been told what it says. Do I keep it from them?", "from": "path"}
 {"id": "kate_again.4", "in": "kate_again", "seq": 4, "who": "telling", "when": "always", "text": "She hasn't sat down, and she hasn't put the sheet down either.", "from": "new"}
 {"id": "kate_again.5", "in": "kate_again", "seq": 5, "who": "kate", "when": "always", "text": "It's still in the back of their book. Nobody's unfolded it.", "from": "new"}
