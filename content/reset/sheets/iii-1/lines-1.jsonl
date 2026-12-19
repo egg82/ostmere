@@ -24,6 +24,7 @@
 {"id": "first_shift.20", "in": "first_shift", "seq": 20, "who": "baldwin", "when": "baldwin_can", "text": "That's iron ore. I've seen carts of it go by on the road.", "from": "new"}
 {"id": "first_shift.20b", "in": "first_shift", "seq": 20, "who": "john", "when": "always", "text": "That's iron ore. I've seen carts of it go by on the road.", "from": "new"}
 {"id": "first_shift.21", "in": "first_shift", "seq": 21, "who": "joan", "when": "always", "text": "Then we'll want a lamp to dig by. Can we hang it up high, where they can't get at it?", "from": "new"}
+{"id": "crawlers.1m", "in": "crawlers", "seq": 1, "who": "telling", "when": "marian_is=post", "text": "It's the middle of the night, and Joan is shouting. She's outside the black door, standing up in a cart. Marian came in from the post on it with the evening load.", "from": "new"}
 {"id": "crawlers.1", "in": "crawlers", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night, and Joan is shouting. She's outside the black door, standing up in a cart.", "from": "new"}
 {"id": "crawlers.2", "in": "crawlers", "seq": 2, "who": "joan", "when": "always", "text": "They've come up the shaft! They've come up after us!", "from": "new"}
 {"id": "crawlers.3", "in": "crawlers", "seq": 3, "who": "telling", "when": "always", "text": "The woodlice are coming out through the door in a line. Richard holds a shovel out in front of him with both hands. The first one walks under it and goes on between his feet.", "from": "new"}
@@ -41,7 +42,7 @@
 {"id": "cart_night.1c", "in": "cart_night", "seq": 1, "who": "telling", "when": "always", "text": "The morning has nearly gone by the time the cart gets to the gate. It's full of ore.", "from": "new"}
 {"id": "cart_night.2", "in": "cart_night", "seq": 2, "who": "telling", "when": "cart_with=davy", "text": "Davy is pulling it.", "from": "new"}
 {"id": "cart_night.2b", "in": "cart_night", "seq": 2, "who": "telling", "when": "always", "text": "Baldwin is pulling it.", "from": "new"}
-{"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & spear_with=davy & colony_way!=lit", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}
+{"id": "cart_night.3", "in": "cart_night", "seq": 3, "who": "richard", "when": "cart_with=davy & richard_gate", "text": "Do you want your spear back, or shall I keep the gate until you've slept?", "from": "new", "silent": true}
 {"id": "cart_night.4", "in": "cart_night", "seq": 4, "who": "lucy", "when": "always", "text": "Where did you spend the night?", "from": "new"}
 {"id": "cart_night.5", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=bed", "text": "I slept in the waystation! You've kept the fire in up there, so I could see the door from the road, and there was a bed, and my boots are dry. Can I take the next one?", "from": "path"}
 {"id": "cart_night.5b", "in": "cart_night", "seq": 5, "who": "davy", "when": "cart_with=davy & cart_slept=let_go", "text": "I went up to the waystation, and then I remembered you'd let the fire go out, so I slept under the cart instead. I've eaten, and I'm nearly dry. Can I take the next one?", "from": "path"}
@@ -55,8 +56,9 @@
 {"id": "cart_night.6b", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_slept=bare", "text": "Go and lie down. We'll empty it.", "from": "new"}
 {"id": "cart_night.6c", "in": "cart_night", "seq": 6, "who": "lucy", "when": "cart_with=davy & cart_slept=burned_out", "text": "You can. Get those boots off, and sit by the fire.", "from": "new"}
 {"id": "cart_night.6d", "in": "cart_night", "seq": 6, "who": "lucy", "when": "always", "text": "Get those boots off, and sit by the fire. It can go out again tomorrow.", "from": "new"}
-{"id": "cart_night.7b", "in": "cart_night", "seq": 7, "who": "telling", "when": "colony_way=lit", "text": "Lucy picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
+{"id": "cart_night.7b", "in": "cart_night", "seq": 7, "who": "telling", "when": "colony_way=lit & !richard_gate", "text": "Lucy picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
 {"id": "cart_night.7", "in": "cart_night", "seq": 7, "who": "telling", "when": "always", "text": "Richard picks a lump of ore off the top of the load, turns it over, and puts it back.", "from": "new"}
+{"id": "first_bait.1m", "in": "first_bait", "seq": 1, "who": "telling", "when": "marian_is=post", "text": "The stones under the lamps are covered in woodlice. They're lying so close together that every one of them is touching the next. Marian is here with the evening cart from the post.", "from": "new"}
 {"id": "first_bait.1", "in": "first_bait", "seq": 1, "who": "telling", "when": "always", "text": "The stones under the lamps are covered in woodlice. They're lying so close together that every one of them is touching the next.", "from": "new"}
 {"id": "first_bait.2", "in": "first_bait", "seq": 2, "who": "telling", "when": "always", "text": "You kneel down and put your hand on the nearest one. It's smooth, and it's warm from the stone. You can feel its legs moving a little, underneath.", "from": "new"}
 {"id": "first_bait.3", "in": "first_bait", "seq": 3, "who": "joan", "when": "always", "text": "I think that one's dreaming.", "from": "new"}
@@ -116,14 +118,15 @@
 {"id": "charcoal_down.10", "in": "charcoal_down", "seq": 10, "who": "marian", "when": "colony_way=lit", "text": "Come on, Nicholas. I want to be out of that lift before the crawlers start going up it.", "from": "new"}
 {"id": "charcoal_down.10b", "in": "charcoal_down", "seq": 10, "who": "marian", "when": "colony_way=dark", "text": "Come on, Nicholas. That lift stops when it gets dark.", "from": "new"}
 {"id": "charcoal_down.10c", "in": "charcoal_down", "seq": 10, "who": "marian", "when": "always", "text": "Come on, Nicholas. I've left a fire burning.", "from": "new"}
+{"id": "plan_up.1m", "in": "plan_up", "seq": 1, "who": "telling", "when": "martin_is=town & martin_cant", "text": "There's a lean-to outside the black door now, with a heap of ore under it. A board is propped up against the heap, and somebody has drawn on it in charcoal. Martin has come up on the cart, and he's sitting on a box beside it with his bad leg out in front of him.", "from": "new"}
 {"id": "plan_up.1", "in": "plan_up", "seq": 1, "who": "telling", "when": "always", "text": "There's a lean-to outside the black door now, with a heap of ore under it. A board is propped up against the heap, and somebody has drawn on it in charcoal.", "from": "new"}
-{"id": "plan_up.2", "in": "plan_up", "seq": 2, "who": "martin", "when": "martin_is!=hurt", "text": "That's a forge. The fire goes there, and the bellows go behind it.", "from": "new"}
+{"id": "plan_up.2", "in": "plan_up", "seq": 2, "who": "martin", "when": "martin_is=town", "text": "That's a forge. The fire goes there, and the bellows go behind it.", "from": "new"}
 {"id": "plan_up.2b", "in": "plan_up", "seq": 2, "who": "edward", "when": "always", "text": "That's a forge. Martin drew it. The fire goes there, and the bellows go behind it.", "from": "new"}
-{"id": "plan_up.3", "in": "plan_up", "seq": 3, "who": "edward", "when": "martin_is!=hurt", "text": "How much ore does it want?", "from": "new", "silent": true}
-{"id": "plan_up.4", "in": "plan_up", "seq": 4, "who": "martin", "when": "martin_is!=hurt", "text": "{n}. Every load that comes up gets marked on the side of the board.", "from": "new", "fills": {"n": {"from": "input:forge_plan.ore, in words", "example": "Two hundred and forty"}}}
+{"id": "plan_up.3", "in": "plan_up", "seq": 3, "who": "edward", "when": "martin_is=town", "text": "How much ore does it want?", "from": "new", "silent": true}
+{"id": "plan_up.4", "in": "plan_up", "seq": 4, "who": "martin", "when": "martin_is=town", "text": "{n}. Every load that comes up gets marked on the side of the board.", "from": "new", "fills": {"n": {"from": "input:forge_plan.ore, in words", "example": "Two hundred and forty"}}}
 {"id": "plan_up.4b", "in": "plan_up", "seq": 4, "who": "edward", "when": "always", "text": "It wants {n} of ore. Every load that comes up gets marked on the side of the board.", "from": "new", "fills": {"n": {"from": "input:forge_plan.ore, in words", "example": "two hundred and forty"}}}
-{"id": "plan_up.5", "in": "plan_up", "seq": 5, "who": "edward", "when": "martin_is!=hurt", "text": "And who's going to build it?", "from": "new", "silent": true}
-{"id": "plan_up.6", "in": "plan_up", "seq": 6, "who": "martin", "when": "martin_is!=hurt", "text": "Nobody, yet.", "from": "new", "silent": true}
+{"id": "plan_up.5", "in": "plan_up", "seq": 5, "who": "edward", "when": "martin_is=town", "text": "And who's going to build it?", "from": "new", "silent": true}
+{"id": "plan_up.6", "in": "plan_up", "seq": 6, "who": "martin", "when": "martin_is=town", "text": "Nobody, yet.", "from": "new", "silent": true}
 {"id": "plan_up.7", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=lit", "text": "Two of the woodlice have come up early, and they're lying on the stones under the lamps. Edward walks round them on his way in.", "from": "new"}
 {"id": "plan_up.7b", "in": "plan_up", "seq": 7, "who": "telling", "when": "colony_way=dark", "text": "The yard lamps are standing in a row inside the door, all out. The last cage of the day comes up while you're looking at the board.", "from": "new", "silent": true}
 {"id": "their_work.1d", "in": "their_work", "seq": 1, "who": "telling", "when": "sybil_at=peat & !done:peat_cut", "text": "Sybil has come in from the moss with her spade, and her boots are black to the ankles.", "from": "new"}

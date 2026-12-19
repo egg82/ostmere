@@ -71,3 +71,9 @@
 28. Davy's and Baldwin's settled lines at the lift head say the third walker had the lamp and saw it all. In B28 the second walker or the player has it, and the third takes it only on the way out.
    Proposed: "I was right behind them, so I saw all of it!" and "I was right behind, and I watched it."
    Ruled (design session 17): as proposed. The path is changed to match. Where the player is the second walker John is behind by himself, so there both say "I looked round when you did" (carried_up.11b and .11.v3b, added by the page reader).
+29. Thirty states that earlier sheets listed iii-1 as a reader of, and nothing here reads: fish_way, hall_kind, flux_way, o_burners, o_wood, ashcap_went, ashcap_known, lettice_weak, hair_known, pack_size, richard_twice, larder_kind, larder_safe, cat_hair, bend_way, sung, swarm_way, o_scav, still_read, strip_way, wedge_went, lift_room, palisade_gap, dog_way, dog_hurt, palisade_way, rope_from, evening_way, o_craft, o_wayfind.
+   Proposed: no ruling for this stretch (rulings-0, a1, a2, b) promised a line or rate on any of them, so iii-1 comes off each one's read_later and nothing else about them changes. lift_room comes off too: II-7's r_room_open and r_room_bare go on being true here, because nothing in this stretch changes what the room behind the black door holds or whether it is relined.
+   Ruled (design session 18): as proposed.
+30. card_second_baldwin and its two versions are Baldwin's quoted sentences inside new narration and new odds text, so they are marked new and can't be compared with the path word for word. The quote inside them is settled.
+   Proposed: marked new, with this note.
+   Ruled (design session 18): as proposed.
