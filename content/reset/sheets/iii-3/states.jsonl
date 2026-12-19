@@ -22,3 +22,4 @@
 {"id": "gone_below", "kind": "flag", "rule": [{"when": "done:low_door & !seen:door_shut", "value": true}], "hushes": true, "about": "The player is past the keepers, at the low door, and nobody can reach them.", "read_later": []}
 {"id": "o_bring", "kind": "choice", "values": ["stone", "slate", "cup"], "about": "The answer in the room behind the low door. Never left.", "read_later": ["the-close"]}
 {"id": "brought", "kind": "choice", "values": ["stone", "slate", "cup"], "about": "What the player carried out of the room behind the low door. It never changes again.", "read_later": ["iii-4", "iii-6", "iii-8", "iv-3", "the-close"]}
+{"id": "stores_long", "kind": "flag", "odd": true, "about": "What is in the stores would feed everybody for more than thirty days. The real game counts it.", "read_later": []}
