@@ -148,6 +148,10 @@ FIRST HALF'S SCENES (fog_turn to warning_cart, o_record, o_birth_lamp, the oil a
 
 SECOND WRITER'S SCENES (birth_night to soft_words, o_tell, o_keep_page, o_words)
 35. Bridget's settled line, 'I've sat with somebody like this before. Not for long.', is already iii-8's reply when she is named as teller, so told_dawn says it a second time in those runs. Proposed: keep both, as the path has it.
+   Ruled (design session 36): yes, both. The first time it's an answer, and this time she has the page in her hand.
 36. soft_words and o_words quote the record: 'The holder refused, and that place failed first.' IV-4's B42 is still unwritten. Proposed: its writer has Kate read out those words exactly.
+   Ruled (design session 36): no: B42 is written, and its words win. The record reads 'One holder declined. No cause entered. Place lost.', and soft_words and card_words_record now quote that.
 37. o_tell's card says that the name on the page is the word on Sorrel's wrist. The path has it laid side by side and never stated, but IV-4's journal says 'They're the same word', and a player who missed it couldn't choose. Proposed: keep.
+   Ruled (design session 36): yes.
 38. Constance wasn't in naming's `who`, and her settled lines about the ladle close it. She has been added. Proposed: yes.
+   Ruled (design session 36): yes.

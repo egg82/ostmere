@@ -71,7 +71,7 @@
 {"id": "btn_words_own", "in": "card:o_words", "seq": 2, "who": "telling", "when": "always", "text": "Sorrel's own words", "from": "new"}
 {"id": "card_words_own", "in": "card:o_words", "seq": 3, "who": "telling", "when": "always", "text": "This is the gentler way it has come to be told: \"Somebody was holding it, and they said no.\" It costs nothing.", "from": "new"}
 {"id": "btn_words_record", "in": "card:o_words", "seq": 4, "who": "telling", "when": "always", "text": "The record's words", "from": "new"}
-{"id": "card_words_record", "in": "card:o_words", "seq": 5, "who": "telling", "when": "always", "text": "This is exactly what the Chequer wrote, which is harder to hear: \"The holder refused, and that place failed first.\" It costs nothing.", "from": "new"}
+{"id": "card_words_record", "in": "card:o_words", "seq": 5, "who": "telling", "when": "always", "text": "This is exactly what the Chequer wrote, which is harder to hear: \"One holder declined. No cause entered. Place lost.\" It costs nothing.", "from": "new"}
 {"id": "card_first_light", "in": "card:first_light", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel knows what the page says", "from": "new"}
 {"id": "first_light_book", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=book", "text": "They've written it on their own page, and they'll read it there at first light.", "from": "new"}
 {"id": "first_light_kate", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=kate", "text": "They have no book. Kate has the mornings, and she'll tell them again at first light.", "from": "new"}
