@@ -4,3 +4,5 @@
 {"id": "snd_cart_stops", "when": "seen:cart_out & !days:cart_out>=1", "sound": "missing: a heavy cart rolling, and a thud of wood on wood", "why": "cart_out. It has reached the gate"}
 {"id": "snd_saw", "when": "cart_way=cut & o_cart_size!=left & !days:o_cart_size>=1", "sound": "missing: a two-handed saw going through oak", "why": "o_cart_size, cut"}
 {"id": "snd_great_cart", "when": "great_cart & seen:cart_goes", "sound": "missing: one heavy cart going by on stone, with no squeak in it, now and then by day", "why": "The great cart is on the causeway"}
+{"id": "snd_bank", "when": "seen:bank_drops & !days:bank_drops>=1", "sound": "missing: a long fall of earth and stone, a little way off", "why": "bank_drops. The face of the bank comes down"}
+{"id": "snd_quarry", "when": "dig_way=quarry & !seen:B37", "sound": "missing: a pick on stone by day, from down in the ground", "why": "The dig is a quarry"}
