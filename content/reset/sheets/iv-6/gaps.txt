@@ -176,7 +176,12 @@ THE SCENES, A2b (the ledger and the cold office). Each: the question, the propos
 
 THE SCENES, A2c (the evenings and the last one). Each: the question, the proposed answer, what it touches.
 48. o_ledger's card lists what is still in his list book, and it can be read again after iv-7's and v-3's losses. Proposed: the versions for two and three losses (ledger_book_now.v3, .v2) are written here, in the path's order: salt, the Unpaid's names, his wife's. It touches iv-7 and v-3, and nobody meets them in this stretch.
+   Ruled (design session 39): yes.
 49. letgo ends the stretch that evening, so nobody sees the morning after here. Proposed: iv-7's first visit shows his real age, the stick (a hoe handle that Lucy cuts down) and Ulric's bowl back beside his where ulric_bowl=back & ulric_is=town. No line of this stretch mentions the bowl.
+   Ruled (design session 39): yes. IV-7's real_age has them.
 50. The Bridget line follows margaret.md's, in plainer words and without its last sentence (the one about waiting a breath). Proposed: yes; whoever writes her later can still use that sentence.
+   Ruled (design session 39): yes.
 51. For a Sorrel who was told once and lost it, page_read has the player say so. Proposed: yes; iv-5's same_morning has shown it.
+   Ruled (design session 39): yes.
 52. The path has Maud's "Not now," with a comma, because a tag follows it. Proposed: "Not now." with a full stop, marked new.
+   Ruled (design session 39): yes.
