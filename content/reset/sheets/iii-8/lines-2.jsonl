@@ -243,7 +243,7 @@
 {"id": "o_teller.to_bridget.v2", "in": "o_teller>bridget", "seq": 1, "who": "bridget", "when": "always", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
 {"id": "o_teller.to_ambrose", "in": "o_teller>ambrose", "seq": 1, "who": "ambrose", "when": "always", "text": "We'll see how we get on. I'm awake by then, and so's my wife.", "from": "new"}
 {"id": "o_teller.to_ivo", "in": "o_teller>ivo", "seq": 1, "who": "ivo", "when": "always", "text": "It's me now! I've been practising on the hens!", "from": "new"}
-{"id": "o_teller.to_kate", "in": "o_teller>kate", "seq": 1, "who": "kate", "when": "always", "text": "Tomorrow? Then somebody has to tell me what's been said to them up to now.", "from": "new"}
+{"id": "o_teller.to_kate", "in": "o_teller>kate", "seq": 1, "who": "kate", "when": "always", "text": "Tomorrow? Then who's going to tell me what's been said to them up to now?", "from": "new"}
 {"id": "o_teller_2.bridget", "in": "o_teller_2=bridget", "seq": 1, "who": "telling", "when": "always", "text": "Bridget looks at the stick across her knees for a while.", "from": "new"}
 {"id": "o_teller_2.bridget.2", "in": "o_teller_2=bridget", "seq": 2, "who": "bridget", "when": "always", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
 {"id": "o_teller_2.ambrose", "in": "o_teller_2=ambrose", "seq": 1, "who": "ambrose", "when": "always", "text": "There's a place next to mine, at the end of the bench. Sorrel can have that. It's out of the draught.", "from": "new"}
@@ -317,7 +317,7 @@
 {"id": "o_posts.straight", "in": "o_posts=straight", "seq": 1, "who": "lucy", "when": "always", "text": "Straight. Good. The string can stay where it is.", "from": "new"}
 {"id": "o_posts.left", "in": "o_posts=left", "seq": 1, "who": "lucy", "when": "always", "text": "I couldn't wait any longer, so I stood on the end and looked along the string. We're going straight.", "from": "new"}
 {"id": "o_posts.to_follow", "in": "o_posts>follow", "seq": 1, "who": "lucy", "when": "always", "text": "I'll move the string, then. Ralph can show me where the next post is.", "from": "new"}
-{"id": "o_posts.to_straight", "in": "o_posts>straight", "seq": 1, "who": "ralph", "when": "always", "text": "You'll want some of the stone back, then, from this side. I'll fill in where the posts were.", "from": "new"}
+{"id": "o_posts.to_straight", "in": "o_posts>straight", "seq": 1, "who": "ralph", "when": "always", "text": "That's softer ground. Lay it wide, and don't stop halfway along a section.", "from": "new"}
 {"id": "btn_bay_door", "in": "card:btn_bay_door", "seq": 1, "who": "telling", "when": "always", "text": "A door of their own.", "from": "new"}
 {"id": "btn_bay_household", "in": "card:btn_bay_household", "seq": 1, "who": "telling", "when": "always", "text": "With everybody else.", "from": "new"}
 {"id": "card_bay_door", "in": "card:card_bay_door", "seq": 1, "who": "telling", "when": "always", "text": "The end's boarded off for them. It takes {t} timber and a day's work for two people. A section of the causeway laid in brush takes {b} timber.", "from": "new", "fills": {"t": "input:end_bay.timber", "b": {"from": "section's timber with lay_way=fascines", "example": "a hundred and forty-four"}}}
