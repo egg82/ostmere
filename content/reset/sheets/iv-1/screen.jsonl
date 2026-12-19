@@ -1,0 +1,17 @@
+{"id": "scr_sink", "when": "relay_way & sinking>=1", "lines": ["screen.iv1.sink"], "why": "r_sink: the quarry's new draw, which no scene gives as a number"}
+{"id": "snd_bells", "when": "seen:road_morning & !days:road_morning>=2 | done:city_walk & !done:city_day & sent:city_walk=player", "sound": "missing: two bells a long way off, out of time with each other; near and loud when the player is in the city", "why": "road_morning and far_shore. At home only when nobody's hammering"}
+{"id": "snd_stamp", "when": "stage:city_day>=1 & !done:city_day & sent:city_walk=player", "sound": "missing: a soft thump of a stamp on a pad of paper, always at one speed", "why": "road_office. It's heard before she's seen"}
+{"id": "snd_stamp_home", "when": "seen:clerk_supper & !days:clerk_supper>=1", "sound": "missing: the stamp, on wood and then on paper, always at one speed", "why": "clerk_supper. The same sound as snd_stamp, in the hall"}
+{"id": "snd_raid_pile", "when": "seen:raid_guard & !days:raid_guard>=1", "sound": "missing: frost creaking under several people's feet, stopping; then wood on wood, and one shout, with no music", "why": "raid_guard is heard and not seen"}
+{"id": "scr_marks", "when": "done:street_day", "lines": ["card_street_back_marks"], "why": "the marks beside each name on the walk's card, out of 100. The player's stays at nothing. Nobody has seen one before street_mouth"}
+{"id": "snd_pens", "when": "done:street_walk & !done:street_day & sent:street_walk=player", "sound": "missing: a lot of pens on paper, not quite together, that don't stop when the heads come up", "why": "warm_street"}
+{"id": "snd_mouth", "when": "seen:street_mouth & !done:street_back & sent:street_walk=player", "sound": "missing: steam, and very far off two bells, with no music", "why": "street_mouth and mouth_night"}
+{"id": "snd_cut", "when": "seen:archive_door & !done:street_back", "sound": "missing: a chisel on stone, slow, with gaps in it", "why": "archive_door. Nothing else is heard once he has stopped talking"}
+{"id": "scr_bed_walk", "when": "walk_hurt & done:city_day & !seen:up_again & player_is=town", "lines": ["screen.iv1.bed_walk"], "why": "walk_hurt: how long, and who the tender is"}
+{"id": "scr_bed_stung", "when": "stung_first & done:city_day & !seen:up_again & player_is=town", "lines": ["screen.iv1.bed_stung"], "why": "stung_first, the same"}
+{"id": "scr_bed_late", "when": "stung_late & seen:street_home & !seen:clerks_words & player_is=town", "lines": ["screen.iv1.bed_late"], "why": "stung_late, the same"}
+{"id": "scr_bed_second", "when": "(second_hurt=lewis & lewis_is=hurt | second_hurt=hugh & hugh_is=hurt | second_hurt=vincent & vincent_is=hurt | second_hurt=giles & giles_is=hurt) & clerks_said & !seen:up_second & player_is=town", "lines": ["screen.iv1.bed_second"], "why": "second_hurt: r_second_days and r_second_weeks"}
+{"id": "scr_deep_lewis", "when": "taken_is=lewis & taken_way=deep & clerks_said & player_is=town", "lines": ["screen.iv1.deep_lewis"], "why": "a standing draw on the store"}
+{"id": "scr_deep_hugh", "when": "taken_is=hugh & taken_way=deep & clerks_said & player_is=town", "lines": ["screen.iv1.deep_hugh"], "why": "a standing draw on the store"}
+{"id": "scr_deep_vincent", "when": "taken_is=vincent & taken_way=deep & clerks_said & player_is=town", "lines": ["screen.iv1.deep_vincent"], "why": "a standing draw on the store"}
+{"id": "scr_deep_giles", "when": "taken_is=giles & taken_way=deep & clerks_said & player_is=town", "lines": ["screen.iv1.deep_giles"], "why": "a standing draw on the store"}

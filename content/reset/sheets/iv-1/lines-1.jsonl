@@ -1,0 +1,17 @@
+{"id": "board_up.2", "in": "board_up", "seq": 2, "who": "telling", "when": "gallery_can", "text": "", "from": "new", "silent": true, "sets": {"gallery_said": true}}
+{"id": "thin_table.2", "in": "thin_table", "seq": 2, "who": "telling", "when": "table_way=broken & ulric_is=town", "text": "", "from": "new", "silent": true, "sets": {"table_said": true}}
+{"id": "thin_table.4", "in": "thin_table", "seq": 4, "who": "telling", "when": "clerk_is=home", "text": "", "from": "new", "silent": true, "sets": {"bowl_said": true}}
+{"id": "up_again.2", "in": "up_again", "seq": 2, "who": "telling", "when": "lewis_is=hurt & (walk_hurt=lewis | stung_first=lewis)", "text": "", "from": "new", "silent": true, "sets": {"lewis_is": "town"}}
+{"id": "up_again.3", "in": "up_again", "seq": 3, "who": "telling", "when": "hugh_is=hurt & (walk_hurt=hugh | stung_first=hugh)", "text": "", "from": "new", "silent": true, "sets": {"hugh_is": "town"}}
+{"id": "up_again.4", "in": "up_again", "seq": 4, "who": "telling", "when": "vincent_is=hurt & (walk_hurt=vincent | stung_first=vincent)", "text": "", "from": "new", "silent": true, "sets": {"vincent_is": "town"}}
+{"id": "up_again.5", "in": "up_again", "seq": 5, "who": "telling", "when": "giles_is=hurt & (walk_hurt=giles | stung_first=giles)", "text": "", "from": "new", "silent": true, "sets": {"giles_is": "town"}}
+{"id": "up_again.6", "in": "up_again", "seq": 6, "who": "telling", "when": "john_is=hurt & (walk_hurt=john | stung_first=john)", "text": "", "from": "new", "silent": true, "sets": {"john_is": "town"}}
+{"id": "up_again.7", "in": "up_again", "seq": 7, "who": "telling", "when": "prudence_is=hurt & (walk_hurt=prudence | stung_first=prudence)", "text": "", "from": "new", "silent": true, "sets": {"prudence_is": "town"}}
+{"id": "clerks_words.2", "in": "clerks_words", "seq": 2, "who": "telling", "when": "stung_late=prudence & prudence_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"prudence_is": "town"}}
+{"id": "clerks_words.3", "in": "clerks_words", "seq": 3, "who": "telling", "when": "stung_late=john & john_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"john_is": "town"}}
+{"id": "hugh_owns.2", "in": "hugh_owns", "seq": 2, "who": "telling", "when": "giles_is=town", "text": "", "from": "new", "silent": true, "sets": {"vouch_off": true}}
+{"id": "up_second.2", "in": "up_second", "seq": 2, "who": "telling", "when": "second_hurt=lewis & lewis_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"lewis_is": "town"}}
+{"id": "up_second.3", "in": "up_second", "seq": 3, "who": "telling", "when": "second_hurt=hugh & hugh_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"hugh_is": "town"}}
+{"id": "up_second.4", "in": "up_second", "seq": 4, "who": "telling", "when": "second_hurt=vincent & vincent_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"vincent_is": "town"}}
+{"id": "up_second.5", "in": "up_second", "seq": 5, "who": "telling", "when": "second_hurt=giles & giles_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"giles_is": "town"}}
+{"id": "street_walk_out_1", "in": "street_walk=everybody gets as far as the street", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

@@ -1,0 +1,143 @@
+IV-1, first half (to the trade run). Each: the question, the proposed answer, what it touches.
+
+1. FORMAT: a card has one `setting`, so the player can name who goes in front and not who goes second. Smallest change: `setting` may be a list of settings. Until then lead_pick is set on the card and first_second falls to the town's order (Giles, Hugh, Vincent, Lewis, the player, Prudence, John).
+   Touches city_walk, and more so the second walk, where the second slot is the one taken if the player leads.
+   Ruled (design session 29): yes, and the format has it: a card's `setting` may be a list. city_walk gets a second one for who goes second, and the street's card the same two.
+2. FORMAT: the random players and rp.py never move a setting, so lead_pick's own marks are never walked; the town's order is. Smallest change: sheet_walk picks a value for a card's setting before it sends.
+   Touches first_lead and every line by it.
+   Ruled (design session 29): not yet: it would change every walk of Act III's. Until then every line by first_lead and first_second is met by rp.py with --set.
+3. How is the first walk told to a player who stayed? Two scenes at home while the party is away (road_lamp, lamp_answer), then told_city in place of far_shore and road_office.
+   Ruled (design session 29): yes.
+4. Is a question asked in the city held for an answer? No: the party doesn't wait. Unanswered when they leave, it goes on at home and is carried out on the next walk, as the player at home has it.
+   Touches o_clerk, o_wasps, and the second half's walk, whose marks have to carry both out.
+   Ruled (design session 29): yes.
+5. The nest is o_wasps, wasps_way, wasps_late and wasp_cure here, because o_nest and nest_way are ii-3's, about Nest's roof. IV-6 reads wasps_way. stone_way is ii's too, so Hugh's stone needs another name: pile_way proposed.
+   Ruled (design session 29): yes, and pile_way.
+6. What does Richard or Sybil on the stones cost? The path gives no difference but who is missing: a day's building or a day's turf (r_relay_richard, r_relay_sybil). Worked out by nobody.
+   Ruled (design session 29): yes, as starting sizes, and each card says what isn't being done.
+7. What are the odds at the stairhead? Seven in ten that nobody is hurt, six in a hundred for each who goes, ten worse for John's stiff arm. Not shown before this walk. Worked out by nobody.
+   Ruled (design session 29): yes, as starting sizes.
+8. Does a hurt on the first walk keep somebody off the city for a season, as the path has it? Proposed no: a day or two, and ten in a hundred worse after. Otherwise it could empty the second walk of its four.
+   Ruled (design session 29): yes: the second walk must always have its four to choose from.
+9. How much is a walker's load? The path gives kinds and no number: four of one kind, or three thin ones with pick 4 open (r_find_*). Worked out by nobody.
+   Ruled (design session 29): yes, as starting sizes.
+10. Who is stung? Whoever holds the ladder, and that is near_clerk, never the player. Cut late, the second of the two is named by nobody and isn't laid up in a state.
+   Ruled (design session 29): yes.
+11. The trade run goes by itself with the usual carriers once the first walk is home, or two days after the sheet if nobody has gone. Asked since counts as asked: a load more.
+   Ruled (design session 29): yes.
+12. Once nobody has been sent, the visits between windows_counted, run_back and whose_road have no scene, and nor do those after it. GA3 wants it so; the daily lines carry them.
+   Ruled (design session 29): yes: the daily lines have them, and windows_counted.
+13. More clerks walked home later (as many as there are beds, one a walk) has no card here, because only a warm street has them. The second half's, or IV-2's.
+   Ruled (design session 29): IV-2's, with the warm streets. This stretch says nothing of other clerks to bring.
+14. Older lines that stop being true, to be closed at their own stretch: i-1's pot_empty and iii-4's pot_bare can still play in Act IV if the pot never ran dry before. Proposed: `& !city_open` on both. pot_bare's bowls_up goes with it.
+   Ruled (design session 29): yes, in Act III's tidy pass, both stops.
+15. iii-9's r_shoes_slip covers shoes let slip only after the Clear; r_shoes_late covers them during it. The path's 2 iron and 1 charcoal a section isn't used (ruled).
+   Ruled (design session 29): yes.
+
+IV-1, second half (from Hugh's stone to o_mark). Each: the question, the proposed answer, what it touches.
+
+16. Who can go to the warm street? Only the player and the four, so one of the four is always in front or second. John and Prudence are on the card greyed, always.
+   Touches John's settled line: "I'll stand at the mouth of the street and hold it" isn't so here. Proposed: it waits for IV-2's walks, and here his grey line is new.
+   Ruled (design session 30): yes. John and Prudence are greyed here in new words, and John's settled line about the mouth waits for IV-2.
+17. The breakfast line has three settled versions and the player has four places. Further back than second has none: proposed, a new fourth (my_slot=back).
+   Ruled (design session 30): yes, a fourth, new. It says where the player was and who it took, and claims nothing else: not that the player saw it coming, or could have stopped it.
+18. Who is nearest? Martin for Lewis and Isabella for Hugh, as ruled; Florence for Vincent, who came in with him. For Giles nobody is named: proposed, Francisca, then Constance (both walked in with him).
+   If they can't be there: Francisca for Martin, Giles for Isabella, and Lucy for anybody (kin_by).
+   Ruled (design session 30): yes, for the breakfast line: whoever came in with him says it. Who minds him afterwards is the ledger's (L79): Francisca, Isabella, Winifred for Vincent and Alice for Giles. people.jsonl is put right.
+19. Who brings the question home if the player stayed? Whoever holds the causeway's end, in no slot: Prudence, or John, or one of the causeway crew (end_by). They also fetch the clerk and hold the ladder at the nest.
+   Ruled (design session 30): yes.
+20. With the player in front and no answer given, is whoever is taken hurt as well in a party of more than two? Proposed yes: he is the second slot, whatever the size, and Catherine's line fits.
+   Ruled (design session 30): yes: whoever is second is hurt, whatever the size of the party.
+21. Where is the pile? The path has it at the camp, and at the town's end of the road where the camp went to the Warm folk. No camp finished: the town's end too (pile_at).
+   Ruled (design session 30): yes.
+22. How much does the raid take? math/act-4.md has 1,440 for three days with four sections sinking, so 360 a section. But r_sink_cap says the pile at the road's end holds 12 hours' draw. Proposed: the raid takes it from all the town's stone.
+   All piles or bundles: 8 iron and 10 timber. Worked out by nobody.
+   Ruled (design session 30): yes, from the town's stone. Hugh's pile is that stone, where pile_at says it stands; the 12 hours in r_sink_cap are only what is laid out ready at the road's end. Starting sizes for shoes and timber.
+23. Can the raid land while the party is out, or on the night they come home? Proposed no: it waits (street_out). So for a player who goes at once it lands on the day of the breakfast line.
+   Ruled (design session 30): yes, and later still: once the party has gone, the raid waits until the bedesman's words are said. The breakfast line has its visit to itself, and so does B38.
+24. How much food for the second walk? Eighteen meals each: two days, and the one day at the mouth that the card promises. The path's number covers two days only.
+   Ruled (design session 30): yes.
+25. How high do the others' marks go that day? 35, as one load, and 10 for the day at the mouth. Worked out by nobody.
+   Ruled (design session 30): yes, as starting sizes.
+26. How long is the second walker laid up? Four days, then a season off the city's board. up_second may play in IV-2, so IV-2 mustn't count on them before seen:up_second.
+   Ruled (design session 30): yes. IV-2 reads seen:up_second before it counts on them.
+27. What does a deep one draw? Lewis 12 iron a day, Vincent 12 sand, Hugh 1 iron (and 12 cut stone comes in), Giles nothing but his minder. Worked out by nobody but for where the 12s come from.
+   Ruled (design session 30): yes, as starting sizes.
+28. Who was taught is kept: o_smith=lewis and o_mine_2=hugh. lesson_back says which card comes back to the player. No card here takes it up again: proposed for IV-2, with its retraining.
+   Ruled (design session 30): yes, IV-2, with its retraining.
+29. Can a board left bare (o_mark=none) be cut later? Proposed yes, half or whole: nothing cut comes out, but nothing stops a cut.
+   Ruled (design session 30): yes, half or whole.
+30. The answer set before a walk leaves (path, S22) isn't on this card, because nobody knows yet that there is anything to answer. IV-2's.
+   Ruled (design session 30): yes, IV-2's.
+31. The two archive doors: the nest hangs over one by the road office, and the ward-stone is in another at the end of the warm street. Proposed: the first is called the records-room door in the new lines, if the settled ones allow it.
+   Ruled (design session 30): yes: the records room is the one with the nest, and the archive door is the one at the end of the warm street.
+32. Older rates that stop being true once he is taken. They need `& <his>_is!=hollowed`, in Act III's tidy pass, or the build must read these in their place.
+   iii-3 r_lewis_anvil, r_lewis_mine, r_lewis_half; iii-5 r_lewis_from, r_lewis_half, r_martin_slow (deep Lewis: r_deep_lewis_forge). iii-3 r_smith_lewis (r_lost_smith). iii-3 r_giles_carts (deep Giles: r_deep_giles). iii-8 r_mine_hugh (r_lost_mining).
+   Ruled (design session 30): Act III's tidy pass puts the conditions on, so that no record is true by a note. hugh_is moves to iii-8, where he is first met, so that r_mine_hugh can read it.
+
+IV-1, the first walk's scenes (A2a). Each: the question, the proposed answer, what it touches.
+
+33. The clerk's desk has a number cut in it, twelve, and Kate's list of nineteen goes from eleven to thirteen. That is how the town knows she isn't on it. New; nobody says what it means.
+   Touches clerks_words and IV-2. If it says too much about her, change finds_home.12 and .13 and told_city.19.
+   Ruled (design session 30): yes. Nobody says what it means, here or in IV-2 until Kate has the rest of the numbers.
+34. Is the street outside the clerk's office already warm? In road_office and told_city whoever leads says it is. The path has the first street that is warm underfoot on the second walk.
+   Proposed: hers is warm indoors and has only the one clerk; warm_street is the first with the cobbles wet. If not, change the rule's six versions to say only the floor.
+   Ruled (design session 30): yes, as proposed: warm indoors, frost on the cobbles outside, and the one open door. The lines by whoever leads say it comes up from under the street. IV-2's first case is the same street further along.
+35. The desk card says she lives only as long as the street stays warm. It stands for the path's warning about the anchor, which nobody can know yet.
+   Ruled (design session 30): yes.
+36. New things to draw: a wooden boat from a dry fountain (Ivo has it), a lamp on a post at the causeway's end, the stair clerk's iron ruler.
+   Ruled (design session 30): yes.
+
+IV-1, the town's scenes and Hugh's stone (A2b). Each: the question, the proposed answer, what it touches.
+
+37. Who are the two older carriers? iii-8's trade card lists others, oldest first (Ralph before Baldwin). Proposed: Ambrose and Edith, as run_back's `who` has it, and "two of the older ones" where either is missing.
+   Touches run_back and IV-2's runs.
+   Ruled (design session 31): yes. The trade card of III-8 lists only who can go on its first run, so it says nothing of these two.
+38. What does her stamp say? Proposed: "Received", and under it a line for who it's from, left empty. Kate reads it out in clerk_supper, and the clerk says the word at pot_dry_4. New; nobody says what it means.
+   Touches IV-2's papers.
+   Ruled (design session 31): yes. IV-2 may lean on it, and still nobody says what it means.
+39. Who minds the clerk? Proposed: the bedesman at night, and Kate's table by day. Said in clerk_supper; people.jsonl has the table already.
+   Ruled (design session 31): yes.
+40. Isabella's settled line says "the week", and her blank can be fewer days than seven. Proposed: "those days", and "with them".
+   Touches isabella_comes.2, which is why it is marked new.
+   Ruled (design session 31): yes.
+41. New things to draw: the stamp marks on the table, and the causeway's pile at the camp or at the road's end.
+   Ruled (design session 31): yes, both go on the art list.
+
+IV-1, the warm street (A2c). Each: the question, the proposed answer, what it touches.
+
+42. o_way_out's finish card: the settled words don't say why it takes two, or why the second is him. Proposed: one new sentence after them, and one more on the price for a player at home.
+   Touches card_way_out_finish, which is why it is marked new.
+   Ruled (design session 31): yes.
+43. The settled "no word had come from you" is untrue where the player was there. Proposed: "nothing had been settled" in its place, and a line of telling in a party of two.
+   Touches street_home.8.
+   Ruled (design session 31): yes: the settled words stay for a player who wasn't there.
+44. Where does the party meet the thing? Proposed: behind the archive door itself, half open at the end of the warm street, with the ward-stone set into the door. It is further in among the shelves when the player goes back to cut.
+   Touches street_mouth, archive_door and IV-2's first case.
+   Ruled (design session 31): yes. IV-2's first case is this street, so its writers read street_mouth first.
+45. What was he saying while he held the door? Proposed, new: Lewis's father hanging a door, Hugh's father coming through five, Giles's gatehouse and a song, Vincent's first master's kiln house. Nobody else ever hears them.
+   Touches archive_door, and the epilogue if it wants them.
+   Ruled (design session 31): yes, and nobody ever tells anybody. The epilogue may have them.
+46. If the bedesman isn't in town, who says the words? Proposed: Lucy, at Kate's asking, with the same settled sentence.
+   Touches clerks_words.
+   Ruled (design session 31): yes.
+47. What is the mark on the board? Proposed: the card says the board has one for everybody who has died here, so a half or a nameless one needs no more telling.
+   Touches o_mark.
+   Ruled (design session 31): yes.
+48. New things to draw: the warm street with its clerks, the archive door with and without its stone, the thin figure, the steps at the corner, the stone and papers inside the gate, the two marks.
+   Ruled (design session 31): yes, all on the art list.
+
+IV-1, after its readers. Each: the question, the answer, what it touches.
+
+49. Where is each walker's mark kept? In the real game's own record: one for each walker, 0 to 100, from the first time they pass a mouth. The r_mark_* rates act on it, and nothing in a `when` reads one.
+   Touches r_mark_*, street_mouth, mouth_night, card_street_back_marks, and IV-2, which uses the same.
+   Ruled (design session 32): yes, and no new states.
+50. How does a street run out, and where is it seen? The map page shows what each street still has, and it goes down by a load for each load carried home. An ordinary street starts with twelve loads (path IV-3's count for the water office; a starting size). One screen line the first time a street reads "thin". Only a warm street gets new paper, and the map says so beside it.
+   Touches r_find_* and IV-2's map.
+   Ruled (design session 32): yes.
+51. What does a walk's food cost by how the kitchen cooks? By the rules a walk has had since II-1 (r_walk_stew, r_walk_stew_food, r_walk_stew_raw, r_walk_caps), for each person and each day away. The two cards' inputs are the smoked kind, and the card prints what this town's kitchen really gives. The renderer's candles count towards the fat.
+   Touches city_walk and street_walk.
+   Ruled (design session 32): yes.
+52. Does warmth count on these walks, and what if the player falls? As on any walk since Act II. The stones the player was warming go cold when they fall, and the rest come home on their own figures.
+   Touches city_walk, street_walk and fell_far.
+   Ruled (design session 32): yes.

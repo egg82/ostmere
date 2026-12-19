@@ -1,0 +1,11 @@
+{
+  "id": "iv-1",
+  "title": "From the causeway to the first warm street (B37 to B38)",
+  "opens": "city_open & william_fed & seen:wasp_table & (marian_by!=sybil | marian_back)",
+  "ends": "clerks_said & stone_end",
+  "hands_per_visit": 240,
+  "hands_source": "math/act-4.md, Units: about 40 working hands in town, at iii-9's 218 for 37. proposed by the sheet writer, worked out by nobody",
+  "limit": "Stone, where the causeway is stone: each section still sinking draws on the quarry all day, and the forge or the camp goes short. Where it is all piles or bundles, the food the walkers carry.",
+  "tinker": "Who looks after the stones; the quarry's share now that the causeway draws on it; who walks to the city, who goes in front, and what they leave undone at home.",
+  "starts_with": "The road over the flats is finished and the city can be walked to. It is the Clear, and it stays the Clear. William is home until the second day. A question or a scene from the stretch before may still be on screen."
+}

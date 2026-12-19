@@ -18,7 +18,7 @@ from multiprocessing import get_context
 from pathlib import Path
 
 import sheet_conditions as conditions
-from sheet_model import Record, Run, Sheet, change_of, story_order
+from sheet_model import Record, Run, Sheet, change_of, settings_of, story_order
 from sheet_play import Table
 from sheet_words import holds
 
@@ -98,8 +98,9 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
 def _set(table: Table, moves: random.Random) -> None:
     """A card's setting is moved now and then, by dice of its own."""
     for card in table.cards():
-        if "setting" in card and moves.random() < 0.2:
-            table.run.put({card["setting"]["state"]: moves.choice(card["setting"]["values"])})
+        for s in settings_of(card):
+            if moves.random() < 0.2:
+                table.run.put({s["state"]: moves.choice(s["values"])})
 
 
 def _odd(table: Table, rng: random.Random) -> None:

@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sheet_conditions as conditions
-from sheet_model import Record, Sheet, change_of
+from sheet_model import Record, Sheet, change_of, settings_of
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
@@ -161,9 +161,8 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
             yield from (f"card {card['id']}: {w}" for w in _cases(card["who"]["slots"], "slots", names))
-        if "setting" in card:
-            state: str = card["setting"]["state"]
-            yield from (f"card {card['id']}: its setting {w}" for v in card["setting"]["values"] for w in names.unset({state: v}))
+        for s in settings_of(card):
+            yield from (f"card {card['id']}: its setting {w}" for v in s["values"] for w in names.unset({s["state"]: v}))
         yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
