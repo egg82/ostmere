@@ -21,7 +21,6 @@
 {"id": "margin_here", "kind": "flag", "about": "There is food in the cellar beyond Constance's own count. It is gone if she was told, or if the pot drew on the cellar.", "rule": [{"when": "!margin_spent & hoard_now!=draw", "value": true}], "read_later": []}
 {"id": "table_settled", "kind": "flag", "about": "The far table stands as it is for good. B37 sets it, with pair_settled.", "read_later": ["iv-1"]}
 {"id": "lamp_hung", "kind": "flag", "about": "Vincent's lamp hangs over the hall step, and the wedding is the next day. green_lamp sets it.", "read_later": ["iv-1", "the-close"]}
-{"id": "city_open", "kind": "flag", "about": "The causeway has reached the far shore. B37 sets it.", "read_later": ["iv-1"]}
 {"id": "william_fed", "kind": "flag", "about": "William has had his bread, at the wedding if he was home for it and otherwise on the act's last evening.", "read_later": ["the-close"]}
 {"id": "o_table", "kind": "choice", "values": ["full", "plain", "left"], "about": "The first answer about what the wedding eats. left: the usual pot, or a full table if Constance keeps the reserve.", "read_later": ["the-close"]}
 {"id": "table_set", "kind": "choice", "values": ["full", "plain"], "about": "What the player has said the wedding eats, as it stands now. Unset: the player never said.", "read_later": []}
