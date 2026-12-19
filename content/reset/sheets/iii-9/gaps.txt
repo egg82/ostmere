@@ -136,12 +136,16 @@
    Ruled (design session 28): yes.
 44. NEEDS A RULING. kates_sack can play on B36's own visit, straight after it (plays sack_late, visit 5): its `when` has !seen:B36, which still holds as that visit opens. Gap 12 keeps the cart off that visit for the same reason.
    Proposed: in kates_sack's `when`, the first bracket reads `(seen:first_race | seen:cork_rolls) & !seen:B36 & !done:dig & !seen:bank_drops`. The sack then waits for the bench. Not changed here.
+   Ruled (design session 28): yes. Done.
 45. Where Sorrel is at road_end. The path has them never going past the line of pale stones, and B37 is where that is seen.
    Proposed: Sorrel waits back where the pale stones stop, with a lamp, and nobody remarks on it. Written so. iii-8's first_section has them walk out onto the first section, which is past the row.
+   Ruled (design session 28): yes, and iii-8's first_section is mended to match, on reset-iii8.
 46. cork_rolls needs Edith for a run with no Davy at home, and its `who` left her out, though its `serves` names her.
    Proposed: she is in `who`. Done.
+   Ruled (design session 28): yes.
 47. Nobody says the two crews' hour a day in one_long_leg when Anne speaks last, because her settled line ends the scene.
    Proposed: a screen note says it (screen.iii9.even). Done.
+   Ruled (design session 28): yes.
 
 THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
 hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
