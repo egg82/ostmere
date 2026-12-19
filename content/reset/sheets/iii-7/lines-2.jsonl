@@ -127,7 +127,7 @@
 {"id": "ladle_night.14", "in": "ladle_night", "seq": 14, "who": "telling", "when": "ladle_by=lettice & !ashcap_known", "text": "Nobody has. She was asleep again before Lettice said it, and nobody gets up to wake her.", "from": "new"}
 {"id": "ladle_night.14.v2", "in": "ladle_night", "seq": 14, "who": "ivo", "when": "ladle_by=children", "text": "When's it me? I've been six for AGES!", "from": "new"}
 {"id": "ladle_night.14.v3", "in": "ladle_night", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "tail_cold.1", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=stones", "text": "Thompson has his palm flat on the warm stones under the sick's beds. They were warm yesterday, and they aren't now.", "from": "new"}
+{"id": "tail_cold.1", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=stones", "text": "Thompson has his palm flat on the warm stones under the sick's beds. They were warm when they were laid, and they aren't now.", "from": "new"}
 {"id": "tail_cold.1.v2", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=lamps", "text": "Thompson has his palm round one of the lamps where the sick sleep. It was lit yesterday, and it's gone out.", "from": "new"}
 {"id": "tail_cold.1.v3", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=sickbed", "text": "Thompson has his palm flat on the bed of greens that was sown for the sick. The soil was warm yesterday, and it isn't now.", "from": "new"}
 {"id": "tail_cold.1.v4", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=floor", "text": "Thompson has his palm flat on the floor of the reading room. The stones were warm yesterday, and they aren't now.", "from": "new"}
