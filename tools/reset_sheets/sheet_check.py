@@ -106,8 +106,11 @@ def _lines(sheet: Sheet, names: Names) -> Iterator[str]:
 
 def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
     said = {line["in"] for line in sheet["lines"]}
-    ids = {line["id"] for line in sheet["lines"]}
+    ids = {line["id"]: line["in"] for line in sheet["lines"]}
     for offer in sheet["offers"]:
+        for key in ("told", "holds"):
+            if ids.get(offer.get(key), f"card:{offer['id']}") != f"card:{offer['id']}":
+                yield f"offer {offer['id']}: its {key} line is in {ids[offer[key]]!r}, where nobody sees it"
         change = change_of(offer)
         for when in (change["until"], offer.get("again", "always")):
             yield from (f"offer {offer['id']}: {w}" for w in names.wrong(when))
@@ -156,6 +159,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
         yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
+        yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
         for o in card.get("outcomes", []):

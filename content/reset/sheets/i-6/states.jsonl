@@ -20,4 +20,4 @@
 {"id": "near_roots", "kind": "count", "start": 400, "about": "Roots left in the ground near camp. Digging for the pot takes about 156 a day, and they don't come back in this Clear.", "read_later": ["i-7"]}
 {"id": "o_knot", "kind": "choice", "values": ["keep", "lucy", "left"], "about": "The first answer to the near snares. left: they stay as the stranger tied them.", "read_later": ["i-7", "the-close"]}
 {"id": "knot_now", "kind": "choice", "values": ["mine", "lucy"], "about": "Whose knot the near snares are tied in now. B34 reads it.", "read_later": ["i-7", "iii-5"]}
-{"id": "larder_burned", "kind": "flag", "about": "The larder has burned. II-6 sets it, and nothing here does before it. Declared here so that I-6's and II-5's larder rates can stop on it.", "read_later": ["ii-1", "ii-3", "ii-5", "ii-6", "ii-7"]}
+{"id": "larder_burned", "kind": "flag", "about": "The larder has burned. II-6 sets it, and nothing here does before it. Declared here so that I-6's and II-5's larder rates can stop on it.", "read_later": ["ii-1", "ii-3", "ii-5", "ii-6"]}

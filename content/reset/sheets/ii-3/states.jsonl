@@ -7,7 +7,7 @@
 {"id": "ulric_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ulric is.", "read_later": ["ii-4"]}
 {"id": "bedesman_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where the bedesman is.", "read_later": ["ii-4"]}
 {"id": "o_walkers", "kind": "choice", "values": ["post", "town", "left"], "about": "The first answer to where the four walkers live. left: they stay in town.", "read_later": ["ii-4", "the-close"]}
-{"id": "walkers_way", "kind": "choice", "values": ["post", "town"], "about": "Where the four walkers are to live now. The first night is in town on every answer, so with o_walkers=post their own states change when go_post plays.", "read_later": ["ii-4", "ii-5", "ii-7"]}
+{"id": "walkers_way", "kind": "choice", "values": ["post", "town"], "about": "Where the four walkers are to live now. The first night is in town on every answer, so with o_walkers=post their own states change when go_post plays.", "read_later": ["ii-4", "ii-5"]}
 {"id": "drift_sign", "kind": "flag", "about": "Nest has read the sign of the Drift and said three days at most. II-4's first beat turns the season.", "read_later": ["ii-4"]}
 {"id": "o_barley", "kind": "choice", "values": ["sow", "half", "eat", "left"], "about": "The first answer about Mary's barley seed. left: she sows half and says so.", "read_later": ["ii-4", "the-close"]}
 {"id": "barley_way", "kind": "choice", "values": ["sow", "half", "eat"], "about": "What was done with the seed on the day it was asked. The frost treats what was sown as any other new bed.", "read_later": ["the-close"]}
@@ -30,7 +30,7 @@
 {"id": "davy_out", "kind": "flag", "about": "Davy has been out on a job once. He lost the lamp, and Lucy's answer to him is now not again yet.", "read_later": ["ii-4"]}
 {"id": "davy_by", "kind": "choice", "values": ["player", "himself"], "about": "Who put Davy on the job he lost the lamp on. himself: he took it after Lucy filled the list.", "read_later": ["ii-4"]}
 {"id": "player_times", "kind": "count", "start": 0, "about": "Times the player has gone out on a job from Lucy's list.", "read_later": ["ii-4", "ii-7"]}
-{"id": "john_times", "kind": "count", "start": 0, "about": "Times John has gone out on a job from Lucy's list.", "read_later": ["ii-4", "ii-7"]}
+{"id": "john_times", "kind": "count", "start": 0, "about": "Times John has gone out on a job from Lucy's list.", "read_later": ["ii-4"]}
 {"id": "davy_times", "kind": "count", "start": 0, "about": "Times Davy has gone out on a job from Lucy's list.", "read_later": ["ii-4", "ii-7"]}
 {"id": "stakes_fail", "kind": "choice", "values": ["hurt", "killed", "lamp"], "about": "How the first night at the stakes failed, if it did. The second time can't."}
 {"id": "cache_fail", "kind": "choice", "values": ["hurt", "killed", "lamp"], "about": "As stakes_fail, for clearing the cache."}
@@ -47,6 +47,7 @@
 {"id": "steam_marked", "kind": "flag", "about": "The steam on the hill is on the map. II-6 pays it.", "read_later": ["ii-6"]}
 {"id": "o_ring", "kind": "choice", "values": ["kneel", "outside", "left"], "about": "Whether the player knelt at the ring. Asked once ever. left: neither in nor out.", "read_later": ["ii-7", "the-close"]}
 {"id": "o_names", "kind": "choice", "values": ["yes", "no", "left"], "about": "The first answer about cutting the names on the tally board.", "read_later": ["ii-4", "the-close"]}
-{"id": "names_way", "kind": "choice", "values": ["cut", "spoken", "lapsed"], "about": "How the names stand now. II-4 and later ask again at each burning while it isn't cut, and can stop a cut one.", "read_later": ["ii-4", "ii-7", "the-close"]}
+{"id": "names_way", "kind": "choice", "values": ["cut", "spoken", "lapsed"], "about": "How the names stand now. II-4 and later ask again at each burning while it isn't cut, and can stop a cut one.", "read_later": ["ii-4", "the-close"]}
 {"id": "thanked", "kind": "flag", "about": "The bedesman has said the faith's one rule, to Thomasina.", "read_later": []}
 {"id": "home_by", "kind": "choice", "values": ["nest", "baldwin", "davy", "lucy", "martin"], "about": "Who told the last coming-home scene from this stretch on, so the next one is somebody else."}
+{"id": "old_list_over", "kind": "flag", "about": "Act II's lists, reveal scenes and roof works are closed. II-7 sets it. Declared here so that II-3's and II-4's leftovers don't wake in the next Still.", "read_later": ["ii-4", "ii-7"]}

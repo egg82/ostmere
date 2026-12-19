@@ -1,0 +1,11 @@
+{
+  "id": "ii-7",
+  "title": "From the map on the wall to the lift (B24 to B26)",
+  "opens": "seen:B24",
+  "ends": "seen:lift_night",
+  "hands_per_visit": 141,
+  "hands_source": "as ii-6: math/act-2.md People has the same 24 adults, 8 of them on builds, walks and jobs, in II-6 and II-7. proposed by the sheet writer, worked out by nobody beyond that",
+  "limit": "The lift wants more cord and more long poles than the stores have ever held, while the palisade has a gap in it and the line has two far ends.",
+  "tinker": "Which built thing to do without for a while, how the palisade is shut, who works beside the dog, and how the town goes out from now on.",
+  "starts_with": "The first map sheet is on the wall of the house on the hill and the question about its fire may still be open. It is still the Clear. The larder may still be going up."
+}

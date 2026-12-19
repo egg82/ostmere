@@ -43,6 +43,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a change nobody notices": (lambda s: without(s, "o_bank>his"), "nobody reacts to his as a change"),
     "an answer storing nonsense": (lambda s: s["offers"][0]["answers"][0]["sets"].update(o_stay="roof"), "sets o_stay=roof"),
     "never left, and no reason": (lambda s: s["offers"][0].update(left=None), "no line says what waits"),
+    "a told line nobody sees": (lambda s: line(s, s["offers"][0]["told"]).update({"in": "card:bay"}), "where nobody sees it"),
     "a version nothing can reach": (lambda s: line(s, "K3.2").update(when="always"), "hides the versions after it"),
     "no version that always fits": (lambda s: line(s, "K1.1").update(when="o_stay=no"), "no version that always fits"),
     "a line with no place": (lambda s: line(s, "K1.1").update({"in": "K77"}), "plays nowhere"),
@@ -52,6 +53,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
     "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=[{"when": "always", "card": "barn"}]), "reopens no card: barn"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
+    "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
@@ -290,6 +292,19 @@ def test_a_job_shows_the_odds_of_each_number_that_could_go() -> None:
                             outcomes=[{"id": "won", "odds": [{"when": f"party:{ALL[0]}>=3", "odds": 3}, {"when": "always", "odds": 1}], "sets": {}},
                                       {"id": "lost", "odds": 1, "sets": {}}])
     assert "Odds: 1 or 2 going: won 50%, lost 50%; 3 going: won 75%, lost 25%." in play(Run(), [], sheets=[sheet])
+
+
+def test_a_stage_waits_for_what_it_needs_and_says_so() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    card = sheet["play"][0]
+    card.update(stages=2, inputs={}, work_hh=1, needs=[{"stage": 2, "until": "open_now"}])
+    sheet["states"].append({"id": "open_now", "kind": "flag", "about": ""})
+    run = Run()
+    table = Table([sheet], run)
+    run.stages[card["id"]] = 1
+    assert table.needs(card) and table.stops(card)
+    run.states["open_now"] = True
+    assert not table.needs(card)
 
 
 def test_odds_can_follow_the_story() -> None:
