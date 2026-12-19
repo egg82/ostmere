@@ -1,0 +1,60 @@
+IV-6, first half (the sign, the turn, the causeway's works, the oldest's case, Thompson at the stair, the oldest's question, the copying, the words, Watson's page). Each: the question, the proposed answer, what it touches.
+
+EVERY WAY o_oldest COMES UP, AND HOW IT ENDS. Visits are counted from wasps_mend (1), at two visits a day. "B44 free" is oldest_done with the turn and its quiet day over.
+How it goes                              | Comes up by            | Ends by                                  | Home            | At the watch    | Away five or twenty days
+found, burned at once                    | desk_found, visit 3    | left_down_there                          | words 4 or 5, asked 5 to 8, free 9 | the break brings them home: the same | the card waits; nothing is lost
+found, left or gone past                 | desk_found, visit 3    | the answer, or a day after the card      | free 9          | free 9          | left when they next look in
+never begun                              | oldest_asked, visit 9  | leave, or left a day after               | free 11         | free 11         | the three days of visits don't count while they're away
+begun and dropped (some presses, a wrong place) | oldest_asked, three days of visits after the last piece | the same          | free 10 or later | the same       | the same
+a press or a search sent for and never finished | oldest_asked, seven days of visits after the last piece | the same          | the same        | the same        | the same
+copied in part and dropped               | desk_found, visit 3    | two_books, two days of visits after the last mark or reading | one shelf: free 9 | the same | it waits; the two days are days they looked in
+copied, and the shelf left half done     | desk_found, visit 3    | two_books, the same                      | free 9          | the same        | the same; a player sitting at the desk is never counted as having stopped
+chosen and never started                 | desk_found, visit 3    | two_books, two days of visits after four_shelves | free 9  | free 9          | the same
+copied whole                             | desk_found, visit 3    | two_books, a day after the eighth mark   | free 14 or 15   | free 14         | a shelf waits half done and loses nothing
+changed to burn, any time before         | either                 | left_down_there                          | two or three visits after the break | the same | the same
+changed to copy after leaving            | either                 | two_books, as above; if it has played once, B44 is free when the copying pauses | free when they stop | the same | the same
+changed to leave part way                | either                 | two_books on the next visit (with nothing copied: at once) | next visit | next visit | next visit
+Played, all of them, by plays.sh in the scratch folder, but for a press sent and never finished, which `play` can't show. Every run ended except one with the bedesman hurt for good, and B44 needs them at home too.
+
+THE CASE, every place against every press's answer, checked by hand
+Place (card)                  | Seating plan: who sits beside it | Entry book: first entered | Day book: opened
+Counting hall (oldest_hall)   | a clerk    out   | before   stays | every day      stays
+Seal room (oldest_seals)      | nobody     stays | before   stays | once a season  out
+Standing orders (oldest_orders) | nobody   stays | after    out   | every day      stays
+Strongroom (oldest_strong)    | nobody     stays | before   stays | once a year    out
+Master's desk (oldest_desk)   | nobody     stays | before   stays | every day      stays
+Reads                         | 'No clerk sits there.': 4 left | 'Before the Essart.': 4 left | 'Every day.': 3 left
+None: five places. Plan and entries: seals, strongroom, desk. Plan and day book: orders, desk. Entries and day book: hall, desk. All three: the desk.
+
+WHERE THE STREETS' NUMBER LANDS: broken_n counts this one too. 1: no other was broken. 2: one was. 3 to 5: two or more before it, the version that says the words once for all of them.
+
+1. `shelves` is a scene of iv-3's, and one name can't be both, so the count is `shelves_n`. Proposed: yes; iv-7, v-4 and the close read it under that name.
+2. "After six visits" is three days looked in on (visited:oldest_named>=3), because `visited` counts days and not visits. Proposed: yes.
+3. Somebody who begins the case and drops it would never be asked. Proposed: asked as well, three days of visits after the last piece; seven if a press or a search is still out. Nobody's numbers.
+4. A press that comes in after oldest_asked still counts, and finding the desk then opens burn and copy on the same card. desk_found has a version. Proposed: yes.
+5. A shelf's second mark and its reading share a visit, so that a shelf is a day (the rulings' table), and nothing else does. Proposed: yes.
+6. One shelf is open at a time. A half-done one is finished before another is started. Proposed: yes; the card says so.
+7. The first half-day waits for a short scene, four_shelves, because the player has to see the carvings before picking by them. Proposed: yes.
+8. The words for the hundred are said at home the evening of the break where the player went from home, and on the next visit where they were at the watch. Proposed: yes.
+9. Watson's page is 'that evening' in the path. Here it's the visit after the break, so that the evening belongs to the words. Proposed: yes.
+10. "Five loads each way by the walk" is read as five loads a trip and five trips: 24 loads, one ward-stone, one lens or one of silver each. Proposed: yes. It touches iv-7's lamps.
+11. The deep stacks' six ward-stones aren't added to `ward_stones`, whose `about` says lifted anchors. Proposed: iv-7 reads deep_loads (the first six are ward-stones, then lenses, then silver).
+12. Keeping the Drift off the causeway: 600 stones or 12 cord, and a crew day, once a Drift for each stretch, an hour more a crossing for each sunk one, four soft stretches at most. Nobody's numbers. Proposed: starting sizes.
+13. The setting starts at all, since iv-1's crew has been paying for every stretch. Brush stretches count as soft, after iv-1's four stone ones. Proposed: yes.
+14. A stretch let go and paid for later in the Drift is laid again at the dearer price (900 stones or 48 cord), and the card shows both prices before the tap. Proposed: yes.
+15. Clerks can be walked home from the deep stacks as iv-2's were, with a count of their own (deep_in) and beds_gone in place of beds_full. Proposed: yes; the hall full of clerks (IV-6's second half) and the close add deep_in to clerks_in and water_in.
+16. The heron's, the fish's and the boy's scenes have a version without Thompson, William or Toby, and nobody waits for them. The ewer's has one without Watson. Proposed: yes.
+17. If the lessons have run to a finish, the boy's sheet saves nothing there. Proposed: yes, and nobody says so.
+18. Days sooner for Denis (4), hours for the strip (96), streets a Clear (1): nobody's numbers. Proposed: starting sizes.
+19. An answer is cheap to turn into burn, so the break's card says what isn't copied and will be gone (oldest_case_lost). Proposed: yes.
+
+OLDER RECORDS that stop being true at the turn (not edited)
+iv-5: r_old_oil_burn (r_old_oil_burn_clear takes over), r_fog_beds, r_watch_sacks_still, r_hearth_nights, and the card watch_fuel, all reading season=still, so they stop by themselves. season_iv5, scr_season_iv5, snd_fog_bell, snd_fog_wheels, still_fog_flats, lamps_blue and bells_still too. r_oil_* go on, without the fog.
+iv-5: r_sack_back starts (the loan), and row_strip opens where row_is=lifted.
+iv-4: r_still_lamps and r_line_lamps_still stop; r_line_lamps holds again. poles_cut's Still clause stops. iv-4's hearth wood stays iv-4's: it reads season=clear, so the watch's hearth has no rate in the Drift. Proposed: the second half writes one.
+iv-3: the r_need_*_still_* rates stop.
+iv-1: r_sink goes on under the ash for the stretches that are paid for, and r_ash_keep_stone is on top. A sunk stretch draws nothing, so r_sink counts sinking less sunk_n: it has to be told.
+iv-2: beds_full doesn't count deep_in, so clerks_home can send one more home than there are beds for. Proposed, at the tidy pass: it adds deep_in.
+iv-3, iv-4, iv-5: Kate's and the player's own cards for older cases don't list this one's presses and searches in `leaves_out`. This one lists theirs.
+iv-5: soft_words and kate_again can share a visit with the break. The words wait a visit for them.
+After read_ewer: iv-3's scribe day for a clerk's name (r_shelf_ewer takes its place).
