@@ -205,6 +205,7 @@ refusing costs more than asking from run 5, day 12
    Ruled (design session 28): yes.
 62. An offer that can be left stays on screen when its `when` stops holding (gap 18), so o_mine_2, open when the camp is given away, is still left a day later and o_mine_2=left is recorded.
    Proposed: its reply is silent with pair_at=camp, and the lesson and the rate read pair_at, so nothing comes of it. The real game takes the question off the screen.
+   Ruled (design session 29): yes.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.
