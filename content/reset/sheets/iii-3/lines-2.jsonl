@@ -46,7 +46,7 @@
 {"id": "drift_turn.2.v2", "in": "drift_turn", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "drift_turn.3", "in": "drift_turn", "seq": 3, "who": "mary", "when": "mary_is=town", "text": "Take the other end of this sheet, quick. It was nearly dry.", "from": "new"}
 {"id": "drift_turn.3.v2", "in": "drift_turn", "seq": 3, "who": "telling", "when": "always", "text": "There's a sheet out on the line, and it was nearly dry.", "from": "new"}
-{"id": "drift_turn.4", "in": "drift_turn", "seq": 4, "who": "ralph", "when": "ralph_is=town", "text": "It's going down the shaft. It goes along the floor of the low faces and pushes the gas out in front of it. That's good clean air down there this morning.", "from": "new"}
+{"id": "drift_turn.4", "in": "drift_turn", "seq": 4, "who": "ralph", "when": "ralph_is=town", "text": "The wind's going down the shaft. It runs along the floor of the low faces and pushes the gas out in front of it. That's good clean air down there this morning.", "from": "new"}
 {"id": "drift_turn.4.v2", "in": "drift_turn", "seq": 4, "who": "telling", "when": "always", "text": "The wind is going down the shaft as well, and it's blown the gas out of the low faces.", "from": "new"}
 {"id": "drift_turn.5", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=furnace & done:draught", "text": "You can let the furnace go out. The wind does the same job, and it doesn't eat charcoal.", "from": "new"}
 {"id": "drift_turn.5.v2", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=furnace", "text": "There's no need to finish that furnace. The low faces are open.", "from": "new"}
@@ -66,10 +66,10 @@
 {"id": "B30.2", "in": "B30", "seq": 2, "who": "telling", "when": "dog_is=door | dog_is=gone", "text": "The dog is lying in front of the low door. It gets up and lets you by, and then it lies down again.", "from": "new", "silent": true}
 {"id": "B30.3", "in": "B30", "seq": 3, "who": "telling", "when": "always", "text": "Over the door there's a row of small shapes like writing, cut into the stone. You push your sleeve up. It's the same row as the one on the inside of your wrist.", "from": "new"}
 {"id": "B30.4", "in": "B30", "seq": 4, "who": "telling", "when": "always", "text": "The door opens when you push it. You have to bend down to go in.", "from": "new"}
-{"id": "B30.5", "in": "B30", "seq": 5, "who": "telling", "when": "always", "text": "It's a small room, and your lamp lights all of it. There's a ledge just inside the door, with a cup standing on it and a slate leaning against the wall behind.", "from": "new"}
-{"id": "B30.6", "in": "B30", "seq": 6, "who": "telling", "when": "always", "text": "There's a cot. The boards have worn smooth along one side, and down at the foot there's a round hollow in them.", "from": "new"}
+{"id": "B30.5", "in": "B30", "seq": 5, "who": "telling", "when": "always", "text": "It's a small room, and your lamp lights all of it. A cup is standing on a ledge just inside the door. Behind it a slate is leaning against the wall.", "from": "new"}
+{"id": "B30.6", "in": "B30", "seq": 6, "who": "telling", "when": "always", "text": "Along the far side there's a cot. Its boards have worn smooth, and down at the foot there's a round hollow in them.", "from": "new"}
 {"id": "B30.7", "in": "B30", "seq": 7, "who": "telling", "when": "dog_is=dead", "text": "The hollow is as big as the stone you got from the dog, the one on the shelf over your bed.", "from": "new", "silent": true}
-{"id": "B30.7.2", "in": "B30", "seq": 8, "who": "telling", "when": "always", "text": "Under the cot, against the wall, there's a big squared stone.", "from": "new"}
+{"id": "B30.7.2", "in": "B30", "seq": 8, "who": "telling", "when": "always", "text": "Somebody has pushed a big squared stone in underneath, as far as it will go.", "from": "new"}
 {"id": "B30.8", "in": "B30", "seq": 9, "who": "telling", "when": "always", "text": "The wall above the cot is covered in small cuts. They're in groups of five, row after row, from the boards up to as high as you can reach.", "from": "new"}
 {"id": "B30.9", "in": "B30", "seq": 10, "who": "telling", "when": "always", "text": "The last group only has three.", "from": "new"}
 {"id": "B30.10", "in": "B30", "seq": 11, "who": "telling", "when": "always", "text": "There's a peg at the end of the cot, with nothing on it.", "from": "new"}
