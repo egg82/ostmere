@@ -354,3 +354,7 @@ Both old tables were spent, so the draw used a new list of English names in use 
 3. Edward's nephew's word. act-5 V-1 has William bring it ("brings Edward word of his nephew's household, alive") and the
    Cast needs say V-1 and V-5; act-5 V-2 and the Applied math have him carry the cord west in V-4 and bring the nephew's
    answer in V-5. (Possibly two returns, not stated.)
+**L101. The nineteen clerks on the road office's list, drawn (`cast/draw-clerks/`, seed 20261219, method of L78).**
+Surnames, as the Chequer wrote them, in this order: Myddleton, Tayler, Robson, Kent, Litster, Reede, Todd, Crawforth,
+Humble, Horsley, Marshall, Noble, Bullock, Wilkinson, Coltman, Stoute, Emerson, Grinwell, Burden. Mathew and Nixon were
+passed over by ear. The clerk at her desk isn't among them.
