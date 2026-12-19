@@ -85,38 +85,56 @@
    Ruled (design session 21): yes, as proposed.
 29. Lucy's order: a question gone past is settled a day after the news, and a cart sent then leaves one fewer in by the fifth night than the ruled sum.
    Proposed: her cart a day starts on the day of the news, whatever is on the screen. Then 672 gives the ruled 160, 64 and dry.
+   Ruled (design session 22): yes, as proposed.
 30. What the real game counts: each night's burn, each cart sent, taken or on the road, and when an order changed. Here nights_left and post_dry are worked out from days:news and the order as if it had stood from the first day.
    Proposed: keep. cart_gone and carts_gone stand for raids; the game with its raids would take carts at random, and change only which row a run falls in.
+   Ruled (design session 22): yes, as proposed.
 31. Away: the tool counts the calendar, so last_due and sold both wait for a visit that isn't a return, and a morning after it.
    Proposed: the real game stops fuel, carts and sale one night short, as ruled.
+   Ruled (design session 22): yes, as proposed. The card says that nothing at the post moves on its last night while the player is away.
 32. Martin's two shifts are to be the night the post's fire first fails, but after the news and the first cart, which come later.
    Proposed: they play the morning after the first cart, as the charcoal goes out. Nobody in them says "the first night".
+   Ruled (design session 22): yes, as proposed.
 33. The standing order is an editor's setting with no place in the format, so it sits in o_fetch's change: one, two, peat, stop, stop_late.
    Proposed: keep for the sheet. stop and stop_late are one button in the game; the first leaves one cart sent, the second two.
+   Ruled (design session 22): yes, as proposed.
 34. cart_back, buyer_day and humphrey_sleeps are new: the path gives nights three to five no scene.
    Proposed: keep. They add nobody and no fact but that the buyer is named before he comes.
+   Ruled (design session 22): yes, as proposed.
 35. An order the player stops after leaving o_fetch. Ruled: he dies only if the answer was keep.
    Proposed: Lucy calls them in (lucy_calls), as for her own.
+   Ruled (design session 22): yes, as proposed.
 36. Whether home held a cartload when he died. With the order stopped or on peat it did: five days of the home clamp's 120.
    Proposed: home_held says so for those two. With one cart a day and two taken the real game counts, and woodshed plays if it did.
+   Ruled (design session 22): yes, as proposed.
 37. Sacks: sixteen from three nights of fuel, eight from two, none from one (math: waiting a night costs eight). It takes the cart's days; here it is two cards.
    Proposed: keep.
+   Ruled (design session 22): yes, as proposed.
 38. hall_says comes the visit after the post is settled, which is often after this stretch's end, and so inside III-6.
    Proposed: keep the ruled `ends`; III-6's opening evening leaves room for hall_says.
+   Ruled (design session 22): yes, as proposed. III-6's first evening has hall_says first, then the kin.
 39. The tooth: the second visit waits a day, not one visit, to fill a night. It can be to come at the end, and after a death it waits two days.
    Proposed: tooth_found still plays in III-6 by its own `when`, and III-6's first evening reads seen:tooth_loose & !seen:tooth_found.
+   Ruled (design session 22): yes, as proposed.
 40. The burning and the ring. This path names them and doesn't place them, and the part of III-6 read here doesn't mention them.
    Proposed: III-6, on its first evening, before the kin. It also sends Marian back to the post, and gets Nicholas up where he is hurt.
+   Ruled (design session 22): yes: III-6, on its first evening, before the kin and by itself. Who stands where is read from told_now; the player's place at the ring is III-6's question.
 41. Other things of I-5 and I-6 read season=clear and can wake in this Clear: nag.402, the scenes herd, deer_prints, bed_covers, rime and night_frost, o_frost's rates, more_beds and warm_beds.
    Proposed: a pass of its own over Act I's Clear. Not looked into further.
+   Ruled (design session 22): yes. deer_over closes all of them: it becomes the flag for the first act's Clear, and the older sheets' pass does it on III-4's branch.
 42. Act III's daily lines that are wrong once the seam is held: chatter.1924, 1924.3, 1940, 2183, 2184, 2385 (the clamp and its charcoal), 1924.2, 2321, iii-1's return.iii1.3.11; people marian and nicholas at the post; scene peat_smoke_post; II-4's r_clamp_*, III-1's r_sack_*.
    Proposed: close them with ashwood_dead; nicholas_is closes his own. Lines elsewhere that only name him were not read for a dead Nicholas.
+   Ruled (design session 22): yes. ashwood_dead moves to II-4, so that the sheets between can read it; the same pass does it, and greps every line that names Nicholas.
 43. The post relit, and what it costs.
    Proposed: III-6, or wherever poles first run short. post_way=home says it is empty.
+   Ruled (design session 22): III-6.
 44. Home road: load_cart is the cart that goes for the sacks, so Lucy's line about the first cart is over that one.
    Proposed: keep; the path allows it.
+   Ruled (design session 22): yes, as proposed.
 45. The last night with the walkers there can still be sat by the player.
    Proposed: keep. It saves Marian's terms.
+   Ruled (design session 22): yes, as proposed.
+
 
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
