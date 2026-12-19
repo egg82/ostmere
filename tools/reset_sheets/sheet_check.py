@@ -141,6 +141,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         if beat["id"] not in said:
             yield f"beat {beat['id']} has no words"
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
+        yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
         for undone in beat.get("reopens", []):
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
             if undone["card"] not in names.by["stage"]:

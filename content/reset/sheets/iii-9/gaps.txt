@@ -1,0 +1,226 @@
+1. The far table can't be settled on the wedding morning and also be what o_table and the lamp wait for.
+   Proposed: left sets table_way=grown at once, without a word, so the second half goes on; Constance says it aloud at far_morning, the morning after lamp_hung.
+   Ruled (design session 27): yes.
+2. What breaking it up gives back: math has about 200 meals once, the path says the margin is about 150, and III-7 has the margin as six sacks of 48 (288) and the hoard as forty sacks.
+   Proposed: 200 always and 150 more with margin_here; the sacks in speech stay III-7's. The 288 needs squaring with the 150 by the math session.
+   Ruled (design session 27): 200, and III-7's 288 where the margin is here: the player has seen those sacks counted. The floor stays 150. A1a2 changes the numbers.
+3. Grown: the guard's pay is about a tenth of the pot, and III-7 already takes a tenth into the cellar (r_table_tenth, -28).
+   Proposed: the same tenth, now paid for a guard: 30 a day in place of 28 (r_grown_pay). What their margin grows by is null; 10 meals a day, worked out by nobody.
+   Ruled (design session 27): yes: 30, and 10 a day as a starting size.
+4. Davy is never dead or hurt at III-8's end in 374 random runs, only in town or at the post. Who has his side if he ever is?
+   Proposed: Edith, who can make it as funny. Denis puts the question.
+   Ruled (design session 27): yes.
+5. margin_here is false wherever the pot drew on the cellar (hoard_now=draw), because draw takes what is beyond Constance's count. A short draw wouldn't have taken it all.
+   Proposed: keep it simple, all gone. 317 of 374 random runs drew at some point.
+   Ruled (design session 27): yes.
+6. A player who never opens the dig, or stops halfway: bank_drops finishes it for both, two days after Anne's sign. Somebody who has just started is left two days to go on.
+   Proposed: yes. The dig's card goes once the bank is down.
+   Ruled (design session 27): yes.
+7. The quarry's crew without the Faithful: three to five hands, and no file says which.
+   Proposed: faithful_n is 5 if the player knelt at the ring, 4 if left, 3 if outside.
+   Ruled (design session 27): yes.
+8. Where Bridget is while the dig goes deeper isn't in the path, which gives near for closed and far for the quarry and for one opened again.
+   Proposed: far. Closed later, whatever it was, she comes back near. If she sits with Sorrel (teller_by) she still does.
+   Ruled (design session 27): yes, far.
+9. No number anywhere: the dig's 36 hand-hours a stage, the day for props before the deepest, what older_dig brings up (null; proposed 12 loads of tools a day), its 24 hand-hours, the far table's 2 people on the guard, 6 hand-hours to fit shoes, a quarter of the player's day for an evening.
+   Proposed: starting sizes.
+   Ruled (design session 27): yes, all of them starting sizes.
+10. The last race waits out the ridge, so one_long_leg comes the day after the turn at the earliest, however early they began.
+   Proposed: yes. Stopped after one or two races, only those sections are high, road_step stays unset and >one says an hour puts it right.
+   Ruled (design session 27): yes.
+11. race_on is fixed when Davy asks. If ordinary sections run out after the first race, the rest are at the heaps and race_on still says road.
+   Proposed: yes; road_step is still true, because the road they did lay has a step.
+   Ruled (design session 27): yes.
+12. first_race, cork_rolls and cart_out don't play between B36 and the ridge, and cart_out doesn't play on B36's visit, so nothing funny sits beside the bench.
+   Proposed: yes. On a slow run the cart is shown in the Clear, so no line of it may say it is the Drift's last day. Same for cart_goes, except where the dig was an accident, when it has the evening before the ridge.
+   Ruled (design session 27): yes.
+13. The widowers' table hasn't a hall on some runs, and whose bench is left after the hall fell isn't said.
+   Proposed: the bench was carried out and stands wherever the town eats. Only Robert's rocks; the player's has no short leg.
+   Ruled (design session 27): yes.
+14. Constance raising the floor, and arguing it down, one argument a season.
+   Proposed: no card here. Nothing in this stretch runs the reserve down; IV-1 makes the card, with steps of 25 meals.
+   Ruled (design session 27): yes.
+15. shoe_piles is r_pile_shoes' first payment. shoes_due is counted at the turn, so piles laid in this Clear aren't asked for shoes until the next.
+   Proposed: yes. The real game brings the card back each Clear, as iii-8's retie_runs.
+   Ruled (design session 27): yes.
+16. The price's step for the pair brought in during this Clear reads pair_out, set at the turn (r_price_split_clear). Brought in earlier, III-8's own step ends with the Drift.
+   Proposed: yes.
+   Ruled (design session 27): yes.
+17. Mining's second top where no camp of the town's came home (iii-8 gap 33): r_mine_top_late.
+   Proposed: as ruled there.
+   Ruled (design session 27): yes.
+18. The slowest road, from slow.py, with nothing laid in III-8:
+   near bank undone, Ralph at the sump, no channels known, along the posts: eight sections. As played the road is done on visit 8, because a road that is behind catches up a section a visit.
+   At one a night it is visit 17, seven visits past this half's last scene (10). Straight, or with the nets: seven sections, visit 15, five past. o_posts left: visit 17. All done but two: visit 5.
+   The second half's scenes (lamp, eel, wedding, toll) wait for none of it, so the fault is only what is left after the toll. Proposed: no scene. Let the road catch up a section a visit, as III-8's section_due has it, and lay the deep three beside whatever is left.
+   Ruled (design session 27): yes, and count it again once gap 25's change is in.
+19. Visits with nothing new on them: forge down (cracked), visit 4; nobody digs and everything left, visits 3 and 8; table_early with everything left, visit 8. One each time, never two running, until o_far_table is left.
+   Proposed: accept. The forge was whole or rebuilt in 371 of 374 random runs. The second half may open o_table as soon as o_far_table has any value, and then it fills visit 8.
+   Ruled (design session 27): accept, and o_table opens on o_far_table.
+20. With everything left, visits 9 to 13 have only cart_late in them until the second half is in.
+   Proposed: its scenes go there.
+   Ruled (design session 27): yes.
+21. This half ends on visit 10, or 9 with one crew, and 12 where the dig was an accident; the rulings' table has it by 9.
+   Proposed: let o_table open on o_far_table, not on far_settled, and the lamp after far_settled.
+   Ruled (design session 27): yes.
+22. The town's own stores being bigger than the far table's, and how often the player has counted Elizabeth's food, are the real game's. asker=john stands for twice or more.
+   Proposed: far_settled reads asker for her line; a blank takes the number.
+   Ruled (design session 27): yes.
+23. The stool's and the paces' real reason. No beat or card says anything, and nobody asks Bridget.
+   Proposed: the writers leave it out altogether.
+   Ruled (design session 27): yes, left out altogether.
+24. Older rates that stop being true here:
+   iii-7 r_table_tenth, r_table_meat and r_table_no_meat read far_table, which is true for good. They stop when table_way is set (grown has r_grown_pay instead).
+   iii-7 r_bowls_well is about a hoard that is gone under broken and reserve.
+   iii-8 r_price_split ends at the turn by itself. iii-8 r_teller_runs (near runs) is nothing to lose while bridget_at=far.
+   Proposed: the build stops them on table_way and bridget_at; no older sheet is edited.
+   Ruled (design session 27): yes.
+25. NEEDS A RULING. The ordinary road is nearly always finished in III-8: 364 of the 374 random runs kept at its end have no section left, and so has every road played here except the two with nothing laid.
+   So race_on=heaps is the usual version, and the race on the road, the hand's step and road_step are almost never met. The rulings have them as one of the act's best jokes.
+   Proposed: III-8 holds back the last three ordinary sections until crews_way is set (one line in section_due), for the three mornings. III-8's own road_end would then play here, after one_long_leg. No scene is added.
+   Ruled (design session 27): yes. III-8 stops three short until `last_three`, which o_crews sets. road_end moves here. A1a2 makes the change first.
+   Done. What it changed: first_race is nearly always on the road now; gap 18's and 19's visit numbers are the old ones, and gap 36 has the new.
+26. What the player has to have been told before the wedding: the gap Joan leaves in a song, which the path has her teaching since Act II. No sheet shows it; iii-7's o_toby_sing only has her counting them in.
+   Proposed: one chatter line of hers between visits 3 and 9, where they come in early and she makes them do it again. B writes it.
+   Ruled (design session 28): yes, and not left to a chatter line, which may never come up before the wedding: green_lamp opens on it, with Joan in its `who`, on every run. B may have a line of hers earlier as well.
+27. `ends` can hold at B37 itself where William had his bread at the wedding, so wasp_table would play in IV-1.
+   Proposed: add `& seen:wasp_table` to `ends`. I haven't changed it: the brief has `ends` as written.
+   Ruled (design session 28): yes. Done in `ends`.
+28. A full table is 300 meals (50 mouths at 6), taken when the pot goes on, so an answer costs nothing and can change until wedding_eel. The reserve holds 200 above its floor, or 200 and no floor.
+   Proposed: for that one night Constance goes below her floor, and tells them at breakfast who it leaves short, as her settled line has it.
+   Ruled (design session 28): yes. The meals leave the pot in wedding_eel's `takes`, which always leaves a day's food; r_feast_food says where they went.
+29. Picked full with table_way=reserve: whose food?
+   Proposed: the pot's. Only a question left is Constance's gift (feast_from).
+   Ruled (design session 28): yes.
+30. Who stands with Elizabeth where greens_way=stream: the path has her ask the player.
+   Proposed: she asks at what_they_bring, and it isn't a question on a card; the player stands.
+   Ruled (design session 28): yes.
+31. william_is=town by the wedding: nine days since william_west on slow or absent runs only. wedding.2 brings him in. Five days is the least before last_bread.
+   Proposed: yes, as rulings-0.
+   Ruled (design session 28): yes.
+32. The deep three go down at the end of one, two and three days of the Clear, the last after the wedding, as section_due catches up. Stone there is 1,125, a quarter laid twice, on either line of posts.
+   Proposed: yes. Where ordinary sections are still left three days into the Clear, they are laid beside them, and road_end doesn't play.
+   Ruled (design session 28): yes.
+33. The good shirt: from nine days after the turn, with the real count less one.
+   Proposed: yes. No run played at two visits a day meets it.
+   Ruled (design session 28): yes.
+34. The sixth thing has no card to build: the hearth, the lamps at the town end and the barley bed are there already, so it joins the list at the turn, last. Last never takes from anything.
+   Proposed: yes. Still isn't worked out here (fed_last is unset then); chain6.py has the needs, and Act IV runs it. With the second hold up it is whole.
+   Ruled (design session 28): yes.
+35. Numbers nobody gave: three hours after dark for the crew, half the wood for a banked hearth, x1.5 for the barley.
+   Proposed: starting sizes.
+   Ruled (design session 28): yes, starting sizes.
+36. The slowest road again, from slow.py (36 mixes, nothing laid in III-8): every one ends on visit 16 or 17, and no run has more than one visit with no scene. At a strict night a section the worst would be done by visit 21, five after the act's last scene.
+   Proposed: no scene. Gap 18's ruling stands: the road catches up a section a visit.
+   Ruled (design session 28): yes.
+37. The wedding's day empties the post for an evening. Nothing says who keeps its fire.
+   Proposed: nobody asks; a cold night there is the real game's, and no line mentions it.
+   Ruled (design session 28): yes: no line mentions it.
+38. Visits with three scenes: the first visit where III-8 still owes first_section or no_notch beside twelfth_sheet, and two more with nothing laid and one crew. They are III-8's scenes, and no scene of mine can wait less.
+   Proposed: accept.
+   Ruled (design session 28): accept.
+39. Longer than sixteen: 17 where Marian reads her tally (she comes the visit after B37, and William the next), 17 with everything left, 18 with both. With everything left one visit, 11, has nothing, because green_lamp waits a day for o_table.
+   Proposed: accept, rather than three scenes on one visit.
+   Ruled (design session 28): accept: B gives visit 11 of that run something to hear.
+40. iii-8's o_posts can still be changed after the deep channel is begun where only two ordinary sections were wanted (laid_here<3).
+   Proposed: harmless: the new line asks one more section, and B37 waits for it.
+   Ruled (design session 28): iii-8's o_posts now closes with the ordinary road as well (until laid_here<3 & !road_done), on reset-iii8.
+41. Older rates that stop being true: iii-8 r_fifth_need's order and fed_trade, iii-6's fed_* and pushed, and iii-7's, are worked out without the sixth thing. With sixth_at=first, pushed_3 says what gets less.
+   Proposed: the build runs chain6.py's sum for the whole list. iii-8 r_price_split: gap 16.
+   Ruled (design session 28): yes.
+42. Constance hurt: iii-7's fever does, and she was on her feet again in all 374 random runs kept at III-8's end. The far table and so the wedding waited for her to be on her feet.
+   Proposed: far_asked, cellar_count, far_settled and far_morning play with her hurt, and she says it from where she is lying.
+   Ruled (design session 28): yes. far_morning has her stand up; hurt, she says it from her bed, and the settled words hold.
+43. 367 of 400 random players finish. 26 never reach III-9. Of the seven stopped inside it, four stop at B37 with a section of the road never laid, which is the reader's player who leaves one card for good.
+   Proposed: accept. In the real game the road goes on by itself.
+   Ruled (design session 28): yes.
+44. NEEDS A RULING. kates_sack can play on B36's own visit, straight after it (plays sack_late, visit 5): its `when` has !seen:B36, which still holds as that visit opens. Gap 12 keeps the cart off that visit for the same reason.
+   Proposed: in kates_sack's `when`, the first bracket reads `(seen:first_race | seen:cork_rolls) & !seen:B36 & !done:dig & !seen:bank_drops`. The sack then waits for the bench. Not changed here.
+   Ruled (design session 28): yes. Done.
+45. Where Sorrel is at road_end. The path has them never going past the line of pale stones, and B37 is where that is seen.
+   Proposed: Sorrel waits back where the pale stones stop, with a lamp, and nobody remarks on it. Written so. iii-8's first_section has them walk out onto the first section, which is past the row.
+   Ruled (design session 28): yes, and iii-8's first_section is mended to match, on reset-iii8.
+46. cork_rolls needs Edith for a run with no Davy at home, and its `who` left her out, though its `serves` names her.
+   Proposed: she is in `who`. Done.
+   Ruled (design session 28): yes.
+47. Nobody says the two crews' hour a day in one_long_leg when Anne speaks last, because her settled line ends the scene.
+   Proposed: a screen note says it (screen.iii9.even). Done.
+   Ruled (design session 28): yes.
+48. NEEDS A RULING. far_settled, broken: Ulric's settled line needs the town's own stores to be the bigger, and no state says so (gap 22). It plays on every broken table, after Lucy reads the town's stores out.
+   Proposed: keep it for the sheet. The real game drops far_settled.4 and .5, and the last sentence of .3, where the town's stores are the smaller.
+   Ruled (design session 29): yes. Everything in the town's stores is counted, roots and barley and meat, in meals.
+49. NEEDS A RULING. Breaking the table up gives back about 200 meals, and the cellar the player counts has thirty-four sacks, 1,632 meals at III-7's 48 a sack. The card says 200 and the scenes say thirty-four sacks.
+   Proposed: the math session squares them; the card's number is a blank and follows `gives`. The scenes keep III-7's sacks.
+   Ruled (design session 29): the sacks win, because the player has counted them: thirty-four of 48 meals, 1,632, in o_far_table's `gives`, r_hoard_back and r_reserve_kept. The math's 200 goes. It comes once, and the reserve holds the same food.
+50. What a long run is counted from at the wedding. `days:` needs a scene, so `days:start` is an error in the check.
+   Proposed: the first scene of the game, `days:K1>=114`. Done in wedding.39 and .40, and in the beat's `serves`.
+   Ruled (design session 29): yes.
+51. Ulric hurt: with ulric_is=hurt set by hand, far_asked never plays and the wedding never comes. No random player met it, and Constance had the same fault (gap 42).
+   Proposed: far_asked plays with him hurt, as it does with her. I haven't changed it: the beat isn't mine.
+   Ruled (design session 29): no change. No sheet ever sets ulric_is to hurt, and one that does must look here.
+
+52. NEEDS A RULING. card_sixth_first doesn't say which older thing would get less. pushed_3 is only worked out with sixth_at=first, and by then that answer is off the card. iii-8 wrote the sums into the card's own conditions.
+   Proposed: do the same here, from pushed_3's thirteen rules with sixth_can in place of sixth_at=first. Until then it says that the rest of the list shares what's left.
+   Ruled (design session 29): yes, as one state worked out by those rules with sixth_can, which the card's blank reads. The conditions don't go on the card. The stretch's structure editor does it.
+
+THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
+hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
+forge > pans > hearth (forge) | lWc Wcl Wlc WWc ; nothing nothing nothing nothing | Wlc WWl WWl WWW ; nothing nothing nothing nothing
+hearth > forge > pans (forge) | Wlc WlW WWc WWl ; pans forge pans pans | Wlc WWc WWl WWW ; pans pans pans nothing
+wall > floor > pans > hearth (wall) | WWWl WWWW WWWW WWWW ; nothing nothing nothing nothing | WWWl WWWW WWWW WWWW ; nothing nothing nothing nothing
+hearth > wall > floor > pans (wall) | WWWl WWWW WWWW WWWW ; pans nothing nothing nothing | WWWc WWWW WWWW WWWW ; pans nothing nothing nothing
+forge > wall > floor > pans > hearth (forge_wall) | lWWcc Wlccc WWlcc WWWcc ; nothing nothing nothing nothing | WWccc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+hearth > forge > wall > floor > pans (forge_wall) | Wllcc WlWWc WWclc WWWcc ; floor forge wall floor | Wllcc WWccc WWWcc WWWlc ; wall floor pans pans
+wall > forge > floor > pans > hearth (wall_forge) | WlWcc WlWlc WWlcc WWWcc ; nothing nothing nothing nothing | WWccc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+hearth > wall > forge > floor > pans (wall_forge) | WWcWl WWlWc WWlWl WWWcc ; forge pans forge floor | WWcWc WWllc WWWcc WWWlc ; forge floor pans pans
+forge* > wall* > floor > pans > hearth (forge_wall_low) | llWcc llWWc llWWl llWWW ; nothing nothing nothing nothing | llWlc llWWl llWWl llWWW ; nothing nothing nothing nothing
+hearth > forge* > wall* > floor > pans (forge_wall_low) | Wllcc WllWc WllWl WllWW ; floor pans pans nothing | Wllcc WllWc WllWl WllWW ; pans pans pans nothing
+post > forge* > wall > floor > pans > hearth (post_forge) | WcWlcc Wlclcc WlWccc WlWWcc ; nothing nothing nothing nothing | llcccc WcWccc WcWlcc Wllccc ; nothing nothing nothing nothing
+hearth > post > forge* > wall > floor > pans (post_forge) | WWcclc WWcWWc WWlccc WWllcc ; wall forge wall floor | Wcllcc WlcWcc Wllccc WWcccc ; post post floor wall
+forge > post > wall > floor > pans > hearth (forge_post) | llclcc Wclccc Wlcccc Wllccc ; nothing nothing nothing nothing | WcWccc WcWWcc Wllccc WlWccc ; nothing nothing nothing nothing
+hearth > forge > post > wall > floor > pans (forge_post) | Wlclcc Wlllcc WWcclc WWcWcc ; floor forge post post | Wlclcc WWcccc WWcWcc WWcWlc ; wall floor post post
+forge* > post* > wall > floor > pans > hearth (forge_post_low) | llclcc llWWcc llWWcl llWWlc ; nothing nothing nothing nothing | llcccc llWlcc llWWcc llWWlc ; nothing nothing nothing nothing
+hearth > forge* > post* > wall > floor > pans (forge_post_low) | Wlclcc Wlllcc WllWlc WllWWc ; floor floor floor pans | Wlclcc WlcWlc Wllccc WllWcc ; post post floor pans
+gallery > watch > roadlamps (gallery) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWl WWW WWW WWW ; nothing nothing nothing nothing
+roadlamps > gallery > watch (gallery) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWl WWW WWW WWW ; watch nothing nothing nothing
+gallery > yard > reading > watch > roadlamps (gallery_yard) | WWclc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing | WlWcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+roadlamps > gallery > yard > reading > watch (gallery_yard) | WWlcc WWWlc WWWll WWWWc ; watch reading reading watch | WWcWc WWlWc WWWcc WWWWc ; yard yard watch watch
+yard > gallery > reading > watch > roadlamps (yard_gallery) | WWclc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing | Wllcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+roadlamps > yard > gallery > reading > watch (yard_gallery) | WWlcl WWWlc WWWll WWWWc ; gallery reading reading watch | WWccc WWllc WWWcc WWWWc ; reading reading watch watch
+gallery* > yard* > reading > watch > roadlamps (gallery_yard_low) | llWcc llWWl llWWW llWWW ; nothing nothing nothing nothing | llWWc llWWW llWWW llWWW ; nothing nothing nothing nothing
+roadlamps > gallery* > yard* > reading > watch (gallery_yard_low) | Wlllc WllWl WllWW WllWW ; reading watch nothing nothing | Wlllc WllWW WllWW WllWW ; watch nothing nothing nothing
+beds > bed > barley (beds) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+barley > beds > bed (beds) | WWc WWW WWW WWW ; bed nothing nothing nothing | Wll WWl WWW WWW ; beds bed nothing nothing
+beds > greens > small > bed > barley (beds_greens) | WWlcc WWWlc WWWWc WWWWc ; nothing nothing nothing nothing | Wllcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+barley > beds > greens > small > bed (beds_greens) | WWccc WWlcc WWWcc WWWlc ; small bed bed bed | Wlllc WWllc WWWlc WWWWc ; beds small bed bed
+greens > beds > small > bed > barley (greens_beds) | WWlcc WWWlc WWWWc WWWWc ; nothing nothing nothing nothing | WlWcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+barley > greens > beds > small > bed (greens_beds) | WWccc WWlcc WWWcc WWWlc ; small bed bed bed | WWcWc WWlWc WWWlc WWWWc ; beds beds bed bed
+beds* > greens* > small > bed > barley (beds_greens_low) | llWlc llWWc llWWl llWWW ; nothing nothing nothing nothing | llWlc llWWl llWWW llWWW ; nothing nothing nothing nothing
+barley > beds* > greens* > small > bed (beds_greens_low) | Wlclc Wlllc WllWc WllWW ; bed bed bed nothing | Wlllc WllWl WllWW WllWW ; bed bed nothing nothing
+
+53. Daily talk on the wedding's days. The ruling says none, but chatter from III-5 to III-7 that names no season still plays then. Done here: a state, wedding_quiet, hushes from lamp_hung until the toll, and on last_bread's visit. While it holds, coming home says only what is waiting. Touches: states.
+   Ruled (design session 30): yes. return.iii9.1.v2 could never play, so it goes.
+54. The dig and older_dig: what comes up, and how o_haul bends it (u5, u6).
+   Proposed: two loads a stage from `dig`, one by o_haul (a third of each where it is open) and one of broken stone that nobody keeps; twelve loads of tools a day from older_dig, six by o_haul and six plain tools.
+   Ruled (design session 31): yes.
+55. The path has taking the far table's store over cheaper where Constance's count was on the hall wall (u8).
+   Proposed: no. The wall has the figure she let people see, and what the taking over costs is finding out the other one.
+   Ruled (design session 31): yes.
+56. How the player gives a race morning's jobs out twice (u13).
+   Proposed: the crew's card shows two rows, one a side, and each is filled as any crew is. The build's.
+   Ruled (design session 31): yes.
+57. The Drift's works, if it is kept going to its tenth day (u14).
+   Proposed: charged again on that day, as the Clear's second week is. Only the real game counts days.
+   Ruled (design session 31): yes.
+58. Where Giles is at cellar_count and far_asked: iii-8 has him at the camp every night (r4).
+   Proposed: he comes by on his way out to it, with his coat on and his lamp lit. far_asked is at supper, before he goes.
+   Ruled (design session 31): yes.
+59. Lewis with lewis_at=mine is below ground by day, and cart_goes, cart_late and toll have him up (r7).
+   Proposed: he comes up for those three scenes, and the build puts him there.
+   Ruled (design session 31): yes.
+60. The gut, for IV-1 (u11). The next trade run home after gut_ordered brings gut in place of its goods and sets strings_now=full (r_strings_run).
+   Proposed: where no run of this stretch is left to come home, IV-1's price_run does it. `play` sends no second run, so in `play` it is always IV-1's.
+   Ruled (design session 31): yes.
+61. With real jobs a speaker can be away each time, so first_race, cork_rolls or one_long_leg could still be waiting when B37 sets city_open. And one_long_leg could follow only two mornings' racing, where the ridge came the day after first_race.
+   Proposed: the three stop at city_open, and so does race_morning; cart_out, cellar_count and cart_goes no longer wait for them then. one_long_leg waits one more day where the ridge took a morning, so it's always three, as the card says.
+   Ruled (design session 33): yes. Done in the last read.

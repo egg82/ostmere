@@ -191,13 +191,17 @@ class Table(Page):
                     self.run.states[state["id"]] = self.take(state["nightly"]["stones"]) < state["nightly"]["stones"]
 
     def lands(self, beat: Record) -> bool:
-        if beat["id"] in self.run.seen or not holds(beat["when"], self.run):
+        if beat["id"] in self.run.seen or not holds(beat["when"], self.run) or self.out() & set(beat.get("waits_for", [])):
             return False
         kind, _, card = beat["lands"].partition(":")
         if kind == "card":
             name, _, stage = card.partition("@")
             return bool(self.run.stages.get(name, 0) >= int(stage or self.run.full.get(name) or 1))
         return kind == "visit" or self.morning()
+
+    def out(self) -> set[str]:
+        """Everybody who was sent on a job that isn't finished."""
+        return {p for c in self.cards() if self.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in self.run.sent.get(c["id"], [])}
 
     def scenes(self) -> None:
         """Every scene a card brought, and the first few that were waiting. A scene opened by another waits a visit (GA1)."""
