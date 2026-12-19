@@ -113,7 +113,7 @@
 {"id": "his_morning.7", "in": "his_morning", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel gets up and comes back with a cup of water. They hold it for him while he drinks.", "from": "new"}
 {"id": "his_morning.8", "in": "his_morning", "seq": 8, "who": "ambrose", "when": "always", "text": "Thank you. Where had I got to?", "from": "new"}
 {"id": "his_morning.9", "in": "his_morning", "seq": 9, "who": "sorrel", "when": "always", "text": "Your wife.", "from": "new"}
-{"id": "his_morning.10", "in": "his_morning", "seq": 10, "who": "telling", "when": "always", "text": "That night, Catherine stops you on your way past.", "from": "new"}
+{"id": "his_morning.10", "in": "his_morning", "seq": 10, "who": "telling", "when": "always", "text": "Later on, Catherine stops you on your way past.", "from": "new"}
 {"id": "his_morning.11", "in": "his_morning", "seq": 11, "who": "catherine", "when": "always", "text": "Was it you who asked Ambrose to sit with Sorrel in the mornings? Did he look pleased?", "from": "path"}
 {"id": "one_more.1", "in": "one_more", "seq": 1, "who": "telling", "when": "ease_way=hands", "text": "Ambrose is back at the end of the widowers' bench this evening, in two coats. It's the same cough, but he gets his breath back sooner since you put your hand to him.", "from": "new"}
 {"id": "one_more.1.v2", "in": "one_more", "seq": 1, "who": "telling", "when": "always", "text": "Ambrose is back at the end of the widowers' bench this evening, in two coats, with the stone you warmed under the top one.", "from": "new"}
@@ -181,7 +181,8 @@
 {"id": "last_sat.3", "in": "last_sat", "seq": 19, "who": "telling", "when": "teller_by=ambrose", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}, "silent": true}
 {"id": "last_town.1", "in": "last_town", "seq": 1, "who": "telling", "when": "hall_down", "text": "It's late. There's a gap in the blankets round Ambrose's bed, and somebody's turned the lamp down behind them.", "from": "new"}
 {"id": "last_town.1.v2", "in": "last_town", "seq": 1, "who": "telling", "when": "always", "text": "It's late. The door to Ambrose's end of the hall has been left open a little, and somebody's turned the lamp down behind it.", "from": "new"}
-{"id": "last_town.4", "in": "last_town", "seq": 2, "who": "telling", "when": "ulric_is=town & oliver_is=town", "text": "Ulric and Oliver are sitting up with him, and Sorrel's in the seat he gave them.", "from": "new"}
+{"id": "last_town.4", "in": "last_town", "seq": 2, "who": "telling", "when": "o_sit_up=left", "text": "Sorrel's in there as well, in the seat he gave them.", "from": "new"}
+{"id": "last_town.4.v5", "in": "last_town", "seq": 2, "who": "telling", "when": "ulric_is=town & oliver_is=town", "text": "Ulric and Oliver are sitting up with him, and Sorrel's in the seat he gave them.", "from": "new"}
 {"id": "last_town.4.v2", "in": "last_town", "seq": 2, "who": "telling", "when": "ulric_is=town", "text": "Ulric's sitting up with him, and Sorrel's in the seat he gave them.", "from": "new"}
 {"id": "last_town.4.v3", "in": "last_town", "seq": 2, "who": "telling", "when": "oliver_is=town", "text": "Oliver's sitting up with him, and Sorrel's in the seat he gave them.", "from": "new"}
 {"id": "last_town.4.v4", "in": "last_town", "seq": 2, "who": "telling", "when": "always", "text": "Two of the carters are sitting up with him, and Sorrel's in the seat he gave them.", "from": "new"}
