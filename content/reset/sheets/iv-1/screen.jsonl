@@ -1,0 +1,3 @@
+{"id": "scr_sink", "when": "relay_way & sinking>=1", "lines": ["screen.iv1.sink"], "why": "r_sink: the quarry's new draw, which no scene gives as a number"}
+{"id": "snd_bells", "when": "seen:road_morning & !days:road_morning>=2 | done:city_walk & !done:city_day & sent:city_walk=player", "sound": "missing: two bells a long way off, out of time with each other; near and loud when the player is in the city", "why": "road_morning and far_shore. At home only when nobody's hammering"}
+{"id": "snd_stamp", "when": "stage:city_day>=1 & !done:city_day & sent:city_walk=player", "sound": "missing: a soft thump of a stamp on a pad of paper, always at one speed", "why": "road_office. It's heard before she's seen"}
