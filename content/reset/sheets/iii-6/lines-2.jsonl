@@ -130,8 +130,8 @@
 {"id": "counted.10", "in": "counted", "seq": 10, "who": "telling", "when": "always", "text": "Thomasina holds her fingers up, and Lucy counts along them. Then Catherine does. They get two different months, and they start again from the thumb.", "from": "new"}
 {"id": "winifred_up.1", "in": "winifred_up", "seq": 1, "who": "telling", "when": "always", "text": "Winifred's up. She's coming along between the benches in her stockings, with a bowl in each hand.", "from": "new"}
 {"id": "winifred_up.2", "in": "winifred_up", "seq": 2, "who": "winifred", "when": "always", "text": "Has Kate eaten? She won't have, she'll have been reading. These are for her.", "from": "new"}
-{"id": "winifred_up.3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=hands", "text": "I heard you cough in the night, twice. Sit down, and I'll listen to your chest.", "from": "new"}
-{"id": "winifred_up.3.v2", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=salve", "text": "That salve's all on the blanket, I've just folded it. Sit down, and I'll look at you.", "from": "new"}
+{"id": "winifred_up.3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=hands", "text": "You've got your colour back. Sit down, before you lose it again.", "from": "new"}
+{"id": "winifred_up.3.v2", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=salve", "text": "There's some of that salve left for you. Sit down, and I'll get it.", "from": "new"}
 {"id": "winifred_up.3.v3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "always", "text": "Did you sleep lying down? All night? And who said you could carry two bowls? Sit down with one of them.", "from": "new"}
 {"id": "winifred_up.4", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=hands", "text": "You gave up a whole day for me. I hope somebody did your work for you.", "from": "new"}
 {"id": "winifred_up.4.v2", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=salve", "text": "I've had all that fat rubbed into me, and there are lamps that want it.", "from": "new"}
