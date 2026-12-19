@@ -178,6 +178,7 @@ GAPS, second half
 28. The cough lasts six days, three more with the beds short and three more unless the sick moved out. No source has a number. Proposed: yes, as starting sizes.
 29. fill_in's price is one of three, and a road can have more mixes of lamps than that. Proposed: the real game counts the cairns.
 30. A player on a push that reaches the foot comes home on the same visit as from the rise; r_foot_day has the day. Proposed: yes, since a mark with nothing in it is worse.
+31. A player who lives at the watch before the second push is never at the board. Proposed: push_cart fetches them home two days looked in on after the first coat, as thaw_cart did.
 FORMAT: a party can't say that two people won't go together. Marian's terms bar the player by the answer instead. The smallest change: `leaves_out` read again for each person as the others are picked.
 FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs` holds the last stage instead.
 
