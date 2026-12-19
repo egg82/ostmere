@@ -35,6 +35,7 @@ def play(run: Run, order: list[str], away: int = 0, sheets: list[Sheet] = SHEETS
 
 PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a beat that isn't there": (lambda s: s["beats"][1].update(when="seen:K99"), "no seen called 'K99'"),
+    "waiting for a scene a card brings": (lambda s: s["beats"][1].update(when="!waits:K1"), "no waits called 'K1'"),
     "a value no choice has": (lambda s: s["people"][1].update(when="o_stay=roof"), "never 'roof'"),
     "a broken condition": (lambda s: s["scene"][1].update(when="(seen:K1"), "don't match"),
     "a rule that reads nothing": (lambda s: s["states"][8]["rule"][0].update(when="gone"), "no state called 'gone'"),

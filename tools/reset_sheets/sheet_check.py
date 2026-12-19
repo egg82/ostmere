@@ -24,7 +24,8 @@ class Names:
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
-        for kind, ids in (("seen", beats), ("waits", beats), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
+        waiting = {b["id"] for b in sheet["beats"] if not b["lands"].startswith("card:")}
+        for kind, ids in (("seen", beats), ("waits", waiting), ("open", offers), ("stage", cards), ("done", cards), ("sent", cards), ("party", cards),
                           ("days", beats | offers | cards), ("visited", beats | offers | cards | {"start"})):
             self.by[kind] |= ids
         self.plays |= beats | {f"built:{c}" for c in cards}
