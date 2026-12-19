@@ -34,3 +34,5 @@
 {"id": "quiet_way", "kind": "choice", "values": ["cord", "davy", "humphrey", "moths", "broom", "none"], "about": "What is being done for Nicholas at the clamp now. none: nothing, whether he was told no or told nothing.", "read_later": ["iii-5"]}
 {"id": "quiet_on", "kind": "flag", "rule": [{"when": "season=drift & days:drift_turn>=2 & quiet_way!=moths & !seen:quiet_last", "value": true}], "about": "The post is so quiet that nobody there can hear raiders.", "read_later": []}
 {"id": "act3_empty", "kind": "flag", "about": "The act's one scene of an empty pot has played.", "read_later": ["iii-5", "iii-6", "iii-7", "iii-8", "iii-9"]}
+{"id": "lists_on", "kind": "flag", "about": "From here a working's card has a list of what it feeds, and III-5's rates say what each thing gets. III-5 sets it.", "read_later": ["iii-5"]}
+{"id": "ashwood_dead", "kind": "flag", "about": "The seam under the Ashwood has gone cold, so no working can draw on it. III-5 sets it.", "read_later": ["iii-5"]}

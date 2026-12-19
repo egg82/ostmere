@@ -15,3 +15,4 @@
 {"id": "deer_way", "kind": "choice", "values": ["hunt", "leave"], "about": "What is being done about the deer now."}
 {"id": "herd_left", "kind": "choice", "values": ["all", "some", "none"], "rule": [{"when": "done:hunt_deer", "value": "none"}, {"when": "stage:hunt_deer>=1", "value": "some"}, {"when": "always", "value": "all"}], "about": "How much of the herd of six is left. It is counted when the Clear ends. The next Clear's first beat brings back twice what was left, twelve at most, and none if none was left.", "read_later": ["ii-6"]}
 {"id": "working_on", "kind": "flag", "about": "The player has warmed the beds by hand. I-6 sets it, and from then on there is no other frost cure to change to.", "read_later": ["i-6"]}
+{"id": "deer_over", "kind": "flag", "about": "The first act's deer are closed, so that they don't wake in Act III's Clear. III-4's frost sets it as it turns the season.", "read_later": ["iii-4"]}
