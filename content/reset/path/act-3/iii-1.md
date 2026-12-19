@@ -103,8 +103,8 @@
     with him tonight so he stays in that bed, and it's you." (If he has been sent before, she says "not again yet";
     GB11.) If Davy can't go, Oliver turns up at
     the cage with his coat on, or Baldwin does, with his question (GA4).
-    *If the walk itself isn't begun* for a week of visits, John says: "There are footprints going into that gallery past
-    the second lamp, and none coming out. I'd like to know why before they fade." (GA3).
+    *If the walk itself isn't begun* for a week of visits, John says: "There are footprints going into another gallery
+    down there, and none coming out. I'd like to know why before they fade." (GA3).
     When the keepers turn on the companions, the player picks:
     *stand between them* (take the lamp to the front; the keepers step round the player; the party backs out behind; John
     is hurt, the second walker comes out whole, the far gallery stays unseen) or *push for the far gallery* (odds shown;
@@ -115,11 +115,11 @@
     However long it took and whatever was chosen, if it waited past a visit John says, "You took your time deciding." (GA4).
     *If three went* (a Party board), nothing happens to the third walker on either answer. The hurts below are the second
     walker's, and the card says so before the push. On a push the third carries the lamp out ahead of the hurt, with no days
-    off and no mark on the board, and at the lift head they say what they saw. Davy: "I had the lamp, so I saw all of it!
+    off and no mark on the board, and at the lift head they say what they saw. Davy: "I was right behind them, so I saw all of it!
     One of them's got a slate, and every time it knocked somebody down it stopped and scratched a line on it. Send me again
     and I'll count the lines!" Oliver: "One of them carries a slate, and it's for keeping count of people. It put John down,
     and scratched a mark for him, and then it looked round for the next." Baldwin: "I'll cut today's notch deep. One of the
-    keepers was cutting marks too, on a slate, one for each time it struck somebody. I held the lamp and watched it."
+    keepers was cutting marks too, on a slate, one for each time it struck somebody. I was right behind, and I watched it."
     *If the player is the second walker* and pushes, John pays for it: he is alone behind them, his shoulder tears worse, and he
     is off his feet two days longer, which the card says before the push. Davy, at the lift head when they come up: "I was
     standing right here with my boots on! You could have sent me, and you went yourself." If a Party board took him as
