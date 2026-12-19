@@ -112,3 +112,13 @@
    Ruled (design session 22): yes. deep_load is now a setting on the deep cards, which `play` leaves at ruddle, so a check still finds these two unmet; that is expected.
 38. Martin's nag about the bar's iron (nag.2602) is only for a bar stopped while the wind is still to come. Otherwise his own iron is in within two days.
    Proposed: keep.
+39. A walk the player sends on the visit Lewis would have gone turns lewis_goes false before lewis_red plays. It needs three days away first, when one scene plays and crusts takes it.
+   Proposed: the walk wins, and its own ruddle comes home.
+   Ruled (design session 24): yes.
+40. deep_down is one person, and days:walk_again starts again with every later walk, hurt or whole.
+   Proposed: the later of two torn arms is the one shown. again_hurt says whether the latest walk hurt anybody. The real game binds each person's arm for two days from the walk that tore it.
+   Ruled (design session 24): yes.
+41. The two days Martin's iron waits are counted from the stop, by nails, which plays on the next visit. nails plays once, so a bar stopped again after a change counts from its own question.
+   Proposed: the real game counts each stop.
+42. Moving the working costs the stone alone. A moved anchor is cut again and not fitted at the forge, and the card already gives the price.
+   Ruled (design session 24): yes.

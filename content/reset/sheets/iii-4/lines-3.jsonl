@@ -1,10 +1,10 @@
 {"id": "frost.1", "in": "frost", "seq": 1, "who": "telling", "when": "always", "text": "The wind has stopped, and so has the ash. Everything in the yard has a white edge on it, right down to the handle of the broom.", "from": "new"}
 {"id": "frost.2", "in": "frost", "seq": 2, "who": "alice", "when": "alice_is=town", "text": "Well, it's got on and frozen. Go back in and put something on your feet.", "from": "new"}
-{"id": "frost.2.v2", "in": "frost", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new"}
+{"id": "frost.2.v2", "in": "frost", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "frost.3", "in": "frost", "seq": 3, "who": "thompson", "when": "thompson_is=town", "text": "The wind dropped two hours before it was light. The frost took one.", "from": "new"}
-{"id": "frost.3.v2", "in": "frost", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new"}
+{"id": "frost.3.v2", "in": "frost", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "frost.4", "in": "frost", "seq": 4, "who": "richard", "when": "richard_is=town", "text": "Will a ladder stand on this?", "from": "new"}
-{"id": "frost.4.v2", "in": "frost", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new"}
+{"id": "frost.4.v2", "in": "frost", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "frost.5", "in": "frost", "seq": 5, "who": "lucy", "when": "always", "text": "Get the brooms out while it's dry. We can have the ash off this whole yard before dinner.", "from": "new"}
 {"id": "pot_bare.1", "in": "pot_bare", "seq": 1, "who": "telling", "when": "always", "text": "The bowls have been put out for supper in a row, and every one of them is upside down. You pick yours up to turn it over.", "from": "new"}
 {"id": "pot_bare.2", "in": "pot_bare", "seq": 2, "who": "mary", "when": "always", "text": "Would you leave those bowls as they are? They stay upside down until there's enough in the pot for everyone.", "from": "path"}
@@ -16,7 +16,7 @@
 {"id": "bowls_up.1", "in": "bowls_up", "seq": 1, "who": "telling", "when": "always", "text": "There's enough in the pot for everybody tonight. Lucy goes to the first bowl in the row and turns it the right way up.", "from": "new"}
 {"id": "bowls_up.2", "in": "bowls_up", "seq": 2, "who": "lucy", "when": "always", "text": "Start from this end, and pass them along.", "from": "new"}
 {"id": "bowls_up.3", "in": "bowls_up", "seq": 3, "who": "mary", "when": "mary_is=town", "text": "It's barley and not much else, but there's plenty of it.", "from": "new"}
-{"id": "bowls_up.3.v2", "in": "bowls_up", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new"}
+{"id": "bowls_up.3.v2", "in": "bowls_up", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "goal.iii4.1", "in": "goal", "seq": 1, "who": "telling", "when": "no_meal", "text": "The pot's empty. Get food in before anything else.", "from": "new"}
 {"id": "goal.iii4.1.v2", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=hurt", "text": "You're off your feet. The others can keep working while you rest.", "from": "new"}
 {"id": "goal.iii4.1.v3", "in": "goal", "seq": 1, "who": "telling", "when": "seen:top_stair & !red_up & !party:deep_walk>=1", "text": "Send a party on the deep walk. The red ore burns hotter than charcoal.", "from": "new"}
@@ -170,8 +170,9 @@
 {"id": "journal.2628", "in": "journal", "seq": 2628, "who": "journal", "when": "seen:frost & season=clear", "text": "The ash has stopped, and there's frost on everything.", "from": "new", "silent": true}
 {"id": "screen.2650", "in": "screen", "seq": 2650, "who": "telling", "when": "seen:working_stands", "text": "Your working takes part of your day, every day. It has its own piece of the bar that shows your day.", "from": "new", "silent": true}
 {"id": "screen.2651", "in": "screen", "seq": 2651, "who": "telling", "when": "seen:bar_1 | seen:martin_one", "text": "The forge's page shows what's been chalked on the wall there.", "from": "new", "silent": true}
-{"id": "raid.2660", "in": "raid", "seq": 2660, "who": "giles", "when": "raid_took & raid_took!=larder & quiet_on & giles_at=carts & giles_is=town", "text": "I came up to the post with the cart, and there were three men in the stores. Nobody there had heard them.", "from": "new"}
-{"id": "raid.2660.v2", "in": "raid", "seq": 2660, "who": "john", "when": "raid_took & raid_took!=larder & quiet_on & john_is=town", "text": "They've been in the stores at the post. Nobody out there heard a thing until the morning, and then there was a gap in the stack.", "from": "new"}
+{"id": "screen.2652", "in": "screen", "seq": 2652, "who": "telling", "when": "(seen:bar_2 | seen:martin_two) & season=drift", "text": "A Clear is coming. The ash will stop falling, frost will get at the beds, and every fire will burn more wood.", "from": "new", "silent": true}
+{"id": "raid.2660", "in": "raid", "seq": 2660, "who": "giles", "when": "raid_took & raid_took!=larder & quiet_on & quiet_way!=davy & quiet_way!=humphrey & giles_at=carts & giles_is=town", "text": "I came up to the post with the cart, and there were three men in the stores. Nobody there had heard them.", "from": "new"}
+{"id": "raid.2660.v2", "in": "raid", "seq": 2660, "who": "john", "when": "raid_took & raid_took!=larder & quiet_on & quiet_way!=davy & quiet_way!=humphrey & john_is=town", "text": "They've been in the stores at the post. Nobody out there heard a thing until the morning, and then there was a gap in the stack.", "from": "new"}
 {"id": "raid.2660.v3", "in": "raid", "seq": 2660, "who": "giles", "when": "raid_took=larder & !larder_burned & giles_at=gate & giles_is=town", "text": "I heard the larder door from the gate. Three of them came out of it with a sack each, and I got one of the sacks.", "from": "new"}
 {"id": "raid.2660.v4", "in": "raid", "seq": 2660, "who": "john", "when": "raid_took=larder & !larder_burned & john_is=town & season=clear", "text": "They've been in the larder. You can see every foot they put down in this frost. They came over by the wood store.", "from": "new"}
 {"id": "raid.2660.v5", "in": "raid", "seq": 2660, "who": "john", "when": "raid_took & raid_took!=larder & john_is=town & season=clear", "text": "They had the cart just past the spring. I followed their tracks in the frost until they split up, and then I came home.", "from": "new"}

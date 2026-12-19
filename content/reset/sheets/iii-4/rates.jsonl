@@ -67,5 +67,5 @@
 {"id": "r_quiet_rob_house", "when": "quiet_on & done:load_house", "what": "percent more a band gets away with from the waystation, the next best place to rob", "amount": 25, "source": "path III-4 gives the order; 25 is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_quiet_sitter", "when": "quiet_on & (quiet_way=davy | quiet_way=humphrey)", "what": "people whose nights go on sitting up with Nicholas, and so on guarding the post", "amount": -1, "source": "path III-4"}
 {"id": "r_quiet_humphrey", "when": "quiet_on & quiet_way=humphrey", "what": "times the charcoal the clamp makes, with Humphrey asleep by day", "amount": 0.75, "source": "path III-4: slower. A quarter is proposed by the sheet writer, worked out by nobody"}
-{"id": "r_quiet_broom", "when": "season=drift & quiet_way=broom", "what": "walkers' shares a day that go on keeping the clamp swept", "amount": -1, "source": "path III-4"}
+{"id": "r_quiet_broom", "when": "quiet_on & quiet_way=broom", "what": "walkers' shares a day that go on keeping the clamp swept", "amount": -1, "source": "path III-4"}
 {"id": "r_house_leak", "when": "days:nest_roof>=4 & !done:sweep_house", "what": "sheets the map table gives, until somebody sweeps the roof and dries it", "amount": 0, "source": "path III-4"}
