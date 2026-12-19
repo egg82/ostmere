@@ -146,7 +146,7 @@
 {"id": "quiet_last.3.v3", "in": "quiet_last", "seq": 3, "who": "edward", "when": "quiet_way=cord & edward_is=town", "text": "How did the knot do?", "from": "new"}
 {"id": "quiet_last.3.v4", "in": "quiet_last", "seq": 3, "who": "marian", "when": "(quiet_way=moths | quiet_way=broom) & marian_is=post", "text": "That's a full load, and I'll have last week's sacks back for it.", "from": "new"}
 {"id": "quiet_last.3.v5", "in": "quiet_last", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "quiet_last.4", "in": "quiet_last", "seq": 4, "who": "ambrose", "when": "quiet_way=humphrey | quiet_way=davy & davy_is=town", "text": "My wife heard that, and she's in the yard.", "from": "new"}
+{"id": "quiet_last.4", "in": "quiet_last", "seq": 4, "who": "ambrose", "when": "quiet_way=humphrey | quiet_way=davy & davy_is=town", "text": "You can sit here, if you'll say it quieter.", "from": "new"}
 {"id": "quiet_last.4.v2", "in": "quiet_last", "seq": 4, "who": "nicholas", "when": "quiet_way=cord & edward_is=town", "text": "It's still on! I can't get it off!", "from": "new"}
 {"id": "quiet_last.4.v3", "in": "quiet_last", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "quiet_last.5", "in": "quiet_last", "seq": 5, "who": "nicholas", "when": "always", "text": "Has anybody got a bowl I can use?", "from": "new"}
@@ -264,10 +264,10 @@
 {"id": "card_greens_told", "in": "card:o_greens", "seq": 1, "who": "telling", "when": "always", "text": "Greens are what sore gums want. Picking them will take {p} of your day, whatever you do about Elizabeth. How you ask her will matter later.", "from": "new", "fills": {"p": {"from": "r_greens_share", "example": "a tenth"}}}
 {"id": "o_greens.table", "in": "o_greens=table", "seq": 1, "who": "telling", "when": "always", "text": "You ask her across the table, and people stop eating.", "from": "new"}
 {"id": "o_greens.table.2", "in": "o_greens=table", "seq": 2, "who": "elizabeth", "when": "always", "text": "I don't lend them out, if that's what you're asking.", "from": "new"}
-{"id": "o_greens.table.3", "in": "o_greens=table", "seq": 3, "who": "telling", "when": "always", "text": "Nobody laughs. Alice still has Edward's crust in her hand.", "from": "new"}
+{"id": "o_greens.table.3", "in": "o_greens=table", "seq": 3, "who": "telling", "when": "always", "text": "Nobody laughs. Alice has put her spoon down.", "from": "new"}
 {"id": "o_greens.table.4", "in": "o_greens=table", "seq": 4, "who": "elizabeth", "when": "always", "text": "It's cress. It grows under the lip of the bank, at the warm stream, where the ash doesn't get to it.", "from": "new"}
 {"id": "o_greens.table.5", "in": "o_greens=table", "seq": 5, "who": "edward", "when": "always", "text": "This is good bread, you know. I've been giving away the best part of it.", "from": "new"}
-{"id": "o_greens.stream", "in": "o_greens=stream", "seq": 1, "who": "telling", "when": "always", "text": "You find her at the warm stream before it's properly light. She's lying on her front, with one arm in under the bank.", "from": "new"}
+{"id": "o_greens.stream", "in": "o_greens=stream", "seq": 1, "who": "telling", "when": "always", "text": "At first light you find her at the warm stream. She's lying on her front, with one arm in under the bank.", "from": "new"}
 {"id": "o_greens.stream.2", "in": "o_greens=stream", "seq": 2, "who": "elizabeth", "when": "always", "text": "Is it only you?", "from": "new"}
 {"id": "o_greens.stream.3", "in": "o_greens=stream", "seq": 3, "who": "telling", "when": "always", "text": "She moves over. There's cress growing under the lip of the bank, where the ash doesn't reach. She's only been taking the big leaves.", "from": "new"}
 {"id": "o_greens.stream.4", "in": "o_greens=stream", "seq": 4, "who": "elizabeth", "when": "always", "text": "Put Edward's in his soup. If you hand it to him he'll give it to Ivo.", "from": "new"}
