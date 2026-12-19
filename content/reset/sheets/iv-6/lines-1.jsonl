@@ -227,7 +227,7 @@
 {"id": "B44.3", "in": "B44", "seq": 3, "who": "telling", "when": "always", "text": "TODO B44.3", "from": "new"}
 {"id": "B44.4", "in": "B44", "seq": 4, "who": "telling", "when": "entry_is=between", "text": "TODO B44.4", "from": "new", "silent": true}
 {"id": "B44.5", "in": "B44", "seq": 5, "who": "telling", "when": "always", "text": "TODO B44.5", "from": "new"}
-{"id": "journal_iv6_plan", "in": "journal", "seq": 1, "who": "telling", "when": "seen:B44", "text": "TODO journal_iv6_plan", "from": "new", "silent": true}
+{"id": "journal_iv6_plan", "in": "journal", "seq": 6001, "who": "journal", "when": "seen:B44", "text": "TODO journal_iv6_plan", "from": "new", "silent": true}
 {"id": "card_ledger_told", "in": "card:o_ledger", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_ledger_told", "from": "new"}
 {"id": "ledger_book_now", "in": "card:o_ledger", "seq": 2, "who": "telling", "when": "always", "text": "TODO ledger_book_now", "from": "new"}
 {"id": "ledger_rate_now", "in": "card:o_ledger", "seq": 3, "who": "telling", "when": "always", "text": "TODO ledger_rate_now", "from": "new"}
@@ -243,5 +243,5 @@
 {"id": "o_ledger_to_keep.1", "in": "o_ledger>keep", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ledger_to_keep.1", "from": "new"}
 {"id": "o_ledger_to_letgo.1", "in": "o_ledger>letgo", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ledger_to_letgo.1", "from": "new"}
 {"id": "o_ledger_left.1", "in": "o_ledger=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_ledger_left.1", "from": "new"}
-{"id": "journal_iv6_left", "in": "journal", "seq": 2, "who": "telling", "when": "o_ledger=left", "text": "TODO journal_iv6_left", "from": "new", "silent": true}
-{"id": "journal_iv6_decline", "in": "journal", "seq": 3, "who": "telling", "when": "o_ledger=decline", "text": "TODO journal_iv6_decline", "from": "new", "silent": true}
+{"id": "journal_iv6_left", "in": "journal", "seq": 6002, "who": "journal", "when": "o_ledger=left", "text": "TODO journal_iv6_left", "from": "new", "silent": true}
+{"id": "journal_iv6_decline", "in": "journal", "seq": 6003, "who": "journal", "when": "o_ledger=decline", "text": "TODO journal_iv6_decline", "from": "new", "silent": true}
