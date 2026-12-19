@@ -1,0 +1,37 @@
+IV-3, first half (to the right stone found and the first night under a roof). Each: the question, the proposed answer, what it touches.
+
+THE SECOND CASE, checked by hand and by script. Every row is on ward_case from ward_opens, and nothing on any card strikes a stone off.
+Stone | Which way it faces   | Whose mark  | In its pair | Ward book: "in a Still" | Masons' book: "the Tallyhouse door" | Water book: "the second"
+heron | the Tallyhouse door  | the Still's | second      | fits                    | fits                                | fits
+ewer  | the quay             | the Still's | second      | fits                    | doesn't fit                         | fits
+fish  | the Tallyhouse door  | the Clear's | first       | doesn't fit             | fits                                | doesn't fit
+boy   | the quay             | the Clear's | second      | doesn't fit             | doesn't fit                         | fits
+Ward alone, or the slate: heron, ewer. Masons' alone: heron, fish. Water alone: heron, ewer, boy. Ward and water: heron, ewer. Masons' with either: the heron.
+
+1. The player between jobs across the flats: a flag at_watch, with player_is=road for as long as it holds. The ruling's name, at_gate, is a beat in I-3.
+   Home's scenes, questions and talk that read player_is=town wait, and the player's own home cards stop (iv-2's r_home_stops). Daily lines over there read at_watch.
+2. How they go over and come home: a small question, o_beds, the evening the sleeping room has its roof, and it can be changed on any visit. stay, home; left: home. The rulings didn't have it.
+   Two cards would do it too, but a job sent for once goes again every visit in `play`, so the player would walk to and fro.
+3. Where the first night is for a player who sleeps at home: Denis tells it at supper (roof_told), and the night there never plays for them after that.
+4. A stay ends by itself only when the pot runs dry (stay_ends). A long absence doesn't end it: the carts go on.
+5. The order by visit differs from the rulings' table by one step: Helen's offer is on visit 3, and the roof on 4 with its night on 5. Otherwise visit 2 had two scenes of this stretch beside IV-2's, and a player who leaves everything had an empty visit inside the five.
+6. Can a stone be broken without testing it? Proposed no: break_ewer, break_fish and break_boy come up once that stone is tested. With three such cards from the start, the missing fourth would give the right stone away.
+7. Do the tests stay up once the right stone is found? Proposed no. A player who finds it first never gets Mary's jar, and nothing tells them so. A stone tested before can still be broken.
+8. Kate's settled line about the tag is untrue once the stone is found, so it plays here (door_waits, a week of visits without it). o_ward's `holds` needs a line of its own.
+9. Two roofs: each half of ii-4's post_roof (4 long poles, 6 cord, 48 hand-hours, in two stages). The watch's room waits for the sleeping room. Worked out by nobody.
+10. With route_way=long and the first street left warm, r_warm_round and r_route_long are three hours each. Proposed: both count, six hours in all, or the long way would cost that player nothing.
+11. A sack is 48 meals, as rulings-0 (III-7) has it. iii-5's sack is 12.
+12. Half of a whole scribe for Denis (12 hand-hours a day) starts when both roofs are done, because he is building till then. Kate says it in ward_opens, and has to say it that way.
+13. What a working is run on to over there: watch_stones, watch_lamps, watch_bed, one by o_hand. The whole need is 4 in the season the path names and 2 in the others, and the lesser half of it. watch_full is the real game's flag. These needs aren't joined to III-5's to III-7's chain, whose places are all taken by rule.
+14. What the second week costs: the works list and the guards at the season's price again, and 8 iron a section for the shoes. "Works list" has no price of its own in any sheet.
+15. Nothing sets nest_is to hurt before here, but the card and roof_night allow for it: Denis lays the roof, and speaks.
+16. Where the pack fell on IV-2's last visits, book_back, forge_after and second_week can share visit 1, three scenes. Where a store stood full and the stone is tested on the first possible visit, visit 3 has three. `play` reads presses and crosses the flats in no time; the real game can't get there by then.
+17. After visit 5 a player who leaves everything has no scene until door_waits, a week of visits after ward_opens. As IV-1's gap 12: the daily lines carry them.
+
+FORMAT: a beat plays once, so a second dry pot while the player is over there has no scene and doesn't bring them home; they come home by o_beds. Smallest change: `again` on a beat, as offers have.
+
+OLDER LINES AND CARDS THAT ARE WRONG WHILE at_watch HOLDS (not edited)
+Daily lines without player_is=town: iv-2's chatter_street_left and chatter_book_left. IV-1 has no daily lines on this branch yet, so whoever writes them needs it on each.
+iv-2's questions without it: o_water, o_street, o_daybook. They can be asked at the gatehouse, so the last one needs it.
+iv-2's search_upper, search_cellar, search_box, stamp_case, clerks_first and clerks_home need player_is=town, so a player staying across the flats can't work the first case from there. Proposed, at the tidy pass: player_is=town | at_watch.
+RATES this stretch makes untrue: iv-2's r_stay_nights once done:sleep_room (r_stay_food), iv-2's r_trip while at_watch (r_stay_trip). Every sheet's line at the post by Nest, from second_week: her nest_is is road.
