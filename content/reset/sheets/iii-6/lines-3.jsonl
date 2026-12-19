@@ -33,7 +33,8 @@
 {"id": "reading_on.6.v6", "in": "reading_on", "seq": 6, "who": "prudence", "when": "reading=names", "text": "It wants a wider space between the lines. There'll be things to add.", "from": "new"}
 {"id": "reading_on.6.v7", "in": "reading_on", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "reading_on.7", "in": "reading_on", "seq": 7, "who": "telling", "when": "reading=roads", "text": "Piers gets down on the floor and starts trying the torn edges against each other, to see which ones fit.", "from": "new"}
-{"id": "reading_on.7.v2", "in": "reading_on", "seq": 7, "who": "telling", "when": "reading=seals", "text": "Piers starts making her a pile.", "from": "new"}
+{"id": "reading_on.7.v2", "in": "reading_on", "seq": 7, "who": "telling", "when": "reading=seals & brought=slate", "text": "Kate has gone to fetch the slate before Prudence can finish.", "from": "new"}
+{"id": "reading_on.7.v5", "in": "reading_on", "seq": 7, "who": "telling", "when": "reading=seals", "text": "Piers starts making her a pile.", "from": "new"}
 {"id": "reading_on.7.v3", "in": "reading_on", "seq": 7, "who": "telling", "when": "reading=names & bedesman_is=town & nicholas_is=dead", "text": "Kate writes it under the others. She leaves the pen lying on the table afterwards, and nobody asks her for the next one.", "from": "new"}
 {"id": "reading_on.7.v4", "in": "reading_on", "seq": 7, "who": "telling", "when": "always", "text": "Kate rules a line across the paper, and then another one under it.", "from": "new"}
 {"id": "denis_home.1", "in": "denis_home", "seq": 1, "who": "telling", "when": "always", "text": "A man has come in at the gate with a wooden box on his shoulder. He's standing under it, looking round for somewhere to put it down.", "from": "new"}
@@ -135,7 +136,7 @@
 {"id": "B33.5", "in": "B33", "seq": 5, "who": "telling", "when": "always", "text": "They put the paper down on the table. There's a row of small shapes on it like writing, copied with a lot of care. Kate pulls it over to her.", "from": "new"}
 {"id": "B33.6", "in": "B33", "seq": 6, "who": "kate", "when": "always", "text": "These letters you've copied, are they a place? They are, it's the name of a place, and I've never heard of it. Where did you...", "from": "path"}
 {"id": "B33.7", "in": "B33", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel pulls their sleeve down over their wrist. Kate doesn't finish the question.", "from": "new"}
-{"id": "B33.8", "in": "B33", "seq": 8, "who": "telling", "when": "always", "text": "There's a new page in the Book tonight. It's the town's long work, and it has three rows.", "from": "new"}
+{"id": "B33.8", "in": "B33", "seq": 8, "who": "telling", "when": "always", "text": "There's a new page in the Book. It's the town's long work, and it has three rows.", "from": "new"}
 {"id": "B33.9", "in": "B33", "seq": 9, "who": "telling", "when": "chronicle & names_book", "text": "A written list of our dead: begun, with the school town's names book to show how it's done.", "from": "new"}
 {"id": "B33.9.v2", "in": "B33", "seq": 9, "who": "telling", "when": "chronicle", "text": "A written list of our dead: begun.", "from": "new"}
 {"id": "B33.9.v3", "in": "B33", "seq": 9, "who": "telling", "when": "always", "text": "A written list of our dead: not begun.", "from": "new"}
