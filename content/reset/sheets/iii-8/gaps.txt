@@ -152,6 +152,14 @@ refusing costs more than asking from run 5, day 12
 44. The section card says that a lapsed section costs a quarter more to build again. Nothing in this stretch can lapse.
    Proposed: keep, so that it is known before the first bundle goes down. III-9 shows each lapse.
    Ruled (design session 27): yes.
+45. With everything left, the stretch's last two visits (22 and 23 from the home save) have neither a scene nor a question, now that road_end has gone.
+   Proposed: III-9's first scene fills the second of them.
+46. In the_shout Baldwin names the day he learned that the player wakes, and no sheet says what happened on it. The real game has to give his day-pole an event for every day.
+   Proposed: the day's own beat, in plain words; with none, only the count of days.
+47. Giles has the watch at the camp in ash_men and o_watch, and with giles_at=gate he has the town's gate as well.
+   Proposed: Richard stands the gate on the nights Giles is at the camp. No line says who has the gate.
+48. o_mine_2 can open before the pair have come to the gate, so Hugh's greyed answer is on screen only once pair_at is set.
+   Proposed: keep.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.

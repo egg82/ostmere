@@ -14,9 +14,9 @@
 {"id": "the_shout.5", "in": "the_shout", "seq": 5, "who": "telling", "when": "always", "text": "He says the shout in the same voice as the rest of it. People turn round to look at you.", "from": "new"}
 {"id": "the_shout.6", "in": "the_shout", "seq": 6, "who": "ulric", "when": "always", "text": "So they won't touch you, and they'll touch the rest of us. Whose side are you on?", "from": "new"}
 {"id": "the_shout.7", "in": "the_shout", "seq": 7, "who": "baldwin", "when": "baldwin_is=town & (seen:baldwin_asks | seen:kept_stone)", "text": "I learned that you wake up {n} days ago. It was the day {e}.", "from": "new", "fills": {"n": {"from": "days since Baldwin asked the player about the warm stone: baldwin_asks or kept_stone, whichever played", "example": "forty-one"}, "e": {"from": "what his day-pole has for that day", "example": "the far cart lost a wheel"}}}
-{"id": "the_shout.7.v2", "in": "the_shout", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new"}
+{"id": "the_shout.7.v2", "in": "the_shout", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "the_shout.8", "in": "the_shout", "seq": 8, "who": "telling", "when": "nest_is=town", "text": "Nest shrugs, and holds out her bowl for some more.", "from": "new"}
-{"id": "the_shout.8.v2", "in": "the_shout", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new"}
+{"id": "the_shout.8.v2", "in": "the_shout", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "the_gate.1", "in": "the_gate", "seq": 1, "who": "telling", "when": "always", "text": "It's getting dark. A woman and a young man have come up the path, and stopped outside the gate. Their faces are wet and very clean, and there's still grey in the hair above their ears.", "from": "new"}
 {"id": "the_gate.2", "in": "the_gate", "seq": 2, "who": "william", "when": "always", "text": "They've washed the raiders' ash off, and they've come a long way up in the cold with wet faces to show us, so let them in and find them a bowl.", "from": "path"}
 {"id": "the_gate.3", "in": "the_gate", "seq": 3, "who": "hugh", "when": "always", "text": "Sorry.", "from": "new"}
@@ -56,11 +56,11 @@
 {"id": "first_bowls.5.v2", "in": "first_bowls", "seq": 5, "who": "sorrel", "when": "always", "text": "I don't know. Is that too close to your elbow?", "from": "new"}
 {"id": "first_bowls.6", "in": "first_bowls", "seq": 6, "who": "isabella", "when": "pair_at=camp", "text": "I'll be making spirit up here too. If Lettice would like to see to the mash, I'd be glad of her.", "from": "new"}
 {"id": "first_bowls.6.v2", "in": "first_bowls", "seq": 6, "who": "francisca", "when": "always", "text": "I'm going to sit on the other side. The wall's warm there.", "from": "new"}
-{"id": "first_bowls.7", "in": "first_bowls", "seq": 7, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new"}
+{"id": "first_bowls.7", "in": "first_bowls", "seq": 7, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new", "text": ""}
 {"id": "first_bowls.7.v2", "in": "first_bowls", "seq": 7, "who": "hugh", "when": "always", "text": "It's very bright in here. Does nobody mind it?", "from": "new"}
-{"id": "first_bowls.8", "in": "first_bowls", "seq": 8, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new"}
+{"id": "first_bowls.8", "in": "first_bowls", "seq": 8, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new", "text": ""}
 {"id": "first_bowls.8.v2", "in": "first_bowls", "seq": 8, "who": "isabella", "when": "always", "text": "I'll boil some salt tomorrow, if somebody brings me charcoal. The pans are mine, so I'll scrub them.", "from": "new"}
-{"id": "first_bowls.9", "in": "first_bowls", "seq": 9, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new"}
+{"id": "first_bowls.9", "in": "first_bowls", "seq": 9, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new", "text": ""}
 {"id": "first_bowls.9.v2", "in": "first_bowls", "seq": 9, "who": "telling", "when": "always", "text": "Ulric has sat down at the other end. He's chosen a place where he can see them both.", "from": "new"}
 {"id": "ore_home.1", "in": "ore_home", "seq": 1, "who": "telling", "when": "martin_no_hammer", "text": "The camp's first load of ore is standing outside the forge. Martin has picked a lump out of it with his good arm, and Ralph's split it for him with a hammer.", "from": "new"}
 {"id": "ore_home.1.v2", "in": "ore_home", "seq": 1, "who": "telling", "when": "always", "text": "The camp's first load of ore is standing outside the forge. Martin has picked out a lump and split it with a hammer.", "from": "new"}
@@ -92,9 +92,9 @@
 {"id": "clerks.16", "in": "clerks", "seq": 16, "who": "edith", "when": "always", "text": "If it is open tomorrow I shall", "from": "path"}
 {"id": "clerks.17", "in": "clerks", "seq": 17, "who": "telling", "when": "always", "text": "Edith stops with one finger in the air, and looks at Prudence. Prudence turns the sheet over.", "from": "new"}
 {"id": "clerks.18", "in": "clerks", "seq": 18, "who": "kate", "when": "always", "text": "He shall WHAT?", "from": "new"}
-{"id": "clerks.19", "in": "clerks", "seq": 19, "who": "prudence", "when": "always", "text": "That's the bottom of the eleventh sheet. There was a twelfth. I'm sure of it, because there's a hole for the string and half of somebody's blot.", "from": "new"}
+{"id": "clerks.19", "in": "clerks", "seq": 19, "who": "prudence", "when": "always", "text": "That's the bottom of the eleventh sheet, and there was a twelfth. There's a hole for the string, and half of somebody's blot.", "from": "new"}
 {"id": "twelfth_sheet.1", "in": "twelfth_sheet", "seq": 1, "who": "telling", "when": "always", "text": "The twelfth sheet's come home with the walkers. It's flat on the table under a lamp, and everybody's trying to read it upside down.", "from": "new"}
-{"id": "twelfth_sheet.2", "in": "twelfth_sheet", "seq": 2, "who": "prudence", "when": "always", "text": "It's a third hand. I'm certain of that. Neither of them wrote this.", "from": "new"}
+{"id": "twelfth_sheet.2", "in": "twelfth_sheet", "seq": 2, "who": "prudence", "when": "always", "text": "It's a third hand. Neither of them wrote this.", "from": "new"}
 {"id": "twelfth_sheet.3", "in": "twelfth_sheet", "seq": 3, "who": "prudence", "when": "always", "text": "Window nailed shut. Both clerks to be moved.", "from": "path"}
 {"id": "twelfth_sheet.4", "in": "twelfth_sheet", "seq": 4, "who": "telling", "when": "always", "text": "Half of them cheer. The other half are sorry, and Kate wants to know if the clerks were moved to the same room.", "from": "new"}
 {"id": "twelfth_sheet.5", "in": "twelfth_sheet", "seq": 5, "who": "edith", "when": "always", "text": "I'd only just got his cough right.", "from": "new"}
@@ -131,7 +131,7 @@
 {"id": "card_watch_told", "in": "card:o_watch", "seq": 1, "who": "telling", "when": "always", "text": "How should the camp be guarded at night? You can change it at any dusk. A stockade stays up once it's built.", "from": "new"}
 {"id": "o_watch.light", "in": "o_watch=light", "seq": 1, "who": "giles", "when": "always", "text": "At dusk I'll light them. At first light I'll put them out, and bring in whatever's come up to look.", "from": "new"}
 {"id": "o_watch.stockade", "in": "o_watch=stockade", "seq": 1, "who": "giles", "when": "always", "text": "Tomorrow I'll mark out where the posts go. Until it's shut, I'll keep the lamps lit.", "from": "new"}
-{"id": "o_watch.left", "in": "o_watch=left", "seq": 1, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new"}
+{"id": "o_watch.left", "in": "o_watch=left", "seq": 1, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new", "text": ""}
 {"id": "o_watch.left.v2", "in": "o_watch=left", "seq": 1, "who": "giles", "when": "always", "text": "At dusk the camp had no watch set. At full dark I lit the lamps. They were burning when I came off at first light.", "from": "path"}
 {"id": "o_watch.to_light", "in": "o_watch>light", "seq": 1, "who": "giles", "when": "done:stockade", "text": "At dusk I'll light the lamps again. The stockade can stay where it is.", "from": "new"}
 {"id": "o_watch.to_light.v2", "in": "o_watch>light", "seq": 1, "who": "giles", "when": "always", "text": "At dusk I'll light the lamps, and nobody need bring any more posts.", "from": "new"}
@@ -196,16 +196,16 @@
 {"id": "o_margin.left", "in": "o_margin=left", "seq": 1, "who": "edith", "when": "always", "text": "Nobody's told me to stop, so I'll finish it. He brought his goat to work, and the goat ate the window. Now it's always open, and the two of them have never been happier.", "from": "new"}
 {"id": "btn_mine_2_me", "in": "card:btn_mine_2_me", "seq": 1, "who": "telling", "when": "always", "text": "Me.", "from": "new"}
 {"id": "card_mine_2_me", "in": "card:card_mine_2_me", "seq": 1, "who": "telling", "when": "always", "text": "It takes {h} hours of yours. You'll be able to get better at cutting stone and ore than you can now, and the camp goes on as it is.", "from": "new", "fills": {"h": {"from": "lesson_mine_2's work_hh", "example": "twenty"}}}
-{"id": "o_mine_2.me", "in": "o_mine_2=me", "seq": 1, "who": "ralph", "when": "always", "text": "You'll want to look at the underside first. The good ore hangs down from the roof of the cut.", "from": "new"}
+{"id": "o_mine_2.me", "in": "o_mine_2=me", "seq": 1, "who": "ralph", "when": "always", "text": "Look at the underside first. The good ore hangs down from the roof of the cut.", "from": "new"}
 {"id": "btn_mine_2_ralph", "in": "card:btn_mine_2_ralph", "seq": 1, "who": "telling", "when": "always", "text": "Ralph.", "from": "new"}
 {"id": "card_mine_2_ralph", "in": "card:card_mine_2_ralph", "seq": 1, "who": "telling", "when": "always", "text": "It takes {h} hours of yours. From then on he leads the work at the camp, and it brings up {n} more ore an hour.", "from": "new", "fills": {"h": {"from": "lesson_mine_2's work_hh", "example": "twenty"}, "n": {"from": "r_mine_ralph", "example": "three"}}}
-{"id": "o_mine_2.ralph", "in": "o_mine_2=ralph", "seq": 1, "who": "ralph", "when": "always", "text": "I'll start at the wet end. You'll want that drained before anybody cuts there.", "from": "new"}
+{"id": "o_mine_2.ralph", "in": "o_mine_2=ralph", "seq": 1, "who": "ralph", "when": "always", "text": "I'll start at the wet end. It has to be drained before anybody cuts there.", "from": "new"}
 {"id": "btn_mine_2_hugh", "in": "card:btn_mine_2_hugh", "seq": 1, "who": "telling", "when": "always", "text": "Hugh.", "from": "new"}
 {"id": "card_mine_2_hugh", "in": "card:card_mine_2_hugh", "seq": 1, "who": "telling", "when": "always", "text": "It takes {h} hours of yours. He knows the stone down there already, and from then on he brings home {n} cut stone a day. It stops if he ever leaves the town.", "from": "new", "fills": {"h": {"from": "lesson_mine_2's work_hh", "example": "twenty"}, "n": {"from": "r_mine_hugh", "example": "twelve"}}}
 {"id": "card_mine_2_hugh_grey", "in": "card:card_mine_2_hugh_grey", "seq": 1, "who": "telling", "when": "always", "text": "Hugh can only be taught if he lives in the town.", "from": "new"}
 {"id": "o_mine_2.hugh", "in": "o_mine_2=hugh", "seq": 1, "who": "hugh", "when": "always", "text": "The pale stone splits flat if you turn it to face the spring. We all know that. They all know that.", "from": "new"}
 {"id": "card_mine_2_told", "in": "card:o_mine_2", "seq": 1, "who": "telling", "when": "always", "text": "Who should learn more about mining? There's time to teach one person, and you can only pick once.", "from": "new"}
-{"id": "o_mine_2.left", "in": "o_mine_2=left", "seq": 1, "who": "ralph", "when": "always", "text": "Nobody was picked, so I've taken it on. You'll want to know we're cutting lower down now.", "from": "new"}
+{"id": "o_mine_2.left", "in": "o_mine_2=left", "seq": 1, "who": "ralph", "when": "always", "text": "Nobody was picked, so I've taken it on. We're cutting lower down now.", "from": "new"}
 {"id": "card_lesson_mine_2", "in": "card:lesson_mine_2", "seq": 1, "who": "telling", "when": "o_mine_2=me", "text": "Learn more about mining", "from": "new"}
 {"id": "card_lesson_mine_2.v2", "in": "card:lesson_mine_2", "seq": 1, "who": "telling", "when": "o_mine_2=hugh", "text": "Teach Hugh more about mining", "from": "new"}
 {"id": "card_lesson_mine_2.v3", "in": "card:lesson_mine_2", "seq": 1, "who": "telling", "when": "always", "text": "Teach Ralph more about mining", "from": "new"}
