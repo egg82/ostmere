@@ -53,6 +53,7 @@
 18. Toby's question left: the next visit has the question still up and no scene, because nothing else can happen while he is out there.
    Proposed: keep. It is one visit, and the one after brings two scenes.
    Ruled (design session 24): yes.
+   Ruled (design session 27): no. Going past it once is enough (`soon`), and Ursula goes that evening.
 19. Letting Francisca say the number is a question of its own, o_let, before o_heard. rulings-0 has only o_heard.
    Proposed: keep. After no or left the player never hears it, o_heard never opens, and the count check costs its evening.
    Ruled (design session 24): yes.
@@ -130,6 +131,24 @@
 43. o_toby is told on card:o_toby as a choice of who goes; the two days in bed, the hours and the lost catch are on the cards as blanks from rates.
    Proposed: r_toby_rope's nine hours stay off the card, which says the evening and the next morning's share.
    Ruled (design session 27): yes.
+44. bank_stones and ralph_oil: the days in `needs` count from the question, not from the day the player set bank_by or oil_now that way.
+   Proposed: the real game counts the stones, and the spoonfuls, from that day. The days in `needs` only stand in for it here.
+   Ruled (design session 27): yes.
+45. The path makes the fever wider if the player crowded the hall in III-2 (house_way).
+   Proposed: no second house counts as crowded, so r_hall_spread stays 3 on sick_where=hall. No new number.
+   Ruled (design session 27): yes.
+46. Foraging's practice card goes to Ursula here, with the traps. The path gives it to Bridget too, after B34.
+   Proposed: Bridget's is III-8's.
+   Ruled (design session 27): yes.
+47. A job older than far_ill can't read it: iii-4's deep_again could send Elizabeth while she is in bed.
+   Proposed: the build leaves out of every job whoever people.jsonl has in a sick bed.
+   Ruled (design session 27): yes.
+48. A line not begun by B34 brings its hides a season late (runs_late).
+   Proposed: its first hides come after the next turn. The real game counts it, and the card says so from then on.
+   Ruled (design session 27): yes.
+49. A book given once lessons have been taught: letters_run and letters_key here turn on at once, because no condition can date the day o_book changed.
+   Proposed: the real game counts the dawns since the book came, at half the twelve, and gives letters_key then. Without the book the lessons run too long for that to fall in this stretch, so III-8 has it, with one journal line and one line of the teacher's when it's done.
+   Ruled (design session 27): yes, if it can't be reached here.
 
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
