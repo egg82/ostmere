@@ -161,3 +161,10 @@ THE SCENES, A2a (the sign and the stair). Each: the question, the proposed answe
    Ruled (design session 38): yes, as a starting size.
 42. At the watch throughout, after leaving the oldest, three visits running have no scene (6 to 8, before the Drift); after burning it, one. Proposed: listed, not padded.
    Ruled (design session 38): yes. The daily lines give the watch at least two to choose from on those visits.
+
+THE SCENES, A2b (the ledger and the cold office). Each: the question, the proposed answer, what it touches.
+43. The ledger's names are nobody's yet. Drawn by the cast's method (seed 20261219): Cooke, Hodgson, Ellen Swalwell (Watson's grandmother), Richeson, Rand, Horne, Lambert, Newton, Liddle, and six children, Rose, Clement, Oswald, Philippa, Daniel and Susan. The first names come from a list typed for this draw. Proposed: yes; the cast's ledger takes them.
+44. The path has nobody's place name for where a quarter was sent. Proposed: 'north', 'east' and 'west, to the seam, for lead', and the seam town is the one with the fish over its doors. It touches iv-7's run.
+45. Ulric says that there aren't as many names on the town's own board as there were clerks. No state counts the board. Proposed: the tidy pass checks the board's count against the fewest clerks (31 less water_in), and gives him a version if it can be larger.
+46. No state says where Toby is, so he's always at home. Proposed: yes; he speaks in read_boy whenever the player's at home.
+47. Goals and returns are read in the files' order, so goal_iv6_copy, goal_iv6_water and their returns stay in lines-1.jsonl, before lines-2. Proposed: yes; A2c's goals stay there too.
