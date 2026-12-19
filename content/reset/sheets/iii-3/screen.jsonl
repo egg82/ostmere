@@ -1,6 +1,6 @@
 {"id": "card_sign", "when": "seen:bowl_sign & !seen:drift_turn", "lines": ["screen.2301"], "why": "GA1: the season's card gives the end of the Still and what comes after it"}
 {"id": "mine_cloths", "when": "seen:bad_air & sybil_is!=unmet", "lines": ["screen.2302"], "why": "r_cloths, on the mining card (gap 14)"}
-{"id": "bar_full", "when": "bar_full & seen:B29 & !o_smith", "lines": ["screen.2303"], "why": "GB11, GA47: set off by the real game, the first time a claim fails because the share bar is full and nobody has been taught (gap 28)"}
+{"id": "bar_full", "when": "bar_full & seen:B29 & !o_smith", "lines": ["screen.2303", "screen.2305"], "why": "GB11, GA47: set off by the real game, the first time a claim fails because the share bar is full and nobody has been taught (gap 28)"}
 {"id": "count_row", "when": "count_way=wall", "lines": ["screen.2451"], "why": "The stores' page shows how many days each store will last"}
 {"id": "page_blank", "when": "seen:door_shut", "lines": ["screen.2304"], "why": "The journal leaves a blank under this page for whoever wants to write one. Nothing reads it (gap 24)"}
 {"id": "map_stair", "when": "stage:lampway>=1", "why": "The mine's page shows the deep stair, with one light for each lamp hung"}

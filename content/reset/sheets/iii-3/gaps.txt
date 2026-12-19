@@ -134,3 +134,12 @@
 45. If the player comes home after the fourth lamp is lit and before anybody has shown them, the coming-home scene has Lucy asking them down to the bottom of the stair, and says nothing of how the lamp got there.
    Proposed: keep.
    Ruled (design session 20): yes.
+46. Martin's settled line for a full share bar ("Martin could be doing this.", GA47) is on the card that fails, and only the real game has that moment. screen.2305 is written beside screen.2303 with the same trigger.
+   Proposed: the build puts it on the card that failed, whichever it is.
+   Ruled (design session 21): yes.
+47. roof_hurt is not read here: nest_way=leave carries the hall coming down on Oliver and Ulric. iii-3 comes off roof_hurt's read_later in II-4.
+   Proposed: keep.
+   Ruled (design session 21): yes.
+48. In valley_night.9 the four are served as guests, before the three who came last, so the three go short first and the four after them.
+   Proposed: keep, and change nothing.
+   Ruled (design session 21): refused as a fault.

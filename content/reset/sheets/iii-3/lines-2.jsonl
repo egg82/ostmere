@@ -55,6 +55,7 @@
 {"id": "drift_turn.5.v4", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & o_air=left", "text": "I'm going down to take my board off the low faces.", "from": "new"}
 {"id": "drift_turn.5.v5", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=close", "text": "The low faces can open again. I'll go down with the first cage and look at them.", "from": "new"}
 {"id": "drift_turn.5.v6", "in": "drift_turn", "seq": 5, "who": "telling", "when": "air_way=close | !done:draught & air_way=furnace", "text": "The low faces can be dug again today.", "from": "new"}
+{"id": "drift_turn.5.v8", "in": "drift_turn", "seq": 5, "who": "telling", "when": "air_way=furnace & done:draught", "text": "The draught furnace can go out. The wind is doing its work.", "from": "new"}
 {"id": "drift_turn.5.v7", "in": "drift_turn", "seq": 5, "who": "telling", "when": "always", "text": "Nobody has to move the air any more.", "from": "new"}
 {"id": "drift_turn.6", "in": "drift_turn", "seq": 6, "who": "lucy", "when": "hall_up & hall_kind=plain & o_hall_again=left & !hall_next", "text": "Get the long shovels out, two of you. The hall's still got its plain roof, and that won't clear itself.", "from": "new", "silent": true}
 {"id": "low_door_label", "in": "card:low_door", "seq": 1, "who": "telling", "when": "always", "text": "Go to the low door", "from": "new"}
