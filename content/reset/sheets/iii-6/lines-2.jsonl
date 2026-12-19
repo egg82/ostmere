@@ -24,7 +24,7 @@
 {"id": "kin_in.4", "in": "kin_in", "seq": 4, "who": "prudence", "when": "always", "text": "Don't put it on the ground, Piers. Those are books, and that corner's wet through already.", "from": "new"}
 {"id": "kin_in.5", "in": "kin_in", "seq": 5, "who": "lucy", "when": "always", "text": "There's a dry bench here. Is there anybody else behind you?", "from": "new"}
 {"id": "kin_in.6", "in": "kin_in", "seq": 6, "who": "prudence", "when": "always", "text": "Denis. He's gone back for the other box. I'm certain there's another box, and I think he'll be three days.", "from": "new"}
-{"id": "kin_in.7", "in": "kin_in", "seq": 7, "who": "telling", "when": "seam=surged & forge_is=cracked", "text": "What was carried out of the forge is lying in rows on the black ground. One of the girls has stopped in front of it.", "from": "new"}
+{"id": "kin_in.7", "in": "kin_in", "seq": 7, "who": "telling", "when": "seam=surged & forge_is=cracked", "text": "What was carried out of the forge is lying in rows on the black ground. An older girl has stopped in front of it.", "from": "new"}
 {"id": "kin_in.7.v2", "in": "kin_in", "seq": 7, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "kin_in.8", "in": "kin_in", "seq": 8, "who": "kate", "when": "seam=surged & forge_is=cracked", "text": "Is it a market? You've got everything out in rows. What are you selling?", "from": "path"}
 {"id": "kin_in.8.v2", "in": "kin_in", "seq": 8, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
@@ -44,7 +44,7 @@
 {"id": "first_supper.4", "in": "first_supper", "seq": 4, "who": "edith", "when": "edith_is=town", "text": "I always sit here. Who says I have to move?", "from": "new"}
 {"id": "first_supper.4.v2", "in": "first_supper", "seq": 4, "who": "lucy", "when": "always", "text": "I always sit here. Who says I have to move?", "from": "new"}
 {"id": "first_supper.5", "in": "first_supper", "seq": 5, "who": "toby", "when": "always", "text": "It's a new rule. It started with the bowls.", "from": "new"}
-{"id": "first_supper.6", "in": "first_supper", "seq": 6, "who": "catherine", "when": "always", "text": "Toby, have you washed? Has Maud? Then whose thumbs have been in all this soup? Go and do it now, both of you.", "from": "new"}
+{"id": "first_supper.6", "in": "first_supper", "seq": 6, "who": "catherine", "when": "always", "text": "Toby, go and wash. You too, Maud. There's been a thumb in every bowl of this.", "from": "new"}
 {"id": "first_supper.7", "in": "first_supper", "seq": 7, "who": "mary", "when": "done:hunt_melt & season=clear & !no_meal", "text": "That's deer, from the long grass. Three people lay out in the wet for a whole day to get it.", "from": "new"}
 {"id": "first_supper.7.v2", "in": "first_supper", "seq": 7, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "first_supper.8", "in": "first_supper", "seq": 8, "who": "prudence", "when": "always", "text": "Your sleeve's in your bowl, Kate.", "from": "new"}
@@ -53,13 +53,13 @@
 {"id": "first_supper.11", "in": "first_supper", "seq": 11, "who": "mary", "when": "always", "text": "That's those of us who were here before the road was open.", "from": "path"}
 {"id": "first_supper.12", "in": "first_supper", "seq": 12, "who": "telling", "when": "lost_supper", "text": "People look at you.", "from": "new"}
 {"id": "first_supper.12.v2", "in": "first_supper", "seq": 12, "who": "telling", "when": "always", "text": "Lucy has moved along the bench to make room for you.", "from": "new"}
-{"id": "first_supper.13", "in": "first_supper", "seq": 13, "who": "lucy", "when": "done:second_house", "text": "There's room for all of you in the second house. I've put blankets down along the far wall. Winifred stays here by the fire.", "from": "new"}
-{"id": "first_supper.13.v2", "in": "first_supper", "seq": 13, "who": "lucy", "when": "hall_down", "text": "You're in with the rest of us under the rack roof. There's no spare room, so you'll be lying close. Winifred stays next to the fire.", "from": "new"}
+{"id": "first_supper.13", "in": "first_supper", "seq": 13, "who": "lucy", "when": "done:second_house", "text": "There's room for all of you in the second house. I've put blankets down along the far wall.", "from": "new"}
+{"id": "first_supper.13.v2", "in": "first_supper", "seq": 13, "who": "lucy", "when": "hall_down", "text": "You're in with the rest of us under the rack roof. There's no spare room, so you'll be lying close.", "from": "new"}
 {"id": "first_supper.13.v3", "in": "first_supper", "seq": 13, "who": "lucy", "when": "house_way=build", "text": "You'll be on the hall floor with the rest of us until the second house is finished. Lie with your feet to the hearth, and nobody will step on your head.", "from": "new"}
 {"id": "first_supper.13.v4", "in": "first_supper", "seq": 13, "who": "lucy", "when": "always", "text": "You'll be on the hall floor with the rest of us. It's crowded. Lie with your feet to the hearth, and nobody will step on your head.", "from": "new"}
 {"id": "first_supper.14", "in": "first_supper", "seq": 14, "who": "telling", "when": "sacks_out=sold & nicholas_is=post", "text": "Somebody's brought the charcoal cart into the yard, and Nicholas comes in to supper.", "from": "new"}
 {"id": "first_supper.14.v2", "in": "first_supper", "seq": 14, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "first_supper.15", "in": "first_supper", "seq": 15, "who": "nicholas", "when": "sacks_out=sold & nicholas_is=post", "text": "THE SACKS ARE SOLD AND I'VE COME FOR MY SUPPER!", "from": "path"}
+{"id": "first_supper.15", "in": "first_supper", "seq": 15, "who": "nicholas", "when": "sacks_out=sold & nicholas_is=post", "text": "THE SACKS ARE SOLD AND I'VE COME FOR MY SUPPER!", "from": "new"}
 {"id": "first_supper.15.v2", "in": "first_supper", "seq": 15, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "first_supper.16", "in": "first_supper", "seq": 16, "who": "toby", "when": "sacks_out=sold & nicholas_is=post & hall_down", "text": "Nobody's allowed to shout at supper.", "from": "new"}
 {"id": "first_supper.16.v2", "in": "first_supper", "seq": 16, "who": "toby", "when": "sacks_out=sold & nicholas_is=post", "text": "Nobody's allowed to shout indoors.", "from": "new"}
@@ -87,19 +87,19 @@
 {"id": "hen.2", "in": "hen", "seq": 2, "who": "maud", "when": "always", "text": "That one's called Edward, because he only eats when he thinks you're not looking. The fat one's Lucy.", "from": "new"}
 {"id": "hen.3", "in": "hen", "seq": 3, "who": "mary", "when": "mary_is=town", "text": "What's this one called?", "from": "new"}
 {"id": "hen.3.v2", "in": "hen", "seq": 3, "who": "catherine", "when": "always", "text": "And this one? Has she got a name?", "from": "new"}
-{"id": "hen.4", "in": "hen", "seq": 4, "who": "telling", "when": "always", "text": "Maud looks round at Catherine before she answers. Her mother and Toby's was Catherine's daughter. She died on the road.", "from": "new"}
+{"id": "hen.4", "in": "hen", "seq": 4, "who": "telling", "when": "always", "text": "Maud looks round at Catherine before she answers. Toby and Maud's mother was Catherine's daughter. She died on the road.", "from": "new"}
 {"id": "hen.5", "in": "hen", "seq": 5, "who": "maud", "when": "always", "text": "That's Mother.", "from": "new"}
 {"id": "hen.6", "in": "hen", "seq": 6, "who": "toby", "when": "always", "text": "You're not allowed to call a hen after Mother.", "from": "path"}
 {"id": "hen.7", "in": "hen", "seq": 7, "who": "maud", "when": "always", "text": "She keeps looking round to see if we're coming.", "from": "new"}
 {"id": "hen.8", "in": "hen", "seq": 8, "who": "telling", "when": "mary_is=town", "text": "Nobody says anything. The hen gets up on Mary's foot and settles down on it.", "from": "new"}
 {"id": "hen.8.v2", "in": "hen", "seq": 8, "who": "telling", "when": "always", "text": "Nobody says anything. The hen gets up on Toby's foot and settles down on it.", "from": "new"}
-{"id": "hen.9", "in": "hen", "seq": 9, "who": "catherine", "when": "always", "text": "Has Mother had any water today? Have any of them? Then go and fill that dish, Toby.", "from": "new"}
+{"id": "hen.9", "in": "hen", "seq": 9, "who": "catherine", "when": "always", "text": "Mother hasn't had any water today. None of them have. Go and fill that dish, Toby.", "from": "new"}
 {"id": "hen.10", "in": "hen", "seq": 10, "who": "toby", "when": "always", "text": "I'm getting it for all three of them.", "from": "new"}
 {"id": "squint.1", "in": "squint", "seq": 1, "who": "telling", "when": "winifred_is=sick", "text": "Kate is sitting on the end of Winifred's bed. She's reading a sheet of the paper the books were wrapped in, and holding it close to her face.", "from": "new"}
 {"id": "squint.1.v2", "in": "squint", "seq": 1, "who": "telling", "when": "always", "text": "Kate and Winifred are on the bench by the hearth. Kate's reading a sheet of the paper the books were wrapped in, and holding it close to her face.", "from": "new"}
 {"id": "squint.2", "in": "squint", "seq": 2, "who": "winifred", "when": "always", "text": "You're only using the one eye, Kate. You've got the other one nearly shut.", "from": "new"}
 {"id": "squint.3", "in": "squint", "seq": 3, "who": "kate", "when": "always", "text": "Have I? Which one? It doesn't feel shut.", "from": "new"}
-{"id": "squint.4", "in": "squint", "seq": 4, "who": "winifred", "when": "always", "text": "The left. You do it when you're threading a needle, too. I've been watching you, and I'm sure of it.", "from": "new"}
+{"id": "squint.4", "in": "squint", "seq": 4, "who": "winifred", "when": "always", "text": "The left. You do it when you're threading a needle, too. I've been watching you do it since the roadmen's hut.", "from": "new"}
 {"id": "squint.5", "in": "squint", "seq": 5, "who": "catherine", "when": "always", "text": "Does your head ache at night? On that side, or all over? Hold it further off, and tell me when it goes.", "from": "new"}
 {"id": "squint.6", "in": "squint", "seq": 6, "who": "kate", "when": "always", "text": "It's gone already. It's all just grey. What's this word here, can you see it from there?", "from": "new"}
 {"id": "squint.7", "in": "squint", "seq": 7, "who": "telling", "when": "always", "text": "She holds the sheet out to Winifred and puts her finger under the word.", "from": "new"}
@@ -118,7 +118,7 @@
 {"id": "counted.5", "in": "counted", "seq": 5, "who": "catherine", "when": "always", "text": "Then will you count them again? Does it feel to you like a baby of that month?", "from": "path"}
 {"id": "counted.6", "in": "counted", "seq": 6, "who": "thomasina", "when": "always", "text": "No. The month I gave everybody was wrong.", "from": "new"}
 {"id": "counted.7", "in": "counted", "seq": 7, "who": "lucy", "when": "always", "text": "That's the one I've been counting from.", "from": "new"}
-{"id": "counted.8", "in": "counted", "seq": 8, "who": "catherine", "when": "always", "text": "When did you last bleed? Were you on the road by then? Was it before the ash fell, or after? Start from there.", "from": "new"}
+{"id": "counted.8", "in": "counted", "seq": 8, "who": "catherine", "when": "always", "text": "Tell me when you last bled, and whether you were on the road by then. We'll start from there.", "from": "new"}
 {"id": "counted.9", "in": "counted", "seq": 9, "who": "thomasina", "when": "always", "text": "It was on the road. I don't know which week. They were all the same.", "from": "new"}
 {"id": "counted.10", "in": "counted", "seq": 10, "who": "telling", "when": "always", "text": "Thomasina holds her fingers up, and Lucy counts along them. Then Catherine does. They get two different months, and they start again from the thumb.", "from": "new"}
 {"id": "winifred_up.1", "in": "winifred_up", "seq": 1, "who": "telling", "when": "always", "text": "Winifred's up. She's coming across the room in her stockings with a bowl in each hand.", "from": "new"}
@@ -126,14 +126,14 @@
 {"id": "winifred_up.3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=hands", "text": "Did you cough in the night? Is your chest still warm, or only where the hands were? Sit down while you think about it.", "from": "new"}
 {"id": "winifred_up.3.v2", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=salve", "text": "Did you cough in the night? Is the salve still on you, or is it all on the blanket? Sit down, and I'll look.", "from": "new"}
 {"id": "winifred_up.3.v3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "always", "text": "Did you sleep lying down? All night? And who said you could carry two bowls? Sit down with one of them.", "from": "new"}
-{"id": "winifred_up.4", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=hands", "text": "Thank you for giving up your whole day to me. I hope somebody did your work for you.", "from": "new"}
-{"id": "winifred_up.4.v2", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=salve", "text": "And thank you for letting me have the fat. I know there are lamps that want it.", "from": "new"}
-{"id": "winifred_up.4.v3", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=warm", "text": "And thank you for sitting up and keeping me warm. I slept right through it.", "from": "new"}
+{"id": "winifred_up.4", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=hands", "text": "You gave up a whole day for me. I hope somebody did your work for you.", "from": "new"}
+{"id": "winifred_up.4.v2", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=salve", "text": "I've had all that fat rubbed into me, and there are lamps that want it.", "from": "new"}
+{"id": "winifred_up.4.v3", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "winifred_way=warm", "text": "You sat up to keep me warm, and I slept right through it.", "from": "new"}
 {"id": "winifred_up.4.v4", "in": "winifred_up", "seq": 4, "who": "winifred", "when": "always", "text": "And thank you, everybody, for walking round my bed. It was in the way there, and nobody said so.", "from": "new"}
 {"id": "winifred_up.5", "in": "winifred_up", "seq": 5, "who": "telling", "when": "always", "text": "She puts both bowls down in front of Kate.", "from": "new"}
 {"id": "winifred_up.6", "in": "winifred_up", "seq": 6, "who": "kate", "when": "always", "text": "Where's yours?", "from": "new"}
 {"id": "winifred_up.7", "in": "winifred_up", "seq": 7, "who": "winifred", "when": "always", "text": "I'm going to get it in a minute.", "from": "new"}
-{"id": "winifred_up.8", "in": "winifred_up", "seq": 8, "who": "catherine", "when": "always", "text": "Are you? Or shall I stand here until you do?", "from": "new"}
+{"id": "winifred_up.8", "in": "winifred_up", "seq": 8, "who": "catherine", "when": "always", "text": "I'll stand here until you do.", "from": "new"}
 {"id": "marian_comes.1", "in": "marian_comes", "seq": 1, "who": "telling", "when": "always", "text": "That was the last of the three loads. Marian has come back in with the empty cart, and she walks straight across the yard to you with the tally stick.", "from": "new"}
 {"id": "marian_comes.2", "in": "marian_comes", "seq": 2, "who": "marian", "when": "always", "text": "We keep {o} of the baskets that get burned out there, and the rest are yours. It's cut on here, where you can see it.", "from": "new", "fills": {"o": {"from": "ii-4's r_clamp_tally", "example": "one in every three"}}}
 {"id": "marian_comes.3", "in": "marian_comes", "seq": 3, "who": "marian", "when": "always", "text": "If it's ever wrong, you come and tell me. You don't need to send Sybil.", "from": "new"}
@@ -145,12 +145,12 @@
 {"id": "card_winifred_hands", "in": "card:card_winifred_hands", "seq": 1, "who": "telling", "when": "always", "text": "You hold your hands over Winifred's chest. The fever is fresh enough for that to cure it, and she'll be up {d} day after she came in. It costs {p} of your day.", "from": "new", "fills": {"d": {"from": "r_winifred_hands", "example": "one"}, "p": {"from": "cost:o_winifred.hands.percent_of_your_day", "example": "all"}}}
 {"id": "btn_winifred_warm", "in": "card:btn_winifred_warm", "seq": 1, "who": "telling", "when": "always", "text": "Warm her with your own hands", "from": "new"}
 {"id": "card_winifred_warm", "in": "card:card_winifred_warm", "seq": 1, "who": "telling", "when": "always", "text": "You hold your hands over Winifred's chest. It eases her for a night, but it doesn't cure her, and she'll be up about {d} days after she came in. It costs {p} of your day.", "from": "new", "fills": {"d": {"from": "r_winifred_slow", "example": "six"}, "p": {"from": "cost:o_winifred.warm.percent_of_your_day", "example": "all"}}}
-{"id": "o_winifred_salve.1", "in": "o_winifred=salve", "seq": 1, "who": "catherine", "when": "always", "text": "Is that clean? Has it been near a lamp? Then bring it here, and shut the door behind you.", "from": "new"}
+{"id": "o_winifred_salve.1", "in": "o_winifred=salve", "seq": 1, "who": "catherine", "when": "always", "text": "Bring it here, and shut the door behind you. I'll want the small lamp as well.", "from": "new"}
 {"id": "o_winifred_hands.1", "in": "o_winifred=hands", "seq": 1, "who": "telling", "when": "always", "text": "Catherine sits on the other side of the bed, listening to Winifred breathe. By the time the lamp burns down, she's stopped listening and gone to sleep.", "from": "new"}
-{"id": "o_winifred_warm.1", "in": "o_winifred=warm", "seq": 1, "who": "winifred", "when": "always", "text": "That's lovely and warm. Thank you. Has Kate got a blanket? She'll have given hers to Maud.", "from": "new"}
+{"id": "o_winifred_warm.1", "in": "o_winifred=warm", "seq": 1, "who": "winifred", "when": "always", "text": "That's lovely and warm. Has Kate got a blanket? She'll have given hers to Maud.", "from": "new"}
 {"id": "o_winifred_to_salve.1", "in": "o_winifred>salve", "seq": 1, "who": "catherine", "when": "always", "text": "Who's got the fat? Is that all of it? Then help me sit her up.", "from": "new"}
-{"id": "o_winifred_to_hands.1", "in": "o_winifred>hands", "seq": 1, "who": "catherine", "when": "always", "text": "Do you want the stool? Can you reach her from there? Then I'll go and see to the children.", "from": "new"}
-{"id": "o_winifred_to_warm.1", "in": "o_winifred>warm", "seq": 1, "who": "winifred", "when": "always", "text": "Is it you tonight? Thank you. You can be quite quick about it, I'm sure you've got things to do.", "from": "new"}
+{"id": "o_winifred_to_hands.1", "in": "o_winifred>hands", "seq": 1, "who": "catherine", "when": "always", "text": "Take the stool, you'll reach her better from there. I'll go and see to the children.", "from": "new"}
+{"id": "o_winifred_to_warm.1", "in": "o_winifred>warm", "seq": 1, "who": "winifred", "when": "always", "text": "Is it you tonight? You can be quite quick about it. You've got things to do, and Kate's asleep.", "from": "new"}
 {"id": "o_winifred_left.1", "in": "o_winifred=left", "seq": 1, "who": "kate", "when": "always", "text": "She's asleep again. Catherine says that's what mending looks like. How long does it look like that for?", "from": "new"}
 {"id": "card_nets_told", "in": "card:o_nets", "seq": 1, "who": "telling", "when": "always", "text": "Ursula can look after one or the other. You can change it later, for {d} of her days. What she learns while she's out there will matter later on.", "from": "new", "fills": {"d": {"from": "cost:o_nets.traps.ursulas_days", "example": "one"}}}
 {"id": "btn_nets_traps", "in": "card:btn_nets_traps", "seq": 1, "who": "telling", "when": "always", "text": "Set the eel traps", "from": "new"}
@@ -171,7 +171,7 @@
 {"id": "card_relight_post.3", "in": "card:relight_post", "seq": 3, "who": "telling", "when": "always", "text": "They'll send back long poles, about half as many as before the ground went cold.", "from": "new"}
 {"id": "carry_post_label", "in": "card:carry_post", "seq": 1, "who": "telling", "when": "always", "text": "Take a cart of charcoal to the Ashwood post yourself", "from": "new"}
 {"id": "carry_post_text", "in": "card:carry_post", "seq": 2, "who": "telling", "when": "always", "text": "Marian is keeping the fire there by herself. Each trip takes {c} charcoal, and {h} hours of your day. There are {n} trips to make before the Still comes.", "from": "new", "fills": {"c": {"from": "input:carry_post.charcoal", "example": "ninety-six"}, "h": {"from": "carry_post's work_hh", "example": "twelve"}, "n": {"from": "carry_post's stages", "example": "three"}}}
-{"id": "kin_beds_done.1", "in": "kin_beds@5", "seq": 1, "who": "mary", "when": "mary_is=town", "text": "That's all five of the new beds warm. Would you tell the children they're for roots, and not for lying on?", "from": "new"}
+{"id": "kin_beds_done.1", "in": "kin_beds@5", "seq": 1, "who": "mary", "when": "mary_is=town", "text": "That's all five of the new beds warm. Somebody should tell the children they're for roots, and not for lying on.", "from": "new"}
 {"id": "kin_beds_done.1.v2", "in": "kin_beds@5", "seq": 1, "who": "telling", "when": "always", "text": "All five of the new beds are warm, and they've been planted.", "from": "new"}
 {"id": "relight_post_done.1", "in": "relight_post@1", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire at the Ashwood post again. Marian and Nicholas have come in with the empty cart, to fetch the last of their things.", "from": "new"}
 {"id": "relight_post_done.2", "in": "relight_post@1", "seq": 2, "who": "marian", "when": "marian_terms=hard", "text": "We keep {h} of the baskets now. It was {o} before the sacks went. That's my side, so tell me yours.", "from": "new", "fills": {"h": {"from": "r_terms_hard", "example": "two in every five"}, "o": {"from": "ii-4's r_clamp_tally", "example": "one in every three"}}}

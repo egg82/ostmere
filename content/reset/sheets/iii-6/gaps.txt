@@ -49,6 +49,14 @@
 17. A third thing needs a price and a place; with no pick, or pick and place apart, nothing joins.
    Proposed: card_third_nopick is the one line that says what each pick could take on. It sits on card:third_nopick, which isn't a card, so the build has to place it.
    Ruled (design session 23): yes.
+18. How a Quick player's hands cure Winifred: the path gives no time and no sign. r_winifred_hands says one day.
+   Proposed: her breathing eases that night and she is up the next day. Written so in o_winifred=hands.
+19. Her hard terms and "owes" can't follow a death: marian_terms is hard only if the post was called in or Nicholas was carried out, and owes only if the player sat.
+   Proposed: marian_comes says the same terms as before; the hard and owes lines are on relight_post@1, where they can play.
+20. The sign's three days at most (screen.thin_still_sign) is a blank from turn_still's `when`. The turn can come later, since it waits for the hen, the supper and Denis.
+   Proposed: the season card counts down to one day and stays there until those have played.
+21. Nobody has given the kin sprites. Kate is put at about sixteen in people.jsonl.
+   Proposed: the design session corrects the age; no line says it.
 
 OLDER RECORDS UNTRUE FROM HERE
 after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal; o_flux's change should close.
