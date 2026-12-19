@@ -149,3 +149,6 @@ From the scenes, third part (door_open, B40, which_way, snares, entry_night, ent
    Touches which_way.5.
 45. A player who runs out of food on the visit after B40 can have three scenes on one visit. Proposed: it stays.
    Ruled (design session 34): yes.
+46. snares is at night and which_way at dusk, and both can fall on one visit, night first. Proposed: snares waits for which_way, as entry_night does.
+   Ruled (design session 35): yes.
+   Touches snares.
