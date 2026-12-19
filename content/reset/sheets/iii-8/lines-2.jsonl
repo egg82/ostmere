@@ -92,9 +92,9 @@
 {"id": "road_asked.5.v2", "in": "road_asked", "seq": 5, "who": "telling", "when": "always", "text": "You ask him what she said.", "from": "new"}
 {"id": "road_asked.6", "in": "road_asked", "seq": 6, "who": "joan", "when": "asker=elizabeth", "text": "I don't think it's a fever.", "from": "new"}
 {"id": "road_asked.6.v2", "in": "road_asked", "seq": 6, "who": "john", "when": "always", "text": "She told me which road. It's the same one as last time.", "from": "new"}
-{"id": "they_ask.1", "in": "they_ask", "seq": 1, "who": "telling", "when": "o_asking=told", "text": "Elizabeth's standing on a bench with a bowl in her hand, and everybody's turned round to listen. She's hoarse already.", "from": "new"}
+{"id": "they_ask.1", "in": "they_ask", "seq": 1, "who": "telling", "when": "o_asking=told", "text": "Elizabeth's standing on a bench, and everybody's turned round to listen. She's hoarse already.", "from": "new"}
 {"id": "they_ask.1.v2", "in": "they_ask", "seq": 1, "who": "telling", "when": "o_asking=again", "text": "John's standing at the far table with his bowl in his hand. He hasn't sat down. Elizabeth's looking up at him, with her spoon in her mouth.", "from": "new"}
-{"id": "they_ask.1.v3", "in": "they_ask", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth puts her bowl down, walks round the end of the table, and stops in front of John.", "from": "new"}
+{"id": "they_ask.1.v3", "in": "they_ask", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth gets up, walks round the end of the table, and stops in front of John.", "from": "new"}
 {"id": "they_ask.2", "in": "they_ask", "seq": 2, "who": "elizabeth", "when": "o_asking=told", "text": "So I went out to the racks, and I said, it's the same road as last time, John, and will you marry me?", "from": "new"}
 {"id": "they_ask.2.v2", "in": "they_ask", "seq": 2, "who": "john", "when": "o_asking=again & john_arm", "text": "I came in by the cart road and I don't mind which one you came in by because I'm glad you did and I've only got one good arm and I haven't got a house and I'd like to marry you if you'd like that and I should have said so before I asked about the road either time.", "from": "new"}
 {"id": "they_ask.2.v3", "in": "they_ask", "seq": 2, "who": "john", "when": "o_asking=again", "text": "I came in by the cart road and I don't mind which one you came in by because I'm glad you did and I haven't got a house and I've only the one coat and I'd like to marry you if you'd like that and I should have said so before I asked about the road either time.", "from": "new"}
@@ -106,9 +106,9 @@
 {"id": "they_ask.4", "in": "they_ask", "seq": 4, "who": "elizabeth", "when": "o_asking=told", "text": "Nothing! He dropped a whole rail of meat, and he picked it all up, and hung it all back, and then he said yes!", "from": "new"}
 {"id": "they_ask.4.v2", "in": "they_ask", "seq": 4, "who": "elizabeth", "when": "o_asking=again", "text": "Yes. Sit down, John, you're dripping on Ulric.", "from": "new"}
 {"id": "they_ask.4.v3", "in": "they_ask", "seq": 4, "who": "elizabeth", "when": "always", "text": "Then ask me the other thing.", "from": "new"}
-{"id": "they_ask.5", "in": "they_ask", "seq": 5, "who": "john", "when": "o_asking=told", "text": "It was going in the ash.", "from": "new"}
-{"id": "they_ask.5.v2", "in": "they_ask", "seq": 5, "who": "telling", "when": "o_asking=again", "text": "He sits down. It's so loud that you can't hear what he says to her.", "from": "new"}
-{"id": "they_ask.5.v3", "in": "they_ask", "seq": 5, "who": "john", "when": "always", "text": "Will you?", "from": "new"}
+{"id": "they_ask.5", "in": "they_ask", "seq": 5, "who": "john", "when": "o_asking=told", "text": "I'd like to marry her.", "from": "new"}
+{"id": "they_ask.5.v2", "in": "they_ask", "seq": 5, "who": "telling", "when": "o_asking=again", "text": "He sits down beside her. Everybody's cheering.", "from": "new"}
+{"id": "they_ask.5.v3", "in": "they_ask", "seq": 5, "who": "john", "when": "always", "text": "Will you marry me?", "from": "new"}
 {"id": "they_ask.6", "in": "they_ask", "seq": 6, "who": "telling", "when": "o_asking=told", "text": "Everybody's laughing, and so is she. When she tries to go on, nothing comes out but a squeak.", "from": "new"}
 {"id": "they_ask.6.v2", "in": "they_ask", "seq": 6, "who": "joan", "when": "o_asking=again", "text": "That's the longest verse I ever heard, and he never took a breath.", "from": "new"}
 {"id": "they_ask.6.v3", "in": "they_ask", "seq": 6, "who": "elizabeth", "when": "always", "text": "Yes. That didn't take long, did it?", "from": "new"}
@@ -144,13 +144,13 @@
 {"id": "first_section.8", "in": "first_section", "seq": 8, "who": "sorrel", "when": "always", "text": "Thank you. My feet are dry.", "from": "new"}
 {"id": "the_posts.1", "in": "the_posts", "seq": 1, "who": "telling", "when": "always", "text": "The crew's hit wood. A row of old posts runs out under the slurry, with only the tops showing. They all lean the same way.", "from": "new"}
 {"id": "the_posts.2", "in": "the_posts", "seq": 2, "who": "richard", "when": "always", "text": "Who put these in? Did any of you know they were here?", "from": "new"}
-{"id": "the_posts.3", "in": "the_posts", "seq": 3, "who": "telling", "when": "always", "text": "Nobody did. Ralph gets down on his knees and feels along one, and then along the next. They're both worn smooth on one side, at the height of a hand.", "from": "new"}
+{"id": "the_posts.3", "in": "the_posts", "seq": 3, "who": "telling", "when": "always", "text": "Nobody did. Ralph gets down on his knees and feels along one, and then along the next. They're both worn smooth on one side, near the top.", "from": "new"}
 {"id": "the_posts.4", "in": "the_posts", "seq": 4, "who": "ralph", "when": "always", "text": "You'll want to know there was a road here. These posts stood along the side of it. The road goes out to the deep water, and it doesn't cross there, it turns and crosses lower down, at the bend.", "from": "path"}
 {"id": "the_posts.5", "in": "the_posts", "seq": 5, "who": "lucy", "when": "always", "text": "My string doesn't go to the bend. It goes straight over.", "from": "new"}
 {"id": "the_posts.6", "in": "the_posts", "seq": 6, "who": "ralph", "when": "always", "text": "The old road's still under here, and it's hard. Stone laid on that will stay where it's put.", "from": "new"}
 {"id": "the_posts.7", "in": "the_posts", "seq": 7, "who": "richard", "when": "always", "text": "How near does the bend come to the raiders' side?", "from": "new"}
 {"id": "the_posts.8", "in": "the_posts", "seq": 8, "who": "ralph", "when": "always", "text": "You could throw a stone across.", "from": "new"}
-{"id": "teller_dawn.1", "in": "teller_dawn", "seq": 1, "who": "telling", "when": "teller_by=bridget", "text": "It's just getting light. Bridget's sitting on the ground by Sorrel's fire, with her stick across her knees. Sorrel has sat up, and they're breathing fast.", "from": "new"}
+{"id": "teller_dawn.1", "in": "teller_dawn", "seq": 1, "who": "telling", "when": "teller_by=bridget", "text": "It's just getting light. Bridget's sitting on the ground by Sorrel's fire, with her stick beside her. Sorrel has sat up, and they're breathing fast.", "from": "new"}
 {"id": "teller_dawn.1.v2", "in": "teller_dawn", "seq": 1, "who": "telling", "when": "teller_by=ambrose", "text": "It's just getting light. Ambrose has brought Sorrel to the end of his bench, and put a blanket round them.", "from": "new"}
 {"id": "teller_dawn.1.v3", "in": "teller_dawn", "seq": 1, "who": "telling", "when": "teller_by=ivo", "text": "It's just getting light. Ivo's standing in front of Sorrel with his arms straight down by his sides. Thomasina's behind him.", "from": "new"}
 {"id": "teller_dawn.1.v4", "in": "teller_dawn", "seq": 1, "who": "telling", "when": "teller_by=kate", "text": "It's just getting light. Kate's sitting by Sorrel's fire with her boots on the wrong feet. Sorrel has only just sat up.", "from": "new"}
@@ -181,6 +181,7 @@
 {"id": "teller_dawn.5.v6", "in": "teller_dawn", "seq": 5, "who": "ambrose", "when": "seen:scratches & hall_up & teller_by=ambrose", "text": "These questions are yours. You asked this one yesterday.", "from": "path"}
 {"id": "teller_dawn.5.v7", "in": "teller_dawn", "seq": 5, "who": "ivo", "when": "seen:scratches & hall_up & teller_by=ivo", "text": "Come and see the DOORPOST! These questions are yours! You asked this one yesterday!", "from": "new"}
 {"id": "teller_dawn.5.v8", "in": "teller_dawn", "seq": 5, "who": "kate", "when": "seen:scratches & hall_up & teller_by=kate", "text": "These questions are yours. You asked this one yesterday.", "from": "path"}
+{"id": "teller_dawn.5.v11", "in": "teller_dawn", "seq": 5, "who": "telling", "when": "hall_up & teller_by=ivo", "text": "There's no page to give them. Ivo and Sorrel walk over to the hall's doorpost, and Thomasina comes after them. Sorrel puts a hand on it and looks round at everything from there.", "from": "new"}
 {"id": "teller_dawn.5.v9", "in": "teller_dawn", "seq": 5, "who": "telling", "when": "hall_up", "text": "There's no page to give them. The two of them walk over to the hall's doorpost, and Sorrel puts a hand on it and looks round at everything from there.", "from": "new"}
 {"id": "teller_dawn.5.v10", "in": "teller_dawn", "seq": 5, "who": "telling", "when": "always", "text": "There's no page to give them. Sorrel gets up, folds the blanket, and stands looking round at everything, one thing at a time.", "from": "new"}
 {"id": "teller_dawn.6", "in": "teller_dawn", "seq": 6, "who": "telling", "when": "teller_by=francisca", "text": "Later on, Sorrel goes by you with an armful of wood.", "from": "new"}
@@ -247,6 +248,7 @@
 {"id": "o_teller.to_bridget.v2", "in": "o_teller>bridget", "seq": 1, "who": "bridget", "when": "always", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
 {"id": "o_teller.to_ambrose", "in": "o_teller>ambrose", "seq": 1, "who": "ambrose", "when": "always", "text": "We'll see how we get on. I'm awake by then, and so's my wife.", "from": "new"}
 {"id": "o_teller.to_ivo", "in": "o_teller>ivo", "seq": 1, "who": "ivo", "when": "always", "text": "It's me now! I've been practising on the hens!", "from": "new"}
+{"id": "o_teller.to_kate.v2", "in": "o_teller>kate", "seq": 1, "who": "kate", "when": "o_teller=no", "text": "Am I allowed to ask them things as well, or do I only tell them things?", "from": "new"}
 {"id": "o_teller.to_kate", "in": "o_teller>kate", "seq": 1, "who": "kate", "when": "always", "text": "Tomorrow? Then who's going to tell me what's been said to them up to now?", "from": "new"}
 {"id": "o_teller_2.bridget", "in": "o_teller_2=bridget", "seq": 1, "who": "telling", "when": "always", "text": "Bridget looks at the stick across her knees for a while.", "from": "new"}
 {"id": "o_teller_2.bridget.2", "in": "o_teller_2=bridget", "seq": 2, "who": "bridget", "when": "always", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
@@ -301,7 +303,7 @@
 {"id": "o_lay.3.v6", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "ralph_at=flats", "text": "It would be more, but Ralph's drains have saved some.", "from": "new"}
 {"id": "o_lay.3.v7", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "flats_known", "text": "It would be more, but Ursula knows where the firm ground is.", "from": "new"}
 {"id": "o_lay.3.v8", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "o_lay.stone", "in": "o_lay=stone", "seq": 1, "who": "lucy", "when": "always", "text": "Stone, then. I'll want every barrow we've got, and the crew in their oldest boots.", "from": "new"}
+{"id": "o_lay.stone", "in": "o_lay=stone", "seq": 1, "who": "lucy", "when": "always", "text": "I'll want every barrow we've got, and the crew in their oldest boots.", "from": "new"}
 {"id": "o_lay.fascines", "in": "o_lay=fascines", "seq": 1, "who": "richard", "when": "always", "text": "Who's cutting the brush? And how long do you want the bundles, the width of the road or longer?", "from": "new"}
 {"id": "o_lay.piles", "in": "o_lay=piles", "seq": 1, "who": "lucy", "when": "always", "text": "That's good iron going in the mud. All right. I'll tell the forge how many we want.", "from": "new"}
 {"id": "o_lay.left", "in": "o_lay=left", "seq": 1, "who": "lucy", "when": "always", "text": "Somebody has to lay something today, so the crew isn't standing about in the ash. There's stone on the pile, so they can start with that.", "from": "path"}
@@ -322,21 +324,24 @@
 {"id": "card_posts_told", "in": "card:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way should the causeway go from here? People will be crossing by it for a long time. You can change your mind until the next section's down.", "from": "new"}
 {"id": "o_posts.follow", "in": "o_posts=follow", "seq": 1, "who": "ralph", "when": "always", "text": "Keep to the smooth side of the posts. That's the side people walked on.", "from": "new"}
 {"id": "o_posts.straight", "in": "o_posts=straight", "seq": 1, "who": "lucy", "when": "always", "text": "Straight. Good. The string can stay where it is.", "from": "new"}
-{"id": "o_posts.left", "in": "o_posts=left", "seq": 1, "who": "lucy", "when": "always", "text": "I couldn't wait any longer, so I stood on the end and looked along the string. We're going straight.", "from": "new"}
-{"id": "o_posts.to_follow", "in": "o_posts>follow", "seq": 1, "who": "lucy", "when": "always", "text": "I'll move the string, then. Ralph can show me where the next post is.", "from": "new"}
+{"id": "o_posts.left", "in": "o_posts=left", "seq": 1, "who": "lucy", "when": "always", "text": "I've stood on the end and looked along the string. We're going straight.", "from": "new"}
+{"id": "o_posts.to_follow", "in": "o_posts>follow", "seq": 1, "who": "lucy", "when": "always", "text": "I'll move the string. Ralph can show me where the next post is.", "from": "new"}
 {"id": "o_posts.to_straight", "in": "o_posts>straight", "seq": 1, "who": "ralph", "when": "always", "text": "That's softer ground. Lay it wide, and don't stop halfway along a section.", "from": "new"}
 {"id": "btn_bay_door", "in": "card:btn_bay_door", "seq": 1, "who": "telling", "when": "always", "text": "A door of their own.", "from": "new"}
 {"id": "btn_bay_household", "in": "card:btn_bay_household", "seq": 1, "who": "telling", "when": "always", "text": "With everybody else.", "from": "new"}
+{"id": "card_bay_door.v2", "in": "card:card_bay_door", "seq": 1, "who": "telling", "when": "!hall_up", "text": "Their corner's boarded off. It takes {t} timber and a day's work for two people. A section of the causeway laid in brush takes {b} timber.", "from": "new", "fills": {"t": "input:end_bay.timber", "b": {"from": "section's timber with lay_way=fascines", "example": "a hundred and forty-four"}}}
 {"id": "card_bay_door", "in": "card:card_bay_door", "seq": 1, "who": "telling", "when": "always", "text": "The end's boarded off for them. It takes {t} timber and a day's work for two people. A section of the causeway laid in brush takes {b} timber.", "from": "new", "fills": {"t": "input:end_bay.timber", "b": {"from": "section's timber with lay_way=fascines", "example": "a hundred and forty-four"}}}
 {"id": "card_bay_household", "in": "card:card_bay_household", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. They have two beds in with everybody else, and no wall.", "from": "new"}
 {"id": "card_bay_told", "in": "card:o_bay", "seq": 1, "who": "telling", "when": "always", "text": "Where should Elizabeth and John sleep, once they're married? They'll be there for good.", "from": "new"}
 {"id": "o_bay.door", "in": "o_bay=door", "seq": 1, "who": "oliver", "when": "always", "text": "I'll need somebody to hold the other end of the boards. Which way do you want the door to open?", "from": "new"}
-{"id": "o_bay.door.2", "in": "o_bay=door", "seq": 2, "who": "elizabeth", "when": "always", "text": "Out. I've seen John with a door.", "from": "new"}
-{"id": "o_bay.household", "in": "o_bay=household", "seq": 1, "who": "elizabeth", "when": "always", "text": "In with everybody, then. John, you're on the side with the draught.", "from": "new"}
+{"id": "o_bay.door.2", "in": "o_bay=door", "seq": 2, "who": "elizabeth", "when": "always", "text": "Out. There's only room for the beds.", "from": "new"}
+{"id": "o_bay.household", "in": "o_bay=household", "seq": 1, "who": "elizabeth", "when": "always", "text": "John, you're on the side with the draught.", "from": "new"}
 {"id": "o_bay.household.2", "in": "o_bay=household", "seq": 2, "who": "telling", "when": "always", "text": "She moves her things along to the new place. The turnip goes back under the blanket.", "from": "new"}
 {"id": "o_bay.left", "in": "o_bay=left", "seq": 1, "who": "elizabeth", "when": "always", "text": "Nobody's building us anything, so I've pushed two beds together. There's a gap, and he can have it.", "from": "path"}
+{"id": "card_end_bay.v2", "in": "card:end_bay", "seq": 1, "who": "telling", "when": "!hall_up", "text": "Board off a corner for Elizabeth and John", "from": "new"}
 {"id": "card_end_bay", "in": "card:end_bay", "seq": 1, "who": "telling", "when": "always", "text": "Board off the end for Elizabeth and John", "from": "new"}
 {"id": "card_end_bay_text", "in": "card:end_bay", "seq": 2, "who": "telling", "when": "always", "text": "It takes {t} timber, and a day's work for two people. It'll have a door.", "from": "new", "fills": {"t": "input:end_bay.timber"}}
+{"id": "built_end_bay.1.v2", "in": "built:end_bay", "seq": 1, "who": "telling", "when": "!hall_up", "text": "Their corner's boarded off, and it has a door. Elizabeth has put up a shelf inside. There's half a turnip on it and some smoked meat, where anybody going past can see them.", "from": "new"}
 {"id": "built_end_bay.1", "in": "built:end_bay", "seq": 1, "who": "telling", "when": "always", "text": "The end's boarded off, and it has a door. Elizabeth has put up a shelf inside. There's half a turnip on it and some smoked meat, where anybody going past can see them.", "from": "new"}
 {"id": "card_retie_runs", "in": "card:retie_runs", "seq": 1, "who": "telling", "when": "always", "text": "Tie the near runs again", "from": "new"}
 {"id": "card_retie_runs_text", "in": "card:retie_runs", "seq": 2, "who": "telling", "when": "always", "text": "The near runs hang on cord, and the ash is rotting it. It's {h} hours' work to tie all {n} of them again. If it isn't done by the time the Drift's over, they'll come down.", "from": "new", "fills": {"h": {"from": "retie_runs' work_hh", "example": "twenty-four"}, "n": {"from": "the near runs", "example": "three"}}}
@@ -345,7 +350,7 @@
 {"id": "goal.iii8.v2", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=hurt", "text": "You're off your feet. The others can keep working while you rest.", "from": "new"}
 {"id": "goal.iii8.v3", "in": "goal", "seq": 1, "who": "telling", "when": "bad_day", "text": "Stay in the town today.", "from": "new"}
 {"id": "goal.iii8.v4", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_split", "text": "Say what should be done about Isabella and Hugh.", "from": "new"}
-{"id": "goal.iii8.v5", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_price", "text": "Say whether the elder should be asked to stop.", "from": "new"}
+{"id": "goal.iii8.v5", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_price", "text": "Say whether the elder should be asked to stop taking the names of the dead.", "from": "new"}
 {"id": "goal.iii8.v6", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_message", "text": "Say which message Owen should take back to the elder.", "from": "new"}
 {"id": "goal.iii8.v7", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_camp", "text": "Say where the mining camp should stand.", "from": "new"}
 {"id": "goal.iii8.v8", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_watch", "text": "Say how the camp should be watched at night.", "from": "new"}
