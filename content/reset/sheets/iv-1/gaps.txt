@@ -126,3 +126,18 @@ IV-1, the warm street (A2c). Each: the question, the proposed answer, what it to
    Ruled (design session 31): yes.
 48. New things to draw: the warm street with its clerks, the archive door with and without its stone, the thin figure, the steps at the corner, the stone and papers inside the gate, the two marks.
    Ruled (design session 31): yes, all on the art list.
+
+IV-1, after its readers. Each: the question, the answer, what it touches.
+
+49. Where is each walker's mark kept? In the real game's own record: one for each walker, 0 to 100, from the first time they pass a mouth. The r_mark_* rates act on it, and nothing in a `when` reads one.
+   Touches r_mark_*, street_mouth, mouth_night, card_street_back_marks, and IV-2, which uses the same.
+   Ruled (design session 32): yes, and no new states.
+50. How does a street run out, and where is it seen? The map page shows what each street still has, and it goes down by a load for each load carried home. An ordinary street starts with twelve loads (path IV-3's count for the water office; a starting size). One screen line the first time a street reads "thin". Only a warm street gets new paper, and the map says so beside it.
+   Touches r_find_* and IV-2's map.
+   Ruled (design session 32): yes.
+51. What does a walk's food cost by how the kitchen cooks? By the rules a walk has had since II-1 (r_walk_stew, r_walk_stew_food, r_walk_stew_raw, r_walk_caps), for each person and each day away. The two cards' inputs are the smoked kind, and the card prints what this town's kitchen really gives. The renderer's candles count towards the fat.
+   Touches city_walk and street_walk.
+   Ruled (design session 32): yes.
+52. Does warmth count on these walks, and what if the player falls? As on any walk since Act II. The stones the player was warming go cold when they fall, and the rest come home on their own figures.
+   Touches city_walk, street_walk and fell_far.
+   Ruled (design session 32): yes.
