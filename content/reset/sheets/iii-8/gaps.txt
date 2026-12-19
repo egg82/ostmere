@@ -103,6 +103,7 @@ refusing costs more than asking from run 5, day 12
 28. road_end is a scene of mine that no path line asks for: the ordinary sections are done, and the road stops at the deep water. It fills the visit after O-price on the runs where everything is left.
    Proposed: keep. It says nothing the causeway's card hasn't said since the first day.
    Ruled (design session 25): yes, short. It names one thing the player did for the road.
+   Ruled again (design session 26): road_end goes to III-9. section_due stops with three ordinary sections left, or after two where fewer than five are wanted, until III-9 sets last_three.
 29. Thirteen visits answered early, fourteen at most in the plays after twenty days away, and 23 or 24 with everything left, because Owen's third visit, the third morning and each question's day come one after another.
    Proposed: let the neglectful run be long. No two visits running have neither a scene nor a question.
    Ruled (design session 25): yes.

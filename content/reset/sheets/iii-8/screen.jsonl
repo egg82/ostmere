@@ -1,3 +1,3 @@
 {"id": "snd_turn_drift", "when": "season=drift & seen:turn_drift & !days:turn_drift>=1", "sound": "as i-3's snd_drift: warm wind with grit in it", "why": "turn_drift. The fog's gone and the ash has come"}
 {"id": "snd_laugh", "when": "seen:they_ask & o_asking=told & !days:they_ask>=1", "sound": "missing: a roomful of people laughing, and one of them hoarse", "why": "they_ask, the first answer"}
-{"id": "snd_wet_stone", "when": "laid_here>=1 & !road_done & laid_stone>=1", "sound": "missing: a stone put down on wet mud, by day, now and then", "why": "Somebody is laying the causeway in stone"}
+{"id": "snd_wet_stone", "when": "laid_here>=1 & !road_waits & !road_done & laid_stone>=1", "sound": "missing: a stone put down on wet mud, by day, now and then", "why": "Somebody is laying the causeway in stone"}

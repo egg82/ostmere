@@ -62,7 +62,6 @@
 {"id": "card_salt_cask_text", "in": "card:salt_cask", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_salt_cask_text", "from": "new"}
 {"id": "card_spirit_still", "in": "card:spirit_still", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_spirit_still", "from": "new"}
 {"id": "card_spirit_still_text", "in": "card:spirit_still", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_spirit_still_text", "from": "new"}
-{"id": "road_end.1", "in": "road_end", "seq": 1, "who": "telling", "when": "always", "text": "TODO road_end.1", "from": "new"}
 {"id": "clerks.1", "in": "clerks", "seq": 1, "who": "telling", "when": "always", "text": "TODO clerks.1", "from": "new"}
 {"id": "btn_margin_look", "in": "card:btn_margin_look", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_margin_look", "from": "new"}
 {"id": "card_margin_look", "in": "card:card_margin_look", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_margin_look", "from": "new"}
