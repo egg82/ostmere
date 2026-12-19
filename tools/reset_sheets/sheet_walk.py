@@ -100,7 +100,7 @@ def _set(table: Table, moves: random.Random) -> None:
     for card in table.cards():
         for s in settings_of(card):
             if moves.random() < 0.2:
-                table.run.put({s["state"]: moves.choice(s["values"])})
+                table.run.put({s["state"]: moves.choice(table.values(s))})
 
 
 def _odd(table: Table, rng: random.Random) -> None:

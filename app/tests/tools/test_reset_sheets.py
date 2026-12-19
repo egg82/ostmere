@@ -78,6 +78,10 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "greyed by nothing": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "seen:K99", "line": "K1.1"}]), "no seen called 'K99'"),
     "a grey line nobody wrote": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "always", "line": "K77"}]), "no line K77"),
     "a setting no state has": (lambda s: s["play"][0].update(setting={"state": "o_stay", "values": ["roof"]}), "its setting sets o_stay=roof"),
+    "a setting with no value that always fits": (
+        lambda s: s["play"][0].update(setting={"state": "o_stay", "values": [{"when": "o_stay=room", "values": ["room"]}]}),
+        "no values that always fit",
+    ),
     "a second setting no state has": (
         lambda s: s["play"][0].update(setting=[{"state": "o_stay", "values": ["room"]}, {"state": "o_stay", "values": ["roof"]}]),
         "its setting sets o_stay=roof",
@@ -113,6 +117,8 @@ def test_random_players_move_a_cards_setting() -> None:
     assert any(unmet in x for x in walk.coverage([sheet], 60))
     sheet["play"][0]["setting"] = {"state": "pay", "values": ["low", "high"]}
     assert not any(unmet in x for x in walk.coverage([sheet], 60))
+    sheet["play"][0]["setting"] = {"state": "pay", "values": [{"when": "always", "values": ["low"]}, {"when": "always", "values": ["high"]}]}
+    assert any(unmet in x for x in walk.coverage([sheet], 60))
 
 
 def second_act() -> Sheet:

@@ -35,6 +35,13 @@ def settings_of(card: Record) -> list[Record]:
     return [setting] if isinstance(setting, dict) else setting
 
 
+def value_cases(setting: Record) -> list[Record]:
+    """A setting's values as a list of cases: a plain list of them always holds."""
+    values: list[Record | str | int] = setting["values"]
+    cases = [v for v in values if isinstance(v, dict)]
+    return cases or [{"when": "always", "values": values}]
+
+
 def change_of(offer: Record) -> Record:
     """What an offer's answer can be changed to, and until when. No answers if it can't be."""
     none: Record = {"answers": [], "until": "always"}
