@@ -20,7 +20,7 @@
 {"id": "o_book_2", "kind": "choice", "values": ["give", "no", "left"], "about": "The second asking about Sorrel's book. left counts as a no."}
 {"id": "o_book_3", "kind": "choice", "values": ["give", "no", "left"], "about": "The third asking. After a no or left, nobody asks again (GA46)."}
 {"id": "book_made", "kind": "flag", "rule": [{"when": "o_book=give | o_book_3=no | o_book_3=left", "value": true}], "about": "Edward has sewn the book. If o_book isn't give, it lies on the spoon shelf with no name on it.", "read_later": ["the-close"]}
-{"id": "o_stone", "kind": "choice", "values": ["true", "stone", "left"], "about": "The first answer about Ivo's stone. true: let it find things. stone: tell him it's only a stone. left: Mary collects the things each morning.", "read_later": ["iii-7", "the-close"]}
+{"id": "o_stone", "kind": "choice", "values": ["true", "stone", "left"], "about": "The first answer about Ivo's stone. true: let it find things. stone: tell him it's only a stone. left: Mary collects the things each morning.", "read_later": ["the-close"]}
 {"id": "stone_way", "kind": "choice", "values": ["true", "stone", "left"], "about": "What the flat stone is now. With true, after four mornings it is where the town leaves anything lent or lost.", "read_later": ["ii-7", "iii-7", "the-close"]}
 {"id": "o_boar", "kind": "choice", "values": ["now", "wait", "left"], "about": "When to go after the boar (A39). left: they wait.", "read_later": []}
 {"id": "boar_went", "kind": "choice", "values": ["scattered", "player_hurt", "john_hurt", "martin_hurt"], "about": "How the told fight on the morning of SL33 came out. Never set if o_boar isn't now."}

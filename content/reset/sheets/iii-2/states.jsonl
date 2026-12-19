@@ -6,7 +6,7 @@
 {"id": "strip_form", "kind": "choice", "values": ["left", "leave", "asked", "late"], "about": "How it stood between John and Elizabeth when he was carried up. left: nobody told him anything. leave: he was told to leave it. asked: he had asked her before the lift night. late: he asked her after it. It never changes again.", "read_later": ["iii-8", "iii-9", "the-close"]}
 {"id": "cart_lost", "kind": "flag", "odd": true, "about": "A cart has been robbed on the line since John was carried up. The real game counts them.", "read_later": []}
 {"id": "o_house", "kind": "choice", "values": ["build", "crowd", "left"], "about": "The first answer about the full hall. left: people sleep where they can.", "read_later": ["the-close"]}
-{"id": "house_way", "kind": "choice", "values": ["build", "crowd"], "about": "Whether a second house is being built, or the town crowds in, as it stands now.", "read_later": ["iii-3", "iii-7", "iii-9"]}
+{"id": "house_way", "kind": "choice", "values": ["build", "crowd"], "about": "Whether a second house is being built, or the town crowds in, as it stands now.", "read_later": ["iii-3", "iii-9"]}
 {"id": "o_meet", "kind": "choice", "values": ["send", "come", "left"], "about": "The first answer about the fire on the north road. left: nobody is sent.", "read_later": ["the-close"]}
 {"id": "meet_way", "kind": "choice", "values": ["send", "come"], "about": "Whether somebody is to go out to the fire, as it stands now.", "read_later": []}
 {"id": "met", "kind": "flag", "about": "Somebody from the town met the three on the road, and the crate came in whole.", "read_later": ["iii-3", "iii-9", "the-close"]}
