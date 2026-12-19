@@ -193,8 +193,8 @@
 {"id": "card_row_strip_text", "in": "card:row_strip", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_row_strip_text", "from": "new"}
 {"id": "row_strip_1", "in": "row_strip@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO row_strip_1", "from": "new"}
 {"id": "card_teller_only_kate", "in": "card:o_teller", "seq": 21, "who": "telling", "when": "sorrel_told & kept_by=kate", "text": "TODO card_teller_only_kate", "from": "new", "silent": true}
-{"id": "journal_unsaid_1", "in": "journal", "seq": 1, "who": "journal", "when": "tell_way=not & !sorrel_told & !unsaid", "text": "TODO journal_unsaid_1", "from": "new", "sets": {"unsaid": "whole"}, "silent": true}
-{"id": "journal_unsaid_2", "in": "journal", "seq": 2, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=whole & visited:o_tell>=2", "text": "TODO journal_unsaid_2", "from": "new", "sets": {"unsaid": "name"}, "silent": true}
-{"id": "journal_unsaid_3", "in": "journal", "seq": 3, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=name & visited:o_tell>=4", "text": "", "from": "new", "sets": {"unsaid": "none"}, "silent": true}
-{"id": "journal_fog", "in": "journal", "seq": 4, "who": "journal", "when": "o_tell=left & !tell_way", "text": "TODO journal_fog", "from": "new", "silent": true}
-{"id": "journal_told_twice", "in": "journal", "seq": 5, "who": "journal", "when": "told_lost>=2 & !sorrel_told", "text": "TODO journal_told_twice", "from": "new", "silent": true}
+{"id": "journal_unsaid_1", "in": "journal", "seq": 5001, "who": "journal", "when": "tell_way=not & !sorrel_told & !unsaid", "text": "TODO journal_unsaid_1", "from": "new", "sets": {"unsaid": "whole"}, "silent": true}
+{"id": "journal_unsaid_2", "in": "journal", "seq": 5002, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=whole & visited:o_tell>=2", "text": "TODO journal_unsaid_2", "from": "new", "sets": {"unsaid": "name"}, "silent": true}
+{"id": "journal_unsaid_3", "in": "journal", "seq": 5003, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=name & visited:o_tell>=4", "text": "", "from": "new", "sets": {"unsaid": "none"}, "silent": true}
+{"id": "journal_fog", "in": "journal", "seq": 5004, "who": "journal", "when": "o_tell=left & !tell_way", "text": "TODO journal_fog", "from": "new", "silent": true}
+{"id": "journal_told_twice", "in": "journal", "seq": 5005, "who": "journal", "when": "told_lost>=2 & !sorrel_told", "text": "TODO journal_told_twice", "from": "new", "silent": true}
