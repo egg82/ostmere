@@ -149,3 +149,10 @@ FOR THE DAYS BETWEEN (B): Giles on the last stand of the night, which eats first
 
 OLDER RECORDS that this half makes untrue (not edited)
 iv-3: r_water_warm and water_walk stop at the turn (r_water_warm_ash and ash_walk take over); r_water_slow ends with water_cold. iv-4: r_lens_slow with lens_cold; lens_strip pays nothing behind a shut door. iv-5: r_row_slow with row_cold; row_strip the same; told_dawn after page_read (20). iv-2: r_arcana_sharper once years_are=gone; chatter_book_reader's walker sits away from Thompson, which stays true. iv-1: r_sink under the ash (r_sink_off), wasp_cure (35). iv-3: entry_night after letgo (32).
+
+THE SCENES, A2a (the sign and the stair). Each: the question, the proposed answer, what it touches.
+38. goal_iv6_copy comes before goal_iv6_done, so once the copying has stopped the goal still says to copy. Proposed: A2b adds `& !oldest_done` to goal_iv6_copy and return_iv6_copy.
+39. drift_in picks its lines before it sets the season, so sunk_n is still 0 there. Its two lines about sunk stretches read relay_rule and soft_n instead. Proposed: yes; the states aren't changed.
+40. No state says whether Denis is in town. He speaks at home only where watch_by isn't him, as in iv-5. Proposed: yes.
+41. Hours and meals for a clerk from the deep stacks (card_deep_clerks_text) have no rate here; the fills name iv-2's. Proposed: the same figures as iv-2's clerks_home.
+42. At the watch throughout, after leaving the oldest, three visits running have no scene (6 to 8, before the Drift); after burning it, one. Proposed: listed, not padded.

@@ -10,15 +10,15 @@
 {"id": "o_fresh_turn.2.v2", "in": "o_fresh=turn", "seq": 2, "who": "prudence", "when": "hurt_who=prudence", "text": "That's a neat job. I'll go out again tomorrow.", "from": "new"}
 {"id": "o_fresh_finish.2.v2", "in": "o_fresh=finish", "seq": 2, "who": "prudence", "when": "hurt_who=prudence", "text": "Go on, then. I'll tie it up myself. I've got one good hand.", "from": "new"}
 {"id": "o_fresh_turn.2.v3", "in": "o_fresh=turn", "seq": 2, "who": "davy", "when": "hurt_who=davy", "text": "Can I go out tomorrow, then? I've stopped bleeding.", "from": "new"}
-{"id": "o_fresh_finish.2.v3", "in": "o_fresh=finish", "seq": 2, "who": "davy", "when": "hurt_who=davy", "text": "That's all right. Can I do something sitting down? I could hold a lamp for somebody.", "from": "new"}
+{"id": "o_fresh_finish.2.v3", "in": "o_fresh=finish", "seq": 2, "who": "davy", "when": "hurt_who=davy", "text": "That's all right, finish it. It's only an arm.", "from": "new"}
 {"id": "o_fresh_turn.2.v4", "in": "o_fresh=turn", "seq": 2, "who": "vincent", "when": "hurt_who=vincent", "text": "That closed clean. I'll work tomorrow.", "from": "new"}
 {"id": "o_fresh_finish.2.v4", "in": "o_fresh=finish", "seq": 2, "who": "vincent", "when": "hurt_who=vincent", "text": "It'll mend by itself. It'll take a couple of days.", "from": "new"}
 {"id": "o_fresh_turn.2.v5", "in": "o_fresh=turn", "seq": 2, "who": "lewis", "when": "hurt_who=lewis", "text": "Look at that. I'll have nothing to show anybody tomorrow.", "from": "new"}
 {"id": "o_fresh_finish.2.v5", "in": "o_fresh=finish", "seq": 2, "who": "lewis", "when": "hurt_who=lewis", "text": "Go and finish what you're at. I'm sitting down, aren't I?", "from": "new"}
 {"id": "o_fresh_turn.2.v6", "in": "o_fresh=turn", "seq": 2, "who": "hugh", "when": "hurt_who=hugh", "text": "It's stopped. I can carry tomorrow.", "from": "new"}
 {"id": "o_fresh_finish.2.v6", "in": "o_fresh=finish", "seq": 2, "who": "hugh", "when": "hurt_who=hugh", "text": "I can wait. It's only a couple of days.", "from": "new"}
-{"id": "o_fresh_turn.2.v7", "in": "o_fresh=turn", "seq": 2, "who": "giles", "when": "always", "text": "By this evening it'll be closed, you say. Then tomorrow I'll stand my stand.", "from": "new"}
-{"id": "o_fresh_finish.2.v7", "in": "o_fresh=finish", "seq": 2, "who": "giles", "when": "always", "text": "Tonight somebody else will have to take my stand. Tomorrow night as well.", "from": "new"}
+{"id": "o_fresh_turn.2.v7", "in": "o_fresh=turn", "seq": 2, "who": "giles", "when": "always", "text": "It's closed. I'll stand my own stand tomorrow.", "from": "new"}
+{"id": "o_fresh_finish.2.v7", "in": "o_fresh=finish", "seq": 2, "who": "giles", "when": "always", "text": "Somebody else will have to take my stand, tonight and tomorrow night.", "from": "new"}
 {"id": "o_fresh_left.1", "in": "o_fresh=left", "seq": 1, "who": "telling", "when": "always", "text": "You didn't say which. You'd gone over and started on the wound by then, and the day's work was put away unfinished.", "from": "new"}
 {"id": "card_fresh_rule", "in": "card:fresh_rule", "seq": 1, "who": "telling", "when": "always", "text": "When somebody's cut across the flats", "from": "new"}
 {"id": "card_fresh_rule_text.v2", "in": "card:fresh_rule", "seq": 2, "who": "telling", "when": "fresh_way=finish", "text": "You finish the day's work first. They're off their feet for {d} days. You can change this on any day.", "from": "new", "fills": {"d": {"from": "r_fresh_down", "example": "two"}}}
@@ -140,7 +140,7 @@
 {"id": "o_oldest_burn.2", "in": "o_oldest=burn", "seq": 2, "who": "telling", "when": "always", "text": "Only you can break it. You'll need somebody to hold the stair's mouth, and a day down there.", "from": "new"}
 {"id": "o_oldest_to_burn.1.v2", "in": "o_oldest>burn", "seq": 1, "who": "kate", "when": "shelves_n>=4", "text": "We've got all four shelves up here, so you can. I checked them twice.", "from": "new"}
 {"id": "o_oldest_to_burn.1.v3", "in": "o_oldest>burn", "seq": 1, "who": "kate", "when": "shelves_n>=1", "text": "We've got some of it up here. I'll write down which shelves we haven't.", "from": "new"}
-{"id": "o_oldest_to_burn.1", "in": "o_oldest>burn", "seq": 1, "who": "kate", "when": "always", "text": "I'd written down something else. It doesn't matter, I can cross it out. When are you going down?", "from": "new"}
+{"id": "o_oldest_to_burn.1", "in": "o_oldest>burn", "seq": 1, "who": "kate", "when": "always", "text": "I'd written down something else. It doesn't matter, I can cross it out.", "from": "new"}
 {"id": "o_oldest_to_burn.2", "in": "o_oldest>burn", "seq": 2, "who": "telling", "when": "always", "text": "Only you can break it. You'll need somebody to hold the stair's mouth, and a day down there.", "from": "new"}
 {"id": "o_oldest_copy.1", "in": "o_oldest=copy", "seq": 1, "who": "kate", "when": "always", "text": "Can you copy it if you can't read it? Sorrel did. I'll cut the paper now, and you can tell me if it's the right size.", "from": "new"}
 {"id": "o_oldest_copy.2", "in": "o_oldest=copy", "seq": 2, "who": "telling", "when": "always", "text": "There's a bed for you at the watch for as long as it takes.", "from": "new"}
