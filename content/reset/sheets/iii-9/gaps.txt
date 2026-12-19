@@ -197,3 +197,5 @@ greens > beds > small > bed > barley (greens_beds) | WWlcc WWWlc WWWWc WWWWc ; n
 barley > greens > beds > small > bed (greens_beds) | WWccc WWlcc WWWcc WWWlc ; small bed bed bed | WWcWc WWlWc WWWlc WWWWc ; beds beds bed bed
 beds* > greens* > small > bed > barley (beds_greens_low) | llWlc llWWc llWWl llWWW ; nothing nothing nothing nothing | llWlc llWWl llWWW llWWW ; nothing nothing nothing nothing
 barley > beds* > greens* > small > bed (beds_greens_low) | Wlclc Wlllc WllWc WllWW ; bed bed bed nothing | Wlllc WllWl WllWW WllWW ; bed bed nothing nothing
+
+53. Daily talk on the wedding's days. The ruling says none, but chatter from III-5 to III-7 that names no season still plays then. Done here: a state, wedding_quiet, hushes from lamp_hung until the toll, and on last_bread's visit. While it holds, coming home says only what is waiting. Touches: states.
