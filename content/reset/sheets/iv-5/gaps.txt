@@ -1,0 +1,54 @@
+IV-5, first half (the turn, the page and its copies, the charcoal, the oil, the old supper lines, the birth, the supper, the ring, the cradle). Each: the question, the proposed answer, what it touches.
+
+MARIAN'S SCENE (marian_fog), by marian_way. The first row that holds is the one that plays. Each "settled" is the path's, IV-5, Charcoal for the watch.
+marian_way   | What happened at the Ashwood post                        | Who comes                  | Brings                        | Settled line that goes there
+sells        | the seam surged, the post drew on the forge's working, or it was never short | nobody: no scene | four sacks at her price | none
+dead         | Nicholas died there                                       | Marian herself; Sybil only if marian_back is unset | two, free; the town finds a cart | 'You said to keep the post going...'; with seen:woodshed also 'The day we gave him his burning...'
+sat          | the player sat the last night                             | Marian and Nicholas        | two, free; the town finds a cart; Nicholas minds the hearth | 'I owe you for my boy's life...'; Nicholas, 'YOU SAT OUT THE LAST NIGHT...'
+carried      | the walkers carried him out                               | Marian and Nicholas        | two, at her price; he drives  | Nicholas, 'YOUR WALKERS CARRIED ME HOME...'
+called       | the player called them in                                 | Marian and Nicholas        | two, at her price; he drives  | 'You called us in from the post...'; Nicholas, 'I WAS GOING TO SIT OUT THERE...'
+called_lucy  | Lucy called them in                                       | Marian and Nicholas        | two, at her price; he drives  | the same two, with "Lucy" for "you"
+carts        | the carts held out on the player's order                  | Marian                     | two, at her price, over there already | 'You kept the fuel carts coming out...'; fuel_carried: 'you carried' for the carts
+carts_lucy   | the carts held out on Lucy's order                        | Marian                     | two, at her price, over there already | 'It was Lucy who sent the fuel carts...'
+
+FROM THE WARNING TO THE CRADLE, by where the player is
+Visit       | At home                      | Staying at the watch              | Away five days, or twenty, before this visit
+the warning | birth_warning; o_birth_lamp if oil is short | warning_cart; the same question | it waits for them
+the night   | birth_night                  | night_far, if they stay; birth_night, if the cart takes them home | birth_night or night_far: it waited. The question is left, so she has both
+the naming  | naming_supper, then naming   | the same: the first cart brought them home | naming_supper on this visit, naming on the next
+the cradle  | grace_cradle                 | grace_cradle, once they're home   | grace_cradle
+Five days and twenty are the same. Nobody can miss the naming: it plays at home or at the watch and brings the player back. A job finishes before either scene plays. A scene left over from IV-4 that would fall on the night or the naming puts it off a visit instead (home_first).
+
+THE SACK, by sack_from
+stood, stood_left | a loan from the far table (grown: its own store; reserve: above the floor) | back on the Drift's first day
+drawn             | theirs by the rule, and never goes back                                   | the pot's crew starts an hour late
+bare_stood, bare_drawn | no far table: Constance's figure, settled for each                   | nothing
+crocks            | never asked, or the hoard is empty: Constance's figure, in new words      | nothing
+
+1. Visit 1 already has iv-4's scrap, so page_asks waits for it and o_record is asked on visit 2 in most runs (visit 1 where scrap has played). Otherwise visit 1 has four scenes. Proposed: yes.
+2. Moving the box's copy into Sorrel's book takes it out of the box (copy_box goes false). Proposed: yes, and the card says so; another copy for the box is a day again.
+3. A copy is made as soon as it is paid for, and not on a card of its own. Proposed: yes.
+4. The scenes are one visit apart, so "tomorrow night" can be half a day at two visits a day. Proposed: leave it; the rulings' table has it so.
+5. Constance's settled line about the ladle says the baby has a name now, and the supper comes before the ring. Proposed: with o_bowls=left that part closes `naming`, not naming_supper.
+6. The town's joke about the baby: the wedding made it in every run past day 114, and every start save was past it by then. Proposed: not made again here.
+7. night_far: nobody at the watch knows how the night is going, they pack, and they go home on the first cart. The naming supper says how it went. Proposed: yes.
+8. The birth is rolled on a card nobody works at. If a player holds it back the scenes still play, as an easy night. Proposed: yes.
+9. What the lamp and the fire cost: 3 lamp-nights (math) and a night's wood (nobody's number). both also puts out the night walk and the watch's reading lamp for the night. Proposed: yes.
+10. Where oil isn't short the card still shows 1 in 10, with the day longer in bed beside it. Proposed: yes, it's true.
+11. No cradle (cradle_kind unset) can't be reached: going past o_cradle still makes one. A version is asked for in grace_cradle all the same.
+12. Light work for Thomasina: 50 days after the birth, worked out from the path's "about day 143". These runs reach the birth near day 150, so the day itself can't be used. Proposed: 50 days.
+13. Oil in older rates is counted in measures and here in lamp-nights. Proposed: from fog_turn on, only r_oil_* are read for the store.
+14. Nobody's numbers, marked so in `source`: the fog on the warm beds (0.9), Marian's price (10 points a sack), an hour's sleep lost to the hearth, one shift for a shut face, three lamps for the Lamp pick.
+15. The spirit's number is iii-8's: six bowls for one lamp-night. Isabella's settled line is a daily line for writer B, only with done:spirit_still and oil_short.
+16. The fresh hurt across the flats (Quick only): no card in this half can hurt anybody. The chandlery's writer, or IV-6.
+17. Somebody who crosses again straight after the naming has nothing to see until they come home for the cradle. Proposed: yes; the goal line says what is waiting.
+18. Denis asking Catherine about Toby and well-digging, and Giles on the last stand: daily lines for writer B.
+
+FORMAT: a card nobody can hold back, for something that isn't work (birth). Smallest change: "alone": true on a card, which is then always done first. Until then see 8.
+FORMAT: two settings can't appear one at a time, so old oil has a card of its own beside oil_store. No change asked for.
+
+OLDER RECORDS that this half makes untrue (not edited)
+iv-4's r_hearth_wood in the Still (it already reads season=clear, so nothing to do). iii-6's r_traps_oil and r_room_lamps, iii-7's r_oil_legs, r_oil_lamps and r_lamps_fat, and iii-8's r_run_oil, for the store, from fog_turn on (13). iv-4's r_still_lamps reads he_coughs & season=still and still holds.
+iv-1's thin_table doesn't read table_said or bowl_said, so a short week after old_table would say both lines again. Proposed, at the tidy pass: its lines .1 to .4 read the two flags.
+iv-4's lens_mark_* and lens_breaks land on a finished card, so one can fall on the night's visit. An earlier sheet can't read full_days. Proposed: leave it; the last mark waits, because night_far brings the player home.
+iv-3's o_teller card gains a line for Kate (card_teller_kate_page), which is in this sheet.
