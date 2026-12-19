@@ -33,12 +33,12 @@
 {"id": "r_meat_still", "when": "season=still & seen:first_shift & !done:cold_store", "what": "share of the hung meat that the Still costs", "amount": 0.15, "source": "path III-1 and math/act-3.md III-1, as the size that the cold store takes away"}
 {"id": "r_sybil_mary", "when": "sybil_at=kitchen & sybil_is=town", "what": "hand-hours a day Sybil gives Mary", "amount": 12, "source": "proposed by the sheet writer, worked out by nobody"}
 {"id": "r_flats", "when": "done:flats_drain", "what": "sections shorter that the causeway starts in III-9; the card says only that it's a long bet", "amount": 2, "source": "math/act-3.md III-1 and rulings-0 (III-1)"}
-{"id": "r_sack_hers", "when": "sacks_way=each & burner_terms!=town", "what": "charcoal from Marian's own share each time Marian goes to the spring, every second day", "amount": -40, "source": "math/act-3.md III-1"}
-{"id": "r_sack_town", "when": "sacks_way=each & burner_terms=town", "what": "charcoal from the town's share each time Marian goes to the spring, every second day", "amount": -40, "source": "math/act-3.md III-1"}
-{"id": "r_sack_second", "when": "sacks_way=second", "what": "charcoal from the post's stock on every second trip of Marian's", "amount": -40, "source": "path III-1 (r4-N31); the sack's size from math/act-3.md III-1"}
-{"id": "r_sack_price", "when": "sacks_way=each & burner_terms!=town", "what": "steps dearer that Marian's food is, in a week when she leaves a sack", "amount": 1, "source": "path III-1 (r4-N31): up that week. One step is proposed by the sheet writer, worked out by nobody"}
-{"id": "r_sack_notch", "when": "sacks_way=each", "what": "notches on each of Marian's trips", "amount": 1, "source": "path III-1"}
-{"id": "r_sack_notch_half", "when": "sacks_way=second", "what": "notches on each of Marian's trips", "amount": 0.5, "source": "path III-1"}
+{"id": "r_sack_hers", "when": "sacks_way=each & burner_terms!=town & !ashwood_dead", "what": "charcoal from Marian's own share each time Marian goes to the spring, every second day", "amount": -40, "source": "math/act-3.md III-1"}
+{"id": "r_sack_town", "when": "sacks_way=each & burner_terms=town & !ashwood_dead", "what": "charcoal from the town's share each time Marian goes to the spring, every second day", "amount": -40, "source": "math/act-3.md III-1"}
+{"id": "r_sack_second", "when": "sacks_way=second & !ashwood_dead", "what": "charcoal from the post's stock on every second trip of Marian's", "amount": -40, "source": "path III-1 (r4-N31); the sack's size from math/act-3.md III-1"}
+{"id": "r_sack_price", "when": "sacks_way=each & burner_terms!=town & !ashwood_dead", "what": "steps dearer that Marian's food is, in a week when she leaves a sack", "amount": 1, "source": "path III-1 (r4-N31): up that week. One step is proposed by the sheet writer, worked out by nobody"}
+{"id": "r_sack_notch", "when": "sacks_way=each & !ashwood_dead", "what": "notches on each of Marian's trips", "amount": 1, "source": "path III-1"}
+{"id": "r_sack_notch_half", "when": "sacks_way=second & !ashwood_dead", "what": "notches on each of Marian's trips", "amount": 0.5, "source": "path III-1"}
 {"id": "r_john_hands", "when": "seen:carried_up & care_way=hands", "what": "days John is off his feet", "amount": 1, "source": "path III-1"}
 {"id": "r_john_broth", "when": "seen:carried_up & care_way=broth", "what": "days John is off his feet", "amount": 3, "source": "path III-1: three"}
 {"id": "r_john_alone", "when": "seen:carried_up & care_way=alone", "what": "days John is off his feet", "amount": 7, "source": "path III-1"}
