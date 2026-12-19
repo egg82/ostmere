@@ -117,6 +117,7 @@
 {"id": "forge_half.4", "in": "forge_half", "seq": 4, "who": "lewis", "when": "always", "text": "Faster than that. This isn't a clamp.", "from": "new"}
 {"id": "forge_half.5", "in": "forge_half", "seq": 5, "who": "humphrey", "when": "always", "text": "It's lit.", "from": "new"}
 {"id": "forge_half.6", "in": "forge_half", "seq": 6, "who": "lewis", "when": "always", "text": "It's got to be white. That's orange.", "from": "new"}
+{"id": "forge_half.7.0", "in": "forge_half", "seq": 7, "who": "humphrey", "when": "forge_kind=old", "text": "There. Is this one any bigger than the last?", "from": "new"}
 {"id": "forge_half.7", "in": "forge_half", "seq": 7, "who": "telling", "when": "always", "text": "Humphrey goes faster.", "from": "new"}
 {"id": "forge_half.8", "in": "forge_half", "seq": 8, "who": "martin", "when": "martin_is=town & forge_kind=old", "text": "It's the same forge. Nobody asked for a different one.", "from": "path"}
 {"id": "forge_half.8.2", "in": "forge_half", "seq": 8, "who": "lewis", "when": "forge_kind=old", "text": "It's the same forge. Nobody asked for a different one.", "from": "path"}
