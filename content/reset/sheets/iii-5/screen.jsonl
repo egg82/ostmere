@@ -1,0 +1,11 @@
+{"id": "nights_left", "when": "kept", "lines": ["screen.nights_left"], "why": "GA20: nights_left, always on the card"}
+{"id": "carts_out", "when": "kept & seen:load_cart", "lines": ["screen.carts_out"], "why": "S22: the carts on the road"}
+{"id": "cart_lost", "when": "kept & seen:load_cart", "lines": ["screen.cart_lost"], "why": "S22: the count with one cart taken"}
+{"id": "charcoal_two", "when": "seam=held & seen:news", "lines": ["screen.charcoal_two"], "why": "Two stores, named apart"}
+{"id": "order_set", "when": "o_order & !bad_day & !mourning", "lines": ["screen.order_set"], "why": "Gap 2: the real game's editor"}
+{"id": "late_join", "when": "seen:runs_on & days:o_hand>=0 & chain_can & !o_order & !chain_short & !bad_day & !mourning", "lines": ["screen.late_join"], "why": "Gap 5: a thing that joined with no question"}
+{"id": "two_buttons", "when": "seen:tooth_found & days:tooth_found>=1 & !bad_day & !mourning", "lines": ["screen.two_buttons"], "why": "new-3-tooth, the morning after. It doesn't say who"}
+{"id": "snd_burst", "when": "(seen:burst & !days:burst>=1) | (seen:burst_left & !days:burst_left>=1)", "sound": "missing: stone splitting, then fire and water", "why": "burst and burst_left, at their first line"}
+{"id": "snd_crack_hum", "when": "seen:B32 & !seam", "sound": "missing: a low hum from under the ground", "why": "The crack, while it waits"}
+{"id": "snd_forge_still", "when": "forge_is=cracked & !stage:forge_again>=2", "sound": "the yard with no hammer in it", "why": "The forge is down"}
+{"id": "snd_mourning", "when": "mourning", "sound": "nothing but the wind", "why": "nobody_sat's day"}
