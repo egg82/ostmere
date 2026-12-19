@@ -89,3 +89,15 @@
 30. II-5's o_spear can be changed for ever, and I-7's o_lead hands the spear to John, so the spear can change hands after Giles has it, or after the player kept its owner on the gate.
    Proposed: II-5's and I-7's `until` close once giles_gate has been seen, by a flag that each declares (III-2's gap 14 already asks I-7 for one).
    Ruled (design session 19): spear_over, declared in II-5 and set by giles_gate, closes o_spear. lead_over, set by III-2's B29, closes o_lead.
+31. ulric_warns opens on seen:bowl_sign, as valley_night does, so if valley_night waits because Lucy is out on a job, Ulric talks about a count nobody has heard yet. seen:valley_night would put him a visit later.
+   Proposed: the real game never plays ulric_warns until valley_night has played, the same visit or before. The sheet has no way to say so.
+32. The path has Giles take up the reins, and nothing pulls the carts here but people.
+   Proposed: he picks up the ropes at the front of the cart. The settled line about his hand is unchanged.
+33. Constance's days in valley_night.9 are the real game's, from what is eaten and what comes in. A well-stocked town could get a very large number, or none if the stores are growing.
+   Proposed: she works it out on what is in store and what is eaten, and leaves out what comes in. Whoever builds it says what she says past a season.
+34. The sign says three days at most, but drift_turn also waits for o_air and the game night, so a player who puts those off gets longer.
+   Proposed: keep. Giles's settled line about the wind not coming covers it.
+35. bar_full is new in states.jsonl: the real game sets it, and Martin's settled line about the share bar (28) reads it.
+   Proposed: keep.
+36. giles_hand's `who` has Davy and Edith now, because the telling has whoever had the spear standing there. Neither of them speaks.
+   Proposed: keep.
