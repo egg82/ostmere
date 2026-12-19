@@ -179,6 +179,12 @@
 {"id": "goal_iv7_floor", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_floor", "text": "Answer Constance about the oil for the two furthest lamps.", "from": "new"}
 {"id": "goal_iv7_asked", "in": "goal", "seq": 1, "who": "telling", "when": "done:road_2 & !seen:setters_asked", "text": "Get the last lamp housings up the road, as far as the eighth cairn.", "from": "new"}
 {"id": "goal_iv7_setters", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_setters", "text": "Tell Lucy whether you'll lead the lamp-setters on the last stretch.", "from": "new"}
+{"id": "goal_iv7_housings", "in": "goal", "seq": 1, "who": "telling", "when": "seen:setters_asked & !seen:last_lamp", "text": "Get the last housings up as far as the last lit lamp.", "from": "new"}
+{"id": "goal_iv7_florence", "in": "goal", "seq": 1, "who": "telling", "when": "seen:last_lamp & !seen:B45 & frost_down=florence", "text": "Wait until Florence is on her feet again. The setters won't go on without her.", "from": "new"}
+{"id": "goal_iv7_late", "in": "goal", "seq": 1, "who": "telling", "when": "seen:last_lamp & !seen:B45 & road_late & !on_road", "text": "See to what's waiting for you at home. The setters are staying at the last lit lamp until you have.", "from": "new"}
+{"id": "goal_iv7_last", "in": "goal", "seq": 1, "who": "telling", "when": "seen:last_lamp & !seen:B45", "text": "Light the last of the old cairns.", "from": "new"}
+{"id": "goal_iv7_home_again", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B45 & !seen:one_short", "text": "Get some sleep. It's late, and the setters are home.", "from": "new"}
+{"id": "goal_iv7_day", "in": "goal", "seq": 1, "who": "telling", "when": "seen:one_short", "text": "See to the day's work.", "from": "new"}
 {"id": "goal_iv7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Light the road as far as the old cairns go.", "from": "new"}
 {"id": "return_iv7_page", "in": "return", "seq": 3, "who": "telling", "when": "open:o_cold_page", "text": "Thompson's waiting to hear how part of the lamps will be paid for.", "from": "new"}
 {"id": "return_iv7_supper", "in": "return", "seq": 3, "who": "telling", "when": "!seen:cairn_supper", "text": "The ash is still coming down, and there's supper this evening.", "from": "new"}
@@ -194,6 +200,9 @@
 {"id": "return_iv7_floor", "in": "return", "seq": 3, "who": "telling", "when": "open:o_floor", "text": "The two furthest lamps have gone out, and Constance is waiting for an answer about the oil.", "from": "new"}
 {"id": "return_iv7_asked", "in": "return", "seq": 3, "who": "telling", "when": "done:road_2 & !seen:setters_asked", "text": "The setters are at the eighth cairn, and the last housings are still coming up the road to them.", "from": "new"}
 {"id": "return_iv7_setters", "in": "return", "seq": 3, "who": "telling", "when": "open:o_setters", "text": "The setters are at the eighth cairn. Lucy still wants to know if you'll lead them.", "from": "new"}
+{"id": "return_iv7_housings", "in": "return", "seq": 3, "who": "telling", "when": "seen:setters_asked & !seen:last_lamp", "text": "The setters are carrying the last housings up to the last lit lamp.", "from": "new"}
+{"id": "return_iv7_last", "in": "return", "seq": 3, "who": "telling", "when": "seen:last_lamp & !seen:B45", "text": "The setters are at the last lit lamp, and they're waiting for you before they go on.", "from": "new"}
+{"id": "return_iv7_after", "in": "return", "seq": 3, "who": "telling", "when": "seen:B45", "text": "The setters are home. The ash is still coming down.", "from": "new"}
 {"id": "return_iv7", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "The road's lit as far as the eighth cairn, and the setters are waiting there.", "from": "new"}
 {"id": "built_first_pour", "in": "built:first_pour", "seq": 1, "who": "lucy", "when": "always", "text": "The first lamp housing's been poured. It's in the forge yard.", "from": "new"}
 {"id": "built_road_1", "in": "built:road_1", "seq": 1, "who": "lucy", "when": "always", "text": "They've lit the road as far as the fourth cairn.", "from": "new"}
