@@ -68,11 +68,11 @@
 {"id": "spear_head.1", "in": "spear_head", "seq": 1, "who": "telling", "when": "spear_with=martin", "text": "Martin has made a spear head. It's the first thing to come out of the forge, and it's lying on the bench next to his spear. He knocks the old ploughshare off the end of the shaft.", "from": "new"}
 {"id": "spear_head.1.2", "in": "spear_head", "seq": 1, "who": "telling", "when": "always", "text": "Martin has made a spear head. It's the first thing to come out of the forge, and he's walking round with it in his hand, looking for the spear it goes on.", "from": "new"}
 {"id": "spear_head.2", "in": "spear_head", "seq": 2, "who": "martin", "when": "spear_with=martin", "text": "The old spear tip was a ploughshare. It's two years since it was in the ground, and there's a good few days' digging left in it, so it goes to Mary, for the beds.", "from": "path"}
-{"id": "spear_head.2.2", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=john & john_is=hurt", "text": "The spear is John's, and John's in bed. Martin goes and stands at the end of it.", "from": "new"}
+{"id": "spear_head.2.2", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=john & john_is=hurt", "text": "The spear is John's, and John's in bed. Martin goes and stands at the end of the bed.", "from": "new"}
 {"id": "spear_head.2.3", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=john & john_is=town", "text": "The spear is John's. He's on a log inside the gate, and Martin goes and stands in front of him.", "from": "new"}
-{"id": "spear_head.2.4", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=davy & davy_is=hurt", "text": "The spear is Davy's, and Davy's in bed. Martin goes and stands at the end of it.", "from": "new"}
+{"id": "spear_head.2.4", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=davy & davy_is=hurt", "text": "The spear is Davy's, and Davy's in bed. Martin goes and stands at the end of the bed.", "from": "new"}
 {"id": "spear_head.2.5", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=davy & davy_is=town", "text": "The spear is Davy's. Martin goes and finds him.", "from": "new"}
-{"id": "spear_head.2.6", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=edith & edith_is=hurt", "text": "The spear is Edith's, and Edith's in bed. Martin goes and stands at the end of it.", "from": "new"}
+{"id": "spear_head.2.6", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=edith & edith_is=hurt", "text": "The spear is Edith's, and Edith's in bed. Martin goes and stands at the end of the bed.", "from": "new"}
 {"id": "spear_head.2.7", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=edith & edith_is=town", "text": "The spear is Edith's. Martin finds her by the gate.", "from": "new"}
 {"id": "spear_head.2.8", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=richard & richard_is=town", "text": "The spear is Richard's. Martin finds him by the gate.", "from": "new"}
 {"id": "spear_head.2.9", "in": "spear_head", "seq": 2, "who": "telling", "when": "spear_with=davy & richard_is=town", "text": "The spear is Davy's, but Richard has it while Davy's away. Martin finds him by the gate.", "from": "new"}
@@ -95,7 +95,7 @@
 {"id": "spear_head.7.2", "in": "spear_head", "seq": 7, "who": "john", "when": "spear_with=john", "text": "All right. Can I see the old one when it's off?", "from": "new"}
 {"id": "spear_head.7.3", "in": "spear_head", "seq": 7, "who": "davy", "when": "spear_with=davy & davy_is=hurt", "text": "Will you bring it back here and show me?", "from": "new"}
 {"id": "spear_head.7.4", "in": "spear_head", "seq": 7, "who": "davy", "when": "spear_with=davy & davy_is=town", "text": "Can I hold the new one first?", "from": "new"}
-{"id": "spear_head.7.5", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=hurt", "text": "Take it, then. It's behind the door.", "from": "new"}
+{"id": "spear_head.7.5", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=hurt", "text": "Take it now. I can't use it in here.", "from": "new"}
 {"id": "spear_head.7.5b", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=town", "text": "Take it now, then. I'll stand here with a stick.", "from": "new"}
 {"id": "spear_head.7.6", "in": "spear_head", "seq": 7, "who": "richard", "when": "richard_is=town", "text": "Did you want it now?", "from": "new"}
 {"id": "spear_head.7.7", "in": "spear_head", "seq": 7, "who": "edith", "when": "always", "text": "Take it now, then. I'll stand here with a stick.", "from": "new"}

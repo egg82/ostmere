@@ -125,6 +125,7 @@
 {"id": "o_house.left", "in": "o_house=left", "seq": 1, "who": "telling", "when": "hall_down", "text": "After dark, Richard walks along under the racks, stepping over people's feet.", "from": "new"}
 {"id": "o_house.left.1.2", "in": "o_house=left", "seq": 1, "who": "telling", "when": "always", "text": "After dark, Richard walks down the hall, stepping over people's feet.", "from": "new"}
 {"id": "o_house.left.2", "in": "o_house=left", "seq": 2, "who": "richard", "when": "always", "text": "How many people is that? And when our baby comes, where does it sleep?", "from": "path"}
+{"id": "o_house.to_build.begun", "in": "o_house>build", "seq": 1, "who": "richard", "when": "stage:second_house>=1", "text": "What's up already is still standing. Shall I carry on with it tonight?", "from": "new"}
 {"id": "o_house.to_build", "in": "o_house>build", "seq": 1, "who": "richard", "when": "always", "text": "Shall I start on the frames tonight?", "from": "new"}
 {"id": "o_house.to_crowd", "in": "o_house>crowd", "seq": 1, "who": "lucy", "when": "stage:second_house>=1", "text": "Then put a cover over what's up already, so it doesn't rot before we get back to it.", "from": "new"}
 {"id": "o_house.to_crowd.1.2", "in": "o_house>crowd", "seq": 1, "who": "lucy", "when": "always", "text": "Then leave the timber where it is, and tell them all to move up.", "from": "new"}
