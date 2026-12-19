@@ -123,7 +123,7 @@ OLDER RECORDS THAT MUST READ lost_is, or X_is=dead
 Jobs and people records: none. Every job that lists one of the three leaves them out by their own state, and so does every people record.
 Questions asked by one of them, with no such test: iii-1 o_sybil, iv-1 o_hugh and o_pile (Sybil); iii-8 o_watch, iv-1 o_way_out (Giles); iv-2 o_retrain, iv-6 o_pupil (Florence). All are long answered or gone past; a change that's still open needs somebody else to remark on it.
 Rates: iii-1 r_sybil_mary reads sybil_is already. iv-1 r_relay_hand and r_relay_sybil go on with relay_way=sybil after she's gone: the build gives the causeway to Richard where lost_is=sybil. iii-3's giles_at=carts: r_lost_guard.
-iv-4's watch_by=giles can't be him: whoever keeps the watch is never in the far slot. iv-6's r_pupil rates read pupil_way: from here they read apprentice and bench_by.
+iv-4's watch_by=giles can't be him: whoever keeps the watch is never in the far slot. iv-6's r_pupil rates read pupil_way: from here they read apprentice and cast_by.
 Chatter stops with the act. Goals, nags and journal lines that name any of the three were not read (no older file was searched for names inside its words).
 
 WHAT COMES BEFORE B45 AND WHAT WAITS. At home, B45 waits while anything left over is ready to play (road_late). A player on the road has it without them, and whatever is left comes in V-1.
