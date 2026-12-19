@@ -49,7 +49,7 @@
 {"id": "bowls_counted.4", "in": "bowls_counted", "seq": 4, "who": "lettice", "when": "davy_is=town", "text": "You're counting them, Davy.", "from": "new"}
 {"id": "bowls_counted.4.v2", "in": "bowls_counted", "seq": 4, "who": "lettice", "when": "davy_is!=town & nest_is=town", "text": "You're counting them, Nest.", "from": "new"}
 {"id": "bowls_counted.4.v3", "in": "bowls_counted", "seq": 4, "who": "lettice", "when": "davy_is!=town & nest_is!=town & baldwin_is=town", "text": "You're counting them, Baldwin.", "from": "new"}
-{"id": "bowls_counted.4.v4", "in": "bowls_counted", "seq": 4, "who": "mary", "when": "always", "text": "Would you pass that along, Lettice? It's getting cold.", "from": "new"}
+{"id": "bowls_counted.4.v4", "in": "bowls_counted", "seq": 4, "who": "mary", "when": "always", "text": "Pass that one along, Lettice. It's getting cold.", "from": "new"}
 {"id": "bowls_counted.5", "in": "bowls_counted", "seq": 5, "who": "davy", "when": "davy_is=town", "text": "I was only passing them on.", "from": "new"}
 {"id": "bowls_counted.5.v2", "in": "bowls_counted", "seq": 5, "who": "nest", "when": "davy_is!=town & nest_is=town", "text": "I am, aren't I?", "from": "new"}
 {"id": "bowls_counted.5.v3", "in": "bowls_counted", "seq": 5, "who": "baldwin", "when": "davy_is!=town & nest_is!=town & baldwin_is=town", "text": "I didn't know I was.", "from": "new"}
@@ -163,7 +163,7 @@
 {"id": "crock.5", "in": "crock", "seq": 5, "who": "lettice", "when": "ashcap_went=poison", "text": "That was the white one. There aren't any white ones in this.", "from": "new"}
 {"id": "crock.5.v2", "in": "crock", "seq": 5, "who": "telling", "when": "always", "text": "Lettice starts to say, and stops. She looks round at the others. None of them can say, either.", "from": "new"}
 {"id": "crock.6", "in": "crock", "seq": 6, "who": "catherine", "when": "always", "text": "Who told you that you could get up? Can you stand without that shelf?", "from": "new"}
-{"id": "crock.7", "in": "crock", "seq": 7, "who": "mary", "when": "always", "text": "Would you pass me my apron?", "from": "new"}
+{"id": "crock.7", "in": "crock", "seq": 7, "who": "mary", "when": "always", "text": "I want my apron.", "from": "new"}
 {"id": "crock.8", "in": "crock", "seq": 8, "who": "telling", "when": "always", "text": "She gets it on and tied. Then she takes hold of the shelf again, and asks for the barley.", "from": "new"}
 {"id": "near_bank.1", "in": "near_bank", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's at the edge of the flats, where the grass stops. There's a peg in the ground there with a string tied to it. The string goes out over the grey slurry, and you can't see the end of it for the fog.", "from": "new"}
 {"id": "near_bank.2", "in": "near_bank", "seq": 2, "who": "lucy", "when": "always", "text": "We'll want to get across those flats one day, and whatever stone's laid now won't need a crew later. Anybody who can stand can carry a stone.", "from": "path"}
