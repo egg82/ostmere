@@ -14,3 +14,4 @@
 {"id": "o_first_run", "kind": "choice", "values": ["me", "send", "left"], "about": "Who takes the first cart to the post. left: Lucy names the two drivers.", "read_later": ["the-close"]}
 {"id": "run_went", "kind": "choice", "values": ["chased", "hurt", "killed", "sent"], "about": "How the first cart came out. The first three are the player's own run.", "read_later": ["ii-5", "the-close"]}
 {"id": "o_wood", "kind": "choice", "values": ["me", "lucy", "marian", "left"], "about": "Who learned Woodcutting past its second top. left: Lucy.", "read_later": ["the-close"]}
+{"id": "ashwood_dead", "kind": "flag", "about": "The seam under the Ashwood has gone cold, so no working can draw on it. III-5 sets it.", "read_later": ["iii-1", "iii-2", "iii-3", "iii-4", "iii-5"]}

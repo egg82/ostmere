@@ -1,0 +1,11 @@
+{
+  "id": "iii-4",
+  "title": "From the keel chamber to the hold (B30 to B31)",
+  "opens": "seen:door_shut",
+  "ends": "seen:working_stands & (seen:still_warm | days:o_hand>=1)",
+  "hands_per_visit": 165,
+  "hands_source": "as iii-3: math/act-3.md, People, 28 working hands until III-6. proposed by the sheet writer, worked out by nobody",
+  "limit": "The player's own day. A held working claims part of it every day and leaves no ash, and the red ore that feeds it costs three people a day to fetch.",
+  "tinker": "Who goes on the deep walks, and whether they bring red ore or paper; what is changed in each bar; where the working stands and how often it is fed; which hand to pick.",
+  "starts_with": "The player is on the stair with the low door shut behind them. It is a Drift, unless III-3's turn is still to come. The forge is lit, and up to two of III-3's questions may still be open."
+}

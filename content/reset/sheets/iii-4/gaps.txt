@@ -1,0 +1,127 @@
+1. drift_turn (III-3) can still be to come here. The walks, the first bar and Lucy's bowl don't wait for it; the cradle, the bread, the quiet, the second bar and Lewis's own trip do.
+   Proposed: the turn stays III-3's beat and isn't declared again. A first deep walk before the wind meets the gas; its card should say so, and no odds change.
+   Ruled (design session 20): yes.
+2. FORMAT: a job's `slots` is one number, and o_way=party opens a fourth place.
+   Proposed: `slots` may be a list of {"when", "slots"}, read as odds are. Until then the cards say three, and r_deep_fourth says the fourth.
+   Ruled (design session 20): yes, with gap 3. Done (design session 22): deep_walk and deep_again have four places with o_way=party and three otherwise; r_deep_fourth is only what the fourth place brings.
+3. FORMAT: a card can't have a setting. deep_load (red ore or half paper) and feeds (none to three) are states that nothing in the sheets sets.
+   Proposed: a card's `setting`: {"state", "values"}, changed at any light. `play` leaves it at its start.
+   Ruled (design session 20): yes. The build reads `setting`; format.md gets it, and `slots` as a list, with the tool's next change.
+   Done (design session 22): deep_load is the setting on deep_walk and deep_again, feeds the setting on anchor. `play` leaves each at its start.
+4. FORMAT: a job that can be done again can't roll odds. deep_again is the second walk and stands for every later one.
+   Proposed: the real game repeats it with one name and one text for both cards, as II-6's hunts. deep_hurt_2 is then the latest.
+   Ruled (design session 20): yes.
+5. The standing order for the walks (who fills each place, never the same person twice running) is the real game's.
+   Proposed: one screen line after the first walk, screen.deep_rota.
+   Ruled (design session 20): yes.
+6. The path doesn't say what keeps a party whole below.
+   Proposed: the lampway, and routes where the keepers aren't. One in twenty a head of being hurt, three in twenty with a lasting mark, never the player. The other two are as safe as without them.
+   Ruled (design session 20): yes.
+7. A hurt on a walk is a torn arm for two days, and changes nobody's own state, as II-6's hunt. The gate and the post still count them.
+   Proposed: keep. Whoever holds the gate, and Davy while he sits up at the post, can't go.
+   Ruled (design session 20): yes.
+8. John can't go below in this stretch in practice: his 21 days with no digging outlast it, whatever care_way is.
+   Proposed: keep. His place greys with care_way=alone for good, and with john_cant until the days are up.
+   Ruled (design session 20): yes.
+9. If Lewis couldn't go for the red ore himself.
+   Proposed: he always can: nothing before III-5 hurts or moves him unless the player sends him, and then a walk has gone. If that changes, Ralph goes.
+   Ruled (design session 20): yes.
+10. `left` on bars 2 and 3, and a no to them, aren't in the path. Here Martin puts in the next bar, it breaks in the night, and the rest goes as if refused.
+   Proposed: keep. "You can, and you wouldn't try" is only true with no bar made; after one or two, martin_two needs its own line.
+   Ruled (design session 20): yes. The player's palm stays whole, and martin_two has a version for one bar and for two.
+11. After a no or a left, a bar can still be made until Martin's own iron is in. Once the player's is in the fire it can't be changed.
+   Proposed: keep. The path's "until the iron is in the fire" is the moment it's answered.
+   Ruled (design session 20): yes.
+12. Martin's bars cost 12 iron and 8 red ore each, and B31 takes a third bar's worth if the player made none.
+   Proposed: keep; it is the path's "stuff of three bars". With one or two made, only Martin's is added.
+   Ruled (design session 20): yes.
+13. B31 is the teaching. The working standing is working_stands, and the pick opens when the anchor is set.
+   Proposed: III-5 opens on seen:working_stands.
+   Ruled (design session 20): yes.
+14. iii-3's r_anchor_stone and r_anchor_hours take the price off with brought=stone, so the anchor card has one price. The paper reader still prints 120.
+   Proposed: the real card shows 0. The collar then keeps for the second anchor (r_collar_kept), which III-5 reads.
+   Ruled (design session 20): no: a card's `inputs` can depend on a state, so the anchor takes nothing with brought=stone. r_anchor_stone is the number its words quote, and isn't paid again. The collar keeps for the second anchor.
+15. Without the yes the working settles a day later. If the bars were refused the same day is lost, as the path says.
+   Proposed: keep. o_anchor is set to left there without being asked, and can be changed like any other.
+   Ruled (design session 20): yes.
+16. Nobody worked out what a whole need is worth at each place: 1 charcoal an iron, the galleries' fat, all the post's fuel, 1.5 times a bed.
+   Proposed: keep until the reach is played. Needs are the math's table, two rates for each place and season.
+   Ruled (design session 20): yes.
+17. Pick 3's Replaces: no sheet has a card for the forge's charcoal heat, or for the galleries' lamps; they are rates (r_iron_charcoal, r_fat_galleries).
+   Proposed: the real game names its two cards and the pick quotes them. greens_hand is here and is Quick's.
+   Ruled (design session 20): yes.
+18. Greens by hand takes a tenth of the player's day. Nobody has said how many greens it makes, so pays is null.
+   Proposed: III-7's writer sets it with the thin Still's gum sickness.
+   Ruled (design session 20): yes, and no line says how many.
+19. The gums ease slowly with the stream or the barley: five days, against two.
+   Proposed: keep until it's played.
+   Ruled (design session 20): yes.
+20. When "the moths are gone" is true: swarm_way=drop. Dropped here, quiet_way=moths as well, and swarm_way is set to drop so II-6's rates follow.
+   Proposed: "dropped in Act II" is swarm_way=drop & quiet_way!=moths. A swarm nobody saw counts as left, and no line says "again".
+   Ruled (design session 20): yes.
+21. The moths' answer gives no dust. II-6's cellar gave 80.
+   Proposed: none here; it lies over the whole post. The card says so.
+   Ruled (design session 20): yes.
+22. Davy can't sit up at the post while he has the gate (gate_now=davy) or a torn arm. The answer greys.
+   Proposed: keep. davy_is isn't changed while he sits there: quiet_way=davy & quiet_on says it, and A1b's people record reads that.
+   Ruled (design session 20): yes.
+23. The waystation robbed: a quarter more, against the post's half. The path gives only the order.
+   Proposed: keep until it's played.
+   Ruled (design session 20): yes.
+24. The waystation's roof has a scene only if the house was lit (done:load_house).
+   Proposed: none otherwise. wood_from=floor leaves the roof up, so the warning is the same.
+   Ruled (design session 20): yes.
+25. The clamp burns through two days after Nicholas asked, with nothing done. It can come after the frost if the sitting was put off.
+   Proposed: keep; the frost waits for it, or for quiet_last, so in practice it comes first.
+   Ruled (design session 20): yes.
+26. frost is declared here and usually lands in III-5, which must not turn the season again.
+   Proposed: III-5 reads seen:frost, and its ridge scene comes after it.
+   Ruled (design session 20): yes. III-5 is written for both: the frost seen already, or still to come.
+27. Older records that read season=clear without old_list_over may wake at the frost: II-6's o_swarm change, o_rut's change and hunt_rut.
+   Proposed: they get !old_list_over when II-6 is free. Not checked one by one.
+   Ruled (design session 20): done: old_list_over closes all three.
+28. The empty pot (pot_bare) can play anywhere in Act III from lift_night, and an act's sheets are all loaded, so III-1 to III-3 reach it as it stands.
+   Proposed: keep. Before the valley four it's Martin's line; with o_count unanswered it's Constance from her seat.
+   Ruled (design session 20): yes.
+29. ash_ready means 300 of the player's ash, the math's first sum, and not ash_short's ten handfuls.
+   Proposed: the real game sets it. Without it Thompson says "Start keeping some."
+   Ruled (design session 20): yes.
+30. The rulings ask that no small story starts on a visit with a bar's question, and their own order has the salamander and the quiet on two.
+   Proposed: the order wins. The cradle and the bread come before the bars; a small question waits while two are open.
+   Ruled (design session 20): yes.
+31. The salamander left in the hall costs nothing while it's there.
+   Proposed: keep; the jug is the price.
+   Ruled (design session 20): yes.
+32. III-3's daily lines about leeks (chatter.2349 Mary, chatter.2350 the store under the floor, chatter.2355 the count) can play after the bread, when Alice asks when anybody last had something green.
+   Proposed: they get !seen:crusts. Not changed here: III-3's file isn't this writer's.
+   Ruled (design session 21): no new condition. III-3's three lines now name onions and barley, which are true before and after.
+33. o_greens and o_newt can be answered a visit or more after their scenes, so no reply leans on what was in anybody's hand.
+   Proposed: keep. The same for any answer of the second writer's.
+   Ruled (design session 21): yes.
+34. A cress bank picked bare still has a greens card (r_greens_share runs on every answer). Its words say the player looks along the banks for whatever's green.
+   Proposed: keep, until III-7's writer sets what it brings.
+   Ruled (design session 21): yes.
+35. sweep_house can be done after the roof has leaked. One card does both jobs, and its words change on the fourth day.
+   Proposed: keep; the real game fills in the days left.
+   Ruled (design session 21): yes.
+36. An empty pot in Act III wakes the older scenes as well: i-1's pot_empty and ii-3's pot_two play on one visit, and pot_bare on the next, so the bowls are turned down three times.
+   Proposed: pot_empty and pot_two (and so pot_turned) get !seen:lift_night. Not changed here: those files aren't this writer's.
+   Ruled (design session 22): yes. pot_two gets !old_list_over, which II-7 sets, so pot_turned never follows it in Act III. pot_empty already stops at walkers_in, which II-3's walk_in sets, and stays quiet in a played-through run; it needs no change.
+37. deep_load can't be changed in the sheets (gap 3), so no random player meets the lines for old paper (journal.2610, chatter.2532).
+   Proposed: keep them; the real card's setting reaches them.
+   Ruled (design session 22): yes. deep_load is now a setting on the deep cards, which `play` leaves at ruddle, so a check still finds these two unmet; that is expected.
+38. Martin's nag about the bar's iron (nag.2602) is only for a bar stopped while the wind is still to come. Otherwise his own iron is in within two days.
+   Proposed: keep.
+39. A walk the player sends on the visit Lewis would have gone turns lewis_goes false before lewis_red plays. It needs three days away first, when one scene plays and crusts takes it.
+   Proposed: the walk wins, and its own ruddle comes home.
+   Ruled (design session 24): yes.
+40. deep_down is one person, and days:walk_again starts again with every later walk, hurt or whole.
+   Proposed: the later of two torn arms is the one shown. again_hurt says whether the latest walk hurt anybody. The real game binds each person's arm for two days from the walk that tore it.
+   Ruled (design session 24): yes.
+41. The two days Martin's iron waits are counted from the stop, by nails, which plays on the next visit. nails plays once, so a bar stopped again after a change counts from its own question.
+   Proposed: the real game counts each stop.
+   Ruled (design session 25): yes.
+42. Moving the working costs the stone alone. A moved anchor is cut again and not fitted at the forge, and the card already gives the price.
+   Ruled (design session 24): yes.
+43. crunch waits for the gums to ease: two days from o_greens with the table, and three with the stream or the barley, where r_gums_slow says five. With five it was pushed past the stretch's end on a short road.
+   Ruled (design session 24): three.
