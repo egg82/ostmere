@@ -198,8 +198,8 @@
 {"id": "table_forms.6.v5", "in": "table_forms", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "table_forms.7", "in": "table_forms", "seq": 7, "who": "toby", "when": "ladle_by=children", "text": "I did it by age. It isn't hard.", "from": "new"}
 {"id": "table_forms.7.v2", "in": "table_forms", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "table_forms.8", "in": "table_forms", "seq": 8, "who": "giles", "when": "giles_is=town & cellar_use=cold", "text": "There are sacks going down into that cellar. I saw two this afternoon, and they went in behind the meat.", "from": "new"}
-{"id": "table_forms.8.v2", "in": "table_forms", "seq": 8, "who": "giles", "when": "giles_is=town", "text": "There are sacks going down into that cellar. I saw two this afternoon.", "from": "new"}
+{"id": "table_forms.8", "in": "table_forms", "seq": 8, "who": "giles", "when": "giles_is=town & cellar_use=cold", "text": "There are sacks going down into that cellar. I've seen two, and they went in behind the meat.", "from": "new"}
+{"id": "table_forms.8.v2", "in": "table_forms", "seq": 8, "who": "giles", "when": "giles_is=town", "text": "There are sacks going down into that cellar. I've seen two go.", "from": "new"}
 {"id": "table_forms.8.v3", "in": "table_forms", "seq": 8, "who": "lucy", "when": "always", "text": "What's going on in the cellar?", "from": "new"}
 {"id": "table_forms.9", "in": "table_forms", "seq": 9, "who": "constance", "when": "always", "text": "There are thirty-four sacks in there. From today, a share of every pot goes in with them.", "from": "new"}
 {"id": "table_forms.10", "in": "table_forms", "seq": 10, "who": "martin", "when": "martin_is=town", "text": "How big a share?", "from": "new"}
