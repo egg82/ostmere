@@ -62,9 +62,7 @@
 {"id": "giles_gate.5", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=davy & gate_now=richard", "text": "He looks at the spear. Richard's holding it, and Richard looks at Davy.", "from": "new"}
 {"id": "giles_gate.5.2", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=davy & gate_now=edith", "text": "He looks at the spear. Edith's holding it, and she looks at Davy.", "from": "new"}
 {"id": "giles_gate.5.3", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=davy", "text": "He looks at the spear. Davy moves it round to his other side.", "from": "new"}
-{"id": "giles_gate.5.4", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=edith & gate_now=edith", "text": "He looks at the spear. Edith goes on holding it.", "from": "new"}
-{"id": "giles_gate.5.4.2", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=edith & gate_now=davy", "text": "He looks at the spear. Davy's holding it, and he looks round for Edith.", "from": "new"}
-{"id": "giles_gate.5.4.3", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=edith & gate_now=richard", "text": "He looks at the spear. Richard's holding it, and he looks round for Edith.", "from": "new"}
+{"id": "giles_gate.5.4", "in": "giles_gate", "seq": 5, "who": "telling", "when": "spear_with=edith", "text": "He looks at the spear. Edith goes on holding it.", "from": "new"}
 {"id": "giles_gate.5.5", "in": "giles_gate", "seq": 5, "who": "telling", "when": "gate_now=davy", "text": "Davy holds the spear out to him. There's a finger missing from the hand he takes it with.", "from": "new"}
 {"id": "giles_gate.5.6", "in": "giles_gate", "seq": 5, "who": "telling", "when": "gate_now=edith", "text": "Edith holds the spear out to him. There's a finger missing from the hand he takes it with.", "from": "new"}
 {"id": "giles_gate.5.7", "in": "giles_gate", "seq": 5, "who": "telling", "when": "gate_now=richard", "text": "Richard holds the spear out to him. There's a finger missing from the hand he takes it with.", "from": "new"}

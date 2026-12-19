@@ -143,3 +143,6 @@
 48. In valley_night.9 the four are served as guests, before the three who came last, so the three go short first and the four after them.
    Proposed: keep, and change nothing.
    Ruled (design session 21): refused as a fault.
+49. At giles_gate, spear_with=edith always means gate_now=edith, because gate_now's rule reads Edith's spear before anybody else's, so nobody else holds her spear there.
+   Proposed: no line for a stand-in, and 5.4 stays as it is.
+   Ruled (design session 21): as proposed.
