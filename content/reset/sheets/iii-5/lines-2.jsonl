@@ -5,7 +5,7 @@
 {"id": "burst.4", "in": "burst", "seq": 4, "who": "telling", "when": "always", "text": "You're in the line, between Mary and Lewis. Thompson has a bucket in each hand. Sybil's at the trough, breaking the ice with her heel.", "from": "new"}
 {"id": "burst.5", "in": "burst", "seq": 5, "who": "mary", "when": "always", "text": "That one's empty. Send it back.", "from": "new"}
 {"id": "burst.6", "in": "burst", "seq": 6, "who": "martin", "when": "always", "text": "Leave the bellows. Do the roof first.", "from": "new"}
-{"id": "burst.7", "in": "burst", "seq": 7, "who": "lucy", "when": "caught=martin", "text": "Let me see. It's the one the boar had, isn't it? Put it in the bucket.", "from": "new"}
+{"id": "burst.7", "in": "burst", "seq": 7, "who": "lucy", "when": "caught=martin", "text": "It's your arm this time. Let me see. Put it in the bucket, and keep it there.", "from": "new"}
 {"id": "burst.7.2", "in": "burst", "seq": 7, "who": "lucy", "when": "always", "text": "Let me see that arm. Put it in the bucket, and keep it there.", "from": "new"}
 {"id": "burst.8", "in": "burst", "seq": 8, "who": "telling", "when": "always", "text": "They go on passing buckets until it's dark. The fire's out by then. Half of the forge is lying in the yard.", "from": "new"}
 {"id": "burst.9", "in": "burst", "seq": 9, "who": "lewis", "when": "always", "text": "The anvil's all right.", "from": "new"}
@@ -16,7 +16,7 @@
 {"id": "burst_left.4", "in": "burst_left", "seq": 4, "who": "mary", "when": "always", "text": "Pass them along. That one's empty.", "from": "new"}
 {"id": "burst_left.5", "in": "burst_left", "seq": 5, "who": "telling", "when": "always", "text": "You're in the line, between Mary and Lewis. Sybil's at the trough, breaking the ice with her heel.", "from": "new"}
 {"id": "burst_left.6", "in": "burst_left", "seq": 6, "who": "martin", "when": "always", "text": "Leave the bellows. Do the roof first.", "from": "new"}
-{"id": "burst_left.7", "in": "burst_left", "seq": 7, "who": "sybil", "when": "caught=martin", "text": "That's the arm the boar had. Put it in here.", "from": "new"}
+{"id": "burst_left.7", "in": "burst_left", "seq": 7, "who": "sybil", "when": "caught=martin", "text": "It was your leg last time. Put that arm in here, and keep it there.", "from": "new"}
 {"id": "burst_left.7.2", "in": "burst_left", "seq": 7, "who": "sybil", "when": "always", "text": "Put that arm in here, and keep it there.", "from": "new"}
 {"id": "burst_left.8", "in": "burst_left", "seq": 8, "who": "telling", "when": "always", "text": "It's noon before the fire's out. Half of the forge is lying in the yard.", "from": "new"}
 {"id": "burst_left.9", "in": "burst_left", "seq": 9, "who": "thompson", "when": "ash_ready", "text": "The seam could have been held with a page of your journal, or with the ash. It was not held. It burst at first light.", "from": "path"}
