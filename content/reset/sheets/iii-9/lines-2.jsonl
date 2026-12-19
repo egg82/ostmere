@@ -83,7 +83,7 @@
 {"id": "first_race.13", "in": "first_race", "seq": 13, "who": "anne", "when": "anne_is=town", "text": "That's all of it for today, and it isn't the middle of the morning yet. You can go back to your own work now, and take your time on the way in.", "from": "new"}
 {"id": "first_race.13.v2", "in": "first_race", "seq": 13, "who": "lucy", "when": "always", "text": "That's all of it for today, and it isn't the middle of the morning yet. You can all go back to your own work.", "from": "new"}
 {"id": "first_race.14", "in": "first_race", "seq": 14, "who": "edith", "when": "(davy_is=town | davy_is=post)", "text": "Losers wash the boots, Davy. Both sides' boots.", "from": "new"}
-{"id": "first_race.14.v2", "in": "first_race", "seq": 14, "who": "denis", "when": "always", "text": "The losers wash the boots, don't they? Here's mine, Edith.", "from": "new"}
+{"id": "first_race.14.v2", "in": "first_race", "seq": 14, "who": "denis", "when": "always", "text": "The losers wash the boots, don't they? Here are mine, Edith.", "from": "new"}
 {"id": "first_race.15", "in": "first_race", "seq": 15, "who": "telling", "when": "(davy_is=town | davy_is=post)", "text": "Davy's six sit down in a row by the stream with twelve pairs of boots. After a while you can see that they're racing.", "from": "new"}
 {"id": "first_race.15.v2", "in": "first_race", "seq": 15, "who": "telling", "when": "always", "text": "Edith's six sit down in a row by the stream with twelve pairs of boots. After a while you can see that they're racing.", "from": "new"}
 {"id": "one_long_leg.1", "in": "one_long_leg", "seq": 1, "who": "telling", "when": "race_on=road", "text": "The racing's finished. Both crews have walked out along the road to have a look at it.", "from": "new"}

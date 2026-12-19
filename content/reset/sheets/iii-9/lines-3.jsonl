@@ -146,7 +146,7 @@
 {"id": "o_dig.to_deeper", "in": "o_dig>deeper", "seq": 1, "who": "lucy", "when": "always", "text": "Two people to go down, then. I'll take them off the causeway at noon.", "from": "new"}
 {"id": "o_dig.to_deeper.2", "in": "o_dig>deeper", "seq": 2, "who": "telling", "when": "always", "text": "Bridget's working the far runs today.", "from": "new"}
 {"id": "dig_after.1", "in": "dig_after", "seq": 1, "who": "telling", "when": "dig_way=close", "text": "There's a lamp at the bottom of the dig. People are standing all the way round the top, holding hands, and it's very quiet.", "from": "new"}
-{"id": "dig_after.1.v2", "in": "dig_after", "seq": 1, "who": "telling", "when": "dig_way=quarry", "text": "The first load of dressed stone has come up out of the dig. Denis has it on a barrow, and he's looking round for somebody to take the other handle.", "from": "new"}
+{"id": "dig_after.1.v2", "in": "dig_after", "seq": 1, "who": "telling", "when": "dig_way=quarry", "text": "A load of dressed stone has come up out of the dig. Denis has it on a barrow, and he's looking round for somebody to take the other handle.", "from": "new"}
 {"id": "dig_after.1.v3", "in": "dig_after", "seq": 1, "who": "telling", "when": "always", "text": "There's a board on the grass by the dig, with today's finds set out on it in a row. There's a hook, two chisels, and the head of a hammer.", "from": "new"}
 {"id": "dig_after.2", "in": "dig_after", "seq": 2, "who": "catherine", "when": "dig_way=close", "text": "Is your back aching, Thomasina? Come round to this side and lean on me.", "from": "new"}
 {"id": "dig_after.2.v2", "in": "dig_after", "seq": 2, "who": "denis", "when": "dig_way=quarry", "text": "They're all square. I haven't had to hit one of them.", "from": "new"}
