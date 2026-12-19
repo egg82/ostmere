@@ -37,13 +37,17 @@
 {"id": "kin_in.12", "in": "kin_in", "seq": 12, "who": "catherine", "when": "always", "text": "How long has Winifred's chest sounded like that? Since the roadmen's hut? And did nobody else look behind us this morning? There was fog standing on the road, and that's a Still coming. Do you want her breathing it? Then don't put her bed against the outer wall tonight.", "from": "path"}
 {"id": "kin_in.13", "in": "kin_in", "seq": 13, "who": "lucy", "when": "always", "text": "Then she goes next to the fire. Thompson, take the other end of this bed.", "from": "new"}
 {"id": "kin_in.14", "in": "kin_in", "seq": 14, "who": "telling", "when": "always", "text": "They carry Winifred in. The hens go in after her.", "from": "new"}
+{"id": "first_supper.1.v2", "in": "first_supper", "seq": 1, "who": "telling", "when": "seen:nets_in | denis_in | winifred_is=town", "text": "There are more bowls at supper tonight, and the two new children are carrying them round.", "from": "new"}
 {"id": "first_supper.1", "in": "first_supper", "seq": 1, "who": "telling", "when": "always", "text": "There are six more bowls at supper tonight, and the two new children are carrying them round.", "from": "new"}
 {"id": "first_supper.2", "in": "first_supper", "seq": 2, "who": "telling", "when": "no_meal", "text": "There isn't much in any of them.", "from": "new"}
 {"id": "first_supper.2.v2", "in": "first_supper", "seq": 2, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "first_supper.3", "in": "first_supper", "seq": 3, "who": "toby", "when": "always", "text": "You have to sit where your bowl is.", "from": "new"}
+{"id": "first_supper.4.v3", "in": "first_supper", "seq": 4, "who": "telling", "when": "nicholas_is=dead & seen:nobody_sat & !days:nobody_sat>=3", "text": "", "from": "new", "silent": true}
 {"id": "first_supper.4", "in": "first_supper", "seq": 4, "who": "edith", "when": "edith_is=town", "text": "I always sit here. Who says I have to move?", "from": "new"}
 {"id": "first_supper.4.v2", "in": "first_supper", "seq": 4, "who": "lucy", "when": "always", "text": "I always sit here. Who says I have to move?", "from": "new"}
+{"id": "first_supper.5.v2", "in": "first_supper", "seq": 5, "who": "telling", "when": "nicholas_is=dead & seen:nobody_sat & !days:nobody_sat>=3", "text": "", "from": "new", "silent": true}
 {"id": "first_supper.5", "in": "first_supper", "seq": 5, "who": "toby", "when": "always", "text": "It's a new rule. It started with the bowls.", "from": "new"}
+{"id": "first_supper.6.v2", "in": "first_supper", "seq": 6, "who": "catherine", "when": "nicholas_is=dead & seen:nobody_sat & !days:nobody_sat>=3", "text": "Toby, go and wash. You too, Maud.", "from": "new"}
 {"id": "first_supper.6", "in": "first_supper", "seq": 6, "who": "catherine", "when": "always", "text": "Toby, go and wash. You too, Maud. There's been a thumb in every bowl of this.", "from": "new"}
 {"id": "first_supper.7", "in": "first_supper", "seq": 7, "who": "mary", "when": "done:hunt_melt & season=clear & !no_meal", "text": "That's deer, from the long grass. Three people lay out in the wet for a whole day to get it.", "from": "new"}
 {"id": "first_supper.7.v2", "in": "first_supper", "seq": 7, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
@@ -109,8 +113,8 @@
 {"id": "squint.11", "in": "squint", "seq": 11, "who": "telling", "when": "vincent_is=town", "text": "You tell her that Vincent works with glass.", "from": "new"}
 {"id": "squint.11.v2", "in": "squint", "seq": 11, "who": "telling", "when": "always", "text": "You tell her that Vincent does, and that he isn't here just now.", "from": "new"}
 {"id": "squint.12", "in": "squint", "seq": 12, "who": "winifred", "when": "always", "text": "Oh, thank you. And thank him for me. That's so kind of him.", "from": "new"}
-{"id": "counted.1", "in": "counted", "seq": 1, "who": "telling", "when": "nets_way=nets & !no_meal", "text": "There's fish in the pot tonight.", "from": "new"}
-{"id": "counted.1.v2", "in": "counted", "seq": 1, "who": "telling", "when": "nets_way=traps", "text": "The lamp on the table is burning eel oil tonight.", "from": "new"}
+{"id": "counted.1", "in": "counted", "seq": 1, "who": "telling", "when": "nets_way=nets & !no_meal & days:o_nets>=1", "text": "There's fish in the pot tonight.", "from": "new"}
+{"id": "counted.1.v2", "in": "counted", "seq": 1, "who": "telling", "when": "nets_way=traps & days:o_nets>=1", "text": "The lamp on the table is burning eel oil tonight.", "from": "new"}
 {"id": "counted.1.v3", "in": "counted", "seq": 1, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "counted.2", "in": "counted", "seq": 2, "who": "telling", "when": "always", "text": "Catherine has brought her bowl along the bench, a place at a time, until she's next to Thomasina. She puts one hand flat on Thomasina's side.", "from": "new"}
 {"id": "counted.3", "in": "counted", "seq": 3, "who": "catherine", "when": "always", "text": "Who counted the months for this baby?", "from": "path"}
@@ -177,6 +181,7 @@
 {"id": "relight_post_done.2", "in": "relight_post@1", "seq": 2, "who": "marian", "when": "marian_terms=hard", "text": "We keep {h} of the baskets now. It was {o} before the sacks went. That's my side, so tell me yours.", "from": "new", "fills": {"h": {"from": "r_terms_hard", "example": "two in every five"}, "o": {"from": "ii-4's r_clamp_tally", "example": "one in every three"}}}
 {"id": "relight_post_done.2.v2", "in": "relight_post@1", "seq": 2, "who": "marian", "when": "marian_terms=owes", "text": "We keep {o} of the baskets, the same as before. I still owe you for a night, and that's cut on the other side of the stick.", "from": "new", "fills": {"o": {"from": "r_terms_owed", "example": "one in every three"}}}
 {"id": "relight_post_done.2.v3", "in": "relight_post@1", "seq": 2, "who": "marian", "when": "always", "text": "We keep {o} of the baskets, the same as before. That's my side.", "from": "new", "fills": {"o": {"from": "ii-4's r_clamp_tally", "example": "one in every three"}}}
+{"id": "relight_post_done.3.v2", "in": "relight_post@1", "seq": 3, "who": "nicholas", "when": "seen:nicholas_up & !days:nicholas_up>=3", "text": "I'll send the poles down on the cart.", "from": "new"}
 {"id": "relight_post_done.3", "in": "relight_post@1", "seq": 3, "who": "nicholas", "when": "always", "text": "I'LL SEND THE POLES DOWN ON THE CART!", "from": "new"}
 {"id": "built_kin_beds.1", "in": "built:kin_beds", "seq": 1, "who": "telling", "when": "always", "text": "The five new beds are warm.", "from": "new"}
 {"id": "built_relight_post.1", "in": "built:relight_post", "seq": 1, "who": "telling", "when": "always", "text": "The fire at the Ashwood post is lit again.", "from": "new"}
