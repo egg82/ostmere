@@ -85,8 +85,8 @@
 {"id": "o_daybook_left.1", "in": "o_daybook=left", "seq": 1, "who": "telling", "when": "daybook_from=nest", "text": "TODO o_daybook_left.1", "from": "new"}
 {"id": "o_daybook_left.1.2", "in": "o_daybook=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_daybook_left.1.2", "from": "new"}
 {"id": "o_daybook_to_kate.1", "in": "o_daybook>kate", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_daybook_to_kate.1", "from": "new"}
-{"id": "chatter_street_left", "in": "chatter", "seq": 9201, "who": "telling", "when": "o_street=left & first_case=warm", "text": "TODO chatter_street_left", "from": "new", "silent": true}
-{"id": "chatter_book_left", "in": "chatter", "seq": 9202, "who": "telling", "when": "o_daybook=left", "text": "TODO chatter_book_left", "from": "new", "silent": true}
+{"id": "chatter_street_left", "in": "chatter", "seq": 9201, "who": "telling", "when": "o_street=left & first_case=warm & player_is=town", "text": "TODO chatter_street_left", "from": "new", "silent": true}
+{"id": "chatter_book_left", "in": "chatter", "seq": 9202, "who": "telling", "when": "o_daybook=left & player_is=town", "text": "TODO chatter_book_left", "from": "new", "silent": true}
 {"id": "card_street", "in": "card:o_street", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_street", "from": "new"}
 {"id": "card_street_told", "in": "card:o_street", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_street_told", "from": "new"}
 {"id": "card_street_desks", "in": "card:o_street", "seq": 3, "who": "telling", "when": "clerk_is=desk", "text": "TODO {desks} and hers", "from": "new", "fills": {"desks": {"from": "clerks still at their desks in the stamp office street", "example": "twelve"}}}

@@ -92,6 +92,9 @@ iv-1's wasp_cure opens on walks whose people are on the road. clerks_first and c
 IV-2, the scenes of the house (own_work to ladder_up).
 32. How does anybody know there's a gatehouse? Proposed: Kate has read of it ("People's papers got looked at there before they were let in"), past the square, by a road that isn't the warm street.
    Touches gate_list, gate_waits, gate_house: nobody knows whether it has a roof until somebody has been.
+   Ruled (design session 32): yes.
 33. Where does his own people's bed stand? Proposed, from people.jsonl: behind the forge wall (Lewis), beside Isabella (Hugh), beside Florence's bench (Vincent), by the door (Giles).
    Touches two_places, card_place_kin, scene.jsonl's his_bed_kin.
+   Ruled (design session 32): yes.
 34. Lucy can be the one beside him in his_trade, so she's added to its `who`. No random player has met that yet.
+   Ruled (design session 32): yes, and where it's her the scene stays as short as it is.
