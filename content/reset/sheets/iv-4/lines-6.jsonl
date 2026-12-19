@@ -61,7 +61,7 @@
 {"id": "B42.2", "in": "B42", "seq": 2, "who": "denis", "when": "always", "text": "It'll draw better when the clay's dried out. I wouldn't sit on that side until then.", "from": "new"}
 {"id": "B42.3", "in": "B42", "seq": 3, "who": "telling", "when": "always", "text": "Kate has been holding the ink bottle against her stomach, under her coat. She takes it out and tips it, and the ink moves.", "from": "new"}
 {"id": "B42.4", "in": "B42", "seq": 4, "who": "kate", "when": "always", "text": "It's melted! Can you bring the lamp over here? Closer than that. Not over the paper!", "from": "new"}
-{"id": "B42.5", "in": "B42", "seq": 5, "who": "telling", "when": "always", "text": "The record of the Breaking is on the table. It's three sheets, sewn together at one corner. Up to now nobody's read any more of it than the label.", "from": "new"}
+{"id": "B42.5", "in": "B42", "seq": 5, "who": "telling", "when": "always", "text": "The record of the Breaking is on the table. It's three sheets, with a bit of tape tied round them. Up to now nobody's read any more of it than the label.", "from": "new"}
 {"id": "B42.6", "in": "B42", "seq": 6, "who": "denis", "when": "always", "text": "You'll want more wood if you're going to read all that. I'll go and split some.", "from": "new"}
 {"id": "B42.7", "in": "B42", "seq": 7, "who": "kate", "when": "always", "text": "'Holders, one to each place. Places in a ring. Load held in common.' They write everything like that, as if they had to pay for the words.", "from": "new"}
 {"id": "B42.8", "in": "B42", "seq": 8, "who": "kate", "when": "always", "text": "'One holder declined. No cause entered. Place lost. Load passed to the next. Next lost. Load passed.'", "from": "new"}

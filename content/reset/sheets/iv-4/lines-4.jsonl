@@ -1,12 +1,12 @@
 {"id": "filed_also.1", "in": "filed_also", "seq": 1, "who": "telling", "when": "always", "text": "Kate has brought one of the accounts home from the Tallyhouse. She's going down it this evening with her finger, a line at a time.", "from": "new"}
-{"id": "filed_also.2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=martin", "text": "Martin has come over with a better lamp for her. Martin puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=francisca", "text": "Francisca has come over with a better lamp for her. Francisca puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v3", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=isabella", "text": "Isabella has come over with a better lamp for her. Isabella puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v4", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=florence", "text": "Florence has come over with a better lamp for her. Florence puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v5", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=winifred", "text": "Winifred has come over with a better lamp for her. Winifred puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v6", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=alice", "text": "Alice has come over with a better lamp for her. Alice puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v7", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=constance", "text": "Constance has come over with a better lamp for her. Constance puts it down by her elbow, and doesn't go away.", "from": "new"}
-{"id": "filed_also.2.v8", "in": "filed_also", "seq": 2, "who": "telling", "when": "always", "text": "Lucy has come over with a better lamp for her. Lucy puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=martin", "text": "Martin has come over with a better lamp for her. He puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v2", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=francisca", "text": "Francisca has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v3", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=isabella", "text": "Isabella has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v4", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=florence", "text": "Florence has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v5", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=winifred", "text": "Winifred has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v6", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=alice", "text": "Alice has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v7", "in": "filed_also", "seq": 2, "who": "telling", "when": "beside_is=constance", "text": "Constance has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
+{"id": "filed_also.2.v8", "in": "filed_also", "seq": 2, "who": "telling", "when": "always", "text": "Lucy has come over with a better lamp for her. She puts it down by her elbow, and doesn't go away.", "from": "new"}
 {"id": "filed_also.3", "in": "filed_also", "seq": 3, "who": "kate", "when": "always", "text": "Thank you! Do you need it back?", "from": "new"}
 {"id": "filed_also.4", "in": "filed_also", "seq": 4, "who": "martin", "when": "beside_is=martin", "text": "No, you have it. Is there a page in there for Lewis?", "from": "new"}
 {"id": "filed_also.4.v2", "in": "filed_also", "seq": 4, "who": "francisca", "when": "beside_is=francisca & taken_is=lewis", "text": "No, keep it. I only wanted to ask if you'd seen Lewis's name.", "from": "new"}
@@ -16,10 +16,10 @@
 {"id": "filed_also.4.v6", "in": "filed_also", "seq": 4, "who": "winifred", "when": "beside_is=winifred", "text": "You keep it, Kate. Have they got Vincent in there?", "from": "new"}
 {"id": "filed_also.4.v7", "in": "filed_also", "seq": 4, "who": "alice", "when": "beside_is=alice", "text": "I need you not to ruin your eyes. Is Giles in that book?", "from": "new"}
 {"id": "filed_also.4.v8", "in": "filed_also", "seq": 4, "who": "constance", "when": "beside_is=constance", "text": "It can stay there until you've finished. Have you come across Giles in that?", "from": "new"}
-{"id": "filed_also.4.v9", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=lewis", "text": "No. I need to know if Lewis's in that book.", "from": "new"}
-{"id": "filed_also.4.v10", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=hugh", "text": "No. I need to know if Hugh's in that book.", "from": "new"}
-{"id": "filed_also.4.v11", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=vincent", "text": "No. I need to know if Vincent's in that book.", "from": "new"}
-{"id": "filed_also.4.v12", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=giles", "text": "No. I need to know if Giles's in that book.", "from": "new", "silent": true}
+{"id": "filed_also.4.v9", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=lewis", "text": "No. I need to know if Lewis is in that book.", "from": "new"}
+{"id": "filed_also.4.v10", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=hugh", "text": "No. I need to know if Hugh is in that book.", "from": "new"}
+{"id": "filed_also.4.v11", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=vincent", "text": "No. I need to know if Vincent is in that book.", "from": "new"}
+{"id": "filed_also.4.v12", "in": "filed_also", "seq": 4, "who": "lucy", "when": "taken_is=giles", "text": "No. I need to know if Giles is in that book.", "from": "new", "silent": true}
 {"id": "filed_also.5", "in": "filed_also", "seq": 5, "who": "kate", "when": "always", "text": "No. These are all clerks. The city wrote its clerks down to an account, which is a list of who's owed something, and who was used up to pay for it. It never did that with any of us, so there isn't a page for him.", "from": "new"}
 {"id": "filed_also.6", "in": "filed_also", "seq": 6, "who": "martin", "when": "beside_is=martin", "text": "You'd say, if you found one.", "from": "new"}
 {"id": "filed_also.6.v2", "in": "filed_also", "seq": 6, "who": "francisca", "when": "beside_is=francisca", "text": "And you've been through all of it?", "from": "new"}
