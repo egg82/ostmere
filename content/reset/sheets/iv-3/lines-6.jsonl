@@ -38,7 +38,7 @@
 {"id": "B40.2.2", "in": "B40", "seq": 2, "who": "telling", "when": "always", "text": "Kate calls the numbers out as she turns the forms over.", "from": "new"}
 {"id": "B40.3", "in": "B40", "seq": 3, "who": "bridget", "when": "bridget_is=town", "text": "Three hundred and six. Three hundred and eight.", "from": "new"}
 {"id": "B40.3.2", "in": "B40", "seq": 3, "who": "kate", "when": "always", "text": "Three hundred and six. Three hundred and eight.", "from": "new"}
-{"id": "B40.4", "in": "B40", "seq": 4, "who": "prudence", "when": "prudence_knows", "text": "There ought to be a three hundred and seven. I'm certain of it.", "from": "new"}
+{"id": "B40.4", "in": "B40", "seq": 4, "who": "prudence", "when": "prudence_knows", "text": "There's no three hundred and seven. You've gone past it.", "from": "new"}
 {"id": "B40.4.2", "in": "B40", "seq": 4, "who": "kate", "when": "bridget_is=town", "text": "What about three hundred and seven?", "from": "new"}
 {"id": "B40.4.3", "in": "B40", "seq": 4, "who": "kate", "when": "always", "text": "Where's three hundred and seven?", "from": "new"}
 {"id": "B40.5", "in": "B40", "seq": 5, "who": "telling", "when": "always", "text": "It's frozen to the back of the one before. Kate holds the two of them near the lamp until they come apart. Then she reads what's on it.", "from": "new"}
@@ -82,7 +82,7 @@
 {"id": "entry_night.3.2", "in": "entry_night", "seq": 3, "who": "lucy", "when": "always", "text": "And nobody made you do it?", "from": "new"}
 {"id": "entry_night.4", "in": "entry_night", "seq": 4, "who": "telling", "when": "always", "text": "You say the form says you offered.", "from": "new"}
 {"id": "entry_night.5", "in": "entry_night", "seq": 5, "who": "telling", "when": "ulric_is=town & thompson_is=town", "text": "Ulric's been sitting next to Thompson. He gets up, and carries his bowl all the way down to the far end of the table.", "from": "new"}
-{"id": "entry_night.5.2", "in": "entry_night", "seq": 5, "who": "telling", "when": "ulric_is=town", "text": "Ulric gets up. He carries his bowl away from the end where Thompson sits, all the way down to the other.", "from": "new"}
+{"id": "entry_night.5.2", "in": "entry_night", "seq": 5, "who": "telling", "when": "ulric_is=town", "text": "Ulric gets up. He carries his bowl away from the end where Thompson always sits, all the way down to the other.", "from": "new"}
 {"id": "entry_night.5.3", "in": "entry_night", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_night.6", "in": "entry_night", "seq": 6, "who": "ulric", "when": "ulric_is=town", "text": "Thompson stood there and watched you put that tick on the paper. He watched, and then he signed it.", "from": "path"}
 {"id": "entry_night.6.2", "in": "entry_night", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -96,7 +96,7 @@
 {"id": "entry_night.8.2", "in": "entry_night", "seq": 8, "who": "ulric", "when": "ulric_is=town", "text": "It was a clerk who wrote that form out, in his best hand. I don't want to sit and hear what clerks are called.", "from": "new"}
 {"id": "entry_night.8.3", "in": "entry_night", "seq": 8, "who": "mary", "when": "mary_is=town", "text": "It was a clerk who wrote that form out, in his best hand. I don't know that I want one at this table.", "from": "new"}
 {"id": "entry_night.8.4", "in": "entry_night", "seq": 8, "who": "lucy", "when": "always", "text": "It was a clerk who wrote that form out. There'll be people here who won't want to sit next to one after tonight.", "from": "new"}
-{"id": "entry_night.9", "in": "entry_night", "seq": 9, "who": "bedesman", "when": "ulric_is=town & bedesman_is=town", "text": "I ask what everybody's called. I asked you.", "from": "new"}
+{"id": "entry_night.9", "in": "entry_night", "seq": 9, "who": "bedesman", "when": "ulric_is=town & bedesman_is=town", "text": "I ask what everybody's called. I asked you, Ulric.", "from": "new"}
 {"id": "entry_night.9.2", "in": "entry_night", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_night.10", "in": "entry_night", "seq": 10, "who": "kate", "when": "always", "text": "The clerk only copied it out! So did I. I copied it out this afternoon.", "from": "new"}
 {"id": "entry_night.11", "in": "entry_night", "seq": 11, "who": "ulric", "when": "ulric_is=town", "text": "You asked first, Kate.", "from": "new"}
@@ -134,15 +134,15 @@
 {"id": "entry_quiet.8.4", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "prudence_knows | bridget_is=town", "text": "She looks across at you. You'd told her to keep it between the three of you.", "from": "new"}
 {"id": "entry_quiet.8.5", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "always", "text": "She looks across at you. You'd told her to keep it between the two of you.", "from": "new"}
 {"id": "entry_quiet.9", "in": "entry_quiet", "seq": 9, "who": "telling", "when": "prudence_knows & prudence_is=town", "text": "Prudence comes and stands next to you, and keeps her voice down.", "from": "new"}
-{"id": "entry_quiet.9.2", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "You read the registry without me. I'm certain of that. I'm not certain why.", "from": "new"}
+{"id": "entry_quiet.9.2", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "You read the registry without me. I'd like to know why.", "from": "new"}
 {"id": "entry_quiet.9.3", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=left & prudence_is=town", "text": "I was told you hadn't decided about me. Have you decided now?", "from": "new"}
 {"id": "entry_quiet.9.4", "in": "entry_quiet", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_quiet.10", "in": "entry_quiet", "seq": 10, "who": "prudence", "when": "prudence_knows & prudence_is=town", "text": "I'm not to tell anyone what we read about you. I'm certain I can do that with the hall. With Denis I'm nearly certain.", "from": "path"}
-{"id": "entry_quiet.10.2", "in": "entry_quiet", "seq": 10, "who": "kate", "when": "o_reader=two & prudence_is=town", "text": "It was the table! There wasn't room at it for anybody else's elbows.", "from": "new"}
+{"id": "entry_quiet.10.2", "in": "entry_quiet", "seq": 10, "who": "kate", "when": "o_reader=two & prudence_is=town", "text": "It was the table! It's a very small one. There wasn't room for anybody else's elbows.", "from": "new"}
 {"id": "entry_quiet.10.3", "in": "entry_quiet", "seq": 10, "who": "telling", "when": "o_reader=left & prudence_is=town", "text": "You say the reading's finished.", "from": "new"}
 {"id": "entry_quiet.10.4", "in": "entry_quiet", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "entry_quiet.11", "in": "entry_quiet", "seq": 11, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "How small is it?", "from": "new"}
-{"id": "entry_quiet.11.2", "in": "entry_quiet", "seq": 11, "who": "prudence", "when": "o_reader=left & prudence_is=town", "text": "Then it was a no. Thank you. I like to be sure.", "from": "new"}
+{"id": "entry_quiet.11", "in": "entry_quiet", "seq": 11, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "How small?", "from": "new"}
+{"id": "entry_quiet.11.2", "in": "entry_quiet", "seq": 11, "who": "prudence", "when": "o_reader=left & prudence_is=town", "text": "Then it was a no. Thank you.", "from": "new"}
 {"id": "entry_quiet.11.3", "in": "entry_quiet", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_quiet.12", "in": "entry_quiet", "seq": 12, "who": "telling", "when": "o_reader=two & prudence_is=town", "text": "Kate holds her hands apart to show her. Then she moves them closer together.", "from": "new"}
 {"id": "entry_quiet.12.2", "in": "entry_quiet", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
