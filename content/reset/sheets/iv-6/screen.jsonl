@@ -6,3 +6,5 @@
 {"id": "snd_deep_hum", "when": "seen:copy_mark_4 & oldest_is=there & oldest_way=copy & at_watch", "sound": "missing: somebody humming a slow barrow song a long way off, and pens in time with it", "why": "copy_mark_4; afterwards whenever the player is copying"}
 {"id": "snd_deep_silent", "when": "seen:oldest_breaks & oldest_is=burned & !seen:hundred_words", "sound": "missing: a large stone room with nothing moving in it", "why": "oldest_breaks: the pens have stopped"}
 {"id": "snd_water_burning", "when": "seen:water_fire", "sound": "a large wood fire in the open, as the ring's", "why": "water_fire, once"}
+{"id": "snd_low_fire", "when": "seen:B44", "sound": "a hearth fire burning low, with no voices behind it", "why": "B44, under the whole scene"}
+{"id": "snd_lead_pour", "when": "seen:florence_no", "sound": "missing: lead running from a ladle into a mould, out of doors", "why": "florence_no; afterwards at the forge while Florence is in town"}
