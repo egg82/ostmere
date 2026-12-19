@@ -79,3 +79,71 @@
    So race_on=heaps is the usual version, and the race on the road, the hand's step and road_step are almost never met. The rulings have them as one of the act's best jokes.
    Proposed: III-8 holds back the last three ordinary sections until crews_way is set (one line in section_due), for the three mornings. III-8's own road_end would then play here, after one_long_leg. No scene is added.
    Ruled (design session 27): yes. III-8 stops three short until `last_three`, which o_crews sets. road_end moves here. A1a2 makes the change first.
+   Done. What it changed: first_race is nearly always on the road now; gap 18's and 19's visit numbers are the old ones, and gap 36 has the new.
+26. What the player has to have been told before the wedding: the gap Joan leaves in a song, which the path has her teaching since Act II. No sheet shows it; iii-7's o_toby_sing only has her counting them in.
+   Proposed: one chatter line of hers between visits 3 and 9, where they come in early and she makes them do it again. B writes it.
+27. `ends` can hold at B37 itself where William had his bread at the wedding, so wasp_table would play in IV-1.
+   Proposed: add `& seen:wasp_table` to `ends`. I haven't changed it: the brief has `ends` as written.
+28. A full table is 300 meals (50 mouths at 6), taken when the pot goes on, so an answer costs nothing and can change until wedding_eel. The reserve holds 200 above its floor, or 200 and no floor.
+   Proposed: for that one night Constance goes below her floor, and tells them at breakfast who it leaves short, as her settled line has it.
+29. Picked full with table_way=reserve: whose food?
+   Proposed: the pot's. Only a question left is Constance's gift (feast_from).
+30. Who stands with Elizabeth where greens_way=stream: the path has her ask the player.
+   Proposed: she asks at what_they_bring, and it isn't a question on a card; the player stands.
+31. william_is=town by the wedding: nine days since william_west on slow or absent runs only. wedding.2 brings him in. Five days is the least before last_bread.
+   Proposed: yes, as rulings-0.
+32. The deep three go down at the end of one, two and three days of the Clear, the last after the wedding, as section_due catches up. Stone there is 1,125, a quarter laid twice, on either line of posts.
+   Proposed: yes. Where ordinary sections are still left three days into the Clear, they are laid beside them, and road_end doesn't play.
+33. The good shirt: from nine days after the turn, with the real count less one.
+   Proposed: yes. No run played at two visits a day meets it.
+34. The sixth thing has no card to build: the hearth, the lamps at the town end and the barley bed are there already, so it joins the list at the turn, last. Last never takes from anything.
+   Proposed: yes. Still isn't worked out here (fed_last is unset then); chain6.py has the needs, and Act IV runs it. With the second hold up it is whole.
+35. Numbers nobody gave: three hours after dark for the crew, half the wood for a banked hearth, x1.5 for the barley.
+   Proposed: starting sizes.
+36. The slowest road again, from slow.py (36 mixes, nothing laid in III-8): every one ends on visit 16 or 17, and no run has more than one visit with no scene. At a strict night a section the worst would be done by visit 21, five after the act's last scene.
+   Proposed: no scene. Gap 18's ruling stands: the road catches up a section a visit.
+37. The wedding's day empties the post for an evening. Nothing says who keeps its fire.
+   Proposed: nobody asks; a cold night there is the real game's, and no line mentions it.
+38. Visits with three scenes: the first visit where III-8 still owes first_section or no_notch beside twelfth_sheet, and two more with nothing laid and one crew. They are III-8's scenes, and no scene of mine can wait less.
+   Proposed: accept.
+39. Marian's runs end on visit 17: she comes in on the visit after B37, and William on the next.
+   Proposed: yes, rather than three scenes on one visit.
+40. iii-8's o_posts can still be changed after the deep channel is begun where only two ordinary sections were wanted (laid_here<3).
+   Proposed: harmless: the new line asks one more section, and B37 waits for it.
+41. Older rates that stop being true: iii-8 r_fifth_need's order and fed_trade, iii-6's fed_* and pushed, and iii-7's, are worked out without the sixth thing. With sixth_at=first, pushed_3 says what gets less.
+   Proposed: the build runs chain6.py's sum for the whole list. iii-8 r_price_split: gap 16.
+
+THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
+hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
+forge > pans > hearth (forge) | lWc Wcl Wlc WWc ; nothing nothing nothing nothing | Wlc WWl WWl WWW ; nothing nothing nothing nothing
+hearth > forge > pans (forge) | Wlc WlW WWc WWl ; pans forge pans pans | Wlc WWc WWl WWW ; pans pans pans nothing
+wall > floor > pans > hearth (wall) | WWWl WWWW WWWW WWWW ; nothing nothing nothing nothing | WWWl WWWW WWWW WWWW ; nothing nothing nothing nothing
+hearth > wall > floor > pans (wall) | WWWl WWWW WWWW WWWW ; pans nothing nothing nothing | WWWc WWWW WWWW WWWW ; pans nothing nothing nothing
+forge > wall > floor > pans > hearth (forge_wall) | lWWcc Wlccc WWlcc WWWcc ; nothing nothing nothing nothing | WWccc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+hearth > forge > wall > floor > pans (forge_wall) | Wllcc WlWWc WWclc WWWcc ; floor forge wall floor | Wllcc WWccc WWWcc WWWlc ; wall floor pans pans
+wall > forge > floor > pans > hearth (wall_forge) | WlWcc WlWlc WWlcc WWWcc ; nothing nothing nothing nothing | WWccc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+hearth > wall > forge > floor > pans (wall_forge) | WWcWl WWlWc WWlWl WWWcc ; forge pans forge floor | WWcWc WWllc WWWcc WWWlc ; forge floor pans pans
+forge* > wall* > floor > pans > hearth (forge_wall_low) | llWcc llWWc llWWl llWWW ; nothing nothing nothing nothing | llWlc llWWl llWWl llWWW ; nothing nothing nothing nothing
+hearth > forge* > wall* > floor > pans (forge_wall_low) | Wllcc WllWc WllWl WllWW ; floor pans pans nothing | Wllcc WllWc WllWl WllWW ; pans pans pans nothing
+post > forge* > wall > floor > pans > hearth (post_forge) | WcWlcc Wlclcc WlWccc WlWWcc ; nothing nothing nothing nothing | llcccc WcWccc WcWlcc Wllccc ; nothing nothing nothing nothing
+hearth > post > forge* > wall > floor > pans (post_forge) | WWcclc WWcWWc WWlccc WWllcc ; wall forge wall floor | Wcllcc WlcWcc Wllccc WWcccc ; post post floor wall
+forge > post > wall > floor > pans > hearth (forge_post) | llclcc Wclccc Wlcccc Wllccc ; nothing nothing nothing nothing | WcWccc WcWWcc Wllccc WlWccc ; nothing nothing nothing nothing
+hearth > forge > post > wall > floor > pans (forge_post) | Wlclcc Wlllcc WWcclc WWcWcc ; floor forge post post | Wlclcc WWcccc WWcWcc WWcWlc ; wall floor post post
+forge* > post* > wall > floor > pans > hearth (forge_post_low) | llclcc llWWcc llWWcl llWWlc ; nothing nothing nothing nothing | llcccc llWlcc llWWcc llWWlc ; nothing nothing nothing nothing
+hearth > forge* > post* > wall > floor > pans (forge_post_low) | Wlclcc Wlllcc WllWlc WllWWc ; floor floor floor pans | Wlclcc WlcWlc Wllccc WllWcc ; post post floor pans
+gallery > watch > roadlamps (gallery) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWl WWW WWW WWW ; nothing nothing nothing nothing
+roadlamps > gallery > watch (gallery) | WWW WWW WWW WWW ; nothing nothing nothing nothing | WWl WWW WWW WWW ; watch nothing nothing nothing
+gallery > yard > reading > watch > roadlamps (gallery_yard) | WWclc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing | WlWcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+roadlamps > gallery > yard > reading > watch (gallery_yard) | WWlcc WWWlc WWWll WWWWc ; watch reading reading watch | WWcWc WWlWc WWWcc WWWWc ; yard yard watch watch
+yard > gallery > reading > watch > roadlamps (yard_gallery) | WWclc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing | Wllcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+roadlamps > yard > gallery > reading > watch (yard_gallery) | WWlcl WWWlc WWWll WWWWc ; gallery reading reading watch | WWccc WWllc WWWcc WWWWc ; reading reading watch watch
+gallery* > yard* > reading > watch > roadlamps (gallery_yard_low) | llWcc llWWl llWWW llWWW ; nothing nothing nothing nothing | llWWc llWWW llWWW llWWW ; nothing nothing nothing nothing
+roadlamps > gallery* > yard* > reading > watch (gallery_yard_low) | Wlllc WllWl WllWW WllWW ; reading watch nothing nothing | Wlllc WllWW WllWW WllWW ; watch nothing nothing nothing
+beds > bed > barley (beds) | WWl WWW WWW WWW ; nothing nothing nothing nothing | Wlc WWl WWW WWW ; nothing nothing nothing nothing
+barley > beds > bed (beds) | WWc WWW WWW WWW ; bed nothing nothing nothing | Wll WWl WWW WWW ; beds bed nothing nothing
+beds > greens > small > bed > barley (beds_greens) | WWlcc WWWlc WWWWc WWWWc ; nothing nothing nothing nothing | Wllcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+barley > beds > greens > small > bed (beds_greens) | WWccc WWlcc WWWcc WWWlc ; small bed bed bed | Wlllc WWllc WWWlc WWWWc ; beds small bed bed
+greens > beds > small > bed > barley (greens_beds) | WWlcc WWWlc WWWWc WWWWc ; nothing nothing nothing nothing | WlWcc WWWcc WWWlc WWWWc ; nothing nothing nothing nothing
+barley > greens > beds > small > bed (greens_beds) | WWccc WWlcc WWWcc WWWlc ; small bed bed bed | WWcWc WWlWc WWWlc WWWWc ; beds beds bed bed
+beds* > greens* > small > bed > barley (beds_greens_low) | llWlc llWWc llWWl llWWW ; nothing nothing nothing nothing | llWlc llWWl llWWW llWWW ; nothing nothing nothing nothing
+barley > beds* > greens* > small > bed (beds_greens_low) | Wlclc Wlllc WllWc WllWW ; bed bed bed nothing | Wlllc WllWl WllWW WllWW ; bed bed nothing nothing
