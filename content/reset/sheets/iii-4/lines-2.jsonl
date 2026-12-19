@@ -181,7 +181,7 @@
 {"id": "working_stands.3.v2", "in": "working_stands", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "working_stands.4", "in": "working_stands", "seq": 4, "who": "martin", "when": "anchor_at=forge & martin_is=town", "text": "I've got two people on the bellows with nothing to do. I'll send them over to the wood store.", "from": "new"}
 {"id": "working_stands.4.v2", "in": "working_stands", "seq": 4, "who": "ralph", "when": "anchor_at=gallery & ralph_is=town", "text": "I can see right to the end. Take those two lamps back up with you, will you? We don't need them here.", "from": "new"}
-{"id": "working_stands.4.v3", "in": "working_stands", "seq": 4, "who": "mary", "when": "anchor_at=beds & mary_is=town", "text": "Would you put your hand in that? I could sow it again tomorrow.", "from": "new"}
+{"id": "working_stands.4.v3", "in": "working_stands", "seq": 4, "who": "mary", "when": "anchor_at=beds & mary_is=town", "text": "Put your hand in that. I could sow it again tomorrow.", "from": "new"}
 {"id": "working_stands.4.v4", "in": "working_stands", "seq": 4, "who": "marian", "when": "anchor_at=post & marian_is=post", "text": "Nicholas, put that log back on the pile. It doesn't need it.", "from": "new"}
 {"id": "working_stands.4.v5", "in": "working_stands", "seq": 4, "who": "thompson", "when": "always", "text": "It has run for a quarter of an hour, and nobody is touching it.", "from": "new"}
 {"id": "still_warm.1", "in": "still_warm", "seq": 1, "who": "telling", "when": "anchor_at=forge", "text": "Nobody has touched the anchor since yesterday, and the working is still going. Lucy has stood a row of wet boots along the warm side of the forge.", "from": "new"}
@@ -266,7 +266,7 @@
 {"id": "o_anchor.gallery.v3", "in": "o_anchor=gallery", "seq": 1, "who": "telling", "when": "always", "text": "It's to go where the two big galleries meet, so that it lights them both.", "from": "new"}
 {"id": "o_anchor.beds", "in": "o_anchor=beds", "seq": 1, "who": "martin", "when": "martin_is=town & brought=stone", "text": "It weighs as much as I do. Is there a path that'll take it, Mary?", "from": "new"}
 {"id": "o_anchor.beds.v2", "in": "o_anchor=beds", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "o_anchor.beds.2", "in": "o_anchor=beds", "seq": 2, "who": "mary", "when": "mary_is=town", "text": "Would you bring it round by the far side? The near rows are only just up.", "from": "new"}
+{"id": "o_anchor.beds.2", "in": "o_anchor=beds", "seq": 2, "who": "mary", "when": "mary_is=town", "text": "Bring it round by the far side. The near rows are only just up.", "from": "new"}
 {"id": "o_anchor.beds.2.v2", "in": "o_anchor=beds", "seq": 2, "who": "telling", "when": "always", "text": "It's to go at the far side of the beds, away from the new rows.", "from": "new"}
 {"id": "o_anchor.post", "in": "o_anchor=post", "seq": 1, "who": "lucy", "when": "brought=stone", "text": "It weighs as much as half a load of charcoal. Put it over the axle, or it'll have the cart up on end.", "from": "new"}
 {"id": "o_anchor.post.v2", "in": "o_anchor=post", "seq": 1, "who": "lucy", "when": "always", "text": "I'll keep a place for it on the next cart out. Tell Marian it's coming, so she can clear round the fire.", "from": "new"}
@@ -276,7 +276,7 @@
 {"id": "o_anchor.to_gallery", "in": "o_anchor>gallery", "seq": 1, "who": "ralph", "when": "ralph_is=town & done:anchor", "text": "Is that a new one? Then send it down before the shift does, while the cage is empty.", "from": "new"}
 {"id": "o_anchor.to_gallery.v2", "in": "o_anchor>gallery", "seq": 1, "who": "ralph", "when": "ralph_is=town", "text": "Send it down before the shift goes, while the cage is empty.", "from": "new"}
 {"id": "o_anchor.to_gallery.v3", "in": "o_anchor>gallery", "seq": 1, "who": "telling", "when": "always", "text": "The anchor is going down in the cage, to the place where the two big galleries meet.", "from": "new"}
-{"id": "o_anchor.to_beds", "in": "o_anchor>beds", "seq": 1, "who": "mary", "when": "mary_is=town", "text": "Would you bring it round by the far side? The near rows are only just up.", "from": "new"}
+{"id": "o_anchor.to_beds", "in": "o_anchor>beds", "seq": 1, "who": "mary", "when": "mary_is=town", "text": "Bring it round by the far side. The near rows are only just up.", "from": "new"}
 {"id": "o_anchor.to_beds.v2", "in": "o_anchor>beds", "seq": 1, "who": "telling", "when": "always", "text": "It's to go at the far side of the beds, away from the new rows.", "from": "new"}
 {"id": "o_anchor.to_post", "in": "o_anchor>post", "seq": 1, "who": "lucy", "when": "done:anchor", "text": "Another one? All right, there's a cart going out that's only half full.", "from": "new"}
 {"id": "o_anchor.to_post.v2", "in": "o_anchor>post", "seq": 1, "who": "lucy", "when": "always", "text": "It can go on the next cart. I'd only just told them it wasn't.", "from": "new"}
