@@ -138,3 +138,11 @@ iv-4's watch_by=giles can't be him: whoever keeps the watch is never in the far 
 Chatter stops with the act. Goals, nags and journal lines that name any of the three were not read (no older file was searched for names inside its words).
 
 WHAT COMES BEFORE B45 AND WHAT WAITS. At home, B45 waits while anything left over is ready to play (road_late). A player on the road has it without them, and whatever is left comes in V-1.
+
+SCENES, THE FIRST PART (salt_page to night_of_ash; lines-2 and lines-3). Each: the question, the proposed answer, what it touches.
+33. Who tells the road's marks at home. Proposed: Lucy at the gate, Davy or Denis that evening, Denis the morning after. The gate is the city's, so a player at the watch is told there.
+34. nag_road could speak of housings before any is poured. Proposed, and done: its `when` asks for done:first_pour as well. A stretch stuck before the pour has the goal line, and no nag.
+35. The plain way isn't an answer, so it has a line of its own on o_cold's card (card_cold_plain), and Lodge's warning has one too (card_cold_warning). Proposed: the screen draws the first as a row with no button.
+36. o_cold's cards name the night the furthest lamps go out from a full store of 75. Proposed: the real game counts it from what is in the store.
+37. The hours a warm stone lasts have no number here. Proposed: the blank reads iii's warm-stone card; the example says ten, worked out by nobody.
+38. goal_iv7 and return_iv7 are the last lines of their slots (lines-3). Whoever writes the eighth cairn's and after puts theirs above them in that file: lines-2 and lines-1 are read first, and a new `always` there would hide every goal.

@@ -1,0 +1,3 @@
+{"id": "snd_lead", "when": "seen:first_housing", "sound": "missing: thick metal poured slowly into a mould, with wind at an open door", "why": "first_housing; afterwards whenever a housing is poured"}
+{"id": "snd_first_lamp", "when": "seen:north_gate", "sound": "missing: a wick catching, then wind, then a few people all talking at once some way off", "why": "north_gate"}
+{"id": "snd_rags", "when": "seen:night_of_ash & o_cold!=lodge", "sound": "missing: a crust coming off glass in one piece", "why": "night_of_ash"}
