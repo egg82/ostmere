@@ -40,9 +40,9 @@
 {"id": "goal_iv3_now.6", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_beds", "text": "Say where you'll sleep between jobs over the flats.", "from": "new"}
 {"id": "goal_iv3_now.7", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_route", "text": "Say which way round the steam the walks should go.", "from": "new"}
 {"id": "goal_iv3_now.8", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_stream", "text": "Say whether the children can go down to the stream with Helen.", "from": "new"}
-{"id": "goal_iv3_now.9", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_place", "text": "Say where his bed should be.", "from": "new"}
-{"id": "goal_iv3_now.10", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_retrain", "text": "Say who should teach him how the work's done here.", "from": "new"}
-{"id": "goal_iv3_now.11", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lesson_again", "text": "Say who should take up what you'd taught him.", "from": "new"}
+{"id": "goal_iv3_now.9", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_place", "text": "Say where {who}'s bed should be.", "fills": {"who": "taken_is"}, "from": "new"}
+{"id": "goal_iv3_now.10", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_retrain", "text": "Say who should teach {who} how the work's done here.", "fills": {"who": "taken_is"}, "from": "new"}
+{"id": "goal_iv3_now.11", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lesson_again", "text": "Say who should take up what you'd taught {who}.", "fills": {"who": "taken_is"}, "from": "new"}
 {"id": "goal_iv3_now.12", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_clerk", "text": "Say what should be done about the clerk at her desk.", "from": "new"}
 {"id": "goal_iv3_now.13", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_wasps", "text": "Say what should be done about the wasps' nest.", "from": "new"}
 {"id": "goal_iv3_now.14", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_hugh", "text": "Say whether to ask Hugh what's the matter.", "from": "new"}
@@ -70,7 +70,7 @@
 {"id": "nag_stone_waits", "in": "nag", "seq": 9303, "who": "denis", "when": "ward_way=unpick & ward_is=shut & !at_watch & visited:o_fountain>=7", "text": "All those lines you loosened will be lying down again by now. Your blankets are still over there, if you're going back.", "from": "new", "silent": true}
 {"id": "nag_no_name", "in": "nag", "seq": 9304, "who": "bedesman", "when": "nameless & names_found<1 & seen:which_way & visited:which_way>=7 & bedesman_is=town & clerk_is=home", "text": "I've called her the third desk by the window. It's a poor thing to call somebody, so I say it kindly.", "from": "path"}
 {"id": "nag_no_name.2", "in": "nag", "seq": 9304, "who": "bedesman", "when": "nameless & names_found<1 & seen:which_way & visited:which_way>=7 & bedesman_is=town", "text": "There's somebody from the city's desks living here, and nobody knows what they're called. I'd like a name to say. Could Kate's crew spare a day to look?", "from": "new", "silent": true}
-{"id": "return_iv3_unpick", "in": "return", "seq": 3, "who": "telling", "when": "ward_way=unpick & ward_is=shut & at_watch", "text": "The stone heron's where you left it, and it isn't loose yet.", "from": "new"}
+{"id": "return_iv3_unpick", "in": "return", "seq": 3, "who": "telling", "when": "ward_way=unpick & ward_is=shut & at_watch", "text": "The stone heron's where you left it, and it isn't out yet.", "from": "new"}
 {"id": "return_iv3_unpick.2", "in": "return", "seq": 3, "who": "telling", "when": "ward_way=unpick & ward_is=shut", "text": "The stone heron's still in its basin. The lines you'd loosened have been lying down again while you were away from it.", "from": "new"}
 {"id": "return_iv3_stone", "in": "return", "seq": 3, "who": "telling", "when": "seen:stone_found & ward_is=shut", "text": "The stone heron's still holding the iron door shut. It's waiting for you to say how it should be opened.", "from": "new"}
 {"id": "return_iv3_ward", "in": "return", "seq": 3, "who": "telling", "when": "seen:ward_opens & ward_is=shut", "text": "The iron door at the back of the gatehouse is still shut. One of the four warm stones is holding it.", "from": "new"}
