@@ -52,6 +52,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "two records with one id": (lambda s: s["beats"].append(s["beats"][0]), "declared 2 times"),
     "a scene with no words": (lambda s: without(s, "SL1"), "has no words"),
     "a scene that undoes no card": (lambda s: s["beats"][0].update(reopens=[{"when": "always", "card": "barn"}]), "reopens no card: barn"),
+    "a scene that waits for nobody real": (lambda s: s["beats"][0].update(waits_for=["nobody"]), "waits for nobody, who isn't in that scene"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
@@ -439,6 +440,20 @@ def test_a_job_that_waits_goes_only_when_somebody_is_sent_or_the_wait_ends() -> 
     left.seen.append("K1")
     play(left, [JOB], sheets=[sheet])
     assert left.value("done", JOB) and left.sent[JOB] == ["lucy"]
+
+
+def test_a_scene_waits_for_somebody_silent_who_is_out_on_a_job() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    job = {**sheet["play"][0], "when": "always", "stages": 2, "inputs": {}, "work_hh": 1, "who": {"slots": 1, "from": ["lucy"], "if_empty": ["lucy"]}}
+    sheet.records["play"] = [job]
+    sheet["beats"][0].update(when="always", lands="visit", waits_for=["lucy"])
+    run = Run()
+    table = Table([sheet], run)
+    table.send(JOB, ["lucy"])
+    table.visit([JOB])
+    assert sheet["beats"][0]["id"] not in run.seen
+    play(run, [JOB], sheets=[sheet])
+    assert run.value("done", JOB) and sheet["beats"][0]["id"] in run.seen
 
 
 def test_a_job_somebody_was_sent_on_goes_before_the_towns_other_work() -> None:

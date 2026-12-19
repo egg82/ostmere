@@ -62,6 +62,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
   waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
 - A scene waits while somebody who speaks in the version that would play is out on a job. Every scene the player is in waits too, while the player is out on a job. (`sheets.py play` finishes every job by the next visit, so it never meets this.)
+- `waits_for` is a list of people in the beat's `who`. The scene waits while any of them is out on a job, though they don't speak in it.
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
   with `"all"` for an emptied store or `"half"` for half of one, and `leaves` for the least that is always left. A number takes only what the store has.
   An answer can have `gives` too. `reopens` is a list of `{"when", "card"}`: finished cards the
