@@ -9,14 +9,14 @@
 {"id": "B43.7", "in": "B43", "seq": 7, "who": "telling", "when": "o_book=give", "text": "You ask what there was.", "from": "new"}
 {"id": "B43.7.v2", "in": "B43", "seq": 7, "who": "telling", "when": "always", "text": "You both watch until the near end's gone as well.", "from": "new"}
 {"id": "B43.8", "in": "B43", "seq": 8, "who": "sorrel", "when": "o_book=give", "text": "Soup. There was a hen under the table, and it wouldn't come out for anybody.", "from": "new"}
-{"id": "B43.8.v2", "in": "B43", "seq": 8, "who": "sorrel", "when": "always", "text": "It's still there. I went and put my hand on it, the last time.", "from": "new"}
+{"id": "B43.8.v2", "in": "B43", "seq": 8, "who": "sorrel", "when": "always", "text": "The near end's still there. I went and put my hand on it, the last time.", "from": "new"}
 {"id": "B43.9", "in": "B43", "seq": 9, "who": "telling", "when": "o_book=give", "text": "They write down the hen.", "from": "new", "silent": true}
 {"id": "B43.10", "in": "B43", "seq": 10, "who": "sorrel", "when": "always", "text": "There's straw behind you, if you'd like it. Push it down into the toes, and they'll be dry by morning. Lucy showed me that today.", "from": "new"}
 {"id": "B43.11", "in": "B43", "seq": 11, "who": "telling", "when": "always", "text": "You push some straw into each boot, and hold one out for them to see.", "from": "new"}
 {"id": "B43.12", "in": "B43", "seq": 12, "who": "sorrel", "when": "always", "text": "Further down. That's it. That's how she did mine.", "from": "new"}
 {"id": "B43.13", "in": "B43", "seq": 13, "who": "sorrel", "when": "o_book=give", "text": "I'll have lost it by morning. I lose the whole of a day, overnight. So I'm putting the straw in, after the hen.", "from": "new"}
-{"id": "B43.13.v2", "in": "B43", "seq": 13, "who": "sorrel", "when": "kept_by=kate", "text": "I'll have lost it by morning. I lose the whole of a day, overnight. So I've asked Kate to say it to me, about the straw.", "from": "new"}
-{"id": "B43.13.v3", "in": "B43", "seq": 13, "who": "sorrel", "when": "always", "text": "I'll have lost it by morning. I lose the whole of a day, overnight, and there's nothing that keeps it for me. If my boots are wet tomorrow, Lucy can show me again.", "from": "new"}
+{"id": "B43.13.v2", "in": "B43", "seq": 13, "who": "sorrel", "when": "kept_by=kate", "text": "I'll have lost today by morning. I lose the whole of a day, overnight. So I've asked Kate to say it to me, about the straw.", "from": "new"}
+{"id": "B43.13.v3", "in": "B43", "seq": 13, "who": "sorrel", "when": "always", "text": "I'll have lost today by morning. I lose the whole of a day, overnight, and there's nothing that keeps it for me. If my boots are wet tomorrow, Lucy can show me again.", "from": "new"}
 {"id": "B43.14", "in": "B43", "seq": 14, "who": "telling", "when": "o_book=give", "text": "It takes them two lines. They blow on the ink.", "from": "new"}
 {"id": "B43.14.v2", "in": "B43", "seq": 14, "who": "telling", "when": "always", "text": "They turn your boots round, so that the other side gets the fire.", "from": "new"}
 {"id": "B43.15", "in": "B43", "seq": 15, "who": "sorrel", "when": "o_book=give & dawn_by=bridget", "text": "Bridget gives me my page at first light.", "from": "path"}
@@ -63,6 +63,7 @@
 {"id": "told_dawn.4", "in": "told_dawn", "seq": 4, "who": "sorrel", "when": "o_book=give", "text": "This is my writing. It says the water is by the door, and it is. Thank you.", "from": "path"}
 {"id": "told_dawn.4.v2", "in": "told_dawn", "seq": 4, "who": "sorrel", "when": "always", "text": "Thank you. That was clearly put.", "from": "new"}
 {"id": "told_dawn.5", "in": "told_dawn", "seq": 5, "who": "telling", "when": "dawn_by=bridget", "text": "Bridget takes the book back to shut it. She stops, with the page in her hand.", "from": "new"}
+{"id": "told_dawn.5.v2b", "in": "told_dawn", "seq": 5, "who": "telling", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Afterwards Ivo sits on the wood box and tells everybody who goes past what he read out.", "from": "new"}
 {"id": "told_dawn.5.v2", "in": "told_dawn", "seq": 5, "who": "telling", "when": "dawn_by=ivo", "text": "By breakfast there's a new part in the game Ivo plays with the others. It's called the one who said no, and he's going round asking who wants to be it.", "from": "new"}
 {"id": "told_dawn.5.v3", "in": "told_dawn", "seq": 5, "who": "kate", "when": "dawn_by=kate & o_book=give", "text": "I'll say it as well. I know it's on the page, but you can't ask a page things.", "from": "new"}
 {"id": "told_dawn.5.v4", "in": "told_dawn", "seq": 5, "who": "kate", "when": "dawn_by=kate", "text": "You can ask me things. I shan't know all of them.", "from": "new"}
@@ -72,14 +73,15 @@
 {"id": "told_dawn.6.v2", "in": "told_dawn", "seq": 6, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Who was going to fill the wood box, Ivo?", "from": "path"}
 {"id": "told_dawn.6.v7", "in": "told_dawn", "seq": 6, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Not that one, Ivo. Come and wash.", "from": "new"}
 {"id": "told_dawn.6.v3", "in": "told_dawn", "seq": 6, "who": "thomasina", "when": "dawn_by=ivo & !lying_in", "text": "We don't play that one, Ivo. Choose another.", "from": "path"}
-{"id": "told_dawn.6.v4", "in": "told_dawn", "seq": 6, "who": "sorrel", "when": "dawn_by=kate", "text": "Not yet. Thank you.", "from": "new"}
+{"id": "told_dawn.6.v4", "in": "told_dawn", "seq": 6, "who": "sorrel", "when": "dawn_by=kate", "text": "I haven't got one yet. Thank you.", "from": "new"}
+{"id": "told_dawn.6.v5b", "in": "told_dawn", "seq": 6, "who": "francisca", "when": "dawn_by=francisca & tell_way!=tell", "text": "I heard Sorrel read that out. I was only lying there. I won't tell anybody.", "from": "new"}
 {"id": "told_dawn.6.v5", "in": "told_dawn", "seq": 6, "who": "francisca", "when": "dawn_by=francisca", "text": "I heard what Sorrel was told. I was only lying there. I won't tell anybody.", "from": "path"}
 {"id": "told_dawn.6.v6", "in": "told_dawn", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "told_dawn.7", "in": "told_dawn", "seq": 7, "who": "bridget", "when": "dawn_by=bridget", "text": "You're in the town, and you live here. The stream's forty paces below the gate.", "from": "new"}
 {"id": "told_dawn.7.v2", "in": "told_dawn", "seq": 7, "who": "telling", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Ivo goes and fills it.", "from": "new"}
 {"id": "told_dawn.7.v3", "in": "told_dawn", "seq": 7, "who": "telling", "when": "dawn_by=ivo & !lying_in", "text": "Ivo chooses the one with the bear in it.", "from": "new"}
 {"id": "told_dawn.7.v4", "in": "told_dawn", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "told_dawn.8", "in": "told_dawn", "seq": 8, "who": "telling", "when": "dawn_by=bridget", "text": "They're the same words as yesterday's.", "from": "new"}
+{"id": "told_dawn.8", "in": "told_dawn", "seq": 8, "who": "telling", "when": "dawn_by=bridget", "text": "They're the words she says every morning.", "from": "new"}
 {"id": "told_dawn.8.v2", "in": "told_dawn", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "same_morning.1", "in": "same_morning", "seq": 1, "who": "telling", "when": "seen:told_dawn & dawn_by=bridget", "text": "It's just getting light. Bridget has the mornings now, and she's at Sorrel's fire with a cup in each hand.", "from": "new"}
 {"id": "same_morning.1.v2", "in": "same_morning", "seq": 1, "who": "telling", "when": "seen:told_dawn & dawn_by=ivo", "text": "It's just getting light. Ivo has the mornings now, and he's at Sorrel's fire, hopping from one foot to the other.", "from": "new"}
@@ -115,9 +117,8 @@
 {"id": "same_talk.4", "in": "same_talk", "seq": 4, "who": "telling", "when": "always", "text": "She picks up the bucket and goes in. Sorrel has moved along to make room for you.", "from": "new"}
 {"id": "same_talk.5", "in": "same_talk", "seq": 5, "who": "sorrel", "when": "always", "text": "Did she want the fire? There's plenty of it.", "from": "new"}
 {"id": "kate_again.1", "in": "kate_again", "seq": 1, "who": "telling", "when": "always", "text": "Kate's at her end of the table with her coat on. She's got a folded sheet in her hand, with Sorrel's letters on it.", "from": "new"}
-{"id": "kate_again.2", "in": "kate_again", "seq": 2, "who": "kate", "when": "always", "text": "They've only got one wrong, and that's because they put the tail on backwards.", "from": "new"}
-{"id": "kate_again.3", "in": "kate_again", "seq": 3, "who": "kate", "when": "tell_way=not", "text": "Sorrel can nearly read that page now. You told me to keep it from Sorrel. Do I still?", "from": "path"}
-{"id": "kate_again.3.v2", "in": "kate_again", "seq": 3, "who": "kate", "when": "always", "text": "Sorrel can nearly read that page now. I asked you whether to keep it from Sorrel, and you never said. Do I keep it?", "from": "path"}
+{"id": "kate_again.2", "in": "kate_again", "seq": 2, "who": "kate", "when": "always", "text": "They've only got one letter wrong, and that's because they put its tail on backwards.", "from": "new"}
+{"id": "kate_again.3", "in": "kate_again", "seq": 3, "who": "kate", "when": "always", "text": "Sorrel can nearly read that page now, and they haven't been told what it says. Do I keep it from them?", "from": "path"}
 {"id": "kate_again.4", "in": "kate_again", "seq": 4, "who": "telling", "when": "always", "text": "She hasn't sat down, and she hasn't put the sheet down either.", "from": "new"}
 {"id": "kate_again.5", "in": "kate_again", "seq": 5, "who": "kate", "when": "always", "text": "It's still in the back of their book. Nobody's unfolded it.", "from": "new"}
 {"id": "soft_words.1", "in": "soft_words", "seq": 1, "who": "telling", "when": "dawn_by=bridget & !hall_down", "text": "Bridget's in the doorway, with her weight on her good leg. Sorrel's fire is across the yard behind her.", "from": "new"}
@@ -133,8 +134,8 @@
 {"id": "soft_words.2", "in": "soft_words", "seq": 2, "who": "bridget", "when": "dawn_by=bridget", "text": "It's about the mornings. Sorrel asks me what the hard part means, and I say it plainer. It's come out gentler than it was.", "from": "new"}
 {"id": "soft_words.2.v2", "in": "soft_words", "seq": 2, "who": "kate", "when": "dawn_by=kate", "text": "It's about the mornings. I've been telling it a bit differently every day, and I didn't mean to. It's getting gentler.", "from": "new"}
 {"id": "soft_words.2.v3", "in": "soft_words", "seq": 2, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Have you heard how Ivo tells it in the mornings now? Did you know it had changed?", "from": "new"}
-{"id": "soft_words.2.v5", "in": "soft_words", "seq": 2, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Have you heard Ivo in the mornings? It isn't what you told us.", "from": "new"}
-{"id": "soft_words.2.v4", "in": "soft_words", "seq": 2, "who": "thomasina", "when": "always", "text": "It's about the mornings. I listen to Ivo every day, and it isn't quite what you told us any more.", "from": "new"}
+{"id": "soft_words.2.v5", "in": "soft_words", "seq": 2, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Ivo's changed it, in the mornings. It isn't what you told us.", "from": "new"}
+{"id": "soft_words.2.v4", "in": "soft_words", "seq": 2, "who": "thomasina", "when": "always", "text": "It's about the mornings. I listen to Ivo every day, and it isn't quite what you said any more.", "from": "new"}
 {"id": "soft_words.3", "in": "soft_words", "seq": 3, "who": "telling", "when": "always", "text": "You ask what the difference is.", "from": "new"}
 {"id": "soft_words.4", "in": "soft_words", "seq": 4, "who": "bridget", "when": "dawn_by=bridget", "text": "The record has it, \"One holder declined. No cause entered. Place lost.\" I say, \"Somebody was holding it, and they said no.\"", "from": "new"}
 {"id": "soft_words.4.v2", "in": "soft_words", "seq": 4, "who": "kate", "when": "dawn_by=kate", "text": "The record says, \"One holder declined. No cause entered. Place lost.\" I've started saying, \"Somebody was holding it, and they said no.\" That's how Sorrel would say it.", "from": "new"}
@@ -169,8 +170,7 @@
 {"id": "birth_night.10", "in": "birth_night", "seq": 10, "who": "telling", "when": "always", "text": "Maud comes back with the bucket in both arms, and Toby comes in after her.", "from": "new"}
 {"id": "birth_night.11", "in": "birth_night", "seq": 11, "who": "toby", "when": "always", "text": "I only stopped to see if you could see the gate. You can't.", "from": "new"}
 {"id": "birth_night.12", "in": "birth_night", "seq": 12, "who": "thomasina", "when": "always", "text": "Is Ivo all right? I can't hear him.", "from": "new"}
-{"id": "birth_night.13", "in": "birth_night", "seq": 13, "who": "ivo", "when": "ivo_is=town", "text": "I'M ASLEEP!", "from": "new"}
-{"id": "birth_night.13.v2", "in": "birth_night", "seq": 13, "who": "lucy", "when": "always", "text": "I've just been to look at him. He's all right.", "from": "new"}
+{"id": "birth_night.13", "in": "birth_night", "seq": 13, "who": "ivo", "when": "always", "text": "I'M ASLEEP!", "from": "new"}
 {"id": "birth_night.14", "in": "birth_night", "seq": 14, "who": "catherine", "when": "always", "text": "Now, Thomasina. Take hold of Lucy's hand, and don't be polite about it.", "from": "new"}
 {"id": "birth_night.15", "in": "birth_night", "seq": 15, "who": "telling", "when": "birth_was=hard", "text": "Then the baby's there, in Catherine's hands, and there's no sound from her.", "from": "new"}
 {"id": "birth_night.15.v2", "in": "birth_night", "seq": 15, "who": "telling", "when": "always", "text": "Thomasina takes hold of it. Nobody else says anything for a long while.", "from": "new"}
@@ -198,7 +198,7 @@
 {"id": "night_far.6.v2", "in": "night_far", "seq": 6, "who": "telling", "when": "always", "text": "He says that it'd be for later.", "from": "new"}
 {"id": "night_far.7", "in": "night_far", "seq": 7, "who": "denis", "when": "always", "text": "I've made a spoon. I had some trouble with the bowl end, so it's fairly flat.", "from": "new"}
 {"id": "night_far.8", "in": "night_far", "seq": 8, "who": "telling", "when": "always", "text": "He passes it round, and people say that it's a good spoon.", "from": "new"}
-{"id": "night_far.9", "in": "night_far", "seq": 9, "who": "telling", "when": "always", "text": "Nobody knows how it's going at home. One of the carters thinks it'll be over by now, and another says that it won't have started.", "from": "new"}
+{"id": "night_far.9", "in": "night_far", "seq": 9, "who": "telling", "when": "always", "text": "One of the carters thinks it'll be over by now at home, and another says that it won't have started.", "from": "new"}
 {"id": "night_far.10", "in": "night_far", "seq": 10, "who": "denis", "when": "always", "text": "We'll know by dinner. Who's got the end of this rope?", "from": "new"}
 {"id": "night_far.11", "in": "night_far", "seq": 11, "who": "telling", "when": "always", "text": "At first light the carts come in under the gate. You get up on the first one, and Denis hands the bundles up after you.", "from": "new"}
 {"id": "naming_supper.1", "in": "naming_supper", "seq": 1, "who": "telling", "when": "seen:night_far & !days:night_far>=1", "text": "The carts are in from the watch, and everybody who came over on them is standing round the pot. It's noon.", "from": "new"}
@@ -212,7 +212,7 @@
 {"id": "naming_supper.4.v2", "in": "naming_supper", "seq": 4, "who": "telling", "when": "sack_from=drawn", "text": "Two people carry in a sack and put it down by the pot. Constance has sent word with it. It's been weighed, and everybody at her end knows what's in it.", "from": "new"}
 {"id": "naming_supper.4.v3", "in": "naming_supper", "seq": 4, "who": "telling", "when": "(sack_from=stood | sack_from=stood_left | sack_from=drawn)", "text": "Two people carry in a sack and put it down by the pot. Constance has sent word with it. She wants it back on the day the ash comes.", "from": "new"}
 {"id": "naming_supper.4.v4", "in": "naming_supper", "seq": 4, "who": "telling", "when": "constance_is=town", "text": "Constance comes in with a slate, and puts it down by the pot.", "from": "new"}
-{"id": "naming_supper.4.v5", "in": "naming_supper", "seq": 4, "who": "telling", "when": "always", "text": "Somebody comes in with a slate from Constance. It says that there's a sack's worth of food in the bottoms of the crocks, and that nobody's counted it.", "from": "new"}
+{"id": "naming_supper.4.v5", "in": "naming_supper", "seq": 4, "who": "telling", "when": "always", "text": "A slate has come from Constance. It says that there's a sack's worth of food in the bottoms of the crocks, and that it hasn't been counted.", "from": "new"}
 {"id": "naming_supper.5", "in": "naming_supper", "seq": 5, "who": "constance", "when": "sack_from=stood & constance_is=town", "text": "You let our sacks stand last Still, when you could have drawn on them. So here's one for tonight, and I want it back on the day the ash comes.", "from": "path"}
 {"id": "naming_supper.5.v2", "in": "naming_supper", "seq": 5, "who": "constance", "when": "sack_from=stood_left & constance_is=town", "text": "Last Still I told the whole hall our sacks were staying in the cellar, and they stayed there. Here's one for tonight, and I want it back on the day the ash comes.", "from": "path"}
 {"id": "naming_supper.5.v3", "in": "naming_supper", "seq": 5, "who": "constance", "when": "sack_from=drawn & constance_is=town", "text": "Last Still you made it a rule that the pot could take food from our cellar. So I've brought this sack up myself, before anyone came for it. It's weighed, it's by the pot, and I've told everyone at my end exactly what's in it.", "from": "path"}
@@ -236,7 +236,7 @@
 {"id": "naming_supper.8.v4", "in": "naming_supper", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming_supper.9", "in": "naming_supper", "seq": 9, "who": "thomasina", "when": "(bowls_way=sick | bowls_way=equal) & ulric_is=town", "text": "Thank you, Ulric. I can eat all of that.", "from": "new"}
 {"id": "naming_supper.9.v2", "in": "naming_supper", "seq": 9, "who": "thomasina", "when": "bowls_way=ladle", "text": "I can smell it from here. I'll wait, if everybody else is.", "from": "new"}
-{"id": "naming_supper.9.v3", "in": "naming_supper", "seq": 9, "who": "thomasina", "when": "always", "text": "Thank you. I can eat all of that.", "from": "new"}
+{"id": "naming_supper.9.v3", "in": "naming_supper", "seq": 9, "who": "thomasina", "when": "always", "text": "I can eat all of that.", "from": "new"}
 {"id": "naming_supper.10", "in": "naming_supper", "seq": 10, "who": "lucy", "when": "bowls_way=ladle", "text": "Coats on, everybody. Walk slowly, and keep hold of whoever's in front of you.", "from": "new"}
 {"id": "naming_supper.10.v2", "in": "naming_supper", "seq": 10, "who": "lucy", "when": "always", "text": "Leave the bowls. Coats on, everybody, and keep hold of whoever's in front of you.", "from": "new"}
 {"id": "naming.1", "in": "naming", "seq": 1, "who": "telling", "when": "john_is=town & richard_is=town", "text": "It's dusk, and everybody's at the ring. John and Richard come out of the fog, carrying a bench between them, and Thomasina's sitting on it with the baby.", "from": "new"}
@@ -268,7 +268,6 @@
 {"id": "naming.12", "in": "naming", "seq": 12, "who": "telling", "when": "always", "text": "Denis has her for a long time. Three people ask him for her, and each time he turns round to show her something else.", "from": "new"}
 {"id": "naming.13", "in": "naming", "seq": 13, "who": "denis", "when": "always", "text": "She's looking at the lamp. You can't take her away when she's looking at something.", "from": "new"}
 {"id": "naming.14", "in": "naming", "seq": 14, "who": "maud", "when": "always", "text": "I've got a hen called Grace. I'll have to change the hen.", "from": "new"}
-{"id": "naming.15", "in": "naming", "seq": 15, "who": "toby", "when": "always", "text": "You could call it Denis.", "from": "new"}
 {"id": "naming.16", "in": "naming", "seq": 16, "who": "richard", "when": "richard_is=town", "text": "How long before Thomasina can work, Catherine?", "from": "new"}
 {"id": "naming.16.v2", "in": "naming", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming.17b", "in": "naming", "seq": 17, "who": "catherine", "when": "richard_is=town & light_work", "text": "She's up already. It's light work for now, and I'll say when it isn't.", "from": "new"}
@@ -280,29 +279,25 @@
 {"id": "naming.19", "in": "naming", "seq": 19, "who": "telling", "when": "walter_way=plays & walter_is=town", "text": "Everybody goes in where it's warm. Walter takes his fiddle out and plays, with no ash coming down. That's twice now. He still has a set of strings put by.", "from": "new"}
 {"id": "naming.19.v2", "in": "naming", "seq": 19, "who": "telling", "when": "walter_is=town", "text": "Everybody goes in where it's warm. Walter has no strings to spare. So the singers take his tune, and he keeps time on the fiddle's case.", "from": "new"}
 {"id": "naming.19.v3", "in": "naming", "seq": 19, "who": "telling", "when": "always", "text": "Everybody goes in where it's warm, and the singers start on one of Walter's tunes.", "from": "new"}
-{"id": "naming.20", "in": "naming", "seq": 20, "who": "telling", "when": "place_is=fire", "text": "{who} is by the fire. Somebody puts the baby in his lap, and he keeps quite still until she's taken back.", "from": "new", "fills": {"who": {"from": "taken_is", "example": "Hugh"}}}
-{"id": "naming.20.v2", "in": "naming", "seq": 20, "who": "telling", "when": "always", "text": "{who} is next to {b}. Somebody puts the baby in his lap, and he keeps quite still until she's taken back.", "from": "new", "fills": {"who": {"from": "taken_is", "example": "Hugh"}, "b": {"from": "beside_is", "example": "Isabella"}}}
-{"id": "naming.21", "in": "naming", "seq": 21, "who": "ivo", "when": "ivo_is=town", "text": "SHE'S GOT MY NOSE!", "from": "new"}
-{"id": "naming.21.v2", "in": "naming", "seq": 21, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "naming.22", "in": "naming", "seq": 22, "who": "thomasina", "when": "ivo_is=town", "text": "She's got her own, Ivo. Come and sit by me.", "from": "new"}
-{"id": "naming.22.v2", "in": "naming", "seq": 22, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "naming.20", "in": "naming", "seq": 20, "who": "telling", "when": "place_is=fire", "text": "{who} is by the fire. Catherine puts the baby in his lap, and he keeps quite still until she's taken back.", "from": "new", "fills": {"who": {"from": "taken_is", "example": "Hugh"}}}
+{"id": "naming.20.v2", "in": "naming", "seq": 20, "who": "telling", "when": "always", "text": "{who} is next to {b}. Catherine puts the baby in his lap, and he keeps quite still until she's taken back.", "from": "new", "fills": {"who": {"from": "taken_is", "example": "Hugh"}, "b": {"from": "beside_is", "example": "Isabella"}}}
+{"id": "naming.21", "in": "naming", "seq": 21, "who": "ivo", "when": "always", "text": "SHE'S GOT MY NOSE!", "from": "new"}
+{"id": "naming.22", "in": "naming", "seq": 22, "who": "thomasina", "when": "always", "text": "She's got her own, Ivo. Come and sit by me.", "from": "new"}
 {"id": "naming.23", "in": "naming", "seq": 23, "who": "telling", "when": "richard_is=town", "text": "Richard comes in with the fog on his coat. Thomasina holds the baby out to him, and he takes her. Nobody says anything.", "from": "new"}
 {"id": "naming.23.v2", "in": "naming", "seq": 23, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming.24", "in": "naming", "seq": 24, "who": "telling", "when": "bowls_way=ladle & constance_is=town & mary_is=town", "text": "Then it's supper. Constance asks Mary for the ladle.", "from": "new"}
 {"id": "naming.24.v2", "in": "naming", "seq": 24, "who": "telling", "when": "bowls_way=ladle & constance_is=town", "text": "Then it's supper. Constance asks Lucy for the ladle.", "from": "new"}
 {"id": "naming.24.v3", "in": "naming", "seq": 24, "who": "telling", "when": "bowls_way=ladle", "text": "Then it's supper, at last, and nobody talks until the bowls are empty.", "from": "new"}
-{"id": "naming.24.v4", "in": "naming", "seq": 24, "who": "telling", "when": "always", "text": "It gets late. Denis has gone round to the end of the queue again.", "from": "new"}
+{"id": "naming.24.v4", "in": "naming", "seq": 24, "who": "telling", "when": "always", "text": "It gets late. Denis has gone to the end of the line to hold her again.", "from": "new"}
 {"id": "naming.25", "in": "naming", "seq": 25, "who": "constance", "when": "bowls_way=ladle & constance_is=town", "text": "I had the ladle last Still, and I poured every bowl level, sick or well, and said each person's name over it. I'd like to do that tonight, because Thomasina's baby has a name now.", "from": "path"}
 {"id": "naming.25.v2", "in": "naming", "seq": 25, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming.26", "in": "naming", "seq": 26, "who": "telling", "when": "bowls_way=ladle & constance_is=town & mary_is=town", "text": "She says Grace's last, over a bowl with nothing in it, because Grace is too young for stew. Mary takes the ladle back, and fills that one for Constance.", "from": "new"}
 {"id": "naming.26.v2", "in": "naming", "seq": 26, "who": "telling", "when": "bowls_way=ladle & constance_is=town", "text": "She says Grace's last, over a bowl with nothing in it, because Grace is too young for stew. Lucy takes the ladle back, and fills that one for Constance.", "from": "new"}
 {"id": "naming.26.v3", "in": "naming", "seq": 26, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "grace_cradle.1", "in": "grace_cradle", "seq": 1, "who": "telling", "when": "ivo_is=town", "text": "It's a slow day. Ivo's asleep across the way in to where Thomasina's lying, because he won't sleep behind a door. You step over him.", "from": "new"}
-{"id": "grace_cradle.1.v2", "in": "grace_cradle", "seq": 1, "who": "telling", "when": "always", "text": "It's a slow day. You go in to see Thomasina.", "from": "new"}
-{"id": "grace_cradle.2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks & john_is=town", "text": "She's asleep. John's next to the bed with a broken snare in his lap. He's found that he can keep the cradle going with one boot while he mends it.", "from": "new"}
-{"id": "grace_cradle.2.v2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks", "text": "She's asleep. The cradle's next to the bed, and Catherine gives it a push each time she goes by.", "from": "new"}
-{"id": "grace_cradle.2.v3", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=wedged", "text": "The cradle's next to the bed, with a palisade peg pushed in under one side. Grace is crying, and it doesn't move.", "from": "new"}
-{"id": "grace_cradle.2.v4", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "always", "text": "She's asleep. Nobody made a cradle, so Grace is in a bread trough, with a folded blanket under her.", "from": "new"}
+{"id": "grace_cradle.1", "in": "grace_cradle", "seq": 1, "who": "telling", "when": "always", "text": "It's a slow day. Ivo's asleep on the ground outside the place where Thomasina's lying, because he won't sleep behind a door. You step over him.", "from": "new"}
+{"id": "grace_cradle.2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks & john_is=town", "text": "Grace is asleep. John's next to the bed with a broken snare in his lap. He's found that he can keep the cradle going with one boot while he mends it.", "from": "new"}
+{"id": "grace_cradle.2.v2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks", "text": "Grace is asleep. The cradle's next to the bed, and Catherine gives it a push each time she goes by.", "from": "new"}
+{"id": "grace_cradle.2.v3", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "always", "text": "The cradle's next to the bed, with a palisade peg pushed in under one side. Grace is crying, and it doesn't move.", "from": "new"}
 {"id": "grace_cradle.3", "in": "grace_cradle", "seq": 3, "who": "john", "when": "cradle_kind=rocks & john_is=town", "text": "This one was up by the split stone. Something's bitten it clean through, and I can't find a print.", "from": "new"}
 {"id": "grace_cradle.3.v2", "in": "grace_cradle", "seq": 3, "who": "richard", "when": "cradle_kind=wedged & richard_is=town", "text": "Does a cradle need to move?", "from": "path"}
 {"id": "grace_cradle.3.v3", "in": "grace_cradle", "seq": 3, "who": "thomasina", "when": "cradle_kind=wedged", "text": "I've been putting my hand on it. It doesn't go anywhere.", "from": "new"}
@@ -311,8 +306,7 @@
 {"id": "grace_cradle.4.v2", "in": "grace_cradle", "seq": 4, "who": "telling", "when": "cradle_kind=wedged", "text": "Catherine pulls the peg out. She takes hold of the cradle, and rocks it on its corner.", "from": "new"}
 {"id": "grace_cradle.4.v3", "in": "grace_cradle", "seq": 4, "who": "telling", "when": "cradle_kind=rocks & john_is=town", "text": "The snare's finished before long. He starts on another one, and the cradle doesn't stop.", "from": "new"}
 {"id": "grace_cradle.4.v4", "in": "grace_cradle", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "grace_cradle.5", "in": "grace_cradle", "seq": 5, "who": "telling", "when": "cradle_kind", "text": "Grace has her face to the side that John planed smooth.", "from": "new"}
-{"id": "grace_cradle.5.v2", "in": "grace_cradle", "seq": 5, "who": "telling", "when": "always", "text": "Grace has one hand out of the blanket.", "from": "new"}
+{"id": "grace_cradle.5", "in": "grace_cradle", "seq": 5, "who": "telling", "when": "always", "text": "Grace has her face to the side that John planed smooth.", "from": "new"}
 {"id": "grace_cradle.6", "in": "grace_cradle", "seq": 6, "who": "telling", "when": "teller_by=ivo & richard_is=town & ivo_is=town", "text": "Richard was up at first light, to go out to Sorrel with Ivo. He's asleep as well, sitting against the wall.", "from": "new"}
 {"id": "grace_cradle.6.v2", "in": "grace_cradle", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "grace_cradle.7", "in": "grace_cradle", "seq": 7, "who": "catherine", "when": "always", "text": "She's been fed, and she's dry. Sit down, if you're stopping. You're in the light.", "from": "new"}
@@ -332,22 +326,24 @@
 {"id": "goal_iv5_last", "in": "goal", "seq": 1, "who": "telling", "when": "!night_over", "text": "Keep the lamps lit through the Still, until Thomasina's baby comes.", "from": "new"}
 {"id": "goal_iv5_last.v2", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:grace_cradle", "text": "Go and see how Thomasina and Grace are.", "from": "new"}
 {"id": "goal_iv5_last.v3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B43", "text": "Have an evening at home.", "from": "new"}
-{"id": "goal_iv5_last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep the lamps lit until the Still is over.", "from": "new"}
+{"id": "goal_iv5_last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "season=still", "text": "Keep the lamps lit until the Still is over.", "from": "new"}
+{"id": "goal_iv5_last.v5", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep the lamps lit.", "from": "new"}
 {"id": "return_iv5_night", "in": "return", "seq": 3, "who": "telling", "when": "full_days & !night_over", "text": "Catherine's word is that Thomasina's baby is nearly here.", "from": "new"}
 {"id": "return_iv5_night.v2", "in": "return", "seq": 3, "who": "telling", "when": "full_days", "text": "Everybody's waiting for you, so that the baby can have her name.", "from": "new"}
 {"id": "return_iv5_row", "in": "return", "seq": 3, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "The anchor in the chandlery is just as you left it. The wax that came loose hasn't gone back.", "from": "new"}
 {"id": "return_iv5_home", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Thomasina and Grace are at home, across the flats. You haven't been to see them since the naming.", "from": "new"}
 {"id": "return_iv5_home.v2", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "There's nothing waiting for you here. At home, there's a fire going in the yard most evenings.", "from": "new"}
 {"id": "return_iv5_ask", "in": "return", "seq": 3, "who": "telling", "when": "open:o_tell", "text": "You know what the page says about Sorrel, and you haven't settled whether they should.", "from": "new"}
-{"id": "return_iv5_row.v2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_row", "text": "The anchor in the chandlery has been found, and nobody's touched it. It's for you to say what's done with it.", "from": "new"}
+{"id": "return_iv5_row.v2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_row", "text": "The anchor in the chandlery has been found. It's for you to say what's done with it.", "from": "new"}
 {"id": "return_iv5_page", "in": "return", "seq": 3, "who": "telling", "when": "open:o_keep_page", "text": "Kate asked you if she should keep the page from Sorrel. She's had no answer.", "from": "new"}
 {"id": "return_iv5_words", "in": "return", "seq": 3, "who": "telling", "when": "open:o_words", "text": "There's a question about the mornings at Sorrel's fire, and which words are used there. It's for you to say.", "from": "new"}
 {"id": "return_iv5_record", "in": "return", "seq": 3, "who": "telling", "when": "open:o_record & !o_record", "text": "Kate asked you where the page about Sorrel should go, and you haven't said.", "from": "new"}
-{"id": "return_iv5_case", "in": "return", "seq": 3, "who": "telling", "when": "seen:row_opens & !done:row_sealing & row_is=shut & seen:B43", "text": "The chandlery's anchor is in one of four rooms, and nobody's found it yet.", "from": "new"}
+{"id": "return_iv5_case", "in": "return", "seq": 3, "who": "telling", "when": "seen:row_opens & !done:row_sealing & row_is=shut & seen:B43", "text": "The chandlery's anchor is in one of four rooms, and it hasn't been found yet.", "from": "new"}
 {"id": "return_iv5_last", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !night_over", "text": "It's still the Still, and Thomasina's baby hasn't come yet.", "from": "new"}
-{"id": "return_iv5_last.v2", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:grace_cradle", "text": "You haven't been to see Thomasina and Grace since the naming.", "from": "new"}
+{"id": "return_iv5_last.v2", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:grace_cradle & seen:naming", "text": "You haven't been to see Thomasina and Grace since the naming.", "from": "new"}
 {"id": "return_iv5_last.v3", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:B43", "text": "Sorrel's fire is lit in the evenings, and there's room at it.", "from": "new"}
-{"id": "return_iv5_last.v4", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn", "text": "It's still the Still, and the lamps want oil.", "from": "new"}
+{"id": "return_iv5_last.v4", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & season=still", "text": "It's still the Still, and the lamps want oil.", "from": "new"}
+{"id": "return_iv5_last.v5", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn", "text": "The lamps want oil.", "from": "new"}
 {"id": "return_iv5_none", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "The fog hasn't come yet.", "from": "new"}
 {"id": "journal_unsaid_1", "in": "journal", "seq": 5001, "who": "journal", "when": "tell_way=not & !sorrel_told & !unsaid", "text": "Sorrel was at the fire this evening. I know what the page says about them, and I", "from": "new", "sets": {"unsaid": "whole"}, "silent": true}
 {"id": "journal_unsaid_2", "in": "journal", "seq": 5002, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=whole & visited:o_tell>=2", "text": "Sorrel", "from": "new", "sets": {"unsaid": "name"}, "silent": true}
@@ -359,6 +355,6 @@
 {"id": "journal_iv5_told.v2", "in": "journal", "seq": 9505, "who": "journal", "when": "seen:told_dawn & sorrel_told", "text": "I told Sorrel what the page says. Kate told them again in the morning.", "from": "new", "silent": true}
 {"id": "journal_iv5_words", "in": "journal", "seq": 9506, "who": "journal", "when": "o_words=own", "text": "I said that Sorrel should be told in their own words in the mornings.", "from": "new"}
 {"id": "journal_iv5_words.v2", "in": "journal", "seq": 9506, "who": "journal", "when": "o_words=record", "text": "I said that Sorrel should be told in the record's words in the mornings.", "from": "new"}
-{"id": "journal_iv5_words.v3", "in": "journal", "seq": 9506, "who": "journal", "when": "o_words=left", "text": "I was asked which words to use with Sorrel in the mornings. I didn't say.", "from": "new", "silent": true}
+{"id": "journal_iv5_words.v3", "in": "journal", "seq": 9506, "who": "journal", "when": "o_words=left", "text": "I was asked which words to use with Sorrel in the mornings, and I haven't answered.", "from": "new", "silent": true}
 {"id": "journal_iv5_kept", "in": "journal", "seq": 9507, "who": "journal", "when": "o_keep_page=let", "text": "Kate asked if she should still keep the page from Sorrel. I said to leave it in their book.", "from": "new"}
 {"id": "journal_iv5_kept.v2", "in": "journal", "seq": 9507, "who": "journal", "when": "o_keep_page", "text": "Kate asked if she should still keep the page from Sorrel. It's in her box now.", "from": "new", "silent": true}
