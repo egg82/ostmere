@@ -47,9 +47,9 @@ def acts(sheets: list[Sheet]) -> list[list[Sheet]]:
 
 def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet] | None = None) -> Run:
     """One random player to the end of the last sheet, who may answer late or never, change answers, send anybody who can
-    go, put one card off, leave another after its first stage, and go away. `act` is the part of the sheets walked here."""
+    go, move a card's setting, put one card off, leave another after its first stage, and go away. `act` is the part of the sheets walked here."""
     act, run = act or sheets, run or Run()
-    rng = random.Random(f"{seed} {act[0].id}")
+    rng, moves = random.Random(f"{seed} {act[0].id}"), random.Random(f"settings {seed} {act[0].id}")
     mine = [c["id"] for s in act for c in s["play"]]
     # Every other player leaves one card after its first stage. They take the cards in turn, so none is missed as the list grows.
     dropped = mine[seed // 2 % len(mine)] if seed % 2 else None
@@ -63,6 +63,7 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
         _send(table, rng, lazy)
+        _set(table, moves)
         table.visit([c for c in order if rng.random() > lazy / 2 and (c != shunned or n > visits / 2)
                      and not (c == dropped and run.stages.get(c))], away)
         _odd(table, rng)
@@ -92,6 +93,13 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
                 continue
             if len(able) >= least:
                 table.send(card["id"], rng.sample(able, rng.randint(least, min(table.places(party), len(able)))))
+
+
+def _set(table: Table, moves: random.Random) -> None:
+    """A card's setting is moved now and then, by dice of its own."""
+    for card in table.cards():
+        if "setting" in card and moves.random() < 0.2:
+            table.run.put({card["setting"]["state"]: moves.choice(card["setting"]["values"])})
 
 
 def _odd(table: Table, rng: random.Random) -> None:
