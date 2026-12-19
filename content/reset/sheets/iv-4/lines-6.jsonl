@@ -36,6 +36,7 @@
 {"id": "lens_breaks.1b", "in": "lens_breaks", "seq": 1, "who": "telling", "when": "stage:lens_lift>=1", "text": "You don't wait for any more lines to come loose. You put your whole weight on the stone, and late in the day it cracks across.", "from": "new"}
 {"id": "lens_breaks.1", "in": "lens_breaks", "seq": 1, "who": "telling", "when": "always", "text": "It takes you most of the day. Then the stone in the floor of the proving room cracks across.", "from": "new"}
 {"id": "lens_breaks.2", "in": "lens_breaks", "seq": 2, "who": "telling", "when": "stage:lens_lift>=1 & at_watch", "text": "", "from": "new", "sets": {"at_watch": false, "player_is": "town"}, "silent": true}
+{"id": "lens_breaks.3b", "in": "lens_breaks", "seq": 3, "who": "telling", "when": "lens_bare", "text": "The glass on the benches goes, all of it at once, in every room.", "from": "new"}
 {"id": "lens_breaks.3", "in": "lens_breaks", "seq": 3, "who": "telling", "when": "always", "text": "The glass goes. It cracks on the racks and on the benches, in every room at once.", "from": "new"}
 {"id": "lens_breaks.4", "in": "lens_breaks", "seq": 4, "who": "telling", "when": "always", "text": "Then it's quiet, and you can hear the frost coming in under the street door.", "from": "new"}
 {"id": "lens_breaks.5", "in": "lens_breaks", "seq": 5, "who": "vincent", "when": "stage:lens_lift>=4 & vincent_can & vincent_goes=yes & lenses<16", "text": "Look, the light stops half way across this lens, where it's cracked. I had them half cooled.", "from": "path"}
