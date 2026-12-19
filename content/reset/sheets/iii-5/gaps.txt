@@ -1,56 +1,141 @@
+
 1. A working runs on to a second thing only where pick and place match (Ember, forge; Lamp, gallery; Quick, beds).
    Proposed: keep. Anywhere else it holds one thing, and spare says where it would have to stand. Moving it is o_anchor's change.
+   Ruled (design session 21): yes, as proposed.
 2. The order is chain_way (old, new, low), and chain_is works out the list by name, so that one left answer fits every pick.
    Proposed: keep. The real game has the editor, and one screen line says so.
+   Ruled (design session 21): yes, as proposed.
 3. fed_* works out what each order gives, by season and feeds. The forge is taken as always busy.
    Proposed: the real game asks its lesser need while only pins, heads and mending are queued. III-7 adds the thin Still's quarter off.
+   Ruled (design session 21): yes, as proposed.
 4. Unfed in a Drift both orders give the same: the forge its lesser need, the wall its whole.
    Proposed: keep; the card shows what one more feed would do.
+   Ruled (design session 21): yes, as proposed.
 5. A pick made after spare and runs_on has no scene: the order is asked if something is short, or the thing joins silently.
    Proposed: a screen line, A1b's.
+   Ruled (design session 21): yes, as proposed.
 6. A second working (30% of the share) is named in the path as a way out of a short order.
    Proposed: not offered here, where the math says it loses unless the post is joined. III-7 opens it.
+   Ruled (design session 21): yes, as proposed.
 7. The frost is III-4's and lands on visit 1 to 4, so the crack is on visit 5 to 8, and a surged road takes 10 to 13 visits, not nine.
    Proposed: keep. Counted from the frost it is the rulings' order.
+   Ruled (design session 21): yes. Surged and held-and-home about the same; held and kept runs to the sixth night, about eighteen.
 8. The path names no rebuild kinds, and doesn't say which older pick opens them.
    Proposed: deep (1.25 times the iron) always; wide (two pieces in the fire) with hall_kind steep, under or loft. left: old.
+   Ruled (design session 21): yes: deep for everybody, wide only where the fallen hall was rebuilt as something.
 9. o_seam=page holds nothing until a page is picked. The pages have a fourth answer, let it go, and left bursts it.
    Proposed: keep. Thompson's settled line for a left seam is true of it.
+   Ruled (design session 21): yes, as proposed.
 10. Fewer than three pages is guarded (page_*), but no run played here had fewer. Which bowl page a run has isn't kept.
    Proposed: keep the guards. seen:B20_home is read as the bowl they carried; the real game knows which page it printed.
+   Ruled (design session 21): yes, as proposed.
 11. Nobody living at the post: no sheet moves Marian or Nicholas from it after post_stands (II-4).
    Proposed: no such run, so B32 needs one version. elk_lean and o_elk still read marian_is=post.
+   Ruled (design session 21): yes, as proposed.
 12. The second ash sum is 450; the path's store holds 360, and no sheet has a rate for it.
    Proposed: III-6 raises the store after a first great working. Until then only a page pays for a second.
+   Ruled (design session 21): 360 until a great working has been paid for in ash, 450 after: r_ash_room_before and r_ash_room.
 13. The reach on top of a hold paid by page: a second page, or 300 ash, since that is the first sum in ash.
    Proposed: keep. Both in ash (750) can't be paid.
+   Ruled (design session 21): yes, as proposed.
 14. FORMAT: an answer's `grey` shows always or never. reach must be hidden from Lamp and Quick, and greyed for Ember.
    Proposed: `grey` may be a list of {"when", "line"}, hidden when none holds. Until then a line on the card says why not.
+   Ruled (design session 21): yes, with the tool's next change. Until then as proposed.
 15. The forge stays done:forge while it is down (forge_is=cracked). `reopens` would wake the old card and price, III-2's nag, and Martin at the gate.
    Proposed: keep. Stalled: r_iron_charcoal, r_forge_hand, r_lewis_anvil, r_at_forge, r_need_forge_*, second_anvil, lesson_smith, every card that takes iron.
+   Ruled (design session 21): yes, as proposed.
 16. The path doesn't say what becomes of a working that stood at the forge when the seam burst.
    Proposed: it feeds nothing and its share comes back, or under Ember it feeds the drying wall, until the rebuild is done.
+   Ruled (design session 21): yes, and one line on the forge's card says where its share went (A1b).
 17. Older rates untrue from here: r_at_forge, r_at_gallery, r_at_beds and r_at_post read anchor_at, not what the working gives.
    Proposed: they read fed_*, whole for all and lesser for half. r_at_beds has no lesser clause and wants one.
+   Ruled (design session 21): done: lists_on in III-4, set by spare; r_fed_* and r_post_* here say what each place gets.
 18. o_anchor can still be changed to the post after the seam is held, where there is nothing to draw on.
    Proposed: that answer gets `seam!=held` when III-4 is free.
+   Ruled (design session 21): done: ashwood_dead in III-4, set by every answer that holds the seam.
 19. I-5's herd_near woke in this Clear, in a play with the herd set by hand; hunt_deer and o_deer's change read the same season.
    Proposed: all three get !old_list_over, as o_rut did.
+   Ruled (design session 21): yes, but I-5 can't name II-3's old_list_over. It declares deer_over, which III-4's frost sets (gap 41).
 20. The herd: I-5 caps it at twelve and this path doubles it once. What a hunt leaves, and a week of suppers in meat, nobody gave.
    Proposed: doubled once, no cap; a hunt leaves half; 240 meals and 6 hides, half that from a small herd.
+   Ruled (design session 21): yes; proposed by the design session, worked out by nobody.
 21. o_lewis closes at the crack (lewis_over on B32), on both roads.
    Proposed: keep.
+   Ruled (design session 21): yes, as proposed.
 22. The elk drive uses II-6's odds for the bulls, 40 in 100, and nobody is hurt.
    Proposed: keep.
+   Ruled (design session 21): yes, as proposed.
 23. The rebuild is 6 stages at the math's full price; its 12 stages would be six days. It usually ends in III-6.
    Proposed: keep. The old forge takes half the stone and clay, and no iron.
+   Ruled (design session 21): yes, as proposed.
 24. If the Clear ends before the post is settled.
    Proposed: the fuel reads the season each night, 96 or 192, as ruled. Nothing in this half turns the season.
+   Ruled (design session 21): yes, as proposed.
 25. Putting the post first sets feeds to three: unfed, it gets only its lesser need and goes on burning fuel.
    Proposed: keep; the card says nine loads a day.
+   Ruled (design session 21): yes, as proposed.
 26. post_settled lacks the sacks' sale, and telling_up stands in for the telling having been on screen a visit.
    Proposed: A1a2 adds the first and replaces the second.
+   Ruled (design session 21): done: seen:sold, and visited:o_told_seam>=1.
 27. Later lines that lean on the first supper, the bend or the bowl as remembered must read lost_supper, lost_mark or lost_bowl.
    Proposed: the writers of III-6 to V-5 grep those days.
+   Ruled (design session 21): yes, as proposed.
 28. When the supper falls on a morning visit, the evening after it is empty, since the crack waits for first light.
    Proposed: keep; it is one visit.
+   Ruled (design session 21): yes, as proposed.
+29. Lucy's order: a question gone past is settled a day after the news, and a cart sent then leaves one fewer in by the fifth night than the ruled sum.
+   Proposed: her cart a day starts on the day of the news, whatever is on the screen. Then 672 gives the ruled 160, 64 and dry.
+30. What the real game counts: each night's burn, each cart sent, taken or on the road, and when an order changed. Here nights_left and post_dry are worked out from days:news and the order as if it had stood from the first day.
+   Proposed: keep. cart_gone and carts_gone stand for raids; the game with its raids would take carts at random, and change only which row a run falls in.
+31. Away: the tool counts the calendar, so last_due and sold both wait for a visit that isn't a return, and a morning after it.
+   Proposed: the real game stops fuel, carts and sale one night short, as ruled.
+32. Martin's two shifts are to be the night the post's fire first fails, but after the news and the first cart, which come later.
+   Proposed: they play the morning after the first cart, as the charcoal goes out. Nobody in them says "the first night".
+33. The standing order is an editor's setting with no place in the format, so it sits in o_fetch's change: one, two, peat, stop, stop_late.
+   Proposed: keep for the sheet. stop and stop_late are one button in the game; the first leaves one cart sent, the second two.
+34. cart_back, buyer_day and humphrey_sleeps are new: the path gives nights three to five no scene.
+   Proposed: keep. They add nobody and no fact but that the buyer is named before he comes.
+35. An order the player stops after leaving o_fetch. Ruled: he dies only if the answer was keep.
+   Proposed: Lucy calls them in (lucy_calls), as for her own.
+36. Whether home held a cartload when he died. With the order stopped or on peat it did: five days of the home clamp's 120.
+   Proposed: home_held says so for those two. With one cart a day and two taken the real game counts, and woodshed plays if it did.
+37. Sacks: sixteen from three nights of fuel, eight from two, none from one (math: waiting a night costs eight). It takes the cart's days; here it is two cards.
+   Proposed: keep.
+38. hall_says comes the visit after the post is settled, which is often after this stretch's end, and so inside III-6.
+   Proposed: keep the ruled `ends`; III-6's opening evening leaves room for hall_says.
+39. The tooth: the second visit waits a day, not one visit, to fill a night. It can be to come at the end, and after a death it waits two days.
+   Proposed: tooth_found still plays in III-6 by its own `when`, and III-6's first evening reads seen:tooth_loose & !seen:tooth_found.
+40. The burning and the ring. This path names them and doesn't place them, and the part of III-6 read here doesn't mention them.
+   Proposed: III-6, on its first evening, before the kin. It also sends Marian back to the post, and gets Nicholas up where he is hurt.
+41. Other things of I-5 and I-6 read season=clear and can wake in this Clear: nag.402, the scenes herd, deer_prints, bed_covers, rime and night_frost, o_frost's rates, more_beds and warm_beds.
+   Proposed: a pass of its own over Act I's Clear. Not looked into further.
+42. Act III's daily lines that are wrong once the seam is held: chatter.1924, 1924.3, 1940, 2183, 2184, 2385 (the clamp and its charcoal), 1924.2, 2321, iii-1's return.iii1.3.11; people marian and nicholas at the post; scene peat_smoke_post; II-4's r_clamp_*, III-1's r_sack_*.
+   Proposed: close them with ashwood_dead; nicholas_is closes his own. Lines elsewhere that only name him were not read for a dead Nicholas.
+43. The post relit, and what it costs.
+   Proposed: III-6, or wherever poles first run short. post_way=home says it is empty.
+44. Home road: load_cart is the cart that goes for the sacks, so Lucy's line about the first cart is over that one.
+   Proposed: keep; the path allows it.
+45. The last night with the walkers there can still be sat by the player.
+   Proposed: keep. It saves Marian's terms.
+
+WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
+surged | lives | warm | his | same | surged, surged_silent, surged_left
+reach, post first, whole | lives | warm, no fuel | still at the post | same | reach_whole, reach_whole_ash
+reach, short; keep | lives | half fuel, kept | sold | same | reach_short_keep, reach_short_stop
+reach, short; home | lives | empty | eight home | hard | reach_cold_home
+reach not paid (o_far left), o_fetch left | lives | kept | sold | same | reach_far_left
+hold; left | lives | kept | sold | same | left, left_one_lost
+hold; left, two carts taken | lives, Lucy calls | empty | none home | hard | left_two_lost
+hold; left, then order stopped | lives | kept | sold | same | left_stopped
+hold; left, then stopped, a cart taken | lives, Lucy calls | empty | none home | hard | left_stopped_lost
+hold; home | lives | empty | sixteen home | hard | home, home_walkers
+keep, nothing touched | lives | kept | sold | same | keep, keep_ash
+keep, two carts (two taken) | lives | kept | sold | same | keep_two_carts
+keep, peat | lives | kept | sold | same | keep_peat
+keep, stopped after two carts | lives | kept | sold | same | keep_stop_late
+keep, stopped, then started again | lives | kept | sold | same | stopped_started
+keep, stopped, home with three nights | lives | empty | sixteen home | hard | stopped_home_three
+keep, stopped, home with one | lives | empty | none home | hard | stopped_home_one
+keep, short, the player sits it | lives | empty | lost | owes | stopped_sat, stopped_sat_walkers
+keep, short, nobody does anything, walkers there | lives, hurt | empty | lost | hard | stopped_walkers
+keep, short, nobody does anything, no walkers | DIES | kept on by Marian | lost | same, by Sybil | stopped_nobody, stopped_nobody_untold, keep_peat_lost, keep_two_lost, away_last_night
