@@ -129,6 +129,14 @@ FROM THE SCENES, first part (cough to burning_far). Proposed by their writer, no
 40. Whoever sits in at first light is told by one line after the death, Bridget's or Francisca's (seq moved to the end of each last evening, its sets unchanged). Proposed: yes.
    Ruled (design session 35): yes.
 
+FROM THE SCENES, second part (B41 to register, william_home to poles_cut). Proposed by their writer, not ruled.
+41. The slate's older lines: only that they're in old writing and ruled through, with no number or place. Proposed: leave it. Touches any later sheet that shows the slate.
+42. "The man with the book" is Watson's name on screen for the whole of watson_comes, because people.jsonl is read once a scene. Proposed: the screen changes it to Watson at watson_comes.9, where he gives it.
+43. How an order reaches the keepers isn't in the path. Proposed: the slates they carry change by the next morning when this one does, as o_keepers' replies say.
+44. The entry's line above the player's, for entry_is!=chronicle, is new: 'Keel at the Hollow. One hearth, one well, road from the east.' Proposed: yes. Touches any later reading of the registry.
+45. Three keepers come up on the first morning, whatever keepers_out is (it starts at none), and wait by the yard wall. Proposed: yes.
+46. Alice's letter is read out whole when it's written, from cast/voices.md. Proposed: yes. V's sheets needn't quote it again.
+
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
 

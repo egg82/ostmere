@@ -214,7 +214,7 @@
 {"id": "register.3.v2", "in": "register", "seq": 3, "who": "telling", "when": "always", "text": "The book goes down the table. Everybody says how neatly it's ruled.", "from": "new"}
 {"id": "register.4", "in": "register", "seq": 4, "who": "denis", "when": "at_watch & ulric_is=town", "text": "It's been over to the town. Ulric says it's a very good book, and he isn't signing it.", "from": "new"}
 {"id": "register.4.v2", "in": "register", "seq": 4, "who": "denis", "when": "at_watch", "text": "It's been over to the town. They all said it was a very good book, and nobody's signed it.", "from": "new"}
-{"id": "register.4.v3", "in": "register", "seq": 4, "who": "ulric", "when": "ulric_is=town", "text": "It's a good book. Lucy said there'd only ever be one board in this town, and I'm not signing a second one.", "from": "new"}
+{"id": "register.4.v3", "in": "register", "seq": 4, "who": "ulric", "when": "ulric_is=town", "text": "It's a good book. You said there'd only ever be one board in this town, Lucy, and I'm not signing a second one.", "from": "new"}
 {"id": "register.4.v4", "in": "register", "seq": 4, "who": "telling", "when": "always", "text": "It gets to the far end, and it comes back again. Nobody's signed it.", "from": "new"}
 {"id": "register.5", "in": "register", "seq": 5, "who": "watson", "when": "at_watch", "text": "They're quite entitled not to. I've ruled a column for it.", "from": "new"}
 {"id": "register.5.v2", "in": "register", "seq": 5, "who": "lucy", "when": "always", "text": "He's asking for the duty roster as well, so he can copy it in. The carter can have it read out to him. The board isn't leaving the wall.", "from": "new"}
