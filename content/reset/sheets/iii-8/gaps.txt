@@ -185,6 +185,26 @@ refusing costs more than asking from run 5, day 12
 55. The trade's goods (trade_take=wraps) are a setting that the reader never changes, so francisca's line and the journal's about wraps are met by nobody in `check`.
    Proposed: keep both. The real game can set it.
    Ruled (design session 28): yes.
+56. The still has no yield, and card_camp_near's warning has no size.
+   Proposed: one measure of spirit a day from spoiled food, 6 meals' worth at most, while Isabella lives where the still stands (r_spirit_day, r_spirit_spoiled); and a raid on screen half a day before it lands (r_camp_near_warn).
+   Ruled (design session 28): yes, as starting sizes. That the still stops when she moves away from it is the editor's, from still_at.
+57. math/act-3.md gives a load as 24 jars' clay, and no file says what clay a jar takes out of the town's stores.
+   Proposed: one clay a jar, so r_clay_load is 24. Worked out by nobody. The math session sets it.
+   Ruled (design session 28): one rate says what a load is. The size itself isn't ruled.
+58. Hugh can be sent on a walk wherever he lives, and no job lists him.
+   Proposed: the build adds Hugh to the deep walks' list (iii-4's deep_walk and deep_again) while pair_at is town or camp. The older sheets aren't edited.
+   Ruled (design session 28): yes.
+59. The path gives Sorrel one morning angry at the page, and teller_dawn is always quiet.
+   Proposed: it isn't here. III-9's daily lines have it.
+   Ruled (design session 28): yes.
+60. rulings-b gives Foraging's practice card to Bridget, and iii-7 hands it to Ursula.
+   Proposed: Ursula keeps the card, and Bridget doesn't get a second one.
+   Ruled (design session 28): yes.
+61. The camp's other two on watch, and whoever cuts there, are in no record.
+   Proposed: the real game draws them from the crew. Only Giles at the camp by night, and Richard at the gate with giles_at=gate, are in people.jsonl.
+   Ruled (design session 28): yes.
+62. An offer that can be left stays on screen when its `when` stops holding (gap 18), so o_mine_2, open when the camp is given away, is still left a day later and o_mine_2=left is recorded.
+   Proposed: its reply is silent with pair_at=camp, and the lesson and the rate read pair_at, so nothing comes of it. The real game takes the question off the screen.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.

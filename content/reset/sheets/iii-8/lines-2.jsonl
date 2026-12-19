@@ -139,7 +139,8 @@
 {"id": "first_section.4.v3", "in": "first_section", "seq": 4, "who": "telling", "when": "always", "text": "She stamps on it. It doesn't move at all.", "from": "new"}
 {"id": "first_section.5", "in": "first_section", "seq": 5, "who": "sorrel", "when": "always", "text": "May I walk to the end?", "from": "new"}
 {"id": "first_section.6", "in": "first_section", "seq": 6, "who": "lucy", "when": "always", "text": "You can. Stop when you get to me.", "from": "new"}
-{"id": "first_section.7", "in": "first_section", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel walks out to the end, stands beside her for a bit, and walks back.", "from": "new"}
+{"id": "first_section.7", "in": "first_section", "seq": 7, "who": "telling", "when": "pale_n>=1", "text": "Sorrel walks as far as the last of the pale stones, stands beside it for a bit, and walks back.", "from": "new"}
+{"id": "first_section.7.v2", "in": "first_section", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel walks as far as where the road begins, stands there for a bit, and walks back.", "from": "new"}
 {"id": "first_section.8", "in": "first_section", "seq": 8, "who": "sorrel", "when": "always", "text": "Thank you. My feet are dry.", "from": "new"}
 {"id": "the_posts.1", "in": "the_posts", "seq": 1, "who": "telling", "when": "always", "text": "The crew's hit wood. A row of old posts runs out under the slurry, with only the tops showing. They all lean the same way.", "from": "new"}
 {"id": "the_posts.2", "in": "the_posts", "seq": 2, "who": "richard", "when": "always", "text": "Who put these in? Did any of you know they were here?", "from": "new"}
