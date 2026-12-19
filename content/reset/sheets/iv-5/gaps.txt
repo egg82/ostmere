@@ -158,6 +158,10 @@ SECOND WRITER'S SCENES (birth_night to soft_words, o_tell, o_keep_page, o_words)
 
 THIRD WRITER'S SCENES (the chandlery)
 39. The path doesn't say what the chandlery's anchor is. Proposed: the stone slab in the top of the wax worker's bench, in the sealing room. It touches row_sealing_1, row_lifted and row_burns.
+   Ruled (design session 37): yes.
 40. After a break every room but the cellar has burned, so the case's card shows no rooms, books or sums then, only the jars that came home. iv-4's keeps its rooms. Proposed: yes.
+   Ruled (design session 37): yes.
 41. The path's 'It could hold a lamp there.' waits for the cold road on the map, and nothing in these sheets says when that is. Proposed: whoever writes that stretch adds it to card:o_row's unpick text.
+   Ruled (design session 37): yes. IV-7 is told.
 42. With every jar fetched already, the anchor can still be broken or unpicked, for the cold row or the ward-stone. It has its own cards and replies (jars>=24). Proposed: yes.
+   Ruled (design session 37): yes.
