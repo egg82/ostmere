@@ -16,7 +16,7 @@
 {"id": "fell_far", "kind": "flag", "about": "The player has died across the flats, and woke at home as late as the walk would have taken.", "read_later": ["iv-2", "iv-3"]}
 {"id": "o_clerk", "kind": "choice", "values": ["home", "desk", "left"], "about": "The first answer about the clerk at her desk. left: she stays at it.", "read_later": ["iv-2", "the-close"]}
 {"id": "clerk_way", "kind": "choice", "values": ["home", "desk"], "about": "What is to be done about the clerk as it stands now. home: the next party to pass her desk brings her back.", "read_later": ["iv-2"]}
-{"id": "clerk_is", "kind": "choice", "values": ["desk", "home"], "start": "desk", "about": "Where the clerk is. Nobody knows her name.", "read_later": ["iv-2", "iv-3", "iv-5", "the-close"]}
+{"id": "clerk_is", "kind": "choice", "values": ["desk", "home", "fallen"], "start": "desk", "about": "Where the clerk is. fallen: she was at her desk when her street went cold, which only IV-2 can do. Nobody knows her name.", "read_later": ["iv-2", "iv-3", "iv-5", "the-close"]}
 {"id": "o_wasps", "kind": "choice", "values": ["smoke", "cut", "left"], "about": "The first answer about the wasps' nest over the archive door. left: it is left to grow.", "read_later": ["the-close"]}
 {"id": "wasps_way", "kind": "choice", "values": ["smoke", "cut", "grown"], "about": "What is to be done about the wasps' nest as it stands now. IV-6 reads smoke or cut off what grows back.", "read_later": ["iv-2", "iv-6"]}
 {"id": "wasps_late", "kind": "flag", "about": "The nest was left to grow over the door first, so there is more of it and more wasps.", "read_later": []}
