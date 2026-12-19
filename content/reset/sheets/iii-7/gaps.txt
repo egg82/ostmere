@@ -1,0 +1,148 @@
+1. No unit says when the pot runs short in a thin Still. II-3's pot_thin doesn't know the season.
+   Proposed: the real game counts it as pot_short. The rule here stands in: short without all five kin's beds and either nets or a working at the beds.
+2. The walkers at the post: no sheet ever sets ulric_is or oliver_is to post, so only Lettice comes in (came_in).
+   Proposed: Ulric is already in town on every run; his gums go sore there. III-8 sends Lettice home.
+3. Thompson has no settled words for a list of two or more where nothing goes cold but one thing falls to its lesser need (went_cold=low).
+   Proposed: A2 writes a fourth version: which thing is short, and that nothing went out.
+4. Proposed numbers nobody gave: r_edith_meat 12, r_mary_early 6, r_martin_ladle 6, r_edith_gate 12, r_dawn_prudence 0.75, r_letters_sort 1.25, the sick's three cards and what each gives.
+   Proposed: as marked in each source, worked out by nobody.
+5. The lessons: the math gives no count of dawns. Twelve, six with the book; with Prudence sixteen and eight.
+   Proposed: with the book they finish inside this stretch or just after it; without it, in III-8 or III-9.
+6. Small hides a day from the near runs: r_snare_hides is null.
+   Proposed: the math session sets it. Oliver and Alice need it from III-8.
+7. A section of the near bank: math gives the stones and not the days. r_bank_crew 450 a day, r_bank_idle 225, so two days or four.
+   Proposed: as marked. The sign mustn't wait for an idle bank: the second writer uses two days after o_carriers.
+8. Wire's charcoal: the path says "48 iron and its charcoal"; the math puts charcoal in the iron (2 each).
+   Proposed: the answer costs 48 iron and nothing more.
+9. Mary goes down on the second day of the Still and is up on the fourth, where the path has the second and fourth evenings.
+   Proposed: keep. It is what puts her up, and Ulric's question, by visit 8.
+10. Away for weeks while Mary is in bed: she is in bed until the player has seen ladle_night, so it can be longer than two days.
+   Proposed: the line says no number of days. The rates of her two nights count two at most.
+11. mary_is=hurt, what older waits with her: nothing on any earlier sheet can still be unplayed except III-6's first_supper, and the turn already waits for that.
+   Proposed: none needed. Daily lines of hers must read mary_is.
+12. What a caps poisoning did (ashcap_went=poison) sits badly with Lettice's settled line about nine days ill, which the town put down to the road.
+   Proposed: on that run A2 writes her a version that names the cap that made her ill.
+13. With no working at all, or one at the cold post, there is no tail_cold and no Thompson here.
+   Proposed: keep. near_bank comes a visit sooner instead.
+14. If all three of Davy, Nest and Baldwin are at the post, nobody is left to count but Lettice.
+   Proposed: she catches herself at it.
+15. FORMAT: a thing the player can ask for on another question's card, as Martin's reason is on the bowls'. Here it is its own offer, o_martin_why, so visit 8 shows two.
+   Smallest change: an offer may have `beside`, the id of the offer whose card it sits on, and isn't counted as a question.
+16. FORMAT: a card that stays grey with a reason. The empty pool's line is on card:pool_grey, which isn't a card, as III-6's card_third_nopick is.
+   Smallest change: a card may have `grey`, as an answer has.
+
+OLDER RECORDS UNTRUE FROM HERE
+in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot.
+
+THE SICK'S THING IN A THIN STILL (chain4.py; its answers for III-6's lists match III-6's table in 39 of 39 rows)
+the list in order, * set to its lesser need | feeds 0-3, W whole, l lesser, c cold | went_cold at feeds 0-3
+forge > stones | lW Wl Wl WW | low low low nothing
+stones > forge | Wl Wl Wl WW | low low low nothing
+wall > stones | WW WW WW WW | nothing nothing nothing nothing
+stones > wall | WW WW WW WW | nothing nothing nothing nothing
+wall > floor > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > wall > floor | WWl WWW WWW WWW | low nothing nothing nothing
+floor > wall > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > floor > wall | WWl WWW WWW WWW | low nothing nothing nothing
+floor > wall > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > floor > wall | WWl WWW WWW WWW | low nothing nothing nothing
+forge > wall > stones | lWc Wlc Wlc WWc | stones stones stones stones
+stones > forge > wall | Wlc Wll WlW WWc | wall low low wall
+forge > wall > floor > stones | lWcc Wlcc Wllc WWlc | stones stones stones stones
+stones > forge > wall > floor | Wlcc Wlll WlWc WWcl | floor low floor wall
+forge > floor > wall > stones | lWlc WWcc WWcc WWlc | stones stones stones stones
+stones > forge > floor > wall | Wlcc WlWc WlWl WWlc | wall wall low wall
+floor > forge > wall > stones | Wllc WWcc WWcc WWlc | stones stones stones stones
+stones > floor > forge > wall | WWcl WWlc WWll WWlW | forge wall low low
+wall > forge > stones | Wlc Wll WlW WWc | stones low low stones
+stones > wall > forge | WWc WWc WWl WWl | forge forge low low
+wall > forge > floor > stones | Wlcc WlWc WlWl WWlc | stones stones low stones
+stones > wall > forge > floor | WWcl WWcW WWlc WWlW | forge forge floor low
+wall > floor > forge > stones | WWcl WWlc WWll WWlW | forge stones low low
+stones > wall > floor > forge | WWlc WWWc WWWc WWWl | forge forge forge low
+floor > wall > forge > stones | WWcl WWlc WWll WWlW | forge stones low low
+stones > floor > wall > forge | WWlc WWWc WWWc WWWl | forge forge forge low
+forge* > wall* > stones | lll llW llW llW | low nothing nothing nothing
+stones > forge* > wall* | Wlc Wll Wll Wll | wall nothing nothing nothing
+forge* > wall* > floor > stones | llWc llWl llWW llWW | stones low nothing nothing
+stones > forge* > wall* > floor | Wlcc Wlll WllW WllW | floor low nothing nothing
+forge* > floor > wall* > stones | lWlc lWll lWlW lWlW | stones low nothing nothing
+stones > forge* > floor > wall* | Wlcc WlWc WlWl WlWl | wall wall nothing nothing
+floor > forge* > wall* > stones | Wllc Wlll WllW WllW | stones low nothing nothing
+stones > floor > forge* > wall* | WWcl WWlc WWll WWll | forge wall nothing nothing
+post > forge* > wall > stones | lclc Wccc Wclc WcWc | stones stones stones stones
+stones > post > forge* > wall | Wclc Wlcl Wlcl WWcc | wall forge forge wall
+post > forge* > wall > floor > stones | lcllc Wcclc Wclcc WcWcc | stones stones stones stones
+stones > post > forge* > wall > floor | Wclcc Wlclc Wlcll WWccc | floor floor forge floor
+post > forge* > floor > wall > stones | lcWcc Wclcc WcWcc WcWlc | stones stones stones stones
+stones > post > forge* > floor > wall | Wclcc WlcWc WlcWc WWccc | wall wall wall wall
+floor > post > forge* > wall > stones | Wlccc WlcWc WWccc WWclc | stones stones stones stones
+stones > floor > post > forge* > wall | WWccl WWlcc WWlcc WWlcl | forge wall wall forge
+forge > post > wall > stones | lcWc Wclc Wclc WcWc | stones stones stones stones
+stones > forge > post > wall | Wlcc Wlcl WlcW WWcc | wall post post wall
+forge > post > wall > floor > stones | lcWcc Wclcc Wcllc WcWlc | stones stones stones stones
+stones > forge > post > wall > floor | Wlccc Wlcll WlcWc WWccl | floor post floor wall
+forge > post > floor > wall > stones | lcWlc WcWcc WcWcc WcWlc | stones stones stones stones
+stones > forge > post > floor > wall | Wlccc WlcWc WlcWl WWclc | wall wall post wall
+floor > forge > post > wall > stones | Wlclc WWccc WWccc WWclc | stones stones stones stones
+stones > floor > forge > post > wall | WWccl WWlcc WWlcl WWlcW | post wall post post
+forge* > post* > wall > stones | lcWc llcc lllc llWc | stones stones stones stones
+stones > forge* > post* > wall | Wlcc Wlcl WlcW Wllc | wall post post wall
+forge* > post* > wall > floor > stones | lcWcc llclc lllcc llWcc | stones stones stones stones
+stones > forge* > post* > wall > floor | Wlccc Wlcll WlcWc Wllcc | floor post floor floor
+forge* > post* > floor > wall > stones | lcWlc lllcc llWcc llWlc | stones stones stones stones
+stones > forge* > post* > floor > wall | Wlccc WlcWc WlcWl Wllcc | wall wall post wall
+floor > forge* > post* > wall > stones | Wlclc WlcWc Wllcc Wlllc | stones stones stones stones
+stones > floor > forge* > post* > wall | WWccl WWlcc WWlcl WWlcW | post wall post post
+gallery > lamps | lW Wl Wl WW | low low low nothing
+lamps > gallery | Wl Wl Wl WW | low low low nothing
+gallery > yard > lamps | lWc Wlc Wlc WWc | lamps lamps lamps lamps
+lamps > gallery > yard | Wlc Wll WlW WWc | yard low low yard
+gallery > yard > reading > lamps | lWcc Wlcc Wlcc WWcc | lamps lamps lamps lamps
+lamps > gallery > yard > reading | Wlcc Wllc WlWc WWcc | reading reading reading reading
+gallery > reading > yard > lamps | lWcc Wlcc WWcc WWlc | lamps lamps lamps lamps
+lamps > gallery > reading > yard | Wlcc WlWc WlWc WWcc | yard yard yard yard
+reading > gallery > yard > lamps | Wlcc WlWc WWcc WWlc | lamps lamps lamps lamps
+lamps > reading > gallery > yard | WWcl WWlc WWlc WWll | gallery yard yard low
+yard > gallery > lamps | Wlc Wll WlW WWc | lamps low low lamps
+lamps > yard > gallery | WWc WWc WWl WWl | gallery gallery low low
+yard > gallery > reading > lamps | Wlcc WlWc WlWc WWcc | lamps lamps lamps lamps
+lamps > yard > gallery > reading | WWcc WWcW WWlc WWll | reading gallery reading low
+yard > reading > gallery > lamps | WWcl WWlc WWlc WWll | gallery lamps lamps low
+lamps > yard > reading > gallery | WWcc WWWc WWWc WWWc | gallery gallery gallery gallery
+reading > yard > gallery > lamps | WWcl WWlc WWlc WWll | gallery lamps lamps low
+lamps > reading > yard > gallery | WWlc WWWc WWWc WWWc | gallery gallery gallery gallery
+gallery* > yard* > lamps | lll llW llW llW | low nothing nothing nothing
+lamps > gallery* > yard* | Wlc Wll Wll Wll | yard nothing nothing nothing
+gallery* > yard* > reading > lamps | lllc llWl llWl llWW | lamps low low nothing
+lamps > gallery* > yard* > reading | Wlcc Wllc Wlll WllW | reading reading low nothing
+gallery* > reading > yard* > lamps | lWcc lWll lWll lWlW | lamps low low nothing
+lamps > gallery* > reading > yard* | Wlcc WlWc WlWc WlWl | yard yard yard nothing
+reading > gallery* > yard* > lamps | Wlcc Wlll Wlll WllW | lamps low low nothing
+lamps > reading > gallery* > yard* | WWcl WWlc WWlc WWll | gallery yard yard nothing
+beds > sickbed | Wl WW WW WW | low nothing nothing nothing
+sickbed > beds | Wl WW WW WW | low nothing nothing nothing
+beds > greens > sickbed | Wlc Wll WWc WWc | sickbed low sickbed sickbed
+sickbed > beds > greens | Wlc WWc WWc WWl | greens greens greens low
+beds > greens > small > sickbed | Wlcc WlWc WWcc WWWc | sickbed sickbed sickbed sickbed
+sickbed > beds > greens > small | Wlcl WWcW WWcW WWll | greens greens greens low
+beds > small > greens > sickbed | WWcc WWlc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > beds > small > greens | Wllc WWWc WWWc WWWc | greens greens greens greens
+small > beds > greens > sickbed | WWcc WWlc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > small > beds > greens | WWcc WWWc WWWc WWWc | greens greens greens greens
+greens > beds > sickbed | Wcc Wlc WWc WWc | sickbed sickbed sickbed sickbed
+sickbed > greens > beds | Wlc Wll WWc WWc | beds low beds beds
+greens > beds > small > sickbed | Wclc Wllc WWcc WWWc | sickbed sickbed sickbed sickbed
+sickbed > greens > beds > small | Wlcc Wllc WWcc WWcW | small small small beds
+greens > small > beds > sickbed | Wlcc WWcc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > greens > small > beds | Wlcc WlWc WWcc WWWc | beds beds beds beds
+small > greens > beds > sickbed | Wllc WWcc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > small > greens > beds | WWcc WWlc WWlc WWWc | beds beds beds beds
+beds* > greens* > sickbed | llc llW llW llW | sickbed nothing nothing nothing
+sickbed > beds* > greens* | Wlc Wll Wll Wll | greens nothing nothing nothing
+beds* > greens* > small > sickbed | llWc llWl llWl llWW | sickbed low low nothing
+sickbed > beds* > greens* > small | Wlcl Wllc Wlll WllW | greens small low nothing
+beds* > small > greens* > sickbed | lWlc lWll lWll lWlW | sickbed low low nothing
+sickbed > beds* > small > greens* | Wllc WlWc WlWc WlWl | greens greens greens nothing
+small > beds* > greens* > sickbed | Wllc Wlll Wlll WllW | sickbed low low nothing
+sickbed > small > beds* > greens* | WWcc WWlc WWlc WWll | greens greens greens nothing
