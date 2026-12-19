@@ -57,12 +57,15 @@ class Table(Page):
             raise SystemExit(f"{card} takes {party.get('least', 1)} to {self.places(party)} of {', '.join(able)}")
         self.run.sent[card] = people
 
-    def pass_over(self) -> None:
+    def pass_over(self, away: int) -> None:
         """A question seen a day ago and gone past again is left (GA2), unless it is one that never is.
 
+        Being away leaves nothing. A `soon` question is left at the next visit, however long that is.
         Going past a second asking changes nothing: the first answer stands."""
         for offer in self.every("offers"):
-            if self.run.day - self.run.asked.get(offer["id"], self.run.day) < 1:
+            since = self.run.day - self.run.asked.get(offer["id"], self.run.day)
+            soon = bool(since and offer["left"] and offer["left"].get("soon"))
+            if not soon and (away or since < 1):
                 continue
             if offer["id"] in self.run.again:
                 self.run.asked.pop(offer["id"])
@@ -166,8 +169,7 @@ class Table(Page):
         if int(run.day) not in run.visited:
             run.visited.append(int(run.day))
         run.at.setdefault("start", (run.day, 0))
-        if not away:
-            self.pass_over()
+        self.pass_over(away)
         self.nights()
         self.work(order, self.sheets[-1].head["hands_per_visit"] * (2 * away or 1))
         if away >= AWAY:
@@ -230,6 +232,8 @@ class Table(Page):
         for offer in self.every("offers"):
             if not offer["left"] and offer["id"] not in self.run.again and not holds(offer["when"], self.run):
                 self.run.asked.pop(offer["id"], None)
+            if self.run.states.get(offer["id"]) is not None and offer["id"] not in self.run.again:
+                self.run.asked.pop(offer["id"], None)
             if holds(offer["when"], self.run) and self.run.states.get(offer["id"]) is None:
                 self.run.asked.setdefault(offer["id"], self.run.day)
                 self.run.mark(offer["id"])
@@ -277,11 +281,6 @@ class Table(Page):
                 self.page.append(f"  [{a['id']}] " + " / ".join(self.card_line(i) for i in a["card"]))
             elif grey := self.grey(a):
                 self.page.append("  (not now) " + self.card_line(grey))
-
-    def grey(self, answer: Record) -> str | None:
-        """The line shown in place of an answer that can't be picked: one, or the first of a list whose `when` holds."""
-        grey: str | list[Record] | None = answer.get("grey")
-        return next((g["line"] for g in grey if holds(g["when"], self.run)), None) if isinstance(grey, list) else grey
 
     def close(self) -> None:
         self.page.append("\nGOAL  " + " ".join(self.words(x) for x in self.slot("goal")))

@@ -120,6 +120,11 @@ class Page:
         for line in self.slot(where):
             self.show(line)
 
+    def grey(self, answer: Record) -> str | None:
+        """The line shown in place of an answer that can't be picked: one, or the first of a list whose `when` holds."""
+        grey: str | list[Record] | None = answer.get("grey")
+        return next((g["line"] for g in grey if holds(g["when"], self.run)), None) if isinstance(grey, list) else grey
+
     def card_line(self, name: str) -> str:
         """The version that holds now of the line called `name`."""
         line = self.named[name]

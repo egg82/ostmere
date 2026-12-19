@@ -1,0 +1,267 @@
+1. No unit says when the pot runs short in a thin Still. II-3's pot_thin doesn't know the season.
+   Proposed: the real game counts it as pot_short. The rule here stands in: short without all five kin's beds and either nets or a working at the beds.
+   Ruled (design session 24): yes.
+2. The walkers at the post: no sheet ever sets ulric_is or oliver_is to post, so only Lettice comes in (came_in).
+   Proposed: Ulric is already in town on every run; his gums go sore there. III-8 sends Lettice home.
+   Ruled (design session 24): yes. Only Lettice comes in, and only she goes home.
+3. Thompson has no settled words for a list of two or more where nothing goes cold but one thing falls to its lesser need (went_cold=low).
+   Proposed: A2 writes a fourth version: which thing is short, and that nothing went out.
+   Ruled (design session 24): yes: a fourth version, plain, in his way of speaking.
+4. Proposed numbers nobody gave: r_edith_meat 12, r_mary_early 6, r_martin_ladle 6, r_edith_gate 12, r_dawn_prudence 0.75, r_letters_sort 1.25, the sick's three cards and what each gives.
+   Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 24): yes, as marked.
+5. The lessons: the math gives no count of dawns. Twelve, six with the book; with Prudence sixteen and eight.
+   Proposed: with the book they finish inside this stretch or just after it; without it, in III-8 or III-9.
+   Ruled (design session 24): yes.
+6. Small hides a day from the near runs: r_snare_hides is null.
+   Proposed: the math session sets it. Oliver and Alice need it from III-8.
+   Ruled (design session 24): two a day, proposed from the dozen or so meals a day the runs are worth in math/act-3.md III-8. Put it in r_snare_hides, worked out by nobody.
+7. A section of the near bank: math gives the stones and not the days. r_bank_crew 450 a day, r_bank_idle 225, so two days or four.
+   Proposed: as marked. The sign mustn't wait for an idle bank: the second writer uses two days after o_carriers.
+   Ruled (design session 24): yes.
+8. Wire's charcoal: the path says "48 iron and its charcoal"; the math puts charcoal in the iron (2 each).
+   Proposed: the answer costs 48 iron and nothing more.
+   Ruled (design session 24): yes.
+9. Mary goes down on the second day of the Still and is up on the fourth, where the path has the second and fourth evenings.
+   Proposed: keep. It is what puts her up, and Ulric's question, by visit 8.
+   Ruled (design session 24): yes.
+10. Away for weeks while Mary is in bed: she is in bed until the player has seen ladle_night, so it can be longer than two days.
+   Proposed: the line says no number of days. The rates of her two nights count two at most.
+   Ruled (design session 24): yes.
+11. mary_is=hurt, what older waits with her: nothing on any earlier sheet can still be unplayed except III-6's first_supper, and the turn already waits for that.
+   Proposed: none needed. Daily lines of hers must read mary_is.
+   Ruled (design session 24): yes.
+12. What a caps poisoning did (ashcap_went=poison) sits badly with Lettice's settled line about nine days ill, which the town put down to the road.
+   Proposed: on that run A2 writes her a version that names the cap that made her ill.
+   Ruled (design session 24): yes.
+13. With no working at all, or one at the cold post, there is no tail_cold and no Thompson here.
+   Proposed: keep. near_bank comes a visit sooner instead.
+   Ruled (design session 24): yes.
+14. If all three of Davy, Nest and Baldwin are at the post, nobody is left to count but Lettice.
+   Proposed: she catches herself at it.
+   Ruled (design session 24): yes.
+15. FORMAT: a thing the player can ask for on another question's card, as Martin's reason is on the bowls'. Here it is its own offer, o_martin_why, so visit 8 shows two.
+   Smallest change: an offer may have `beside`, the id of the offer whose card it sits on, and isn't counted as a question.
+   Ruled (design session 24): no change to the format. It stays its own offer, and the build puts it on the bowls' card.
+16. FORMAT: a card that stays grey with a reason. The empty pool's line is on card:pool_grey, which isn't a card, as III-6's card_third_nopick is.
+   Smallest change: a card may have `grey`, as an answer has.
+   Ruled (design session 24): no change to the format. The build places the line, as it does III-6's.
+
+17. Constance is up four days after martin_says, which falls in III-8 and can fall in the Drift.
+   Proposed: constance_up stays here, with one line that names no season. III-8 reads constance_is and doesn't wait for it.
+   Ruled (design session 24): yes.
+18. Toby's question left: the next visit has the question still up and no scene, because nothing else can happen while he is out there.
+   Proposed: keep. It is one visit, and the one after brings two scenes.
+   Ruled (design session 24): yes.
+   Ruled (design session 27): no. Going past it once is enough (`soon`), and Ursula goes that evening.
+19. Letting Francisca say the number is a question of its own, o_let, before o_heard. rulings-0 has only o_heard.
+   Proposed: keep. After no or left the player never hears it, o_heard never opens, and the count check costs its evening.
+   Ruled (design session 24): yes.
+20. hoard_now=draw eats the same six sacks that margin_spent is about, over a week.
+   Proposed: III-9 reads margin_spent | hoard_now=draw as no margin left to find. Told to her after two days of drawing, 206 meals are left of 288.
+   Ruled (design session 24): yes.
+21. The path has five or six pale stones when Sorrel asks who puts them there. At this pace it is three or four.
+   Proposed: the line says pale_n, the real count. There are five or so by B34.
+   Ruled (design session 24): yes.
+22. Which time Giles is wrong.
+   Proposed: torn_snares: he reads the tracks as a lame animal and everybody agrees. At the far table he is right.
+   Ruled (design session 24): yes.
+23. The hall's two silent acts have no visit to themselves: the story fills every one. They go beside another scene, and are skipped if there is no room before the torn snares (stone_way=stone, mostly).
+   Proposed: keep. Where the_seat or maud_bed was skipped, the days-between writer shows it by where people sit and sleep.
+   Ruled (design session 24): yes.
+24. Settled, Constance: 'Two nights ago the far end ate second.' The table forms two or three nights after the children's first pot, more after an absence.
+   Proposed: A2 makes the number a blank filled with the real count.
+   Ruled (design session 24): yes.
+25. Numbers nobody gave: the six days of Ralph's course, r_ralph_night 1, r_pale_page 0.1, r_toby_rope -9, r_constance_bed -12, the 206.
+   Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 24): yes, as marked.
+26. Ralph's course ends about five days after o_oil, so usually in III-8. Then the oil goes to the children, as left does.
+   Proposed: keep; its one line names no season.
+   Ruled (design session 24): yes.
+27. No sheet has a state for Ursula, Catherine, Lucy, Toby, Maud or Helen, so none of them can be unable to go. Edward can: the rope is then grey.
+   Proposed: keep.
+   Ruled (design session 24): yes.
+28. Visit 4 has three scenes (first_dawn, spoon_down and III-6's well_dug), visit 3 with the Still first, and visit 6 on the late road with III-6's winifred_up.
+   Proposed: keep: each third one is left over from III-6 and short. Holding a scene back makes the stretch a visit longer.
+   Ruled (design session 24): yes.
+29. FORMAT: a short scene that plays only on a visit with nothing else, as the silent acts were ruled. maud_bed and the_seat say it with long conditions.
+   Smallest change: a beat may have `"spare": true`, and waits while any other scene is ready.
+   Ruled (design session 24): no change to the format. The long conditions stay, and the build reads them as they are.
+
+30. Settled, Lettice: 'There are brown caps in this... the pale ones after.' On screen in II-5 the pale cap is the food and the white one with the holes is the poison, so the settled words tell the player to eat the wrong one.
+   Proposed: ladle_night.8 says pale for the food and white with the holes for the poison, and keeps every other fact. Marked `new`, not `path`.
+   Ruled (design session 25): yes. The path and the cast entry are wrong and the sheet wins.
+31. The card's line for Sorrel's lessons (Prudence, 'I'm sure Sorrel won't remember the lesson...') is spoken at the end of sorrel_wakes, as the answer to a question of Kate's.
+   Proposed: the card says only how long it takes and what's left by morning. The build can show her line beside it as well.
+   Ruled (design session 25): yes.
+32. o_fourth's cards need what fed_sick and went_cold would be with the order the other way round.
+   Proposed: both are blanks that the real game works out from the needs table. chain4.py's table above has the answers.
+   Ruled (design session 25): yes.
+33. ladle_by=martin reads no martin_is. If he isn't in town the left answer has nobody at the pot.
+   Proposed: the left answer's reply and ladle_night wait for nobody; the real game brings him in for the evening, as GA9 does.
+   Ruled (design session 25): yes. Nothing on any sheet takes him out of town in this stretch.
+
+34. Settled, Sorrel: 'May I ask what the stones on the bank are for?' With nobody carrying there are no stones on it that morning, only Lucy's peg and string.
+   Proposed: with bank_by unset they ask what the string is for, and in ivo_says what 'that stone' is for, and Ivo's answer is in the singular. Marked `new`.
+   Ruled (design session 26): yes.
+35. Constance's two settled lines say 'the far end of the hall', which isn't true with hall_down.
+   Proposed: 'this end' on that run, marked `new`. No save of ours reaches it, so nobody has met those versions.
+   Ruled (design session 26): yes.
+36. The far table's two speeches never say how many sacks there are, and heard_own needs the day's number to have been heard.
+   Proposed: Constance says thirty-four in table_forms, to the whole hall.
+   Ruled (design session 26): yes. She says it once, and nobody repeats it.
+37. The children's legs take 3 oil of the 8 a day. The card says the rest goes into the store.
+   Proposed: yes, and III-8's trade counts it.
+   Ruled (design session 26): yes. Five a day go into the store.
+38. Edward has no settled line where the pool was to be emptied and never was, or where the order was changed to leave the small ones.
+   Proposed: pool_door.3 has one for each, marked `new`.
+   Ruled (design session 26): yes.
+39. The far table has the fever even where the sick were moved to the fire or the second house, and those cards say nobody else catches it.
+   Proposed: they each had it already and told nobody. The card for sitting up says so.
+   Ruled (design session 27): yes.
+40. Elizabeth is in bed with the fever on the night, and at the pot's shelf the next morning (rack_strips).
+   Proposed: she is up, with a blanket round her. The fever is light in all three, and people.jsonl has them in bed for three days at most.
+   Ruled (design session 27): yes.
+41. The path says Constance falls and not where.
+   Proposed: on the steps down to the cellar, going to look for herself. No earlier line gives that cellar steps.
+   Ruled (design session 27): yes, as written.
+42. With hoard_now=draw the cellar no longer has forty sacks when Martin counts it, so his settled line isn't true.
+   Proposed: "There were forty sacks before the pot started drawing on them." Marked `new`.
+   Ruled (design session 27): yes.
+43. o_toby is told on card:o_toby as a choice of who goes; the two days in bed, the hours and the lost catch are on the cards as blanks from rates.
+   Proposed: r_toby_rope's nine hours stay off the card, which says the evening and the next morning's share.
+   Ruled (design session 27): yes.
+44. bank_stones and ralph_oil: the days in `needs` count from the question, not from the day the player set bank_by or oil_now that way.
+   Proposed: the real game counts the stones, and the spoonfuls, from that day. The days in `needs` only stand in for it here.
+   Ruled (design session 27): yes.
+45. The path makes the fever wider if the player crowded the hall in III-2 (house_way).
+   Proposed: no second house counts as crowded, so r_hall_spread stays 3 on sick_where=hall. No new number.
+   Ruled (design session 27): yes.
+46. Foraging's practice card goes to Ursula here, with the traps. The path gives it to Bridget too, after B34.
+   Proposed: Bridget's is III-8's.
+   Ruled (design session 27): yes.
+47. A job older than far_ill can't read it: iii-4's deep_again could send Elizabeth while she is in bed.
+   Proposed: the build leaves out of every job whoever people.jsonl has in a sick bed.
+   Ruled (design session 27): yes.
+48. A line not begun by B34 brings its hides a season late (runs_late).
+   Proposed: its first hides come after the next turn. The real game counts it, and the card says so from then on.
+   Ruled (design session 27): yes.
+49. A book given once lessons have been taught: letters_run and letters_key here turn on at once, because no condition can date the day o_book changed.
+   Proposed: the real game counts the dawns since the book came, at half the twelve, and gives letters_key then. Without the book the lessons run too long for that to fall in this stretch, so III-8 has it, with one journal line and one line of the teacher's when it's done.
+   Ruled (design session 27): yes, if it can't be reached here.
+
+OLDER RECORDS UNTRUE FROM HERE
+in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
+
+THE SICK'S THING IN A THIN STILL (chain4.py; its answers for III-6's lists match III-6's table in 39 of 39 rows)
+the list in order, * set to its lesser need | feeds 0-3, W whole, l lesser, c cold | went_cold at feeds 0-3
+forge > stones | lW Wl Wl WW | low low low nothing
+stones > forge | Wl Wl Wl WW | low low low nothing
+wall > stones | WW WW WW WW | nothing nothing nothing nothing
+stones > wall | WW WW WW WW | nothing nothing nothing nothing
+wall > floor > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > wall > floor | WWl WWW WWW WWW | low nothing nothing nothing
+floor > wall > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > floor > wall | WWl WWW WWW WWW | low nothing nothing nothing
+floor > wall > stones | WWl WWW WWW WWW | low nothing nothing nothing
+stones > floor > wall | WWl WWW WWW WWW | low nothing nothing nothing
+forge > wall > stones | lWc Wlc Wlc WWc | stones stones stones stones
+stones > forge > wall | Wlc Wll WlW WWc | wall low low wall
+forge > wall > floor > stones | lWcc Wlcc Wllc WWlc | stones stones stones stones
+stones > forge > wall > floor | Wlcc Wlll WlWc WWcl | floor low floor wall
+forge > floor > wall > stones | lWlc WWcc WWcc WWlc | stones stones stones stones
+stones > forge > floor > wall | Wlcc WlWc WlWl WWlc | wall wall low wall
+floor > forge > wall > stones | Wllc WWcc WWcc WWlc | stones stones stones stones
+stones > floor > forge > wall | WWcl WWlc WWll WWlW | forge wall low low
+wall > forge > stones | Wlc Wll WlW WWc | stones low low stones
+stones > wall > forge | WWc WWc WWl WWl | forge forge low low
+wall > forge > floor > stones | Wlcc WlWc WlWl WWlc | stones stones low stones
+stones > wall > forge > floor | WWcl WWcW WWlc WWlW | forge forge floor low
+wall > floor > forge > stones | WWcl WWlc WWll WWlW | forge stones low low
+stones > wall > floor > forge | WWlc WWWc WWWc WWWl | forge forge forge low
+floor > wall > forge > stones | WWcl WWlc WWll WWlW | forge stones low low
+stones > floor > wall > forge | WWlc WWWc WWWc WWWl | forge forge forge low
+forge* > wall* > stones | lll llW llW llW | low nothing nothing nothing
+stones > forge* > wall* | Wlc Wll Wll Wll | wall nothing nothing nothing
+forge* > wall* > floor > stones | llWc llWl llWW llWW | stones low nothing nothing
+stones > forge* > wall* > floor | Wlcc Wlll WllW WllW | floor low nothing nothing
+forge* > floor > wall* > stones | lWlc lWll lWlW lWlW | stones low nothing nothing
+stones > forge* > floor > wall* | Wlcc WlWc WlWl WlWl | wall wall nothing nothing
+floor > forge* > wall* > stones | Wllc Wlll WllW WllW | stones low nothing nothing
+stones > floor > forge* > wall* | WWcl WWlc WWll WWll | forge wall nothing nothing
+post > forge* > wall > stones | lclc Wccc Wclc WcWc | stones stones stones stones
+stones > post > forge* > wall | Wclc Wlcl Wlcl WWcc | wall forge forge wall
+post > forge* > wall > floor > stones | lcllc Wcclc Wclcc WcWcc | stones stones stones stones
+stones > post > forge* > wall > floor | Wclcc Wlclc Wlcll WWccc | floor floor forge floor
+post > forge* > floor > wall > stones | lcWcc Wclcc WcWcc WcWlc | stones stones stones stones
+stones > post > forge* > floor > wall | Wclcc WlcWc WlcWc WWccc | wall wall wall wall
+floor > post > forge* > wall > stones | Wlccc WlcWc WWccc WWclc | stones stones stones stones
+stones > floor > post > forge* > wall | WWccl WWlcc WWlcc WWlcl | forge wall wall forge
+forge > post > wall > stones | lcWc Wclc Wclc WcWc | stones stones stones stones
+stones > forge > post > wall | Wlcc Wlcl WlcW WWcc | wall post post wall
+forge > post > wall > floor > stones | lcWcc Wclcc Wcllc WcWlc | stones stones stones stones
+stones > forge > post > wall > floor | Wlccc Wlcll WlcWc WWccl | floor post floor wall
+forge > post > floor > wall > stones | lcWlc WcWcc WcWcc WcWlc | stones stones stones stones
+stones > forge > post > floor > wall | Wlccc WlcWc WlcWl WWclc | wall wall post wall
+floor > forge > post > wall > stones | Wlclc WWccc WWccc WWclc | stones stones stones stones
+stones > floor > forge > post > wall | WWccl WWlcc WWlcl WWlcW | post wall post post
+forge* > post* > wall > stones | lcWc llcc lllc llWc | stones stones stones stones
+stones > forge* > post* > wall | Wlcc Wlcl WlcW Wllc | wall post post wall
+forge* > post* > wall > floor > stones | lcWcc llclc lllcc llWcc | stones stones stones stones
+stones > forge* > post* > wall > floor | Wlccc Wlcll WlcWc Wllcc | floor post floor floor
+forge* > post* > floor > wall > stones | lcWlc lllcc llWcc llWlc | stones stones stones stones
+stones > forge* > post* > floor > wall | Wlccc WlcWc WlcWl Wllcc | wall wall post wall
+floor > forge* > post* > wall > stones | Wlclc WlcWc Wllcc Wlllc | stones stones stones stones
+stones > floor > forge* > post* > wall | WWccl WWlcc WWlcl WWlcW | post wall post post
+gallery > lamps | lW Wl Wl WW | low low low nothing
+lamps > gallery | Wl Wl Wl WW | low low low nothing
+gallery > yard > lamps | lWc Wlc Wlc WWc | lamps lamps lamps lamps
+lamps > gallery > yard | Wlc Wll WlW WWc | yard low low yard
+gallery > yard > reading > lamps | lWcc Wlcc Wlcc WWcc | lamps lamps lamps lamps
+lamps > gallery > yard > reading | Wlcc Wllc WlWc WWcc | reading reading reading reading
+gallery > reading > yard > lamps | lWcc Wlcc WWcc WWlc | lamps lamps lamps lamps
+lamps > gallery > reading > yard | Wlcc WlWc WlWc WWcc | yard yard yard yard
+reading > gallery > yard > lamps | Wlcc WlWc WWcc WWlc | lamps lamps lamps lamps
+lamps > reading > gallery > yard | WWcl WWlc WWlc WWll | gallery yard yard low
+yard > gallery > lamps | Wlc Wll WlW WWc | lamps low low lamps
+lamps > yard > gallery | WWc WWc WWl WWl | gallery gallery low low
+yard > gallery > reading > lamps | Wlcc WlWc WlWc WWcc | lamps lamps lamps lamps
+lamps > yard > gallery > reading | WWcc WWcW WWlc WWll | reading gallery reading low
+yard > reading > gallery > lamps | WWcl WWlc WWlc WWll | gallery lamps lamps low
+lamps > yard > reading > gallery | WWcc WWWc WWWc WWWc | gallery gallery gallery gallery
+reading > yard > gallery > lamps | WWcl WWlc WWlc WWll | gallery lamps lamps low
+lamps > reading > yard > gallery | WWlc WWWc WWWc WWWc | gallery gallery gallery gallery
+gallery* > yard* > lamps | lll llW llW llW | low nothing nothing nothing
+lamps > gallery* > yard* | Wlc Wll Wll Wll | yard nothing nothing nothing
+gallery* > yard* > reading > lamps | lllc llWl llWl llWW | lamps low low nothing
+lamps > gallery* > yard* > reading | Wlcc Wllc Wlll WllW | reading reading low nothing
+gallery* > reading > yard* > lamps | lWcc lWll lWll lWlW | lamps low low nothing
+lamps > gallery* > reading > yard* | Wlcc WlWc WlWc WlWl | yard yard yard nothing
+reading > gallery* > yard* > lamps | Wlcc Wlll Wlll WllW | lamps low low nothing
+lamps > reading > gallery* > yard* | WWcl WWlc WWlc WWll | gallery yard yard nothing
+beds > sickbed | Wl WW WW WW | low nothing nothing nothing
+sickbed > beds | Wl WW WW WW | low nothing nothing nothing
+beds > greens > sickbed | Wlc Wll WWc WWc | sickbed low sickbed sickbed
+sickbed > beds > greens | Wlc WWc WWc WWl | greens greens greens low
+beds > greens > small > sickbed | Wlcc WlWc WWcc WWWc | sickbed sickbed sickbed sickbed
+sickbed > beds > greens > small | Wlcl WWcW WWcW WWll | greens greens greens low
+beds > small > greens > sickbed | WWcc WWlc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > beds > small > greens | Wllc WWWc WWWc WWWc | greens greens greens greens
+small > beds > greens > sickbed | WWcc WWlc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > small > beds > greens | WWcc WWWc WWWc WWWc | greens greens greens greens
+greens > beds > sickbed | Wcc Wlc WWc WWc | sickbed sickbed sickbed sickbed
+sickbed > greens > beds | Wlc Wll WWc WWc | beds low beds beds
+greens > beds > small > sickbed | Wclc Wllc WWcc WWWc | sickbed sickbed sickbed sickbed
+sickbed > greens > beds > small | Wlcc Wllc WWcc WWcW | small small small beds
+greens > small > beds > sickbed | Wlcc WWcc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > greens > small > beds | Wlcc WlWc WWcc WWWc | beds beds beds beds
+small > greens > beds > sickbed | Wllc WWcc WWlc WWWc | sickbed sickbed sickbed sickbed
+sickbed > small > greens > beds | WWcc WWlc WWlc WWWc | beds beds beds beds
+beds* > greens* > sickbed | llc llW llW llW | sickbed nothing nothing nothing
+sickbed > beds* > greens* | Wlc Wll Wll Wll | greens nothing nothing nothing
+beds* > greens* > small > sickbed | llWc llWl llWl llWW | sickbed low low nothing
+sickbed > beds* > greens* > small | Wlcl Wllc Wlll WllW | greens small low nothing
+beds* > small > greens* > sickbed | lWlc lWll lWll lWlW | sickbed low low nothing
+sickbed > beds* > small > greens* | Wllc WlWc WlWc WlWl | greens greens greens nothing
+small > beds* > greens* > sickbed | Wllc Wlll Wlll WllW | sickbed low low nothing
+sickbed > small > beds* > greens* | WWcc WWlc WWlc WWll | greens greens greens nothing
