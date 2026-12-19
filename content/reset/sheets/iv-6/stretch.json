@@ -1,0 +1,11 @@
+{
+  "id": "iv-6",
+  "title": "From the fire to Thompson's plan (B43 to B44)",
+  "opens": "seen:B43 & o_tell",
+  "ends": "seen:B44 & o_ledger",
+  "hands_per_visit": 240,
+  "hands_source": "iv-5's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "The player's own days: a shelf is a day of their full share, a break is three with the crossings, and home goes on without them meanwhile.",
+  "tinker": "Which shelf to copy next and when to stop, how many of the causeway's stretches are worth keeping out of the ash, and who carries from the deep stacks at what mark.",
+  "starts_with": "The visit after the evening at Sorrel's fire, or an evening or two later where that evening still has a morning to come. It is the Still, with the fog on the flats. The first scene reads the Drift's sign and says where things stand for somebody back after a week. Scenes from the stretch before may still be to come, and a case in the city may be half done."
+}
