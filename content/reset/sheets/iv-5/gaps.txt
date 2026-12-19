@@ -71,3 +71,56 @@ iv-4's r_hearth_wood in the Still (it already reads season=clear, so nothing to 
 iv-1's thin_table doesn't read table_said or bowl_said, so a short week after old_table would say both lines again. Proposed, at the tidy pass: its lines .1 to .4 read the two flags.
 iv-4's lens_mark_* and lens_breaks land on a finished card, so one can fall on the night's visit. An earlier sheet can't read full_days. Proposed: leave it; the last mark waits, because night_far brings the player home.
 iv-3's o_teller card gains a line for Kate (card_teller_kate_page), which is in this sheet.
+
+SECOND HALF (B43, o_tell, the mornings, the second asking, o_words, the journal's steps, the chandlery).
+
+o_tell, what holds after each answer
+Answer                     | kept_by | Next morning                                  | Next evening                    | The week after
+told, with a book          | book    | told_dawn, by dawn_by: Sorrel reads it aloud  | nothing                         | each first hour slower (r_told_*); soft_words after two days where bridget, ivo or kate is there
+told, no book, Kate        | kate    | told_dawn: Kate tells it again                | nothing                         | the same; lost the first night somebody else has the mornings
+told, no book, anybody else or nobody | unset | same_morning: gone (told_lost +1)      | same_talk, and the question once more | nothing is kept until they're told again with a book or Kate
+not                        | either  | as any morning                                | the journal: whole, then the name, then nothing | can be told on any evening at home
+left                       | either  | fog_talk first, then left a day after         | the journal's finished line     | the same
+
+Who is there (dawn_by) | With the book                                    | Without
+bridget                | stops with the page in her hand, settled         | gone, unless they were told again
+ivo                    | his game's new part; the adult stops it          | gone
+kate                   | tells it herself, and the page as well           | tells it herself: kept
+francisca              | hears it read, settled; also stands in for Bridget or Ivo when they aren't in town | gone
+nobody                 | Sorrel finds the page later and reads it alone   | gone
+
+THE CHANDLERY, every room against every press's answer, checked by hand
+Room (card)              | Tide book: how high | Lease plan: faces | Key book: kept by
+Tally room (row_tally)   | above    stays      | quay     stays    | clerk      out
+Loft (row_loft)          | above    stays      | lane     out      | craftsman  stays
+Sealing (row_sealing)    | above    stays      | quay     stays    | craftsman  stays
+Cellar (row_cellar)      | below    out        | quay     stays    | clerk      out
+Answer                   | above: 3 left       | quay: 3 left      | a craftsman: 2 left
+None: four rooms. Plan and keys: sealing. Tide and plan: tally and sealing. Tide and keys: loft and sealing. All three: sealing.
+The card has every room's marks and every answer side by side, never strikes a room off, and doesn't say which two are enough.
+
+o_row | Days from home, once found | Jars | The clerks | Also
+break  | 2  | 8, and what was carried | die that night | strip at once; broken_n +1
+unpick | 4  | 24 | sit down over a season | ward-stone; strip from the Drift
+leave  | 13 with four people | 24 | go on tallying | marks on everybody but the player; can still be broken or unpicked
+carry the dry rooms, then break | 8 | 24 | die that night | broken_n +1
+
+19. The night is a card, first_light, that isn't work: at first light it clears sorrel_told where nothing keeps it. It is seen between the telling and the morning. Proposed: yes; the game does it, as 8.
+20. told_dawn and same_morning land on `visit`, not `light`: first_light already proves a night has passed, and `light` left an empty visit. Proposed: yes.
+21. A telling can be lost later too: Kate, no book, and then another teller. The teller's card warns first (card_teller_only_kate), and same_morning has a version. Proposed: yes.
+22. The second asking for o_tell is only ever once. A third telling and after are changes on the card. Proposed: yes.
+23. Sorrel doesn't come to the page in their book until Kate has asked, or the player has told them (page_ready). Nobody has the morning when they read it. Proposed: IV-6 writes it, at first light, and sets its own flag.
+24. Told no again, or no answer: the page goes back to Kate's box, and moving it to the book later on o_record's card counts as yes. Proposed: yes.
+25. o_words only where bridget, ivo (his adult asks) or kate has the mornings; Francisca says good morning and nobody softens anything. It has no change. Proposed: yes.
+26. E-c needs three mornings running. No count is kept here: told_kept says only that one has passed. Proposed: the stretch that reads it has the real game count them.
+27. Days on the chandlery's cards are the math's less one, as IV-4's are, because r_trip is one day there and back. Proposed: yes.
+28. Nobody's numbers, marked so: six meals for Bridget's later start, the strip's loads and hours, five marks of 12 hand-hours.
+29. Ruling 16, the fresh hurt: no card here can hurt anybody, so IV-6 has it.
+30. row_opens waits for old_table where that is due, so in many runs it plays with the cradle (visit 6), not visit 3. Proposed: yes; otherwise visit 3 has three scenes of ours.
+31. A player who goes back to the watch after the naming waits there for nothing until they come home. goal_iv5_home says what is waiting (17).
+
+OLDER RECORDS that this half makes untrue (not edited)
+iv-2's and iv-4's presses, and iv-4's searches, don't know the chandlery's, so Kate or the player could be sent on one of each at once. Proposed, at the tidy pass: their leaves_out name row_* and press_tide, press_plan, press_keys.
+iii-8's o_teller card says what each teller gives; with sorrel_told the mornings cost more (r_told_*), and the rates add to iii-8's.
+iv-4's offers and scenes can't read quiet_days, so one of theirs could share B43's visit. home_first covers the three scenes named in it.
+No FORMAT item.
