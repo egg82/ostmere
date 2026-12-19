@@ -173,6 +173,7 @@
 {"id": "crew_sent_back.2.v4", "in": "crew_sent_back", "seq": 2, "who": "denis", "when": "o_water_dead=left & door_by=denis", "text": "I shut that door myself, and I'd sooner it stayed shut.", "from": "new"}
 {"id": "crew_sent_back.2.v5", "in": "crew_sent_back", "seq": 2, "who": "denis", "when": "o_water_dead=left", "text": "Nest shut that door, and I'd sooner it stayed shut. I told the crew so.", "from": "new"}
 {"id": "crew_sent_back.2", "in": "crew_sent_back", "seq": 2, "who": "denis", "when": "always", "text": "You had the door shut, and there are people sitting behind it. I told the crew so. Leave the silver where it is.", "from": "new"}
+{"id": "denis_hinges.1.v3", "in": "denis_hinges", "seq": 1, "who": "telling", "when": "watch_by=denis", "text": "Denis has come home on the cart for the night, with the hinges off the water office. He puts them down on the table beside you.", "from": "new"}
 {"id": "denis_hinges.1.v2", "in": "denis_hinges", "seq": 1, "who": "telling", "when": "no_meal", "text": "Denis has been over to the water office for its hinges. He puts them down on the table beside you.", "from": "new"}
 {"id": "denis_hinges.1", "in": "denis_hinges", "seq": 1, "who": "telling", "when": "always", "text": "Denis has been over to the water office for its hinges. He puts them down beside your bowl.", "from": "new"}
 {"id": "denis_hinges.2.v2", "in": "denis_hinges", "seq": 2, "who": "denis", "when": "o_clerk_out", "text": "There are thirty-one desks in there, and I said excuse me to every one of them.", "from": "new"}

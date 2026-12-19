@@ -83,6 +83,7 @@
 {"id": "drift_in.6.v2", "in": "drift_in", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "drift_in.7", "in": "drift_in", "seq": 7, "who": "telling", "when": "always", "text": "Nobody talks much all day. Somebody sweeps the step at noon, and again before supper.", "from": "new"}
 {"id": "duty_roster.1", "in": "duty_roster", "seq": 1, "who": "telling", "when": "at_watch", "text": "Kate wants a record out of the archive, and you go up there with her.", "from": "new"}
+{"id": "duty_roster.1.v3", "in": "duty_roster", "seq": 1, "who": "telling", "when": "cause_worst", "text": "You go over by the planks. Kate wants a record out of the archive, and you go up there with her.", "from": "new"}
 {"id": "duty_roster.1.v2", "in": "duty_roster", "seq": 1, "who": "telling", "when": "always", "text": "You go over with the cart. Kate wants a record out of the archive, and you go up there with her.", "from": "new"}
 {"id": "duty_roster.2", "in": "duty_roster", "seq": 2, "who": "telling", "when": "nest_big", "text": "The wasps' nest has grown right across the door. It's grey, and as wide as a cart, and there are lines of writing all over it.", "from": "new"}
 {"id": "duty_roster.2.v2", "in": "duty_roster", "seq": 2, "who": "telling", "when": "wasps_way=smoke", "text": "The wasps are back over the door. The nest's smaller than the last one, and charred at the edges, and there are lines of writing on the side of it.", "from": "new"}
