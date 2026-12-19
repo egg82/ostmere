@@ -44,7 +44,7 @@
    Proposed: the real game waits for it, and the card says so. A surged town's forge was lit by the third visit in the plays.
    Ruled (design session 23): yes.
 16. A town whose ash went under the forge has none for kin_beds (40).
-   Proposed: the card waits, r_ten_mouths thins the pot, nobody dies of it. It isn't a scene.
+   Proposed: the card waits, r_kin_mouths, r_nets_mouths and r_denis_mouths thin the pot, nobody dies of it. It isn't a scene.
    Ruled (design session 23): yes.
 17. A third thing needs a price and a place; with no pick, or pick and place apart, nothing joins.
    Proposed: card_third_nopick is the one line that says what each pick could take on. It sits on card:third_nopick, which isn't a card, so the build has to place it.
@@ -70,9 +70,24 @@
 24. The Book's row for the road below says only that it has been walked: deep_walk and iii-5's deep_again each count apart, and nothing says how far down a walk got.
    Proposed: III-8 gives it a distance.
    Ruled (design session 25): yes. The real game keeps the furthest any walk has got, and III-8's row says it.
+25. thin_still is never cleared here, and its readers don't ask for the season.
+   Proposed: the flag holds until the next turn, whichever stretch that is in.
+   Ruled (design session 26): yes. III-8's turn_drift clears it.
+26. r_names_copy counts Kate's three days from when o_shirt was first asked, so a book given later costs nothing in the sheet.
+   Proposed: the three days count from the day names_book is set.
+   Ruled (design session 26): yes. The real game counts them. No new state.
+27. A run kept to the sixth night has a second week of Clear, and nothing here charges its works and guards again.
+   Proposed: the real game's works list does it.
+   Ruled (design session 26): yes. It charges each week of a season, and this Clear can have two. No line.
+28. The hall floor, the rack roof and the second house each have several people on one night spot.
+   Proposed: each has one row, in the order people came to the town, and the picture places them from the door.
+   Ruled (design session 26): yes. No record each.
+29. Ralph or Lewis can have an arm torn on a deep walk (deep_down) in pit_well, well_dug and third_on, and no line says so.
+   Proposed: a bound arm is drawn, and the words stand.
+   Ruled (design session 27): yes. No version.
 
 OLDER RECORDS UNTRUE FROM HERE
-after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal; o_flux's change should close.
+after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal, r_hand_share, r_hand_ash, r_sick_one, r_sick_two; o_flux's change should close.
 after thin_still: iii-5 fed_* and r_fed_* (gap 6). After marian_back: iii-5 marian_by. After kin_in: o_told_seam's change, by telling_closed.
 THE THIRD THING (chain.py; its answers for III-5's own lists match III-5's fed_* in 1428 of 1428 cases)
 list, third thing, place | still 0-3 | drift 0-3 | clear 0-3 | thin still 0-3   (each cell: the list in order; W whole, l lesser, c cold)
