@@ -25,7 +25,7 @@
 {"id": "filed_also.6.v2", "in": "filed_also", "seq": 6, "who": "francisca", "when": "beside_is=francisca", "text": "And you've been through all of it?", "from": "new"}
 {"id": "filed_also.6.v3", "in": "filed_also", "seq": 6, "who": "isabella", "when": "beside_is=isabella", "text": "You've looked, then.", "from": "new"}
 {"id": "filed_also.6.v4", "in": "filed_also", "seq": 6, "who": "florence", "when": "beside_is=florence", "text": "Have you looked in the others?", "from": "new"}
-{"id": "filed_also.6.v5", "in": "filed_also", "seq": 6, "who": "winifred", "when": "beside_is=winifred", "text": "Did you look specially?", "from": "new"}
+{"id": "filed_also.6.v5", "in": "filed_also", "seq": 6, "who": "winifred", "when": "beside_is=winifred", "text": "Did you look in all of them?", "from": "new"}
 {"id": "filed_also.6.v6", "in": "filed_also", "seq": 6, "who": "alice", "when": "beside_is=alice", "text": "Well. You'd already looked.", "from": "new"}
 {"id": "filed_also.6.v7", "in": "filed_also", "seq": 6, "who": "constance", "when": "beside_is=constance", "text": "Have you been through the rest of them?", "from": "new"}
 {"id": "filed_also.6.v8", "in": "filed_also", "seq": 6, "who": "lucy", "when": "always", "text": "Have you been through the rest of them?", "from": "new"}
@@ -114,7 +114,7 @@
 {"id": "keepers_morning.5.v4", "in": "keepers_morning", "seq": 5, "who": "telling", "when": "always", "text": "Kate's at the top of the lift when you come up again. She has the slate from the Tallyhouse, and there's one word on it next to 'Holder (1)'.", "from": "new"}
 {"id": "keepers_morning.6", "in": "keepers_morning", "seq": 6, "who": "denis", "when": "keepers_way=work & at_watch", "text": "Lucy has. They're stood where the wood goes. They don't take it from Lucy, so they're waiting for you.", "from": "new"}
 {"id": "keepers_morning.6.v2", "in": "keepers_morning", "seq": 6, "who": "telling", "when": "keepers_way=work & sorrel_is=town", "text": "Sorrel's on the way across the yard with a bucket. The nearest keeper stops, and goes round them, and there's a clear step of ground between them all the way.", "from": "new"}
-{"id": "keepers_morning.6.v3", "in": "keepers_morning", "seq": 6, "who": "telling", "when": "keepers_way=work", "text": "They don't make any noise. One of the carters doesn't hear it coming, and walks into its back.", "from": "new"}
+{"id": "keepers_morning.6.v3", "in": "keepers_morning", "seq": 6, "who": "telling", "when": "keepers_way=work", "text": "They don't make any noise. One of the carters doesn't hear the last one stop, and walks into its back.", "from": "new"}
 {"id": "keepers_morning.6.v4", "in": "keepers_morning", "seq": 6, "who": "denis", "when": "keepers_way=down & at_watch & sorrel_is=town", "text": "And Sorrel's been to see the lift, he says. They walked over there by themselves.", "from": "new"}
 {"id": "keepers_morning.6.v5", "in": "keepers_morning", "seq": 6, "who": "denis", "when": "keepers_way=down & at_watch", "text": "He says there's nobody down there with the miners today. They just went.", "from": "new"}
 {"id": "keepers_morning.6.v6", "in": "keepers_morning", "seq": 6, "who": "kate", "when": "always", "text": "'Dismissed.' That's all of them. You could only do that because you'd never given them any work.", "from": "path"}
