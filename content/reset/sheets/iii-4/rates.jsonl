@@ -1,6 +1,6 @@
 {"id": "r_deep_paper", "when": "deep_load=paper", "what": "bundles of old paper in the 24 loads of a deep walk, in place of as much red ore", "amount": 12, "source": "math/act-3.md III-4: at most 12 a day"}
 {"id": "r_paper_room", "when": "seen:top_stair", "what": "bundles of old paper the store has room for", "amount": 120, "source": "math/act-3.md III-4"}
-{"id": "r_deep_fourth", "when": "o_way=party", "what": "places more on a deep walk, each bringing 8 loads, at the same odds a head", "amount": 1, "source": "path III-4 for the place; 8 loads is math/act-3.md's 24 over three people"}
+{"id": "r_deep_fourth", "when": "o_way=party", "what": "loads the fourth place brings on a deep walk, at the same odds a head", "amount": 8, "source": "path III-4 for the place; 8 loads is math/act-3.md's 24 over three people"}
 {"id": "r_deep_crew", "when": "party:deep_walk>=1 & !done:deep_walk | party:deep_again>=1 & !done:deep_again", "what": "people out of their crews for a day, for each place on the walk", "amount": 1, "source": "path III-4"}
 {"id": "r_deep_torn", "when": "deep_down", "what": "share of a day's work done by whoever was hurt below, for two days", "amount": 0.5, "source": "ii-6's hunter_down: one hand for two days. Half is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_lewis_iron", "when": "lewis_went & lewis_at!=mine & !days:lewis_red>=1", "what": "days of Lewis's iron lost", "amount": 1, "source": "path III-4 (GA5)"}

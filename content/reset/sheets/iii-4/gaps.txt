@@ -3,10 +3,11 @@
    Ruled (design session 20): yes.
 2. FORMAT: a job's `slots` is one number, and o_way=party opens a fourth place.
    Proposed: `slots` may be a list of {"when", "slots"}, read as odds are. Until then the cards say three, and r_deep_fourth says the fourth.
-   Ruled (design session 20): yes, with gap 3.
+   Ruled (design session 20): yes, with gap 3. Done (design session 22): deep_walk and deep_again have four places with o_way=party and three otherwise; r_deep_fourth is only what the fourth place brings.
 3. FORMAT: a card can't have a setting. deep_load (red ore or half paper) and feeds (none to three) are states that nothing in the sheets sets.
    Proposed: a card's `setting`: {"state", "values"}, changed at any light. `play` leaves it at its start.
    Ruled (design session 20): yes. The build reads `setting`; format.md gets it, and `slots` as a list, with the tool's next change.
+   Done (design session 22): deep_load is the setting on deep_walk and deep_again, feeds the setting on anchor. `play` leaves each at its start.
 4. FORMAT: a job that can be done again can't roll odds. deep_again is the second walk and stands for every later one.
    Proposed: the real game repeats it with one name and one text for both cards, as II-6's hunts. deep_hurt_2 is then the latest.
    Ruled (design session 20): yes.
@@ -105,7 +106,9 @@
    Ruled (design session 21): yes.
 36. An empty pot in Act III wakes the older scenes as well: i-1's pot_empty and ii-3's pot_two play on one visit, and pot_bare on the next, so the bowls are turned down three times.
    Proposed: pot_empty and pot_two (and so pot_turned) get !seen:lift_night. Not changed here: those files aren't this writer's.
+   Ruled (design session 22): yes. pot_two gets !old_list_over, which II-7 sets, so pot_turned never follows it in Act III. pot_empty already stops at walkers_in, which II-3's walk_in sets, and stays quiet in a played-through run; it needs no change.
 37. deep_load can't be changed in the sheets (gap 3), so no random player meets the lines for old paper (journal.2610, chatter.2532).
    Proposed: keep them; the real card's setting reaches them.
+   Ruled (design session 22): yes. deep_load is now a setting on the deep cards, which `play` leaves at ruddle, so a check still finds these two unmet; that is expected.
 38. Martin's nag about the bar's iron (nag.2602) is only for a bar stopped while the wind is still to come. Otherwise his own iron is in within two days.
    Proposed: keep.
