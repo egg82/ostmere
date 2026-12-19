@@ -1,7 +1,7 @@
 {"id": "what_they_bring.1", "in": "what_they_bring", "seq": 1, "who": "telling", "when": "lewis_at=mine", "text": "Lewis has come in to supper late. He went to the forge when he came up from the rock, and now he's standing over Martin with his hand shut round something.", "from": "new"}
 {"id": "what_they_bring.1.v2", "in": "what_they_bring", "seq": 1, "who": "telling", "when": "always", "text": "Lewis has come in to supper with his hand shut round something. He stops by Martin, and puts it down in front of him.", "from": "new"}
 {"id": "what_they_bring.2", "in": "what_they_bring", "seq": 2, "who": "lewis", "when": "always", "text": "That's the best nail I've ever drawn. Look along it. There isn't a flat on it anywhere.", "from": "new"}
-{"id": "what_they_bring.3", "in": "what_they_bring", "seq": 3, "who": "telling", "when": "always", "text": "Martin looks along it. He gets up and takes it out to the anvil. You hear three blows. When he comes back in, the nail's a ring, with the head of it on the outside.", "from": "new"}
+{"id": "what_they_bring.3", "in": "what_they_bring", "seq": 3, "who": "telling", "when": "always", "text": "Martin looks along it. He gets up and takes it out to the anvil. You hear three blows. When he comes back, the nail's a ring, with the head of it on the outside.", "from": "new"}
 {"id": "what_they_bring.4", "in": "what_they_bring", "seq": 4, "who": "lewis", "when": "always", "text": "It's my nail.", "from": "path"}
 {"id": "what_they_bring.5", "in": "what_they_bring", "seq": 5, "who": "martin", "when": "always", "text": "It was a nail.", "from": "path"}
 {"id": "what_they_bring.6", "in": "what_they_bring", "seq": 6, "who": "lewis", "when": "always", "text": "I hadn't shown it to anybody yet!", "from": "new"}
@@ -63,6 +63,7 @@
 {"id": "green_lamp.23", "in": "green_lamp", "seq": 23, "who": "ivo", "when": "always", "text": "They're GREEN! They're both GREEN!", "from": "new"}
 {"id": "green_lamp.24", "in": "green_lamp", "seq": 24, "who": "telling", "when": "always", "text": "Everybody's laughing now. Vincent looks at John, and at the people laughing, and at John again. Then he looks up into the lamp.", "from": "new"}
 {"id": "green_lamp.25", "in": "green_lamp", "seq": 25, "who": "vincent", "when": "always", "text": "It's the blue on top of the gold. Of course it is. I should have thought of that. Look how even it is, though!", "from": "path"}
+{"id": "green_lamp.26.v2", "in": "green_lamp", "seq": 26, "who": "florence", "when": "hall_down", "text": "Not over the tables, your worship. There's lead in it, and lead in the food makes people ill. Hang it somewhere else.", "from": "new"}
 {"id": "green_lamp.26", "in": "green_lamp", "seq": 26, "who": "florence", "when": "always", "text": "Not over the tables, your worship. There's lead in it, and lead in the food makes people ill. Hang it outside.", "from": "path"}
 {"id": "green_lamp.27", "in": "green_lamp", "seq": 27, "who": "telling", "when": "hall_up", "text": "They hang it outside, over the step. Everybody who comes to the wedding tomorrow evening will have to walk in under it.", "from": "new"}
 {"id": "green_lamp.27.v2", "in": "green_lamp", "seq": 27, "who": "telling", "when": "always", "text": "They hang it up again over the way in. Everybody who comes to the wedding tomorrow evening will have to walk in under it.", "from": "new"}
@@ -165,7 +166,7 @@
 {"id": "wedding.12", "in": "wedding", "seq": 12, "who": "elizabeth", "when": "always", "text": "Yes, I do.", "from": "new"}
 {"id": "wedding.13", "in": "wedding", "seq": 13, "who": "telling", "when": "always", "text": "John has the ring. It sticks at her knuckle, and she pushes it the rest of the way herself.", "from": "new"}
 {"id": "wedding.14", "in": "wedding", "seq": 14, "who": "bedesman", "when": "always", "text": "Then you're married. Sit down, both of you, and eat your supper while it's hot.", "from": "new"}
-{"id": "wedding.15", "in": "wedding", "seq": 15, "who": "telling", "when": "always", "text": "The pot doesn't start at the hearth tonight. Mary carries it round the room, and people have sat down wherever there was a space. Nobody's at their own end.", "from": "new"}
+{"id": "wedding.15", "in": "wedding", "seq": 15, "who": "telling", "when": "always", "text": "The pot doesn't start at the hearth tonight. Mary carries it round, and people have sat down wherever there was a space. Nobody's at their own end.", "from": "new"}
 {"id": "wedding.16", "in": "wedding", "seq": 16, "who": "telling", "when": "feast_way=full", "text": "Elizabeth eats until she stops. There's food left on her plate, and she leaves it there.", "from": "new"}
 {"id": "wedding.16.v2", "in": "wedding", "seq": 16, "who": "telling", "when": "always", "text": "Nobody goes short. John slides his bowl across to Elizabeth when he's half done, and she eats that too.", "from": "new"}
 {"id": "wedding.17", "in": "wedding", "seq": 17, "who": "telling", "when": "still_barley", "text": "Then Mary brings out the bread. It's a barley loaf, raised with what was in William's pot, and there's a slice for everyone. For a while nobody talks.", "from": "new"}

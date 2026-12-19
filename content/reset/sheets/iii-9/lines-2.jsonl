@@ -193,7 +193,7 @@
 {"id": "cart_goes.1", "in": "cart_goes", "seq": 1, "who": "telling", "when": "great_cart", "text": "There's a new, longer bar leaning beside the gate, and the right-hand post stands further over than it did. The great cart's behind it, loaded with stone. Lewis isn't there.", "from": "new"}
 {"id": "cart_goes.1.v2", "in": "cart_goes", "seq": 1, "who": "telling", "when": "always", "text": "There are two carts at the gate, one behind the other. Lewis is walking round them both with a pot of grease.", "from": "new"}
 {"id": "cart_goes.2.v3", "in": "cart_goes", "seq": 2, "who": "lucy", "when": "great_cart & city_open", "text": "Somebody has to fetch him. I want that cart on the trade road by noon.", "from": "new"}
-{"id": "cart_goes.2.v4", "in": "cart_goes", "seq": 2, "who": "lucy", "when": "city_open", "text": "They're both going up the trade road. I want them both back before dark.", "from": "new"}
+{"id": "cart_goes.2.v4", "in": "cart_goes", "seq": 2, "who": "lucy", "when": "city_open", "text": "They're both going up the trade road, and I want them back before dark.", "from": "new"}
 {"id": "cart_goes.2", "in": "cart_goes", "seq": 2, "who": "lucy", "when": "great_cart", "text": "Somebody has to fetch him. That stone's wanted out there by noon.", "from": "new"}
 {"id": "cart_goes.2.v2", "in": "cart_goes", "seq": 2, "who": "lucy", "when": "always", "text": "The front one's for the causeway, and the other's going up the trade road. I want them both back before dark.", "from": "new"}
 {"id": "cart_goes.3.v3", "in": "cart_goes", "seq": 3, "who": "oliver", "when": "great_cart & city_open", "text": "He's out on the trade road with a stick, seeing how wide it is. He's done it once already.", "from": "new"}
