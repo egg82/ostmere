@@ -92,7 +92,7 @@
 {"id": "gate_home.3.v8", "in": "gate_home", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_home.4", "in": "gate_home", "seq": 4, "who": "lucy", "when": "ladder_by", "text": "Straight to bed with you. Catherine's bringing the salve.", "from": "new"}
 {"id": "gate_home.4.v2", "in": "gate_home", "seq": 4, "who": "lucy", "when": "always", "text": "Nobody's limping? Good. Come in out of the cold.", "from": "new"}
-{"id": "gate_home.5", "in": "gate_home", "seq": 5, "who": "telling", "when": "clerk_is=home & !seen:clerk_supper", "text": "You've brought the clerk home from the square. She walks when she's led, and when you let go of her hand she stops.", "from": "new"}
+{"id": "gate_home.5", "in": "gate_home", "seq": 5, "who": "telling", "when": "clerk_by_gate", "text": "You've brought the clerk home from the square. She walks when she's led, and when you let go of her hand she stops.", "from": "new"}
 {"id": "gate_home.5.v2", "in": "gate_home", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_home.6", "in": "gate_home", "seq": 6, "who": "kate", "when": "o_haul=archivist", "text": "Is that all paper? All of it? Put it by the long table! Not that end, that end's full!", "from": "new"}
 {"id": "gate_home.6.v2", "in": "gate_home", "seq": 6, "who": "kate", "when": "always", "text": "Is that all the paper there was? Just the one bundle?", "from": "new"}
@@ -134,7 +134,7 @@
 {"id": "gate_told.3.v8", "in": "gate_told", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_told.4", "in": "gate_told", "seq": 4, "who": "lucy", "when": "ladder_by", "text": "Straight to bed with you. Catherine's bringing the salve.", "from": "new"}
 {"id": "gate_told.4.v2", "in": "gate_told", "seq": 4, "who": "lucy", "when": "always", "text": "Nobody's limping? Good. Come in out of the cold.", "from": "new"}
-{"id": "gate_told.5", "in": "gate_told", "seq": 5, "who": "telling", "when": "clerk_is=home & !seen:clerk_supper", "text": "The clerk from the square has come home with them. She walks when she's led, and when they let go of her hand she stops.", "from": "new"}
+{"id": "gate_told.5", "in": "gate_told", "seq": 5, "who": "telling", "when": "clerk_by_gate", "text": "The clerk from the square has come home with them. She walks when she's led, and when they let go of her hand she stops.", "from": "new"}
 {"id": "gate_told.5.v2", "in": "gate_told", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "gate_told.6", "in": "gate_told", "seq": 6, "who": "kate", "when": "o_haul=archivist", "text": "Is that all paper? All of it? Put it by the long table! Not that end, that end's full!", "from": "new"}
 {"id": "gate_told.6.v2", "in": "gate_told", "seq": 6, "who": "kate", "when": "always", "text": "Is that all the paper there was? Just the one bundle?", "from": "new"}
@@ -211,17 +211,17 @@
 {"id": "case_opens.12.v2", "in": "case_opens", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "case_opens.13", "in": "case_opens", "seq": 13, "who": "kate", "when": "press_free", "text": "Shall I read the leases next? It'll take us a day, and then they can tell you how high up it is.", "from": "new"}
 {"id": "case_opens.13.v2", "in": "case_opens", "seq": 13, "who": "kate", "when": "always", "text": "Which cupboard shall I read first? They take a day each. The leases can tell you how high up it is, and the day sheets can tell you whose writing to look for.", "from": "new"}
-{"id": "warmth_turns.1", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by", "text": "This is how it was when you went in. You left the corner by yourself, and walked out onto the wet cobbles.", "from": "new"}
-{"id": "warmth_turns.1.v2", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "(done:search_upper | done:search_cellar | done:search_box)", "text": "This is how it was when you went in. There was nobody with you at the corner. You walked out onto the wet cobbles.", "from": "new"}
+{"id": "warmth_turns.1", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "mouth_was & mouth_was!=nobody", "text": "This is how it was when you went in. You left the corner by yourself, and walked out onto the wet cobbles.", "from": "new"}
+{"id": "warmth_turns.1.v2", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "mouth_was=nobody", "text": "This is how it was when you went in. There was nobody with you at the corner. You walked out onto the wet cobbles.", "from": "new"}
 {"id": "warmth_turns.1.v3", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "always", "text": "This is how it was when you went in. You walked out onto the wet cobbles first, and whoever was with you kept well behind.", "from": "new"}
 {"id": "warmth_turns.2", "in": "warmth_turns", "seq": 2, "who": "telling", "when": "always", "text": "The air at the far end of the street began to shake, and then it came towards you. You could feel the heat of it on your face. An arm's length away it split in two, and went by on both sides of you.", "from": "new"}
-{"id": "warmth_turns.3", "in": "warmth_turns", "seq": 3, "who": "lewis", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=lewis", "text": "It never touched you. It had all that street, and it went round.", "from": "new"}
-{"id": "warmth_turns.3.v2", "in": "warmth_turns", "seq": 3, "who": "hugh", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=hugh", "text": "It went round you. Does it know you?", "from": "new"}
-{"id": "warmth_turns.3.v3", "in": "warmth_turns", "seq": 3, "who": "vincent", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=vincent", "text": "The whole street bent, and you stood in the middle of it quite straight.", "from": "new"}
-{"id": "warmth_turns.3.v4", "in": "warmth_turns", "seq": 3, "who": "giles", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=giles", "text": "It came as far as you, and then it went by on both sides. I'll tell Lucy.", "from": "new"}
-{"id": "warmth_turns.3.v5", "in": "warmth_turns", "seq": 3, "who": "john", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=john", "text": "It went round you. It'd have had to go out of its way to do that.", "from": "new"}
-{"id": "warmth_turns.3.v6", "in": "warmth_turns", "seq": 3, "who": "prudence", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=prudence", "text": "It went round you. I saw it, and I'd say so to anybody.", "from": "new"}
-{"id": "warmth_turns.3.v7", "in": "warmth_turns", "seq": 3, "who": "davy", "when": "(done:search_upper | done:search_cellar | done:search_box) & mouth_by=davy", "text": "It missed you! Did you do that?", "from": "new"}
+{"id": "warmth_turns.3", "in": "warmth_turns", "seq": 3, "who": "lewis", "when": "mouth_was=lewis", "text": "It never touched you. It had all that street, and it went round.", "from": "new"}
+{"id": "warmth_turns.3.v2", "in": "warmth_turns", "seq": 3, "who": "hugh", "when": "mouth_was=hugh", "text": "It went round you. Does it know you?", "from": "new"}
+{"id": "warmth_turns.3.v3", "in": "warmth_turns", "seq": 3, "who": "vincent", "when": "mouth_was=vincent", "text": "The whole street bent, and you stood in the middle of it quite straight.", "from": "new"}
+{"id": "warmth_turns.3.v4", "in": "warmth_turns", "seq": 3, "who": "giles", "when": "mouth_was=giles", "text": "It came as far as you, and then it went by on both sides. I'll tell Lucy.", "from": "new"}
+{"id": "warmth_turns.3.v5", "in": "warmth_turns", "seq": 3, "who": "john", "when": "mouth_was=john", "text": "It went round you. It'd have had to go out of its way to do that.", "from": "new"}
+{"id": "warmth_turns.3.v6", "in": "warmth_turns", "seq": 3, "who": "prudence", "when": "mouth_was=prudence", "text": "It went round you. I saw it, and I'd say so to anybody.", "from": "new"}
+{"id": "warmth_turns.3.v7", "in": "warmth_turns", "seq": 3, "who": "davy", "when": "mouth_was=davy", "text": "It missed you! Did you do that?", "from": "new"}
 {"id": "warmth_turns.3.v8", "in": "warmth_turns", "seq": 3, "who": "lewis", "when": "!(done:search_upper | done:search_cellar | done:search_box) & sent:clerks_first=player & sent:clerks_first=lewis", "text": "It never touched you. It had all that street, and it went round.", "from": "new"}
 {"id": "warmth_turns.3.v9", "in": "warmth_turns", "seq": 3, "who": "hugh", "when": "!(done:search_upper | done:search_cellar | done:search_box) & sent:clerks_first=player & sent:clerks_first=hugh", "text": "It went round you. Does it know you?", "from": "new"}
 {"id": "warmth_turns.3.v10", "in": "warmth_turns", "seq": 3, "who": "vincent", "when": "!(done:search_upper | done:search_cellar | done:search_box) & sent:clerks_first=player & sent:clerks_first=vincent", "text": "The whole street bent, and you stood in the middle of it quite straight.", "from": "new"}
@@ -243,17 +243,17 @@
 {"id": "lid.3", "in": "lid", "seq": 3, "who": "telling", "when": "always", "text": "You pull one of the slips out. There's a name on it, and a date, and a long row of small strokes where somebody's been counting. You put it back where it was.", "from": "new"}
 {"id": "lid.4", "in": "lid", "seq": 4, "who": "telling", "when": "always", "text": "When you look up, the air's shaking at the top of the two steps. It stays up there. You can hear the pens going in the rooms overhead.", "from": "new"}
 {"id": "lid.5", "in": "lid", "seq": 5, "who": "telling", "when": "always", "text": "You put both hands on the lid. This is the anchor. The warmth of the whole street comes up through it. You could break it, and it'd take you a day, down here, on your knees.", "from": "new"}
-{"id": "lid.6", "in": "lid", "seq": 6, "who": "telling", "when": "mouth_by", "text": "Nothing stops you when you leave. You walk back to the corner, and say that you've found it.", "from": "new"}
+{"id": "lid.6", "in": "lid", "seq": 6, "who": "telling", "when": "mouth_was & mouth_was!=nobody", "text": "Nothing stops you when you leave. You walk back to the corner, and say that you've found it.", "from": "new"}
 {"id": "lid.6.v2", "in": "lid", "seq": 6, "who": "telling", "when": "always", "text": "Nothing stops you when you leave. There's nobody at the corner to tell.", "from": "new"}
-{"id": "lid.7", "in": "lid", "seq": 7, "who": "lewis", "when": "mouth_by=lewis", "text": "What is it? What's it made of?", "from": "new"}
-{"id": "lid.7.v2", "in": "lid", "seq": 7, "who": "hugh", "when": "mouth_by=hugh", "text": "Are you all right? What is it?", "from": "new"}
-{"id": "lid.7.v3", "in": "lid", "seq": 7, "who": "vincent", "when": "mouth_by=vincent", "text": "And what does it look like?", "from": "new"}
-{"id": "lid.7.v4", "in": "lid", "seq": 7, "who": "giles", "when": "mouth_by=giles", "text": "You were a long time. What is it?", "from": "new"}
-{"id": "lid.7.v5", "in": "lid", "seq": 7, "who": "john", "when": "mouth_by=john", "text": "What is it, then?", "from": "new"}
-{"id": "lid.7.v6", "in": "lid", "seq": 7, "who": "prudence", "when": "mouth_by=prudence", "text": "What is it? What does it look like?", "from": "new"}
-{"id": "lid.7.v7", "in": "lid", "seq": 7, "who": "davy", "when": "mouth_by=davy", "text": "What is it? Is it big?", "from": "new"}
+{"id": "lid.7", "in": "lid", "seq": 7, "who": "lewis", "when": "mouth_was=lewis", "text": "What is it? What's it made of?", "from": "new"}
+{"id": "lid.7.v2", "in": "lid", "seq": 7, "who": "hugh", "when": "mouth_was=hugh", "text": "Are you all right? What is it?", "from": "new"}
+{"id": "lid.7.v3", "in": "lid", "seq": 7, "who": "vincent", "when": "mouth_was=vincent", "text": "And what does it look like?", "from": "new"}
+{"id": "lid.7.v4", "in": "lid", "seq": 7, "who": "giles", "when": "mouth_was=giles", "text": "You were a long time. What is it?", "from": "new"}
+{"id": "lid.7.v5", "in": "lid", "seq": 7, "who": "john", "when": "mouth_was=john", "text": "What is it, then?", "from": "new"}
+{"id": "lid.7.v6", "in": "lid", "seq": 7, "who": "prudence", "when": "mouth_was=prudence", "text": "What is it? What does it look like?", "from": "new"}
+{"id": "lid.7.v7", "in": "lid", "seq": 7, "who": "davy", "when": "mouth_was=davy", "text": "What is it? Is it big?", "from": "new"}
 {"id": "lid.7.v8", "in": "lid", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "lid.8", "in": "lid", "seq": 8, "who": "telling", "when": "mouth_by", "text": "You say it's a lid. It's iron, and it's in the floor.", "from": "new"}
+{"id": "lid.8", "in": "lid", "seq": 8, "who": "telling", "when": "mouth_was & mouth_was!=nobody", "text": "You say it's a lid. It's iron, and it's in the floor.", "from": "new"}
 {"id": "lid.8.v2", "in": "lid", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "street_cold.1", "in": "street_cold", "seq": 1, "who": "telling", "when": "always", "text": "It takes all day. You're on your knees under the stair, working round the edge of the lid with your hands. Late on it cracks, from one side to the other.", "from": "new"}
 {"id": "street_cold.2", "in": "street_cold", "seq": 2, "who": "telling", "when": "always", "text": "The iron goes cold first. Then the writing goes off the slips, one after another, until they're all blank.", "from": "new"}
@@ -263,18 +263,18 @@
 {"id": "street_cold.5.v2", "in": "street_cold", "seq": 5, "who": "telling", "when": "clerks_in>=1", "text": "One of the desks is empty. That clerk was walked home, and is alive.", "from": "new"}
 {"id": "street_cold.5.v3", "in": "street_cold", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "street_cold.6", "in": "street_cold", "seq": 6, "who": "telling", "when": "always", "text": "Outside, there's no more steam coming up the walls. The wet's already turning white between the cobbles.", "from": "new"}
-{"id": "street_cold.7", "in": "street_cold", "seq": 7, "who": "lewis", "when": "mouth_by=lewis", "text": "It's gone quiet. What's happened to them?", "from": "new"}
-{"id": "street_cold.7.v2", "in": "street_cold", "seq": 7, "who": "hugh", "when": "mouth_by=hugh", "text": "Is that all of them? They were all still writing.", "from": "new"}
-{"id": "street_cold.7.v3", "in": "street_cold", "seq": 7, "who": "vincent", "when": "mouth_by=vincent", "text": "All the windows have gone dark. There wasn't even a lamp in them.", "from": "new"}
-{"id": "street_cold.7.v4", "in": "street_cold", "seq": 7, "who": "giles", "when": "mouth_by=giles", "text": "They stopped just before dark. All of them, in every window.", "from": "new"}
-{"id": "street_cold.7.v5", "in": "street_cold", "seq": 7, "who": "john", "when": "mouth_by=john", "text": "The frost's coming down the street. It's come past me.", "from": "new"}
-{"id": "street_cold.7.v6", "in": "street_cold", "seq": 7, "who": "prudence", "when": "mouth_by=prudence", "text": "I was watching the windows. They all went down at once.", "from": "new"}
-{"id": "street_cold.7.v7", "in": "street_cold", "seq": 7, "who": "davy", "when": "mouth_by=davy", "text": "They've all put their heads down. Are they asleep?", "from": "new"}
+{"id": "street_cold.7", "in": "street_cold", "seq": 7, "who": "lewis", "when": "mouth_was=lewis", "text": "It's gone quiet. What's happened to them?", "from": "new"}
+{"id": "street_cold.7.v2", "in": "street_cold", "seq": 7, "who": "hugh", "when": "mouth_was=hugh", "text": "Is that all of them? They were all still writing.", "from": "new"}
+{"id": "street_cold.7.v3", "in": "street_cold", "seq": 7, "who": "vincent", "when": "mouth_was=vincent", "text": "All the windows have gone dark. There wasn't even a lamp in them.", "from": "new"}
+{"id": "street_cold.7.v4", "in": "street_cold", "seq": 7, "who": "giles", "when": "mouth_was=giles", "text": "They stopped just before dark. All of them, in every window.", "from": "new"}
+{"id": "street_cold.7.v5", "in": "street_cold", "seq": 7, "who": "john", "when": "mouth_was=john", "text": "The frost's coming down the street. It's come past me.", "from": "new"}
+{"id": "street_cold.7.v6", "in": "street_cold", "seq": 7, "who": "prudence", "when": "mouth_was=prudence", "text": "I was watching the windows. They all went down at once.", "from": "new"}
+{"id": "street_cold.7.v7", "in": "street_cold", "seq": 7, "who": "davy", "when": "mouth_was=davy", "text": "They've all put their heads down. Are they asleep?", "from": "new"}
 {"id": "street_cold.7.v8", "in": "street_cold", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "street_cold.8", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_by=davy", "text": "You tell him they aren't.", "from": "new"}
-{"id": "street_cold.8.v2", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_by=lewis", "text": "You tell him they're dead.", "from": "new"}
-{"id": "street_cold.8.v3", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_by=hugh", "text": "You say it's all of them.", "from": "new"}
-{"id": "street_cold.8.v4", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_by", "text": "You stand there together for a bit, and then you go.", "from": "new"}
+{"id": "street_cold.8", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_was=davy", "text": "You tell him they aren't.", "from": "new"}
+{"id": "street_cold.8.v2", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_was=lewis", "text": "You tell him they're dead.", "from": "new"}
+{"id": "street_cold.8.v3", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_was=hugh", "text": "You say it's all of them.", "from": "new"}
+{"id": "street_cold.8.v4", "in": "street_cold", "seq": 8, "who": "telling", "when": "mouth_was & mouth_was!=nobody", "text": "You stand there together for a bit, and then you go.", "from": "new"}
 {"id": "street_cold.8.v5", "in": "street_cold", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "street_cold.9", "in": "street_cold", "seq": 9, "who": "telling", "when": "clerk_fell", "text": "On the way back you stop at the office by the square. The clerk with the stamp has fallen forward across her two piles. You take the stamp out of her hand and put it down beside her.", "from": "new"}
 {"id": "street_cold.9.v2", "in": "street_cold", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
