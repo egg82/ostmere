@@ -120,7 +120,7 @@ The card has every room's marks and every answer side by side. It never strikes 
    Ruled (design session 34): yes. IV-5 is told.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
-   Ruled (design session 34): yes, at this branch's next rebase, when a card can have two settings.
+   Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
 
 OLDER RECORDS that this half makes untrue (not edited)
 iv-3's r_break_lens once seal_read. iv-3's goal lines from seen:B41 on (a later stretch's speak first, so nothing to do). iv-1's r_mark_room on the one walk with lens_still (r_keeper_walk stands against it). r_watch_hands while keepers_at=watch (r_keeper_watch_beside stands against it).
