@@ -7,7 +7,7 @@
 4. Davy is never dead or hurt at III-8's end in 374 random runs, only in town or at the post. Who has his side if he ever is?
    Proposed: Edith, who can make it as funny. Denis puts the question.
 5. margin_here is false wherever the pot drew on the cellar (hoard_now=draw), because draw takes what is beyond Constance's count. A short draw wouldn't have taken it all.
-   Proposed: keep it simple, all gone. 317 of 374 random runs drew, but they change answers at random; a player who answers once is nearer one in three.
+   Proposed: keep it simple, all gone. 317 of 374 random runs drew at some point.
 6. A player who never opens the dig, or stops halfway: bank_drops finishes it for both, two days after Anne's sign. Somebody who has just started is left two days to go on.
    Proposed: yes. The dig's card goes once the bank is down.
 7. The quarry's crew without the Faithful: three to five hands, and no file says which.
@@ -37,7 +37,7 @@
    At one a night it is visit 17, seven visits past this half's last scene (10). Straight, or with the nets: seven sections, visit 15, five past. o_posts left: visit 17. All done but two: visit 5.
    The second half's scenes (lamp, eel, wedding, toll) wait for none of it, so the fault is only what is left after the toll. Proposed: no scene. Let the road catch up a section a visit, as III-8's section_due has it, and lay the deep three beside whatever is left.
 19. Visits with nothing new on them: forge down (cracked), visit 4; nobody digs and everything left, visits 3 and 8; table_early with everything left, visit 8. One each time, never two running, until o_far_table is left.
-   Proposed: accept. A rebuilt forge was the rule in 371 of 374 runs. The second half may open o_table as soon as o_far_table has any value, and then it fills visit 8.
+   Proposed: accept. The forge was whole or rebuilt in 371 of 374 random runs. The second half may open o_table as soon as o_far_table has any value, and then it fills visit 8.
 20. With everything left, visits 9 to 13 have only cart_late in them until the second half is in.
    Proposed: its scenes go there.
 21. This half ends on visit 10, or 9 with one crew, and 12 where the dig was an accident; the rulings' table has it by 9.
