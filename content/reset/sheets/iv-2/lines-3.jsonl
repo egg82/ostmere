@@ -288,8 +288,8 @@
 {"id": "filed_too.3.v2", "in": "filed_too", "seq": 3, "who": "lucy", "when": "always", "text": "That's for the clerks in that street. They ought to have had a ring, and they can't.", "from": "new"}
 {"id": "filed_too.4", "in": "filed_too", "seq": 4, "who": "kate", "when": "clerk_fell", "text": "Was she one of them? The one with the stamp?", "from": "new"}
 {"id": "filed_too.4.v2", "in": "filed_too", "seq": 4, "who": "telling", "when": "clerk_is=home", "text": "The clerk with the stamp is in her place at the table, with a spoon in her hand. Nobody looks at her.", "from": "new"}
-{"id": "filed_too.4.v3", "in": "filed_too", "seq": 4, "who": "telling", "when": "clerks_in>=2", "text": "The clerks who were walked home are sitting along the wall, with somebody beside each of them.", "from": "new"}
-{"id": "filed_too.4.v4", "in": "filed_too", "seq": 4, "who": "telling", "when": "clerks_in>=1", "text": "The clerk who was walked home is sitting by the wall, with somebody beside her.", "from": "new"}
+{"id": "filed_too.4.v3", "in": "filed_too", "seq": 4, "who": "telling", "when": "clerks_in>=2", "text": "The clerks who were walked home are at the table, with somebody beside each of them.", "from": "new"}
+{"id": "filed_too.4.v4", "in": "filed_too", "seq": 4, "who": "telling", "when": "clerks_in>=1", "text": "The clerk who was walked home is at the table, with somebody beside her.", "from": "new"}
 {"id": "filed_too.4.v5", "in": "filed_too", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.5", "in": "filed_too", "seq": 5, "who": "telling", "when": "clerk_fell", "text": "You tell her yes.", "from": "new"}
 {"id": "filed_too.5.v2", "in": "filed_too", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
