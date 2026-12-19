@@ -134,7 +134,9 @@
 {"id": "grey_row_food", "in": "card:o_row", "seq": 8, "who": "telling", "when": "always", "text": "TODO grey_row_food", "from": "new"}
 {"id": "grey_row_begun", "in": "card:o_row", "seq": 9, "who": "telling", "when": "always", "text": "TODO grey_row_begun", "from": "new"}
 {"id": "card_first_light", "in": "card:first_light", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_first_light", "from": "new"}
-{"id": "card_first_light_text", "in": "card:first_light", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_first_light_text", "from": "new"}
+{"id": "first_light_book", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=book", "text": "TODO first_light_book", "from": "new"}
+{"id": "first_light_kate", "in": "card:first_light", "seq": 2, "who": "telling", "when": "kept_by=kate", "text": "TODO first_light_kate", "from": "new"}
+{"id": "first_light_none", "in": "card:first_light", "seq": 2, "who": "telling", "when": "always", "text": "TODO first_light_none", "from": "new"}
 {"id": "card_press_tide", "in": "card:press_tide", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_tide", "from": "new"}
 {"id": "card_press_tide_text", "in": "card:press_tide", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_press_tide_text", "from": "new"}
 {"id": "press_tide_1", "in": "press_tide@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_tide_1", "from": "new"}
