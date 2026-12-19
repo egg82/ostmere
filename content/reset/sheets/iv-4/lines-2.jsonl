@@ -161,7 +161,8 @@
 {"id": "last_sat.11", "in": "last_sat", "seq": 9, "who": "ambrose", "when": "always", "text": "We were three days cutting. The elk had lain down by the last house, and there hadn't been any meat for a month. The women cooked it. They'd saved us some, in a pot with a plate on top.", "from": "new"}
 {"id": "last_sat.12", "in": "last_sat", "seq": 10, "who": "ambrose", "when": "always", "text": "Ulric's wife was dead when we got in. Mine lived until the next night. She asked me if we'd got the wood.", "from": "new"}
 {"id": "last_sat.13", "in": "last_sat", "seq": 11, "who": "ulric", "when": "ulric_is=town & table_way=reserve", "text": "That elk killed your wife as well as mine.", "from": "path"}
-{"id": "last_sat.13.v2", "in": "last_sat", "seq": 11, "who": "telling", "when": "ulric_is=town & table_way=grown", "text": "Ulric gets up and goes to the door. He stands there for a long time, with his back to everybody.", "from": "new"}
+{"id": "last_sat.13.v2", "in": "last_sat", "seq": 11, "who": "telling", "when": "ulric_is=town & table_way=grown & hall_down", "text": "Ulric gets up and walks to the edge of the rack roof. He stands there for a long time, with his back to everybody.", "from": "new"}
+{"id": "last_sat.13.v5", "in": "last_sat", "seq": 11, "who": "telling", "when": "ulric_is=town & table_way=grown", "text": "Ulric gets up and goes to the door. He stands there for a long time, with his back to everybody.", "from": "new"}
 {"id": "last_sat.13.v3", "in": "last_sat", "seq": 11, "who": "ulric", "when": "ulric_is=town", "text": "You'd seen it, and you told us to go.", "from": "new"}
 {"id": "last_sat.13.v4", "in": "last_sat", "seq": 11, "who": "telling", "when": "oliver_is=town", "text": "Oliver doesn't say anything for a while. Then he gets up, and straightens the blankets, one side and then the other.", "from": "new", "silent": true}
 {"id": "last_sat.14", "in": "last_sat", "seq": 12, "who": "telling", "when": "ulric_is=town & table_way=reserve", "text": "He takes Ambrose's hand. He's still got the piece of wood in his other one.", "from": "new"}
@@ -190,12 +191,12 @@
 {"id": "last_town.5.v2", "in": "last_town", "seq": 3, "who": "lucy", "when": "always", "text": "He's sent his soup back. He says it wants salt.", "from": "new"}
 {"id": "last_town.6", "in": "last_town", "seq": 4, "who": "catherine", "when": "!ease_way", "text": "Do you know how cold Ambrose's hands were? No? I had them both for an hour.", "from": "path", "silent": true}
 {"id": "last_town.7", "in": "last_town", "seq": 5, "who": "oliver", "when": "oliver_is=town", "text": "This wood's for him, so don't let anybody put it under the pot.", "from": "new"}
-{"id": "last_town.7.v2", "in": "last_town", "seq": 5, "who": "lucy", "when": "always", "text": "That wood by the door's for him. Leave it there.", "from": "new"}
+{"id": "last_town.7.v2", "in": "last_town", "seq": 5, "who": "lucy", "when": "always", "text": "That dry wood's for him. Leave it there.", "from": "new"}
 {"id": "last_town.8", "in": "last_town", "seq": 6, "who": "telling", "when": "ulric_is=town", "text": "You can hear Ambrose telling Ulric that he's sitting on the good blanket.", "from": "new"}
 {"id": "last_town.8.v2", "in": "last_town", "seq": 6, "who": "telling", "when": "always", "text": "You can hear Ambrose telling somebody that they're sitting on the good blanket.", "from": "new"}
 {"id": "last_town.9", "in": "last_town", "seq": 7, "who": "telling", "when": "always", "text": "You go to bed. When you wake up it isn't light yet, and the coughing's stopped. Catherine comes out.", "from": "new"}
 {"id": "last_town.10", "in": "last_town", "seq": 8, "who": "catherine", "when": "always", "text": "Ambrose has died. He was asleep.", "from": "new"}
-{"id": "last_town.11", "in": "last_town", "seq": 9, "who": "ulric", "when": "o_sit_up=left & ulric_is=town", "text": "He heard the door and asked if it was you. It wasn't, and I told him it was.", "from": "path", "silent": true}
+{"id": "last_town.11", "in": "last_town", "seq": 9, "who": "ulric", "when": "o_sit_up=left & ulric_is=town & !hall_down", "text": "He heard the door and asked if it was you. It wasn't, and I told him it was.", "from": "path", "silent": true}
 {"id": "last_town.12", "in": "last_town", "seq": 10, "who": "telling", "when": "always", "text": "The fire's low. Lucy gets up and sees to it.", "from": "new"}
 {"id": "last_town.2", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose & bridget_is=town", "text": "At first light it's Bridget who goes over and sits down with Sorrel.", "from": "new", "sets": {"his_place": true, "teller_by": "bridget"}}
 {"id": "last_town.3", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}, "silent": true}
@@ -204,7 +205,7 @@
 {"id": "last_cart.4.v2", "in": "last_cart", "seq": 2, "who": "telling", "when": "ulric_is=town", "text": "He says Ambrose died in the night. He was asleep, and Ulric was with him.", "from": "new"}
 {"id": "last_cart.4.v3", "in": "last_cart", "seq": 2, "who": "telling", "when": "oliver_is=town", "text": "He says Ambrose died in the night. He was asleep, and Oliver was with him.", "from": "new"}
 {"id": "last_cart.4.v4", "in": "last_cart", "seq": 2, "who": "telling", "when": "always", "text": "He says Ambrose died in the night. He was asleep, and Catherine was with him.", "from": "new"}
-{"id": "last_cart.5", "in": "last_cart", "seq": 3, "who": "telling", "when": "o_sit_up=left & ulric_is=town", "text": "The carter's been given Ulric's words for you, and he says them carefully. 'He heard the door and asked if it was you. It wasn't, and I told him it was.'", "from": "new"}
+{"id": "last_cart.5", "in": "last_cart", "seq": 3, "who": "telling", "when": "o_sit_up=left & ulric_is=town & !hall_down", "text": "The carter's been given Ulric's words for you, and he says them carefully. 'He heard the door and asked if it was you. It wasn't, and I told him it was.'", "from": "new"}
 {"id": "last_cart.5.v2", "in": "last_cart", "seq": 3, "who": "telling", "when": "!ease_way", "text": "He says Catherine wanted you to know she'd sat and held his hands.", "from": "new", "silent": true}
 {"id": "last_cart.6", "in": "last_cart", "seq": 4, "who": "telling", "when": "wood_lean", "text": "They'll burn him tomorrow night. The wood's low, and they need another day to cut it.", "from": "new"}
 {"id": "last_cart.6.v2", "in": "last_cart", "seq": 4, "who": "telling", "when": "always", "text": "The burning's tonight.", "from": "new"}
