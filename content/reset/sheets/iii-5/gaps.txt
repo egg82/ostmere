@@ -180,6 +180,22 @@
    Proposed: it goes cold in the night after the hold, and the cards name no days.
    Ruled (design session 25): yes.
 
+60. The working is moved off the forge after the reach is paid for.
+   Proposed: o_far closes, far_anchor waits and says why, what was paid stays paid, and the plain hold's questions are asked meanwhile. Moved back, the stone can be set.
+   Ruled (design session 25): yes.
+61. Where the post's fuel comes from. One cart's 96 comes out of the home clamp's 120. Two take all of it and 72 from the forge's pile. Peat comes out of the town's own store, and so does each trip of the player's.
+   Ruled (design session 25): yes.
+62. The player carrying the post's fuel after Nicholas is dead. carry_fuel closes with his death and stays as it is.
+   Proposed: III-6 and III-7 give the player something to do for Marian where marian_terms is owes or hard, or marian_by is sybil.
+   Ruled (design session 25): yes.
+63. One of the player's own rules stops them sitting the last night, or going on any job here.
+   Proposed: the real game's standing orders own it, and the card shows the rule that blocks it, as every job's card does.
+   Ruled (design session 25): yes.
+64. marian_trader is how she speaks, and moves no number. marian_terms has the numbers.
+   Ruled (design session 25): yes.
+65. The last night: last_due first holds on the third day after the news, or a day after runs_short if that is later. last_night says so on that visit, sit_last can be started from then, and nobody_sat and carried_out wait for the first light after it.
+   Ruled (design session 25): yes.
+
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
 reach, post first, whole | lives | warm, no fuel | still at the post | same | reach_whole, reach_whole_ash

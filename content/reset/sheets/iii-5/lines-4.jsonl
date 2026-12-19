@@ -61,6 +61,10 @@
 {"id": "carried_out.6", "in": "carried_out", "seq": 6, "who": "telling", "when": "always", "text": "You have to bend down to hear him.", "from": "new"}
 {"id": "carried_out.7", "in": "carried_out", "seq": 7, "who": "marian", "when": "always", "text": "They're frozen through. I left the tally out there with them. Lie still.", "from": "new"}
 {"id": "carried_out.8", "in": "carried_out", "seq": 8, "who": "alice", "when": "always", "text": "I want hot stones for his feet, and I want them wrapped. Somebody sit with him and keep him talking.", "from": "new"}
+{"id": "carried_out.20", "in": "carried_out", "seq": 20, "who": "telling", "when": "davy_is=post", "text": "", "from": "new", "silent": true, "sets": {"davy_is": "town"}}
+{"id": "carried_out.21", "in": "carried_out", "seq": 21, "who": "telling", "when": "lettice_is=post", "text": "", "from": "new", "silent": true, "sets": {"lettice_is": "town"}}
+{"id": "carried_out.22", "in": "carried_out", "seq": 22, "who": "telling", "when": "baldwin_is=post", "text": "", "from": "new", "silent": true, "sets": {"baldwin_is": "town"}}
+{"id": "carried_out.23", "in": "carried_out", "seq": 23, "who": "telling", "when": "nest_is=post", "text": "", "from": "new", "silent": true, "sets": {"nest_is": "town"}}
 {"id": "nobody_sat.1", "in": "nobody_sat", "seq": 1, "who": "telling", "when": "always", "text": "It's first light. Humphrey and Marian come in at the gate on foot. There's a cart behind them with a cloth over it.", "from": "new"}
 {"id": "nobody_sat.2", "in": "nobody_sat", "seq": 2, "who": "humphrey", "when": "always", "text": "The fuel was nearly finished last night, so we set out to walk home. Nicholas stayed with the sacks.", "from": "new"}
 {"id": "nobody_sat.3", "in": "nobody_sat", "seq": 3, "who": "humphrey", "when": "fuel_way!=peat", "text": "He banked the last of the charcoal and barred the door. We'd got as far as the bend when Marian turned round.", "from": "new"}
@@ -84,6 +88,7 @@
 {"id": "hall_says.1", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged & told_now=whole", "text": "It's supper. People have stopped talking, and they're looking at you. Martin's eating with one arm tied across his chest.", "from": "new"}
 {"id": "hall_says.1.2", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged", "text": "It's supper, and everybody's talking about the buckets.", "from": "new"}
 {"id": "hall_says.1.3", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
+{"id": "hall_says.1.35", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & seen:sold & marian_is=post", "text": "It's supper. Marian and Nicholas have come in on the cart. A few people look at you for longer than they need to.", "from": "new"}
 {"id": "hall_says.1.4", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole", "text": "It's supper. A few people look at you for longer than they need to.", "from": "new"}
 {"id": "hall_says.1.5", "in": "hall_says", "seq": 1, "who": "telling", "when": "nicholas_is=dead", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
 {"id": "hall_says.1.6", "in": "hall_says", "seq": 1, "who": "telling", "when": "always", "text": "It's supper. Sybil's talking to Lewis, and she isn't keeping her voice down.", "from": "new"}
@@ -122,6 +127,7 @@
 {"id": "hall_says.5.3", "in": "hall_says", "seq": 5, "who": "edith", "when": "told_now=whole & nicholas_is=dead & edith_is=town", "text": "That post was always the cold end of everything.", "from": "path"}
 {"id": "hall_says.5.4", "in": "hall_says", "seq": 5, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.5.5", "in": "hall_says", "seq": 5, "who": "marian", "when": "told_now=whole & marian_terms=owes", "text": "There's salt of ours in that. Have it. It comes off what I owe you.", "from": "new"}
+{"id": "hall_says.5.55", "in": "hall_says", "seq": 5, "who": "marian", "when": "told_now=whole & marian_is=post & !seen:sold", "text": "I came in with the load. Those are our onions in your pot. I'll have the sack back.", "from": "new"}
 {"id": "hall_says.5.6", "in": "hall_says", "seq": 5, "who": "marian", "when": "told_now=whole", "text": "Those are our onions in your pot. I'll have the sack back.", "from": "new"}
 {"id": "hall_says.5.7", "in": "hall_says", "seq": 5, "who": "lucy", "when": "nicholas_is=dead", "text": "There's more in the pot. Who wants it?", "from": "new"}
 {"id": "hall_says.5.8", "in": "hall_says", "seq": 5, "who": "edith", "when": "edith_is=town", "text": "Are you eating that, or is it only for leaning on?", "from": "new"}
@@ -132,6 +138,7 @@
 {"id": "hall_says.6.4", "in": "hall_says", "seq": 6, "who": "telling", "when": "told_now=whole & nicholas_is=dead & edith_is=town", "text": "She doesn't do it in anybody's voice. Nobody passes a bowl up.", "from": "new"}
 {"id": "hall_says.6.5", "in": "hall_says", "seq": 6, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "Nobody passes a bowl up.", "from": "new"}
 {"id": "hall_says.6.6", "in": "hall_says", "seq": 6, "who": "nicholas", "when": "told_now=whole & nicholas_is=hurt", "text": "Can I have mine over here?", "from": "new"}
+{"id": "hall_says.6.65", "in": "hall_says", "seq": 6, "who": "telling", "when": "told_now=whole & nicholas_is=post & !seen:sold", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.6.7", "in": "hall_says", "seq": 6, "who": "nicholas", "when": "told_now=whole", "text": "IS ANYBODY HAVING THAT CRUST?", "from": "new"}
 {"id": "hall_says.6.8", "in": "hall_says", "seq": 6, "who": "telling", "when": "nicholas_is=dead", "text": "Nobody does. Thompson has moved the salt, and he's moving it back.", "from": "new"}
 {"id": "hall_says.6.9", "in": "hall_says", "seq": 6, "who": "telling", "when": "always", "text": "Lewis eats it. By the time the bowls are stacked, they're talking about boots.", "from": "new"}
@@ -139,6 +146,7 @@
 {"id": "hall_says.7.2", "in": "hall_says", "seq": 7, "who": "telling", "when": "seam=surged", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.7.3", "in": "hall_says", "seq": 7, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.7.4", "in": "hall_says", "seq": 7, "who": "telling", "when": "told_now=whole & nicholas_is=hurt", "text": "He's lying down by the fire. Lucy takes his bowl over to him, and holds it while he eats.", "from": "new"}
+{"id": "hall_says.7.45", "in": "hall_says", "seq": 7, "who": "telling", "when": "told_now=whole & nicholas_is=post & !seen:sold", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.7.5", "in": "hall_says", "seq": 7, "who": "telling", "when": "told_now=whole", "text": "Four people pass him a crust.", "from": "new"}
 {"id": "hall_says.7.6", "in": "hall_says", "seq": 7, "who": "telling", "when": "nicholas_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "hall_says.7.7", "in": "hall_says", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
