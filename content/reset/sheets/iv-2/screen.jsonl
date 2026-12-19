@@ -5,3 +5,5 @@
 {"id": "snd_pens", "when": "seen:door_tray & !seen:street_cold", "sound": "missing: a dozen pens on paper, quick and even, from a street away", "why": "door_tray and lid: heard whenever the warm street is on screen"}
 {"id": "snd_pens_stop", "when": "seen:street_cold & !days:street_cold>=1", "sound": "missing: the same pens, fewer and fewer, then one, then none", "why": "street_cold, once, and no music over it"}
 {"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "missing: thick iron cracking once", "why": "street_cold.1"}
+{"id": "snd_daybook", "when": "seen:B39 & !days:B39>=1", "sound": "missing: one stiff page being turned, in a room with nobody else in it", "why": "B39, once, and no music under it"}
+{"id": "snd_tear", "when": "seen:torn_page & !days:torn_page>=1", "sound": "missing: one sheet of thick paper torn slowly against a ruler", "why": "torn_page.n4, once"}

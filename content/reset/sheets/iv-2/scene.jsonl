@@ -16,3 +16,7 @@
 {"id": "gate_well_prop", "at": "the middle of the gatehouse yard", "when": "done:gate_well", "day": "a well with a low wall round it and a bucket", "night": "the same", "art": "as the town's well"}
 {"id": "gate_casks_prop", "at": "along the gatehouse wall", "when": "water_way=casks", "until": "water_way=well", "day": "a row of casks, out of the sun", "night": "the same", "art": "as the town's casks"}
 {"id": "watch_footings_prop", "at": "the gatehouse yard", "when": "stage:watch_footings>=1", "day": "one line of footing stones for each stage built", "night": "the same", "art": "as the town's footings"}
+{"id": "daybook_table", "at": "Thompson's end of the long table", "when": "seen:B39", "until": "o_daybook", "day": "a small thick book, shut", "night": "the same, under a lamp", "art": "missing: a small thick book with a seal inside its cover"}
+{"id": "daybook_shelf", "at": "the shelf behind Kate's table", "when": "daybook_is=kate", "day": "the daybook among the town's papers; tied up with one loose page once seen:torn_page", "night": "the same", "art": "as daybook_table"}
+{"id": "dead_book", "at": "Kate's table", "when": "seen:first_line", "day": "a book sewn out of clean paper, with a pen beside it", "night": "the same, shut", "art": "missing: a thin sewn book"}
+{"id": "daybook_bed", "at": "the player's bed", "when": "seen:book_back & daybook_is=player", "until": "days:book_back>=1 | daybook_is!=player", "day": "a small thick book, shut, squared up with the edge of the blanket", "night": "the same", "art": "as daybook_table"}
