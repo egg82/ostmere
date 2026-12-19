@@ -13,12 +13,13 @@
 5. With the player's hands John has one night in bed. Asked late, that one scene is strip_broth; otherwise it's strip_1.
    Proposed: keep.
    Ruled (design session 17): yes.
+   Ruled (design session 20): so strip_shut, which is the second scene, never plays for John with the player's hands, unless the push has kept him in bed (its `when` says so). On a visit the scenes play before the journal's silent lines (sheet_play.py), so the visit that brings john_mends still plays strip_1, and up.john turns him out of bed after it. After three days away only one scene plays besides the coming-home, so strip_1 can be lost to a John who is up by then; nothing here changes that.
 6. John's days are counted from carried_up, by the care he has now. Changed to the player's hands on the fifth day, he's up the same day.
    Proposed: keep.
    Ruled (design session 17): keep.
 7. The pipe is stage two, laid before anybody can have been met, so the 120 clay can't be in the forge's price.
    Proposed: B29 takes it, packed round the pipe's joints, because the glazed collars for them broke in the crate. With `met` it takes none.
-   Ruled (design session 17): yes.
+   Ruled (design session 17): yes. B29's `takes` is the one place; there is no rate for it.
 8. No store of clay exists: the one card that used any is I-1's hearth, with 18 a stage from the stream's bank. The forge wants 720, and B29 120 more.
    Proposed: clay is a store from here on, dug at the stream at 24 a hand-hour (math/act-3.md, Units), and the forge's card says where.
    Ruled (design session 17): yes.
@@ -82,6 +83,7 @@
 28. Where the second house stands, and where the three sleep. Nobody gave either.
    Proposed: across the yard from the hall; by the hall door (the racks with no hall), then the second house once it's done.
    Ruled (design session 18): yes.
+   Ruled (design session 20): a row along the wall nearest the door, in this order: John's bed, the bed of anybody else who's hurt, Thompson, Florence, Vincent. With no hall it is the same row under the rack roof, from the end. The second house takes whoever came last first, which is those three, then Thomasina's household and Ulric. Ambrose, Edward and Elizabeth stay where they are.
 29. With o_house left, forge_4.4 has two people putting their beds along the warm ground. It's a picture, with no rate.
    Proposed: keep, with r_crowd_sleep as it is.
    Ruled (design session 18): yes.
@@ -118,3 +120,19 @@
 40. After a long absence strip_shut can still play with John in bed, and it speaks of "yesterday's strip". His last day in bed waits for a visit.
    Proposed: keep.
    Ruled (design session 19): no. It says "the last strip" now, which is true after any absence.
+41. gate_now gave Richard the gate whenever the spear's owner couldn't stand it, and the yard at the lift head, if it is lit, wants him there (III-1's gap 27).
+   Proposed: Richard has the gate only if `colony_way!=lit | done:cage_gate | edith_is!=town | edith_cant`, and Edith otherwise; Edith is the last. An Edith who can't stand it counts as not there (edith_cant can still hold, as nothing but first_shift and carried_up clears it). Lines that say who has the gate or the spear read gate_now. With the yard lit, no gate on the pen and Richard at the gate, Joan sits up in it every night. After done:cage_gate nobody sits up in the yard: Joan is at her own place and Richard at his, unless gate_now=richard.
+   Ruled (design session 20): yes.
+42. The path says the real counts decide o_tools=left, "whichever is more". No state counts the asks for each tool.
+   Proposed: it is always axes. {a} is everybody whose work needs an axe (the road crew and the wood cutters) and {p} is the digging shift, and there are always fewer of those. "Whichever is more" is dropped.
+   Ruled (design session 20): yes.
+43. The conditions have no word for a card that has been begun, so the order of the tools (and of the first iron) can change only until the first of them is finished.
+   Proposed: a tool that is half made keeps its iron and its card, and can be finished later, so o_tools.to_axes and o_iron.to_pins say it can wait.
+   Ruled (design session 20): yes.
+44. cats_pins.8's "The wolves are gone" on road_way=mine, checked against II-5's pack_speared, pack_size and Y8.10: in each of them no pack is left on this side of the ridge, so the line stands.
+   Ruled (design session 20): checked.
+45. III-1's read_later named iii-2 for ralph_at, o_second, third_is, push_went and john_arm, and nothing here reads any of them.
+   Proposed: iii-2 is dropped from each. ralph_at, o_second, push_went and john_arm still name a later stretch; third_is has none left, as nothing reads it after III-1.
+   Ruled (design session 20): yes.
+46. strip_shut and strip_broth were met by none of the 400 random players. Every random player ends up asking (an answer can only be changed to ask, and for good), so strip_form is always `asked`, and up.strip_missed, which makes `late`, is in this sheet, which `sheets.py` doesn't open until carried_up, so that line can't play before it in a story read. Both play: a visit a day, broth, and strip_form left or leave (strip_shut); and a late ask, with strip_missed set the way the line would (strip_broth).
+   Proposed: no change to the sheet. If II-7 took strip_missed over, as gap 3 allows, strip_form.late would be reachable in a story read.

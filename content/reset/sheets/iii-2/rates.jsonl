@@ -1,11 +1,11 @@
 {"id": "r_mouths_three", "when": "thompson_is=town", "what": "meals an hour more that the town eats, with three more at the table", "amount": -0.75, "source": "math/act-3.md, People: 0.25 meals per person-hour"}
+{"id": "r_clay_dig", "when": "seen:carried_up", "what": "clay dug at the stream in a hand-hour, for the clay store", "amount": 24, "source": "math/act-3.md, Units"}
 {"id": "r_crowd_sleep", "when": "seen:full_hall & !done:second_house", "what": "share of a night's rest that everybody loses to sleeping crowded, in the hall or under the racks", "amount": 0.1, "source": "path III-2: rest falls. A tenth is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_house_beds", "when": "done:second_house", "what": "people who can sleep in the second house", "amount": 16, "source": "path III-2. Sixteen, half of math/act-3.md's 32 mouths, is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_house_sleep", "when": "done:second_house", "what": "share of a night's rest lost to crowding, in place of r_crowd_sleep", "amount": 0, "source": "path III-2"}
 {"id": "r_forge_late", "when": "house_way=build & stage:second_house>=1 & !done:forge", "what": "hours later that the forge is lit, with the house begun before it is done", "amount": 24, "source": "path III-2 and rulings-0 (III-2): a day"}
 {"id": "r_line_blind", "when": "party:meet_walk>=1 & !days:meet_walk>=1", "what": "hours in which nobody reads the line, so a raid there is seen only after it lands", "amount": 24, "source": "path III-2: the day the walker is out"}
 {"id": "r_met_sooner", "when": "met", "what": "days sooner that the three come in", "amount": 1, "source": "math/act-3.md III-2"}
-{"id": "r_crate_broken", "when": "seen:B29 & !met", "what": "clay more that the pipe took, packed round its joints at the lighting, because the glazed collars for them broke on the last hill", "amount": 120, "source": "math/act-3.md III-2: 120 clay. B29 takes it. That it goes on the joints is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_forge_hand", "when": "done:forge", "what": "people who work at the forge and nowhere else: Martin, who leads no other crew now", "amount": 1, "source": "path III-2 (ruling r1-84)"}
 {"id": "r_iron_rate", "when": "seen:B29", "what": "iron made in a hand-hour at the forge", "amount": 3, "source": "math/act-3.md, Units"}
 {"id": "r_iron_ore", "when": "seen:B29", "what": "ore that each iron takes", "amount": -4, "source": "math/act-3.md III-3: 4 ore an iron, in place of the Units' 2, because at 2 ore never binds"}
