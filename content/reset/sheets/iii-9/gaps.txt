@@ -200,3 +200,24 @@ barley > beds* > greens* > small > bed (beds_greens_low) | Wlclc Wlllc WllWc Wll
 
 53. Daily talk on the wedding's days. The ruling says none, but chatter from III-5 to III-7 that names no season still plays then. Done here: a state, wedding_quiet, hushes from lamp_hung until the toll, and on last_bread's visit. While it holds, coming home says only what is waiting. Touches: states.
    Ruled (design session 30): yes. return.iii9.1.v2 could never play, so it goes.
+54. The dig and older_dig: what comes up, and how o_haul bends it (u5, u6).
+   Proposed: two loads a stage from `dig`, one by o_haul (a third of each where it is open) and one of broken stone that nobody keeps; twelve loads of tools a day from older_dig, six by o_haul and six plain tools.
+   Ruled (design session 31): yes.
+55. The path has taking the far table's store over cheaper where Constance's count was on the hall wall (u8).
+   Proposed: no. The wall has the figure she let people see, and what the taking over costs is finding out the other one.
+   Ruled (design session 31): yes.
+56. How the player gives a race morning's jobs out twice (u13).
+   Proposed: the crew's card shows two rows, one a side, and each is filled as any crew is. The build's.
+   Ruled (design session 31): yes.
+57. The Drift's works, if it is kept going to its tenth day (u14).
+   Proposed: charged again on that day, as the Clear's second week is. Only the real game counts days.
+   Ruled (design session 31): yes.
+58. Where Giles is at cellar_count and far_asked: iii-8 has him at the camp every night (r4).
+   Proposed: he comes by on his way out to it, with his coat on and his lamp lit. far_asked is at supper, before he goes.
+   Ruled (design session 31): yes.
+59. Lewis with lewis_at=mine is below ground by day, and cart_goes, cart_late and toll have him up (r7).
+   Proposed: he comes up for those three scenes, and the build puts him there.
+   Ruled (design session 31): yes.
+60. The gut, for IV-1 (u11). The next trade run home after gut_ordered brings gut in place of its goods and sets strings_now=full (r_strings_run).
+   Proposed: where no run of this stretch is left to come home, IV-1's price_run does it. `play` sends no second run, so in `play` it is always IV-1's.
+   Ruled (design session 31): yes.

@@ -74,7 +74,7 @@
 {"id": "first_race.8.v2", "in": "first_race", "seq": 8, "who": "telling", "when": "(davy_is=town | davy_is=post)", "text": "Then everybody round the right-hand heap starts shouting. Davy's on top of it, jumping up and down.", "from": "new"}
 {"id": "first_race.8.v3", "in": "first_race", "seq": 8, "who": "telling", "when": "race_on=road", "text": "Then everybody on the right-hand side starts shouting. Edith's at the end of the new stones, standing on the last one with her arms folded.", "from": "new"}
 {"id": "first_race.8.v4", "in": "first_race", "seq": 8, "who": "telling", "when": "always", "text": "Then everybody round the right-hand heap starts shouting. Edith's standing on top of it with her arms folded.", "from": "new"}
-{"id": "first_race.9", "in": "first_race", "seq": 9, "who": "davy", "when": "(davy_is=town | davy_is=post)", "text": "We won! Toby, we won! Tell them!", "from": "new"}
+{"id": "first_race.9", "in": "first_race", "seq": 9, "who": "davy", "when": "(davy_is=town | davy_is=post) & deep_down!=davy", "text": "We won! Toby, we won! Tell them!", "from": "new"}
 {"id": "first_race.9.v2", "in": "first_race", "seq": 9, "who": "edith", "when": "always", "text": "That's us done. Go on, Toby, tell them who won.", "from": "new"}
 {"id": "first_race.10", "in": "first_race", "seq": 10, "who": "toby", "when": "(davy_is=town | davy_is=post)", "text": "You aren't allowed to stand on it before the last load's down, and Davy's side did. So Denis's side won.", "from": "path"}
 {"id": "first_race.10.v2", "in": "first_race", "seq": 10, "who": "toby", "when": "always", "text": "You aren't allowed to stand on it before the last load's down, and Edith's side did. So Denis's side won.", "from": "new"}
