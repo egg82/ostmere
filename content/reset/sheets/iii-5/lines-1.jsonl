@@ -191,6 +191,7 @@
 {"id": "hunt_melt_label", "in": "card:hunt_melt", "seq": 1, "who": "telling", "when": "always", "text": "Hunt the deer on the melting grass", "from": "new"}
 {"id": "hunt_melt_text", "in": "card:hunt_melt", "seq": 2, "who": "telling", "when": "always", "text": "Three people go down at first light and lie in the long grass. They're home by the next dark with whatever they've got.", "from": "new"}
 {"id": "built_hunt_melt.1", "in": "built:hunt_melt", "seq": 1, "who": "telling", "when": "always", "text": "The deer hunt is over, and the meat is hanging.", "from": "new"}
+{"id": "goal.iii5.0", "in": "goal", "seq": 1, "who": "telling", "when": "last_due", "text": "The Ashwood post's fuel runs out tonight. Send more, call its people home, or sit there yourself.", "from": "new"}
 {"id": "goal.iii5", "in": "goal", "seq": 1, "who": "telling", "when": "bad_day", "text": "Stay in the town today.", "from": "new"}
 {"id": "goal.iii5.2", "in": "goal", "seq": 1, "who": "telling", "when": "post_way=home & (marian_is=post | nicholas_is=post)", "text": "Get everybody home from the Ashwood post, and as many sacks as will come with them.", "from": "new"}
 {"id": "goal.iii5.3", "in": "goal", "seq": 1, "who": "telling", "when": "post_way=home & !o_told_seam & seam=held", "text": "Decide what the town is told about the Ashwood post, and keep the stores up.", "from": "new"}
