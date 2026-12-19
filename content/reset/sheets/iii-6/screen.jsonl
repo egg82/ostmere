@@ -1,0 +1,4 @@
+{"id": "thin_still_sign", "when": "seen:kin_in & !thin_still", "lines": ["screen.thin_still_sign"], "why": "The season card: the sign is read in kin_in, and the turn is three days off at most"}
+{"id": "kin_mouths", "when": "seen:kin_in & seen:first_supper & !done:kin_beds", "lines": ["screen.kin_beds"], "why": "M62: each new mouth shows on the pot's card"}
+{"id": "snd_his_burning", "when": "seen:his_burning & !days:his_burning>=1", "sound": "a fire, and one voice singing", "why": "his_burning, from its sixth line"}
+{"id": "snd_hens", "when": "seen:kin_in", "sound": "missing: three hens, by day", "why": "The yard has hens in it from kin_in"}
