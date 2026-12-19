@@ -1,0 +1,327 @@
+{"id": "road_lamp.1", "in": "road_lamp", "seq": 1, "who": "telling", "when": "always", "text": "It's getting dark. Lucy's hung a lamp on a post where the causeway starts, and lit it. There isn't anything else to do to it, and she's still standing there.", "from": "new"}
+{"id": "road_lamp.2", "in": "road_lamp", "seq": 2, "who": "lucy", "when": "always", "text": "It's in case they come back early. They won't. They've got food for tomorrow as well.", "from": "new"}
+{"id": "road_lamp.3", "in": "road_lamp", "seq": 3, "who": "toby", "when": "always", "text": "Maud isn't allowed past the post. I'm allowed as far as the second stake.", "from": "new"}
+{"id": "road_lamp.4", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=hugh", "text": "The lamp's called Hugh now, because it doesn't come out in the daytime.", "from": "new"}
+{"id": "road_lamp.4.v2", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=prudence", "text": "The lamp's called Prudence now, because it isn't allowed to go out.", "from": "new"}
+{"id": "road_lamp.4.v3", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=giles", "text": "The lamp's called Giles now, because it's got to stand there all night.", "from": "new"}
+{"id": "road_lamp.4.v4", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=vincent", "text": "The lamp's called Vincent now, because it's got glass on.", "from": "new"}
+{"id": "road_lamp.4.v5", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=john", "text": "The lamp's called John now, because it's thin.", "from": "new"}
+{"id": "road_lamp.4.v6", "in": "road_lamp", "seq": 4, "who": "maud", "when": "sent:city_walk=lewis", "text": "The lamp's called Lewis now, because Lewis made the hook it's on.", "from": "new"}
+{"id": "road_lamp.4.v7", "in": "road_lamp", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "road_lamp.5", "in": "road_lamp", "seq": 5, "who": "telling", "when": "always", "text": "Now that nobody's hammering you can hear the bells again, from over the flats.", "from": "new"}
+{"id": "road_lamp.6", "in": "road_lamp", "seq": 6, "who": "richard", "when": "richard_is=town", "text": "Do you think they can see who's doing that, from where they are?", "from": "new"}
+{"id": "road_lamp.6.v2", "in": "road_lamp", "seq": 6, "who": "toby", "when": "always", "text": "They'll know who's ringing them by now. They can just look.", "from": "new"}
+{"id": "road_lamp.7", "in": "road_lamp", "seq": 7, "who": "lucy", "when": "richard_is=town", "text": "I'd have thought so. They're right underneath.", "from": "new"}
+{"id": "road_lamp.7.v2", "in": "road_lamp", "seq": 7, "who": "lucy", "when": "always", "text": "I expect they will. They're right underneath.", "from": "new"}
+{"id": "road_lamp.8", "in": "road_lamp", "seq": 8, "who": "lucy", "when": "relay_way=sybil", "text": "Sybil went over every yard of that road this afternoon. It'll be there for them to come back on.", "from": "new"}
+{"id": "road_lamp.8.v2", "in": "road_lamp", "seq": 8, "who": "lucy", "when": "always", "text": "Richard went over every yard of that road this afternoon. It'll be there for them to come back on.", "from": "new"}
+{"id": "road_lamp.9", "in": "road_lamp", "seq": 9, "who": "telling", "when": "always", "text": "You check the wick. It was all right the last time you checked it.", "from": "new"}
+{"id": "road_lamp.10", "in": "road_lamp", "seq": 10, "who": "lucy", "when": "no_meal", "text": "Come and sit in the warm. There's {n} fewer to share it with tonight, and I keep counting them in.", "from": "new", "fills": {"n": {"from": "how many went to the city", "example": "three"}}}
+{"id": "road_lamp.10.v2", "in": "road_lamp", "seq": 10, "who": "lucy", "when": "always", "text": "Come and eat. I've put out {n} bowls too many, and I only noticed when I'd run out of people.", "from": "new", "fills": {"n": {"from": "how many went to the city", "example": "three"}}}
+{"id": "road_lamp.11", "in": "road_lamp", "seq": 11, "who": "telling", "when": "always", "text": "The sun's off the flats now. Over in the city it goes off the windows a row at a time, and the top row's the last.", "from": "new"}
+{"id": "lamp_answer.1", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=hugh", "text": "There's a scarf tied over Ivo's eyes, and he's crossing the forge yard with one piece of wood in his arms. Hugh would have carried twelve.", "from": "new"}
+{"id": "lamp_answer.1.v2", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=giles", "text": "There's a cart loaded up in the forge yard, and nobody to guard it, because Giles isn't here. Ivo's sitting on top of the load with a stick across his knees.", "from": "new"}
+{"id": "lamp_answer.1.v3", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=vincent", "text": "There's a cracked pane leaning on the wall in the forge yard. It's been there since Vincent left, and nobody else can cut a new one. Ivo's looking at it with his nose on the glass.", "from": "new"}
+{"id": "lamp_answer.1.v4", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=john", "text": "Half of John's snares haven't been looked at since he went. Ivo's doing his tracking for him instead, bent double in the frost in the forge yard.", "from": "new"}
+{"id": "lamp_answer.1.v5", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=lewis", "text": "There's nobody at Lewis's end of the bench, and there won't be any nails made today. Ivo's been given the box of old ones to sort, out in the forge yard.", "from": "new"}
+{"id": "lamp_answer.1.v6", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "sent:city_walk=prudence", "text": "Kate's reading by herself today, and she's only got through half of what the two of them do. Ivo has a torn page out in the forge yard, and he's doing Prudence's part.", "from": "new"}
+{"id": "lamp_answer.1.v7", "in": "lamp_answer", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "lamp_answer.2", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=hugh", "text": "The glare's terrible today! Sorry!", "from": "new"}
+{"id": "lamp_answer.2.v2", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=giles", "text": "At first light I got up! At noon a hen went past! Then it was breakfast!", "from": "new"}
+{"id": "lamp_answer.2.v3", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=vincent", "text": "There's one Lucy! Now there's two Lucys!", "from": "new"}
+{"id": "lamp_answer.2.v4", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=john", "text": "There's a big one gone this way! It's got boots on!", "from": "new"}
+{"id": "lamp_answer.2.v5", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=lewis", "text": "This one's good! This one's good! This one's a hook!", "from": "new"}
+{"id": "lamp_answer.2.v6", "in": "lamp_answer", "seq": 2, "who": "ivo", "when": "sent:city_walk=prudence", "text": "It's a duck! I'm nearly certain it's a duck!", "from": "new"}
+{"id": "lamp_answer.2.v7", "in": "lamp_answer", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "lamp_answer.3", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=hugh", "text": "What are you sorry for?", "from": "new"}
+{"id": "lamp_answer.3.v2", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=giles", "text": "It isn't noon yet.", "from": "new"}
+{"id": "lamp_answer.3.v3", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=vincent", "text": "One's enough. Come away from that before it goes.", "from": "new"}
+{"id": "lamp_answer.3.v4", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=john", "text": "That was me.", "from": "new"}
+{"id": "lamp_answer.3.v5", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=lewis", "text": "It was a nail when I gave it to you.", "from": "new"}
+{"id": "lamp_answer.3.v6", "in": "lamp_answer", "seq": 3, "who": "lucy", "when": "sent:city_walk=prudence", "text": "What is?", "from": "new"}
+{"id": "lamp_answer.3.v7", "in": "lamp_answer", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "lamp_answer.4", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=hugh", "text": "I don't know! Hugh says it afterwards!", "from": "new"}
+{"id": "lamp_answer.4.v2", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=giles", "text": "That's when it's going to be!", "from": "new"}
+{"id": "lamp_answer.4.v3", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=vincent", "text": "Can the other one fetch the wood?", "from": "new"}
+{"id": "lamp_answer.4.v4", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=john", "text": "And there's a little one! It's been right behind me all morning!", "from": "new"}
+{"id": "lamp_answer.4.v5", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=lewis", "text": "I needed a hook!", "from": "new"}
+{"id": "lamp_answer.4.v6", "in": "lamp_answer", "seq": 4, "who": "ivo", "when": "sent:city_walk=prudence", "text": "This word! It's got a beak!", "from": "new"}
+{"id": "lamp_answer.4.v7", "in": "lamp_answer", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "lamp_answer.5", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=hugh", "text": "He walks into the side of the cart, and says it to the cart.", "from": "new"}
+{"id": "lamp_answer.5.v2", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=giles", "text": "The cart doesn't go anywhere. It can't, until there's somebody to walk with it.", "from": "new"}
+{"id": "lamp_answer.5.v3", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=vincent", "text": "Lucy turns the pane round to face the wall.", "from": "new"}
+{"id": "lamp_answer.5.v4", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=john", "text": "He turns round quickly, to see if it's still there. It's put two more feet down.", "from": "new"}
+{"id": "lamp_answer.5.v5", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=lewis", "text": "He's got his hat hung up on it, on the side of the cart.", "from": "new"}
+{"id": "lamp_answer.5.v6", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "sent:city_walk=prudence", "text": "He holds the page out for you to see. It's upside down, and it has got a beak.", "from": "new"}
+{"id": "lamp_answer.5.v7", "in": "lamp_answer", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "lamp_answer.6", "in": "lamp_answer", "seq": 6, "who": "mary", "when": "no_meal", "text": "Ivo, would you come in and get warm?", "from": "new"}
+{"id": "lamp_answer.6.v2", "in": "lamp_answer", "seq": 6, "who": "mary", "when": "always", "text": "Ivo, would you come in and have something to eat?", "from": "new"}
+{"id": "lamp_answer.7", "in": "lamp_answer", "seq": 7, "who": "ivo", "when": "no_meal", "text": "I can't! I'm working! Is there a fire?", "from": "new"}
+{"id": "lamp_answer.7.v2", "in": "lamp_answer", "seq": 7, "who": "ivo", "when": "always", "text": "I can't! I'm working! What is it?", "from": "new"}
+{"id": "lamp_answer.8", "in": "lamp_answer", "seq": 8, "who": "mary", "when": "no_meal", "text": "There is.", "from": "new"}
+{"id": "lamp_answer.8.v2", "in": "lamp_answer", "seq": 8, "who": "mary", "when": "always", "text": "It's soup.", "from": "new"}
+{"id": "lamp_answer.9", "in": "lamp_answer", "seq": 9, "who": "telling", "when": "always", "text": "He thinks about it, and then he goes in ahead of her.", "from": "new"}
+{"id": "finds_home.1", "in": "finds_home", "seq": 1, "who": "telling", "when": "fell_far", "text": "You've been up for an hour when the walkers come in off the causeway. Half the town has gone to meet them, and they're all standing in the gate, so nobody can get through it.", "from": "new"}
+{"id": "finds_home.1.v2", "in": "finds_home", "seq": 1, "who": "telling", "when": "always", "text": "Somebody's lit a lamp on a post at the end of the causeway, and you can see it from a long way out. Half the town has come to meet you, and they're all standing in the gate, so nobody can get through it.", "from": "new"}
+{"id": "finds_home.2", "in": "finds_home", "seq": 2, "who": "lucy", "when": "fell_far", "text": "You were longer coming back this time. You died farther out, so it took you as long as the walk home.", "from": "path"}
+{"id": "finds_home.2.v2", "in": "finds_home", "seq": 2, "who": "lucy", "when": "always", "text": "Let people through! You can look at it just as well from inside.", "from": "new"}
+{"id": "finds_home.3", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=lewis", "text": "Lewis comes in last, with an arm round somebody's neck, hopping.", "from": "new"}
+{"id": "finds_home.3.v2", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=hugh", "text": "Hugh comes in last, with an arm round somebody's neck.", "from": "new"}
+{"id": "finds_home.3.v3", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=vincent", "text": "Vincent comes in last, with an arm round somebody's neck.", "from": "new"}
+{"id": "finds_home.3.v4", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=giles", "text": "Giles comes in last, with an arm round somebody's neck, hopping.", "from": "new"}
+{"id": "finds_home.3.v5", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=john", "text": "John comes in last, with an arm round somebody's neck.", "from": "new"}
+{"id": "finds_home.3.v6", "in": "finds_home", "seq": 3, "who": "telling", "when": "walk_hurt=prudence", "text": "Prudence comes in last, with an arm round somebody's neck, hopping.", "from": "new"}
+{"id": "finds_home.3.v7", "in": "finds_home", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.4", "in": "finds_home", "seq": 4, "who": "lucy", "when": "walk_hurt", "text": "Run and tell Catherine, one of you. The rest of you move.", "from": "new"}
+{"id": "finds_home.4.v2", "in": "finds_home", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.5", "in": "finds_home", "seq": 5, "who": "telling", "when": "o_haul=archivist", "text": "Nobody moves. The first bundle gets passed in over everybody's heads. It's old paper, tied up with tape, and it's dry.", "from": "new"}
+{"id": "finds_home.5.v2", "in": "finds_home", "seq": 5, "who": "telling", "when": "o_haul=salvager", "text": "Nobody moves. The first sack gets passed in over everybody's heads, and somebody puts a hand in it and holds up a brass thing with eleven wheels.", "from": "new"}
+{"id": "finds_home.5.v3", "in": "finds_home", "seq": 5, "who": "telling", "when": "o_haul=melter", "text": "Nobody moves. The first sack gets passed in over everybody's heads, and somebody puts a hand in it and holds up a silver door handle.", "from": "new"}
+{"id": "finds_home.5.v4", "in": "finds_home", "seq": 5, "who": "telling", "when": "always", "text": "Nobody moves. The first sack gets passed in over everybody's heads. There's some paper in it, and a brass wheel, and a silver spoon.", "from": "new"}
+{"id": "finds_home.6", "in": "finds_home", "seq": 6, "who": "kate", "when": "o_haul=archivist", "text": "Don't hold it up like that! The middle will fall out!", "from": "new"}
+{"id": "finds_home.6.v2", "in": "finds_home", "seq": 6, "who": "oliver", "when": "o_haul=salvager & oliver_is=town", "text": "What's it for?", "from": "new"}
+{"id": "finds_home.6.v3", "in": "finds_home", "seq": 6, "who": "davy", "when": "o_haul=salvager & davy_is=town", "text": "What does it do?", "from": "new"}
+{"id": "finds_home.6.v4", "in": "finds_home", "seq": 6, "who": "lucy", "when": "o_haul=salvager", "text": "What's it for?", "from": "new"}
+{"id": "finds_home.6.v5", "in": "finds_home", "seq": 6, "who": "martin", "when": "o_haul=melter & martin_is=town", "text": "That's four days' work for whoever made it. Put it in the box with the lid.", "from": "new"}
+{"id": "finds_home.6.v6", "in": "finds_home", "seq": 6, "who": "lucy", "when": "o_haul=melter", "text": "That goes in the box with the lid.", "from": "new"}
+{"id": "finds_home.6.v7", "in": "finds_home", "seq": 6, "who": "kate", "when": "always", "text": "Is that all the paper there was?", "from": "new"}
+{"id": "finds_home.7", "in": "finds_home", "seq": 7, "who": "telling", "when": "o_haul=archivist", "text": "It doesn't. Lucy takes it off them and gives it to Kate, and Kate puts both arms round it.", "from": "new"}
+{"id": "finds_home.7.v2", "in": "finds_home", "seq": 7, "who": "telling", "when": "o_haul=salvager", "text": "Nobody knows. One of the wheels goes round when you push it, and then they all do.", "from": "new"}
+{"id": "finds_home.7.v3", "in": "finds_home", "seq": 7, "who": "telling", "when": "o_haul=melter", "text": "It goes round everybody first. By the time it gets to the box it's been polished.", "from": "new"}
+{"id": "finds_home.7.v4", "in": "finds_home", "seq": 7, "who": "telling", "when": "always", "text": "You tell her there were whole rooms of it. She says something about sacks.", "from": "new"}
+{"id": "finds_home.8", "in": "finds_home", "seq": 8, "who": "telling", "when": "fell_far", "text": "One of the walkers has brought in the things you were carrying. There's a wooden boat in your coat pocket, the size of your hand, and you give it to Ivo.", "from": "new"}
+{"id": "finds_home.8.v2", "in": "finds_home", "seq": 8, "who": "telling", "when": "always", "text": "You give Ivo the wooden boat.", "from": "new"}
+{"id": "finds_home.9", "in": "finds_home", "seq": 9, "who": "ivo", "when": "always", "text": "It's a boat! Does it go?", "from": "new"}
+{"id": "finds_home.10", "in": "finds_home", "seq": 10, "who": "ivo", "when": "always", "text": "I'm going to put it in the water barrel! Edward won't mind! I'm going to ask him after!", "from": "new"}
+{"id": "finds_home.11", "in": "finds_home", "seq": 11, "who": "kate", "when": "o_read=roads", "text": "Were the fountains where it said?", "from": "new"}
+{"id": "finds_home.11.v2", "in": "finds_home", "seq": 11, "who": "kate", "when": "o_read=left", "text": "Was Prudence holding it the right way up?", "from": "new"}
+{"id": "finds_home.11.v3", "in": "finds_home", "seq": 11, "who": "kate", "when": "o_read=seals", "text": "How many square ones did you leave behind?", "from": "new"}
+{"id": "finds_home.11.v4", "in": "finds_home", "seq": 11, "who": "kate", "when": "o_read=names", "text": "You found the list! Myddleton, Tayler, Robson. It's got a number by every one of them, for which desk they had!", "from": "new"}
+{"id": "finds_home.11.v5", "in": "finds_home", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.12", "in": "finds_home", "seq": 12, "who": "telling", "when": "o_read=roads", "text": "You tell her there were four, one at each corner, just where she said.", "from": "new"}
+{"id": "finds_home.12.v2", "in": "finds_home", "seq": 12, "who": "telling", "when": "o_read=left", "text": "You tell her no, but it was easy to put right.", "from": "new"}
+{"id": "finds_home.12.v3", "in": "finds_home", "seq": 12, "who": "telling", "when": "o_read=seals", "text": "You tell her there was a whole wall of them, and you didn't bring home one.", "from": "new"}
+{"id": "finds_home.12.v4", "in": "finds_home", "seq": 12, "who": "telling", "when": "o_read=names", "text": "You tell them about the woman with the stamp, and Lucy asks if she's on it. There was a number cut in the front of her desk. It was twelve.", "from": "new"}
+{"id": "finds_home.12.v5", "in": "finds_home", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.13", "in": "finds_home", "seq": 13, "who": "kate", "when": "o_read=roads", "text": "I knew it! Then the rest of it's right as well!", "from": "new"}
+{"id": "finds_home.13.v2", "in": "finds_home", "seq": 13, "who": "kate", "when": "o_read=left", "text": "She was nearly certain!", "from": "new"}
+{"id": "finds_home.13.v3", "in": "finds_home", "seq": 13, "who": "kate", "when": "o_read=seals", "text": "Good! I'd have had to read them all to find out they were finished with!", "from": "new"}
+{"id": "finds_home.13.v4", "in": "finds_home", "seq": 13, "who": "kate", "when": "o_read=names", "text": "No, it isn't here. It goes from eleven to thirteen.", "from": "new"}
+{"id": "finds_home.13.v5", "in": "finds_home", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.14", "in": "finds_home", "seq": 14, "who": "telling", "when": "done:wasp_cure & wasps_way=smoke", "text": "The last sack's got a lump of brown wax in it, and some paper with black edges. It smells of smoke.", "from": "new"}
+{"id": "finds_home.14.v2", "in": "finds_home", "seq": 14, "who": "telling", "when": "done:wasp_cure & wasps_way=cut", "text": "The nest comes in last, tied up in a blanket. Everybody takes a step back, so now there's room.", "from": "new"}
+{"id": "finds_home.14.v3", "in": "finds_home", "seq": 14, "who": "telling", "when": "o_wasps=left", "text": "You tell Kate about the nest, and the writing on it. You tell her it's still there.", "from": "new"}
+{"id": "finds_home.14.v4", "in": "finds_home", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.15", "in": "finds_home", "seq": 15, "who": "lucy", "when": "done:wasp_cure & wasps_way=smoke", "text": "That's candles. Put it somewhere cold.", "from": "new"}
+{"id": "finds_home.15.v2", "in": "finds_home", "seq": 15, "who": "kate", "when": "done:wasp_cure & wasps_way=cut", "text": "It's all in strips! Nobody's to tread on it!", "from": "new"}
+{"id": "finds_home.15.v3", "in": "finds_home", "seq": 15, "who": "kate", "when": "o_wasps=left", "text": "How could you leave it there? I've got one scrap! That's a whole nest!", "from": "new"}
+{"id": "finds_home.15.v4", "in": "finds_home", "seq": 15, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.16", "in": "finds_home", "seq": 16, "who": "telling", "when": "clerk_is=home", "text": "Then they see who's being led in by the hand, and it goes quiet. She's still got the stamp with her. She stops where the people stop, and stands there, very straight.", "from": "new"}
+{"id": "finds_home.16.v2", "in": "finds_home", "seq": 16, "who": "telling", "when": "o_clerk=desk", "text": "You tell them all about the woman at her desk, and that you left her there with some bread.", "from": "new"}
+{"id": "finds_home.16.v3", "in": "finds_home", "seq": 16, "who": "telling", "when": "o_clerk=left", "text": "You tell them all about the woman at her desk. Nobody said to bring her, so she's still there.", "from": "new"}
+{"id": "finds_home.16.v4", "in": "finds_home", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.17", "in": "finds_home", "seq": 17, "who": "ivo", "when": "clerk_is=home", "text": "Who's that?", "from": "new"}
+{"id": "finds_home.17.v2", "in": "finds_home", "seq": 17, "who": "ivo", "when": "o_clerk=desk | o_clerk=left", "text": "Doesn't she stop for supper?", "from": "new"}
+{"id": "finds_home.17.v3", "in": "finds_home", "seq": 17, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.18", "in": "finds_home", "seq": 18, "who": "lucy", "when": "clerk_is=home & o_clerk=home", "text": "She's come a long way, and she'll want to sit down.", "from": "new"}
+{"id": "finds_home.18.v2", "in": "finds_home", "seq": 18, "who": "lucy", "when": "clerk_is=home", "text": "Never mind who. Don't leave her standing there.", "from": "new"}
+{"id": "finds_home.18.v3", "in": "finds_home", "seq": 18, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.19", "in": "finds_home", "seq": 19, "who": "telling", "when": "clerk_is=home & oliver_is=town", "text": "Oliver turns a tub over for her and wipes the bottom of it with his sleeve. She sits down on it.", "from": "new"}
+{"id": "finds_home.19.v2", "in": "finds_home", "seq": 19, "who": "telling", "when": "clerk_is=home", "text": "Somebody turns a tub over for her. She sits down on it.", "from": "new"}
+{"id": "finds_home.19.v3", "in": "finds_home", "seq": 19, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "finds_home.20", "in": "finds_home", "seq": 20, "who": "oliver", "when": "clerk_is=home & oliver_is=town", "text": "It's only for tonight. I'll make her a stool.", "from": "new"}
+{"id": "finds_home.20.v2", "in": "finds_home", "seq": 20, "who": "lucy", "when": "clerk_is=home", "text": "That'll do for now. Get that gate shut behind them, it's freezing.", "from": "new"}
+{"id": "finds_home.20.v3", "in": "finds_home", "seq": 20, "who": "lucy", "when": "always", "text": "Get in, all of you, and get that gate shut. You can tell it with your boots off.", "from": "new"}
+{"id": "told_city.1", "in": "told_city", "seq": 1, "who": "telling", "when": "always", "text": "They're back. They've got their boots off and their feet up on the benches by the gate, and half the town's asking them things. They're answering all of it at once.", "from": "new"}
+{"id": "told_city.2", "in": "told_city", "seq": 2, "who": "lewis", "when": "first_lead=lewis", "text": "There's a window for everybody in this town, and then another street of them.", "from": "new"}
+{"id": "told_city.2.v2", "in": "told_city", "seq": 2, "who": "hugh", "when": "first_lead=hugh", "text": "It's all windows. Right up to the top. You can't hear yourself over there for the bells.", "from": "new"}
+{"id": "told_city.2.v3", "in": "told_city", "seq": 2, "who": "vincent", "when": "first_lead=vincent", "text": "Windows, all the way up, and it's old glass, and hardly a pane of it gone!", "from": "new"}
+{"id": "told_city.2.v4", "in": "told_city", "seq": 2, "who": "giles", "when": "first_lead=giles", "text": "We were across by noon. The first thing is the windows. They go up to the top, and some of them are open.", "from": "new"}
+{"id": "told_city.2.v5", "in": "told_city", "seq": 2, "who": "prudence", "when": "first_lead=prudence", "text": "It's nearly all windows. Four of them on the near side are open. I'm certain of the four.", "from": "new"}
+{"id": "told_city.2.v6", "in": "told_city", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.3", "in": "told_city", "seq": 3, "who": "davy", "when": "davy_is=town", "text": "Who's ringing the bells?", "from": "new"}
+{"id": "told_city.3.v2", "in": "told_city", "seq": 3, "who": "ivo", "when": "always", "text": "Who's ringing the bells?", "from": "new"}
+{"id": "told_city.4", "in": "told_city", "seq": 4, "who": "lewis", "when": "first_second=lewis", "text": "Nobody. The ropes come right down into the street, and there's nobody on the ends of them.", "from": "new"}
+{"id": "told_city.4.v2", "in": "told_city", "seq": 4, "who": "hugh", "when": "first_second=hugh", "text": "Nobody is. You can see the ropes. Sorry, I know how that sounds.", "from": "new"}
+{"id": "told_city.4.v3", "in": "told_city", "seq": 4, "who": "vincent", "when": "first_second=vincent", "text": "Nobody at all. They swing by themselves, up there in the steam, with the sun on them.", "from": "new"}
+{"id": "told_city.4.v4", "in": "told_city", "seq": 4, "who": "giles", "when": "first_second=giles", "text": "Nobody. There are two ropes down to the street. We watched them both, and nobody came.", "from": "new"}
+{"id": "told_city.4.v5", "in": "told_city", "seq": 4, "who": "john", "when": "first_second=john", "text": "Nobody. I looked under the ropes for tracks, and there weren't any but ours.", "from": "new"}
+{"id": "told_city.4.v6", "in": "told_city", "seq": 4, "who": "prudence", "when": "first_second=prudence", "text": "Nobody. We could see both ends of both ropes.", "from": "new"}
+{"id": "told_city.4.v7", "in": "told_city", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.5", "in": "told_city", "seq": 5, "who": "lewis", "when": "first_lead=lewis", "text": "And there's steam all up the sides of the towers. And then there's a square, with fountains.", "from": "new"}
+{"id": "told_city.5.v2", "in": "told_city", "seq": 5, "who": "hugh", "when": "first_lead=hugh", "text": "There's steam all up the walls as well. Then you come to a square, and it's got fountains in it.", "from": "new"}
+{"id": "told_city.5.v3", "in": "told_city", "seq": 5, "who": "vincent", "when": "first_lead=vincent", "text": "And steam going up the walls, with the light in it! And after that there's a square, with fountains.", "from": "new"}
+{"id": "told_city.5.v4", "in": "told_city", "seq": 5, "who": "giles", "when": "first_lead=giles", "text": "There's steam up the walls, and no frost where it's been. After that we came to a square. Four fountains.", "from": "new"}
+{"id": "told_city.5.v5", "in": "told_city", "seq": 5, "who": "prudence", "when": "first_lead=prudence", "text": "There's steam as well, up the walls. Then there's the square. It has four fountains.", "from": "new"}
+{"id": "told_city.5.v6", "in": "told_city", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.6", "in": "told_city", "seq": 6, "who": "kate", "when": "o_read=roads", "text": "Were they where it said?", "from": "new"}
+{"id": "told_city.6.v2", "in": "told_city", "seq": 6, "who": "kate", "when": "o_read=left", "text": "Was that sheet the right way up?", "from": "new"}
+{"id": "told_city.6.v3", "in": "told_city", "seq": 6, "who": "ivo", "when": "always", "text": "Did you get wet?", "from": "new"}
+{"id": "told_city.7", "in": "told_city", "seq": 7, "who": "lewis", "when": "first_second=lewis & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v2", "in": "told_city", "seq": 7, "who": "hugh", "when": "first_second=hugh & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v3", "in": "told_city", "seq": 7, "who": "vincent", "when": "first_second=vincent & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v4", "in": "told_city", "seq": 7, "who": "giles", "when": "first_second=giles & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v5", "in": "told_city", "seq": 7, "who": "john", "when": "first_second=john & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v6", "in": "told_city", "seq": 7, "who": "prudence", "when": "first_second=prudence & o_read=roads", "text": "One at each corner. It was all just where your sheet had it.", "from": "new"}
+{"id": "told_city.7.v7", "in": "told_city", "seq": 7, "who": "lewis", "when": "first_second=lewis & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v8", "in": "told_city", "seq": 7, "who": "hugh", "when": "first_second=hugh & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v9", "in": "told_city", "seq": 7, "who": "vincent", "when": "first_second=vincent & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v10", "in": "told_city", "seq": 7, "who": "giles", "when": "first_second=giles & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v11", "in": "told_city", "seq": 7, "who": "john", "when": "first_second=john & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v12", "in": "told_city", "seq": 7, "who": "prudence", "when": "first_second=prudence & o_read=left", "text": "No. We found it when we'd turned it round.", "from": "new"}
+{"id": "told_city.7.v13", "in": "told_city", "seq": 7, "who": "lewis", "when": "first_second=lewis", "text": "They're dry. I'd walked all that way for a fountain.", "from": "new"}
+{"id": "told_city.7.v14", "in": "told_city", "seq": 7, "who": "hugh", "when": "first_second=hugh", "text": "They're dry. And we got lost first.", "from": "new"}
+{"id": "told_city.7.v15", "in": "told_city", "seq": 7, "who": "vincent", "when": "first_second=vincent", "text": "They're dry, every one. And we were past noon finding them.", "from": "new"}
+{"id": "told_city.7.v16", "in": "told_city", "seq": 7, "who": "giles", "when": "first_second=giles", "text": "They were dry. It took until past noon to find them.", "from": "new"}
+{"id": "told_city.7.v17", "in": "told_city", "seq": 7, "who": "john", "when": "first_second=john", "text": "They're dry. We went down one street twice before we found them.", "from": "new"}
+{"id": "told_city.7.v18", "in": "told_city", "seq": 7, "who": "prudence", "when": "first_second=prudence", "text": "They're dry, and we only found them after we'd been down the same street twice.", "from": "new"}
+{"id": "told_city.7.v19", "in": "told_city", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.8", "in": "told_city", "seq": 8, "who": "lewis", "when": "first_lead=lewis", "text": "There was a cat up on a ledge. It had the bread off us and never moved.", "from": "new"}
+{"id": "told_city.8.v2", "in": "told_city", "seq": 8, "who": "hugh", "when": "first_lead=hugh", "text": "And there was a cat! It had our bread. Nobody saw it get down.", "from": "new"}
+{"id": "told_city.8.v3", "in": "told_city", "seq": 8, "who": "vincent", "when": "first_lead=vincent", "text": "There was a cat, in the one patch of sun. We left it some bread, and the bread went.", "from": "new"}
+{"id": "told_city.8.v4", "in": "told_city", "seq": 8, "who": "giles", "when": "first_lead=giles", "text": "There was a cat on a ledge. We left bread on the fountain. I looked away, I looked back, and the bread was gone.", "from": "new"}
+{"id": "told_city.8.v5", "in": "told_city", "seq": 8, "who": "prudence", "when": "first_lead=prudence", "text": "There was a cat. We gave it bread, and it ate it. I can't tell you when, I was looking at it the whole time.", "from": "new"}
+{"id": "told_city.8.v6", "in": "told_city", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.9", "in": "told_city", "seq": 9, "who": "ivo", "when": "always", "text": "What's it called?", "from": "new"}
+{"id": "told_city.10", "in": "told_city", "seq": 10, "who": "lewis", "when": "first_second=lewis", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v2", "in": "told_city", "seq": 10, "who": "hugh", "when": "first_second=hugh", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v3", "in": "told_city", "seq": 10, "who": "vincent", "when": "first_second=vincent", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v4", "in": "told_city", "seq": 10, "who": "giles", "when": "first_second=giles", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v5", "in": "told_city", "seq": 10, "who": "john", "when": "first_second=john", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v6", "in": "told_city", "seq": 10, "who": "prudence", "when": "first_second=prudence", "text": "It didn't say.", "from": "new"}
+{"id": "told_city.10.v7", "in": "told_city", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.11", "in": "told_city", "seq": 11, "who": "lewis", "when": "first_lead=lewis", "text": "Then there's an office with two desks, shoved up against opposite walls, and the only window's been nailed shut.", "from": "new"}
+{"id": "told_city.11.v2", "in": "told_city", "seq": 11, "who": "hugh", "when": "first_lead=hugh", "text": "And there's an office with two desks in it, as far apart as they'll go. Somebody's nailed the window shut.", "from": "new"}
+{"id": "told_city.11.v3", "in": "told_city", "seq": 11, "who": "vincent", "when": "first_lead=vincent", "text": "And an office! Two desks, one against each wall, and a good south window between them, nailed shut!", "from": "new"}
+{"id": "told_city.11.v4", "in": "told_city", "seq": 11, "who": "giles", "when": "first_lead=giles", "text": "Next there was an office. Two desks, one on each wall, as far off from each other as they could get. One window, nailed shut.", "from": "new"}
+{"id": "told_city.11.v5", "in": "told_city", "seq": 11, "who": "prudence", "when": "first_lead=prudence", "text": "Then there's the road office. It has two desks, pushed against opposite walls, and one window, and that's nailed shut.", "from": "new"}
+{"id": "told_city.11.v6", "in": "told_city", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.12", "in": "told_city", "seq": 12, "who": "kate", "when": "seen:clerks", "text": "That's them! That's my two clerks! Which of them nailed it?", "from": "new"}
+{"id": "told_city.12.v2", "in": "told_city", "seq": 12, "who": "kate", "when": "always", "text": "Why did they nail it shut?", "from": "new"}
+{"id": "told_city.13", "in": "told_city", "seq": 13, "who": "lewis", "when": "first_second=lewis", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v2", "in": "told_city", "seq": 13, "who": "hugh", "when": "first_second=hugh", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v3", "in": "told_city", "seq": 13, "who": "vincent", "when": "first_second=vincent", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v4", "in": "told_city", "seq": 13, "who": "giles", "when": "first_second=giles", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v5", "in": "told_city", "seq": 13, "who": "john", "when": "first_second=john", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v6", "in": "told_city", "seq": 13, "who": "prudence", "when": "first_second=prudence", "text": "They weren't there to ask.", "from": "new"}
+{"id": "told_city.13.v7", "in": "told_city", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.14", "in": "told_city", "seq": 14, "who": "lewis", "when": "first_second=lewis", "text": "There's a woman in the office across the way from there. She's stamping paper with nothing on it. I said good morning, and she never looked up.", "from": "new"}
+{"id": "told_city.14.v2", "in": "told_city", "seq": 14, "who": "hugh", "when": "first_second=hugh", "text": "There's a woman, across from there. She stamps paper, and there's nothing on it. I said hello to her. I said it a few times.", "from": "new"}
+{"id": "told_city.14.v3", "in": "told_city", "seq": 14, "who": "vincent", "when": "first_second=vincent", "text": "Across the way there's a woman sitting at a desk, with the light behind her. She's stamping paper with nothing on it, sheet after sheet. I wished her good day, and she didn't look up.", "from": "new"}
+{"id": "told_city.14.v4", "in": "told_city", "seq": 14, "who": "giles", "when": "first_second=giles", "text": "At noon we crossed the street, because we could hear stamping. There was a woman at a desk, and the paper was blank. I said good day to her. She didn't turn her head.", "from": "new"}
+{"id": "told_city.14.v5", "in": "told_city", "seq": 14, "who": "john", "when": "first_second=john", "text": "There's a woman across the street from that. She's got a stamp, and she's stamping paper with nothing on it. I told her my name, and she didn't look up.", "from": "new"}
+{"id": "told_city.14.v6", "in": "told_city", "seq": 14, "who": "prudence", "when": "first_second=prudence", "text": "There's a woman in the office across the street. She stamps paper, and there's nothing on any of it. I said good morning. She didn't say it back.", "from": "new"}
+{"id": "told_city.14.v7", "in": "told_city", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.15", "in": "told_city", "seq": 15, "who": "telling", "when": "always", "text": "The people nearest stop talking, to listen to that.", "from": "new"}
+{"id": "told_city.16", "in": "told_city", "seq": 16, "who": "lewis", "when": "first_lead=lewis", "text": "There's no fire in there and the floor's warm. The whole street's warm, and that's what keeps her alive. She'll eat what you give her, but she doesn't need it. I'd say it's the street that's feeding on her.", "from": "new"}
+{"id": "told_city.16.v2", "in": "told_city", "seq": 16, "who": "hugh", "when": "first_lead=hugh", "text": "It's warm in there, and nobody's lit anything. It's warm like that all along the street. I think that's what she lives on, not the bread. And I think the street lives on her.", "from": "new"}
+{"id": "told_city.16.v3", "in": "told_city", "seq": 16, "who": "vincent", "when": "first_lead=vincent", "text": "There's no fire and no lamp in there, and it's as warm as a kitchen. She can't have been fed in years, so it must be the warm street that keeps her alive. And it's her the street feeds on, I think. There's nothing else in there.", "from": "new"}
+{"id": "told_city.16.v4", "in": "told_city", "seq": 16, "who": "giles", "when": "first_lead=giles", "text": "Nobody had walked across that floor before us, so nobody's been bringing her food. The street's warm, and that keeps her alive. If you want to know what I think, it takes what she knows, and that's how it stays warm.", "from": "new"}
+{"id": "told_city.16.v5", "in": "told_city", "seq": 16, "who": "prudence", "when": "first_lead=prudence", "text": "Nobody's fed her, because of the dust. The floor's warm, I've had my hand on it. So I'm nearly certain it's the street that keeps her alive, and that it feeds on her to do it.", "from": "new"}
+{"id": "told_city.16.v6", "in": "told_city", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.17", "in": "told_city", "seq": 17, "who": "lewis", "when": "first_second=lewis", "text": "She ate the bread I gave her, though. All of it.", "from": "new"}
+{"id": "told_city.17.v2", "in": "told_city", "seq": 17, "who": "hugh", "when": "first_second=hugh", "text": "She had some of my bread. She didn't look at it.", "from": "new"}
+{"id": "told_city.17.v3", "in": "told_city", "seq": 17, "who": "vincent", "when": "first_second=vincent", "text": "She ate the bread I put down, and never took her eyes off the paper.", "from": "new"}
+{"id": "told_city.17.v4", "in": "told_city", "seq": 17, "who": "giles", "when": "first_second=giles", "text": "I put bread down by her hand. She ate it, and went on stamping.", "from": "new"}
+{"id": "told_city.17.v5", "in": "told_city", "seq": 17, "who": "john", "when": "first_second=john", "text": "I gave her some bread, and she ate it with one hand and stamped with the other.", "from": "new"}
+{"id": "told_city.17.v6", "in": "told_city", "seq": 17, "who": "prudence", "when": "first_second=prudence", "text": "She did eat my bread. She stamped my cuff as well.", "from": "new"}
+{"id": "told_city.17.v7", "in": "told_city", "seq": 17, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.18", "in": "told_city", "seq": 18, "who": "lewis", "when": "first_lead=lewis", "text": "And next door to her there's a wasps' nest as big as that cart, made out of paper. It's hanging in the door of a room full of shelves.", "from": "new"}
+{"id": "told_city.18.v2", "in": "told_city", "seq": 18, "who": "hugh", "when": "first_lead=hugh", "text": "Next door to her there's a wasps' nest as big as a cart. It's in the door of a room full of shelves.", "from": "new"}
+{"id": "told_city.18.v3", "in": "told_city", "seq": 18, "who": "vincent", "when": "first_lead=vincent", "text": "And the nest! Next door to her, as big as a cart, all paper, so thin you can see the light through it. It's in the door of a room full of shelves.", "from": "new"}
+{"id": "told_city.18.v4", "in": "told_city", "seq": 18, "who": "giles", "when": "first_lead=giles", "text": "In the next doorway there was a wasps' nest, as big as a cart. It's made of paper. Behind it there's a room full of shelves.", "from": "new"}
+{"id": "told_city.18.v5", "in": "told_city", "seq": 18, "who": "prudence", "when": "first_lead=prudence", "text": "Next to her there's a wasps' nest the size of a cart, made of paper with writing on. Behind it there's a room full of shelves, and I'd like to see what's on them.", "from": "new"}
+{"id": "told_city.18.v6", "in": "told_city", "seq": 18, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.19", "in": "told_city", "seq": 19, "who": "telling", "when": "o_read=names", "text": "There's a list as well, off the back of the road office door. Kate's had it since they came in. She's got as far as Myddleton, Tayler and Robson, out loud.", "from": "new"}
+{"id": "told_city.19.v2", "in": "told_city", "seq": 19, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.20", "in": "told_city", "seq": 20, "who": "kate", "when": "o_read=names", "text": "It's got the number of everybody's desk! But it goes from eleven to thirteen, and that's hers, isn't it? They said hers was twelve!", "from": "new"}
+{"id": "told_city.20.v2", "in": "told_city", "seq": 20, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.21", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=lewis", "text": "There was another clerk, at the top of a stair, who hit Lewis with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told him to stay off his feet.", "from": "new"}
+{"id": "told_city.21.v2", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=hugh", "text": "There was another clerk, at the top of a stair, who hit Hugh with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told him to stay off his feet.", "from": "new"}
+{"id": "told_city.21.v3", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=vincent", "text": "There was another clerk, at the top of a stair, who hit Vincent with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told him to stay off his feet.", "from": "new"}
+{"id": "told_city.21.v4", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=giles", "text": "There was another clerk, at the top of a stair, who hit Giles with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told him to stay off his feet.", "from": "new"}
+{"id": "told_city.21.v5", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=john", "text": "There was another clerk, at the top of a stair, who hit John with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told him to stay off his feet.", "from": "new"}
+{"id": "told_city.21.v6", "in": "told_city", "seq": 21, "who": "telling", "when": "walk_hurt=prudence", "text": "There was another clerk, at the top of a stair, who hit Prudence with an iron ruler for trying to go past. Catherine's got a wet cloth on the place, and she's told her to stay off her feet.", "from": "new"}
+{"id": "told_city.21.v7", "in": "told_city", "seq": 21, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "told_city.22", "in": "told_city", "seq": 22, "who": "telling", "when": "o_haul=archivist", "text": "Nobody's untied the bundles yet. They're full of old paper. There's a wooden boat on top, the size of your hand, and Ivo's found it.", "from": "new"}
+{"id": "told_city.22.v2", "in": "told_city", "seq": 22, "who": "telling", "when": "o_haul=salvager", "text": "Nobody's untied the sacks yet. One of them's got a brass wheel sticking out of it, and another's got a wooden boat on top, the size of your hand. Ivo's found the boat.", "from": "new"}
+{"id": "told_city.22.v3", "in": "told_city", "seq": 22, "who": "telling", "when": "o_haul=melter", "text": "Nobody's untied the sacks yet, and they clink. There's a wooden boat on top of one, the size of your hand, and Ivo's found it.", "from": "new"}
+{"id": "told_city.22.v4", "in": "told_city", "seq": 22, "who": "telling", "when": "always", "text": "Nobody's untied the sacks yet. There's a bit of everything in them, and a wooden boat on top, the size of your hand. Ivo's found the boat.", "from": "new"}
+{"id": "told_city.23", "in": "told_city", "seq": 23, "who": "lewis", "when": "first_lead=lewis", "text": "We left them both as they were, the woman and the nest. What do you want done?", "from": "new"}
+{"id": "told_city.23.v2", "in": "told_city", "seq": 23, "who": "hugh", "when": "first_lead=hugh", "text": "We didn't touch either of them. The woman, I mean, and the nest. We thought you'd want to say.", "from": "new"}
+{"id": "told_city.23.v3", "in": "told_city", "seq": 23, "who": "vincent", "when": "first_lead=vincent", "text": "We've left the woman where she was, and the nest too. What would you like done about them?", "from": "new"}
+{"id": "told_city.23.v4", "in": "told_city", "seq": 23, "who": "giles", "when": "first_lead=giles", "text": "We left the woman at her desk, and the nest in the doorway. That's for you to say, so we came home and asked.", "from": "new"}
+{"id": "told_city.23.v5", "in": "told_city", "seq": 23, "who": "prudence", "when": "first_lead=prudence", "text": "We weren't told what to do about the woman, or the nest, so we did nothing about either. What should we have done?", "from": "new"}
+{"id": "told_city.23.v6", "in": "told_city", "seq": 23, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "odd_word.1", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=lewis", "text": "There's next to nothing for supper. Everybody's gone to sit round Lewis's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v2", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=hugh", "text": "There's next to nothing for supper. Everybody's gone to sit round Hugh's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v3", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=vincent", "text": "There's next to nothing for supper. Everybody's gone to sit round Vincent's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v4", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=giles", "text": "There's next to nothing for supper. Everybody's gone to sit round Giles's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v5", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=john", "text": "There's next to nothing for supper. Everybody's gone to sit round John's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v6", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal & walk_hurt=prudence", "text": "There's next to nothing for supper. Everybody's gone to sit round Prudence's bed with it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v7", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=lewis", "text": "Lewis has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v8", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=hugh", "text": "Hugh has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v9", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=vincent", "text": "Vincent has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v10", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=giles", "text": "Giles has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v11", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=john", "text": "John has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v12", "in": "odd_word", "seq": 1, "who": "telling", "when": "walk_hurt=prudence", "text": "Prudence has been put to bed where it's warm, and everybody's brought their supper over to sit round it. There's enough for two bowls each.", "from": "new"}
+{"id": "odd_word.1.v13", "in": "odd_word", "seq": 1, "who": "telling", "when": "no_meal", "text": "There's next to nothing for supper. Everybody sits round it anyway, to hear about the city.", "from": "new"}
+{"id": "odd_word.1.v14", "in": "odd_word", "seq": 1, "who": "telling", "when": "always", "text": "It's a good supper tonight, with enough for two bowls each, and nobody's in a hurry to get up from it.", "from": "new"}
+{"id": "odd_word.2", "in": "odd_word", "seq": 2, "who": "ivo", "when": "always", "text": "Did the cat have a tail?", "from": "new"}
+{"id": "odd_word.3", "in": "odd_word", "seq": 3, "who": "lewis", "when": "near_clerk=lewis", "text": "It did. Both ends of a cat, all there.", "from": "new"}
+{"id": "odd_word.3.v2", "in": "odd_word", "seq": 3, "who": "hugh", "when": "near_clerk=hugh", "text": "Yes. It had it wrapped round its feet.", "from": "new"}
+{"id": "odd_word.3.v3", "in": "odd_word", "seq": 3, "who": "vincent", "when": "near_clerk=vincent", "text": "A long one. It had it round its feet, out of the sun.", "from": "new"}
+{"id": "odd_word.3.v4", "in": "odd_word", "seq": 3, "who": "giles", "when": "near_clerk=giles", "text": "It had a tail. It kept it round its feet.", "from": "new"}
+{"id": "odd_word.3.v5", "in": "odd_word", "seq": 3, "who": "john", "when": "near_clerk=john", "text": "Yes, a long one, with a kink in it.", "from": "new"}
+{"id": "odd_word.3.v6", "in": "odd_word", "seq": 3, "who": "prudence", "when": "near_clerk=prudence", "text": "It had one tail, and it was sitting on it.", "from": "new"}
+{"id": "odd_word.3.v7", "in": "odd_word", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "odd_word.4", "in": "odd_word", "seq": 4, "who": "kate", "when": "always", "text": "How many windows were there? Did anybody count them?", "from": "new"}
+{"id": "odd_word.5", "in": "odd_word", "seq": 5, "who": "lewis", "when": "near_clerk=lewis", "text": "I got to sixty up one side. Then we stopped to eat. Has anybody got a", "from": "new"}
+{"id": "odd_word.5.v2", "in": "odd_word", "seq": 5, "who": "hugh", "when": "near_clerk=hugh", "text": "Sixty, up the one side. I lost my place after that. Sorry, can I have a", "from": "new"}
+{"id": "odd_word.5.v3", "in": "odd_word", "seq": 5, "who": "vincent", "when": "near_clerk=vincent", "text": "Sixty, on the side with the sun on it. After that I was only looking. Would somebody pass me a", "from": "new"}
+{"id": "odd_word.5.v4", "in": "odd_word", "seq": 5, "who": "giles", "when": "near_clerk=giles", "text": "Sixty on the one side. At that point we turned the corner. I need a", "from": "new"}
+{"id": "odd_word.5.v5", "in": "odd_word", "seq": 5, "who": "john", "when": "near_clerk=john", "text": "Sixty, and that's just up one side. I had to stop and look where I was going. Is there another", "from": "new"}
+{"id": "odd_word.5.v6", "in": "odd_word", "seq": 5, "who": "prudence", "when": "near_clerk=prudence", "text": "Sixty on one side. I'm sure of the sixty. Would you pass me the", "from": "new"}
+{"id": "odd_word.5.v7", "in": "odd_word", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "odd_word.6", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=lewis", "text": "Lewis puts a hand out over the table, and looks at the thing he wants, and laughs, because he can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v2", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=hugh", "text": "Hugh puts a hand out over the table, and looks at the thing he wants, and laughs, because he can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v3", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=vincent", "text": "Vincent puts a hand out over the table, and looks at the thing he wants, and laughs, because he can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v4", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=giles", "text": "Giles puts a hand out over the table, and looks at the thing he wants, and laughs, because he can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v5", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=john", "text": "John puts a hand out over the table, and looks at the thing he wants, and laughs, because he can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v6", "in": "odd_word", "seq": 6, "who": "telling", "when": "near_clerk=prudence", "text": "Prudence puts a hand out over the table, and looks at the thing she wants, and laughs, because she can't think what it's called.", "from": "new"}
+{"id": "odd_word.6.v7", "in": "odd_word", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "odd_word.7", "in": "odd_word", "seq": 7, "who": "ivo", "when": "always", "text": "It's a spoon!", "from": "new"}
+{"id": "odd_word.8", "in": "odd_word", "seq": 8, "who": "lewis", "when": "near_clerk=lewis", "text": "A spoon. Give it here, then.", "from": "new"}
+{"id": "odd_word.8.v2", "in": "odd_word", "seq": 8, "who": "hugh", "when": "near_clerk=hugh", "text": "A spoon! Yes. Thank you.", "from": "new"}
+{"id": "odd_word.8.v3", "in": "odd_word", "seq": 8, "who": "vincent", "when": "near_clerk=vincent", "text": "A spoon, of course it is. Thank you.", "from": "new"}
+{"id": "odd_word.8.v4", "in": "odd_word", "seq": 8, "who": "giles", "when": "near_clerk=giles", "text": "A spoon. That's it.", "from": "new"}
+{"id": "odd_word.8.v5", "in": "odd_word", "seq": 8, "who": "john", "when": "near_clerk=john", "text": "Spoon. Thanks, Ivo.", "from": "new"}
+{"id": "odd_word.8.v6", "in": "odd_word", "seq": 8, "who": "prudence", "when": "near_clerk=prudence", "text": "A spoon. Thank you, that's the one.", "from": "new"}
+{"id": "odd_word.8.v7", "in": "odd_word", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "odd_word.9", "in": "odd_word", "seq": 9, "who": "kate", "when": "always", "text": "So if it's sixty on one side, is it a hundred and twenty, or does the back not have any?", "from": "new"}
+{"id": "odd_word.10", "in": "odd_word", "seq": 10, "who": "mary", "when": "no_meal", "text": "Would you eat what there is while it's hot? You can count the back when you go again.", "from": "new"}
+{"id": "odd_word.10.v2", "in": "odd_word", "seq": 10, "who": "lucy", "when": "always", "text": "You can ask whoever goes over next to walk round the back and see. Pass your bowls up.", "from": "new"}
+{"id": "odd_word.11", "in": "odd_word", "seq": 11, "who": "telling", "when": "no_meal", "text": "Nobody asks if there's any more. They go on talking about windows until the fire's low.", "from": "new"}
+{"id": "odd_word.11.v2", "in": "odd_word", "seq": 11, "who": "telling", "when": "always", "text": "The bowls go up to the pot and come back again, and people go on talking about windows until the fire's low.", "from": "new"}
+{"id": "goal_city", "in": "goal", "seq": 1, "who": "telling", "when": "no_meal", "text": "The pot's empty. Get food in before anything else.", "from": "new"}
+{"id": "goal_city.v2", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=hurt", "text": "You're off your feet. The others can keep working while you rest.", "from": "new"}
+{"id": "goal_city.v3", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_way_out", "text": "Say how the party should get out.", "from": "new"}
+{"id": "goal_city.v4", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=road & party:street_walk>=1", "text": "Get everybody home.", "from": "new"}
+{"id": "goal_city.v5", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=road & open:o_clerk", "text": "Say what should be done about the clerk at her desk.", "from": "new"}
+{"id": "goal_city.v6", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=road & open:o_wasps", "text": "Say what should be done about the wasps' nest.", "from": "new"}
+{"id": "goal_city.v7", "in": "goal", "seq": 1, "who": "telling", "when": "player_is=road", "text": "See what's in the city, and carry some of it home.", "from": "new"}
+{"id": "goal_city.v8", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_relay", "text": "Say who should look after the causeway.", "from": "new"}
+{"id": "goal_city.v9", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_clerk", "text": "Say what should be done about the clerk at her desk.", "from": "new"}
+{"id": "goal_city.v10", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_wasps", "text": "Say what should be done about the wasps' nest.", "from": "new"}
+{"id": "goal_city.v11", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_hugh", "text": "Say whether to ask Hugh what's the matter.", "from": "new"}
+{"id": "goal_city.v12", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_pile", "text": "Say what should be done about the stone pile.", "from": "new"}
+{"id": "goal_city.v13", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_mark", "text": "Say what Lucy should cut on the board.", "from": "new"}
+{"id": "goal_city.v14", "in": "goal", "seq": 1, "who": "telling", "when": "party:city_walk>=1 & !done:city_day", "text": "Keep everybody fed until the walkers are home.", "from": "new"}
+{"id": "goal_city.v15", "in": "goal", "seq": 1, "who": "telling", "when": "party:street_walk>=1 & !done:street_back", "text": "Keep everybody fed until the walkers are home.", "from": "new"}
+{"id": "goal_city.v16", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:board_up", "text": "Keep everybody fed. The causeway's finished, and somebody could walk to the city.", "from": "new"}
+{"id": "goal_city.v17", "in": "goal", "seq": 1, "who": "telling", "when": "party:city_walk<1", "text": "Walk to the city", "from": "path"}
+{"id": "goal_city.v18", "in": "goal", "seq": 1, "who": "telling", "when": "done:city_day & !seen:odd_word", "text": "Come and hear about the city.", "from": "new"}
+{"id": "goal_city.v19", "in": "goal", "seq": 1, "who": "telling", "when": "party:street_walk<1", "text": "Walk to the city again, and go further in.", "from": "new"}
+{"id": "goal_city.v20", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep everybody fed.", "from": "new"}
+{"id": "screen.iv1.sink", "in": "screen", "seq": 60101, "who": "telling", "when": "relay_way & sinking>=1", "text": "The crew on the causeway takes {s} stone an hour from the quarry now, by day and by night. It stops when the stones stop sinking.", "from": "new", "fills": {"s": {"from": "r_sink, times sinking", "example": "twenty"}}}
+{"id": "screen.iv1.sink.v2", "in": "screen", "seq": 60101, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
