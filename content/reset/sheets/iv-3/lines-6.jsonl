@@ -69,6 +69,7 @@
 {"id": "which_way.7", "in": "which_way", "seq": 7, "who": "telling", "when": "broken_n>=2 & ward_is=broken", "text": "Everybody by the fire stands up for it. There's no burning to go with them, and afterwards the bedesman puts his boot back on.", "from": "new"}
 {"id": "which_way.7.2", "in": "which_way", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "snares.1", "in": "snares", "seq": 1, "who": "telling", "when": "always", "text": "It's late. There's a lamp out at the snare runs, and it's going along them from stake to stake, stopping at every one.", "from": "new"}
+{"id": "snares.2.2", "in": "snares", "seq": 2, "who": "telling", "when": "teller_by=bridget", "text": "You walk out there. It's Bridget. She does the snares every morning, once she's sat with Sorrel, and she's doing them now.", "from": "new"}
 {"id": "snares.2", "in": "snares", "seq": 2, "who": "telling", "when": "always", "text": "You walk out there. It's Bridget. She does the snares at first light every day, and she's doing them now.", "from": "new"}
 {"id": "snares.3", "in": "snares", "seq": 3, "who": "bridget", "when": "always", "text": "Hold that.", "from": "new"}
 {"id": "snares.4", "in": "snares", "seq": 4, "who": "telling", "when": "always", "text": "She gives you the lamp. She feels round the loop with both hands, pulls the knot tight, and goes on to the next stake.", "from": "new"}
@@ -77,8 +78,10 @@
 {"id": "entry_night.1.2", "in": "entry_night", "seq": 1, "who": "telling", "when": "seen:entry_quiet", "text": "It's supper time. There isn't a gap on Kate's page any more. She's copied the whole entry into it, and she's just read it out to everybody.", "from": "new"}
 {"id": "entry_night.1.3", "in": "entry_night", "seq": 1, "who": "telling", "when": "always", "text": "It's supper time. Kate's copied the whole entry into the chronicle, and she's just read it out to everybody.", "from": "new"}
 {"id": "entry_night.2", "in": "entry_night", "seq": 2, "who": "john", "when": "john_is=town", "text": "We've always said you were kept. I never knew there was a form for it.", "from": "new"}
+{"id": "entry_night.2.3", "in": "entry_night", "seq": 2, "who": "lucy", "when": "lucy_told", "text": "I've known since you told me. It's different, hearing it read out.", "from": "new"}
 {"id": "entry_night.2.2", "in": "entry_night", "seq": 2, "who": "lucy", "when": "always", "text": "I've always said you were kept. I never knew there was a form for it.", "from": "new"}
 {"id": "entry_night.3", "in": "entry_night", "seq": 3, "who": "john", "when": "john_is=town", "text": "And nobody made you do it?", "from": "new"}
+{"id": "entry_night.3.3", "in": "entry_night", "seq": 3, "who": "lucy", "when": "lucy_told", "text": "Tell them what you told me. Who made you do it?", "from": "new"}
 {"id": "entry_night.3.2", "in": "entry_night", "seq": 3, "who": "lucy", "when": "always", "text": "And nobody made you do it?", "from": "new"}
 {"id": "entry_night.4", "in": "entry_night", "seq": 4, "who": "telling", "when": "always", "text": "You say the form says you offered.", "from": "new"}
 {"id": "entry_night.5", "in": "entry_night", "seq": 5, "who": "telling", "when": "ulric_is=town & thompson_is=town", "text": "Ulric's been sitting next to Thompson. He gets up, and carries his bowl all the way down to the far end of the table.", "from": "new"}
@@ -108,12 +111,14 @@
 {"id": "entry_night.13.2", "in": "entry_night", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "entry_night.14", "in": "entry_night", "seq": 14, "who": "telling", "when": "thompson_is=town", "text": "Thompson gets up and goes out to see to it.", "from": "new"}
 {"id": "entry_night.14.2", "in": "entry_night", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "entry_night.15", "in": "entry_night", "seq": 15, "who": "telling", "when": "thompson_is=town", "text": "Your name isn't at the top of the board any more. Lucy reads out the next two jobs, and she isn't looking at you.", "from": "new"}
-{"id": "entry_night.15.2", "in": "entry_night", "seq": 15, "who": "telling", "when": "always", "text": "Lucy goes over to the board. Your name isn't at the top of it any more. She reads out the next two jobs, and she isn't looking at you.", "from": "new"}
+{"id": "entry_night.15.3", "in": "entry_night", "seq": 15, "who": "telling", "when": "seen:entry_quiet & lucy_told & thompson_is=town", "text": "Your name's still off the top of the board. Lucy reads out the next two jobs, and she isn't looking at you.", "from": "new", "sets": {"city_first": false}}
+{"id": "entry_night.15.4", "in": "entry_night", "seq": 15, "who": "telling", "when": "seen:entry_quiet & lucy_told", "text": "Lucy goes over to the board. Your name's still off the top of it. She reads out the next two jobs, and she isn't looking at you.", "from": "new", "sets": {"city_first": false}}
+{"id": "entry_night.15", "in": "entry_night", "seq": 15, "who": "telling", "when": "thompson_is=town", "text": "Your name isn't at the top of the board any more. Lucy reads out the next two jobs, and she isn't looking at you.", "from": "new", "sets": {"city_first": false}}
+{"id": "entry_night.15.2", "in": "entry_night", "seq": 15, "who": "telling", "when": "always", "text": "Lucy goes over to the board. Your name isn't at the top of it any more. She reads out the next two jobs, and she isn't looking at you.", "from": "new", "sets": {"city_first": false}}
 {"id": "entry_night.16", "in": "entry_night", "seq": 16, "who": "lucy", "when": "always", "text": "There's the far ditch to clear, and there's wet wood to bring in. Who's doing those?", "from": "new"}
 {"id": "entry_night.17", "in": "entry_night", "seq": 17, "who": "telling", "when": "ulric_is=town", "text": "Four hands go up. One of them's Ulric's.", "from": "new"}
 {"id": "entry_night.17.2", "in": "entry_night", "seq": 17, "who": "telling", "when": "always", "text": "Four hands go up.", "from": "new"}
-{"id": "entry_quiet.1", "in": "entry_quiet", "seq": 1, "who": "telling", "when": "entry_is=lucy", "text": "Lucy's at the board this evening with a wet cloth. She rubs your name off the top of it, and picks up her chalk.", "from": "new"}
+{"id": "entry_quiet.1", "in": "entry_quiet", "seq": 1, "who": "telling", "when": "entry_is=lucy", "text": "Lucy's at the board this evening with a wet cloth. She rubs your name off the top of it, and picks up her chalk.", "from": "new", "sets": {"city_first": false}}
 {"id": "entry_quiet.1.2", "in": "entry_quiet", "seq": 1, "who": "telling", "when": "city_first", "text": "Your name's still at the top of Lucy's board this evening, next to the worst of tomorrow's jobs. Kate has the chronicle open in front of her, and there's an empty space halfway down the page.", "from": "new"}
 {"id": "entry_quiet.1.3", "in": "entry_quiet", "seq": 1, "who": "telling", "when": "always", "text": "Kate has the chronicle open in front of her this evening. There's an empty space halfway down the page, and Lucy's looking at it.", "from": "new"}
 {"id": "entry_quiet.2", "in": "entry_quiet", "seq": 2, "who": "lucy", "when": "entry_is=lucy", "text": "I want two people to watch the drying racks tonight, from midnight until it's light.", "from": "new"}
@@ -130,8 +135,8 @@
 {"id": "entry_quiet.7.2", "in": "entry_quiet", "seq": 7, "who": "telling", "when": "always", "text": "Kate puts her arm across the page.", "from": "new"}
 {"id": "entry_quiet.8", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "entry_is=lucy", "text": "Everybody looks at the board. Then two people get up and go to find their boots. You can hear them talking about it all the way to the racks.", "from": "new"}
 {"id": "entry_quiet.8.2", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "o_entry=left", "text": "She looks across at you. You still haven't told her whether it goes in.", "from": "new"}
-{"id": "entry_quiet.8.3", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "prudence_knows & bridget_is=town", "text": "She looks across at you. You'd told her to keep it between the four of you.", "from": "new"}
-{"id": "entry_quiet.8.4", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "prudence_knows | bridget_is=town", "text": "She looks across at you. You'd told her to keep it between the three of you.", "from": "new"}
+{"id": "entry_quiet.8.3", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "prudence_knows & bridget_read", "text": "She looks across at you. You'd told her to keep it between the four of you.", "from": "new"}
+{"id": "entry_quiet.8.4", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "prudence_knows | bridget_read", "text": "She looks across at you. You'd told her to keep it between the three of you.", "from": "new"}
 {"id": "entry_quiet.8.5", "in": "entry_quiet", "seq": 8, "who": "telling", "when": "always", "text": "She looks across at you. You'd told her to keep it between the two of you.", "from": "new"}
 {"id": "entry_quiet.9", "in": "entry_quiet", "seq": 9, "who": "telling", "when": "prudence_knows & prudence_is=town", "text": "Prudence comes and stands next to you, and keeps her voice down.", "from": "new"}
 {"id": "entry_quiet.9.2", "in": "entry_quiet", "seq": 9, "who": "prudence", "when": "o_reader=two & prudence_is=town", "text": "You read the registry without me. I'd like to know why.", "from": "new"}
@@ -149,6 +154,8 @@
 {"id": "entry_quiet.12.2", "in": "entry_quiet", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal_iv3_form", "in": "journal", "seq": 9207, "who": "journal", "when": "seen:B40 & o_entry", "text": "Kate read me a form out of the registry. It says I offered. It's my tick.", "from": "new", "silent": true}
 {"id": "journal_iv3_snares", "in": "journal", "seq": 9208, "who": "journal", "when": "seen:snares", "text": "Bridget was out at the snares in the dark. I held the lamp for her.", "from": "new", "silent": true}
+{"id": "journal_iv3_told.6", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & seen:entry_quiet & lucy_told & ulric_is=town", "text": "Kate's read it out to everybody. Ulric moved his bowl.", "from": "new"}
+{"id": "journal_iv3_told.7", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & seen:entry_quiet & lucy_told", "text": "Kate's read it out to everybody.", "from": "new"}
 {"id": "journal_iv3_told", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & ulric_is=town", "text": "Kate's read it out to everybody. Ulric moved his bowl. Lucy's taken my name off the top of the board.", "from": "new"}
 {"id": "journal_iv3_told.2", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night", "text": "Kate's read it out to everybody. Lucy's taken my name off the top of the board.", "from": "new"}
 {"id": "journal_iv3_told.3", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_quiet & entry_is=lucy", "text": "I've told Lucy what the form says. She's taken my name off the top of the board, and she can't tell anybody why.", "from": "new"}

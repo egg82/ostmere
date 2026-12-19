@@ -20,6 +20,7 @@
 {"id": "card_stream", "in": "card:o_stream", "seq": 1, "who": "telling", "when": "always", "text": "Should the children go down to the warm stream with Helen in the mornings?", "from": "new"}
 {"id": "card_stream_told", "in": "card:o_stream", "seq": 2, "who": "telling", "when": "always", "text": "You'll find Helen at the stream in the mornings, whichever you say.", "from": "new"}
 {"id": "btn_stream_yes", "in": "card:o_stream.yes", "seq": 1, "who": "telling", "when": "always", "text": "Let them go", "from": "new"}
+{"id": "card_stream_yes.2", "in": "card:o_stream.yes", "seq": 2, "who": "telling", "when": "ivo_is!=town", "text": "Toby and Maud go down with Helen every morning. Their chores are left for other people, which is about {n} hours' work a day. Ursula won't let them go in a Still. You can change this any morning.", "from": "new", "fills": {"n": {"from": "r_stream_chores", "example": "three"}}}
 {"id": "card_stream_yes", "in": "card:o_stream.yes", "seq": 2, "who": "telling", "when": "always", "text": "Ivo, Toby and Maud go down with Helen every morning. Their chores are left for other people, which is about {n} hours' work a day. Ursula won't let them go in a Still. You can change this any morning.", "from": "new", "fills": {"n": {"from": "r_stream_chores", "example": "three"}}}
 {"id": "btn_stream_no", "in": "card:o_stream.no", "seq": 1, "who": "telling", "when": "always", "text": "Not now", "from": "new"}
 {"id": "card_stream_no", "in": "card:o_stream.no", "seq": 2, "who": "telling", "when": "always", "text": "The children stay up here and do their chores. It costs nothing. Helen goes down by herself, and she won't ask again. You can still send them any morning.", "from": "new"}
@@ -56,6 +57,8 @@
 {"id": "ward_boy", "in": "card:ward_case", "seq": 7, "who": "telling", "when": "done:test_boy", "text": "The boy is turned toward the quay. He has the Clear's mark cut beside his seal. He took his water from the fish's basin. You've had your hand on him. He holds the coal store.", "from": "new"}
 {"id": "ward_boy.2", "in": "card:ward_case", "seq": 7, "who": "telling", "when": "always", "text": "The boy is turned toward the quay. He has the Clear's mark cut beside his seal. He took his water from the fish's basin.", "from": "new"}
 {"id": "ward_cat.lifted", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "seen:mark_stone", "text": "It still proves nothing.", "from": "path"}
+{"id": "ward_cat.5", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "cat_at=coat & ward_is=shut", "text": "The cat that slept on the fountain stones has moved to your coat. That proves nothing.", "from": "new"}
+{"id": "ward_cat.6", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "cat_at=coat", "text": "", "from": "new", "silent": true}
 {"id": "ward_cat", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "cat_at=fish", "text": "A cat sleeps on the fish. That proves nothing.", "from": "new"}
 {"id": "ward_cat.2", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "cat_at=boy", "text": "The cat that slept on the fish has moved to the boy. That proves nothing.", "from": "new"}
 {"id": "ward_cat.3", "in": "card:ward_case", "seq": 8, "who": "telling", "when": "cat_at=ewer", "text": "The cat that slept on the fish has moved to the ewer. That proves nothing.", "from": "new"}

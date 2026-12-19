@@ -155,3 +155,7 @@ From the scenes, third part (door_open, B40, which_way, snares, entry_night, ent
 47. A stay can end with the clerk at the basin still to be answered for. Proposed: the question waits for at_watch and is asked again when the player is back over there. Nothing comes up until it's answered, and he waits out of the frost.
    Ruled (design session 35): yes.
    Touches o_clerk_out.
+
+From the readers (design session 35)
+48. Where is the share of the day set? On the player's share bar, which the game has had since before this act. Every "share that is set" blank reads the bar's claim for that stone, and `play` takes the full share.
+49. The old paper store stays at iii-4's 120 bundles (r_paper_room). The path's 24 was a starting size from before iii-4 built the room.
