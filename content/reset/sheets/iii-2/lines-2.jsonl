@@ -88,6 +88,7 @@
 {"id": "spear_head.4.5", "in": "spear_head", "seq": 4, "who": "telling", "when": "gate_now=richard | spear_with=richard & richard_is=town", "text": "Richard nods.", "from": "new"}
 {"id": "spear_head.4.6", "in": "spear_head", "seq": 4, "who": "telling", "when": "always", "text": "Edith nods.", "from": "new"}
 {"id": "spear_head.5", "in": "spear_head", "seq": 5, "who": "telling", "when": "spear_with=martin", "text": "", "from": "new", "silent": true}
+{"id": "spear_head.5.1b", "in": "spear_head", "seq": 5, "who": "telling", "when": "spear_with=john | spear_with=davy & davy_is=hurt | spear_with=davy & davy_is=town & gate_now!=davy | spear_with=edith & edith_is=hurt", "text": "Martin stands there. He looks at the spear head, and turns it over.", "from": "new"}
 {"id": "spear_head.5.2", "in": "spear_head", "seq": 5, "who": "telling", "when": "always", "text": "Martin stands there. He looks at the spear head, and then he looks at the spear.", "from": "new"}
 {"id": "spear_head.6", "in": "spear_head", "seq": 6, "who": "telling", "when": "spear_with=martin", "text": "", "from": "new", "silent": true}
 {"id": "spear_head.6.2", "in": "spear_head", "seq": 6, "who": "martin", "when": "always", "text": "It would take an hour to change the head. The spear comes back to you after.", "from": "path"}
@@ -95,7 +96,7 @@
 {"id": "spear_head.7.2", "in": "spear_head", "seq": 7, "who": "john", "when": "spear_with=john", "text": "All right. Can I see the old one when it's off?", "from": "new"}
 {"id": "spear_head.7.3", "in": "spear_head", "seq": 7, "who": "davy", "when": "spear_with=davy & davy_is=hurt", "text": "Will you bring the old head back and show me?", "from": "new"}
 {"id": "spear_head.7.4", "in": "spear_head", "seq": 7, "who": "davy", "when": "spear_with=davy & davy_is=town", "text": "All right. I want to hold the new one first.", "from": "new"}
-{"id": "spear_head.7.5", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=hurt", "text": "Take it now. I can't use it in here.", "from": "new"}
+{"id": "spear_head.7.5", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=hurt", "text": "Ask for it at the gate. I can't use it in here.", "from": "new"}
 {"id": "spear_head.7.5b", "in": "spear_head", "seq": 7, "who": "edith", "when": "spear_with=edith & edith_is=town", "text": "Take it now, then. I'll stand here with a stick.", "from": "new"}
 {"id": "spear_head.7.6", "in": "spear_head", "seq": 7, "who": "richard", "when": "gate_now=richard | spear_with=richard & richard_is=town", "text": "Did you want it now?", "from": "new"}
 {"id": "spear_head.7.7", "in": "spear_head", "seq": 7, "who": "edith", "when": "always", "text": "Take it now, then. I'll stand here with a stick.", "from": "new"}
