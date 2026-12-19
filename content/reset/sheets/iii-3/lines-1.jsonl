@@ -14,7 +14,7 @@
 {"id": "lamp_2.1", "in": "lamp_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_2.1", "from": "new"}
 {"id": "lamp_3.1", "in": "lamp_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_3.1", "from": "new"}
 {"id": "lamp_4.1", "in": "lamp_4", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_4.1", "from": "new"}
-{"id": "lamp_4.2", "in": "lamp_4", "seq": 2, "who": "telling", "when": "dog_is=here", "text": "TODO lamp_4.2", "from": "new", "silent": true, "sets": {"dog_door": true}}
+{"id": "lamp_4.2", "in": "lamp_4", "seq": 2, "who": "telling", "when": "dog_is=here", "text": "TODO lamp_4.2", "from": "new", "silent": true, "sets": {"dog_is": "door"}}
 {"id": "B30.1", "in": "B30", "seq": 1, "who": "telling", "when": "always", "text": "TODO B30.1", "from": "new"}
 {"id": "door_shut.1", "in": "door_shut", "seq": 1, "who": "telling", "when": "always", "text": "TODO door_shut.1", "from": "new"}
 {"id": "drift_turn.1", "in": "drift_turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO drift_turn.1", "from": "new"}
