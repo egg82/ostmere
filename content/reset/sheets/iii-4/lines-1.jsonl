@@ -24,7 +24,7 @@
 {"id": "crusts.5", "in": "crusts", "seq": 5, "who": "edward", "when": "always", "text": "Before, I had more teeth and less to use them on.", "from": "path"}
 {"id": "crusts.6", "in": "crusts", "seq": 6, "who": "alice", "when": "!no_meal & !act3_empty", "text": "You've eaten every night this week, I've sat here and watched you do it, so it must be what's in the bowl. When did any of us last have something green?", "from": "path"}
 {"id": "crusts.6.v2", "in": "crusts", "seq": 6, "who": "alice", "when": "always", "text": "It isn't only that there's so little in the bowl. When did any of us last have something green?", "from": "new"}
-{"id": "crusts.7", "in": "crusts", "seq": 7, "who": "mary", "when": "always", "text": "Not since the ash came down on it. Would you look at mine next?", "from": "new"}
+{"id": "crusts.7", "in": "crusts", "seq": 7, "who": "mary", "when": "always", "text": "Not since the ash came down on it. You can do me next, Alice.", "from": "new"}
 {"id": "crusts.8", "in": "crusts", "seq": 8, "who": "telling", "when": "always", "text": "Alice looks in Mary's mouth, and then she goes all the way along, one person at a time. Half of them have sore gums, and some of them hadn't told anybody.", "from": "new"}
 {"id": "crusts.9", "in": "crusts", "seq": 9, "who": "telling", "when": "always", "text": "Elizabeth's are pink.", "from": "new"}
 {"id": "crusts.10", "in": "crusts", "seq": 10, "who": "alice", "when": "always", "text": "There's nothing wrong with yours at all.", "from": "new"}
