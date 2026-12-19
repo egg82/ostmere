@@ -301,18 +301,23 @@
 {"id": "grace_cradle.8.v2", "in": "grace_cradle", "seq": 8, "who": "telling", "when": "always", "text": "You sit down. For a good while nobody wants you for anything.", "from": "new"}
 {"id": "goal_iv5_night", "in": "goal", "seq": 1, "who": "telling", "when": "full_days & !night_over", "text": "Wait for Thomasina's baby. Catherine says it's nearly time.", "from": "new"}
 {"id": "goal_iv5_night.v2", "in": "goal", "seq": 1, "who": "telling", "when": "full_days", "text": "Be there for the naming, when everybody's home.", "from": "new"}
+{"id": "goal_iv5_row", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "Unpick the anchor in the chandlery, and go home with the carts.", "from": "new"}
 {"id": "goal_iv5_home", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Go home across the flats, and see how Thomasina and Grace are.", "from": "new"}
 {"id": "goal_iv5_home.v2", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "Go home across the flats, and have an evening there.", "from": "new"}
 {"id": "goal_iv5_ask", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_tell", "text": "Choose whether Sorrel hears what the page says about them.", "from": "new"}
+{"id": "goal_iv5_row.v2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_row", "text": "Choose what's done about the chandlery's anchor.", "from": "new"}
+{"id": "goal_iv5_row.v3", "in": "goal", "seq": 1, "who": "telling", "when": "row_way=break & row_is=shut", "text": "Break the anchor in the chandlery.", "from": "new"}
 {"id": "goal_iv5_last", "in": "goal", "seq": 1, "who": "telling", "when": "!night_over", "text": "Keep the lamps lit through the Still, until Thomasina's baby comes.", "from": "new"}
 {"id": "goal_iv5_last.v2", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:grace_cradle", "text": "Go and see how Thomasina and Grace are.", "from": "new"}
 {"id": "goal_iv5_last.v3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B43", "text": "Have an evening at home.", "from": "new"}
 {"id": "goal_iv5_last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep the lamps lit until the Still is over.", "from": "new"}
 {"id": "return_iv5_night", "in": "return", "seq": 3, "who": "telling", "when": "full_days & !night_over", "text": "Catherine's word is that Thomasina's baby is nearly here.", "from": "new"}
 {"id": "return_iv5_night.v2", "in": "return", "seq": 3, "who": "telling", "when": "full_days", "text": "Everybody's waiting for you, so that the baby can have her name.", "from": "new"}
+{"id": "return_iv5_row", "in": "return", "seq": 3, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "The anchor in the chandlery is just as you left it. The wax that came loose hasn't gone back.", "from": "new"}
 {"id": "return_iv5_home", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Thomasina and Grace are at home, across the flats. You haven't been to see them since the naming.", "from": "new"}
 {"id": "return_iv5_home.v2", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "There's nothing waiting for you here. At home, there's a fire going in the yard most evenings.", "from": "new"}
 {"id": "return_iv5_ask", "in": "return", "seq": 3, "who": "telling", "when": "open:o_tell", "text": "You know what the page says about Sorrel, and you haven't settled whether they should.", "from": "new"}
+{"id": "return_iv5_row.v2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_row", "text": "The anchor in the chandlery has been found, and nobody's touched it. It's for you to say what's done with it.", "from": "new"}
 {"id": "return_iv5_last", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !night_over", "text": "It's still the Still, and Thomasina's baby hasn't come yet.", "from": "new"}
 {"id": "return_iv5_last.v2", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:grace_cradle", "text": "Thomasina and Grace are lying in, and you haven't been to see them since the naming.", "from": "new"}
 {"id": "return_iv5_last.v3", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:B43", "text": "Sorrel's fire is lit in the evenings, and there's room at it.", "from": "new"}
