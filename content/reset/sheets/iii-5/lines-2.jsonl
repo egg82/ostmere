@@ -50,9 +50,8 @@
 {"id": "martin_up.5.2", "in": "martin_up", "seq": 5, "who": "lewis", "when": "always", "text": "You've got the bellows printed on your back.", "from": "new"}
 {"id": "martin_up.6", "in": "martin_up", "seq": 6, "who": "martin", "when": "martin_rest=home", "text": "All night. Who did the buckets?", "from": "new"}
 {"id": "martin_up.6.2", "in": "martin_up", "seq": 6, "who": "martin", "when": "always", "text": "It's a good bellows. Is it dry?", "from": "new"}
-{"id": "martin_up.7", "in": "martin_up", "seq": 7, "who": "lewis", "when": "martin_rest=home & o_martin_home=home", "text": "Lucy did.", "from": "new"}
-{"id": "martin_up.7.2", "in": "martin_up", "seq": 7, "who": "lewis", "when": "martin_rest=home", "text": "We all did.", "from": "new"}
-{"id": "martin_up.7.3", "in": "martin_up", "seq": 7, "who": "lewis", "when": "always", "text": "It's dry.", "from": "new"}
+{"id": "martin_up.7", "in": "martin_up", "seq": 7, "who": "lewis", "when": "martin_rest=home", "text": "Lucy did.", "from": "new"}
+{"id": "martin_up.7.2", "in": "martin_up", "seq": 7, "who": "lewis", "when": "always", "text": "It's dry.", "from": "new"}
 {"id": "elk_lean.1", "in": "elk_lean", "seq": 1, "who": "telling", "when": "always", "text": "The charcoal cart's in from the Ashwood post. Marian gets down off it with the tally in one hand and half a stake in the other.", "from": "new"}
 {"id": "elk_lean.2", "in": "elk_lean", "seq": 2, "who": "humphrey", "when": "always", "text": "Clamp's drawing. That's good ground you picked.", "from": "path"}
 {"id": "elk_lean.3", "in": "elk_lean", "seq": 3, "who": "marian", "when": "always", "text": "It's the only warm ground in the Ashwood, so we've got elk on it. They lean. This was a stake yesterday.", "from": "new"}
@@ -62,7 +61,7 @@
 {"id": "elk_lean.7", "in": "elk_lean", "seq": 7, "who": "marian", "when": "always", "text": "He does. It takes him until breakfast. I can't cut a long pole with one of those standing in front of every tree, and they don't shift for me.", "from": "new"}
 {"id": "card_elk_told", "in": "card:o_elk", "seq": 1, "who": "telling", "when": "always", "text": "Marian will tell you how it goes.", "from": "new"}
 {"id": "btn_elk_drive", "in": "card:btn_elk_drive", "seq": 1, "who": "telling", "when": "always", "text": "Drive the elk off", "from": "new"}
-{"id": "card_elk_drive", "in": "card:card_elk_drive", "seq": 1, "who": "telling", "when": "always", "text": "Two to four people go out to the Ashwood post for a day. Out of 100 times, the elk would go about {p} times, and one would be killed for its meat and hide. The other times they'd be back on the warm ground by dark.", "from": "new", "fills": {"p": {"from": "drive_elk's odds that they go", "example": "40"}}}
+{"id": "card_elk_drive", "in": "card:card_elk_drive", "seq": 1, "who": "telling", "when": "always", "text": "Two to four people go out to the Ashwood post for a day. There's about a {p} in 100 chance that the elk go, and that one of them is killed for its meat and its hide. If they don't go, they're back on the warm ground by dark.", "from": "new", "fills": {"p": {"from": "drive_elk's odds that they go", "example": "40"}}}
 {"id": "btn_elk_stand", "in": "card:btn_elk_stand", "seq": 1, "who": "telling", "when": "always", "text": "Let the elk stand", "from": "new"}
 {"id": "card_elk_stand", "in": "card:card_elk_stand", "seq": 1, "who": "telling", "when": "always", "text": "Nobody has to go near them. The post can't cut any long poles until the Clear ends and the elk go home. You can still drive them off on any day before that.", "from": "new"}
 {"id": "o_elk.drive", "in": "o_elk=drive", "seq": 1, "who": "marian", "when": "always", "text": "Bring something long to push with. It's no use shouting at them. They're used to shouting.", "from": "new"}
@@ -115,7 +114,7 @@
 {"id": "forge_half.2", "in": "forge_half", "seq": 2, "who": "telling", "when": "anchor_at=forge", "text": "The working's stone was underneath it all. It's been dug out and stood against the wall, and it hasn't got a mark on it.", "from": "new"}
 {"id": "forge_half.2.2", "in": "forge_half", "seq": 2, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "forge_half.3", "in": "forge_half", "seq": 3, "who": "telling", "when": "always", "text": "Lewis has Martin's hammer. Humphrey's on the bellows.", "from": "new"}
-{"id": "forge_half.4", "in": "forge_half", "seq": 4, "who": "lewis", "when": "always", "text": "Faster than that. You're not burning charcoal now.", "from": "new"}
+{"id": "forge_half.4", "in": "forge_half", "seq": 4, "who": "lewis", "when": "always", "text": "Faster than that. This isn't a clamp.", "from": "new"}
 {"id": "forge_half.5", "in": "forge_half", "seq": 5, "who": "humphrey", "when": "always", "text": "It's lit.", "from": "new"}
 {"id": "forge_half.6", "in": "forge_half", "seq": 6, "who": "lewis", "when": "always", "text": "It's got to be white. That's orange.", "from": "new"}
 {"id": "forge_half.7", "in": "forge_half", "seq": 7, "who": "telling", "when": "always", "text": "Humphrey goes faster.", "from": "new"}
@@ -142,7 +141,7 @@
 {"id": "hunt_home.2.2", "in": "hunt_home", "seq": 2, "who": "lucy", "when": "always", "text": "Back legs up, in the shade. Edith said so before you went.", "from": "new"}
 {"id": "hunt_home.3", "in": "hunt_home", "seq": 3, "who": "john", "when": "john_is=town & edith_is=town", "text": "Did the old doe get away?", "from": "new"}
 {"id": "hunt_home.3.2", "in": "hunt_home", "seq": 3, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
-{"id": "hunt_home.4", "in": "hunt_home", "seq": 4, "who": "edith", "when": "john_is=town & edith_is=town", "text": "She was over the hill before we'd stood up.", "from": "new"}
+{"id": "hunt_home.4", "in": "hunt_home", "seq": 4, "who": "edith", "when": "john_is=town & edith_is=town", "text": "She was over the hill before anybody had stood up.", "from": "new"}
 {"id": "hunt_home.4.2", "in": "hunt_home", "seq": 4, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "hunt_home.5", "in": "hunt_home", "seq": 5, "who": "telling", "when": "always", "text": "Mary has a bowl of liver. She's cut it up small.", "from": "new"}
 {"id": "hunt_home.6", "in": "hunt_home", "seq": 6, "who": "mary", "when": "always", "text": "This is for anybody whose gums still bleed. You don't have to like it.", "from": "new"}
@@ -166,3 +165,10 @@
 {"id": "screen.order_set", "in": "screen", "seq": 50505, "who": "telling", "when": "o_order & !bad_day & !mourning", "text": "You can change the order on the working's card on any day.", "from": "new"}
 {"id": "screen.late_join", "in": "screen", "seq": 50506, "who": "telling", "when": "seen:runs_on & days:o_hand>=0 & chain_can & !o_order & !chain_short & !bad_day & !mourning", "text": "The working feeds two things now, and both of them are on its card.", "from": "new"}
 {"id": "screen.two_buttons", "in": "screen", "seq": 50507, "who": "telling", "when": "seen:tooth_found & days:tooth_found>=1 & !bad_day & !mourning", "text": "There's a button by Ivo's bed this morning, and there's another on the bench where Ulric sits.", "from": "new"}
+{"id": "screen.nights_left.2", "in": "screen", "seq": 50501, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.carts_out.2", "in": "screen", "seq": 50502, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.cart_lost.2", "in": "screen", "seq": 50503, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.charcoal_two.2", "in": "screen", "seq": 50504, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.order_set.2", "in": "screen", "seq": 50505, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.late_join.2", "in": "screen", "seq": 50506, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
+{"id": "screen.two_buttons.2", "in": "screen", "seq": 50507, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}

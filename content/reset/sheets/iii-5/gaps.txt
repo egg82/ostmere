@@ -135,6 +135,14 @@
    Proposed: keep. It saves Marian's terms.
    Ruled (design session 22): yes, as proposed.
 
+46. last_in_line can play on the same visit as frost, so ash is still falling in it just after the season has turned.
+   Proposed: the real game plays it first, or drops it if the frost has landed. The sheet can't order two waiting scenes.
+47. burst_left: Lucy's "You were seeing to ..." needs the last thing the player did, and no state keeps it. It is a blank here.
+   Proposed: the real game fills it, and uses her second sentence alone for a player who did nothing. Here that stands for three days away.
+48. With the wall first or the forge first, an unfed working gives the same in a Drift.
+   Proposed: keep; each order's card says what one more feed changes.
+49. The old doe's torn ear is new here, and so are the socks on the drying wall.
+   Proposed: keep; nothing hangs on either.
 
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
