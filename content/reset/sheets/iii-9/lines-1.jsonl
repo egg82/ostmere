@@ -82,6 +82,6 @@
 {"id": "card_gate_wider_text", "in": "card:gate_wider", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_gate_wider_text", "from": "new"}
 {"id": "card_shoe_piles", "in": "card:shoe_piles", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_shoe_piles", "from": "new"}
 {"id": "card_shoe_piles_text", "in": "card:shoe_piles", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_shoe_piles_text", "from": "new"}
-{"id": "card_dig_deeper", "in": "card:dig_deeper", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_dig_deeper", "from": "new"}
-{"id": "card_dig_deeper_text", "in": "card:dig_deeper", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_dig_deeper_text", "from": "new"}
+{"id": "card_older_dig", "in": "card:older_dig", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_older_dig", "from": "new"}
+{"id": "card_older_dig_text", "in": "card:older_dig", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_older_dig_text", "from": "new"}
 {"id": "goal.iii9", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.iii9", "from": "new"}

@@ -17,7 +17,7 @@
 {"id": "pair_out", "kind": "flag", "about": "Isabella and Hugh weren't living in town on the morning the Clear came.", "read_later": []}
 {"id": "o_far_table", "kind": "choice", "values": ["broken", "reserve", "grown", "left"], "about": "The first answer about the far table's end. left: it grows, and Constance says so on the wedding morning.", "read_later": ["the-close"]}
 {"id": "table_way", "kind": "choice", "values": ["broken", "reserve", "grown"], "about": "How the far table stands now. broken: its food is in the pot. reserve: its food is the town's reserve and Constance keeps it. grown: it keeps its own door and store.", "read_later": ["iv-1", "iv-4", "v-3", "the-close"]}
-{"id": "counted", "kind": "flag", "about": "The player has counted the cellar, so Constance's real figure is known.", "read_later": ["the-close"]}
+{"id": "cellar_known", "kind": "flag", "about": "The player has counted the cellar, so Constance's real figure is known.", "read_later": ["the-close"]}
 {"id": "margin_here", "kind": "flag", "about": "There is food in the cellar beyond Constance's own count. It is gone if she was told, or if the pot drew on the cellar.", "rule": [{"when": "!margin_spent & hoard_now!=draw", "value": true}], "read_later": []}
 {"id": "table_settled", "kind": "flag", "about": "The far table stands as it is for good. B37 sets it, with pair_settled.", "read_later": ["iv-1"]}
 {"id": "lamp_hung", "kind": "flag", "about": "Vincent's lamp hangs over the hall step, and the wedding is the next day. The second half's lamp sets it.", "read_later": ["iv-1", "the-close"]}

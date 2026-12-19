@@ -6,7 +6,7 @@
 {"id": "r_quarry_half", "when": "dig_way=quarry", "what": "times the hand-hours a stone section takes, with dressed stone from the dig", "amount": 0.52, "source": "math/act-3.md III-9: 34 against 65"}
 {"id": "r_quarry_cut", "when": "dig_way=quarry", "what": "dressed stones an hour from the dig, for one pair of hands", "amount": 36, "source": "math/act-3.md, Units"}
 {"id": "r_quarry_hands", "when": "dig_way=quarry", "what": "people who won't work the quarry crew, as many as faithful_n says", "amount": -1, "source": "path III-9 and math/act-3.md III-9: three to five hands"}
-{"id": "r_dig_hands", "when": "dig_way=deeper", "what": "hand-hours a day off the causeway", "amount": -24, "source": "path III-9 gives no number. As dig_deeper: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_dig_hands", "when": "dig_way=deeper", "what": "hand-hours a day off the causeway", "amount": -24, "source": "path III-9 gives no number. As older_dig: proposed by the sheet writer, worked out by nobody"}
 {"id": "r_bridget_far", "when": "bridget_at=far", "what": "near runs that Bridget works beside the player", "amount": 0, "source": "path III-9: she moves her snares to the far runs. What the far runs bring is unchanged"}
 {"id": "r_scribe_top_2", "when": "dig_on", "what": "levels Scribing's second top is lifted, as each top is", "amount": 1, "source": "path III-9, Systems: the old towns' writing. With the dig closed from the first, the second half's wasp lifts it"}
 {"id": "r_mine_top_late", "when": "seen:B35 & o_split & o_price & !done:camp", "what": "levels Mining's second top is lifted, where no camp of the town's lifted it", "amount": 1, "source": "iii-8 gap 33, ruled: it lifts at III-9's opening"}
