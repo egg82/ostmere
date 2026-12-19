@@ -140,5 +140,8 @@ No FORMAT item.
 
 FIRST HALF'S SCENES (fog_turn to warning_cart, o_record, o_birth_lamp, the oil and fuel cards)
 32. Marian's settled line says 'You said to keep the post going.' With o_fetch=left it was Lucy who said it. Proposed: 'Lucy said to keep the post going, and you let her', and the rest as settled (marian_fog.7.v3).
+   Ruled (design session 36): yes.
 33. marian_way=carried reads seen:carried_out, so no play from these saves reached it; its lines were read by eye only. Proposed: a save where the walkers carried Nicholas in, for whoever reads the plays next.
+   Ruled (design session 36): yes. The pages reader plays it from a save with carried_out seen, made for it.
 34. The season card's count for this Still comes from the real game; season_iv5 shows seven as its example. Proposed: leave it.
+   Ruled (design session 36): yes.
