@@ -1,0 +1,3 @@
+{"id": "scr_season_iv4", "when": "he_coughs & season=clear", "lines": ["season_iv4"], "why": "The season card opens on the cough (GA1). Its count stands on its last day while still_held holds"}
+{"id": "scr_ambrose_wood", "when": "ambrose_buried", "lines": ["ambrose_wood"], "why": "r_ambrose_wood: what the burning took from the stack"}
+{"id": "snd_ambrose_cough", "when": "he_coughs & ambrose_is=town", "sound": "missing: an old man's cough, three or four together, heard from across a room", "why": "cough, first_night, through_wall: once just before the first line of each, and now and then by the hall"}
