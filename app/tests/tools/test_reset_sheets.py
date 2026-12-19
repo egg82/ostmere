@@ -101,6 +101,16 @@ def test_a_line_that_can_never_play_is_reported() -> None:
     assert any("nobody ever met line chatter.3" in x for x in walk.coverage([sheet], 60))
 
 
+def test_random_players_move_a_cards_setting() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["states"].append({"id": "pay", "kind": "choice", "values": ["low", "high"], "start": "low", "about": "Pay."})
+    line(sheet, "chatter.3").update(when="pay=high")
+    unmet = "nobody ever met line chatter.3 "
+    assert any(unmet in x for x in walk.coverage([sheet], 60))
+    sheet["play"][0]["setting"] = {"state": "pay", "values": ["low", "high"]}
+    assert not any(unmet in x for x in walk.coverage([sheet], 60))
+
+
 def second_act() -> Sheet:
     """An act whose one scene waits for the first act's end."""
     later = copy.deepcopy(SHEETS[0])
