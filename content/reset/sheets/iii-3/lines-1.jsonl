@@ -82,7 +82,6 @@
 {"id": "lewis_bench.1.v6", "in": "lewis_bench", "seq": 6, "who": "lewis", "when": "always", "text": "What's he doing now?", "from": "new"}
 {"id": "lewis_bench.1.v7", "in": "lewis_bench", "seq": 7, "who": "edward", "when": "always", "text": "Another one.", "from": "new"}
 {"id": "lewis_bench.1.v8", "in": "lewis_bench", "seq": 8, "who": "telling", "when": "always", "text": "Martin makes another pin. It takes him as long as the last one did, and he puts it down on the bench next to the others.", "from": "new"}
-{"id": "deep_stair.1", "in": "deep_stair", "seq": 1, "who": "telling", "when": "always", "text": "TODO deep_stair.1", "from": "new"}
 {"id": "giles_hand.1", "in": "giles_hand", "seq": 1, "who": "telling", "when": "giles_at=gate & spear_with=davy & davy_is=town", "text": "It's morning, and Giles has come off the gate. He's eating his breakfast with the spear across his knees, and Davy has come to ask him how the night went.", "from": "new"}
 {"id": "giles_hand.1.v2", "in": "giles_hand", "seq": 1, "who": "telling", "when": "giles_at=gate & spear_with=edith & edith_is=town", "text": "It's morning, and Giles has come off the gate. He's eating his breakfast with the spear across his knees. Edith goes by with a rack pole, wide awake, and tells him he's sitting in her place.", "from": "new"}
 {"id": "giles_hand.1.v3", "in": "giles_hand", "seq": 1, "who": "telling", "when": "giles_at=gate", "text": "It's morning, and Giles has come off the gate. He's eating his breakfast with the spear across his knees.", "from": "new"}
@@ -111,14 +110,6 @@
 {"id": "game_again.1.v18", "in": "game_again", "seq": 15, "who": "telling", "when": "count_way=wall", "text": "Constance has come in late, with chalk on her sleeve, and nobody can stop laughing long enough to tell her why.", "from": "new"}
 {"id": "game_again.1.v19", "in": "game_again", "seq": 15, "who": "telling", "when": "count_way=private", "text": "Constance has come in late from the stores, and nobody can stop laughing long enough to tell her why.", "from": "new"}
 {"id": "game_again.1.v20", "in": "game_again", "seq": 15, "who": "telling", "when": "always", "text": "Constance has come in late, and nobody can stop laughing long enough to tell her why.", "from": "new"}
-{"id": "lamp_1.1", "in": "lamp_1", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_1.1", "from": "new"}
-{"id": "lamp_2.1", "in": "lamp_2", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_2.1", "from": "new"}
-{"id": "lamp_3.1", "in": "lamp_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_3.1", "from": "new"}
-{"id": "lamp_4.1", "in": "lamp_4", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_4.1", "from": "new"}
-{"id": "lamp_4.2", "in": "lamp_4", "seq": 2, "who": "telling", "when": "dog_is=here", "text": "TODO lamp_4.2", "from": "new", "silent": true, "sets": {"dog_is": "door"}}
-{"id": "B30.1", "in": "B30", "seq": 1, "who": "telling", "when": "always", "text": "TODO B30.1", "from": "new"}
-{"id": "door_shut.1", "in": "door_shut", "seq": 1, "who": "telling", "when": "always", "text": "TODO door_shut.1", "from": "new"}
-{"id": "drift_turn.1", "in": "drift_turn", "seq": 1, "who": "telling", "when": "always", "text": "TODO drift_turn.1", "from": "new"}
 {"id": "card_air_told", "in": "card:o_air", "seq": 0, "who": "ralph", "when": "always", "text": "Only moving air shifts it. Something has to move the air, or the low faces stay shut until there's a wind.", "from": "new"}
 {"id": "card_air_told.v2", "in": "card:o_air", "seq": 1, "who": "telling", "when": "seen:bowl_sign", "text": "The bedesman says the wind will be here {d} days after the sign at most, and that clears the gas. Whatever you pick goes on every day until then, and you can change it at any time.", "from": "new", "fills": {"d": {"from": "days:bowl_sign to drift_turn: beats.jsonl", "example": "three"}}}
 {"id": "card_air_told.v3", "in": "card:o_air", "seq": 1, "who": "telling", "when": "always", "text": "The wind will clear the gas when it comes. Whatever you pick goes on every day until then, and you can change it at any time.", "from": "new"}
@@ -225,17 +216,6 @@
 {"id": "card_panes_no", "in": "card:card_panes_no", "seq": 1, "who": "telling", "when": "always", "text": "The chitin stays in the bin, and the hall stays as it is.", "from": "new"}
 {"id": "o_panes.no", "in": "o_panes=no", "seq": 1, "who": "telling", "when": "always", "text": "Vincent holds one piece of shell up to the lamp for a while, and puts it back.", "from": "new"}
 {"id": "o_panes.left", "in": "o_panes=left", "seq": 1, "who": "telling", "when": "always", "text": "There's one small brown pane over the hall door. Vincent has put it in by himself.", "from": "new"}
-{"id": "card_bring_told", "in": "card:o_bring", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_bring_told", "from": "new"}
-{"id": "card_bring_holds", "in": "card:o_bring", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_bring_holds", "from": "new"}
-{"id": "btn_bring_stone", "in": "card:btn_bring_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_bring_stone", "from": "new"}
-{"id": "card_bring_stone", "in": "card:card_bring_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_bring_stone", "from": "new"}
-{"id": "o_bring.stone", "in": "o_bring=stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_bring.stone", "from": "new"}
-{"id": "btn_bring_slate", "in": "card:btn_bring_slate", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_bring_slate", "from": "new"}
-{"id": "card_bring_slate", "in": "card:card_bring_slate", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_bring_slate", "from": "new"}
-{"id": "o_bring.slate", "in": "o_bring=slate", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_bring.slate", "from": "new"}
-{"id": "btn_bring_cup", "in": "card:btn_bring_cup", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_bring_cup", "from": "new"}
-{"id": "card_bring_cup", "in": "card:card_bring_cup", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_bring_cup", "from": "new"}
-{"id": "o_bring.cup", "in": "o_bring=cup", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_bring.cup", "from": "new"}
 {"id": "draught_label", "in": "card:draught", "seq": 1, "who": "telling", "when": "always", "text": "Build a draught furnace at the shaft", "from": "new"}
 {"id": "draught_text", "in": "card:draught", "seq": 2, "who": "telling", "when": "always", "text": "It's a fire with a tall chimney, and it pulls the gas up out of the low faces. Once it's built it burns {c} charcoal a day until the wind comes.", "from": "new", "fills": {"c": {"from": "r_air_coal", "example": "48"}}}
 {"id": "draught.1", "in": "draught@1", "seq": 1, "who": "telling", "when": "always", "text": "The draught furnace is lit. Ralph has stood a lamp on the floor of the lowest face, and it's still burning.", "from": "new"}
@@ -269,13 +249,7 @@
 {"id": "lesson_smith.1", "in": "lesson_smith@1", "seq": 1, "who": "telling", "when": "o_smith=me", "text": "You've made a knife. It's straight, and it cuts.", "from": "new"}
 {"id": "lesson_smith.1.v2", "in": "lesson_smith@1", "seq": 1, "who": "telling", "when": "o_smith=lewis", "text": "Lewis has put a new edge on one of the town's knives, and he's shaved half his arm to show people.", "from": "new"}
 {"id": "lesson_smith.1.v3", "in": "lesson_smith@1", "seq": 1, "who": "telling", "when": "always", "text": "There's a row of new pins on Martin's bench this morning, and you didn't make any of them.", "from": "new"}
-{"id": "lampway_label", "in": "card:lampway", "seq": 1, "who": "telling", "when": "always", "text": "TODO lampway_label", "from": "new"}
-{"id": "lampway_text", "in": "card:lampway", "seq": 2, "who": "telling", "when": "always", "text": "TODO lampway_text", "from": "new"}
-{"id": "low_door_label", "in": "card:low_door", "seq": 1, "who": "telling", "when": "always", "text": "TODO low_door_label", "from": "new"}
-{"id": "low_door_text", "in": "card:low_door", "seq": 2, "who": "telling", "when": "always", "text": "TODO low_door_text", "from": "new"}
 {"id": "goal.iii3", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.iii3", "from": "new"}
-{"id": "nag.no_lamp", "in": "nag", "seq": 40301, "who": "anne", "when": "seen:deep_stair & !stage:lampway>=1 & visited:deep_stair>=7 & anne_is=town", "text": "TODO nag.no_lamp", "from": "new", "silent": true}
-{"id": "nag.lampway", "in": "nag", "seq": 40302, "who": "anne", "when": "stage:lampway>=1 & !done:low_door & visited:lampway>=7 & anne_is=town", "text": "TODO nag.lampway", "from": "new", "silent": true}
 {"id": "screen.2301", "in": "screen", "seq": 2301, "who": "telling", "when": "seen:bowl_sign & !seen:drift_turn", "text": "A Drift is coming, in {d} days at most. The wind will clear the gas out of the low galleries, and ash will fall on the beds and the roofs.", "from": "new", "silent": true, "fills": {"d": {"from": "days:bowl_sign to drift_turn: beats.jsonl", "example": "three"}}}
 {"id": "screen.2302", "in": "screen", "seq": 2302, "who": "telling", "when": "seen:bad_air & sybil_is!=unmet", "text": "The miners can tie wet cloths over their faces, the way Sybil does. It keeps out dust and steam in any season, and they work a little slower. It does nothing for the gas.", "from": "new", "silent": true}
 {"id": "screen.2303", "in": "screen", "seq": 2303, "who": "martin", "when": "bar_full & seen:B29 & !o_smith & martin_is=town", "text": "You made {n} {w} today, and the town's smith stood by and watched you do it. That's two full portions eaten, yours and the smith's, and only yours was worked for. The smith could be taught to make {w}.", "from": "path", "silent": true, "fills": {"n": {"from": "how many the player made by hand today", "example": "four"}, "w": {"from": "what the player made", "example": "pins"}}}
