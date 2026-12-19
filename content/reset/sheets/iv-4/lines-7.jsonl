@@ -95,7 +95,6 @@
 {"id": "o_lens_break.1", "in": "o_lens=break", "seq": 1, "who": "kate", "when": "always", "text": "Half of them are going to crack? Which half?", "from": "new"}
 {"id": "o_lens_break.2", "in": "o_lens=break", "seq": 2, "who": "telling", "when": "always", "text": "You say there's no knowing until it's done.", "from": "new"}
 {"id": "o_lens_unpick.1b", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "vincent_can & vincent_goes=yes", "text": "Then Vincent has to be there on the last day. I'll let him know today, and I'll say 'last' twice.", "from": "new"}
-{"id": "o_lens_unpick.1c", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "vincent_can", "text": "But who's going to cool the glass, if Vincent's staying at home?", "from": "new"}
 {"id": "o_lens_unpick.1", "in": "o_lens=unpick", "seq": 1, "who": "kate", "when": "always", "text": "But who's going to cool the glass, if Vincent can't?", "from": "new"}
 {"id": "o_lens_unpick.2b", "in": "o_lens=unpick", "seq": 2, "who": "telling", "when": "vincent_can & vincent_goes=yes", "text": "You'll be sleeping at the gatehouse until it's done.", "from": "new"}
 {"id": "o_lens_unpick.2", "in": "o_lens=unpick", "seq": 2, "who": "telling", "when": "always", "text": "You say nobody is. You'll be sleeping at the gatehouse until it's done.", "from": "new"}
