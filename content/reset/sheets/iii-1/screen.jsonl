@@ -1,5 +1,5 @@
-{"id": "guards_again", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "lines": ["screen.1901"], "why": "r_guard_still: the Still's turn renewed what stood, or let it lapse"}
-{"id": "fat_three", "when": "done:first_face", "lines": ["screen.1902"], "why": "Fat's three uses are a setting on the store's page, a third each until it's moved"}
+{"id": "guards_again", "when": "season=still & seen:first_shift & (guard_food & guard_food!=none | guard_wood & guard_wood!=none)", "lines": ["screen.1901", "screen.1901.2", "screen.1901.3"], "why": "r_guard_still: the Still's turn renewed what stood, or let it lapse"}
+{"id": "fat_three", "when": "done:first_face & days:first_face>=2", "lines": ["screen.1902"], "why": "Fat's three uses are a setting on the store's page, a third each until it's moved"}
 {"id": "store_ore", "when": "done:first_face", "why": "A new store: ore, with the forge's plan counting it"}
 {"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1903"], "why": "A new store"}
 {"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1904"], "why": "A new store, beside the charcoal"}
