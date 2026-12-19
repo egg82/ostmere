@@ -56,6 +56,11 @@ class Page:
         out = {x["person"] for x in party.get("leaves_out", []) if holds(x["when"], self.run)}
         return [p for p in party["from"] if p not in out]
 
+    def places(self, party: Record) -> int:
+        """How many can go on a job now: one number, or the first of a list whose `when` holds."""
+        slots: int | list[Record] = party["slots"]
+        return next(s["slots"] for s in slots if holds(s["when"], self.run)) if isinstance(slots, list) else slots
+
     def inputs(self, card: Record) -> dict[str, int]:
         """What a stage takes now: one set of items, or the first of a list whose `when` holds."""
         inputs: dict[str, int] | list[Record] = card["inputs"]
@@ -123,7 +128,7 @@ class Page:
         if not isinstance(card["who"], str):
             party: Record = card["who"]
             least = f"{party['least']} to " if party.get("least", 1) > 1 else "Up to "
-            out = f" {least}{party['slots']} can go, from: {', '.join(self.able(party))}."
+            out = f" {least}{self.places(party)} can go, from: {', '.join(self.able(party))}."
         if not card.get("outcomes"):
             return out
         if not holds(card.get("odds_known", "always"), self.run):
@@ -140,7 +145,7 @@ class Page:
             return [tuple(self.run.sent.get(card["id"], []))]
         party: Record = card["who"]
         able = self.able(party)
-        return [who for n in range(party.get("least", 1), party["slots"] + 1) for who in combinations(able, n)]
+        return [who for n in range(party.get("least", 1), self.places(party) + 1) for who in combinations(able, n)]
 
     def chances(self, card: Record, who: tuple[str, ...]) -> str:
         """The odds if these people go. An outcome can hang on who went, so they are worked out with the party sent."""

@@ -103,7 +103,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 ## Offers
 
 - An answer has `id`, `card` (its button's line id, then its text's), `cost` and `sets`, and somebody reacts to it. It may have a
-  `when`, with `grey` naming the line shown while it can't be picked. The game greys an answer the player can't pay for by itself.
+  `when`, with `grey` naming the line shown while it can't be picked, or a list of `{"when", "line"}`: the first that holds is
+  shown, and with none the answer isn't on screen at all. The game greys an answer the player can't pay for by itself.
 - `who` is who asks the question, not everybody who speaks in the replies.
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
@@ -133,9 +134,12 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   card stays on screen and says so.
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
+  `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
   as many of them as there are slots, the first named first.
+- `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
+  `start` until then, and `play` leaves it there.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.

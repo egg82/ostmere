@@ -72,6 +72,11 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
                                  "no seen called 'K99'"),
     "waits on nothing": (lambda s: s["play"][0].update(who={"slots": 1, "from": ["lucy"], "if_empty": ["lucy"], "waits": "seen:K99"}),
                          "no seen called 'K99'"),
+    "places that can run out": (lambda s: s["play"][0].update(who={"slots": [{"when": "seen:K1", "slots": 2}], "from": ["lucy"], "if_empty": []}),
+                                "no slots that always fit"),
+    "greyed by nothing": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "seen:K99", "line": "K1.1"}]), "no seen called 'K99'"),
+    "a grey line nobody wrote": (lambda s: s["offers"][0]["answers"][0].update(grey=[{"when": "always", "line": "K77"}]), "no line K77"),
+    "a setting no state has": (lambda s: s["play"][0].update(setting={"state": "o_stay", "values": ["roof"]}), "its setting sets o_stay=roof"),
     "asked again on nothing": (lambda s: s["offers"][0].update(again="seen:K99"), "no seen called 'K99'"),
 }
 
@@ -416,6 +421,32 @@ def test_the_town_sends_no_more_people_than_a_job_has_slots() -> None:
     run = Run()
     play(run, [JOB], sheets=[sheet])
     assert run.sent[JOB] == ["player"]
+
+
+def test_a_job_opens_another_place_when_its_condition_holds() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    slots: list[Record] = [{"when": "seen:K99", "slots": 2}, {"when": "always", "slots": 1}]
+    sheet["play"][0].update(who={"slots": slots, "from": ["lucy", "martin"], "if_empty": ["lucy", "martin"], "waits": "always"})
+    run = Run()
+    assert "Up to 1 can go" in play(run, [], sheets=[sheet])
+    with pytest.raises(SystemExit):
+        Table([sheet], run).send(ALL[0], ["lucy", "martin"])
+    run.seen.append("K99")
+    assert "Up to 2 can go" in play(run, [], sheets=[sheet])
+    Table([sheet], run).send(ALL[0], ["lucy", "martin"])
+    assert run.sent[ALL[0]] == ["lucy", "martin"]
+
+
+def test_an_answer_is_greyed_for_some_and_hidden_from_the_rest() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    offer = sheet["offers"][0]
+    told = offer["told"]
+    offer.update(when="always")
+    offer["answers"][0].update(when="seen:K99", grey=[{"when": "seen:K98", "line": told}])
+    shown = "(not now)"
+    assert shown not in play(Run(), [], sheets=[sheet])
+    assert shown in play(Run(seen=["K98"]), [], sheets=[sheet])
+    assert shown not in play(Run(seen=["K98", "K99"]), [], sheets=[sheet])
 
 
 def test_a_price_follows_its_condition() -> None:

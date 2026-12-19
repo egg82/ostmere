@@ -53,8 +53,8 @@ class Table(Page):
             raise SystemExit(f"{card} is {who}'s")
         party: Record = who
         able = self.able(party)
-        if not party.get("least", 1) <= len(people) <= party["slots"] or not set(people) <= set(able):
-            raise SystemExit(f"{card} takes {party.get('least', 1)} to {party['slots']} of {', '.join(able)}")
+        if not party.get("least", 1) <= len(people) <= self.places(party) or not set(people) <= set(able):
+            raise SystemExit(f"{card} takes {party.get('least', 1)} to {self.places(party)} of {', '.join(able)}")
         self.run.sent[card] = people
 
     def pass_over(self) -> None:
@@ -111,7 +111,7 @@ class Table(Page):
             self.built.append(card["id"])
             if not isinstance(card["who"], str):
                 party: Record = card["who"]
-                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)][:party["slots"]])
+                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)][:self.places(party)])
             if card.get("outcomes"):
                 self.outcome(card)
             for mark in card.get("marks", []):
@@ -272,8 +272,13 @@ class Table(Page):
         for a in answers:
             if holds(a.get("when", "always"), self.run):
                 self.page.append(f"  [{a['id']}] " + " / ".join(self.card_line(i) for i in a["card"]))
-            elif "grey" in a:
-                self.page.append("  (not now) " + self.card_line(a["grey"]))
+            elif grey := self.grey(a):
+                self.page.append("  (not now) " + self.card_line(grey))
+
+    def grey(self, answer: Record) -> str | None:
+        """The line shown in place of an answer that can't be picked: one, or the first of a list whose `when` holds."""
+        grey: str | list[Record] | None = answer.get("grey")
+        return next((g["line"] for g in grey if holds(g["when"], self.run)), None) if isinstance(grey, list) else grey
 
     def close(self) -> None:
         self.page.append("\nGOAL  " + " ".join(self.words(x) for x in self.slot("goal")))
