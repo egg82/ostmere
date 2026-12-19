@@ -185,3 +185,9 @@ THE SCENES, A2c (the evenings and the last one). Each: the question, the propose
    Ruled (design session 39): yes.
 52. The path has Maud's "Not now," with a comma, because a tag follows it. Proposed: "Not now." with a full stop, marked new.
    Ruled (design session 39): yes.
+
+THE DAYS BETWEEN (B). Each: the question, the proposed answer, what it touches.
+53. Ulric's question about how many, where the player was across the flats for water_fire: no state says whether he asked it at home, so a daily line could ask it twice. Proposed: left out.
+54. After letgo, rulings-b want a line about what Thompson can no longer look up, but nothing goes from his list book then. Proposed: left out; IV-7's first visit shows the rest.
+55. chatter_iv5b_florence_bench goes on after florence_no, and no state of IV-5's or older was found that says she has answered. Proposed: the tidy pass stops it.
+56. nag_iv6b_8241 (the ledger not found for a week) only plays where a press or a search is out that long, because oldest_asked comes first. Proposed: yes.
