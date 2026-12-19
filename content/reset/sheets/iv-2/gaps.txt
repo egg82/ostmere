@@ -109,3 +109,13 @@ IV-2, the scenes of the house (own_work to ladder_up).
    Ruled (design session 32): yes.
 34. Lucy can be the one beside him in his_trade, so she's added to its `who`. No random player has met that yet.
    Ruled (design session 32): yes, and where it's her the scene stays as short as it is.
+
+IV-2, the scenes of the book (B39 to book_back).
+38. Why is the list book open at that page, months after it was written? Proposed: both books have his seal in them, and the only one in the list book is pressed under that entry. He opens it there to see if the two match.
+   Touches B39.n14, and any later scene that shows either book.
+39. The list book's words where the seam was held and the town wasn't told all of it. Proposed: voices.md's two sentences, with "The kept one was asked." put first; where nobody was told anything, "The town was not told." and no regret.
+   Touches B39.3.4, B39.3.5, torn_page.n6, iv-7.
+40. Who is the first name on the list of the dead? Proposed: Robert, who cut the road, as iii-6's reading_on has it, and Nicholas under him if he's dead.
+   Touches first_line, v-5.
+41. Where can anybody read the daybook once Kate has it? Proposed: on her shelf with the town's papers, for whoever asks, and the card says the whole town will hear what's in it.
+   Touches card_daybook_kate, iv-4, iv-6.

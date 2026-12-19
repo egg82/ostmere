@@ -84,7 +84,7 @@
 {"id": "first_line.n8", "in": "first_line", "seq": 8, "who": "bedesman", "when": "bedesman_is=town", "text": "Come over to my fire tomorrow with your ink, and we'll go through them.", "from": "new"}
 {"id": "first_line.n8.v2", "in": "first_line", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "book_back.1", "in": "book_back", "seq": 1, "who": "telling", "when": "always", "text": "Your pack's been brought in from across the flats, and Thompson's daybook is on your bed. It's shut, and it's been squared up with the edge of the blanket.", "from": "new"}
-{"id": "book_back.n2", "in": "book_back", "seq": 2, "who": "telling", "when": "always", "text": "There's a thumbprint in lamp oil on one of the pages. It's on the line that's been ruled through.", "from": "new"}
+{"id": "book_back.n2", "in": "book_back", "seq": 2, "who": "telling", "when": "always", "text": "You open it to see if it's dry. There's a thumbprint in lamp oil, on the line that's been ruled through.", "from": "new"}
 {"id": "book_back.n3", "in": "book_back", "seq": 3, "who": "telling", "when": "always", "text": "You ask who put it there, and nobody says.", "from": "new"}
 {"id": "o_daybook_back.1", "in": "o_daybook=back", "seq": 1, "who": "telling", "when": "always", "text": "You shut the daybook and hand it back to him.", "from": "new"}
 {"id": "o_daybook_back.n2", "in": "o_daybook=back", "seq": 2, "who": "thompson", "when": "always", "text": "It will be put away.", "from": "new"}
@@ -107,7 +107,7 @@
 {"id": "o_daybook_to_kate.n1.v3", "in": "o_daybook>kate", "seq": 1, "who": "telling", "when": "always", "text": "You take the daybook out of your pack, and give it to Kate.", "from": "new"}
 {"id": "o_daybook_to_kate.n2", "in": "o_daybook>kate", "seq": 2, "who": "kate", "when": "always", "text": "Is this the one he never lets anybody look at? Can I really keep it?", "from": "new"}
 {"id": "chatter_book_left", "in": "chatter", "seq": 9202, "who": "telling", "when": "o_daybook=left & daybook_is!=kate & player_is=town & daybook_from=nest", "text": "Thompson's daybook is still in your pack. There's a crust stuck to the cover.", "from": "new"}
-{"id": "chatter_book_left.v2", "in": "chatter", "seq": 9202, "who": "telling", "when": "o_daybook=left & daybook_is!=kate & player_is=town", "text": "Thompson had his daybook out again this evening. He put it away when people came in.", "from": "new", "silent": true}
+{"id": "chatter_book_left.v2", "in": "chatter", "seq": 9202, "who": "telling", "when": "o_daybook=left & daybook_is!=kate & player_is=town", "text": "Thompson had his daybook out again last night. He put it away when people came in.", "from": "new", "silent": true}
 {"id": "card_daybook", "in": "card:o_daybook", "seq": 1, "who": "telling", "when": "daybook_from=nest", "text": "You have Thompson's daybook, and you've read the page with the crossed-out line. What should happen to it?", "from": "new"}
 {"id": "card_daybook.v2", "in": "card:o_daybook", "seq": 1, "who": "telling", "when": "always", "text": "Thompson's daybook is on the table, and you've read the page with the crossed-out line. What should happen to it?", "from": "new"}
 {"id": "card_daybook_told", "in": "card:o_daybook", "seq": 2, "who": "telling", "when": "always", "text": "It will matter later on who has read this book.", "from": "new"}
