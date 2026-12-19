@@ -6,7 +6,8 @@
 {"id": "card_sit_up_town", "in": "card:o_sit_up.town", "seq": 2, "who": "telling", "when": "ulric_is=town & oliver_is=town", "text": "Ulric and Oliver sit with him, and other people take turns. It costs you nothing.", "from": "new"}
 {"id": "card_sit_up_town.v2", "in": "card:o_sit_up.town", "seq": 2, "who": "telling", "when": "always", "text": "The others take turns to sit with him. It costs you nothing.", "from": "new"}
 {"id": "o_sit_up_sit.1", "in": "o_sit_up=sit", "seq": 1, "who": "catherine", "when": "always", "text": "Bring your own blanket. He's got everybody else's.", "from": "new"}
-{"id": "o_sit_up_to_sit.1", "in": "o_sit_up>sit", "seq": 1, "who": "catherine", "when": "always", "text": "Come and sit down, then. Mind the kettle, it's on the floor.", "from": "new"}
+{"id": "o_sit_up_to_sit.1", "in": "o_sit_up>sit", "seq": 1, "who": "catherine", "when": "hall_down", "text": "Come and sit down, then. Mind the kettle, it's on the ground.", "from": "new"}
+{"id": "o_sit_up_to_sit.1.v2", "in": "o_sit_up>sit", "seq": 1, "who": "catherine", "when": "always", "text": "Come and sit down, then. Mind the kettle, it's on the floor.", "from": "new"}
 {"id": "o_sit_up_town.1", "in": "o_sit_up=town", "seq": 1, "who": "denis", "when": "at_watch", "text": "I'll tell the carter, then, and he can tell Lucy.", "from": "new"}
 {"id": "o_sit_up_town.1.v2", "in": "o_sit_up=town", "seq": 1, "who": "lucy", "when": "o_vigil=sit", "text": "You've sat up with one already. Somebody else has to learn how, so it isn't you every time.", "from": "path"}
 {"id": "o_sit_up_town.1.v3", "in": "o_sit_up=town", "seq": 1, "who": "lucy", "when": "o_vigil=lucy", "text": "I sat up with the last one by myself. There's a whole bench of widowers to sit with Ambrose.", "from": "path"}

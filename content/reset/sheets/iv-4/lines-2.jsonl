@@ -106,8 +106,10 @@
 {"id": "his_morning.1", "in": "his_morning", "seq": 1, "who": "telling", "when": "always", "text": "It's just getting light. Ambrose has come out to Sorrel's fire in two coats, because you asked him to. Catherine's keeping an eye on him from across the yard.", "from": "new"}
 {"id": "his_morning.2", "in": "his_morning", "seq": 2, "who": "ambrose", "when": "always", "text": "Good morning, Sorrel. I'm Ambrose, and this is the town. You live here.", "from": "new"}
 {"id": "his_morning.3", "in": "his_morning", "seq": 3, "who": "sorrel", "when": "always", "text": "Good morning. Are you warm enough?", "from": "new"}
-{"id": "his_morning.4", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "o_book=give", "text": "I've got your page here. It says the water's by the door. It doesn't say which door.", "from": "new"}
-{"id": "his_morning.4.v2", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "always", "text": "I've had my breakfast, thank you. The water's by the door, if you want some.", "from": "new"}
+{"id": "his_morning.4", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "hall_down & o_book=give", "text": "I've got your page here. It says the water's by the door. We haven't got a door.", "from": "new"}
+{"id": "his_morning.4.v3", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "o_book=give", "text": "I've got your page here. It says the water's by the door. It doesn't say which door.", "from": "new"}
+{"id": "his_morning.4.v2", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "hall_down", "text": "I've had my breakfast, thank you. The water's by the racks, if you want some.", "from": "new"}
+{"id": "his_morning.4.v4", "in": "his_morning", "seq": 4, "who": "ambrose", "when": "always", "text": "I've had my breakfast, thank you. The water's by the door, if you want some.", "from": "new"}
 {"id": "his_morning.5", "in": "his_morning", "seq": 5, "who": "ambrose", "when": "always", "text": "My wife's the one you want for this. She's up before anybody, and she knows where everything is.", "from": "new"}
 {"id": "his_morning.6", "in": "his_morning", "seq": 6, "who": "telling", "when": "always", "text": "Then he starts coughing, and it's some time before he can stop.", "from": "new"}
 {"id": "his_morning.7", "in": "his_morning", "seq": 7, "who": "telling", "when": "always", "text": "Sorrel gets up and comes back with a cup of water. They hold it for him while he drinks.", "from": "new"}
