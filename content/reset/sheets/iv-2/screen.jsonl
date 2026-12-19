@@ -2,3 +2,6 @@
 {"id": "snd_one_hammer", "when": "taken_is=lewis & taken_way=deep & clerks_said & !seen:gate_list", "sound": "missing: one hammer on an anvil, always at one speed, from first light to dark", "why": "own_work and lucy_sum: he's heard before he's seen"}
 {"id": "snd_grinding", "when": "taken_is=vincent & taken_way=deep & clerks_said & !seen:gate_list", "sound": "missing: a lens going round on a stone, a soft even scrape", "why": "own_work: the same for Vincent"}
 {"id": "snd_children_run", "when": "seen:oil_race & !days:oil_race>=1", "sound": "missing: two children running and shouting, going away towards water", "why": "oil_race"}
+{"id": "snd_pens", "when": "seen:door_tray & !seen:street_cold", "sound": "missing: a dozen pens on paper, quick and even, from a street away", "why": "door_tray and lid: heard whenever the warm street is on screen"}
+{"id": "snd_pens_stop", "when": "seen:street_cold & !days:street_cold>=1", "sound": "missing: the same pens, fewer and fewer, then one, then none", "why": "street_cold, once, and no music over it"}
+{"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "missing: thick iron cracking once", "why": "street_cold.1"}
