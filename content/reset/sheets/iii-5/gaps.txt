@@ -161,6 +161,17 @@
    Proposed: correct the two burst lines.
    Ruled (design session 23): done.
 
+54. list_book shows Thompson writing and not what he writes. Act IV (B39) reads it out, and these are the words.
+   Held, cold: "The post's seam was drawn down to hold the forge's. The town was told that it went cold. This is regretted." Surged, silent: "The seam could have been held. The kept one was asked, and it was let go."
+55. Held and told the whole has a settled entry too ("... The town was told."), and held with o_told_seam=left has none. Neither has a scene here.
+   Proposed: IV prints the first with no scene. For left it says only: "The post's seam was drawn down to hold the forge's. The town was not told."
+56. New in nobody_sat and carried_out: the post's door was barred and gets broken. Scene post_empty still has it tied shut.
+   Proposed: post_empty gets a version for nicholas_is=hurt with no door, and III-6's relighting or Marian's return hangs a new one.
+57. carry_fuel says the player's cartload goes as well as the carts. In this sheet it sets fuel_carried and doesn't move nights_left or post_dry.
+   Proposed: the real game adds it to the post's store like any cart, so a player who carries enough can put a shortage right. It takes nobody out of the table.
+58. The telling's cards say it stays open "for some days yet". telling_closed is III-6's, and no date is known here.
+   Proposed: keep the words.
+
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
 reach, post first, whole | lives | warm, no fuel | still at the post | same | reach_whole, reach_whole_ash
