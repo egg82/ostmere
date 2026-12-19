@@ -133,13 +133,19 @@ From the scenes, second part (mark_line to mark_stone, ward_breaks, basin_falls,
 
 From the scenes, third part (door_open, B40, which_way, snares, entry_night, entry_quiet, o_reader, o_entry, registry_read, the goals, nags and returns)
 40. Where Bridget isn't in town, B40's settled speech loses its last sentence, the question to her, Kate reads the numbers, and snares never plays. Proposed: it stays, since nothing sets bridget_is yet.
+   Ruled (design session 34): yes.
    Touches B40.2, B40.3, B40.4, B40.8, B40.9.
 41. How the registry is laid out isn't in the path. Proposed: a cupboard for every place the Chequer knew about, one of them marked with the Hollow's name, and that one is all that was read. IV-4 may open another.
+   Ruled (design session 34): yes. IV-4 opens another only where its own path says so.
    Touches door_open, card_registry_read_text, B40.
 42. The path has the tick, the date and Thompson's name copied out, and not who reads it to the hall. Proposed: Kate reads it aloud at supper, the evening after.
+   Ruled (design session 34): yes.
    Touches entry_night.1 and the reply to o_entry=chronicle.
 43. Who argues over the clerks where Ulric or Mary is away isn't in the path. Proposed: Ulric, then Mary, then Lucy, with Kate's answer the same to each.
+   Ruled (design session 34): yes.
    Touches entry_night.8 to .11.
 44. Nobody says how many fell in the water office: the bedesman's settled question is answered with "a whole office". Proposed: IV-4 doesn't give the number either.
+   Ruled (design session 34): yes, nobody gives the number, here or in IV-4.
    Touches which_way.5.
 45. A player who runs out of food on the visit after B40 can have three scenes on one visit. Proposed: it stays.
+   Ruled (design session 34): yes.
