@@ -197,6 +197,7 @@
 {"id": "goal.iii5.4", "in": "goal", "seq": 1, "who": "telling", "when": "far_pending & seam=held", "text": "Cut the stone for the Ashwood post's hearth, and set it.", "from": "new"}
 {"id": "goal.iii5.5", "in": "goal", "seq": 1, "who": "telling", "when": "kept & post_dry", "text": "The Ashwood post's fuel won't last until the sacks are sold. Send more, or call its people home.", "from": "new"}
 {"id": "goal.iii5.6", "in": "goal", "seq": 1, "who": "telling", "when": "kept & nights_left<1", "text": "Keep the Ashwood post's fire in until the sacks are sold. Its store won't see out tonight without a cart.", "from": "new"}
+{"id": "goal.iii5.7.v0", "in": "goal", "seq": 1, "who": "telling", "when": "kept & nights_left=1", "text": "Keep the Ashwood post's fire in until the sacks are sold. Its store has one night of fuel left.", "from": "new"}
 {"id": "goal.iii5.7", "in": "goal", "seq": 1, "who": "telling", "when": "kept", "text": "Keep the Ashwood post's fire in until the sacks are sold. Its store has {n} nights of fuel left.", "from": "new", "fills": {"n": {"from": "nights_left", "example": "three"}}}
 {"id": "goal.iii5.8", "in": "goal", "seq": 1, "who": "telling", "when": "seam=held & nicholas_is=dead", "text": "Keep the stores up, and the fires in.", "from": "new"}
 {"id": "goal.iii5.9", "in": "goal", "seq": 1, "who": "telling", "when": "seam=held & !seen:news", "text": "See how they are at the Ashwood post.", "from": "new"}

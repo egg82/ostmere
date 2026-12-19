@@ -176,6 +176,9 @@
 58. The telling's cards say it stays open "for some days yet". telling_closed is III-6's, and no date is known here.
    Proposed: keep the words.
    Ruled (design session 24): yes.
+59. The path has the post's ground go cold over three days. The settled lines of news, the next morning, have it cold already, and the fuel is counted from there.
+   Proposed: it goes cold in the night after the hold, and the cards name no days.
+   Ruled (design session 25): yes.
 
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
