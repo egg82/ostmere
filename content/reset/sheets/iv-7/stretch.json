@@ -2,7 +2,7 @@
   "id": "iv-7",
   "title": "From Thompson's plan to the cold road (B44 to B45)",
   "opens": "seen:B44 & o_ledger",
-  "ends": "seen:B45",
+  "ends": "seen:one_short",
   "hands_per_visit": 240,
   "hands_source": "iv-6's 240: math/act-4.md, Units, about 40 working hands in town",
   "limit": "The cold: every way of keeping warm that comes out of the ground stops at the warm edge. After it, oil, and then people willing to go.",
