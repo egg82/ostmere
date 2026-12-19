@@ -50,8 +50,7 @@ record, how Sorrel comes to know it and keeps it, when Kate asks the player agai
   with a book or without one, can still do both halves in V-5. The three mornings are the only wait, and Sorrel's own
   words each morning show them passing.
 - *If the lessons or the page finish here,* Kate comes to the player the evening before Sorrel could read it, as
-  `path-v1.md` has it: "Sorrel can nearly read that page now. You told me to keep it from Sorrel. Do I still?" ("You told me" only after a "don't tell". If O-tell
-  was left, she says, "Sorrel can nearly read that page now. I asked you whether to keep it from Sorrel, and you never said. Do I keep it?") Told no, she keeps it, and the player can ask her
+  `path-v1.md` has it: "Sorrel can nearly read that page now, and they haven't been told what it says. Do I keep it from them?" Told no, she keeps it, and the player can ask her
   for it on any later day.
 - *What counts is what Sorrel knows today (GB12).* If they were told and nothing kept it, O-tell comes back at the next evening fire.
   A teller named afterwards, Kate included, keeps nothing until Sorrel has been told again. If the keeping is taken away after the
