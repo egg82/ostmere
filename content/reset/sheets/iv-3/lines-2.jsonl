@@ -192,4 +192,5 @@
 {"id": "journal_iv3_roof", "in": "journal", "seq": 9201, "who": "journal", "when": "seen:roof_night & nest_from", "text": "I slept at the gatehouse. Nest listened to the roof before she'd let us shut our eyes.", "from": "new", "silent": true}
 {"id": "journal_iv3_roof.2", "in": "journal", "seq": 9201, "who": "journal", "when": "seen:roof_night", "text": "I slept at the gatehouse. Denis listened to the roof before he'd let us shut our eyes.", "from": "new", "silent": true}
 {"id": "journal_iv3_stone", "in": "journal", "seq": 9202, "who": "journal", "when": "seen:stone_found & ward_is=shut", "text": "It's the heron. I had my hand on it all day. The door's still shut.", "from": "new", "silent": true}
+{"id": "journal_iv3_jar.0", "in": "journal", "seq": 9203, "who": "journal", "when": "seen:fish_broken & cat_at=coat", "text": "I broke the fish open. There was a jar of seed in the room behind it.", "from": "new"}
 {"id": "journal_iv3_jar", "in": "journal", "seq": 9203, "who": "journal", "when": "seen:fish_broken", "text": "I broke the fish open. There was a jar of seed in the room behind it, and the cat's not speaking to me.", "from": "new", "silent": true}
