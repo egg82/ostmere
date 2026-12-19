@@ -234,7 +234,7 @@
 {"id": "card_mshift_told", "in": "card:o_martin_shift", "seq": 1, "who": "telling", "when": "always", "text": "Martin will remember whether anybody said anything.", "from": "new"}
 {"id": "btn_mshift_home", "in": "card:btn_mshift_home", "seq": 1, "who": "telling", "when": "always", "text": "Tell Martin he can stop", "from": "new"}
 {"id": "card_mshift_home", "in": "card:card_mshift_home", "seq": 1, "who": "telling", "when": "always", "text": "He goes to bed, and the pins wait until the morning. If nobody tells him, he works the second shift to the end, and gets {p} as much done tomorrow.", "from": "new", "fills": {"p": {"from": "r_shift_left", "example": "half"}}}
-{"id": "o_martin_shift.home", "in": "o_martin_shift=home", "seq": 1, "who": "martin", "when": "always", "text": "There's nine more in this bar.", "from": "new"}
+{"id": "o_martin_shift.home", "in": "o_martin_shift=home", "seq": 1, "who": "martin", "when": "always", "text": "This bar isn't finished.", "from": "new"}
 {"id": "o_martin_shift=home.2", "in": "o_martin_shift=home", "seq": 2, "who": "lucy", "when": "always", "text": "They'll be there in the morning.", "from": "new"}
 {"id": "o_martin_shift=home.3", "in": "o_martin_shift=home", "seq": 3, "who": "telling", "when": "always", "text": "Martin stands the hammer on the anvil, with the handle toward him. He takes the lamp that's still lit, and goes to bed.", "from": "new"}
 {"id": "o_martin_shift.left", "in": "o_martin_shift=left", "seq": 1, "who": "telling", "when": "always", "text": "Martin finished the second shift. At breakfast he tells everybody that it was {h} hours. Nobody says anything.", "from": "new", "fills": {"h": {"from": "the hours of the two shifts", "example": "nineteen"}}}
@@ -260,7 +260,7 @@
 {"id": "humphrey_sleeps.1", "in": "humphrey_sleeps", "seq": 1, "who": "telling", "when": "always", "text": "Humphrey came in with the cart this morning, and he's asleep at breakfast, sitting up, with a spoon in his hand. There's barley in the spoon.", "from": "new"}
 {"id": "humphrey_sleeps.2", "in": "humphrey_sleeps", "seq": 2, "who": "lucy", "when": "always", "text": "He's been up with that fire every night since the clamp went cold. Nobody's to wake him.", "from": "new"}
 {"id": "humphrey_sleeps.3", "in": "humphrey_sleeps", "seq": 3, "who": "telling", "when": "always", "text": "Everybody eats very quietly. Anybody who wants the salt points at it. Mary is cutting the bread as slowly as she can, and it still makes a noise.", "from": "new"}
-{"id": "humphrey_sleeps.4", "in": "humphrey_sleeps", "seq": 4, "who": "mary", "when": "always", "text": "Would you pass these down? Don't put them on the table. Put them in people's hands.", "from": "new"}
+{"id": "humphrey_sleeps.4", "in": "humphrey_sleeps", "seq": 4, "who": "mary", "when": "always", "text": "Pass these down. Don't put them on the table. Put them in people's hands.", "from": "new"}
 {"id": "humphrey_sleeps.5", "in": "humphrey_sleeps", "seq": 5, "who": "telling", "when": "always", "text": "The spoon starts to tip.", "from": "new"}
 {"id": "humphrey_sleeps.6", "in": "humphrey_sleeps", "seq": 6, "who": "humphrey", "when": "always", "text": "It'll want turning by dark.", "from": "new"}
 {"id": "humphrey_sleeps.7", "in": "humphrey_sleeps", "seq": 7, "who": "telling", "when": "always", "text": "He's still asleep. Mary moves the bowl until it's under the spoon.", "from": "new"}
