@@ -5,6 +5,8 @@
 {"id": "goal_iv6_copy.v2", "in": "goal", "seq": 1, "who": "telling", "when": "oldest_way=copy & oldest_is=there & !oldest_done & shelf_open", "text": "Finish the shelf you've started, in the deepest room under the Tallyhouse.", "from": "new"}
 {"id": "goal_iv6_copy", "in": "goal", "seq": 1, "who": "telling", "when": "oldest_way=copy & oldest_is=there & !oldest_done", "text": "Copy the ledger, in the deepest room under the Tallyhouse. Do as many of its shelves as you want to.", "from": "new"}
 {"id": "return_iv6_ledger", "in": "return", "seq": 3, "who": "telling", "when": "open:o_ledger", "text": "Thompson asked you about his years, and you haven't given him an answer yet.", "from": "new"}
+{"id": "return_iv6_fresh", "in": "return", "seq": 3, "who": "telling", "when": "open:o_fresh", "text": "Somebody's been cut, and they're waiting to hear if you'll stop and close it.", "from": "new"}
+{"id": "return_iv6_pupil", "in": "return", "seq": 3, "who": "telling", "when": "open:o_pupil", "text": "Florence has said no to an apprentice. You can still ask her again.", "from": "new"}
 {"id": "return_iv6_after", "in": "return", "seq": 3, "who": "telling", "when": "seen:B44", "text": "The ash is still coming down, and there's work for everybody.", "from": "new"}
 {"id": "return_iv6_home", "in": "return", "seq": 3, "who": "telling", "when": "seen:lucy_word & at_watch", "text": "Lucy's asked you to come home for an evening. The cart can take you over.", "from": "new"}
 {"id": "return_iv6_water", "in": "return", "seq": 3, "who": "telling", "when": "open:o_water_dead", "text": "The bedesman's still waiting to hear what to do for the clerks in the water office.", "from": "new"}
