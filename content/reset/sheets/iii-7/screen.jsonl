@@ -4,3 +4,7 @@
 {"id": "snd_stones", "when": "bank_by & !done:bank_stones", "sound": "missing: a stone put down on wet mud, by day, now and then", "why": "Somebody is laying the near bank"}
 {"id": "scr_sign", "when": "seen:eel_sign & thin_still", "lines": ["screen.iii7.sign", "screen.iii7.sign.50701.v2"], "why": "The card for the sign: how long there is, and what a Drift brings"}
 {"id": "snd_hush", "when": "seen:johns_bowl & !days:johns_bowl>=1", "sound": "missing: a roomful of spoons stopping, and one pair of boots on a stone floor", "why": "johns_bowl, its first two places"}
+{"id": "snd_asleep", "when": "seen:heard_own & !days:heard_own>=1", "sound": "missing: several people breathing in their sleep, and a cup put down", "why": "heard_own, its third place"}
+{"id": "snd_sing", "when": "o_toby=sing & !days:o_toby>=1", "sound": "missing: a whole town singing outdoors, not together, then together; two low notes under the first verse", "why": "The answer sing, its third place. The notes are in the sound only as long as they are in the line"}
+{"id": "snd_rope", "when": "o_toby=rope & !days:o_toby>=1", "sound": "missing: a wet rope being wound in; two low notes, once, nearer", "why": "The answer rope, its third place"}
+{"id": "snd_knot", "when": "seen:B34 & !days:B34>=1", "sound": "missing: a thin cord pulled tight", "why": "B34, its second place. Nothing else plays under it"}
