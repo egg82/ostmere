@@ -184,7 +184,7 @@
 {"id": "night_far.9", "in": "night_far", "seq": 9, "who": "telling", "when": "always", "text": "Nobody knows how it's going at home. One of the carters thinks it'll be over by now, and another says that it won't have started.", "from": "new"}
 {"id": "night_far.10", "in": "night_far", "seq": 10, "who": "denis", "when": "always", "text": "We'll know by dinner. Who's got the end of this rope?", "from": "new"}
 {"id": "night_far.11", "in": "night_far", "seq": 11, "who": "telling", "when": "always", "text": "At first light the carts come in under the gate. You get up on the first one, and Denis hands the bundles up after you.", "from": "new"}
-{"id": "naming_supper.1", "in": "naming_supper", "seq": 1, "who": "telling", "when": "seen:night_far", "text": "The carts are in from the watch, and everybody who came over on them is standing round the pot. It's noon.", "from": "new"}
+{"id": "naming_supper.1", "in": "naming_supper", "seq": 1, "who": "telling", "when": "seen:night_far & !days:night_far>=1", "text": "The carts are in from the watch, and everybody who came over on them is standing round the pot. It's noon.", "from": "new"}
 {"id": "naming_supper.1.v2", "in": "naming_supper", "seq": 1, "who": "telling", "when": "always", "text": "It's noon, and everybody's home for tonight. Most of them are standing round the pot.", "from": "new"}
 {"id": "naming_supper.2", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "seen:night_far & birth_was=hard", "text": "It's a girl. She was slow to cry, and now she's making up for it. Thomasina's to have a day longer in bed.", "from": "new"}
 {"id": "naming_supper.2.v2", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "seen:night_far", "text": "It's a girl. They're both well, and they're both asleep. Take your boots off before you go and look.", "from": "new"}
@@ -243,6 +243,7 @@
 {"id": "naming.8.v4", "in": "naming", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming.9", "in": "naming", "seq": 9, "who": "john", "when": "(john_is=town | john_is=hurt)", "text": "Grace was our mother's name.", "from": "path"}
 {"id": "naming.9.v2", "in": "naming", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "naming.10b", "in": "naming", "seq": 10, "who": "telling", "when": "john_is=hurt", "text": "The baby sneezes, and he holds her a bit tighter. After that she's carried back out to the ring.", "from": "new"}
 {"id": "naming.10", "in": "naming", "seq": 10, "who": "telling", "when": "(john_is=town | john_is=hurt)", "text": "The baby sneezes, and he holds her a bit tighter.", "from": "new"}
 {"id": "naming.10.v2", "in": "naming", "seq": 10, "who": "telling", "when": "always", "text": "The baby sneezes, and everybody at the front moves back.", "from": "new"}
 {"id": "naming.11", "in": "naming", "seq": 11, "who": "denis", "when": "(john_is=town | john_is=hurt)", "text": "Is it my turn? I've washed up to the elbows.", "from": "new"}
