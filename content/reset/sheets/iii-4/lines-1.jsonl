@@ -142,6 +142,7 @@
 {"id": "crunch.4", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=shelf", "text": "And then take this hot stone down to the cold shelf. The salamander's had yesterday's.", "from": "new"}
 {"id": "crunch.4.v2", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=gone & (o_newt=back | o_newt=keep)", "text": "And then go and fetch Ivo in. He's at the lift head again, calling down to that salamander.", "from": "new"}
 {"id": "crunch.4.v3", "in": "crunch", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "nest_roof.1.v3", "in": "nest_roof", "seq": 1, "who": "telling", "when": "season=clear", "text": "Nest has come in off the road. She holds one hand out flat, and tips it.", "from": "new"}
 {"id": "nest_roof.1", "in": "nest_roof", "seq": 1, "who": "telling", "when": "nest_is=post", "text": "Nest has come in from the post with the load, and she's got ash on both shoulders. She holds one hand out flat, and tips it.", "from": "new"}
 {"id": "nest_roof.1.v2", "in": "nest_roof", "seq": 1, "who": "telling", "when": "always", "text": "Nest has been out along the road, and she's got ash on both shoulders. She holds one hand out flat, and tips it.", "from": "new"}
 {"id": "nest_roof.2", "in": "nest_roof", "seq": 2, "who": "nest", "when": "always", "text": "The waystation's roof was built to keep fog off, and it's carrying ash. The barn at home carried less when it came down. I'd sleep beside it tonight, not in it.", "from": "path"}
