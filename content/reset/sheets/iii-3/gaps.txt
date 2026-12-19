@@ -109,13 +109,19 @@
    Ruled (design session 19): keep.
 37. Nothing had said where the deep stair is. deep_stair.2 puts it behind where the first keeper stood (III-1), and Anne has been down it as far as the bottom step, above the gas.
    Proposed: keep. III-1's into_gallery doesn't mention it, and the build draws it there.
+   Ruled (design session 20): yes.
 38. Nothing on screen takes a stone like the one in the room behind the low door, so card_bring_stone says what it would cost to make another and that nothing in town needs one yet.
    Proposed: keep until the sheet that has the first anchor. r_anchor_stone and r_anchor_hours are its blanks.
+   Ruled (design session 20): yes.
 39. nag.lampway was set to open on the first lamp, and its settled words say that the lamps are lit as far as the low door. It now waits for done:lampway and seen:lamp_4.
    Proposed: keep. If the lampway stops half way for a week, the daily writer has a line of their own for it.
+   Ruled (design session 20): yes.
 40. No rate gives the hours until the player wakes after a death in the deep gallery. low_door's card reads 12, as ii-7's r_wake_cage.
    Proposed: keep. Nothing rolls for it here (17).
+   Ruled (design session 20): yes.
 41. The path gives no numbers for the third lamp's rope or the stair's steps: thirty fathoms down, fourteen left, ten needed, and thirty-one steps.
    Proposed: the real game takes them from the stair as it is drawn. More must always be left than is needed.
+   Ruled (design session 20): yes.
 42. The last group in the room behind the low door has three cuts, where the cellar's has four. Nothing counts them.
    Proposed: keep, unless a later sheet needs a number.
+   Ruled (design session 20): yes.
