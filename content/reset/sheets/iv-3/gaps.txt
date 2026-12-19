@@ -117,10 +117,16 @@ From the scenes, first part (second_week to door_waits, route_back, stream_morni
 
 From the scenes, second part (mark_line to mark_stone, ward_breaks, basin_falls, hand_looked, sheets_*, kettle_*, o_fountain, o_clerk_out)
 34. kettle_filled's `who` has Francisca, who may be away or dead (francisca_is). Nobody needs her: she says nothing there and isn't named. Proposed: take her out of the beat's `who`.
+   Ruled (design session 34): yes, done.
    Touches beats.jsonl only.
 35. Two people are called "The clerk" on screen until they're named: iv-2's, with the stamp, and the one at the basin. Proposed: it stays, as ruled. He never speaks before he has a name, and the cards tell them apart by the stamp and the basin.
+   Ruled (design session 34): yes.
 36. No beat tells the player Judith's name when Kate's crew finds it. Proposed: the journal does (journal_iv3_judith), and a daily line of B's the day after.
+   Ruled (design session 34): yes. B has the daily line.
    Touches clerk_name, and every later line that calls her Judith.
 37. How many sheets he had finished when the stone was cracked before mark_names is a blank in sheets_kate.8, with twelve as the example. Proposed: the real game counts them by the lines loosened, out of thirty-one.
+   Ruled (design session 34): yes.
 38. ward_breaks: the clerk who falls on the step is carried back to his own desk. Proposed: IV-4 and IV-6 may find him there. He has no name, and nobody looks for it.
+   Ruled (design session 34): yes, as a thing that may be seen there, never as a scene.
 39. The gauge beside a walker's name is "the bar" in this part, as IV-1 has it now. route_back.4 and other lines of the first part, and iv-2's clerk cards, still say "mark". Proposed, at the tidy pass: "bar" in all of them.
+   Ruled (design session 34): yes. The lines editor does it in this sheet.
