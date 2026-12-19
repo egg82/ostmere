@@ -1,0 +1,11 @@
+{
+  "id": "iii-3",
+  "title": "From the forge to the keel chamber (B29 to B30)",
+  "opens": "seen:stool_foot",
+  "ends": "seen:door_shut",
+  "hands_per_visit": 165,
+  "hands_source": "math/act-3.md People has 28 working hands here, against III-2's 24 at 141. proposed by the sheet writer, worked out by nobody",
+  "limit": "Ore. Each iron takes 4, so one smith eats what one face gives, and the gas cuts the face until the wind comes. Charcoal still binds behind it.",
+  "tinker": "Whether Lewis makes iron or digs for it; how the low faces are kept open; what the iron is for while the lamps want it; who reads the count.",
+  "starts_with": "The forge is lit, and which iron tools come first may still be an open question, and the first iron with it. It is the Still's last days."
+}
