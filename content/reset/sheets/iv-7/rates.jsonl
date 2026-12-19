@@ -39,7 +39,7 @@
 {"id": "r_led_lamp", "when": "last_lamp_is=waiting", "what": "housings the last stretch costs in V-1", "amount": -1, "source": "path IV-7, r3-M60"}
 {"id": "r_far_keeper", "when": "far_by=keeper", "what": "hands, gone for good with the stone keeper that sat down short of the last cairn", "amount": -1.5, "source": "math/act-4.md, Hands against claims; path IV-7, GB36"}
 {"id": "r_lost_hands", "when": "lost_is", "what": "working hands", "amount": -1, "source": "math/act-4.md, Units: a whole adult each"}
-{"id": "r_lost_bench", "when": "bench_by=davy | bench_by=lewis", "what": "hours a day at the casting bench, out of the apprentice's other work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
-{"id": "r_lost_bench_martin", "when": "bench_by=martin", "what": "hours a day at the casting bench, out of Martin's forge work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_lost_bench", "when": "cast_by=davy | cast_by=lewis", "what": "hours a day at the casting bench, out of the apprentice's other work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_lost_bench_martin", "when": "cast_by=martin", "what": "hours a day at the casting bench, out of Martin's forge work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
 {"id": "r_lost_guard", "when": "lost_is=giles", "what": "guards on the carts", "amount": -1, "source": "iii-3's giles_at; proposed by the second structure writer, worked out by nobody"}
 {"id": "r_lost_store", "when": "lost_is=sybil", "what": "hours a day at the cold store, out of Ralph's work, or Mary's where Ralph isn't in town", "amount": 1, "source": "proposed by the second structure writer, worked out by nobody"}
