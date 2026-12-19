@@ -101,8 +101,7 @@
 {"id": "two_books.1", "in": "two_books", "seq": 1, "who": "telling", "when": "always", "text": "The paper that Kate cut for you is still in a pile at her end of the table.", "from": "new"}
 {"id": "two_books.2.v2", "in": "two_books", "seq": 2, "who": "kate", "when": "shelves_n>=4", "text": "So there are two of that book now, and ours is the one you can pick up. If they both say the same thing, which one's the real one?", "from": "path"}
 {"id": "two_books.2.v3", "in": "two_books", "seq": 2, "who": "kate", "when": "shelves_n>=1", "text": "So there's one and a bit of that book now. Can you have a bit of a list?", "from": "path"}
-{"id": "two_books.2.v4", "in": "two_books", "seq": 2, "who": "kate", "when": "o_oldest", "text": "I cut all this for the ledger. Can I have it back, if you're not going to use it?", "from": "new"}
-{"id": "two_books.2", "in": "two_books", "seq": 2, "who": "kate", "when": "always", "text": "Nobody's told me what we're doing about that book, so we're not doing anything about it. Is that a plan?", "from": "path"}
+{"id": "two_books.2.v4", "in": "two_books", "seq": 2, "who": "kate", "when": "always", "text": "I cut all this for the ledger. Can I have it back, if you're not going to use it?", "from": "new"}
 {"id": "two_books.3.v2", "in": "two_books", "seq": 3, "who": "telling", "when": "shelves_n>=4", "text": "You say that you don't know. She bites off the thread, and puts it up with the chronicle.", "from": "new"}
 {"id": "two_books.3.v3", "in": "two_books", "seq": 3, "who": "telling", "when": "shelves_n>=1", "text": "You say that you can. She writes inside the cover which shelves are in it, and leaves room underneath.", "from": "new"}
 {"id": "two_books.3", "in": "two_books", "seq": 3, "who": "telling", "when": "always", "text": "You say that she can have it. She leaves the ward-stone on top of it for now.", "from": "new"}

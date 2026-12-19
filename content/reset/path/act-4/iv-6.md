@@ -56,8 +56,7 @@
   Guards to walk with the carts cost double this season, and lamps to light the carts at night cost what they usually
   do." From then on Kate weighs her paper down with a ward-stone. *What this sign holds (GA1):* the birth and the
   naming, if they were still waiting for their day. Nothing else of the Still's comes by itself, and B44 plays in either
-  season. If the count ran out while the player was away, Kate has the line at the turn: "Did nobody tell you about the
-  wasps? They were patching their nests three days ago, and that meant the ash was coming. I put a stone on your papers
+  season. If the count ran out while the player was away, Kate has the line at the turn: "I put a stone on your papers
   as well as mine, so they won't blow away."
 - **The Drift comes in (the fourth day).** Its first day is quiet by the bedesman's custom, with no names and no work
   songs, and nothing is burned. Ash rain lifts the slurry and swallows the newest causeway stones. The Drift's re-laying
