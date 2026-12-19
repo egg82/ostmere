@@ -1,5 +1,6 @@
 {"id": "spare.1", "in": "spare", "seq": 1, "who": "telling", "when": "always", "text": "TODO spare.1", "from": "new"}
 {"id": "runs_on.1", "in": "runs_on", "seq": 1, "who": "telling", "when": "always", "text": "TODO runs_on.1", "from": "new"}
+{"id": "last_in_line.1", "in": "last_in_line", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_in_line.1", "from": "new"}
 {"id": "ridge_all.1", "in": "ridge_all", "seq": 1, "who": "telling", "when": "always", "text": "TODO ridge_all.1", "from": "new"}
 {"id": "ice.1", "in": "ice", "seq": 1, "who": "telling", "when": "always", "text": "TODO ice.1", "from": "new"}
 {"id": "supper.1", "in": "supper", "seq": 1, "who": "telling", "when": "always", "text": "TODO supper.1", "from": "new"}
