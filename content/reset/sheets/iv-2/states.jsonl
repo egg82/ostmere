@@ -37,3 +37,4 @@
 {"id": "broken_n", "kind": "count", "about": "How many of the city's cases have been broken, the first street with them. Each card that breaks one adds to it. A wrong fountain stone doesn't count.", "read_later": ["iv-3", "iv-4", "iv-5", "iv-6", "the-close"]}
 {"id": "yard_spout", "kind": "flag", "about": "Water runs in the gatehouse yard by itself, so it needs no well and no casks. Only IV-3 sets it.", "read_later": ["iv-3"]}
 {"id": "name_asked", "kind": "flag", "about": "Somebody has asked Kate whether the name of the one who was taken is filed over there, and been told no. IV-4 can set it as well, so it's only asked once.", "read_later": ["iv-4"]}
+{"id": "fell_first", "kind": "flag", "about": "The doorkeeper killed the player on the first walk to bring a clerk home. The journal reads it.", "read_later": []}
