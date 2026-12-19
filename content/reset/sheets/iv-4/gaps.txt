@@ -1,0 +1,170 @@
+IV-4, first half (Ambrose, the watch, the second line, William's evening, Thomasina). Each: the question, the proposed answer, what it touches.
+
+FROM THE COUGH TO THE BURNING, by where the player is. "Visit" counts from the cough. A scene left over from IV-3 can put the last evening off by a visit or two (old_waits).
+Visit | At home                          | At the watch throughout | Away five days, or twenty, before this visit
+1     | cough; o_sit_up                  | cough_cart; o_sit_up    | the same: it waits for them
+2     | first_night or through_wall; watch_ask; o_his_hands | watch_ask | first_night or through_wall, and watch_ask on this visit or the next
+3     | last_sat or last_town (after one_more, where they eased him) | cart_word: they can still go home, or turn to sitting up | last_sat or last_town: it waited
+4     | ambrose_burning                  | last_cart               | ambrose_burning
+5     |                                  | burning_far             |
+Five days and twenty are the same: the count stands and he goes on coughing. A question open while they were away is still open the first time they look in, and left only after that.
+
+1. The rulings' o_watch is taken (iii-8, the camp). Proposed: o_keep_watch, with watch_by as ruled. Touches every later sheet that reads it.
+   Ruled (design session 33): yes.
+2. The player's hand is a question of its own, o_his_hands, with no "no" on it: going past it is the no, and `soon`, so it's settled before his last evening. hands with Quick, warm for everybody else. Half a day of the player's: proposed, worked out by nobody.
+   Ruled (design session 33): yes. The card says that it buys an evening and mends nothing.
+3. For a player at the watch "the day's end" is one visit more than at home: cart_word says he's worse, and last_cart comes on the next visit. So nobody hears of it only afterwards.
+   Ruled (design session 33): yes.
+4. Whoever answered sit and crossed again is brought home by last_sat itself. Proposed: yes; they gave their word.
+   Ruled (design session 33): yes.
+5. The burning for a player across the flats is seen from the gatehouse roof (burning_far) and isn't played again. Proposed: yes, or it would wait for good on somebody who stays there.
+   Ruled (design session 33): yes.
+6. A player who never comes home holds the Still's turn for good, because thomasina_asks needs them there. Proposed: yes, the Still waits; IV-5 needs them home anyway. The stretch's own end doesn't wait on it.
+   Ruled (design session 33): yes.
+7. A lean wood week has one visit between the death and the burning with no scene. Proposed: a daily line of the bedesman's.
+   Ruled (design session 33): yes.
+8. Davy can be named while he has the gate at night: gate_now hands it on by its own rule. Giles can't with giles_at=gate, because gate_now then says giles whatever else holds.
+   Ruled (design session 33): yes.
+9. Davy with a limp and without: both bring news one day faster, and either can keep the watch. The path can be read as two days for the second.
+   Ruled (design session 33): yes, one day for either.
+10. While Giles or Davy keeps the watch his own state is road, so older cards don't send him on walks. Coming off it puts him back to town.
+   Ruled (design session 33): yes.
+11. Whoever sits in at first light after Ambrose: Bridget, or Francisca where Bridget isn't in town. o_his_place comes a day after the burning, left means whoever sat in goes on, and o_teller's card can still change it.
+   Ruled (design session 33): yes.
+12. Named for the mornings only after the cough: his_morning, then the same as anybody whose teller he was.
+   Ruled (design session 33): yes.
+13. Both guards on the line turn two raids away. The path gives one for each and no number for both.
+   Ruled (design session 33): yes, two, as a starting size.
+14. poles_cut can't play in IV-4: it is in the Still or the Drift by pile_way, and the raid that brings it is the real game's. line_poles (8 iron, 12 hand-hours) is proposed, worked out by nobody.
+   Ruled (design session 33): yes.
+15. The cat comes into the hall in Thomasina's scene and not in one of its own, so that the last visits stay free for the second half.
+   Ruled (design session 33): yes.
+16. deer_way is Act I's. The last Clear's answer is the herd itself: herd_left and done:hunt_melt, as deer_salt reads them. Daily lines only.
+   Ruled (design session 33): yes.
+17. A raid on the night he dies doesn't move the burning. Raids are the real game's, so `play` can't show it.
+   Ruled (design session 33): yes.
+18. Nobody sends William off with the letter yet. Whichever stretch does sets letter_gone.
+   Ruled (design session 33): yes. IV-5 is told.
+
+FORMAT: "a scene from the last stretch is still waiting" can't be asked, so old_waits copies the `when`s of thirteen of iv-3's beats, and has to be copied again if one changes. Smallest change: a condition `waits:<beat>`.
+   Ruled (design session 33): yes, the condition goes in by a PR of its own. It's in, and old_waits uses it.
+FORMAT: an answer's `sets` can't hang on what was so before. o_keep_watch's changes give the same answer two or three records with `when`s that can't both hold. `check` and `play` take it. No change asked for.
+
+OLDER RECORDS that this stretch makes untrue (not edited)
+iv-3's r_denis_scribe while watch_by=denis (r_watch_denis stands against it). iv-3's cat_at once cat_in. iii-8's r_teller_ambrose and r_teller_ambrose_cost end by themselves, because teller_by is set on the night he dies.
+iii-8's teller_dawn can still play after it, with whoever teller_by names. iv-2's filed_too, if the first street is broken after filed_also: the question about his name is asked twice. Proposed, at the tidy pass: filed_too leaves that half out once filed_also has played, read from a state declared in iv-2.
+   Ruled (design session 33): yes. name_asked, a flag, is declared in iv-2 at its next rebase; filed_also and filed_too both set it, and filed_too's question and answer read it.
+People records that seat Ambrose on the widowers' bench (ii-4, iii-8) don't all read ambrose_is: the writer of this sheet's people.jsonl gives him one for dead.
+
+SECOND HALF (the keepers, Watson, the lens office, the hearth, B42, the scrap).
+
+o_keepers, what the player has at the end of each
+Answer | Hands                                | Forge                      | Mine                                   | Can it change
+work   | 1.5 for each at work, up to 9        | 8% less for each; six: 52% | keeps its escort of two                | how many and where, always. Never stopped
+down   | 2, the mine's escort                 | whole                      | ore a quarter faster, nobody to guard  | never
+left   | none                                 | whole                      | keeps its escort of two                | to either, on any day
+
+o_lens, what the player has at the end of each (16 crates at the start, none carried yet)
+Answer | Days from home, once the room is found | Crates | The clerks                        | Also
+break  | 2                                      | 8      | die that day                      | strip at once; broken_n +1
+unpick | 4                                      | 16 with Vincent on the last day, 8 without | sit down over a season | ward-stone; strip from the Drift
+carry  | 6 with four people, more with fewer    | 16     | go on grinding                    | marks on everybody but the player; can still be broken or unpicked
+Crates already carried home are kept, and break takes half of what is left, an odd one counted whole.
+
+THE LENS OFFICE, every room against every press's answer, checked by hand
+Room (card)               | Order book: for whom | Builder's book: lit by | Seal book: sealed in
+Grinding (lens_grind)     | harbour    out       | window  out            | Clear  stays
+Loft (lens_loft)          | harbour    out       | window  out            | Still  out
+Store (lens_store)        | harbour    out       | lamp    stays          | Drift  out
+Proving (lens_proving)    | north gate stays     | lamp    stays          | Clear  stays
+Closet (lens_closet)      | north gate stays     | lamp    stays          | Still  out
+Answer                    | north gate: 2 left   | a lamp: 3 left         | a Clear: 2 left
+None: five rooms. Order and seal: proving. Builder and seal: proving. Order and builder: proving and closet. All three: proving.
+The card has every room's marks and every answer side by side. It never strikes a room off.
+
+19. B41 is across the flats for everybody, as the rulings' table has it. For a player at home it's a day's walk with Kate and costs nothing. Proposed: yes, as the scene itself.
+   Ruled (design session 34): yes.
+20. Where the keepers work and who keeps the watch touch. Proposed: keepers_at=watch puts them beside whoever keeps it, and one person from town goes home; watch_by=keepers is the watch itself, and takes two of the six whatever the card says.
+   Ruled (design session 34): yes. The crew card says it when the watch is picked with watch_by=keepers.
+   Ruled again (design session 37): the two are counted in keepers_out. While watch_by=keepers the crew card can't go under 2, and answering keepers with fewer out brings it to 2. Forge heat and chest stones read keepers_out alone. r_keeper_hands leaves the two out, because the watch is what they do.
+21. The crew card opens with none at work (keepers_out 0), so nothing is taken from the forge or the player's share until the player sets it. Proposed: yes.
+   Ruled (design session 34): yes.
+22. All three places are cold, so every keeper at work wants a chest stone: 5 in a hundred of the player's share each, or none of it with Ember. Its hours are nobody's number: 24 proposed, twice the crossing.
+   Ruled (design session 34): yes, 24 as a starting size.
+23. A keeper can be sent into the stamp office street as well, but nothing is fetched from there, so it buys nothing, and its card says so. The water office is left out, because its anchor is gone. Proposed: keep the card, or drop it.
+   Ruled (design session 34): drop it, done. Nobody should be offered a thing that buys nothing. Only the lens office street has the card, so the line about a second one goes too.
+24. keepers_lost takes from the six, and the crew card's setting has to stop at what is left. See FORMAT.
+   Ruled (design session 34): yes, by the change under FORMAT.
+25. The unpicking is five half-day marks ("most of three days"), with a line at each and no question. It keeps the player across the flats, and lens_lifted brings them home. Proposed: yes.
+   Ruled (design session 34): yes.
+26. Vincent: kept home is a setting on the card (vincent_goes). Taken lightly, he can still cool the lenses, because he has his trade; deep, hurt, or away, he can't.
+   Ruled (design session 34): yes.
+27. An unpicking once begun can be broken and can't go back to carrying. Proposed: yes; the card says so.
+   Ruled (design session 34): yes.
+28. Blanks: no number in the path. Proposed 120, two a day, which is past the act's end, because the case never lapses. Nothing here happens when they run out.
+   Ruled (design session 34): yes, 120, as a starting size.
+29. The path's days (2, 4, 6) are for a room already found, and each room still to search is a day more (math has 3, 5 and 8, with a day each way on the flats). Proposed: the path's.
+   Ruled (design session 34): the path's.
+30. After an unpicking the strip waits for the Drift, as iv-3's water office does. Somebody who unpicks it in the Drift can strip it at once. Proposed: leave it.
+   Ruled (design session 34): yes, leave it.
+31. The hearth: three stages of 12 stones, 8 clay and 12 hand-hours; two sacks of charcoal a season in the Clear. Worked out by nobody. IV-5's four for the Still stand in its place.
+   Ruled (design session 34): yes, as starting sizes.
+32. Watson can find a name in a day of his (watson_name), beside iv-3's clerk_name and never on the same day, so that they don't both look for the same one. It turns office_trust.
+   Ruled (design session 34): yes.
+33. Watson doesn't come to town, so at home the register comes on the cart and he has no line in that scene. Proposed: yes.
+   Ruled (design session 34): yes.
+34. rumour_is is worked out, never asked: hard with keepers at work and the entry in the chronicle, soft with one of them, faded where none is at work and the player has gone past a warm mouth.
+   Ruled (design session 34): yes.
+35. The path's fresh hurt across the flats (Quick only) is in neither half: no card here can hurt anybody. Proposed: the stretch that next has a roll over there takes it.
+   Ruled (design session 34): yes. IV-5 is told.
+36. scrap and register can come after the stretch has ended, in IV-5's first two visits, and so can the lens office. IV-5's writer leaves those visits light.
+   Ruled (design session 34): yes. IV-5 is told.
+
+FROM THE SCENES, first part (cough to burning_far). Proposed by their writer, not ruled.
+37. Did Ambrose go out with the men he sent? The path only says he sent them. Proposed: yes, as headman, so he hadn't seen it cooked and didn't eat it. last_sat and journal_iv4_ambrose say so.
+   Ruled (design session 35): yes, he went out with them.
+38. His wife has no name in the cast, and no line says one. Proposed: leave it; the board has it and the bedesman says it, and no line quotes it. Touches a later stretch that reads the board out.
+   Ruled (design session 35): yes, nobody quotes it, here or later.
+39. With neither Ulric nor Oliver in town, two carters nobody names sit up with him. Proposed: yes. Touches last_town, o_sit_up.
+   Ruled (design session 35): yes.
+40. Whoever sits in at first light is told by one line after the death, Bridget's or Francisca's (seq moved to the end of each last evening, its sets unchanged). Proposed: yes.
+   Ruled (design session 35): yes.
+
+FROM THE SCENES, second part (B41 to register, william_home to poles_cut). Proposed by their writer, not ruled.
+41. The slate's older lines: only that they're in old writing and ruled through, with no number or place. Proposed: leave it. Touches any later sheet that shows the slate.
+   Ruled (design session 35): yes.
+42. "The man with the book" is Watson's name on screen for the whole of watson_comes, because people.jsonl is read once a scene. Proposed: the screen changes it to Watson at watson_comes.9, where he gives it.
+   Ruled (design session 35): yes, at watson_comes.9.
+43. How an order reaches the keepers isn't in the path. Proposed: the slates they carry change by the next morning when this one does, as o_keepers' replies say.
+   Ruled (design session 35): yes.
+44. The entry's line above the player's, for entry_is!=chronicle, is new: 'Keel at the Hollow. One hearth, one well, road from the east.' Proposed: yes. Touches any later reading of the registry.
+   Ruled (design session 35): yes.
+45. Three keepers come up on the first morning, whatever keepers_out is (it starts at none), and wait by the yard wall. Proposed: yes.
+   Ruled (design session 35): yes.
+46. Alice's letter is read out whole when it's written, from cast/voices.md. Proposed: yes. V's sheets needn't quote it again.
+   Ruled (design session 35): yes.
+
+FROM THE SCENES, third part (the lens office, the hearth, B42, the scrap). Proposed by their writer, not ruled.
+47. The record's own words aren't in the path. Proposed, in B42: 'Holders, one to each place. Places in a ring. Load held in common.' and 'One holder declined. No cause entered. Place lost. Load passed to the next. Next lost. Load passed.' Three sheets, kept at the gatehouse.
+   Ruled (design session 36): yes, those words. Checked against Act V's path: nothing there quotes them. The sheets are tied and not sewn, because iv-5 has Kate with one of them by itself (the lines editor has it).
+48. The name of the place that failed first is never read out: Kate writes it down and doesn't say it, and the journal says it's the same word. Proposed: yes. Touches any later line that says the name.
+   Ruled (design session 36): yes. Nobody says it later either, unless a stretch's rulings do.
+49. The anchor is a square stone in the proving room's floor, under the lamp. Proposed: yes. Touches the ward-stone wherever it's set later.
+   Ruled (design session 36): yes.
+50. lens_home could play before lens_breaks on one visit, with the crates home before the break. Its `when` now waits for lens_breaks or lens_lifted where the office isn't warm. Proposed: keep it.
+   Ruled (design session 36): yes.
+
+FROM THE STORY TEST AND THE THREE REVIEWS. Ruled by design session 37.
+51. Where the next raid goes: the next place, what it would lose, and what each guard does to the raiders' price are on the raids' own displays from Act III, which get the causeway as one more place, with r_line_loads. No card of its own here.
+52. Ironing is the only way to mend the poles. The path's "lamped" is the guard that was there before, and it comes back once they're ironed.
+53. Alice's letter costs 6 hand-hours, a quarter of a scribe's day: proposed by the design session, worked out by nobody.
+54. Nothing in these sheets moves Watson from the watch. If a raid ever does, his lines wait as anybody's do.
+55. With neither Bridget nor Francisca in town when Ambrose dies, nobody sits with Sorrel at first light: his_place is set, teller_by is unset, and o_his_place asks as it would have.
+56. Every crate carried out before the anchor is touched: lens_bare, set by lens_case and lens_lift. Vincent isn't needed then, and the cards don't speak of him.
+57. A blank's number can be one or more (loads, people, days), and the numbers are starting sizes. `play` spells the number only: the build picks the noun's singular or plural to match.
+
+FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
+   Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
+
+OLDER RECORDS that this half makes untrue (not edited)
+iv-3's r_break_lens once seal_read. iv-3's goal lines from seen:B41 on (a later stretch's speak first, so nothing to do). iv-1's r_mark_room on the one walk with lens_still (r_keeper_walk stands against it). r_watch_hands while keepers_at=watch (r_keeper_watch_beside stands against it).

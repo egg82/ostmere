@@ -86,6 +86,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
+  A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 
 | Slot | Speaks |
 |---|---|
@@ -143,10 +144,11 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
   as many of them as there are slots, the first named first.
-  A job somebody has gone on isn't closed when its `when` stops holding.
+  A job somebody has gone on isn't closed when its `when` stops holding. An answer that turns one job into another does close it where it stands, and whoever was on it is free.
 - One person has one job at a time. Whoever is out on an unfinished job can't be sent on another, and somebody a setting names for a job counts as being on it. (`play` and `check` don't enforce this.)
 - `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
   `start` until then. `play` leaves it there, and `check`'s random players move it now and then. A card with two things to set has a list of them.
+  `values` may be a list of `{"when", "values"}`, read as `slots` are, where something takes a value away.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
   A card with no stages does its marks each time.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. Only a card with stages rolls them, when its last is done. `odds` is always a number, because the game has to roll it,

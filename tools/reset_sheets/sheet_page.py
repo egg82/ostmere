@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from itertools import combinations
 
-from sheet_model import Record, Run, Sheet
+from sheet_model import Record, Run, Sheet, value_cases
 from sheet_words import holds, picked, spoken
 
 WAITING = 3
@@ -62,6 +62,11 @@ class Page:
         """How many can go on a job now: one number, or the first of a list whose `when` holds."""
         slots: int | list[Record] = party["slots"]
         return next(s["slots"] for s in slots if holds(s["when"], self.run)) if isinstance(slots, list) else slots
+
+    def values(self, setting: Record) -> list[str | int]:
+        """What a card's setting can be now: one list, or the first of those whose `when` holds."""
+        cases = value_cases(setting)
+        return next(c["values"] for c in cases if holds(c["when"], self.run))
 
     def inputs(self, card: Record) -> dict[str, int]:
         """What a stage takes now: one set of items, or the first of a list whose `when` holds."""
