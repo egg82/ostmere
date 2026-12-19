@@ -25,6 +25,7 @@
 {"id": "far_asked.1", "in": "far_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_asked.1", "from": "new"}
 {"id": "one_long_leg.1", "in": "one_long_leg", "seq": 1, "who": "telling", "when": "always", "text": "TODO one_long_leg.1", "from": "new"}
 {"id": "one_long_leg.2", "in": "one_long_leg", "seq": 2, "who": "telling", "when": "race_on=road", "text": "TODO one_long_leg.2", "from": "new", "sets": {"road_step": true}, "silent": true}
+{"id": "road_end.1", "in": "road_end", "seq": 1, "who": "telling", "when": "always", "text": "TODO road_end.1", "from": "new"}
 {"id": "cellar_count.1", "in": "cellar_count", "seq": 1, "who": "telling", "when": "always", "text": "TODO cellar_count.1", "from": "new"}
 {"id": "far_settled.1", "in": "far_settled", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_settled.1", "from": "new"}
 {"id": "dig_after.1", "in": "dig_after", "seq": 1, "who": "telling", "when": "always", "text": "TODO dig_after.1", "from": "new"}

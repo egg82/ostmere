@@ -1,6 +1,6 @@
 {"id": "o_crews", "kind": "choice", "values": ["race", "one", "left"], "about": "The first answer about racing two crews on the causeway. left: they raced once, before anybody was up.", "read_later": ["the-close"]}
 {"id": "crews_way", "kind": "choice", "values": ["race", "one"], "about": "How the causeway is laid now: two crews racing, or one that Anne leads.", "read_later": []}
-{"id": "race_on", "kind": "choice", "values": ["road", "heaps"], "about": "What there was to race at when Davy asked. road: ordinary sections were left. heaps: only the deep channel's, so they cut and stack for those.", "read_later": []}
+{"id": "race_on", "kind": "choice", "values": ["road", "heaps"], "about": "What there was to race at when Davy asked. road: ordinary sections were left, which is the usual case, since III-8 stops three short. heaps: only the deep channel's, so they cut and stack for those.", "read_later": []}
 {"id": "road_step", "kind": "flag", "about": "The right side of the road was laid a hand higher than the left, all the way along, and had to be evened up.", "read_later": ["iv-1", "the-close"]}
 {"id": "dig_by", "kind": "choice", "values": ["town", "accident"], "about": "How the floors under the ruin were found. town: people dug there. accident: the stone crew's bank fell in.", "read_later": ["the-close"]}
 {"id": "o_dig", "kind": "choice", "values": ["close", "quarry", "deeper", "left"], "about": "The first answer about the dig after the oldest layer. left: closed, by the bedesman alone.", "read_later": ["the-close"]}
