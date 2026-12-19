@@ -57,3 +57,5 @@
    Proposed: one `screen` line with the real thing and the real count as blanks.
 29. sleeper_in leaves Martin out, because he sleeps at the forge since III-2, and leaves out Edith on a night when she has the gate.
    Proposed: if only Martin was changed, nobody is on the stone, and nothing stands in for it.
+30. II-5's o_spear can be changed for ever, and I-7's o_lead hands the spear to John, so the spear can change hands after Giles has it, or after the player kept its owner on the gate.
+   Proposed: II-5's and I-7's `until` close once giles_gate has been seen, by a flag that each declares (III-2's gap 14 already asks I-7 for one).
