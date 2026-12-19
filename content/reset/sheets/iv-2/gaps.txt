@@ -127,6 +127,7 @@ IV-2, the scenes of the book (B39 to book_back).
 IV-2, the structure editor (design session 34). Ruled there unless it says otherwise.
 42. How fast does his trade come back where nobody teaches it? One part in a hundred a day, up to half by Act V, and it stands when retrain_way changes: proposed by the design session, worked out by nobody. Half by Act V needs fifty days of it, and the act's length isn't settled (math/act-4.md).
    Touches r_retrain_slow, r_taught_half. Still open: what he has from one shift (half the lesson) and from the slow way together. Proposed by the structure editor: whichever is more.
+   Ruled (design session 35): yes, whichever is more.
 43. Teaching him late costs the same two shifts, whatever has come back by then, on purpose.
    Touches teach_him, r_retrain_slow.
 44. How much paper does a walk bring from the stamp office street, and how long does a bundle take the scribes? iv-1's r_find_paper has four bundles in each walker's load for an archivist. For anybody else, two bundles a walk, and for everybody four scribe-hours a bundle: starting sizes proposed by the design session, worked out by nobody.
@@ -134,11 +135,13 @@ IV-2, the structure editor (design session 34). Ruled there unless it says other
 45. Which outpost thins first? It is shown where claims first pass the hands there are, which is IV-4.
    Touches scr_share.
 46. When does the pot's card show the gatehouse crew's food by cart? From the watch in IV-3. Its sheet has r_stay_meals, the player's own meals, and r_watch_sack, one sack sent once. Neither is a crew's meals a day, so IV-3 still wants a rate for that.
+   Ruled (design session 35): IV-3 adds it.
    Touches the pot's card, r_gate_casks.
 47. Who may build the footings? It isn't a city job, so second_hurt doesn't keep anybody off it. Nobody hurt, laid up or hollowed is in its crew.
    Touches watch_footings.
 48. Who holds the corner for a player who is staying at the gatehouse? Somebody who comes over from town for the day. In IV-4 a person who keeps the watch is nearer, and its writer may let them do it.
    Touches mouth_by, at_watch.
 49. With the hall down, "by the hall fire" in people.jsonl is the fire in the yard, and "by the door" is the near end of the long table. No new records.
-50. Not ruled. Nothing in this stretch adds to iv-1's clerk_steps, though the gatehouse walk goes by her, so chatter_clerk_step3 can't play until a later stretch adds to it.
-   Touches gate_day, clerk_steps.
+50. Which walks leave her emptier in this stretch? Each walk that brings another clerk out of her street and leaves her at her desk, up to three steps in all. The gatehouse walk doesn't count: it would take everybody to the third step at once, and the first two lines would never play.
+   Ruled (design session 35).
+   Touches clerks_first, clerks_home, clerk_steps.
