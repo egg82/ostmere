@@ -52,11 +52,11 @@
 {"id": "o_teller_2.kate", "in": "o_teller_2=kate", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_teller_2.kate", "from": "new"}
 {"id": "o_teller_2.no", "in": "o_teller_2=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_teller_2.no", "from": "new"}
 {"id": "o_teller_2.left", "in": "o_teller_2=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_teller_2.left", "from": "new"}
-{"id": "btn_wed_told", "in": "card:btn_wed_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wed_told", "from": "new"}
-{"id": "card_wed_told", "in": "card:card_wed_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wed_told", "from": "new"}
-{"id": "btn_wed_again", "in": "card:btn_wed_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_wed_again", "from": "new"}
-{"id": "card_wed_again", "in": "card:card_wed_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wed_again", "from": "new"}
-{"id": "card_wed_told", "in": "card:o_asking", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_wed_told", "from": "new"}
+{"id": "btn_asking_told", "in": "card:btn_asking_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_asking_told", "from": "new"}
+{"id": "card_asking_told", "in": "card:card_asking_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_asking_told", "from": "new"}
+{"id": "btn_asking_again", "in": "card:btn_asking_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_asking_again", "from": "new"}
+{"id": "card_asking_again", "in": "card:card_asking_again", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_asking_again", "from": "new"}
+{"id": "card_asking_follows", "in": "card:o_asking", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_asking_follows", "from": "new"}
 {"id": "o_asking.told", "in": "o_asking=told", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_asking.told", "from": "new"}
 {"id": "o_asking.again", "in": "o_asking=again", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_asking.again", "from": "new"}
 {"id": "o_asking.left", "in": "o_asking=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_asking.left", "from": "new"}
