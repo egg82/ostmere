@@ -2,3 +2,6 @@
 {"id": "kin_mouths", "when": "seen:kin_in & seen:first_supper & !done:kin_beds", "lines": ["screen.kin_beds"], "why": "M62: each new mouth shows on the pot's card"}
 {"id": "snd_his_burning", "when": "seen:his_burning & !days:his_burning>=1", "sound": "a fire, and one voice singing", "why": "his_burning, from its sixth line"}
 {"id": "snd_hens", "when": "seen:kin_in", "sound": "missing: three hens, by day", "why": "The yard has hens in it from kin_in"}
+{"id": "snd_still_turn", "when": "seen:turn_still & !days:turn_still>=1", "sound": "the yard with no wind in it, and drips off the eaves", "why": "The Still has come in. Its figures are in turn_still's second line"}
+{"id": "snd_well", "when": "seen:well_dug & !days:well_dug>=1", "sound": "a bucket going down on a rope, and then a splash", "why": "well_dug, its fourth line"}
+{"id": "snd_reading", "when": "stage:reading_room>=1 & reading", "sound": "missing: paper being turned over, by day", "why": "The reading room is in use"}
