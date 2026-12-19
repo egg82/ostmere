@@ -6,7 +6,7 @@
 {"id": "r_beacon_oil", "when": "seen:north_gate & o_cold=beacon", "what": "lamp-nights of oil a night for each lamp on the road that isn't dimmed", "amount": 0.67, "source": "math/act-4.md, IV-7: 120 for six lamps over thirty days"}
 {"id": "r_beacon_share", "when": "seen:north_gate & o_cold=beacon", "what": "in a hundred of the player's share, for each lamp", "amount": 4, "source": "math/act-4.md, The player's share"}
 {"id": "r_beacon_second", "when": "o_cold=beacon & lamps_1>=4 & lamps_2>=4", "what": "in a hundred of the player's share, for the second working once there are more than eight lamps", "amount": 15, "source": "math/act-4.md, The player's share"}
-{"id": "r_beacon_crack", "when": "o_cold=beacon & dimmed!=none", "what": "the risk each cold night that a dimmed lamp's lens cracks, for three nights", "amount": null, "source": "path IV-7, r3-M26 and GB28: it is shown for each lamp. Nobody has worked it out (gap 9)"}
+{"id": "r_beacon_crack", "when": "o_cold=beacon & dimmed!=none", "what": "the chance each Drift that a dimmed lamp's lens cracks, for each lamp dimmed", "amount": 0.05, "source": "gap 9, ruled: 1 in 20, proposed by the design session, worked out by nobody. The setting's card prints it"}
 {"id": "r_beacon_retires", "when": "o_cold=beacon", "what": "cards retired: tending the road's lamps by hand", "amount": 1, "source": "path IV-7"}
 {"id": "r_lodge_oil", "when": "o_cold=lodge", "what": "lamp-nights of oil a night for each bound lamp", "amount": 0, "source": "path IV-7"}
 {"id": "r_lodge_stones", "when": "o_cold=lodge", "what": "more stones for each lamp bound than for the one before it, starting from one", "amount": 1, "source": "math/act-4.md, IV-7: four take 10, six 21, twelve 78"}
@@ -29,3 +29,17 @@
 {"id": "r_ralph_lamp", "when": "ralph_eyes=dark", "what": "lamp-nights a night saved: Ralph's own", "amount": -1, "source": "math/act-4.md, IV-7"}
 {"id": "r_ralph_mine", "when": "ralph_eyes=dark & !ralph_taught", "what": "lamp-nights a night saved: the mine's", "amount": -4, "source": "math/act-4.md, IV-7"}
 {"id": "r_ralph_night_stops", "when": "ralph_eyes=dark", "what": "shifts a day at the night face that come of his seeing, in place of iii-7's r_ralph_night", "amount": 0, "source": "path III-7 and IV-7. He works without lamps as he did before"}
+{"id": "r_floor_count", "when": "floor_is=count | floor_is=plenty", "what": "lamp-nights of the reserve's oil sent up the road, once: half a step", "amount": 15, "source": "math/act-4.md, IV-7, Constance's floor; path IV-7"}
+{"id": "r_floor_overrule", "when": "floor_is=overrule", "what": "lamp-nights of the reserve's oil sent up the road, once: a whole step", "amount": 30, "source": "math/act-4.md, IV-7, Constance's floor; path IV-7"}
+{"id": "r_floor_once", "when": "floor_is=overrule", "what": "more arguments with Constance about the oil this season", "amount": 0, "source": "path IV-7, r4-N47"}
+{"id": "r_dark_lamps", "when": "far_lamps=dark", "what": "lamps out at the road's far end, two at a time, until there is oil for them", "amount": 2, "source": "iv-7's gaps.txt, WHAT HAPPENS WHEN SOMETHING RUNS SHORT"}
+{"id": "r_dark_relight", "when": "far_lamps=dark", "what": "hours of one setter's walking to light the far pair again", "amount": 12, "source": "path IV-7: lighting it again costs a walk (GB28), and half a day a stretch. The sum is proposed by the second structure writer, worked out by nobody"}
+{"id": "r_led_hours", "when": "seen:B45 & (led_by=player | far_by=player) & !seen:one_short", "what": "hours from where the player falls until they wake, which the card shows before they go", "amount": 36, "source": "path V-1: the last cairn is a day and a half's walk from home, and path IV-7: they wake at about the time the party gets home"}
+{"id": "r_led_stones", "when": "o_cold=carry & seen:B45 & (led_by=player | far_by=player) & !seen:one_short", "what": "of the party's warmed stones still warm on the way home", "amount": 0, "source": "path IV-7, B45"}
+{"id": "r_led_lamp", "when": "last_lamp_is=waiting", "what": "housings the last stretch costs in V-1", "amount": -1, "source": "path IV-7, r3-M60"}
+{"id": "r_far_keeper", "when": "far_by=keeper", "what": "hands, gone for good with the stone keeper that sat down short of the last cairn", "amount": -1.5, "source": "math/act-4.md, Hands against claims; path IV-7, GB36"}
+{"id": "r_lost_hands", "when": "lost_is", "what": "working hands", "amount": -1, "source": "math/act-4.md, Units: a whole adult each"}
+{"id": "r_lost_bench", "when": "bench_by=davy | bench_by=lewis", "what": "hours a day at the casting bench, out of the apprentice's other work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_lost_bench_martin", "when": "bench_by=martin", "what": "hours a day at the casting bench, out of Martin's forge work", "amount": 4, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_lost_guard", "when": "lost_is=giles", "what": "guards on the carts", "amount": -1, "source": "iii-3's giles_at; proposed by the second structure writer, worked out by nobody"}
+{"id": "r_lost_store", "when": "lost_is=sybil", "what": "hours a day at the cold store, out of Ralph's work, or Mary's where Ralph isn't in town", "amount": 1, "source": "proposed by the second structure writer, worked out by nobody"}
