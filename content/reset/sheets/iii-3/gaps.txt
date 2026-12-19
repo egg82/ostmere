@@ -125,3 +125,9 @@
 42. The last group in the room behind the low door has three cuts, where the cellar's has four. Nothing counts them.
    Proposed: keep, unless a later sheet needs a number.
    Ruled (design session 20): yes.
+43. Two states came with the daily lines: other_full (23), and davy_runs, which Davy's own line sets when he asks to run messages, so that nobody speaks of it before he has.
+   Proposed: keep.
+44. suspected and sybil_at=cold have nothing to say here. Who took the pin has been said in Act II, and where Sybil works has a line for the peat and the kitchen.
+   Proposed: II-4's suspected loses iii-3 from its read_later. sybil_at stays as it is.
+45. If the player comes home after the fourth lamp is lit and before anybody has shown them, the coming-home scene has Lucy asking them down to the bottom of the stair, and says nothing of how the lamp got there.
+   Proposed: keep.
