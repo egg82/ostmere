@@ -92,9 +92,14 @@ IV-1, the town's scenes and Hugh's stone (A2b). Each: the question, the proposed
 
 37. Who are the two older carriers? iii-8's trade card lists others, oldest first (Ralph before Baldwin). Proposed: Ambrose and Edith, as run_back's `who` has it, and "two of the older ones" where either is missing.
    Touches run_back and IV-2's runs.
+   Ruled (design session 31): yes. The trade card of III-8 lists only who can go on its first run, so it says nothing of these two.
 38. What does her stamp say? Proposed: "Received", and under it a line for who it's from, left empty. Kate reads it out in clerk_supper, and the clerk says the word at pot_dry_4. New; nobody says what it means.
    Touches IV-2's papers.
+   Ruled (design session 31): yes. IV-2 may lean on it, and still nobody says what it means.
 39. Who minds the clerk? Proposed: the bedesman at night, and Kate's table by day. Said in clerk_supper; people.jsonl has the table already.
+   Ruled (design session 31): yes.
 40. Isabella's settled line says "the week", and her blank can be fewer days than seven. Proposed: "those days", and "with them".
    Touches isabella_comes.2, which is why it is marked new.
+   Ruled (design session 31): yes.
 41. New things to draw: the stamp marks on the table, and the causeway's pile at the camp or at the road's end.
+   Ruled (design session 31): yes, both go on the art list.
