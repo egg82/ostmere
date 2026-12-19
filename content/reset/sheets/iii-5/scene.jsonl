@@ -21,7 +21,7 @@
 {"id": "antlers", "at": "the yard, by the gate", "when": "elk_went=driven", "day": "a pair of antlers against the wall", "night": "the same", "art": "missing: antlers"}
 {"id": "far_stone", "at": "the Ashwood post, in the hearth", "when": "done:far_anchor", "day": "a squared stone, and a dry floor round it", "night": "the same", "art": "iii-4's anchor stone"}
 {"id": "post_cold", "at": "the Ashwood post", "when": "seam=held & !fed_post=whole & !(post_way=home & marian_is=town)", "day": "rime on the hut and on the stakes, and a thin line of smoke", "night": "the same, one small light", "art": "missing: the post in frost"}
-{"id": "post_empty", "at": "the Ashwood post", "when": "seam=held & post_way=home & marian_is=town", "day": "the hut with snow-white rime on it and its door tied shut", "night": "the same, dark", "art": "as the post in frost, no smoke"}
+{"id": "post_empty", "at": "the Ashwood post", "when": "seam=held & post_way=home & marian_is=town", "day": "the hut with white rime on it and its door tied shut", "night": "the same, dark", "art": "as the post in frost, no smoke"}
 {"id": "clamp_cold", "at": "the Ashwood post", "when": "seam=held & seen:news & !fed_post=whole", "day": "a black clamp with frost on its cap", "night": "the same", "art": "as the clamp, frosted"}
 {"id": "sacks", "at": "the Ashwood post, against the store's wall", "when": "seam=held & !sacks_out & post_way!=home & nicholas_is=post", "day": "forty sacks under sacking, the nearest white with rime", "night": "the same", "art": "missing: a stack of sacks"}
 {"id": "home_clamp", "at": "the home woods, in sight of the gate", "when": "seam=held & seen:news", "day": "a small clamp, smoking", "night": "the same, with a red line at the foot", "art": "as the post's clamp"}
