@@ -64,23 +64,38 @@ At the end, unpick: a ward-stone; all the paper; the office alive for about a se
 Neither is evened up, and no card, goal or scene calls one of them right.
 
 18. o_ward and names_way are taken (ii-6's wolf-ward, ii-3's names), so the question is o_fountain and the state is water_names. ward_way and ward_is are as ruled.
+   Ruled (design session 33): yes to both names.
 19. o_fountain waits until the sleeping room has its roof and o_beds is answered. Before that only breaking could be picked, which would push everybody who found the stone early toward it. The break waits a visit or two with it, and the reading needs a roof anyway.
+   Ruled (design session 33): yes. The goal line says what the question waits for.
 20. Unpicking means staying: the answer sets at_watch and player_is. From home every half-day would lose its own half-day, so it would never end. Coming home stops it, and o_beds takes them back.
+   Ruled (design session 33): yes.
 21. A break can be turned back into an unpick until the stone is cracked (GB12 for a slip of the hand). While o_clerk_out is open an unpick can't be turned: the card says he has to be seen to first. That is a day at most.
+   Ruled (design session 33): yes.
 22. broken_n is worked out by a rule from first_case and ward_is, because iv-2's stamp_case doesn't count itself. IV-4's cases can't be added to a rule here. Proposed, at the tidy pass: it starts at 0, and stamp_case, ward_case and each later break put "+1" in their marks.
+   Ruled (design session 33): done now and not at the tidy pass: broken_n is a count in iv-2, and stamp_case and ward_case add one each. Every later break does the same.
 23. Broken after the fifth mark, he is still at the basin, and falls there with every sheet finished and his name known. He goes back to his desk only as the stone comes out.
+   Ruled (design session 33): yes.
 24. Where the first street is never broken, nobody asks whether a hollowed man's name is filed too: iv-2's filed_too has that, and may still come. Proposed: it stays there, and IV-4 asks it where first_case is still warm and ward_is=broken.
+   Ruled (design session 33): yes, and IV-4 has it: one short scene, only in that run, and never on the visit of a burning.
 25. Walking the water office's clerks home needed a card, because the unpick's card promises it: water_walk, as iv-2's clerks_home, with no roll. The man who wrote comes first. It closes with the Drift, and IV-6 may want its own end to it.
+   Ruled (design session 33): yes. Nobody praises a player for it and no card counts who is left. IV-6 gives it its last warm day.
 26. Whose name does Kate's crew find first? The water clerk's, then the clerk from the first walk (Judith), then the rest, uncounted by name. names_lost doesn't make the others dearer: the path gives no number.
+   Ruled (design session 33): yes.
 27. The registry: one card, 48 hand-hours, halved with Prudence. Nobody asks about her while she is out, hurt or dead, and then it takes two days.
+   Ruled (design session 33): yes.
 28. The evening after is on visit 15 for an unpick, because the bedesman's question is owed to the first evening home and Bridget's night goes with it. The stretch ends when o_entry is answered, so IV-4 opens beside these.
+   Ruled (design session 33): yes.
 29. Who tells Nest to go home? Nobody needs to: registry_read puts nest_is back to nest_from.
+   Ruled (design session 33): yes.
 30. crossed_often (Mary's two answers) counts the city walk, the walk that brought him home, the gatehouse walk, the three searches, the first clerk walked home and the first street's breaking, each only if the player went. Two make it true.
+   Ruled (design session 33): yes. The writer who has entry_night plays it once with a player who has made the walks and the searches, since random players hardly meet it.
 
 FORMAT: a state can't be a sum of others, so beds_full and nameless are long rules with every way of adding up. Smallest change: a condition may add counts, `clerks_in+water_in>=4`.
+   Ruled (design session 33): the format stays. Two long rules are cheaper than a new kind of condition.
 
 RATES the second half makes untrue: iv-2's r_gate_casks once ward_is=lifted (r_spout); iv-2's r_city_first ends with city_first when o_entry is chronicle or lucy.
 OLDER CARDS that this half makes untrue (not edited): iv-2's clerks_first and clerks_home count only their own clerks against the four beds, and need `& !beds_full`, which they can't read from an earlier sheet: proposed, beds_full and water_in are declared in iv-2. iv-2's o_water can still be asked, and a cask share kept, after the spout runs.
+   Done (design session 33): beds_full and water_in are in iv-2 and its two cards read them; yard_spout is declared there and set by lift_long and lift_short, and it stops o_water, gate_well and r_gate_casks.
 
 From the first half:
 FORMAT: a beat plays once, so a second dry pot while the player is over there has no scene and doesn't bring them home; they come home by o_beds. Smallest change: `again` on a beat, as offers have.
