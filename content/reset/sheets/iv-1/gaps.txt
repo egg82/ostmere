@@ -103,3 +103,19 @@ IV-1, the town's scenes and Hugh's stone (A2b). Each: the question, the proposed
    Ruled (design session 31): yes.
 41. New things to draw: the stamp marks on the table, and the causeway's pile at the camp or at the road's end.
    Ruled (design session 31): yes, both go on the art list.
+
+IV-1, the warm street (A2c). Each: the question, the proposed answer, what it touches.
+
+42. o_way_out's finish card: the settled words don't say why it takes two, or why the second is him. Proposed: one new sentence after them, and one more on the price for a player at home.
+   Touches card_way_out_finish, which is why it is marked new.
+43. The settled "no word had come from you" is untrue where the player was there. Proposed: "nothing had been settled" in its place, and a line of telling in a party of two.
+   Touches street_home.8.
+44. Where does the party meet the thing? Proposed: behind the archive door itself, half open at the end of the warm street, with the ward-stone set into the door. It is further in among the shelves when the player goes back to cut.
+   Touches street_mouth, archive_door and IV-2's first case.
+45. What was he saying while he held the door? Proposed, new: Lewis's father hanging a door, Hugh's father coming through five, Giles's gatehouse and a song, Vincent's first master's kiln house. Nobody else ever hears them.
+   Touches archive_door, and the epilogue if it wants them.
+46. If the bedesman isn't in town, who says the words? Proposed: Lucy, at Kate's asking, with the same settled sentence.
+   Touches clerks_words.
+47. What is the mark on the board? Proposed: the card says the board has one for everybody who has died here, so a half or a nameless one needs no more telling.
+   Touches o_mark.
+48. New things to draw: the warm street with its clerks, the archive door with and without its stone, the thin figure, the steps at the corner, the stone and papers inside the gate, the two marks.

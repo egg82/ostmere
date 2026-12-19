@@ -23,7 +23,7 @@
 {"id": "o_way_out_run.1.v4", "in": "o_way_out=run", "seq": 1, "who": "vincent", "when": "sent:street_walk=player & sent:street_walk=vincent & taken_is!=vincent", "text": "Up you get, all of you. Give me your arm, there's a good fellow.", "from": "new"}
 {"id": "o_way_out_run.1.v5", "in": "o_way_out=run", "seq": 1, "who": "lewis", "when": "sent:street_walk=player & taken_is=lewis", "text": "All right. Is it far?", "from": "new"}
 {"id": "o_way_out_run.1.v6", "in": "o_way_out=run", "seq": 1, "who": "giles", "when": "sent:street_walk=player & taken_is=giles", "text": "I can run. Which way?", "from": "new"}
-{"id": "o_way_out_run.1.v7", "in": "o_way_out=run", "seq": 1, "who": "hugh", "when": "sent:street_walk=player & taken_is=hugh", "text": "Yes. Sorry. Which way is it?", "from": "new"}
+{"id": "o_way_out_run.1.v7", "in": "o_way_out=run", "seq": 1, "who": "hugh", "when": "sent:street_walk=player & taken_is=hugh", "text": "Yes. Which way is it?", "from": "new"}
 {"id": "o_way_out_run.1.v8", "in": "o_way_out=run", "seq": 1, "who": "vincent", "when": "sent:street_walk=player", "text": "By all means. Where are we going?", "from": "new"}
 {"id": "o_way_out_run.1.v9", "in": "o_way_out=run", "seq": 1, "who": "prudence", "when": "end_by=prudence", "text": "Pull out now, and everybody runs. I'll tell them that, in those words.", "from": "new"}
 {"id": "o_way_out_run.1.v10", "in": "o_way_out=run", "seq": 1, "who": "john", "when": "end_by=john", "text": "I'll tell them. I can be there before dark.", "from": "new"}
@@ -35,7 +35,7 @@
 {"id": "o_way_out_finish.1.v3", "in": "o_way_out=finish", "seq": 1, "who": "hugh", "when": "sent:street_walk=player & sent:street_walk=hugh & taken_is!=hugh", "text": "Both of you? All right. We won't move from here.", "from": "new"}
 {"id": "o_way_out_finish.1.v4", "in": "o_way_out=finish", "seq": 1, "who": "vincent", "when": "sent:street_walk=player & sent:street_walk=vincent & taken_is!=vincent", "text": "We'll keep the lamp lit for you both.", "from": "new"}
 {"id": "o_way_out_finish.1.v5", "in": "o_way_out=finish", "seq": 1, "who": "telling", "when": "sent:street_walk=player", "text": "You tell him you need somebody to hold a door. He says he can do that.", "from": "new"}
-{"id": "o_way_out_finish.1.v6", "in": "o_way_out=finish", "seq": 1, "who": "prudence", "when": "end_by=prudence", "text": "You're coming back with me, and you're going in with him. I'm certain I've got that right.", "from": "new"}
+{"id": "o_way_out_finish.1.v6", "in": "o_way_out=finish", "seq": 1, "who": "prudence", "when": "end_by=prudence", "text": "You're coming back with me, and you're going in with him. Have I got that right?", "from": "new"}
 {"id": "o_way_out_finish.1.v7", "in": "o_way_out=finish", "seq": 1, "who": "john", "when": "end_by=john", "text": "Come on, then. I'll take you as far as the corner.", "from": "new"}
 {"id": "o_way_out_finish.1.v8", "in": "o_way_out=finish", "seq": 1, "who": "richard", "when": "end_by=relay & relay_way=richard & richard_is=town", "text": "Are you coming now? Have you got a chisel?", "from": "new"}
 {"id": "o_way_out_finish.1.v9", "in": "o_way_out=finish", "seq": 1, "who": "sybil", "when": "end_by=relay & relay_way=sybil & sybil_is=town", "text": "Get your boots on, then. It's half a day.", "from": "new"}
