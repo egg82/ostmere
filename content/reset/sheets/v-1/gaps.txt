@@ -38,7 +38,7 @@ THE WORST RUN, by hand: Sybil was lost (so Giles wasn't), one of the four is hol
 Counted over 373 endings of IV-7, the player left out: three names at the fewest, in three runs; five in most; Oliver in every one.
 After the first push one of them at most is off their feet (frost_3_down), so the second push starts from one fewer. Its writer checks that again.
 
-HOW LONG IT TAKES, by when the push is sent. Visits; V2 is the ring. Each was played.
+HOW LONG IT TAKES, by when the push is sent. Visits; V2 is the ring.
 sent        | the sign | the ring | the push | the turn | the thaw
 at once     | 1 | 2 | leaves 3, home 6 (7 pressed on) | as it comes in | 7 (8)
 a day late  | 1 | 2 | leaves 5, home 8 (9) | 7 or 8, with it a day short of home or home | 9 (10)
@@ -46,7 +46,7 @@ after a week | 1 | 2 | leaves when sent | 7, three days after the sign, before i
 never       | 1 | 2 | pencilled names on 14 or 15; they go on 18 or 19 (gap 2); home three visits later | 7 | 22 or 23
 Twenty days away before the ring: the ring is the next scene, and then as above. With the push out: one mark a visit, o_press is left, and they are home two or three visits after the player is. After it is home: the thaw is the next scene. With the board empty: the twenty days don't count towards the week (GA1).
 A player who was on the road at B45 has IV-7's leftovers first, so the ring is on 3 and everything after it moves on one.
-"A day late" is worked out from the rows beside it and not played.
+"A day late", and "after a week" sent by the player, are worked out from the rows beside them and not played.
 
 THE FIRST PUSH'S OUTCOMES, by o_press. Nobody dies on any, and the card says only that nobody knows.
 o_press | nights | hurt | the list | what comes home
