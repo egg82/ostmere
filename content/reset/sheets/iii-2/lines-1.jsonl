@@ -86,7 +86,7 @@
 {"id": "fire_2.10", "in": "fire_2", "seq": 10, "who": "telling", "when": "always", "text": "Up the road, one of the three shadows stands up, and goes out of the light.", "from": "new"}
 {"id": "strip_shut.1", "in": "strip_shut", "seq": 1, "who": "telling", "when": "always", "text": "It's early. John has his eyes shut, a bit too tightly.", "from": "new"}
 {"id": "strip_shut.2", "in": "strip_shut", "seq": 2, "who": "telling", "when": "always", "text": "Elizabeth is standing over him with a strip of smoked meat in her hand. She looks at his face for a while.", "from": "new"}
-{"id": "strip_shut.3", "in": "strip_shut", "seq": 3, "who": "telling", "when": "strip_form=leave", "text": "She takes what's left of yesterday's strip off the stool, and puts the new one down under his hand. Then she stays where she is for a moment.", "from": "new"}
+{"id": "strip_shut.3", "in": "strip_shut", "seq": 3, "who": "telling", "when": "strip_form=leave", "text": "She takes what's left of the last strip off the stool, and puts the new one down under his hand. Then she stays where she is for a moment.", "from": "new"}
 {"id": "strip_shut.3.2", "in": "strip_shut", "seq": 3, "who": "telling", "when": "always", "text": "She puts it down under his hand all the same. Then she stays where she is for a moment.", "from": "new"}
 {"id": "strip_shut.4", "in": "strip_shut", "seq": 4, "who": "telling", "when": "always", "text": "John doesn't open his eyes until she's gone.", "from": "new"}
 {"id": "strip_broth.1", "in": "strip_broth", "seq": 1, "who": "telling", "when": "always", "text": "This morning John woke up, turned his left hand over, and looked at it. There was nothing in it.", "from": "new"}

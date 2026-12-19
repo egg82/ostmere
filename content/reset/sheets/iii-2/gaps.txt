@@ -114,5 +114,7 @@
    Ruled (design session 18): yes.
 39. home_by has no value for John, Anne or Richard, so none of them can open the coming-home scene without doing it twice running.
    Proposed: keep. Baldwin, Nest, Davy, Martin and Lucy take turns, and once John's up Lucy says he heard you first.
+   Ruled (design session 19): keep.
 40. After a long absence strip_shut can still play with John in bed, and it speaks of "yesterday's strip". His last day in bed waits for a visit.
    Proposed: keep.
+   Ruled (design session 19): no. It says "the last strip" now, which is true after any absence.
