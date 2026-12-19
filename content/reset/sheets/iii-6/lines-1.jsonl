@@ -1,1 +1,1 @@
-{"id": "nag.iii6.1", "in": "nag", "seq": 1, "who": "prudence", "when": "visited:kin_in>=7 & !stage:reading_room>=1", "text": "This box is wet on two sides. I'm sure of the two. I'd like to put it down in a room with a floor.", "from": "path", "silent": true}
+{"id": "nag.iii6.1", "in": "nag", "seq": 1, "who": "prudence", "when": "visited:kin_in>=7 & !stage:reading_room>=1 & season=clear", "text": "This box is wet on two sides. I'm sure of the two. I'd like to put it down in a room with a floor.", "from": "path", "silent": true}
