@@ -3,3 +3,6 @@
 {"id": "snd_wasps", "when": "seen:wasps_mend & season=still", "sound": "missing: many small jaws scraping dry paper, close and quiet", "why": "wasps_mend; afterwards by any doorway of the Tallyhouse, till the ash comes"}
 {"id": "snd_quiet_day", "when": "seen:drift_in & hush_day", "sound": "missing: ash on a roof, and one broom on stone, with no voices", "why": "drift_in, the quiet day: no work songs till the next morning"}
 {"id": "snd_deep_pens", "when": "done:oldest_desk & oldest_is=there", "sound": "missing: a hundred pens on paper in a low room", "why": "desk_found; afterwards whenever the player is in the deep stacks"}
+{"id": "snd_deep_hum", "when": "seen:copy_mark_4 & oldest_is=there & oldest_way=copy & at_watch", "sound": "missing: somebody humming a slow barrow song a long way off, and pens in time with it", "why": "copy_mark_4; afterwards whenever the player is copying"}
+{"id": "snd_deep_silent", "when": "seen:oldest_breaks & oldest_is=burned & !seen:hundred_words", "sound": "missing: a large stone room with nothing moving in it", "why": "oldest_breaks: the pens have stopped"}
+{"id": "snd_water_burning", "when": "seen:water_fire", "sound": "a large wood fire in the open, as the ring's", "why": "water_fire, once"}
