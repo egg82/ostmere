@@ -1,13 +1,5 @@
-{"id": "anne_frost.1", "in": "anne_frost", "seq": 1, "who": "telling", "when": "always", "text": "TODO anne_frost.1", "from": "new"}
-{"id": "crews_asked.1", "in": "crews_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO crews_asked.1", "from": "new"}
-{"id": "crews_asked.2", "in": "crews_asked", "seq": 2, "who": "telling", "when": "road_done", "text": "TODO crews_asked.2", "from": "new", "sets": {"race_on": "heaps"}}
-{"id": "crews_asked.2.2", "in": "crews_asked", "seq": 2, "who": "telling", "when": "always", "text": "TODO crews_asked.2.2", "from": "new", "sets": {"race_on": "road"}, "silent": true}
 {"id": "first_floor.1", "in": "first_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_floor.1", "from": "new"}
-{"id": "first_race.1", "in": "first_race", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_race.1", "from": "new"}
-{"id": "cork_rolls.1", "in": "cork_rolls", "seq": 1, "who": "telling", "when": "always", "text": "TODO cork_rolls.1", "from": "new"}
 {"id": "second_floor.1", "in": "second_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO second_floor.1", "from": "new"}
-{"id": "kates_sack.1", "in": "kates_sack", "seq": 1, "who": "telling", "when": "always", "text": "TODO kates_sack.1", "from": "new"}
-{"id": "cart_out.1", "in": "cart_out", "seq": 1, "who": "telling", "when": "always", "text": "TODO cart_out.1", "from": "new"}
 {"id": "bank_drops.1", "in": "bank_drops", "seq": 1, "who": "telling", "when": "always", "text": "TODO bank_drops.1", "from": "new"}
 {"id": "B36.1", "in": "B36", "seq": 1, "who": "telling", "when": "always", "text": "TODO B36.1", "from": "new"}
 {"id": "bench_evening.1", "in": "bench_evening", "seq": 1, "who": "telling", "when": "always", "text": "TODO bench_evening.1", "from": "new"}
@@ -21,35 +13,11 @@
 {"id": "turn_clear.2.7", "in": "turn_clear", "seq": 2, "who": "telling", "when": "laid_piles=7", "text": "TODO turn_clear.2.7", "from": "new", "sets": {"shoes_due": 7}}
 {"id": "turn_clear.2.8", "in": "turn_clear", "seq": 2, "who": "telling", "when": "laid_piles=8", "text": "TODO turn_clear.2.8", "from": "new", "sets": {"shoes_due": 8}, "silent": true}
 {"id": "turn_clear.3", "in": "turn_clear", "seq": 3, "who": "telling", "when": "pair_at!=town", "text": "TODO turn_clear.3", "from": "new", "sets": {"pair_out": true}, "silent": true}
-{"id": "cart_goes.1", "in": "cart_goes", "seq": 1, "who": "telling", "when": "always", "text": "TODO cart_goes.1", "from": "new"}
 {"id": "far_asked.1", "in": "far_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_asked.1", "from": "new"}
-{"id": "one_long_leg.1", "in": "one_long_leg", "seq": 1, "who": "telling", "when": "always", "text": "TODO one_long_leg.1", "from": "new"}
-{"id": "one_long_leg.2", "in": "one_long_leg", "seq": 2, "who": "telling", "when": "race_on=road", "text": "TODO one_long_leg.2", "from": "new", "sets": {"road_step": true}, "silent": true}
-{"id": "road_end.1", "in": "road_end", "seq": 1, "who": "telling", "when": "always", "text": "TODO road_end.1", "from": "new"}
 {"id": "cellar_count.1", "in": "cellar_count", "seq": 1, "who": "telling", "when": "always", "text": "TODO cellar_count.1", "from": "new"}
 {"id": "far_settled.1", "in": "far_settled", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_settled.1", "from": "new"}
 {"id": "dig_after.1", "in": "dig_after", "seq": 1, "who": "telling", "when": "always", "text": "TODO dig_after.1", "from": "new"}
-{"id": "cart_late.1", "in": "cart_late", "seq": 1, "who": "telling", "when": "always", "text": "TODO cart_late.1", "from": "new"}
 {"id": "far_morning.1", "in": "far_morning", "seq": 1, "who": "telling", "when": "always", "text": "TODO far_morning.1", "from": "new"}
-{"id": "btn_crews_race", "in": "card:btn_crews_race", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_crews_race", "from": "new"}
-{"id": "card_crews_race", "in": "card:card_crews_race", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_crews_race", "from": "new"}
-{"id": "o_crews.race", "in": "o_crews=race", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_crews.race", "from": "new"}
-{"id": "btn_crews_one", "in": "card:btn_crews_one", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_crews_one", "from": "new"}
-{"id": "card_crews_one", "in": "card:card_crews_one", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_crews_one", "from": "new"}
-{"id": "o_crews.one", "in": "o_crews=one", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_crews.one", "from": "new"}
-{"id": "card_crews_told", "in": "card:o_crews", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_crews_told", "from": "new"}
-{"id": "o_crews.left", "in": "o_crews=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_crews.left", "from": "new"}
-{"id": "o_crews.to_race", "in": "o_crews>race", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_crews.to_race", "from": "new"}
-{"id": "o_crews.to_one", "in": "o_crews>one", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_crews.to_one", "from": "new"}
-{"id": "btn_cart_size_widen", "in": "card:btn_cart_size_widen", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_cart_size_widen", "from": "new"}
-{"id": "card_cart_size_widen", "in": "card:card_cart_size_widen", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_cart_size_widen", "from": "new"}
-{"id": "o_cart_size.widen", "in": "o_cart_size=widen", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_cart_size.widen", "from": "new"}
-{"id": "btn_cart_size_cut", "in": "card:btn_cart_size_cut", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_cart_size_cut", "from": "new"}
-{"id": "card_cart_size_cut", "in": "card:card_cart_size_cut", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_cart_size_cut", "from": "new"}
-{"id": "o_cart_size.cut", "in": "o_cart_size=cut", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_cart_size.cut", "from": "new"}
-{"id": "card_cart_size_told", "in": "card:o_cart_size", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_cart_size_told", "from": "new"}
-{"id": "o_cart_size.left", "in": "o_cart_size=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_cart_size.left", "from": "new"}
-{"id": "o_cart_size.to_cut", "in": "o_cart_size>cut", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_cart_size.to_cut", "from": "new"}
 {"id": "btn_dig_close", "in": "card:btn_dig_close", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_dig_close", "from": "new"}
 {"id": "card_dig_close", "in": "card:card_dig_close", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_dig_close", "from": "new"}
 {"id": "o_dig.close", "in": "o_dig=close", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_dig.close", "from": "new"}
@@ -79,13 +47,8 @@
 {"id": "o_far_table.to_reserve", "in": "o_far_table>reserve", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_far_table.to_reserve", "from": "new"}
 {"id": "card_dig", "in": "card:dig", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_dig", "from": "new"}
 {"id": "card_dig_text", "in": "card:dig", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_dig_text", "from": "new"}
-{"id": "card_gate_wider", "in": "card:gate_wider", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_gate_wider", "from": "new"}
-{"id": "card_gate_wider_text", "in": "card:gate_wider", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_gate_wider_text", "from": "new"}
-{"id": "card_shoe_piles", "in": "card:shoe_piles", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_shoe_piles", "from": "new"}
-{"id": "card_shoe_piles_text", "in": "card:shoe_piles", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_shoe_piles_text", "from": "new"}
 {"id": "card_older_dig", "in": "card:older_dig", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_older_dig", "from": "new"}
 {"id": "card_older_dig_text", "in": "card:older_dig", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_older_dig_text", "from": "new"}
-{"id": "goal.iii9", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.iii9", "from": "new"}
 {"id": "what_they_bring.1", "in": "what_they_bring", "seq": 1, "who": "telling", "when": "always", "text": "TODO what_they_bring.1", "from": "new"}
 {"id": "green_lamp.1", "in": "green_lamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO green_lamp.1", "from": "new"}
 {"id": "wedding_eel.1", "in": "wedding_eel", "seq": 1, "who": "telling", "when": "always", "text": "TODO wedding_eel.1", "from": "new"}
