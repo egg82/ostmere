@@ -18,6 +18,8 @@
 {"id": "o_smith", "kind": "choice", "values": ["me", "martin", "lewis", "left"], "about": "Who learned Smithing past its second top. left: Martin.", "read_later": ["iii-5", "the-close"]}
 {"id": "chitin_full", "kind": "flag", "odd": true, "about": "The chitin store has been full for a week. The real game counts it.", "read_later": []}
 {"id": "bar_full", "kind": "flag", "odd": true, "about": "A claim has failed because the player's share bar is full, for the first time. The real game sets it.", "read_later": []}
+{"id": "other_full", "kind": "flag", "odd": true, "about": "A store that isn't the chitin has been full for a week. The real game counts it.", "read_later": []}
+{"id": "davy_runs", "kind": "flag", "about": "Davy has asked to run messages, and somebody let him.", "read_later": []}
 {"id": "o_panes", "kind": "choice", "values": ["yes", "no", "left"], "about": "The answer to Vincent about the shell. yes: three panes over the hall door. left: one.", "read_later": ["the-close"]}
 {"id": "gone_below", "kind": "flag", "rule": [{"when": "done:low_door & !seen:door_shut", "value": true}], "hushes": true, "about": "The player is past the keepers, at the low door, and nobody can reach them.", "read_later": []}
 {"id": "o_bring", "kind": "choice", "values": ["stone", "slate", "cup"], "about": "The answer in the room behind the low door. Never left.", "read_later": ["the-close"]}
