@@ -148,6 +148,15 @@
    Proposed: keep; nothing hangs on either.
    Ruled (design session 23): yes, as proposed.
 
+50. A player known to have died before B20, who also ran there, reads here as the one who carried the bowl.
+   Proposed: the real game names the page it printed, as gap 10 says.
+51. The buyer has no name, and the path gives him no price. He pays in salt here, a block for every four sacks.
+   Proposed: keep; "the buyer" everywhere, and no salt goes into the stores until somebody sizes it.
+52. page_unread is one flag for all three pages, so every page card says so at once. Thompson's line about it is said at the first page only.
+   Proposed: the real game marks each page by itself.
+53. burst.7 and burst_left.7 say the boar had Martin's arm. journal.818.4 (ii-2) says it was his leg. The surge's card names neither.
+   Proposed: correct the two burst lines.
+
 WHO LIVES (road; what the player did | Nicholas | the post | the sacks | Marian's terms | play)
 surged | lives | warm | his | same | surged, surged_silent, surged_left
 reach, post first, whole | lives | warm, no fuel | still at the post | same | reach_whole, reach_whole_ash
