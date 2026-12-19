@@ -29,6 +29,12 @@ class Sheet:
         return self.records[kind]
 
 
+def settings_of(card: Record) -> list[Record]:
+    """What the player can set on a card: nothing, one thing or a list of them."""
+    setting: Record | list[Record] = card.get("setting") or list[Record]()
+    return [setting] if isinstance(setting, dict) else setting
+
+
 def change_of(offer: Record) -> Record:
     """What an offer's answer can be changed to, and until when. No answers if it can't be."""
     none: Record = {"answers": [], "until": "always"}
