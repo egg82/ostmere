@@ -220,7 +220,7 @@
 {"id": "kates_sack.7", "in": "kates_sack", "seq": 7, "who": "toby", "when": "always", "text": "You can have a doorknob if the door's already fallen down. Was it down?", "from": "new"}
 {"id": "kates_sack.8", "in": "kates_sack", "seq": 8, "who": "piers", "when": "always", "text": "It was after.", "from": "new"}
 {"id": "kates_sack.9", "in": "kates_sack", "seq": 9, "who": "telling", "when": "always", "text": "Kate has the half page up against one eye. She turns it over. There's nothing on the back.", "from": "new"}
-{"id": "kates_sack.10", "in": "kates_sack", "seq": 10, "who": "kate", "when": "always", "text": "Not yet. I can do the top line, but I can't do the rest.", "from": "new"}
+{"id": "kates_sack.10", "in": "kates_sack", "seq": 10, "who": "kate", "when": "always", "text": "I can do the top line, but I can't do the rest.", "from": "new"}
 {"id": "card_gate_wider", "in": "card:gate_wider", "seq": 1, "who": "telling", "when": "always", "text": "Widen the gate", "from": "new"}
 {"id": "card_gate_wider_text", "in": "card:gate_wider", "seq": 2, "who": "telling", "when": "always", "text": "The right-hand gatepost comes out and goes in again further over, so that the great cart can get through. It takes {sixty} timber, and {two} people for a day. For one night there's only a rope across the gap, and a second person stays up to watch it.", "from": "new", "fills": {"sixty": "input:gate_wider.timber", "two": {"from": "gate_wider's work_hh, and r_two_carts: two people", "example": "two"}}}
 {"id": "built_gate_wider.1", "in": "built:gate_wider", "seq": 1, "who": "oliver", "when": "always", "text": "The cart'll go through the gate now. I've measured them both, three times.", "from": "new"}

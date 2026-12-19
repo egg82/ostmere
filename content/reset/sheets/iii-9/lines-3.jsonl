@@ -144,7 +144,7 @@
 {"id": "dig_after.2.v2", "in": "dig_after", "seq": 2, "who": "denis", "when": "dig_way=quarry", "text": "They're all square. I haven't had to hit one of them.", "from": "new"}
 {"id": "dig_after.2.v3", "in": "dig_after", "seq": 2, "who": "denis", "when": "always", "text": "That's a good weight, that hammer. I'd use it.", "from": "new"}
 {"id": "dig_after.3", "in": "dig_after", "seq": 3, "who": "telling", "when": "dig_way=close", "text": "When the lamp's burned down, the bedesman feels about for the hand on either side.", "from": "new"}
-{"id": "dig_after.3.v2", "in": "dig_after", "seq": 3, "who": "lucy", "when": "dig_way=quarry", "text": "Where's the rest of the crew?", "from": "new"}
+{"id": "dig_after.3.v2", "in": "dig_after", "seq": 3, "who": "lucy", "when": "dig_way=quarry", "text": "Who's got the other handle?", "from": "new"}
 {"id": "dig_after.3.v3", "in": "dig_after", "seq": 3, "who": "lucy", "when": "always", "text": "Give it to Lewis. He can put a handle in it.", "from": "new"}
 {"id": "dig_after.4", "in": "dig_after", "seq": 4, "who": "bedesman", "when": "dig_way=close", "text": "That's it out. Will one of you bring the ladder up? Leave my arm where it is for a minute, I'm leaning on it.", "from": "new"}
 {"id": "dig_after.4.v2", "in": "dig_after", "seq": 4, "who": "telling", "when": "dig_way=quarry", "text": "Catherine's stopped on the path with a bucket in each hand.", "from": "new"}
@@ -200,7 +200,9 @@
 {"id": "o_far_table.to_reserve.2.v2", "in": "o_far_table>reserve", "seq": 2, "who": "constance", "when": "always", "text": "It'll be in the same cellar, Ulric, and I'll still have the key.", "from": "new"}
 {"id": "cellar_count.1", "in": "cellar_count", "seq": 1, "who": "telling", "when": "constance_is=hurt", "text": "It's late. You've been along the row of sacks in the cellar with a lamp and a piece of chalk, and now you're sitting on the end of Constance's bed.", "from": "new"}
 {"id": "cellar_count.1.v2", "in": "cellar_count", "seq": 1, "who": "telling", "when": "always", "text": "It's late. You and Constance have a lamp each in the cellar. She goes along the row of sacks putting a chalk mark on every one, and you come along behind her and count the marks.", "from": "new"}
+{"id": "cellar_count.2.v3", "in": "cellar_count", "seq": 2, "who": "telling", "when": "margin_here & constance_is=hurt", "text": "You got to thirty-four. There were six more sacks in the corner behind them, and none of those had a mark on it.", "from": "new"}
 {"id": "cellar_count.2", "in": "cellar_count", "seq": 2, "who": "telling", "when": "margin_here", "text": "You get to thirty-four. There are six more sacks in the corner behind them, and none of those has a mark on it.", "from": "new"}
+{"id": "cellar_count.2.v4", "in": "cellar_count", "seq": 2, "who": "telling", "when": "constance_is=hurt", "text": "You got to thirty-four. That's the number she's always given.", "from": "new"}
 {"id": "cellar_count.2.v2", "in": "cellar_count", "seq": 2, "who": "telling", "when": "always", "text": "You get to thirty-four. That's the number she's always given.", "from": "new"}
 {"id": "cellar_count.3", "in": "cellar_count", "seq": 3, "who": "constance", "when": "margin_here", "text": "It's forty. I've been telling people thirty-four.", "from": "new"}
 {"id": "cellar_count.3.v2", "in": "cellar_count", "seq": 3, "who": "constance", "when": "constance_is=hurt", "text": "Thirty-four. Did you look in the corner? There were more, and they've been eaten.", "from": "new"}
