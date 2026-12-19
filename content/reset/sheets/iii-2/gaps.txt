@@ -1,0 +1,139 @@
+1. II-7's o_strip can be changed to ask for good, and its strip_supper would still play after B28. This sheet can't close either.
+   Proposed: II-7 declares strip_over (as II-3 does old_list_over), adds it to o_strip's `until` and strip_supper's `when`, and john_asks sets it here.
+   Ruled (design session 17): yes. II-7 gets strip_over once reset-ii7 is free, and john_asks sets it then.
+2. strip_form freezes how the strips stood as John is carried up, so a change after that moves nothing here. III-8, III-9 and the close should read it and not strip_way.
+   Proposed: told to ask and never got to (strip_way=ask, no strip_supper) counts as left, because the strips never stopped.
+   Ruled (design session 17): yes.
+3. strip_missed is set by a line without words in this sheet, on the lift night's own visit. It works only if the real game loads every sheet from the start.
+   Proposed: II-7 declares it and sets it in lift_night; until then, this line.
+   Ruled (design session 17): keep this line; II-7 may take it over later.
+4. The path puts the second strip scene on John's last morning, and rulings-0 on the last evening. The late one is in front of the whole room, so it's a supper.
+   Proposed: strip_shut in the morning, strip_broth in the evening. No run meets both.
+   Ruled (design session 17): yes.
+5. With the player's hands John has one night in bed. Asked late, that one scene is strip_broth; otherwise it's strip_1.
+   Proposed: keep.
+   Ruled (design session 17): yes.
+   Ruled (design session 20): so strip_shut, which is the second scene, never plays for John with the player's hands, unless the push has kept him in bed (its `when` says so). On a visit the scenes play before the journal's silent lines (sheet_play.py), so the visit that brings john_mends still plays strip_1, and up.john turns him out of bed after it. After three days away only one scene plays besides the coming-home, so strip_1 can be lost to a John who is up by then; nothing here changes that.
+6. John's days are counted from carried_up, by the care he has now. Changed to the player's hands on the fifth day, he's up the same day.
+   Proposed: keep.
+   Ruled (design session 17): keep.
+7. The pipe is stage two, laid before anybody can have been met, so the 120 clay can't be in the forge's price.
+   Proposed: B29 takes it, packed round the pipe's joints, because the glazed collars for them broke in the crate. With `met` it takes none.
+   Ruled (design session 17): yes. B29's `takes` is the one place; there is no rate for it.
+8. No store of clay exists: the one card that used any is I-1's hearth, with 18 a stage from the stream's bank. The forge wants 720, and B29 120 more.
+   Proposed: clay is a store from here on, dug at the stream at 24 a hand-hour (math/act-3.md, Units), and the forge's card says where.
+   Ruled (design session 17): yes.
+9. If the pot is back and the forge isn't built, the three have nowhere to be: B29 brings them, and it waits for the forge.
+   Proposed: not met, their fire stays where it was on the third night, with one daily line about it. Met, they're in town already.
+   Ruled (design session 17): yes. The line is the daily writer's.
+10. With somebody sent, met_home is where the three first speak, so Vincent's and Florence's names and trades are said there and not in B29.
+   Proposed: A2 writes met_home with B29. The word on the pot is the same in pot and met_home.
+   Ruled (design session 17): yes, and the second writer writes cats_pins too.
+11. II-2's gate_by stops being true at carried_up: it gives the gate to Davy in bed, and to Martin at his forge.
+   Proposed: later sheets read gate_now. Where the spear's owner can't stand it, Richard does, and Edith if he can't.
+   Ruled (design session 17): yes.
+12. A limping Davy is up after five days, with messages only for three weeks (III-1's r_davy_after). Does that bar him from the gate too?
+   Proposed: yes. Richard stands it for those weeks and the spear stays Davy's, so III-3's offer names Davy as its holder.
+   Ruled (design session 17): yes.
+13. With spear_with=john nobody on the gate owns the spear: the path says he never goes back there. Richard stands it.
+   Proposed: the spear stays John's until Giles comes and takes it, with no offer.
+   Ruled (design session 17): yes.
+14. B29 gives the road crew to Anne, but I-7's o_lead can be changed for ever, and its martin answer also hands the spear to John.
+   Proposed: I-7 declares lead_over, o_lead's `until` reads it, and B29 sets it.
+   Ruled (design session 17): yes. I-7 gets lead_over once the older sheets are free, and B29 sets it then.
+15. III-1's o_ralph is to close when the forge is lit, and its `until` is `always`.
+   Proposed: III-1 declares ralph_over, o_ralph's `until` is !ralph_over, and B29 sets it.
+   Ruled (design session 17): yes. III-1 gets ralph_over once its writer is done, and B29 sets it then.
+16. I-1's martin_sleeps has no value for the forge, so any older line about where he sleeps is untrue after seen:blanket.
+   Proposed: later lines read seen:blanket.
+   Ruled (design session 17): yes.
+17. Pins are a guard that a leg can have, and II-5's guard_food and guard_wood have no such value.
+   Proposed: iron_pins makes the first leg's, and after that pins are on the line's page at each season turn (r_pins_*), as cart size is.
+   Ruled (design session 17): yes.
+18. Nobody said what the iron tools cost. Math's queue of 120, less 12 and 24, leaves 84: 28 each, which burns 56 charcoal a tool.
+   Proposed: keep until the numbers are played.
+   Ruled (design session 17): yes. At 4 ore an iron a tool also takes 112 ore.
+19. The path says axes raise charcoal as well as wood, and no source says by how much. The clamp's size sets the charcoal, not the axe.
+   Proposed: the card promises timber only (r_axe_wood), and says what charcoal the axes cost.
+   Ruled (design session 17): yes.
+20. anne_axe has three settled versions: found, waited, nobody answered. I-7 also allows a search that was chosen and never finished (o_search=search & !axe_found).
+   Proposed: A2 writes a fourth.
+   Ruled (design session 17): yes.
+21. The new spear head, and the old ploughshare in Mary's beds, have no effect that anybody gave.
+   Proposed: none, and no line promises one.
+   Ruled (design session 17): none.
+22. Iron cards list iron only. Its ore and charcoal are in r_iron_ore and r_iron_charcoal, so a card can't print them from its own inputs.
+   Proposed: the cards say the charcoal as a blank from the real count.
+   Ruled (design session 17): yes, the charcoal and the ore.
+23. FORMAT: the story reader puts both builds up side by side, so r_forge_late and the nails' six hours never show in `play`.
+   Smallest change: none. format.md says already that a story read can't judge waiting.
+   Ruled (design session 17): no change.
+24. cart_lost is the real game's count, as II-6's ash_forty is, because no sheet knows of a raid.
+   Proposed: keep, for "how many carts were taken" against "were any taken".
+   Ruled (design session 17): keep.
+25. Numbers nobody gave, all the sheet writer's: a tenth off everybody's rest, 16 beds in the second house, the hours of the iron cards, six loads of feed and half the chitin unfed, three levels each on Crafting and Smithing.
+   Proposed: keep until they're played.
+   Ruled (design session 17): keep.
+26. Older rates that stop being true here: ii-2's gate_by (11); iii-1's r_colony_fat, r_colony_hand and r_colony_chitin once done:cage_gate; r_face_hands stands, but r_ore_* are half as much again once done:iron_picks.
+   Proposed: the real game reads the later record where one says "in place of" (III-1's gap 16).
+   Ruled (design session 17): yes.
+27. Nothing says where the seam comes nearest the surface, so nobody knows where the forge's trench starts.
+   Proposed: no line says. forge_1.1 gives only where it crosses the yard.
+   Ruled (design session 18): yes.
+28. Where the second house stands, and where the three sleep. Nobody gave either.
+   Proposed: across the yard from the hall; by the hall door (the racks with no hall), then the second house once it's done.
+   Ruled (design session 18): yes.
+   Ruled (design session 20): a row along the wall nearest the door, in this order: John's bed, the bed of anybody else who's hurt, Thompson, Florence, Vincent. With no hall it is the same row under the rack roof, from the end. The second house takes whoever came last first, which is those three, then Thomasina's household and Ulric. Ambrose, Edward and Elizabeth stay where they are.
+29. With o_house left, forge_4.4 has two people putting their beds along the warm ground. It's a picture, with no rate.
+   Proposed: keep, with r_crowd_sleep as it is.
+   Ruled (design session 18): yes.
+30. The sheet had no line asking o_house or o_meet, only the told line at seq 1.
+   Proposed: ask_o_house and ask_o_meet at seq 0, so the told lines keep their seq. o_iron and o_tools want the same.
+   Ruled (design session 18): yes.
+31. With somebody sent, pot never plays, so no scene of the first writer's names o_meet=send again.
+   Proposed: met_home names it.
+   Ruled (design session 18): yes.
+32. The found version of anne_axe hangs the axe inside the hall door, and there may be no hall.
+   Proposed: with hall_down, the same words and "by the gate" (anne_axe.4).
+   Ruled (design session 18): yes.
+33. The lift has a cage already, so "a gate for the colony's cage" would read as the lift's own.
+   Proposed: on screen it's the pen, at the lift head, and the gate is the pen's. The ids keep "cage".
+   Ruled (design session 18): yes.
+34. practice_smith opened at seen:B29, so its hook came out of the forge before the spear head, which is the first thing to.
+   Proposed: it opens at seen:spear_head. Changed in play.jsonl.
+   Ruled (design session 18): yes.
+35. The path says Martin tells what the spear weighs, and nothing in the town is weighed in a unit.
+   Proposed: in loaves, nine with the ploughshare and six with the new head.
+   Ruled (design session 18): yes.
+36. With met, the three are in town when Lucy finds the writing on her pot, and nobody asks them what it says.
+   Proposed: keep. She's cross about the scrubbing, and Florence owns up to that.
+   Ruled (design session 18): no. Florence says the writing is the old man's, Lucy asks him what it says, and he talks about the stew. Nobody asks again.
+37. No source says which way the cart was going, or what was in it.
+   Proposed: no line says. The driver was about an hour out, at dusk, on whichever road it was.
+   Ruled (design session 18): yes.
+38. anne_axe's fourth version has to cover searchers who went and were hurt as well as a search nobody went on.
+   Proposed: it says only that you told people to look in the dark, and that the axe was never found.
+   Ruled (design session 18): yes.
+39. home_by has no value for John, Anne or Richard, so none of them can open the coming-home scene without doing it twice running.
+   Proposed: keep. Baldwin, Nest, Davy, Martin and Lucy take turns, and once John's up Lucy says he heard you first.
+   Ruled (design session 19): keep.
+40. After a long absence strip_shut can still play with John in bed, and it speaks of "yesterday's strip". His last day in bed waits for a visit.
+   Proposed: keep.
+   Ruled (design session 19): no. It says "the last strip" now, which is true after any absence.
+41. gate_now gave Richard the gate whenever the spear's owner couldn't stand it, and the yard at the lift head, if it is lit, wants him there (III-1's gap 27).
+   Proposed: Richard has the gate only if `colony_way!=lit | done:cage_gate | edith_is!=town | edith_cant`, and Edith otherwise; Edith is the last. An Edith who can't stand it counts as not there (edith_cant can still hold, as nothing but first_shift and carried_up clears it). Lines that say who has the gate or the spear read gate_now. With the yard lit, no gate on the pen and Richard at the gate, Joan sits up in it every night. After done:cage_gate nobody sits up in the yard: Joan is at her own place and Richard at his, unless gate_now=richard.
+   Ruled (design session 20): yes.
+42. The path says the real counts decide o_tools=left, "whichever is more". No state counts the asks for each tool.
+   Proposed: it is always axes. {a} is everybody whose work needs an axe (the road crew and the wood cutters) and {p} is the digging shift, and there are always fewer of those. "Whichever is more" is dropped.
+   Ruled (design session 20): yes.
+43. The conditions have no word for a card that has been begun, so the order of the tools (and of the first iron) can change only until the first of them is finished.
+   Proposed: a tool that is half made keeps its iron and its card, and can be finished later, so o_tools.to_axes and o_iron.to_pins say it can wait.
+   Ruled (design session 20): yes.
+44. cats_pins.8's "The wolves are gone" on road_way=mine, checked against II-5's pack_speared, pack_size and Y8.10: in each of them no pack is left on this side of the ridge, so the line stands.
+   Ruled (design session 20): checked.
+45. III-1's read_later named iii-2 for ralph_at, o_second, third_is, push_went and john_arm, and nothing here reads any of them.
+   Proposed: iii-2 is dropped from each. ralph_at, o_second, push_went and john_arm still name a later stretch; third_is has none left, as nothing reads it after III-1.
+   Ruled (design session 20): yes.
+46. strip_shut and strip_broth were met by none of the 400 random players. Every random player ends up asking (an answer can only be changed to ask, and for good), so strip_form is always `asked`, and up.strip_missed, which makes `late`, is in this sheet, which `sheets.py` doesn't open until carried_up, so that line can't play before it in a story read. Both play: a visit a day, broth, and strip_form left or leave (strip_shut); and a late ask, with strip_missed set the way the line would (strip_broth).
+   Proposed: no change to the sheet. If II-7 took strip_missed over, as gap 3 allows, strip_form.late would be reachable in a story read.
+   Ruled (design session 20): II-7 has strip_missed and its silent line now (gap 3 too).

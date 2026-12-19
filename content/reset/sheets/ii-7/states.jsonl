@@ -31,3 +31,4 @@
 {"id": "o_way", "kind": "choice", "values": ["alone", "party", "line"], "about": "How the town goes out from now on, the second path pick. Not set: no kind yet, and the question stays open.", "read_later": ["iii-1", "the-close"]}
 {"id": "o_craft", "kind": "choice", "values": ["me", "oliver", "third", "left"], "about": "Who has the second lesson in crafting. left: Oliver. third is never picked: it is only there to be seen greyed.", "read_later": []}
 {"id": "o_wayfind", "kind": "choice", "values": ["me", "john", "anne", "left"], "about": "Who has the second lesson in wayfinding. left: John.", "read_later": []}
+{"id": "strip_missed", "kind": "flag", "about": "The lift night passed before John had asked Elizabeth about the strips.", "read_later": ["iii-2"]}
