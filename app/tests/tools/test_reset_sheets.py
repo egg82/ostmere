@@ -408,6 +408,17 @@ def test_a_job_somebody_was_sent_on_goes_before_the_towns_other_work() -> None:
     assert unnamed.built == [JOB]
 
 
+def test_a_card_with_no_stages_does_its_marks_every_time() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": None, "inputs": {}, "work_hh": 1, "who": "anyone",
+                              "marks": [{"when": "always", "sets": {"laid": "+1"}}]}]
+    run = Run()
+    table = Table([sheet], run)
+    for _ in range(3):
+        table.work([JOB], 12)
+    assert run.states["laid"] == 3
+
+
 def test_a_reopened_job_has_nobody_sent() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,

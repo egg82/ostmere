@@ -141,6 +141,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
   `start` until then, and `play` leaves it there.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
+  A card with no stages does its marks each time.
 - A risk has `outcomes`: `id`, `odds`, `sets`, and a line for each. `odds` is always a number, because the game has to roll it,
   or a list of `{"when", "odds"}` where the first that holds is used and the last is `always`.
   An outcome may have a `when`: one that can't happen this time is neither rolled nor shown, such as a hurt to somebody who isn't there.
