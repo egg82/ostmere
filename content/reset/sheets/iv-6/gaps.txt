@@ -152,7 +152,12 @@ iv-3: r_water_warm and water_walk stop at the turn (r_water_warm_ash and ash_wal
 
 THE SCENES, A2a (the sign and the stair). Each: the question, the proposed answer, what it touches.
 38. goal_iv6_copy comes before goal_iv6_done, so once the copying has stopped the goal still says to copy. Proposed: A2b adds `& !oldest_done` to goal_iv6_copy and return_iv6_copy.
+   Ruled (design session 38): yes, and A2b does it.
 39. drift_in picks its lines before it sets the season, so sunk_n is still 0 there. Its two lines about sunk stretches read relay_rule and soft_n instead. Proposed: yes; the states aren't changed.
+   Ruled (design session 38): yes.
 40. No state says whether Denis is in town. He speaks at home only where watch_by isn't him, as in iv-5. Proposed: yes.
+   Ruled (design session 38): yes.
 41. Hours and meals for a clerk from the deep stacks (card_deep_clerks_text) have no rate here; the fills name iv-2's. Proposed: the same figures as iv-2's clerks_home.
+   Ruled (design session 38): yes, as a starting size.
 42. At the watch throughout, after leaving the oldest, three visits running have no scene (6 to 8, before the Drift); after burning it, one. Proposed: listed, not padded.
+   Ruled (design session 38): yes. The daily lines give the watch at least two to choose from on those visits.
