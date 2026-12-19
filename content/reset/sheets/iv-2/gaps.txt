@@ -83,6 +83,14 @@ FORMAT: `outcomes` on a card with no stages are never rolled by `play` (`finish`
    Ruled (design session 31): the sentence goes into format.md with III-9's change to it. No roll is added.
 FORMAT: a job can't say that one person must be on it (the player, with any one other). Got round with a setting for the other. Smallest change: `must` on `who`.
 
+IV-2, the scenes of the gatehouse and the case (gate_house to filed_too).
+35. Why does the doorkeeper go for the player on clerks_first, when a search has no risk (gap 19)? Proposed: it lets people in, and goes for anybody who leads a clerk out. The card says so.
+   Touches IV-3's walks into a street, if any of them has a doorkeeper.
+36. The path has eleven windows in the street and gap 21 has twelve desks. Proposed: one clerk sits where no window shows, and nobody counts them on screen. The clerk with the stamp isn't in the street: she's on its account, in the office by the square.
+   Touches street_cold.9, case_hers, card_street_desks.
+37. How does the gatehouse's iron door keep people off? Proposed: it's a ward, it pushes a hand away, and the player can feel that it would take a day to undo.
+   Touches IV-3's ward, which has to open the same door.
+
 Older lines and rates this stretch makes untrue once first_case=cold:
 iv-1's o_clerk can still be changed to home while clerk_is=desk, when she is dead (clerk_fell). Proposed: clerk_is gains `fallen` in iv-1 and o_clerk's `until` becomes clerk_is=desk.
 iv-1's r_clerk_bread and r_clerk_emptier (r_cold_bread stands in their place), r_mark_room and r_mark_mouth in this one street (r_cold_safe).
