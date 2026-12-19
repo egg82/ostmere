@@ -40,8 +40,8 @@
 {"id": "walk_again.2.v2", "in": "walk_again", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_again.3", "in": "walk_again", "seq": 3, "who": "anne", "when": "again_hurt & anne_is=town", "text": "Alice is on her way over. Don't put that arm down until she's seen it.", "from": "new"}
 {"id": "walk_again.3.v2", "in": "walk_again", "seq": 3, "who": "telling", "when": "again_hurt", "text": "Somebody has gone to fetch Alice for the torn arm.", "from": "new"}
-{"id": "walk_again.3.v3", "in": "walk_again", "seq": 3, "who": "lewis", "when": "deep_load=paper & sent:deep_again=lewis", "text": "I've carried that paper for half a day. What does it do?", "from": "new"}
-{"id": "walk_again.3.v4", "in": "walk_again", "seq": 3, "who": "giles", "when": "sent:deep_again=giles", "text": "The lamp can be carried at the back next time.", "from": "new"}
+{"id": "walk_again.3.v3", "in": "walk_again", "seq": 3, "who": "lewis", "when": "deep_load=paper & sent:deep_again=lewis & lewis_is=town", "text": "I've carried that paper for half a day. What does it do?", "from": "new"}
+{"id": "walk_again.3.v4", "in": "walk_again", "seq": 3, "who": "giles", "when": "sent:deep_again=giles & giles_is=town", "text": "The lamp can be carried at the back next time.", "from": "new"}
 {"id": "walk_again.3.v5", "in": "walk_again", "seq": 3, "who": "anne", "when": "deep_load=paper & anne_is=town", "text": "Who's going to read all that paper?", "from": "new"}
 {"id": "walk_again.3.v6", "in": "walk_again", "seq": 3, "who": "anne", "when": "anne_is=town", "text": "That can go straight over to the forge.", "from": "new"}
 {"id": "walk_again.3.v7", "in": "walk_again", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
