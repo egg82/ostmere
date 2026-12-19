@@ -161,6 +161,7 @@
 
 52. NEEDS A RULING. card_sixth_first doesn't say which older thing would get less. pushed_3 is only worked out with sixth_at=first, and by then that answer is off the card. iii-8 wrote the sums into the card's own conditions.
    Proposed: do the same here, from pushed_3's thirteen rules with sixth_can in place of sixth_at=first. Until then it says that the rest of the list shares what's left.
+   Ruled (design session 29): yes, as one state worked out by those rules with sixth_can, which the card's blank reads. The conditions don't go on the card. The stretch's structure editor does it.
 
 THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
 hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
