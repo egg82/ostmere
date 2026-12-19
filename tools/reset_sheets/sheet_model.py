@@ -68,6 +68,8 @@ class Run:
     states: dict[str, Value] = field(default_factory=dict[str, Value])
     rules: dict[str, list[Record]] = field(default_factory=dict[str, list[Record]])
     """States worked out from others: the first rule whose `when` holds gives the value."""
+    whens: dict[str, str] = field(default_factory=dict[str, str])
+    """Each beat's `when`, for `waits:`."""
     seen: list[str] = field(default_factory=list[str])
     stages: dict[str, int] = field(default_factory=dict[str, int])
     full: dict[str, int] = field(default_factory=dict[str, int])
@@ -95,6 +97,8 @@ class Run:
             if name in self.rules:
                 return next((r["value"] for r in self.rules[name] if conditions.parse(r["when"]).holds(self)), None)
             return self.states.get(name)
+        if kind == "waits":
+            return name not in self.seen and conditions.parse(self.whens[name]).holds(self)
         if kind in ("days", "visited"):
             day, count = self.at.get(name, (None, 0))
             return None if day is None else int(self.day - day) if kind == "days" else len(self.visited) - count
@@ -121,5 +125,6 @@ class Run:
                     self.rules[s["id"]] = s["rule"]
                 else:
                     self.states.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
+            self.whens.update((b["id"], b["when"]) for b in sheet["beats"])
             for c in sheet["play"]:
                 self.full[c["id"]] = c["stages"] or 0
