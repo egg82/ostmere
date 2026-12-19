@@ -1,0 +1,37 @@
+IV-4, first half (Ambrose, the watch, the second line, William's evening, Thomasina). Each: the question, the proposed answer, what it touches.
+
+FROM THE COUGH TO THE BURNING, by where the player is. "Visit" counts from the cough. A scene left over from IV-3 can put the last evening off by a visit or two (old_waits).
+Visit | At home                          | At the watch throughout | Away five days, or twenty, before this visit
+1     | cough; o_sit_up                  | cough_cart; o_sit_up    | the same: it waits for them
+2     | first_night or through_wall; watch_ask; o_his_hands | watch_ask | first_night or through_wall, and watch_ask on this visit or the next
+3     | last_sat or last_town (after one_more, where they eased him) | cart_word: they can still go home, or turn to sitting up | last_sat or last_town: it waited
+4     | ambrose_burning                  | last_cart               | ambrose_burning
+5     |                                  | burning_far             |
+Five days and twenty are the same: the count stands and he goes on coughing. A question open while they were away is still open the first time they look in, and left only after that.
+
+1. The rulings' o_watch is taken (iii-8, the camp). Proposed: o_keep_watch, with watch_by as ruled. Touches every later sheet that reads it.
+2. The player's hand is a question of its own, o_his_hands, with no "no" on it: going past it is the no, and `soon`, so it's settled before his last evening. hands with Quick, warm for everybody else. Half a day of the player's: proposed, worked out by nobody.
+3. For a player at the watch "the day's end" is one visit more than at home: cart_word says he's worse, and last_cart comes on the next visit. So nobody hears of it only afterwards.
+4. Whoever answered sit and crossed again is brought home by last_sat itself. Proposed: yes; they gave their word.
+5. The burning for a player across the flats is seen from the gatehouse roof (burning_far) and isn't played again. Proposed: yes, or it would wait for good on somebody who stays there.
+6. A player who never comes home holds the Still's turn for good, because thomasina_asks needs them there. Proposed: yes, the Still waits; IV-5 needs them home anyway. The stretch's own end doesn't wait on it.
+7. A lean wood week has one visit between the death and the burning with no scene. Proposed: a daily line of the bedesman's.
+8. Davy can be named while he has the gate at night: gate_now hands it on by its own rule. Giles can't with giles_at=gate, because gate_now then says giles whatever else holds.
+9. Davy with a limp and without: both bring news one day faster, and either can keep the watch. The path can be read as two days for the second.
+10. While Giles or Davy keeps the watch his own state is road, so older cards don't send him on walks. Coming off it puts him back to town.
+11. Whoever sits in at first light after Ambrose: Bridget, or Francisca where Bridget isn't in town. o_his_place comes a day after the burning, left means whoever sat in goes on, and o_teller's card can still change it.
+12. Named for the mornings only after the cough: his_morning, then the same as anybody whose teller he was.
+13. Both guards on the line turn two raids away. The path gives one for each and no number for both.
+14. poles_cut can't play in IV-4: it is in the Still or the Drift by pile_way, and the raid that brings it is the real game's. line_poles (8 iron, 12 hand-hours) is proposed, worked out by nobody.
+15. The cat comes into the hall in Thomasina's scene and not in one of its own, so that the last visits stay free for the second half.
+16. deer_way is Act I's. The last Clear's answer is the herd itself: herd_left and done:hunt_melt, as deer_salt reads them. Daily lines only.
+17. A raid on the night he dies doesn't move the burning. Raids are the real game's, so `play` can't show it.
+18. Nobody sends William off with the letter yet. Whichever stretch does sets letter_gone.
+
+FORMAT: "a scene from the last stretch is still waiting" can't be asked, so old_waits copies the `when`s of thirteen of iv-3's beats, and has to be copied again if one changes. Smallest change: a condition `waits:<beat>`.
+FORMAT: an answer's `sets` can't hang on what was so before. o_keep_watch's changes give the same answer two or three records with `when`s that can't both hold. `check` and `play` take it. No change asked for.
+
+OLDER RECORDS that this stretch makes untrue (not edited)
+iv-3's r_denis_scribe while watch_by=denis (r_watch_denis stands against it). iv-3's cat_at once cat_in. iii-8's r_teller_ambrose and r_teller_ambrose_cost end by themselves, because teller_by is set on the night he dies.
+iii-8's teller_dawn can still play after it, with whoever teller_by names. iv-2's filed_too, if the first street is broken after filed_also: the question about his name is asked twice. Proposed, at the tidy pass: filed_too leaves that half out once filed_also has played, read from a state declared in iv-2.
+People records that seat Ambrose on the widowers' bench (ii-4, iii-8) don't all read ambrose_is: the writer of this sheet's people.jsonl gives him one for dead.
