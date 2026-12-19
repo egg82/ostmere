@@ -82,40 +82,58 @@
    Done. What it changed: first_race is nearly always on the road now; gap 18's and 19's visit numbers are the old ones, and gap 36 has the new.
 26. What the player has to have been told before the wedding: the gap Joan leaves in a song, which the path has her teaching since Act II. No sheet shows it; iii-7's o_toby_sing only has her counting them in.
    Proposed: one chatter line of hers between visits 3 and 9, where they come in early and she makes them do it again. B writes it.
+   Ruled (design session 28): yes, and not left to a chatter line, which may never come up before the wedding: green_lamp opens on it, with Joan in its `who`, on every run. B may have a line of hers earlier as well.
 27. `ends` can hold at B37 itself where William had his bread at the wedding, so wasp_table would play in IV-1.
    Proposed: add `& seen:wasp_table` to `ends`. I haven't changed it: the brief has `ends` as written.
+   Ruled (design session 28): yes. Done in `ends`.
 28. A full table is 300 meals (50 mouths at 6), taken when the pot goes on, so an answer costs nothing and can change until wedding_eel. The reserve holds 200 above its floor, or 200 and no floor.
    Proposed: for that one night Constance goes below her floor, and tells them at breakfast who it leaves short, as her settled line has it.
+   Ruled (design session 28): yes. The meals leave the pot in wedding_eel's `takes`, which always leaves a day's food; r_feast_food says where they went.
 29. Picked full with table_way=reserve: whose food?
    Proposed: the pot's. Only a question left is Constance's gift (feast_from).
+   Ruled (design session 28): yes.
 30. Who stands with Elizabeth where greens_way=stream: the path has her ask the player.
    Proposed: she asks at what_they_bring, and it isn't a question on a card; the player stands.
+   Ruled (design session 28): yes.
 31. william_is=town by the wedding: nine days since william_west on slow or absent runs only. wedding.2 brings him in. Five days is the least before last_bread.
    Proposed: yes, as rulings-0.
+   Ruled (design session 28): yes.
 32. The deep three go down at the end of one, two and three days of the Clear, the last after the wedding, as section_due catches up. Stone there is 1,125, a quarter laid twice, on either line of posts.
    Proposed: yes. Where ordinary sections are still left three days into the Clear, they are laid beside them, and road_end doesn't play.
+   Ruled (design session 28): yes.
 33. The good shirt: from nine days after the turn, with the real count less one.
    Proposed: yes. No run played at two visits a day meets it.
+   Ruled (design session 28): yes.
 34. The sixth thing has no card to build: the hearth, the lamps at the town end and the barley bed are there already, so it joins the list at the turn, last. Last never takes from anything.
    Proposed: yes. Still isn't worked out here (fed_last is unset then); chain6.py has the needs, and Act IV runs it. With the second hold up it is whole.
+   Ruled (design session 28): yes.
 35. Numbers nobody gave: three hours after dark for the crew, half the wood for a banked hearth, x1.5 for the barley.
    Proposed: starting sizes.
+   Ruled (design session 28): yes, starting sizes.
 36. The slowest road again, from slow.py (36 mixes, nothing laid in III-8): every one ends on visit 16 or 17, and no run has more than one visit with no scene. At a strict night a section the worst would be done by visit 21, five after the act's last scene.
    Proposed: no scene. Gap 18's ruling stands: the road catches up a section a visit.
+   Ruled (design session 28): yes.
 37. The wedding's day empties the post for an evening. Nothing says who keeps its fire.
    Proposed: nobody asks; a cold night there is the real game's, and no line mentions it.
+   Ruled (design session 28): yes: no line mentions it.
 38. Visits with three scenes: the first visit where III-8 still owes first_section or no_notch beside twelfth_sheet, and two more with nothing laid and one crew. They are III-8's scenes, and no scene of mine can wait less.
    Proposed: accept.
+   Ruled (design session 28): accept.
 39. Longer than sixteen: 17 where Marian reads her tally (she comes the visit after B37, and William the next), 17 with everything left, 18 with both. With everything left one visit, 11, has nothing, because green_lamp waits a day for o_table.
    Proposed: accept, rather than three scenes on one visit.
+   Ruled (design session 28): accept: B gives visit 11 of that run something to hear.
 40. iii-8's o_posts can still be changed after the deep channel is begun where only two ordinary sections were wanted (laid_here<3).
    Proposed: harmless: the new line asks one more section, and B37 waits for it.
+   Ruled (design session 28): iii-8's o_posts now closes with the ordinary road as well (until laid_here<3 & !road_done), on reset-iii8.
 41. Older rates that stop being true: iii-8 r_fifth_need's order and fed_trade, iii-6's fed_* and pushed, and iii-7's, are worked out without the sixth thing. With sixth_at=first, pushed_3 says what gets less.
    Proposed: the build runs chain6.py's sum for the whole list. iii-8 r_price_split: gap 16.
+   Ruled (design session 28): yes.
 42. Constance hurt: iii-7's fever does, and she was on her feet again in all 374 random runs kept at III-8's end. The far table and so the wedding waited for her to be on her feet.
    Proposed: far_asked, cellar_count, far_settled and far_morning play with her hurt, and she says it from where she is lying.
+   Ruled (design session 28): yes. far_morning has her stand up; hurt, she says it from her bed, and the settled words hold.
 43. 367 of 400 random players finish. 26 never reach III-9. Of the seven stopped inside it, four stop at B37 with a section of the road never laid, which is the reader's player who leaves one card for good.
    Proposed: accept. In the real game the road goes on by itself.
+   Ruled (design session 28): yes.
 
 THE SIXTH THING IN A DRIFT AND A CLEAR (chain6.py. First it gives III-6's table in 39 of 39 rows, III-7's thin Still in 110 of 110 and III-8's in 110 of 110; the rules in states.jsonl match the arithmetic in 9216 of 9216 cases)
 hearth stands for the sleeping stones too. Rows with every older thing on the list, each last in its turn; `chain6.py table all` has the rest. The list in order, * set to its lesser need | Drift at feeds 0-3, W whole, l lesser, c cold ; pushed_3 at feeds 0-3 | Clear, the same
