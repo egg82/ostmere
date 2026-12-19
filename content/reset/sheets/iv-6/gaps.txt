@@ -80,3 +80,53 @@ iv-2: beds_full doesn't count deep_in, so clerks_home can send one more home tha
 iv-3, iv-4, iv-5: Kate's and the player's own cards for older cases don't list this one's presses and searches in `leaves_out`. This one lists theirs.
 iv-5: soft_words and kate_again can share a visit with the break. The words wait a visit for them.
 After read_ewer: iv-3's scribe day for a clerk's name (r_shelf_ewer takes its place).
+
+SECOND HALF (Sorrel and the page, the water office, the nest, the fresh hurt, o_pupil, the evenings, B44 and o_ledger). Each: the question, the proposed answer, what it touches.
+
+o_ledger, EVERY WAY. "Moved" is seen:entry_night (ulric_bowl=far): Ulric took his bowl to the other end when the registry was read out.
+Answer                  | States                                              | The same evening                                        | The next morning (IV-7's first visit)                     | The week after                              | Bowl moved       | Not moved
+keep                    | years_are=held, years_way=keep, list_lost=1         | he thanks them; the price of salt is gone from his book | as he was; he opens the book at salt and turns the page   | what he teaches goes on; next loss is IV-7's | stays far        | stays beside
+letgo                   | years_are=gone, years_way=letgo, list_lost=0        | he shuts the book; nothing is gone from it              | his real age, at the hall's fire, hands unsteady; he lives | no teaching, no great working, no more losses | goes back beside | stays beside
+decline                 | years_are=held, years_way=decline, list_lost=1      | 'The holder was consulted. The question was returned.'  | as keep                                                   | as keep                                     | stays far        | stays beside
+left                    | years_are=held, years_way unset, list_lost=1        | nothing; a day later 'An answer is awaited.'            | as keep                                                   | as keep; it can still be answered           | stays far        | stays beside
+keep, then letgo later  | years_are=gone, list_lost as it stood that day      | as letgo, and the card listed what was already gone     | as letgo                                                  | as letgo; what was lost stays lost          | goes back beside | stays beside
+left or decline, then keep or letgo: the same as that answer from that evening, and list_lost doesn't go up twice.
+
+THE WATER OFFICE'S LAST DAY. Nobody on its card is sent; iv-3's water_walk does the walking, and ash_walk once the Drift is in.
+ward_is=lifted: card the day before (water_last_day), water_sits that evening, water_desks the next morning with o_water_dead.
+  lawrence_is=desk: his name is on the card; he sits down with the rest, and his name is said first. home: he isn't there. dead can't be, with the stone lifted, before that evening.
+  burn: the burning waits for the Drift's first day to pass and for the bedesman. Then water_fire, and the office can be stripped (12 loads).
+  leave: Nest shuts the door; Denis where nest_is!=town. 12 loads stay. A crew sent anyway comes back empty (crew_sent_back), once.
+  left: the same two, and whoever shut it says that nobody told them to. Asked for afterwards: the burning, by o_water_dead's change, after either shut door.
+ward_is=broken: denis_hinges, without the chair where o_clerk_out was answered. shut or never begun: nothing.
+
+SORREL'S READING MORNING (page_read). It needs page_ready, something that keeps it (kept_by) and Sorrel not knowing now.
+  told, and it kept: it never plays; they know already. told, and it was lost, the page now in their book: it plays, and 'whether you knew' is still asked, because they don't remember being told.
+  never told (tell_way=not or unset, o_keep_page answered): it plays. Never, and the page isn't in their book: it can't.
+  After it: sorrel_told is true, iv-5's first_light keeps it, told_dawn plays on the next visit and soft_words two days after. unsaid isn't shown while sorrel_told.
+
+20. iv-5's told_dawn would follow page_read and reads as the morning after a telling. Proposed: iv-5 writes it a version for tell_way!=tell (they read it themselves, yesterday). It touches iv-5's wording.
+21. rulings-0 say IV-5's daily line shows who has asked for the bench. None does (looked for Florence, lead and apprentice in iv-4's and iv-5's lines). Proposed: florence_no says it, and a daily line of IV-6's shows him at the forge door the day before.
+22. The asker is worked out again each visit, so he can be laid up while the question is open. Proposed: press goes grey (grey_pupil_away) till he's up. A left question counts as hers.
+23. o_pupil's change has no end here, because only IV-7 knows its first housing. Proposed: iv-7 closes it. It touches iv-7's first card.
+24. asks_way is Act I's, worked out from three answers. Proposed: the real game sets plays_no or plays_left, plays_as reads them first and asks_way otherwise.
+25. The hall's count (hall_clerks) leaves out the first clerk at her desk, as clerks_in does. Nobody can be walked home from the lens office or the chandlery, so they send nobody. Proposed: yes. Six and twelve need beds built since, which only the real game has.
+26. "The town does as it did here": cold_way starts as the water office's answer, and where there wasn't one it's a shut door. Proposed: yes. Their strip cards in iv-4 and iv-5 then pay nothing (r_cold_shut).
+27. The last warm day is seven days looked in on after mark_stone, so nobody away misses the card that says so. Proposed: yes; the lens office and the chandlery count the same way.
+28. A grown nest cut in the Drift stings two for certain, as the path's card has it; a small one is iv-1's six in ten. Proposed: yes. The small nest's 4 bundles and the door's quarter more time are nobody's numbers.
+29. Whoever is hurt keeps their *_is as town, and laid_up says who is off their feet for two days. This sheet's cards read it; older cards don't. Proposed: yes, and the tidy pass adds it to theirs.
+30. Turning back costs half a day of the player's (12 hand-hours). Nobody's number. Proposed: a starting size.
+31. Whether Ulric was in town on entry_night isn't kept, so ulric_bowl says far whenever that evening has been. Proposed: yes; a line about it also wants ulric_is=town.
+32. The entry can still be given to the whole town after letgo. Then iv-3's entry_night has Ulric move away from a man whose years are gone, and ulric_bowl says back. Proposed: iv-7 reads it as far from then, or the tidy pass gives entry_night a version.
+33. B44 waits for Florence's no and the children's game for the first six days of visits after the sign, and for neither after that. Proposed: yes.
+34. The watch's hearth in the Drift: 3 sacks, between iv-4's 2 and iv-5's 4. Nobody's number. Proposed: a starting size.
+35. iv-1's wasps can still be dealt with by its own card in the Drift, where nobody had. Proposed: the tidy pass shuts wasp_cure at the turn, since nest_again takes over.
+36. A player who goes back to the watch after home_by_cart, and stays, isn't fetched again. Proposed: leave it; o_beds brings them home on any visit, and the goal line says that they're wanted there (goal_iv6_home).
+37. Where the player is across the flats until late, florence_no, asking_game, names_down, denis_hinges, stamped_rota and line_north play on IV-7's first evenings. In most runs line_north does. Proposed: yes; florence_no goes first there.
+
+FORMAT: a card that can be done again and again can't roll (only a card with stages does), so worst_load is a card of one stage that stands for every haul at the causeway's worst. Smallest change: `outcomes` on a card without stages rolls each time it's done.
+
+FOR THE DAYS BETWEEN (B): Giles on the last stand of the night, which eats first, once, where giles_is=town & watch_by!=giles (act4-debts 48). Judith's blank sheet, the day of water_desks, clerk_is=home. Ulric's question about how many, where water_fire hasn't room. Carters saying good evening to the door, water_dead_is=shut. Walter's stool at hall_clerks=six. Florence's shorter lines and the washing, pupil_way=press. Whoever asked for the bench at the forge door, the day before florence_no. Kate's page in her box, a week after o_keep_page=left; the angry mornings, sorrel_told & kept_by=book (both from IV-5).
+
+OLDER RECORDS that this half makes untrue (not edited)
+iv-3: r_water_warm and water_walk stop at the turn (r_water_warm_ash and ash_walk take over); r_water_slow ends with water_cold. iv-4: r_lens_slow with lens_cold; lens_strip pays nothing behind a shut door. iv-5: r_row_slow with row_cold; row_strip the same; told_dawn after page_read (20). iv-2: r_arcana_sharper once years_are=gone; chatter_book_reader's walker sits away from Thompson, which stays true. iv-1: r_sink under the ash (r_sink_off), wasp_cure (35). iv-3: entry_night after letgo (32).
