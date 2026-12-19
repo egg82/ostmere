@@ -83,10 +83,11 @@
 {"id": "mark_stone.10", "in": "mark_stone", "seq": 10, "who": "telling", "when": "o_clerk_out=write", "text": "Lawrence has gone back to the water office, with his hand bound up. You can see the coat he was given, at the end desk among all the robes.", "from": "new"}
 {"id": "mark_stone.10.2", "in": "mark_stone", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "mark_stone.11", "in": "mark_stone", "seq": 11, "who": "telling", "when": "always", "text": "You go back across to the gatehouse. The iron door at the back of it is standing open.", "from": "new"}
-{"id": "ward_breaks.1", "in": "ward_breaks", "seq": 1, "who": "telling", "when": "stage:lift_long>=1 | stage:lift_short>=1", "text": "You don't wait for any more lines to come loose. You put both hands on the heron, and this time you push. It takes all day.", "from": "new"}
-{"id": "ward_breaks.1.2", "in": "ward_breaks", "seq": 1, "who": "telling", "when": "always", "text": "You put both hands on the heron, and you push. It takes all day.", "from": "new"}
+{"id": "ward_breaks.1", "in": "ward_breaks", "seq": 1, "who": "telling", "when": "stage:lift_long>=5 | stage:lift_short>=3", "text": "There aren't any more lines to loosen. You put both hands on the heron, and this time you push. It takes all day.", "from": "new"}
+{"id": "ward_breaks.1.2", "in": "ward_breaks", "seq": 1, "who": "telling", "when": "stage:lift_long>=1 | stage:lift_short>=1", "text": "You don't wait for any more lines to come loose. You put both hands on the heron, and this time you push. It takes all day.", "from": "new"}
+{"id": "ward_breaks.1.3", "in": "ward_breaks", "seq": 1, "who": "telling", "when": "always", "text": "You put both hands on the heron, and you push. It takes all day.", "from": "new"}
 {"id": "ward_breaks.2", "in": "ward_breaks", "seq": 2, "who": "telling", "when": "lawrence_is=home", "text": "Across the square, in the water office, the end desk's empty. The other clerks are all at theirs.", "from": "new"}
-{"id": "ward_breaks.2.2", "in": "ward_breaks", "seq": 2, "who": "telling", "when": "always", "text": "About noon, the clerk at the end desk in the water office lifts his head. He gets up, and comes as far as the door.", "from": "new"}
+{"id": "ward_breaks.2.2", "in": "ward_breaks", "seq": 2, "who": "telling", "when": "always", "text": "About noon, the clerk at the end desk in the water office lifts his head. He gets up, and comes out as far as the step.", "from": "new"}
 {"id": "ward_breaks.3", "in": "ward_breaks", "seq": 3, "who": "telling", "when": "always", "text": "Late in the day the heron splits from top to bottom, and the two halves fall away from each other.", "from": "new"}
 {"id": "ward_breaks.4", "in": "ward_breaks", "seq": 4, "who": "telling", "when": "lawrence_is=home", "text": "Nobody's sitting up in any of the water office's windows.", "from": "new"}
 {"id": "ward_breaks.4.2", "in": "ward_breaks", "seq": 4, "who": "telling", "when": "always", "text": "The clerk falls on the step. Behind him, nobody's sitting up in any of the windows.", "from": "new"}
@@ -123,10 +124,11 @@
 {"id": "sheets_kate.6.2", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "clerk_is=home", "text": "The clerk with the stamp is at the end of the table. Kate slides each sheet along to her when it's done, and she stamps it.", "from": "new"}
 {"id": "sheets_kate.6.3", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "sheets_kate.7", "in": "sheets_kate", "seq": 7, "who": "denis", "when": "always", "text": "How many does that make?", "from": "new"}
-{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!seen:mark_names", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "nineteen"}}}
+{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!seen:mark_names", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve"}}}
 {"id": "sheets_kate.8.2", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "always", "text": "Thirty-one, with him. He put himself last.", "from": "new"}
-{"id": "sheets_kate.9", "in": "sheets_kate", "seq": 9, "who": "kate", "when": "bedesman_is=town", "text": "The bedesman wants to borrow them tonight. I've said yes, if nobody puts a bowl down on them.", "from": "new"}
-{"id": "sheets_kate.9.2", "in": "sheets_kate", "seq": 9, "who": "kate", "when": "always", "text": "I'm going to make another copy. Then there'll be two.", "from": "new"}
+{"id": "sheets_kate.9", "in": "sheets_kate", "seq": 9, "who": "denis", "when": "always", "text": "Where do they go now?", "from": "new"}
+{"id": "sheets_kate.10", "in": "sheets_kate", "seq": 10, "who": "kate", "when": "bedesman_is=town", "text": "The bedesman wants to borrow them next. I've said yes, if nobody puts a bowl down on them.", "from": "new"}
+{"id": "sheets_kate.10.2", "in": "sheets_kate", "seq": 10, "who": "kate", "when": "always", "text": "On my shelf. I'm going to make another copy, and then there'll be two.", "from": "new"}
 {"id": "sheets_read.1", "in": "sheets_read", "seq": 1, "who": "telling", "when": "always", "text": "It's after dark, and nobody's gone to bed yet. The bedesman has Kate's copy, and is holding it out at arm's length to get the firelight on it.", "from": "new"}
 {"id": "sheets_read.2", "in": "sheets_read", "seq": 2, "who": "telling", "when": "always", "text": "Every name gets read out, slowly, and the desk it belongs to. The bedesman folds a finger down for each, and starts again at the thumb when they're all used up.", "from": "new"}
 {"id": "sheets_read.3", "in": "sheets_read", "seq": 3, "who": "bedesman", "when": "always", "text": "Which of them did the writing?", "from": "new"}
@@ -149,19 +151,18 @@
 {"id": "kettle_filled.6", "in": "kettle_filled", "seq": 6, "who": "telling", "when": "always", "text": "He's looking at the kettle. She pours out one cup and hangs it up again. He takes it straight down, and goes out to fill it.", "from": "new"}
 {"id": "kettle_filled.7", "in": "kettle_filled", "seq": 7, "who": "lucy", "when": "always", "text": "It's only one cup down!", "from": "new"}
 {"id": "kettle_filled.8", "in": "kettle_filled", "seq": 8, "who": "telling", "when": "always", "text": "He fills it every time anybody's used it. At supper it's still full to the lip.", "from": "new"}
-{"id": "kettle_toby.1", "in": "kettle_toby", "seq": 1, "who": "telling", "when": "lawrence_named", "text": "Lawrence has put the kettle down in the yard to look at a hen. Toby and Maud have been following him about all morning, so they're looking at it too.", "from": "new"}
-{"id": "kettle_toby.1.2", "in": "kettle_toby", "seq": 1, "who": "telling", "when": "always", "text": "The man from the water office has put the kettle down in the yard to look at a hen. Toby and Maud have been following him about all morning, so they're looking at it too.", "from": "new"}
+{"id": "kettle_toby.1", "in": "kettle_toby", "seq": 1, "who": "telling", "when": "always", "text": "The man from the water office has put the kettle down by the door to look at a hen. Toby and Maud have been following him about all morning, so they're looking at it too.", "from": "new"}
 {"id": "kettle_toby.2", "in": "kettle_toby", "seq": 2, "who": "maud", "when": "always", "text": "That one's called Oliver. She's big, and she won't come when you call her.", "from": "new"}
-{"id": "kettle_toby.3", "in": "kettle_toby", "seq": 3, "who": "telling", "when": "always", "text": "He picks up the kettle and goes in with it.", "from": "new"}
+{"id": "kettle_toby.3", "in": "kettle_toby", "seq": 3, "who": "telling", "when": "always", "text": "He picks the kettle up again, and goes out to fill it.", "from": "new"}
 {"id": "kettle_toby.4", "in": "kettle_toby", "seq": 4, "who": "maud", "when": "always", "text": "I've thought of a name for him as well.", "from": "new"}
 {"id": "kettle_toby.5", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "lawrence_named", "text": "You aren't allowed. He's got one. Who's allowed to say what it is?", "from": "new"}
 {"id": "kettle_toby.5.2", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "always", "text": "You aren't allowed. Who is allowed to name him?", "from": "new"}
-{"id": "kettle_toby.6", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "lawrence_named", "text": "He's asking you. You send him to Kate, who's on her way across the yard with her arms full of paper.", "from": "new"}
+{"id": "kettle_toby.6", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "lawrence_named", "text": "He's asking you. You send him to Kate, who's coming in with her arms full of paper.", "from": "new"}
 {"id": "kettle_toby.6.2", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "always", "text": "He's asking you. You tell him the man had a name already, before he came here. It'll be in Kate's papers somewhere.", "from": "new"}
 {"id": "kettle_toby.7", "in": "kettle_toby", "seq": 7, "who": "kate", "when": "lawrence_named", "text": "It's Lawrence Betson. I found it. But I haven't tried it on him yet.", "from": "new"}
 {"id": "kettle_toby.7.2", "in": "kettle_toby", "seq": 7, "who": "toby", "when": "always", "text": "Maud's allowed to name the hens. The kettle man's got a name already, so she isn't allowed to give him one. Kate's allowed to go and find it.", "from": "path"}
 {"id": "kettle_toby.8", "in": "kettle_toby", "seq": 8, "who": "toby", "when": "lawrence_named", "text": "Maud's allowed to name the hens. She isn't allowed to change his.", "from": "new"}
-{"id": "kettle_toby.8.2", "in": "kettle_toby", "seq": 8, "who": "telling", "when": "always", "text": "He goes to tell her. Kate's on her way across the yard, with her arms full of paper.", "from": "new"}
+{"id": "kettle_toby.8.2", "in": "kettle_toby", "seq": 8, "who": "telling", "when": "always", "text": "Kate's coming in with her arms full of paper, so he goes and tells her.", "from": "new"}
 {"id": "kettle_toby.9", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "lawrence_named", "text": "Nobody's going to change it, Toby.", "from": "new"}
 {"id": "kettle_toby.9.2", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "always", "text": "Am I? It'll take me a whole day!", "from": "new"}
 {"id": "kettle_toby.10", "in": "kettle_toby", "seq": 10, "who": "toby", "when": "!lawrence_named", "text": "You're allowed a day.", "from": "new"}
