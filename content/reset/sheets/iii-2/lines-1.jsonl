@@ -174,5 +174,5 @@
 {"id": "meet_walk_1.1.6", "in": "meet_walk@1", "seq": 1, "who": "telling", "when": "sent:meet_walk=davy", "text": "Davy is back from the north road. Nobody has read the line since he left.", "from": "new"}
 {"id": "meet_walk_1.1.7", "in": "meet_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "Baldwin is back from the north road. Nobody has read the line since he left.", "from": "new"}
 {"id": "built_forge", "in": "built:forge", "seq": 1, "who": "telling", "when": "always", "text": "The forge is built.", "from": "new"}
-{"id": "built_second_house", "in": "built:second_house", "seq": 1, "who": "telling", "when": "always", "text": "The second house is finished, and people are sleeping in it.", "from": "new"}
+{"id": "built_second_house", "in": "built:second_house", "seq": 1, "who": "telling", "when": "always", "text": "People are sleeping in the second house.", "from": "new"}
 {"id": "built_meet_walk", "in": "built:meet_walk", "seq": 1, "who": "telling", "when": "always", "text": "Somebody has been up the north road to the fire, and come home.", "from": "new"}
