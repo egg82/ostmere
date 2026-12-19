@@ -1,0 +1,2 @@
+{"id": "snd_roof_settles", "when": "seen:roof_on & at_watch & !seen:roof_night", "sound": "missing: a long beam creaking once, wind along a roof, and soft slow feet", "why": "roof_night: each is heard just before its line"}
+{"id": "snd_stone_cracks", "when": "done:break_fish | done:break_ewer | done:break_boy", "sound": "missing: a stone cracking, one sharp report and the pieces settling", "why": "A wrong stone broken. Once for each"}
