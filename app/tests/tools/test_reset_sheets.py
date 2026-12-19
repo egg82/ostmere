@@ -211,6 +211,39 @@ def test_a_question_that_cannot_wait_is_left_at_the_next_visit(away: int) -> Non
     assert run.states["o_stay"] == "left"
 
 
+def asked_o_stay(also: str) -> tuple[Run, list[Sheet]]:
+    """A run with o_stay just asked, where its `when` wants `also` as well."""
+    sheets = copy.deepcopy(SHEETS)
+    offer = next(o for o in sheets[0]["offers"] if o["id"] == "o_stay")
+    offer["when"] = f"({offer['when']}) & {also}"
+    run = Run()
+    while "o_stay" not in run.asked:
+        play(run, ["walk_edge"], sheets=sheets)
+    return run, sheets
+
+
+def test_a_question_that_has_gone_off_the_screen_is_not_left() -> None:
+    run, sheets = asked_o_stay("!gone")
+    run.states["gone"] = True
+    for _ in range(4):
+        play(run, [], sheets=sheets)
+    assert run.states["o_stay"] is None and "o_stay" not in run.asked
+    run.states["gone"] = False
+    play(run, [], sheets=sheets)
+    assert run.asked["o_stay"] == run.day
+
+
+def test_another_question_opening_does_not_take_one_off_the_screen() -> None:
+    run, sheets = asked_o_stay("!crowded")
+    run.rules["crowded"] = [{"when": "open:o_other", "value": True}]
+    run.asked["o_other"] = run.day
+    play(run, [], sheets=sheets)
+    assert "o_stay" in run.asked
+    for _ in range(3):
+        play(run, [], sheets=sheets)
+    assert run.states["o_stay"] == "left"
+
+
 def test_a_question_settled_by_another_answer_goes_from_the_screen() -> None:
     run = Run()
     while "o_stay" not in run.asked:
