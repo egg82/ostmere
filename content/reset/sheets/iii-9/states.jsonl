@@ -1,0 +1,25 @@
+{"id": "o_crews", "kind": "choice", "values": ["race", "one", "left"], "about": "The first answer about racing two crews on the causeway. left: they raced once, before anybody was up.", "read_later": ["the-close"]}
+{"id": "crews_way", "kind": "choice", "values": ["race", "one"], "about": "How the causeway is laid now: two crews racing, or one that Anne leads.", "read_later": []}
+{"id": "race_on", "kind": "choice", "values": ["road", "heaps"], "about": "What there was to race at when Davy asked. road: ordinary sections were left. heaps: only the deep channel's, so they cut and stack for those.", "read_later": []}
+{"id": "road_step", "kind": "flag", "about": "The right side of the road was laid a hand higher than the left, all the way along, and had to be evened up.", "read_later": ["iv-1", "the-close"]}
+{"id": "dig_by", "kind": "choice", "values": ["town", "accident"], "about": "How the floors under the ruin were found. town: people dug there. accident: the stone crew's bank fell in.", "read_later": ["the-close"]}
+{"id": "o_dig", "kind": "choice", "values": ["close", "quarry", "deeper", "left"], "about": "The first answer about the dig after the oldest layer. left: closed, by the bedesman alone.", "read_later": ["the-close"]}
+{"id": "dig_way", "kind": "choice", "values": ["close", "quarry", "deeper"], "about": "How the dig stands now: closed, cut for its stone, or going deeper.", "read_later": ["iv-1", "the-close"]}
+{"id": "words_said", "kind": "flag", "about": "The bedesman has said the words over the dig. He doesn't say them twice.", "read_later": ["the-close"]}
+{"id": "dig_on", "kind": "flag", "about": "The dig has been worked since the oldest layer, so it has brought up the old towns' writing. It stays true if the dig is closed.", "read_later": []}
+{"id": "bridget_at", "kind": "choice", "values": ["gone", "near", "far"], "about": "Where Bridget works. gone: she has stopped coming to the dig, and nobody says where she is. near: the near runs, by the player. far: the far runs. Unset: as III-8 left her.", "read_later": ["iv-1", "the-close"]}
+{"id": "faithful_n", "kind": "count", "about": "How many people won't work the quarry: the bedesman's Faithful, more of them if the player knelt at the ring.", "rule": [{"when": "o_ring=kneel", "value": 5}, {"when": "o_ring=left", "value": 4}, {"when": "always", "value": 3}], "read_later": []}
+{"id": "o_cart_size", "kind": "choice", "values": ["widen", "cut", "left"], "about": "The first answer about the cart that is wider than the gate. left: Oliver cut it in two three days later.", "read_later": ["the-close"]}
+{"id": "cart_way", "kind": "choice", "values": ["widen", "cut"], "about": "What is being done with the great cart now. Unset: it stands in the yard, or was never built.", "read_later": ["v-1"]}
+{"id": "gate_wide", "kind": "flag", "about": "The gate is wide enough for the great cart. It stays wide whatever becomes of the cart.", "rule": [{"when": "done:gate_wider", "value": true}], "read_later": ["iv-1", "v-1", "the-close"]}
+{"id": "great_cart", "kind": "flag", "about": "The great cart is whole and goes out through the gate.", "rule": [{"when": "done:gate_wider & cart_way=widen", "value": true}], "read_later": ["iv-1", "v-1"]}
+{"id": "shoes_due", "kind": "count", "start": 0, "about": "How many sections of piles stood when the Clear came, and so want new shoes.", "read_later": []}
+{"id": "pair_out", "kind": "flag", "about": "Isabella and Hugh weren't living in town on the morning the Clear came.", "read_later": []}
+{"id": "o_far_table", "kind": "choice", "values": ["broken", "reserve", "grown", "left"], "about": "The first answer about the far table's end. left: it grows, and Constance says so on the wedding morning.", "read_later": ["the-close"]}
+{"id": "table_way", "kind": "choice", "values": ["broken", "reserve", "grown"], "about": "How the far table stands now. broken: its food is in the pot. reserve: its food is the town's reserve and Constance keeps it. grown: it keeps its own door and store.", "read_later": ["iv-1", "iv-4", "v-3", "the-close"]}
+{"id": "counted", "kind": "flag", "about": "The player has counted the cellar, so Constance's real figure is known.", "read_later": ["the-close"]}
+{"id": "margin_here", "kind": "flag", "about": "There is food in the cellar beyond Constance's own count. It is gone if she was told, or if the pot drew on the cellar.", "rule": [{"when": "!margin_spent & hoard_now!=draw", "value": true}], "read_later": []}
+{"id": "table_settled", "kind": "flag", "about": "The far table stands as it is for good. B37 sets it, with pair_settled.", "read_later": ["iv-1"]}
+{"id": "lamp_hung", "kind": "flag", "about": "Vincent's lamp hangs over the hall step, and the wedding is the next day. The second half's lamp sets it.", "read_later": ["iv-1", "the-close"]}
+{"id": "city_open", "kind": "flag", "about": "The causeway has reached the far shore. The second half's B37 sets it.", "read_later": ["iv-1"]}
+{"id": "william_fed", "kind": "flag", "about": "William has had his bread. The second half's scene sets it.", "read_later": ["the-close"]}
