@@ -26,25 +26,44 @@ bare_stood, bare_drawn | no far table: Constance's figure, settled for each     
 crocks            | never asked, or the hoard is empty: Constance's figure, in new words      | nothing
 
 1. Visit 1 already has iv-4's scrap, so page_asks waits for it and o_record is asked on visit 2 in most runs (visit 1 where scrap has played). Otherwise visit 1 has four scenes. Proposed: yes.
+   Ruled (design session 34): yes.
 2. Moving the box's copy into Sorrel's book takes it out of the box (copy_box goes false). Proposed: yes, and the card says so; another copy for the box is a day again.
+   Ruled (design session 34): yes.
 3. A copy is made as soon as it is paid for, and not on a card of its own. Proposed: yes.
+   Ruled (design session 34): yes.
 4. The scenes are one visit apart, so "tomorrow night" can be half a day at two visits a day. Proposed: leave it; the rulings' table has it so.
+   Ruled (design session 34): yes. Her line says "soon" or names the night, whichever is true at two visits a day.
 5. Constance's settled line about the ladle says the baby has a name now, and the supper comes before the ring. Proposed: with o_bowls=left that part closes `naming`, not naming_supper.
+   Ruled (design session 34): yes.
 6. The town's joke about the baby: the wedding made it in every run past day 114, and every start save was past it by then. Proposed: not made again here.
+   Ruled (design session 34): yes.
 7. night_far: nobody at the watch knows how the night is going, they pack, and they go home on the first cart. The naming supper says how it went. Proposed: yes.
+   Ruled (design session 34): yes.
 8. The birth is rolled on a card nobody works at. If a player holds it back the scenes still play, as an easy night. Proposed: yes.
+   Ruled (design session 34): yes. The card's `source` says that the game does it first and nobody can put it off.
 9. What the lamp and the fire cost: 3 lamp-nights (math) and a night's wood (nobody's number). both also puts out the night walk and the watch's reading lamp for the night. Proposed: yes.
+   Ruled (design session 34): yes, as starting sizes.
 10. Where oil isn't short the card still shows 1 in 10, with the day longer in bed beside it. Proposed: yes, it's true.
+   Ruled (design session 34): yes.
 11. No cradle (cradle_kind unset) can't be reached: going past o_cradle still makes one. A version is asked for in grace_cradle all the same.
+   Ruled (design session 34): yes, one version, and no more work on it.
 12. Light work for Thomasina: 50 days after the birth, worked out from the path's "about day 143". These runs reach the birth near day 150, so the day itself can't be used. Proposed: 50 days.
+   Ruled (design session 34): yes.
 13. Oil in older rates is counted in measures and here in lamp-nights. Proposed: from fog_turn on, only r_oil_* are read for the store.
+   Ruled (design session 34): yes.
 14. Nobody's numbers, marked so in `source`: the fog on the warm beds (0.9), Marian's price (10 points a sack), an hour's sleep lost to the hearth, one shift for a shut face, three lamps for the Lamp pick.
+   Ruled (design session 34): yes, as starting sizes.
 15. The spirit's number is iii-8's: six bowls for one lamp-night. Isabella's settled line is a daily line for writer B, only with done:spirit_still and oil_short.
+   Ruled (design session 34): yes.
 16. The fresh hurt across the flats (Quick only): no card in this half can hurt anybody. The chandlery's writer, or IV-6.
+   Ruled (design session 34): the second structure writer takes it only if a search or a walk of theirs can hurt somebody. Otherwise IV-6.
 17. Somebody who crosses again straight after the naming has nothing to see until they come home for the cradle. Proposed: yes; the goal line says what is waiting.
+   Ruled (design session 34): yes.
 18. Denis asking Catherine about Toby and well-digging, and Giles on the last stand: daily lines for writer B.
+   Ruled (design session 34): yes.
 
 FORMAT: a card nobody can hold back, for something that isn't work (birth). Smallest change: "alone": true on a card, which is then always done first. Until then see 8.
+   Ruled (design session 34): no change. One card in one stretch isn't worth a word in the format; see 8.
 FORMAT: two settings can't appear one at a time, so old oil has a card of its own beside oil_store. No change asked for.
 
 OLDER RECORDS that this half makes untrue (not edited)
