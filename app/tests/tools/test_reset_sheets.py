@@ -171,6 +171,28 @@ def test_a_question_is_left_a_day_after_it_was_seen() -> None:
     assert run.states["o_stay"] == "left"
 
 
+@pytest.mark.parametrize("away", [0, 5])
+def test_a_question_that_cannot_wait_is_left_at_the_next_visit(away: int) -> None:
+    sheets = copy.deepcopy(SHEETS)
+    next(o for o in sheets[0]["offers"] if o["id"] == "o_stay")["left"]["soon"] = True
+    run = Run()
+    while "o_stay" not in run.asked:
+        play(run, ["walk_edge"], sheets=sheets)
+    assert run.states.get("o_stay") is None
+    play(run, [], away, sheets=sheets)
+    assert run.states["o_stay"] == "left"
+
+
+def test_a_question_settled_by_another_answer_goes_from_the_screen() -> None:
+    run = Run()
+    while "o_stay" not in run.asked:
+        play(run, ["walk_edge"])
+    run.states["o_stay"] = "room"
+    for _ in range(4):
+        play(run, [])
+    assert run.states["o_stay"] == "room" and "o_stay" not in run.asked
+
+
 def test_being_away_leaves_nothing_and_brings_the_coming_home_scene() -> None:
     run = Run()
     play(run, ["walk_edge"])

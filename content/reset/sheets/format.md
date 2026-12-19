@@ -111,6 +111,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.
 - `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
+- `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
@@ -138,6 +139,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   `waits` is a condition: while it holds, nobody goes until the player sends somebody. After that the town sends `if_empty`,
   as many of them as there are slots, the first named first.
+  A job somebody has gone on isn't closed when its `when` stops holding.
 - `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
   `start` until then, and `play` leaves it there.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
