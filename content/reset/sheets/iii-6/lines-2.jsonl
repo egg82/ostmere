@@ -121,7 +121,7 @@
 {"id": "counted.8", "in": "counted", "seq": 8, "who": "catherine", "when": "always", "text": "Tell me when you last bled, and whether you were on the road by then. We'll start from there.", "from": "new"}
 {"id": "counted.9", "in": "counted", "seq": 9, "who": "thomasina", "when": "always", "text": "It was on the road. I don't know which week. They were all the same.", "from": "new"}
 {"id": "counted.10", "in": "counted", "seq": 10, "who": "telling", "when": "always", "text": "Thomasina holds her fingers up, and Lucy counts along them. Then Catherine does. They get two different months, and they start again from the thumb.", "from": "new"}
-{"id": "winifred_up.1", "in": "winifred_up", "seq": 1, "who": "telling", "when": "always", "text": "Winifred's up. She's coming across the room in her stockings with a bowl in each hand.", "from": "new"}
+{"id": "winifred_up.1", "in": "winifred_up", "seq": 1, "who": "telling", "when": "always", "text": "Winifred's up. She's coming along between the benches in her stockings, with a bowl in each hand.", "from": "new"}
 {"id": "winifred_up.2", "in": "winifred_up", "seq": 2, "who": "winifred", "when": "always", "text": "Has Kate eaten? She won't have, she'll have been reading. These are for her.", "from": "new"}
 {"id": "winifred_up.3", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=hands", "text": "Did you cough in the night? Is your chest still warm, or only where the hands were? Sit down while you think about it.", "from": "new"}
 {"id": "winifred_up.3.v2", "in": "winifred_up", "seq": 3, "who": "catherine", "when": "winifred_way=salve", "text": "Did you cough in the night? Is the salve still on you, or is it all on the blanket? Sit down, and I'll look.", "from": "new"}

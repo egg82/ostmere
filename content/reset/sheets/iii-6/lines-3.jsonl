@@ -82,8 +82,8 @@
 {"id": "third_on.1.v5", "in": "third_on", "seq": 1, "who": "telling", "when": "o_hand=lamp & fed_reading=lesser", "text": "It's dark out, and the new lamps in the reading room are burning low. You can see where the table is, and where Toby is.", "from": "new"}
 {"id": "third_on.1.v6", "in": "third_on", "seq": 1, "who": "telling", "when": "o_hand=lamp", "text": "It's dark out, and the new lamps in the reading room haven't lit. Toby's standing under one of them, looking up.", "from": "new"}
 {"id": "third_on.1.v7", "in": "third_on", "seq": 1, "who": "telling", "when": "fed_small=whole", "text": "The children's bed is green from end to end. Toby's standing beside it with a stick, keeping the hens off.", "from": "new"}
-{"id": "third_on.1.v8", "in": "third_on", "seq": 1, "who": "telling", "when": "fed_small=lesser", "text": "Nothing's up yet in the children's bed, but the frost hasn't got into it. Toby's standing beside it with a stick, keeping the hens off.", "from": "new"}
-{"id": "third_on.1.v9", "in": "third_on", "seq": 1, "who": "telling", "when": "always", "text": "The ground over the children's bed has gone hard. Toby's standing beside it with a stick, keeping the hens off.", "from": "new"}
+{"id": "third_on.1.v8", "in": "third_on", "seq": 1, "who": "telling", "when": "fed_small=lesser", "text": "Nothing's up yet in the children's bed, but the ground over it isn't frozen. Toby's standing beside it with a stick, keeping the hens off.", "from": "new"}
+{"id": "third_on.1.v9", "in": "third_on", "seq": 1, "who": "telling", "when": "always", "text": "The ground over the children's bed is cold, and there's nothing on it. Toby's standing beside it with a stick, keeping the hens off.", "from": "new"}
 {"id": "third_on.2", "in": "third_on", "seq": 2, "who": "toby", "when": "o_hand=ember & fed_floor=whole", "text": "It's warm all over. I've tried every stone.", "from": "new"}
 {"id": "third_on.2.v2", "in": "third_on", "seq": 2, "who": "toby", "when": "o_hand=ember & fed_floor=lesser", "text": "It's this one that's the warmest. The ones by the door are hardly anything.", "from": "new"}
 {"id": "third_on.2.v3", "in": "third_on", "seq": 2, "who": "toby", "when": "o_hand=ember", "text": "When does it start?", "from": "new"}
@@ -124,8 +124,8 @@
 {"id": "turn_still.4", "in": "turn_still", "seq": 4, "who": "edith", "when": "edith_is=town & herd_left!=none & !o_melt & seen:ridge_all", "text": "I'll ask you next Clear, then. You've got until then to practise saying yes.", "from": "path"}
 {"id": "turn_still.4.v2", "in": "turn_still", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "turn_still.5", "in": "turn_still", "seq": 5, "who": "catherine", "when": "always", "text": "Whose gums are bleeding this morning? Nobody's? Then who left this crust with blood on it?", "from": "new"}
-{"id": "turn_still.6", "in": "turn_still", "seq": 6, "who": "catherine", "when": "winifred_is=sick", "text": "Winifred stays next to the fire until this lifts. Keep the door shut, and bring me anybody who's coughing.", "from": "new"}
-{"id": "turn_still.6.v2", "in": "turn_still", "seq": 6, "who": "winifred", "when": "always", "text": "Has Kate gone across without her scarf? She has. I'll take it over to her.", "from": "new"}
+{"id": "turn_still.6", "in": "turn_still", "seq": 6, "who": "catherine", "when": "winifred_is=sick", "text": "Winifred stays next to the fire until this lifts. Bring me anybody who's coughing.", "from": "new"}
+{"id": "turn_still.6.v2", "in": "turn_still", "seq": 6, "who": "winifred", "when": "always", "text": "Has Kate gone out without her scarf? She has. I'll take it to her.", "from": "new"}
 {"id": "turn_still.7", "in": "turn_still", "seq": 7, "who": "catherine", "when": "winifred_is!=sick", "text": "You'll give it to somebody else to take. I don't want you out in this.", "from": "new"}
 {"id": "turn_still.7.v2", "in": "turn_still", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B33.1", "in": "B33", "seq": 1, "who": "telling", "when": "season=still", "text": "The reading room's finished. It's noon, and there's a lamp lit on the table, because the fog is right up against the window.", "from": "new"}
