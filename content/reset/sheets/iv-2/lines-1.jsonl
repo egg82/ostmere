@@ -13,8 +13,8 @@
 {"id": "gate_waits.1", "in": "gate_waits", "seq": 1, "who": "telling", "when": "always", "text": "TODO gate_waits.1", "from": "new"}
 {"id": "ladder_up.1", "in": "ladder_up", "seq": 1, "who": "telling", "when": "always", "text": "TODO ladder_up.1", "from": "new"}
 {"id": "warmth_turns.1", "in": "warmth_turns", "seq": 1, "who": "telling", "when": "always", "text": "TODO warmth_turns.1", "from": "new"}
-{"id": "gate_home.2", "in": "gate_home", "seq": 2, "who": "telling", "when": "oil_now=ralph & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
-{"id": "gate_told.2", "in": "gate_told", "seq": 2, "who": "telling", "when": "oil_now=ralph & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
+{"id": "gate_home.2", "in": "gate_home", "seq": 2, "who": "telling", "when": "(oil_now=ralph | oil_now=legs & ralph_sees) & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
+{"id": "gate_told.2", "in": "gate_told", "seq": 2, "who": "telling", "when": "(oil_now=ralph | oil_now=legs & ralph_sees) & ralph_is=town & !oil_told", "text": "", "from": "new", "silent": true, "sets": {"oil_told": true}}
 {"id": "ladder_up.2", "in": "ladder_up", "seq": 2, "who": "telling", "when": "ladder_by=john & john_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"john_is": "town"}}
 {"id": "ladder_up.3", "in": "ladder_up", "seq": 3, "who": "telling", "when": "ladder_by=prudence & prudence_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"prudence_is": "town"}}
 {"id": "ladder_up.4", "in": "ladder_up", "seq": 4, "who": "telling", "when": "ladder_by=davy & davy_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"davy_is": "town"}}
