@@ -106,18 +106,31 @@ leave  | 13 with four people | 24 | go on tallying | marks on everybody but the 
 carry the dry rooms, then break | 8 | 24 | die that night | broken_n +1
 
 19. The night is a card, first_light, that isn't work: at first light it clears sorrel_told where nothing keeps it. It is seen between the telling and the morning. Proposed: yes; the game does it, as 8.
+   Ruled (design session 35): yes. Its `source` says that the game does it and nobody can put it off.
 20. told_dawn and same_morning land on `visit`, not `light`: first_light already proves a night has passed, and `light` left an empty visit. Proposed: yes.
+   Ruled (design session 35): yes.
 21. A telling can be lost later too: Kate, no book, and then another teller. The teller's card warns first (card_teller_only_kate), and same_morning has a version. Proposed: yes.
+   Ruled (design session 35): yes.
 22. The second asking for o_tell is only ever once. A third telling and after are changes on the card. Proposed: yes.
+   Ruled (design session 35): yes.
 23. Sorrel doesn't come to the page in their book until Kate has asked, or the player has told them (page_ready). Nobody has the morning when they read it. Proposed: IV-6 writes it, at first light, and sets its own flag.
+   Ruled (design session 35): yes, IV-6 writes it.
 24. Told no again, or no answer: the page goes back to Kate's box, and moving it to the book later on o_record's card counts as yes. Proposed: yes.
+   Ruled (design session 35): yes.
 25. o_words only where bridget, ivo (his adult asks) or kate has the mornings; Francisca says good morning and nobody softens anything. It has no change. Proposed: yes.
+   Ruled (design session 35): yes.
 26. E-c needs three mornings running. No count is kept here: told_kept says only that one has passed. Proposed: the stretch that reads it has the real game count them.
+   Ruled (design session 35): yes.
 27. Days on the chandlery's cards are the math's less one, as IV-4's are, because r_trip is one day there and back. Proposed: yes.
+   Ruled (design session 35): yes.
 28. Nobody's numbers, marked so: six meals for Bridget's later start, the strip's loads and hours, five marks of 12 hand-hours.
+   Ruled (design session 35): yes, as starting sizes.
 29. Ruling 16, the fresh hurt: no card here can hurt anybody, so IV-6 has it.
+   Ruled (design session 35): yes.
 30. row_opens waits for old_table where that is due, so in many runs it plays with the cradle (visit 6), not visit 3. Proposed: yes; otherwise visit 3 has three scenes of ours.
+   Ruled (design session 35): yes.
 31. A player who goes back to the watch after the naming waits there for nothing until they come home. goal_iv5_home says what is waiting (17).
+   Ruled (design session 35): yes.
 
 OLDER RECORDS that this half makes untrue (not edited)
 iv-2's and iv-4's presses, and iv-4's searches, don't know the chandlery's, so Kate or the player could be sent on one of each at once. Proposed, at the tidy pass: their leaves_out name row_* and press_tide, press_plan, press_keys.
