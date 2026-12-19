@@ -12,7 +12,7 @@
 {"id": "o_colony", "kind": "choice", "values": ["lit", "dark", "left"], "about": "The first answer about the lamps in the yard at the lift head. left: Marian puts them out.", "read_later": ["the-close"]}
 {"id": "colony_way", "kind": "choice", "values": ["lit", "dark"], "about": "Whether the yard at the lift head is lit at night now. It can be changed at any dusk.", "read_later": ["iii-2", "iii-3"]}
 {"id": "o_sybil", "kind": "choice", "values": ["peat", "cold", "left"], "about": "The first answer to where Sybil works. left: she helps Mary.", "read_later": ["the-close"]}
-{"id": "sybil_at", "kind": "choice", "values": ["peat", "cold", "kitchen"], "about": "Where Sybil works now.", "read_later": ["iii-2", "iii-5", "iii-6"]}
+{"id": "sybil_at", "kind": "choice", "values": ["peat", "cold", "kitchen"], "about": "Where Sybil works now.", "read_later": ["iii-2", "iii-5"]}
 {"id": "o_ralph", "kind": "choice", "values": ["sump", "flats", "left"], "about": "The first answer to what Ralph drains. left: the gallery's sump.", "read_later": ["the-close"]}
 {"id": "ralph_at", "kind": "choice", "values": ["sump", "flats"], "about": "What Ralph is draining now. It can be changed until the forge is lit.", "read_later": ["iii-3", "iii-9"]}
 {"id": "ralph_over", "kind": "flag", "about": "Where Ralph drains can't be changed any more. III-2 sets it. Declared here so that o_ralph can close.", "read_later": ["iii-2"]}

@@ -1,0 +1,132 @@
+1. The burning has no settled words in the path. II-3's burning says the name aloud, then where he is: "This is for Robert, who cut the road..."
+   Proposed: the bedesman uses that form and nothing more is said over him. Nicholas, unlike Robert, is there to be burned.
+   Ruled (design session 23): yes, as proposed.
+2. Maud names "one of the hens", and no line on any sheet so far has a hen in it.
+   Proposed: the kin bring three hens in a basket in kin_in, so they're seen first. Needs a ruling, and an egg rate if they lay.
+   Ruled (design session 23): yes: three hens in a basket, seen in kin_in. They don't lay in frost or fog, so there is no egg rate. Nobody eats one in this act.
+3. iii-5's post_settled turns false again when relight_post puts Nicholas back at the post, and the stretch stopped there.
+   Proposed: `opens` here also holds with seen:kin_in. III-5's rule could read done:walk_back instead.
+   Ruled (design session 23): yes. The wider `opens` stays, and III-5's rule is left alone.
+4. No price given: Winifred's salve (6 fat), her days abed (hands 1, salve 2, slow 6), the lens and lamp glass (a day each), floor stones (60 cut), reading lamps (6).
+   Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 23): yes, as marked.
+5. The post relit: 96 charcoal and 24 hand-hours proposed, then iii-5's burn each night. Long poles a day: r_relit_poles is null.
+   Proposed: the math session sets it. The seam is dead, so it can be less than before.
+   Ruled (design session 23): a relit post gives half the long poles a day that it gave before the seam went cold. The 96 charcoal and 24 hand-hours stand.
+6. From the turn, iii-5's fed_* rules are too generous: a thin Still moves 9, 12, 13.9 or 15, and they know only 12 to 20. fed_floor, fed_reading, fed_small and pushed already have the quarter off.
+   Proposed: III-7 says what the first things get in a thin Still, from chain.py's table below. Until then the cards of the older things are wrong if the turn comes first.
+   Ruled (design session 23): III-7 declares what goes cold in a thin Still (went_cold) and one rate that says the real game works the older things out from the needs table. Nothing changes here.
+7. pushed names one thing. Where two go short it names the one further down the list. The table shows both.
+   Proposed: keep; the card can show the whole list.
+   Ruled (design session 23): yes.
+8. marian_by stays sybil for good, since III-5's rule can't name a later sheet.
+   Proposed: from here lines read marian_by=sybil & !marian_back.
+   Ruled (design session 23): yes. Lines here and later read it so.
+9. After a death on a told run, iii-5's carry_fuel and carry_post are both on the board.
+   Proposed: carry_fuel gets `nicholas_is!=dead` in III-5.
+   Ruled (design session 23): yes. The change is made in III-5 by the design session.
+10. carry_post is three stages, and once the player is sent it goes out on three visits running.
+   Proposed: in the real game each trip is sent by itself. Fewer than three trips by the turn leaves marian_by=sybil.
+   Ruled (design session 23): yes.
+11. Hands for anybody but a fresh Quick player: a second answer, warm, on the same button. It eases her and cures nothing.
+   Proposed: keep.
+   Ruled (design session 23): yes.
+12. The turn waits for hen, first_supper and denis_home. In the plays it comes one or two visits after B33, on it, or one before. The visit between can be empty.
+   Proposed: III-7's first morning fills it. That empty visit is past this stretch's end.
+   Ruled (design session 23): yes. III-7 opens with something that doesn't need the Still.
+13. If the Still comes before B33, the fog scenes the rulings allow weren't needed: no such visit was empty.
+   Proposed: leave the call, the bones and the owl to III-7.
+   Ruled (design session 23): yes. III-7 has no room for them either: they go to the daily lines.
+14. No old paper is the ordinary case: deep_load starts at red ore, so most runs read the wrappers.
+   Proposed: keep; the card points at the deep walk's setting.
+   Ruled (design session 23): yes.
+15. Iron with the forge down: the reading room's last two stages take 48 each from the store, and the tool doesn't count iron.
+   Proposed: the real game waits for it, and the card says so. A surged town's forge was lit by the third visit in the plays.
+   Ruled (design session 23): yes.
+16. A town whose ash went under the forge has none for kin_beds (40).
+   Proposed: the card waits, r_kin_mouths, r_nets_mouths and r_denis_mouths thin the pot, nobody dies of it. It isn't a scene.
+   Ruled (design session 23): yes.
+17. A third thing needs a price and a place; with no pick, or pick and place apart, nothing joins.
+   Proposed: card_third_nopick is the one line that says what each pick could take on. It sits on card:third_nopick, which isn't a card, so the build has to place it.
+   Ruled (design session 23): yes.
+18. How a Quick player's hands cure Winifred: the path gives no time and no sign. r_winifred_hands says one day.
+   Proposed: her breathing eases that night and she is up the next day. Written so in o_winifred=hands.
+   Ruled (design session 24): yes.
+19. Her hard terms and "owes" can't follow a death: marian_terms is hard only if the post was called in or Nicholas was carried out, and owes only if the player sat.
+   Proposed: marian_comes says the same terms as before; the hard and owes lines are on relight_post@1, where they can play.
+   Ruled (design session 24): yes.
+20. The sign's three days at most (screen.thin_still_sign) is a blank from turn_still's `when`. The turn can come later, since it waits for the hen, the supper and Denis.
+   Proposed: the season card counts down to one day and stays there until those have played.
+   Ruled (design session 24): yes.
+21. Nobody has given the kin sprites. Kate is put at about sixteen in people.jsonl.
+   Proposed: the design session corrects the age; no line says it.
+   Ruled (design session 24): Kate is 15 (the roster). The kin have no sprites yet: missing, as marked.
+22. Kate's settled "Not yet..." is only for a player who asks her, and nothing on the sheet lets the player ask.
+   Proposed: the Book's page on Kate has the question from seen:B33. The line sits on card:ask_kate, which isn't a card, so the build has to place it.
+   Ruled (design session 25): yes.
+23. The o_third cards (lines-4, from chain.py) work out a Clear and a thin Still, each with the season after. In a Drift or a full Still they give only the needs and the place.
+   Proposed: the real game works the whole list out from the needs table, and III-7 and III-8 write no more versions.
+   Ruled (design session 25): yes. III-7's and III-8's own questions still give their own place in the list.
+24. The Book's row for the road below says only that it has been walked: deep_walk and iii-5's deep_again each count apart, and nothing says how far down a walk got.
+   Proposed: III-8 gives it a distance.
+   Ruled (design session 25): yes. The real game keeps the furthest any walk has got, and III-8's row says it.
+25. thin_still is never cleared here, and its readers don't ask for the season.
+   Proposed: the flag holds until the next turn, whichever stretch that is in.
+   Ruled (design session 26): yes. III-8's turn_drift clears it.
+26. r_names_copy counts Kate's three days from when o_shirt was first asked, so a book given later costs nothing in the sheet.
+   Proposed: the three days count from the day names_book is set.
+   Ruled (design session 26): yes. The real game counts them. No new state.
+27. A run kept to the sixth night has a second week of Clear, and nothing here charges its works and guards again.
+   Proposed: the real game's works list does it.
+   Ruled (design session 26): yes. It charges each week of a season, and this Clear can have two. No line.
+28. The hall floor, the rack roof and the second house each have several people on one night spot.
+   Proposed: each has one row, in the order people came to the town, and the picture places them from the door.
+   Ruled (design session 26): yes. No record each.
+29. Ralph or Lewis can have an arm torn on a deep walk (deep_down) in pit_well, well_dug and third_on, and no line says so.
+   Proposed: a bound arm is drawn, and the words stand.
+   Ruled (design session 27): yes. No version.
+
+OLDER RECORDS UNTRUE FROM HERE
+after post_relit: iii-5 r_home_poles, r_home_post_clamp; post_way=home no longer means empty. After water_clean: ii-4 r_boil_fuel, r_boil_share, r_hand_away, r_filter_coal, r_hand_share, r_hand_ash, r_sick_one, r_sick_two; o_flux's change should close.
+after thin_still: iii-5 fed_* and r_fed_* (gap 6). After marian_back: iii-5 marian_by. After kin_in: o_told_seam's change, by telling_closed.
+THE THIRD THING (chain.py; its answers for III-5's own lists match III-5's fed_* in 1428 of 1428 cases)
+list, third thing, place | still 0-3 | drift 0-3 | clear 0-3 | thin still 0-3   (each cell: the list in order; W whole, l lesser, c cold)
+wall > floor (wall, last) | WW WW WW WW | WW WW WW WW | WW WW WW WW | WW WW WW WW
+floor > wall (wall, ahead) | WW WW WW WW | WW WW WW WW | WW WW WW WW | WW WW WW WW
+floor > wall (wall, first) | WW WW WW WW | WW WW WW WW | WW WW WW WW | WW WW WW WW
+forge > wall > floor (forge_wall, last) | Wlc WWW WWW WWW | lWW Wlc WWl WWW | WWc WWW WWW WWW | lWc Wlc Wll WWl
+forge > floor > wall (forge_wall, ahead) | WWc WWW WWW WWW | lWW WWc WWl WWW | Wlc WWW WWW WWW | lWl WWc WWc WWl
+floor > forge > wall (forge_wall, first) | WWc WWW WWW WWW | WlW WWc WWl WWW | WlW WWW WWW WWW | Wll WWc WWc WWl
+wall > forge > floor (wall_forge, last) | WlW WWW WWW WWW | WlW WlW WWl WWW | WWc WWW WWW WWW | Wlc WlW WlW WWl
+wall > floor > forge (wall_forge, ahead) | WWl WWW WWW WWW | WWl WWl WWl WWW | WWl WWW WWW WWW | WWc WWl WWl WWl
+floor > wall > forge (wall_forge, first) | WWl WWW WWW WWW | WWl WWl WWl WWW | WWl WWW WWW WWW | WWc WWl WWl WWl
+forge* > wall* > floor (forge_wall_low, last) | llW llW llW llW | llW llW llW llW | llW llW llW llW | llW llW llW llW
+forge* > floor > wall* (forge_wall_low, ahead) | lWl lWl lWl lWl | lWl lWl lWl lWl | lWl lWl lWl lWl | lWl lWl lWl lWl
+floor > forge* > wall* (forge_wall_low, first) | Wll Wll Wll Wll | Wll Wll Wll Wll | Wll Wll Wll Wll | Wll Wll Wll Wll
+post > forge* > wall > floor (post_forge, last) | Wccl Wlcc Wllc WlWc | WcWl Wlcl WlWc WlWW | llcc WcWc WcWl Wllc | lcll Wccl Wclc WcWc
+post > forge* > floor > wall (post_forge, ahead) | Wclc Wlcc WlWc WlWl | WcWl Wllc WlWc WlWW | llcc Wclc WcWc Wlcl | lcWc Wclc WcWc WcWl
+floor > post > forge* > wall (post_forge, first) | WlcW WWcl WWlc WWll | WWcl WWcW WWlc WWlW | Wlcl Wllc WWcc WWcW | Wlcc WlcW WWcc WWcl
+forge > post > wall > floor (forge_post, last) | Wclc Wlcc Wllc WlWc | llcl Wclc Wlcc Wllc | WcWc WcWW Wllc WlWc | lcWc Wclc Wcll WcWl
+forge > post > floor > wall (forge_post, ahead) | WcWc Wlcc WlWc WlWl | lllc WcWc Wlcc WlWc | Wclc WcWW Wlcl Wlll | lcWl WcWc WcWc WcWl
+floor > forge > post > wall (forge_post, first) | WWcc WWcW WWlc WWll | WlcW WWcc WWcl WWlc | WlcW WWcW WWcW WWcW | Wlcl WWcc WWcc WWcl
+forge* > post* > wall > floor (forge_post_low, last) | llcl llWl llWW llWW | llcl llWW llWW llWW | llcc llWl llWW llWW | lcWc llcl lllc llWc
+forge* > post* > floor > wall (forge_post_low, ahead) | lllc llWl llWW llWW | lllc llWW llWW llWW | llcc llWc llWW llWW | lcWl lllc llWc llWl
+floor > forge* > post* > wall (forge_post_low, first) | WlcW Wlll WllW WllW | WlcW WllW WllW WllW | WlcW Wllc WllW WllW | Wlcl WlcW Wllc Wlll
+gallery > yard > reading (gallery_yard, last) | Wlc WWl WWW WWW | WWc WWW WWW WWW | WlW WWW WWW WWW | lWc Wlc Wlc WWc
+gallery > reading > yard (gallery_yard, ahead) | Wlc WWl WWW WWW | WWc WWW WWW WWW | WWl WWW WWW WWW | lWc Wlc WWc WWl
+reading > gallery > yard (gallery_yard, first) | WlW WWl WWW WWW | WWc WWW WWW WWW | WWl WWW WWW WWW | Wlc WlW WWc WWl
+yard > gallery > reading (yard_gallery, last) | WlW WWl WWW WWW | WWc WWW WWW WWW | Wll WWW WWW WWW | Wlc WlW WlW WWc
+yard > reading > gallery (yard_gallery, ahead) | WWl WWl WWW WWW | WWc WWW WWW WWW | WWc WWW WWW WWW | WWc WWl WWl WWl
+reading > yard > gallery (yard_gallery, first) | WWl WWl WWW WWW | WWc WWW WWW WWW | WWc WWW WWW WWW | WWc WWl WWl WWl
+gallery* > yard* > reading (gallery_yard_low, last) | llW llW llW llW | llW llW llW llW | llW llW llW llW | lll llW llW llW
+gallery* > reading > yard* (gallery_yard_low, ahead) | lWl lWl lWl lWl | lWl lWl lWl lWl | lWl lWl lWl lWl | lWc lWl lWl lWl
+reading > gallery* > yard* (gallery_yard_low, first) | Wll Wll Wll Wll | Wll Wll Wll Wll | Wll Wll Wll Wll | Wlc Wll Wll Wll
+beds > greens > small (beds_greens, last) | WlW WWW WWW WWW | WWl WWW WWW WWW | Wll WWW WWW WWW | Wlc WlW WWc WWW
+beds > small > greens (beds_greens, ahead) | WWl WWW WWW WWW | WWl WWW WWW WWW | WWc WWW WWW WWW | WWc WWl WWl WWW
+small > beds > greens (beds_greens, first) | WWl WWW WWW WWW | WWl WWW WWW WWW | WWc WWW WWW WWW | WWc WWl WWl WWW
+greens > beds > small (greens_beds, last) | Wll WWW WWW WWW | WWl WWW WWW WWW | WlW WWW WWW WWW | Wcl Wll WWc WWW
+greens > small > beds (greens_beds, ahead) | WWc WWW WWW WWW | WWl WWW WWW WWW | WWl WWW WWW WWW | Wlc WWc WWl WWW
+small > greens > beds (greens_beds, first) | WWc WWW WWW WWW | WWl WWW WWW WWW | WWl WWW WWW WWW | Wll WWc WWl WWW
+beds* > greens* > small (beds_greens_low, last) | llW llW llW llW | llW llW llW llW | llW llW llW llW | llW llW llW llW
+beds* > small > greens* (beds_greens_low, ahead) | lWl lWl lWl lWl | lWl lWl lWl lWl | lWl lWl lWl lWl | lWl lWl lWl lWl
+small > beds* > greens* (beds_greens_low, first) | Wll Wll Wll Wll | Wll Wll Wll Wll | Wll Wll Wll Wll | Wll Wll Wll Wll

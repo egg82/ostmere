@@ -1,0 +1,11 @@
+{
+  "id": "iii-6",
+  "title": "From the cold post to the scriptorium (B32 to B33)",
+  "opens": "post_settled & visited:o_told_seam>=1 | seen:kin_in",
+  "ends": "seen:B33",
+  "hands_per_visit": 206,
+  "hands_source": "iii-5's 165 for 28 working hands, times 35 (math/act-3.md, People: 35 from III-6). proposed by the sheet writer, worked out by nobody",
+  "limit": "Warm beds and hands: ten more mouths, two of them small and one of them sick. Then, once the Still has come, light to read by.",
+  "tinker": "What the scribes read, and by what light; how many beds are warm, and what the ash is spent on; where the working's third thing stands in its order; traps or nets.",
+  "starts_with": "The post's fate is settled. It is a Clear, and nothing has turned it. The forge may be down or half rebuilt, the post may stand empty, and somebody may have just died."
+}

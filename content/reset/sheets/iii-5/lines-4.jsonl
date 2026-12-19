@@ -88,10 +88,12 @@
 {"id": "hall_says.1.0", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged & told_now=whole & !martin_no_hammer", "text": "It's supper. People have stopped talking, and they're looking at you. Martin's eating with his good arm.", "from": "new"}
 {"id": "hall_says.1", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged & told_now=whole", "text": "It's supper. People have stopped talking, and they're looking at you. Martin's eating with one arm tied across his chest.", "from": "new"}
 {"id": "hall_says.1.2", "in": "hall_says", "seq": 1, "who": "telling", "when": "seam=surged", "text": "It's supper, and everybody's talking about the buckets.", "from": "new"}
-{"id": "hall_says.1.3", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
+{"id": "hall_says.1.3", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & nicholas_is=dead & marian_is=town", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
+{"id": "hall_says.1.3.v2", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "It's supper, and it's quieter than it usually is.", "from": "new"}
 {"id": "hall_says.1.35", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole & seen:sold & marian_is=post", "text": "It's supper. Marian and Nicholas have come in on the cart. A few people look at you for longer than they need to.", "from": "new"}
 {"id": "hall_says.1.4", "in": "hall_says", "seq": 1, "who": "telling", "when": "told_now=whole", "text": "It's supper. A few people look at you for longer than they need to.", "from": "new"}
-{"id": "hall_says.1.5", "in": "hall_says", "seq": 1, "who": "telling", "when": "nicholas_is=dead", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
+{"id": "hall_says.1.5", "in": "hall_says", "seq": 1, "who": "telling", "when": "nicholas_is=dead & marian_is=town", "text": "It's supper. Marian has taken her bowl outside.", "from": "new"}
+{"id": "hall_says.1.5.v2", "in": "hall_says", "seq": 1, "who": "telling", "when": "nicholas_is=dead", "text": "It's supper, and it's quieter than it usually is.", "from": "new"}
 {"id": "hall_says.1.6", "in": "hall_says", "seq": 1, "who": "telling", "when": "always", "text": "It's supper. Sybil's talking to Lewis, and she isn't keeping her voice down.", "from": "new"}
 {"id": "hall_says.2", "in": "hall_says", "seq": 2, "who": "sybil", "when": "seam=surged & told_now=whole & (o_seam=left | o_page=left)", "text": "Then nobody decided it. I'd sooner somebody had.", "from": "path"}
 {"id": "hall_says.2.2", "in": "hall_says", "seq": 2, "who": "sybil", "when": "seam=surged & told_now=whole", "text": "You could have held that seam shut. You said no, and you let us carry the buckets without telling us there'd been a choice.", "from": "path"}
@@ -116,7 +118,8 @@
 {"id": "hall_says.4.0", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole & forge_is=rebuilt", "text": "There was no iron until that forge was up again. We lost a box of pins for every day of it, and all the nails.", "from": "new"}
 {"id": "hall_says.4", "in": "hall_says", "seq": 4, "who": "lewis", "when": "seam=surged & told_now=whole", "text": "There's been no iron since it burst. We've lost a box of pins for every day of it, and all the nails.", "from": "new"}
 {"id": "hall_says.4.2", "in": "hall_says", "seq": 4, "who": "martin", "when": "seam=surged", "text": "Mary passed the most. She didn't stop until it was out.", "from": "new"}
-{"id": "hall_says.4.3", "in": "hall_says", "seq": 4, "who": "lewis", "when": "told_now=whole & nicholas_is=dead", "text": "That forge feeds every mouth in here, and his mother's is one of them. I'd have kept it too.", "from": "path"}
+{"id": "hall_says.4.3", "in": "hall_says", "seq": 4, "who": "lewis", "when": "told_now=whole & nicholas_is=dead & marian_is=town", "text": "That forge feeds every mouth in here, and his mother's is one of them. I'd have kept it too.", "from": "path"}
+{"id": "hall_says.4.3.v2", "in": "hall_says", "seq": 4, "who": "lewis", "when": "told_now=whole & nicholas_is=dead", "text": "That forge feeds every mouth in here. I'd have kept it too.", "from": "new"}
 {"id": "hall_says.4.4", "in": "hall_says", "seq": 4, "who": "lucy", "when": "told_now=whole & called_by=lucy", "text": "It was my order. Eat your supper.", "from": "new"}
 {"id": "hall_says.4.5", "in": "hall_says", "seq": 4, "who": "martin", "when": "told_now=whole & o_martin_shift=left & martin_is=town", "text": "There were two shifts done here that same week, one after the other. The pins are still behind.", "from": "new"}
 {"id": "hall_says.4.6", "in": "hall_says", "seq": 4, "who": "martin", "when": "told_now=whole & o_martin_shift=home & martin_is=town", "text": "There was a shift and a half done here that same week. The pins are still behind.", "from": "new"}
@@ -140,6 +143,7 @@
 {"id": "hall_says.6.5", "in": "hall_says", "seq": 6, "who": "telling", "when": "told_now=whole & nicholas_is=dead", "text": "Nobody passes a bowl up.", "from": "new"}
 {"id": "hall_says.6.6", "in": "hall_says", "seq": 6, "who": "nicholas", "when": "told_now=whole & nicholas_is=hurt", "text": "Can I have mine over here?", "from": "new"}
 {"id": "hall_says.6.65", "in": "hall_says", "seq": 6, "who": "telling", "when": "told_now=whole & nicholas_is=post & !seen:sold", "text": "", "from": "new", "silent": true}
+{"id": "hall_says.6.68", "in": "hall_says", "seq": 6, "who": "nicholas", "when": "told_now=whole & seen:carried_out & nicholas_is=town & !days:carried_out>=5", "text": "Is anybody having that crust?", "from": "new"}
 {"id": "hall_says.6.7", "in": "hall_says", "seq": 6, "who": "nicholas", "when": "told_now=whole", "text": "IS ANYBODY HAVING THAT CRUST?", "from": "new"}
 {"id": "hall_says.6.8", "in": "hall_says", "seq": 6, "who": "telling", "when": "nicholas_is=dead", "text": "Nobody does. Thompson has moved the salt, and he's moving it back.", "from": "new"}
 {"id": "hall_says.6.9", "in": "hall_says", "seq": 6, "who": "telling", "when": "always", "text": "Lewis eats it. By the time the bowls are stacked, they're talking about boots.", "from": "new"}
