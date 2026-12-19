@@ -7,7 +7,7 @@
 {"id": "o_tell_tell.4", "in": "o_tell=tell", "seq": 4, "who": "telling", "when": "o_book=give", "text": "They put a log on the fire. Then they write for a while, and wait for the ink to dry.", "from": "new"}
 {"id": "o_tell_tell.4.v2", "in": "o_tell=tell", "seq": 4, "who": "telling", "when": "always", "text": "They nod, and put a log on the fire.", "from": "new"}
 {"id": "o_tell_tell.5", "in": "o_tell=tell", "seq": 5, "who": "telling", "when": "told_lost>=1", "text": "A carter comes by without a coat, and Sorrel gives him the blanket off their own shoulders. They've gone to bed before the lamps are out.", "from": "new"}
-{"id": "o_tell_tell.5.v2", "in": "o_tell=tell", "seq": 5, "who": "telling", "when": "always", "text": "On the way in they fill the wood box for the morning, and carry Lucy's buckets for her. They've gone to bed before the lamps are out.", "from": "new"}
+{"id": "o_tell_tell.5.v2", "in": "o_tell=tell", "seq": 5, "who": "telling", "when": "always", "text": "They fill the wood box for the morning, and carry Lucy's buckets for her. They've gone to bed before the lamps are out.", "from": "new"}
 {"id": "o_tell_not.1", "in": "o_tell=not", "seq": 1, "who": "telling", "when": "told_lost>=1", "text": "You don't tell them again. Sorrel asks if there's still fog on the flats, and you say that there is.", "from": "new"}
 {"id": "o_tell_not.1.v2", "in": "o_tell=not", "seq": 1, "who": "telling", "when": "always", "text": "You don't say anything about the page. Sorrel asks if your boots are dry yet.", "from": "new"}
 {"id": "o_tell_not.2", "in": "o_tell=not", "seq": 2, "who": "telling", "when": "told_lost>=1", "text": "", "from": "new", "silent": true}

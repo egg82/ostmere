@@ -43,6 +43,7 @@
 {"id": "fog_talk.9", "in": "fog_talk", "seq": 9, "who": "telling", "when": "always", "text": "You drink it. The two of you go on talking about the fog until the can's empty.", "from": "new"}
 {"id": "told_dawn.1", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=bridget", "text": "It's just getting light. Bridget's on the ground by Sorrel's fire, with her stick beside her and the book on her knees.", "from": "new"}
 {"id": "told_dawn.1.v2", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "It's just getting light. Ivo's at Sorrel's fire, holding the book in both hands. Richard's on the wood box behind him.", "from": "new"}
+{"id": "told_dawn.1.v7", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=ivo & lying_in", "text": "It's just getting light. Ivo's at Sorrel's fire, holding the book in both hands. One of the carters is on the wood box behind him.", "from": "new"}
 {"id": "told_dawn.1.v3", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=ivo", "text": "It's just getting light. Ivo's at Sorrel's fire, holding the book in both hands. Thomasina's sitting behind him with the baby.", "from": "new"}
 {"id": "told_dawn.1.v4", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=kate", "text": "It's just getting light. Kate's at Sorrel's fire already, sitting on her feet to keep them warm.", "from": "new"}
 {"id": "told_dawn.1.v5", "in": "told_dawn", "seq": 1, "who": "telling", "when": "dawn_by=francisca", "text": "It's just getting light. Francisca's awake, on the blanket next to Sorrel's, and the book's lying between them.", "from": "new"}
@@ -65,13 +66,13 @@
 {"id": "told_dawn.5.v6", "in": "told_dawn", "seq": 5, "who": "telling", "when": "always", "text": "They shut the book and put it inside their coat. Then they go down for the water.", "from": "new"}
 {"id": "told_dawn.6", "in": "told_dawn", "seq": 6, "who": "bridget", "when": "dawn_by=bridget", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
 {"id": "told_dawn.6.v2", "in": "told_dawn", "seq": 6, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Who was going to fill the wood box, Ivo?", "from": "path"}
-{"id": "told_dawn.6.v3", "in": "told_dawn", "seq": 6, "who": "thomasina", "when": "dawn_by=ivo", "text": "We don't play that one, Ivo. Choose another.", "from": "path"}
+{"id": "told_dawn.6.v3", "in": "told_dawn", "seq": 6, "who": "thomasina", "when": "dawn_by=ivo & !lying_in", "text": "We don't play that one, Ivo. Choose another.", "from": "path"}
 {"id": "told_dawn.6.v4", "in": "told_dawn", "seq": 6, "who": "sorrel", "when": "dawn_by=kate", "text": "Not yet. Thank you.", "from": "new"}
 {"id": "told_dawn.6.v5", "in": "told_dawn", "seq": 6, "who": "francisca", "when": "dawn_by=francisca", "text": "I heard what Sorrel was told. I was only lying there. I won't tell anybody.", "from": "path"}
 {"id": "told_dawn.6.v6", "in": "told_dawn", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "told_dawn.7", "in": "told_dawn", "seq": 7, "who": "bridget", "when": "dawn_by=bridget", "text": "You're in the town, and you live here. The stream's forty paces below the gate.", "from": "new"}
 {"id": "told_dawn.7.v2", "in": "told_dawn", "seq": 7, "who": "telling", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Ivo goes and fills it.", "from": "new"}
-{"id": "told_dawn.7.v3", "in": "told_dawn", "seq": 7, "who": "telling", "when": "dawn_by=ivo", "text": "Ivo chooses the one with the bear in it.", "from": "new"}
+{"id": "told_dawn.7.v3", "in": "told_dawn", "seq": 7, "who": "telling", "when": "dawn_by=ivo & !lying_in", "text": "Ivo chooses the one with the bear in it.", "from": "new"}
 {"id": "told_dawn.7.v4", "in": "told_dawn", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "told_dawn.8", "in": "told_dawn", "seq": 8, "who": "telling", "when": "dawn_by=bridget", "text": "They're the same words as yesterday's.", "from": "new"}
 {"id": "told_dawn.8.v2", "in": "told_dawn", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -333,7 +334,7 @@
 {"id": "journal_unsaid_1", "in": "journal", "seq": 5001, "who": "journal", "when": "tell_way=not & !sorrel_told & !unsaid", "text": "Sorrel was at the fire this evening. I know what the page says about them, and I", "from": "new", "sets": {"unsaid": "whole"}, "silent": true}
 {"id": "journal_unsaid_2", "in": "journal", "seq": 5002, "who": "journal", "when": "tell_way=not & !sorrel_told & unsaid=whole & visited:o_tell>=2", "text": "Sorrel", "from": "new", "sets": {"unsaid": "name"}, "silent": true}
 {"id": "journal_fog", "in": "journal", "seq": 5004, "who": "journal", "when": "o_tell=left & !tell_way", "text": "Sorrel was at the fire. We talked about the fog.", "from": "path", "silent": true}
-{"id": "journal_told_twice", "in": "journal", "seq": 5005, "who": "journal", "when": "told_lost>=2 & !sorrel_told", "text": "I've told Sorrel what the page says {n} times now, and each time they'd lost it by morning.", "from": "new", "silent": true, "fills": {"n": {"from": "told_lost", "example": "two"}}}
+{"id": "journal_told_twice", "in": "journal", "seq": 5005, "who": "journal", "when": "told_lost>=2 & !sorrel_told & !seen:told_dawn", "text": "I've told Sorrel what the page says {n} times now, and each time they'd lost it by morning.", "from": "new", "silent": true, "fills": {"n": {"from": "told_lost", "example": "two"}}}
 {"id": "journal_iv5_naming", "in": "journal", "seq": 9504, "who": "journal", "when": "seen:naming & (john_is=town | john_is=hurt)", "text": "Thomasina called the baby Grace. John held her first. He said that Grace was their mother's name.", "from": "new"}
 {"id": "journal_iv5_naming.v2", "in": "journal", "seq": 9504, "who": "journal", "when": "seen:naming", "text": "Thomasina called the baby Grace. Denis held her first, and it was a long time before anybody else did.", "from": "new", "silent": true}
 {"id": "journal_iv5_told", "in": "journal", "seq": 9505, "who": "journal", "when": "seen:told_dawn & sorrel_told & o_book=give", "text": "I told Sorrel what the page says. They wrote it down, and in the morning they read it out.", "from": "new"}
