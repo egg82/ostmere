@@ -1,0 +1,161 @@
+IV-3, first half (to the right stone found and the first night under a roof). Each: the question, the proposed answer, what it touches.
+
+THE SECOND CASE, checked by hand and by script. Every row is on ward_case from ward_opens, and nothing on any card strikes a stone off.
+Stone | Which way it faces   | Whose mark  | In its pair | Ward book: "in a Still" | Masons' book: "the Tallyhouse door" | Water book: "the second"
+heron | the Tallyhouse door  | the Still's | second      | fits                    | fits                                | fits
+ewer  | the quay             | the Still's | second      | fits                    | doesn't fit                         | fits
+fish  | the Tallyhouse door  | the Clear's | first       | doesn't fit             | fits                                | doesn't fit
+boy   | the quay             | the Clear's | second      | doesn't fit             | doesn't fit                         | fits
+Ward alone, or the slate: heron, ewer. Masons' alone: heron, fish. Water alone: heron, ewer, boy. Ward and water: heron, ewer. Masons' with either: the heron.
+
+1. The player between jobs across the flats: a flag at_watch, with player_is=road for as long as it holds. The ruling's name, at_gate, is a beat in I-3.
+   Home's scenes, questions and talk that read player_is=town wait, and the player's own home cards stop (iv-2's r_home_stops). Daily lines over there read at_watch.
+   Ruled (design session 32): yes, at_watch. It's declared in iv-2 at the rebase after IV-2's scene writers, so iv-2's own cards can read it.
+2. How they go over and come home: a small question, o_beds, the evening the sleeping room has its roof, and it can be changed on any visit. stay, home; left: home. The rulings didn't have it.
+   Two cards would do it too, but a job sent for once goes again every visit in `play`, so the player would walk to and fro.
+   Ruled (design session 32): yes, it stays. It is the one real trade of these days: no crossings, against not seeing home. Nobody makes anything of either answer.
+3. Where the first night is for a player who sleeps at home: Denis tells it at supper (roof_told), and the night there never plays for them after that.
+   Ruled (design session 32): yes.
+4. A stay ends by itself only when the pot runs dry (stay_ends). A long absence doesn't end it: the carts go on.
+   Ruled (design session 32): yes.
+5. The order by visit differs from the rulings' table by one step: Helen's offer is on visit 3, and the roof on 4 with its night on 5. Otherwise visit 2 had two scenes of this stretch beside IV-2's, and a player who leaves everything had an empty visit inside the five.
+   Ruled (design session 32): yes.
+6. Can a stone be broken without testing it? Proposed no: break_ewer, break_fish and break_boy come up once that stone is tested. With three such cards from the start, the missing fourth would give the right stone away.
+   Ruled (design session 32): yes. A card for each wrong stone, from the start, would give the right one away.
+7. Do the tests stay up once the right stone is found? Proposed no. A player who finds it first never gets Mary's jar, and nothing tells them so. A stone tested before can still be broken.
+   Ruled (design session 32): yes. The jar is what a wrong guess is worth, and nothing says it was missed.
+8. Kate's settled line about the tag is untrue once the stone is found, so it plays here (door_waits, a week of visits without it). o_ward's `holds` needs a line of its own.
+   Ruled (design session 32): yes. The line for `holds` is Kate's, new, and says only what waits.
+9. Two roofs: each half of ii-4's post_roof (4 long poles, 6 cord, 48 hand-hours, in two stages). The watch's room waits for the sleeping room. Worked out by nobody.
+   Ruled (design session 32): yes, as starting sizes.
+10. With route_way=long and the first street left warm, r_warm_round and r_route_long are three hours each. Proposed: both count, six hours in all, or the long way would cost that player nothing.
+   Ruled (design session 32): yes, both count.
+11. A sack is 48 meals, as rulings-0 (III-7) has it. iii-5's sack is 12.
+   Ruled (design session 32): yes, 48.
+12. Half of a whole scribe for Denis (12 hand-hours a day) starts when both roofs are done, because he is building till then. Kate says it in ward_opens, and has to say it that way.
+   Ruled (design session 32): yes.
+13. What a working is run on to over there: watch_stones, watch_lamps, watch_bed, one by o_hand. The whole need is 4 in the season the path names and 2 in the others, and the lesser half of it. watch_full is the real game's flag. These needs aren't joined to III-5's to III-7's chain, whose places are all taken by rule.
+   Ruled (design session 32): yes, as starting sizes.
+14. What the second week costs: the works list and the guards at the season's price again, and 8 iron a section for the shoes. "Works list" has no price of its own in any sheet.
+   Ruled (design session 32): yes.
+15. Nothing sets nest_is to hurt before here, but the card and roof_night allow for it: Denis lays the roof, and speaks.
+   Ruled (design session 32): yes.
+16. Where the pack fell on IV-2's last visits, book_back, forge_after and second_week can share visit 1, three scenes. Where a store stood full and the stone is tested on the first possible visit, visit 3 has three. `play` reads presses and crosses the flats in no time; the real game can't get there by then.
+   Ruled (design session 32): yes.
+17. After visit 5 a player who leaves everything has no scene until door_waits, a week of visits after ward_opens. As IV-1's gap 12: the daily lines carry them.
+   Ruled (design session 32): no, ten visits are too many. Three short scenes at home for whoever is slow or sleeps at home: the first walk back by the way that was chosen (route_way); the stream, by stream_way; and Oliver's cask (debt 9). Each waits for player_is=town and none of them makes a third scene on a visit. The second structure writer adds them.
+
+IV-3, second half (o_fountain to the evening after).
+
+THE TWO WAYS, visit by visit from the question, checked by hand against rulings-0 and in `play`.
+Visit | Break                                                        | Unpick, six marks (four with Melter or Salvager: no 7, no 9)
+5     | o_fountain asked                                             | the same; the answer walks the player over to stay
+6     | a day at the stone; the street falls; the inner door is open | mark 1, the first line
+7     | the registry's door; the bedesman asks; o_reader             | mark 2, the square at night
+8     | B40; o_entry                                                 | mark 3, the clerk; o_clerk_out
+9     | the evening after                                            | mark 4, the office stops
+10    | (IV-4)                                                       | mark 5, the last lines
+11    |                                                              | mark 6, the stone out; the inner door is open
+12    |                                                              | the registry's door; o_reader
+13    |                                                              | B40; o_entry
+14    |                                                              | home; the bedesman asks; the evening after is on 15
+At the end, break: the registry read five visits sooner (three with the short unpick); 8 bundles, the first names and half the use of the lens book gone; the office dead, its clerk with it; the street cold, for any crew to strip; broken_n up by one.
+At the end, unpick: a ward-stone; all the paper; the office alive for about a season and walked home one at a time; the street the player's own work until it cools; and the clerk home with his hands, or at his desk without all of them and thirty-one names with desks.
+Neither is evened up, and no card, goal or scene calls one of them right.
+
+18. o_ward and names_way are taken (ii-6's wolf-ward, ii-3's names), so the question is o_fountain and the state is water_names. ward_way and ward_is are as ruled.
+   Ruled (design session 33): yes to both names.
+19. o_fountain waits until the sleeping room has its roof and o_beds is answered. Before that only breaking could be picked, which would push everybody who found the stone early toward it. The break waits a visit or two with it, and the reading needs a roof anyway.
+   Ruled (design session 33): yes. The goal line says what the question waits for.
+20. Unpicking means staying: the answer sets at_watch and player_is. From home every half-day would lose its own half-day, so it would never end. Coming home stops it, and o_beds takes them back.
+   Ruled (design session 33): yes.
+21. A break can be turned back into an unpick until the stone is cracked (GB12 for a slip of the hand). While o_clerk_out is open an unpick can't be turned: the card says he has to be seen to first. That is a day at most.
+   Ruled (design session 33): yes.
+22. broken_n is worked out by a rule from first_case and ward_is, because iv-2's stamp_case doesn't count itself. IV-4's cases can't be added to a rule here. Proposed, at the tidy pass: it starts at 0, and stamp_case, ward_case and each later break put "+1" in their marks.
+   Ruled (design session 33): done now and not at the tidy pass: broken_n is a count in iv-2, and stamp_case and ward_case add one each. Every later break does the same.
+23. Broken after the fifth mark, he is still at the basin, and falls there with every sheet finished and his name known. He goes back to his desk only as the stone comes out.
+   Ruled (design session 33): yes.
+24. Where the first street is never broken, nobody asks whether a hollowed man's name is filed too: iv-2's filed_too has that, and may still come. Proposed: it stays there, and IV-4 asks it where first_case is still warm and ward_is=broken.
+   Ruled (design session 33): yes, and IV-4 has it: one short scene, only in that run, and never on the visit of a burning.
+25. Walking the water office's clerks home needed a card, because the unpick's card promises it: water_walk, as iv-2's clerks_home, with no roll. The man who wrote comes first. It closes with the Drift, and IV-6 may want its own end to it.
+   Ruled (design session 33): yes. Nobody praises a player for it and no card counts who is left. IV-6 gives it its last warm day.
+26. Whose name does Kate's crew find first? The water clerk's, then the clerk from the first walk (Judith), then the rest, uncounted by name. names_lost doesn't make the others dearer: the path gives no number.
+   Ruled (design session 33): yes.
+27. The registry: one card, 48 hand-hours, halved with Prudence. Nobody asks about her while she is out, hurt or dead, and then it takes two days.
+   Ruled (design session 33): yes.
+28. The evening after is on visit 15 for an unpick, because the bedesman's question is owed to the first evening home and Bridget's night goes with it. The stretch ends when o_entry is answered, so IV-4 opens beside these.
+   Ruled (design session 33): yes.
+29. Who tells Nest to go home? Nobody needs to: registry_read puts nest_is back to nest_from.
+   Ruled (design session 33): yes.
+30. crossed_often (Mary's two answers) counts the city walk, the walk that brought him home, the gatehouse walk, the three searches, the first clerk walked home and the first street's breaking, each only if the player went. Two make it true.
+   Ruled (design session 33): yes. The writer who has entry_night plays it once with a player who has made the walks and the searches, since random players hardly meet it.
+
+FORMAT: a state can't be a sum of others, so beds_full and nameless are long rules with every way of adding up. Smallest change: a condition may add counts, `clerks_in+water_in>=4`.
+   Ruled (design session 33): the format stays. Two long rules are cheaper than a new kind of condition.
+
+RATES the second half makes untrue: iv-2's r_gate_casks once ward_is=lifted (r_spout); iv-2's r_city_first ends with city_first when o_entry is chronicle or lucy.
+OLDER CARDS that this half makes untrue (not edited): iv-2's clerks_first and clerks_home count only their own clerks against the four beds, and need `& !beds_full`, which they can't read from an earlier sheet: proposed, beds_full and water_in are declared in iv-2. iv-2's o_water can still be asked, and a cask share kept, after the spout runs.
+   Done (design session 33): beds_full and water_in are in iv-2 and its two cards read them; yard_spout is declared there and set by lift_long and lift_short, and it stops o_water, gate_well and r_gate_casks.
+
+From the first half:
+FORMAT: a beat plays once, so a second dry pot while the player is over there has no scene and doesn't bring them home; they come home by o_beds. Smallest change: `again` on a beat, as offers have.
+   Ruled (design session 32): the format doesn't change. The second time, the real game brings them home without a scene, and a rate says so.
+
+OLDER LINES AND CARDS THAT ARE WRONG WHILE at_watch HOLDS (not edited)
+Daily lines without player_is=town: iv-2's chatter_street_left and chatter_book_left. IV-1 has no daily lines on this branch yet, so whoever writes them needs it on each.
+iv-2's questions without it: o_water, o_street, o_daybook. They can be asked at the gatehouse, so the last one needs it.
+iv-2's search_upper, search_cellar, search_box, stamp_case, clerks_first and clerks_home need player_is=town, so a player staying across the flats can't work the first case from there. Proposed, at the tidy pass: player_is=town | at_watch.
+RATES this stretch makes untrue: iv-2's r_stay_nights once done:sleep_room (r_stay_food), iv-2's r_trip while at_watch (r_stay_trip). Every sheet's line at the post by Nest, from second_week: her nest_is is road.
+
+From the scenes, first part (second_week to door_waits, route_back, stream_morning, oliver_cask)
+31. The path names only the fish's room. Proposed: the ewer holds the robing room and the boy the coal store, both with dust and no jar. They are on ward_case, test_*, break_*.
+   Ruled (design session 33): yes.
+32. nag_no_roof is still a TODO: rulings-a2 gives every nag to A2c. Its settled line is Nest's, who is across the flats, so it needs at_watch & nest_from; at home somebody else says it, in new words.
+   Ruled (design session 33): yes.
+33. o_beds isn't named again in these scenes, because roof_told can come while it's open. Proposed: the daily lines do it (for-a2 says so).
+   Ruled (design session 33): yes, the daily lines have it.
+
+From the scenes, second part (mark_line to mark_stone, ward_breaks, basin_falls, hand_looked, sheets_*, kettle_*, o_fountain, o_clerk_out)
+34. kettle_filled's `who` has Francisca, who may be away or dead (francisca_is). Nobody needs her: she says nothing there and isn't named. Proposed: take her out of the beat's `who`.
+   Ruled (design session 34): yes, done.
+   Touches beats.jsonl only.
+35. Two people are called "The clerk" on screen until they're named: iv-2's, with the stamp, and the one at the basin. Proposed: it stays, as ruled. He never speaks before he has a name, and the cards tell them apart by the stamp and the basin.
+   Ruled (design session 34): yes.
+36. No beat tells the player Judith's name when Kate's crew finds it. Proposed: the journal does (journal_iv3_judith), and a daily line of B's the day after.
+   Ruled (design session 34): yes. B has the daily line.
+   Touches clerk_name, and every later line that calls her Judith.
+37. How many sheets he had finished when the stone was cracked before mark_names is a blank in sheets_kate.8, with twelve as the example. Proposed: the real game counts them by the lines loosened, out of thirty-one.
+   Ruled (design session 34): yes.
+38. ward_breaks: the clerk who falls on the step is carried back to his own desk. Proposed: IV-4 and IV-6 may find him there. He has no name, and nobody looks for it.
+   Ruled (design session 34): yes, as a thing that may be seen there, never as a scene.
+39. The gauge beside a walker's name is "the bar" in this part, as IV-1 has it now. route_back.4 and other lines of the first part, and iv-2's clerk cards, still say "mark". Proposed, at the tidy pass: "bar" in all of them.
+   Ruled (design session 34): yes. The lines editor does it in this sheet.
+
+From the scenes, third part (door_open, B40, which_way, snares, entry_night, entry_quiet, o_reader, o_entry, registry_read, the goals, nags and returns)
+40. Where Bridget isn't in town, B40's settled speech loses its last sentence, the question to her, Kate reads the numbers, and snares never plays. Proposed: it stays, since nothing sets bridget_is yet.
+   Ruled (design session 34): yes.
+   Touches B40.2, B40.3, B40.4, B40.8, B40.9.
+41. How the registry is laid out isn't in the path. Proposed: a cupboard for every place the Chequer knew about, one of them marked with the Hollow's name, and that one is all that was read. IV-4 may open another.
+   Ruled (design session 34): yes. IV-4 opens another only where its own path says so.
+   Touches door_open, card_registry_read_text, B40.
+42. The path has the tick, the date and Thompson's name copied out, and not who reads it to the hall. Proposed: Kate reads it aloud at supper, the evening after.
+   Ruled (design session 34): yes.
+   Touches entry_night.1 and the reply to o_entry=chronicle.
+43. Who argues over the clerks where Ulric or Mary is away isn't in the path. Proposed: Ulric, then Mary, then Lucy, with Kate's answer the same to each.
+   Ruled (design session 34): yes.
+   Touches entry_night.8 to .11.
+44. Nobody says how many fell in the water office: the bedesman's settled question is answered with "a whole office". Proposed: IV-4 doesn't give the number either.
+   Ruled (design session 34): yes, nobody gives the number, here or in IV-4.
+   Touches which_way.5.
+45. A player who runs out of food on the visit after B40 can have three scenes on one visit. Proposed: it stays.
+   Ruled (design session 34): yes.
+46. snares is at night and which_way at dusk, and both can fall on one visit, night first. Proposed: snares waits for which_way, as entry_night does.
+   Ruled (design session 35): yes.
+   Touches snares.
+47. A stay can end with the clerk at the basin still to be answered for. Proposed: the question waits for at_watch and is asked again when the player is back over there. Nothing comes up until it's answered, and he waits out of the frost.
+   Ruled (design session 35): yes.
+   Touches o_clerk_out.
+
+From the readers (design session 35)
+48. Where is the share of the day set? On the player's share bar, which the game has had since before this act. Every "share that is set" blank reads the bar's claim for that stone, and `play` takes the full share.
+49. The old paper store stays at iii-4's 120 bundles (r_paper_room). The path's 24 was a starting size from before iii-4 built the room.

@@ -111,6 +111,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `left` is what happens if the player goes past it a day after its card was on screen (GA2), and it has its own
   reaction. `"left": null` is for the few that are never left, and then `holds` names the line that says what waits.
   One of these goes from the screen unanswered if its `when` stops holding, as the deer do when the season turns.
+- A question whose `when` stops holding leaves the screen unanswered, and its day for `left` starts again when it comes back.
 - `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.

@@ -55,3 +55,4 @@
 {"id": "vouch_off", "kind": "flag", "about": "Giles has stopped speaking up for Hugh, because Hugh knew about the raid and said nothing.", "read_later": ["iv-2", "v-5"]}
 {"id": "o_mark", "kind": "choice", "values": ["none", "half", "nameless", "left"], "about": "The first answer about a mark on the board for the one who was taken deep. left: Lucy cut half of one.", "read_later": ["the-close"]}
 {"id": "mark_way", "kind": "choice", "values": ["none", "half", "nameless"], "about": "What is cut for him on the board now. nameless: a whole mark with no name. Nothing cut comes out.", "read_later": ["iv-2", "the-close"]}
+{"id": "square_drawn", "kind": "flag", "about": "The six fountains in the square and the cat have records of their own, which stand in place of dead_fountains and ledge_cat. Only IV-3's ward_opens sets it.", "read_later": ["iv-3"]}
