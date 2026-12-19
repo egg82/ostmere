@@ -165,3 +165,6 @@ THIRD WRITER'S SCENES (the chandlery)
    Ruled (design session 37): yes. IV-7 is told.
 42. With every jar fetched already, the anchor can still be broken or unpicked, for the cold row or the ward-stone. It has its own cards and replies (jars>=24). Proposed: yes.
    Ruled (design session 37): yes.
+
+The birth card's result is rolled before birth_night or night_far plays, so its two result lines are the same words, and neither says which night it was. The build shows nothing of which it was until the scene has played: not on the card, in a log or as days in bed.
+   Ruled (design session 38).
