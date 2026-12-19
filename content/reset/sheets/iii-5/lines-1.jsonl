@@ -129,7 +129,6 @@
 {"id": "ice.17", "in": "ice", "seq": 17, "who": "lucy", "when": "always", "text": "What am I looking at?", "from": "new"}
 {"id": "ice.18", "in": "ice", "seq": 18, "who": "telling", "when": "always", "text": "Ivo holds out both hands. They're wet.", "from": "new"}
 {"id": "ice.19", "in": "ice", "seq": 19, "who": "ivo", "when": "always", "text": "I had it when I set off!", "from": "path"}
-{"id": "supper.1", "in": "supper", "seq": 1, "who": "telling", "when": "lettice_is=hurt", "text": "The frost stops in a ring round the forge yard. Inside the ring the ground is warm. Lettice is sitting on a bench with a basket of roots beside her, telling Ivo where to bury them.", "from": "new"}
 {"id": "supper.1.2", "in": "supper", "seq": 1, "who": "telling", "when": "always", "text": "The frost stops in a ring round the forge yard. Inside the ring the ground is warm, and Lettice is on her knees there, burying a basket of roots.", "from": "new"}
 {"id": "supper.2", "in": "supper", "seq": 2, "who": "telling", "when": "lettice_is=post & baldwin_is=post", "text": "She and Baldwin came in from the Ashwood post with this evening's load.", "from": "new"}
 {"id": "supper.2.2", "in": "supper", "seq": 2, "who": "telling", "when": "lettice_is=post", "text": "She came in from the Ashwood post with this evening's load.", "from": "new"}
