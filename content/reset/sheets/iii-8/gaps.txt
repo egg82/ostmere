@@ -166,14 +166,19 @@ refusing costs more than asking from run 5, day 12
    Ruled (design session 27): yes.
 49. With one stick the elder says "It does not change the price", and r_price_notch still takes 2 points off for it.
    Proposed: the rate holds from two notches on, so one stick leaves the full 60. The card already says "The elder's full price" there.
+   Ruled (design session 28): yes, but with sticks_why=second one stick counts, because she says there that she asks a little less. Done in r_price_notch and the run's card.
 50. No file names William's wife, and B35 and Baldwin's turn both need a dead wife's name given.
    Proposed: the telling says that he gives it, and no line prints either name. Draw them only if a later act prints them.
+   Ruled (design session 28): yes.
 51. The path has her ask each carrier whose they are. "Whose are you?" counts once, in B35.
    Proposed: on a run she says, "You have buried somebody. Give me the name." Baldwin's own name-giving is told in one sentence.
+   Ruled (design session 28): yes.
 52. card_fifth_first has a version for each thing that would get less, and its conditions are pushed_2's own, read as if fifth_at were first.
    Proposed: keep. If pushed_2's rule changes, these change with it. What goes short on o_hold_2's cards is a blank filled with names.
+   Ruled (design session 28): yes.
 53. The path prints the price only as "Lower than the elder's full price" or "The elder's full price". The run's card adds the roots, and a line for each thing that has put them up.
    Proposed: keep, or a player can't weigh roots against clay.
+   Ruled (design session 28): yes.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.

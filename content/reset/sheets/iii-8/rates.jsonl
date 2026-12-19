@@ -1,5 +1,5 @@
 {"id": "r_price_full", "when": "seen:B35", "what": "points a run costs before anything is taken off or put on. A root is one point", "amount": 60, "source": "math/act-3.md III-8"}
-{"id": "r_price_notch", "when": "seen:B35", "what": "points off a run for each notch on Marian's sticks", "amount": -2, "source": "math/act-3.md III-8"}
+{"id": "r_price_notch", "when": "seen:B35 & (notches>=2 | sticks_why=second)", "what": "points off a run for each notch on Marian's sticks", "amount": -2, "source": "math/act-3.md III-8"}
 {"id": "r_price_floor", "when": "seen:B35", "what": "the fewest points a run costs after the notches", "amount": 36, "source": "math/act-3.md III-8"}
 {"id": "r_price_elder", "when": "seen:B35 & b35_by=elder", "what": "points more a run, because she had to come up", "amount": 2, "source": "rulings-0 (III-8)"}
 {"id": "r_price_split", "when": "seen:B35 & pair_at=town & season=drift", "what": "of the price after the notches, more on each run until the season next turns", "amount": 0.13, "source": "math/act-3.md III-8"}
