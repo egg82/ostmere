@@ -47,7 +47,7 @@ Five days and twenty are the same: the count stands and he goes on coughing. A q
    Ruled (design session 33): yes. IV-5 is told.
 
 FORMAT: "a scene from the last stretch is still waiting" can't be asked, so old_waits copies the `when`s of thirteen of iv-3's beats, and has to be copied again if one changes. Smallest change: a condition `waits:<beat>`.
-   Ruled (design session 33): yes, the condition goes in by a PR of its own. old_waits stands until this branch is on it, and is then rewritten with it.
+   Ruled (design session 33): yes, the condition goes in by a PR of its own. It's in, and old_waits uses it.
 FORMAT: an answer's `sets` can't hang on what was so before. o_keep_watch's changes give the same answer two or three records with `when`s that can't both hold. `check` and `play` take it. No change asked for.
 
 OLDER RECORDS that this stretch makes untrue (not edited)
