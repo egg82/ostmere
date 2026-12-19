@@ -30,7 +30,8 @@
 {"id": "lamp_3.3", "in": "lamp_3", "seq": 3, "who": "anne", "when": "anne_is=town", "text": "How many people will it hold?", "from": "new"}
 {"id": "lamp_3.3.v2", "in": "lamp_3", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "lamp_3.4", "in": "lamp_3", "seq": 4, "who": "telling", "when": "always", "text": "He puts one foot against the wall and leans back on the rope with all his weight. The pin doesn't move.", "from": "new"}
-{"id": "lamp_3.5", "in": "lamp_3", "seq": 5, "who": "martin", "when": "always", "text": "Two at once. A third one waits for the next lamp.", "from": "new"}
+{"id": "lamp_3.5", "in": "lamp_3", "seq": 5, "who": "martin", "when": "anne_is=town", "text": "Two at once. A third one waits for the next lamp.", "from": "new"}
+{"id": "lamp_3.5.v2", "in": "lamp_3", "seq": 5, "who": "martin", "when": "always", "text": "It'll hold two people at once. A third one waits for the next lamp.", "from": "new"}
 {"id": "lamp_3.6", "in": "lamp_3", "seq": 6, "who": "telling", "when": "lewis_at=anvil | lewis_at=half", "text": "There's an L scratched on the head of the pin, for Lewis. Martin hangs the coil over it.", "from": "new", "silent": true}
 {"id": "lamp_4.1", "in": "lamp_4", "seq": 1, "who": "telling", "when": "always", "text": "The last lamp isn't on a hook like the others. It's on the floor by the bottom step, already lit, and it's standing exactly square on the stone.", "from": "new"}
 {"id": "lamp_4.1.2", "in": "lamp_4", "seq": 2, "who": "lucy", "when": "always", "text": "Who put that there?", "from": "new"}
@@ -53,7 +54,8 @@
 {"id": "drift_turn.5.v3", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=hand", "text": "You don't have to move the air yourself any more.", "from": "new"}
 {"id": "drift_turn.5.v4", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & o_air=left", "text": "I'm going down to take my board off the low faces.", "from": "new"}
 {"id": "drift_turn.5.v5", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=close", "text": "The low faces can open again. I'll go down with the first cage and look at them.", "from": "new"}
-{"id": "drift_turn.5.v6", "in": "drift_turn", "seq": 5, "who": "telling", "when": "always", "text": "The low faces can be dug again today.", "from": "new"}
+{"id": "drift_turn.5.v6", "in": "drift_turn", "seq": 5, "who": "telling", "when": "air_way=close | !done:draught & air_way=furnace", "text": "The low faces can be dug again today.", "from": "new"}
+{"id": "drift_turn.5.v7", "in": "drift_turn", "seq": 5, "who": "telling", "when": "always", "text": "Nobody has to move the air any more.", "from": "new"}
 {"id": "drift_turn.6", "in": "drift_turn", "seq": 6, "who": "lucy", "when": "hall_up & hall_kind=plain & o_hall_again=left & !hall_next", "text": "Get the long shovels out, two of you. The hall's still got its plain roof, and that won't clear itself.", "from": "new", "silent": true}
 {"id": "low_door_label", "in": "card:low_door", "seq": 1, "who": "telling", "when": "always", "text": "Go to the low door", "from": "new"}
 {"id": "low_door_text", "in": "card:low_door", "seq": 2, "who": "telling", "when": "o_way=party", "text": "You'll still go alone where nobody else can.", "from": "path"}
