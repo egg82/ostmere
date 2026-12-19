@@ -152,3 +152,11 @@ SCENES, THE FIRST PART (salt_page to night_of_ash; lines-2 and lines-3). Each: t
    Ruled (design session 40): yes: the blank reads the card, and the example stays an example.
 38. goal_iv7 and return_iv7 are the last lines of their slots (lines-3). Whoever writes the eighth cairn's and after puts theirs above them in that file: lines-2 and lines-1 are read first, and a new `always` there would hide every goal.
    Ruled (design session 40): yes. A2b and A2c put theirs above them.
+
+SCENES, THE SECOND PART (warm_edge to setters_asked, and road_3's card; lines-4 and lines-5).
+39. The town sends neither Sybil nor Giles unless the player does, and both have settled lines at the fifth and sixth cairns. Proposed, and done: where they're well and in town they've walked up with the oil that day, and the line that sets the scene says so.
+40. The path has Lucy not look at the sitting keepers as she passes, and Sorrel sleeping through. Neither is in a scene here. Proposed: daily lines (B), edge_is=on.
+41. list_second says that Thompson knew some of the Unpaid when they were people, which no older sheet was searched for. Proposed: say it here, once. It touches act V.
+42. card_floor_count and card_floor_overrule are the settled words with the nights as blanks, so they aren't marked as copied. The settled "about a week" is a number of nights there. Proposed: yes.
+43. The label and lines of road_3's card were in two writers' lists. Done here, with the far slot in every state; "Nobody else seats my housings." is left for B45.
+44. The hours in a stone keeper's chest (card_far_keeper) have no number here. Proposed: the blank reads the keeper's own card; the example says ten, worked out by nobody.

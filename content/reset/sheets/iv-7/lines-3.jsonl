@@ -173,7 +173,12 @@
 {"id": "goal_iv7_gate", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:north_gate", "text": "Send the lamp-setters out from the north gate, and light the first lamp.", "from": "new"}
 {"id": "goal_iv7_road_1", "in": "goal", "seq": 1, "who": "telling", "when": "!done:road_1", "text": "Light the road as far as the fourth cairn.", "from": "new"}
 {"id": "goal_iv7_night", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:night_of_ash", "text": "Wait for the morning, and see what a night of ash has done to the lamps.", "from": "new"}
+{"id": "goal_iv7_edge", "in": "goal", "seq": 1, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "Say if the stone keepers should go on up the road or come home.", "from": "new"}
 {"id": "goal_iv7_road_2", "in": "goal", "seq": 1, "who": "telling", "when": "!done:road_2", "text": "Light the road as far as the eighth cairn.", "from": "new"}
+{"id": "goal_iv7_eighth", "in": "goal", "seq": 1, "who": "telling", "when": "done:road_2 & !seen:eighth_cairn", "text": "The setters have got to the eighth cairn. Hear how they are.", "from": "new"}
+{"id": "goal_iv7_floor", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_floor", "text": "Answer Constance about the oil for the two furthest lamps.", "from": "new"}
+{"id": "goal_iv7_asked", "in": "goal", "seq": 1, "who": "telling", "when": "done:road_2 & !seen:setters_asked", "text": "Get the last lamp housings up the road, as far as the eighth cairn.", "from": "new"}
+{"id": "goal_iv7_setters", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_setters", "text": "Tell Lucy whether you'll lead the lamp-setters on the last stretch.", "from": "new"}
 {"id": "goal_iv7", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Light the road as far as the old cairns go.", "from": "new"}
 {"id": "return_iv7_page", "in": "return", "seq": 3, "who": "telling", "when": "open:o_cold_page", "text": "Thompson's waiting to hear how part of the lamps will be paid for.", "from": "new"}
 {"id": "return_iv7_supper", "in": "return", "seq": 3, "who": "telling", "when": "!seen:cairn_supper", "text": "The ash is still coming down, and there's supper this evening.", "from": "new"}
@@ -183,7 +188,12 @@
 {"id": "return_iv7_gate", "in": "return", "seq": 3, "who": "telling", "when": "!seen:north_gate", "text": "The lamp-setters are putting lamps on the old cairns north of the city. The first one isn't lit yet.", "from": "new"}
 {"id": "return_iv7_road_1", "in": "return", "seq": 3, "who": "telling", "when": "!done:road_1", "text": "The lamp-setters are out north of the city. The road isn't lit as far as the fourth cairn yet.", "from": "new"}
 {"id": "return_iv7_night", "in": "return", "seq": 3, "who": "telling", "when": "!seen:night_of_ash", "text": "The road's lit as far as the fourth cairn, and the ash is still coming down on it.", "from": "new"}
+{"id": "return_iv7_edge", "in": "return", "seq": 3, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "The stone keepers have stopped where the warm ground stops, and the setters are waiting to hear what you want done with them.", "from": "new"}
 {"id": "return_iv7_road_2", "in": "return", "seq": 3, "who": "telling", "when": "!done:road_2", "text": "The lamp-setters are working their way north. They've got as far as cairn number {n}.", "from": "new", "fills": {"n": "road_at"}}
+{"id": "return_iv7_eighth", "in": "return", "seq": 3, "who": "telling", "when": "done:road_2 & !seen:eighth_cairn", "text": "The setters have got to the eighth cairn, and they've stopped there.", "from": "new"}
+{"id": "return_iv7_floor", "in": "return", "seq": 3, "who": "telling", "when": "open:o_floor", "text": "The two furthest lamps have gone out, and Constance is waiting for an answer about the oil.", "from": "new"}
+{"id": "return_iv7_asked", "in": "return", "seq": 3, "who": "telling", "when": "done:road_2 & !seen:setters_asked", "text": "The setters are at the eighth cairn, and the last housings are still coming up the road to them.", "from": "new"}
+{"id": "return_iv7_setters", "in": "return", "seq": 3, "who": "telling", "when": "open:o_setters", "text": "The setters are at the eighth cairn. Lucy still wants to know if you'll lead them.", "from": "new"}
 {"id": "return_iv7", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "The road's lit as far as the eighth cairn, and the setters are waiting there.", "from": "new"}
 {"id": "built_first_pour", "in": "built:first_pour", "seq": 1, "who": "lucy", "when": "always", "text": "The first lamp housing's been poured. It's in the forge yard.", "from": "new"}
 {"id": "built_road_1", "in": "built:road_1", "seq": 1, "who": "lucy", "when": "always", "text": "They've lit the road as far as the fourth cairn.", "from": "new"}
