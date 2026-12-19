@@ -1,0 +1,31 @@
+{"id": "r_road_plain_oil", "when": "seen:north_gate & !o_cold", "what": "lamp-nights of oil a night for each lamp on the road", "amount": 2, "source": "path IV-7: a lamp out on the road burns two"}
+{"id": "r_road_plain_share", "when": "seen:north_gate & !o_cold", "what": "in a hundred of the player's share, for each plain lamp warmed by hand", "amount": 2, "source": "math/act-4.md, The player's share"}
+{"id": "r_carry_oil", "when": "seen:north_gate & o_cold=carry", "what": "lamp-nights of oil a night for each lamp on the road", "amount": 1, "source": "math/act-4.md, IV-7: 180 for six lamps over thirty days"}
+{"id": "r_carry_share", "when": "o_cold=carry", "what": "days of the player's share to warm the stones for each walk of four", "amount": 0.5, "source": "math/act-4.md, IV-7, Pick 5"}
+{"id": "r_carry_retires", "when": "o_cold=carry", "what": "cards retired: warming stones by hand for single jobs", "amount": 1, "source": "path IV-7"}
+{"id": "r_beacon_oil", "when": "seen:north_gate & o_cold=beacon", "what": "lamp-nights of oil a night for each lamp on the road that isn't dimmed", "amount": 0.67, "source": "math/act-4.md, IV-7: 120 for six lamps over thirty days"}
+{"id": "r_beacon_share", "when": "seen:north_gate & o_cold=beacon", "what": "in a hundred of the player's share, for each lamp", "amount": 4, "source": "math/act-4.md, The player's share"}
+{"id": "r_beacon_second", "when": "o_cold=beacon & lamps_1>=4 & lamps_2>=4", "what": "in a hundred of the player's share, for the second working once there are more than eight lamps", "amount": 15, "source": "math/act-4.md, The player's share"}
+{"id": "r_beacon_crack", "when": "o_cold=beacon & dimmed!=none", "what": "the risk each cold night that a dimmed lamp's lens cracks, for three nights", "amount": null, "source": "path IV-7, r3-M26 and GB28: it is shown for each lamp. Nobody has worked it out (gap 9)"}
+{"id": "r_beacon_retires", "when": "o_cold=beacon", "what": "cards retired: tending the road's lamps by hand", "amount": 1, "source": "path IV-7"}
+{"id": "r_lodge_oil", "when": "o_cold=lodge", "what": "lamp-nights of oil a night for each bound lamp", "amount": 0, "source": "path IV-7"}
+{"id": "r_lodge_stones", "when": "o_cold=lodge", "what": "more stones for each lamp bound than for the one before it, starting from one", "amount": 1, "source": "math/act-4.md, IV-7: four take 10, six 21, twelve 78"}
+{"id": "r_lodge_silver", "when": "o_cold=lodge", "what": "silver that stands for one stone", "amount": 3, "source": "math/act-4.md, IV-7"}
+{"id": "r_lodge_share", "when": "o_cold=lodge", "what": "days of the player's share for each lamp bound", "amount": 0.33, "source": "math/act-4.md, IV-7: 2 for six"}
+{"id": "r_lodge_drift", "when": "o_cold=lodge", "what": "days of the player's share each Drift to bind again what strays knock loose, for each lamp", "amount": 0.12, "source": "math/act-4.md, IV-7: 0.7 for six"}
+{"id": "r_lodge_plain_oil", "when": "o_cold=lodge & lodge_mix=plain", "what": "lamp-nights of oil a night for each lamp with no stone", "amount": 2, "source": "path IV-7, r3-M59: a plain lamp kept by hand, which takes r_road_plain_share as well"}
+{"id": "r_lodge_retires", "when": "o_cold=lodge", "what": "cards retired: stirring the mine's air", "amount": 1, "source": "path IV-7"}
+{"id": "r_seat_stone", "when": "seen:cairn_supper & o_cold!=lodge", "what": "days of the player's share to seat a ward-stone under a lamp", "amount": 0.25, "source": "math/act-4.md, IV-7"}
+{"id": "r_bind_cairn", "when": "seen:cairn_supper & o_cold!=lodge", "what": "days of the player's share to bind a cairn's own stone, where there is no ward-stone", "amount": 1, "source": "math/act-4.md, IV-7"}
+{"id": "r_ration_full", "when": "ration=full", "what": "of every four loads the road's party can carry, taken up by food", "amount": 1, "source": "path IV-7, r4-N56"}
+{"id": "r_ration_half", "when": "ration=half", "what": "steps colder for every setter all night", "amount": 1, "source": "path IV-7, r4-N56. gap_1 and gap_2 read it"}
+{"id": "r_frost_mark", "when": "frost_1 | frost_2", "what": "the mark of a lost toe or fingertips, shown for good beside whoever came home frostbitten", "amount": 1, "source": "path IV-7, Q51"}
+{"id": "r_names_hour", "when": "lamps_called=maud & !road_over", "what": "hours a day out of Watson's work, for a second column", "amount": 1, "source": "path IV-7"}
+{"id": "r_names_can", "when": "o_lamp_names=maud", "what": "nights of the road's oil burned short, once, in the first week", "amount": 1, "source": "path IV-7"}
+{"id": "r_edge_back", "when": "edge_is=back & !done:road_2", "what": "carrying places that the second stretch's housings take up", "amount": 2, "source": "path IV-7"}
+{"id": "r_edge_forge", "when": "edge_is=on", "what": "steps the forge gets back for good", "amount": 2, "source": "path IV-7"}
+{"id": "r_edge_hands", "when": "edge_is=on", "what": "stone keepers' work gone for good, as keepers_sat counts them, each 1.5 hands", "amount": -1.5, "source": "path IV-7; math/act-4.md, Hands against claims"}
+{"id": "r_edge_wind", "when": "edge_is=on", "what": "steps better for each setter on the second stretch", "amount": 1, "source": "path IV-7: at that one gap. gap_2 reads it (gap 7)"}
+{"id": "r_ralph_lamp", "when": "ralph_eyes=dark", "what": "lamp-nights a night saved: Ralph's own", "amount": -1, "source": "math/act-4.md, IV-7"}
+{"id": "r_ralph_mine", "when": "ralph_eyes=dark & !ralph_taught", "what": "lamp-nights a night saved: the mine's", "amount": -4, "source": "math/act-4.md, IV-7"}
+{"id": "r_ralph_night_stops", "when": "ralph_eyes=dark", "what": "shifts a day at the night face that come of his seeing, in place of iii-7's r_ralph_night", "amount": 0, "source": "path III-7 and IV-7. He works without lamps as he did before"}
