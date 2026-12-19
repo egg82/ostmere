@@ -1,5 +1,5 @@
 {"id": "r_sink", "when": "sinking>=1", "what": "stones an hour for each section still sinking, as many as sinking says", "amount": -5, "source": "path IV-1; math/act-4.md, IV-1: 5 an hour each, four at most"}
-{"id": "r_sink_cap", "when": "sinking>=1", "what": "hours of that draw the pile at the road's end holds", "amount": 12, "source": "math/act-4.md, IV-1: 12 hours of draw, 700 stones at most"}
+{"id": "r_sink_cap", "when": "sinking>=1", "what": "hours of that draw that are laid out ready at the road's end", "amount": 12, "source": "math/act-4.md, IV-1: 12 hours of draw, 700 stones at most"}
 {"id": "r_relay_hand", "when": "relay_way", "what": "people off other work to look after the causeway: Richard or Sybil", "amount": -1, "source": "math/act-4.md, Hands against claims: causeway relay 1"}
 {"id": "r_relay_sybil", "when": "relay_way=sybil", "what": "hand-hours a day of cutting turf that Sybil isn't there for", "amount": -12, "source": "a day's work for one, as iii-9's gate_wider. That it is her turf that goes short: proposed by the sheet writer, worked out by nobody"}
 {"id": "r_relay_richard", "when": "relay_way=richard", "what": "hand-hours a day of building that Richard isn't there for", "amount": -12, "source": "a day's work for one, as iii-9's gate_wider. That it is building that goes short: proposed by the sheet writer, worked out by nobody"}

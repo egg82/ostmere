@@ -38,22 +38,39 @@ IV-1, second half (from Hugh's stone to o_mark). Each: the question, the propose
 
 16. Who can go to the warm street? Only the player and the four, so one of the four is always in front or second. John and Prudence are on the card greyed, always.
    Touches John's settled line: "I'll stand at the mouth of the street and hold it" isn't so here. Proposed: it waits for IV-2's walks, and here his grey line is new.
+   Ruled (design session 30): yes. John and Prudence are greyed here in new words, and John's settled line about the mouth waits for IV-2.
 17. The breakfast line has three settled versions and the player has four places. Further back than second has none: proposed, a new fourth (my_slot=back).
+   Ruled (design session 30): yes, a fourth, new. It says where the player was and who it took, and claims nothing else: not that the player saw it coming, or could have stopped it.
 18. Who is nearest? Martin for Lewis and Isabella for Hugh, as ruled; Florence for Vincent, who came in with him. For Giles nobody is named: proposed, Francisca, then Constance (both walked in with him).
    If they can't be there: Francisca for Martin, Giles for Isabella, and Lucy for anybody (kin_by).
+   Ruled (design session 30): yes, for the breakfast line: whoever came in with him says it. Who minds him afterwards is the ledger's (L79): Francisca, Isabella, Winifred for Vincent and Alice for Giles. people.jsonl is put right.
 19. Who brings the question home if the player stayed? Whoever holds the causeway's end, in no slot: Prudence, or John, or one of the causeway crew (end_by). They also fetch the clerk and hold the ladder at the nest.
+   Ruled (design session 30): yes.
 20. With the player in front and no answer given, is whoever is taken hurt as well in a party of more than two? Proposed yes: he is the second slot, whatever the size, and Catherine's line fits.
+   Ruled (design session 30): yes: whoever is second is hurt, whatever the size of the party.
 21. Where is the pile? The path has it at the camp, and at the town's end of the road where the camp went to the Warm folk. No camp finished: the town's end too (pile_at).
+   Ruled (design session 30): yes.
 22. How much does the raid take? math/act-4.md has 1,440 for three days with four sections sinking, so 360 a section. But r_sink_cap says the pile at the road's end holds 12 hours' draw. Proposed: the raid takes it from all the town's stone.
    All piles or bundles: 8 iron and 10 timber. Worked out by nobody.
+   Ruled (design session 30): yes, from the town's stone. Hugh's pile is that stone, where pile_at says it stands; the 12 hours in r_sink_cap are only what is laid out ready at the road's end. Starting sizes for shoes and timber.
 23. Can the raid land while the party is out, or on the night they come home? Proposed no: it waits (street_out). So for a player who goes at once it lands on the day of the breakfast line.
+   Ruled (design session 30): yes, and later still: once the party has gone, the raid waits until the bedesman's words are said. The breakfast line has its visit to itself, and so does B38.
 24. How much food for the second walk? Eighteen meals each: two days, and the one day at the mouth that the card promises. The path's number covers two days only.
+   Ruled (design session 30): yes.
 25. How high do the others' marks go that day? 35, as one load, and 10 for the day at the mouth. Worked out by nobody.
+   Ruled (design session 30): yes, as starting sizes.
 26. How long is the second walker laid up? Four days, then a season off the city's board. up_second may play in IV-2, so IV-2 mustn't count on them before seen:up_second.
+   Ruled (design session 30): yes. IV-2 reads seen:up_second before it counts on them.
 27. What does a deep one draw? Lewis 12 iron a day, Vincent 12 sand, Hugh 1 iron (and 12 cut stone comes in), Giles nothing but his minder. Worked out by nobody but for where the 12s come from.
+   Ruled (design session 30): yes, as starting sizes.
 28. Who was taught is kept: o_smith=lewis and o_mine_2=hugh. lesson_back says which card comes back to the player. No card here takes it up again: proposed for IV-2, with its retraining.
+   Ruled (design session 30): yes, IV-2, with its retraining.
 29. Can a board left bare (o_mark=none) be cut later? Proposed yes, half or whole: nothing cut comes out, but nothing stops a cut.
+   Ruled (design session 30): yes, half or whole.
 30. The answer set before a walk leaves (path, S22) isn't on this card, because nobody knows yet that there is anything to answer. IV-2's.
+   Ruled (design session 30): yes, IV-2's.
 31. The two archive doors: the nest hangs over one by the road office, and the ward-stone is in another at the end of the warm street. Proposed: the first is called the records-room door in the new lines, if the settled ones allow it.
+   Ruled (design session 30): yes: the records room is the one with the nest, and the archive door is the one at the end of the warm street.
 32. Older rates that stop being true once he is taken. They need `& <his>_is!=hollowed`, in Act III's tidy pass, or the build must read these in their place.
    iii-3 r_lewis_anvil, r_lewis_mine, r_lewis_half; iii-5 r_lewis_from, r_lewis_half, r_martin_slow (deep Lewis: r_deep_lewis_forge). iii-3 r_smith_lewis (r_lost_smith). iii-3 r_giles_carts (deep Giles: r_deep_giles). iii-8 r_mine_hugh (r_lost_mining).
+   Ruled (design session 30): Act III's tidy pass puts the conditions on, so that no record is true by a note. hugh_is moves to iii-8, where he is first met, so that r_mine_hugh can read it.
