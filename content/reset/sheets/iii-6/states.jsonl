@@ -5,7 +5,6 @@
 {"id": "o_nets", "kind": "choice", "values": ["traps", "nets", "left"], "about": "The first answer to Ursula: eel traps or nets. left: nets.", "read_later": ["the-close"]}
 {"id": "nets_way", "kind": "choice", "values": ["traps", "nets"], "about": "What Ursula has in the water now.", "read_later": ["iii-7", "iii-9"]}
 {"id": "flats_known", "kind": "flag", "about": "Ursula has learned the channels on the flats, from setting nets there. It stays true if she changes to traps.", "read_later": ["iii-9"]}
-{"id": "old_paper", "kind": "flag", "rule": [{"when": "done:deep_walk & deep_load=paper", "value": true}], "about": "A deep walk has brought old paper home, so there is some in the store.", "read_later": ["iii-7"]}
 {"id": "o_read", "kind": "choice", "values": ["roads", "seals", "names", "left"], "about": "The first answer about what the scribes read. left: roads, because a road sheet was on top.", "read_later": ["iii-8", "the-close"]}
 {"id": "reading", "kind": "choice", "values": ["roads", "seals", "names"], "about": "What the scribes are reading now.", "read_later": ["iii-7", "iii-8", "iii-9", "iv-2"]}
 {"id": "chronicle", "kind": "flag", "about": "The town's written list of its own dead has been begun.", "read_later": ["iii-7", "iii-9", "v-5", "the-close"]}
