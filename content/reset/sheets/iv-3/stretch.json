@@ -1,0 +1,11 @@
+{
+  "id": "iv-3",
+  "title": "From the daybook to the registry (B39 to B40)",
+  "opens": "o_daybook",
+  "ends": "o_entry",
+  "hands_per_visit": 240,
+  "hands_source": "iv-2's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "Old paper, and the one crew that can read it: the ward, the registry, the maps and the clerks' names all want Kate's days. The player's own days go to the stone.",
+  "tinker": "Which book Kate reads next, and how sure to be before spending a day at a stone; where to sleep; which way the walks go round; who has the children in the mornings; what the working is run on to across the flats.",
+  "starts_with": "The visit after the daybook is answered, or left. It is the Clear's second week, and it stays the Clear. The first case, his place, a lesson and the gatehouse's water may all be open still, and the gatehouse itself may not be found."
+}
