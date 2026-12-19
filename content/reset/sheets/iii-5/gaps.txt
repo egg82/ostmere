@@ -1,0 +1,56 @@
+1. A working runs on to a second thing only where pick and place match (Ember, forge; Lamp, gallery; Quick, beds).
+   Proposed: keep. Anywhere else it holds one thing, and spare says where it would have to stand. Moving it is o_anchor's change.
+2. The order is chain_way (old, new, low), and chain_is works out the list by name, so that one left answer fits every pick.
+   Proposed: keep. The real game has the editor, and one screen line says so.
+3. fed_* works out what each order gives, by season and feeds. The forge is taken as always busy.
+   Proposed: the real game asks its lesser need while only pins, heads and mending are queued. III-7 adds the thin Still's quarter off.
+4. Unfed in a Drift both orders give the same: the forge its lesser need, the wall its whole.
+   Proposed: keep; the card shows what one more feed would do.
+5. A pick made after spare and runs_on has no scene: the order is asked if something is short, or the thing joins silently.
+   Proposed: a screen line, A1b's.
+6. A second working (30% of the share) is named in the path as a way out of a short order.
+   Proposed: not offered here, where the math says it loses unless the post is joined. III-7 opens it.
+7. The frost is III-4's and lands on visit 1 to 4, so the crack is on visit 5 to 8, and a surged road takes 10 to 13 visits, not nine.
+   Proposed: keep. Counted from the frost it is the rulings' order.
+8. The path names no rebuild kinds, and doesn't say which older pick opens them.
+   Proposed: deep (1.25 times the iron) always; wide (two pieces in the fire) with hall_kind steep, under or loft. left: old.
+9. o_seam=page holds nothing until a page is picked. The pages have a fourth answer, let it go, and left bursts it.
+   Proposed: keep. Thompson's settled line for a left seam is true of it.
+10. Fewer than three pages is guarded (page_*), but no run played here had fewer. Which bowl page a run has isn't kept.
+   Proposed: keep the guards. seen:B20_home is read as the bowl they carried; the real game knows which page it printed.
+11. Nobody living at the post: no sheet moves Marian or Nicholas from it after post_stands (II-4).
+   Proposed: no such run, so B32 needs one version. elk_lean and o_elk still read marian_is=post.
+12. The second ash sum is 450; the path's store holds 360, and no sheet has a rate for it.
+   Proposed: III-6 raises the store after a first great working. Until then only a page pays for a second.
+13. The reach on top of a hold paid by page: a second page, or 300 ash, since that is the first sum in ash.
+   Proposed: keep. Both in ash (750) can't be paid.
+14. FORMAT: an answer's `grey` shows always or never. reach must be hidden from Lamp and Quick, and greyed for Ember.
+   Proposed: `grey` may be a list of {"when", "line"}, hidden when none holds. Until then a line on the card says why not.
+15. The forge stays done:forge while it is down (forge_is=cracked). `reopens` would wake the old card and price, III-2's nag, and Martin at the gate.
+   Proposed: keep. Stalled: r_iron_charcoal, r_forge_hand, r_lewis_anvil, r_at_forge, r_need_forge_*, second_anvil, lesson_smith, every card that takes iron.
+16. The path doesn't say what becomes of a working that stood at the forge when the seam burst.
+   Proposed: it feeds nothing and its share comes back, or under Ember it feeds the drying wall, until the rebuild is done.
+17. Older rates untrue from here: r_at_forge, r_at_gallery, r_at_beds and r_at_post read anchor_at, not what the working gives.
+   Proposed: they read fed_*, whole for all and lesser for half. r_at_beds has no lesser clause and wants one.
+18. o_anchor can still be changed to the post after the seam is held, where there is nothing to draw on.
+   Proposed: that answer gets `seam!=held` when III-4 is free.
+19. I-5's herd_near woke in this Clear, in a play with the herd set by hand; hunt_deer and o_deer's change read the same season.
+   Proposed: all three get !old_list_over, as o_rut did.
+20. The herd: I-5 caps it at twelve and this path doubles it once. What a hunt leaves, and a week of suppers in meat, nobody gave.
+   Proposed: doubled once, no cap; a hunt leaves half; 240 meals and 6 hides, half that from a small herd.
+21. o_lewis closes at the crack (lewis_over on B32), on both roads.
+   Proposed: keep.
+22. The elk drive uses II-6's odds for the bulls, 40 in 100, and nobody is hurt.
+   Proposed: keep.
+23. The rebuild is 6 stages at the math's full price; its 12 stages would be six days. It usually ends in III-6.
+   Proposed: keep. The old forge takes half the stone and clay, and no iron.
+24. If the Clear ends before the post is settled.
+   Proposed: the fuel reads the season each night, 96 or 192, as ruled. Nothing in this half turns the season.
+25. Putting the post first sets feeds to three: unfed, it gets only its lesser need and goes on burning fuel.
+   Proposed: keep; the card says nine loads a day.
+26. post_settled lacks the sacks' sale, and telling_up stands in for the telling having been on screen a visit.
+   Proposed: A1a2 adds the first and replaces the second.
+27. Later lines that lean on the first supper, the bend or the bowl as remembered must read lost_supper, lost_mark or lost_bowl.
+   Proposed: the writers of III-6 to V-5 grep those days.
+28. When the supper falls on a morning visit, the evening after it is empty, since the crack waits for first light.
+   Proposed: keep; it is one visit.
