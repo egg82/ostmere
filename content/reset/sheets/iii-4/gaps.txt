@@ -93,9 +93,13 @@
    Ruled (design session 20): yes.
 32. III-3's daily lines about leeks (chatter.2349 Mary, chatter.2350 the store under the floor, chatter.2355 the count) can play after the bread, when Alice asks when anybody last had something green.
    Proposed: they get !seen:crusts. Not changed here: III-3's file isn't this writer's.
+   Ruled (design session 21): no new condition. III-3's three lines now name onions and barley, which are true before and after.
 33. o_greens and o_newt can be answered a visit or more after their scenes, so no reply leans on what was in anybody's hand.
    Proposed: keep. The same for any answer of the second writer's.
+   Ruled (design session 21): yes.
 34. A cress bank picked bare still has a greens card (r_greens_share runs on every answer). Its words say the player looks along the banks for whatever's green.
    Proposed: keep, until III-7's writer sets what it brings.
+   Ruled (design session 21): yes.
 35. sweep_house can be done after the roof has leaked. One card does both jobs, and its words change on the fourth day.
    Proposed: keep; the real game fills in the days left.
+   Ruled (design session 21): yes.
