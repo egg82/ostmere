@@ -1,0 +1,51 @@
+{"id": "r_price_full", "when": "seen:B35", "what": "points a run costs before anything is taken off or put on. A root is one point", "amount": 60, "source": "math/act-3.md III-8"}
+{"id": "r_price_notch", "when": "seen:B35", "what": "points off a run for each notch on Marian's sticks", "amount": -2, "source": "math/act-3.md III-8"}
+{"id": "r_price_floor", "when": "seen:B35", "what": "the fewest points a run costs after the notches", "amount": 36, "source": "math/act-3.md III-8"}
+{"id": "r_price_elder", "when": "seen:B35 & b35_by=elder", "what": "points more a run, because she had to come up", "amount": 2, "source": "rulings-0 (III-8)"}
+{"id": "r_price_split", "when": "seen:B35 & pair_at=town & season=drift", "what": "of the price after the notches, more on each run until the season next turns", "amount": 0.13, "source": "math/act-3.md III-8"}
+{"id": "r_price_ask", "when": "price_way=ask", "what": "times the price after the notches, for good", "amount": 1.5, "source": "math/act-3.md III-8"}
+{"id": "r_price_refused", "when": "price_way=stand & refused_runs>=1", "what": "of the price after the notches, more on each run for every run refused since the last name", "amount": 0.13, "source": "math/act-3.md III-8"}
+{"id": "r_clay_first", "when": "seen:B35", "what": "points the first load of clay is worth", "amount": 20, "source": "math/act-3.md III-8"}
+{"id": "r_clay_next", "when": "seen:B35", "what": "times the last one's worth, for each load after it", "amount": 0.7, "source": "math/act-3.md III-8"}
+{"id": "r_clay_back", "when": "seen:B35", "what": "of a first load's worth, won back each day until it is whole again", "amount": 0.07, "source": "math/act-3.md III-8"}
+{"id": "r_first_goods", "when": "seen:B35", "what": "roots the first run takes out of the stores that day, beside one load of clay", "amount": null, "source": "the real game's: the price at B35 less 20"}
+{"id": "r_run_days", "when": "done:trade_run", "what": "days between runs, which go by themselves", "amount": 3, "source": "math/act-3.md III-8"}
+{"id": "r_run_share", "when": "done:trade_run", "what": "of the player's day, on the day of a run", "amount": -0.25, "source": "math/act-3.md, The reach, the share bar"}
+{"id": "r_run_oil", "when": "done:trade_run & trade_take=oil", "what": "eel oil a run", "amount": 24, "source": "math/act-3.md III-8"}
+{"id": "r_run_ruddle", "when": "done:trade_run & trade_take=oil", "what": "loads of ruddle a run", "amount": 16, "source": "math/act-3.md III-8"}
+{"id": "r_run_wraps", "when": "done:trade_run & trade_take=wraps", "what": "wraps a run", "amount": null, "source": "nobody gave it: gap 3"}
+{"id": "r_run_ahead", "when": "seen:B35 & message_went=lucy & season=drift", "what": "runs ahead that the card shows what clay and roots will be worth", "amount": 1, "source": "path III-8, new-3-message"}
+{"id": "r_camp_near", "when": "done:camp & camp_at=near & pair_at!=camp", "what": "ore an hour", "amount": 12, "source": "math/act-3.md III-8"}
+{"id": "r_camp_far", "when": "done:camp & camp_at=far & pair_at!=camp", "what": "ore an hour", "amount": 24, "source": "math/act-3.md III-8"}
+{"id": "r_camp_far_watch", "when": "stage:camp>=1 & camp_at=far & pair_at!=camp", "what": "hand-hours a day on watch, three people", "amount": -72, "source": "math/act-3.md III-8"}
+{"id": "r_camp_theirs", "when": "pair_at=camp & !done:camp", "what": "stages a day that Isabella's people put up with their own hands and timber", "amount": 1, "source": "proposed by the sheet writer, worked out by nobody"}
+{"id": "r_camp_ruddle", "when": "pair_at=camp", "what": "loads of ruddle a day they trade to the town", "amount": null, "source": "nobody gave it: gap 6"}
+{"id": "r_camp_raids", "when": "pair_at=camp", "what": "raids a season that fall on the camp and not on the town's own line", "amount": 1, "source": "path III-8: raids fall there. One: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_lamps", "when": "camp_lit & season!=still", "what": "fat a night for the camp's lamps", "amount": -12, "source": "math/act-3.md III-8"}
+{"id": "r_lamps_still", "when": "camp_lit & season=still", "what": "fat a night for the camp's lamps in the fog", "amount": -24, "source": "math/act-3.md III-8"}
+{"id": "r_lamps_chitin", "when": "camp_lit", "what": "chitin a night from what the lamps call", "amount": null, "source": "nobody gave it: gap 4"}
+{"id": "r_footings", "when": "done:stockade & season=drift & pair_at!=camp", "what": "hand-hours on the stockade's footings, once each Drift", "amount": -12, "source": "math/act-3.md III-8 and path III-8: a day's work"}
+{"id": "r_watch_raid", "when": "pair_at!=camp & (camp_lit | done:stockade)", "what": "raids a season that the camp's watch turns away", "amount": 1, "source": "path III-8, r5-raids"}
+{"id": "r_salt_light", "when": "pair_at=town", "what": "lamp oil saved by Isabella's spirit", "amount": 0, "source": "path III-8, r4-N16: too thin to read or work by"}
+{"id": "r_spirit_bowls", "when": "done:spirit_still", "what": "bowls of food that go into one lamp-night of spirit", "amount": 6, "source": "path III-8 gives no number. Six: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_runs_fall", "when": "seen:turn_drift & season!=drift & snare_way=cord & done:snare_runs & !done:retie_runs", "what": "near runs that have fallen", "amount": -3, "source": "rulings-0 (III-8): slipped, they fall at the next turn"}
+{"id": "r_teller_bridget", "when": "teller_by=bridget", "what": "hours more a day that Sorrel works", "amount": 4, "source": "path III-8: cost buys hours. Sorrel works from mid-morning, taken as four hours after first light: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_ambrose", "when": "teller_by=ambrose", "what": "hours more a day that Sorrel works", "amount": 2, "source": "path III-8: half the hours. path III-8: cost buys hours. Sorrel works from mid-morning, taken as four hours after first light: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_ivo", "when": "teller_by=ivo", "what": "hours more a day that Sorrel works, over good mornings and bad", "amount": 2, "source": "path III-8: all on good mornings and none on short ones. path III-8: cost buys hours. Sorrel works from mid-morning, taken as four hours after first light: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_kate", "when": "teller_by=kate", "what": "hours more a day that Sorrel works", "amount": 3, "source": "path III-8: most of the day. path III-8: cost buys hours. Sorrel works from mid-morning, taken as four hours after first light: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_left", "when": "teller_by=francisca", "what": "hours more a day that Sorrel works", "amount": 0, "source": "path III-8: the same mornings"}
+{"id": "r_teller_nobook", "when": "teller_by & o_book!=give", "what": "times the hours gained, with no page to hand over", "amount": 0.5, "source": "path III-8: fewer. Half: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_runs", "when": "teller_by=bridget", "what": "meals a day lost from the near runs", "amount": -12, "source": "math/act-3.md III-8"}
+{"id": "r_teller_ambrose_cost", "when": "teller_by=ambrose", "what": "hand-hours a day of Ambrose's", "amount": -1, "source": "path III-8: it costs little. One: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_ivo_cost", "when": "teller_by=ivo", "what": "hand-hours a day of Thomasina's, or Richard's, behind him", "amount": -1, "source": "path III-8. One: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_teller_kate_cost", "when": "teller_by=kate & !(letters_way=kate & !letters_run)", "what": "hours a day of the scribes' reading lost, the best of them, for good", "amount": -1, "source": "path III-8, as iii-7's r_letters_kate. With the lessons still running one dawn does both"}
+{"id": "r_scav_top", "when": "seen:B35", "what": "levels Scavenging's story top is lifted, as each top is", "amount": 1, "source": "path III-8, GA7: picked or not"}
+{"id": "r_mine_top", "when": "done:camp", "what": "levels Mining's second top is lifted, as each top is", "amount": 1, "source": "path III-8, Systems"}
+{"id": "r_haul_arch", "when": "o_haul=archivist", "what": "loads of old paper more on each deep walk", "amount": 6, "source": "path III-8 gives no number. A quarter of the walk's 24: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_arch_red", "when": "o_haul=archivist", "what": "loads of ruddle fewer on each deep walk", "amount": -6, "source": "the same backs: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_salv", "when": "o_haul=salvager", "what": "crates of clockwork and lenses on each deep walk", "amount": 2, "source": "path III-8 gives no number. Two: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_salv_red", "when": "o_haul=salvager", "what": "loads of ruddle fewer on each deep walk", "amount": -6, "source": "the same backs: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_melt", "when": "o_haul=melter", "what": "iron, and silver with it, on each deep walk", "amount": 24, "source": "path III-8 gives no number. Two hours of the forge's 72 a day is 6, a third of a day is 24: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_melt_red", "when": "o_haul=melter", "what": "loads of ruddle fewer on each deep walk", "amount": -6, "source": "the same backs: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_dig", "when": "o_haul", "what": "of what the dig brings up, in the picked kind", "amount": 0.5, "source": "path III-8: it bends the dig. Half: proposed by the sheet writer, worked out by nobody"}
+{"id": "r_haul_old", "when": "o_haul", "what": "loads from the old ruin-picking card, which is retired", "amount": 0, "source": "path III-8"}
