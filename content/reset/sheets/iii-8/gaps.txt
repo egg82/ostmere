@@ -1,51 +1,74 @@
 1. The first run's goods. The elder names her price at B35 and the second run waits for O-price, so the first is paid on B35's own day, on either road.
    Proposed: she brings 24 oil and 16 ruddle with her (B35 `gives`); one load of clay and the rest in roots go down that afternoon (r_first_goods, null: the real game works out the roots).
+   Ruled (design session 25): yes, on both roads.
 2. trade_run is one card that is done once and stands for every later run, as iii-4's deep_again does. Its marks count a refusal and set name_given.
    Proposed: keep. The real game repeats it every three days and does the marks each time.
+   Ruled (design session 25): yes.
 3. r_run_wraps is null: no sheet gives a wrapped coat a price in hides. The only coat with a size is 3 or 6 pelts.
    Proposed: 4 wraps a run, one lining each, in place of a pelt and a half. The math session sets it.
+   Ruled (design session 25): yes, 4 wraps as a starting size.
 4. r_lamps_chitin is null: the path says the lamps call vent-life, which pays in chitin, and gives no number.
    Proposed: 2 a night, worked out by nobody. At nothing the stockade is always right for a long game.
+   Ruled (design session 25): yes, 2 a night as a starting size.
 5. The camp given away. Proposed: what was already built stays in it and isn't paid back; what is unspent stays the town's; they put up a stage a day with their own timber (r_camp_theirs). A stockade stays. Its watch, its fat and o_watch go.
+   Ruled (design session 25): yes.
 6. r_camp_ruddle is null: what the two send down from a camp of their own.
    Proposed: 4 loads a day, about half a deep walk every three days. Worked out by nobody.
+   Ruled (design session 25): yes, 4 loads a day as a starting size.
 7. The ages she asks by, from the roster: William 60, Ralph 55, Isabella 45 ('ours already'), Lewis 45, Baldwin 45, Oliver 40, Giles 35. Three are 'about 45'.
    Proposed: Isabella, then Lewis, then Baldwin, so that he is reached after the older ones refuse. Giles has buried nobody he'd name. Giles isn't offered with giles_at=gate.
+   Ruled (design session 25): yes: Isabella, Lewis, Baldwin.
 8. O-price=stand with no refusal after a name: math's 840 to 950 for Baldwin once only comes out if refusals start to count again after his name. price.py gives 838 to 1138 by which run he is on.
    Proposed: keep. name_given stays, refused_runs goes to nothing and starts again.
+   Ruled (design session 25): yes. Refusals count again from his name.
 9. The path has the teller ask the player, after a few dawns, whether to go on saying it in the page's own words. rulings-0 doesn't list it.
    Proposed: not a question. teller_dawn shows it, only when o_teller and teller_by name the same one.
+   Ruled (design session 25): yes, not a question.
 10. Sorrel's hours. The path gives 'the whole day', 'half', 'most'. Nobody said how long mid-morning is.
    Proposed: four hours after first light. Bridget 4, Kate 3, Ambrose 2, Ivo 2 on average, half of each with no book. Worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes. The card gives the hours.
 11. The frog in the water barrel is on no earlier sheet, though three beats here lean on it.
    Proposed: Ivo tells it whole in owen_comes, so it is heard before the elder says it.
+   Ruled (design session 25): yes.
 12. The old ruin-picking card that pick 4 retires is on no sheet. r_haul_old says it and names no card.
    Proposed: the build session names the old game's card.
+   Ruled (design session 25): yes.
 13. What the picks do is in no file. Six loads' worth of backs each, and 6 loads of old paper, 2 crates of clockwork, or 24 iron and silver.
    Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
 14. last_in_line (iii-5) is written for a Drift. On a run where the Seams never had one after the first chain it plays on this Drift's first evening.
    Proposed: let it. road_asked waits a visit for it. Its lines should be read once against a town of 50 and a list of three or four things.
+   Ruled (design session 25): yes. The scene writers read its lines against this town.
 15. retie_runs and iii-7's r_retie are the same 24 hand-hours.
    Proposed: the card is how r_retie is paid in this Drift. Count it once. Later Drifts need a card that can come back.
+   Ruled (design session 25): yes. The real game brings the card back each Drift.
 16. The player and William go on crack_walk whoever is picked. The format has no way to say that a place is taken.
    FORMAT: `who` may have `always`, a list of people who go as well, so that `sent:` is true of them and a scene waits for them. Until then the card's text says so; the same for the player on trade_run.
+   Ruled (design session 25): no change to the format. The card says that the player and William go, and this gap tells the build.
 17. FORMAT: two settings on one card. trade_goods exists only to hold the second and has no work of its own.
    Smallest change: `setting` may be a list. Not needed if the build draws the two cards as one.
+   Ruled (design session 25): no change to the format. The build draws the two as one card.
 18. An offer whose `when` stops holding stays on screen if it can be left, so o_watch can be left after the camp is given away.
    Proposed: its left reply is silent with pair_at=camp, and the rates read pair_at. No change to the format.
+   Ruled (design session 25): yes.
 19. The step for o_split=in reads season=drift. Changed to in during III-9's Clear, it would cost nothing.
    Proposed: III-9 gives its own rate until its next turn.
+   Ruled (design session 25): yes.
 20. A player who never goes down meets nothing of this half on visits 5 and 9 (4, 6 and 9 with no working), and three visits between the gate and the third morning.
    Proposed: the causeway's first sections and the posts go there. See for-a1a2.txt.
+   Ruled (design session 25): yes. No run may have two empty visits running once the second half is in.
 21. Stockade's work (12 hand-hours beyond the gathering), salt's 4 a cask, the still's 8 with 24 clay and 4 iron, 6 bowls a lamp-night, 24 timber for the load that goes.
    Proposed: as marked, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
 22. Who asks about pick 4, and about the teller, is in no ruling.
    Proposed: Nest for the pick, since she learns Scavenging if the player doesn't, and Lucy for the teller. nest_is=post: the card has no speaker.
+   Ruled (design session 25): yes: Nest for the pick, Lucy for the teller.
 23. What was true only while thin_still held, and what it says once the turn clears it:
    iii-6: third_short, fed_floor, fed_reading, fed_small and pushed go back to the full source; r_thin_beds, r_thin_source and thin_still_sign stop.
    iii-7: pot_short, went_cold, fourth_short, fed_sick and sick_n are unset, so no line here may lean on them. pool_fish, sick_stones, sick_lamps, sick_bed and sit_sick leave the board, done or not. o_sickbeds, o_sickfire, o_bowls, o_oil and o_hoard can't open.
    iii-7's rates that stop: r_thin_older, the six r_need_* of the sick's own thing, r_sick_hands, r_gums_slow, r_liver, r_fire_coal, r_fire_carer, r_pool_full, r_hoard_draw. People still ill on that day have no rate at all.
    Proposed: whoever is still ill is up within the days they had left, and the real game counts them.
+   Ruled (design session 25): yes.
 
 THE TRADE'S PRICE (price.py, from rates.jsonl; it asserts the math's 60, 46, 36, 864, run 5 and day 12, and the clay's first two runs)
 points a run (a root is one point), price stands, nobody refused / refused 1 2 3 4 5 times / ask
