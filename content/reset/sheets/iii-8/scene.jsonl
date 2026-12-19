@@ -15,7 +15,7 @@
 {"id": "gate_blanket", "at": "the gate, outside it", "when": "pair_at=gate", "day": "one blanket, folded, and William's bowl", "night": "the blanket round two people", "art": "as the hall's blankets"}
 {"id": "salt_pans", "at": "the yard, by the wall", "when": "pair_at=town & (seen:first_bowls | seen:bar_lifted)", "day": "two wide pans over stones, steaming", "night": "the same, with the fire low", "art": "missing: a wide salt pan"}
 {"id": "isabella_still", "at": "the yard, by the salt pans, with still_at=town; at the camp with still_at=camp", "when": "done:spirit_still", "day": "a clay pot with a pipe out of it, dripping into a jar", "night": "the same", "art": "missing: a small still"}
-{"id": "camp_ore", "at": "outside the forge", "when": "seen:ore_home", "day": "a heap of dark ore, one lump split in two", "night": "the same", "art": "as iii-1's ore heap"}
+{"id": "camp_ore", "at": "outside the forge", "when": "seen:ore_home", "day": "a heap of dark ore, and half of a split lump on top", "night": "the same", "art": "as iii-1's ore heap"}
 {"id": "name_on_rock", "at": "the lip of the crack by the hot spring; the edge of the shaft at the lift head if b35_by=elder", "when": "seen:B35", "day": "a short line of fresh scratches in the rock", "night": "the same", "art": "missing: letters scratched in rock"}
 {"id": "trade_roots", "at": "the beds, at the end", "when": "done:trade_bed", "day": "one more root bed, with a split stick at the corner", "night": "the same; warm, with fed_trade=whole & fifth_is=bed", "art": "as the root beds"}
 {"id": "second_anchor", "at": "next to the first anchor", "when": "done:anchor_2", "day": "a second cut stone, the size of the first", "night": "the same", "art": "as iii-4's anchor"}

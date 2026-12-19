@@ -123,6 +123,7 @@
 {"id": "two_beds.3", "in": "two_beds", "seq": 3, "who": "john", "when": "always", "text": "I don't need to stand up.", "from": "new"}
 {"id": "two_beds.4", "in": "two_beds", "seq": 4, "who": "joan", "when": "always", "text": "You'll want something between you and the rest of us. I'm four beds along, and I hear John turn over.", "from": "new"}
 {"id": "two_beds.5", "in": "two_beds", "seq": 5, "who": "oliver", "when": "always", "text": "I could board it off. It's a day's work for two, and {t} timber. You'd have a door.", "from": "new", "fills": {"t": "input:end_bay.timber"}}
+{"id": "two_beds.6.v2", "in": "two_beds", "seq": 6, "who": "elizabeth", "when": "lay_way=stone", "text": "Somebody else will want that timber. We can go in with everybody else, and it costs nothing.", "from": "new"}
 {"id": "two_beds.6", "in": "two_beds", "seq": 6, "who": "elizabeth", "when": "always", "text": "There's a causeway wants that timber. We can go in with everybody else, and it costs nothing.", "from": "new"}
 {"id": "two_beds.7", "in": "two_beds", "seq": 7, "who": "telling", "when": "always", "text": "She picks up her blanket to fold it. There's half a turnip under it, and some smoked meat in a cloth. She puts the blanket back down.", "from": "new"}
 {"id": "two_beds.8", "in": "two_beds", "seq": 8, "who": "john", "when": "always", "text": "Where do you want this stool?", "from": "new"}
@@ -361,7 +362,7 @@
 {"id": "goal.iii8.v13", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_teller", "text": "Say who should sit with Sorrel at first light, if anybody does.", "from": "new"}
 {"id": "goal.iii8.v14", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_margin", "text": "Say what should be done about the two clerks.", "from": "new"}
 {"id": "goal.iii8.v15", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_tune", "text": "Say whether Isabella should sing tonight.", "from": "new"}
-{"id": "goal.iii8.v16", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_mine_2", "text": "Say who should learn from the ore.", "from": "new"}
+{"id": "goal.iii8.v16", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_mine_2", "text": "Say who should learn more about mining.", "from": "new"}
 {"id": "goal.iii8.v17", "in": "goal", "seq": 1, "who": "telling", "when": "seen:owen_comes & !seen:B35 & william_is=town & !done:crack_walk", "text": "Go down to the crack in the rock by the hot spring. The elder will only trade with you.", "from": "new"}
 {"id": "goal.iii8.v22", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B35 & price_way & (road_waits | road_done)", "text": "Keep the trade going, and keep everybody fed.", "from": "new"}
 {"id": "goal.iii8.v18", "in": "goal", "seq": 1, "who": "telling", "when": "seen:B35 & price_way", "text": "Keep the trade going, and get the causeway out over the flats.", "from": "new"}
