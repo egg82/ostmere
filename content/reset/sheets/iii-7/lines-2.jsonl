@@ -96,6 +96,7 @@
 {"id": "ladle_night.9.v2", "in": "ladle_night", "seq": 9, "who": "lettice", "when": "ladle_by=lettice & !ashcap_known & ashcap_went=poison", "text": "There are pale caps in this, and they're good. It was a bit of the white one with the holes that put me to bed in the Drift. I've eaten the pale ones by themselves since then, and I was never ill.", "from": "new"}
 {"id": "ladle_night.9.v3", "in": "ladle_night", "seq": 9, "who": "lettice", "when": "ladle_by=lettice & !ashcap_known", "text": "There are pale caps in this, and they're good. I tried them on myself in the Drift, and the white ones with the holes after. I was ill for nine days with the white ones, and you all thought it was the road that did it.", "from": "new"}
 {"id": "ladle_night.9.v4", "in": "ladle_night", "seq": 9, "who": "alice", "when": "ladle_by=lettice & ashcap_known", "text": "Are those ash-caps? Does Mary know they're in there?", "from": "new"}
+{"id": "ladle_night.9.v7", "in": "ladle_night", "seq": 9, "who": "telling", "when": "ladle_by=children & hall_down", "text": "The sick have been served, and he's going by age. That takes him to the far end of the rack roof before anybody near the fire has eaten.", "from": "new"}
 {"id": "ladle_night.9.v5", "in": "ladle_night", "seq": 9, "who": "telling", "when": "ladle_by=children", "text": "The sick have been served, and he's going by age. That takes him to the far end of the hall before anybody at the hearth end has eaten.", "from": "new"}
 {"id": "ladle_night.9.v6", "in": "ladle_night", "seq": 9, "who": "alice", "when": "always", "text": "Well. You could lay a floor with these bowls, they're all so level.", "from": "new"}
 {"id": "ladle_night.10", "in": "ladle_night", "seq": 10, "who": "telling", "when": "ladle_by=edith", "text": "Edith puts salt in it.", "from": "new"}
@@ -120,7 +121,7 @@
 {"id": "ladle_night.13", "in": "ladle_night", "seq": 13, "who": "alice", "when": "ladle_by=lettice & !ashcap_known", "text": "Well. Has anybody told Mary?", "from": "new"}
 {"id": "ladle_night.13.v2", "in": "ladle_night", "seq": 13, "who": "ulric", "when": "ladle_by=children", "text": "Put some of the burnt in as well. I like it.", "from": "new"}
 {"id": "ladle_night.13.v3", "in": "ladle_night", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "ladle_night.14", "in": "ladle_night", "seq": 14, "who": "telling", "when": "ladle_by=lettice & !ashcap_known", "text": "Nobody has. Nobody gets up to do it, either.", "from": "new"}
+{"id": "ladle_night.14", "in": "ladle_night", "seq": 14, "who": "telling", "when": "ladle_by=lettice & !ashcap_known", "text": "Nobody has. She was asleep again before Lettice said it, and nobody gets up to wake her.", "from": "new"}
 {"id": "ladle_night.14.v2", "in": "ladle_night", "seq": 14, "who": "ivo", "when": "ladle_by=children", "text": "When's it me? I've been six for AGES!", "from": "new"}
 {"id": "ladle_night.14.v3", "in": "ladle_night", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "tail_cold.1", "in": "tail_cold", "seq": 1, "who": "telling", "when": "went_cold=stones", "text": "Thompson has his palm flat on the warm stones under the sick's beds. They were warm yesterday, and they aren't now.", "from": "new"}
