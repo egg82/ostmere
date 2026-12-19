@@ -117,14 +117,19 @@
    Ruled (design session 26): yes.
 39. The far table has the fever even where the sick were moved to the fire or the second house, and those cards say nobody else catches it.
    Proposed: they each had it already and told nobody. The card for sitting up says so.
+   Ruled (design session 27): yes.
 40. Elizabeth is in bed with the fever on the night, and at the pot's shelf the next morning (rack_strips).
    Proposed: she is up, with a blanket round her. The fever is light in all three, and people.jsonl has them in bed for three days at most.
+   Ruled (design session 27): yes.
 41. The path says Constance falls and not where.
    Proposed: on the steps down to the cellar, going to look for herself. No earlier line gives that cellar steps.
+   Ruled (design session 27): yes, as written.
 42. With hoard_now=draw the cellar no longer has forty sacks when Martin counts it, so his settled line isn't true.
    Proposed: "There were forty sacks before the pot started drawing on them." Marked `new`.
+   Ruled (design session 27): yes.
 43. o_toby is told on card:o_toby as a choice of who goes; the two days in bed, the hours and the lost catch are on the cards as blanks from rates.
    Proposed: r_toby_rope's nine hours stay off the card, which says the evening and the next morning's share.
+   Ruled (design session 27): yes.
 
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
