@@ -295,7 +295,7 @@
 {"id": "naming.26", "in": "naming", "seq": 26, "who": "telling", "when": "bowls_way=ladle & constance_is=town & mary_is=town", "text": "She says Grace's last, over a bowl with nothing in it, because Grace is too young for stew. Mary takes the ladle back, and fills that one for Constance.", "from": "new"}
 {"id": "naming.26.v2", "in": "naming", "seq": 26, "who": "telling", "when": "bowls_way=ladle & constance_is=town", "text": "She says Grace's last, over a bowl with nothing in it, because Grace is too young for stew. Lucy takes the ladle back, and fills that one for Constance.", "from": "new"}
 {"id": "naming.26.v3", "in": "naming", "seq": 26, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "grace_cradle.1", "in": "grace_cradle", "seq": 1, "who": "telling", "when": "always", "text": "It's a slow day. Ivo's asleep on the ground outside the place where Thomasina's lying, because he won't sleep behind a door. You step over him.", "from": "new"}
+{"id": "grace_cradle.1", "in": "grace_cradle", "seq": 1, "who": "telling", "when": "always", "text": "It's a slow day. Ivo's asleep on the ground outside the place where Thomasina sleeps, because he won't sleep behind a door. You step over him.", "from": "new"}
 {"id": "grace_cradle.2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks & john_is=town", "text": "Grace is asleep. John's next to the bed with a broken snare in his lap. He's found that he can keep the cradle going with one boot while he mends it.", "from": "new"}
 {"id": "grace_cradle.2.v2", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "cradle_kind=rocks", "text": "Grace is asleep. The cradle's next to the bed, and Catherine gives it a push each time she goes by.", "from": "new"}
 {"id": "grace_cradle.2.v3", "in": "grace_cradle", "seq": 2, "who": "telling", "when": "always", "text": "The cradle's next to the bed, with a palisade peg pushed in under one side. Grace is crying, and it doesn't move.", "from": "new"}
@@ -308,7 +308,7 @@
 {"id": "grace_cradle.4.v3", "in": "grace_cradle", "seq": 4, "who": "telling", "when": "cradle_kind=rocks & john_is=town", "text": "The snare's finished before long. He starts on another one, and the cradle doesn't stop.", "from": "new"}
 {"id": "grace_cradle.4.v4", "in": "grace_cradle", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "grace_cradle.5", "in": "grace_cradle", "seq": 5, "who": "telling", "when": "always", "text": "Grace has her face to the side that John planed smooth.", "from": "new"}
-{"id": "grace_cradle.6", "in": "grace_cradle", "seq": 6, "who": "telling", "when": "teller_by=ivo & richard_is=town & ivo_is=town", "text": "Richard was up at first light, to go out to Sorrel with Ivo. He's asleep as well, sitting against the wall.", "from": "new"}
+{"id": "grace_cradle.6", "in": "grace_cradle", "seq": 6, "who": "telling", "when": "teller_by=ivo & lying_in & cradle_kind=rocks & richard_is=town & ivo_is=town", "text": "Richard was up at first light, to go out to Sorrel with Ivo. He's asleep as well, sitting against the wall.", "from": "new"}
 {"id": "grace_cradle.6.v2", "in": "grace_cradle", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "grace_cradle.7", "in": "grace_cradle", "seq": 7, "who": "catherine", "when": "always", "text": "She's been fed, and she's dry. Sit down, if you're stopping. You're in the light.", "from": "new"}
 {"id": "grace_cradle.8", "in": "grace_cradle", "seq": 8, "who": "telling", "when": "cradle_kind=wedged & watch_by!=denis", "text": "You sit down. An hour later Denis is still rocking it, and he's changed hands twice.", "from": "new"}
@@ -330,7 +330,7 @@
 {"id": "goal_iv5_last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "season=still", "text": "Keep the lamps lit until the Still is over.", "from": "new"}
 {"id": "goal_iv5_last.v5", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep the lamps lit.", "from": "new"}
 {"id": "return_iv5_night", "in": "return", "seq": 3, "who": "telling", "when": "full_days & !night_over", "text": "Catherine's word is that Thomasina's baby is nearly here.", "from": "new"}
-{"id": "return_iv5_night.v2", "in": "return", "seq": 3, "who": "telling", "when": "full_days", "text": "Everybody's waiting for you, so that the baby can have her name.", "from": "new"}
+{"id": "return_iv5_night.v2", "in": "return", "seq": 3, "who": "telling", "when": "full_days", "text": "", "from": "new", "silent": true}
 {"id": "return_iv5_row", "in": "return", "seq": 3, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "The anchor in the chandlery is just as you left it. The wax that came loose hasn't gone back.", "from": "new"}
 {"id": "return_iv5_home", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Thomasina and Grace are at home, across the flats. You haven't been to see them since the naming.", "from": "new"}
 {"id": "return_iv5_home.v2", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "There's nothing waiting for you here. At home, there's a fire going in the yard most evenings.", "from": "new"}
