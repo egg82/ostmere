@@ -90,36 +90,52 @@ refusing costs more than asking from run 5, day 12
 
 24. The near bank's card from III-7 (bank_stones) stays up here until it's done, so a run can lay two sections in one night. want_here counts whatever it has finished.
    Proposed: keep. The sum of sections is the same either way.
+   Ruled (design session 25): yes.
 25. Iron-shod piles with the forge down: the format can't grey one value of a setting, so section takes stone's price and lays stone until the forge is up, and its card says so.
    Proposed: keep. Only o_lay greys the button.
+   Ruled (design session 25): yes.
 26. Sections wait while o_posts is on screen, or until the posts are found, because that answer can change only until the next one is laid.
    Proposed: keep. It costs a day at most.
+   Ruled (design session 25): yes.
 27. o_posts' change closes on laid_here>=3. Where only two ordinary sections were wanted and the answer was straight, it stays open until III-9's deep sections.
    Proposed: III-9 closes it when the first deep section is laid.
+   Ruled (design session 25): yes.
 28. road_end is a scene of mine that no path line asks for: the ordinary sections are done, and the road stops at the deep water. It fills the visit after O-price on the runs where everything is left.
    Proposed: keep. It says nothing the causeway's card hasn't said since the first day.
+   Ruled (design session 25): yes, short. It names one thing the player did for the road.
 29. Thirteen visits answered early, fourteen at most in the plays after twenty days away, and 23 or 24 with everything left, because Owen's third visit, the third morning and each question's day come one after another.
    Proposed: let the neglectful run be long. No two visits running have neither a scene nor a question.
+   Ruled (design session 25): yes.
 30. twelfth_sheet should play when the next deep walk is home, and the format can't see a second walk of a card that is done once.
    Proposed: the real game waits for the walk. Here it is two days after the clerks.
+   Ruled (design session 25): yes.
 31. The second hold's card is offered whenever something on the list is short and wasn't set low, with or without the fifth thing.
    Proposed: keep. Once it's built, it stays, and hold_2 can't go back to no.
+   Ruled (design session 25): yes.
 32. Given no number anywhere: Ralph's 3 ore an hour, Hugh's 12 cut stone, the pans' 15 charcoal, the hides' 4 and 2, the trade bed's 12 and 6 roots, Ulric's 6 hand-hours.
    Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 25): yes, as starting sizes.
 33. A camp never begun, or given away before its ore came home, gives no second mining lesson, and Mining's second top doesn't lift (r_mine_top reads done:camp).
    Proposed: keep for the lesson. The top should lift at III-9's opening whatever was built: the build session decides.
+   Ruled (design session 25): yes. It lifts at III-9's opening.
 34. Gate lamps are on no earlier sheet's rates, so what they burn isn't known.
    Proposed: 6 fat a night, half the camp's, worked out by nobody. Not in rates.jsonl until ruled.
+   Ruled (design session 25): yes, 6, and it goes into rates.jsonl as a starting size.
 35. Ulric's job is stakes (II-3's people.jsonl) and nothing since has changed it, so that is what he leaves for two days.
    Proposed: r_ulric_stakes. Only the second of the two settled lines is used.
+   Ruled (design session 25): yes.
 36. The furthest any walk has got (below_far) is a count the real game keeps, and its row's line is card_below_far, on card:below_far, which isn't a card.
    Proposed: the build puts it on the Book's row for the road below.
+   Ruled (design session 25): yes.
 37. A second refused run, a name given on a later run, and o_price changed to ask after runs were refused are only in the rates: trade_run is done once in the reader.
    Proposed: keep. no_notch and two_notches read name_given, so they follow whenever he gives it.
+   Ruled (design session 25): yes.
 38. The first run is named by first_run whoever goes. William is on the road by then on every run played, so he never refuses the elder in a scene.
    Proposed: keep his settled refusal for the run's card, as a greyed carrier's line.
+   Ruled (design session 25): yes, as a greyed carrier's line.
 39. o_mine_2 and r_mine_hugh lean on Hugh living in town. If the pair are moved to the camp afterwards, his stone stops and the lesson isn't paid back.
    Proposed: the card for that change says so.
+   Ruled (design session 25): yes, the card says so.
 
 OLDER RECORDS UNTRUE FROM THE SECOND HALF
 iii-4 r_claim says a second hold is 30: r_claim_2 is that. iii-5's fed_* and iii-6's fed_floor, fed_reading, fed_small and pushed are too generous once fifth_can holds (pushed_2 names one thing that gets less) and too mean once done:anchor_2, when everything on the list is whole.
