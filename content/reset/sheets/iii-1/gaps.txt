@@ -77,3 +77,9 @@
 30. card_second_baldwin and its two versions are Baldwin's quoted sentences inside new narration and new odds text, so they are marked new and can't be compared with the path word for word. The quote inside them is settled.
    Proposed: marked new, with this note.
    Ruled (design session 18): as proposed.
+31. Joan's turn in the yard starts with the answer to o_colony, and not with done:bait_first, because the lamps are lit and the woodlice come the first night.
+   Proposed: her night record reads colony_way=lit and nothing about the bait.
+   Ruled (design session 19): as proposed.
+32. edith_gate and richard_gate are flags worked out by rule from spear_with, Davy, the yard and the two people's own states, so that the people records and the lines read one thing.
+   Proposed: keep them as rules, and let nothing set them.
+   Ruled (design session 19): as proposed.
