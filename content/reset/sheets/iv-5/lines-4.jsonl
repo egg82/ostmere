@@ -318,7 +318,6 @@
 {"id": "return_iv5_home.v2", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "There's nothing waiting for you here. At home, there's a fire going in the yard most evenings.", "from": "new"}
 {"id": "return_iv5_ask", "in": "return", "seq": 3, "who": "telling", "when": "open:o_tell", "text": "You know what the page says about Sorrel, and you haven't settled whether they should.", "from": "new"}
 {"id": "return_iv5_row.v2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_row", "text": "The anchor in the chandlery has been found, and nobody's touched it. It's for you to say what's done with it.", "from": "new"}
-{"id": "return_iv5_lamp", "in": "return", "seq": 3, "who": "telling", "when": "open:o_birth_lamp", "text": "Catherine wants to know what she can have to work by: a lamp, a fire, or both.", "from": "new"}
 {"id": "return_iv5_page", "in": "return", "seq": 3, "who": "telling", "when": "open:o_keep_page", "text": "Kate asked you if she should keep the page from Sorrel. She's had no answer.", "from": "new"}
 {"id": "return_iv5_words", "in": "return", "seq": 3, "who": "telling", "when": "open:o_words", "text": "There's a question about the mornings at Sorrel's fire, and which words are used there. It's for you to say.", "from": "new"}
 {"id": "return_iv5_record", "in": "return", "seq": 3, "who": "telling", "when": "open:o_record & !o_record", "text": "Kate asked you where the page about Sorrel should go, and you haven't said.", "from": "new"}
