@@ -1,0 +1,11 @@
+{
+  "id": "iv-7",
+  "title": "From Thompson's plan to the cold road (B44 to B45)",
+  "opens": "seen:B44 & o_ledger",
+  "ends": "seen:B45",
+  "hands_per_visit": 240,
+  "hands_source": "iv-6's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "The cold: every way of keeping warm that comes out of the ground stops at the warm edge. After it, oil, and then people willing to go.",
+  "tinker": "How far apart the lamps stand, what kind they are, who sets them, and what they eat on the way.",
+  "starts_with": "The morning after the evening at the hall fire, or later where the player was away. It is the Drift, and it lasts past the end of the act. The first scenes show what came of Thompson's question, and then say that there is a road to light and who is doing it. Scenes from the stretch before may still be to come."
+}
