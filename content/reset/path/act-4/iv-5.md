@@ -123,9 +123,8 @@
     stone on it so it can't blow away. Is that what you wanted, or did you forget I'd asked?" Long-open: the player can
     ask for any of the copies at any later time (to the Hearth's last course), at the same cost, the way O-tell and
     O-letters stay open. If O-tell is unanswered, left or answered "don't tell" when the page is about to reach a Sorrel
-    who could read it, Kate asks the player once more the evening before ("Sorrel can nearly read that page now. You
-    told me to keep it from Sorrel. Do I still?" or, if the player never answered, "Sorrel can nearly read that page
-    now. I asked you whether to keep it from Sorrel, and you never said. Do I keep it?"). Path-v1's E-c says which
+    who could read it, Kate asks the player once more the evening before ("Sorrel can nearly read that
+    page now, and they haven't been told what it says. Do I keep it from them?"). Path-v1's E-c says which
     evening that is. Told no again, she keeps the page in her own box, and it can be asked for later (r4-N8). If she
     gets no answer she keeps it as well, the question stays open, and a week later she says, "I've had the page about
     Sorrel in my box since I asked you. I haven't read it to anyone, and I don't like having it. Do I keep it?" (GB34.)

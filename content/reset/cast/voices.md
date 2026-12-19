@@ -598,8 +598,8 @@ words, so I've been using Sorrel's. Do you want it kept that way?"
   that book up here and you bring all its clerks up with it."
 - IV-7, supper the night after B44 (checked): "The Chequer ran its whole great working from up there, in the cold. It
   says so in the record of the Breaking. There's more in it, and I'm not reading you the rest yet."
-- IV-5 or later, the reopen question (checked): "Sorrel can nearly read that page now. You told me to keep it from
-  Sorrel. Do I still?"
+- IV-5 or later, the reopen question (checked): "Sorrel can nearly read that page now, and they
+  haven't been told what it says. Do I keep it from them?"
 - The teller's question: "I've stopped saying it the way the record does. I say it the way Sorrel wrote it down. Is that
   all right, or is that me turning it into talk?"
 - V-5, the rule night: "An entry is a dead person's name, written down, and their household has to say yes. It takes their
