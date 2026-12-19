@@ -1,35 +1,51 @@
 1. No unit says when the pot runs short in a thin Still. II-3's pot_thin doesn't know the season.
    Proposed: the real game counts it as pot_short. The rule here stands in: short without all five kin's beds and either nets or a working at the beds.
+   Ruled (design session 24): yes.
 2. The walkers at the post: no sheet ever sets ulric_is or oliver_is to post, so only Lettice comes in (came_in).
    Proposed: Ulric is already in town on every run; his gums go sore there. III-8 sends Lettice home.
+   Ruled (design session 24): yes. Only Lettice comes in, and only she goes home.
 3. Thompson has no settled words for a list of two or more where nothing goes cold but one thing falls to its lesser need (went_cold=low).
    Proposed: A2 writes a fourth version: which thing is short, and that nothing went out.
+   Ruled (design session 24): yes: a fourth version, plain, in his way of speaking.
 4. Proposed numbers nobody gave: r_edith_meat 12, r_mary_early 6, r_martin_ladle 6, r_edith_gate 12, r_dawn_prudence 0.75, r_letters_sort 1.25, the sick's three cards and what each gives.
    Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 24): yes, as marked.
 5. The lessons: the math gives no count of dawns. Twelve, six with the book; with Prudence sixteen and eight.
    Proposed: with the book they finish inside this stretch or just after it; without it, in III-8 or III-9.
+   Ruled (design session 24): yes.
 6. Small hides a day from the near runs: r_snare_hides is null.
    Proposed: the math session sets it. Oliver and Alice need it from III-8.
+   Ruled (design session 24): two a day, proposed from the dozen or so meals a day the runs are worth in math/act-3.md III-8. Put it in r_snare_hides, worked out by nobody.
 7. A section of the near bank: math gives the stones and not the days. r_bank_crew 450 a day, r_bank_idle 225, so two days or four.
    Proposed: as marked. The sign mustn't wait for an idle bank: the second writer uses two days after o_carriers.
+   Ruled (design session 24): yes.
 8. Wire's charcoal: the path says "48 iron and its charcoal"; the math puts charcoal in the iron (2 each).
    Proposed: the answer costs 48 iron and nothing more.
+   Ruled (design session 24): yes.
 9. Mary goes down on the second day of the Still and is up on the fourth, where the path has the second and fourth evenings.
    Proposed: keep. It is what puts her up, and Ulric's question, by visit 8.
+   Ruled (design session 24): yes.
 10. Away for weeks while Mary is in bed: she is in bed until the player has seen ladle_night, so it can be longer than two days.
    Proposed: the line says no number of days. The rates of her two nights count two at most.
+   Ruled (design session 24): yes.
 11. mary_is=hurt, what older waits with her: nothing on any earlier sheet can still be unplayed except III-6's first_supper, and the turn already waits for that.
    Proposed: none needed. Daily lines of hers must read mary_is.
+   Ruled (design session 24): yes.
 12. What a caps poisoning did (ashcap_went=poison) sits badly with Lettice's settled line about nine days ill, which the town put down to the road.
    Proposed: on that run A2 writes her a version that names the cap that made her ill.
+   Ruled (design session 24): yes.
 13. With no working at all, or one at the cold post, there is no tail_cold and no Thompson here.
    Proposed: keep. near_bank comes a visit sooner instead.
+   Ruled (design session 24): yes.
 14. If all three of Davy, Nest and Baldwin are at the post, nobody is left to count but Lettice.
    Proposed: she catches herself at it.
+   Ruled (design session 24): yes.
 15. FORMAT: a thing the player can ask for on another question's card, as Martin's reason is on the bowls'. Here it is its own offer, o_martin_why, so visit 8 shows two.
    Smallest change: an offer may have `beside`, the id of the offer whose card it sits on, and isn't counted as a question.
+   Ruled (design session 24): no change to the format. It stays its own offer, and the build puts it on the bowls' card.
 16. FORMAT: a card that stays grey with a reason. The empty pool's line is on card:pool_grey, which isn't a card, as III-6's card_third_nopick is.
    Smallest change: a card may have `grey`, as an answer has.
+   Ruled (design session 24): no change to the format. The build places the line, as it does III-6's.
 
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot.

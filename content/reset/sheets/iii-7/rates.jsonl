@@ -32,7 +32,7 @@
 {"id": "r_bowls_sick", "when": "bowls_now=sick", "what": "days sooner each of the sick is up", "amount": 0.25, "source": "math/act-3.md III-7"}
 {"id": "r_bowls_well", "when": "bowls_now=sick", "what": "times the pace the far table's hoard grows at, against equal bowls", "amount": 1.33, "source": "math/act-3.md III-7: a third faster"}
 {"id": "r_pool_full", "when": "thin_still & !(fish_way=all & done:fish_all)", "what": "meals of fish in the pool this Still, in place of ii-2's 60 a Still (r_fish_back)", "amount": 45, "source": "path III-7: a quarter short"}
-{"id": "r_snare_hides", "when": "done:snare_runs", "what": "small hides a day from the near runs", "amount": null, "source": "nobody gave it: gap 6"}
+{"id": "r_snare_hides", "when": "done:snare_runs", "what": "small hides a day from the near runs", "amount": 2, "source": "nobody gave it: gap 6"}
 {"id": "r_retie", "when": "done:snare_runs & snare_way=cord", "what": "hand-hours at each Drift to tie the near runs again", "amount": -24, "source": "math/act-3.md III-7"}
 {"id": "r_rebuild_run", "when": "done:snare_runs & snare_way=cord", "what": "times a run's re-tie that it costs to build again once it has fallen", "amount": 1.25, "source": "path III-7: more than re-tying. math/act-3.md III-9's 125% for a lapsed section: proposed by the sheet writer, worked out by nobody"}
 {"id": "r_bank_crew", "when": "bank_by=crew & !done:bank_stones", "what": "stones a day carried to the near bank", "amount": 450, "source": "a section in two days, so that it stands about when the sign comes: proposed by the sheet writer, worked out by nobody"}
