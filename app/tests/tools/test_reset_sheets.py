@@ -217,6 +217,20 @@ def test_an_answer_can_be_changed_and_the_first_is_remembered() -> None:
     assert "as before: o_stay" in play(run, [])
 
 
+def test_the_answer_shown_as_standing_is_one_this_player_could_pick() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    stay = sheet["offers"][0]
+    for answers in (stay["answers"], stay["change"]["answers"]):
+        bay = next(a for a in answers if a["id"] == "bay")
+        answers.insert(0, {**bay, "id": "other", "when": "seen:B5", "card": ["btn_stay_no", "card_stay_no"]})
+    run = Run()
+    play(run, ["walk_edge"], sheets=[sheet])
+    play(run, [], sheets=[sheet])
+    play(run, [], sheets=[sheet], o_stay="room")
+    page = play(run, [], sheets=[sheet], o_stay="bay")
+    assert "Now: Move Martin out to a bay by the gap" in page
+
+
 def asked_twice() -> list[Sheet]:
     sheet = copy.deepcopy(SHEETS[0])
     sheet["offers"][0]["again"] = "days:o_stay>=2"
@@ -333,6 +347,17 @@ def test_a_later_stretch_replaces_only_the_coming_home_lines_it_writes() -> None
     later.records = {k: [] for k in later.records} | {"lines": [waiting]}
     page = play(Run(), [], away=5, sheets=[*SHEETS, later])
     assert "worked five days" in page and "The fog is in." in page and "walk round the outside" not in page
+
+
+def test_a_speaker_is_called_what_the_latest_stretch_calls_them() -> None:
+    first, later = copy.deepcopy(SHEETS[0]), copy.deepcopy(SHEETS[0])
+    later.id, later.head = "i-2", {**later.head, "opens": "always"}
+    lucy = {"person": "lucy", "when": "always", "day": None, "night": None, "job": None, "sprite": None}
+    first.records = {**first.records, "people": [{**lucy, "name": "The woman"}]}
+    later.records = {k: [] for k in later.records} | {"people": [{**lucy, "name": "Lucy"}]}
+    assert 'The woman: "' in play(Run(), ["walk_edge"], sheets=[first])
+    page = play(Run(), ["walk_edge"], sheets=[first, later])
+    assert 'Lucy: "' in page and "The woman" not in page
 
 
 def test_a_later_stretch_takes_over_the_goal() -> None:

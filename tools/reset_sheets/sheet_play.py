@@ -252,8 +252,10 @@ class Table(Page):
             self.page.append(f"\nCan still be changed, as before: {', '.join(same)}")
 
     def standing(self, offer: Record) -> list[Record]:
-        """The answer that holds now, if one of the offer's own gives exactly what is so."""
-        for a in [*change_of(offer)["answers"], *offer["answers"]]:
+        """The answer that holds now, if one gives exactly what is so: one this player could pick, before one they couldn't."""
+        barred = {a["id"] for a in offer["answers"] if not holds(a.get("when", "always"), self.run)}
+        both = [*change_of(offer)["answers"], *offer["answers"]]
+        for a in sorted(both, key=lambda a: a["id"] in barred):
             now = {k: v for k, v in a["sets"].items() if k != offer["id"] and v is not True}
             if now and all(self.run.value("state", k) == v for k, v in now.items()):
                 return [a]
