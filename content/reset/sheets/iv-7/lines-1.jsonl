@@ -114,3 +114,59 @@
 {"id": "nag_road_none", "in": "nag", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_row_unpick_lamp", "in": "card:o_row", "seq": 90, "who": "telling", "when": "seen:cairn_supper", "text": "TODO card_row_unpick_lamp", "from": "new"}
 {"id": "card_row_unpick_none", "in": "card:o_row", "seq": 90, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "seventh_cairn.1", "in": "seventh_cairn", "seq": 1, "who": "telling", "when": "always", "text": "TODO seventh_cairn.1", "from": "new"}
+{"id": "eighth_cairn.1", "in": "eighth_cairn", "seq": 1, "who": "telling", "when": "always", "text": "TODO eighth_cairn.1", "from": "new"}
+{"id": "setters_asked.1", "in": "setters_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_asked.1", "from": "new"}
+{"id": "last_lamp.1", "in": "last_lamp", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_lamp.1", "from": "new"}
+{"id": "one_short.1", "in": "one_short", "seq": 1, "who": "telling", "when": "always", "text": "TODO one_short.1", "from": "new"}
+{"id": "floor_supper.1", "in": "floor_supper", "seq": 1, "who": "telling", "when": "far_lamps=dark", "text": "TODO floor_supper.1", "from": "new"}
+{"id": "floor_supper.1b", "in": "floor_supper", "seq": 1, "who": "telling", "when": "always", "text": "TODO floor_supper.1b", "from": "new", "sets": {"floor_plenty": true}}
+{"id": "B45.1", "in": "B45", "seq": 1, "who": "telling", "when": "always", "text": "TODO B45.1", "from": "new"}
+{"id": "B45.led", "in": "B45", "seq": 2, "who": "telling", "when": "led_by=player", "text": "TODO B45.led", "from": "new", "sets": {"lost_is": "florence", "florence_is": "dead", "far_by": "player", "last_lamp_is": "waiting", "went_alone": true}}
+{"id": "B45.player", "in": "B45", "seq": 2, "who": "telling", "when": "far_now=player", "text": "TODO B45.player", "from": "new", "sets": {"lost_is": "florence", "florence_is": "dead", "far_by": "player", "last_lamp_is": "seated", "went_alone": true}}
+{"id": "B45.giles", "in": "B45", "seq": 2, "who": "telling", "when": "far_now=giles", "text": "TODO B45.giles", "from": "new", "sets": {"lost_is": "giles", "giles_is": "dead", "far_by": "giles", "last_lamp_is": "seated"}}
+{"id": "B45.sybil", "in": "B45", "seq": 2, "who": "telling", "when": "far_now=sybil", "text": "TODO B45.sybil", "from": "new", "sets": {"lost_is": "sybil", "sybil_is": "dead", "far_by": "sybil", "last_lamp_is": "seated"}}
+{"id": "B45.keeper", "in": "B45", "seq": 2, "who": "telling", "when": "far_now=keeper", "text": "TODO B45.keeper", "from": "new", "sets": {"lost_is": "florence", "florence_is": "dead", "far_by": "keeper", "last_lamp_is": "seated", "went_alone": true}}
+{"id": "B45.none", "in": "B45", "seq": 2, "who": "telling", "when": "far_now=none", "text": "TODO B45.none", "from": "new", "sets": {"lost_is": "florence", "florence_is": "dead", "far_by": "none", "last_lamp_is": "seated", "went_alone": true}}
+{"id": "B45.florence", "in": "B45", "seq": 2, "who": "telling", "when": "always", "text": "TODO B45.florence", "from": "new", "sets": {"lost_is": "florence", "florence_is": "dead", "far_by": "florence", "last_lamp_is": "seated"}}
+{"id": "B45.why_sybil", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=sybil", "text": "TODO B45.why_sybil", "from": "new"}
+{"id": "B45.why_john", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=john", "text": "TODO B45.why_john", "from": "new"}
+{"id": "B45.why_giles", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=giles", "text": "TODO B45.why_giles", "from": "new"}
+{"id": "B45.why_anne", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=anne", "text": "TODO B45.why_anne", "from": "new"}
+{"id": "B45.why_richard", "in": "B45", "seq": 3, "who": "telling", "when": "says_why=richard", "text": "TODO B45.why_richard", "from": "new"}
+{"id": "B45.why_none", "in": "B45", "seq": 3, "when": "always", "silent": true}
+{"id": "card_floor_told", "in": "card:o_floor", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_floor_told", "from": "new"}
+{"id": "btn_floor_count", "in": "card:o_floor", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_floor_count", "from": "new"}
+{"id": "card_floor_count", "in": "card:o_floor", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_floor_count", "from": "new"}
+{"id": "floor_count.1", "in": "o_floor=count", "seq": 1, "who": "telling", "when": "always", "text": "TODO floor_count.1", "from": "new"}
+{"id": "btn_floor_overrule", "in": "card:o_floor", "seq": 4, "who": "telling", "when": "always", "text": "TODO btn_floor_overrule", "from": "new"}
+{"id": "card_floor_overrule", "in": "card:o_floor", "seq": 5, "who": "telling", "when": "always", "text": "TODO card_floor_overrule", "from": "new"}
+{"id": "floor_overrule.1", "in": "o_floor=overrule", "seq": 1, "who": "telling", "when": "always", "text": "TODO floor_overrule.1", "from": "new"}
+{"id": "floor_left.1", "in": "o_floor=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO floor_left.1", "from": "new"}
+{"id": "card_setters_told", "in": "card:o_setters", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_setters_told", "from": "new"}
+{"id": "btn_setters_yes", "in": "card:o_setters", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_setters_yes", "from": "new"}
+{"id": "card_setters_yes", "in": "card:o_setters", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_setters_yes", "from": "new"}
+{"id": "setters_yes.1", "in": "o_setters=yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_yes.1", "from": "new"}
+{"id": "btn_setters_no", "in": "card:o_setters", "seq": 4, "who": "telling", "when": "always", "text": "TODO btn_setters_no", "from": "new"}
+{"id": "card_setters_no", "in": "card:o_setters", "seq": 5, "who": "telling", "when": "always", "text": "TODO card_setters_no", "from": "new"}
+{"id": "setters_no.1", "in": "o_setters=no", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_no.1", "from": "new"}
+{"id": "setters_left.1", "in": "o_setters=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_left.1", "from": "new"}
+{"id": "setters_to_yes.1", "in": "o_setters>yes", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_to_yes.1", "from": "new"}
+{"id": "setters_to_no.1", "in": "o_setters>no", "seq": 1, "who": "telling", "when": "always", "text": "TODO setters_to_no.1", "from": "new"}
+{"id": "card_road_3", "in": "card:road_3", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_road_3", "from": "new"}
+{"id": "card_road_3_waiting", "in": "card:road_3", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_road_3_waiting", "from": "new"}
+{"id": "card_far_florence", "in": "card:road_3", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_far_florence", "from": "new"}
+{"id": "card_far_giles", "in": "card:road_3", "seq": 4, "who": "telling", "when": "giles_is=town & laid_up!=giles & frost_down!=giles & giles_at!=gate & second_hurt!=giles", "text": "TODO card_far_giles", "from": "new"}
+{"id": "card_far_giles_grey", "in": "card:road_3", "seq": 4, "who": "telling", "when": "always", "text": "TODO card_far_giles_grey", "from": "new"}
+{"id": "card_far_sybil", "in": "card:road_3", "seq": 5, "who": "telling", "when": "sybil_is=town & frost_down!=sybil", "text": "TODO card_far_sybil", "from": "new"}
+{"id": "card_far_sybil_grey", "in": "card:road_3", "seq": 5, "who": "telling", "when": "always", "text": "TODO card_far_sybil_grey", "from": "new"}
+{"id": "card_far_keeper", "in": "card:road_3", "seq": 6, "who": "telling", "when": "keepers_way=work & (edge_is!=on & keepers_lost<6 | edge_is=on & keepers_lost<4)", "text": "TODO card_far_keeper", "from": "new"}
+{"id": "card_far_keeper_grey", "in": "card:road_3", "seq": 6, "who": "telling", "when": "always", "text": "TODO card_far_keeper_grey", "from": "new"}
+{"id": "card_far_player", "in": "card:road_3", "seq": 7, "who": "telling", "when": "on_road & led_by!=player", "text": "TODO card_far_player", "from": "new"}
+{"id": "card_far_player_grey", "in": "card:road_3", "seq": 7, "who": "telling", "when": "always", "text": "TODO card_far_player_grey", "from": "new"}
+{"id": "card_far_none", "in": "card:road_3", "seq": 8, "who": "telling", "when": "always", "text": "TODO card_far_none", "from": "new"}
+{"id": "card_far_john", "in": "card:road_3", "seq": 9, "who": "telling", "when": "always", "text": "TODO card_far_john", "from": "new"}
+{"id": "card_far_davy", "in": "card:road_3", "seq": 10, "who": "telling", "when": "always", "text": "TODO card_far_davy", "from": "new"}
+{"id": "card_far_anne", "in": "card:road_3", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_far_anne", "from": "new"}
+{"id": "card_far_taken", "in": "card:road_3", "seq": 12, "who": "telling", "when": "taken_is", "text": "TODO card_far_taken", "from": "new"}
+{"id": "card_far_taken_silent", "in": "card:road_3", "seq": 12, "when": "always", "silent": true}
