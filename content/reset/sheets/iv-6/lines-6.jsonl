@@ -61,7 +61,7 @@
 {"id": "asking_game.9", "in": "asking_game", "seq": 9, "who": "ivo", "when": "always", "text": "THE WOOD! AND CARRYING ME!", "from": "new"}
 {"id": "asking_game.10.v2", "in": "asking_game", "seq": 10, "who": "telling", "when": "plays_as=no", "text": "Maud looks at Toby. He has to think about it.", "from": "new"}
 {"id": "asking_game.10.v3", "in": "asking_game", "seq": 10, "who": "telling", "when": "plays_as=left", "text": "Maud's still looking at the cloud.", "from": "new"}
-{"id": "asking_game.10", "in": "asking_game", "seq": 10, "who": "telling", "when": "always", "text": "Maud goes past you to the hall with three sticks under one arm, and Ivo on her back.", "from": "new"}
+{"id": "asking_game.10", "in": "asking_game", "seq": 10, "who": "telling", "when": "always", "text": "Maud goes past you to the fire with three sticks under one arm, and Ivo on her back.", "from": "new"}
 {"id": "names_down.1.v2", "in": "names_down", "seq": 1, "who": "telling", "when": "anne_is=town & robert_is=town", "text": "The bedesman's on the end of the bench at Anne's table, with a cup in their hands. Robert's moved up to make room.", "from": "new"}
 {"id": "names_down.1.v3", "in": "names_down", "seq": 1, "who": "telling", "when": "anne_is=town", "text": "The bedesman's on the end of the bench at Anne's table, with a cup in their hands.", "from": "new"}
 {"id": "names_down.1.v4", "in": "names_down", "seq": 1, "who": "telling", "when": "edward_is=town", "text": "The bedesman's on the end of the bench at Joan's table, with a cup in their hands. Edward's moved up to make room.", "from": "new"}
