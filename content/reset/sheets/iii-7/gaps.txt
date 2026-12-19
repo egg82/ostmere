@@ -49,30 +49,43 @@
 
 17. Constance is up four days after martin_says, which falls in III-8 and can fall in the Drift.
    Proposed: constance_up stays here, with one line that names no season. III-8 reads constance_is and doesn't wait for it.
+   Ruled (design session 24): yes.
 18. Toby's question left: the next visit has the question still up and no scene, because nothing else can happen while he is out there.
    Proposed: keep. It is one visit, and the one after brings two scenes.
+   Ruled (design session 24): yes.
 19. Letting Francisca say the number is a question of its own, o_let, before o_heard. rulings-0 has only o_heard.
    Proposed: keep. After no or left the player never hears it, o_heard never opens, and the count check costs its evening.
+   Ruled (design session 24): yes.
 20. hoard_now=draw eats the same six sacks that margin_spent is about, over a week.
    Proposed: III-9 reads margin_spent | hoard_now=draw as no margin left to find. Told to her after two days of drawing, 206 meals are left of 288.
+   Ruled (design session 24): yes.
 21. The path has five or six pale stones when Sorrel asks who puts them there. At this pace it is three or four.
    Proposed: the line says pale_n, the real count. There are five or so by B34.
+   Ruled (design session 24): yes.
 22. Which time Giles is wrong.
    Proposed: torn_snares: he reads the tracks as a lame animal and everybody agrees. At the far table he is right.
+   Ruled (design session 24): yes.
 23. The hall's two silent acts have no visit to themselves: the story fills every one. They go beside another scene, and are skipped if there is no room before the torn snares (stone_way=stone, mostly).
    Proposed: keep. Where the_seat or maud_bed was skipped, the days-between writer shows it by where people sit and sleep.
+   Ruled (design session 24): yes.
 24. Settled, Constance: 'Two nights ago the far end ate second.' The table forms two or three nights after the children's first pot, more after an absence.
    Proposed: A2 makes the number a blank filled with the real count.
+   Ruled (design session 24): yes.
 25. Numbers nobody gave: the six days of Ralph's course, r_ralph_night 1, r_pale_page 0.1, r_toby_rope -9, r_constance_bed -12, the 206.
    Proposed: as marked in each source, worked out by nobody.
+   Ruled (design session 24): yes, as marked.
 26. Ralph's course ends about five days after o_oil, so usually in III-8. Then the oil goes to the children, as left does.
    Proposed: keep; its one line names no season.
+   Ruled (design session 24): yes.
 27. No sheet has a state for Ursula, Catherine, Lucy, Toby, Maud or Helen, so none of them can be unable to go. Edward can: the rope is then grey.
    Proposed: keep.
+   Ruled (design session 24): yes.
 28. Visit 4 has three scenes (first_dawn, spoon_down and III-6's well_dug), visit 3 with the Still first, and visit 6 on the late road with III-6's winifred_up.
    Proposed: keep: each third one is left over from III-6 and short. Holding a scene back makes the stretch a visit longer.
+   Ruled (design session 24): yes.
 29. FORMAT: a short scene that plays only on a visit with nothing else, as the silent acts were ruled. maud_bed and the_seat say it with long conditions.
    Smallest change: a beat may have `"spare": true`, and waits while any other scene is ready.
+   Ruled (design session 24): no change to the format. The long conditions stay, and the build reads them as they are.
 
 OLDER RECORDS UNTRUE FROM HERE
 in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
