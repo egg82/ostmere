@@ -148,7 +148,7 @@
 {"id": "birth_night.6.v2", "in": "birth_night", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "birth_night.7", "in": "birth_night", "seq": 7, "who": "catherine", "when": "john_is=town", "text": "Nothing yet. Sit down there and change your boots over.", "from": "new"}
 {"id": "birth_night.7.v2", "in": "birth_night", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "birth_night.8", "in": "birth_night", "seq": 8, "who": "telling", "when": "always", "text": "The kettle boils. There's still no water to put in it after that.", "from": "new"}
+{"id": "birth_night.8", "in": "birth_night", "seq": 8, "who": "telling", "when": "always", "text": "The kettle boils, and Lucy pours it out. There's no more water to fill it with, and no Toby.", "from": "new"}
 {"id": "birth_night.9", "in": "birth_night", "seq": 9, "who": "catherine", "when": "always", "text": "Maud, go and find Toby. If he's put that bucket down on the ground, wash it.", "from": "new"}
 {"id": "birth_night.10", "in": "birth_night", "seq": 10, "who": "telling", "when": "always", "text": "Maud comes back with the bucket in both arms, and Toby comes in after her.", "from": "new"}
 {"id": "birth_night.11", "in": "birth_night", "seq": 11, "who": "toby", "when": "always", "text": "I only stopped to see if you could see the gate. You can't.", "from": "new"}
@@ -157,7 +157,7 @@
 {"id": "birth_night.13.v2", "in": "birth_night", "seq": 13, "who": "lucy", "when": "always", "text": "I've just been to look at him. He's all right.", "from": "new"}
 {"id": "birth_night.14", "in": "birth_night", "seq": 14, "who": "catherine", "when": "always", "text": "Now, Thomasina. Take hold of Lucy's hand, and don't be polite about it.", "from": "new"}
 {"id": "birth_night.15", "in": "birth_night", "seq": 15, "who": "telling", "when": "birth_was=hard", "text": "Then the baby's there, in Catherine's hands, and there's no sound from her.", "from": "new"}
-{"id": "birth_night.15.v2", "in": "birth_night", "seq": 15, "who": "telling", "when": "always", "text": "Lucy says afterwards that she couldn't feel her fingers until breakfast.", "from": "new"}
+{"id": "birth_night.15.v2", "in": "birth_night", "seq": 15, "who": "telling", "when": "always", "text": "Thomasina takes hold of it. Nobody else says anything for a long while.", "from": "new"}
 {"id": "birth_night.16", "in": "birth_night", "seq": 16, "who": "telling", "when": "birth_was=hard", "text": "Catherine rubs her back with a cloth, and turns her over, and goes on rubbing. The kettle boils over, and nobody moves it.", "from": "new"}
 {"id": "birth_night.16.v2", "in": "birth_night", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "birth_night.17", "in": "birth_night", "seq": 17, "who": "telling", "when": "birth_was=hard", "text": "Then she cries. Once she's started, she doesn't stop.", "from": "new"}
@@ -239,7 +239,7 @@
 {"id": "naming.7.v3", "in": "naming", "seq": 7, "who": "telling", "when": "always", "text": "Everybody says it after her.", "from": "new"}
 {"id": "naming.8", "in": "naming", "seq": 8, "who": "telling", "when": "john_is=town & elizabeth_is=town", "text": "She gives the baby to John first. He holds her out in front of him in both hands, until Elizabeth moves his elbows in.", "from": "new"}
 {"id": "naming.8.v2", "in": "naming", "seq": 8, "who": "telling", "when": "john_is=town", "text": "She gives the baby to John first. He holds her out in front of him in both hands, until Catherine moves his elbows in.", "from": "new"}
-{"id": "naming.8.v3", "in": "naming", "seq": 8, "who": "telling", "when": "john_is=hurt", "text": "John can't get up, so she's carried in to him first. He holds her lying down, with her head under his chin.", "from": "new"}
+{"id": "naming.8.v3", "in": "naming", "seq": 8, "who": "telling", "when": "john_is=hurt", "text": "John can't get up, so the baby's carried in to his bed first, and people crowd in after her. He holds her lying down, with her head under his chin.", "from": "new"}
 {"id": "naming.8.v4", "in": "naming", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "naming.9", "in": "naming", "seq": 9, "who": "john", "when": "(john_is=town | john_is=hurt)", "text": "Grace was our mother's name.", "from": "path"}
 {"id": "naming.9.v2", "in": "naming", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
