@@ -166,3 +166,13 @@ SCENES, THE SECOND PART (warm_edge to setters_asked, and road_3's card; lines-4 
    Ruled (design session 41): yes.
 44. The hours in a stone keeper's chest (card_far_keeper) have no number here. Proposed: the blank reads the keeper's own card; the example says ten, worked out by nobody.
    Ruled (design session 41): yes.
+
+SCENES, THE THIRD PART (last_lamp, B45, one_short; lines-6 and lines-7).
+45. Davy and Anne don't go past the lamps, and both can be sent. Proposed, and done: they stay behind at the last lit lamp, and B45 says so wherever somebody else is there to walk.
+46. Last_lamp at home. Proposed, and done: Denis slept up there the night before and tells it when he gets in, so the party has been waiting a day. He is in the beat's `who` now, and in one_short's.
+47. How long the party waits for Florence the next day. The player wakes after thirty-six hours, about when the party gets home, so they can't wait until dark. Proposed, and done: "for as long as Lucy would let them", with no hours.
+48. Anne's line about the broken rule ("I said nobody goes past a lamp alone, and I said it to her face...") is settled in cast/voices.md and in no path file, so it's marked new. It plays on the morning after, only where went_alone.
+49. Florence left off the party and gone alone: how she got up to the last lit lamp isn't told. Proposed: nobody saw her come, and her name on the board is all they have.
+50. Andrew's word comes with William, or with Denis where William isn't in town, and then to Ralph, Anne or Lucy. It touches v-5, where the same word comes to Sybil if she's alive.
+51. No sheet ever puts Watson in town, so his page comes over without him, and Maud is there only with lamps_called=maud. Proposed: yes.
+52. A player who was on the road gets clamp_again (Nicholas, shouting, pleased) on the visit after one_short. Proposed: the build holds it for a day or two, or drops it where road_over. Not changed here.

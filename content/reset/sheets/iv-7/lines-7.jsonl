@@ -11,7 +11,8 @@
 {"id": "journal_iv7_lost_sybil", "in": "journal", "seq": 7009, "who": "journal", "when": "seen:one_short & lost_is=sybil", "text": "Sybil put the last lamp up, and she hasn't come back. She's out at the last cairn.", "from": "new"}
 {"id": "journal_iv7_lost_florence", "in": "journal", "seq": 7009, "who": "journal", "when": "seen:one_short & lost_is=florence", "text": "Florence put the last lamp up, and she hasn't come back. She's out at the last cairn.", "from": "new"}
 {"id": "journal_iv7_lost_none", "in": "journal", "seq": 7009, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "journal_iv7_andrew", "in": "journal", "seq": 7010, "who": "journal", "when": "seen:one_short & lost_is=sybil", "text": "Sybil had a son. He's called Andrew, and William has found him. I never knew to ask her.", "from": "new"}
+{"id": "journal_iv7_andrew", "in": "journal", "seq": 7010, "who": "journal", "when": "seen:one_short & lost_is=sybil", "text": "Sybil had a son. He's called Andrew, and William has found him. I didn't know she had one.", "from": "new"}
 {"id": "journal_iv7_andrewb", "in": "journal", "seq": 7010, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "scr_cold_open", "in": "screen", "seq": 6101, "who": "telling", "when": "cold_open", "text": "The map goes further now. It shows the cold, as far as the last of the old cairns.", "from": "new"}
+{"id": "scr_cold_openb", "in": "screen", "seq": 6101, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "built_road_3", "in": "built:road_3", "seq": 1, "who": "telling", "when": "always", "text": "The last housings are up at the last lit lamp.", "from": "new"}
