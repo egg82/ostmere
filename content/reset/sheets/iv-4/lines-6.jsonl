@@ -33,7 +33,7 @@
 {"id": "lens_lifted.7c", "in": "lens_lifted", "seq": 9, "who": "telling", "when": "always", "text": "You say they'll go on sitting there, and that the last of them will be gone by the end of a season.", "from": "new"}
 {"id": "lens_lifted.8b", "in": "lens_lifted", "seq": 10, "who": "vincent", "when": "lens_cool", "text": "You can take the blankets down now. Hold that one up to the lamp. It's clear right to the edge, and so are all the rest. Whoever ground these did fine work!", "from": "new"}
 {"id": "lens_lifted.8c", "in": "lens_lifted", "seq": 10, "who": "denis", "when": "lens_bare", "text": "There's no glass to pack. I'll bring the cart round.", "from": "new"}
-{"id": "lens_lifted.8", "in": "lens_lifted", "seq": 10, "who": "denis", "when": "always", "text": "I'll go through them and pack up the ones that are still whole. There's plenty of straw.", "from": "new"}
+{"id": "lens_lifted.8", "in": "lens_lifted", "seq": 10, "who": "denis", "when": "always", "text": "I'll go through the lenses and pack up the ones that are still whole. There's plenty of straw.", "from": "new"}
 {"id": "lens_lifted.9c", "in": "lens_lifted", "seq": 11, "who": "telling", "when": "!lens_cool & !lens_bare & lenses>=16", "text": "You go home at dark on the cart, with the stone and the one crate.", "from": "new"}
 {"id": "lens_lifted.9b", "in": "lens_lifted", "seq": 11, "who": "telling", "when": "lens_bare", "text": "You go home at dark on the cart, with the stone.", "from": "new"}
 {"id": "lens_lifted.9", "in": "lens_lifted", "seq": 11, "who": "telling", "when": "always", "text": "You go home at dark on the cart, with the stone in between the crates.", "from": "new"}
