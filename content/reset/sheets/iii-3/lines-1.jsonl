@@ -192,7 +192,8 @@
 {"id": "o_lewis.mine", "in": "o_lewis=mine", "seq": 1, "who": "lewis", "when": "always", "text": "All right. It's all the same iron. Get those picks up here tonight, though. There isn't one down there with a point on it.", "from": "new"}
 {"id": "o_lewis.left", "in": "o_lewis=left", "seq": 1, "who": "lewis", "when": "always", "text": "That's a quarter more iron, and I did it on half an anvil. Think what I'd do with a whole one.", "from": "path"}
 {"id": "o_lewis.to_anvil", "in": "o_lewis>anvil", "seq": 1, "who": "lewis", "when": "done:second_anvil", "text": "Has anybody been using it? I'll have it ringing again by dinner.", "from": "new"}
-{"id": "o_lewis.to_anvil.v2", "in": "o_lewis>anvil", "seq": 1, "who": "lewis", "when": "always", "text": "A whole one? Tell Martin to move his bench along.", "from": "new"}
+{"id": "o_lewis.to_anvil.v2", "in": "o_lewis>anvil", "seq": 1, "who": "lewis", "when": "o_lewis=left", "text": "A whole one? Tell Martin to move his bench along.", "from": "new"}
+{"id": "o_lewis.to_anvil.v3", "in": "o_lewis>anvil", "seq": 1, "who": "lewis", "when": "always", "text": "Good. Tell Martin to move his bench along.", "from": "new"}
 {"id": "o_lewis.to_mine", "in": "o_lewis>mine", "seq": 1, "who": "lewis", "when": "done:second_anvil", "text": "If you like. Nobody's to crack nuts on that anvil while I'm down there.", "from": "new"}
 {"id": "o_lewis.to_mine.v2", "in": "o_lewis>mine", "seq": 1, "who": "lewis", "when": "always", "text": "If you like. He can have his bench to himself again.", "from": "new"}
 {"id": "card_smith_told", "in": "card:o_smith", "seq": 0, "who": "martin", "when": "always", "text": "The hook you made has had a full bucket on it ever since. There's more to learn, and there's time to teach one person.", "from": "new"}
