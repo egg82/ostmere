@@ -143,7 +143,7 @@
 {"id": "crunch.2", "in": "crunch", "seq": 2, "who": "edward", "when": "always", "text": "Hear that crunch? That's my own teeth doing that.", "from": "path"}
 {"id": "crunch.3", "in": "crunch", "seq": 3, "who": "alice", "when": "greens_way=neither", "text": "That's Mary's green barley. Eat the rest of it.", "from": "new"}
 {"id": "crunch.3.v2", "in": "crunch", "seq": 3, "who": "alice", "when": "always", "text": "That's the cress. Eat the rest of it.", "from": "new"}
-{"id": "crunch.4", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=shelf", "text": "And then take this hot stone down to the cold shelf. The salamander's had yesterday's.", "from": "new"}
+{"id": "crunch.4", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=shelf", "text": "And then take this hot stone down to the cold shelf. The salamander's had the one it came with.", "from": "new"}
 {"id": "crunch.4.v2", "in": "crunch", "seq": 4, "who": "alice", "when": "newt_is=gone & (o_newt=back | o_newt=keep)", "text": "And then go and fetch Ivo in. He's at the lift head again, calling down to that salamander.", "from": "new"}
 {"id": "crunch.4.v3", "in": "crunch", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "nest_roof.1.v3", "in": "nest_roof", "seq": 1, "who": "telling", "when": "season=clear", "text": "Nest has come in off the road. She holds one hand out flat, and tips it.", "from": "new"}
@@ -202,7 +202,7 @@
 {"id": "o_greens.to_table.5.v2", "in": "o_greens>table", "seq": 5, "who": "telling", "when": "seen:greens_day", "text": "She picks up her bowl and carries it to the far end.", "from": "new"}
 {"id": "o_greens.to_table.5.v3", "in": "o_greens>table", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "btn_newt_keep", "in": "card:btn_newt_keep", "seq": 1, "who": "telling", "when": "always", "text": "Put it on the cold shelf", "from": "new"}
-{"id": "card_newt_keep", "in": "card:card_newt_keep", "seq": 1, "who": "telling", "when": "always", "text": "It sleeps next to the meat, and none of the meat spoils while the ash is falling. It needs a hot stone every day, which takes {c} charcoal. You can send it back down later.", "from": "new", "fills": {"c": {"from": "r_newt_shelf", "example": "12"}}}
+{"id": "card_newt_keep", "in": "card:card_newt_keep", "seq": 1, "who": "telling", "when": "always", "text": "It sleeps next to the meat, and none of the meat spoils whenever ash is falling. It needs a hot stone every day, which takes {c} charcoal. You can send it back down later.", "from": "new", "fills": {"c": {"from": "r_newt_shelf", "example": "12"}}}
 {"id": "btn_newt_back", "in": "card:btn_newt_back", "seq": 1, "who": "telling", "when": "always", "text": "Send it back down", "from": "new"}
 {"id": "card_newt_back", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "davy_is=town & deep_down!=davy", "text": "Davy lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
 {"id": "card_newt_back.v2", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "always", "text": "Somebody lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}

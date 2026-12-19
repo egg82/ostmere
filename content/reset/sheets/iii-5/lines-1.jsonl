@@ -186,7 +186,7 @@
 {"id": "card_melt_leave.2", "in": "card:card_melt_leave", "seq": 1, "who": "telling", "when": "always", "text": "Nobody goes. Nobody hunted the herd last time, so there are {d} deer. About {k} would come next Clear.", "from": "new", "fills": {"d": {"from": "the deer on the grass now", "example": "twelve"}, "k": {"from": "the deer the next Clear would bring", "example": "twenty-four"}}}
 {"id": "card_melt_grey", "in": "card:card_melt_grey", "seq": 1, "who": "telling", "when": "always", "text": "It takes three people, and there aren't three who can go just now.", "from": "new"}
 {"id": "card_melt_told", "in": "card:o_melt", "seq": 1, "who": "telling", "when": "always", "text": "You'll see what came of this the next time there's a Clear.", "from": "new"}
-{"id": "card_melt_holds", "in": "card:o_melt", "seq": 2, "who": "telling", "when": "always", "text": "They'll stay on the grass until the Clear ends, so this can be settled on any day before that.", "from": "new"}
+{"id": "card_melt_holds", "in": "card:o_melt", "seq": 2, "who": "telling", "when": "always", "text": "The deer will stay on the long grass until the Clear ends, so this can be settled on any day before that.", "from": "new"}
 {"id": "o_melt.hunt", "in": "o_melt=hunt", "seq": 1, "who": "edith", "when": "edith_is=town", "text": "Good. I'll get the ropes down. They go up by the back legs, in the shade, and nobody cuts one for three days.", "from": "new"}
 {"id": "o_melt.hunt.2", "in": "o_melt=hunt", "seq": 1, "who": "john", "when": "john_is=town", "text": "Keep the wind in your faces, and watch the old doe.", "from": "new"}
 {"id": "o_melt.hunt.3", "in": "o_melt=hunt", "seq": 1, "who": "telling", "when": "always", "text": "Somebody goes to find the ropes, to hang the deer by.", "from": "new"}

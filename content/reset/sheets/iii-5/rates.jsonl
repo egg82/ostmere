@@ -45,10 +45,10 @@
 {"id": "r_forge_down", "when": "forge_is=cracked", "what": "iron the forge makes", "amount": 0, "source": "path III-5: no iron until it is rebuilt"}
 {"id": "r_martin_bed", "when": "martin_is=hurt & martin_arm", "what": "hand-hours a day lost with Martin off his feet", "amount": -12, "source": "path III-5: two days. Twelve is one person's day, proposed by the sheet writer, worked out by nobody"}
 {"id": "r_martin_hammer", "when": "martin_no_hammer & martin_is=town", "what": "smiths at the forge: Lewis strikes in Martin's place", "amount": -1, "source": "path III-5 (Q29, Q51): about two weeks"}
-{"id": "r_lewis_from", "when": "martin_no_hammer & lewis_at=mine", "what": "miners fewer below, with Lewis up at the forge in Martin's place", "amount": -1, "source": "path III-5"}
-{"id": "r_lewis_half", "when": "martin_no_hammer & lewis_at=half", "what": "half days fewer below, with Lewis at the forge all day", "amount": -1, "source": "path III-5"}
+{"id": "r_lewis_from", "when": "martin_no_hammer & lewis_at=mine & !(lewis_is=hollowed & taken_way=deep)", "what": "miners fewer below, with Lewis up at the forge in Martin's place", "amount": -1, "source": "path III-5"}
+{"id": "r_lewis_half", "when": "martin_no_hammer & lewis_at=half & !(lewis_is=hollowed & taken_way=deep)", "what": "half days fewer below, with Lewis at the forge all day", "amount": -1, "source": "path III-5"}
 {"id": "r_humphrey_in", "when": "martin_no_hammer", "what": "people fewer at the post, with Humphrey on the bellows", "amount": -1, "source": "path III-5"}
-{"id": "r_martin_slow", "when": "martin_rest=sat & martin_no_hammer", "what": "share of Lewis's work that Martin, up too soon, still gets wrong or redone", "amount": 0.1, "source": "proposed by the sheet writer, worked out by nobody"}
+{"id": "r_martin_slow", "when": "martin_rest=sat & martin_no_hammer & !(lewis_is=hollowed & taken_way=deep)", "what": "share of Lewis's work that Martin, up too soon, still gets wrong or redone", "amount": 0.1, "source": "proposed by the sheet writer, worked out by nobody"}
 {"id": "r_forge_deep", "when": "forge_is=rebuilt & forge_kind=deep", "what": "times the iron made in an hour at the forge", "amount": 1.25, "source": "path III-5: deeper and hotter. 1.25 is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_forge_wide", "when": "forge_is=rebuilt & forge_kind=wide", "what": "pieces of work the forge can have in the fire at once", "amount": 2, "source": "path III-5 gives no kinds. Two is proposed by the sheet writer, worked out by nobody"}
 {"id": "r_elk_poles", "when": "elk_way & elk_went!=driven & season=clear & marian_is=post", "what": "long poles a day the post cuts", "amount": 0, "source": "path III-5"}
