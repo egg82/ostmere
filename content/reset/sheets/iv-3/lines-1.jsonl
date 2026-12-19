@@ -201,8 +201,7 @@
 {"id": "card_fountain_unpick", "in": "card:o_fountain.unpick", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_fountain_unpick {days}", "from": "new", "fills": {"days": {"from": "days at the share that is set, with the crossing", "example": "five"}}}
 {"id": "btn_fountain_turn", "in": "card:o_fountain.break", "seq": 3, "who": "telling", "when": "always", "text": "TODO btn_fountain_turn", "from": "new"}
 {"id": "card_fountain_turn", "in": "card:o_fountain.break", "seq": 4, "who": "telling", "when": "always", "text": "TODO card_fountain_turn", "from": "new"}
-{"id": "grey_ward_roof", "in": "card:o_fountain.unpick", "seq": 3, "who": "telling", "when": "always", "text": "TODO grey_ward_roof", "from": "new"}
-{"id": "grey_ward_food", "in": "card:o_fountain.unpick", "seq": 4, "who": "telling", "when": "always", "text": "TODO grey_ward_food", "from": "new"}
+{"id": "grey_ward_food", "in": "card:o_fountain.unpick", "seq": 3, "who": "telling", "when": "always", "text": "TODO grey_ward_food", "from": "new"}
 {"id": "grey_ward_clerk", "in": "card:o_fountain.break", "seq": 5, "who": "telling", "when": "always", "text": "TODO grey_ward_clerk", "from": "new"}
 {"id": "o_fountain.break", "in": "o_fountain=break", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_fountain.break", "from": "new"}
 {"id": "o_fountain.unpick", "in": "o_fountain=unpick", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_fountain.unpick", "from": "new"}
@@ -268,7 +267,7 @@
 {"id": "card_lift_short_days", "in": "card:lift_short", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_lift_short_days {days}", "from": "new", "fills": {"days": {"from": "days left at the share that is set, with the crossing", "example": "three"}}}
 {"id": "card_lift_long_hand", "in": "card:lift_long", "seq": 4, "who": "telling", "when": "lawrence_is=basin", "text": "TODO card_lift_long_hand {fingers}", "from": "new", "fills": {"fingers": {"from": "fingers it costs him at the share that is set", "example": "two"}}, "silent": true}
 {"id": "card_lift_short_hand", "in": "card:lift_short", "seq": 4, "who": "telling", "when": "lawrence_is=basin", "text": "TODO card_lift_short_hand {fingers}", "from": "new", "fills": {"fingers": {"from": "fingers it costs him at the share that is set", "example": "one"}}, "silent": true}
-{"id": "nag_ward", "in": "nag", "seq": 9302, "who": "telling", "when": "seen:stone_found & !o_fountain & visited:stone_found>=7", "text": "TODO nag_ward", "from": "new", "silent": true}
+{"id": "nag_ward", "in": "nag", "seq": 9302, "who": "telling", "when": "seen:stone_found & open:o_fountain & visited:o_fountain>=7", "text": "TODO nag_ward", "from": "new", "silent": true}
 {"id": "nag_stone_waits", "in": "nag", "seq": 9303, "who": "telling", "when": "ward_way=unpick & ward_is=shut & !at_watch & visited:o_fountain>=7", "text": "TODO nag_stone_waits", "from": "new", "silent": true}
 {"id": "nag_no_name", "in": "nag", "seq": 9304, "who": "telling", "when": "nameless & names_found<1 & seen:which_way & visited:which_way>=7", "text": "TODO nag_no_name", "from": "new", "silent": true}
 {"id": "return_iv3_unpick", "in": "return", "seq": 3, "who": "telling", "when": "ward_way=unpick & ward_is=shut", "text": "TODO return_iv3_unpick", "from": "new"}
