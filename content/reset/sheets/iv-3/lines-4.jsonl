@@ -10,7 +10,7 @@
 {"id": "mark_line.6.4", "in": "mark_line", "seq": 6, "who": "telling", "when": "always", "text": "The cat gets down off the ewer and comes over. It looks at the heron for some time. Then it lies down on the end of your coat, where that's trailing in the basin.", "from": "new"}
 {"id": "mark_line.7", "in": "mark_line", "seq": 7, "who": "denis", "when": "always", "text": "Do you want me to move it?", "from": "new"}
 {"id": "mark_line.8", "in": "mark_line", "seq": 8, "who": "telling", "when": "always", "text": "You say no.", "from": "new"}
-{"id": "mark_square.1", "in": "mark_square", "seq": 1, "who": "telling", "when": "always", "text": "Everybody goes indoors at dusk over here. It's a standing order. Tonight you've stayed out by yourself, because the second lot of lines is only half loose.", "from": "new"}
+{"id": "mark_square.1", "in": "mark_square", "seq": 1, "who": "telling", "when": "always", "text": "Everybody goes indoors at dusk over here. It's a standing order. Tonight you've stayed out by yourself, because you wanted to get to the end of the second lot of lines.", "from": "new"}
 {"id": "mark_square.2", "in": "mark_square", "seq": 2, "who": "telling", "when": "always", "text": "The steam's lying across the far corner of the square. A piece of it comes away from the rest, and it's taller than you are. It's one of the Unpaid.", "from": "new"}
 {"id": "mark_square.3", "in": "mark_square", "seq": 3, "who": "telling", "when": "touch_seen", "text": "It turns towards you, and you feel the heat on your face from right across the square. Then it turns away again, as it did the last time.", "from": "new"}
 {"id": "mark_square.3.2", "in": "mark_square", "seq": 3, "who": "telling", "when": "always", "text": "It turns towards you, and you feel the heat on your face from right across the square. Then it turns away.", "from": "new"}
@@ -38,14 +38,14 @@
 {"id": "mark_clerk.14", "in": "mark_clerk", "seq": 14, "who": "nest", "when": "nest_from", "text": "Those have gone white. They'll come back if he's indoors tonight. They won't if he isn't.", "from": "path"}
 {"id": "mark_clerk.14.2", "in": "mark_clerk", "seq": 14, "who": "denis", "when": "always", "text": "These two are white. He'll get the feeling back if he's in by dark. If he's out here all night, he'll lose them.", "from": "new"}
 {"id": "mark_clerk.15", "in": "mark_clerk", "seq": 15, "who": "telling", "when": "always", "text": "You take your hands off the stone. He stops, with the pen up. After a while he lets Denis lead him as far as the gatehouse doorway. He stands there out of the frost, with the pen ready.", "from": "new"}
-{"id": "mark_office.1", "in": "mark_office", "seq": 1, "who": "telling", "when": "always", "text": "This afternoon nobody in the water office is writing. Every pen's been put down beside its paper. The clerks are sitting with their hands flat on the desks.", "from": "new"}
+{"id": "mark_office.1", "in": "mark_office", "seq": 1, "who": "telling", "when": "always", "text": "This afternoon nobody in the water office is writing. Every pen's been put down beside its paper. Most of the clerks are sitting with their hands flat on the desks.", "from": "new"}
 {"id": "mark_office.2", "in": "mark_office", "seq": 2, "who": "denis", "when": "always", "text": "Are they all right?", "from": "new"}
 {"id": "mark_office.3", "in": "mark_office", "seq": 3, "who": "nest", "when": "nest_from", "text": "They're sitting up. I can't tell you any more than that from here.", "from": "new"}
 {"id": "mark_office.3.2", "in": "mark_office", "seq": 3, "who": "telling", "when": "always", "text": "You say they're sitting up, and that's all you can tell from here.", "from": "new"}
 {"id": "mark_office.4", "in": "mark_office", "seq": 4, "who": "telling", "when": "always", "text": "One of them's squaring a pile of paper. It's square already.", "from": "new"}
 {"id": "mark_office.5", "in": "mark_office", "seq": 5, "who": "telling", "when": "o_clerk_out=write & nest_from", "text": "Nest has nailed two boards up to windward of the man at the basin. They keep the wind off him. They can't do anything for his hand, because he still needs it bare to write.", "from": "new"}
 {"id": "mark_office.5.2", "in": "mark_office", "seq": 5, "who": "telling", "when": "o_clerk_out=write", "text": "Denis has nailed two boards up to windward of the man at the basin. They keep the wind off him. They can't do anything for his hand, because he still needs it bare to write.", "from": "new"}
-{"id": "mark_office.5.3", "in": "mark_office", "seq": 5, "who": "nest", "when": "nest_from", "text": "Did you get the other one home all right? The one who came out?", "from": "new"}
+{"id": "mark_office.5.3", "in": "mark_office", "seq": 5, "who": "nest", "when": "nest_from", "text": "Did you get him home all right? The one who came out?", "from": "new"}
 {"id": "mark_office.5.4", "in": "mark_office", "seq": 5, "who": "telling", "when": "always", "text": "You ask Denis how he got on with the one who came out, when he walked him home.", "from": "new"}
 {"id": "mark_office.6", "in": "mark_office", "seq": 6, "who": "nest", "when": "o_clerk_out=write & nest_from", "text": "I'd sooner he had a roof. That's the best I can do out here.", "from": "new"}
 {"id": "mark_office.6.2", "in": "mark_office", "seq": 6, "who": "denis", "when": "o_clerk_out=write", "text": "It's only two boards. But his paper's stopped blowing about.", "from": "new"}
@@ -73,17 +73,17 @@
 {"id": "mark_names.9.2", "in": "mark_names", "seq": 9, "who": "telling", "when": "always", "text": "You say it is, but the stone still hasn't moved.", "from": "new"}
 {"id": "mark_stone.1", "in": "mark_stone", "seq": 1, "who": "telling", "when": "always", "text": "You and Denis get your arms round the heron and lift. It comes up out of the basin in one piece.", "from": "new"}
 {"id": "mark_stone.2", "in": "mark_stone", "seq": 2, "who": "denis", "when": "always", "text": "Down on your side first. Not on my foot.", "from": "new"}
-{"id": "mark_stone.3", "in": "mark_stone", "seq": 3, "who": "telling", "when": "always", "text": "You lay it on its side in the frost. On the underneath, where it's been standing on it, somebody has cut a small cat, asleep.", "from": "new"}
+{"id": "mark_stone.3", "in": "mark_stone", "seq": 3, "who": "telling", "when": "always", "text": "You lay it on its side in the frost. On the underneath, somebody has cut a small cat, asleep.", "from": "new"}
 {"id": "mark_stone.4", "in": "mark_stone", "seq": 4, "who": "kate", "when": "always", "text": "Who did that? Nobody could ever have seen it!", "from": "new"}
 {"id": "mark_stone.5", "in": "mark_stone", "seq": 5, "who": "telling", "when": "always", "text": "The real cat comes and looks at it. Then it goes back to your coat.", "from": "new"}
 {"id": "mark_stone.6", "in": "mark_stone", "seq": 6, "who": "nest", "when": "nest_from", "text": "There's water coming up where it stood.", "from": "new"}
 {"id": "mark_stone.6.2", "in": "mark_stone", "seq": 6, "who": "denis", "when": "always", "text": "Look, there's water coming up where it stood.", "from": "new"}
 {"id": "mark_stone.7", "in": "mark_stone", "seq": 7, "who": "telling", "when": "always", "text": "It fills the basin to the rim. Then the old spout in the side begins to run, under a skin of ice.", "from": "new"}
-{"id": "mark_stone.8", "in": "mark_stone", "seq": 8, "who": "telling", "when": "water_way=well & done:gate_well", "text": "Denis goes and stands in front of the spout. He looks at it for some time.", "from": "new"}
+{"id": "mark_stone.8", "in": "mark_stone", "seq": 8, "who": "telling", "when": "water_way=well & done:gate_well", "text": "Denis goes and stands in front of the spout with his hands in his sleeves.", "from": "new"}
 {"id": "mark_stone.8.2", "in": "mark_stone", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "mark_stone.9", "in": "mark_stone", "seq": 9, "who": "denis", "when": "water_way=well & done:gate_well", "text": "I dug eleven feet down in that yard so the watch could have water. Nobody told me there was a stone bird out here that gives it away.", "from": "path"}
-{"id": "mark_stone.9.2", "in": "mark_stone", "seq": 9, "who": "denis", "when": "water_way=casks", "text": "That's the last of the water casks, then. I'll have the whole cart for other things from today.", "from": "new"}
-{"id": "mark_stone.9.3", "in": "mark_stone", "seq": 9, "who": "denis", "when": "always", "text": "That's the gatehouse's water, then. It's no distance to carry it.", "from": "new"}
+{"id": "mark_stone.9.2", "in": "mark_stone", "seq": 9, "who": "denis", "when": "water_way=casks", "text": "That's the last of the water casks. I'll have the whole cart for other things from today.", "from": "new"}
+{"id": "mark_stone.9.3", "in": "mark_stone", "seq": 9, "who": "denis", "when": "always", "text": "The gatehouse can have its water from here. It's no distance to carry it.", "from": "new"}
 {"id": "mark_stone.10", "in": "mark_stone", "seq": 10, "who": "telling", "when": "o_clerk_out=write", "text": "Lawrence has gone back to the water office, with his hand bound up. You can see the coat he was given, at the end desk among all the robes.", "from": "new"}
 {"id": "mark_stone.10.2", "in": "mark_stone", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "mark_stone.11", "in": "mark_stone", "seq": 11, "who": "telling", "when": "always", "text": "You go back across to the gatehouse. The iron door at the back of it is standing open.", "from": "new"}
@@ -114,7 +114,7 @@
 {"id": "hand_looked.2.2", "in": "hand_looked", "seq": 2, "who": "telling", "when": "lawrence_hand=gone", "text": "None of the fingers will bend.", "from": "new"}
 {"id": "hand_looked.2.3", "in": "hand_looked", "seq": 2, "who": "telling", "when": "always", "text": "The skin's black on {f} of the fingers, as far as the second joint.", "from": "new", "fills": {"f": {"from": "lawrence_hand, the fingers lost to the nights outside", "example": "two"}}}
 {"id": "hand_looked.3", "in": "hand_looked", "seq": 3, "who": "catherine", "when": "always", "text": "How long was he out? After dark as well? Who was with him?", "from": "path"}
-{"id": "hand_looked.4", "in": "hand_looked", "seq": 4, "who": "telling", "when": "always", "text": "You tell her he was out every night that you worked on the stone, until it was finished. You say that you were with him.", "from": "new"}
+{"id": "hand_looked.4", "in": "hand_looked", "seq": 4, "who": "telling", "when": "always", "text": "You tell her he was out every night that you worked on the stone, until it was finished. You say you were with him in the daytime. Nobody was with him at night.", "from": "new"}
 {"id": "hand_looked.5", "in": "hand_looked", "seq": 5, "who": "denis", "when": "nest_from", "text": "He had Nest's coat on. And there were boards up.", "from": "new"}
 {"id": "hand_looked.5.2", "in": "hand_looked", "seq": 5, "who": "denis", "when": "always", "text": "He had my coat on. And there were boards up.", "from": "new"}
 {"id": "hand_looked.6", "in": "hand_looked", "seq": 6, "who": "telling", "when": "always", "text": "Catherine nods. She washes the hand, and dries it, and puts on a clean bandage. Lawrence holds it out for her until she's done.", "from": "new"}
@@ -137,7 +137,7 @@
 {"id": "sheets_read.2", "in": "sheets_read", "seq": 2, "who": "telling", "when": "always", "text": "Every name gets read out, slowly, and the desk it belongs to. The bedesman folds a finger down for each, and starts again at the thumb when they're all used up.", "from": "new"}
 {"id": "sheets_read.3", "in": "sheets_read", "seq": 3, "who": "bedesman", "when": "always", "text": "Which of them did the writing?", "from": "new"}
 {"id": "sheets_read.4", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names & lawrence_is=home", "text": "The last one. That's him over there, on the end of the bench.", "from": "new"}
-{"id": "sheets_read.4.2", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names & lawrence_is=desk", "text": "The last one. He's at the end desk, over there.", "from": "new"}
+{"id": "sheets_read.4.2", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names & lawrence_is=desk", "text": "The last one. He's still at his desk, over the flats. It's the end one.", "from": "new"}
 {"id": "sheets_read.4.3", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names", "text": "The last one. He had the end desk.", "from": "new"}
 {"id": "sheets_read.4.4", "in": "sheets_read", "seq": 4, "who": "kate", "when": "always", "text": "I don't know. He never got as far as his own name.", "from": "new"}
 {"id": "sheets_read.5", "in": "sheets_read", "seq": 5, "who": "bedesman", "when": "seen:mark_names", "text": "Then I should have started with him.", "from": "path"}
@@ -159,8 +159,8 @@
 {"id": "kettle_toby.2", "in": "kettle_toby", "seq": 2, "who": "maud", "when": "always", "text": "That one's called Oliver. She's big, and she won't come when you call her.", "from": "new"}
 {"id": "kettle_toby.3", "in": "kettle_toby", "seq": 3, "who": "telling", "when": "always", "text": "He picks the kettle up again, and goes out to fill it.", "from": "new"}
 {"id": "kettle_toby.4", "in": "kettle_toby", "seq": 4, "who": "maud", "when": "always", "text": "I've thought of a name for him as well.", "from": "new"}
-{"id": "kettle_toby.5", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "lawrence_named", "text": "You aren't allowed. He's got one. Who's allowed to say what it is?", "from": "new"}
-{"id": "kettle_toby.5.2", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "always", "text": "You aren't allowed. Who is allowed to name him?", "from": "new"}
+{"id": "kettle_toby.5", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "lawrence_named", "text": "You can't. He's got one. Who knows what it is?", "from": "new"}
+{"id": "kettle_toby.5.2", "in": "kettle_toby", "seq": 5, "who": "toby", "when": "always", "text": "You can't do that. Who's supposed to name him?", "from": "new"}
 {"id": "kettle_toby.6", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "lawrence_named", "text": "He's asking you. You send him to Kate, who's coming by with her arms full of paper.", "from": "new"}
 {"id": "kettle_toby.6.2", "in": "kettle_toby", "seq": 6, "who": "telling", "when": "always", "text": "He's asking you. You tell him the man had a name already, before he came here. It'll be in Kate's papers somewhere.", "from": "new"}
 {"id": "kettle_toby.7", "in": "kettle_toby", "seq": 7, "who": "kate", "when": "lawrence_named", "text": "It's Lawrence Betson. I found it. But I haven't tried it on him yet.", "from": "new"}
@@ -169,12 +169,9 @@
 {"id": "kettle_toby.8.2", "in": "kettle_toby", "seq": 8, "who": "telling", "when": "always", "text": "Kate's coming by with her arms full of paper, so he goes and tells her.", "from": "new"}
 {"id": "kettle_toby.9", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "lawrence_named", "text": "Nobody's going to change it, Toby.", "from": "new"}
 {"id": "kettle_toby.9.2", "in": "kettle_toby", "seq": 9, "who": "kate", "when": "always", "text": "Am I? It'll take me a whole day!", "from": "new"}
-{"id": "kettle_toby.10", "in": "kettle_toby", "seq": 10, "who": "toby", "when": "!lawrence_named", "text": "You're allowed a day.", "from": "new"}
-{"id": "kettle_toby.10.2", "in": "kettle_toby", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "kettle_named.1", "in": "kettle_named", "seq": 1, "who": "telling", "when": "always", "text": "The kettle's just been filled again. He's hanging it on its hook, with his back to everybody. Kate comes up with ink all over her wrist, and stops behind him.", "from": "new"}
 {"id": "kettle_named.2", "in": "kettle_named", "seq": 2, "who": "kate", "when": "always", "text": "Lawrence?", "from": "new"}
 {"id": "kettle_named.3", "in": "kettle_named", "seq": 3, "who": "telling", "when": "always", "text": "He turns round, and looks up.", "from": "new"}
 {"id": "kettle_named.4", "in": "kettle_named", "seq": 4, "who": "lawrence", "when": "always", "text": "Noted.", "from": "path"}
 {"id": "kettle_named.5", "in": "kettle_named", "seq": 5, "who": "toby", "when": "always", "text": "Is that the right one?", "from": "new"}
 {"id": "kettle_named.6", "in": "kettle_named", "seq": 6, "who": "kate", "when": "always", "text": "It's the right one.", "from": "new"}
-{"id": "kettle_named.7", "in": "kettle_named", "seq": 7, "who": "telling", "when": "always", "text": "Toby goes to tell Maud.", "from": "new"}
