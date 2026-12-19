@@ -170,8 +170,10 @@
 {"id": "thomasina_asks.3", "in": "thomasina_asks", "seq": 3, "who": "maud", "when": "always", "text": "That cat's called Constance now, because she watches every bowl and she doesn't think there'll be enough.", "from": "path"}
 {"id": "thomasina_asks.4", "in": "thomasina_asks", "seq": 4, "who": "toby", "when": "always", "text": "I said Constance first. Maud just said it again, louder.", "from": "new"}
 {"id": "thomasina_asks.5", "in": "thomasina_asks", "seq": 5, "who": "maud", "when": "always", "text": "You said she looked like Constance. That isn't naming her.", "from": "new"}
-{"id": "thomasina_asks.6", "in": "thomasina_asks", "seq": 6, "who": "ivo", "when": "always", "text": "She's got something in her mouth! It's a mouse! No, it's a sock!", "from": "new"}
-{"id": "thomasina_asks.7", "in": "thomasina_asks", "seq": 7, "who": "catherine", "when": "always", "text": "Whose sock is it? Ivo, go and find out. Toby, you're nine, so why are you shouting?", "from": "new"}
+{"id": "thomasina_asks.6", "in": "thomasina_asks", "seq": 6, "who": "ivo", "when": "ivo_is=town", "text": "She's got something in her mouth! It's a mouse! No, it's a sock!", "from": "new"}
+{"id": "thomasina_asks.6.v2", "in": "thomasina_asks", "seq": 6, "who": "maud", "when": "always", "text": "She's got something in her mouth! It's a sock!", "from": "new"}
+{"id": "thomasina_asks.7", "in": "thomasina_asks", "seq": 7, "who": "catherine", "when": "ivo_is=town", "text": "Whose sock is it? Ivo, go and find out. Toby, you're nine, so why are you shouting?", "from": "new"}
+{"id": "thomasina_asks.7.v2", "in": "thomasina_asks", "seq": 7, "who": "catherine", "when": "always", "text": "Whose sock is it? Toby, go and find out. And you're nine, so why are you shouting?", "from": "new"}
 {"id": "thomasina_asks.8", "in": "thomasina_asks", "seq": 8, "who": "thomasina", "when": "thomasina_is=town", "text": "Thank you, Catherine. We don't mind the noise. We'd like to know when the baby will come, please.", "from": "new"}
 {"id": "thomasina_asks.8.v2", "in": "thomasina_asks", "seq": 8, "who": "catherine", "when": "always", "text": "Would you take that cat off those blankets? Do you know how long they took me to boil? They're for Thomasina's baby.", "from": "new"}
 {"id": "thomasina_asks.9", "in": "thomasina_asks", "seq": 9, "who": "catherine", "when": "thomasina_is=town", "text": "Soon. Which side did you sleep on last night? Are your feet swelling?", "from": "new"}
@@ -207,7 +209,7 @@
 {"id": "poles_cut.6.v2", "in": "poles_cut", "seq": 6, "who": "john", "when": "john_is=town", "text": "Iron would. The smiths could put it round new ones.", "from": "new"}
 {"id": "poles_cut.6.v3", "in": "poles_cut", "seq": 6, "who": "lucy", "when": "always", "text": "Iron would. The smiths could put it round new ones.", "from": "new"}
 {"id": "register.1", "in": "register", "seq": 1, "who": "telling", "when": "at_watch", "text": "Watson has a table of his own now, inside the gatehouse door, where he can see who comes in. The register's open on it.", "from": "new"}
-{"id": "register.1.v2", "in": "register", "seq": 1, "who": "telling", "when": "always", "text": "Watson's register has come over on the evening cart, wrapped in a blanket. There's a note in it for Lucy.", "from": "new"}
+{"id": "register.1.v2", "in": "register", "seq": 1, "who": "telling", "when": "always", "text": "Watson's register has come over on the cart, wrapped in a blanket. There's a note in it for Lucy.", "from": "new"}
 {"id": "register.2", "in": "register", "seq": 2, "who": "watson", "when": "at_watch", "text": "It would be usual to begin with whoever is nearest. Would you sign there, please?", "from": "new"}
 {"id": "register.2.v2", "in": "register", "seq": 2, "who": "lucy", "when": "always", "text": "He's put all our names in, and he'd be obliged if everybody signed next to their own. He writes a clear hand, I'll say that.", "from": "new"}
 {"id": "register.3", "in": "register", "seq": 3, "who": "telling", "when": "at_watch", "text": "You sign. Denis signs under you.", "from": "new"}
@@ -234,6 +236,6 @@
 {"id": "register.8.v3", "in": "register", "seq": 8, "who": "telling", "when": "keepers_way=work", "text": "Somebody says they work all of them.", "from": "new", "silent": true}
 {"id": "register.9", "in": "register", "seq": 9, "who": "denis", "when": "at_watch & keepers_way=work", "text": "All of them.", "from": "new"}
 {"id": "register.9.v2", "in": "register", "seq": 9, "who": "denis", "when": "at_watch", "text": "She'll be pleased.", "from": "new"}
-{"id": "register.9.v3", "in": "register", "seq": 9, "who": "telling", "when": "ulric_is=town", "text": "Lucy wraps the book up again for the morning cart, and Ulric holds the string for her.", "from": "new"}
-{"id": "register.9.v4", "in": "register", "seq": 9, "who": "telling", "when": "always", "text": "Lucy wraps the book up again for the morning cart.", "from": "new"}
+{"id": "register.9.v3", "in": "register", "seq": 9, "who": "telling", "when": "ulric_is=town", "text": "Lucy wraps the book up again for the next cart, and Ulric holds the string for her.", "from": "new"}
+{"id": "register.9.v4", "in": "register", "seq": 9, "who": "telling", "when": "always", "text": "Lucy wraps the book up again for the next cart.", "from": "new"}
 {"id": "keepers_morning.2", "in": "keepers_morning", "seq": 2, "who": "telling", "when": "keepers_way=work & player_is=town & sorrel_is=town", "text": "", "from": "new", "sets": {"round_sorrel": true}, "silent": true}

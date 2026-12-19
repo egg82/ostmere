@@ -93,7 +93,7 @@
 {"id": "watch_ask.5.v2", "in": "watch_ask", "seq": 5, "who": "telling", "when": "davy_free", "text": "Davy's standing next to the board with his blanket rolled up under his arm.", "from": "new", "silent": true}
 {"id": "watch_ask.6", "in": "watch_ask", "seq": 6, "who": "davy", "when": "davy_free & at_watch", "text": "If somebody did have to sleep here, which bed would they have?", "from": "new"}
 {"id": "watch_ask.6.v2", "in": "watch_ask", "seq": 6, "who": "lucy", "when": "davy_free", "text": "Are you going somewhere, Davy?", "from": "new", "silent": true}
-{"id": "watch_ask.7", "in": "watch_ask", "seq": 7, "who": "denis", "when": "davy_free & at_watch", "text": "That one by the ladder. There's a draught.", "from": "new"}
+{"id": "watch_ask.7", "in": "watch_ask", "seq": 7, "who": "denis", "when": "davy_free & at_watch", "text": "That one by the window. There's a draught.", "from": "new"}
 {"id": "watch_ask.7.v2", "in": "watch_ask", "seq": 7, "who": "davy", "when": "davy_free", "text": "No! I'm just carrying it.", "from": "new", "silent": true}
 {"id": "watch_ask.8", "in": "watch_ask", "seq": 8, "who": "davy", "when": "davy_free & at_watch", "text": "I don't mind a draught!", "from": "new"}
 {"id": "watch_ask.8.v2", "in": "watch_ask", "seq": 8, "who": "lucy", "when": "davy_free", "text": "He's been just carrying it since breakfast.", "from": "new", "silent": true}
@@ -181,7 +181,8 @@
 {"id": "last_sat.19", "in": "last_sat", "seq": 17, "who": "telling", "when": "always", "text": "Ambrose dies in the night, some time before it gets light.", "from": "new"}
 {"id": "last_sat.20", "in": "last_sat", "seq": 18, "who": "telling", "when": "always", "text": "Sorrel gets up and puts some wood on the fire.", "from": "new"}
 {"id": "last_sat.2", "in": "last_sat", "seq": 19, "who": "telling", "when": "teller_by=ambrose & bridget_is=town", "text": "At first light it's Bridget who goes over and sits down with Sorrel.", "from": "new", "sets": {"his_place": true, "teller_by": "bridget"}}
-{"id": "last_sat.3", "in": "last_sat", "seq": 19, "who": "telling", "when": "teller_by=ambrose", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}, "silent": true}
+{"id": "last_sat.3", "in": "last_sat", "seq": 19, "who": "telling", "when": "teller_by=ambrose & francisca_is=town", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}}
+{"id": "last_sat.3.v2", "in": "last_sat", "seq": 19, "who": "telling", "when": "teller_by=ambrose", "text": "Nobody goes over to Sorrel's fire at first light. Ambrose's place there is empty.", "from": "new", "sets": {"his_place": true, "teller_by": null}, "silent": true}
 {"id": "last_town.1", "in": "last_town", "seq": 1, "who": "telling", "when": "hall_down", "text": "It's late. There's a gap in the blankets round Ambrose's bed, and somebody's turned the lamp down behind them.", "from": "new"}
 {"id": "last_town.1.v2", "in": "last_town", "seq": 1, "who": "telling", "when": "always", "text": "It's late. The door to Ambrose's end of the hall has been left open a little, and somebody's turned the lamp down behind it.", "from": "new"}
 {"id": "last_town.4", "in": "last_town", "seq": 2, "who": "telling", "when": "o_sit_up=left", "text": "Sorrel's in there as well, in the seat he gave them.", "from": "new"}
@@ -201,7 +202,8 @@
 {"id": "last_town.11", "in": "last_town", "seq": 9, "who": "ulric", "when": "o_sit_up=left & ulric_is=town & !hall_down", "text": "He heard the door and asked if it was you. It wasn't, and I told him it was.", "from": "path", "silent": true}
 {"id": "last_town.12", "in": "last_town", "seq": 10, "who": "telling", "when": "always", "text": "The fire's low. Lucy gets up and sees to it.", "from": "new"}
 {"id": "last_town.2", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose & bridget_is=town", "text": "At first light it's Bridget who goes over and sits down with Sorrel.", "from": "new", "sets": {"his_place": true, "teller_by": "bridget"}}
-{"id": "last_town.3", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}, "silent": true}
+{"id": "last_town.3", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose & francisca_is=town", "text": "At first light it's Francisca who tells Sorrel where they are.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}}
+{"id": "last_town.3.v2", "in": "last_town", "seq": 11, "who": "telling", "when": "teller_by=ambrose", "text": "Nobody goes over to Sorrel's fire at first light. Ambrose's place there is empty.", "from": "new", "sets": {"his_place": true, "teller_by": null}, "silent": true}
 {"id": "last_cart.1", "in": "last_cart", "seq": 1, "who": "telling", "when": "always", "text": "The first cart of the day has stopped a little way off from the gate. The carter walks the rest of the way.", "from": "new"}
 {"id": "last_cart.4", "in": "last_cart", "seq": 2, "who": "telling", "when": "ulric_is=town & oliver_is=town", "text": "He says Ambrose died in the night. He was asleep, and Ulric and Oliver were with him.", "from": "new"}
 {"id": "last_cart.4.v2", "in": "last_cart", "seq": 2, "who": "telling", "when": "ulric_is=town", "text": "He says Ambrose died in the night. He was asleep, and Ulric was with him.", "from": "new"}
@@ -216,7 +218,8 @@
 {"id": "last_cart.8", "in": "last_cart", "seq": 6, "who": "denis", "when": "davy_is=town", "text": "The fire's lit, if you want to sit down.", "from": "new"}
 {"id": "last_cart.8.v2", "in": "last_cart", "seq": 6, "who": "telling", "when": "always", "text": "When Denis has finished, he comes and sits down next to you.", "from": "new"}
 {"id": "last_cart.2", "in": "last_cart", "seq": 7, "who": "telling", "when": "teller_by=ambrose & bridget_is=town", "text": "The carter says it was Bridget who went over and sat down with Sorrel this morning.", "from": "new", "sets": {"his_place": true, "teller_by": "bridget"}}
-{"id": "last_cart.3", "in": "last_cart", "seq": 7, "who": "telling", "when": "teller_by=ambrose", "text": "The carter says it was Francisca who told Sorrel where they were this morning.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}, "silent": true}
+{"id": "last_cart.3", "in": "last_cart", "seq": 7, "who": "telling", "when": "teller_by=ambrose & francisca_is=town", "text": "The carter says it was Francisca who told Sorrel where they were this morning.", "from": "new", "sets": {"his_place": true, "teller_by": "francisca"}}
+{"id": "last_cart.3.v2", "in": "last_cart", "seq": 7, "who": "telling", "when": "teller_by=ambrose", "text": "The carter says nobody went over to Sorrel's fire this morning. Ambrose's place there was empty.", "from": "new", "sets": {"his_place": true, "teller_by": null}, "silent": true}
 {"id": "ambrose_burning.1", "in": "ambrose_burning", "seq": 1, "who": "telling", "when": "always", "text": "Everybody's come out to the ring tonight. Ambrose is lying on the wood in both his coats, with his stick next to him.", "from": "new"}
 {"id": "ambrose_burning.2", "in": "ambrose_burning", "seq": 2, "who": "bedesman", "when": "wood_lean & bedesman_is=town", "text": "We've sat with him a night longer than we should have. There wasn't enough wood.", "from": "new"}
 {"id": "ambrose_burning.2.v2", "in": "ambrose_burning", "seq": 2, "who": "lucy", "when": "wood_lean", "text": "We've sat with him a night longer than we should have. There wasn't enough wood.", "from": "new", "silent": true}

@@ -86,6 +86,7 @@ The card has every room's marks and every answer side by side. It never strikes 
    Ruled (design session 34): yes.
 20. Where the keepers work and who keeps the watch touch. Proposed: keepers_at=watch puts them beside whoever keeps it, and one person from town goes home; watch_by=keepers is the watch itself, and takes two of the six whatever the card says.
    Ruled (design session 34): yes. The crew card says it when the watch is picked with watch_by=keepers.
+   Ruled again (design session 37): the two are counted in keepers_out. While watch_by=keepers the crew card can't go under 2, and answering keepers with fewer out brings it to 2. Forge heat and chest stones read keepers_out alone. r_keeper_hands leaves the two out, because the watch is what they do.
 21. The crew card opens with none at work (keepers_out 0), so nothing is taken from the forge or the player's share until the player sets it. Proposed: yes.
    Ruled (design session 34): yes.
 22. All three places are cold, so every keeper at work wants a chest stone: 5 in a hundred of the player's share each, or none of it with Ember. Its hours are nobody's number: 24 proposed, twice the crossing.
@@ -152,6 +153,14 @@ FROM THE SCENES, third part (the lens office, the hearth, B42, the scrap). Propo
    Ruled (design session 36): yes.
 50. lens_home could play before lens_breaks on one visit, with the crates home before the break. Its `when` now waits for lens_breaks or lens_lifted where the office isn't warm. Proposed: keep it.
    Ruled (design session 36): yes.
+
+FROM THE STORY TEST AND THE THREE REVIEWS. Ruled by design session 37.
+51. Where the next raid goes: the next place, what it would lose, and what each guard does to the raiders' price are on the raids' own displays from Act III, which get the causeway as one more place, with r_line_loads. No card of its own here.
+52. Ironing is the only way to mend the poles. The path's "lamped" is the guard that was there before, and it comes back once they're ironed.
+53. Alice's letter costs 6 hand-hours, a quarter of a scribe's day: proposed by the design session, worked out by nobody.
+54. Nothing in these sheets moves Watson from the watch. If a raid ever does, his lines wait as anybody's do.
+55. With neither Bridget nor Francisca in town when Ambrose dies, nobody sits with Sorrel at first light: his_place is set, teller_by is unset, and o_his_place asks as it would have.
+56. Every crate carried out before the anchor is touched: lens_bare, set by lens_case and lens_lift. Vincent isn't needed then, and the cards don't speak of him.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
