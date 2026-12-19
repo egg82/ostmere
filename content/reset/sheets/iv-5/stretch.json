@@ -1,0 +1,11 @@
+{
+  "id": "iv-5",
+  "title": "From the record to the fire (B42 to B43)",
+  "opens": "seen:B42 & ambrose_buried",
+  "ends": "seen:B43 & o_tell",
+  "hands_per_visit": 240,
+  "hands_source": "iv-4's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "Oil: every lamp burns half as long again in the fog, the town makes about 16 lamp-nights a night and burns between 24 and 25, so a store of 30 is gone in three or four nights.",
+  "tinker": "Which lamps stay lit: a mine face shut at night, old oil from the city out of doors, and, where the store is short, what one night indoors is given.",
+  "starts_with": "The visit after the record's page has been read, with Ambrose buried. It is still the Clear, on the last day of the season card's count. The first scene turns it, and says where things stand for somebody back after a week. Scenes from the stretch before may still be to come on the first two or three visits, and a case in the city may be half done."
+}
