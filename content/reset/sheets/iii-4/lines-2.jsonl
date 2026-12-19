@@ -20,16 +20,18 @@
 {"id": "walk_home.3", "in": "walk_home", "seq": 3, "who": "telling", "when": "sent:deep_walk=player", "text": "You came home past the place where the low door was. The row of shapes over it has a line cut through it now.", "from": "new"}
 {"id": "walk_home.3.v2", "in": "walk_home", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_home.4", "in": "walk_home", "seq": 4, "who": "giles", "when": "sent:deep_walk=giles & deep_hurt!=giles", "text": "The keepers stay in the wide galleries. We went by the narrow ones, there and back.", "from": "new"}
-{"id": "walk_home.4.v2", "in": "walk_home", "seq": 4, "who": "lewis", "when": "sent:deep_walk=lewis & deep_hurt!=lewis", "text": "Get a sack of that over to the forge, and see what it does. Martin's never had a fire as hot as that.", "from": "new"}
+{"id": "walk_home.4.v2", "in": "walk_home", "seq": 4, "who": "lewis", "when": "sent:deep_walk=lewis & deep_hurt!=lewis & !lewis_went", "text": "Get a sack of the red ore over to the forge, and see what it does. Martin's never had a fire as hot as that.", "from": "new"}
 {"id": "walk_home.4.v3", "in": "walk_home", "seq": 4, "who": "baldwin", "when": "sent:deep_walk=baldwin & deep_hurt!=baldwin", "text": "We went in before it was light. I'd have told you we were down there for two days.", "from": "new"}
 {"id": "walk_home.4.v4", "in": "walk_home", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_home.5", "in": "walk_home", "seq": 5, "who": "ralph", "when": "sent:deep_walk=ralph & deep_hurt!=ralph", "text": "It's dry underfoot as far as the red walls. Anybody who goes past them wants their good boots on.", "from": "new"}
 {"id": "walk_home.5.v2", "in": "walk_home", "seq": 5, "who": "elizabeth", "when": "sent:deep_walk=elizabeth & deep_hurt!=elizabeth", "text": "Does this wash off? I'd like somebody to tell me that it washes off.", "from": "new"}
 {"id": "walk_home.5.v3", "in": "walk_home", "seq": 5, "who": "davy", "when": "sent:deep_walk=davy & deep_hurt!=davy", "text": "Can I go on the next one as well? I know where everything is now.", "from": "new"}
+{"id": "walk_home.5.v6", "in": "walk_home", "seq": 5, "who": "john", "when": "sent:deep_walk=john & deep_hurt!=john & !(sent:deep_walk=giles & deep_hurt!=giles)", "text": "The keepers don't turn round if you're quiet. I'd wear softer boots.", "from": "new"}
 {"id": "walk_home.5.v4", "in": "walk_home", "seq": 5, "who": "john", "when": "sent:deep_walk=john & deep_hurt!=john", "text": "They don't turn round if you're quiet. I'd wear softer boots.", "from": "new"}
 {"id": "walk_home.5.v5", "in": "walk_home", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_home.6", "in": "walk_home", "seq": 6, "who": "anne", "when": "deep_hurt & anne_is=town", "text": "Sit down on that sack, and hold your arm up. I've sent for Alice.", "from": "new"}
 {"id": "walk_home.6.v2", "in": "walk_home", "seq": 6, "who": "telling", "when": "deep_hurt", "text": "Somebody has gone to fetch Alice for the torn arm.", "from": "new"}
+{"id": "walk_home.6.v5", "in": "walk_home", "seq": 6, "who": "anne", "when": "anne_is=town & deep_load=paper", "text": "Leave the sacks there. I'll have the red ore taken over to the forge.", "from": "new"}
 {"id": "walk_home.6.v3", "in": "walk_home", "seq": 6, "who": "anne", "when": "anne_is=town", "text": "Leave the sacks there. I'll have them taken over to the forge.", "from": "new"}
 {"id": "walk_home.6.v4", "in": "walk_home", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_again.1", "in": "walk_again", "seq": 1, "who": "telling", "when": "deep_load=paper", "text": "The sacks are up from the deep walk, and half of them are old paper. The bundles go to the dry end of the store.", "from": "new"}
@@ -38,9 +40,9 @@
 {"id": "walk_again.2.v2", "in": "walk_again", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "walk_again.3", "in": "walk_again", "seq": 3, "who": "anne", "when": "deep_hurt_2 & anne_is=town", "text": "Alice is on her way over. Don't put that arm down until she's seen it.", "from": "new"}
 {"id": "walk_again.3.v2", "in": "walk_again", "seq": 3, "who": "telling", "when": "deep_hurt_2", "text": "Somebody has gone to fetch Alice for the torn arm.", "from": "new"}
-{"id": "walk_again.3.v3", "in": "walk_again", "seq": 3, "who": "lewis", "when": "deep_load=paper & sent:deep_again=lewis", "text": "I've carried that for half a day. What does it do?", "from": "new"}
+{"id": "walk_again.3.v3", "in": "walk_again", "seq": 3, "who": "lewis", "when": "deep_load=paper & sent:deep_again=lewis", "text": "I've carried that paper for half a day. What does it do?", "from": "new"}
 {"id": "walk_again.3.v4", "in": "walk_again", "seq": 3, "who": "giles", "when": "sent:deep_again=giles", "text": "It took less time than the first one. The lamp can be carried at the back next time.", "from": "new"}
-{"id": "walk_again.3.v5", "in": "walk_again", "seq": 3, "who": "anne", "when": "deep_load=paper & anne_is=town", "text": "Who's going to read all that?", "from": "new"}
+{"id": "walk_again.3.v5", "in": "walk_again", "seq": 3, "who": "anne", "when": "deep_load=paper & anne_is=town", "text": "Who's going to read all that paper?", "from": "new"}
 {"id": "walk_again.3.v6", "in": "walk_again", "seq": 3, "who": "anne", "when": "anne_is=town", "text": "That was quicker than the first one. Is there anything left for them to eat?", "from": "new"}
 {"id": "walk_again.3.v7", "in": "walk_again", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "iron_ask.1", "in": "iron_ask", "seq": 1, "who": "telling", "when": "done:lesson_smith & o_smith=me", "text": "There's red ore burning in the forge, and you can feel it from the yard. Martin takes a stone out of his coat and puts it on the bench, next to the knife you made.", "from": "new"}
