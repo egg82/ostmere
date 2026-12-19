@@ -119,6 +119,12 @@ The card has every room's marks and every answer side by side. It never strikes 
 36. scrap and register can come after the stretch has ended, in IV-5's first two visits, and so can the lens office. IV-5's writer leaves those visits light.
    Ruled (design session 34): yes. IV-5 is told.
 
+FROM THE SCENES, first part (cough to burning_far). Proposed by their writer, not ruled.
+37. Did Ambrose go out with the men he sent? The path only says he sent them. Proposed: yes, as headman, so he hadn't seen it cooked and didn't eat it. last_sat and journal_iv4_ambrose say so.
+38. His wife has no name in the cast, and no line says one. Proposed: leave it; the board has it and the bedesman says it, and no line quotes it. Touches a later stretch that reads the board out.
+39. With neither Ulric nor Oliver in town, two carters nobody names sit up with him. Proposed: yes. Touches last_town, o_sit_up.
+40. Whoever sits in at first light is told by one line after the death, Bridget's or Francisca's (seq moved to the end of each last evening, its sets unchanged). Proposed: yes.
+
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
 

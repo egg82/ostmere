@@ -9,7 +9,7 @@
 {"id": "cough.7.v2", "in": "cough", "seq": 7, "who": "oliver", "when": "oliver_is=town", "text": "Three. I was sitting next to him.", "from": "new"}
 {"id": "cough.7.v3", "in": "cough", "seq": 7, "who": "telling", "when": "always", "text": "Ambrose holds up three fingers.", "from": "new"}
 {"id": "cough.8", "in": "cough", "seq": 8, "who": "lucy", "when": "always", "text": "Then we'll say three days. I'll count the oil tonight.", "from": "new"}
-{"id": "cough.9", "in": "cough", "seq": 9, "who": "sorrel", "when": "always", "text": "May I move along? He'd have more room.", "from": "new"}
+{"id": "cough.9", "in": "cough", "seq": 9, "who": "sorrel", "when": "always", "text": "I can move along. He'd have more room.", "from": "new"}
 {"id": "cough.10", "in": "cough", "seq": 10, "who": "ambrose", "when": "always", "text": "You stay where you are. You're keeping the draught off.", "from": "new"}
 {"id": "cough.11", "in": "cough", "seq": 11, "who": "catherine", "when": "always", "text": "You can go to bed, and sit up in it. I'll find you something to lean on.", "from": "new"}
 {"id": "cough.12", "in": "cough", "seq": 12, "who": "ambrose", "when": "no_meal", "text": "I haven't had my supper.", "from": "new"}
@@ -204,7 +204,7 @@
 {"id": "last_cart.4.v3", "in": "last_cart", "seq": 2, "who": "telling", "when": "oliver_is=town", "text": "He says Ambrose died in the night. He was asleep, and Oliver was with him.", "from": "new"}
 {"id": "last_cart.4.v4", "in": "last_cart", "seq": 2, "who": "telling", "when": "always", "text": "He says Ambrose died in the night. He was asleep, and Catherine was with him.", "from": "new"}
 {"id": "last_cart.5", "in": "last_cart", "seq": 3, "who": "telling", "when": "o_sit_up=left & ulric_is=town", "text": "The carter's been given Ulric's words for you, and he says them carefully. 'He heard the door and asked if it was you. It wasn't, and I told him it was.'", "from": "new"}
-{"id": "last_cart.5.v2", "in": "last_cart", "seq": 3, "who": "telling", "when": "!ease_way", "text": "He says Catherine was holding his hands, and she wanted you to know they were warm by then.", "from": "new", "silent": true}
+{"id": "last_cart.5.v2", "in": "last_cart", "seq": 3, "who": "telling", "when": "!ease_way", "text": "He says Catherine wanted you to know she'd sat and held his hands.", "from": "new", "silent": true}
 {"id": "last_cart.6", "in": "last_cart", "seq": 4, "who": "telling", "when": "wood_lean", "text": "They'll burn him tomorrow night. The wood's low, and they need another day to cut it.", "from": "new"}
 {"id": "last_cart.6.v2", "in": "last_cart", "seq": 4, "who": "telling", "when": "always", "text": "The burning's tonight.", "from": "new"}
 {"id": "last_cart.7", "in": "last_cart", "seq": 5, "who": "davy", "when": "davy_is=town", "text": "I'll help him unload. You don't have to do anything.", "from": "new"}
@@ -223,7 +223,7 @@
 {"id": "ambrose_burning.4", "in": "ambrose_burning", "seq": 4, "who": "telling", "when": "always", "text": "The ones who kneel at every burning are in their places, all the way round it.", "from": "new"}
 {"id": "ambrose_burning.5", "in": "ambrose_burning", "seq": 5, "who": "telling", "when": "ulric_is=town & table_way=broken", "text": "Ulric was here before any of them.", "from": "new"}
 {"id": "ambrose_burning.5.v2", "in": "ambrose_burning", "seq": 5, "who": "telling", "when": "ulric_is=town", "text": "Ulric sat up the longest. He's standing next to them with his eyes shut.", "from": "new", "silent": true}
-{"id": "ambrose_burning.6", "in": "ambrose_burning", "seq": 6, "who": "sorrel", "when": "always", "text": "May I ask whose burning it is?", "from": "new"}
+{"id": "ambrose_burning.6", "in": "ambrose_burning", "seq": 6, "who": "sorrel", "when": "always", "text": "Whose burning is it?", "from": "new"}
 {"id": "ambrose_burning.7", "in": "ambrose_burning", "seq": 7, "who": "oliver", "when": "oliver_is=town", "text": "It's for Ambrose.", "from": "new"}
 {"id": "ambrose_burning.7.v2", "in": "ambrose_burning", "seq": 7, "who": "lucy", "when": "always", "text": "It's for Ambrose.", "from": "new"}
 {"id": "ambrose_burning.8", "in": "ambrose_burning", "seq": 8, "who": "telling", "when": "always", "text": "Somebody's carried the widowers' bench out. Sorrel goes over to it and sits down at his end.", "from": "new"}
@@ -232,7 +232,7 @@
 {"id": "ambrose_burning.10", "in": "ambrose_burning", "seq": 10, "who": "telling", "when": "always", "text": "Everybody says his name. Then Catherine lights the fire. The green wood's all been picked out of it, and it catches at once.", "from": "new"}
 {"id": "ambrose_burning.11", "in": "ambrose_burning", "seq": 11, "who": "telling", "when": "always", "text": "Afterwards Lucy cuts two names on the board. One's his, and the other's his wife's.", "from": "new"}
 {"id": "ambrose_burning.12", "in": "ambrose_burning", "seq": 12, "who": "oliver", "when": "oliver_is=town", "text": "I'll put some oil on that tomorrow. It's for keeping the damp out.", "from": "new", "silent": true}
-{"id": "ambrose_burning.13", "in": "ambrose_burning", "seq": 13, "who": "catherine", "when": "named_late & !seen:his_morning", "text": "Was it you who asked Ambrose to sit with Sorrel in the mornings? Did he look pleased?", "from": "path", "silent": true}
+{"id": "ambrose_burning.13", "in": "ambrose_burning", "seq": 13, "who": "catherine", "when": "his_place & !bench_teller & !seen:his_morning", "text": "Was it you who asked Ambrose to sit with Sorrel in the mornings? Did he look pleased?", "from": "path", "silent": true}
 {"id": "ambrose_burning.14", "in": "ambrose_burning", "seq": 14, "who": "lucy", "when": "always", "text": "Somebody has to stay with the fire until it's out.", "from": "new"}
 {"id": "ambrose_burning.15", "in": "ambrose_burning", "seq": 15, "who": "ulric", "when": "ulric_is=town", "text": "I'm staying.", "from": "new"}
 {"id": "ambrose_burning.15.v2", "in": "ambrose_burning", "seq": 15, "who": "sorrel", "when": "always", "text": "I can stay.", "from": "new"}
