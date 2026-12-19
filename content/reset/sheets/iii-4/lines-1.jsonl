@@ -89,7 +89,7 @@
 {"id": "greens_day.6.v4", "in": "greens_day", "seq": 6, "who": "elizabeth", "when": "always", "text": "I had a big breakfast.", "from": "new"}
 {"id": "greens_day.7", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=table & constance_is=town", "text": "She picks up her bowl and carries it to the far end. Constance moves along for her.", "from": "new"}
 {"id": "greens_day.7.v2", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=table", "text": "She picks up her bowl and carries it to the far end.", "from": "new"}
-{"id": "greens_day.7.v3", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=stream & (ulric_is=town | ulric_is=post)", "text": "Ulric looks round the table until he gets to you.", "from": "new"}
+{"id": "greens_day.7.v3", "in": "greens_day", "seq": 7, "who": "telling", "when": "greens_way=stream & (ulric_is=town | ulric_is=post)", "text": "Ulric looks round at everybody until he gets to you.", "from": "new"}
 {"id": "greens_day.7.v4", "in": "greens_day", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "planed.1", "in": "planed", "seq": 1, "who": "telling", "when": "cradle_kind=rocks", "text": "The cradle's by Thomasina's bed, on two elm rockers. Oliver put it down there last night, and he'd gone before she had got as far as his name.", "from": "new"}
 {"id": "planed.1.v2", "in": "planed", "seq": 1, "who": "telling", "when": "always", "text": "The cradle's by Thomasina's bed, with a palisade peg under one side to keep it level.", "from": "new"}
