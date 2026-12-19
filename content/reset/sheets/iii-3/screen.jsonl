@@ -1,0 +1,14 @@
+{"id": "card_sign", "when": "seen:bowl_sign & !seen:drift_turn", "lines": ["screen.2301"], "why": "GA1: the season's card gives the end of the Still and what comes after it"}
+{"id": "mine_cloths", "when": "seen:bad_air & sybil_is!=unmet", "lines": ["screen.2302"], "why": "r_cloths, on the mining card (gap 14)"}
+{"id": "bar_full", "when": "bar_full & seen:B29 & !o_smith", "lines": ["screen.2303", "screen.2305"], "why": "GB11, GA47: set off by the real game, the first time a claim fails because the share bar is full and nobody has been taught (gap 28)"}
+{"id": "count_row", "when": "count_way=wall", "lines": ["screen.2451"], "why": "The stores' page shows how many days each store will last"}
+{"id": "page_blank", "when": "seen:door_shut", "lines": ["screen.2304"], "why": "The journal leaves a blank under this page for whoever wants to write one. Nothing reads it (gap 24)"}
+{"id": "map_stair", "when": "stage:lampway>=1", "why": "The mine's page shows the deep stair, with one light for each lamp hung"}
+{"id": "snd_drum_hall", "when": "seen:bad_air & !seen:drift_turn", "sound": "missing: a wooden drum turning, a long way off", "why": "The lift's drum can be heard from the hall"}
+{"id": "snd_lamp_out", "when": "seen:bad_air & !days:bad_air>=1", "sound": "missing: the cage bumping at the top of the shaft", "why": "bad_air"}
+{"id": "snd_bowls_quiet", "when": "seen:valley_night & !days:valley_night>=1", "sound": "the hall's supper sounds, stopping", "why": "valley_night, its last line: everybody stops eating"}
+{"id": "snd_two_hammers", "when": "done:second_anvil & lewis_at=anvil", "sound": "missing: two hammers on iron, never quite together", "why": "The forge by day"}
+{"id": "snd_game_again", "when": "seen:game_again & !days:game_again>=1", "sound": "as ii-5's game night, in a smaller room", "why": "game_again"}
+{"id": "snd_draught", "when": "done:draught & air_way=furnace & !seen:drift_turn", "sound": "missing: a low steady roar from a chimney", "why": "The lift head"}
+{"id": "snd_rope", "when": "stage:lampway>=3 & !days:lampway>=3", "sound": "missing: a rope pulled tight", "why": "The third lamp"}
+{"id": "snd_files", "when": "done:low_door & seen:B30 & !days:door_shut>=1", "sound": "missing: two files on stone, in time with each other", "why": "door_shut: two keepers filing the edge of the door"}

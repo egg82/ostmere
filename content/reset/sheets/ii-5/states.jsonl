@@ -8,6 +8,7 @@
 {"id": "john_guarded", "kind": "flag", "rule": [{"when": "seen:john_dust", "value": true}], "about": "Nobody answered about either half of the line, so John set a guard on the food himself.", "read_later": []}
 {"id": "dust_full", "kind": "flag", "odd": true, "about": "There are more than 120 measures of moth dust in the store, and the room has gone silent. The real game counts it.", "read_later": []}
 {"id": "o_spear", "kind": "choice", "values": ["davy", "martin", "edith", "left"], "about": "The first answer to who takes the gate spear from John. left: Richard stands there. Never asked where Martin has it and can stand.", "read_later": ["ii-6", "the-close"]}
+{"id": "spear_over", "kind": "flag", "about": "Who has the gate spear can't be changed by John's question any more. III-3 sets it. Declared here so that o_spear can close.", "read_later": ["iii-3"]}
 {"id": "o_ashcap", "kind": "choice", "values": ["test", "edith", "pick", "mary", "left"], "about": "The first answer to Lettice about the caps at the trunks. left: Mary burns them, as mary.", "read_later": ["ii-6", "the-close"]}
 {"id": "ashcap_way", "kind": "choice", "values": ["test", "edith", "pick", "mary"], "about": "What is being done about the caps now.", "read_later": ["ii-6"]}
 {"id": "ashcap_went", "kind": "choice", "values": ["food", "poison"], "about": "What the cap picked without a test turned out to be. Not set where it was tested.", "read_later": []}

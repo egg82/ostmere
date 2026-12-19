@@ -1,0 +1,148 @@
+1. spear_with (I-4) and gate_now (III-2) have no value giles, and this sheet can't add one there. Here giles_at=gate says it.
+   Proposed: I-4 and III-2 declare giles; gate_now's rule starts with giles_at=gate; every line from here on reads giles_at first until they do.
+   Ruled (design session 19): gate_now gets giles, first in its rule, and giles_at is declared in III-2 so that the rule can read it. spear_with gets nothing: it says whose spear it was, and giles_at and gate_now say who stands there. Later lines about who is at the gate read gate_now.
+2. dog_is (II-7) has no value door, so dog_door says it here, and dog_is still reads here.
+   Proposed: II-7 declares door and lamp_4 sets it. Then dog_door goes, and II-7's r_dog_guard, r_dog_nose, r_dog_crew and r_way_party_dog stop by themselves. Until then they are untrue once dog_door is set.
+   Ruled (design session 19): yes, done. dog_door is gone, and dog_is=door says it.
+3. Which older lines read the gate or the spear: III-1's cart_night.3 has played before Giles comes. III-1's people record for Richard (colony_way=lit) reads gate_by, which is Act II's.
+   III-2's people records for Davy, Edith and Richard at the gate read gate_now, so they stay there at night until it has giles. Its spear_head is over by then.
+   Proposed: III-1's reads gate_now, and A1b writes records here for whoever gave the gate up, on giles_at=gate.
+   Ruled (design session 19): yes. III-2's records follow gate_now by themselves; A1b writes Giles's, and one for whoever gave the gate up.
+4. A plain hall is made into one of three things, and a card has one number for its hours: digging underneath takes 33 a stage and the others 24.
+   Proposed: three records, one for each, of which only one can be on screen. Prices are II-4's exactly, and FORMAT needs nothing.
+   Ruled (design session 19): as proposed.
+5. hall_kind changes when the work is done, and hall_next says what it will be. The old roof stays on until then, and nobody moves out.
+   Proposed: keep. II-4's r_roofs_hall, r_steep_bank, r_under_room and r_loft_rest all read hall_kind, so they follow.
+   Ruled (design session 19): as proposed.
+6. What doesn't follow: II-4's hall_frame and hall_ruin need hall_down, so the new work has no picture; o_hall stays unset; r_crowd_sleep (III-2) takes no notice of a loft's beds.
+   Proposed: A1b draws the work from hall_next and stage:hall_*_2. The loft leaves the crowding as it is, as it does when it was built in Act II.
+   Ruled (design session 19): as proposed.
+7. The hall can still be down here. There is no scene for it, as ruled.
+   Proposed: one daily line with Richard asking, when hall_down.
+   Ruled (design session 19): as proposed.
+8. The gas is keyed to seen:drift_turn and not to the season, so it doesn't wake in the act's next Still.
+   Proposed: III-6's writer decides whether it is asked again there. air_way keeps its last value and means nothing until then.
+   Ruled (design session 19): yes.
+9. Nobody priced the draught furnace: 60 stones, 48 clay and 12 hand-hours. The low faces stay shut until it is built.
+   Proposed: keep until it's played.
+   Ruled (design session 19): as proposed.
+10. Nobody priced the second anvil: 36 iron and 12 hand-hours. Until it is done, Lewis adds the same quarter as on his half.
+   Proposed: keep until it's played.
+   Ruled (design session 19): as proposed.
+11. The rulings say nearly twice the iron and twice the charcoal. III-2 counts charcoal by the iron, so 1.9 times the iron is 1.9 times the charcoal and the ore.
+   Proposed: one rate, and the card says "nearly twice" for all three.
+   Ruled (design session 19): as proposed.
+12. o_lewis can be changed at any light, with no end. Something in III-5 (the forge's surge, or a hollowing) should close it.
+   Proposed: III-5's writer says when. A second anvil stays if he goes below, and nobody else uses it.
+   Ruled (design session 19): lewis_over, declared here, closes it. III-5 sets it.
+13. Two numbers for Giles are mine: one person back at day work from the gate, and half of what raiders would take on the leg he guards.
+   Proposed: keep until they're played.
+   Ruled (design session 19): as proposed.
+14. Wet cloths have a rate and no question: a twentieth of a miner's work. No store of cloth exists, so the cloths themselves cost nothing.
+   Proposed: the mining card says what they do for and that they slow people down, and no line names a price in cloth.
+   Ruled (design session 19): as proposed.
+15. The lampway's lamps burn 6 fat a day each, from the math's gallery lamp. The path doesn't mention it.
+   Proposed: keep, and let III-4 say if they are taken in again.
+   Ruled (design session 19): as proposed.
+16. The math's 36 hours for the lampway are the waiting. Here it is four stages of 28 hand-hours, so it is about two days.
+   Proposed: keep, as the rulings give it.
+   Ruled (design session 19): as proposed.
+17. The path gives no odds for the low door, so there is no roll, though its card shows the hour the player would wake.
+   Proposed: keep. Nothing on the card may say "a risk" with a number.
+   Ruled (design session 19): as proposed.
+18. One state was ruled for what is brought out, but an offer must have a state with its own id.
+   Proposed: later sheets read brought only. o_bring is there for the format.
+   Ruled (design session 19): as proposed.
+19. While the player is past the keepers, gone_below hushes the daily talk. II-6's and III-2's own scenes can still land on that visit (25).
+   Proposed: keep.
+   Ruled (design session 19): as proposed.
+20. drift_turn waits while the player is below, so if it hasn't come by then it lands in III-4, whose path opens in a Drift.
+   Proposed: III-4 opens on seen:door_shut and its first scenes read season, or it waits a visit for the turn.
+   Ruled (design session 19): yes: in III-4 the turn comes before anything that reads the Drift.
+21. The question about the second lesson: the path has Martin's first lesson hand over heads and pins, and his second the rest.
+   Proposed: this sheet has the first. Whoever lifts Smithing's next top has the second.
+   Ruled (design session 19): as proposed.
+22. The panes do nothing that anybody gave a number for. They're to look at.
+   Proposed: none, and the card promises light only. "No" costs nothing and gives nothing.
+   Ruled (design session 19): as proposed.
+23. chitin_full is the real game's: the store full for a week. With any other store full there's no question, only Lewis's settled daily line.
+   Proposed: that line needs a flag of its own, declared by whoever writes the daily lines.
+   Ruled (design session 19): yes, the daily writer's, other_full, declared here.
+24. The journal's page after door_shut is the player's, if they write one. Nothing reads it.
+   Proposed: one screen line, and a note for the owner's queue.
+   Ruled (design session 19): as proposed.
+25. II-6's swarm_trunks opens on any Drift after Y8, so a run that missed it in Act II meets it here, between B30 and door_shut.
+   Proposed: its `when` gets !old_list_over, as the rest of Act II's have.
+   Ruled (design session 19): yes, done in II-6. III-4 has a version for a swarm nobody saw.
+26. Constance's count: the sheet says she is right and early, and never that she counts short.
+   Proposed: III-7 has the margin. It reads count_way: wall is sooner, open and cheaper to mend; private is later and bigger.
+   Ruled (design session 19): as proposed.
+27. Taken off iii-3's list, because nothing here needs them: thompson_is, florence_is, oliver_fit and ulric_fit. One daily line each at most: care_way, suspected, sybil_at, colony_way, davy_passed, met, iron_first, tool_way.
+   Proposed: those older read_later lists lose iii-3 when their sheets are free. ralph_at is read by bad_air.
+   Ruled (design session 19): as proposed.
+28. Martin's line for a full share bar is set off by the real game, the first time a claim fails with nobody taught (o_smith unset).
+   Proposed: one `screen` line with the real thing and the real count as blanks.
+   Ruled (design session 19): as proposed.
+29. sleeper_in leaves Martin out, because he sleeps at the forge since III-2, and leaves out Edith on a night when she has the gate.
+   Proposed: if only Martin was changed, nobody is on the stone, and nothing stands in for it.
+   Ruled (design session 19): as proposed.
+30. II-5's o_spear can be changed for ever, and I-7's o_lead hands the spear to John, so the spear can change hands after Giles has it, or after the player kept its owner on the gate.
+   Proposed: II-5's and I-7's `until` close once giles_gate has been seen, by a flag that each declares (III-2's gap 14 already asks I-7 for one).
+   Ruled (design session 19): spear_over, declared in II-5 and set by giles_gate, closes o_spear. lead_over, set by III-2's B29, closes o_lead.
+31. ulric_warns opens on seen:bowl_sign, as valley_night does, so if valley_night waits because Lucy is out on a job, Ulric talks about a count nobody has heard yet. seen:valley_night would put him a visit later.
+   Proposed: the real game never plays ulric_warns until valley_night has played, the same visit or before. The sheet has no way to say so.
+   Ruled (design session 19): as proposed. It's the build's to keep.
+32. The path has Giles take up the reins, and nothing pulls the carts here but people.
+   Proposed: he picks up the ropes at the front of the cart. The settled line about his hand is unchanged.
+   Ruled (design session 19): as proposed.
+33. Constance's days in valley_night.9 are the real game's, from what is eaten and what comes in. A well-stocked town could get a very large number, or none if the stores are growing.
+   Proposed: she works it out on what is in store and what is eaten, and leaves out what comes in. Whoever builds it says what she says past a season.
+   Ruled (design session 19): as proposed, and past thirty days she has a line of her own (valley_night.9.0, stores_long).
+34. The sign says three days at most, but drift_turn also waits for o_air and the game night, so a player who puts those off gets longer.
+   Proposed: keep. Giles's settled line about the wind not coming covers it.
+   Ruled (design session 19): keep.
+35. bar_full is new in states.jsonl: the real game sets it, and Martin's settled line about the share bar (28) reads it.
+   Proposed: keep.
+   Ruled (design session 19): keep.
+36. giles_hand's `who` has Davy and Edith now, because the telling has whoever had the spear standing there. Neither of them speaks.
+   Proposed: keep.
+   Ruled (design session 19): keep.
+37. Nothing had said where the deep stair is. deep_stair.2 puts it behind where the first keeper stood (III-1), and Anne has been down it as far as the bottom step, above the gas.
+   Proposed: keep. III-1's into_gallery doesn't mention it, and the build draws it there.
+   Ruled (design session 20): yes.
+38. Nothing on screen takes a stone like the one in the room behind the low door, so card_bring_stone says what it would cost to make another and that nothing in town needs one yet.
+   Proposed: keep until the sheet that has the first anchor. r_anchor_stone and r_anchor_hours are its blanks.
+   Ruled (design session 20): yes.
+39. nag.lampway was set to open on the first lamp, and its settled words say that the lamps are lit as far as the low door. It now waits for done:lampway and seen:lamp_4.
+   Proposed: keep. If the lampway stops half way for a week, the daily writer has a line of their own for it.
+   Ruled (design session 20): yes.
+40. No rate gives the hours until the player wakes after a death in the deep gallery. low_door's card reads 12, as ii-7's r_wake_cage.
+   Proposed: keep. Nothing rolls for it here (17).
+   Ruled (design session 20): yes.
+41. The path gives no numbers for the third lamp's rope or the stair's steps: thirty fathoms down, fourteen left, ten needed, and thirty-one steps.
+   Proposed: the real game takes them from the stair as it is drawn. More must always be left than is needed.
+   Ruled (design session 20): yes.
+42. The last group in the room behind the low door has three cuts, where the cellar's has four. Nothing counts them.
+   Proposed: keep, unless a later sheet needs a number.
+   Ruled (design session 20): yes.
+43. Two states came with the daily lines: other_full (23), and davy_runs, which Davy's own line sets when he asks to run messages, so that nobody speaks of it before he has.
+   Proposed: keep.
+   Ruled (design session 20): yes.
+44. suspected and sybil_at=cold have nothing to say here. Who took the pin has been said in Act II, and where Sybil works has a line for the peat and the kitchen.
+   Proposed: II-4's suspected loses iii-3 from its read_later. sybil_at stays as it is.
+   Ruled (design session 20): yes.
+45. If the player comes home after the fourth lamp is lit and before anybody has shown them, the coming-home scene has Lucy asking them down to the bottom of the stair, and says nothing of how the lamp got there.
+   Proposed: keep.
+   Ruled (design session 20): yes.
+46. Martin's settled line for a full share bar ("Martin could be doing this.", GA47) is on the card that fails, and only the real game has that moment. screen.2305 is written beside screen.2303 with the same trigger.
+   Proposed: the build puts it on the card that failed, whichever it is.
+   Ruled (design session 21): yes.
+47. roof_hurt is not read here: nest_way=leave carries the hall coming down on Oliver and Ulric. iii-3 comes off roof_hurt's read_later in II-4.
+   Proposed: keep.
+   Ruled (design session 21): yes.
+48. In valley_night.9 the four are served as guests, before the three who came last, so the three go short first and the four after them.
+   Proposed: keep, and change nothing.
+   Ruled (design session 21): refused as a fault.
+49. At giles_gate, spear_with=edith always means gate_now=edith, because gate_now's rule reads Edith's spear before anybody else's, so nobody else holds her spear there.
+   Proposed: no line for a stand-in, and 5.4 stays as it is.
+   Ruled (design session 21): as proposed.
