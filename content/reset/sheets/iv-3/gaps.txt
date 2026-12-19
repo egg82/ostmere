@@ -45,6 +45,44 @@ Ward alone, or the slate: heron, ewer. Masons' alone: heron, fish. Water alone: 
 17. After visit 5 a player who leaves everything has no scene until door_waits, a week of visits after ward_opens. As IV-1's gap 12: the daily lines carry them.
    Ruled (design session 32): no, ten visits are too many. Three short scenes at home for whoever is slow or sleeps at home: the first walk back by the way that was chosen (route_way); the stream, by stream_way; and Oliver's cask (debt 9). Each waits for player_is=town and none of them makes a third scene on a visit. The second structure writer adds them.
 
+IV-3, second half (o_fountain to the evening after).
+
+THE TWO WAYS, visit by visit from the question, checked by hand against rulings-0 and in `play`.
+Visit | Break                                                        | Unpick, six marks (four with Melter or Salvager: no 7, no 9)
+5     | o_fountain asked                                             | the same; the answer walks the player over to stay
+6     | a day at the stone; the street falls; the inner door is open | mark 1, the first line
+7     | the registry's door; the bedesman asks; o_reader             | mark 2, the square at night
+8     | B40; o_entry                                                 | mark 3, the clerk; o_clerk_out
+9     | the evening after                                            | mark 4, the office stops
+10    | (IV-4)                                                       | mark 5, the last lines
+11    |                                                              | mark 6, the stone out; the inner door is open
+12    |                                                              | the registry's door; o_reader
+13    |                                                              | B40; o_entry
+14    |                                                              | home; the bedesman asks; the evening after is on 15
+At the end, break: the registry read five visits sooner (three with the short unpick); 8 bundles, the first names and half the use of the lens book gone; the office dead, its clerk with it; the street cold, for any crew to strip; broken_n up by one.
+At the end, unpick: a ward-stone; all the paper; the office alive for about a season and walked home one at a time; the street the player's own work until it cools; and the clerk home with his hands, or at his desk without all of them and thirty-one names with desks.
+Neither is evened up, and no card, goal or scene calls one of them right.
+
+18. o_ward and names_way are taken (ii-6's wolf-ward, ii-3's names), so the question is o_fountain and the state is water_names. ward_way and ward_is are as ruled.
+19. o_fountain waits until the sleeping room has its roof and o_beds is answered. Before that only breaking could be picked, which would push everybody who found the stone early toward it. The break waits a visit or two with it, and the reading needs a roof anyway.
+20. Unpicking means staying: the answer sets at_watch and player_is. From home every half-day would lose its own half-day, so it would never end. Coming home stops it, and o_beds takes them back.
+21. A break can be turned back into an unpick until the stone is cracked (GB12 for a slip of the hand). While o_clerk_out is open an unpick can't be turned: the card says he has to be seen to first. That is a day at most.
+22. broken_n is worked out by a rule from first_case and ward_is, because iv-2's stamp_case doesn't count itself. IV-4's cases can't be added to a rule here. Proposed, at the tidy pass: it starts at 0, and stamp_case, ward_case and each later break put "+1" in their marks.
+23. Broken after the fifth mark, he is still at the basin, and falls there with every sheet finished and his name known. He goes back to his desk only as the stone comes out.
+24. Where the first street is never broken, nobody asks whether a hollowed man's name is filed too: iv-2's filed_too has that, and may still come. Proposed: it stays there, and IV-4 asks it where first_case is still warm and ward_is=broken.
+25. Walking the water office's clerks home needed a card, because the unpick's card promises it: water_walk, as iv-2's clerks_home, with no roll. The man who wrote comes first. It closes with the Drift, and IV-6 may want its own end to it.
+26. Whose name does Kate's crew find first? The water clerk's, then the clerk from the first walk (Judith), then the rest, uncounted by name. names_lost doesn't make the others dearer: the path gives no number.
+27. The registry: one card, 48 hand-hours, halved with Prudence. Nobody asks about her while she is out, hurt or dead, and then it takes two days.
+28. The evening after is on visit 15 for an unpick, because the bedesman's question is owed to the first evening home and Bridget's night goes with it. The stretch ends when o_entry is answered, so IV-4 opens beside these.
+29. Who tells Nest to go home? Nobody needs to: registry_read puts nest_is back to nest_from.
+30. crossed_often (Mary's two answers) counts the city walk, the walk that brought him home, the gatehouse walk, the three searches, the first clerk walked home and the first street's breaking, each only if the player went. Two make it true.
+
+FORMAT: a state can't be a sum of others, so beds_full and nameless are long rules with every way of adding up. Smallest change: a condition may add counts, `clerks_in+water_in>=4`.
+
+RATES the second half makes untrue: iv-2's r_gate_casks once ward_is=lifted (r_spout); iv-2's r_city_first ends with city_first when o_entry is chronicle or lucy.
+OLDER CARDS that this half makes untrue (not edited): iv-2's clerks_first and clerks_home count only their own clerks against the four beds, and need `& !beds_full`, which they can't read from an earlier sheet: proposed, beds_full and water_in are declared in iv-2. iv-2's o_water can still be asked, and a cask share kept, after the spout runs.
+
+From the first half:
 FORMAT: a beat plays once, so a second dry pot while the player is over there has no scene and doesn't bring them home; they come home by o_beds. Smallest change: `again` on a beat, as offers have.
    Ruled (design session 32): the format doesn't change. The second time, the real game brings them home without a scene, and a rate says so.
 
