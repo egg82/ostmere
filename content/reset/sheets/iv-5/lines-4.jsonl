@@ -161,6 +161,7 @@
 {"id": "birth_night.16", "in": "birth_night", "seq": 16, "who": "telling", "when": "birth_was=hard", "text": "Catherine rubs her back with a cloth, and turns her over, and goes on rubbing. The kettle boils over, and nobody moves it.", "from": "new"}
 {"id": "birth_night.16.v2", "in": "birth_night", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "birth_night.17", "in": "birth_night", "seq": 17, "who": "telling", "when": "birth_was=hard", "text": "Then she cries. Once she's started, she doesn't stop.", "from": "new"}
+{"id": "birth_night.17b", "in": "birth_night", "seq": 17, "who": "telling", "when": "hall_down", "text": "Then there's one more of you under the rack roof, and she's crying as loudly as she can.", "from": "new"}
 {"id": "birth_night.17.v2", "in": "birth_night", "seq": 17, "who": "telling", "when": "always", "text": "Then there's somebody new in the room, and she's crying as loudly as she can.", "from": "new"}
 {"id": "birth_night.18", "in": "birth_night", "seq": 18, "who": "catherine", "when": "always", "text": "It's a girl. Pass me that blanket, the dry one.", "from": "new"}
 {"id": "birth_night.19", "in": "birth_night", "seq": 19, "who": "ivo", "when": "ivo_is=town", "text": "SHE'S LOUDER THAN ME!", "from": "new"}
@@ -186,7 +187,7 @@
 {"id": "night_far.11", "in": "night_far", "seq": 11, "who": "telling", "when": "always", "text": "At first light the carts come in under the gate. You get up on the first one, and Denis hands the bundles up after you.", "from": "new"}
 {"id": "naming_supper.1", "in": "naming_supper", "seq": 1, "who": "telling", "when": "seen:night_far & !days:night_far>=1", "text": "The carts are in from the watch, and everybody who came over on them is standing round the pot. It's noon.", "from": "new"}
 {"id": "naming_supper.1.v2", "in": "naming_supper", "seq": 1, "who": "telling", "when": "always", "text": "It's noon, and everybody's home for tonight. Most of them are standing round the pot.", "from": "new"}
-{"id": "naming_supper.2", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "seen:night_far & birth_was=hard", "text": "It's a girl. She was slow to cry, and now she's making up for it. Thomasina's to have a day longer in bed.", "from": "new"}
+{"id": "naming_supper.2", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "seen:night_far & birth_was=hard & !light_work", "text": "It's a girl. She was slow to cry, and now she's making up for it. Thomasina's to have a day longer in bed.", "from": "new"}
 {"id": "naming_supper.2.v2", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "seen:night_far", "text": "It's a girl. They're both well, and they're both asleep. Take your boots off before you go and look.", "from": "new"}
 {"id": "naming_supper.2.v3", "in": "naming_supper", "seq": 2, "who": "catherine", "when": "always", "text": "They're both asleep. Take your boots off before you go and look.", "from": "new"}
 {"id": "naming_supper.3", "in": "naming_supper", "seq": 3, "who": "mary", "when": "mary_is=town", "text": "I've counted who's here, and I'm a sack short.", "from": "new"}
@@ -212,7 +213,7 @@
 {"id": "naming_supper.7.v3", "in": "naming_supper", "seq": 7, "who": "telling", "when": "bowls_way=equal & ulric_is=town", "text": "At supper every bowl is level. Ulric looks at Thomasina's, and tips half of his own into it.", "from": "new"}
 {"id": "naming_supper.7.v4", "in": "naming_supper", "seq": 7, "who": "telling", "when": "bowls_way=equal", "text": "At supper every bowl is level. Lucy takes Thomasina's over to her.", "from": "new"}
 {"id": "naming_supper.7.v5", "in": "naming_supper", "seq": 7, "who": "telling", "when": "bowls_way=ladle", "text": "Supper's going to wait until after the ring. The pot's moved to the side of the fire, with a lid on.", "from": "new"}
-{"id": "naming_supper.7.v6", "in": "naming_supper", "seq": 7, "who": "telling", "when": "always", "text": "The bowls go round at supper, and Thomasina has hers in bed.", "from": "new"}
+{"id": "naming_supper.7.v6", "in": "naming_supper", "seq": 7, "who": "telling", "when": "always", "text": "The bowls go round at supper, and Lucy takes Thomasina's over to her.", "from": "new"}
 {"id": "naming_supper.8", "in": "naming_supper", "seq": 8, "who": "ulric", "when": "bowls_way=sick & ulric_is=town & (sack_from=drawn | sack_from=bare_stood | sack_from=bare_drawn) & constance_is=town", "text": "Which of these is Thomasina's? It'll go cold.", "from": "new"}
 {"id": "naming_supper.8.v2", "in": "naming_supper", "seq": 8, "who": "ulric", "when": "bowls_way=sick & ulric_is=town", "text": "You gave the sick more last Still, and I told you it wasn't fair. I've not changed my mind. Which of these is Thomasina's? It'll go cold.", "from": "path"}
 {"id": "naming_supper.8.v3", "in": "naming_supper", "seq": 8, "who": "ulric", "when": "bowls_way=equal & ulric_is=town", "text": "You said equal, last Still, and it was equal, and I couldn't find one thing wrong with it. This half's mine. I can put it where I like.", "from": "path"}
@@ -254,6 +255,7 @@
 {"id": "naming.15", "in": "naming", "seq": 15, "who": "toby", "when": "always", "text": "You could call it Denis.", "from": "new"}
 {"id": "naming.16", "in": "naming", "seq": 16, "who": "richard", "when": "richard_is=town", "text": "How long before Thomasina can work, Catherine?", "from": "new"}
 {"id": "naming.16.v2", "in": "naming", "seq": 16, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "naming.17b", "in": "naming", "seq": 17, "who": "catherine", "when": "richard_is=town & light_work", "text": "She's up already. It's light work for now, and I'll say when it isn't.", "from": "new"}
 {"id": "naming.17", "in": "naming", "seq": 17, "who": "catherine", "when": "richard_is=town & birth_was=hard", "text": "She's in bed for {n} days. After that it's light work, and I'll say when it isn't.", "from": "new", "fills": {"n": {"from": "r_lying_in + r_lying_in_hard", "example": "eight"}}}
 {"id": "naming.17.v2", "in": "naming", "seq": 17, "who": "catherine", "when": "richard_is=town", "text": "She's in bed for {n} days. After that it's light work, and I'll say when it isn't.", "from": "new", "fills": {"n": {"from": "r_lying_in", "example": "seven"}}}
 {"id": "naming.17.v3", "in": "naming", "seq": 17, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -324,7 +326,7 @@
 {"id": "return_iv5_record", "in": "return", "seq": 3, "who": "telling", "when": "open:o_record & !o_record", "text": "Kate asked you where the page about Sorrel should go, and you haven't said.", "from": "new"}
 {"id": "return_iv5_case", "in": "return", "seq": 3, "who": "telling", "when": "seen:row_opens & !done:row_sealing & row_is=shut & seen:B43", "text": "The chandlery's anchor is in one of four rooms, and nobody's found it yet.", "from": "new"}
 {"id": "return_iv5_last", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !night_over", "text": "It's still the Still, and Thomasina's baby hasn't come yet.", "from": "new"}
-{"id": "return_iv5_last.v2", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:grace_cradle", "text": "Thomasina and Grace are lying in, and you haven't been to see them since the naming.", "from": "new"}
+{"id": "return_iv5_last.v2", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:grace_cradle", "text": "You haven't been to see Thomasina and Grace since the naming.", "from": "new"}
 {"id": "return_iv5_last.v3", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn & !seen:B43", "text": "Sorrel's fire is lit in the evenings, and there's room at it.", "from": "new"}
 {"id": "return_iv5_last.v4", "in": "return", "seq": 3, "who": "telling", "when": "seen:fog_turn", "text": "It's still the Still, and the lamps want oil.", "from": "new"}
 {"id": "return_iv5_none", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "The fog hasn't come yet.", "from": "new"}
