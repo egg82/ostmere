@@ -51,3 +51,6 @@
    iii-7 r_bowls_well is about a hoard that is gone under broken and reserve.
    iii-8 r_price_split ends at the turn by itself. iii-8 r_teller_runs (near runs) is nothing to lose while bridget_at=far.
    Proposed: the build stops them on table_way and bridget_at; no older sheet is edited.
+25. NEEDS A RULING. The ordinary road is nearly always finished in III-8: 364 of the 374 random runs kept at its end have no section left, and so has every road played here except the two with nothing laid.
+   So race_on=heaps is the usual version, and the race on the road, the hand's step and road_step are almost never met. The rulings have them as one of the act's best jokes.
+   Proposed: III-8 holds back the last three ordinary sections until crews_way is set (one line in section_due), for the three mornings. III-8's own road_end would then play here, after one_long_leg. No scene is added.
