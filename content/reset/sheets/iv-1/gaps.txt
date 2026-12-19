@@ -74,3 +74,12 @@ IV-1, second half (from Hugh's stone to o_mark). Each: the question, the propose
 32. Older rates that stop being true once he is taken. They need `& <his>_is!=hollowed`, in Act III's tidy pass, or the build must read these in their place.
    iii-3 r_lewis_anvil, r_lewis_mine, r_lewis_half; iii-5 r_lewis_from, r_lewis_half, r_martin_slow (deep Lewis: r_deep_lewis_forge). iii-3 r_smith_lewis (r_lost_smith). iii-3 r_giles_carts (deep Giles: r_deep_giles). iii-8 r_mine_hugh (r_lost_mining).
    Ruled (design session 30): Act III's tidy pass puts the conditions on, so that no record is true by a note. hugh_is moves to iii-8, where he is first met, so that r_mine_hugh can read it.
+
+IV-1, the first walk's scenes (A2a). Each: the question, the proposed answer, what it touches.
+
+33. The clerk's desk has a number cut in it, twelve, and Kate's list of nineteen goes from eleven to thirteen. That is how the town knows she isn't on it. New; nobody says what it means.
+   Touches clerks_words and IV-2. If it says too much about her, change finds_home.12 and .13 and told_city.19.
+34. Is the street outside the clerk's office already warm? In road_office and told_city whoever leads says it is. The path has the first street that is warm underfoot on the second walk.
+   Proposed: hers is warm indoors and has only the one clerk; warm_street is the first with the cobbles wet. If not, change the rule's six versions to say only the floor.
+35. The desk card says she lives only as long as the street stays warm. It stands for the path's warning about the anchor, which nobody can know yet.
+36. New things to draw: a wooden boat from a dry fountain (Ivo has it), a lamp on a post at the causeway's end, the stair clerk's iron ruler.
