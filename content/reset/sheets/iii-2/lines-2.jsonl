@@ -37,10 +37,10 @@
 {"id": "met_home.5", "in": "met_home", "seq": 5, "who": "anne", "when": "anne_is=town", "text": "It might be a name.", "from": "new"}
 {"id": "met_home.5.2", "in": "met_home", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "met_home.6", "in": "met_home", "seq": 6, "who": "lucy", "when": "always", "text": "Who's been at my pot?", "from": "new"}
-{"id": "met_home.7", "in": "met_home", "seq": 7, "who": "florence", "when": "always", "text": "I scrubbed it. It was filthy. I'm Florence, and I work lead. Where's your water? Nobody shakes hands with me until I've washed.", "from": "new"}
+{"id": "met_home.7", "in": "met_home", "seq": 7, "who": "florence", "when": "always", "text": "I scrubbed it. It was filthy. The writing's his. I'm Florence, and I work lead. Where's your water? Nobody shakes hands with me until I've washed.", "from": "new"}
 {"id": "met_home.8", "in": "met_home", "seq": 8, "who": "vincent", "when": "always", "text": "Vincent. I'm a glazier, and there are {n} panes in this crate without a crack in them. Have you got somewhere flat to put it down?", "from": "new", "fills": {"n": {"from": "whole panes in Vincent's crate, in words", "example": "eleven"}}}
 {"id": "met_home.9", "in": "met_home", "seq": 9, "who": "telling", "when": "always", "text": "Lucy tells him there's flat ground by the wood store. He goes on looking at the crate, so she walks round to the other side of him and tells him again.", "from": "new"}
-{"id": "met_home.10", "in": "met_home", "seq": 10, "who": "telling", "when": "always", "text": "The old man is still looking at the pot.", "from": "new"}
+{"id": "met_home.10", "in": "met_home", "seq": 10, "who": "telling", "when": "always", "text": "Lucy asks the old man what it says. He's still looking at the pot.", "from": "new"}
 {"id": "met_home.11", "in": "met_home", "seq": 11, "who": "thompson", "when": "always", "text": "Thompson. The stew was finished the same night it was left for us. Is there any more of it?", "from": "new"}
 {"id": "met_home.12", "in": "met_home", "seq": 12, "who": "lucy", "when": "o_meet=send & sent:meet_walk=player", "text": "There is. You said to send somebody out, and then you went yourself, so I didn't know how many to cook for.", "from": "new"}
 {"id": "met_home.12.2", "in": "met_home", "seq": 12, "who": "lucy", "when": "o_meet=send", "text": "There is. You said to send somebody out for them, so I've been cooking for three more since dinner.", "from": "new"}
