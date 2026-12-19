@@ -1,0 +1,9 @@
+{"id": "scr_share", "when": "seen:lucy_sum", "lines": ["screen.iv2.share"], "why": "The share bar's new line (path IV-2, S14): people free to work, and jobs that need somebody. It stays on the bar from here on"}
+{"id": "snd_one_hammer", "when": "taken_is=lewis & taken_way=deep & clerks_said & !seen:gate_list", "sound": "missing: one hammer on an anvil, always at one speed, from first light to dark", "why": "own_work and lucy_sum: he's heard before he's seen"}
+{"id": "snd_grinding", "when": "taken_is=vincent & taken_way=deep & clerks_said & !seen:gate_list", "sound": "missing: a lens going round on a stone, a soft even scrape", "why": "own_work: the same for Vincent"}
+{"id": "snd_children_run", "when": "seen:oil_race & !days:oil_race>=1", "sound": "missing: two children running and shouting, going away towards water", "why": "oil_race"}
+{"id": "snd_pens", "when": "seen:door_tray & !seen:street_cold", "sound": "missing: a dozen pens on paper, quick and even, from a street away", "why": "door_tray and lid: heard whenever the warm street is on screen"}
+{"id": "snd_pens_stop", "when": "seen:street_cold & !days:street_cold>=1", "sound": "missing: the same pens, fewer and fewer, then one, then none", "why": "street_cold, once, and no music over it"}
+{"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "missing: thick iron cracking once", "why": "street_cold.1"}
+{"id": "snd_daybook", "when": "seen:B39 & !days:B39>=1", "sound": "missing: one stiff page being turned, in a room with nobody else in it", "why": "B39, once, and no music under it"}
+{"id": "snd_tear", "when": "seen:torn_page & !days:torn_page>=1", "sound": "missing: one sheet of thick paper torn slowly against a ruler", "why": "torn_page.n4, once"}

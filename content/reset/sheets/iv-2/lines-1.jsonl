@@ -1,0 +1,7 @@
+{"id": "ladder_up.2", "in": "ladder_up", "seq": 2, "who": "telling", "when": "ladder_by=john & john_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"john_is": "town"}}
+{"id": "ladder_up.3", "in": "ladder_up", "seq": 3, "who": "telling", "when": "ladder_by=prudence & prudence_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"prudence_is": "town"}}
+{"id": "ladder_up.4", "in": "ladder_up", "seq": 4, "who": "telling", "when": "ladder_by=davy & davy_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"davy_is": "town"}}
+{"id": "ladder_up.5", "in": "ladder_up", "seq": 5, "who": "telling", "when": "ladder_by=lewis & lewis_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"lewis_is": "town"}}
+{"id": "ladder_up.6", "in": "ladder_up", "seq": 6, "who": "telling", "when": "ladder_by=hugh & hugh_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"hugh_is": "town"}}
+{"id": "ladder_up.7", "in": "ladder_up", "seq": 7, "who": "telling", "when": "ladder_by=vincent & vincent_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"vincent_is": "town"}}
+{"id": "ladder_up.8", "in": "ladder_up", "seq": 8, "who": "telling", "when": "ladder_by=giles & giles_is=hurt", "text": "", "from": "new", "silent": true, "sets": {"giles_is": "town"}}

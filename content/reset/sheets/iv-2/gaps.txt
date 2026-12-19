@@ -1,0 +1,147 @@
+IV-2, first half (to the party home from the third walk). Each: the question, the proposed answer, what it touches.
+
+1. When does the stretch open? Proposed `clerks_said`, not IV-1's whole end: its first scene is the morning after B38, and the raid can come a visit or two later. Both stretches are then open for up to two visits.
+   Touches raid_*, hugh_owns, isabella_comes, up_again, which share visits 1 to 3. At most two scenes are this stretch's, and IV-1's can make a third.
+   Ruled (design session 30): yes, the stretch opens there. But own_work waits until the raid has been met, or two days: his first morning has its visit to itself, or shares it with hugh_owns at most. It isn't called the morning after.
+2. The ruling has o_retrain also find somebody for the card he had been taught. But a deep one has no o_retrain. Proposed: a small question of its own, o_lesson_again, only where lesson_back is set: deep on visit 2, light on visit 3 if he isn't retrained.
+   Answers: Martin or Ralph takes it up (20 of the player's hours), or the player keeps it. Left: the player keeps it. Taught again himself, he gets it back and nothing is asked.
+   Ruled (design session 30): yes.
+3. Ralph's version can hardly play by oil_now: iii-7's ralph_oil ends by setting oil_now=legs. Proposed: with ralph_sees & oil_now=legs, Ralph's version plays and the children's doesn't.
+   Touches oil_race, oil_eyes, gate_home.2, gate_told.2. A player who picked Ralph never has the children's race.
+   Ruled (design session 30): yes.
+4. Where does Ralph's line play? Inside the coming home (gate_home, gate_told), not as a scene beside it. oil_eyes is only for a walk that hasn't been sent.
+   Ruled (design session 30): yes.
+5. Who goes to the gatehouse? The seven of IV-1's board and Davy, who offers in the settled line. Second and hurt (second_hurt) is greyed, up or not.
+   Ruled (design session 30): yes.
+6. Who holds the ladder if the nest is done on this walk? Prudence, then John, Davy, Vincent, Lewis, Hugh, Giles; never the player. Laid up two days, so John may be missing from the case's first street mouth.
+   Ruled (design session 30): yes.
+7. IV-1's wasp_cure now also opens while anybody of IV-1's seven is across the flats after street_back, so any later walk can do it. The clerk's coming home needed no change there: gate_day does it.
+   Ruled (design session 30): yes.
+8. What does the well cost? 300 stones and 20 hand-hours, half of iii-6's pit_well. Casks: half a cart load a day, and so until the well is dug. Worked out by nobody.
+   Ruled (design session 30): yes, as starting sizes.
+9. What do the footings cost? 1,000 stones (math/act-4.md), in four stages with 12 timber and 12 hand-hours each. Worked out by nobody but for the stone.
+   Ruled (design session 30): yes, as starting sizes.
+10. How much paper from the outer office? A cartload is 12 bundles and a bundle is one. Worked out by nobody.
+   Ruled (design session 30): yes, as starting sizes.
+11. warmth_turns waits for the flag past_mouth, which nothing in this half sets, so no run meets it yet. Every card of the case, and later, that takes the player past a mouth sets it.
+   Ruled (design session 30): yes.
+12. A walk never sent: after visit 5 there is no scene until gate_waits, a week of visits on. As IV-1's gap 12: the daily lines carry them.
+   Ruled (design session 30): yes, as IV-1's gap 12.
+13. o_place left is settled a day after it is asked, which is his third night at home, so "two nights" is true. o_retrain's settled "two days" isn't always: it is a blank, or the writer's version.
+   Ruled (design session 30): yes: both are blanks.
+14. Rates this stretch makes untrue, if the build doesn't read the new ones in their place: iv-1's r_light_work (r_retrained), r_lost_smith (r_again_lewis, r_again_martin), r_lost_mining (r_again_hugh, r_again_ralph).
+   Proposed: the conditions go on at the tidy pass, as IV-1's gap 32.
+   Ruled (design session 30): no conditions: every sheet says "in place of r_x" in `what`, and so do these. The build gets it as a field when the sheets are converted.
+15. o_retrain can go back from teach to leave until it is done; the shift already spent stays spent.
+   Ruled (design session 30): yes.
+
+IV-2, second half (the case, the daybook, the forge).
+
+THE FIRST CASE, checked by hand. Every row is on stamp_case from the moment the case opens, and nothing on any card strikes a room off.
+Room            | How high       | Whose hand    | Leases: "Below the street." | Day sheets: "the Drift's clerks" | Searched, it adds
+upper office    | one flight up  | the Drift's   | doesn't fit                 | fits                             | case_upper: something true that tells no more than the leases do
+stamp cellar    | yard steps down| the Clear's   | fits                        | doesn't fit                      | case_cellar, settled: "Nothing has been carried in here since the stamps were locked away."
+strongbox       | under the floor| the Drift's   | fits                        | fits                             | the lid
+Before a press is read its card has the question, the two answers it could give and the rooms each would fit. After, stamp_case has the answer in the path's words, beside the same three rooms.
+No press: three rooms left. Leases alone: two (cellar, strongbox). Day sheets alone, or press_free: two (upper, strongbox). Both: one, the strongbox.
+Upper searched first: cellar and strongbox left, and only the day sheets split them. Cellar first: upper and strongbox left, and only the leases split them.
+
+16. Where do the rooms, the rule and the answers live? One card, stamp_case, on screen from case_opens. Its one stage is the breaking, and it waits for seen:lid & street_way=break. IV-3's ward could be made the same way.
+   Ruled (design session 31): yes, and IV-3's ward is made the same way.
+17. How is one press a day kept? Kate is the one sent, so she can't be on both. Each is one stage of 48 hand-hours, so in `play` an answer lands every visit; the real game's crew takes a day.
+   Ruled (design session 31): yes.
+18. Who holds the mouth? mouth_pick is a setting on the searches and on stamp_case, John at the start; mouth_by is whoever does, since he may be laid up. With nobody fit, the player goes alone and the work takes half as long again (r_mouth_alone). Worked out by nobody.
+   Ruled (design session 31): yes, half as long again as a starting size.
+19. Can anything go wrong in a search? No: the path gives no risk, and the warmth goes round the player. No roll.
+   Ruled (design session 31): yes: no roll.
+20. Walking clerks home: clerks_first has a roll for the player only (6 in 100, as iv-1's city_day), because the street has a doorkeeper; clerks_home has none. Nobody but the path's marks stands behind the doorkeeper. Touches pack_fell: it is the only way to die over there in this stretch.
+   Ruled (design session 31): yes.
+21. How many beds, and how many desks? Four beds (math/act-4.md, IV-1), hers counted. Nobody gave the desks: proposed twelve besides hers, less clerks_in. It is a blank on o_street's card.
+   Ruled (design session 31): yes, four beds and twelve desks besides hers, as starting sizes.
+22. The daybook where the walk is never sent: after three days of visits with the list up, B39 comes anyway, as the pack version (the spoon for an Archivist). Such a player never finds it in a nest. The stretch can then end with the case never opened.
+   Ruled (design session 31): yes.
+23. B39 says who has the book (nest: the player; pack: Thompson), so left changes nothing but the first answer.
+   Ruled (design session 31): yes.
+24. Does his sharper method last if the book goes to Kate later? Proposed no: r_arcana_sharper needs the book with him. Otherwise back and then Kate is worth more than either.
+   Ruled (design session 31): yes: it needs the book with him.
+25. The page torn out for Kate sets told_now=whole where it wasn't: Lucy and the bedesman know, so the town does. Touches iii-5's o_told_seam, which can't be changed after it, and iv-7.
+   Ruled (design session 31): yes.
+26. The list of the dead (debt 31) is first_line, the visit after B39, only where chronicle is unset; it sets chronicle. With the book given to Kate it waits for torn_page.
+   Ruled (design session 31): yes.
+27. The forge is the first morning after B39, answered or not. An unanswered question has its own version and the forge doesn't hold it up.
+   Ruled (design session 31): yes.
+28. Who read the book in the fallen pack? book_read_by, whoever walked with the player: IV-6 reads it. IV-3 and later cards that can kill the player over there set pack_fell too, while daybook_is=player.
+   Ruled (design session 31): yes.
+29. Kate's top: sort_paper, 48 hand-hours in two stages, from the same crew as the presses. With it done she reads two presses a day (r_press_two). It has no scene, only a line as it finishes.
+   Ruled (design session 31): yes.
+30. What does an Arcana level take off an unpick? The path has the card show it and gives no number. IV-3's to settle; r_arcana_sharper says so.
+   Ruled (design session 31): two parts in a hundred off the work for each Arcana level gained since the act opened, a quarter at most. A starting size; IV-3's card shows it.
+31. clerks_home goes again every visit with the same people until the beds are full. A player who doesn't want that sends nobody after the first.
+   Ruled (design session 31): yes, and the card says that nobody goes unless the player sends them.
+
+FORMAT: `outcomes` on a card with no stages are never rolled by `play` (`finish` rolls only a card that is done). The format doesn't say so. Smallest change: one sentence, or a roll each time it is done. Got round here with two cards.
+   Ruled (design session 31): the sentence goes into format.md with III-9's change to it. No roll is added.
+FORMAT: a job can't say that one person must be on it (the player, with any one other). Got round with a setting for the other. Smallest change: `must` on `who`.
+
+IV-2, the scenes of the gatehouse and the case (gate_house to filed_too).
+35. Why does the doorkeeper go for the player on clerks_first, when a search has no risk (gap 19)? Proposed: it lets people in, and goes for anybody who leads a clerk out. The card says so.
+   Touches IV-3's walks into a street, if any of them has a doorkeeper.
+   Ruled (design session 33): yes. IV-3's walks have none.
+36. The path has eleven windows in the street and gap 21 has twelve desks. Proposed: one clerk sits where no window shows, and nobody counts them on screen. The clerk with the stamp isn't in the street: she's on its account, in the office by the square.
+   Touches street_cold.9, case_hers, card_street_desks.
+   Ruled (design session 33): yes.
+37. How does the gatehouse's iron door keep people off? Proposed: it's a ward, it pushes a hand away, and the player can feel that it would take a day to undo.
+   Touches IV-3's ward, which has to open the same door.
+   Ruled (design session 33): a ward that pushes a hand away, yes. But what holds it isn't in the door, which is IV-3's whole case, so nobody here says how long it would take or that hands alone would do it. gate_house.7, gate_home.9, gate_told.11 and card_gate_day_door are mended.
+
+Older lines and rates this stretch makes untrue once first_case=cold:
+iv-1's o_clerk can still be changed to home while clerk_is=desk, when she is dead (clerk_fell). Proposed: clerk_is gains `fallen` in iv-1 and o_clerk's `until` becomes clerk_is=desk.
+iv-1's r_clerk_bread and r_clerk_emptier (r_cold_bread stands in their place), r_mark_room and r_mark_mouth in this one street (r_cold_safe).
+   Ruled (design session 31): yes to `fallen`, set by street_cold where she was still there. It goes into iv-1 when its scene writer is in. The rates stay as gap 14 has it.
+iv-1's wasp_cure opens on walks whose people are on the road. clerks_first and clerks_home are done in one go and set nobody to road, so a nest left after the gatehouse waits for IV-3's walks.
+
+IV-2, the scenes of the house (own_work to ladder_up).
+32. How does anybody know there's a gatehouse? Proposed: Kate has read of it ("People's papers got looked at there before they were let in"), past the square, by a road that isn't the warm street.
+   Touches gate_list, gate_waits, gate_house: nobody knows whether it has a roof until somebody has been.
+   Ruled (design session 32): yes.
+33. Where does his own people's bed stand? Proposed, from people.jsonl: behind the forge wall (Lewis), beside Isabella (Hugh), beside Florence's bench (Vincent), by the door (Giles).
+   Touches two_places, card_place_kin, scene.jsonl's his_bed_kin.
+   Ruled (design session 32): yes.
+34. Lucy can be the one beside him in his_trade, so she's added to its `who`. No random player has met that yet.
+   Ruled (design session 32): yes, and where it's her the scene stays as short as it is.
+
+IV-2, the scenes of the book (B39 to book_back).
+38. Why is the list book open at that page, months after it was written? Proposed: both books have his seal in them, and the only one in the list book is pressed under that entry. He opens it there to see if the two match.
+   Touches B39.n14, and any later scene that shows either book.
+   Ruled (design session 33): yes.
+39. The list book's words where the seam was held and the town wasn't told all of it. Proposed: voices.md's two sentences, with "The kept one was asked." put first; where nobody was told anything, "The town was not told." and no regret.
+   Touches B39.3.4, B39.3.5, torn_page.n6, iv-7.
+   Ruled (design session 33): yes.
+40. Who is the first name on the list of the dead? Proposed: Robert, who cut the road, as iii-6's reading_on has it, and Nicholas under him if he's dead.
+   Touches first_line, v-5.
+   Ruled (design session 33): yes.
+41. Where can anybody read the daybook once Kate has it? Proposed: on her shelf with the town's papers, for whoever asks, and the card says the whole town will hear what's in it.
+   Touches card_daybook_kate, iv-4, iv-6.
+   Ruled (design session 33): yes.
+
+IV-2, the structure editor (design session 34). Ruled there unless it says otherwise.
+42. How fast does his trade come back where nobody teaches it? One part in a hundred a day, up to half by Act V, and it stands when retrain_way changes: proposed by the design session, worked out by nobody. Half by Act V needs fifty days of it, and the act's length isn't settled (math/act-4.md).
+   Touches r_retrain_slow, r_taught_half. Still open: what he has from one shift (half the lesson) and from the slow way together. Proposed by the structure editor: whichever is more.
+   Ruled (design session 35): yes, whichever is more.
+43. Teaching him late costs the same two shifts, whatever has come back by then, on purpose.
+   Touches teach_him, r_retrain_slow.
+44. How much paper does a walk bring from the stamp office street, and how long does a bundle take the scribes? iv-1's r_find_paper has four bundles in each walker's load for an archivist. For anybody else, two bundles a walk, and for everybody four scribe-hours a bundle: starting sizes proposed by the design session, worked out by nobody.
+   Touches r_warm_sorted, which halves those hours.
+45. Which outpost thins first? It is shown where claims first pass the hands there are, which is IV-4.
+   Touches scr_share.
+46. When does the pot's card show the gatehouse crew's food by cart? From the watch in IV-3. Its sheet has r_stay_meals, the player's own meals, and r_watch_sack, one sack sent once. Neither is a crew's meals a day, so IV-3 still wants a rate for that.
+   Ruled (design session 35): IV-3 adds it.
+   Touches the pot's card, r_gate_casks.
+47. Who may build the footings? It isn't a city job, so second_hurt doesn't keep anybody off it. Nobody hurt, laid up or hollowed is in its crew.
+   Touches watch_footings.
+48. Who holds the corner for a player who is staying at the gatehouse? Somebody who comes over from town for the day. In IV-4 a person who keeps the watch is nearer, and its writer may let them do it.
+   Touches mouth_by, at_watch.
+49. With the hall down, "by the hall fire" in people.jsonl is the fire in the yard, and "by the door" is the near end of the long table. No new records.
+50. Which walks leave her emptier in this stretch? Each walk that brings another clerk out of her street and leaves her at her desk, up to three steps in all. The gatehouse walk doesn't count: it would take everybody to the third step at once, and the first two lines would never play.
+   Ruled (design session 35).
+   Touches clerks_first, clerks_home, clerk_steps.
