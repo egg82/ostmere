@@ -79,7 +79,11 @@ IV-1, the first walk's scenes (A2a). Each: the question, the proposed answer, wh
 
 33. The clerk's desk has a number cut in it, twelve, and Kate's list of nineteen goes from eleven to thirteen. That is how the town knows she isn't on it. New; nobody says what it means.
    Touches clerks_words and IV-2. If it says too much about her, change finds_home.12 and .13 and told_city.19.
+   Ruled (design session 30): yes. Nobody says what it means, here or in IV-2 until Kate has the rest of the numbers.
 34. Is the street outside the clerk's office already warm? In road_office and told_city whoever leads says it is. The path has the first street that is warm underfoot on the second walk.
    Proposed: hers is warm indoors and has only the one clerk; warm_street is the first with the cobbles wet. If not, change the rule's six versions to say only the floor.
+   Ruled (design session 30): yes, as proposed: warm indoors, frost on the cobbles outside, and the one open door. The lines by whoever leads say it comes up from under the street. IV-2's first case is the same street further along.
 35. The desk card says she lives only as long as the street stays warm. It stands for the path's warning about the anchor, which nobody can know yet.
+   Ruled (design session 30): yes.
 36. New things to draw: a wooden boat from a dry fountain (Ivo has it), a lamp on a post at the causeway's end, the stair clerk's iron ruler.
+   Ruled (design session 30): yes.
