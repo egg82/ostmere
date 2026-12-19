@@ -1,0 +1,76 @@
+V-1, first half (the sign, the ring, the first push, the lamp board, the word from the last cairn, the list, the turn, the thaw). Each: the question, the proposed answer, what it touches.
+
+THE RING. ring_case is what the player did, worked out from led_by and far_by first and o_setters after them, so what they did is said before what they first answered. N is the one who was lost (lost_is).
+ring_case | o_setters | led_by, far_by | who can be lost | the guard | Lucy, to the hall | Lucy, to the player alone
+led      | yes   | player, player | florence only | settled, as debt 13 has it ('She'd put it on the board that she would...') | nothing to the guard, then the job | nothing, then or later
+led      | no    | player, player | florence only | new: 'You told Lucy no, and then you led it.' Then as above | the same | nothing
+led      | left  | player, player | florence only | new: 'You never gave Lucy an answer, and then you led it.' Then as above | the same | nothing
+far_end  | no    | lucy, player | florence only | settled, 'You told Lucy you wouldn't lead, and then you went out to the far end...' | she takes it; 'they said no, so I led it' | settled, 'You told me you wouldn't lead, and then you took the far end anyway.'
+far_end  | left  | lucy, player | florence only | settled, 'You never told Lucy whether you'd lead...' | she takes it; 'they hadn't said, so I led it' | settled, 'You never gave me an answer, and then you took the far end anyway.'
+far_end  | yes   | lucy, player | florence only | new: they said yes, and then no, and then took the far end | new: they said yes and changed it, so she led it | new: the same, in one sentence
+no       | no    | lucy, anybody else | florence, giles, sybil | settled, with N's name: '...You get up again when you die, and N doesn't. So why was it N out there?' | settled, with N's name | nothing
+withdrew | yes   | lucy, anybody else | florence, giles, sybil | new: they said yes and then no; it ends as 'no' does | new: 'They said yes and then no, so I led it.' The rest is settled | nothing
+left     | left  | lucy, anybody else | florence, giles, sybil | settled, 'Lucy asked you to lead that walk, and you never gave her an answer,' and as 'no' | settled, '...and they hadn't said, so I led it.' | nothing
+On every row Lucy then says how the next walk goes: settled, 'Somebody has to walk in front...' went_alone (florence, with the far slot empty, a keeper's or the player's): nobody at the ring says that a rule was broken.
+
+WHO COUNTS (ring_by). First row that fits.
+lost_is=sybil                 | anne: she says the name and nobody counts. Sybil came before the far table, so 'served last' isn't true of her
+constance_is=town             | constance, settled but for where they came from (debt 2): they came after the forge was lit and were served last. N is florence or giles; the other is taken_is, who can be lewis, hugh, vincent or giles
+pair_at, hugh_is=town         | hugh, settled, the same change
+pair_at, taken_is=hugh        | isabella, settled, with N's name
+otherwise                     | anne
+taken_is and lost_is are never the same man: the far slot won't take a hollowed Giles.
+Played by hand with Constance set away: in 373 of IV-7's endings she is always in town, so Hugh's and Isabella's are for a run the real game may still make.
+
+WHO CAN GO on the first push. Two to four. All of it is on the card before anybody is sent.
+name | what they bring | what home goes without | can't go when (a grey line each)
+player | comes back from anything; leads | their own day | not in town
+john | finds the way back in grey light; the bread in his pocket | a hauler | not in town, laid up, frostbitten on the road (two days)
+sybil | knows the signs | the cold store, an hour a day of Ralph's or Mary's | dead (her name isn't on the card), not in town, frostbitten on the road
+giles | a guard | a guard on the carts | dead; hollowed deep; on the gate, with that reason (debt 9); at the watch; hurt for good (second_hurt); laid up; frostbitten
+hugh | reads stone | the face at the seam | hollowed deep; hurt for good; laid up; nobody has met him
+lewis | mends fittings where they stand | a hand at the forge | hollowed at all; hurt for good; laid up
+vincent | keeps the glass from cracking | his bench | hollowed at all; hurt for good; laid up
+oliver | willing, and nothing else is said for him | the tanning | never
+davy | - | - | always: settled, 'Not past the lamps. Not you.'
+anne | - | - | always: she keeps the lamp board. florence, where she's alive: the housings
+THE WORST RUN, by hand: Sybil was lost (so Giles wasn't), one of the four is hollowed deep, one is hurt for good, Giles is at the watch or on the gate, and the fourth is laid up. Laid_up is one person, so John is on his feet, and Oliver is. Two. With John away as well it is Oliver and the player, for the two days the fourth is laid up.
+Counted over 373 endings of IV-7, the player left out: three names at the fewest, in three runs; five in most; Oliver in every one.
+After the first push one of them at most is off their feet (frost_3_down), so the second push starts from one fewer. Its writer checks that again.
+
+HOW LONG IT TAKES, by when the push is sent. Visits; V2 is the ring. Each was played.
+sent        | the sign | the ring | the push | the turn | the thaw
+at once     | 1 | 2 | leaves 3, home 6 (7 pressed on) | as it comes in | 7 (8)
+a day late  | 1 | 2 | leaves 5, home 8 (9) | 7 or 8, with it a day short of home or home | 9 (10)
+after a week | 1 | 2 | leaves when sent | 7, three days after the sign, before it has left; Anne's second blanket | four visits after it leaves
+never       | 1 | 2 | pencilled names on 14 or 15; they go on 18 or 19 (gap 2); home three visits later | 7 | 22 or 23
+Twenty days away before the ring: the ring is the next scene, and then as above. With the push out: one mark a visit, o_press is left, and they are home two or three visits after the player is. After it is home: the thaw is the next scene. With the board empty: the twenty days don't count towards the week (GA1).
+A player who was on the road at B45 has IV-7's leftovers first, so the ring is on 3 and everything after it moves on one.
+"A day late" is worked out from the rows beside it and not played.
+
+THE FIRST PUSH'S OUTCOMES, by o_press. Nobody dies on any, and the card says only that nobody knows.
+o_press | nights | hurt | the list | what comes home
+back | 1 | nobody | what froze first | nothing; half a load of food is lost
+left | 1 | nobody | what froze first, and 'my answer, which never reached them' | the same
+on   | 2 | one walker, six times in ten, shared evenly: 0.15 each of four, 0.2 of three, 0.3 of two | everything | the hare; one walker's gear for the second push is paid for, four hides
+A walker already marked (frost_1, frost_2) can be marked again, and has one clause for it.
+
+GAPS
+1. "Seven visits" and the walk: the last cairn is a day and a half from home, and the table has them past it a visit after they leave. Proposed: the table's order stands, and the real game counts the walk, with the setters' daily lines in between.
+2. A push that is never sent. The path has the player send the pencilled names or rub them out; the brief has nobody stuck. Proposed: two days looked in on after the names go up, they go by themselves, and Lucy says so as she shows them. Rubbing them out isn't offered.
+3. o_press left counts as soon as the player has gone past it, not a day later as the path has it, because the food is freezing and a player out there would have a visit with nothing in it. Proposed: yes, as iv-7's 21.
+4. The hurt when they press on: six times in ten. The path says "likely". Proposed by the design session, worked out by nobody.
+5. Frostbite on the first push: seven days off their feet, so that they miss the second (path). The road's was two. The number is nobody's. Proposed: yes, as a starting size.
+6. The goat's "three short mornings": word_1, word_2, and the morning they come home. pressed_night carries a fourth, small, at home. Proposed: yes.
+7. Nobody in any of 373 endings is without Helen's eel bag: eel_bag reads nets_way, which is always set by now. Proposed: keep the branch, since it costs nothing, and don't write for it.
+8. Is it true that Florence and Giles came after the forge was lit and were served last, with each of lewis, hugh, vincent? Read from iii-3's supper, where Constance lists who goes short, and not checked scene by scene. The ring's writer checks it before using it.
+9. The guard who speaks at the ring has no name. No sheet has such a speaker under that id. Proposed: a person `guard` in people.jsonl, whose `name` is what the screen calls them.
+10. An empty board has up to eleven visits with no scene in them. Rulings-0 gives them waiting lines. Proposed: daily lines, and a nag at three days.
+11. Anne's settled line about the second blanket says "without an answer", and the sign asks nothing. Proposed: it plays where the push hadn't left by the turn.
+12. o_boots can be changed for as long as the stretch lasts (`until` is always). Proposed: the second half closes it when the second push's boots are sewn.
+13. "Held stones and beds need more" in this Clear has no number in the path or the math. Proposed: none here, and the older Clears' rates go on.
+14. A player who goes back to the watch after being fetched home has the ring, or the thaw, waiting until they come home, which they can do on any visit. Proposed: the goal line says what waits.
+15. last_street: no sheet has anybody say anything on the last warm day of the lens office or the chandlery. One scene for both, once. If the second cools later, only its card says so. Proposed: yes.
+
+OLDER RECORDS that stop being true here (not edited)
+iv-7: r_led_lamp ends by itself when grey_night seats the lamp; road_late goes on being read, by empty_ring. iv-6: cold_way can now be set by o_last_street as well as by its card. Nothing else was searched for.
