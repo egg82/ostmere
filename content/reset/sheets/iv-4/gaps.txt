@@ -145,9 +145,13 @@ FROM THE SCENES, second part (B41 to register, william_home to poles_cut). Propo
 
 FROM THE SCENES, third part (the lens office, the hearth, B42, the scrap). Proposed by their writer, not ruled.
 47. The record's own words aren't in the path. Proposed, in B42: 'Holders, one to each place. Places in a ring. Load held in common.' and 'One holder declined. No cause entered. Place lost. Load passed to the next. Next lost. Load passed.' Three sheets, kept at the gatehouse.
+   Ruled (design session 36): yes, those words. Checked against Act V's path: nothing there quotes them. The sheets are tied and not sewn, because iv-5 has Kate with one of them by itself (the lines editor has it).
 48. The name of the place that failed first is never read out: Kate writes it down and doesn't say it, and the journal says it's the same word. Proposed: yes. Touches any later line that says the name.
+   Ruled (design session 36): yes. Nobody says it later either, unless a stretch's rulings do.
 49. The anchor is a square stone in the proving room's floor, under the lamp. Proposed: yes. Touches the ward-stone wherever it's set later.
+   Ruled (design session 36): yes.
 50. lens_home could play before lens_breaks on one visit, with the crates home before the break. Its `when` now waits for lens_breaks or lens_lifted where the office isn't warm. Proposed: keep it.
+   Ruled (design session 36): yes.
 
 FORMAT: a setting's values can't hang on a state, so keepers_out can be set above six less keepers_lost. Smallest change: `values` as a list of {"when", "values"}, read as `slots` are.
    Ruled (design session 34): yes, done: `values` can be a list of cases, and keeper_lens leaves five at most.
