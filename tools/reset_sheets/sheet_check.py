@@ -125,7 +125,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                     yield f"offer {offer['id']}: nobody reacts to {a['id']}{' as a change' if mark == '>' else ''}"
                 wrong = [*names.unset(a["sets"]), *names.wrong(a.get("when", "always"))]
                 yield from (f"offer {offer['id']}: {w}" for w in wrong)
-                yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], a.get("grey")] if i and i not in ids)
+                yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], *_greys(a, "line")] if i not in ids)
+                yield from (f"offer {offer['id']}: {a['id']}: {w}" for when in _greys(a, "when") for w in names.wrong(when))
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
         if offer["told"] not in ids:
             yield f"offer {offer['id']}: no line {offer['told']}"
@@ -158,6 +159,10 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         if not isinstance(card["who"], str):
             yield from (f"card {card['id']}: {w}" for x in card["who"].get("leaves_out", []) for w in names.wrong(x["when"]))
             yield from (f"card {card['id']}: {w}" for w in names.wrong(card["who"].get("waits", "always")))
+            yield from (f"card {card['id']}: {w}" for w in _cases(card["who"]["slots"], "slots", names))
+        if "setting" in card:
+            state: str = card["setting"]["state"]
+            yield from (f"card {card['id']}: its setting {w}" for v in card["setting"]["values"] for w in names.unset({state: v}))
         yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
@@ -171,8 +176,15 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"screen {s['id']}: no line {i}" for i in s.get("lines", []) if i not in ids)
 
 
-def _cases(price: Record | list[Record], what: str, names: Names) -> Iterator[str]:
-    """A price is one set of items, or a list of {"when", what} whose last always holds."""
+def _greys(answer: Record, key: str) -> list[str]:
+    """`grey` is one line, or a list of {"when", "line"} where it can be that none holds and the answer isn't shown."""
+    grey: str | list[Record] | None = answer.get("grey")
+    listed: list[Record] = grey if isinstance(grey, list) else [{"when": "always", "line": grey}] if grey else []
+    return [g[key] for g in listed]
+
+
+def _cases(price: int | Record | list[Record], what: str, names: Names) -> Iterator[str]:
+    """A price or a number of places is one thing, or a list of {"when", what} whose last always holds."""
     listed: list[Record] = price if isinstance(price, list) else [{"when": "always"}]
     for case in listed:
         yield from names.wrong(case["when"])

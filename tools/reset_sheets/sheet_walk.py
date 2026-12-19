@@ -86,7 +86,7 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
             if "waits" in party and rng.random() < lazy:
                 continue
             if len(able) >= least:
-                table.send(card["id"], rng.sample(able, rng.randint(least, min(party["slots"], len(able)))))
+                table.send(card["id"], rng.sample(able, rng.randint(least, min(table.places(party), len(able)))))
 
 
 def _odd(table: Table, rng: random.Random) -> None:
