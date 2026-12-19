@@ -173,8 +173,8 @@
 {"id": "told_city.5", "in": "told_city", "seq": 5, "who": "lewis", "when": "first_lead=lewis", "text": "And there's steam all up the sides of the towers. And then there's a square, with fountains.", "from": "new"}
 {"id": "told_city.5.v2", "in": "told_city", "seq": 5, "who": "hugh", "when": "first_lead=hugh", "text": "There's steam all up the walls as well. Then you come to a square, and it's got fountains in it.", "from": "new"}
 {"id": "told_city.5.v3", "in": "told_city", "seq": 5, "who": "vincent", "when": "first_lead=vincent", "text": "And steam going up the walls, with the light in it! And after that there's a square, with fountains.", "from": "new"}
-{"id": "told_city.5.v4", "in": "told_city", "seq": 5, "who": "giles", "when": "first_lead=giles", "text": "There's steam up the walls, and no frost where it's been. After that we came to a square. Four fountains.", "from": "new"}
-{"id": "told_city.5.v5", "in": "told_city", "seq": 5, "who": "prudence", "when": "first_lead=prudence", "text": "There's steam as well, up the walls. Then there's the square. It has four fountains.", "from": "new"}
+{"id": "told_city.5.v4", "in": "told_city", "seq": 5, "who": "giles", "when": "first_lead=giles", "text": "There's steam up the walls, and no frost where it's been. After that we came to a square. Six fountains.", "from": "new"}
+{"id": "told_city.5.v5", "in": "told_city", "seq": 5, "who": "prudence", "when": "first_lead=prudence", "text": "There's steam as well, up the walls. Then there's the square. It has six fountains.", "from": "new"}
 {"id": "told_city.5.v6", "in": "told_city", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "told_city.6", "in": "told_city", "seq": 6, "who": "kate", "when": "o_read=roads", "text": "Were they where my sheet said?", "from": "new"}
 {"id": "told_city.6.v2", "in": "told_city", "seq": 6, "who": "kate", "when": "o_read=left", "text": "Was that sheet the right way up?", "from": "new"}

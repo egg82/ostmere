@@ -152,3 +152,6 @@ From the scenes, third part (door_open, B40, which_way, snares, entry_night, ent
 46. snares is at night and which_way at dusk, and both can fall on one visit, night first. Proposed: snares waits for which_way, as entry_night does.
    Ruled (design session 35): yes.
    Touches snares.
+47. A stay can end with the clerk at the basin still to be answered for. Proposed: the question waits for at_watch and is asked again when the player is back over there. Nothing comes up until it's answered, and he waits out of the frost.
+   Ruled (design session 35): yes.
+   Touches o_clerk_out.
