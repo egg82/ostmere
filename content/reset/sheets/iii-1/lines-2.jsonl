@@ -57,7 +57,6 @@
 {"id": "o_second.to_davy", "in": "o_second>davy", "seq": 1, "who": "lucy", "when": "always", "text": "Davy, then. See that he eats something before the cage goes.", "from": "new"}
 {"id": "o_second.to_oliver.v2", "in": "o_second>oliver", "seq": 1, "who": "oliver", "when": "o_second=left & !davy_can", "text": "All right. I've got my coat on already.", "from": "new"}
 {"id": "o_second.to_oliver", "in": "o_second>oliver", "seq": 1, "who": "oliver", "when": "always", "text": "All right. I'll finish this hoop, and then I'll get my coat.", "from": "new"}
-{"id": "o_second.to_baldwin.v2", "in": "o_second>baldwin", "seq": 1, "who": "baldwin", "when": "o_second=left & !davy_can & !oliver_can", "text": "Good. I've got my stick here.", "from": "new"}
 {"id": "o_second.to_baldwin", "in": "o_second>baldwin", "seq": 1, "who": "baldwin", "when": "always", "text": "I'll fetch my stick. Don't let the cage go without me.", "from": "new"}
 {"id": "o_second.to_player", "in": "o_second>player", "seq": 1, "who": "john", "when": "always", "text": "You're coming in beside me, then? Bring the good lamp.", "from": "new"}
 {"id": "into_gallery_label", "in": "card:into_gallery", "seq": 1, "who": "telling", "when": "always", "text": "Go into the keepers' gallery", "from": "new"}
