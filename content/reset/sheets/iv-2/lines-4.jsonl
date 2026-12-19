@@ -37,7 +37,7 @@
 {"id": "watch_footings_1", "in": "watch_footings@1", "seq": 1, "who": "telling", "when": "always", "text": "One side of the footings is in.", "from": "new"}
 {"id": "watch_footings_2", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "o_water=well & done:gate_well", "text": "Two sides of the footings are in. The crew drinks from the well you asked for, and says it tastes of iron.", "from": "new"}
 {"id": "watch_footings_2.v2", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "o_water=left & done:gate_well", "text": "Two sides of the footings are in. The crew drinks from the well nobody asked Denis for.", "from": "new"}
-{"id": "watch_footings_2.v3", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "water_way=casks", "text": "Two sides of the footings are in. The crew drinks from the casks, and says the water tastes of cask.", "from": "new"}
+{"id": "watch_footings_2.v3", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "o_water=casks & water_way=casks", "text": "Two sides of the footings are in. The crew drinks from the casks, and says the water tastes of cask.", "from": "new"}
 {"id": "watch_footings_2.v4", "in": "watch_footings@2", "seq": 1, "who": "telling", "when": "always", "text": "Two sides of the footings are in.", "from": "new"}
 {"id": "watch_footings_3", "in": "watch_footings@3", "seq": 1, "who": "telling", "when": "always", "text": "Three sides of the footings are in. The carts have worn a track across the yard.", "from": "new"}
 {"id": "watch_footings_4", "in": "watch_footings@4", "seq": 1, "who": "telling", "when": "always", "text": "The footings are all in. There's nothing standing on them yet.", "from": "new"}
