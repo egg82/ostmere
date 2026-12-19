@@ -293,6 +293,7 @@
 {"id": "filed_too.4.v5", "in": "filed_too", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.5", "in": "filed_too", "seq": 5, "who": "telling", "when": "clerk_fell", "text": "You tell her yes.", "from": "new"}
 {"id": "filed_too.5.v2", "in": "filed_too", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "filed_too.6.v0", "in": "filed_too", "seq": 6, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.6", "in": "filed_too", "seq": 6, "who": "telling", "when": "beside_is=martin", "text": "When people start to get up, Martin goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
 {"id": "filed_too.6.v2", "in": "filed_too", "seq": 6, "who": "telling", "when": "beside_is=francisca", "text": "When people start to get up, Francisca goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
 {"id": "filed_too.6.v3", "in": "filed_too", "seq": 6, "who": "telling", "when": "beside_is=isabella", "text": "When people start to get up, Isabella goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
@@ -301,6 +302,7 @@
 {"id": "filed_too.6.v6", "in": "filed_too", "seq": 6, "who": "telling", "when": "beside_is=alice", "text": "When people start to get up, Alice goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
 {"id": "filed_too.6.v7", "in": "filed_too", "seq": 6, "who": "telling", "when": "beside_is=constance", "text": "When people start to get up, Constance goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
 {"id": "filed_too.6.v8", "in": "filed_too", "seq": 6, "who": "telling", "when": "always", "text": "When people start to get up, Lucy goes over to Kate's table, and stands there with both hands on the back of a chair.", "from": "new"}
+{"id": "filed_too.7.v0", "in": "filed_too", "seq": 7, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.7", "in": "filed_too", "seq": 7, "who": "martin", "when": "beside_is=martin", "text": "Is Lewis on a list like that?", "from": "new"}
 {"id": "filed_too.7.v2", "in": "filed_too", "seq": 7, "who": "francisca", "when": "beside_is=francisca & taken_is=lewis", "text": "Is Lewis filed too? You can tell me.", "from": "new"}
 {"id": "filed_too.7.v3", "in": "filed_too", "seq": 7, "who": "francisca", "when": "beside_is=francisca", "text": "Is Giles filed too? You can tell me.", "from": "new"}
@@ -310,7 +312,9 @@
 {"id": "filed_too.7.v7", "in": "filed_too", "seq": 7, "who": "alice", "when": "beside_is=alice", "text": "Is Giles on a list like that? Would you tell me if he was?", "from": "new"}
 {"id": "filed_too.7.v8", "in": "filed_too", "seq": 7, "who": "constance", "when": "beside_is=constance", "text": "I'd like to know if Giles has been filed to anything. I'd sooner be told.", "from": "new"}
 {"id": "filed_too.7.v9", "in": "filed_too", "seq": 7, "who": "lucy", "when": "always", "text": "Is he filed as well? If he is, I want to know.", "from": "new"}
+{"id": "filed_too.8.v0", "in": "filed_too", "seq": 8, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.8", "in": "filed_too", "seq": 8, "who": "kate", "when": "always", "text": "No. I went through everything we've got for his name, the night he came home, and it isn't there. It's the city's clerks who were filed to an account. Nobody in this town ever was.", "from": "new"}
+{"id": "filed_too.9.v0", "in": "filed_too", "seq": 9, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.9", "in": "filed_too", "seq": 9, "who": "martin", "when": "beside_is=martin", "text": "Will he get better?", "from": "new"}
 {"id": "filed_too.9.v2", "in": "filed_too", "seq": 9, "who": "francisca", "when": "beside_is=francisca", "text": "So will he get it back, what he's lost?", "from": "new"}
 {"id": "filed_too.9.v3", "in": "filed_too", "seq": 9, "who": "isabella", "when": "beside_is=isabella", "text": "Then will he know us again?", "from": "new"}
@@ -319,7 +323,9 @@
 {"id": "filed_too.9.v6", "in": "filed_too", "seq": 9, "who": "alice", "when": "beside_is=alice", "text": "Then will he be all right?", "from": "new"}
 {"id": "filed_too.9.v7", "in": "filed_too", "seq": 9, "who": "constance", "when": "beside_is=constance", "text": "And what he's lost? Does anybody get that back?", "from": "new"}
 {"id": "filed_too.9.v8", "in": "filed_too", "seq": 9, "who": "lucy", "when": "always", "text": "Then does he get it back?", "from": "new"}
-{"id": "filed_too.10", "in": "filed_too", "seq": 10, "who": "kate", "when": "always", "text": "I don't know. I've looked for that as well.", "from": "new"}
+{"id": "filed_too.10.v0", "in": "filed_too", "seq": 10, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
+{"id": "filed_too.10", "in": "filed_too", "seq": 10, "who": "kate", "when": "always", "text": "I don't know. I've looked for that as well.", "from": "new", "sets": {"name_asked": true}}
+{"id": "filed_too.11.v0", "in": "filed_too", "seq": 11, "who": "telling", "when": "name_asked", "text": "", "from": "new", "silent": true}
 {"id": "filed_too.11", "in": "filed_too", "seq": 11, "who": "telling", "when": "beside_is=martin", "text": "Martin pushes the chair in under the table, and goes to find him.", "from": "new"}
 {"id": "filed_too.11.v2", "in": "filed_too", "seq": 11, "who": "telling", "when": "beside_is=francisca", "text": "Francisca pushes the chair in under the table, and goes to find him.", "from": "new"}
 {"id": "filed_too.11.v3", "in": "filed_too", "seq": 11, "who": "telling", "when": "beside_is=isabella", "text": "Isabella pushes the chair in under the table, and goes to find him.", "from": "new"}
