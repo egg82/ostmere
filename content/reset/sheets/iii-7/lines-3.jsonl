@@ -110,7 +110,7 @@
 {"id": "o_martin_why_to_ask.2", "in": "o_martin_why>ask", "seq": 2, "who": "martin", "when": "always", "text": "There was a young man on the ford road with me, and he had a cough. I split our food down the middle every night, because that was the rule. He needed more than I did. He never said so, and I saw it, and I kept to the rule. One night he lay down, and in the morning he didn't get up. So the sick get more.", "from": "path"}
 {"id": "o_martin_why_to_ask.3", "in": "o_martin_why>ask", "seq": 3, "who": "telling", "when": "always", "text": "He picks up the next bowl. You take the other cloth, and the two of you do the rest.", "from": "new"}
 {"id": "o_martin_why_left.1", "in": "o_martin_why=left", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "oil_spoon.1", "in": "oil_spoon", "seq": 1, "who": "telling", "when": "always", "text": "Ursula's put the first jar of eel oil down beside the pot. It's yellow, and there's a spoon standing up in it. Maud's moving away from it along the bench.", "from": "new"}
+{"id": "oil_spoon.1", "in": "oil_spoon", "seq": 1, "who": "telling", "when": "always", "text": "Ursula's put a jar of eel oil down beside the pot. It's yellow, and there's a spoon standing up in it. Maud's moving away from it along the bench.", "from": "new"}
 {"id": "oil_spoon.2", "in": "oil_spoon", "seq": 2, "who": "maud", "when": "always", "text": "Is there an eel in that?", "from": "new"}
 {"id": "oil_spoon.3", "in": "oil_spoon", "seq": 3, "who": "ursula", "when": "always", "text": "There were eleven.", "from": "new"}
 {"id": "oil_spoon.4", "in": "oil_spoon", "seq": 4, "who": "catherine", "when": "always", "text": "Will you two stand up for me? Straighter than that? Can you put your knees together?", "from": "new"}
@@ -121,7 +121,7 @@
 {"id": "oil_spoon.8.v2", "in": "oil_spoon", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "oil_spoon.9", "in": "oil_spoon", "seq": 9, "who": "telling", "when": "ralph_is=town", "text": "He puts his hand out for the edge of the table, and finds it on the second try.", "from": "new"}
 {"id": "oil_spoon.9.v2", "in": "oil_spoon", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "oil_spoon.10", "in": "oil_spoon", "seq": 10, "who": "ursula", "when": "always", "text": "It burns, as well. It'll do for your lamps, and then you can keep the fat.", "from": "new"}
+{"id": "oil_spoon.10", "in": "oil_spoon", "seq": 10, "who": "ursula", "when": "always", "text": "It can go on burning in your lamps, as well, and then you can keep the fat.", "from": "new"}
 {"id": "oil_spoon.11", "in": "oil_spoon", "seq": 11, "who": "catherine", "when": "always", "text": "Is there enough for all of that?", "from": "new"}
 {"id": "oil_spoon.12", "in": "oil_spoon", "seq": 12, "who": "ursula", "when": "always", "text": "No. That's a day's oil.", "from": "new"}
 {"id": "card_oil_told", "in": "card:o_oil", "seq": 1, "who": "telling", "when": "always", "text": "The traps give about {n} oil a day. It can go to one of these at a time, and you can change which at any supper.", "from": "new", "fills": {"n": {"from": "r_traps_oil", "example": "eight"}}}
