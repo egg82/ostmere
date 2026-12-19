@@ -95,7 +95,6 @@
 {"id": "strip_broth.3", "in": "strip_broth", "seq": 3, "who": "elizabeth", "when": "always", "text": "Here. It's broth. I can't hide broth in your coat, so you'll have to take it off me in front of everybody.", "from": "path"}
 {"id": "strip_broth.4", "in": "strip_broth", "seq": 4, "who": "telling", "when": "always", "text": "Nobody laughs. John sits up and takes the bowl.", "from": "new"}
 {"id": "strip_broth.5", "in": "strip_broth", "seq": 5, "who": "telling", "when": "always", "text": "He eats half of it and hands it back. Elizabeth sits down on the end of the bed, and finishes it.", "from": "new"}
-{"id": "cats_pins.1", "in": "cats_pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO cats_pins.1", "from": "new"}
 {"id": "pot.1", "in": "pot", "seq": 1, "who": "telling", "when": "always", "text": "It's only just light. Lucy's pot is standing on the gatepost, with its lid on.", "from": "new"}
 {"id": "pot.2", "in": "pot", "seq": 2, "who": "lucy", "when": "always", "text": "They've scrubbed it.", "from": "new"}
 {"id": "pot.3", "in": "pot", "seq": 3, "who": "ivo", "when": "always", "text": "It's silver! It was never silver before!", "from": "new"}
@@ -111,12 +110,6 @@
 {"id": "pot.10.4", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=left", "text": "I'd have gone out to them if anybody had asked me to. They've been as far as this post by themselves.", "from": "new"}
 {"id": "pot.10.5", "in": "pot", "seq": 10, "who": "anne", "when": "o_meet=come", "text": "You said they could come by themselves. They've been as far as this post, and they've gone back to their fire.", "from": "new", "silent": true}
 {"id": "pot.11", "in": "pot", "seq": 11, "who": "telling", "when": "always", "text": "Lucy takes the pot in, and makes breakfast in it. It sticks.", "from": "new"}
-{"id": "met_home.1", "in": "met_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO met_home.1", "from": "new"}
-{"id": "B29.1", "in": "B29", "seq": 1, "who": "telling", "when": "always", "text": "TODO B29.1", "from": "new"}
-{"id": "spear_head.1", "in": "spear_head", "seq": 1, "who": "telling", "when": "always", "text": "TODO spear_head.1", "from": "new"}
-{"id": "blanket.1", "in": "blanket", "seq": 1, "who": "telling", "when": "always", "text": "TODO blanket.1", "from": "new"}
-{"id": "stool_foot.1", "in": "stool_foot", "seq": 1, "who": "telling", "when": "always", "text": "TODO stool_foot.1", "from": "new"}
-{"id": "anne_axe.1", "in": "anne_axe", "seq": 1, "who": "telling", "when": "always", "text": "TODO anne_axe.1", "from": "new"}
 {"id": "ask_o_house", "in": "card:o_house", "seq": 0, "who": "lucy", "when": "hall_down", "text": "There are people sleeping with their feet out in the wet. Do we build a second house, or does everybody move up?", "from": "new"}
 {"id": "ask_o_house.2", "in": "card:o_house", "seq": 0, "who": "lucy", "when": "always", "text": "There's no floor left in here. Do we build a second house, or does everybody move up?", "from": "new"}
 {"id": "card_house_told", "in": "card:o_house", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day until the house is finished. Where people are sleeping will matter again later.", "from": "new"}
@@ -147,30 +140,6 @@
 {"id": "o_meet.left", "in": "o_meet=left", "seq": 1, "who": "anne", "when": "always", "text": "If you want somebody met on that road, tell me before dusk and I'll go as far as the birch. I turned the gate lamp up, so they had something to walk toward.", "from": "path"}
 {"id": "o_meet.to_send", "in": "o_meet>send", "seq": 1, "who": "anne", "when": "always", "text": "All right. Whoever it is should leave before dusk, and take a lamp.", "from": "new"}
 {"id": "o_meet.to_come", "in": "o_meet>come", "seq": 1, "who": "anne", "when": "always", "text": "Then I'll tell everybody to stay in. The gate lamp will be lit all night.", "from": "new"}
-{"id": "card_iron_told", "in": "card:o_iron", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_told", "from": "new"}
-{"id": "btn_iron_pins", "in": "card:btn_iron_pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_iron_pins", "from": "new"}
-{"id": "card_iron_pins", "in": "card:card_iron_pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_pins", "from": "new"}
-{"id": "o_iron.pins", "in": "o_iron=pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_iron.pins", "from": "new"}
-{"id": "btn_iron_cage", "in": "card:btn_iron_cage", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_iron_cage", "from": "new"}
-{"id": "card_iron_cage", "in": "card:card_iron_cage", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_cage", "from": "new"}
-{"id": "o_iron.cage", "in": "o_iron=cage", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_iron.cage", "from": "new"}
-{"id": "o_iron.left", "in": "o_iron=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_iron.left", "from": "new"}
-{"id": "o_iron.to_pins", "in": "o_iron>pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_iron.to_pins", "from": "new"}
-{"id": "o_iron.to_cage", "in": "o_iron>cage", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_iron.to_cage", "from": "new"}
-{"id": "card_tools_told", "in": "card:o_tools", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_tools_told", "from": "new"}
-{"id": "btn_tools_axes", "in": "card:btn_tools_axes", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_tools_axes", "from": "new"}
-{"id": "card_tools_axes", "in": "card:card_tools_axes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_tools_axes", "from": "new"}
-{"id": "o_tools.axes", "in": "o_tools=axes", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.axes", "from": "new"}
-{"id": "btn_tools_picks", "in": "card:btn_tools_picks", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_tools_picks", "from": "new"}
-{"id": "card_tools_picks", "in": "card:card_tools_picks", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_tools_picks", "from": "new"}
-{"id": "o_tools.picks", "in": "o_tools=picks", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.picks", "from": "new"}
-{"id": "btn_tools_nails", "in": "card:btn_tools_nails", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_tools_nails", "from": "new"}
-{"id": "card_tools_nails", "in": "card:card_tools_nails", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_tools_nails", "from": "new"}
-{"id": "o_tools.nails", "in": "o_tools=nails", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.nails", "from": "new"}
-{"id": "o_tools.left", "in": "o_tools=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.left", "from": "new"}
-{"id": "o_tools.to_axes", "in": "o_tools>axes", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.to_axes", "from": "new"}
-{"id": "o_tools.to_picks", "in": "o_tools>picks", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.to_picks", "from": "new"}
-{"id": "o_tools.to_nails", "in": "o_tools>nails", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_tools.to_nails", "from": "new"}
 {"id": "card_forge.1", "in": "card:forge", "seq": 1, "who": "telling", "when": "always", "text": "Build a forge in the yard", "from": "new"}
 {"id": "card_forge.2", "in": "card:forge", "seq": 2, "who": "telling", "when": "always", "text": "A clay pipe under the yard will bring the seam's heat up to it. The clay is dug out of the bank of the stream, and an hour's digging gives {c}. The ore you've counted since the first face goes in first.", "from": "new", "fills": {"c": {"from": "clay a hand-hour: math/act-3.md, Units", "example": "24"}}}
 {"id": "card_forge.3", "in": "card:forge", "seq": 3, "who": "telling", "when": "sybil_at=peat", "text": "When it's lit you can work iron with peat in place of charcoal, but not the best iron.", "from": "new", "silent": true}
@@ -203,24 +172,6 @@
 {"id": "meet_walk_1.1.5", "in": "meet_walk@1", "seq": 1, "who": "telling", "when": "sent:meet_walk=richard", "text": "Richard is back from the north road. Nobody has read the line since he left.", "from": "new"}
 {"id": "meet_walk_1.1.6", "in": "meet_walk@1", "seq": 1, "who": "telling", "when": "sent:meet_walk=davy", "text": "Davy is back from the north road. Nobody has read the line since he left.", "from": "new"}
 {"id": "meet_walk_1.1.7", "in": "meet_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "Baldwin is back from the north road. Nobody has read the line since he left.", "from": "new"}
-{"id": "card_iron_pins.1", "in": "card:iron_pins", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_pins.1", "from": "new"}
-{"id": "card_iron_pins.2", "in": "card:iron_pins", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_iron_pins.2", "from": "new"}
-{"id": "iron_pins_1.1", "in": "iron_pins@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO iron_pins_1.1", "from": "new"}
-{"id": "card_cage_gate.1", "in": "card:cage_gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_cage_gate.1", "from": "new"}
-{"id": "card_cage_gate.2", "in": "card:cage_gate", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_cage_gate.2", "from": "new"}
-{"id": "cage_gate_1.1", "in": "cage_gate@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO cage_gate_1.1", "from": "new"}
-{"id": "card_iron_axes.1", "in": "card:iron_axes", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_axes.1", "from": "new"}
-{"id": "card_iron_axes.2", "in": "card:iron_axes", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_iron_axes.2", "from": "new"}
-{"id": "iron_axes_1.1", "in": "iron_axes@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO iron_axes_1.1", "from": "new"}
-{"id": "card_iron_picks.1", "in": "card:iron_picks", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_picks.1", "from": "new"}
-{"id": "card_iron_picks.2", "in": "card:iron_picks", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_iron_picks.2", "from": "new"}
-{"id": "iron_picks_1.1", "in": "iron_picks@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO iron_picks_1.1", "from": "new"}
-{"id": "card_iron_nails.1", "in": "card:iron_nails", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_iron_nails.1", "from": "new"}
-{"id": "card_iron_nails.2", "in": "card:iron_nails", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_iron_nails.2", "from": "new"}
-{"id": "iron_nails_1.1", "in": "iron_nails@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO iron_nails_1.1", "from": "new"}
-{"id": "card_practice_smith.1", "in": "card:practice_smith", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_practice_smith.1", "from": "new"}
-{"id": "card_practice_smith.2", "in": "card:practice_smith", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_practice_smith.2", "from": "new"}
-{"id": "practice_smith_1.1", "in": "practice_smith@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO practice_smith_1.1", "from": "new"}
 {"id": "goal.iii2", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.iii2", "from": "new"}
 {"id": "nag.iii2", "in": "nag", "seq": 1, "who": "martin", "when": "visited:carried_up>=7 & !done:forge & martin_is=town", "text": "TODO nag.iii2", "from": "new", "silent": true}
 {"id": "built_forge", "in": "built:forge", "seq": 1, "who": "telling", "when": "always", "text": "The forge is built.", "from": "new"}
