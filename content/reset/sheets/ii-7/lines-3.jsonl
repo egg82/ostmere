@@ -255,3 +255,4 @@
 {"id": "built_practice_wayfind.2", "in": "built:practice_wayfind", "seq": 1, "who": "telling", "when": "o_wayfind=anne", "text": "Anne has learned where to put a lamp so that you can see it from farthest off.", "from": "new"}
 {"id": "built_practice_wayfind.3", "in": "built:practice_wayfind", "seq": 1, "who": "telling", "when": "always", "text": "John has learned to read the tracks on the road by lamplight.", "from": "new"}
 {"id": "chatter.1704", "in": "chatter", "seq": 1704, "who": "mary", "when": "larder_kind & larder_kind!=nailed & !larder_safe & mary_is=town", "text": "That larder still isn't finished. All the food is under covers until it is.", "from": "new", "silent": true}
+{"id": "up.strip_missed", "in": "journal", "seq": 39206, "who": "journal", "when": "seen:lift_night & !seen:strip_supper", "text": "", "from": "new", "silent": true, "sets": {"strip_missed": true}}

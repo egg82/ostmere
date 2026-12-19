@@ -136,3 +136,4 @@
    Ruled (design session 20): yes.
 46. strip_shut and strip_broth were met by none of the 400 random players. Every random player ends up asking (an answer can only be changed to ask, and for good), so strip_form is always `asked`, and up.strip_missed, which makes `late`, is in this sheet, which `sheets.py` doesn't open until carried_up, so that line can't play before it in a story read. Both play: a visit a day, broth, and strip_form left or leave (strip_shut); and a late ask, with strip_missed set the way the line would (strip_broth).
    Proposed: no change to the sheet. If II-7 took strip_missed over, as gap 3 allows, strip_form.late would be reachable in a story read.
+   Ruled (design session 20): II-7 has strip_missed and its silent line now (gap 3 too).

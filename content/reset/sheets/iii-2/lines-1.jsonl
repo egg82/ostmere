@@ -3,7 +3,6 @@
 {"id": "up.oliver", "in": "journal", "seq": 39203, "who": "journal", "when": "oliver_is=hurt & oliver_knee & days:carried_up>=7", "text": "", "from": "new", "silent": true, "sets": {"oliver_is": "town"}}
 {"id": "up.baldwin", "in": "journal", "seq": 39204, "who": "journal", "when": "baldwin_is=hurt & baldwin_thumb & days:carried_up>=3", "text": "", "from": "new", "silent": true, "sets": {"baldwin_is": "town"}}
 {"id": "up.john_arm", "in": "journal", "seq": 39205, "who": "journal", "when": "john_cant & days:carried_up>=21", "text": "", "from": "new", "silent": true, "sets": {"john_cant": false}}
-{"id": "up.strip_missed", "in": "journal", "seq": 39206, "who": "journal", "when": "seen:lift_night & !seen:strip_supper & !seen:carried_up", "text": "", "from": "new", "silent": true, "sets": {"strip_missed": true}}
 {"id": "strip_form.asked", "in": "journal", "seq": 39209, "who": "journal", "when": "seen:carried_up & !strip_form & strip_way=ask & seen:strip_supper & !strip_missed", "text": "", "from": "new", "silent": true, "sets": {"strip_form": "asked"}}
 {"id": "strip_form.late", "in": "journal", "seq": 39209, "who": "journal", "when": "seen:carried_up & !strip_form & strip_way=ask & seen:strip_supper", "text": "", "from": "new", "silent": true, "sets": {"strip_form": "late"}}
 {"id": "strip_form.leave", "in": "journal", "seq": 39209, "who": "journal", "when": "seen:carried_up & !strip_form & o_strip=leave & strip_way=leave", "text": "", "from": "new", "silent": true, "sets": {"strip_form": "leave"}}
