@@ -5,7 +5,7 @@ NAMES. lives_up for who lives there now, o_lamp_house for the first answer. way_
 O_LAMP_HOUSE, hand-days a season, all in (7 is one share; a load counts as 4; six loads a season come home from there: worked out by nobody)
 who | Still, bright | Drift, bright | dim, either season | how
 davy, or lettice on his terms | 7 + 2.1 = 9.1 | 7 + 7 + 2.1 = 16.1 | 7 | one share for the lamp and the guard, a second in the Drift, five nights in a hundred laid up for seven days
-oliver | 7 + 7 + 0.9 - 4 = 10.9 | 7 + 14 + 0.9 - 4 = 17.9 | 7 - 4 = 3 | the guard is a share more, two in the Drift, stood by the setters in turns; one load in six more
+oliver | 7 + 7 + 0.9 - 4 = 10.9 | 7 + 14 + 0.9 - 4 = 17.9 | 7 - 4 = 3 | the guard is a share more, two in the Drift, stood by a setter beside him, two nights in a hundred that he's laid up for seven days; one load in six more
 the setters, in turns | 14.9 | 21.9 | 7 | as oliver, with no loads
 Davy's or Lettice's is the lower sum while it's bright, Oliver's while it's dim. Neither wins in every row.
 THE GUARDS IN THE DRIFT
@@ -22,7 +22,7 @@ frostbitten on the road, laid up, hurt on guard | grey | - | only if Oliver can'
 standing guard at the far lamps | grey: he's there already | - | the same
 standing guard at the lamp-house | yes, and he stops being its other guard | - | no
 at the watch or the post, on the road, dead | not on screen | not on screen | yes, if neither can
-hurt, or laid up after a walk | - | grey | the same
+hurt, hurt at the lamp-house, or laid up after a walk | - | grey | the same
 a slow knee, or off the party board | - | yes: he goes up on a cart, and it isn't a walk | -
 married to Ursula or not | - | yes; only the empty place differs | -
 Lettice away or dead too | - | - | nobody is asked. The setters have it, and Lucy says so (house_can)
@@ -202,8 +202,8 @@ Three trips in and two searches are five walks. Neither wins in every row.
 The end of the Still: hunted out (scarp_empty), the guard stands against the Unpaid only. Not hunted, he stands against both, and the ounce visit he turns (11, hollow 13: v-3's table) is on bright's side.
 In the Drift the ounces are north, so hunted or not there's one thing to stand against, and the card says which.
 Once the stone is broken or unpicked, bright costs only its oil, and the setters turn the lamp up again.
-Who can be hurt: Davy or Lettice, if one of them lives there. With Oliver or the setters minding the lamp, the separate guard is one of the setters, in turns; nobody picks them, and the one hurt is a setter (house_hurt=setters). Oliver is laid up only by what older sheets do to him. The player never stands there, so a bright night can't hurt them.
-With house_mark_full no slot goes grey. The setters take the guard in turns, at the separate guard's price and odds, and Lucy's settled line shows on o_bright's card as the reason.
+Who can be hurt: Davy, Oliver or Lettice, if one of them lives there. With Oliver there the setters send somebody to stand guard with him; nobody picks them, the days are theirs, and he's the one hurt (house_hurt=oliver), at the separate guard's odds. With the setters minding the lamp, one of them is hurt (house_hurt=setters). The player never stands there, so a bright night can't hurt them.
+With house_mark_full no slot goes grey. The setters take the guard in turns, at the separate guard's price and odds, so the one hurt is a setter whoever lives there, and Lucy's settled line shows on o_bright's card as the reason.
 
 O_STRAYS, hand-days over one Drift, twelve lamps, six of them on cinders (worked out by hand; a lamp-night a ninth, a load of 84 bowls 4)
 the road's lamps | a cinder saves | that comes to | catching costs | net | shuttering is cheaper with
@@ -449,13 +449,11 @@ who_lives | Oliver not being out: he is in it and doesn't speak (waits_for) | Ol
 NOTES FOR THE BUILD
 An unpick given up at the stone: cairn_case's party is cairn_unpick's, the three who are there. Nobody is picked and nobody sets out; it is one night more, 18 meals and no walk. work_hh is one number, so it stays at 48 for the three as well.
 Anybody laid up, by any stretch, is unfit on every older card that is still open (v-3's scarp_walk): crack_down and house_hurt are states an older sheet can't name.
-The days of a way in count from the last change. The sheet can only count from the first change to a crack or a burn, because a beat plays once: way_N_count is that beat, and it has no words. The smallest change to the format: `visited:` and `days:` read a state, from when it was last set.
+The days of a way in count from the last change. The sheet can only count from the first change to a crack or a burn, because a beat plays once: way_N_count is that beat. It has no words, the build shows nothing for it, and it's `at_once` so that it takes no scene's place on a visit. The smallest change to the format: `visited:` and `days:` read a state, from when it was last set.
 A burn whose first day is being spent counts as begun, though its first stage isn't up.
 
 GAPS
 55. The path has the lamp-house melt ice on its cinders for water, a few a night, and show it on the card. Dropped.
    Ruled (design session 51): yes.
-56. The path has Oliver say 'It's the arm I hold the plank still with...' when a bright night hurts him. He never stands guard, so he can't be hurt there, and the line isn't in the sheet.
-   Proposed: yes, it goes.
 57. A search tells its result on its second stage, when they're home, and not on its first, when they're still out there.
-   Proposed: yes.
+   Ruled (design session 51): yes.
