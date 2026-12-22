@@ -1,3 +1,4 @@
+{"id": "desk_again.1.v2", "in": "desk_again", "seq": 1, "who": "telling", "when": "seen:two_books", "text": "You're back at the master's desk, with a pile of clean paper from Kate. Nobody's moved the lamp.", "from": "new"}
 {"id": "desk_again.1", "in": "desk_again", "seq": 1, "who": "telling", "when": "always", "text": "You're back at the master's desk. The paper's where you left it, and nobody's moved the lamp.", "from": "new"}
 {"id": "four_shelves.1", "in": "four_shelves", "seq": 1, "who": "telling", "when": "always", "text": "Kate comes down with you as far as the stair's mouth. She's carrying a pile of blank paper, and it comes up to her chin.", "from": "new"}
 {"id": "four_shelves.2.v2", "in": "four_shelves", "seq": 2, "who": "kate", "when": "o_oldest=copy", "text": "You said to copy it first, so I've cut enough for a day. If you spoil any, bring it back. I can use the other side.", "from": "new"}

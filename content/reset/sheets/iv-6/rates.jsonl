@@ -8,7 +8,6 @@
 {"id": "r_ash_lamps", "when": "season=drift", "what": "times what lamps for the carts at night cost, next to the Clear", "amount": 1, "source": "path IV-6, the season card: what they usually do. iv-4's r_line_lamps holds again"}
 {"id": "r_hush_burning", "when": "hush_day", "what": "burnings, and namings, on the Drift's first day", "amount": 0, "source": "path IV-6; path/act-4/index.md, Q81 and M40"}
 {"id": "r_oldest_sum_clerks", "when": "seen:oldest_named & oldest_is=there", "what": "clerks in the deep stacks before anybody is walked home, less deep_in as the card shows it", "amount": 100, "source": "math/act-4.md, IV-6"}
-{"id": "r_oldest_sum_walks", "when": "seen:oldest_named & oldest_is=there", "what": "clerks that one walk brings home", "amount": 1, "source": "path IV-6"}
 {"id": "r_oldest_sum_bowls", "when": "seen:oldest_named & oldest_is=there", "what": "more bowls that the pot can fill, if the real game has no count of its own", "amount": 6, "source": "math/act-4.md, IV-6"}
 {"id": "r_oldest_sum_scribes", "when": "seen:oldest_named & oldest_is=there", "what": "whole scribes for them to sit beside, if the real game has no count of its own", "amount": 3, "source": "math/act-4.md, IV-6"}
 {"id": "r_oldest_days_burn", "when": "done:oldest_desk & oldest_is=there", "what": "days to break the binding from home, with the crossings", "amount": 3, "source": "math/act-4.md, IV-6: break 1, crossings 2, with the search already made"}
