@@ -294,3 +294,5 @@
 {"id": "practice_scavenge.1.v2", "in": "practice_scavenge@1", "seq": 1, "who": "piers", "when": "always", "text": "I can't read the paper. I bring home what people wrapped twice.", "from": "path"}
 {"id": "built_practice_scavenge", "in": "built:practice_scavenge", "seq": 1, "who": "telling", "when": "scav_taught=nest", "text": "Nest has had her practice at scavenging.", "from": "new"}
 {"id": "built_practice_scavenge.v2", "in": "built:practice_scavenge", "seq": 1, "who": "telling", "when": "always", "text": "Piers has had his practice at scavenging.", "from": "new"}
+{"id": "card_cut_walls.1", "in": "card:cut_walls", "seq": 1, "who": "telling", "when": "always", "text": "Cut stone from the old walls", "from": "new"}
+{"id": "card_cut_walls.2", "in": "card:cut_walls", "seq": 2, "who": "telling", "when": "always", "text": "The old walls are dressed stone already, so this takes no stones from the store. Each pair of hands in the stone crew cuts {m_cut_stone} an hour.", "from": "new", "fills": {"m_cut_stone": {"from": "cut_walls's makes, cut_stone", "example": "36"}}}
