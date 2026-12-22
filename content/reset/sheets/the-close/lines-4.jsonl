@@ -1,0 +1,113 @@
+{"id": "pool_taught.retrained", "in": "pool_taught", "seq": 1, "who": "telling", "when": "say_pool_taught=retrained", "text": "TODO pool_taught.retrained", "from": "new"}
+{"id": "pool_taught.half_lewis", "in": "pool_taught", "seq": 1, "who": "telling", "when": "say_pool_taught=half_lewis", "text": "TODO pool_taught.half_lewis", "from": "new"}
+{"id": "pool_taught.half_hugh", "in": "pool_taught", "seq": 1, "who": "telling", "when": "say_pool_taught=half_hugh", "text": "TODO pool_taught.half_hugh", "from": "new"}
+{"id": "pool_taught.half_vincent", "in": "pool_taught", "seq": 1, "who": "telling", "when": "say_pool_taught=half_vincent", "text": "TODO pool_taught.half_vincent", "from": "new"}
+{"id": "pool_taught.half_giles", "in": "pool_taught", "seq": 1, "who": "telling", "when": "say_pool_taught=half_giles", "text": "TODO pool_taught.half_giles", "from": "new"}
+{"id": "pool_taught.silent1", "in": "pool_taught", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_second.mine_hugh", "in": "pool_second", "seq": 1, "who": "telling", "when": "say_pool_second=mine_hugh", "text": "TODO pool_second.mine_hugh", "from": "new"}
+{"id": "pool_second.smith_lewis", "in": "pool_second", "seq": 1, "who": "telling", "when": "say_pool_second=smith_lewis", "text": "TODO pool_second.smith_lewis", "from": "new"}
+{"id": "pool_second.mine_ralph", "in": "pool_second", "seq": 1, "who": "telling", "when": "say_pool_second=mine_ralph", "text": "TODO pool_second.mine_ralph", "from": "new"}
+{"id": "pool_second.smith_martin", "in": "pool_second", "seq": 1, "who": "telling", "when": "say_pool_second=smith_martin", "text": "TODO pool_second.smith_martin", "from": "new"}
+{"id": "pool_second.silent1", "in": "pool_second", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_card_back.other", "in": "pool_card_back", "seq": 1, "who": "telling", "when": "say_pool_card_back=other", "text": "TODO pool_card_back.other", "from": "new"}
+{"id": "pool_card_back.me", "in": "pool_card_back", "seq": 1, "who": "telling", "when": "say_pool_card_back=me", "text": "TODO pool_card_back.me", "from": "new"}
+{"id": "pool_card_back.silent1", "in": "pool_card_back", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_far_table.told_martin", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=told_martin", "text": "TODO pool_far_table.told_martin", "from": "new"}
+{"id": "pool_far_table.told_her", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=told_her", "text": "TODO pool_far_table.told_her", "from": "new"}
+{"id": "pool_far_table.kept_quiet", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=kept_quiet", "text": "TODO pool_far_table.kept_quiet", "from": "new"}
+{"id": "pool_far_table.end_grown", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_grown", "text": "TODO pool_far_table.end_grown", "from": "new"}
+{"id": "pool_far_table.end_reserve", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_reserve", "text": "TODO pool_far_table.end_reserve", "from": "new"}
+{"id": "pool_far_table.end_broken", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_broken", "text": "TODO pool_far_table.end_broken", "from": "new"}
+{"id": "pool_far_table.hoard_draw", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=hoard_draw", "text": "TODO pool_far_table.hoard_draw", "from": "new"}
+{"id": "pool_far_table.hoard_stand", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=hoard_stand", "text": "TODO pool_far_table.hoard_stand", "from": "new"}
+{"id": "pool_far_table.count_private", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=count_private", "text": "TODO pool_far_table.count_private", "from": "new"}
+{"id": "pool_far_table.count_wall", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=count_wall", "text": "TODO pool_far_table.count_wall", "from": "new"}
+{"id": "pool_far_table.silent1", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_galleries.dark", "in": "pool_galleries", "seq": 1, "who": "telling", "when": "say_pool_galleries=dark", "text": "TODO pool_galleries.dark", "from": "new"}
+{"id": "pool_galleries.lit", "in": "pool_galleries", "seq": 1, "who": "telling", "when": "say_pool_galleries=lit", "text": "TODO pool_galleries.lit", "from": "new"}
+{"id": "pool_galleries.panes", "in": "pool_galleries", "seq": 1, "who": "telling", "when": "say_pool_galleries=panes", "text": "TODO pool_galleries.panes", "from": "new"}
+{"id": "pool_galleries.silent1", "in": "pool_galleries", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_warm_folk.message_ivo", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=message_ivo", "text": "TODO pool_warm_folk.message_ivo", "from": "new"}
+{"id": "pool_warm_folk.message_lucy", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=message_lucy", "text": "TODO pool_warm_folk.message_lucy", "from": "new"}
+{"id": "pool_warm_folk.sacks_each", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=sacks_each", "text": "TODO pool_warm_folk.sacks_each", "from": "new"}
+{"id": "pool_warm_folk.sacks_none", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=sacks_none", "text": "TODO pool_warm_folk.sacks_none", "from": "new"}
+{"id": "pool_warm_folk.split_in", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=split_in", "text": "TODO pool_warm_folk.split_in", "from": "new"}
+{"id": "pool_warm_folk.split_camp", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=split_camp", "text": "TODO pool_warm_folk.split_camp", "from": "new"}
+{"id": "pool_warm_folk.hugh_deep", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=hugh_deep", "text": "TODO pool_warm_folk.hugh_deep", "from": "new"}
+{"id": "pool_warm_folk.hugh_light", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=hugh_light", "text": "TODO pool_warm_folk.hugh_light", "from": "new"}
+{"id": "pool_warm_folk.pile_move", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=pile_move", "text": "TODO pool_warm_folk.pile_move", "from": "new"}
+{"id": "pool_warm_folk.hugh_press", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=hugh_press", "text": "TODO pool_warm_folk.hugh_press", "from": "new"}
+{"id": "pool_warm_folk.hugh_leave", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "say_pool_warm_folk=hugh_leave", "text": "TODO pool_warm_folk.hugh_leave", "from": "new"}
+{"id": "pool_warm_folk.silent1", "in": "pool_warm_folk", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_john_elizabeth.strip_ask", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=strip_ask", "text": "TODO pool_john_elizabeth.strip_ask", "from": "new"}
+{"id": "pool_john_elizabeth.strip_leave", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=strip_leave", "text": "TODO pool_john_elizabeth.strip_leave", "from": "new"}
+{"id": "pool_john_elizabeth.asked_her", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=asked_her", "text": "TODO pool_john_elizabeth.asked_her", "from": "new"}
+{"id": "pool_john_elizabeth.asked_him", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=asked_him", "text": "TODO pool_john_elizabeth.asked_him", "from": "new"}
+{"id": "pool_john_elizabeth.shelf", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=shelf", "text": "TODO pool_john_elizabeth.shelf", "from": "new"}
+{"id": "pool_john_elizabeth.no_shelf", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=no_shelf", "text": "TODO pool_john_elizabeth.no_shelf", "from": "new"}
+{"id": "pool_john_elizabeth.plate_plain", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=plate_plain", "text": "TODO pool_john_elizabeth.plate_plain", "from": "new"}
+{"id": "pool_john_elizabeth.plate_full", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=plate_full", "text": "TODO pool_john_elizabeth.plate_full", "from": "new"}
+{"id": "pool_john_elizabeth.cress_table", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=cress_table", "text": "TODO pool_john_elizabeth.cress_table", "from": "new"}
+{"id": "pool_john_elizabeth.cress_stream", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=cress_stream", "text": "TODO pool_john_elizabeth.cress_stream", "from": "new"}
+{"id": "pool_john_elizabeth.care_hands", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=care_hands", "text": "TODO pool_john_elizabeth.care_hands", "from": "new"}
+{"id": "pool_john_elizabeth.care_broth", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=care_broth", "text": "TODO pool_john_elizabeth.care_broth", "from": "new"}
+{"id": "pool_john_elizabeth.dinners", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=dinners", "text": "TODO pool_john_elizabeth.dinners", "from": "new"}
+{"id": "pool_john_elizabeth.silent1", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_john_elizabeth.also.strip_ask", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=strip_ask", "text": "TODO pool_john_elizabeth.also.strip_ask", "from": "new"}
+{"id": "pool_john_elizabeth.also.strip_leave", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=strip_leave", "text": "TODO pool_john_elizabeth.also.strip_leave", "from": "new"}
+{"id": "pool_john_elizabeth.also.asked_her", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=asked_her", "text": "TODO pool_john_elizabeth.also.asked_her", "from": "new"}
+{"id": "pool_john_elizabeth.also.asked_him", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=asked_him", "text": "TODO pool_john_elizabeth.also.asked_him", "from": "new"}
+{"id": "pool_john_elizabeth.also.shelf", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=shelf", "text": "TODO pool_john_elizabeth.also.shelf", "from": "new"}
+{"id": "pool_john_elizabeth.also.no_shelf", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=no_shelf", "text": "TODO pool_john_elizabeth.also.no_shelf", "from": "new"}
+{"id": "pool_john_elizabeth.also.plate_plain", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=plate_plain", "text": "TODO pool_john_elizabeth.also.plate_plain", "from": "new"}
+{"id": "pool_john_elizabeth.also.plate_full", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=plate_full", "text": "TODO pool_john_elizabeth.also.plate_full", "from": "new"}
+{"id": "pool_john_elizabeth.also.cress_table", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=cress_table", "text": "TODO pool_john_elizabeth.also.cress_table", "from": "new"}
+{"id": "pool_john_elizabeth.also.cress_stream", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=cress_stream", "text": "TODO pool_john_elizabeth.also.cress_stream", "from": "new"}
+{"id": "pool_john_elizabeth.also.care_hands", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=care_hands", "text": "TODO pool_john_elizabeth.also.care_hands", "from": "new"}
+{"id": "pool_john_elizabeth.also.care_broth", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=care_broth", "text": "TODO pool_john_elizabeth.also.care_broth", "from": "new"}
+{"id": "pool_john_elizabeth.also.dinners", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=dinners", "text": "TODO pool_john_elizabeth.also.dinners", "from": "new"}
+{"id": "pool_john_elizabeth.also.asking_left", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=asking_left", "text": "TODO pool_john_elizabeth.also.asking_left", "from": "new"}
+{"id": "pool_john_elizabeth.also.bay_left", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=bay_left", "text": "TODO pool_john_elizabeth.also.bay_left", "from": "new"}
+{"id": "pool_john_elizabeth.silent2", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_helen_ursula.nets", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "say_pool_helen_ursula=nets", "text": "TODO pool_helen_ursula.nets", "from": "new"}
+{"id": "pool_helen_ursula.traps", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "say_pool_helen_ursula=traps", "text": "TODO pool_helen_ursula.traps", "from": "new"}
+{"id": "pool_helen_ursula.bowl_one", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "say_pool_helen_ursula=bowl_one", "text": "TODO pool_helen_ursula.bowl_one", "from": "new"}
+{"id": "pool_helen_ursula.lids", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "say_pool_helen_ursula=lids", "text": "TODO pool_helen_ursula.lids", "from": "new"}
+{"id": "pool_helen_ursula.children", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "say_pool_helen_ursula=children", "text": "TODO pool_helen_ursula.children", "from": "new"}
+{"id": "pool_helen_ursula.silent2", "in": "pool_helen_ursula", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_helen_ursula.eel", "in": "pool_helen_ursula", "seq": 1, "who": "telling", "when": "seen:wedding_eel", "text": "TODO pool_helen_ursula.eel", "from": "new"}
+{"id": "pool_helen_ursula.silent1", "in": "pool_helen_ursula", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_casting.pupil_casts", "in": "pool_casting", "seq": 1, "who": "telling", "when": "say_pool_casting=pupil_casts", "text": "TODO pool_casting.pupil_casts", "from": "new"}
+{"id": "pool_casting.nobody_casts", "in": "pool_casting", "seq": 1, "who": "telling", "when": "say_pool_casting=nobody_casts", "text": "TODO pool_casting.nobody_casts", "from": "new"}
+{"id": "pool_casting.martin_casts", "in": "pool_casting", "seq": 1, "who": "telling", "when": "say_pool_casting=martin_casts", "text": "TODO pool_casting.martin_casts", "from": "new"}
+{"id": "pool_casting.pupil", "in": "pool_casting", "seq": 1, "who": "telling", "when": "say_pool_casting=pupil", "text": "TODO pool_casting.pupil", "from": "new"}
+{"id": "pool_casting.her_no", "in": "pool_casting", "seq": 1, "who": "telling", "when": "say_pool_casting=her_no", "text": "TODO pool_casting.her_no", "from": "new"}
+{"id": "pool_casting.silent1", "in": "pool_casting", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_kate.window_edith", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=window_edith", "text": "TODO pool_kate.window_edith", "from": "new"}
+{"id": "pool_kate.window_look", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=window_look", "text": "TODO pool_kate.window_look", "from": "new"}
+{"id": "pool_kate.window_thompson", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=window_thompson", "text": "TODO pool_kate.window_thompson", "from": "new"}
+{"id": "pool_kate.crate", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=crate", "text": "TODO pool_kate.crate", "from": "new"}
+{"id": "pool_kate.glass_lamp", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=glass_lamp", "text": "TODO pool_kate.glass_lamp", "from": "new"}
+{"id": "pool_kate.glass_lens", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=glass_lens", "text": "TODO pool_kate.glass_lens", "from": "new"}
+{"id": "pool_kate.winifred", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=winifred", "text": "TODO pool_kate.winifred", "from": "new"}
+{"id": "pool_kate.told_all", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_all", "text": "TODO pool_kate.told_all", "from": "new"}
+{"id": "pool_kate.told_three", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_three", "text": "TODO pool_kate.told_three", "from": "new"}
+{"id": "pool_kate.told_lucy", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_lucy", "text": "TODO pool_kate.told_lucy", "from": "new"}
+{"id": "pool_kate.line_empty", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=line_empty", "text": "TODO pool_kate.line_empty", "from": "new"}
+{"id": "pool_kate.line_never", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=line_never", "text": "TODO pool_kate.line_never", "from": "new"}
+{"id": "pool_kate.line_most", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=line_most", "text": "TODO pool_kate.line_most", "from": "new"}
+{"id": "pool_kate.silent1", "in": "pool_kate", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "pool_thompson.bars_looked", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=bars_looked", "text": "TODO pool_thompson.bars_looked", "from": "new"}
+{"id": "pool_thompson.bars_iron", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=bars_iron", "text": "TODO pool_thompson.bars_iron", "from": "new"}
+{"id": "pool_thompson.bars_no", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=bars_no", "text": "TODO pool_thompson.bars_no", "from": "new"}
+{"id": "pool_thompson.seam_told", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=seam_told", "text": "TODO pool_thompson.seam_told", "from": "new"}
+{"id": "pool_thompson.letgo", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=letgo", "text": "TODO pool_thompson.letgo", "from": "new"}
+{"id": "pool_thompson.decline", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=decline", "text": "TODO pool_thompson.decline", "from": "new"}
+{"id": "pool_thompson.keep", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=keep", "text": "TODO pool_thompson.keep", "from": "new"}
+{"id": "pool_thompson.daybook_pack", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=daybook_pack", "text": "TODO pool_thompson.daybook_pack", "from": "new"}
+{"id": "pool_thompson.daybook_kate", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=daybook_kate", "text": "TODO pool_thompson.daybook_kate", "from": "new"}
+{"id": "pool_thompson.daybook_back", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=daybook_back", "text": "TODO pool_thompson.daybook_back", "from": "new"}
+{"id": "pool_thompson.signed_kept", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=signed_kept", "text": "TODO pool_thompson.signed_kept", "from": "new"}
+{"id": "pool_thompson.signed_day", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=signed_day", "text": "TODO pool_thompson.signed_day", "from": "new"}
+{"id": "pool_thompson.signed_dont", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "say_pool_thompson=signed_dont", "text": "TODO pool_thompson.signed_dont", "from": "new"}
+{"id": "pool_thompson.silent1", "in": "pool_thompson", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
