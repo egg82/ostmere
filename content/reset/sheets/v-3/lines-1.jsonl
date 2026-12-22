@@ -1,0 +1,116 @@
+{"id": "road_read.1", "in": "road_read", "seq": 1, "who": "telling", "when": "always", "text": "TODO road_read.1", "from": "new"}
+{"id": "road_read.page0", "in": "road_read", "seq": 20, "who": "journal", "when": "always", "text": "TODO road_read.page0", "from": "new"}
+{"id": "road_read.page1", "in": "road_read", "seq": 21, "who": "journal", "when": "always", "text": "TODO road_read.page1", "from": "new"}
+{"id": "road_read.page2", "in": "road_read", "seq": 22, "who": "journal", "when": "always", "text": "TODO road_read.page2", "from": "new"}
+{"id": "road_read.page3", "in": "road_read", "seq": 23, "who": "journal", "when": "always", "text": "TODO road_read.page3", "from": "new"}
+{"id": "guesses.1", "in": "guesses", "seq": 1, "who": "telling", "when": "always", "text": "TODO guesses.1", "from": "new"}
+{"id": "in_lamps.first", "in": "in_lamps", "seq": 1, "who": "telling", "when": "always", "text": "TODO in_lamps.first", "from": "new"}
+{"id": "in_lamps.second", "in": "in_lamps", "seq": 2, "who": "telling", "when": "always", "text": "TODO in_lamps.second", "from": "new"}
+{"id": "in_lamps.third", "in": "in_lamps", "seq": 3, "who": "telling", "when": "always", "text": "TODO in_lamps.third", "from": "new"}
+{"id": "in_lamps.goat", "in": "in_lamps", "seq": 4, "who": "telling", "when": "goat_said", "text": "TODO in_lamps.goat", "from": "new", "silent": true}
+{"id": "peg_off.1.john", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=john", "text": "TODO peg_off.1.john", "from": "new", "sets": {"stayer": "john"}}
+{"id": "peg_off.1.giles", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=giles", "text": "TODO peg_off.1.giles", "from": "new", "sets": {"stayer": "giles"}}
+{"id": "peg_off.1.oliver", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=oliver", "text": "TODO peg_off.1.oliver", "from": "new", "sets": {"stayer": "oliver"}}
+{"id": "peg_off.1.sybil", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=sybil", "text": "TODO peg_off.1.sybil", "from": "new", "sets": {"stayer": "sybil"}}
+{"id": "peg_off.1.hugh", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=hugh", "text": "TODO peg_off.1.hugh", "from": "new", "sets": {"stayer": "hugh"}}
+{"id": "peg_off.1.lewis", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=lewis", "text": "TODO peg_off.1.lewis", "from": "new", "sets": {"stayer": "lewis"}}
+{"id": "peg_off.1.vincent", "in": "peg_off", "seq": 1, "who": "telling", "when": "stay_pick=vincent", "text": "TODO peg_off.1.vincent", "from": "new", "sets": {"stayer": "vincent"}}
+{"id": "peg_off.1.denis", "in": "peg_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO peg_off.1.denis", "from": "new", "sets": {"stayer": "denis"}}
+{"id": "card_press_on_told", "in": "card:o_press_on", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_press_on_told", "from": "new"}
+{"id": "btn_press_on_on", "in": "card:o_press_on", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_press_on_on", "from": "new"}
+{"id": "card_press_on_on", "in": "card:o_press_on", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_press_on_on", "from": "new"}
+{"id": "press_on_on.1", "in": "o_press_on=on", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_on_on.1", "from": "new"}
+{"id": "btn_press_on_back", "in": "card:o_press_on", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_press_on_back", "from": "new"}
+{"id": "card_press_on_back", "in": "card:o_press_on", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_press_on_back", "from": "new"}
+{"id": "press_on_back.1", "in": "o_press_on=back", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_on_back.1", "from": "new"}
+{"id": "press_on_left.1", "in": "o_press_on=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_on_left.1", "from": "new"}
+{"id": "card_lamp_guard_told", "in": "card:o_lamp_guard", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_told", "from": "new"}
+{"id": "btn_lamp_guard_giles", "in": "card:o_lamp_guard", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_lamp_guard_giles", "from": "new"}
+{"id": "card_lamp_guard_giles", "in": "card:o_lamp_guard", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_giles", "from": "new"}
+{"id": "card_lamp_guard_giles_grey", "in": "card:o_lamp_guard", "seq": 12, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_giles_grey", "from": "new"}
+{"id": "lamp_guard_giles.1", "in": "o_lamp_guard=giles", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_giles.1", "from": "new"}
+{"id": "lamp_guard_giles.change", "in": "o_lamp_guard>giles", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_giles.change", "from": "new"}
+{"id": "btn_lamp_guard_davy", "in": "card:o_lamp_guard", "seq": 13, "who": "telling", "when": "always", "text": "TODO btn_lamp_guard_davy", "from": "new"}
+{"id": "card_lamp_guard_davy", "in": "card:o_lamp_guard", "seq": 14, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_davy", "from": "new"}
+{"id": "card_lamp_guard_davy_grey", "in": "card:o_lamp_guard", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_davy_grey", "from": "new"}
+{"id": "lamp_guard_davy.1", "in": "o_lamp_guard=davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_davy.1", "from": "new"}
+{"id": "lamp_guard_davy.change", "in": "o_lamp_guard>davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_davy.change", "from": "new"}
+{"id": "btn_lamp_guard_hunt", "in": "card:o_lamp_guard", "seq": 16, "who": "telling", "when": "always", "text": "TODO btn_lamp_guard_hunt", "from": "new"}
+{"id": "card_lamp_guard_hunt", "in": "card:o_lamp_guard", "seq": 17, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_hunt", "from": "new"}
+{"id": "lamp_guard_hunt.1", "in": "o_lamp_guard=hunt", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_hunt.1", "from": "new"}
+{"id": "lamp_guard_hunt.change", "in": "o_lamp_guard>hunt", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_hunt.change", "from": "new"}
+{"id": "btn_lamp_guard_none", "in": "card:o_lamp_guard", "seq": 18, "who": "telling", "when": "always", "text": "TODO btn_lamp_guard_none", "from": "new"}
+{"id": "card_lamp_guard_none", "in": "card:o_lamp_guard", "seq": 19, "who": "telling", "when": "always", "text": "TODO card_lamp_guard_none", "from": "new"}
+{"id": "lamp_guard_none.1", "in": "o_lamp_guard=none", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_none.1", "from": "new"}
+{"id": "lamp_guard_none.change", "in": "o_lamp_guard>none", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_none.change", "from": "new"}
+{"id": "lamp_guard_left.1", "in": "o_lamp_guard=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_guard_left.1", "from": "new"}
+{"id": "card_stay_off_told", "in": "card:o_stay_off", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stay_off_told", "from": "new"}
+{"id": "btn_stay_off_ask", "in": "card:o_stay_off", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_stay_off_ask", "from": "new"}
+{"id": "card_stay_off_ask", "in": "card:o_stay_off", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_stay_off_ask", "from": "new"}
+{"id": "stay_off_ask.1", "in": "o_stay_off=ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_ask.1", "from": "new"}
+{"id": "stay_off_ask.change", "in": "o_stay_off>ask", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_ask.change", "from": "new"}
+{"id": "btn_stay_off_go", "in": "card:o_stay_off", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_stay_off_go", "from": "new"}
+{"id": "card_stay_off_go", "in": "card:o_stay_off", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_stay_off_go", "from": "new"}
+{"id": "stay_off_go.1", "in": "o_stay_off=go", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_go.1", "from": "new"}
+{"id": "stay_off_go.change", "in": "o_stay_off>go", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_go.change", "from": "new"}
+{"id": "btn_stay_off_stay", "in": "card:o_stay_off", "seq": 14, "who": "telling", "when": "always", "text": "TODO btn_stay_off_stay", "from": "new"}
+{"id": "card_stay_off_stay", "in": "card:o_stay_off", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_stay_off_stay", "from": "new"}
+{"id": "stay_off_stay.1", "in": "o_stay_off=stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_stay.1", "from": "new"}
+{"id": "stay_off_stay.change", "in": "o_stay_off>stay", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_stay.change", "from": "new"}
+{"id": "stay_off_left.1", "in": "o_stay_off=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO stay_off_left.1", "from": "new"}
+{"id": "label_press_walk", "in": "card:press_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_press_walk", "from": "new"}
+{"id": "text_press_walk", "in": "card:press_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_press_walk", "from": "new"}
+{"id": "press_walk.1", "in": "press_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk.1", "from": "new"}
+{"id": "press_walk_out0", "in": "press_walk=everybody comes home whole", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out0", "from": "new"}
+{"id": "press_walk_out1", "in": "press_walk=you come home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out1", "from": "new"}
+{"id": "press_walk_out2", "in": "press_walk=Sybil comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out2", "from": "new"}
+{"id": "press_walk_out3", "in": "press_walk=John comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out3", "from": "new"}
+{"id": "press_walk_out4", "in": "press_walk=Giles comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out4", "from": "new"}
+{"id": "press_walk_out5", "in": "press_walk=Hugh comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out5", "from": "new"}
+{"id": "press_walk_out6", "in": "press_walk=Lewis comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out6", "from": "new"}
+{"id": "press_walk_out7", "in": "press_walk=Vincent comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out7", "from": "new"}
+{"id": "press_walk_out8", "in": "press_walk=Oliver comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out8", "from": "new"}
+{"id": "press_walk_out9", "in": "press_walk=Edith comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out9", "from": "new"}
+{"id": "press_walk_out10", "in": "press_walk=Piers comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out10", "from": "new"}
+{"id": "press_walk_out11", "in": "press_walk=Marian comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO press_walk_out11", "from": "new"}
+{"id": "label_relight_road", "in": "card:relight_road", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_relight_road", "from": "new"}
+{"id": "text_relight_road", "in": "card:relight_road", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_relight_road", "from": "new"}
+{"id": "relight_road.1", "in": "relight_road@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO relight_road.1", "from": "new"}
+{"id": "label_relight_home", "in": "card:relight_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_relight_home", "from": "new"}
+{"id": "text_relight_home", "in": "card:relight_home", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_relight_home", "from": "new"}
+{"id": "relight_home.1", "in": "relight_home@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO relight_home.1", "from": "new"}
+{"id": "label_warm_carried", "in": "card:warm_carried", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_warm_carried", "from": "new"}
+{"id": "text_warm_carried", "in": "card:warm_carried", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_warm_carried", "from": "new"}
+{"id": "warm_carried.1", "in": "warm_carried@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO warm_carried.1", "from": "new"}
+{"id": "label_ounce_hunt", "in": "card:ounce_hunt", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_ounce_hunt", "from": "new"}
+{"id": "text_ounce_hunt", "in": "card:ounce_hunt", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_ounce_hunt", "from": "new"}
+{"id": "ounce_hunt.1", "in": "ounce_hunt@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt.1", "from": "new"}
+{"id": "ounce_hunt.2", "in": "ounce_hunt@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt.2", "from": "new"}
+{"id": "ounce_hunt_out0", "in": "ounce_hunt=the den is empty and everybody comes home whole", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out0", "from": "new"}
+{"id": "ounce_hunt_out1", "in": "ounce_hunt=you fall at the den and wake at home", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out1", "from": "new"}
+{"id": "ounce_hunt_out2", "in": "ounce_hunt=Sybil comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out2", "from": "new"}
+{"id": "ounce_hunt_out3", "in": "ounce_hunt=John comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out3", "from": "new"}
+{"id": "ounce_hunt_out4", "in": "ounce_hunt=Giles comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out4", "from": "new"}
+{"id": "ounce_hunt_out5", "in": "ounce_hunt=Hugh comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out5", "from": "new"}
+{"id": "ounce_hunt_out6", "in": "ounce_hunt=Lewis comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out6", "from": "new"}
+{"id": "ounce_hunt_out7", "in": "ounce_hunt=Vincent comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out7", "from": "new"}
+{"id": "ounce_hunt_out8", "in": "ounce_hunt=Oliver comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out8", "from": "new"}
+{"id": "ounce_hunt_out9", "in": "ounce_hunt=Edith comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out9", "from": "new"}
+{"id": "ounce_hunt_out10", "in": "ounce_hunt=Piers comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out10", "from": "new"}
+{"id": "ounce_hunt_out11", "in": "ounce_hunt=Marian comes home hurt", "seq": 1, "who": "telling", "when": "always", "text": "TODO ounce_hunt_out11", "from": "new"}
+{"id": "label_walls", "in": "card:walls", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_walls", "from": "new"}
+{"id": "text_walls", "in": "card:walls", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_walls", "from": "new"}
+{"id": "walls.1", "in": "walls@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.1", "from": "new"}
+{"id": "walls.2", "in": "walls@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.2", "from": "new"}
+{"id": "walls.3", "in": "walls@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.3", "from": "new"}
+{"id": "walls.4", "in": "walls@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.4", "from": "new"}
+{"id": "walls.5", "in": "walls@5", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.5", "from": "new"}
+{"id": "label_scarp_walk", "in": "card:scarp_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_scarp_walk", "from": "new"}
+{"id": "text_scarp_walk", "in": "card:scarp_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_scarp_walk", "from": "new"}
+{"id": "scarp_walk.1", "in": "scarp_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO scarp_walk.1", "from": "new"}
+{"id": "scarp_walk_out0", "in": "scarp_walk=both walkers come home whole", "seq": 1, "who": "telling", "when": "always", "text": "TODO scarp_walk_out0", "from": "new"}
+{"id": "goal.v3.watch", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "TODO goal.v3.watch", "from": "new"}
+{"id": "goal.v3.lit", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps", "text": "TODO goal.v3.lit", "from": "new"}
+{"id": "goal.v3.walls", "in": "goal", "seq": 1, "who": "telling", "when": "walls_up<5", "text": "TODO goal.v3.walls", "from": "new"}
+{"id": "goal.v3", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v3", "from": "new"}
+{"id": "nag.v3.walls", "in": "nag", "seq": 1, "who": "telling", "when": "visited:in_lamps>=7 & walls_up<5", "text": "TODO nag.v3.walls", "from": "new", "silent": true}
