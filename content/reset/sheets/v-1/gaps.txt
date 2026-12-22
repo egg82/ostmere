@@ -252,3 +252,5 @@ oilcloth | 4 sheets, half a walk: 1 hand-day | 3 sheets, three quarters of a han
 stones   | 1 pelt, a sixth of a day's | the oil | 3 | ten in a hundred of the player's share for each walker while they're out
 The sewing is the same for all three, half a hand-day a stage. None is best in every row: pelts are the warmest and the beds want them, the first two oilcloth coats cost no hands and are the coldest under spirit, stones take the fewest pelts and are the only coat that goes on costing.
 57. A second coat is the player's to have made: nobody makes it for them, and after a week the nag says so once. Ruled (design session 47).
+58. frost_3_down counts its seven days from when the first push sets out, and its line counts them from the evening they're home. The line is right: the build counts from that evening. The tool is about two days short, and nothing waits on it. Ruled (design session 48).
+59. Two who go alone are twice as long on the road (r_two_days), so their eight days, the fourth and the sixth are right. The tool brings every party home in the same number of visits. Ruled (design session 48).
