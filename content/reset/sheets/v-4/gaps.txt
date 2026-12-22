@@ -1,0 +1,115 @@
+V-4, first part (who lives at the lamp-house, the sign and the turn, the three ways in, the cauk, the dinners). Each: the question, the proposed answer, what it touches.
+
+NAMES. lives_up for who lives there now, o_lamp_house for the first answer. way_1 to way_3 for the way that is set, trip_1 to trip_3 for the way a trip really takes. V-3's house_guard is another job.
+
+O_LAMP_HOUSE, hand-days a season, all in (7 is one share; a load counts as 4; six loads a season come home from there: worked out by nobody)
+who | Still, bright | Drift, bright | dim, either season | how
+davy, or lettice on his terms | 7 + 2.1 = 9.1 | 7 + 7 + 2.1 = 16.1 | 7 | one share for the lamp and the guard, a second in the Drift, five nights in a hundred laid up for seven days
+oliver | 7 + 7 + 0.9 - 4 = 10.9 | 7 + 14 + 0.9 - 4 = 17.9 | 7 - 4 = 3 | the guard is a share more, two in the Drift; one load in six more
+the setters, in turns | 14.9 | 21.9 | 7 | as oliver, with no loads
+Davy's or Lettice's is the lower sum while it's bright, Oliver's while it's dim. Neither wins in every row.
+THE GUARDS IN THE DRIFT
+place | what one visit takes | what a guard costs | worth asking
+far lamps | 6.6 (v-3's table) | 14, and turns one visit | no
+lamp-house, against the ounces | 11, hollow 13 | 14, and turns one visit | no
+So neither is asked again: drift_down sets lamp_guard and house_guard to nobody, and says so once. A guard against the Unpaid is o_bright's, the second writer's.
+
+WHO CAN BE ASKED TO LIVE THERE
+state | Davy | Oliver | Lettice
+in town, whole | yes | yes | no
+limps | grey, with Lucy's reason | - | yes, in his place
+frostbitten on the road, laid up, hurt on guard | grey | - | only if Oliver can't either
+standing guard at the far lamps | grey: he's there already | - | the same
+standing guard at the lamp-house | yes, and he stops being its other guard | - | no
+at the watch or the post, on the road, dead | not on screen | not on screen | yes, if neither can
+hurt, or laid up after a walk | - | grey | the same
+a slow knee, or off the party board | - | yes: he goes up on a cart, and it isn't a walk | -
+married to Ursula or not | - | yes; only the empty place differs | -
+Lettice away or dead too | - | - | nobody is asked. The setters have it, and Lucy says so (house_can)
+Whoever comes back on their feet later, the question comes up then, or the change does.
+
+THE WAYS IN, one trip
+way | costs | brings | as the last trip
+dig | two people, two days (4 hand-days) | ten points of cauk (4) | twenty points (8), and what's inside is wet
+crack | one person, one day; one in four of seven days laid up and a mark (2.75) | a sheet of oilcloth (3) | the sheet, and what's inside is dry (3 more)
+burn | two days of the player's share, six lamp-nights (2.7) | four nights a party can sleep in there (4 to 6 if a walk past the lamp-house follows, else nothing) | the same, and what's inside is wet
+with Piers on a dig | - | ten points more (4) | the same
+with Edith on a dig | - | a pair of hands, and not two trips running | the same
+with Marian on a burn | six lamp-nights less (0.7) | - | the same
+THE MIXES, whole | cost | brings
+three digs | 12 | 40 points; wet
+two digs, the crack last | 10.75 | 20 points, one sheet; dry
+two cracks, the dig last | 9.5 | 20 points, two sheets; wet
+three cracks | 8.25 | three sheets; dry
+one of each, the crack last | 9.45 | 10 points, one sheet, four nights; dry
+one of each, the dig last | 9.45 | 20 points, one sheet, four nights; wet
+three burns | 8.1 | twelve nights; wet
+Any order of the first two gives the same. Only the last is worth more for being last.
+
+WHO DOES WHAT
+job | first | who stands in
+digging | Ralph, with whoever is sent | Sybil, Hugh, John, Oliver, Giles, Vincent, Lewis, in that order; with nobody, two of the stone crew with no names
+reading the stone (shell_reader) | Sybil | Hugh, not if he's deep; Ralph; else nobody: they prop the roof, and it's said
+holding a lamp for Ralph | nobody, with ralph_dark | his partner, two lamp-nights a dig
+down the crack | the player, Sybil, John, Giles, Hugh, Lewis, Vincent, Oliver: one | never Piers, Marian or Edith; with nobody, the dig
+the burn | the player, and Marian if she agreed and not on hard terms | grey for a player whose hand holds nothing (o_hand)
+THE CARTS
+job | who | who stands in
+stops the player at the gate | Ulric (town) | John; then Elizabeth's own line
+says what is under every seat | John | nobody; Elizabeth says it
+answers for it | Elizabeth | with her not in town there are no dinners, no scene and no question
+says how many carts there are | the road's card, before John | -
+
+NOBODY IS STUCK SHORT OF THE THIRD TRIP
+the player | what happens
+never answers | left, a day after it was seen: the dig, and the crew goes at once
+answers dig and sends nobody | the crew goes after four days looked in on; two for the later trips, because they know the way
+answers crack and sends nobody | after four days looked in on it's the dig, and the crew goes
+answers burn | the player's own share does it, as it does the relighting
+falls in the crack | the trip counts, and is seen when they're awake: 36 hours later, in the hollow 60
+is away | the trips go on; the scene waits, one a visit
+
+THE TURN waits for who_lives and flame_leans to have been seen, two days since the sign, and a player whom news can reach. Fallen, or out past the last cairn: the first visit after. No answer holds it.
+THE FIRST PARTY'S WALK. The first trip comes home after the turn whichever way it took, because whoever goes has a day and a half to walk up there first (hollow, two and a half). After that they sleep at the lamp-house, and what comes home comes with the carts.
+
+BY VISIT, as played (a dig or a burn is two visits, a crack one; free is for the other two parts)
+player | who_lives | flame_leans | under_seats | drift_down | trip_home_1 | _2 | _3 | nothing of mine on
+does what's next, the crack last | 1 | 2 | 5 | 6 | 7 | 9 | 10 | 3, 4, 8
+the same, a dig or a burn last | 1 | 2 | 5 | 6 | 7 | 9 | 11 | 3, 4, 8, 10
+three cracks | 1 | 2 | 5 | 6 | 7 | 8 | 9 | 3, 4
+leaves everything | 1 | 2 | 5 | 6 | 7 | 10 | 13 | 3, 4, 8, 9, 11, 12
+answers dig and sends nobody | 1 | 2 | 5 | 6 | 10 | 14 | 18 | 3, 4, 7 to 9, 11 to 13, 15 to 17
+answers crack and sends nobody | 1 | 2 | 5 | 6 | 10 | 18 | 26, worked out and not played | as above, and longer
+gone twenty days before 1, or from 6 on, and does what's next | 1 | 2 | 5 | 6 | 7 | 9 | 10 | 3, 4, 8
+gone twenty days before 2 | 1 | 2 | 3 | 6 | 7 | 9 | 10 | 4, 5, 8
+gone twenty days before 3 | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 6
+gone twenty days before 9, and leaves everything | 1 | 2 | 5 | 6 | 7 | 11 | 14 | 3, 4, 8 to 10, 12, 13
+past the last cairn, or fallen, at the start; home on 4 | 4 | 5 | 8 | 9 | 10 | 12 | 13 | 6, 7, 11
+the same from 5; home on 10 | 1 | 2 | 5 | 10 | 11 | 13 | 14 | 3, 4, 12
+at the watch, the post or on the road from 5 | as the first row; under_seats waits for home
+hardly anybody left to walk; the crew goes | 1 | 2 | 5 | 6 | 10 | 14 | 15 | 3, 4, 7 to 9, 11 to 13
+Questions: o_lamp_house on 1, o_way_in on 2, o_dinners with under_seats, the other two ways in with the first and second homecoming. Never two of mine on a visit.
+
+GAPS
+1. The path has one person's share and no sum for the three who could live there. Proposed: the table above, with six loads home a season, and five nights in a hundred (two, where the guard is somebody else).
+2. rulings-0 has Davy's as a lamp and a guard in one; v-3's note says the same of Oliver. The path gives Oliver the lamp only. Proposed: the path's, so house_guard is cleared for Davy and Lettice, and stays for Oliver until the turn.
+3. A frostbitten Davy: the path asks for a whole leg only. Proposed: grey, as v-3 greys him for a guard, because he'd be the guard here as well.
+4. Nobody can be asked at all. Proposed: no question; Lucy says that the setters have it in turns, and the question comes when somebody is back.
+5. The path's two days for a dig leave out the walk up. Proposed: THE FIRST PARTY'S WALK, above; the card says how long until they're home.
+6. The path asks once and "each later trip is asked again"; `again` asks once only. Proposed: three questions, one card's wording, with the count on it.
+7. Answered and nobody sent: four days looked in on, then the crew. For later digs that is eight visits with nothing. Proposed: two days for them, and four for any crack, so nobody loses a dry last trip in a hurry.
+8. nag.v4.shell has seven days in the path, and the crew goes after four. Proposed: three days, only while nobody has been sent.
+9. "With the Alone pick" the crack is the player's own walk. No sheet has a pick called that. Proposed: the player is one of those who can be sent, always.
+10. Edith "goes along on either", and a burn has nothing for her to change. Proposed: a dig only, and not two running (her condition).
+11. Marian on hard terms goes only while the player stays at home, and a burn is the player's. Proposed: she can't be set then, and the card doesn't raise it.
+12. What a fallen player carried on the last crack: "what was won by that trip is won". Proposed: dry, and it comes in on the next cart, the evening they're awake.
+13. Who reads stone with Sybil lost and Hugh deep: the path has "whoever reads stone". Proposed: Ralph; with him away, nobody, and they prop the roof.
+14. dinner_way: a quarter of a day a trip and half a load a season against an eighth of the setters' road work. Left as the path has them; the sum hangs on how many carts go up, and it's a small question.
+15. No Elizabeth in town: no dinners, no scene. Proposed: yes; nothing replaces it.
+16. Whoever lives up there has their own state at road, as at the watch. A scene that brings Oliver down for a day reads lives_up=oliver. Proposed: yes.
+17. The numbers marked "worked out by nobody" in rates. Proposed: yes, as starting sizes.
+FORMAT: `pays` can't depend on who went or on its order, so Piers's second load and the last dig's twenty are in `marks`, on cauk_shell. The smallest change: `pays` as a list of {"when", "pays"}, read as `inputs` are.
+FORMAT: nothing can add a store's number across sheets, so cauk_shell counts this stretch's only. The real game's store adds v-2's and v-3's.
+
+OLDER RECORDS that stop being true here (not edited)
+v-3: r_lamp_guard_drift and r_house_guard_drift never hold, because both guards end at the turn; r_house_guard while Davy lives there. o_lamp_guard and o_house_guard can't be changed after it. ounce_next still names a place in the Drift: read it with season=still.
