@@ -46,7 +46,7 @@
 {"id": "pot_empty.2", "in": "pot_empty", "seq": 2, "who": "lucy", "when": "always", "text": "They stay upside down until there's enough for everybody. Dig some roots, and I'll turn them over.", "from": "new"}
 {"id": "o_stay_room.1", "in": "o_stay=room", "seq": 1, "who": "lucy", "when": "always", "text": "The warm side, then. I'll shift the wood that's drying there, so he's got room to lie down.", "from": "new"}
 {"id": "o_stay_room.2", "in": "o_stay=room", "seq": 2, "who": "martin", "when": "always", "text": "That's a full share of the fire. There'll be a load of stones here before breakfast.", "from": "new"}
-{"id": "o_stay_bay.1", "in": "o_stay=bay", "seq": 1, "who": "martin", "when": "always", "text": "{n} poles and half a day's work. The whole track can be seen from there.", "from": "new", "fills": {"n": "cost:o_stay.bay.poles"}}
+{"id": "o_stay_bay.1", "in": "o_stay=bay", "seq": 1, "who": "martin", "when": "always", "text": "{n} poles and half a day's work. The whole track can be seen from there.", "from": "new", "fills": {"n": "input:bay.poles"}}
 {"id": "o_stay_bay.2", "in": "o_stay=bay", "seq": 2, "who": "lucy", "when": "always", "text": "Good. If you see anything on it, shout, and I'll put more wood on the fire.", "from": "new"}
 {"id": "o_stay_no.1", "in": "o_stay=no", "seq": 1, "who": "telling", "when": "always", "text": "Martin nods and goes out past the stones. He doesn't argue.", "from": "new"}
 {"id": "o_stay_left.1", "in": "o_stay=left", "seq": 1, "who": "martin", "when": "always", "text": "Nobody said which side of the fire was for sleeping on, so it's the far side. That's one blanket used, and nobody had to move over.", "from": "path"}
@@ -139,7 +139,7 @@
 {"id": "btn_stay_room", "in": "card:o_stay.room", "seq": 1, "who": "telling", "when": "always", "text": "Room at your fire", "from": "new"}
 {"id": "card_stay_room", "in": "card:o_stay.room", "seq": 2, "who": "telling", "when": "always", "text": "Martin sleeps on the warm side. He helps Lucy build the hearth until it's finished, so the hearth goes up faster. Lucy won't like having him there at first.", "from": "new"}
 {"id": "btn_stay_bay", "in": "card:o_stay.bay", "seq": 1, "who": "telling", "when": "always", "text": "His own bay by the gap", "from": "new"}
-{"id": "card_stay_bay", "in": "card:o_stay.bay", "seq": 2, "who": "telling", "when": "always", "text": "A bay is a low roof on poles. Martin spends {n} poles and about {h} hours on it before he does anything else. From then on he looks out for wolves at night.", "from": "new", "fills": {"n": "cost:o_stay.bay.poles", "h": "cost:o_stay.bay.hours"}}
+{"id": "card_stay_bay", "in": "card:o_stay.bay", "seq": 2, "who": "telling", "when": "always", "text": "A bay is a low roof on poles. Martin spends {n} poles and about {h} hours on it before he does anything else. From then on he looks out for wolves at night.", "from": "new", "fills": {"n": "input:bay.poles", "h": {"from": "bay's hand-hours", "example": "six"}}}
 {"id": "btn_stay_no", "in": "card:o_stay.no", "seq": 1, "who": "telling", "when": "always", "text": "No", "from": "new"}
 {"id": "card_stay_no", "in": "card:o_stay.no", "seq": 2, "who": "telling", "when": "always", "text": "Tell Martin he can't stay.", "from": "new"}
 {"id": "btn_move_fire", "in": "card:o_stay.fire", "seq": 1, "who": "telling", "when": "always", "text": "Move Martin in to the fire", "from": "new"}

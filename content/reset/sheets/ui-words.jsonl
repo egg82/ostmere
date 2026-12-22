@@ -205,7 +205,7 @@
 {"id": "feed_post", "kind": "setting", "text": "The Ashwood post", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feed_camp", "kind": "setting", "text": "The camp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feed_watch", "kind": "setting", "text": "The watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
-{"id": "feed_house", "kind": "setting", "text": "The house on the hill", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed_house", "kind": "setting", "text": "The lamp-house", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feed_gate", "kind": "setting", "text": "The north gate", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_gate"}
 {"id": "feed_stop", "kind": "setting", "text": "The cairn stop", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_stop"}
 {"id": "feed_halt", "kind": "setting", "text": "The halt on the west road", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_halt"}
@@ -308,7 +308,7 @@
 {"id": "*=post", "kind": "value", "text": "The Ashwood post", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "*=camp", "kind": "value", "text": "The camp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "*=watch", "kind": "value", "text": "The watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
-{"id": "*=house", "kind": "value", "text": "The house on the hill", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=house", "kind": "value", "text": "The lamp-house", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "*=gate", "kind": "value", "text": "The north gate", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "*=stop", "kind": "value", "text": "The cairn stop", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "*=halt", "kind": "value", "text": "The halt on the west road", "where": "the card that holds it", "serves": "SC30", "from": "new"}

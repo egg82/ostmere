@@ -1098,3 +1098,4 @@
 {"field": "crew", "value": "walkers", "what": "the walkers"}
 {"field": "crew", "value": "water_office_clerks", "what": "the clerks who still walk in the water office street"}
 {"field": "crew", "value": "wood", "what": "the wood crew"}
+{"field": "for", "value": "three_days", "what": "every third day while the rate holds"}

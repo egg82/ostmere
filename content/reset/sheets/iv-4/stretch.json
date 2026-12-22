@@ -1,11 +1,19 @@
 {
-  "id": "iv-4",
-  "title": "From the registry to the record (B40 to B42)",
-  "opens": "o_entry",
-  "ends": "seen:B42 & ambrose_buried",
-  "hands_per_visit": 240,
-  "hands_source": "iv-3's 240: math/act-4.md, Units, about 40 working hands in town",
-  "limit": "Hands: about 48 people's work set for about 40 pairs of them, with two lines of carts and their escorts drawn from one yard. If the keepers are set to work, heat binds instead.",
-  "tinker": "Who can be spared to keep the watch, and what the town does without them; what guards which line, in this season and the next; and whether the stone keepers are a crew, a guard or neither.",
-  "starts_with": "The visit after the registry's question is answered, or left, with the player at home. It is the Clear's last days. The registry is read, the gatehouse has both roofs, and scenes from the stretch before may still be to come. The count to the Still opens on the first scene and stands on its last day until still_held is over."
+ "id": "iv-4",
+ "title": "From the registry to the record (B40 to B42)",
+ "opens": "o_entry",
+ "ends": "seen:B42 & ambrose_buried",
+ "hands_per_visit": 240,
+ "hands_source": "iv-3's 240: math/act-4.md, Units, about 40 working hands in town",
+ "limit": "Hands: about 48 people's work set for about 40 pairs of them, with two lines of carts and their escorts drawn from one yard. If the keepers are set to work, heat binds instead.",
+ "tinker": "Who can be spared to keep the watch, and what the town does without them; what guards which line, in this season and the next; and whether the stone keepers are a crew, a guard or neither.",
+ "starts_with": "The visit after the registry's question is answered, or left, with the player at home. It is the Clear's last days. The registry is read, the gatehouse has both roofs, and scenes from the stretch before may still be to come. The count to the Still opens on the first scene and stands on its last day until still_held is over.",
+ "closes": [
+  {
+   "when": "sent:watson_name=watson & !done:watson_name",
+   "cards": [
+    "clerk_name"
+   ]
+  }
+ ]
 }

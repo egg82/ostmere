@@ -38,5 +38,4 @@
 {"id": "bridget_read", "kind": "flag", "about": "Bridget was at the reading, and knows what the registry says of the player.", "read_later": []}
 {"id": "hand_past", "kind": "flag", "odd": true, "about": "The nights he has written out there are past the number r_clerk_hand gives. The real game counts them.", "read_later": []}
 {"id": "water_cold", "kind": "flag", "about": "The water office's clerks have all sat down and its street is cold. Only IV-6 sets it.", "read_later": ["iv-6", "iv-7", "v-1", "the-close"]}
-{"id": "clear_spent", "kind": "flag", "about": "The Clear of Act IV is over, so nothing it was paid for comes round again. Only IV-5's turn of the season sets it.", "read_later": ["iv-5"]}
 {"id": "stream_over", "kind": "flag", "about": "How the mornings at the stream end has been seen, and the answer can't be changed any more. Only V-2 sets it.", "read_later": ["v-2"]}

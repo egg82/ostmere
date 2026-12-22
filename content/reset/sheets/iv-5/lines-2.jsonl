@@ -182,3 +182,12 @@
 {"id": "journal_iv5_lamp.v3", "in": "journal", "seq": 9503, "who": "journal", "when": "night_over & (o_birth_lamp=both | o_birth_lamp=lamp | o_birth_lamp=fire | lamp_said) & night_way=fire", "text": "I gave Catherine wood for the night, and no lamp. She worked by the light of the fire.", "from": "new"}
 {"id": "journal_iv5_lamp.v4", "in": "journal", "seq": 9503, "who": "journal", "when": "night_over & o_birth_lamp=left & !lamp_said", "text": "Lucy gave Catherine the lamp and the fire for the night, because I hadn't settled it.", "from": "new", "silent": true}
 {"id": "season_iv5", "in": "screen", "seq": 4101, "who": "telling", "when": "seen:fog_turn & season=still", "text": "The Still, for {d} days. Fog on the flats, and on the warm beds, which give a little less under it. Lamps burn {m} as much oil again.", "from": "new", "fills": {"d": {"from": "the season card's count", "example": "seven"}, "m": {"from": "r_still_lamps", "example": "half"}}, "silent": true}
+{"id": "fog_turn.90.1", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=1 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 1}, "silent": true}
+{"id": "fog_turn.90.2", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=2 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 2}, "silent": true}
+{"id": "fog_turn.90.3", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=3 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 3}, "silent": true}
+{"id": "fog_turn.90.4", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=4 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 4}, "silent": true}
+{"id": "fog_turn.90.5", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=5 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 5}, "silent": true}
+{"id": "fog_turn.90.6", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=6 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 6}, "silent": true}
+{"id": "fog_turn.90.7", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=7 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 7}, "silent": true}
+{"id": "fog_turn.90.8", "in": "fog_turn", "seq": 90, "who": "telling", "when": "shoes_due=8 & !done:shoe_piles", "text": "", "from": "new", "sets": {"fallen_n": 8}, "silent": true}
+{"id": "fog_turn.90", "in": "fog_turn", "seq": 90, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
