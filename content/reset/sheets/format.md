@@ -23,9 +23,16 @@ none of them met. An act is walked from where the one before it ended, and walke
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
+| `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
+| `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
+| `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
+| `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
+
+The five from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB.
 
@@ -203,6 +210,23 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Every beat and offer names the beat or ruling it serves.
 - Paid art is named by pack and file and never copied. What we don't own is `missing: <what is needed>`.
 - Anything that would move the spine stops and goes to the design session.
+
+## Fields the build reads
+
+The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
+
+- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
+- `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
+  `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
+  `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
+- `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
+  isn't the whole town. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
+  An `amount` of `game` comes from the thing `from` names.
+- `takes_over` on a rate names the older rates it replaces while its `when` holds.
+- `sized_hh` on a skill's top is the work it takes to get there.
+- `crew` on a card says who does it where nobody is picked. A card where somebody is picked has its `who` as an object, and `who_words` keeps the sentence.
+- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds), or `stop`, which ends the beds in its `ends`.
+  At most two beds play at once, the latest stretch's first. `at` is the page a sound belongs to, if it is heard only there.
 
 ## What a story read can't judge
 

@@ -17,6 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import sheet_check as check
+import sheet_fields as fields
 import sheet_walk as walk
 from sheet_model import Run, Sheet, load
 from sheet_play import Table
@@ -61,7 +62,7 @@ def main() -> int:
             p.error("play needs a save file")
         play(sheets, a)
         return 0
-    wrong = check.problems(sheets)
+    wrong = check.problems(sheets) + fields.problems(sheets, a.root)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
         print("\n".join(walk.coverage(sheets, cache=walk.CACHE, jobs=walk.JOBS)))
