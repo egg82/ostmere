@@ -81,20 +81,31 @@ v-2's r_site_cauk and v-4's r_lit_cauk go on, and r_house_far_cauk only points a
 
 GAPS
 1. Starving the lamp-house costs no days from 60 points ahead. Proposed: leave it, since the Rim is the price, and say on the carts' card "it will be outside if its bar isn't full".
+   Ruled (design session 49): yes: the line is the price, and the carts' card says so.
 2. If no cart is ever sent, does anything come home? Proposed: each place sends its own cart at half pace, so it takes 14 days and nobody is stuck. Oliver's line still comes after a week.
+   Ruled (design session 49): yes. A place that is sent nothing goes on at half pace and isn't shut by it, however long.
 3. A shut watch stops the five for good until a cart goes. Proposed: yes, with the goal naming it; it's the only thing that can. The card holds every stage on !watch_shut.
+   Ruled (design session 49): yes, with the goal naming it. A place is shut here only if it was shut when the stretch opened.
 4. The path has the footing half a day faster. Proposed: r_clay_footing comes off the first fifth only.
+   Ruled (design session 49): yes.
 5. "No visit opens with o_final and anything else new". B50 waits for o_pages and V-4's leftovers, four visits at most. Proposed: yes.
+   Ruled (design session 49): yes.
 6. The carts' whole order can't be a state. FORMAT: a `setting` whose value is an ordered list. Until then carts_last is its foot and carts_stop what it leaves out.
+   Ruled (design session 49): no change to the format. The build keeps the list; the sheet needs only its foot and what it leaves out.
 7. FORMAT: a state worked out from a sum (loads in seven days). Until then each *_bar is the real game's, and its rule here only gives `play` something true to show.
+   Ruled (design session 49): no change to the format. The build counts the loads; each rule here gives `play` something true to show.
 8. last_course stands without what it needs. A1a2 adds O-final and the price to it.
+   Ruled (design session 49): yes.
 
 LEFT
 The waystation's and the caches' own bar: not declared, and in none of the sums. Named by the path as inside if the carts pass through them.
+   Ruled (design session 49): they have no bar and send nothing. They're inside wherever a cart passes them on its way to a place that is inside.
 
 FROM THE PLAYS
 9. The bars read as the Clear comes in count the Drift's loads, and from the cairn the Drift just fits. So a player at the cairn who fed everybody has every bar full that night, and o_short_bar isn't asked. It's asked from the hollow, after a raid, or where a place was left out. The path says somebody will be short that night. Proposed: leave the sizes, and bar_caller plays its "every bar full" version; the Clear's shortage then bites on the last turn's reading, and nobody comes about that one but the goal and the map.
+   Ruled (design session 49): yes. A player at the cairn who fed everybody has earned that line, and the question is asked wherever somebody is short.
 10. Nothing older brings a player home from the watch when a scene waits. Here sent_for does it once, and the card watch_ride every time after. Proposed: the same for V-6.
+   Ruled (design session 49): yes, and V-6 the same if it has a scene that can wait.
 
 VISITS IN THE PLAYS (one stage a visit, stand-ins in, so the fed pace; `play` can't slow the bar for a hungry place)
 player | visits to the end | with no scene and no question
