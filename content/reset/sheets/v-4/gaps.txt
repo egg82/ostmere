@@ -396,9 +396,13 @@ GAPS
 46. The older sheets' season cards show the sign too, with the days left, and this one had only the turn. Written: screen.v4.sign (screen 9440), silent like theirs.
    Ruled (design session 49): yes.
 47. Nothing says why whoever sees the room on the second trip comes home without what's in it. Written: a fallen slab lies across the middle of the floor, and the third trip gets past it whichever way it goes.
+   Ruled (design session 49): yes.
 48. Nothing says how Kate knows that the stone is in one of the five cairns. Written: she says that it will be, with no reason, and her crew's three books are about those cairns.
+   Ruled (design session 49): yes.
 49. A player who falls on the last crack: gap 12 has it come home on the next cart. Written: they had tied it on before they fell, so it's in their pack.
+   Ruled (design session 49): yes.
 50. The search's wait for a kept day (gap 22) has no words of its own on the five cards. Proposed: leave it to the card's own "The next stage can't start yet", which is the same on all five.
+   Ruled (design session 49): yes.
 
 OLDER RECORDS that the third part makes untrue (not edited)
 v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.

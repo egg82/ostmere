@@ -165,6 +165,6 @@
 {"id": "journal.v4.light.v3", "in": "journal", "seq": 9436, "who": "journal", "when": "days:o_bright>=2 & cairn_is=whole", "text": "I never said how to keep the lamp at night, so the setters are deciding.", "from": "new"}
 {"id": "journal.v4.light.v4", "in": "journal", "seq": 9436, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v4.strays", "in": "journal", "seq": 9437, "who": "journal", "when": "days:o_strays>=2 & season=drift & stray_way=catch", "text": "There are strays shut in some of the lamps on the road. I asked for that. They go round and round in there.", "from": "new"}
-{"id": "journal.v4.strays.v2", "in": "journal", "seq": 9437, "who": "journal", "when": "days:o_strays>=2 & season=drift & o_strays!=left", "text": "The road lamps are shuttered for the Drift. I asked for that, and I walked into a cairn in the dark.", "from": "new"}
+{"id": "journal.v4.strays.v2", "in": "journal", "seq": 9437, "who": "journal", "when": "days:o_strays>=2 & season=drift & o_strays!=left", "text": "The road lamps are shuttered for the Drift. I asked for that. The carters walk home with one hand on the cart.", "from": "new"}
 {"id": "journal.v4.strays.v3", "in": "journal", "seq": 9437, "who": "journal", "when": "days:o_strays>=2 & season=drift", "text": "Anne has shuttered the road lamps for the Drift. I hadn't said anything about them.", "from": "new"}
 {"id": "journal.v4.strays.v4", "in": "journal", "seq": 9437, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
