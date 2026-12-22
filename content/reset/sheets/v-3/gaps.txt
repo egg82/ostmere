@@ -182,6 +182,7 @@ GAPS
 20. Toby, Maud and Ivo: no older state can take any of them away, so no run lacks one. Proposed: no versions.
 21. r_piece_claim, r_new_claim and r_piece_cauk act on a building that isn't there yet. Proposed: V-4 shows the 60 on its cauk count; V-5 reads the other two.
 22. "The step of warmth" (r_last_lamp_warm) and V-2's half nights (walk_up) are two units. Proposed: the build says what a step is once, in half nights.
+23. nag.v3.walls can't play: it waits seven days looked in on, and the crew has put the walls up after four. Its settled line also says "the last lamp" before one is lit (CL22). Proposed: three days instead of seven, and "I've trimmed the lamp for it and put a cloth over it".
 FORMAT: nothing new.
 
 Looked up: the bedesman has never said "good" by itself: new to them. Hugh's "Sorry" is his habit since V-1, so it's within the salt rule if nothing else of his here has it. Ulric's left hand and the adze are first seen here. The frog is III-8's and Ivo's. Robert's "it wanders" is II-6's, by Anne. Edith's and Lucy's real houses are never described: new here.
