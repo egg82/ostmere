@@ -90,21 +90,35 @@ John, on tracks | john_is | Anne
 Constance, for the far table | constance_is | nobody speaks for it; the names come off all the same
 
 THE FAR TABLE. The three whose names are up and who might eat there aren't told apart by any older state. Proposed: two unnamed names (r_stay_table), and Constance says it. She isn't a walker.
+   Ruled (design session 44): yes. Two of the guard who eat there, with no names.
 
 GAPS
 1. party_out has no older state: the real game sets it. Proposed: yes, as out_at is.
+   Ruled (design session 44): yes.
 2. A player who is out past the cairn is asked on the night itself, before the board is read; the board waits until they are back. Proposed: yes.
+   Ruled (design session 44): yes. The card says that they're still out there, and the night isn't told twice.
 3. The sock, the words and the loaf have no older state beside Elizabeth's own. Proposed: found here for the first time, except the sock.
+   Ruled (design session 44): yes.
 4. The goat: rulings-0 sends us to iv-7, but the teasing is v-1's (word_1, word_2). Proposed: goat_said reads those.
+   Ruled (design session 44): yes, V-1's. rulings-0 named the wrong sheet.
 5. Oliver's household before the wedding, and Lewis's: nobody speaks. Proposed: yes, and the silence is told once.
+   Ruled (design session 44): yes. Told by what the others at the table do, and once.
 6. The Leaners need a walk, and the path names none. scarp_walk is new: two walkers, ten points of cauk. Proposed: yes; nothing waits for it.
+   Ruled (design session 44): yes. Ten points of cauk is under V-2's stop of thirty, and it's the same store.
 7. o_stay_off, o_lamp_guard at the Drift, and o_lost have no last day. Proposed: the close shuts the first, V-4 the second.
+   Ruled (design session 44): the first stays open until the Hearth's last course; the second ends when the season turns, and V-4 asks again if it's still worth it at the Drift's price.
 8. relight_road's order is asked on order_short only, a flag the real game counts. Proposed: yes.
+   Ruled (design session 44): yes.
 9. A small V-1 evening can share visits 1 and 2 in play. Proposed: the build holds them, and the daily talk, on still_own.
+   Ruled (design session 44): yes: nothing of V-1's or V-2's shares visits 1 and 2.
 10. The numbers marked "worked out by nobody" in play and rates: yes, as starting sizes.
+   Ruled (design session 44): yes, as starting sizes.
 FORMAT: things tapped one by one inside a scene (the lamps). The smallest change: `"tap": true` on a line, which waits for it. Until then they play in order.
+   Ruled (design session 44): yes, `"tap": true`. The tool reads past it.
 FORMAT: a line struck through (the page's three beginnings). The smallest change: `"struck": true` on a line.
+   Ruled (design session 44): yes, `"struck": true`. The tool reads past it.
 FORMAT: an answer that is always grey (the keepers). Not needed: a line of the card says it.
+   Ruled (design session 44): nothing, as proposed.
 
 OLDER RECORDS that stop being true here (not edited)
 v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps the walker off them. ii-5's r_line_raids_still doesn't count the road's far end.
