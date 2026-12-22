@@ -13,7 +13,7 @@ none of them met. An act is walked from where the one before it ended, and walke
 
 | File | One record is | Fields |
 |---|---|---|
-| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust) |
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
@@ -126,6 +126,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
+- A later stretch shuts an older one's questions and cards with `closes` in its `stretch.json`: a list of `{"when", "offers", "cards"}`. While
+  the `when` holds, those questions aren't asked and their answers can't be changed, and those cards aren't on screen. Never the older sheet's own `until`, which can't name a later one.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
   is given, and going past the second asking changes nothing.
 

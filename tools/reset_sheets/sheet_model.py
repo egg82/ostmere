@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from collections import defaultdict
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -55,6 +56,27 @@ def change_of(offer: Record) -> Record:
     """What an offer's answer can be changed to, and until when. No answers if it can't be."""
     none: Record = {"answers": [], "until": "always"}
     return offer.get("change") or none
+
+
+def closed(sheets: list[Sheet]) -> list[Sheet]:
+    """The sheets with every question and card that a later one `closes` shut while that entry's `when` holds."""
+    shut = defaultdict[str, list[str]](list)
+    for entry in (e for s in sheets for e in s.head.get("closes", [])):
+        for name in [*entry.get("offers", []), *entry.get("cards", [])]:
+            shut[name].append(f"!({entry['when']})")
+    if not shut:
+        return sheets
+    return [replace(s, records=s.records | {k: [_shut(r, shut.get(r["id"], [])) for r in s[k]] for k in ("offers", "play")}) for s in sheets]
+
+
+def _shut(record: Record, bars: list[str]) -> Record:
+    """An offer or a card that can't be asked, changed or worked on while it is barred."""
+    def barred(when: str) -> str:
+        return " & ".join([*([] if when == "always" else [f"({when})"]), *bars])
+    if not bars:
+        return record
+    out = record | {k: barred(record[k]) for k in ("when", "again") if k in record}
+    return out | {"change": record["change"] | {"until": barred(record["change"]["until"])}} if record.get("change") else out
 
 
 def _jsonl(folder: Path, kind: str) -> list[Record]:

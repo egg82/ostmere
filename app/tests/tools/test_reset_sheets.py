@@ -56,6 +56,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a scene that waits for nobody real": (lambda s: s["beats"][0].update(waits_for=["nobody"]), "waits for nobody, who isn't in that scene"),
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
+    "closing a question nobody asks": (lambda s: s.head.update(closes=[{"when": "seen:K1", "offers": ["o_barn"]}]), "closes no offer called o_barn"),
+    "closing a card on nothing": (lambda s: s.head.update(closes=[{"when": "gone", "cards": ["bay"]}]), "closes: no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
@@ -325,6 +327,24 @@ def asked_twice() -> list[Sheet]:
     sheet = copy.deepcopy(SHEETS[0])
     sheet["offers"][0]["again"] = "days:o_stay>=2"
     return [sheet]
+
+
+def test_a_later_stretch_closes_an_older_question_its_changes_and_a_card() -> None:
+    first, later = copy.deepcopy(SHEETS[0]), copy.deepcopy(SHEETS[0])
+    offer, card = first["offers"][0], first["play"][0]
+    offer.update(when="always")
+    card.update(when="always")
+    offer["change"] = {"until": "always", "answers": [offer["answers"][0]]}
+    later.head = {"opens": "always", "ends": "seen:K99", "closes": [{"when": "seen:K98", "offers": [offer["id"]], "cards": [card["id"]]}]}
+    later.records = {k: [] for k in later.records}
+    answered = {offer["id"]: offer["answers"][1]["id"]}
+    for seen, there in (([], True), (["K98"], False)):
+        fresh, changing = Table([first, later], Run(seen=seen)), Table([first, later], Run(seen=seen, states=dict(answered)))
+        fresh.ask()
+        changing.ask()
+        assert (offer["id"] in fresh.run.asked) is there
+        assert (f"CAN STILL CHANGE {offer['id']}" in "".join(changing.page)) is there
+        assert (card["id"] in [c["id"] for c in fresh.cards()]) is there
 
 
 def test_a_question_comes_back_once_and_going_past_it_changes_nothing() -> None:
