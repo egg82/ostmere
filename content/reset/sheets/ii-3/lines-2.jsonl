@@ -231,3 +231,6 @@
 {"id": "names_after.6", "in": "names_after", "seq": 6, "who": "ambrose", "when": "o_names=yes", "text": "We'll see.", "from": "path", "silent": true}
 {"id": "names_after.7", "in": "names_after", "seq": 7, "who": "telling", "when": "o_names=yes", "text": "Lucy takes the knife and cuts her own three. She leaves a space under them, one name wide, and walks off.", "from": "new", "silent": true}
 {"id": "screen.903", "in": "screen", "seq": 903, "who": "telling", "when": "seen:burning", "text": "Robert's burning took a night's wood from the stack.", "from": "path", "silent": true}
+{"id": "card_split_planks.1", "in": "card:split_planks", "seq": 1, "who": "telling", "when": "always", "text": "Split planks", "from": "new"}
+{"id": "card_split_planks.2", "in": "card:split_planks", "seq": 2, "who": "telling", "when": "always", "text": "A plank takes {t_damp_wood} damp wood. Each pair of hands splits {m_planks} an hour.", "from": "new", "fills": {"t_damp_wood": {"from": "split_planks's takes, damp_wood", "example": "2"}, "m_planks": {"from": "split_planks's makes, planks", "example": "6"}}}
+{"id": "screen_split_planks", "in": "screen", "seq": 910, "who": "telling", "when": "seen:I13", "text": "You can split damp wood into planks now.", "from": "new", "silent": true}

@@ -228,6 +228,19 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.
 - Sizes are starting sizes. `source` names the file each came from.
 
+### Standing cards
+
+A card with `"kind": "standing"` is a line in the mix that goes on for as long as it has a share, with the player there or away. It has no stages and no inputs.
+
+- A share buys hand-hours: a tenth of one person's day is 2.4 of them. `makes` is what each hand-hour brings in, before the rates that act on it, and a rate that sets the same thing replaces it and is never a second income.
+- `takes` is per item made of the first thing in `makes`, not per hand-hour. What comes with it, such as the sand in the clay, takes nothing more.
+- A full store loses what won't fit, and the card goes on. An empty input stops the card, its share goes to the rest of the mix, and it starts again by itself when there is an hour's worth.
+- `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
+- `retired_by` is a condition, and the only one that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that does the same work now, or is idle if there is none.
+- `pool` names the rate that says how much the card can make in all. When that is spent, the card ends.
+- `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
+- An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
+
 ## Rules for writers
 
 - Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`

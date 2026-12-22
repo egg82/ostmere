@@ -1,0 +1,54 @@
+"""Check the standing cards: what they take and make, and that every store fills from one or says what else fills it."""
+from __future__ import annotations
+
+from collections.abc import Iterator
+
+from sheet_check import Names
+from sheet_model import Record, Sheet
+
+COMES_BY = ("job", "scene", "claim")
+
+
+def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list[str]:
+    names, items, out = Names(), {w["id"]: w for w in words if w["kind"] == "item"}, list[str]()
+    for sheet in sheets:
+        names.add(sheet)
+    rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
+    cards = [(s.id, c) for s in sheets for c in s["play"]]
+    for stretch, card in cards:
+        out += [f"{stretch}: card {card['id']}: {x}" for x in _card(card, set(items), skills, rates, names)]
+    made = {m["what"] for _, c in cards for m in c.get("makes", [])}
+    return out + list(_stores(items, made))
+
+
+def _card(card: Record, items: set[str], skills: set[str], rates: set[str], names: Names) -> Iterator[str]:
+    if "kind" not in card:
+        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "by_itself", "pool") if key in card)
+        return
+    if card["kind"] != "standing":
+        yield f"no kind of card called {card['kind']}"
+    if card["stages"] is not None or card["inputs"]:
+        yield "a standing card has no stages and no inputs"
+    if not card.get("makes"):
+        yield "it makes nothing"
+    for entry in [*card.get("takes", []), *card.get("makes", [])]:
+        if entry["what"] not in items:
+            yield f"no item called {entry['what']}"
+        if not isinstance(entry["amount"], (int, float)) or entry["amount"] <= 0:
+            yield f"no amount of {entry['what']}"
+    if card["skill"] not in skills | {"none"}:
+        yield f"no skill called {card['skill']}"
+    if "pool" in card and card["pool"] not in rates:
+        yield f"no rate called {card['pool']}"
+    yield from names.wrong(card.get("retired_by", "always"))
+
+
+def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
+    for name, item in items.items():
+        by = item.get("comes_by")
+        if by is None and name not in made:
+            yield f"item {name}: no standing card makes it, and it doesn't say what does"
+        elif by is not None and by not in COMES_BY:
+            yield f"item {name}: comes by {by}, which is no way to come"
+        elif by is not None and name in made:
+            yield f"item {name}: a standing card makes it, so it can't come by {by}"

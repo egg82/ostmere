@@ -18,3 +18,6 @@
 {"id": "built_road_3.third", "in": "built:road_3", "seq": 1, "who": "telling", "when": "spacing=third", "text": "The last housings are up at the last lit lamp, four cairns short of the last one.", "from": "new"}
 {"id": "built_road_3.every", "in": "built:road_3", "seq": 1, "who": "telling", "when": "spacing=every", "text": "The last housings are up at the last lit lamp, one cairn short of the last one.", "from": "new"}
 {"id": "built_road_3", "in": "built:road_3", "seq": 1, "who": "telling", "when": "always", "text": "The last housings are up at the last lit lamp, two cairns short of the last one.", "from": "new"}
+{"id": "card_strip_lead.1", "in": "card:strip_lead", "seq": 1, "who": "telling", "when": "always", "text": "Strip lead", "from": "new"}
+{"id": "card_strip_lead.2", "in": "card:strip_lead", "seq": 2, "who": "telling", "when": "always", "text": "It comes off the roofs of the Chequer. Each pair of hands brings down {m_lead} an hour.", "from": "new", "fills": {"m_lead": {"from": "strip_lead's makes, lead", "example": "6"}}}
+{"id": "screen_strip_lead", "in": "screen", "seq": 6102, "who": "telling", "when": "seen:cairn_supper", "text": "The setters can strip lead off the Chequer roofs now.", "from": "new", "silent": true}
