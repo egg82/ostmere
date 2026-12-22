@@ -152,7 +152,7 @@
 {"id": "who_stands.4.sybil.go", "in": "who_stands", "seq": 40, "who": "sybil", "when": "stayer=sybil & can_sybil & stay_way=go", "text": "You went out in my place when I'd had enough, so I'll go out for you. Put me on the far cold road.", "from": "new"}
 {"id": "who_stands.4.sybil.ask", "in": "who_stands", "seq": 40, "who": "sybil", "when": "stayer=sybil & can_sybil & stay_way=ask", "text": "The far cold road.", "from": "new"}
 {"id": "who_stands.4.hugh.go", "in": "who_stands", "seq": 40, "who": "hugh", "when": "stayer=hugh & can_hugh & stay_way=go", "text": "You went out in my place when I'd had enough, so I'll go out for you.", "from": "path"}
-{"id": "who_stands.4.hugh.ask", "in": "who_stands", "seq": 40, "who": "hugh", "when": "stayer=hugh & can_hugh & stay_way=ask", "text": "I'll go. Sorry, I should have put my peg up already.", "from": "new"}
+{"id": "who_stands.4.hugh.ask", "in": "who_stands", "seq": 40, "who": "hugh", "when": "stayer=hugh & can_hugh & stay_way=ask", "text": "I'll go. I should have put my peg up already.", "from": "new"}
 {"id": "who_stands.4.lewis.go", "in": "who_stands", "seq": 40, "who": "lewis", "when": "stayer=lewis & can_lewis & stay_way=go", "text": "You went out in my place when I'd had enough, so I'll go out for you. Put me on the far cold road.", "from": "new"}
 {"id": "who_stands.4.lewis.ask", "in": "who_stands", "seq": 40, "who": "lewis", "when": "stayer=lewis & can_lewis & stay_way=ask", "text": "The far cold road.", "from": "new"}
 {"id": "who_stands.4.vincent.go", "in": "who_stands", "seq": 40, "who": "vincent", "when": "stayer=vincent & can_vincent & stay_way=go", "text": "You went out in my place when I'd had enough, so I'll go out for you. Put me on the far cold road.", "from": "new"}
@@ -172,7 +172,7 @@
 {"id": "who_stands.4.b.giles", "in": "who_stands", "seq": 45, "who": "giles", "when": "stayer=giles & can_giles & o_stay_off=left & stay_way=stay", "text": "If I'm asked, I'll go.", "from": "new"}
 {"id": "who_stands.4.b.oliver", "in": "who_stands", "seq": 45, "who": "oliver", "when": "stayer=oliver & can_oliver & o_stay_off=left & stay_way=stay", "text": "Ask me, and I'll go.", "from": "new"}
 {"id": "who_stands.4.b.sybil", "in": "who_stands", "seq": 45, "who": "sybil", "when": "stayer=sybil & can_sybil & o_stay_off=left & stay_way=stay", "text": "I'd go. Nobody's asked me.", "from": "new"}
-{"id": "who_stands.4.b.hugh", "in": "who_stands", "seq": 45, "who": "hugh", "when": "stayer=hugh & can_hugh & o_stay_off=left & stay_way=stay", "text": "I'd have gone. I thought I'd said so. Sorry.", "from": "new"}
+{"id": "who_stands.4.b.hugh", "in": "who_stands", "seq": 45, "who": "hugh", "when": "stayer=hugh & can_hugh & o_stay_off=left & stay_way=stay", "text": "I'd have gone. I thought I'd said so.", "from": "new"}
 {"id": "who_stands.4.b.lewis", "in": "who_stands", "seq": 45, "who": "lewis", "when": "stayer=lewis & can_lewis & o_stay_off=left & stay_way=stay", "text": "I'll go if I'm wanted.", "from": "new"}
 {"id": "who_stands.4.b.vincent", "in": "who_stands", "seq": 45, "who": "vincent", "when": "stayer=vincent & can_vincent & o_stay_off=left & stay_way=stay", "text": "Oh, I'd go. I thought it had been settled.", "from": "new"}
 {"id": "who_stands.4.b.denis", "in": "who_stands", "seq": 45, "who": "denis", "when": "stayer=denis & can_denis & o_stay_off=left & stay_way=stay", "text": "I'll go. You only had to say.", "from": "new"}
