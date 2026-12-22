@@ -169,4 +169,5 @@
 {"id": "journal_v1_coats_none", "in": "journal", "seq": 8804, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal_v1_nobody_watch", "in": "journal", "seq": 8805, "who": "journal", "when": "seen:nobody & watch_by=denis", "text": "I rubbed out the names for the walk north. Constance and Oliver have put theirs up.", "from": "new"}
 {"id": "journal_v1_nobody", "in": "journal", "seq": 8805, "who": "journal", "when": "seen:nobody & constance_is=town", "text": "I rubbed out the names for the walk north. Denis and Constance have put theirs up.", "from": "new"}
+{"id": "journal_v1_nobody_road", "in": "journal", "seq": 8805, "who": "journal", "when": "seen:nobody", "text": "I rubbed out the names for the walk north. Denis and Oliver have put theirs up.", "from": "new"}
 {"id": "journal_v1_nobody_none", "in": "journal", "seq": 8805, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
