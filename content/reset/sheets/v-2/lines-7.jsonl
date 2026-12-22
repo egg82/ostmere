@@ -77,7 +77,7 @@
 {"id": "lamp_called_theirs.2.v2", "in": "o_lamp_called=theirs", "seq": 2, "who": "telling", "when": "!(at_watch | out_at=post | out_at=road | out_at=past | player_is=road) & lamp_by=watson", "text": "Watson writes the name in his column, at the bottom.", "from": "new"}
 {"id": "lamp_called_theirs.2.v3", "in": "o_lamp_called=theirs", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "lamp_called_grace.1", "in": "o_lamp_called=grace", "seq": 1, "who": "telling", "when": "(at_watch | out_at=post | out_at=road | out_at=past | player_is=road)", "text": "The name goes up under the last peg.", "from": "new"}
-{"id": "lamp_called_grace.1.v2", "in": "o_lamp_called=grace", "seq": 1, "who": "richard", "when": "richard_is=town", "text": "I can go up, can't I? Which cart is it?", "from": "new"}
+{"id": "lamp_called_grace.1.v2", "in": "o_lamp_called=grace", "seq": 1, "who": "richard", "when": "richard_is=town", "text": "I can go up. I'll get on the next cart.", "from": "new"}
 {"id": "lamp_called_grace.1.v3", "in": "o_lamp_called=grace", "seq": 1, "who": "telling", "when": "always", "text": "The name goes up under the last peg.", "from": "new"}
 {"id": "lamp_called_grace.2", "in": "o_lamp_called=grace", "seq": 2, "who": "telling", "when": "!(at_watch | out_at=post | out_at=road | out_at=past | player_is=road) & richard_is=town", "text": "One of the setters has come in for oil. Richard stops him at the door.", "from": "new"}
 {"id": "lamp_called_grace.2.v2", "in": "o_lamp_called=grace", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

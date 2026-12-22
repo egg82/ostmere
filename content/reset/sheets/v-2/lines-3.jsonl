@@ -172,6 +172,7 @@
 {"id": "return_v2_3.v3", "in": "return", "seq": 3, "who": "toby", "when": "player_is=town & !found_is & !waits:setter_found & open:o_slide", "text": "Nobody's said if we can keep the slide. People ask me, and I don't know.", "from": "new", "silent": true}
 {"id": "built_footings", "in": "built:footings", "seq": 1, "who": "telling", "when": "always", "text": "The lamp-house's footings are in.", "from": "new"}
 {"id": "built_crews_off", "in": "built:crews_off", "seq": 1, "who": "telling", "when": "always", "text": "All the home crews have had their day off.", "from": "new"}
+{"id": "journal.v2.wed.v0", "in": "journal", "seq": 9210, "who": "journal", "when": "wed=married & !found_is & no_meal", "text": "Ursula and Oliver are married. There was a thin bowl each afterwards, and I finished mine.", "from": "new"}
 {"id": "journal.v2.wed", "in": "journal", "seq": 9210, "who": "journal", "when": "wed=married & !found_is", "text": "Ursula and Oliver are married. I had an eel for my supper, and I think it was a wedding present.", "from": "new", "silent": true}
 {"id": "journal.v2.idle", "in": "journal", "seq": 9211, "who": "journal", "when": "seen:idle_day & !found_is", "text": "Nothing happened today. The bench is broken.", "from": "new", "silent": true}
 {"id": "journal.v2.site", "in": "journal", "seq": 9212, "who": "journal", "when": "seen:where_house & stones_in>=2 & site_is=hollow & !found_is", "text": "The lamp-house is going up in the scarp hollow, a day past the last lamp. The carters have asked me if I've ever been there.", "from": "new", "silent": true}
