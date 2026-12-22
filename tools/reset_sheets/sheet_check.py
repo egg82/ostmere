@@ -72,6 +72,9 @@ def problems(sheets: list[Sheet]) -> list[str]:
 def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     for key in ("opens", "ends"):
         yield from names.wrong(sheet.head[key])
+    for entry in sheet.head.get("closes", []):
+        yield from (f"closes: {w}" for w in names.wrong(entry["when"]))
+        yield from (f"closes no {k[:-1]} called {i}" for k, by in (("offers", "open"), ("cards", "stage")) for i in entry.get(k, []) if i not in names.by[by])
     for kind in CONDITIONAL:
         for r in sheet[kind]:
             who = r.get("id") or r.get("person")

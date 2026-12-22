@@ -5,7 +5,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from itertools import combinations
 
-from sheet_model import Record, Run, Sheet, value_cases
+from sheet_model import Record, Run, Sheet, closed, value_cases
 from sheet_words import holds, picked, spoken
 
 WAITING = 3
@@ -20,6 +20,7 @@ class Page:
         self.page: list[str] = []
         self.built: list[str] = []
         run.add(sheets)
+        sheets = closed(sheets)
         self.sheets = [s for s in sheets if s is sheets[0] or holds(s.head["opens"], run)]
         self.lines = defaultdict[str, list[Record]](list)
         self.named: dict[str, Record] = {}
