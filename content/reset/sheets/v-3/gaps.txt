@@ -261,5 +261,5 @@ The pack at the den (den_pack) comes home with the next party on scarp_walk.
 FORMAT: `least` is 1 on ounce_hunt, and one is enough only if it's the player. The sheet can't say that, so the build does.
 Pressing on from the last cairn (at_footings) is a night at the setters' fire, because the footings are there. From the hollow, or with the last two or three lamps out, it is the long walk on.
 The board's line for tracks: no older sheet puts "the road's line" on screen, so they are on the lamp board.
-ounce_hunt takes 12 meals for each who goes: 36 for three, 24 for two, 12 for one. Ruled by the design session.
+ounce_hunt takes 12 meals for each who goes: 36 for three, 24 for two, 12 for one. Ruled by the design session. A hunt by two comes out cheaper by the sum above and stays so: the third walker buys 64 in a hundred that nobody's hurt, against 50.
 What cauk is for: no sheet to V-2 says it on screen, so card_keel_told says only that a great working could be built on the piece.
