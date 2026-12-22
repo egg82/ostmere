@@ -5,6 +5,7 @@ NAMES. o_guard is i-4's, so this one is o_lamp_guard, with lamp_guard for who wa
 WHAT IS OUT WHEN IT OPENS, and the price. lamps_dark counts what is still out. No price here is a second one: the cards read v-2's r_draw_*.
 road_hold | spare_kept | out | low | to put back | card
 beacon | no | 3 | 9 | 0.75 of a day of the player's share | relight_road
+beacon, every second lamp lit | no | 2 | 4 | half a day of the player's share | relight_road
 beacon | yes | 0 | 12 | nothing | none
 lodge | either | 12, three stones cracked | 0 | 2.1 days and three stones | relight_road
 carry | either | 0 lamps; every carried stone cold | 12 | half a day | warm_carried

@@ -10,6 +10,7 @@
 {"id": "small_house_cart", "at": "the small town", "when": "small_house=cart", "day": "one flat stone in a boot with pebbles in it", "night": "the same", "art": "missing: a flat stone"}
 {"id": "tub_sacking", "at": "behind the woodshed", "when": "walls_up>=5 & ulric_is=town", "day": "something that leans, with sacking over it", "night": "the same", "art": "missing: a badly made tub under sacking"}
 {"id": "lamps_out_far", "at": "the far end of the lamp road", "when": "lamps_dark=3", "day": "three lamps with nothing in them but a cold wick", "night": "three dark lamps past the last lit one", "art": "missing: an unlit road lamp"}
+{"id": "lamps_out_two", "at": "the far end of the lamp road", "when": "lamps_dark=2", "day": "two lamps with nothing in them but a cold wick", "night": "two dark lamps past the last lit one", "art": "missing: an unlit road lamp"}
 {"id": "lamps_out_all", "at": "the lamp road", "when": "lamps_dark=12", "day": "twelve lamps with nothing lit in them", "night": "no light on the road at all", "art": "missing: an unlit road lamp"}
 {"id": "ounce_tracks", "at": "the far lamps", "when": "ounce_next=far_lamps", "day": "wide tracks going round the foot of the lamps", "night": "the same", "art": "missing: wide tracks in ash"}
 {"id": "chalk_goat", "at": "the lamp board", "when": "seen:in_lamps & goat_said", "day": "a goat in chalk next to the last peg", "night": "the same", "art": "missing: a child's chalk goat"}
