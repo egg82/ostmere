@@ -388,9 +388,13 @@ GAPS
 42. A player who has settled at the watch would never have reached B49. Written: pages_cart brings them home, as v-1's three carts do, even with a shelf half copied. Proposed: yes; the copying waits.
    Ruled (design session 48): yes: the copying waits.
 43. A change on o_lamp_house's card couldn't say who came home, because lives_up is already the new one when the reply is picked. Written: house_was, which each change sets to whoever lived there until then. Nothing else reads it.
+   Ruled (design session 49): yes.
 44. v-3's journal 9352 (journal_v3_9352.v4) can first play after the turn, where drift_down has cleared the guard: it then says that nobody guards the far lamps and that it was up to the player. Proposed: season=still in its `when`, once v-3 is next open.
+   Ruled (design session 49): yes, and V-3's second structure editor has done it.
 45. William's days west and back: gap 40 has nine, words-and-ids has ten. Written: a blank, filled from the party board, with nine as its example.
+   Ruled (design session 49): yes: the blank, with nine as its example. The board's own count wins in the build.
 46. The older sheets' season cards show the sign too, with the days left, and this one had only the turn. Written: screen.v4.sign (screen 9440), silent like theirs.
+   Ruled (design session 49): yes.
 
 OLDER RECORDS that the third part makes untrue (not edited)
 v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.
