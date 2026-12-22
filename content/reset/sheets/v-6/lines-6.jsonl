@@ -85,5 +85,5 @@
 {"id": "table_mary_last.3", "in": "table_mary_last", "seq": 3, "who": "telling", "when": "always", "text": "She gives her husband's name, and Kate writes it on the last line of the page.", "from": "new"}
 {"id": "name_read.1", "in": "name_read", "seq": 1, "who": "telling", "when": "always", "text": "The bedesman reads out a name from further up the page, and asks whose it was. Nobody in the room can place it.", "from": "new"}
 {"id": "name_read.2", "in": "name_read", "seq": 2, "who": "telling", "when": "always", "text": "They mostly shrug. Some don't.", "from": "path"}
-{"id": "B52.1", "in": "B52", "seq": 1, "who": "telling", "when": "always", "text": "Bridget's at the end of the long table with her eyes shut.", "from": "new"}
+{"id": "B52.1", "in": "B52", "seq": 1, "who": "telling", "when": "always", "text": "Bridget's sitting by herself, with her eyes shut.", "from": "new"}
 {"id": "B52.2", "in": "B52", "seq": 2, "who": "bridget", "when": "always", "text": "I'm trying to see my mother's face, and I can't.", "from": "new"}

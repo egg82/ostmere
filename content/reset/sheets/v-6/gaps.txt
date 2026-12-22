@@ -306,3 +306,11 @@ THE NIGHT'S SCENES (A2a)
    Ruled (design session 54): yes. A2b's lines match them.
 38. The six people of the night with no name had no record in people.jsonl. Their names, places and poses are proposed here.
    Ruled (design session 54): yes.
+
+THE DAYS AFTER (A2b)
+39. Lines changed from the structure's: who speaks tb_baldwin.2, tb_setter.2, tb_marian.2, tb_ulric.2, tb_ursula.3.both, table_bridget.2, name_read.1, crock_supper.2 and two of o_sorrel_again's replies is now the telling, so that a question and its answer stand in one line. New: tb_ursula.4 (alone), table_mary_last.3, what_it_takes.4.down, a line for each of the fifteen who can be hurt on each road (carried.1.* and carried.2.*), and tb_baldwin.1.faceless.cut. Proposed: yes.
+40. baldwin_gives=faceless covers two runs. V-5's hall_evening has him keep his daughter's name back unless names_way=cut, so without it he gives his wife's name alone. Its `about` says both. Proposed: as written, and the about follows.
+41. No sheet read for this says whether David was burned, and the roll pays almost nothing for somebody who wasn't. tb_ursula asks only who else remembers him. Proposed: settle it before the close counts what the roll holds.
+42. OLDER LINES NOT TRUE ON THE FIRST MORNING, held back by `hushes` and played after it: v-5's screen.v5.rim_map and its rows ("If you lit the Hearth tonight"), journal.9731.v2 to .v7 ("I'm paying for the lighting with a page"), journal.9730 ("They went out this morning with their lamps") and journal.v5.9720 ("there's nothing written on it yet", if it waits past the table). Smallest change: `& !lit` or its like in each one's `when`, in v-5. Not touched here.
+43. What the three first jobs cost and give stands in no record, so their blanks are filled by example only. Proposed: yes, until after-the-ending has the cards.
+44. In `play`, first_morning waits for a morning visit, so somebody back in the evening after twenty days gets the coming-home line alone. return.v6.held and return.v6.evening name no time of day for that reason.
