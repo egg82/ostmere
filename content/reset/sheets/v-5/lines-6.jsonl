@@ -181,7 +181,7 @@
 {"id": "journal.v5.9720.n", "in": "journal", "seq": 9720, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v5.9721", "in": "journal", "seq": 9721, "who": "journal", "when": "final_way=chequer & days:o_final>=1", "text": "Whoever holds the Hearth has to pay for it. I've said it will be me, on my own, the Chequer's way. I went through my Book tonight and read about everybody in it.", "from": "new"}
 {"id": "journal.v5.9721.n", "in": "journal", "seq": 9721, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "journal.v5.9722", "in": "journal", "seq": 9722, "who": "journal", "when": "at_home & final_way=sorrel & days:eaten>=1", "text": "Sorrel asked if they could hold the Hearth, and I've said yes. They were up before me this morning, and they'd swept round the stone.", "from": "new"}
+{"id": "journal.v5.9722", "in": "journal", "seq": 9722, "who": "journal", "when": "at_home & final_way=sorrel & days:eaten>=1 & !away>=3", "text": "Sorrel asked if they could hold the Hearth, and I've said yes. They were up before me this morning, and they'd swept round the stone.", "from": "new"}
 {"id": "journal.v5.9722.n", "in": "journal", "seq": 9722, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v5.9723", "in": "journal", "seq": 9723, "who": "journal", "when": "o_tell_signed=tell & days:o_tell_signed>=1", "text": "I told Thompson what he signed. It took all morning. He wrote something in his list book, and he didn't show me.", "from": "new"}
 {"id": "journal.v5.9723.n", "in": "journal", "seq": 9723, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
