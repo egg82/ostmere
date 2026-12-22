@@ -366,18 +366,29 @@ FROM THE TABLE IN rulings-0: William's evening is on 5 and not 8, so that he is 
 
 GAPS
 32. Ulric dead or away before he has begun the tub: nobody else promised one. Proposed: no tub and no scene; if he'd begun it, Oliver finishes it.
+   Ruled (design session 48): yes.
 33. Oliver at the post or the watch: he would have to walk home for a tub. Proposed: it waits, and with him never home it never plays.
+   Ruled (design session 48): yes.
 34. iv-1's Kate says that a round seal is one somebody still wanted, and a square one means they'd finished with it. Proposed: this one is round, and nobody but the picture remarks on it.
+   Ruled (design session 48): yes.
 35. Sending Kate to one of iv-6's old books while the pages dry holds the next sheet for a day. Proposed: leave iv-6's cards alone, and have the build count pages_first and names_copy as jobs of hers on every card.
+   Ruled (design session 48): yes: iv-6's cards stay as they are, and the build counts pages_first and names_copy as jobs of hers on every card.
 36. The first sheet's day is the readers', not Kate's. Proposed: yes; otherwise a half-read book about the cairns would hold up B49.
+   Ruled (design session 48): yes.
 37. Edward's and Alice's answers can still be changed on V-2's and iv-4's cards after William has left. Proposed: the build closes o_cord on cord_west, and o_alice_letter on letter_gone, which this stretch now sets.
+   Ruled (design session 48): yes. The design session closes both cards on those states once those sheets are next open.
 38. iv-4's card for the letter stays open between V-1, where it has gone, and William's evening here. A player who calls it back then is told in V-1 that it went, and gets a button here. Proposed: close it once v-1's william_coat has been seen with letter_way=send.
+   Ruled (design session 48): yes, with gap 37.
 39. With the pages dry, Toby has no scene to ask his question in. Proposed: a line of his after B49. It can be missed.
+   Ruled (design session 48): yes.
 40. An evening not yet seen when B49 plays goes on into V-5, one a visit. Proposed: yes, and V-5 counts William's nine days from seen:william_eve.
+   Ruled (design session 48): yes.
 41. What makes it too late to open the wax sheet has no state before V-5. Proposed: o_pages can be changed until V-5 or V-6 closes it, and its card says that the goal will say so first.
+   Ruled (design session 48): yes. V-5's goal says it, and the change closes at the last course.
 42. A player who has settled at the watch would never have reached B49. Written: pages_cart brings them home, as v-1's three carts do, even with a shelf half copied. Proposed: yes; the copying waits.
+   Ruled (design session 48): yes: the copying waits.
 
 OLDER RECORDS that the third part makes untrue (not edited)
 v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.
-v-1 has a beat called crew_lit and v-3 a state called crew_lit, so check refuses to start on this branch. One of them wants another name.
+V-1's beat and V-3's state that were both called crew_lit are road_filled and crew_relit now.
 v-4, first and second parts, edited: the three books' leaves_out (pages_first, the names); cairn_eve, cairn_words, stone_home and light_hurts wait for B49; the `what` of r_dim_step and r_book_free says what each stands against.
