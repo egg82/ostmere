@@ -4,6 +4,11 @@
 {"id": "count_told.1", "in": "count_told", "seq": 1, "who": "telling", "when": "always", "text": "TODO count_told.1", "from": "new"}
 {"id": "clear_in.1", "in": "clear_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_in.1", "from": "new"}
 {"id": "bar_caller.1", "in": "bar_caller", "seq": 1, "who": "telling", "when": "always", "text": "TODO bar_caller.1", "from": "new"}
+{"id": "bar_caller.21.post", "in": "bar_caller", "seq": 21, "who": "telling", "when": "bar_short=post", "silent": true, "from": "new", "sets": {"bar_from": "post"}, "text": ""}
+{"id": "bar_caller.21.camp", "in": "bar_caller", "seq": 21, "who": "telling", "when": "bar_short=camp", "silent": true, "from": "new", "sets": {"bar_from": "camp"}, "text": ""}
+{"id": "bar_caller.21.watch", "in": "bar_caller", "seq": 21, "who": "telling", "when": "bar_short=watch", "silent": true, "from": "new", "sets": {"bar_from": "watch"}, "text": ""}
+{"id": "bar_caller.21.house", "in": "bar_caller", "seq": 21, "who": "telling", "when": "bar_short=house", "silent": true, "from": "new", "sets": {"bar_from": "house"}, "text": ""}
+{"id": "bar_caller.21.none", "in": "bar_caller", "seq": 21, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "way_in_asked.1", "in": "way_in_asked", "seq": 1, "who": "telling", "when": "always", "text": "TODO way_in_asked.1", "from": "new"}
 {"id": "last_sign.1", "in": "last_sign", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_sign.1", "from": "new"}
 {"id": "still_in.1", "in": "still_in", "seq": 1, "who": "telling", "when": "always", "text": "TODO still_in.1", "from": "new"}
