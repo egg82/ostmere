@@ -560,3 +560,25 @@
 {"id": "v-4/snd_cairn", "kind": "caption", "text": "A hammer hits stone once, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "v-5/snd_crock_bang", "kind": "caption", "text": "A pot lid goes off with a bang.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "v-5/snd_gate_early", "kind": "caption", "text": "The wooden gate opens.", "where": "under the picture", "serves": "SC64", "from": "new"}
+{"id": "bill", "kind": "heading", "text": "What the season costs", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "guard_food", "kind": "bill", "text": "Guard for the food carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "guard_wood", "kind": "bill", "text": "Guard for the wood carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "guard_line", "kind": "bill", "text": "Guard for the causeway's carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "pins", "kind": "bill", "text": "Iron pins for the carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "ward_gate", "kind": "bill", "text": "Wolf-ward across the gate", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "ward_post", "kind": "bill", "text": "Wolf-ward round the Ashwood post", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "ward_walk", "kind": "bill", "text": "Wolf-ward for the walkers", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "stakes_hair", "kind": "bill", "text": "Wolf hair along the stakes", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "stakes_rot", "kind": "bill", "text": "New stakes for the palisade", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "wall_footings", "kind": "bill", "text": "Clearing the wall's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "retie", "kind": "bill", "text": "Tying the near runs", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "shoes", "kind": "bill", "text": "New shoes for the piles", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "causeway_keep", "kind": "bill", "text": "Keeping the causeway out of the ash", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "filter", "kind": "bill", "text": "Charcoal for the filter", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "steep_bank", "kind": "bill", "text": "Digging the hall door out", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "stockade", "kind": "bill", "text": "The stockade's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "watch_hearth", "kind": "bill", "text": "Charcoal for the reading room", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_hours", "kind": "state", "text": "Being worked off", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_short", "kind": "state", "text": "Can't be paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_pay", "kind": "button", "text": "Pay now", "where": "the season's bill", "serves": "EN64", "from": "new"}

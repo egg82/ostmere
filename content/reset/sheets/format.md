@@ -21,6 +21,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
+| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
@@ -28,6 +29,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
+| `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
@@ -192,6 +194,23 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   Known odds are printed beside the outcome's `id`, so the `id` is a plain word for what happens.
   Where they hang on who goes, or how many, they are printed for each party that could go, before anybody is sent.
 - Sizes are starting sizes. `source` names the file each came from.
+
+## Crews and the season's bill
+
+- `crews.jsonl` is read as `people.jsonl` is: the latest stretch's records first, and the first whose `when` holds. A stretch writes a crew only when it changes.
+- `members` are person ids, or `{"person", "when"}`. One counts only while in town, on their feet and on no job. Places `size` has left over are filled from people in no crew, in
+  `people.jsonl` order. A state's name as `size` means that many; `null` means as many as go. `party`, `carriers` and `water_office_clerks` are never filled.
+- The player can move anybody except those in `hold`. A person in two crews is where the player last put them, else in the latest stretch's, then the first in file order.
+- A person's day is 24 hand-hours. A crew's standing card is a line in the mix, and a build that names the crew takes its hours until its own are spent. When claims pass the
+  hands there are, the last in the mix goes short first. An empty crew's standing card stops, and a build that waits on it is worked by anybody free.
+- `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
+- The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that, for weeks the player visited. It runs in `order`, which the player can change. A line is paid
+  whole or not at all, one that can't be paid is passed over for the next, and nobody owes. A price in hand-hours is a line in the mix until it is worked off.
+- `price` names the rates, card or question the amount is read from; a question's is the cost of the answer that stands. `joins` and `leaves` are conditions.
+- `sets` is what paying sets. `unpaid` lasts until the line is paid: `sets`, `off` (rates and cards that stop counting), `on` (rates that start) or `holds` (states that hold whatever
+  their rule says). `null` means nothing is lost. `back` is `pay` (the next payment, or paid from the list on any day), `answer` (asked again), the cards and rates that build it again, or `null`.
+- The first Still's bill is taken once, on the first visit after `seen:lift_night`; until then guards stand unpaid and wolf-wards are down. An open `wall_stakes` takes its hair before any ward does.
+- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`.
 
 ## Rules for writers
 

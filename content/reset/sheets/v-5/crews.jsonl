@@ -1,0 +1,3 @@
+{"crew": "wood", "when": "always", "lead": null, "members": ["humphrey", "nicholas"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "stone", "when": "always", "lead": "richard", "members": ["richard", "martin", "hugh", "walter"], "size": 4, "hold": [], "source": "people.jsonl"}
+{"crew": "carters", "when": "always", "lead": null, "members": ["ulric", "nicholas", "denis"], "size": 7, "hold": [], "source": "r_fleet; maths act 5"}

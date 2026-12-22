@@ -1,0 +1,2 @@
+{"crew": "mine", "when": "always", "lead": null, "members": ["joan", "baldwin", "lewis"], "size": 5, "hold": [], "source": "people.jsonl"}
+{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin", "lewis"], "size": 2, "hold": [], "source": "people.jsonl"}

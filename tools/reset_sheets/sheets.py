@@ -16,6 +16,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+import sheet_bill as bill
 import sheet_check as check
 import sheet_fields as fields
 import sheet_regulars as regulars
@@ -63,7 +64,7 @@ def main() -> int:
             p.error("play needs a save file")
         play(sheets, a)
         return 0
-    wrong = check.problems(sheets) + fields.problems(sheets, a.root)
+    wrong = check.problems(sheets) + fields.problems(sheets, a.root) + bill.problems(sheets, a.root)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
         print("\n".join(regulars.report(sheets, walk.JOBS)), flush=True)

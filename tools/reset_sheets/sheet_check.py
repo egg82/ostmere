@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sheet_conditions as conditions
+import sheet_crews as crews
 from sheet_model import Record, Sheet, change_of, greys_of, settings_of, value_cases
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
@@ -22,6 +23,8 @@ class Names:
         self.values: dict[str, list[str]] = {"away": [], "just_back": []}
         self.plays: set[str] = set(SLOTS)
         self.stretches: list[str] = []
+        self.people: set[str] = set()
+        self.crews: set[str] = set()
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
@@ -36,6 +39,8 @@ class Names:
         for s in sheet["states"]:
             self.by["state"].add(s["id"])
             self.values[s["id"]] = s.get("values", [])
+        self.people |= {p["person"] for p in sheet["people"]}
+        self.crews |= {c["crew"] for c in sheet["crews"]}
         self.plays |= {v for b in sheet["beats"] for v in self.values.get(b.get("says", ""), [])}
 
     def wrong(self, text: str) -> Iterator[str]:
@@ -94,6 +99,7 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     yield from _offers(sheet, names)
     yield from _beats(sheet, names)
     yield from _play(sheet, names)
+    yield from crews.problems(sheet, names)
 
 
 def _lines(sheet: Sheet, names: Names) -> Iterator[str]:
