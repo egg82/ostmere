@@ -211,7 +211,7 @@ GAPS
    Ruled (design session 50): yes.
 
 THIRD STRUCTURE PART (A1a3): tables, then gaps from 22.
-"Proposed" is the third structure writer's, worked out by nobody. who_stands and o_stand are the fourth's.
+"Proposed" is the third structure writer's, worked out by nobody. who_stands and o_stand_where are the fourth's.
 
 WHO SPEAKS, AND WHO INSTEAD
 scene | speaks | what can take them away | instead | nobody
