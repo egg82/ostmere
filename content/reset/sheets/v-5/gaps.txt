@@ -2,7 +2,7 @@ V-5, first structure part: tables, then what the path leaves open.
 Sums are worked by sums.py in the writer's scratch folder, on math/act-5.md's sizes. "Proposed" is the first structure writer's, worked out by nobody.
 
 THE STAND-INS (their writers replace them; ids stay)
-full_table, william_back, who_stands, clear_ridge, last_dance: A1a3. rule_night, hall_evening, last_course: A1a2.
+full_table, william_back, who_stands, clear_ridge, last_dance: A1a3.
 
 A STAGE IS A FIFTEENTH
 Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks. No player ever sees a fifteenth: a card that says one or two fifths reads the stage, as fifths.
@@ -121,3 +121,80 @@ at the post, past the cairn or waking, from visit 6 to 11 | 25 | 8
 at the watch once; three times | 23; 24 | 5; 6
 the piece fetched after the fifth course | 26 | 9
 The five empty ones are 6, 7, 9, 10 and the one between walk_out and light_eve. The first four are A1a3's days.
+
+SECOND STRUCTURE PART (A1a2): tables, then gaps from 11.
+"Proposed" is the second structure writer's, worked out by nobody.
+
+THE ROUTES
+way | route | open when | still to do from B50 | costs from here | none of it done by B50
+the roll | Kate's list | chronicle | nothing | Kate's days, if names first | iv-2's first_line begins it in almost every run
+the roll | Lucy's board | names_way=cut | nothing | the same | the late one
+the roll | begun here | neither | roll_begin | two of Kate's days | this row: the roll's answer is greyed and says where to begin
+the Chequer way | Thompson | years_are=held | nothing | nothing | always open while he holds
+the Chequer way | the paper and the seal | years_are=gone | fetch_paper unless paper_in, then seal_cut | a walk, a day of the smith | the same; oldest_is=burned makes no difference
+Sorrel | told by the player, kept by the book | o_book=give, any day | o_tell, three mornings | twelve cord, if no book is sewn | the same
+Sorrel | told by the player, kept by Kate | teller_by=kate, any day | o_tell, three mornings | iii-8's price for Kate's mornings | the same
+Sorrel | reads the page (iv-6's page_read) | page_ready & kept_by | three mornings | nothing | lessons first, so slower than the other two
+Every older change is still open here: o_teller, o_book, o_tell and o_record, each with `until` always or o_book=no.
+
+THE THREE, AGAINST EACH OTHER (math, section 6)
+ | the roll | the Chequer way | Sorrel
+player, share | 15%, for good; 20% with the piece | 10%; 15% with the piece | 8% the first morning, 16% and 24% after three and six seasons, then no more
+player, first 30 days / 180 days on average | 15 / 15 | 12.4 / 12.4, evenings included | 10.4 / 21.2
+player, else | some of what they remember, if the names run short | one thing about each of two people a season; everybody at a Black Drift | grows old; a death costs seven days at half share
+town | faces and voices of whoever is named, for good | nothing | Sorrel's hours, more with the piece
+road oil | as now | as now | a quarter less, or as now with the piece
+lasts | while names are given | about a generation | nobody can say
+None wins in every row.
+
+VERSIONS OF THE CARDS' LINES
+roll | as is; piece_in: 20% and why
+Chequer | by binds_by (Thompson, or Kate and the smith) and by piece_in: four
+Sorrel | by !sorrel_told (what they have forgotten, and where to tell them) and by piece_in: four
+
+SORREL'S SCENE needs: sorrel_keeps (told, kept, three mornings), the footing begun, the player at home, nothing of V-4's or iv-5's waiting, the last course not begun. After it the card stays. Forgotten: last_waits=sorrel, and the goal says so.
+
+THE HALL EVENING, WHO STANDS IN
+said | by | away | nobody
+the queue, and who eats first | Elizabeth, Mary | Lucy asks it, Mary answers | not said
+a day but not a name | Baldwin | not said |
+her mother's name | Lettice | not said (she lives at the post, the lamp-house) |
+David | Helen | not said |
+Ambrose's place | Ulric; Oliver on o_sit_up=town | the other of the two | the telling: the gap on the bench
+Thompson asks Ulric | both in town, ulric_bowl=far, not told | not said |
+Lucy's argument | Lucy | she is always there |
+The fewest it can have is the player, Lucy and Mary.
+
+PAGES, IN ORDER: supper (Mary), mark (Anne), bowl (Lucy), then only to make three: naming (Thomasina), kate (Kate), clay (Martin). All three of the first paid: the three stand-ins. None of the six left: only the ash.
+
+ASH | first paid in ash | one paid before
+sum | 300 | 450
+store holds (iii-5) | 360 | 450
+A third can't happen: o_seam=ash and o_far=ash shut each other out. So no sum is ever over what the store holds.
+
+KATE'S DAYS UNDER THE ROLL
+answer | records | after the lighting
+names | 14 points a day fewer for four days: about four days later, with every place fed | the table is shorter
+records, left | as they come | the table is longer
+wax_way=read & !names_kept: not asked until names_copy is done.
+
+WHAT THE LAST COURSE CLOSES
+o_final, o_light_price, o_light_page, o_kate_days, o_tell_signed, o_way_in_hearth, roll_begin, roll_pages, fetch_paper, seal_cut, set_piece | v-5 | by their own `when` or `until`
+o_keel, fetch_piece | v-3 | FORMAT below
+o_pages | v-4 | FORMAT below
+o_lost, carry_home | v-2 | FORMAT below
+o_ledger | iv-6 | FORMAT below
+o_tell, o_record, o_book, o_teller | iv-5, ii-1, iii-8 | FORMAT below
+
+GAPS
+11. FORMAT: a later sheet can't close an older question. Smallest change: `closes` in stretch.json, a list of {"when", "offers", "cards"}. It matters most for o_ledger: letting go after the last course would take away the binding that was chosen.
+12. The path's ash is 240, 360, 480 with a store of 360; iii-5 has charged 300, then 450, then 675. Proposed: the sheets win; the settled card's figures are blanks, and its version for two goes.
+13. When is the price taken? Proposed: ash out of the store when the last course is begun; the page at the lighting, by V-6, which sets lost_supper, lost_mark, lost_bowl, lost_naming, lost_kate or lost_clay.
+14. The rulings' o_price is o_light_price here: i-to-v already has an o_price. Proposed: yes.
+15. Stand-in pages: naming, kate, clay. Proposed: yes; who shared each is in the table, and V-6 needs a line each for minding and for telling it again.
+16. Three mornings: the real game counts them from the first, in any act. Here the rule reads days:told_dawn>=2. Proposed: yes.
+17. B50 on years_are=gone & !paper_in: the paper isn't home, so Kate can't read from it. Proposed: Thompson says it himself.
+18. How much slower is the grammar without him? No size anywhere. Proposed: only the walk for the paper, and only the Chequer way waits on it.
+19. Hours Sorrel sits: 3, or 4 with the piece. No source has a size.
+20. Thompson is never away, hurt or dead in any sheet. binds_by reads thompson_is all the same.
+21. At a tool's visit the hearth goes up a stage whatever Kate is doing, as with a hungry place (gap 7). r_kate_records is for the build.
