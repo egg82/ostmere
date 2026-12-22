@@ -1,0 +1,9 @@
+{"id": "snd_lead", "when": "seen:first_housing", "sound": "missing: thick metal poured slowly into a mould, with wind at an open door", "why": "first_housing; afterwards whenever a housing is poured"}
+{"id": "snd_first_lamp", "when": "seen:north_gate", "sound": "missing: a wick catching, then wind, then a few people all talking at once some way off", "why": "north_gate"}
+{"id": "snd_rags", "when": "seen:night_of_ash & o_cold!=lodge", "sound": "missing: a crust coming off glass in one piece", "why": "night_of_ash"}
+{"id": "snd_crust", "when": "seen:warm_edge", "sound": "missing: a boot on wet ash, then the same boot on a hard crust", "why": "warm_edge"}
+{"id": "snd_keepers_sit", "when": "seen:facing_home & edge_is=on", "sound": "missing: two heavy stones set down slowly, one after the other, and then wind", "why": "facing_home, where the keepers went on"}
+{"id": "snd_chalk", "when": "seen:setters_asked", "sound": "missing: chalk on a board, out of doors", "why": "setters_asked"}
+{"id": "snd_ring", "when": "seen:last_lamp", "sound": "missing: a pan being scrubbed with ash, out of doors, and a few people talking low", "why": "last_lamp"}
+{"id": "snd_gate", "when": "road_over", "sound": "missing: a heavy gate being shut and barred from inside, once", "why": "B45, where the player is at the gate. Nothing plays where they fell"}
+{"id": "scr_map_cold", "when": "cold_open", "lines": ["scr_cold_open"], "why": "B45: the cold opens on the map, as far as the last cairn"}

@@ -75,7 +75,7 @@
     leave one lamp until you can see the next." The road is a build with scenes on its marks, so the setters stop at
     each of these places until the player has seen it, and the housings pile up at the last lit lamp meanwhile (GB1).
     The party is never on the last stretch while the game is closed. If the first stretch stands a week of visits with
-    nobody sent, Florence says, "The housings are poured, and they're cold enough to touch. Carry them up the road, and
+    nobody sent, Florence says, "The first housing's poured, and it's cold enough to touch. Carry it up the road, and
     wash your hands after," and she has put her own name in every slot on the board (GA3, GB4). Where a scene below
     names someone who may be hurt, hollowed or posted away, it gives the stand-in and the stand-in's own line (GB10).
     1. *The north gate, the first morning.* Pick 5 is open. Anne says her rule, sets the first lamp at the first
