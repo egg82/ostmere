@@ -82,7 +82,7 @@ v-2's r_site_cauk and v-4's r_lit_cauk go on, and r_house_far_cauk only points a
 GAPS
 1. Starving the lamp-house costs no days from 60 points ahead. Proposed: leave it, since the Rim is the price, and say on the carts' card "it will be outside if its bar isn't full".
 2. If no cart is ever sent, does anything come home? Proposed: each place sends its own cart at half pace, so it takes 14 days and nobody is stuck. Oliver's line still comes after a week.
-3. A shut watch stops the five for good until a cart goes. Proposed: yes, with the goal naming it; it's the only thing that can.
+3. A shut watch stops the five for good until a cart goes. Proposed: yes, with the goal naming it; it's the only thing that can. The card holds every stage on !watch_shut.
 4. The path has the footing half a day faster. Proposed: r_clay_footing comes off the first fifth only.
 5. "No visit opens with o_final and anything else new". B50 waits for o_pages and V-4's leftovers, four visits at most. Proposed: yes.
 6. The carts' whole order can't be a state. FORMAT: a `setting` whose value is an ordered list. Until then carts_last is its foot and carts_stop what it leaves out.
@@ -91,3 +91,6 @@ GAPS
 
 LEFT
 The waystation's and the caches' own bar: not declared, and in none of the sums. Named by the path as inside if the carts pass through them.
+
+FROM THE PLAYS
+9. The bars read as the Clear comes in count the Drift's loads, and from the cairn the Drift just fits. So a player at the cairn who fed everybody has every bar full that night, and o_short_bar isn't asked. It's asked from the hollow, after a raid, or where a place was left out. The path says somebody will be short that night. Proposed: leave the sizes, and bar_caller plays its "every bar full" version; the Clear's shortage then bites on the last turn's reading, and nobody comes about that one but the goal and the map.
