@@ -13,6 +13,8 @@ Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
 FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
+TALK = ("chatter", "nag", "journal", "screen")
+"""The slots of the daily talk that a later stretch can close."""
 LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 """The folders not named for an act and a number."""
 
@@ -59,14 +61,17 @@ def change_of(offer: Record) -> Record:
 
 
 def closed(sheets: list[Sheet]) -> list[Sheet]:
-    """The sheets with every question and card that a later one `closes` shut while that entry's `when` holds."""
-    shut = defaultdict[str, list[str]](list)
+    """The sheets with every question, card and stretch's daily talk that a later one `closes` shut while that entry's `when` holds."""
+    shut, quiet = defaultdict[str, list[str]](list), defaultdict[str, list[str]](list)
     for entry in (e for s in sheets for e in s.head.get("closes", [])):
         for name in [*entry.get("offers", []), *entry.get("cards", [])]:
             shut[name].append(f"!({entry['when']})")
-    if not shut:
+        for stretch in entry.get("talk", []):
+            quiet[stretch].append(f"!({entry['when']})")
+    if not shut and not quiet:
         return sheets
-    return [replace(s, records=s.records | {k: [_shut(r, shut.get(r["id"], [])) for r in s[k]] for k in ("offers", "play")}) for s in sheets]
+    return [replace(s, records=s.records | {k: [_shut(r, shut.get(r["id"], [])) for r in s[k]] for k in ("offers", "play")}
+                    | ({"lines": [_shut(r, quiet[s.id]) if r["in"] in TALK else r for r in s["lines"]]} if s.id in quiet else {})) for s in sheets]
 
 
 def _shut(record: Record, bars: list[str]) -> Record:

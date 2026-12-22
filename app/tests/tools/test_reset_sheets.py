@@ -57,6 +57,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
     "closing a question nobody asks": (lambda s: s.head.update(closes=[{"when": "seen:K1", "offers": ["o_barn"]}]), "closes no offer called o_barn"),
+    "closing the talk of no earlier stretch": (lambda s: s.head.update(closes=[{"when": "seen:K1", "talk": ["i-1"]}]), "closes the talk of i-1, which isn't an earlier stretch"),
     "a rule fixed on nothing": (lambda s: s["states"].append({"id": "x", "kind": "flag", "rule": [], "fixed": "gone"}), "no state called 'gone'"),
     "fixed with no rule": (lambda s: s["states"].append({"id": "x", "kind": "flag", "fixed": "always"}), "x is fixed and has no rule"),
     "closing a card on nothing": (lambda s: s.head.update(closes=[{"when": "gone", "cards": ["bay"]}]), "closes: no state called 'gone'"),
@@ -347,6 +348,17 @@ def test_a_later_stretch_closes_an_older_question_its_changes_and_a_card() -> No
         assert (offer["id"] in fresh.run.asked) is there
         assert (f"CAN STILL CHANGE {offer['id']}" in "".join(changing.page)) is there
         assert (card["id"] in [c["id"] for c in fresh.cards()]) is there
+
+
+@pytest.mark.parametrize(("seen", "met"), [([], ["old", "new"]), (["K98"], ["new"])])
+def test_a_later_stretch_ends_an_older_ones_daily_talk(seen: list[str], met: list[str]) -> None:
+    first, later = copy.deepcopy(SHEETS[0]), copy.deepcopy(SHEETS[0])
+    later.id = "i-2"
+    later.records = {k: [] for k in later.records}
+    first["lines"][:] = [x for x in first["lines"] if x["in"] != "journal"] + [words("old", "journal", "journal")]
+    later["lines"].append(words("new", "journal", "journal") | {"seq": 2})
+    later.head = {"opens": "always", "ends": "seen:K99", "closes": [{"when": "seen:K98", "talk": ["i-1"]}]}
+    assert [x["id"] for x in Table([first, later], Run(seen=seen)).slot("journal")] == met
 
 
 def test_a_fixed_rule_keeps_what_it_gave_when_its_condition_first_held() -> None:
