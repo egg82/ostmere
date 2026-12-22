@@ -208,12 +208,6 @@
 {"id": "road.haul.melter", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul)", "text": "TODO road.haul.melter", "from": "new"}
 {"id": "road.haul_open", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul_open | road_b=haul_open)", "text": "TODO road.haul_open", "from": "new"}
 {"id": "road.7.silent", "in": "fin_road", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "epi_i.1", "in": "epi_i", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_i.1", "from": "new"}
-{"id": "epi_ii.1", "in": "epi_ii", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_ii.1", "from": "new"}
-{"id": "epi_iii.1", "in": "epi_iii", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_iii.1", "from": "new"}
-{"id": "epi_iv.1", "in": "epi_iv", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_iv.1", "from": "new"}
-{"id": "epi_v.1", "in": "epi_v", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_v.1", "from": "new"}
-{"id": "epi_joy.1", "in": "epi_joy", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_joy.1", "from": "new"}
 {"id": "image_roofs.1.eaves_nest", "in": "image_roofs", "seq": 1, "who": "telling", "when": "done:steep_roofs & sweeper=nest", "text": "TODO image_roofs.1.eaves_nest", "from": "new"}
 {"id": "image_roofs.1.eaves", "in": "image_roofs", "seq": 1, "who": "telling", "when": "done:steep_roofs", "text": "TODO image_roofs.1.eaves", "from": "new"}
 {"id": "image_roofs.1.again_nest", "in": "image_roofs", "seq": 1, "who": "telling", "when": "(o_first_job=roofs | o_first_job=left) & sweeper=nest", "text": "TODO image_roofs.1.again_nest", "from": "new"}
