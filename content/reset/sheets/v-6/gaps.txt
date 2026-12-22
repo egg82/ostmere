@@ -348,3 +348,9 @@ M3. Lines at the table named a room, a window and a door, and hall_down has none
    Ruled (design session 55): yes.
 M4. Visits with nothing to see or decide: the evening between second_day and B53 under the Chequer's and Sorrel, and the one between B52 and B53 under the roll. An evening visit before second_day after five or twenty days has only the coming-home line and daily lines, since second_day waits for a morning. Proposed: leave them; in the real game somebody who looks in the next morning meets none of the first two.
    Ruled (design session 55): yes: leave them.
+
+THE LAST READER
+52. it_catches.3 had the lamps coming up the road, straight after a line that has them sink going away from the gate.
+   Ruled (design session 56): "going up the road", here and in the path.
+53. o_table_place=left.1 prints before the coming-home line of the same visit, so somebody who was away is told where they're standing first.
+   Ruled (design session 56): `play`'s order only. In the real game the coming-home scene opens the visit, and what was left is told after it.

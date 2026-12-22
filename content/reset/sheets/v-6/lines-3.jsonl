@@ -39,7 +39,7 @@
 {"id": "it_catches.3.beacon", "in": "it_catches", "seq": 3, "who": "telling", "when": "road_hold=beacon", "text": "Then the lamps sink, one after another, going away from the gate.", "from": "new"}
 {"id": "it_catches.3.causeway", "in": "it_catches", "seq": 3, "who": "telling", "when": "causeway_worked", "text": "Then the lamps on the causeway sink, one after another, going away from the town.", "from": "new"}
 {"id": "it_catches.3.silent", "in": "it_catches", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "it_catches.3", "in": "it_catches", "seq": 4, "who": "anne", "when": "road_hold=beacon", "text": "The night all the lamps dropped, they dropped everywhere at once. This is coming up the road a lamp at a time.", "from": "path"}
+{"id": "it_catches.3", "in": "it_catches", "seq": 4, "who": "anne", "when": "road_hold=beacon", "text": "The night all the lamps dropped, they dropped everywhere at once. This is going up the road a lamp at a time.", "from": "path"}
 {"id": "it_catches.3.flats", "in": "it_catches", "seq": 4, "who": "anne", "when": "causeway_worked", "text": "The night all the lamps dropped, they dropped everywhere at once. This is going over the flats a lamp at a time.", "from": "new"}
 {"id": "it_catches.3.none", "in": "it_catches", "seq": 4, "who": "anne", "when": "always", "text": "The night all the lamps dropped, they dropped everywhere at once. This hasn't touched one of them.", "from": "new"}
 {"id": "threads.1.some", "in": "threads", "seq": 1, "who": "telling", "when": "threads_any", "text": "Anne's at the lamp board with a reel of black thread. She hangs a piece on each peg that's going to go dark.", "from": "new"}
