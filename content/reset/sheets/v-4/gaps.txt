@@ -132,3 +132,103 @@ FORMAT: nothing can add a store's number across sheets, so cauk_shell counts thi
 
 OLDER RECORDS that stop being true here (not edited)
 v-3: r_lamp_guard_drift and r_house_guard_drift never hold, because both guards end at the turn; r_house_guard while Davy lives there. o_lamp_guard and o_house_guard can't be changed after it. ounce_next still names a place in the Drift: read it with season=still.
+
+V-4, second part (the case with its five cairns and three books, what's done with it, the light, the strays).
+
+NAMES. o_cairn for the first answer and cairn_way for now (o_anchor is an older sheet's). book_fund, book_crew, book_survey for the presses. cairn_is for the stone. light_hurt for the first one hurt, house_hurt for who is laid up now.
+
+THE CASE. The anchor is in the leaning cairn. All five can be searched from the first evening, with nothing read.
+card | the cairn, as the walkers saw it | paid for by | wind | faces
+cairn_low, "the low cairn" | rough field stone in the lee of a scarp; its open side looks back toward the town | somebody else | out of it | away from the glow
+cairn_leaning, "the leaning cairn" | squared stone out on the flat; the wind has pushed it over; its open side looks at the glow | the fund | in it | the glow
+cairn_split, "the split cairn" | squared stone down in a gully where the air is still; its open side looks at the gully's wall | the fund | out of it | away from the glow
+cairn_tall, "the tall cairn" | squared stone behind a shoulder of rock; its open side looks at the glow | the fund | out of it | the glow
+cairn_capped, "the capped cairn" | rough field stone on a bare ridge, one flat stone on top; its open side looks at the glow | somebody else | in it | the glow
+book | question | what it says | fits
+the cairn fund's | Who paid for it? | "Squared stone was bought for its footing, out of the cairn fund." | leaning, split, tall
+the road crew's | Is it in the wind or out of it? | "It was set out in the wind, and the crew was paid extra for the day." | leaning, capped
+the surveyor's | Which way does it face? | "It was set to face the glow." | leaning, tall, capped
+None: five. Fund and crew: the leaning one. Fund and survey: leaning, tall. Crew and survey: leaning, capped. All three: the leaning one.
+Ways to work it out: fund and crew; all three in any order; either other pair and one search that comes up empty. The descriptions alone fit all five, because no book has been read.
+A book costs a scribe day (2 hand-days), two a day with kate_top. A search costs 5 hand-days and two nights out. The first book is free with seal_known (r_book_free), whichever it is.
+
+WHAT IT COSTS TO FIND IT, hand-days, on average, the right search counted (worked out by hand: 2 a book, 5 a search, every cairn that still fits as likely as another)
+player | books | searches | all | with the first book free
+guesses at once | 0 | 3 | 15 | 15
+the fund, then guesses | 2 | 2 | 12 | 10
+the crew's, then guesses | 2 | 1.5 | 9.5 | 7.5
+the surveyor's, then guesses | 2 | 2 | 12 | 10
+fund and crew's | 4 | 1 | 9 | 7
+fund and surveyor's, or crew's and surveyor's, then guesses | 4 | 1.5 | 11.5 | 9.5
+all three | 6 | 1 | 11 | 9
+The luckiest guess is 5, the unluckiest 25. Asking is cheaper on average, and a guess can beat it.
+
+BREAK, UNPICK, LEAVE, once it's found
+answer | people, nights | hand-days | brings | gone
+break | two, one night | 2 | the Unpaid gone for good; the guard's share off the board | the stone
+unpick | three, three nights | 9 | the same, and the stone whole: forty points of cauk (16 hand-days at 0.4 a point, v-2's gaps) | nothing
+unpick given up for break at the stone | three, the nights spent, and one more | 5 to 8 | as break | the stone, and the nights
+leave, or left | nobody | 0 | nothing; it can be taken up again | the guard's share or the walkers' half night, every night
+Break is seven hand-days cheaper and two nights sooner; a night of guard is 1.3 to 2.1. For a player with o_keel=take the forty points matter less: the piece already stands for sixty.
+The nights: v-2's r_ring_nights takes one off, never below one. A warm shell (shell_warm) takes four off a party's count. Dim takes half a night from each walker. Where the coldest still can't stand them, it's two walks (r_case_again).
+
+THE BEDESMAN'S WORDS, only where the stone is broken (debt 103; words_way, words_eve, words_by). The cairn doesn't add to broken_n.
+broken_n | the oldest is there | the oldest is burned
+0 or 1 | few | few (the oldest itself is the one)
+2 | two: they ask first | few (one office)
+3 | many, and they come the night before | again (two offices)
+4 or more | many, and the night before | again, and the night before
+Away, hurt or dead: Catherine says the words, in a version of her own, and nobody comes the night before.
+
+KATE ON THE OLDEST'S LEDGER, seven, the first that fits (ledger_says)
+name | when | she says
+heron | the heron's shelf was copied and read out | settled; the first book is free
+heron_unread | it was copied, and never read out | that it's copied and still in the pile, and nothing is free
+other | only other shelves were copied | nothing
+burned | burned with nothing copied | settled: 'You had the oldest's ledger burned...'
+never_said | nobody ever answered | settled: '...you never said what to do with it...'
+none_copied | copying was chosen, and no shelf was finished (debt 104) | that it was going to be copied, and isn't yet
+leave | the player said to leave it | settled: '...you said to leave that ledger where it is...'
+
+O_BRIGHT, hand-days over one Drift (seven days), above what the place costs dim. The guard is O_LAMP_HOUSE's: 16.1 less 7, and 14.9 for the others. Dim saves two lamp-nights of oil a night, 1.6 (a ninth each: v-2's gaps). Half a night off each walker is taken as 2.1 a walk (one day more for a party of two): worked out by nobody.
+who lives there | bright costs | dim costs, with 0, 3, 5 and 8 walks as far as the lamp-house or past it | bright is cheaper from
+davy, or lettice | 9.1 + 1.6 = 10.7 | 0, 6.3, 10.5, 16.8 | six walks
+oliver | 14.9 + 1.6 = 16.5 | the same | eight walks
+nobody, the setters in turns | 16.5 | the same | eight walks
+Three trips in and two searches are five walks. Neither wins in every row.
+The end of the Still: hunted out (scarp_empty), the guard stands against the Unpaid only. Not hunted, he stands against both, and the ounce visit he turns (11, hollow 13: v-3's table) is on bright's side.
+In the Drift the ounces are north, so hunted or not there's one thing to stand against, and the card says which.
+Once the stone is broken or unpicked, bright costs only its oil, and the setters turn the lamp up again.
+Who can be hurt: whoever lives there. The player never stands there, so a bright night can't hurt them.
+
+O_STRAYS, hand-days over one Drift, twelve lamps, six of them on cinders (worked out by hand; a lamp-night a ninth, a load of 84 bowls 4)
+the road's lamps | a cinder saves | that comes to | catching costs | net | shuttering is cheaper with
+plain | 2 lamp-nights a lamp | 9.3 | 3.5 of a setter + 1.4 at the bench = 4.9 | 4.4 to the good | never
+carry | 1 | 4.7 | 4.9 | 0.2 to the bad | no walks out
+beacon | 0.67 | 3.1 | 4.9 | 1.8 to the bad | no walks out
+any of these on spirit | 2 bowls a lamp, no oil | 4 | 4.9 | 0.9 to the bad | no walks out
+lodge | nothing: a bound lamp burns nothing, and the card says so | 0 | 4.9 | 4.9 to the bad | two walks or fewer
+Shuttering costs half a night off each walker, 2.1 a walk as above. The shorter light of a cracked lens isn't in the sum.
+A bound lamp shows nothing saved even with road_oil=spirit left over from before it was bound (stray_saves).
+
+GAPS
+18. The path calls three of the cairns the first, the fourth and the last, and names two by their shape. Proposed: a shape for each: low, leaning, split, tall, capped. The three new shapes are nobody's.
+19. Who breaks or unpicks: in the city only the player could. The path has three people and names none. Proposed: any two or three walkers, the player among them or not, so the case can be finished with the player away or fallen.
+20. The search has no odds in the math, and no hurt in the path. Proposed: nobody is hurt on the case's walks. The board never sends a party past its coldest walker's nights; a second walk is the price (r_case_again).
+21. Two nights for a search, against the settled one for breaking. Proposed: yes. The first time they have to find it, take it down and build it up again.
+22. A search that would come home on a day that is kept for the first part's scenes, or with the first trip, waits a visit, all five cairns alike, so it says nothing about which is right.
+23. A card rolls once, so it can't roll a night's fight. Proposed: the real game sets house_hurt, as v-3's guard_hurt, and nobody is hurt while the game is closed.
+24. Somebody hurt with bright really chosen: the path dims only for left. Proposed: it stays bright, and the scene says it can be changed.
+25. The path has no number for the drain mark, the oil a dim lamp saves, the cinders, the cracks or the shorter light. Proposed: the ones in rates marked worked out by nobody.
+26. iv-7 says a bound lamp can't be dimmed. v-3 has the last lamp burning three lamp-nights a night on every road. Proposed: it isn't bound, so it can be dimmed.
+27. Who says the words with the bedesman away. Proposed: Catherine, who kneels with them (debt 305).
+28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so.
+29. Leaving isn't offered once an unpick has begun, only break. Proposed: yes.
+30. iv-6's last case is over before the heron's shelf can be read, so it can't use up seal_known. Proposed: it's used up here, by the first book.
+31. Kate has no state that says she is away or dead. Proposed: no version for it.
+FORMAT: work_hh is one number, so the free book is a rate (r_book_free) and a line. The smallest change: work_hh as a list of {"when", "work_hh"}, read as inputs are.
+
+OLDER RECORDS that the second part makes untrue (not edited)
+iv-6: r_shelf_heron holds for ever: read it with !case_first. Its three presses can still be open where the oldest's case was dropped, and Kate reads one book at a time across both.
+v-2: r_oil_hand while stray_way=catch in the Drift: r_stray_setter takes its place. v-3: r_last_lamp_oil is three, and with house_light=dim r_dim_oil comes off it; r_dim_step cancels r_last_lamp_warm.
+v-4, first part, edited: five guard and hurt rates stop when the stone is gone; davy_fits, oliver_fits and lettice_fits leave out whoever a bright night has laid up; house_light's about.
