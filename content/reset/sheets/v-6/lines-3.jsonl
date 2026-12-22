@@ -170,7 +170,7 @@
 {"id": "stops_here.1.bend", "in": "stops_here", "seq": 1, "who": "telling", "when": "always", "text": "Anne has her hand on the lamp-house's peg, and she leaves it down.", "from": "new"}
 {"id": "stops_here.2.water", "in": "stops_here", "seq": 2, "who": "anne", "when": "light_far=water", "text": "That's as far as the light's coming. Anybody going further than that tomorrow should carry a lamp.", "from": "path"}
 {"id": "stops_here.2.always", "in": "stops_here", "seq": 2, "who": "anne", "when": "always", "text": "That's as far as the light's coming. Anybody going further than that tomorrow should carry a lamp.", "from": "path"}
-{"id": "nobody_holds.1", "in": "nobody_holds", "seq": 1, "who": "telling", "when": "always", "text": "The song has come to its end. The fire is loud.", "from": "new"}
+{"id": "nobody_holds.1", "in": "nobody_holds", "seq": 1, "who": "telling", "when": "always", "text": "The song has come to its end. The fire is loud, and a little ash has begun to come down.", "from": "new"}
 {"id": "nobody_holds.2.early", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "course_of=table & roll_pages_in", "text": "The bedesman has come to stand at your shoulder, with the first page of the roll.", "from": "new"}
 {"id": "nobody_holds.2.kate.doors", "in": "nobody_holds", "seq": 2, "who": "kate", "when": "course_of=table & done:roll_begin", "text": "I have got the list. I just haven't copied it out.", "from": "new"}
 {"id": "nobody_holds.2.kate", "in": "nobody_holds", "seq": 2, "who": "kate", "when": "course_of=table", "text": "I have got the list. I just haven't copied it out, and I haven't asked at any of the doors.", "from": "path"}
