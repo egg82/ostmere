@@ -120,3 +120,153 @@ FORMAT: `hushes` holds back lines, and an older sheet's scene can still play in 
    Ruled (design session 53): the tool stays as it is. From 114 real ends of V-5 no older scene came into the night. In the real game none may, and format.md will say so.
 FORMAT: `closes` takes a card off the screen, and `play` then counts whoever was on it as home. Smallest change: closed for new people, and whoever is out finishes.
    Ruled (design session 53): yes, in format.md's words: closed for new people, and whoever is out finishes. V-5's button waits for everybody, so the night never meets it.
+
+SECOND STRUCTURE PART (A1a2): from the held stone to the first job. "Proposed" below is the second structure writer's, worked out by nobody.
+
+THE DAYS AFTER, BY VISIT
+visit | the roll | the Chequer's, first way | the Chequer's, second way | Sorrel
+1, first morning | first_morning, dune, carried | first_morning, dune, carried, town_watches | the same | first_morning, dune, carried, sorrel_again: asks o_sorrel_again
+2, that evening | crock_supper, page_minds, what_it_takes | crock_supper, page_minds, bound_after | crock_supper, page_minds, kate_after (smith_after on the next visit if all three play) | crock_supper, page_minds, gate_count
+3, second day | second_day, cold_jobs | second_day, cold_jobs, small_thing | the same | second_day, cold_jobs
+4, that evening | table_ready: asks o_table_place | - | - | -
+5, the same evening | table_opens to B52 | - | - | -
+6, or 4 | B53: asks o_first_job | the same | the same | the same
+dune, carried, crock_supper, page_minds and cold_jobs play only where their state holds. In the real game visits 4 and 5 are one: the answer opens the table. `play` answers between visits, so it counts two.
+A visit after three days away plays the coming-home scene and one other, so an evening of three takes three such visits, in file order. second_day waits for evening_open, and B53 for that and B52.
+No line here says "this morning" of a day the player missed: each scene's light is its own, and nothing counts from the lighting.
+
+THE TABLE: EVERY HOUSEHOLD
+The seven, in order: Mary first on mary_first; then the first five that hold of the nine below, each its own scene (tb_*), counted by table_n; Bridget; the rest in a few sentences; Mary last on !mary_first. "Taken away" is on a road and not home yet (never so by then), or hurt on the night: `out_of` in each rule.
+household | what decides it | brings | how | taken away by | instead
+Mary | o_bowls=sick: first. Else last | her husband's name | scene, always | nothing | -
+Baldwin | name_given, names_way | names, the names without a face, or the days alone (baldwin_gives) | scene 1 | baldwin_is hurt | nobody
+the lost setter's people | done:carry_home and seen:setter_home, lost_is | Florence by Vincent, Sybil by Ralph, Giles by Martin (setter_name) | scene 2 | the bringer hurt, or Vincent hollowed deep | nobody, and nobody says so
+Ursula, with Helen | o_stream, stream_way (ursula_way) | David: together, alone and she walks away with it, or each apart and both go home with it | scene 3 | nothing | -
+Marian | nicholas_is (marian_gives) | Cornelius and Barbara; she keeps Nicholas back if he died | scene 4 | hurt on the night | nobody
+Ulric | table_way grown or reserve | his wife's name | scene 5 | ulric_is hurt | he stays on the stakes on broken
+Isabella, with Hugh | price_way=ask, pair_at town or camp | their dead a second time | scene 6 | Hugh hurt: she comes alone | "the seam has them", in table_rest
+Martin | martin_told, and not bringing Giles | nothing he can give; Kate writes nothing | scene 7 | hurt on the night | he stays at the forge
+Piers | names_book; o_shirt (piers_brings) | he stands there, or takes the book out | scene 8 | hurt on the night | Kate's copy stands
+Lewis | lewis_is, taken_way (lewis_gives) | two names; keeps both; or nothing, with Francisca beside him | scene 9 | hurt on the night | nobody
+Bridget | always; names_go for what is copied already | the names of the town before this one | scene, always | nothing | -
+Davy | always | he steps out of the queue and goes home. No name of his in any record | sentence | hurt, or on the road | not said
+Lettice | seen:no_count, and nothing later of the kind (gap 18) | her mother's name; else nothing | sentence | hurt | not said
+Lucy | always | three names, and she walks off | in the settled sentence | nothing | -
+Joan, Elizabeth, John beside her | always | the company's other three, less one | the roll's list | nothing | -
+Anne | always | nothing; she stands at the side | table_opens | nothing | -
+Oliver; the widowers' bench | wed for Ursula walking with him; ambrose_buried | his wife's; Ambrose's, after asking Ulric | the roll's list | hurt on the night: Ulric brings Ambrose's | Ulric
+Nest, beside Baldwin | nest_is=town | nothing | picture | living elsewhere | not there
+Francisca | always | nothing | picture, on the warm stone | nothing | -
+the scribes' kin | always | Michael and Augustine, by Winifred | the roll's list | nothing | -
+Constance | constance_is | her valley's starved, and whose count it was; then the shortfall | the roll's list; short_count | hurt or away: short_count isn't played | nobody
+Catherine | always | nothing | the roll's list | nothing | -
+William | will_now | his wife's, which pays almost nothing | the roll's list | on the road (will_now=road): it's given when he is home, and nobody waits | nobody
+Thomasina and Richard, John | always | nothing; at the back | picture | nothing | -
+Sybil and Ralph, Edward, Alice, Walter and Edith | always | nothing | the roll's list says nothing of them | - | -
+Lines by table_place: beside, a word to the player; at the back, to each other. Each household has both.
+
+THE SEVEN, FOR FIVE RUNS (worked out by the sheet's own rules)
+run | the seven, in order
+everything granted, nobody hurt | Mary, Baldwin with the names, Vincent for Florence, Ursula and Helen together, Marian, Ulric, Bridget
+stood by, the far table broken up, the custom left | Baldwin with the days, Vincent, Ursula alone, Marian, Martin, Bridget, Mary
+Giles lost, the camp kept, Nicholas dead | Baldwin without the face, Martin for Giles, Ursula and Helen apart, Marian keeping one back, Isabella, Bridget, Mary
+Marian and Vincent hurt on the night, Lewis hollowed deep | Baldwin, Ursula and Helen, Martin, Piers with the book, Lewis with Francisca, Bridget, Mary
+the fewest | Bridget, Mary: Baldwin hurt, the setter under stones, no answer about the stream, Marian hurt, nobody told anything
+
+WHAT EACH ENDING COSTS FROM HERE (v-5's r_hold_*, r_forget, r_sorrel_*; math/act-5.md, section 6)
+what | the roll | the Chequer's | Sorrel | lightest
+the player's share, now | 15% a day, 20 with the piece | 10%, 15 with the piece | 8% gone on the first morning | Sorrel, for the first weeks
+the player's share, later | the same | the same | 8% more each breath, to 76 left | the Chequer's
+people | the faces of whoever was entered | two facts at each change of season | nothing | Sorrel
+a death | the late waking | the late waking | the late waking, and seven days at half share | the roll and the Chequer's
+the cold road's oil | as it was | as it was | a quarter less, without the piece | Sorrel, without the piece
+somebody else's day | nobody's | an evening each, to keep a fact | three hours of Sorrel's, four with the piece | the roll
+None is lightest in every row. The night's own losses (r_lost_*, r_hurt_*, r_dim_step) fall the same under all three.
+
+EVERY PAGE THAT CAN HAVE BEEN PAID
+page | who minds | here on that evening
+supper | Mary | always
+mark | Anne | always
+bowl | Lucy | always
+naming | Thomasina | always
+kate | Kate | always
+clay | Martin | unless he is on a road or hurt: the telling, beside his place (mind_clay.1.away)
+In ash: page_gone is unset and nothing plays. An older page lost in iii-5 doesn't set it: only light_price and light_page do.
+
+WHO IS HURT, AND WHERE THEY ARE CARRIED
+hurt_near, hurt_far | home on a cart on the first morning (carried), to the sickbeds, r_hurt_near and r_hurt_far
+hurt_house | at the lamp-house: nobody carries them down, somebody goes up (carried.3)
+two at once | carried.1 and carried.2; Hugh, and not whoever stood beside him, is the one hurt on the near road
+Whoever is hurt isn't counted in home_*, the table, the queue or cold_jobs. Off their feet for seven days, so past B53.
+
+MARIAN'S DUNE (dune_by)
+the post | she | the scene
+inside the line | - | none: there is no dune there
+outside, lived in, she lives there | walked in over it | post
+outside, shut | went out to look and couldn't get there | hall
+outside, lived in, and she lives in town | the same words as hall | hall
+she is placed or hurt | - | none. dune_post still stands across the road
+
+WHO ISN'T THERE
+speaker | what can take them away | who instead
+Lucy, Anne, Kate, Thompson, the bedesman, Sorrel, Mary, Bridget, Alice, Catherine, Thomasina | nothing in any sheet; Mary's fever is iii-7's | -
+Lettice | hurt, or a state no sheet leaves her in here | Mary, in the telling, gives the first bowl
+the smith | on a road: smith_after waits for placed_home. Hurt: said from bed | never the other smith
+the guard | hurt, placed or away | richard (gate_says)
+Constance | hurt or away | nobody: short_count isn't played
+Martin for the working | on a road, or hurt | the telling
+the three placed | their roads | they speak nowhere until second_day
+
+WHO COMES HOME ON THE SECOND DAY
+home_causeway, home_near, home_second, home_far, home_house, in that order, whoever is on their feet. Whoever keeps the watch goes back out to it (second_day.1.watch). "setter" has no name, and the blank says "one of Anne's setters". Nobody placed and nobody at the lamp-house: second_day.1.none.
+
+THE FIRST JOB
+job | costs | gives | who would like it
+roofs, and left | 96 hand-hours | nothing but clean roofs | Nest, who has nothing to supervise
+beds | 168 | 84 meals, a sowing earlier than it would have been | Mary
+ridge | 240 | nothing | Ivo, Ralph and anybody who has never seen the far side of the valley
+None wins in every row: the roofs are the cheapest, the beds pay, and the ridge does neither and takes everybody.
+
+STANDING CARDS THAT COME BACK ON THE FIRST MORNING
+card | stays or goes | why
+hand_on_stone | closed by the new entry in `closes` | a hand on the old stone is for a night with no fire, and the Hearth is lit
+carry_home | closed | the burning it leads to is v-5's last chance, so that the table's row can't change on the evening it opens
+stream_bed, trade_goods, lucy_order, salt_cask, pot_fat, pot_smoke, pot_stew, older_dig, cold_streets, fresh_rule, causeway_line, causeway_works, keepers_crew, old_oil_jars, greens_hand | stay | none of them is about ash falling
+oil_store, road_oil_card, watch_fuel, carry_fuel | stay | the lamps still burn oil and the watch and the post still burn fuel
+
+NOT TRUE ANY MORE NOW THAT NO ASH FALLS (older sheets, not touched)
+record | what it says | what should stop it
+ii-1 r_film_spoils, r_film_ash, r_film_away, r_film_air; ii-4 r_cover_film; ii-5 r_half_film; ii-6 r_burned_film; iii-1 r_post_film | the film spoils food in a Still | stone_held. r_film_none stands in place of them until then
+i-3 r_roof_*, ii-4 r_roofs_town, r_roofs_hall, r_steep_bank, r_roofs_post | people on the roofs in a Drift | stone_held. r_chores_end stands in place of them. No Drift comes inside this stretch, so they bite only in after-the-ending
+ii-4 r_hand_ash, i-6 r_ash_* | pale ash by hand, and where it goes | read again in after-the-ending: these are the works' ash and not the sky's
+
+THE DAYS AFTER CAN'T STICK
+second_day waits only for scenes whose own `when` holds (evening_open is made of waits:, which is no if they can't play). B53 waits for the same, and B52 only on the roll.
+o_table_place is left as soon as the player goes past it, so table_opens always comes. o_sorrel_again holds nothing up. o_first_job is left the same way.
+Nobody in a `when` has to be alive or here but by a flag that is no when they aren't. A job somebody is out on: `play` finishes it by the next visit, and in the real game a scene waits only for a speaker of the version that would play. The older jobs come back at stone_held, so the table's speakers can be out: gap 19.
+deadlock.py lists nothing for v-6.
+Plays: the eleven real ends of V-5, through the night and on to the first job, unforced: every one ended, in 5 to 8 visits from the held stone, no older scene came in, and no state of the night's that the close reads had changed by the end. Random: 45 and then 10 runs from the held stone, with who was placed, hurt or hollowed, every row of the table, the page, the crock, the ending and its way drawn at random, a quarter of the visits twenty days on, and three questions in ten gone past at first. Every one ended, and the last scene of the table's evening was always B52. In these the forced states woke some older scenes; the unforced plays never did.
+Faults the random runs showed that were the probe's and not the sheet's: three runs of the second way with no smith's line, where the card seal_cut had been sent and not marked done.
+Mended after them: Marian told of the dune after the second day (dune is now shut by second_day, and dune_by reads where she stood and not whether she's home).
+In `play` a scene that lands on `light` waits for a morning visit, so an evening visit after twenty days away can show nothing but the coming-home line.
+
+WHO READS EACH NEW STATE
+the-close: placed_home, some_hurt, dune_by, ash_line, page_gone, setter_name, baldwin_gives, ursula_way, marian_gives, lewis_gives, piers_brings, lettice_gives, ulric_gives, seam_gives, mary_first, o_table_place, table_place, o_sorrel_again, o_first_job
+after-the-ending: the same
+only here: home_*, anybody_in, smith_here, gate_says, many_deaths, cold_jobs_due, evening_open, table_n, after_step
+
+GAPS
+15. The table's evening is two visits in `play` and one in the real game. Proposed: yes, as above.
+16. Baldwin always brings something, so with Ursula and Marian he fills three of the five places in nearly every run, and Piers and Lewis are seen only when others can't come. That is the path's order. Proposed: keep it; the alternative is to put whoever did the rarest thing first.
+17. Isabella and Hugh live at the camp on pair_at=camp. Proposed: they come up for the table whether or not the camp is inside the line, as the path says, on foot over the dune if they must.
+18. No state says that the walkers have stopped counting the bowls after iii-7's relapse. Proposed: lettice_gives reads ii-5's no_count, the one supper the sheets have. If a later one is meant, the state is wanted from iii-7 or v-5.
+19. On the first morning the player can send people out again, and a table speaker could be out when it opens. Proposed: in the real game nobody new is sent from the held stone until the first job is chosen: the three jobs are the first. Smallest change if yes: the new `closes` entry lists the night's cards too, until o_first_job.
+20. 204 says that everybody has died at least once, and the brief asks for a run that never has. ii-2's B20_woke adds one in every run, so gate_count has two wordings, once and more than once, and none for never. Proposed: yes.
+21. Who tells the player about a lamp-house hurt, and who goes up. Proposed: Catherine says it, and Alice goes up on the cart that brings Davy or Oliver's things.
+22. Under the first way Thompson has no settled line at the forge. Proposed: one short line, to the player alone, that isn't about the binding.
+23. What the first jobs cost and give has no source beyond the path's words. Proposed: the table above.
+24. r_stand_* are v-5's and never end by themselves. Proposed: r_home_again stands in place of them from placed_home. placed_out is left as it is, because the night's own states are worked out from it and the close reads them.
+25. FORMAT: every chosen fight's card must say what a death costs under Sorrel, and a later sheet can't add a line to an older card. Smallest change: a line slot `card:*`, with a `when`, that plays on every card whose outcome can kill the player. Until then the words are screen.v6.death.
+26. Hugh carried home hurt while Alexander or Giles stood beside him: the second one comes in on the second day alone. Proposed: yes, and the line says who they were with.
+27. light_far, night_rim, night_watch, rim_post, rim_camp and house_by are rules, worked out again whenever they are read, and the bars, the places and who lives where can change after the stone is held. Proposed: the real game keeps them as they stood at stone_held. FORMAT: the smallest change is a field on a state, `fixed`: a condition from which its rule isn't read again.
+28. Where nobody is home on the first evening to have the page, or the crock, nobody else says their words. Proposed: yes, as in the tables above.
