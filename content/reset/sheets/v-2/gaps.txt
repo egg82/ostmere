@@ -48,8 +48,8 @@ a bound road | - | never short, and has no oil card
 HOW LATE THE LOST SETTER COMES, for the evenings V-1 left. v1_left holds this stretch's evenings back for four days looked in on at most.
 left | the cask | the herd | how much later the first half ends
 none | 2 | 6 (5 with no idle day) | -
-three | 5 | 6 | not at all: the scenes that ask don't wait
-all eight | not played: only the four that push_2's player leaves, record_told included, come together from any save
+four (record_told, grace_morning, denis_reads, william_coat) | 5 | 6 | not at all: the scenes that ask don't wait
+all eight | not played: no save has more than these four. By the rule, the cask comes four days looked in on after where_house at the latest, about visit 9
 
 WHO STANDS IN
 speaker | away or dead | who instead
