@@ -147,7 +147,7 @@
 {"id": "nag.v3.walls.z", "in": "nag", "seq": 9351, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal_v3_9353", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=gate", "text": "I've got a house in the children's town. It's by the gate, and there's a frog next door.", "from": "new"}
 {"id": "journal_v3_9353.v2", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=fire", "text": "I've got a house in the children's town. It's by the fire, and there's a washing line with one sock on it.", "from": "new"}
-{"id": "journal_v3_9353.v3", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=sorrel", "text": "I've got a house in the children's town, next to Sorrel's. Sorrel asks every morning who lives there.", "from": "new"}
+{"id": "journal_v3_9353.v3", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=sorrel", "text": "I've got a house in the children's town, next to Sorrel's. Sorrel asked who lives there.", "from": "new"}
 {"id": "journal_v3_9353.v4", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=ridge", "text": "I've got a house in the children's town. It's up on the ridge, and Ivo's built a road to it.", "from": "new"}
 {"id": "journal_v3_9353.v5", "in": "journal", "seq": 9353, "who": "journal", "when": "days:o_small_house>=1 & small_house=cart", "text": "I never put my house down in the children's town. They push it about in a boot.", "from": "new"}
 {"id": "journal_v3_9353.z", "in": "journal", "seq": 9353, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
