@@ -221,9 +221,13 @@ GAPS, second half
 21. o_lamp_called unanswered when B47 comes: nobody remarks, and the peg is blank. Its `left` line plays only where B47 comes a day late. Proposed: yes.
    Ruled (design session 43): yes.
 27. Five people may have seen the herd, and any of them can be out, hurt or marked. Proposed: herd_by, a worked-out state in states.jsonl, says who speaks for the walkers: John, Oliver, Sybil, Hugh, Giles, then a setter the telling reports. It says nothing the path doesn't.
+   Ruled (design session 44): yes.
 28. nest_is=post: the player is in town for every small evening, so Nest walks in and says it there, not at the post (debt 10 has it there). Proposed: yes, as V-1's cart scene does.
+   Ruled (design session 44): yes. nest_hut stays last: it's the smallest, and one that hasn't played is simply gone.
 29. hunt after following costs a night on every walk even where no crossing has been learned yet (crossings_lost reads followed_was). Its card has a wording for that. Proposed: yes.
+   Ruled (design session 44): yes.
 30. The lines' hours for Lucy's job come from r_job_cans, two; the days on Edward's west card (fourteen until William goes, nine away) are counts for the real game, worked out by nobody. Proposed: yes.
+   Ruled (design session 44): yes.
 
 FORMAT: a scene can't shut older sheets' scenes. The smallest change: `holds_back`, a list of older beats, on a beat. Until then the build does it, by the list above.
    Ruled (design session 43): no new field. The build holds them from found_is, by the list above, and V-1's daily lines with them.
