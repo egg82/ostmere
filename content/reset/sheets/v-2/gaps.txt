@@ -111,7 +111,7 @@ who may know | the walkers: that N is there, and how they sit. The bedesman: wha
 where the player is | what they get
 on the errand (found_seen) | seen, and the question is asked at the cairn
 at home | told in the hall by found_by
-at the watch | only a player who was there when V-2 opened, and they see nothing here until they come home (gap 11). The scene allows for them, told by the carter
+at the watch | told by the carter, if they went there after the herd was seen: random players do. One who was there when V-2 opened sees nothing here until they come home (gap 11)
 at the post or on the road (out_at) | told where they are, by whoever comes in
 out past the cairn on another walk | told at the last cairn on the way back
 dead and waking | told when they've woken; the scene waits for that and nothing else
@@ -200,3 +200,4 @@ GAPS, second half
 20. spare_kept, out_at, thatch_spare and tally_mixed are the real game's, as gap 10's are. Proposed: yes.
 21. o_lamp_called unanswered when B47 comes: nobody remarks, and the peg is blank. Its `left` line plays only where B47 comes a day late. Proposed: yes.
 FORMAT: a scene can't shut older sheets' scenes. The smallest change: `holds_back`, a list of older beats, on a beat. Until then the build does it, by the list above.
+NOT SETTLED. Of 400 random players 341 reached B47 in the walk's visits. Given 40 more visits 41 of the other 59 did, and 18 didn't. Most of the 59 were at the watch or hadn't seen B46, but the 18 weren't looked at one by one, and a few of the 59 had the finding behind them.
