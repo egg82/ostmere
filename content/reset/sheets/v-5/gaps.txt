@@ -127,9 +127,8 @@ SECOND STRUCTURE PART (A1a2): tables, then gaps from 11.
 
 THE ROUTES
 way | route | open when | still to do from B50 | costs from here | none of it done by B50
-the roll | Kate's list | chronicle | nothing | Kate's days, if names first | iv-2's first_line begins it in almost every run
+the roll | Kate's list | chronicle | nothing | Kate's days, if names first | iv-2's first_line always begins it before B44, so the roll can always be picked
 the roll | Lucy's board | names_way=cut | nothing | the same | the late one
-the roll | begun here | neither | roll_begin | two of Kate's days | this row: the roll's answer is greyed and says where to begin
 the Chequer way | Thompson | years_are=held | nothing | nothing | always open while he holds
 the Chequer way | the paper and the seal | years_are=gone | fetch_paper unless paper_in, then seal_cut | a walk, a day of the smith | the same; oldest_is=burned makes no difference
 Sorrel | told by the player, kept by the book | o_book=give, any day | o_tell, three mornings | twelve cord, if no book is sewn | the same
@@ -179,7 +178,7 @@ records, left | as they come | the table is longer
 wax_way=read & !names_kept: not asked until names_copy is done.
 
 WHAT THE LAST COURSE CLOSES
-o_final, o_light_price, o_light_page, o_kate_days, o_tell_signed, o_way_in_hearth, roll_begin, roll_pages, fetch_paper, seal_cut, set_piece | v-5 | by their own `when` or `until`
+o_final, o_light_price, o_light_page, o_kate_days, o_tell_signed, o_way_in_hearth, roll_pages, fetch_paper, seal_cut, set_piece | v-5 | by their own `when` or `until`
 o_keel, fetch_piece | v-3 | FORMAT below
 o_pages | v-4 | FORMAT below
 o_lost, carry_home | v-2 | FORMAT below

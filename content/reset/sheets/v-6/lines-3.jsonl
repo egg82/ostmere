@@ -180,7 +180,6 @@
 {"id": "stops_here.2.always", "in": "stops_here", "seq": 2, "who": "anne", "when": "always", "text": "That's as far as the light's coming. Anybody going further than that tomorrow should carry a lamp.", "from": "path"}
 {"id": "nobody_holds.1", "in": "nobody_holds", "seq": 1, "who": "telling", "when": "always", "text": "The song has come to its end. The fire is loud, and a little ash has begun to come down.", "from": "new"}
 {"id": "nobody_holds.2.early", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "course_of=table & roll_pages_in", "text": "The bedesman has come to stand at your shoulder, with the first page of the roll.", "from": "new"}
-{"id": "nobody_holds.2.kate.doors", "in": "nobody_holds", "seq": 2, "who": "kate", "when": "course_of=table & done:roll_begin", "text": "I have got the list. I just haven't copied it out.", "from": "new"}
 {"id": "nobody_holds.2.kate", "in": "nobody_holds", "seq": 2, "who": "kate", "when": "course_of=table", "text": "I have got the list. I just haven't copied it out, and I haven't asked at any of the doors.", "from": "path"}
 {"id": "nobody_holds.2.bound", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "course_of=bound", "text": "Thompson has come up to the stone with his list book open.", "from": "new"}
 {"id": "nobody_holds.2.seal", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "course_of=seal", "text": "Kate has the old page open in both hands. Bridget pulls her shawl up and walks away across the yard.", "from": "new"}
