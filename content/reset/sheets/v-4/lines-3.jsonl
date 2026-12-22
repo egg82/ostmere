@@ -93,7 +93,7 @@
 {"id": "o_dinners=stop.4.v3", "in": "o_dinners=stop", "seq": 4, "who": "baldwin", "when": "v4_at=home & baldwin_is=town", "text": "Tell them to stop at the fifth lamp. I ate a whole onion there once, and I can tell you which day it was.", "from": "new"}
 {"id": "o_dinners=stop.4.v4", "in": "o_dinners=stop", "seq": 4, "who": "baldwin", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "o_dinners=left.1", "in": "o_dinners=left", "seq": 1, "who": "elizabeth", "when": "v4_at=home", "text": "Nobody's told me I can't pack dinners, so I've started on breakfasts.", "from": "path"}
-{"id": "o_dinners=left.1.v2", "in": "o_dinners=left", "seq": 1, "who": "telling", "when": "always", "text": "There's a message from Elizabeth. \"Nobody's told me I can't pack dinners, so I've started on breakfasts.\"", "from": "new"}
+{"id": "o_dinners=left.1.v2", "in": "o_dinners=left", "seq": 1, "who": "telling", "when": "always", "text": "The carter has it from Elizabeth. \"Nobody's told me I can't pack dinners, so I've started on breakfasts.\"", "from": "new"}
 {"id": "o_dinners>pack.1", "in": "o_dinners>pack", "seq": 1, "who": "elizabeth", "when": "v4_at=home", "text": "They're back under the seats. I've told the drivers what's in the blanket this time.", "from": "new"}
 {"id": "o_dinners>pack.1.v2", "in": "o_dinners>pack", "seq": 1, "who": "telling", "when": "always", "text": "Word goes home to Elizabeth, and the dinners go back under the seats.", "from": "new"}
 {"id": "o_dinners>stop.1", "in": "o_dinners>stop", "seq": 1, "who": "elizabeth", "when": "v4_at=home", "text": "I've put a pot in every cart, and a bag of meal. They can light their own fires.", "from": "new"}

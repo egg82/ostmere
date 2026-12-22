@@ -245,7 +245,7 @@ GAPS
    Ruled (design session 46): yes.
 27. Who says the words with the bedesman away. Proposed: Catherine, who kneels with them (debt 305).
    Ruled (design session 46): yes.
-28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so.
+28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so where the cold road is held by its cairns (road_hold=lodge). Nobody else can put a stone under a lamp, so their card leaves it out.
    Ruled (design session 46): yes, and the card says it before it's done.
    Taken off the card since (design session 51): nothing in V-4 asks where the stone goes.
 29. Leaving isn't offered once an unpick has begun, only break. Proposed: yes.
