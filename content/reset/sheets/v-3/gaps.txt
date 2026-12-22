@@ -55,7 +55,8 @@ the lamp-house, for the second half: a load (4), two nights with no cauk sent (4
 answer | visits | price | whole sum
 nobody | 2 at the far lamps | 0 | 13.2
 a guard | 1 on a cart leg | 7 | 11
-the hunt | 0 | 6, and 36 meals (0.4), and 0.36 x 7 for a hurt | 9
+the hunt, three walkers | 0 | 6, and 36 meals (0.4), and 0.36 x 7 for a hurt | 9
+the hunt, two walkers | 0 | 4, and 24 meals (0.3), and 0.5 x 7 for a hurt | 7.8
 the hunt, the player alone | 0 at 40 in a hundred, 2 at the far lamps at 60: 1.2 | 2, and 12 meals (0.1), and 0.6 x 1 for the day until they wake | 10.6
 lamp-house, once lit: nobody | 1 | 0 | 11
 lamp-house, once lit: a guard | 0 there, 1 on a cart leg | 7 | 11; hollow 11 against 13
@@ -260,5 +261,5 @@ The pack at the den (den_pack) comes home with the next party on scarp_walk.
 FORMAT: `least` is 1 on ounce_hunt, and one is enough only if it's the player. The sheet can't say that, so the build does.
 Pressing on from the last cairn (at_footings) is a night at the setters' fire, because the footings are there. From the hollow, or with the last two or three lamps out, it is the long walk on.
 The board's line for tracks: no older sheet puts "the road's line" on screen, so they are on the lamp board.
-ounce_hunt's 36 meals are three walkers' and 12 are one's. Two walkers still pay 36: nobody has ruled on it.
+ounce_hunt takes 12 meals for each who goes: 36 for three, 24 for two, 12 for one. Ruled by the design session.
 What cauk is for: no sheet to V-2 says it on screen, so card_keel_told says only that a great working could be built on the piece.

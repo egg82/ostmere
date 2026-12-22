@@ -16,6 +16,6 @@
 {"id": "goal.v3.low", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:road_read", "text": "Every lamp on the road went low. Tonight somebody will read out how each one is.", "from": "new"}
 {"id": "goal.v3.count", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:guesses", "text": "The lamps have been counted. The setters are looking over the far end of the road, and there'll be word from them in the morning.", "from": "new"}
 {"id": "goal.v3.guard", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lamp_guard", "text": "Something's been at the far lamps. Say what should be done about it.", "from": "new"}
-{"id": "goal.v3.lit", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps & lamps_dark>=1", "text": "There are lamps out on the road. They need lighting again, and the setters have to open every one of them.", "from": "new"}
+{"id": "goal.v3.lit", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps & lamps_dark>=1", "text": "There are lamps out on the road. They need lighting again, and the setters are going to open every lamp on it.", "from": "new"}
 {"id": "goal.v3.open", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps", "text": "The setters are going to open every lamp on the road, to clean it. The lamp-house's walls come after that.", "from": "new"}
 {"id": "goal.v3.stay", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_stay_off", "text": "Somebody's taken their name off the party board. Say whether they can stay off it.", "from": "new"}
