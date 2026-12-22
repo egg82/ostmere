@@ -593,3 +593,5 @@ S7. Settled words changed after a cold read: hand.price.page_before, hand.price.
    Ruled (design session 55): yes.
 S8. Settled words that two cold readers tripped on: fin_names.1.left, town3.dig_left, sorrel.untold.asked.
    Ruled (design session 55): changed, by as few words as would do.
+S9. road.lead and road.haul_open could hardly ever play: the bend and the hill took both of fin_road's places. Proposed: hill_left goes last, below them.
+   Ruled (design session 55): yes.
