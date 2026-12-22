@@ -27,6 +27,10 @@
 {"id": "r_pairs_free", "when": "course_way=pairs & !done:hearth", "what": "people from the stone crew free for other work", "amount": 1, "source": "path V-5"}
 {"id": "r_way_open", "when": "way_in_now=open", "what": "loads of charwood the Hearth wants every Clear, once it is lit", "amount": 1, "source": "path V-5, a starting size"}
 {"id": "r_way_closed", "when": "way_in_now=closed", "what": "mornings, at each change of season, of whoever holds the Hearth, once it is lit", "amount": 1, "source": "path V-5, a starting size"}
+{"id": "r_hen_round", "when": "o_hen=round | o_hen=left", "what": "crew hours of the stone crew that go into building round the hen, once, and don't come back if she's moved later", "amount": 48, "source": "path V-5: half a day of the stone crew, a starting size. 48: eight people, as o_way_in_hearth"}
+{"id": "r_crock_now", "when": "crock_way=now", "what": "days that everybody who finds food for the pot is free for other work, once", "amount": 1, "source": "path V-5, new-5-crock, a starting size"}
+{"id": "r_crock_keep", "when": "crock_way=keep", "what": "days the crock feeds everybody, from the evening after the lighting, once. V-6 puts it on the table", "amount": 1.5, "source": "path V-5, new-5-crock, a starting size"}
+{"id": "r_crock_gone", "when": "crock_way=gone", "what": "suppers for the whole town left in the crock, eaten that night, once", "amount": 1, "source": "path V-5, new-5-crock"}
 {"id": "r_send_first", "when": "short_way=send", "what": "place put first in the standing order, until its bar is full", "amount": 1, "source": "path V-5, new-5-short-bar"}
 {"id": "r_wait_burn", "when": "done:last_course & !hearth_embers", "what": "points of charwood a night, while the Hearth waits", "amount": 2, "source": "math/act-5.md, V-5"}
 {"id": "r_wait_stack", "when": "done:last_course", "what": "points of charwood at most in the stack beside it", "amount": 40, "source": "math/act-5.md, V-5"}
