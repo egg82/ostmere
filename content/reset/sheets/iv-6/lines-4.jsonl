@@ -167,7 +167,8 @@
 {"id": "water_fire.2.v4", "in": "water_fire", "seq": 2, "who": "telling", "when": "lawrence_is=dead & lawrence_named", "text": "The bedesman says Lawrence Betson's name first, and then every other name that's been found, desk by desk. For the rest they say, \"A clerk of the water office.\"", "from": "new"}
 {"id": "water_fire.2", "in": "water_fire", "seq": 2, "who": "telling", "when": "always", "text": "The bedesman says every name that's been found, desk by desk. For the rest they say, \"A clerk of the water office.\"", "from": "new"}
 {"id": "water_fire.3", "in": "water_fire", "seq": 3, "who": "telling", "when": "always", "text": "The wood burns until well after dark, and nobody leaves before it's finished.", "from": "new"}
-{"id": "water_fire.4.v2", "in": "water_fire", "seq": 4, "who": "telling", "when": "ulric_is=town & player_is=town & !at_watch", "text": "Back at home, Ulric waits until you've sat down. He wouldn't have the clerks' names read out at this table.", "from": "new"}
+{"id": "water_fire.4.v2", "in": "water_fire", "seq": 4, "who": "telling", "when": "ulric_is=town & player_is=town & !at_watch & seen:entry_night", "text": "Back at home, Ulric waits until you've sat down. He wouldn't have the clerks' names read out at this table.", "from": "new"}
+{"id": "water_fire.4.v3", "in": "water_fire", "seq": 4, "who": "telling", "when": "ulric_is=town & player_is=town & !at_watch", "text": "Back at home, Ulric waits until you've sat down.", "from": "new"}
 {"id": "water_fire.4", "in": "water_fire", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "water_fire.5.v2", "in": "water_fire", "seq": 5, "who": "ulric", "when": "ulric_is=town & player_is=town & !at_watch", "text": "How many of them were there?", "from": "new"}
 {"id": "water_fire.5", "in": "water_fire", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
