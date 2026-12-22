@@ -1105,3 +1105,5 @@
 {"field": "scope", "value": "not for the city", "what": "only jobs in the city are barred"}
 {"field": "scope", "value": "no heavy work, no far jobs", "what": "light work in town is still done"}
 {"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}
+{"field": "of", "value": "city_job", "what": "any job over the flats that r_trip is added to"}
+{"field": "of", "value": "pupil_is", "what": "whoever the pupil is, the states iv-6 id"}
