@@ -245,3 +245,7 @@ NOT SETTLED. Of 400 random players 341 reached B47 in the walk's visits. Given 4
 
 36. idle_day's visit still speaks two daily lines, V-2's or, if those are held, V-1's. Proposed: the build plays no daily line on that visit.
    Ruled (design session 45): yes. Nothing else happens that day, and nobody says anything else either.
+
+From the second pages reader, ruled by design session 46.
+37. cask on a day with no meal: it plays, with a thin supper of its own. Nothing holds the scene back.
+38. tahr_hunt has one outcome, and that's right: nobody is hurt or falls on it. The readers' brief was wrong to ask.

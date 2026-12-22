@@ -31,10 +31,12 @@
 {"id": "cask.10.v0", "in": "cask", "seq": 10, "who": "ursula", "when": "stream_way=yes & stream_turned", "text": "You've let the children go down to the stream with Helen after all, so she has company there. I'd never have left her by herself to marry him.", "from": "new"}
 {"id": "cask.10", "in": "cask", "seq": 10, "who": "ursula", "when": "stream_way=yes", "text": "You let the children go down to the stream with Helen, and she's had company there ever since. I'd never have left her by herself to marry him.", "from": "path"}
 {"id": "cask.10.v2", "in": "cask", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "cask.11.v0", "in": "cask", "seq": 11, "who": "telling", "when": "stream_way=yes & no_meal", "text": "There's a thin bowl for everybody after that. Helen lays them for her own family, and she lays four.", "from": "new"}
 {"id": "cask.11", "in": "cask", "seq": 11, "who": "telling", "when": "stream_way=yes", "text": "There's supper after that. Helen lays the bowls for her own family, and she lays four.", "from": "new"}
 {"id": "cask.11.v2", "in": "cask", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cask.12", "in": "cask", "seq": 12, "who": "ivo", "when": "stream_way=yes", "text": "That one's for David! He was married to Helen, and he's dead, and he's the one who said \"come on, then\" to the fish!", "from": "path"}
 {"id": "cask.12.v2", "in": "cask", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "cask.13.v0", "in": "cask", "seq": 13, "who": "telling", "when": "stream_way=yes & no_meal", "text": "Helen doesn't tell him to hush. She tips some of hers into the fourth bowl.", "from": "new"}
 {"id": "cask.13", "in": "cask", "seq": 13, "who": "telling", "when": "stream_way=yes", "text": "Helen doesn't tell him to hush. She fills the fourth bowl.", "from": "new"}
 {"id": "cask.13.v2", "in": "cask", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "where_house.1", "in": "where_house", "seq": 1, "who": "telling", "when": "always", "text": "It's morning, and people have brought their bowls over to the lamp board. The last peg on it is the lamp at the last cairn. After that the board is bare wood.", "from": "new"}
