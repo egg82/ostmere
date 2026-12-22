@@ -57,6 +57,9 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
     "closing a question nobody asks": (lambda s: s.head.update(closes=[{"when": "seen:K1", "offers": ["o_barn"]}]), "closes no offer called o_barn"),
+    "closing the talk of no earlier stretch": (lambda s: s.head.update(closes=[{"when": "seen:K1", "talk": ["i-1"]}]), "closes the talk of i-1, which isn't an earlier stretch"),
+    "a rule fixed on nothing": (lambda s: s["states"].append({"id": "x", "kind": "flag", "rule": [], "fixed": "gone"}), "no state called 'gone'"),
+    "fixed with no rule": (lambda s: s["states"].append({"id": "x", "kind": "flag", "fixed": "always"}), "x is fixed and has no rule"),
     "closing a card on nothing": (lambda s: s.head.update(closes=[{"when": "gone", "cards": ["bay"]}]), "closes: no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
@@ -345,6 +348,32 @@ def test_a_later_stretch_closes_an_older_question_its_changes_and_a_card() -> No
         assert (offer["id"] in fresh.run.asked) is there
         assert (f"CAN STILL CHANGE {offer['id']}" in "".join(changing.page)) is there
         assert (card["id"] in [c["id"] for c in fresh.cards()]) is there
+
+
+@pytest.mark.parametrize(("seen", "met"), [([], ["old", "new"]), (["K98"], ["new"])])
+def test_a_later_stretch_ends_an_older_ones_daily_talk(seen: list[str], met: list[str]) -> None:
+    first, later = copy.deepcopy(SHEETS[0]), copy.deepcopy(SHEETS[0])
+    later.id = "i-2"
+    later.records = {k: [] for k in later.records}
+    first["lines"][:] = [x for x in first["lines"] if x["in"] != "journal"] + [words("old", "journal", "journal")]
+    later["lines"].append(words("new", "journal", "journal") | {"seq": 2})
+    later.head = {"opens": "always", "ends": "seen:K99", "closes": [{"when": "seen:K98", "talk": ["i-1"]}]}
+    assert [x["id"] for x in Table([first, later], Run(seen=seen)).slot("journal")] == met
+
+
+def test_a_fixed_rule_keeps_what_it_gave_when_its_condition_first_held() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    both = [{"when": "bar=full", "value": "in"}, {"when": "always", "value": "out"}]
+    sheet["states"].extend([{"id": "bar", "kind": "choice", "start": "short"}, {"id": "held", "kind": "flag"},
+                            {"id": "moving", "kind": "choice", "rule": both}, {"id": "place", "kind": "choice", "rule": both, "fixed": "held"}])
+    run = Run()
+    run.add([sheet])
+    assert run.value("state", "place") == "out"
+    run.put({"bar": "full"})
+    assert run.value("state", "place") == "in"
+    run.put({"held": True})
+    run.put({"bar": "short"})
+    assert (run.value("state", "place"), run.value("state", "moving")) == ("in", "out")
 
 
 def test_a_question_comes_back_once_and_going_past_it_changes_nothing() -> None:
@@ -729,6 +758,7 @@ def test_a_scene_that_says_a_state_is_sound_and_its_lines_are_met() -> None:
     (moods(scene("told", says="temper"), *BOTH), "says 'temper', which is no state with values"),
     (moods(scene("told", says="away"), *BOTH), "says 'away', which is no state with values"),
     (moods(scene("told", says="mood"), BOTH[0]), "beat told has no words for mood=sorry"),
+    (moods(scene("told", says="mood"), *BOTH, values=["glad", "K1"]), "beat told says K1, which is a beat's own id"),
     (moods(scene("told", says="mood"), BOTH[0], words("sorry.1", "sorry", "martin")), "martin isn't in that scene"),
 ])
 def test_a_scene_that_says_a_state_badly_is_found(sheet: Sheet, says: str) -> None:

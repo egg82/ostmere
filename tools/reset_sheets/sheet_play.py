@@ -133,6 +133,7 @@ class Table(Questions):
         if int(run.day) not in run.visited:
             run.visited.append(int(run.day))
         run.at.setdefault("start", (run.day, 0))
+        run.settle()
         self.pass_over(away)
         self.nights()
         self.work(order, self.sheets[-1].head["hands_per_visit"] * (2 * away or 1))

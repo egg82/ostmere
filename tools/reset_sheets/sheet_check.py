@@ -21,6 +21,7 @@ class Names:
         self.by["state"] = {"away"}
         self.values: dict[str, list[str]] = {"away": []}
         self.plays: set[str] = set(SLOTS)
+        self.stretches: list[str] = []
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
@@ -64,6 +65,7 @@ def problems(sheets: list[Sheet]) -> list[str]:
     names, out, ids = Names(), list[str](), Counter[str]()
     for sheet in sheets:
         names.add(sheet)
+        names.stretches.append(sheet.id)
         out += [f"{sheet.id}: {x}" for x in _sheet(sheet, names)]
         ids.update(r["id"] for k in ("states", "beats", "play", "lines") for r in sheet[k])
     return out + [f"{i} is declared {n} times" for i, n in ids.items() if n > 1]
@@ -75,6 +77,7 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     for entry in sheet.head.get("closes", []):
         yield from (f"closes: {w}" for w in names.wrong(entry["when"]))
         yield from (f"closes no {k[:-1]} called {i}" for k, by in (("offers", "open"), ("cards", "stage")) for i in entry.get(k, []) if i not in names.by[by])
+        yield from (f"closes the talk of {i}, which isn't an earlier stretch" for i in entry.get("talk", []) if i not in names.stretches[:-1])
     for kind in CONDITIONAL:
         for r in sheet[kind]:
             who = r.get("id") or r.get("person")
@@ -83,6 +86,10 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     for state in sheet["states"]:
         for rule in state.get("rule", []):
             yield from (f"state {state['id']}: {w}" for w in names.wrong(rule["when"]))
+        if "fixed" in state:
+            yield from (f"state {state['id']}: {w}" for w in names.wrong(state["fixed"]))
+            if "rule" not in state:
+                yield f"state {state['id']} is fixed and has no rule"
     yield from _lines(sheet, names)
     yield from _offers(sheet, names)
     yield from _beats(sheet, names)
@@ -153,6 +160,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
             yield f"beat {beat['id']} says {beat['says']!r}, which is no state with values"
         else:
             yield from (f"beat {beat['id']} has no words for {beat['says']}={v}" for v in names.values[beat["says"]] if v not in said)
+            yield from (f"beat {beat['id']} says {v}, which is a beat's own id" for v in names.values[beat["says"]] if v in names.by["seen"])
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
         yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
         for undone in beat.get("reopens", []):

@@ -13,6 +13,8 @@ Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
 FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
+TALK = ("chatter", "nag", "journal", "screen")
+"""The slots of the daily talk that a later stretch can close."""
 LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 """The folders not named for an act and a number."""
 
@@ -59,14 +61,17 @@ def change_of(offer: Record) -> Record:
 
 
 def closed(sheets: list[Sheet]) -> list[Sheet]:
-    """The sheets with every question and card that a later one `closes` shut while that entry's `when` holds."""
-    shut = defaultdict[str, list[str]](list)
+    """The sheets with every question, card and stretch's daily talk that a later one `closes` shut while that entry's `when` holds."""
+    shut, quiet = defaultdict[str, list[str]](list), defaultdict[str, list[str]](list)
     for entry in (e for s in sheets for e in s.head.get("closes", [])):
         for name in [*entry.get("offers", []), *entry.get("cards", [])]:
             shut[name].append(f"!({entry['when']})")
-    if not shut:
+        for stretch in entry.get("talk", []):
+            quiet[stretch].append(f"!({entry['when']})")
+    if not shut and not quiet:
         return sheets
-    return [replace(s, records=s.records | {k: [_shut(r, shut.get(r["id"], [])) for r in s[k]] for k in ("offers", "play")}) for s in sheets]
+    return [replace(s, records=s.records | {k: [_shut(r, shut.get(r["id"], [])) for r in s[k]] for k in ("offers", "play")}
+                    | ({"lines": [_shut(r, quiet[s.id]) if r["in"] in TALK else r for r in s["lines"]]} if s.id in quiet else {})) for s in sheets]
 
 
 def _shut(record: Record, bars: list[str]) -> Record:
@@ -112,6 +117,10 @@ class Run:
     states: dict[str, Value] = field(default_factory=dict[str, Value])
     rules: dict[str, list[Record]] = field(default_factory=dict[str, list[Record]])
     """States worked out from others: the first rule whose `when` holds gives the value."""
+    fixed: dict[str, str] = field(default_factory=dict[str, str])
+    """When each rule marked `fixed` is read for the last time."""
+    kept: dict[str, Value] = field(default_factory=dict[str, Value])
+    """What those rules gave then. They keep it from there on."""
     whens: dict[str, str] = field(default_factory=dict[str, str])
     """Each beat's `when`, for `waits:`."""
     seen: list[str] = field(default_factory=list[str])
@@ -138,6 +147,8 @@ class Run:
 
     def value(self, kind: str, name: str) -> Value:
         if kind == "state":
+            if name in self.kept:
+                return self.kept[name]
             if name in self.rules:
                 return next((r["value"] for r in self.rules[name] if conditions.parse(r["when"]).holds(self)), None)
             return self.states.get(name)
@@ -159,6 +170,11 @@ class Run:
         for name, value in sets.items():
             adds = isinstance(value, str) and value[:1] in "+-" and value[1:].isdigit()
             self.states[name] = int(str(self.states.get(name) or 0)) + int(value) if adds else value
+        self.settle()
+
+    def settle(self) -> None:
+        """Keep every rule whose `fixed` has come to hold, all of them as they stand at the same moment."""
+        self.kept |= {n: self.value("state", n) for n, when in self.fixed.items() if n not in self.kept and conditions.parse(when).holds(self)}
 
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
@@ -167,6 +183,7 @@ class Run:
             for s in sheet["states"]:
                 if "rule" in s:
                     self.rules[s["id"]] = s["rule"]
+                    self.fixed |= {s["id"]: s["fixed"]} if "fixed" in s else {}
                 else:
                     self.states.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
             self.whens.update((b["id"], b["when"]) for b in sheet["beats"])
