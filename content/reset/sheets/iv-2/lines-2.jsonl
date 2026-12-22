@@ -404,6 +404,7 @@
 {"id": "goal_gate.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep everybody fed.", "from": "new"}
 {"id": "screen.iv2.share", "in": "screen", "seq": 70101, "who": "telling", "when": "seen:lucy_sum", "text": "People free to work: {n}. Jobs that need somebody every day: {m}. Children, the old, the hurt and the hollowed count as half a person each.", "from": "path", "fills": {"n": {"from": "people free to work", "example": "38"}, "m": {"from": "jobs that need somebody every day", "example": "41"}}}
 {"id": "screen.iv2.share.v2", "in": "screen", "seq": 70101, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "screen.street_thin", "in": "screen", "seq": 70102, "who": "telling", "when": "street_loads>=9", "text": "The street by the gatehouse is marked 'thin' on the map now. There isn't much left in it to carry home.", "from": "new", "silent": true}
 {"id": "journal_place_kin", "in": "journal", "seq": 9001, "who": "journal", "when": "o_place=kin & days:o_place>=1", "text": "I said he should sleep with his own people.", "from": "new", "silent": true}
 {"id": "journal_place_fire", "in": "journal", "seq": 9002, "who": "journal", "when": "o_place=fire & days:o_place>=1", "text": "I said he should sleep by the bedesman's fire.", "from": "new", "silent": true}
 {"id": "journal_place_left", "in": "journal", "seq": 9003, "who": "journal", "when": "o_place=left & days:o_place>=1", "text": "I didn't say where his bed should be. Lucy put it by the bedesman's fire.", "from": "new", "silent": true}

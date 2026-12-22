@@ -40,4 +40,4 @@
 {"id": "yard_spout", "kind": "flag", "about": "Water runs in the gatehouse yard by itself, so it needs no well and no casks. Only IV-3 sets it.", "read_later": ["iv-3"]}
 {"id": "name_asked", "kind": "flag", "about": "Somebody has asked Kate whether the name of the one who was taken is filed over there, and been told no. IV-4 can set it as well, so it's only asked once.", "read_later": ["iv-4"]}
 {"id": "fell_first", "kind": "flag", "about": "The doorkeeper killed the player on the first walk to bring a clerk home. The journal reads it.", "read_later": []}
-{"id": "street_out", "kind": "count", "start": 0, "about": "Loads carried home out of the ordinary street by the gatehouse, out of twelve.", "read_later": []}
+{"id": "street_loads", "kind": "count", "start": 0, "about": "Loads carried home out of the ordinary street by the gatehouse, out of twelve.", "read_later": []}

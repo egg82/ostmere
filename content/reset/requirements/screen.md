@@ -117,7 +117,7 @@ Serves: `ii-2/screen.jsonl`, `party_board`; format.md (odds printed for each par
 **SC29.** Until `odds_known` holds the card says that nobody knows. After that, a chance above nothing is never shown as 0%, and one short of certain is never shown as 100%.
 Serves: `i-2/play.jsonl`, `hunt_wolf`; the exception that numbers on screen are true. Carried by: Knowledge. Checked by: a table test with a 2% chance and with chances that don't round to 100.
 
-**SC30.** A setting is changed on its own card at any time, takes effect at once, and shows what the choice changes. Where a card has a setting for each place, each is set on that place's row.
+**SC30.** A setting is changed on its own card at any time, counts from the next job, trip or stage to start, and shows what the choice changes. Where a card has a setting for each place, each is set on that place's row.
 Serves: `iv-7/play.jsonl`, `road_1`, and `rim_carts` in `after-the-ending/play.jsonl`, `rim_carts`. Carried by: new. Checked by: a look at `rim_carts` on the phone.
 
 **SC31.** When a job ends, the player sees which outcome came, its line, who was hurt and for how long, before the card goes or starts again.

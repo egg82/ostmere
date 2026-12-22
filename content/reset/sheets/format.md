@@ -194,11 +194,11 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   An entry may have a `when`, read as `gives` are (every one that holds is paid), and a `stage`, the one stage that pays it.
 - `lands: "light"` on a card: nobody works on it. It is done, once, as the first visit after a night has passed opens, after what was left is settled and before that visit's scenes are picked, and reads everything as it stands then.
 - `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `done:` and `sent:`.
-  What its marks and outcomes set stays.
+  What its marks and outcomes set stays. (`play` does such a card once.)
 - `takes_over` on a card is a list of `{"when", "card"}`: while the `when` holds, this card closes the older one where it stands, and the same people go on with it at once, with nobody picked.
-- `"heat": "full"` marks a smithing card that makes something out of iron. While the working gives the forge only its lesser need, the card doesn't start its next stage, and says why. A stage under way is finished.
+- `"heat": "full"` marks a smithing card that makes something out of iron. While the working gives the forge only its lesser need, the card doesn't start its next stage, and says why. A stage under way is finished. (`play` doesn't enforce this.)
 - `"crosses": true` is on every card whose people go over the flats and back. A walk, a crossing and a job over there all mean a card that has it. `street` is the warm street that a card's work is in,
-  by the `what` of its case: `water`, `lens`, `row` or `ward`.
+  one of `stamp`, `water`, `lens`, `row` and `stacks`.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `hours_out` is how long somebody is gone, the walk included, and `work_hh` is only the work. Where a card's text gives days, the text wins.
   `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place.

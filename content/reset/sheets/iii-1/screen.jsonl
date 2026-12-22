@@ -13,3 +13,4 @@
 {"id": "snd_keeper", "when": "seen:first_keeper & !days:first_keeper>=1", "sound": "missing: stone turning on stone, slowly", "why": "first_keeper", "plays": "once"}
 {"id": "snd_slate", "when": "seen:B28 & !days:B28>=1", "sound": "missing: one scratch on slate", "why": "B28: each time it makes a mark", "plays": "once"}
 {"id": "snd_cage_up", "when": "seen:carried_up & !days:carried_up>=1", "sound": "as snd_cage_slow, winding up", "why": "carried_up", "plays": "once"}
+{"id": "scr_wards_again", "when": "seen:lift_night & o_ward", "lines": ["screen.wards_again"], "why": "answer 32: the season's bill lays the wards again"}

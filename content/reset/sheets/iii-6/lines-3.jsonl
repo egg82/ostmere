@@ -202,6 +202,7 @@
 {"id": "o_shirt_to_ask.5", "in": "o_shirt>ask", "seq": 5, "who": "telling", "when": "always", "text": "Piers nods. He bends down and picks up a box, with both arms.", "from": "new"}
 {"id": "o_shirt_left.1", "in": "o_shirt=left", "seq": 1, "who": "telling", "when": "always", "text": "Piers sees you looking at his shirt. He picks up a box and carries it to the other end of the room.", "from": "new"}
 {"id": "card_third_told", "in": "card:o_third", "seq": 1, "who": "telling", "when": "always", "text": "Feeds these in this order. If it runs short, the last one goes cold first. Somebody uses each of these, and they'll notice where you put the new one.", "from": "new"}
+{"id": "card_third_told.on", "in": "card:o_third", "seq": 1.5, "who": "telling", "when": "always", "text": "If there isn't enough left for something, what's left can still go to a smaller thing below it.", "from": "new"}
 {"id": "btn_third_last", "in": "card:btn_third_last", "seq": 1, "who": "telling", "when": "o_hand=ember", "text": "Put the floor stones last", "from": "new"}
 {"id": "btn_third_last.v2", "in": "card:btn_third_last", "seq": 1, "who": "telling", "when": "o_hand=lamp", "text": "Put the reading lamps last", "from": "new"}
 {"id": "btn_third_last.v3", "in": "card:btn_third_last", "seq": 1, "who": "telling", "when": "always", "text": "Put the children's bed last", "from": "new"}

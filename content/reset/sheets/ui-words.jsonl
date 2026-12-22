@@ -560,3 +560,33 @@
 {"id": "v-4/snd_cairn", "kind": "caption", "text": "A hammer hits stone once, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "v-5/snd_crock_bang", "kind": "caption", "text": "A pot lid goes off with a bang.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "v-5/snd_gate_early", "kind": "caption", "text": "The wooden gate opens.", "where": "under the picture", "serves": "SC64", "from": "new"}
+{"id": "deep_sends", "kind": "setting", "text": "Who sends the walks", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_sends=off", "kind": "value", "text": "You pick each party", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_sends=on", "kind": "value", "text": "The walks go by themselves", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "last_work=scavenging", "kind": "value", "text": "the scrap", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=woodcutting", "kind": "value", "text": "the wood", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=foraging", "kind": "value", "text": "the beds", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=crafting", "kind": "value", "text": "the mending", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=arcana", "kind": "value", "text": "the old books", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=combat", "kind": "value", "text": "the guard", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=cooking", "kind": "value", "text": "the pot", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=building", "kind": "value", "text": "the building work", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=spellcraft", "kind": "value", "text": "a working", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=wayfinding", "kind": "value", "text": "the map", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=mining", "kind": "value", "text": "the mine", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=smithing", "kind": "value", "text": "the forge", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "share=hardly_any", "kind": "value", "text": "hardly any", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=twentieth", "kind": "value", "text": "a twentieth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=tenth", "kind": "value", "text": "a tenth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=fifth", "kind": "value", "text": "a fifth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=quarter", "kind": "value", "text": "a quarter", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=third", "kind": "value", "text": "a third", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=half", "kind": "value", "text": "half", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=most", "kind": "value", "text": "most", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_page", "kind": "value", "text": "hold the seam shut under the forge", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_far", "kind": "value", "text": "carry the forge's heat out to the Ashwood post", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "heat_low", "kind": "state", "text": "The forge has only a low fire, and this needs a full heat. Feed the working, or move the forge up its list.", "where": "a card with heat", "serves": "SC25", "from": "new"}
+{"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't ruddle for the rest.", "where": "iii-4 anchor's card", "serves": "SC47", "from": "new"}
+{"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn, before it's sent", "serves": "SC28", "from": "new"}
+{"id": "party_nights", "kind": "state", "text": "Somebody here can't stand that many nights in a row. It takes a second walk, and {n} days more in all.", "where": "v-4's cairn walks, before they're sent", "serves": "SC28", "from": "new"}
+{"id": "second_job", "kind": "button", "text": "Add another job there", "where": "the search cards", "serves": "SC22", "from": "new"}

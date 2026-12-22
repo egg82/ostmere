@@ -138,6 +138,7 @@
 {"id": "screen.702", "in": "screen", "seq": 702, "who": "telling", "when": "o_walked=smoke & walked_smoker & !days:o_smoker>=4", "text": "The pot makes about {n} meals a day less for a few days, because Mary won't cook beside whoever smokes the walked meat.", "from": "new", "fills": {"n": {"from": "r_mary_back", "example": "2"}}, "silent": true}
 {"id": "screen.703", "in": "screen", "seq": 703, "who": "telling", "when": "seen:I5", "text": "Two more people are eating from the pot.", "from": "new", "silent": true}
 {"id": "screen.704", "in": "screen", "seq": 704, "who": "telling", "when": "seen:B19", "text": "One more person is eating from the pot.", "from": "new", "silent": true}
+{"id": "screen.walked_out", "in": "screen", "seq": 705, "who": "telling", "when": "walked_out", "text": "The walked strips are all gone. From now on the walkers carry plain ones.", "from": "new", "silent": true}
 {"id": "return.ii1.3", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_lead & martin_is=town & john_is=town", "text": "And the road crew still hasn't got a leader. Is it Anne, or is it Martin?", "from": "new"}
 {"id": "return.ii1.3.2", "in": "return", "seq": 3, "who": "lucy", "when": "open:o_lead", "text": "And the road crew still hasn't got a leader. Have you asked Anne?", "from": "new"}
 {"id": "return.ii1.3.3", "in": "return", "seq": 3, "who": "mary", "when": "no_meal", "text": "There's nothing in the pot. Whatever else you do today, bring me some food.", "from": "new"}
