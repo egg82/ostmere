@@ -1,8 +1,8 @@
 V-5, first structure part: tables, then what the path leaves open.
 Sums are worked by sums.py in the writer's scratch folder, on math/act-5.md's sizes. "Proposed" is the first structure writer's, worked out by nobody.
 
-THE STAND-INS (their writers replace them; ids stay)
-who_stands: the fourth structure writer.
+THE STAND-INS
+None left.
 
 A STAGE IS A FIFTEENTH
 Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks. No player ever sees a fifteenth: a card that says one or two fifths reads the stage, as fifths.
@@ -291,7 +291,75 @@ GAPS
    Ruled (design session 51): yes, one evening, and it asks nothing. Whoever is on a job comes home by it.
 
 OLDER STATES THAT NAME V-5 AND THAT NOTHING HERE READS YET (grep of the sheet, after this part)
-who_stands' (the fourth writer): apprentice, o_cold, cast_by, stayer, stay_way, stay_off, stayer_cool, frost_5, clawed, crack_down, crack_hurt_1 to 3, house_hurt, house_mark_full, house_light, lamp_tended, hollow_lamps, vouch_off.
+who_stands' : read by the fourth part: stayer, stay_way, frost_5 and clawed (by their *_down), crack_down (which reads crack_hurt_1 to 3), house_hurt. For its lines: stay_off, stayer_cool, vouch_off. V-6's: house_light, house_mark_full, o_cold. Proposed to be dropped here: apprentice, cast_by, lamp_tended, hollow_lamps.
 Lines for the scenes' writers: names_book, letters_key, o_reader, prudence_knows, entry_is (902), wed, nest_sleeps, o_lamp_called, lamp_peg, small_house, o_dinners, dinner_way, coat_on, pocket_has, own_tears, sits_by, pages_at, pages_first, last_home, words_way, words_by, words_eve, o_pupil, list_lost, tell_way, years_way.
 Read here through another state: walter_way (strings_now), grace_at (o_grace_sleeps), o_cord and cord_way (cord_west), o_lamp_house (lives_up), cauk_shell (cauk_ahead).
 Not needed here, and proposed to be dropped from this stretch: o_way_in, o_way_in_2, o_way_in_3, trip_1 to trip_3, trips_home, vein_open, light_hurt, o_bright, o_strays, stray_way, stray_saves, case_first, o_cairn, cairn_way, case_is.
+
+FOURTH STRUCTURE PART (A1a3b): who_stands, o_stand_where, stand_board. Tables, then gaps from 31.
+"Proposed" is the fourth structure writer's, worked out by nobody.
+
+HOW THE BOARD IS ASKED
+A card with a setting for each place (stand_causeway, stand_near, stand_far), as iv-1's city_walk names who leads: nothing new in the format. The question o_stand_where beside it holds only the first answer and what `left` does. on_* is who can really go, so a name whose owner is hurt or away by the button counts as an empty place. went_* is who set out, put away by walk_out.
+
+WHAT EACH EARLIER ANSWER BRINGS (three aloud at most, in this order; the rest on the board)
+answer | state | in lamps | aloud, by | away
+the walker who took their name off | stayer, stay_way, o_stay_off | none. stay_way=go: half the odds on the far road (r_odds_swap) | always, themselves | can't be placed: not said
+Hugh, whole | hugh_asks, hugh_with | with his father, four and not two | always, Hugh; Giles on hugh_with=giles | hurt or taken: not said
+the stone keepers | keepers_help | sat: far +1. home: near +1, or the far road's first | Anne | none out there: not said
+the stamp office, broken | street_way=break | the causeway holds with nobody on it | board only | -
+the stamp office, warm | !street_way=break | near +2, with somebody on both | John | John away: board only
+the water clerk's list | o_clerk_out=write & lawrence_is=home | none | the bedesman | -
+Lawrence home | cans_full | the first lamp past the safe ones has no odds | board only | -
+the chandlery | jar_lamps | broken 1, unpicked 2, by jars brought | Anne; on a street left warm, her other line | -
+the lens office, broken | glass_lamp | one carrier the player picks, +1 | board only | -
+the lens office, whole lenses home | lens_whole | the first one that would go out only dims | board only | -
+Ralph at his top | ralph_dark | any number, no odds | board only | -
+Vincent at his | vincent_high | in road_slack and road_stretched already, which the real game counts | board only | -
+Anne at hers | anne_high | one setter can be placed ("setter") | board only | -
+
+WHO CAN NEVER STAND, AND WHY, AS THE CARD SAYS IT
+always | Thompson, Kate, Sorrel, the bedesman, Bridget, Lucy, Joan, Walter, Edith, Thomasina, Anne: needed in the Hollow that night (card_stand_needed). The player lights it, and isn't on the board
+Lewis | he is the smith, unless it was he who took his name off
+Martin | only where Giles was the setter who was lost
+John, Davy | the far cold road only: Lucy has said no. John may, where he was let stay off or the player went for him
+Hugh, whole | anywhere but the near cold road, which he asked for
+Giles | beside Hugh, where he speaks for him
+anybody | at the watch, the lamp-house, the post or on a road; laid up; badly hollowed. The dead and the unmet aren't listed
+Nobody at all can be placed: the board is empty, "names" is greyed, and the setters do it.
+
+THE ODDS, for each dark lamp past the safe ones, of seven days laid up (nobody is killed)
+lamps past | 1 | 2 | 3 | 4 | 5 | 6
+anybody | 10 | 19 | 27 | 34 | 41 | 47
+with Lawrence's cans | 0 | 10 | 19 | 27 | 34 | 41
+the walker the player went for, far road | 5 | 10 | 14 | 19 | 23 | 26
+Ralph | 0 throughout. The causeway: 0, its two are always safe
+Ten in a hundred a lamp: math/echo-sizes.jsonl. The rest is one less 0.9 (or 0.95) for each lamp.
+
+HOW FAR THE LIGHT GETS on the cold road, worked by the sheet's own rules (near + far lamps dark; where it stops)
+road | brought home | nobody placed | near only | far only | all three
+plain, carry, lodge | nothing brought | 1+2 dark, stretch | 1+2 dark, dark | 1+2 dark, stretch | 1+2 dark, house
+plain, carry, lodge | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, to spare | nothing brought | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, to spare | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, full | nothing brought | 0+1 dark, dark | 0+1 dark, dark | 0+1 dark, house | 0+1 dark, house
+beacon, full | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, stretched | nothing brought | 0+5 dark, dark | 0+5 dark, dark | 0+5 dark, dark, 3 past at 27 | 0+5 dark, dark, 3 past at 27
+beacon, stretched | whole lens, two jar lamps | 0+2 dark, dark | 0+2 dark, dark | 0+2 dark, house | 0+2 dark, house
+All with the watch inside. Otherwise: water, whoever is placed, and the card says so (cold_out). The lamps still out since B47 are nearly always 0 by now, since crew_relit lights them.
+
+VISIT
+15 who_stands, o_stand_where alone. It can be changed until 21. Every other visit is as the third part has it.
+
+GAPS
+31. o_stand and oil_lamps are older sheets' ids (iii-1, and one more). The question is o_stand_where here. Proposed: yes.
+32. How much is a second pair of hands from the causeway? Proposed: two lamps more on the near cold road, as Hugh's father is.
+33. "Their warmth figure" has no state for each walker. Proposed: the ten in a hundred for each lamp stands for it, and Lawrence's cans take the first lamp off.
+34. "A step better" for the walker the player went for. Proposed: half the odds.
+35. Hugh asks for the near cold road. If he is also the walker who took his name off, can he stand anywhere? Proposed: no, the near road or nowhere.
+36. "The smith": Lewis (seal_cut, roster L10). Proposed: he's greyed, unless he is the walker who took his name off.
+37. Giles at the gate (giles_at): the path has him stand with Hugh all the same. Proposed: the gate doesn't keep him home for this.
+38. The cold road starts across the flats, so rim_far now stops at `water` where the watch is outside. The first part's table didn't say so; V-6's step 3 does. Proposed: yes. Before the bars are first read, the card says nothing about it.
+39. When would the causeway's own lamps be dark? They burn oil. Proposed: causeway_dark is the real game's, and 0 in play.
+40. The odds are printed here and rolled in V-6. Proposed: V-6's outcomes read near_odds and far_odds, by went_*.
+41. A name put up or moved after the answer has no line of its own. Proposed: the board shows it, and Lucy's line for John plays as he goes up on the far road. FORMAT: none needed; the build plays it.
