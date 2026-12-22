@@ -28,6 +28,7 @@
 {"id": "cask.8.v2", "in": "cask", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cask.9", "in": "cask", "seq": 9, "who": "ursula", "when": "stream_way=yes", "text": "Oliver can have half the bed and half the table. The nets are still mine.", "from": "path"}
 {"id": "cask.9.v2", "in": "cask", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "cask.10.v0", "in": "cask", "seq": 10, "who": "ursula", "when": "stream_way=yes & stream_turned", "text": "You've let the children go down to the stream with Helen after all, so she has company there. I'd never have left her by herself to marry him.", "from": "new"}
 {"id": "cask.10", "in": "cask", "seq": 10, "who": "ursula", "when": "stream_way=yes", "text": "You let the children go down to the stream with Helen, and she's had company there ever since. I'd never have left her by herself to marry him.", "from": "path"}
 {"id": "cask.10.v2", "in": "cask", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cask.11", "in": "cask", "seq": 11, "who": "telling", "when": "stream_way=yes", "text": "There's supper after that. Helen lays the bowls for her own family, and she lays four.", "from": "new"}
@@ -94,7 +95,7 @@
 {"id": "idle_day.11", "in": "idle_day", "seq": 11, "who": "denis", "when": "denis_in & !watch_by=denis", "text": "That isn't the end I mended.", "from": "new"}
 {"id": "idle_day.11.v2", "in": "idle_day", "seq": 11, "who": "richard", "when": "richard_is=town", "text": "Is anybody going to pick that up, or is that work?", "from": "new"}
 {"id": "idle_day.11.v3", "in": "idle_day", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "idle_day.12", "in": "idle_day", "seq": 12, "who": "telling", "when": "always", "text": "He cuts the notch before bed. It's so shallow that Ivo has to find it with his finger.", "from": "new"}
+{"id": "idle_day.12", "in": "idle_day", "seq": 12, "who": "telling", "when": "always", "text": "Baldwin cuts the notch before bed. It's so shallow that Ivo has to find it with his finger.", "from": "new"}
 {"id": "slide.1", "in": "slide", "seq": 1, "who": "telling", "when": "always", "text": "Water drips off the carts on the track below the gate, and it's frozen there. Ivo, Toby and Maud have polished it into a slide as long as the hall. It's dusk, and half the town has found a reason to be at the gate.", "from": "new"}
 {"id": "slide.2", "in": "slide", "seq": 2, "who": "ivo", "when": "always", "text": "You run, and then you stop running, and it keeps going!", "from": "new"}
 {"id": "slide.3", "in": "slide", "seq": 3, "who": "toby", "when": "always", "text": "The last person has to be right off before you go. If you fall over you still have to get off.", "from": "new"}
