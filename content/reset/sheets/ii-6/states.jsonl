@@ -33,3 +33,4 @@
 {"id": "lit_way", "kind": "choice", "values": ["lit", "dark"], "about": "Whether the house's hearth is kept burning now.", "read_later": ["ii-7", "iii-1", "the-close"]}
 {"id": "charwood_out", "kind": "flag", "odd": true, "about": "There is no charwood in the store. The real game counts it. No earlier sheet has a flag for an empty charwood store (i-2's wood_out is dry wood).", "read_later": []}
 {"id": "sung_home", "kind": "flag", "about": "Lucy has told the player, on coming home, that their name was in Joan's song every night they were gone.", "read_later": []}
+{"id": "cart_size", "kind": "choice", "values": ["big", "small"], "start": "big", "about": "Which carts run on the line, as set on the line's page. big: the usual way. small: twice as often, and they carry less.", "odd": true}

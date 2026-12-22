@@ -645,3 +645,6 @@
 {"id": "tie=walter", "kind": "value", "text": "He plays a tune from a mill town. They danced to it there, after the threshing.", "where": "Book, Walter's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-8/the_tune.5"}
 {"id": "want=edith", "kind": "value", "text": "She wanted a roof for herself and Walter, and somewhere to do her voices.", "where": "Book, Edith's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-5/card_reed_told sheet:ii-5/roof_ask.5.2 sheet:ii-5/roof_ask.6"}
 {"id": "tie=edith", "kind": "value", "text": "Her father was a butcher, and so is she.", "where": "Book, Edith's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-1/I5.2"}
+{"id": "cart_size", "kind": "setting", "text": "Carts on the line", "where": "the line's page", "serves": "SC30", "from": "new"}
+{"id": "cart_size=big", "kind": "value", "text": "Big carts", "where": "the line's page", "serves": "SC30", "from": "new"}
+{"id": "cart_size=small", "kind": "value", "text": "Small carts", "where": "the line's page", "serves": "SC30", "from": "new"}
