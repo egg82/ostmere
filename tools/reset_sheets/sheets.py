@@ -18,6 +18,7 @@ from pathlib import Path
 
 import sheet_check as check
 import sheet_fields as fields
+import sheet_regulars as regulars
 import sheet_walk as walk
 from sheet_model import Run, Sheet, load
 from sheet_play import Table
@@ -65,6 +66,7 @@ def main() -> int:
     wrong = check.problems(sheets) + fields.problems(sheets, a.root)
     print("\n".join(wrong) or f"nothing wrong in {len(sheets)} sheet(s), {sum(len(s['lines']) for s in sheets)} lines")
     if not wrong:
+        print("\n".join(regulars.report(sheets, walk.JOBS)), flush=True)
         print("\n".join(walk.coverage(sheets, cache=walk.CACHE, jobs=walk.JOBS)))
     return 1 if wrong else 0
 

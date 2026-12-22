@@ -136,7 +136,7 @@ class Table(Questions):
             run.visited.append(int(run.day))
         run.at.setdefault("start", (run.day, 0))
         run.settle()
-        self.pass_over(away)
+        self.pass_over()
         self.nights()
         self.work(order, self.sheets[-1].head["hands_per_visit"] * (2 * away or 1))
         if away >= AWAY:

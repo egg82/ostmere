@@ -50,7 +50,7 @@ screen are true, and the game opens quickly after time away.
 ## 5. Questions
 
 - **EN27. A question stays on screen while its `when` holds, and another question opening never takes it off.** If the `when` stops, it goes unanswered and its day for `left` starts again. Serves: F "Offers". Carried by: Offers and quests. Checked by: scenario, a `when` that reads `open:`.
-- **EN28. A question is left when its card was seen, a day has passed, and the player goes past it again.** A `soon` one is left at the next visit, and one with no `left` never is. Being away never leaves an ordinary question. Serves: F "Offers", GA2. Carried by: Offers and quests. Checked by: scenario for each, with and without ten days away.
+- **EN28. A question is left when its card was seen, a day has passed, and the player goes past it again.** A `soon` one is left at the next visit, and one with no `left` never is. The visit somebody is `just_back` on never leaves an ordinary question. Serves: F "Offers", GA2. Carried by: Offers and quests. Checked by: scenario for each, with and without ten days away.
 - **EN29. The save keeps yes, no and left apart.** Serves: GA6, GB8, `plays_no`. Carried by: Offers and quests. Checked by: static, every outcome has a reaction.
 - **EN30. An answer can be changed to what `change` lists for as long as its `until` holds, at the change's own cost.** What was spent stays spent. Serves: F "Offers", GB12. Carried by: Offers and quests. Checked by: scenario, change and change back.
 - **EN31. A question with `again` is asked once more, and leaving the second asking changes nothing.** Serves: F "Offers", `o_guard_food`, `o_tell`. Carried by: Offers and quests. Checked by: scenario, asked again and left.

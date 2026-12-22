@@ -85,6 +85,16 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
     return run
 
 
+def one_visit(table: Table, rng: random.Random, lazy: float, order: list[str], away: int) -> None:
+    """One visit by somebody who does every job, for the players of `sheet_regulars`."""
+    table.fresh()
+    _answer(table, rng, lazy)
+    _send(table, rng, lazy)
+    _set(table, rng)
+    table.visit(order, away)
+    _odd(table, rng)
+
+
 def _answer(table: Table, rng: random.Random, lazy: float) -> None:
     for offer in list(table.every("offers")):
         change, open_now = change_of(offer), offer["id"] in table.run.asked

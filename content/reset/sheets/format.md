@@ -6,7 +6,7 @@ JSONL, one a line, so they can be converted without retyping. Nothing is keyed t
 Stretches run by act and number; `the-close` comes after every `v-` stretch, in act five, and `after-the-ending` after it, as an act of its own.
 
 `python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through (fewer where an act says its `visits`) and lists the lines
-none of them met. An act is walked from where the one before it ended, and walked again only when one of them changes.
+none of them met. Before that, a few players who always look in after the same gap (1, 3, 7 or 30 days) go through the whole story, and it says where one gets stuck. An act is walked from where the one before it ended, and walked again only when one of them changes.
 `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
 
 ## The files

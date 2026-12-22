@@ -30,17 +30,17 @@ class Questions(Page):
             if mark == "=" or line["id"] not in self.run.said:
                 self.show(line)
 
-    def pass_over(self, away: int) -> None:
+    def pass_over(self) -> None:
         """A question seen a day ago and gone past again is left (GA2), unless it is one that never is.
 
-        Being away leaves nothing, and neither does a question that has gone off the screen. A `soon` question is left at the next visit, however long that is.
+        Being `just_back` from days away leaves nothing, and neither does a question that has gone off the screen. A `soon` question is left at the next visit, however long that is.
         Going past a second asking changes nothing: the first answer stands."""
         for offer in self.every("offers"):
             if offer["id"] not in self.run.asked or offer["id"] not in self.run.again and not self.still_stands(offer):
                 continue
             since = self.run.day - self.run.asked[offer["id"]]
             soon = bool(since and offer["left"] and offer["left"].get("soon"))
-            if not soon and (away or since < 1):
+            if not soon and (self.run.states["just_back"] or since < 1):
                 continue
             if offer["id"] in self.run.again:
                 self.run.asked.pop(offer["id"])
