@@ -17,7 +17,7 @@
 {"id": "o_way_in=left.1", "in": "o_way_in=left", "seq": 1, "who": "ralph", "when": "v4_at=home & ralph_is=town", "text": "You'll want to know we've started digging into that broken shell. We're in as far as my elbow, and the ash is dry past that.", "from": "path"}
 {"id": "o_way_in=left.1.v2", "in": "o_way_in=left", "seq": 1, "who": "telling", "when": "ralph_is=town", "text": "There's a message from Ralph. \"You'll want to know we've started digging into that broken shell. We're in as far as my elbow, and the ash is dry past that.\"", "from": "path"}
 {"id": "o_way_in=left.1.v3", "in": "o_way_in=left", "seq": 1, "who": "telling", "when": "always", "text": "Nobody has said how to go into the broken shell, so two of the crew have started digging.", "from": "new"}
-{"id": "o_way_in>dig.1", "in": "o_way_in>dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "Digging instead, then. I'll change the board.", "from": "new"}
+{"id": "o_way_in>dig.1", "in": "o_way_in>dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "Digging instead. I'll change the board.", "from": "new"}
 {"id": "o_way_in>dig.1.v2", "in": "o_way_in>dig", "seq": 1, "who": "telling", "when": "always", "text": "The board's changed to a dig.", "from": "new"}
 {"id": "o_way_in>crack.1", "in": "o_way_in>crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "The crack instead? Then one of the shovels can come home.", "from": "new"}
 {"id": "o_way_in>crack.1.v2", "in": "o_way_in>crack", "seq": 1, "who": "telling", "when": "always", "text": "The board's changed to the crack, with one place under it.", "from": "new"}
@@ -59,8 +59,8 @@
 {"id": "o_way_in_2=dig.1.v2", "in": "o_way_in_2=dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town & trip_1=dig", "text": "A dig again. I'll put it on the board.", "from": "new"}
 {"id": "o_way_in_2=dig.1.w2", "in": "o_way_in_2=dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "A dig this time. I'll put it on the board.", "from": "new"}
 {"id": "o_way_in_2=dig.1.v3", "in": "o_way_in_2=dig", "seq": 1, "who": "telling", "when": "always", "text": "Your answer goes up on the board.", "from": "new"}
-{"id": "o_way_in_2=crack.1", "in": "o_way_in_2=crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town & trip_1=crack", "text": "Then I'll look the rope over again tonight.", "from": "new"}
-{"id": "o_way_in_2=crack.1.w", "in": "o_way_in_2=crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "Then I'll look the long rope over tonight.", "from": "new"}
+{"id": "o_way_in_2=crack.1", "in": "o_way_in_2=crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town & trip_1=crack", "text": "I'll look the rope over again tonight.", "from": "new"}
+{"id": "o_way_in_2=crack.1.w", "in": "o_way_in_2=crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "I'll look the long rope over tonight.", "from": "new"}
 {"id": "o_way_in_2=crack.1.v2", "in": "o_way_in_2=crack", "seq": 1, "who": "telling", "when": "always", "text": "Your answer goes up on the board, with one place under it.", "from": "new"}
 {"id": "o_way_in_2=burn.1", "in": "o_way_in_2=burn", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town & trip_1=burn", "text": "They'll build the fire up again before you get there.", "from": "new"}
 {"id": "o_way_in_2=burn.1.w", "in": "o_way_in_2=burn", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "They'll build the fire up before you get there.", "from": "new"}
@@ -72,7 +72,7 @@
 {"id": "o_way_in_2=left.1.v3", "in": "o_way_in_2=left", "seq": 1, "who": "telling", "when": "trip_1=dig", "text": "Nobody has said how the next party goes in, so two of the crew are digging again.", "from": "new"}
 {"id": "o_way_in_2=left.1.w3", "in": "o_way_in_2=left", "seq": 1, "who": "telling", "when": "always", "text": "Nobody has said how the next party goes in, so two of the crew are digging.", "from": "new"}
 {"id": "o_way_in_2>dig.1", "in": "o_way_in_2>dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town & trip_1=dig", "text": "Back to digging. I'll change it.", "from": "new"}
-{"id": "o_way_in_2>dig.1.w", "in": "o_way_in_2>dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "Digging instead, then. I'll change it.", "from": "new"}
+{"id": "o_way_in_2>dig.1.w", "in": "o_way_in_2>dig", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "Digging instead. I'll change it.", "from": "new"}
 {"id": "o_way_in_2>dig.1.v2", "in": "o_way_in_2>dig", "seq": 1, "who": "telling", "when": "always", "text": "The board's changed to a dig.", "from": "new"}
 {"id": "o_way_in_2>crack.1", "in": "o_way_in_2>crack", "seq": 1, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "The crack instead. That's one name, and not two.", "from": "new"}
 {"id": "o_way_in_2>crack.1.v2", "in": "o_way_in_2>crack", "seq": 1, "who": "telling", "when": "always", "text": "The board's changed to the crack, with one place under it.", "from": "new"}
