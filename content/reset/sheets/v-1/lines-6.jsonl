@@ -101,7 +101,7 @@
 {"id": "push_2_3.1.v3", "in": "push_2_3", "seq": 1, "who": "telling", "when": "at_watch", "text": "The setter at the last cairn saw the second party's light last night. It was a long way out, and it was moving.", "from": "new"}
 {"id": "push_2_3.1.v2", "in": "push_2_3", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "It's dusk. Anne comes in from the gate and moves the small pegs out past the end of the row.", "from": "new"}
 {"id": "push_2_3.1", "in": "push_2_3", "seq": 1, "who": "telling", "when": "always", "text": "It's dusk. The small pegs on the lamp board are out past the end of the row.", "from": "new"}
-{"id": "push_2_3.2.v5", "in": "push_2_3", "seq": 2, "who": "telling", "when": "sent:push_2=player & o_boots=dress & boots_are=dressed", "text": "The oiled boots still bend when you do. Everybody can smell them.", "from": "new"}
+{"id": "push_2_3.2.v5", "in": "push_2_3", "seq": 2, "who": "telling", "when": "sent:push_2=player & boots_oiled>=1", "text": "The oiled boots still bend when you do. Everybody can smell them.", "from": "new"}
 {"id": "push_2_3.2.v4", "in": "push_2_3", "seq": 2, "who": "telling", "when": "sent:push_2=player", "text": "The new boots have gone stiff, but none of them has split.", "from": "new"}
 {"id": "push_2_3.2.v3", "in": "push_2_3", "seq": 2, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.2.v2", "in": "push_2_3", "seq": 2, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "The setter saw their light. It was a long way out, and it was moving.", "from": "new"}
@@ -131,6 +131,8 @@
 {"id": "push_2_3.8", "in": "push_2_3", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.9.v2", "in": "push_2_3", "seq": 9, "who": "telling", "when": "sent:push_2=player & sent:push_2=edith", "text": "One of them has come down to the flat. Edith goes after it with her knife and a rope, and you eat it where it fell. The bags stay shut.", "from": "new"}
 {"id": "push_2_3.9", "in": "push_2_3", "seq": 9, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
+{"id": "push_2_3.10", "in": "push_2_3", "seq": 10, "who": "telling", "when": "sent:push_2=player & sent:push_2=john & !sent:push_1=john & (sent:road_1=john | sent:road_2=john)", "text": "John feels in his coat pocket before he does anything else. There's bread in it. He breaks it up and passes it along.", "from": "new"}
+{"id": "push_2_3.10.v2", "in": "push_2_3", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "push_2_4.1.v4", "in": "push_2_4", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "It's dark, and you're at the top of the first rise. There's a red line in front of you, all along the bottom of the sky.", "from": "new"}
 {"id": "push_2_4.1.v3", "in": "push_2_4", "seq": 1, "who": "telling", "when": "at_watch", "text": "There's one line from the north gate. The setter at the last cairn has seen a light, low down on the grey and still moving.", "from": "new"}
 {"id": "push_2_4.1.v2", "in": "push_2_4", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne has kept her coat on. She's standing at the lamp board with her hand on the small pegs.", "from": "new"}
@@ -412,7 +414,7 @@
 {"id": "B46.13.v3", "in": "B46", "seq": 13, "who": "john", "when": "sent:push_2=john", "text": "We saw the way they go up it. It's to the left of a black rock.", "from": "new"}
 {"id": "B46.13.v2", "in": "B46", "seq": 13, "who": "oliver", "when": "sent:push_2=oliver", "text": "We saw the way they go up it. It's to the left of a black rock.", "from": "new"}
 {"id": "B46.13", "in": "B46", "seq": 13, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "B46.14.v2", "in": "B46", "seq": 14, "who": "john", "when": "!at_watch & !two_go & sent:push_2=john & o_boots=dress & boots_are=dressed", "text": "I could have tracked us home by the smell of these boots.", "from": "path"}
+{"id": "B46.14.v2", "in": "B46", "seq": 14, "who": "john", "when": "!at_watch & !two_go & sent:push_2=john & boots_oiled>=1", "text": "I could have tracked us home by the smell of these boots.", "from": "path"}
 {"id": "B46.14", "in": "B46", "seq": 14, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "B46.15.v13", "in": "B46", "seq": 15, "who": "telling", "when": "at_watch", "text": "They saw a horse as well, in its harness, with one foot up. It had stopped, and the cart behind it was ash.", "from": "new"}
 {"id": "B46.15.v12", "in": "B46", "seq": 15, "who": "denis", "when": "sent:push_2=denis", "text": "There was a horse, in its harness, with one foot up. It had stopped. The cart behind it was ash.", "from": "new"}
