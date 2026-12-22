@@ -184,3 +184,8 @@ SCENES, THE THIRD PART (last_lamp, B45, one_short; lines-6 and lines-7).
    Ruled (design session 41): yes.
 52. A player who was on the road gets clamp_again (Nicholas, shouting, pleased) on the visit after one_short. Proposed: the build holds it for a day or two, or drops it where road_over. Not changed here.
    Ruled (design session 41): it's dropped: clamp_again's `when` has !seen:B45 now. Nothing pleased and loud comes after that evening, and the quiet row goes with it. list_second still comes.
+
+THE DAYS BETWEEN (lines-8).
+53. Two names drawn for Act V by cast/draw-r4's rule, seed 20261221, with every name already in a reset file left out: Mary's husband is Bartholomew, Lewis's wife is Margery. They aren't in cast/ledger.md yet. Proposed: yes, and v-6 uses them.
+54. Constance's bowls: fifty-eight the first night she kept the count in her valley, twenty-one the week she left. Nobody's numbers. Proposed: yes; v-6 (502) reads them.
+55. iv-6/lines-8 isn't in this branch, so no play here had its chatter left over. The latest stretch speaks first and the act closes on the morning after, so two of the plain lines here are said then. If there is ever another visit before V-1 opens, IV-6's jokes could follow, and any that name Florence, Giles or Sybil. Proposed: the build stops IV-6's and IV-5's chatter at seen:B45.
