@@ -168,3 +168,9 @@
 {"id": "built_first_cart_me.ii4.1", "in": "built:first_cart_me", "seq": 1, "who": "lucy", "when": "always", "text": "You've had the first cart out.", "from": "new"}
 {"id": "built_first_cart.ii4.1", "in": "built:first_cart", "seq": 1, "who": "lucy", "when": "always", "text": "The first cart's been out.", "from": "new"}
 {"id": "built_drag_fetch.ii4.1", "in": "built:drag_fetch", "seq": 1, "who": "lucy", "when": "always", "text": "They've fetched home what was dragged off the cart.", "from": "new"}
+{"id": "card_fell_long_poles.1", "in": "card:fell_long_poles", "seq": 1, "who": "telling", "when": "always", "text": "Cut long poles", "from": "new"}
+{"id": "card_fell_long_poles.2", "in": "card:fell_long_poles", "seq": 2, "who": "telling", "when": "always", "text": "They only grow in the Ashwood. With the walk there and back, a pole takes one pair of hands {h} hours.", "from": "new", "fills": {"h": {"from": "one over fell_long_poles's makes, long_poles", "example": "4"}}}
+{"id": "screen_fell_long_poles", "in": "screen", "seq": 1010, "who": "telling", "when": "nest_way=shore | seen:fall_after", "text": "You can send people to the Ashwood for long poles now.", "from": "new", "silent": true}
+{"id": "card_fetch_charwood.1", "in": "card:fetch_charwood", "seq": 1, "who": "telling", "when": "always", "text": "Fetch charwood", "from": "new"}
+{"id": "card_fetch_charwood.2", "in": "card:fetch_charwood", "seq": 2, "who": "telling", "when": "always", "text": "Burnt wood, picked up off the ground in the Ashwood. Each pair of hands brings in {m_charwood} an hour.", "from": "new", "fills": {"m_charwood": {"from": "fetch_charwood's makes, charwood", "example": "12"}}}
+{"id": "screen_fetch_charwood", "in": "screen", "seq": 1011, "who": "telling", "when": "seen:post_stands | flux_way=boil", "text": "You can send people to pick up charwood in the Ashwood now.", "from": "new", "silent": true}

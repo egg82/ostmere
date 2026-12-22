@@ -54,3 +54,5 @@
 {"id": "r_oliver_after", "when": "oliver_knee", "what": "days then with no carrying", "amount": 7, "source": "path III-1", "acts": {"on": "time", "of": "oliver", "op": "set", "per": "once", "unit": "days", "scope": "no carrying"}}
 {"id": "r_baldwin_down", "when": "baldwin_thumb", "what": "days Baldwin is off his feet", "amount": 3, "source": "path III-1", "acts": {"on": "time", "of": "baldwin", "op": "set", "per": "once", "unit": "days"}}
 {"id": "r_baldwin_after", "when": "baldwin_thumb", "what": "days then with no carrying and no walks below", "amount": 14, "source": "path III-1", "acts": {"on": "time", "of": "baldwin", "op": "set", "per": "once", "unit": "days", "scope": "no carrying, no walks below"}}
+{"id": "r_cap_timber", "when": "seen:first_shift", "what": "timber the store holds", "amount": 96, "source": "A cart load", "acts": {"on": "cap", "of": "timber", "op": "set", "per": null}}
+{"id": "r_cap_ore", "when": "done:first_face", "what": "ore the store holds", "amount": 96, "source": "A cart load", "acts": {"on": "cap", "of": "ore", "op": "set", "per": null}}

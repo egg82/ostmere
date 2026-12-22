@@ -297,3 +297,6 @@
 {"id": "card_wood_out", "in": "card:wood_out", "seq": 1, "who": "telling", "when": "always", "text": "No dry wood. {what} out. They light again as soon as there's some to burn.", "from": "new", "fills": {"what": {"from": "what has stopped, in the order in the state wood_out", "example": "The smoking rack and the fire at the gap are"}}}
 {"id": "card_row_mary", "in": "card:row_mary", "seq": 1, "who": "telling", "when": "always", "text": "Mary's day", "from": "new"}
 {"id": "card_row_edward", "in": "card:row_edward", "seq": 1, "who": "telling", "when": "always", "text": "Edward's day", "from": "new"}
+{"id": "card_twist_cord.1", "in": "card:twist_cord", "seq": 1, "who": "telling", "when": "always", "text": "Twist cord", "from": "new"}
+{"id": "card_twist_cord.2", "in": "card:twist_cord", "seq": 2, "who": "telling", "when": "always", "text": "Cord is twisted from bark, {m_cord} an hour for each pair of hands. If Edward was asked to make it, what he twists is on top of this.", "from": "new", "fills": {"m_cord": {"from": "twist_cord's makes, cord", "example": "6"}}}
+{"id": "screen_twist_cord", "in": "screen", "seq": 103, "who": "telling", "when": "seen:SL11", "text": "Anybody with time to spare can twist bark into cord now.", "from": "new", "silent": true}

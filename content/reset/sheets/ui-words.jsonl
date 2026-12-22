@@ -1,93 +1,81 @@
 {"id": "damp_wood", "kind": "item", "text": "damp wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_damp_wood"}
 {"id": "dry_wood", "kind": "item", "text": "dry wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_dry_wood"}
 {"id": "stones", "kind": "item", "text": "stone", "plural": "stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_stones"}
-{"id": "nails", "kind": "item", "text": "nail", "plural": "nails", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_nails"}
-{"id": "flint", "kind": "item", "text": "flint", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_flint"}
 {"id": "roots", "kind": "item", "text": "root", "plural": "roots", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_roots"}
 {"id": "clay", "kind": "item", "text": "clay", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep"}
 {"id": "poles", "kind": "item", "text": "pole", "plural": "poles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-1/card_stay_bay"}
 {"id": "long_poles", "kind": "item", "text": "long pole", "plural": "long poles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-4/card_shore_hall.2"}
-{"id": "ash", "kind": "item", "text": "ash", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "pale_ash", "kind": "item", "text": "pale ash", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-2/B6.5"}
+{"id": "pale_ash", "kind": "item", "text": "pale ash", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-2/B6.5", "comes_by": "job"}
 {"id": "meat", "kind": "item", "text": "meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "smoked_strips", "kind": "item", "text": "smoked strip", "plural": "smoked strips", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702"}
+{"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "job"}
 {"id": "meals", "kind": "item", "text": "meal", "plural": "meals", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
 {"id": "stakes", "kind": "item", "text": "stake", "plural": "stakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.804"}
 {"id": "cord", "kind": "item", "text": "cord", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "rope", "kind": "item", "text": "rope", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "pelts", "kind": "item", "text": "pelt", "plural": "pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9"}
-{"id": "singed_coats", "kind": "item", "text": "singed coat", "plural": "singed coats", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9"}
-{"id": "hides", "kind": "item", "text": "hide", "plural": "hides", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
+{"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
+{"id": "singed_coats", "kind": "item", "text": "singed coat", "plural": "singed coats", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "scene"}
+{"id": "hides", "kind": "item", "text": "hide", "plural": "hides", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "fat", "kind": "item", "text": "fat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-1/card_city_walk_text"}
-{"id": "tallow", "kind": "item", "text": "tallow", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/card_guard_food_lamps"}
-{"id": "beams", "kind": "item", "text": "beam", "plural": "beams", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
+{"id": "beams", "kind": "item", "text": "beam", "plural": "beams", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "planks", "kind": "item", "text": "plank", "plural": "planks", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "timber", "kind": "item", "text": "timber", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
 {"id": "frames", "kind": "item", "text": "frame", "plural": "frames", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
 {"id": "sand", "kind": "item", "text": "sand", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "charcoal", "kind": "item", "text": "charcoal", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
 {"id": "charwood", "kind": "item", "text": "charwood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
-{"id": "peat", "kind": "item", "text": "peat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "fuel_at_the_post", "kind": "item", "text": "fuel at the Ashwood post", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/carry_fuel_text"}
-{"id": "barley_seed", "kind": "item", "text": "barley seed", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "flat_cakes", "kind": "item", "text": "flat cake", "plural": "flat cakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "fish", "kind": "item", "text": "fish", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9"}
-{"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11"}
-{"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2"}
-{"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep"}
+{"id": "peat", "kind": "item", "text": "peat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "fuel_at_the_post", "kind": "item", "text": "fuel at the Ashwood post", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/carry_fuel_text", "comes_by": "claim"}
+{"id": "barley_seed", "kind": "item", "text": "barley seed", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "scene"}
+{"id": "flat_cakes", "kind": "item", "text": "flat cake", "plural": "flat cakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "fish", "kind": "item", "text": "fish", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
+{"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "scene"}
+{"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11", "comes_by": "job"}
+{"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "scene"}
+{"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "scene"}
 {"id": "iron", "kind": "item", "text": "iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
 {"id": "ore", "kind": "item", "text": "ore", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "chitin", "kind": "item", "text": "chitin", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
+{"id": "chitin", "kind": "item", "text": "chitin", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "lamps", "kind": "item", "text": "lamp", "plural": "lamps", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "cut_stone", "kind": "item", "text": "cut stone", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_seam_reach"}
-{"id": "stone_loads", "kind": "item", "text": "building stone", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "stone", "kind": "item", "text": "building stone", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "relight_road.stone", "kind": "item", "text": "ward-stone", "plural": "ward-stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "ruddle", "kind": "item", "text": "ruddle", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text"}
-{"id": "old_paper", "kind": "item", "text": "old paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text"}
-{"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut"}
-{"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand"}
-{"id": "cauk", "kind": "item", "text": "cauk", "unit": "points", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_scarp_walk"}
-{"id": "oil", "kind": "item", "text": "oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "eel_oil", "kind": "item", "text": "eel oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text.v2"}
-{"id": "old_oil", "kind": "item", "text": "old oil", "unit": "jars", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_text"}
-{"id": "jars", "kind": "item", "text": "jar of old oil", "plural": "jars of old oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_nights"}
-{"id": "wraps", "kind": "item", "text": "wrap", "plural": "wraps", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text"}
+{"id": "stone", "kind": "item", "text": "building stone", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "ruddle", "kind": "item", "text": "ruddle", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
+{"id": "old_paper", "kind": "item", "text": "old paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
+{"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut", "comes_by": "job"}
+{"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand", "comes_by": "job"}
+{"id": "cauk", "kind": "item", "text": "cauk", "unit": "points", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_scarp_walk", "comes_by": "job"}
+{"id": "oil", "kind": "item", "text": "oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "eel_oil", "kind": "item", "text": "eel oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text.v2", "comes_by": "job"}
+{"id": "jars", "kind": "item", "text": "jar of old oil", "plural": "jars of old oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_nights", "comes_by": "job"}
 {"id": "bundles", "kind": "item", "text": "bundle of brush", "plural": "bundles of brush", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_section_text.v3"}
-{"id": "glass", "kind": "item", "text": "glass", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "lens", "kind": "item", "text": "lens", "plural": "lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
-{"id": "crates", "kind": "item", "text": "crate of lenses", "plural": "crates of lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-4/card_lens_walk_text"}
-{"id": "loads", "kind": "item", "text": "load", "plural": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text"}
-{"id": "silver", "kind": "item", "text": "silver", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "ward_stones", "kind": "item", "text": "ward-stone", "plural": "ward-stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text"}
+{"id": "lens", "kind": "item", "text": "lens", "plural": "lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text", "comes_by": "job"}
+{"id": "crates", "kind": "item", "text": "crate of lenses", "plural": "crates of lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-4/card_lens_walk_text", "comes_by": "job"}
+{"id": "loads", "kind": "item", "text": "load", "plural": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "claim"}
+{"id": "silver", "kind": "item", "text": "silver", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "ward_stones", "kind": "item", "text": "ward-stone", "plural": "ward-stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "job"}
 {"id": "lead", "kind": "item", "text": "lead", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
-{"id": "oilcloth", "kind": "item", "text": "oilcloth", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "tahr_wool", "kind": "item", "text": "tahr wool", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "wood_carts", "kind": "item", "text": "wood", "unit": "cartloads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "beds", "kind": "item", "text": "seed bed", "plural": "seed beds", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "still", "kind": "item", "text": "still", "plural": "stills", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "lesson", "kind": "item", "text": "lesson", "plural": "lessons", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "carry_loads", "kind": "item", "text": "load to carry", "plural": "loads to carry", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_loads"}
-{"id": "clerks_at_home", "kind": "item", "text": "clerk at home", "plural": "clerks at home", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "names", "kind": "item", "text": "name", "plural": "names", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-3/card_clerk_name"}
-{"id": "lamp_nights", "kind": "item", "text": "lamp-night of oil", "plural": "lamp-nights of oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_cold_carry.third"}
-{"id": "nights_of_wood", "kind": "item", "text": "night's wood", "plural": "nights' wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "cart_days", "kind": "item", "text": "cart-day", "plural": "cart-days", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings"}
-{"id": "walk_days", "kind": "item", "text": "day's walk", "plural": "days' walk", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "own_days", "kind": "item", "text": "day of your own share", "plural": "days of your own share", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_relight_road"}
-{"id": "hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "morning_hours", "kind": "item", "text": "hour in the morning", "plural": "hours in the morning", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "hours_of_your_work", "kind": "item", "text": "hour of your own work", "plural": "hours of your own work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_fresh_rule_text"}
-{"id": "hand_hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings"}
-{"id": "crew_hours", "kind": "item", "text": "hour of a crew's work", "plural": "hours of a crew's work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "ursulas_days", "kind": "item", "text": "day of Ursula's", "plural": "days of Ursula's", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "scribes_days", "kind": "item", "text": "day of sorting", "plural": "days of sorting", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-6/card_read_told"}
-{"id": "percent_of_your_day", "kind": "item", "text": "{n}% of your day", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
-{"id": "percent_of_drying_wall", "kind": "item", "text": "{n}% of the drying wall", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
+{"id": "oilcloth", "kind": "item", "text": "oilcloth", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "tahr_wool", "kind": "item", "text": "tahr wool", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
+{"id": "beds", "kind": "item", "text": "seed bed", "plural": "seed beds", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "lesson", "kind": "item", "text": "lesson", "plural": "lessons", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "carry_loads", "kind": "item", "text": "load to carry", "plural": "loads to carry", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_loads", "comes_by": "claim"}
+{"id": "clerks_at_home", "kind": "item", "text": "clerk at home", "plural": "clerks at home", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "names", "kind": "item", "text": "name", "plural": "names", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-3/card_clerk_name", "comes_by": "claim"}
+{"id": "lamp_nights", "kind": "item", "text": "lamp-night of oil", "plural": "lamp-nights of oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_cold_carry.third", "comes_by": "claim"}
+{"id": "nights_of_wood", "kind": "item", "text": "night's wood", "plural": "nights' wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "cart_days", "kind": "item", "text": "cart-day", "plural": "cart-days", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings", "comes_by": "claim"}
+{"id": "walk_days", "kind": "item", "text": "day's walk", "plural": "days' walk", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "own_days", "kind": "item", "text": "day of your own share", "plural": "days of your own share", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_relight_road", "comes_by": "claim"}
+{"id": "hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "morning_hours", "kind": "item", "text": "hour in the morning", "plural": "hours in the morning", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "hours_of_your_work", "kind": "item", "text": "hour of your own work", "plural": "hours of your own work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_fresh_rule_text", "comes_by": "claim"}
+{"id": "hand_hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings", "comes_by": "claim"}
+{"id": "crew_hours", "kind": "item", "text": "hour of a crew's work", "plural": "hours of a crew's work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "ursulas_days", "kind": "item", "text": "day of Ursula's", "plural": "days of Ursula's", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
+{"id": "scribes_days", "kind": "item", "text": "day of sorting", "plural": "days of sorting", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-6/card_read_told", "comes_by": "claim"}
+{"id": "percent_of_your_day", "kind": "item", "text": "{n}% of your day", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611", "comes_by": "claim"}
+{"id": "percent_of_drying_wall", "kind": "item", "text": "{n}% of the drying wall", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
 {"id": "scavenging", "kind": "skill", "text": "Scavenging", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_scavenging"}
 {"id": "woodcutting", "kind": "skill", "text": "Woodcutting", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_woodcutting"}
 {"id": "foraging", "kind": "skill", "text": "Foraging", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_foraging"}

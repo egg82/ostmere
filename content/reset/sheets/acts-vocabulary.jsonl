@@ -220,6 +220,9 @@
 {"field": "of", "value": "far_lamps", "what": "the states iv-7 id"}
 {"field": "of", "value": "far_walk", "what": "the play v-6 id"}
 {"field": "of", "value": "fat", "what": "the item in ui-words"}
+{"field": "of", "value": "damp_wood", "what": "the item in ui-words"}
+{"field": "of", "value": "old_iron", "what": "the item in ui-words"}
+{"field": "of", "value": "timber", "what": "the item in ui-words"}
 {"field": "of", "value": "fell_crack", "what": "the states v-4 id"}
 {"field": "of", "value": "fell_den", "what": "the states v-3 id"}
 {"field": "of", "value": "fell_far", "what": "the states iv-1 id"}
@@ -511,7 +514,6 @@
 {"field": "of", "value": "winifred", "what": "the people iii-6 id"}
 {"field": "of", "value": "wolf_hair", "what": "the item in ui-words"}
 {"field": "of", "value": "wolf_pelts", "what": "the item in ui-words"}
-{"field": "of", "value": "wood_carts", "what": "the item in ui-words"}
 {"field": "of", "value": "woodcutting", "what": "the skill in ui-words"}
 {"field": "of", "value": "works_list", "what": "the season's works"}
 {"field": "of", "value": "worst_outcome", "what": "a party's worst outcomes"}
@@ -967,7 +969,6 @@
 {"field": "scope", "value": "sump", "what": "the play iii-1 id"}
 {"field": "scope", "value": "swarm_way", "what": "the states ii-6 id"}
 {"field": "scope", "value": "taken_is", "what": "the states iv-1 id"}
-{"field": "scope", "value": "tallow", "what": "the item in ui-words"}
 {"field": "scope", "value": "tallow lamps for the galleries", "what": "only tallow lamps for the galleries"}
 {"field": "scope", "value": "tallow_lamps", "what": "the play i-4 id"}
 {"field": "scope", "value": "tender", "what": "only tender"}

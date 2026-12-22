@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import sheet_check as check
 import sheet_conditions as conditions
+import sheet_standing as standing
 import sheet_walk as walk
 from sheet_model import Record, Run, Sheet, load, story_order
 from sheet_play import Table
@@ -773,6 +774,31 @@ def test_a_scene_that_says_a_state_is_sound_and_its_lines_are_met() -> None:
 def test_a_scene_that_says_a_state_badly_is_found(sheet: Sheet, says: str) -> None:
     found = check.problems([sheet])
     assert any(says in p for p in found), found
+
+
+STANDING: Record = {"id": "dig", "kind": "standing", "stages": None, "inputs": {}, "skill": "none", "takes": [], "makes": [{"what": "clay", "amount": 12}]}
+CLAY: Record = {"id": "clay", "kind": "item"}
+
+
+@pytest.mark.parametrize(("card", "item", "says"), [
+    ({"makes": [{"what": "mud", "amount": 1}]}, {}, "no item called mud"),
+    ({"makes": []}, {}, "it makes nothing"),
+    ({"makes": [{"what": "clay", "amount": 0}]}, {}, "no amount of clay"),
+    ({"stages": 2}, {}, "has no stages"),
+    ({"skill": "juggling"}, {}, "no skill called juggling"),
+    ({"pool": "i-1/r_gone"}, {}, "no rate called i-1/r_gone"),
+    ({"retired_by": "seen:K99"}, {}, "no seen called 'K99'"),
+    ({}, {"comes_by": "job"}, "can't come by job"),
+    ({}, {"id": "silver"}, "item silver: no standing card makes it"),
+    ({}, {"id": "silver", "comes_by": "luck"}, "comes by luck"),
+])
+def test_a_faulty_standing_card_or_store_is_found(card: Record, item: Record, says: str) -> None:
+    def found(card: Record, items: list[Record]) -> list[str]:
+        empty: dict[str, list[Record]] = {k: [] for k in SHEETS[0].records}
+        return standing.problems([Sheet("i-1", {}, empty | {"play": [card]})], items, set())
+    assert found(STANDING, [CLAY]) == []
+    faults = found(STANDING | card, [CLAY | item] if item.get("id") is None else [CLAY, CLAY | item])
+    assert any(says in f for f in faults), faults
 
 
 def test_the_last_stretches_come_after_the_numbered_ones() -> None:

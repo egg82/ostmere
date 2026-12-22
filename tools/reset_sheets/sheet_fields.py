@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from sheet_model import Record, Sheet
+from sheet_standing import problems as standing
 
 PLAYS = ("once", "bed", "music", "silence", "stop")
 
@@ -24,7 +25,8 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
-    return out
+    ui = _list(root, "ui-words.jsonl")
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"})
 
 
 def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) -> Iterator[str]:

@@ -19,9 +19,18 @@
 {"name": "clay, pelts, poles, stakes, pale_ash, fat", "kind": "store", "at_b4": "0. Each opens with the first card that makes it. Each opens with a cap of 36, a starting size.", "from": "no store in the first two days"}
 {"name": "scavenging, woodcutting, foraging, cooking", "kind": "skill", "at_b4": "The level held is the top. Each lift adds three to it.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
 {"name": "crafting, building, combat, arcana", "kind": "skill", "at_b4": "Each opens at level 1 with its first card, and its first top is 4. Combat is the old Melee (id melee).", "from": "no row in the first two days"}
-{"name": "gathering speed", "kind": "rate", "at_b4": "The sheets' 12 raw a hand-hour takes over, at any level held.", "from": "numbers/units.md"}
+{"name": "gathering speed", "kind": "rate", "at_b4": "Each standing card's `makes` takes over, at any level held: 12 a hand-hour of wood and stones, 6 roots, 1 meat.", "from": "numbers/units.md"}
 {"name": "what the fire burns", "kind": "rate", "at_b4": "r_camp_fire takes over from the `fire` action.", "from": "i-1 rates.jsonl"}
 {"name": "what people eat", "kind": "rate", "at_b4": "The old rates run until the hearth's first layer stands, then the pot takes over.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml (n1_eating)"}
 {"name": "mix and standing orders", "kind": "state", "at_b4": "The shares carried over as they are.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
 {"name": "cold, hungry and tired", "kind": "state", "at_b4": "Ended and no longer shown. The pot and the fires take their place.", "from": "app/ashfall_app/rules/opening.toml"}
 {"name": "night clocks", "kind": "state", "at_b4": "Ended.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "woodcutting, gather_wood", "kind": "card", "at_b4": "Go on as one card, cut_wood. Its share is the two added up.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "scavenge", "kind": "card", "at_b4": "Goes on under the same name until the heap is empty. Then stream_bed takes its share.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "forage", "kind": "card", "at_b4": "Goes on as dig_roots.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "lay_to_dry", "kind": "card", "at_b4": "Ends as work. The drying wall works by itself, as drying_wall, and its share is idle.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "the standing snares, set_snare", "kind": "card", "at_b4": "Go on as one card, walk_snares. It starts with no share.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "cook_roots, n1_eating", "kind": "card", "at_b4": "Go on until the hearth's first layer, then cook_pot takes their share.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "smoke_catch, smoke_roots", "kind": "card", "at_b4": "End. fill_rack and refill_rack do the smoking, and smoke_meat goes on from them.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "Lucy's n1_ cards", "kind": "card", "at_b4": "The same cards on her row, by the names above.", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "rest, weave_wattle, every one-off", "kind": "card", "at_b4": "End.", "from": "app/ashfall_app/rules, days one and two"}

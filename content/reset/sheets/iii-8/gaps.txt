@@ -30,7 +30,7 @@
 11. The frog in the water barrel is on no earlier sheet, though three beats here lean on it.
    Proposed: Ivo tells it whole in owen_comes, so it is heard before the elder says it.
    Ruled (design session 25): yes.
-12. The old ruin-picking card that pick 4 retires is on no sheet. r_haul_old says it and names no card.
+12. The old ruin-picking card that pick 4 retires is on no sheet. Settled: r_haul_old is cut, and so is the clause in card_haul_holds.
    Proposed: the build session names the old game's card.
    Ruled (design session 25): yes.
 13. What the picks do is in no file. Six loads' worth of backs each, and 6 loads of old paper, 2 crates of clockwork, or 24 iron and silver.
