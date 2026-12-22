@@ -314,9 +314,9 @@
 {"id": "setter_stones.4", "in": "setter_stones", "seq": 4, "who": "telling", "when": "!at_watch & john_is=town", "text": "Lucy takes John's gloves outside and bangs them together.", "from": "new"}
 {"id": "setter_stones.4.v2", "in": "setter_stones", "seq": 4, "who": "telling", "when": "!at_watch", "text": "Lucy takes the gloves outside and bangs them together.", "from": "new"}
 {"id": "setter_stones.4.v3", "in": "setter_stones", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "last_stone.1", "in": "last_stone", "seq": 1, "who": "telling", "when": "crew_laid & at_watch", "text": "The carter says that all four footings are in. The stone crew carried up what was missing themselves.", "from": "new"}
+{"id": "last_stone.1", "in": "last_stone", "seq": 1, "who": "telling", "when": "!done:footings & at_watch", "text": "The carter says that all four footings are in. The stone crew carried up what was missing themselves.", "from": "new"}
 {"id": "last_stone.1.v2", "in": "last_stone", "seq": 1, "who": "telling", "when": "at_watch", "text": "The carter says that the last footing stone went in this afternoon.", "from": "new"}
-{"id": "last_stone.1.v3", "in": "last_stone", "seq": 1, "who": "telling", "when": "crew_laid", "text": "All four footings are in. The stone crew carried up what was missing by themselves, and the last one was set this afternoon.", "from": "new"}
+{"id": "last_stone.1.v3", "in": "last_stone", "seq": 1, "who": "telling", "when": "!done:footings", "text": "All four footings are in. The stone crew carried up what was missing by themselves, and the last one was set this afternoon.", "from": "new"}
 {"id": "last_stone.1.v4", "in": "last_stone", "seq": 1, "who": "telling", "when": "always", "text": "The last footing stone went in this afternoon.", "from": "new"}
 {"id": "last_stone.2", "in": "last_stone", "seq": 2, "who": "telling", "when": "!at_watch", "text": "The people who set it have come home. They hang up their gloves and wash, and nobody says much.", "from": "new"}
 {"id": "last_stone.2.v2", "in": "last_stone", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
