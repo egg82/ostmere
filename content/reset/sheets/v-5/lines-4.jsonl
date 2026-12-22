@@ -224,9 +224,9 @@
 {"id": "sybil_dark.3", "in": "sybil_dark", "seq": 3, "who": "ralph", "when": "always", "text": "He got there, Sybil.", "from": "new"}
 {"id": "journal.v5.9708", "in": "journal", "seq": 9708, "who": "journal", "when": "seen:full_table", "text": "The night the carts came in, a man from the watch stood behind me and waited for my bowl. He told me to take my time. I don't think he meant it.", "from": "new"}
 {"id": "journal.v5.9708.n", "in": "journal", "seq": 9708, "who": "journal", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "journal.v5.9709", "in": "journal", "seq": 9709, "who": "journal", "when": "(o_hen=round | o_hen) & hen_way=round & stage:hearth>=5", "text": "There's a hen in the Hearth. I go past in the mornings to see if she's got up, and she hasn't.", "from": "new"}
+{"id": "journal.v5.9709", "in": "journal", "seq": 9709, "who": "journal", "when": "(o_hen=round | o_hen=left | o_hen) & hen_way=round & stage:hearth>=5", "text": "There's a hen in the Hearth. I go past in the mornings to see if she's got up, and she hasn't.", "from": "new"}
 {"id": "journal.v5.9709.n", "in": "journal", "seq": 9709, "who": "journal", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "journal.v5.9710", "in": "journal", "seq": 9710, "who": "journal", "when": "o_hen & hen_way=move & stage:hearth>=5", "text": "I went over to Sorrel's fire to look at the hen in her box. Toby was there. He said he was only going past.", "from": "new"}
+{"id": "journal.v5.9710", "in": "journal", "seq": 9710, "who": "journal", "when": "(o_hen=move | o_hen) & hen_way=move & stage:hearth>=5", "text": "I went over to Sorrel's fire to look at the hen in her box. Toby was there. He said he was only going past.", "from": "new"}
 {"id": "journal.v5.9710.n", "in": "journal", "seq": 9710, "who": "journal", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "journal.v5.9711", "in": "journal", "seq": 9711, "who": "journal", "when": "(o_crock=keep | o_crock) & crock_way=keep & days:o_crock>=1", "text": "I've been asked to keep a secret about that crock. I look at the lid whenever I go down to the cellar, and so far the cord's holding.", "from": "new"}
 {"id": "journal.v5.9711.n", "in": "journal", "seq": 9711, "who": "journal", "when": "always", "silent": true, "text": "", "from": "new"}
