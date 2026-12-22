@@ -1,5 +1,5 @@
 {"id": "denis_in", "kind": "flag", "about": "Denis has come in off the road with the second box of books.", "read_later": ["iii-7", "iii-8"]}
-{"id": "winifred_is", "kind": "choice", "values": ["sick", "town"], "about": "Where Winifred is. sick: in a bed by the hearth, with the road fever. town: up.", "read_later": ["iii-7", "iii-8"]}
+{"id": "winifred_is", "kind": "choice", "values": ["sick", "town"], "about": "Where Winifred is. sick: in a bed by the hearth, with the road fever. town: up.", "read_later": ["iii-7", "iii-8", "v-1"]}
 {"id": "o_winifred", "kind": "choice", "values": ["salve", "hands", "warm", "left"], "about": "The first answer about Winifred's care. left: nobody said, and she mends slowly.", "read_later": ["the-close"]}
 {"id": "winifred_way", "kind": "choice", "values": ["salve", "hands", "warm", "slow"], "start": "slow", "about": "How she is being cared for now. salve: Catherine, with fat. hands: the player's, while the fever was fresh. warm: the player's, which only ease it. slow: she mends by herself.", "read_later": []}
 {"id": "o_nets", "kind": "choice", "values": ["traps", "nets", "left"], "about": "The first answer to Ursula: eel traps or nets. left: nets.", "read_later": ["the-close"]}

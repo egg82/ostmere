@@ -1,10 +1,10 @@
-{"id": "baldwin_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Baldwin is.", "read_later": ["ii-4", "ii-7"]}
-{"id": "nest_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nest is.", "read_later": ["ii-4"]}
-{"id": "davy_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Davy is.", "read_later": ["ii-4"]}
-{"id": "lettice_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Lettice is.", "read_later": ["ii-4", "ii-5"]}
+{"id": "baldwin_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Baldwin is.", "read_later": ["ii-4", "ii-7", "v-1"]}
+{"id": "nest_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nest is.", "read_later": ["ii-4", "v-1"]}
+{"id": "davy_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Davy is.", "read_later": ["ii-4", "v-1"]}
+{"id": "lettice_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Lettice is.", "read_later": ["ii-4", "ii-5", "v-1"]}
 {"id": "ambrose_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ambrose is.", "read_later": ["ii-4"]}
-{"id": "oliver_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Oliver is.", "read_later": ["ii-4"]}
-{"id": "ulric_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ulric is.", "read_later": ["ii-4"]}
+{"id": "oliver_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Oliver is.", "read_later": ["ii-4", "v-1"]}
+{"id": "ulric_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ulric is.", "read_later": ["ii-4", "v-1"]}
 {"id": "bedesman_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where the bedesman is.", "read_later": ["ii-4"]}
 {"id": "o_walkers", "kind": "choice", "values": ["post", "town", "left"], "about": "The first answer to where the four walkers live. left: they stay in town.", "read_later": ["ii-4", "the-close"]}
 {"id": "walkers_way", "kind": "choice", "values": ["post", "town"], "about": "Where the four walkers are to live now. The first night is in town on every answer, so with o_walkers=post their own states change when go_post plays.", "read_later": ["ii-4", "ii-5"]}

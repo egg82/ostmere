@@ -1,4 +1,4 @@
-{"id": "william_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where William is. road: he has gone west with the town's list, for about nine days.", "read_later": ["iii-9", "iv-4", "the-close"]}
+{"id": "william_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where William is. road: he has gone west with the town's list, for about nine days.", "read_later": ["iii-9", "iv-4", "v-1", "the-close"]}
 {"id": "o_teller", "kind": "choice", "values": ["bridget", "ambrose", "ivo", "kate", "no", "left"], "about": "The first answer about who sits with Sorrel at first light. left: nobody was named, and Francisca says good morning.", "read_later": ["the-close"]}
 {"id": "o_teller_2", "kind": "choice", "values": ["bridget", "ambrose", "ivo", "kate", "no", "left"], "about": "The answer the second time, after a no. no or left: the asking is closed, and it waits on its card.", "read_later": ["the-close"]}
 {"id": "teller_by", "kind": "choice", "values": ["bridget", "ambrose", "ivo", "kate", "francisca"], "about": "Who sits with Sorrel at first light now. francisca: nobody was named and she does it herself. Unset: nobody does.", "read_later": ["iii-9", "iv-2", "the-close"]}
@@ -23,11 +23,11 @@
 {"id": "price_way", "kind": "choice", "values": ["ask", "stand"], "about": "How the custom stands now. ask raised the price by half for good.", "read_later": ["iii-9", "the-close"]}
 {"id": "name_given", "kind": "choice", "values": ["baldwin"], "about": "Which carrier has given the elder a name on a run. It never changes again.", "read_later": ["iii-9", "the-close"]}
 {"id": "refused_runs", "kind": "count", "start": 0, "about": "Runs on which every carrier refused her, since the last name was given. The real game counts them.", "read_later": ["iii-9"]}
-{"id": "pair_at", "kind": "choice", "values": ["gate", "town", "camp"], "about": "Where Isabella and Hugh are now. Unset: nobody has met them.", "read_later": ["iii-9", "iv-1", "the-close"]}
+{"id": "pair_at", "kind": "choice", "values": ["gate", "town", "camp"], "about": "Where Isabella and Hugh are now. Unset: nobody has met them.", "read_later": ["iii-9", "iv-1", "v-1", "the-close"]}
 {"id": "o_split", "kind": "choice", "values": ["in", "camp", "left"], "about": "The first answer about Isabella and Hugh. left: they were inside by the third morning, and nobody says who lifted the bar.", "read_later": ["iii-9", "the-close"]}
 {"id": "pair_changed", "kind": "flag", "about": "Isabella and Hugh have been asked to change once, which is all they can be.", "read_later": ["iii-9"]}
 {"id": "pair_settled", "kind": "flag", "about": "Isabella and Hugh have settled where they are for good. III-9 sets it.", "read_later": ["iii-9", "the-close"]}
-{"id": "o_haul", "kind": "choice", "values": ["archivist", "salvager", "melter"], "about": "The fourth path pick, what the scavengers carry home first. Unset: not picked yet.", "read_later": ["iii-9", "iv-1", "the-close"]}
+{"id": "o_haul", "kind": "choice", "values": ["archivist", "salvager", "melter"], "about": "The fourth path pick, what the scavengers carry home first. Unset: not picked yet.", "read_later": ["iii-9", "iv-1", "v-1", "the-close"]}
 {"id": "o_lay", "kind": "choice", "values": ["stone", "fascines", "piles", "left"], "about": "The first answer about what the causeway is laid with. left: stone, and Lucy chose it.", "read_later": ["the-close"]}
 {"id": "lay_way", "kind": "choice", "values": ["stone", "fascines", "piles"], "about": "What the next section of causeway is laid with. A setting on the card once the first answer is in.", "read_later": ["iii-9"]}
 {"id": "laid_stone", "kind": "count", "start": 0, "about": "How many sections of the causeway out on the flats are stone.", "read_later": ["iii-9", "iv-1"]}
@@ -57,4 +57,4 @@
 {"id": "o_hold_2", "kind": "choice", "values": ["yes", "no", "left"], "about": "The first answer about a second held working. left: no.", "read_later": ["the-close"]}
 {"id": "hold_2", "kind": "choice", "values": ["yes", "no"], "about": "Whether the player wants a second held working now. It holds whatever the first leaves short.", "read_later": ["iii-9"]}
 {"id": "below_far", "kind": "count", "start": 0, "about": "The furthest any walk below has got, in paces. The real game keeps it.", "read_later": ["iii-9", "iv-1"]}
-{"id": "hugh_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "town", "about": "Where Hugh is. town covers the camp too: pair_at says which of the two he lives in.", "read_later": ["iv-2", "iv-3"]}
+{"id": "hugh_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "town", "about": "Where Hugh is. town covers the camp too: pair_at says which of the two he lives in.", "read_later": ["iv-2", "iv-3", "v-1"]}
