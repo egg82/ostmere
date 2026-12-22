@@ -190,14 +190,25 @@ It comes earlier for the player with more left over, because days are counted fr
 
 GAPS, second half
 12. o_cord has no older state for the cord itself. Proposed: Edward has made it by V-2 in every run where he's in town.
+   Ruled (design session 43): yes.
 13. Four of the five evenings can go unplayed, and o_cord is the only one that matters later, so Edward's is second, after Francisca's. Proposed: yes. Never asked: cord_way is unset, and V-3 reads it as bed, without the coil.
+   Ruled (design session 43): yes.
 14. The cask is shut by found_is. With Oliver away until then, wed stays unset, and later sheets have a third case. Proposed: yes, since nothing light plays after.
+   Ruled (design session 43): yes. A later sheet that names the two reads the unset case as "not yet".
 15. The path has the finding seen by both pushes' walkers "on a walk in daylight". No card of the first half goes round the cairn, so north_walk is new. Its card says what it's for, the last stone, and nothing else. Proposed: yes.
+   Ruled (design session 43): yes.
 16. Four loads can't be greyed for want of a cart, because carry_home goes as the next walk whatever is in store. Proposed: yes.
+   Ruled (design session 43): yes.
 17. The bedesman holds the ring with no state that takes him from it but bedesman_is. Hollowed counts as away. Proposed: Catherine, as debt 305.
+   Ruled (design session 43): yes.
 18. Lodge: every bound lamp goes out, and three in twelve crack (the path has "cracks or goes dark"). The number: proposed by the second structure writer, worked out by nobody.
+   Ruled (design session 43): yes: three of twelve, on the relighting card in V-3.
 19. A share kept spare saves nothing on carry or lodge. Proposed: yes. Carried stones and bound ones have no order to be last in.
+   Ruled (design session 43): yes.
 20. spare_kept, out_at, thatch_spare and tally_mixed are the real game's, as gap 10's are. Proposed: yes.
+   Ruled (design session 43): yes.
 21. o_lamp_called unanswered when B47 comes: nobody remarks, and the peg is blank. Its `left` line plays only where B47 comes a day late. Proposed: yes.
+   Ruled (design session 43): yes.
 FORMAT: a scene can't shut older sheets' scenes. The smallest change: `holds_back`, a list of older beats, on a beat. Until then the build does it, by the list above.
+   Ruled (design session 43): no new field. The build holds them from found_is, by the list above, and V-1's daily lines with them.
 NOT SETTLED. Of 400 random players 341 reached B47 in the walk's visits. Given 40 more visits 41 of the other 59 did, and 18 didn't. Most of the 59 were at the watch or hadn't seen B46, but the 18 weren't looked at one by one, and a few of the 59 had the finding behind them.
