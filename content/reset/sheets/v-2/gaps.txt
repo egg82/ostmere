@@ -90,10 +90,15 @@ FORMAT: a later sheet can't close an older offer's change: o_stream's is open al
    Ruled (design session 43): no new field. `wed` is set once, by the evening's own lines (`sets` on every version that can play in that place), so a later change to o_stream can't turn it over. The build closes that change at seen:cask.
 
 22. goal.v2.watch has to come before goal.v2.turn, so it is written where it stood, in lines-1.jsonl. Later writers of goals: leave it first.
+   Ruled (design session 43): yes.
 23. The nag about the footings: the path has a week, session 43 two days. Counted from the finding, not from where_house, because the last stone can't be laid before it. Proposed: yes.
+   Ruled (design session 43): yes.
 24. o_house_site's card says "pale stone lying near", before herd_close and Hugh have shown it. It says nothing about what it does. Proposed: yes.
+   Ruled (design session 43): yes.
 25. o_floor=count and left: the settled line is "whoever spoke against her". iv-7 has Lucy ask for the hands, so it is hers. Proposed: yes.
+   Ruled (design session 43): yes.
 26. The slide's card can't name who has to deal with it if it's left. It says "until somebody has to do something about it". Proposed: yes.
+   Ruled (design session 43): yes.
 
 OLDER RECORDS that stop being true here (not edited)
 iv-3: o_stream's change after cask. v-1: r_spirit_oil and r_hand_setter go on, and neither counts supply. iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil give a different shortfall from the one here (gap 3). Daily lines with Oliver and Ursula as neighbours, once wed is set.
