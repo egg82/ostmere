@@ -66,6 +66,7 @@
 {"id": "v6_robert.1.none", "in": "v6_robert", "seq": 1, "who": "anne", "when": "always", "text": "That's the bog bridge. Robert waited a day for you to say which way, and then he went and built it.", "from": "path"}
 {"id": "v6_robert.2.axe", "in": "v6_robert", "seq": 2, "who": "anne", "when": "o_search=search & axe_found", "text": "The road crew's standing out there with Robert's axe. You went out in the dark and brought it home to me, so I took it down off its hook for tonight.", "from": "path"}
 {"id": "v6_robert.2.silent", "in": "v6_robert", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "v6_post.1.nicholas.alone", "in": "v6_post", "seq": 1, "who": "nicholas", "when": "nicholas_is=post & (went_causeway=marian | went_near=marian | went_far=marian | went_second=marian)", "text": "IT'S ON OUR TRACK! IT'S PAST THE CLAMP AND THERE'S NOBODY CARRYING IT!", "from": "new"}
 {"id": "v6_post.1.nicholas", "in": "v6_post", "seq": 1, "who": "nicholas", "when": "nicholas_is=post", "text": "MOTHER! IT'S ON OUR TRACK! IT'S PAST THE CLAMP AND THERE'S NOBODY CARRYING IT!", "from": "path"}
 {"id": "v6_post.1.marian", "in": "v6_post", "seq": 1, "who": "marian", "when": "marian_is=post", "text": "It's at the clamp. It's at the woodpile. It's at the door.", "from": "path"}
 {"id": "v6_post.1.none", "in": "v6_post", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

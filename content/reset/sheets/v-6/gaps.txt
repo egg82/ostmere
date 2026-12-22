@@ -331,6 +331,10 @@ THE DAILY LINES (B)
 
 READ AS PAGES, THE NIGHT
 48. A lamp that has been out since B47 (lamps_dark>=1) gets a thread like the others, and threads.2.nowork, card_orders_told and goal.v6.orders say that it's "going to go dark". threads.2.ask, card_orders_set and o_orders=set.2.back now play by whether a change of orders could light a lamp at all. Proposed: leave the rest, if V-5 shows those lamps as dark ones too; otherwise one version of threads.2 for lamps_dark>=1.
+   Ruled (design session 55): yes: leave the rest.
 49. relight_road (v-3) isn't among the cards that night_on closes. Played between two steps it puts lamps_dark to 0, and a dark lamp lights in the middle of the night with no line for it. Proposed: add it to night_on's list in stretch.json.
+   Ruled (design session 55): yes, added.
 50. v6_post.1.nicholas calls to his mother, who can be standing on one of the three roads. The words are the path's. Proposed: as it is.
+   Ruled (design session 55): where she's on a road he shouts the same without calling her.
 51. The night can't begin without the player: walk_out, light_eve and dusk all ask at_home, and from light_eve no offer or card that takes the player to the watch is open. So the night needs no sent_for of its own, as long as V-5's covers the watch, the post and the road at the last stage (wanted_home has stage:hearth>=15; here it asks at_watch alone).
+   Ruled (design session 55): yes. V-5's covers all three now.
