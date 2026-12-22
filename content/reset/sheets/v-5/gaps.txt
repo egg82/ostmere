@@ -431,7 +431,12 @@ THIRD SCENE PART (A2c): gaps from 58.
 
 LAST SCENE WRITER (A2d): gaps from 64
 64. The late piece (set_piece) gives nothing back that a card can name: the cauk is spent, and only the holder's share changes. Proposed, and written: card_set_piece says the cost and the five in a hundred, and claims no gain. Under Sorrel it points to the cards for who holds it.
+   Ruled (design session 54): yes.
 65. The settled button says that whoever is placed "set out this morning", but walk_out plays on the next visit. Proposed: the words stand, and the real game plays walk_out the next time the player looks in.
+   Ruled (design session 54): yes.
 66. The path has a walker who was asked back name their road at once, before the board has a name on it. Proposed, and written: the far cold road, but the near one for John, whom Lucy keeps off the far one. Hugh names none. The player can still put them elsewhere.
+   Ruled (design session 54): yes.
 67. Never answered, the path ends on Anne's line. Proposed, and written: the walker answers her in one sentence (who_stands.4.b), and it isn't a promise of any road.
+   Ruled (design session 54): yes.
 68. The settled board lines on the glass, the cans and the water office's list are changed where a fact was missing or not always true: the cards say what each does, and the clerks' names are the ones he got to. Proposed: yes.
+   Ruled (design session 54): yes.
