@@ -2,3 +2,4 @@
 {"id": "scr_drift_card", "when": "seen:drift_down", "lines": ["screen.v4.drift"], "why": "the season card: strays on the road, two on every guard, half yields at home"}
 {"id": "snd_wax", "when": "wax_way=read", "sound": "missing: a wax seal cracking", "why": "o_pages"}
 {"id": "snd_tub", "when": "waits:tub_full", "sound": "missing: water running out of a wooden tub", "why": "the tub"}
+{"id": "snd_cairn", "when": "cairn_is=broken", "sound": "missing: a hammer on stone, once, a long way off", "why": "cairn_words"}
