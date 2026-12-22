@@ -50,7 +50,7 @@
 {"id": "asking_game.5.v3", "in": "asking_game", "seq": 5, "who": "toby", "when": "plays_as=left", "text": "You've asked. You've just got to stand there now. Nine. Ten.", "from": "new"}
 {"id": "asking_game.5", "in": "asking_game", "seq": 5, "who": "maud", "when": "always", "text": "Yes.", "from": "new"}
 {"id": "asking_game.6.v2", "in": "asking_game", "seq": 6, "who": "maud", "when": "plays_as=no", "text": "Ask me tomorrow.", "from": "new"}
-{"id": "asking_game.6.v3", "in": "asking_game", "seq": 6, "who": "telling", "when": "plays_as=left", "text": "Ivo stands on one leg, and then on the other. Maud looks at a cloud. Toby gets all the way to two hundred.", "from": "new"}
+{"id": "asking_game.6.v3", "in": "asking_game", "seq": 6, "who": "telling", "when": "plays_as=left", "text": "Ivo stands on one leg, and then on the other. Maud looks at the top of the wall. Toby gets all the way to two hundred.", "from": "new"}
 {"id": "asking_game.6", "in": "asking_game", "seq": 6, "who": "telling", "when": "always", "text": "It goes on like that. Toby runs out of fingers, and has to use one of Ivo's.", "from": "new"}
 {"id": "asking_game.7.v2", "in": "asking_game", "seq": 7, "who": "ivo", "when": "plays_as=no", "text": "You could say yes ONCE!", "from": "new"}
 {"id": "asking_game.7.v3", "in": "asking_game", "seq": 7, "who": "lucy", "when": "plays_as=left & no_meal", "text": "Come in, all three of you. It's nearly dark.", "from": "new"}
@@ -62,9 +62,9 @@
 {"id": "asking_game.9.v2", "in": "asking_game", "seq": 9, "who": "lucy", "when": "plays_as=no & no_meal", "text": "Come in, all three of you, and bring some of that wood.", "from": "new"}
 {"id": "asking_game.9.v3", "in": "asking_game", "seq": 9, "who": "lucy", "when": "plays_as=no", "text": "Supper! Bring some of that wood in with you.", "from": "new"}
 {"id": "asking_game.9.v4", "in": "asking_game", "seq": 9, "who": "toby", "when": "plays_as=left", "text": "I don't know. I'll have to ask Maud.", "from": "new"}
-{"id": "asking_game.9", "in": "asking_game", "seq": 9, "who": "ivo", "when": "always", "text": "THE WOOD! AND CARRYING ME!", "from": "new"}
+{"id": "asking_game.9", "in": "asking_game", "seq": 9, "who": "ivo", "when": "always", "text": "The wood! And CARRYING ME!", "from": "new"}
 {"id": "asking_game.10.v2", "in": "asking_game", "seq": 10, "who": "telling", "when": "plays_as=no", "text": "Maud looks at Toby. He has to think about it.", "from": "new"}
-{"id": "asking_game.10.v3", "in": "asking_game", "seq": 10, "who": "telling", "when": "plays_as=left", "text": "Maud's still looking at the cloud.", "from": "new"}
+{"id": "asking_game.10.v3", "in": "asking_game", "seq": 10, "who": "telling", "when": "plays_as=left", "text": "Maud's still looking at the top of the wall.", "from": "new"}
 {"id": "asking_game.10", "in": "asking_game", "seq": 10, "who": "telling", "when": "always", "text": "Maud goes past you to the fire with three sticks under one arm, and Ivo on her back.", "from": "new"}
 {"id": "names_down.1.v2", "in": "names_down", "seq": 1, "who": "telling", "when": "anne_is=town & robert_is=town", "text": "The bedesman's on the end of the bench at Anne's table, with a cup in their hands. Robert's moved up to make room.", "from": "new"}
 {"id": "names_down.1.v3", "in": "names_down", "seq": 1, "who": "telling", "when": "anne_is=town", "text": "The bedesman's on the end of the bench at Anne's table, with a cup in their hands.", "from": "new"}
@@ -77,22 +77,22 @@
 {"id": "names_down.4", "in": "names_down", "seq": 4, "who": "bedesman", "when": "always", "text": "Kate, I suppose, or somebody with a good hand. Nobody's been asked yet.", "from": "new"}
 {"id": "names_down.5.v2", "in": "names_down", "seq": 5, "who": "anne", "when": "anne_is=town", "text": "Then I'd want the day put beside it, and where they were going. Who is it that wants to know?", "from": "new"}
 {"id": "names_down.5", "in": "names_down", "seq": 5, "who": "joan", "when": "always", "text": "All of mine are in songs, and I know which verse. I'd want to hear how they sounded in a book first. Who wants to know?", "from": "new"}
-{"id": "names_down.6", "in": "names_down", "seq": 6, "who": "bedesman", "when": "always", "text": "I do. I've asked at three tables now, and I couldn't tell you why.", "from": "new"}
+{"id": "names_down.6", "in": "names_down", "seq": 6, "who": "bedesman", "when": "always", "text": "I do. I've asked at three tables now.", "from": "new"}
 {"id": "names_down.7.v2", "in": "names_down", "seq": 7, "who": "robert", "when": "anne_is=town & robert_is=town", "text": "It's a fair question. We'll talk about it tomorrow.", "from": "new"}
 {"id": "names_down.7.v3", "in": "names_down", "seq": 7, "who": "anne", "when": "anne_is=town", "text": "Come back on a night when everybody's in, and I'll ask them.", "from": "new"}
 {"id": "names_down.7.v4", "in": "names_down", "seq": 7, "who": "edward", "when": "edward_is=town", "text": "Put me down for a short one. I'm not having Joan add a chorus.", "from": "new"}
 {"id": "names_down.7", "in": "names_down", "seq": 7, "who": "joan", "when": "always", "text": "Come back tomorrow. I'll have thought about it.", "from": "new"}
 {"id": "names_down.8", "in": "names_down", "seq": 8, "who": "telling", "when": "always", "text": "The bedesman finishes what's in the cup, and goes over to the next table.", "from": "new"}
 {"id": "stamped_rota.1", "in": "stamped_rota", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's at the clerks' door. She's found tomorrow's rota in the tray there, and it's got a neat stamp in one corner.", "from": "new"}
-{"id": "stamped_rota.2", "in": "stamped_rota", "seq": 2, "who": "lucy", "when": "always", "text": "One of the clerks has stamped tomorrow's rota, as if an office had approved it, so nobody can tell me now that they didn't know what job they were down for.", "from": "path"}
+{"id": "stamped_rota.2", "in": "stamped_rota", "seq": 2, "who": "lucy", "when": "always", "text": "One of the clerks has stamped tomorrow's rota, as if an office had approved it.", "from": "new"}
 {"id": "stamped_rota.3.v2", "in": "stamped_rota", "seq": 3, "who": "denis", "when": "watch_by!=denis", "text": "It's got me down for the ditch twice.", "from": "new"}
 {"id": "stamped_rota.3", "in": "stamped_rota", "seq": 3, "who": "telling", "when": "always", "text": "You ask her which office.", "from": "new"}
 {"id": "stamped_rota.4.v2", "in": "stamped_rota", "seq": 4, "who": "lucy", "when": "watch_by!=denis", "text": "It's been stamped, Denis.", "from": "new"}
 {"id": "stamped_rota.4", "in": "stamped_rota", "seq": 4, "who": "lucy", "when": "always", "text": "I can't read it. It might be weights.", "from": "new"}
-{"id": "stamped_rota.5.v2", "in": "stamped_rota", "seq": 5, "who": "telling", "when": "walter_is=town", "text": "She pins it up on the board. Walter comes over to look at the stamp, and taps it gently with one finger.", "from": "new"}
+{"id": "stamped_rota.5.v2", "in": "stamped_rota", "seq": 5, "who": "telling", "when": "walter_is=town", "text": "She pins it up on the board. Walter comes over to look at the stamp.", "from": "new"}
 {"id": "stamped_rota.5", "in": "stamped_rota", "seq": 5, "who": "telling", "when": "always", "text": "She pins it up on the board.", "from": "new"}
 {"id": "line_north.1", "in": "line_north", "seq": 1, "who": "telling", "when": "always", "text": "Kate has the map flat on her end of the table, with a stone on each corner. She's ruling a thin line from the city's north gate, and it goes off the top of the sheet.", "from": "new"}
-{"id": "line_north.2", "in": "line_north", "seq": 2, "who": "kate", "when": "always", "text": "There are old cairns going that way, and nobody's ever put them on a map! The record says the Chequer had somewhere up there, a long way past the city.", "from": "new"}
+{"id": "line_north.2", "in": "line_north", "seq": 2, "who": "kate", "when": "always", "text": "There are old cairns going that way, and nobody's ever put them on a map! The record of the Breaking says the Chequer had somewhere up there, a long way past the city.", "from": "new"}
 {"id": "line_north.3", "in": "line_north", "seq": 3, "who": "telling", "when": "always", "text": "You ask her how far it is.", "from": "new"}
 {"id": "line_north.4", "in": "line_north", "seq": 4, "who": "kate", "when": "always", "text": "I don't know. I've run out of map.", "from": "new"}
 {"id": "line_north.5", "in": "line_north", "seq": 5, "who": "telling", "when": "always", "text": "She pins another sheet along the top and carries the line on. Beside it she writes \"the cold\", and further up, \"past the lamps\".", "from": "new"}
@@ -150,7 +150,7 @@
 {"id": "B44.17", "in": "B44", "seq": 17, "who": "telling", "when": "always", "text": "He gets out his list book and rests it on his knee, shut.", "from": "new"}
 {"id": "journal_iv6_page", "in": "journal", "seq": 5997, "who": "journal", "when": "seen:page_read", "text": "Sorrel had read the page by the time I got up. They asked me if I'd known, and I said yes. Then we went for the water.", "from": "new", "silent": true}
 {"id": "journal_iv6_plan", "in": "journal", "seq": 6001, "who": "journal", "when": "seen:B44", "text": "Thompson can bind me to the stone again. It would keep the valley safe for a generation, and it would cost me everyone I know, a little at first and then all of them at the next Black Drift. I asked for another way. He hasn't got one.", "from": "path", "silent": true}
-{"id": "journal_iv6_left", "in": "journal", "seq": 6002, "who": "journal", "when": "o_ledger=left", "text": "The holder is me. Thompson asked whether he should go on holding his years off, and I haven't told him.", "from": "path", "silent": true}
+{"id": "journal_iv6_left", "in": "journal", "seq": 6002, "who": "journal", "when": "o_ledger=left", "text": "In Thompson's list book it says that the holder was asked. That's me. He wants to know whether to go on holding his years off, and I haven't told him.", "from": "new", "silent": true}
 {"id": "journal_iv6_decline", "in": "journal", "seq": 6003, "who": "journal", "when": "o_ledger=decline", "text": "Thompson asked me whether he should go on holding his years off. I said that was for him to decide.", "from": "path", "silent": true}
 {"id": "journal_iv6_keep", "in": "journal", "seq": 6004, "who": "journal", "when": "o_ledger=keep", "text": "Thompson asked me whether he should go on holding his years off. I told him to keep them off. The price of salt has gone from his list book.", "from": "new", "silent": true}
 {"id": "journal_iv6_letgo.v2", "in": "journal", "seq": 6005, "who": "journal", "when": "o_ledger=letgo", "text": "Thompson asked me whether he should go on holding his years off. I told him to let them go, and it can't be undone. He won't lose anything more from his list book.", "from": "new"}
