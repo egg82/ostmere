@@ -1100,3 +1100,8 @@
 {"field": "crew", "value": "water_office_clerks", "what": "the clerks who still walk in the water office street"}
 {"field": "crew", "value": "wood", "what": "the wood crew"}
 {"field": "for", "value": "three_days", "what": "every third day while the rate holds"}
+{"field": "of", "value": "cart_stop", "what": "the carts a stop in the galleries ties up"}
+{"field": "of", "value": "city_end_lamps", "what": "the lamps at the ends of the city's streets"}
+{"field": "scope", "value": "not for the city", "what": "only jobs in the city are barred"}
+{"field": "scope", "value": "no heavy work, no far jobs", "what": "light work in town is still done"}
+{"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}

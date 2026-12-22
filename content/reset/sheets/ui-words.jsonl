@@ -600,3 +600,20 @@
 {"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn, before it's sent", "serves": "SC28", "from": "new"}
 {"id": "party_nights", "kind": "state", "text": "Somebody here can't stand that many nights in a row. It takes a second walk, and {n} days more in all.", "where": "v-4's cairn walks, before they're sent", "serves": "SC28", "from": "new"}
 {"id": "second_job", "kind": "button", "text": "Add another job there", "where": "the search cards", "serves": "SC22", "from": "new"}
+{"id": "bar_way_1=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_1=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_1=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=forge", "kind": "value", "text": "forge", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=gallery", "kind": "value", "text": "gallery", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=beds", "kind": "value", "text": "beds", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=post", "kind": "value", "text": "post", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=forge", "kind": "value", "text": "forge", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=gallery", "kind": "value", "text": "gallery", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=beds", "kind": "value", "text": "beds", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=post", "kind": "value", "text": "post", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
