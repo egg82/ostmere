@@ -23,4 +23,4 @@
 {"id": "richard_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Richard is. B10 sets edge, and I-4's first beat sets town."}
 {"id": "john_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where John is. B10 sets edge, and I-4's first beat sets town."}
 {"id": "ivo_is", "kind": "choice", "values": ["unmet", "edge", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ivo is. B10 sets edge, and I-4's first beat sets town."}
-{"id": "behind_is", "kind": "choice", "values": ["unmet", "edge", "dead"], "start": "unmet", "about": "The man who walked behind them. On screen he never has a name."}
+{"id": "behind_is", "kind": "choice", "values": ["unmet", "edge", "dead"], "start": "unmet", "about": "The man who walked behind them. On screen he never has a name.", "on_board": "nameless"}

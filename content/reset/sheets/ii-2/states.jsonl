@@ -1,5 +1,5 @@
 {"id": "marian_is", "kind": "choice", "values": ["unmet", "patch", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Marian is. patch: she has been met and is at her own fire in the Ashwood."}
-{"id": "nicholas_is", "kind": "choice", "values": ["unmet", "patch", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nicholas is. patch: as marian_is."}
+{"id": "nicholas_is", "kind": "choice", "values": ["unmet", "patch", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nicholas is. patch: as marian_is.", "on_board": "named"}
 {"id": "met_by", "kind": "choice", "values": ["smoke", "shout"], "about": "How the town met Marian and Nicholas. smoke: somebody followed the smoke to their patch. shout: nobody had gone, so Nicholas came to the trunk line.", "read_later": ["ii-4"]}
 {"id": "o_site", "kind": "choice", "values": ["road", "elk", "patch"], "about": "The first answer to where the Ashwood post goes. Never left."}
 {"id": "site", "kind": "choice", "values": ["road", "elk", "patch"], "about": "Where the post is being built now.", "read_later": ["ii-3", "ii-4", "the-close"]}

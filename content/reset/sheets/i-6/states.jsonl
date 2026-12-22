@@ -1,4 +1,4 @@
-{"id": "robert_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Robert is."}
+{"id": "robert_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Robert is.", "on_board": "named"}
 {"id": "anne_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Anne is."}
 {"id": "stranger_is", "kind": "choice", "values": ["unmet", "town", "gone"], "start": "unmet", "about": "The man who comes to supper before B16. On screen he never has a name."}
 {"id": "o_rack", "kind": "choice", "values": ["yes", "no", "left"], "about": "Lucy's first ask, the night by the smoking rack. no and left: Martin sits up.", "read_later": ["i-7", "iii-7", "the-close"]}
