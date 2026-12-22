@@ -16,7 +16,7 @@ fog.elk | o_walked | the patch only where patch_marked; who ate it only where wa
 -- fin_seam: base shut, silent, nicholas, marian, empty, silent, road, elk, patch, base
 seam.shed | nicholas_is=dead & seen:woodshed | nobody died, or Marian never counted it | nothing
 seam.sat | sat_last & !nicholas_is=dead | he is dead; sat_last with him alive only | nothing
-seam.alex | alexander_is=town & !alex_heard & !pile_way=guard & (pile_way=move | o_split) | he never came, he was heard on the night, or the pile was guarded | nothing
+seam.hughs_father | alexander_is=town & !hughs_father_heard & !pile_way=guard & (pile_way=move | o_split) | he never came, he was heard on the night, or the pile was guarded | nothing
 seam.crack | o_seam & !o_seam=left | - | crack_left
 seam.price_ask | o_price=ask | - | -
 seam.burners | o_burners & !o_burners=left | the post is shut: its wall isn't there to hang anything on | the version told as past
@@ -63,7 +63,7 @@ road.haul_open | laid_any & !o_haul | - | -
 
 THE SKIPS, FROM V-6'S OWN STATES
 post_heard (voice_1 to voice_4 = v6_post) | fin_seam.1 doesn't say who keeps the fire; the ground it stands on still plays
-alex_heard (camp_voice=alexander at v6_camp, or pass_1 to pass_3 = v6_father), or pile_way=guard | seam.alex
+hughs_father_heard (camp_voice=alexander at v6_camp, or pass_1 to pass_3 = v6_father), or pile_way=guard | seam.hughs_father
 robert_heard (v6_robert, which is also voice_1's last case, so it holds in most runs) | fin_road.1 takes its .heard version
 light_price=page (page_minds has said who minds) | hand.price
 course_of=table (names given at the table) | names.setter and names.piers; fin_names.1 is the roll
@@ -348,9 +348,9 @@ sacks_each (iii) | o_sacks=each | nobody
 sacks_none (iii) | o_sacks=none | nobody
 split_in (iii) | o_split=in & pair_at=town | Isabella
 split_camp (iii) | o_split=camp & pair_at=camp & !camp_shut | Isabella; the camp is shut
-hugh_deep (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=deep & alexander_is=town & !alex_heard | Hugh, Alexander
-hugh_light (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=light & alexander_is=town & !alex_heard | Hugh, Alexander
-pile_move (iv) | o_pile=move & pile_way=move & !seam_a=alex & !seam_b=alex | nobody; fin_seam has said it
+hugh_deep (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=deep & alexander_is=town & !hughs_father_heard | Hugh, Alexander
+hugh_light (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=light & alexander_is=town & !hughs_father_heard | Hugh, Alexander
+pile_move (iv) | o_pile=move & pile_way=move & !seam_a=hughs_father & !seam_b=hughs_father | nobody; fin_seam has said it
 hugh_press (iv) | o_hugh=press & hugh_is=town & !taken_is=hugh | Hugh
 hugh_leave (iv) | o_hugh=leave & hugh_is=town & !taken_is=hugh | Hugh
 -- epi-17 | pool_john_elizabeth | ii iii v
@@ -521,8 +521,8 @@ left_v | rest | !o_short_bar=left & !(o_lamp_house=left & lives_up=setters & !ho
 THE SKIPS: what has just been said | what the pool leaves out
 seam_a or seam_b=shed, or fin_seam's nicholas base (post_now) | pool_gone.nicholas
 names_a or names_b=setter; under the roll, the table (course_of=table) | pool_gone.home; pool_gone.stones where setter_name was given at the table
-seam_a or seam_b=alex | pool_warm_folk.pile_move
-alex_heard (V-6's father at the gate) | pool_warm_folk.hugh_deep and .hugh_light
+seam_a or seam_b=hughs_father | pool_warm_folk.pile_move
+hughs_father_heard (V-6's father at the gate) | pool_warm_folk.hugh_deep and .hugh_light
 hurt_house=davy or oliver (V-6) | that one's pool_guard.house_*
 hurt_house, any (the Unpaid at the door on the night) | pool_city.cairn_whole
 pass_1 to pass_3=v6_goat | the goat, small_news's second line
