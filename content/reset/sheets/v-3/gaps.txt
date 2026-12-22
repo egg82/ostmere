@@ -122,3 +122,69 @@ FORMAT: an answer that is always grey (the keepers). Not needed: a line of the c
 
 OLDER RECORDS that stop being true here (not edited)
 v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps the walker off them. ii-5's r_line_raids_still doesn't count the road's far end.
+
+V-3, second half (Thompson's two evenings, the small town, the tub, the lamp-house lit, o_keel, the lamp-house's guard).
+
+NAMES. supper_fault and own_supper (barley was taken), small_town, tub_shed, B48. light_scene gives one of the first four a visit. piece_way and piece_home for the loose piece; house_guard (told) and house_stands (really there) for the lamp-house.
+
+B48
+where the player is (b48_at) | what they have of it
+out past the last cairn (site) | they see it themselves; b48_seen is set. At the cairn or in the hollow, the same scene in another place
+home | at dusk, whoever led comes in and tells it, whole
+the watch, the post, on the road | it's brought to them there, whole
+fallen, on the way back to the warm stone | it waits, and has the first visit after they wake
+who | from
+who lights it (lit_by) | Anne, as her settled line says she will; anne_is not town: one of the three setters at the last cairn
+who led and tells it (b48_by) | John, Oliver, Sybil, Hugh, Giles, Vincent, Lewis: the first in town, whole, not off the board and not standing guard; else one of the three setters
+who touches the stone (stone_by) | Hugh, if he's on his feet, not deep and not off the board; Ralph; Sybil; else nobody can say what it was
+what they see first | how far the light goes; then that the hill of ash beside it has an edge, and the edge is cut stone; then how big; then rows of old letters
+the journal that night | which
+the letters | letters_known (seen:B42, iv-4: its journal has the word on Sorrel's wrist and the first place's name side by side): the settled page. Without it: only that there were letters, and what they looked like
+about Sorrel, tell_way unset or not, and never told | the unfinished line comes back, whole (unsaid_back)
+tell_way=tell, sorrel_told | nothing
+tell_way=tell, and lost by morning | nothing: the player did say it. Gap 13
+
+O_LAMP_GUARD, the lamp-house: the sum is above, 11 a visit (hollow 13) against 7. Its card says both, and that the rest go to the next best place.
+giles | as at the far lamps, and not off the board, and not already at the far lamps | else grey, with which of these it is
+davy | as at the far lamps, and not already there | else grey
+the hunt | on the other question. While somebody is out on it, or the den is empty, this one isn't on screen
+
+O_KEEL, in words the player has. Looked up: no sheet to V-2 says "Hearth" but for an ordinary fireplace, so the card can't.
+answer | what the card can say truly now
+take | cauk all through, as much as 60 points: six walks off the scarps. 3 cart-days (hollow 5). Whatever it's built into asks 20 in a hundred of its holder's share, where new stone asks 15
+leave | nothing to carry. All the cauk anybody wants has to be found. It can be fetched on any later walk
+60 points is 24 hand-days at V-2's 0.4 a point; 5 in a hundred is about a third of a day a season, for good.
+
+BY VISIT, as played
+player | supper_fault | small_town | own_supper | tub_shed | B48
+answers everything early, or leaves everything; the cairn or the hollow; each pick or none; no hall | 5 | 6 | 7 | 8 | 9
+gone twenty days before the guesses, before the lamps are opened, two visits after that, or before B48 | 5 | 6 | 7 | 8 | 9
+gone twenty days, and the walls are up on their return (visit 4) | 7 | 8 | 9 | 5 | 6
+at the watch, the post, on the road or past the last cairn from visit 9 | 5 | 6 | 7 | 8 | 9
+fallen from visit 9, awake on 11 | 5 | 6 | 7 | 8 | 11
+out past the cairn or fallen at B47, home on visit 3 | 7 | 8 | 9 | 10 | 11
+the lost setter's ring falls on 4 | 6 | 7 | 9 | 8 | 10
+never sends the crew | 5 | 6 | 7 | 10 | 11
+Thompson dead or away | - | 5 | - | 8 | 9
+Ulric or Oliver dead | 5 | 6 | 7 | - | 8
+Empty visits: none in the first four rows. 9 and 10 for somebody fallen. 8 and 9 where nobody is sent to the walls (the crew's four days). 6 and 7 without Thompson. 7 where nobody can take a name off. The play puts up one course a visit however long the player is away; the real game puts up all it has stone for.
+
+GAPS
+11. o_keel without the Hearth: the choice can be understood (cauk now, a heavier hold for good), but not what it's for. Proposed: ask it here, as it stands. If that isn't enough, move o_keel, piece_*, fetch_piece and the r_piece_ and r_new_claim rates whole to V-5, where the Hearth is first named; B48 loses nothing.
+12. Nothing here can say what closes o_keel. Proposed: the card says "on any later walk", and V-5 warns the visit before the last course and closes it there. V-5 prices taking the building down (GB12).
+13. Told once, and lost by morning (tell_way=tell, !sorrel_told): no unfinished line. Proposed: yes; that player did say it.
+14. A player at home hears it from people who walked back, a day and a half later (hollow, two and a half). In play it's the visit after the walls. Proposed: the light is lit the evening the walls are up, and B48 is the dusk they come in; the real game counts the road.
+15. Away twenty days before the guesses or before the lamps are opened: B48 can't come within three visits, because the walls wait for the lamps to be opened. Proposed: leave it. The walls are that long, and there's something on every visit.
+16. Evenings still owed when the walls are up five days after the lamps were opened go after B48, into V-4. B48 waits for the tub only, one visit at most. Proposed: yes.
+17. A player who lives at the watch or the post has no light evenings until they're home. Proposed: yes; nothing replaces them.
+18. A thin pot (no_meal) doesn't hold either supper; each has a version. Proposed: yes.
+19. Giles off the board (stay_off) can't stand at the lamp-house, but can at the far lamps, by the first half. Proposed: yes; the far lamps have a setters' post, and he'd be going as a guard.
+20. Toby, Maud and Ivo: no older state can take any of them away, so no run lacks one. Proposed: no versions.
+21. r_piece_claim, r_new_claim and r_piece_cauk act on a building that isn't there yet. Proposed: V-4 shows the 60 on its cauk count; V-5 reads the other two.
+22. "The step of warmth" (r_last_lamp_warm) and V-2's half nights (walk_up) are two units. Proposed: the build says what a step is once, in half nights.
+FORMAT: nothing new.
+
+Looked up: the bedesman has never said "good" by itself: new to them. Hugh's "Sorry" is his habit since V-1, so it's within the salt rule if nothing else of his here has it. Ulric's left hand and the adze are first seen here. The frog is III-8's and Ivo's. Robert's "it wanders" is II-6's, by Anne. Edith's and Lucy's real houses are never described: new here.
+
+OLDER RECORDS that stop being true here (not edited)
+v-3's o_lamp_guard: once the lamp is lit, the next visit falls on the lamp-house, not the far lamps. v-1's and v-2's lines that call the lamp at the last cairn "the last lamp" (last_lamp_is, Anne's sign): from B48 that's the lamp-house's.
