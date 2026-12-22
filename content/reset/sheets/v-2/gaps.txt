@@ -242,3 +242,6 @@ GAPS, second half
 FORMAT: a scene can't shut older sheets' scenes. The smallest change: `holds_back`, a list of older beats, on a beat. Until then the build does it, by the list above.
    Ruled (design session 43): no new field. The build holds them from found_is, by the list above, and V-1's daily lines with them.
 NOT SETTLED. Of 400 random players 341 reached B47 in the walk's visits. Given 40 more visits 41 of the other 59 did, and 18 didn't. Most of the 59 were at the watch or hadn't seen B46, but the 18 weren't looked at one by one, and a few of the 59 had the finding behind them.
+
+36. idle_day's visit still speaks two daily lines, V-2's or, if those are held, V-1's. Proposed: the build plays no daily line on that visit.
+   Ruled (design session 45): yes. Nothing else happens that day, and nobody says anything else either.
