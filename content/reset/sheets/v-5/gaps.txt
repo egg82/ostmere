@@ -1,0 +1,454 @@
+V-5, first structure part: tables, then what the path leaves open.
+Sums are worked by sums.py in the writer's scratch folder, on math/act-5.md's sizes. "Proposed" is the first structure writer's, worked out by nobody.
+
+THE STAND-INS
+None left.
+
+A STAGE IS A FIFTEENTH
+Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks. No player ever sees a fifteenth: a card that says one or two fifths reads the stage, as fifths.
+
+PLACES: loads, cart-days there and back
+place | Still | Drift | Clear | sends
+Ashwood post | 4, 4 cd | 4, 4 cd | 6, 6 cd | charwood
+mining camp | 4, 8 cd | 6, 12 cd | 4, 8 cd | ruddle
+watch | 6, 12 cd | 4, 8 cd | 4, 8 cd | records
+lamp-house, cairn | 5, 15 cd | 6, 18 cd | 8, 24 cd | cauk
+lamp-house, hollow | 4, 20 cd | 5, 25 cd | 6, 30 cd | cauk, half as much again
+home's own stone | 7 cd | 7 cd | 7 cd | stone, until the fifth course is up
+
+CAN FOUR BARS BE FULL AT ONCE? Seven carts are 49 cart-days, 61 with Oliver at his top.
+site, season | the four, with home's 7 | left at 49 | left once the five are up | left with Oliver, building
+cairn, Still | 46 | 3 | 10 | 15
+cairn, Drift | 49 | 0 | 7 | 12
+cairn, Clear | 53 | 4 short | 3 | 8
+hollow, Still | 51 | 2 short | 5 | 10
+hollow, Drift | 56 | 7 short | 0 | 5
+hollow, Clear | 59 | 10 short | 3 short | 2
+So while the five go up, a player with the hollow and no Oliver can't fill all four in any season. Once the five are up home's stone stops, and the Still that stands has room for all four from either site: waiting for the last turn always gives everybody a way in. No size changes. The waystation and the caches have no bar and are in no sum.
+
+DAYS TO THE FIFTH COURSE, marks' stops left out
+hungry | nothing ahead, cairn | hollow | stone in a row | if nothing could stand in
+nobody | 7.0 | 7.0 | 7.0 | 7.0
+the post | 10.5 | 10.5 | 9.0 | 14
+the camp | 10.5 | 8.4 | 10.5 | 14
+the watch | 14 | 14 | 14 | 14
+the lamp-house | 10.5 | 8.4 | 9.0 | 14
+all four, or no cart sent | 14 | 14 | 14 | 14
+A row does nothing with everybody fed, or with only the camp or the watch hungry. The card says so by lay_spare.
+
+CAUK AHEAD (V-2's thirty, V-4's count, the cairn's stone 40, the piece 60; they add)
+points ahead | nobody hungry | lamp-house | camp | both
+0 | 7.0 | 10.5 | 10.5 | 14
+30 | 7.0 | 8.4 | 9.5 | 12.6
+40 | 7.0 | 7.7 | 9.1 | 12.2
+60 | 7.0 | 7.0 | 8.4 | 11.2
+100 | 7.0 | 7.0 | 7.0 | 9.4
+130 | 7.0 | 7.0 | 7.0 | 8.0
+
+DOES ONE PLACE STARVED WIN EVERY SUM? In days, yes: from 60 points ahead the lamp-house goes hungry and the Hearth is no later. In carts, no, because its bar is short:
+site | saved by not feeding it, Drift / Clear | lost if it's outside: its first season free (Still) and half as much again to feed it for one season | 
+cairn | 18 / 24 | 15 + 7.5 = 22.5
+hollow | 25 / 30 | 20 + 10 = 30
+So it loses in the Drift, and is about even in the Clear. The one way that beats feeding it is to starve it while the five go up, feed it for the last seven days and wait for the last turn; that costs about a week and 14 points of charwood. No size changes: see gap 1.
+
+A place is shut here only if it was shut when the stretch opened; one that is sent nothing goes on at half pace.
+SENT FIRST (short_way=send): bar_from's bar is full, and short_other's is short in its stead, where seven carts can't fill all four (bars_bind). Where bar_from was short because the order left it out, sending puts it back in.
+A SHUT PLACE sends nothing, can't have a full bar, stops the light, and nobody comes from it on the night of the bars. Its card (open_post and the rest) stays up: one load, there and back. The post, camp and lamp-house shut: their material can still be stood in for. The watch shut: no records come, and nothing stands in, so the five wait until a cart opens it. The goal has to say so.
+
+THE RIM'S LINE (rim_post, rim_camp, rim_watch, rim_far; V-6's night reads these rows)
+road | what it needs | what stops it
+the post, the camp | the bar full, not shut; no lamps | a short bar, or shut. The camp hangs on no other place
+the waystation, the caches | they have no bar and send nothing: inside wherever a cart still passes them on its way to a place that's inside | the camp outside, for the waystation, which stands on the camp's road (iii-1: the first ore spends a night there)
+the watch | the bar full, not shut; the causeway's lamps burn oil | a short bar. The first lamps are A1a3's board
+the cold road, any pick, lamps still out since B47 | lamps_dark=0 | dark: the first of them
+plain, carry, lodge (road_hold) | somebody placed on the first stretch | stretch: the last lamp or stone of it, that nobody has warmed
+beacon with room to spare (road_slack) | the lamp-house's bar | short
+beacon with none | the order set again, or somebody placed | dark: the end of the order; one on a full order, five on a stretched one
+the lamp-house | its bar full, not shut | short, shut
+Before the last turn "full" is as last read (*_read); once season_stands it is as it stands (*_bar).
+
+THE FIRE THAT WAITS
+2 points a night from a stack of 40, never below what the home fires need; then embers, and 14 to bring it back. A turn waited for is 6. The most it can ever cost: 40 + 14 = 54, under four days of a fed post, after twenty nights or two years.
+
+MARKS
+mark | ready | the scene | with its people away
+1, stage 3 | at once | full_table | carts_in and the third part's tables
+2, stage 6 | at once | count_told | Ulric; Oliver; the telling
+3, stage 9 | at once | william_back | will_now: the carrier's word
+4, stage 12 | at once; then who_stands on the next visit | hall_evening (A1a2), who_stands (A1a3) | theirs
+5, stage 15 | in the Clear, and the dance and the turn wait for nothing but visits | clear_ridge | the telling finds the lamp
+Every mark waits only for the player to be at home and awake, with no quiet day of Sorrel's on that visit.
+
+OLDER RATES THAT STOP BEING TRUE HERE
+v-2's r_site_cauk and v-4's r_lit_cauk go on, and r_house_far_cauk only points at them: the build uses one. v-4's r_house_loads (Oliver living up there, one load in six) adds to the lamp-house's cauk and to no bar. v-3's r_new_claim and r_piece_claim are read from B50 on.
+
+GAPS
+1. Starving the lamp-house costs no days from 60 points ahead. Proposed: leave it, since the Rim is the price, and say on the carts' card "it will be outside if its bar isn't full".
+   Ruled (design session 49): yes: the line is the price, and the carts' card says so.
+2. If no cart is ever sent, does anything come home? Proposed: each place sends its own cart at half pace, so it takes 14 days and nobody is stuck. Oliver's line still comes after a week.
+   Ruled (design session 49): yes. A place that is sent nothing goes on at half pace and isn't shut by it, however long.
+3. A shut watch stops the five for good until a cart goes. Proposed: yes, with the goal naming it; it's the only thing that can. The card holds every stage on !watch_shut.
+   Ruled (design session 49): yes, with the goal naming it. A place is shut here only if it was shut when the stretch opened.
+4. The path has the footing half a day faster. Proposed: r_clay_footing comes off the first fifth only.
+   Ruled (design session 49): yes.
+5. "No visit opens with o_final and anything else new". B50 waits for o_pages and V-4's leftovers, four visits at most. Proposed: yes.
+   Ruled (design session 49): yes.
+6. The carts' whole order can't be a state. FORMAT: a `setting` whose value is an ordered list. Until then carts_last is its foot and carts_stop what it leaves out.
+   Ruled (design session 49): no change to the format. The build keeps the list; the sheet needs only its foot and what it leaves out.
+7. FORMAT: a state worked out from a sum (loads in seven days). Until then each *_bar is the real game's, and its rule here only gives `play` something true to show.
+   Ruled (design session 49): no change to the format. The build counts the loads; each rule here gives `play` something true to show.
+8. last_course stands without what it needs. A1a2 adds O-final and the price to it.
+   Ruled (design session 49): yes.
+
+LEFT
+The waystation's and the caches' own bar: not declared, and in none of the sums. Named by the path as inside if the carts pass through them.
+   Ruled (design session 49): they have no bar and send nothing. They're inside wherever a cart passes them on its way to a place that is inside.
+
+FROM THE PLAYS
+9. The bars read as the Clear comes in count the Drift's loads, and from the cairn the Drift just fits. So a player at the cairn who fed everybody has every bar full that night, and o_short_bar isn't asked. It's asked from the hollow, after a raid, or where a place was left out. The path says somebody will be short that night. Proposed: leave the sizes, and bar_caller plays its "every bar full" version; the Clear's shortage then bites on the last turn's reading, and nobody comes about that one but the goal and the map.
+   Ruled (design session 49): yes. A player at the cairn who fed everybody has earned that line, and the question is asked wherever somebody is short.
+10. Nothing older brings a player home from the watch, the post or the road when a scene waits. Here sent_for does it once, and the card watch_ride every time after. Proposed: the same for V-6.
+   Ruled (design session 49): yes, and V-6 the same if it has a scene that can wait.
+
+VISITS IN THE PLAYS (one stage a visit, stand-ins in, so the fed pace; `play` can't slow the bar for a hungry place)
+player | visits to the end | with no scene and no question
+everything answered early (home, no_hall, lost_sybil, and nine changes to home) | 23 | 2, one with a question
+everything left | 25 | 4, one with a question
+twenty days away before visit 1, 3, 6, 9, 13 or 17 | 22 | 5
+waits for the last turn | 28 | 10
+waits 30 visits past the last turn | 57 | 39
+at the post, past the cairn or waking, from visit 6 to 11 | 25 | 8
+at the watch once; three times | 23; 24 | 5; 6
+the piece fetched after the fifth course | 26 | 9
+The rows below the second are the first writer's, from before the scenes at and between the marks were in. The empty ones now are the visit o_light_page is asked on, and the one between walk_out and light_eve.
+
+SECOND STRUCTURE PART (A1a2): tables, then gaps from 11.
+"Proposed" is the second structure writer's, worked out by nobody.
+
+THE ROUTES
+way | route | open when | still to do from B50 | costs from here | none of it done by B50
+the roll | Kate's list | chronicle | nothing | Kate's days, if names first | iv-2's first_line begins it in almost every run
+the roll | Lucy's board | names_way=cut | nothing | the same | the late one
+the roll | begun here | neither | roll_begin | two of Kate's days | this row: the roll's answer is greyed and says where to begin
+the Chequer way | Thompson | years_are=held | nothing | nothing | always open while he holds
+the Chequer way | the paper and the seal | years_are=gone | fetch_paper unless paper_in, then seal_cut | a walk, a day of the smith | the same; oldest_is=burned makes no difference
+Sorrel | told by the player, kept by the book | o_book=give, any day | o_tell, three mornings | twelve cord, if no book is sewn | the same
+Sorrel | told by the player, kept by Kate | teller_by=kate, any day | o_tell, three mornings | iii-8's price for Kate's mornings | the same
+Sorrel | reads the page (iv-6's page_read) | page_ready & kept_by | three mornings | nothing | lessons first, so slower than the other two
+Every older change is still open here: o_teller, o_book, o_tell and o_record, each with `until` always or o_book=no.
+
+THE THREE, AGAINST EACH OTHER (math, section 6)
+ | the roll | the Chequer way | Sorrel
+player, share | 15%, for good; 20% with the piece | 10%; 15% with the piece | 8% the first morning, 16% and 24% after three and six seasons, then no more
+player, first 30 days / 180 days on average | 15 / 15 | 12.4 / 12.4, evenings included | 10.4 / 21.2
+player, else | some of what they remember, if the names run short | one thing about each of two people a season; everybody at a Black Drift | grows old; a death costs seven days at half share
+town | faces and voices of whoever is named, for good | nothing | Sorrel's hours, more with the piece
+road oil | as now | as now | a quarter less, or as now with the piece
+lasts | while names are given | about a generation | nobody can say
+None wins in every row.
+
+VERSIONS OF THE CARDS' LINES
+roll | as is; piece_in: 20% and why
+Chequer | by binds_by (Thompson, or Kate and the smith) and by piece_in: four
+Sorrel | by !sorrel_told (what they have forgotten, and where to tell them) and by piece_in: four
+
+SORREL'S SCENE needs: sorrel_keeps (told, kept, three mornings), the footing begun, the player at home, nothing of V-4's or iv-5's waiting, the last course not begun. After it the card stays. Forgotten: last_waits=sorrel, and the goal says so.
+
+THE HALL EVENING, WHO STANDS IN
+said | by | away | nobody
+the queue, and who eats first | Elizabeth, Mary | Lucy asks it, Mary answers | not said
+a day but not a name | Baldwin | not said |
+her mother's name | Lettice | not said (she lives at the post, the lamp-house) |
+David | Helen | not said |
+Ambrose's place | Ulric; Oliver on o_sit_up=town | the other of the two | the telling: the gap on the bench
+Thompson asks Ulric | both in town, ulric_bowl=far, not told | not said |
+Lucy's argument | Lucy | she is always there |
+The fewest it can have is the player, Lucy and Mary.
+
+PAGES, IN ORDER: supper (Mary), mark (Anne), bowl (Lucy), then only to make three: naming (Thomasina), kate (Kate), clay (Martin). All three of the first paid: the three stand-ins. None of the six left: only the ash.
+
+ASH | first paid in ash | one paid before
+sum | 300 | 450
+store holds (iii-5) | 360 | 450
+A third can't happen: o_seam=ash and o_far=ash shut each other out. So no sum is ever over what the store holds.
+
+KATE'S DAYS UNDER THE ROLL
+answer | records | after the lighting
+names | 14 points a day fewer for four days: about four days later, with every place fed | the table is shorter
+records, left | as they come | the table is longer
+wax_way=read & !names_kept: not asked until names_copy is done.
+
+WHAT THE LAST COURSE CLOSES
+o_final, o_light_price, o_light_page, o_kate_days, o_tell_signed, o_way_in_hearth, roll_begin, roll_pages, fetch_paper, seal_cut, set_piece | v-5 | by their own `when` or `until`
+o_keel, fetch_piece | v-3 | FORMAT below
+o_pages | v-4 | FORMAT below
+o_lost, carry_home | v-2 | FORMAT below
+o_ledger | iv-6 | FORMAT below
+o_tell, o_record, o_book, o_teller | iv-5, ii-1, iii-8 | FORMAT below
+
+GAPS
+11. FORMAT: a later sheet can't close an older question. Smallest change: `closes` in stretch.json, a list of {"when", "offers", "cards"}. It matters most for o_ledger: letting go after the last course would take away the binding that was chosen.
+   Ruled (design session 50): yes, done: `closes` in stretch.json, as format.md has it. The third structure writer writes the entries, from the table above.
+12. The path's ash is 240, 360, 480 with a store of 360; iii-5 has charged 300, then 450, then 675. Proposed: the sheets win; the settled card's figures are blanks, and its version for two goes.
+   Ruled (design session 50): yes.
+13. When is the price taken? Proposed: ash out of the store when the last course is begun; the page at the lighting, by V-6, which sets lost_supper, lost_mark, lost_bowl, lost_naming, lost_kate or lost_clay.
+   Ruled (design session 50): yes, and V-6 is told so in its own rulings.
+14. The rulings' o_price is o_light_price here: i-to-v already has an o_price. Proposed: yes.
+   Ruled (design session 50): yes.
+15. Stand-in pages: naming, kate, clay. Proposed: yes; who shared each is in the table, and V-6 needs a line each for minding and for telling it again.
+   Ruled (design session 50): yes.
+16. Three mornings: the real game counts them from the first, in any act. Here the rule reads days:told_dawn>=2. Proposed: yes.
+   Ruled (design session 50): yes.
+17. B50 on years_are=gone & !paper_in: the paper isn't home, so Kate can't read from it. Proposed: Thompson says it himself.
+   Ruled (design session 50): yes.
+18. How much slower is the grammar without him? No size anywhere. Proposed: only the walk for the paper, and only the Chequer way waits on it.
+   Ruled (design session 50): yes.
+19. Hours Sorrel sits: 3, or 4 with the piece. No source has a size.
+   Ruled (design session 50): yes.
+20. Thompson is never away, hurt or dead in any sheet. binds_by reads thompson_is all the same.
+   Ruled (design session 50): yes.
+21. At a tool's visit the hearth goes up a stage whatever Kate is doing, as with a hungry place (gap 7). r_kate_records is for the build.
+   Ruled (design session 50): yes.
+
+THIRD STRUCTURE PART (A1a3): tables, then gaps from 22.
+"Proposed" is the third structure writer's, worked out by nobody. who_stands and o_stand_where are the fourth's.
+
+WHO SPEAKS, AND WHO INSTEAD
+scene | speaks | what can take them away | instead | nobody
+full_table | Humphrey, Edith | the post shut: he lives in the hall already; Edith driving | the same words, from inside the hall | without Edith it's told
+full_table | Nicholas's joke | nicholas_is=dead | Marian and her seat, if the camp isn't shut | the camp shut too: she gives it to whoever is standing
+full_table | Davy, Lettice (the bowls) | one keeps the lamp-house or the watch, or lives at the post: in with that cart; dead | the telling, for one of them | neither: not said
+ivo_footings | Ivo; Martin; Richard only on o_grace_sleeps=left | Martin or Richard hurt | the telling answers Ivo | o_grace_sleeps never asked: he says that she sleeps now
+hen_sits | Toby, Maud, Catherine, Richard | nothing in any sheet moves the first three; Richard hurt | Toby says it all | -
+crock_found, crock_lid, crock_bang | Mary, Lettice | Lettice dead or hurt | Mary alone, with her half | Mary is in town in every run (iii-7 brings her back)
+walter_string | Walter, Edith | Edith on a cart | Walter alone | walter_is!=town: no scene and no question
+watson_column | Watson and up to six | watson_comes never seen | - | no scene, no question; watson_is=watch: in on the records cart
+last_dance | Walter, Joan, Edith | walter_is!=town | Joan and the singers | -
+william_back, william_in | William, Edward, Alice | will_now=road or never | the carrier from the west | never waits
+sybil_dark | Sybil, Ralph | Sybil dead (lost_is=sybil) | nobody: the fork stays untold | no scene
+hughs_father | Alexander, Hugh, Isabella | Hugh hollowed light or deep: two other versions | - | o_hugh not press, or the stone not moved: he never comes
+clear_ridge | John, Anne, Thomasina, Grace, Richard | John or Anne away or hurt | the telling finds the lamp | grace_is=unborn: Thomasina alone
+still_in, shelf_supper | Maud, Mary; Watson, Lucy | watson_comes never seen | Lucy alone | -
+
+THE NIGHT OF THE CARTS (carts_in; the watch is always open by then, because the Hearth waits for it)
+shut | carts | who is there from outside | what is left out
+nothing | four | the post, the camp, the watch, the lamp-house | nothing
+the post | three | the camp, the watch, the lamp-house | the post's cart. Humphrey is in the hall, Nicholas and Marian too if they walked home (debt 404)
+the camp | three | the post, the watch, the lamp-house | Isabella and Hugh only if pair_at=camp
+the lamp-house | three | the post, the camp, the watch | whoever kept it is in town, and still counts the bowls
+two of them | two | the watch and one | as above
+all three | one | the watch's cart | the bowls are still short: Lucy has the whole town in for it
+the watch | none | the Hearth hasn't reached a mark, and the goal says why | the scene comes at the first mark after it's opened
+Fewest people: the player, Lucy, Mary, Humphrey and the watch's driver. The number over the bowls is a blank, counted that night, and a version without a number holds for none over.
+
+WHAT WILLIAM BRINGS (read in william_back on will_now=home, and in william_in)
+older answer | state | what is said
+Edward's cord went | cord_west | the nephew's own word, and Edward asks how the loaf was
+the cord went north, is under the bed, or was never asked for | !cord_west | nothing about a cord, and nobody remarks on it
+Alice's button | button_on | the boy found it, on his own coat; Alice 'You told me not now...' (o_alice_letter=not) or 'You never said if I could write to him' (left)
+her letter | letter_gone | the answer: he had the middle read again; the bed is in it (debt 804)
+never told of a son, or not in town | neither | Alice isn't in it
+nothing taken | none of the three | Andrew's word to Sybil, and what he ate on the way
+always, with Sybil in town | andrew_word | who Andrew is, said as he gives it (debt 805)
+lost_is=sybil | - | gap 23
+will_now | at the mark | later
+home | all of the above | -
+road | the carrier: how many days off he is | william_in brings it all, on a visit after his nine days
+never | the carrier: Andrew's word only, with who Andrew is | nothing
+
+THE TWO TRADES IN WATSON'S COLUMN
+the player has practised | most | never
+some trades | the one with the most practice; a tie goes to the one practised last | the first untried, in the order the screen lists them
+every trade | the same | the one practised least, and the card says "least" (trade_tried_all)
+nothing | tending: every run has warmed something by hand | smithing
+
+WHICH VISIT, everything answered early
+6 ivo_footings | 7 hen_sits, o_hen | 9 crock_found, o_crock, with walter_string and o_gut where one string is left | 10 watson_column, o_trade | 11 william_back, sybil_dark | 12 last_dance, with hughs_father where he comes | 18 clear_ridge | waiting for the last turn: still_in, then shelf_supper
+The crock left: 10 crock_lid, 11 crock_bang, and sybil_dark goes to 12.
+William under nine days gone at the mark: william_in and sybil_dark on the first free visit after.
+
+OLDER RATES THAT STOP BEING TRUE HERE
+iii-9's r_strings_run: its run is closed with o_strings once walter_string has played; gut still on order comes in with that scene. v-4's r_william_away ends when will_then=home, or at william_in.
+
+GAPS
+22. The path has the crock and Watson on one evening. Two questions, and a third with the string. Proposed: the string shares the crock's visit, and Watson comes on the next.
+   Ruled (design session 51): yes.
+23. IV-7 already gave Ralph Andrew's word where the cold took Sybil. Proposed: here William tells Ralph he has told Andrew about her, and Ralph's settled line answers that.
+   Ruled (design session 51): yes.
+24. Rulings: Alexander on the visit before the hall evening, which is the night of the bars and full. Proposed: the visit before that, by day, before the dance; missed, the day of the hall evening.
+   Ruled (design session 51): yes.
+25. FORMAT: `visited:` counts days looked in on, not visits, so a question can't lapse on the second visit. Here crock_lid and crock_bang count them. Smallest change: `looked:X>=2`. Not needed for this sheet.
+   Ruled (design session 51): no change to the format: the two scenes count the visits.
+26. The hen's corner has no time for closing. Proposed: three fifths up. After that the change to the box is gone.
+   Ruled (design session 51): yes.
+27. o_gut's price. The math says half a day of ruddle at most. Proposed: 7 of the hundred points, a flat half day.
+   Ruled (design session 51): yes.
+28. William not nine days gone at the third mark. Proposed: the carrier's word holds the mark, and he brings the rest himself later (rulings: he never holds it up).
+   Ruled (design session 51): yes.
+29. With nothing practised, what does Watson name? Proposed: tending, and smithing.
+   Ruled (design session 51): yes.
+30. The visit between the button and the lighting has no scene. Proposed: leave it to the writer of the days between; it's one evening, and the dusk is named.
+   Ruled (design session 51): yes, one evening, and it asks nothing. Whoever is on a job comes home by it.
+
+OLDER STATES THAT NAME V-5 AND THAT NOTHING HERE READS YET (grep of the sheet, after this part)
+who_stands' : read by the fourth part: stayer, stay_way, frost_5 and clawed (by their *_down), crack_down (which reads crack_hurt_1 to 3), house_hurt. For its lines: stay_off, stayer_cool, vouch_off. V-6's: house_light, house_mark_full, o_cold. Proposed to be dropped here: apprentice, cast_by, lamp_tended, hollow_lamps.
+Lines for the scenes' writers: names_book, letters_key, o_reader, prudence_knows, entry_is (902), wed, nest_sleeps, o_lamp_called, lamp_peg, small_house, o_dinners, dinner_way, coat_on, pocket_has, own_tears, sits_by, pages_at, pages_first, last_home, words_way, words_by, words_eve, o_pupil, list_lost, tell_way, years_way.
+Read here through another state: walter_way (strings_now), grace_at (o_grace_sleeps), o_cord and cord_way (cord_west), o_lamp_house (lives_up, in the scenes' `serves`).
+cauk_shell: V-4's count of cauk. No stage's inputs take it off, nor V-2's thirty; cauk_ahead reads only the cairn's stone and the piece. The table CAUK AHEAD adds all four, so the store has to supply the rest (gap 42).
+Not needed here, and proposed to be dropped from this stretch: o_way_in, o_way_in_2, o_way_in_3, trip_1 to trip_3, trips_home, vein_open, light_hurt, o_bright, o_strays, stray_way, stray_saves, case_first, o_cairn, cairn_way, case_is.
+
+FOURTH STRUCTURE PART (A1a3b): who_stands, o_stand_where, stand_board. Tables, then gaps from 31.
+"Proposed" is the fourth structure writer's, worked out by nobody.
+
+HOW THE BOARD IS ASKED
+A card with a setting for each place (stand_causeway, stand_near, stand_far), as iv-1's city_walk names who leads: nothing new in the format. The question o_stand_where beside it holds only the first answer and what `left` does. on_* is who can really go, so a name whose owner is hurt or away by the button counts as an empty place. went_* is who set out, put away by walk_out.
+
+WHAT EACH EARLIER ANSWER BRINGS (three aloud at most, in this order; the rest on the board)
+answer | state | in lamps | aloud, by | away
+the walker who took their name off | stayer, stay_way, o_stay_off | none. stay_way=go: half the odds on the far road (r_odds_swap) | always, themselves | can't be placed: not said
+Hugh, whole | hugh_asks, hugh_with | with his father, four and not two | always, Hugh; Giles on hugh_with=giles | hurt or taken: not said
+the stone keepers | keepers_help | sat: far +1. home: near +1, or the far road's first | Anne | none out there: not said
+the stamp office, broken | street_way=break | the causeway holds with nobody on it | board only | -
+the stamp office, warm | !street_way=break | near +2, with somebody on both | John | John away: board only
+the water clerk's list | o_clerk_out=write & lawrence_is=home | none | the bedesman | -
+Lawrence home | cans_full | the first lamp past the safe ones has no odds | board only | -
+the chandlery | jar_lamps | broken 1, unpicked 2, by jars brought | Anne; on a street left warm, her other line | -
+the lens office, broken | glass_lamp | one carrier the player picks, +1 | board only | -
+the lens office, whole lenses home | lens_whole | the first one that would go out only dims | board only | -
+Ralph at his top | ralph_dark | any number, no odds | board only | -
+Vincent at his | vincent_high | in road_slack and road_stretched already, which the real game counts | board only | -
+Anne at hers | anne_high | one setter can be placed ("setter") | board only | -
+
+WHO CAN NEVER STAND, AND WHY, AS THE CARD SAYS IT
+always | Thompson, Kate, Sorrel, the bedesman, Bridget, Lucy, Joan, Walter, Edith, Thomasina, Anne: needed in the Hollow that night (card_stand_needed). The player lights it, and isn't on the board
+Lewis | he is the smith, unless it was he who took his name off
+Martin | only where Giles was the setter who was lost
+Whoever keeps the watch | anywhere but the causeway, and that only where a clerk who was walked home can keep the count (keeper_free, V-6 step 2)
+John, Davy | the far cold road only: Lucy has said no. John may, where he was let stay off or the player went for him
+Hugh, whole | anywhere but the near cold road, which he asked for
+Giles | beside Hugh, where he speaks for him
+anybody | at the watch, the lamp-house, the post or on a road; laid up; badly hollowed. The dead and the unmet aren't listed
+Nobody at all can be placed: the board is empty, "names" is greyed, and the setters do it.
+
+THE ODDS, for each dark lamp past the safe ones, of seven days laid up (nobody is killed)
+lamps past | 1 | 2 | 3 | 4 | 5 | 6
+anybody | 10 | 19 | 27 | 34 | 41 | 47
+with Lawrence's cans | 0 | 10 | 19 | 27 | 34 | 41
+the walker the player went for, far road | 5 | 10 | 14 | 19 | 23 | 26
+Ralph | 0 throughout. The causeway: 0, its two are always safe
+Ten in a hundred a lamp: math/echo-sizes.jsonl. The rest is one less 0.9 (or 0.95) for each lamp.
+
+HOW FAR THE LIGHT GETS on the cold road, worked by the sheet's own rules (near + far lamps dark; where it stops)
+road | brought home | nobody placed | near only | far only | all three
+plain, carry, lodge | nothing brought | 1+2 dark, stretch | 1+2 dark, dark | 1+2 dark, stretch | 1+2 dark, house
+plain, carry, lodge | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, to spare | nothing brought | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, to spare | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, full | nothing brought | 0+1 dark, dark | 0+1 dark, dark | 0+1 dark, house | 0+1 dark, house
+beacon, full | whole lens, two jar lamps | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house | 0+0 dark, house
+beacon, stretched | nothing brought | 0+5 dark, dark | 0+5 dark, dark | 0+5 dark, dark, 3 past at 27 | 0+5 dark, dark, 3 past at 27
+beacon, stretched | whole lens, two jar lamps | 0+2 dark, dark | 0+2 dark, dark | 0+2 dark, house | 0+2 dark, house
+All with the watch inside. Otherwise: water, whoever is placed, and the card says so (cold_out). The lamps still out since B47 are nearly always 0 by now, since crew_relit lights them.
+
+VISIT
+15 who_stands, o_stand_where alone. It can be changed until 21. Every other visit is as the third part has it.
+
+GAPS
+31. o_stand and oil_lamps are older sheets' ids (iii-1, and one more). The question is o_stand_where here. Proposed: yes.
+   Ruled (design session 52): yes.
+32. How much is a second pair of hands from the causeway? Proposed: two lamps more on the near cold road, as Hugh's father is.
+   Ruled (design session 52): yes.
+33. "Their warmth figure" has no state for each walker. Proposed: the ten in a hundred for each lamp stands for it, and Lawrence's cans take the first lamp off.
+   Ruled (design session 52): yes. The warmth figure isn't printed beside it.
+34. "A step better" for the walker the player went for. Proposed: half the odds.
+   Ruled (design session 52): yes.
+35. Hugh asks for the near cold road. If he is also the walker who took his name off, can he stand anywhere? Proposed: no, the near road or nowhere.
+   Ruled (design session 52): yes, the near road or nowhere. His line as the walker (seq 4) names no road; the road is in seq 5.
+36. "The smith": Lewis (seal_cut, roster L10). Proposed: he's greyed, unless he is the walker who took his name off.
+   Ruled (design session 52): yes.
+37. Giles at the gate (giles_at): the path has him stand with Hugh all the same. Proposed: the gate doesn't keep him home for this.
+   Ruled (design session 52): yes.
+38. The cold road starts across the flats, so rim_far now stops at `water` where the watch is outside. The first part's table didn't say so; V-6's step 3 does. Proposed: yes. Before the bars are first read, the card says nothing about it.
+   Ruled (design session 52): yes.
+39. When would the causeway's own lamps be dark? They burn oil. Proposed: causeway_dark is the real game's, and 0 in play.
+   Ruled (design session 52): yes, and only a working's lamps can: causeway_worked. Elsewhere the card says that its lamps burn oil and nobody is needed.
+40. The odds are printed here and rolled in V-6. Proposed: V-6's outcomes read near_odds and far_odds, by went_*.
+   Ruled (design session 52): yes.
+41. A name put up or moved after the answer has no line of its own. Proposed: the board shows it, and Lucy's line for John plays as he goes up on the far road. FORMAT: none needed; the build plays it.
+   Ruled (design session 52): no. Lucy's line is on the card, card_stand_john_far. Any other name just goes up.
+42. CAUK AHEAD counts V-2's thirty and V-4's digs, and the hearth card's inputs don't. Proposed: the card stays, the real game pays the cauk out of the store, and the card says how much is there already.
+   Ruled (design session 51): yes.
+
+FIRST SCENE WRITER (A2a): gaps from 43
+
+GAPS
+43. No source has the fact V-4 left for Kate about the names under wax. Proposed: an entry needs somebody who remembers the person, so those names can't go on the list. B50.12 (nobody left who knew their faces) and, on wax_way=read, rule_night.13.
+   Ruled (design session 52): the source is V-4's path and its for-v-5.txt: Kate's two sentences. rule_night has them now; B50.12 stays.
+44. B50 has to say that one person holds a lit Hearth, because O-final opens there; the path has the hall learn it on rule_night. Proposed: B50.8 says it to the few who are there, and the cost waits for rule_night.
+   Ruled (design session 52): yes.
+45. On daybook_is=player the path has Kate take the daybook and ask how long you've had it. No state sets that here. Proposed: she reads the page and the daybook stays as it is; her speech goes unless a state is wanted.
+   Ruled (design session 52): her settled speech plays, and the daybook is Kate's from then on (daybook_is=kate, set by the line).
+46. No line says which place to feed, and the settled partner lines name one substitute at a time. Proposed: card_hearth.partner names the first place that is shut or left out; with all of them fed, cauk for stone.
+   Ruled (design session 52): yes.
+47. nag and goal stubs of the later parts now stand in lines-2, after A2a's: the first that holds plays. Proposed: keep them after.
+   Ruled (design session 52): yes.
+48. The Rim's line on the carts' card is settled as "the Rim is the edge of the land the Hearth will keep clear of ash", so the word is first explained there. Proposed: yes; B50 doesn't use it.
+   Ruled (design session 52): yes.
+49. The settled goal says "the piece of the broken keel", and every older card and goal calls it the broken shell; "keel" has never been explained on screen. Proposed: "the broken shell" here (goal.v5.rise.piece, card_hearth.piece, hearth@14).
+   Ruled (design session 52): yes, everywhere in this stretch: "the piece of the broken shell", in the settled cards of O-final too, where the path says "keel".
+50. The row card's settled text has a sentence added, by lay_spare, on whether more stone is any use. Proposed: yes; the settled part is unchanged.
+   Ruled (design session 52): yes.
+
+SECOND SCENE WRITER (A2b): gaps from 51
+51. The number over the bowls is counted that night. Proposed: Lucy asks enough people in that it's never under two, so one line holds with one cart in or four.
+   Ruled (design session 53): yes.
+52. watson_is stays `watch` after watson_column, but the path has him carrying water to the stone crew for days. Proposed: people.jsonl keeps him by the Hearth until done:hearth, and the state isn't changed.
+   Ruled (design session 53): yes.
+53. More than six people have a settled line for Watson's column. Proposed: Winifred speaks only where Edward doesn't, Francisca only where Edith doesn't, and Davy's list is told. Winifred's and Francisca's are free for the daily talk where they weren't said.
+   Ruled (design session 53): yes.
+54. Ulric's settled "I've counted the days to every season since we came in off the road" goes, by debt 402. Proposed, and written: "I've counted every day of this one, and the Clear's the last one I'll do it for."
+   Ruled (design session 53): yes.
+55. will_now=never with Sybil lost leaves the carrier with nothing to bring. Proposed, and written: he knocked at every door, nobody had a message, and he's come about the carts.
+   Ruled (design session 53): yes.
+56. william_back's `who` had no Sybil, and she's given the word in it. Proposed, and done: she's added.
+   Ruled (design session 53): yes.
+57. The gut's settled text gives no card. Proposed, and written: the card says that one string breaks before long, and that the singers then sing without a fiddle.
+   Ruled (design session 53): yes.
+
+THIRD SCENE PART (A2c): gaps from 58.
+58. The Rim screen's words have no place of their own: they stand as notes (screen.v5.rim_*), the top and the bars after clay_out, each bar and the map's line after clear_in. Proposed: the build prints them on the Rim screen, and there's no note.
+   Ruled (design session 53): yes.
+59. No state says that the daily jobs outnumber the people, or which place goes short first, so the settled line "There are more jobs than people to do them. The Tallyhouse watch will go short first." isn't written: it would show in every run. Proposed: a state the real game counts, and the line on it.
+   Ruled (design session 53): yes: jobs_over, which the real game counts, and the line names the place at the foot of the carts' order.
+60. short_other's first row is none on !send_on, so while o_short_bar is being asked it is always none, and the send card says that nobody goes short. In seven plays with a place short, the four versions that name one were never met. Proposed: drop !send_on from that row, so that the card can say which.
+   Ruled (design session 53): yes, and the four bars now ask for send_on beside it, so nobody goes short while the question is only being asked.
+61. The laugh, where the registry was read to the whole hall, reads seen:entry_night. Who else knows (Lucy, Prudence, the walker) isn't told. Proposed: yes.
+   Ruled (design session 53): yes.
+62. "My mother would have liked to be written down" has no state for walkers who stopped counting bowls. Proposed, and written: count_way=private.
+   Ruled (design session 53): yes.
+63. The path has Thompson say nothing aloud about being sorry, and gives no reply to being told. Proposed, and written: he asks to have the crossed line said again, then writes in his list book.
+   Ruled (design session 53): yes.
+
+LAST SCENE WRITER (A2d): gaps from 64
+64. The late piece (set_piece) gives nothing back that a card can name: the cauk is spent, and only the holder's share changes. Proposed, and written: card_set_piece says the cost and the five in a hundred, and claims no gain. Under Sorrel it points to the cards for who holds it.
+   Ruled (design session 54): yes.
+65. The settled button says that whoever is placed "set out this morning", but walk_out plays on the next visit. Proposed: the words stand, and the real game plays walk_out the next time the player looks in.
+   Ruled (design session 54): yes. Changed by design session 55, since two readers tripped on it: "will set out before then".
+66. The path has a walker who was asked back name their road at once, before the board has a name on it. Proposed, and written: the far cold road, but the near one for John, whom Lucy keeps off the far one. Hugh names none. The player can still put them elsewhere.
+   Ruled (design session 54): yes.
+67. Never answered, the path ends on Anne's line. Proposed, and written: the walker answers her in one sentence (who_stands.4.b), and it isn't a promise of any road.
+   Ruled (design session 54): yes.
+68. The settled board lines on the glass, the cans and the water office's list are changed where a fact was missing or not always true: the cards say what each does, and the clerks' names are the ones he got to. Proposed: yes.
+   Ruled (design session 54): yes.
+
+READ AS PAGES (gaps from 69)
+69. Nobody fetched a player who was away for bar_caller or way_in_asked, so o_way_in_hearth could go unasked. Proposed: wanted_home reads both.
+   Ruled (design session 55): yes.
+70. The last course closes more than its settled goal says. Proposed: up to three lines on its card, for what this player could still change.
+   Ruled (design session 55): yes.
+71. chatter 9819 can't come out in `play`, where the ride home comes first. Proposed: it stays, for the real game, where a cart takes a day.
+   Ruled (design session 55): yes.
+72. In a play where scenes ran late (sorrel), the last course was begun before way_in_asked had a visit. Proposed: once the five courses are up, v5_evening gives it the next free visit, before the scenes that only pass the time.
+   Ruled (design session 55): yes.
+73. light_eve has nothing of Sorrel under final_way=sorrel. Proposed: leave it, since V-6 opens on the two of them.
+   Ruled (design session 55): yes, left.

@@ -1,0 +1,39 @@
+{
+  "id": "v-5",
+  "title": "From the pages to the lighting (B49 to B51)",
+  "opens": "seen:B49 & days:o_pages>=0",
+  "ends": "seen:light_eve",
+  "hands_per_visit": 240,
+  "hands_source": "v-4's 240: about 40 working hands in town",
+  "limit": "The Hearth rises only as fast as its hungriest place can send, and seven carts can't fill every bar in the Clear.",
+  "tinker": "Which place the carts go to first, which goes short, what stands in for what, and when to light it.",
+  "starts_with": "The night of B49, in the Drift. The player is at home.",
+  "closes": [
+    {"when": "seen:B50", "talk": ["v-1", "v-2", "v-3"]},
+    {"when": "seen:still_in | house_shut", "talk": ["v-4"]},
+    {
+      "when": "last_begun",
+      "offers": [
+        "o_keel",
+        "o_pages",
+        "o_lost",
+        "o_ledger",
+        "o_tell",
+        "o_record",
+        "o_book",
+        "o_teller"
+      ],
+      "cards": [
+        "fetch_piece",
+        "carry_home"
+      ]
+    },
+    {
+      "when": "seen:walter_string | seen:last_dance | last_begun",
+      "offers": [
+        "o_strings"
+      ],
+      "cards": []
+    }
+  ]
+}

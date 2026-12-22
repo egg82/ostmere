@@ -52,7 +52,7 @@ class Names:
 
     def unset(self, sets: Record) -> Iterator[str]:
         for k, v in sets.items():
-            if k not in self.by["state"] or (self.values[k] and v not in self.values[k]):
+            if k not in self.by["state"] or (v is not None and self.values[k] and v not in self.values[k]):
                 yield f"sets {k}={v}, which isn't declared"
 
     def place(self, where: str) -> bool:
