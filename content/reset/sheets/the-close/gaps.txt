@@ -591,3 +591,5 @@ S6. A cold reader missed Sorrel in the third ending, where fin_sorrel is skipped
    Ruled (design session 55): yes, meant.
 S7. Settled words changed after a cold read: hand.price.page_before, hand.price.never, image_stool.1, left_v.setters.
    Ruled (design session 55): yes.
+S8. Settled words that two cold readers tripped on: fin_names.1.left, town3.dig_left, sorrel.untold.asked.
+   Ruled (design session 55): changed, by as few words as would do.
