@@ -256,3 +256,11 @@ class Run:
             if name not in self.states:
                 self.states[name] = start[name]
         self.memo.clear()
+
+
+def shared(root: Path, stem: str) -> list[Record]:
+    """Every record of a list that stands beside the stretches' folders, in one file or split into `<stem>-1.jsonl` and so on."""
+    paths = sorted([*root.glob(f"{stem}.jsonl"), *root.glob(f"{stem}-*.jsonl")])
+    if not paths:
+        raise FileNotFoundError(f"no {stem}.jsonl in {root}")
+    return [json.loads(line) for path in paths for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]

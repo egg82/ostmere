@@ -7,11 +7,11 @@ from collections.abc import Callable
 import pytest
 import sheet_bill as bill
 import sheet_check as check
-from sheet_model import Record, Sheet, load
+from sheet_model import Record, Sheet, load, shared
 from sheets import ROOT
 
 SHEETS = load(ROOT)
-LINES = bill.read(ROOT, "bill.jsonl")
+LINES = shared(ROOT, "bill")
 WORDS = {line["id"] for line in LINES}
 
 

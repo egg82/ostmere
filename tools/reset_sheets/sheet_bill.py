@@ -1,24 +1,19 @@
 """What is wrong with the season's bill, `bill.jsonl` beside the stretches' folders."""
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 
 from sheet_check import Names
-from sheet_model import Record, Sheet
+from sheet_model import Record, Sheet, shared
 
 PAYS = ("turn", "day_10", "weekly")
 
 
-def read(root: Path, name: str) -> list[Record]:
-    return [json.loads(line) for line in (root / name).read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
-    words = {w["id"] for w in read(root, "ui-words.jsonl") if w["kind"] == "bill"}
-    return check(sheets, read(root, "bill.jsonl"), words)
+    words = {w["id"] for w in shared(root, "ui-words") if w["kind"] == "bill"}
+    return check(sheets, shared(root, "bill"), words)
 
 
 def check(sheets: list[Sheet], bill: list[Record], words: set[str]) -> list[str]:

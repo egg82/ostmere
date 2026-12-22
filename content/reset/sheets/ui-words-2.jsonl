@@ -1,144 +1,3 @@
-{"id": "damp_wood", "kind": "item", "text": "damp wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_damp_wood"}
-{"id": "dry_wood", "kind": "item", "text": "dry wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_dry_wood"}
-{"id": "stones", "kind": "item", "text": "stone", "plural": "stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_stones"}
-{"id": "roots", "kind": "item", "text": "root", "plural": "roots", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "today:app/ashfall_app/rules/opening.toml#store_roots"}
-{"id": "clay", "kind": "item", "text": "clay", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep"}
-{"id": "poles", "kind": "item", "text": "pole", "plural": "poles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-1/card_stay_bay"}
-{"id": "long_poles", "kind": "item", "text": "long pole", "plural": "long poles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-4/card_shore_hall.2"}
-{"id": "pale_ash", "kind": "item", "text": "pale ash", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-2/B6.5", "comes_by": "job"}
-{"id": "meat", "kind": "item", "text": "meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "smoked_strips", "kind": "item", "text": "smoked strip", "plural": "smoked strips", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "job"}
-{"id": "meals", "kind": "item", "text": "meal", "plural": "meals", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
-{"id": "stakes", "kind": "item", "text": "stake", "plural": "stakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.804"}
-{"id": "cord", "kind": "item", "text": "cord", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "pelts", "kind": "item", "text": "pelt", "plural": "pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
-{"id": "singed_coats", "kind": "item", "text": "singed coat", "plural": "singed coats", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "scene"}
-{"id": "hides", "kind": "item", "text": "hide", "plural": "hides", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "fat", "kind": "item", "text": "fat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-1/card_city_walk_text"}
-{"id": "beams", "kind": "item", "text": "beam", "plural": "beams", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "planks", "kind": "item", "text": "plank", "plural": "planks", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "timber", "kind": "item", "text": "timber", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
-{"id": "frames", "kind": "item", "text": "frame", "plural": "frames", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
-{"id": "sand", "kind": "item", "text": "sand", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "charcoal", "kind": "item", "text": "charcoal", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
-{"id": "charwood", "kind": "item", "text": "charwood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
-{"id": "peat", "kind": "item", "text": "peat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "fuel_at_the_post", "kind": "item", "text": "fuel at the Ashwood post", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/carry_fuel_text", "comes_by": "claim"}
-{"id": "barley_seed", "kind": "item", "text": "barley seed", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "scene"}
-{"id": "flat_cakes", "kind": "item", "text": "flat cake", "plural": "flat cakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "fish", "kind": "item", "text": "fish", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
-{"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "scene"}
-{"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11", "comes_by": "job"}
-{"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "scene"}
-{"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "scene"}
-{"id": "iron", "kind": "item", "text": "iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
-{"id": "ore", "kind": "item", "text": "ore", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "chitin", "kind": "item", "text": "chitin", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "lamps", "kind": "item", "text": "lamp", "plural": "lamps", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "cut_stone", "kind": "item", "text": "cut stone", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_seam_reach"}
-{"id": "stone", "kind": "item", "text": "building stone", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "ruddle", "kind": "item", "text": "ruddle", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
-{"id": "old_paper", "kind": "item", "text": "old paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-4/deep_walk_text", "comes_by": "job"}
-{"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut", "comes_by": "job"}
-{"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand", "comes_by": "job"}
-{"id": "cauk", "kind": "item", "text": "cauk", "unit": "points", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_scarp_walk", "comes_by": "job"}
-{"id": "oil", "kind": "item", "text": "oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "eel_oil", "kind": "item", "text": "eel oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text.v2", "comes_by": "job"}
-{"id": "jars", "kind": "item", "text": "jar of old oil", "plural": "jars of old oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_nights", "comes_by": "job"}
-{"id": "bundles", "kind": "item", "text": "bundle of brush", "plural": "bundles of brush", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_section_text.v3"}
-{"id": "lens", "kind": "item", "text": "lens", "plural": "lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text", "comes_by": "job"}
-{"id": "crates", "kind": "item", "text": "crate of lenses", "plural": "crates of lenses", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-4/card_lens_walk_text", "comes_by": "job"}
-{"id": "loads", "kind": "item", "text": "load", "plural": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "claim"}
-{"id": "silver", "kind": "item", "text": "silver", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "ward_stones", "kind": "item", "text": "ward-stone", "plural": "ward-stones", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_deep_haul_text", "comes_by": "job"}
-{"id": "lead", "kind": "item", "text": "lead", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
-{"id": "oilcloth", "kind": "item", "text": "oilcloth", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "tahr_wool", "kind": "item", "text": "tahr wool", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "beds", "kind": "item", "text": "seed bed", "plural": "seed beds", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "lesson", "kind": "item", "text": "lesson", "plural": "lessons", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "carry_loads", "kind": "item", "text": "load to carry", "plural": "loads to carry", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_loads", "comes_by": "claim"}
-{"id": "clerks_at_home", "kind": "item", "text": "clerk at home", "plural": "clerks at home", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "names", "kind": "item", "text": "name", "plural": "names", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-3/card_clerk_name", "comes_by": "claim"}
-{"id": "lamp_nights", "kind": "item", "text": "lamp-night of oil", "plural": "lamp-nights of oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_cold_carry.third", "comes_by": "claim"}
-{"id": "nights_of_wood", "kind": "item", "text": "night's wood", "plural": "nights' wood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "cart_days", "kind": "item", "text": "cart-day", "plural": "cart-days", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings", "comes_by": "claim"}
-{"id": "walk_days", "kind": "item", "text": "day's walk", "plural": "days' walk", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "own_days", "kind": "item", "text": "day of your own share", "plural": "days of your own share", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_relight_road", "comes_by": "claim"}
-{"id": "hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "morning_hours", "kind": "item", "text": "hour in the morning", "plural": "hours in the morning", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "hours_of_your_work", "kind": "item", "text": "hour of your own work", "plural": "hours of your own work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/card_fresh_rule_text", "comes_by": "claim"}
-{"id": "hand_hours", "kind": "item", "text": "hour of work", "plural": "hours of work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-2/text_footings", "comes_by": "claim"}
-{"id": "crew_hours", "kind": "item", "text": "hour of a crew's work", "plural": "hours of a crew's work", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "ursulas_days", "kind": "item", "text": "day of Ursula's", "plural": "days of Ursula's", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "scribes_days", "kind": "item", "text": "day of sorting", "plural": "days of sorting", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-6/card_read_told", "comes_by": "claim"}
-{"id": "percent_of_your_day", "kind": "item", "text": "{n}% of your day", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611", "comes_by": "claim"}
-{"id": "percent_of_drying_wall", "kind": "item", "text": "{n}% of the drying wall", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "claim"}
-{"id": "scavenging", "kind": "skill", "text": "Scavenging", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_scavenging"}
-{"id": "woodcutting", "kind": "skill", "text": "Woodcutting", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_woodcutting"}
-{"id": "foraging", "kind": "skill", "text": "Foraging", "where": "skill pages, cards", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#skill_foraging"}
-{"id": "crafting", "kind": "skill", "text": "Crafting", "where": "skill pages, cards", "serves": "SC3", "from": "sheet:i-1/screen_crafting"}
-{"id": "arcana", "kind": "skill", "text": "Arcana", "where": "skill pages, cards", "serves": "SC3", "from": "sheet:i-2/screen_arcana"}
-{"id": "combat", "kind": "skill", "text": "Combat", "where": "skill pages, cards", "serves": "SC3", "from": "sheet:i-2/screen_combat"}
-{"id": "cooking", "kind": "skill", "text": "Cooking", "where": "skill pages, cards", "serves": "SC3", "from": "sheet:i-5/screen.402"}
-{"id": "building", "kind": "skill", "text": "Building", "where": "skill pages, cards", "serves": "SC3", "from": "sheet:i-5/screen.401"}
-{"id": "spellcraft", "kind": "skill", "text": "Spellcraft", "where": "skill pages, cards", "serves": "SC3", "from": "new"}
-{"id": "wayfinding", "kind": "skill", "text": "Wayfinding", "where": "skill pages, cards", "serves": "SC3", "from": "new"}
-{"id": "mining", "kind": "skill", "text": "Mining", "where": "skill pages, cards", "serves": "SC3", "from": "new"}
-{"id": "smithing", "kind": "skill", "text": "Smithing", "where": "skill pages, cards", "serves": "SC3", "from": "new"}
-{"id": "scribing", "kind": "skill", "text": "Scribing", "where": "skill pages, cards", "serves": "SC3", "from": "new"}
-{"id": "store_ore", "kind": "screen", "text": "There's a store for ore now, and the forge's card counts what's in it.", "where": "stores", "serves": "SC3", "from": "new"}
-{"id": "store_clay", "kind": "screen", "text": "Clay is dug at the stream now, and it has a store.", "where": "stores", "serves": "SC3", "from": "new"}
-{"id": "store_iron", "kind": "screen", "text": "There's a store for iron now, with the ore and the charcoal it takes shown beside it.", "where": "stores", "serves": "SC3", "from": "new"}
-{"id": "skill_smithing", "kind": "screen", "text": "Smithing is a skill now. Crafting can go higher than before.", "where": "skill page", "serves": "SC3", "from": "new"}
-{"id": "skill_scribing", "kind": "screen", "text": "Scribing is a skill now.", "where": "skill page", "serves": "SC3", "from": "new"}
-{"id": "line_blind", "kind": "screen", "text": "Nobody is reading the line today.", "where": "the line's page", "serves": "SC3", "from": "new"}
-{"id": "road_red", "kind": "screen", "text": "There's red light in the fog above the town.", "where": "town picture, screen reader", "serves": "SC3", "from": "new"}
-{"id": "glow_yard", "kind": "screen", "text": "The yard is lit red from the forge.", "where": "town picture, screen reader", "serves": "SC3", "from": "new"}
-{"id": "map_stair", "kind": "screen", "text": "Lamps on the deep stair: {n}", "where": "the mine's page", "serves": "SC3", "from": "new"}
-{"id": "party_four", "kind": "screen", "text": "There's room for a fourth person.", "where": "party board, deep walks", "serves": "SC3", "from": "new"}
-{"id": "post_quiet_line", "kind": "screen", "text": "If nobody sits up at the Ashwood post, raiders will go there first, and to the waystation next.", "where": "raid line", "serves": "SC3", "from": "new"}
-{"id": "hunt_wolf=won", "kind": "outcome", "text": "the wolf is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "got_away", "kind": "outcome", "text": "it gets away", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "knocked_down", "kind": "outcome", "text": "somebody is knocked down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "stand_last=knocked_down", "kind": "outcome", "text": "Martin is knocked down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "wolf_killed", "kind": "outcome", "text": "a wolf is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "driven_off", "kind": "outcome", "text": "the wolves are driven off", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "held", "kind": "outcome", "text": "the wolves are held off", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "got_past", "kind": "outcome", "text": "some of the wolves get past", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "killed", "kind": "outcome", "text": "the bear is killed and nobody is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "hunt_bear=one_hurt", "kind": "outcome", "text": "the bear is killed and somebody is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "search_dark=one_hurt", "kind": "outcome", "text": "somebody is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "found", "kind": "outcome", "text": "they come back unhurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "quiet", "kind": "outcome", "text": "nothing follows them home", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "chased", "kind": "outcome", "text": "they're chased, and drop most of what they carry", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "scattered", "kind": "outcome", "text": "the boar are driven off", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "you_hurt", "kind": "outcome", "text": "you're hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "john_hurt", "kind": "outcome", "text": "John is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "martin_hurt", "kind": "outcome", "text": "Martin is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "brought_down", "kind": "outcome", "text": "a boar is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "hunt_boar=got_away", "kind": "outcome", "text": "the boar get away", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "you", "kind": "outcome", "text": "you're hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "John", "kind": "outcome", "text": "John is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "Martin", "kind": "outcome", "text": "Martin is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "Elizabeth", "kind": "outcome", "text": "Elizabeth is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "Edith", "kind": "outcome", "text": "Edith is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "sat through", "kind": "outcome", "text": "you're there until morning and nobody is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "you hurt", "kind": "outcome", "text": "you're hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "you killed", "kind": "outcome", "text": "you're killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "John hurt", "kind": "outcome", "text": "John is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "Martin hurt", "kind": "outcome", "text": "Martin is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "Elizabeth hurt", "kind": "outcome", "text": "Elizabeth is hurt", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "chased off", "kind": "outcome", "text": "they're chased off", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "cleared", "kind": "outcome", "text": "the cache is cleared", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "followed", "kind": "outcome", "text": "they get to the end of the marks", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "felled", "kind": "outcome", "text": "the trees come down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "scared off", "kind": "outcome", "text": "they're scared off before the trees are down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "emptied on the road", "kind": "outcome", "text": "the cart is emptied on the road", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "food", "kind": "outcome", "text": "the caps are food", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
-{"id": "poison", "kind": "outcome", "text": "the caps are poison", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
 {"id": "deep_load", "kind": "setting", "text": "What they bring home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feeds", "kind": "setting", "text": "Fed each day", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "trade_pay", "kind": "setting", "text": "What you pay", "where": "the card that holds it", "serves": "SC30", "from": "new"}
@@ -304,21 +163,6 @@
 {"id": "*=setter", "kind": "value", "text": "One of the setters", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feed=all", "kind": "value", "text": "Send carts", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feed=none", "kind": "value", "text": "Send none", "where": "the card that holds it", "serves": "SC30", "from": "new"}
-{"id": "still", "kind": "season", "text": "The Still", "where": "season card", "serves": "SC45", "from": "sheet:i-1/screen_still"}
-{"id": "drift", "kind": "season", "text": "The Drift", "where": "season card", "serves": "SC45", "from": "new"}
-{"id": "clear", "kind": "season", "text": "The Clear", "where": "season card", "serves": "SC45", "from": "new"}
-{"id": "morning", "kind": "light", "text": "morning", "where": "picture description, screen reader", "serves": "SC12", "from": "new"}
-{"id": "day", "kind": "light", "text": "day", "where": "picture description, screen reader", "serves": "SC12", "from": "new"}
-{"id": "dusk", "kind": "light", "text": "dusk", "where": "picture description, screen reader", "serves": "SC12", "from": "new"}
-{"id": "night", "kind": "light", "text": "night", "where": "picture description, screen reader", "serves": "SC12", "from": "new"}
-{"id": "player", "kind": "person", "text": "You", "where": "everywhere", "serves": "SC11 SC54", "from": "new"}
-{"id": "telling", "kind": "person", "text": "The story", "where": "everywhere, screen reader", "serves": "SC11 SC54", "from": "new"}
-{"id": "journal", "kind": "person", "text": "Your journal", "where": "everywhere", "serves": "SC11 SC54", "from": "new"}
-{"id": "answer", "kind": "button", "text": "Answer", "where": "questions", "serves": "SC17 SC18 SC19 SC20", "from": "new"}
-{"id": "confirm", "kind": "button", "text": "Confirm", "where": "questions", "serves": "SC17 SC18 SC19 SC20", "from": "new"}
-{"id": "back", "kind": "button", "text": "Back", "where": "questions", "serves": "SC17 SC18 SC19 SC20", "from": "new"}
-{"id": "change_answer", "kind": "button", "text": "Change", "where": "questions", "serves": "SC17 SC18 SC19 SC20", "from": "new"}
-{"id": "see_who", "kind": "button", "text": "Who asks?", "where": "questions", "serves": "SC17 SC18 SC19 SC20", "from": "new"}
 {"id": "can_leave", "kind": "state", "text": "If you leave this for more than a day, it's settled without you.", "where": "every question with a `left`, not when `again` asks it", "serves": "SC19", "from": "new"}
 {"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
 {"id": "answer_cost", "kind": "state", "text": "Costs", "where": "questions", "serves": "SC17", "from": "new"}
@@ -329,22 +173,6 @@
 {"id": "change_until", "kind": "state", "text": "You can change this until {when}.", "where": "where the sheet gives words for `until`", "serves": "SC20", "from": "new"}
 {"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
-{"id": "send", "kind": "button", "text": "Send them", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "send_one", "kind": "button", "text": "Send {person}", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "go", "kind": "button", "text": "Go yourself", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "take_back", "kind": "button", "text": "Take back", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "start", "kind": "button", "text": "Start", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "stop", "kind": "button", "text": "Stop", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "change", "kind": "button", "text": "Change", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "done", "kind": "button", "text": "Done", "where": "cards", "serves": "SC27 SC30", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.done"}
-{"id": "more", "kind": "button", "text": "Show more", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "less", "kind": "button", "text": "Show less", "where": "cards", "serves": "SC27 SC30", "from": "new"}
-{"id": "work", "kind": "heading", "text": "Work", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "new", "kind": "heading", "text": "New or changed", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "under_way", "kind": "heading", "text": "Under way", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "could_start", "kind": "heading", "text": "Could be started", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "stages", "kind": "heading", "text": "Stages", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "who_can_go", "kind": "heading", "text": "Who can go", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "work_empty", "kind": "state", "text": "Nothing to do here right now.", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "changed", "kind": "state", "text": "Changed", "where": "cards", "serves": "SC22", "from": "new"}
 {"id": "ready_in", "kind": "state", "text": "About {t} left", "where": "cards", "serves": "SC23", "from": "new"}
@@ -378,15 +206,6 @@
 {"id": "result", "kind": "state", "text": "What happened", "where": "when a job ends", "serves": "SC31", "from": "new"}
 {"id": "retired", "kind": "state", "text": "No longer done", "where": "mix rows", "serves": "SC43", "from": "new"}
 {"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run.", "where": "cards", "serves": "SC43", "from": "new"}
-{"id": "map", "kind": "heading", "text": "Map", "where": "places and map", "serves": "SC32 SC34", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
-{"id": "here", "kind": "heading", "text": "Who's here", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "stores_here", "kind": "heading", "text": "Stores", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "work_here", "kind": "heading", "text": "Work here", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "decided_here", "kind": "heading", "text": "What you've decided", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "way_there", "kind": "heading", "text": "The way there", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "past_here", "kind": "heading", "text": "What happened here", "where": "places and map", "serves": "SC32 SC34", "from": "new"}
-{"id": "next_raid", "kind": "heading", "text": "The next raid", "where": "places and map", "serves": "SC35", "from": "new"}
-{"id": "rim", "kind": "heading", "text": "The Rim", "where": "Rim screen", "serves": "SC36", "from": "sheet:v-5/card_hearth_carts.rim"}
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
 {"id": "finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
 {"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
@@ -399,16 +218,6 @@
 {"id": "bar_need", "kind": "state", "text": "{n} of {all}", "where": "Rim screen", "serves": "SC36", "from": "new"}
 {"id": "first_short", "kind": "state", "text": "{place} goes short first.", "where": "Rim screen", "serves": "SC36", "from": "new"}
 {"id": "none_short", "kind": "state", "text": "No place goes short.", "where": "Rim screen", "serves": "SC36", "from": "new"}
-{"id": "edit", "kind": "button", "text": "Edit", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.edit"}
-{"id": "save", "kind": "button", "text": "Save", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.save"}
-{"id": "save_new", "kind": "button", "text": "Save as new", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.save_new"}
-{"id": "new_mix", "kind": "button", "text": "New mix", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.new"}
-{"id": "add", "kind": "button", "text": "Add", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.add"}
-{"id": "undo", "kind": "button", "text": "Undo", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "new"}
-{"id": "less_share", "kind": "button", "text": "Less {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
-{"id": "more_share", "kind": "button", "text": "More {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
-{"id": "type_share", "kind": "button", "text": "Share of {card}", "where": "mix editor, screen reader", "serves": "SC37 SC38 SC39", "from": "new"}
-{"id": "delete_mix", "kind": "button", "text": "Delete mix", "where": "mix editor", "serves": "SC37 SC38 SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.delete"}
 {"id": "draft", "kind": "state", "text": "Not saved yet", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "idle", "kind": "state", "text": "idle", "where": "mix editor", "serves": "SC42", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.idle"}
 {"id": "now", "kind": "state", "text": "now", "where": "mix editor", "serves": "SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.now"}
@@ -426,11 +235,6 @@
 {"id": "jobs_waiting", "kind": "state", "text": "Jobs that need somebody: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
 {"id": "store_full", "kind": "state", "text": "Full: {item}", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "wasted", "kind": "state", "text": "{n} {item} an hour wasted", "where": "mix editor", "serves": "SC43", "from": "new"}
-{"id": "goal", "kind": "heading", "text": "Goal", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
-{"id": "season", "kind": "heading", "text": "Season", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
-{"id": "stores", "kind": "heading", "text": "Stores", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
-{"id": "rate_of", "kind": "heading", "text": "What changes {store}", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "new"}
-{"id": "yours", "kind": "heading", "text": "Yours", "where": "head and stores", "serves": "SC44 SC45 SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.yours"}
 {"id": "season_next", "kind": "state", "text": "{season} comes next, in {n} days at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_next_one", "kind": "state", "text": "{season} comes next, in a day at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_open", "kind": "state", "text": "Nothing is counting down to the next season.", "where": "head and stores", "serves": "SC45", "from": "new"}
@@ -444,13 +248,6 @@
 {"id": "rate_none", "kind": "state", "text": "Nothing is changing it.", "where": "head and stores", "serves": "SC46", "from": "new"}
 {"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
-{"id": "book", "kind": "heading", "text": "Book", "where": "Book", "serves": "SC51 SC52", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "journal", "kind": "heading", "text": "Journal", "where": "Book", "serves": "SC51 SC52", "from": "new"}
-{"id": "people", "kind": "heading", "text": "People", "where": "Book", "serves": "SC51 SC52", "from": "new"}
-{"id": "happened", "kind": "heading", "text": "What happened", "where": "Book", "serves": "SC51 SC52", "from": "new"}
-{"id": "waiting", "kind": "heading", "text": "Waiting on you", "where": "Book", "serves": "SC51 SC52", "from": "sheet:ii-3/card_waiting.1"}
-{"id": "long_work", "kind": "heading", "text": "The town's long work", "where": "Book", "serves": "SC51 SC52", "from": "new"}
-{"id": "notes", "kind": "heading", "text": "Notes", "where": "Book", "serves": "SC51 SC52", "from": "new"}
 {"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
@@ -462,19 +259,8 @@
 {"id": "happened_empty", "kind": "state", "text": "Nothing has happened yet.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "notes_empty", "kind": "state", "text": "No notes yet.", "where": "notes", "serves": "SC53", "from": "new"}
 {"id": "page_lost", "kind": "state", "text": "Something you knew about {person} is gone from this page.", "where": "person's page", "serves": "SC52", "from": "new"}
-{"id": "first_new", "kind": "button", "text": "Read the first new page", "where": "Book and notes", "serves": "SC51 SC53", "from": "new"}
-{"id": "dismiss", "kind": "button", "text": "Dismiss", "where": "Book and notes", "serves": "SC51 SC53", "from": "new"}
-{"id": "see_in_book", "kind": "button", "text": "Read it again in the Book", "where": "Book and notes", "serves": "SC51 SC53", "from": "new"}
-{"id": "away", "kind": "heading", "text": "Away {d}", "where": "coming home", "serves": "SC54", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.away"}
-{"id": "finished", "kind": "heading", "text": "Finished while you were away", "where": "coming home", "serves": "SC54", "from": "new"}
-{"id": "still_waiting", "kind": "heading", "text": "Waiting for you", "where": "coming home", "serves": "SC54", "from": "new"}
-{"id": "lost", "kind": "heading", "text": "Lost while you were away", "where": "coming home", "serves": "SC56", "from": "new"}
 {"id": "catching_up", "kind": "state", "text": "Catching up on the time away… {percent}%", "where": "coming home", "serves": "SC55 SC56", "from": "today:app/ashfall_app/rules/opening.toml#ui.catching_up"}
 {"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
-{"id": "next", "kind": "button", "text": "Next", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
-{"id": "show_rest", "kind": "button", "text": "Show the rest", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
-{"id": "tap_thing", "kind": "button", "text": "{thing}", "where": "scenes, a line marked tap", "serves": "SC6 SC8 SC15", "from": "new"}
-{"id": "go_on", "kind": "button", "text": "Go on", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
 {"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}
 {"id": "gained", "kind": "state", "text": "Into the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
 {"id": "spent", "kind": "state", "text": "Out of the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
@@ -482,94 +268,15 @@
 {"id": "cant_send", "kind": "state", "text": "{person} can't be sent now: {why}", "where": "town picture", "serves": "SC60", "from": "new"}
 {"id": "see_page", "kind": "state", "text": "See {person}'s page", "where": "town picture", "serves": "SC60", "from": "new"}
 {"id": "see_own_page", "kind": "state", "text": "See your page", "where": "town picture", "serves": "SC60", "from": "new"}
-{"id": "tab_work", "kind": "button", "text": "Work", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
-{"id": "tab_town", "kind": "button", "text": "Town", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
-{"id": "tab_map", "kind": "button", "text": "Map", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
-{"id": "tab_book", "kind": "button", "text": "Book", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
-{"id": "rules", "kind": "button", "text": "Rules", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
-{"id": "settings", "kind": "button", "text": "Settings", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.heading"}
 {"id": "sound", "kind": "state", "text": "Sound", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.row"}
 {"id": "sound_on", "kind": "state", "text": "Sound on", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.on"}
 {"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
 {"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
 {"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}
 {"id": "less_motion", "kind": "state", "text": "Less movement", "where": "settings", "serves": "SC70", "from": "new"}
-{"id": "i-1/snd_howls", "kind": "caption", "text": "One wolf howls far off, and another nearer.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-2/snd_wolves", "kind": "caption", "text": "Something is breathing out there, on three sides.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-3/snd_howls", "kind": "caption", "text": "Howls come from three places.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-3/snd_knock", "kind": "caption", "text": "Somebody is knocking on the stakes.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-4/snd_crows", "kind": "caption", "text": "Crows call one at a time: {n}", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-5/snd_wind", "kind": "caption", "text": "The wind stops.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-5/snd_song", "kind": "caption", "text": "Three women are singing, with one line left out.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-6/snd_axe", "kind": "caption", "text": "There's an axe at work, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-6/snd_gap", "kind": "caption", "text": "A small boy shouts where the song's missing line should be.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-2/snd_rooting", "kind": "caption", "text": "Something is snorting and knocking wood about, far off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-4/snd_fall", "kind": "caption", "text": "Poles crack, and something falls.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-5/snd_moths", "kind": "caption", "text": "The gate goes quiet for a breath.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-5/snd_dust_room", "kind": "caption", "text": "There's no sound in here at all.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-5/snd_wolves", "kind": "caption", "text": "A lot of animals are breathing close by.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-6/snd_cellar", "kind": "caption", "text": "There's no sound in the cellar at all.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-6/snd_rut", "kind": "caption", "text": "A bull elk roars, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-7/snd_drum", "kind": "caption", "text": "Something groans, very low, on every side.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-7/snd_palisade", "kind": "caption", "text": "A lot of stakes go over.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-7/snd_dog", "kind": "caption", "text": "Brass feet keep pace with you on the frozen ground.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "ii-7/snd_cage", "kind": "caption", "text": "The lift's rope runs out, and stops.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-1/snd_woodlice", "kind": "caption", "text": "A lot of small hard feet are moving on the stone.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-1/snd_keeper", "kind": "caption", "text": "Stone turns on stone, slowly.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-3/snd_drum_hall", "kind": "caption", "text": "A wooden drum is turning, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-3/snd_lamp_out", "kind": "caption", "text": "The cage bumps at the top of the shaft.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-4/snd_jug", "kind": "caption", "text": "A jug cracks as the water in it freezes.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-4/snd_post_quiet", "kind": "caption", "text": "There's only a low hum.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-4/snd_post_back", "kind": "caption", "text": "The wind is back, and a pot lid rattles.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-4/snd_bar_night", "kind": "caption", "text": "An iron bar breaks.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-5/snd_burst", "kind": "caption", "text": "Stone splits, and then there's fire and water.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-5/snd_crack_hum", "kind": "caption", "text": "A low hum comes from under the ground.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-5/snd_forge_still", "kind": "caption", "text": "No hammering in the yard.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-7/snd_sick_count", "kind": "caption", "text": "Several people are coughing.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-9/snd_bank", "kind": "caption", "text": "Earth and stone come down, a little way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iii-9/snd_stamp", "kind": "caption", "text": "A boot stamps twice, a little way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-1/snd_bells", "kind": "caption", "text": "Two bells ring a long way off, out of time.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-1/snd_raid_pile", "kind": "caption", "text": "Frost creaks under several people's feet, and then stops.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-1/snd_pens", "kind": "caption", "text": "A lot of pens are writing, and they don't stop.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-2/snd_pens_stop", "kind": "caption", "text": "The pens stop, one after another.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-2/snd_lid_cracks", "kind": "caption", "text": "Thick iron cracks.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-3/snd_stone_cracks", "kind": "caption", "text": "A stone cracks.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-3/snd_heron_splits", "kind": "caption", "text": "A big stone cracks from top to bottom.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-4/snd_lens_breaks", "kind": "caption", "text": "Glass cracks in several rooms.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-5/snd_fog_bell", "kind": "caption", "text": "One bell rings, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-5/snd_fog_wheels", "kind": "caption", "text": "Cart wheels are close by in the fog.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-5/snd_grace_cries", "kind": "caption", "text": "A baby is crying.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-6/snd_deep_hum", "kind": "caption", "text": "Somebody is humming, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-6/snd_deep_silent", "kind": "caption", "text": "Nothing is moving in here.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "iv-7/snd_gate", "kind": "caption", "text": "A gate shuts, and a bar drops inside.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-1/snd_cough", "kind": "caption", "text": "Several people are coughing in the night.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-2/snd_idle", "kind": "caption", "text": "No hammering or sawing in the yard.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-2/snd_herd", "kind": "caption", "text": "There are hooves on the rock, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-4/snd_cairn", "kind": "caption", "text": "A hammer hits stone once, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-5/snd_crock_bang", "kind": "caption", "text": "A pot lid goes off with a bang.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "v-5/snd_gate_early", "kind": "caption", "text": "The wooden gate opens.", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "bill", "kind": "heading", "text": "What the season costs", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "guard_food", "kind": "bill", "text": "Guard for the food carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "guard_wood", "kind": "bill", "text": "Guard for the wood carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "guard_line", "kind": "bill", "text": "Guard for the causeway's carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "pins", "kind": "bill", "text": "Iron pins for the carts", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "ward_gate", "kind": "bill", "text": "Wolf-ward across the gate", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "ward_post", "kind": "bill", "text": "Wolf-ward round the Ashwood post", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "ward_walk", "kind": "bill", "text": "Wolf-ward for the walkers", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "stakes_hair", "kind": "bill", "text": "Wolf hair along the stakes", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "stakes_rot", "kind": "bill", "text": "New stakes for the palisade", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "wall_footings", "kind": "bill", "text": "Clearing the wall's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "retie", "kind": "bill", "text": "Tying the near runs", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "shoes", "kind": "bill", "text": "New shoes for the piles", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "causeway_keep", "kind": "bill", "text": "Keeping the causeway out of the ash", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "filter", "kind": "bill", "text": "Charcoal for the filter", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "steep_bank", "kind": "bill", "text": "Digging the hall door out", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "stockade", "kind": "bill", "text": "The stockade's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "watch_hearth", "kind": "bill", "text": "Charcoal for the watch's hearth", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_hours", "kind": "state", "text": "Being worked off", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_short", "kind": "state", "text": "Can't be paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "bill_pay", "kind": "button", "text": "Pay now", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "deep_sends", "kind": "setting", "text": "Who sends the walks", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "deep_sends=off", "kind": "value", "text": "You pick each party", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "deep_sends=on", "kind": "value", "text": "The walks go by themselves", "where": "the card that holds it", "serves": "SC30", "from": "new"}
@@ -600,7 +307,6 @@
 {"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't enough red ore for the rest.", "where": "iii-4 anchor's card, on a day when the store paid for fewer feeds than `feeds` is set to; {n} is the feeds paid for, {m} the feeds set", "serves": "SC47", "from": "new"}
 {"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn in v-2 to v-4, once the party is picked and before it's sent, while its coldest walker's half nights add up to less than nothing and !road_dark", "serves": "SC28", "from": "new"}
 {"id": "party_nights", "kind": "state", "text": "Somebody here can't stand that many nights in a row. It takes a second walk, and {n} days more in all.", "where": "v-4's cairn walks that r_case_again names, once the party is picked and before it's sent, while its coldest walker can't stand all the nights the card asks for, cairn_is=whole and the party hasn't got the warm shell; {n} is r_case_again for each walker, added up", "serves": "SC28", "from": "new"}
-{"id": "second_job", "kind": "button", "text": "Add another job there", "where": "the search cards in iv-2, when the player sends themselves on one, while !at_watch, another search or stamp_case is open and no second job has been added", "serves": "SC22", "from": "new"}
 {"id": "bar_way_1=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
 {"id": "bar_way_1=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
 {"id": "bar_way_1=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
