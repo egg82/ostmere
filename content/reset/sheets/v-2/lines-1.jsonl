@@ -1,8 +1,10 @@
 {"id": "goal.v2.watch", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "You're keeping the watch, across the flats. The town waits for you before it goes on with the lamp-house. Come home when you want to see it built.", "from": "new"}
-{"id": "goal.v2.turn", "in": "goal", "seq": 1, "who": "telling", "when": "seen:last_stone", "text": "TODO goal.v2.turn", "from": "new"}
-{"id": "goal.v2.lost", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lost", "text": "TODO goal.v2.lost", "from": "new"}
-{"id": "goal.v2.signless", "in": "goal", "seq": 1, "who": "telling", "when": "stones_in>=4 & found_is", "text": "TODO goal.v2.signless", "from": "new"}
-{"id": "goal.v2.stone", "in": "goal", "seq": 1, "who": "telling", "when": "stones_in>=3 & !found_is", "text": "TODO goal.v2.stone", "from": "new"}
+{"id": "goal.v2.turn", "in": "goal", "seq": 1, "who": "telling", "when": "seen:last_stone", "text": "The footings are in, and the wind has dropped. The Still comes in two days at most.", "from": "new"}
+{"id": "goal.v2.lost", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lost & lost_is=sybil", "text": "Say what's to be done for Sybil. She can be carried home, or have stones put over her by the last cairn.", "from": "new"}
+{"id": "goal.v2.lost.v2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lost & lost_is=giles", "text": "Say what's to be done for Giles. He can be carried home, or have stones put over him by the last cairn.", "from": "new"}
+{"id": "goal.v2.lost.v3", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_lost", "text": "Say what's to be done for Florence. She can be carried home, or have stones put over her by the last cairn.", "from": "new"}
+{"id": "goal.v2.signless", "in": "goal", "seq": 1, "who": "telling", "when": "stones_in>=4 & found_is", "text": "All four footings are in. The season turns when the wind drops at the last cairn.", "from": "new"}
+{"id": "goal.v2.stone", "in": "goal", "seq": 1, "who": "telling", "when": "stones_in>=3 & !found_is", "text": "Three footing stones are in. The last one can go in when the walkers have cleared the ground for it.", "from": "new"}
 {"id": "goal.v2.herd", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_herd & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is", "text": "Say whether the tahr should be hunted or followed. The footings go on either way.", "from": "new"}
 {"id": "goal.v2.crossing", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_crossing & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is", "text": "The walkers can learn one of the herd's ways across the scarps. Pick the first.", "from": "new"}
 {"id": "goal.v2.cord", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_cord & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is", "text": "Edward's cord is in the middle of the ropewalk. Say where it should go.", "from": "new"}
@@ -10,38 +12,3 @@
 {"id": "return_v2b_3.v2", "in": "return", "seq": 3, "who": "telling", "when": "player_is=town & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is & open:o_herd", "text": "The walkers are waiting to hear what's to be done about the tahr.", "from": "new", "silent": true}
 {"id": "return_v2b_3.v3", "in": "return", "seq": 3, "who": "telling", "when": "player_is=town & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is & open:o_crossing", "text": "The walkers are waiting to hear which of the herd's crossings to learn first.", "from": "new", "silent": true}
 {"id": "return_v2b_3.v4", "in": "return", "seq": 3, "who": "edward", "when": "player_is=town & !open:o_house_site & !open:o_notch & !open:o_slide & !found_is & open:o_cord & edward_is=town", "text": "That cord's still where I put it down. People are stepping over it.", "from": "new", "silent": true}
-{"id": "setter_found.1", "in": "setter_found", "seq": 1, "who": "telling", "when": "always", "text": "TODO setter_found.1", "from": "new"}
-{"id": "setter_home.1", "in": "setter_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO setter_home.1", "from": "new"}
-{"id": "setter_stones.1", "in": "setter_stones", "seq": 1, "who": "telling", "when": "always", "text": "TODO setter_stones.1", "from": "new"}
-{"id": "last_stone.1", "in": "last_stone", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_stone.1", "from": "new"}
-{"id": "lamp_name.1", "in": "lamp_name", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_name.1", "from": "new"}
-{"id": "B47.1", "in": "B47", "seq": 1, "who": "telling", "when": "always", "text": "TODO B47.1", "from": "new"}
-{"id": "card_lost_told", "in": "card:o_lost", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_lost_told", "from": "new"}
-{"id": "btn_lost_home", "in": "card:o_lost", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_lost_home", "from": "new"}
-{"id": "card_lost_home", "in": "card:o_lost", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_lost_home", "from": "new"}
-{"id": "lost_home.1", "in": "o_lost=home", "seq": 1, "who": "telling", "when": "always", "text": "TODO lost_home.1", "from": "new"}
-{"id": "btn_lost_stones", "in": "card:o_lost", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_lost_stones", "from": "new"}
-{"id": "card_lost_stones", "in": "card:o_lost", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_lost_stones", "from": "new"}
-{"id": "lost_stones.1", "in": "o_lost=stones", "seq": 1, "who": "telling", "when": "always", "text": "TODO lost_stones.1", "from": "new"}
-{"id": "lost_left.1", "in": "o_lost=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO lost_left.1", "from": "new"}
-{"id": "lost_to_home.1", "in": "o_lost>home", "seq": 1, "who": "telling", "when": "always", "text": "TODO lost_to_home.1", "from": "new"}
-{"id": "lost_to_stones.1", "in": "o_lost>stones", "seq": 1, "who": "telling", "when": "always", "text": "TODO lost_to_stones.1", "from": "new"}
-{"id": "card_lamp_called_told", "in": "card:o_lamp_called", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_lamp_called_told", "from": "new"}
-{"id": "btn_lamp_called_theirs", "in": "card:o_lamp_called", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_lamp_called_theirs", "from": "new"}
-{"id": "card_lamp_called_theirs", "in": "card:o_lamp_called", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_lamp_called_theirs", "from": "new"}
-{"id": "lamp_called_theirs.1", "in": "o_lamp_called=theirs", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_called_theirs.1", "from": "new"}
-{"id": "btn_lamp_called_grace", "in": "card:o_lamp_called", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_lamp_called_grace", "from": "new"}
-{"id": "card_lamp_called_grace", "in": "card:o_lamp_called", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_lamp_called_grace", "from": "new"}
-{"id": "lamp_called_grace.1", "in": "o_lamp_called=grace", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_called_grace.1", "from": "new"}
-{"id": "lamp_called_left.1", "in": "o_lamp_called=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_called_left.1", "from": "new"}
-{"id": "lamp_called_to_theirs.1", "in": "o_lamp_called>theirs", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_called_to_theirs.1", "from": "new"}
-{"id": "lamp_called_to_grace.1", "in": "o_lamp_called>grace", "seq": 1, "who": "telling", "when": "always", "text": "TODO lamp_called_to_grace.1", "from": "new"}
-{"id": "label_north_walk", "in": "card:north_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_north_walk", "from": "new"}
-{"id": "text_north_walk", "in": "card:north_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_north_walk", "from": "new"}
-{"id": "north_walk.1", "in": "north_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO north_walk.1", "from": "new"}
-{"id": "label_carry_home", "in": "card:carry_home", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_carry_home", "from": "new"}
-{"id": "text_carry_home", "in": "card:carry_home", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_carry_home", "from": "new"}
-{"id": "carry_home.1", "in": "carry_home@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO carry_home.1", "from": "new"}
-{"id": "north_walk_out0", "in": "north_walk=everybody comes home whole", "seq": 1, "who": "telling", "when": "always", "text": "TODO north_walk_out0", "from": "new"}
-{"id": "chatter.v2.ivo", "in": "chatter", "seq": 1, "who": "telling", "when": "days:last_stone>=1 & !seen:B47", "text": "TODO chatter.v2.ivo", "from": "new", "silent": true}
-{"id": "chatter.v2.stone_carried", "in": "chatter", "seq": 1, "who": "telling", "when": "lost_way=stones & seen:setter_stones & asks_lost!=nobody & !seen:B47", "text": "TODO chatter.v2.stone_carried", "from": "new", "silent": true}

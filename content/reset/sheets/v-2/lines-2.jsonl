@@ -32,7 +32,7 @@
 {"id": "cask.10.v2", "in": "cask", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cask.11", "in": "cask", "seq": 11, "who": "telling", "when": "stream_way=yes", "text": "There's supper after that. Helen lays the bowls for her own family, and she lays four.", "from": "new"}
 {"id": "cask.11.v2", "in": "cask", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "cask.12", "in": "cask", "seq": 12, "who": "ivo", "when": "stream_way=yes", "text": "That one's for David! He was Helen's son, and he's dead, and he's the one who said \"come on, then\" to the fish!", "from": "new"}
+{"id": "cask.12", "in": "cask", "seq": 12, "who": "ivo", "when": "stream_way=yes", "text": "That one's for David! He was married to Helen, and he's dead, and he's the one who said \"come on, then\" to the fish!", "from": "path"}
 {"id": "cask.12.v2", "in": "cask", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cask.13", "in": "cask", "seq": 13, "who": "telling", "when": "stream_way=yes", "text": "Helen doesn't tell him to hush. She fills the fourth bowl.", "from": "new"}
 {"id": "cask.13.v2", "in": "cask", "seq": 13, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
