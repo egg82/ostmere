@@ -236,3 +236,6 @@ Gap 28 is done: card_press_on_back.lodge, and r_press_oil is nothing on lodge.
 V-3, the days between, from their writer.
 36. Somebody who does what's next has one visit between own_supper and B48, so of the four barley lines and Constance's second line they read two: Thompson's and Mary's. The others are for a slower player. Proposed: yes; none of them goes on after B48, because nothing passes between the runs of days.
 37. Who moves Constance's house: Constance herself, after dark. Nobody says so to anybody. Proposed: yes.
+
+From V-2's build review, by design session 47.
+The site: r_lit_* are V-2's r_site_* from the evening the lamp-house is lit (B48). Coats: V-2's wool_coats goes on past this stretch, one more for every four of tahr wool; a followed herd gives two a season, so one more every second season, and the real game's store decides it.

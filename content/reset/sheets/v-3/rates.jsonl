@@ -32,3 +32,11 @@
 {"id": "r_piece_cauk", "when": "piece_home", "what": "points of cauk that the piece stands in for", "amount": 60, "source": "path V-3, r4-N30 and math/act-5.md, Answers: a starting size"}
 {"id": "r_piece_claim", "when": "piece_home", "what": "in a hundred of a share that a working built on the piece asks of whoever holds it, for good", "amount": 20, "source": "path V-3, r4-N30: a starting size"}
 {"id": "r_new_claim", "when": "!piece_home", "what": "in a hundred of a share that the same working would ask on new stone", "amount": 15, "source": "path V-3, r4-N30: a starting size"}
+{"id": "r_lit_hold_cairn_still", "when": "seen:B48 & site_is=cairn & season=still", "what": "loads the lamp-house wants in a Still", "amount": 5, "source": "v-2's r_site_hold_cairn_still, which counts from here"}
+{"id": "r_lit_hold_cairn_drift", "when": "seen:B48 & site_is=cairn & season=drift", "what": "loads the lamp-house wants in a Drift", "amount": 6, "source": "v-2's r_site_hold_cairn_drift, which counts from here"}
+{"id": "r_lit_hold_cairn_clear", "when": "seen:B48 & site_is=cairn & season=clear", "what": "loads the lamp-house wants in a Clear", "amount": 8, "source": "v-2's r_site_hold_cairn_clear, which counts from here"}
+{"id": "r_lit_hold_hollow_still", "when": "seen:B48 & site_is=hollow & season=still", "what": "loads the lamp-house wants in a Still", "amount": 4, "source": "v-2's r_site_hold_hollow_still, which counts from here"}
+{"id": "r_lit_hold_hollow_drift", "when": "seen:B48 & site_is=hollow & season=drift", "what": "loads the lamp-house wants in a Drift", "amount": 5, "source": "v-2's r_site_hold_hollow_drift, which counts from here"}
+{"id": "r_lit_hold_hollow_clear", "when": "seen:B48 & site_is=hollow & season=clear", "what": "loads the lamp-house wants in a Clear", "amount": 6, "source": "v-2's r_site_hold_hollow_clear, which counts from here"}
+{"id": "r_lit_walk", "when": "seen:B48 & site_is=cairn", "what": "nights longer for every walk past the lamp-house", "amount": 1, "source": "v-2's r_site_walk, which counts from here"}
+{"id": "r_lit_cauk", "when": "seen:B48 & site_is=hollow", "what": "times the cauk that comes home in a day to the lamp-house, not loose_cauk's", "amount": 1.5, "source": "v-2's r_site_cauk, which counts from here"}
