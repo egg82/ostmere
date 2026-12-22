@@ -77,7 +77,7 @@ iv-3: the r_need_*_still_* rates stop.
 iv-1: r_sink goes on under the ash for the stretches that are paid for, and r_ash_keep_stone is on top. A sunk stretch draws nothing, so r_sink counts sinking less sunk_n: it has to be told.
    Ruled (design session 37): the second half writes a rate here that takes the sunk stretches off it. iv-1 isn't edited.
 iv-2: beds_full doesn't count deep_in, so clerks_home can send one more home than there are beds for. Proposed, at the tidy pass: it adds deep_in.
-   Ruled (design session 37): yes, at the tidy pass. Until then clerks_home's card here stops at the beds that are left, deep_in counted.
+   Ruled (design session 37): yes, at the tidy pass. Until then clerks_home's card here stops at the beds that are left, deep_in counted. Done: deep_in is in iv-2 and beds_full counts it.
 iv-3, iv-4, iv-5: Kate's and the player's own cards for older cases don't list this one's presses and searches in `leaves_out`. This one lists theirs.
 iv-5: soft_words and kate_again can share a visit with the break. The words wait a visit for them.
 After read_ewer: iv-3's scribe day for a clerk's name (r_shelf_ewer takes its place).
@@ -165,7 +165,7 @@ THE SCENES, A2a (the sign and the stair). Each: the question, the proposed answe
 
 THE SCENES, A2b (the ledger and the cold office). Each: the question, the proposed answer, what it touches.
 43. The ledger's names are nobody's yet. Drawn by the cast's method (seed 20261219): Cooke, Hodgson, Ellen Swalwell (Watson's grandmother), Richeson, Rand, Horne, Lambert, Newton, Liddle, and six children, Rose, Clement, Oswald, Philippa, Daniel and Susan. The first names come from a list typed for this draw. Proposed: yes; the cast's ledger takes them.
-   Ruled (design session 39): yes. The tidy pass puts them in the cast's ledger.
+   Ruled (design session 39): yes. The tidy pass puts them in the cast's ledger. Done: L102.
 44. The path has nobody's place name for where a quarter was sent. Proposed: 'north', 'east' and 'west, to the seam, for lead', and the seam town is the one with the fish over its doors. It touches iv-7's run.
    Ruled (design session 39): yes. IV-7 writes William's run to the town with the fish over its doors.
 45. Ulric says that there aren't as many names on the town's own board as there were clerks. No state counts the board. Proposed: the tidy pass checks the board's count against the fewest clerks (31 less water_in), and gives him a version if it can be larger.
@@ -193,7 +193,7 @@ THE DAYS BETWEEN (B). Each: the question, the proposed answer, what it touches.
 54. After letgo, rulings-b want a line about what Thompson can no longer look up, but nothing goes from his list book then. Proposed: left out; IV-7's first visit shows the rest.
    Ruled (design session 40): yes, left out. His real age is enough, and IV-7's first visit has it.
 55. chatter_iv5b_florence_bench goes on after florence_no, and no state of IV-5's or older was found that says she has answered. Proposed: the tidy pass stops it.
-   Ruled (design session 40): yes, at the tidy pass.
+   Ruled (design session 40): yes, at the tidy pass. Done: florence_no sets florence_said, which iv-5 has.
 56. nag_iv6b_8241 (the ledger not found for a week) only plays where a press or a search is out that long, because oldest_asked comes first. Proposed: yes.
    Ruled (design session 40): yes.
 

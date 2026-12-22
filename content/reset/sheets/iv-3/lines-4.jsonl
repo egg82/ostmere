@@ -118,7 +118,8 @@
 {"id": "hand_looked.5", "in": "hand_looked", "seq": 5, "who": "denis", "when": "nest_from", "text": "He had Nest's coat on. And there were boards up.", "from": "new"}
 {"id": "hand_looked.5.2", "in": "hand_looked", "seq": 5, "who": "denis", "when": "always", "text": "He had my coat on. And there were boards up.", "from": "new"}
 {"id": "hand_looked.6", "in": "hand_looked", "seq": 6, "who": "telling", "when": "always", "text": "Catherine nods. She washes the hand, and dries it, and puts on a clean bandage. Lawrence holds it out for her until she's done.", "from": "new"}
-{"id": "sheets_kate.1", "in": "sheets_kate", "seq": 1, "who": "telling", "when": "!seen:mark_names", "text": "Kate's copying out the water clerk's sheets in plain letters, so that other people can read them. She's only got as many as he'd finished.", "from": "new"}
+{"id": "sheets_kate.1", "in": "sheets_kate", "seq": 1, "who": "telling", "when": "!names_whole", "text": "Kate's copying out the water clerk's sheets in plain letters, so that other people can read them. She's only got as many as he'd finished.", "from": "new"}
+{"id": "sheets_kate.1.v3", "in": "sheets_kate", "seq": 1, "who": "telling", "when": "names_whole & !seen:mark_names", "text": "Kate's copying out the water clerk's sheets in plain letters, so that other people can read them.", "from": "new"}
 {"id": "sheets_kate.1.2", "in": "sheets_kate", "seq": 1, "who": "telling", "when": "always", "text": "Kate's copying out Lawrence's sheets in plain letters, so that other people can read them.", "from": "new"}
 {"id": "sheets_kate.2", "in": "sheets_kate", "seq": 2, "who": "telling", "when": "always", "text": "His writing's small and straight on the first one. By the last one the letters are twice the size, and they slope.", "from": "new"}
 {"id": "sheets_kate.3", "in": "sheets_kate", "seq": 3, "who": "kate", "when": "always", "text": "I can do all of these, and all of these. But what's that? Is it an S?", "from": "new"}
@@ -128,7 +129,7 @@
 {"id": "sheets_kate.6.2", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "clerk_is=home", "text": "The clerk with the stamp is at the end of the table. Kate slides each sheet along to her when it's done, and she stamps it.", "from": "new"}
 {"id": "sheets_kate.6.3", "in": "sheets_kate", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "sheets_kate.7", "in": "sheets_kate", "seq": 7, "who": "denis", "when": "always", "text": "How many does that make?", "from": "new"}
-{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!seen:mark_names", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve"}}}
+{"id": "sheets_kate.8", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "!names_whole", "text": "There are {n}. I don't know who the others were.", "from": "new", "fills": {"n": {"from": "the sheets he had finished when the stone was cracked", "example": "twelve"}}}
 {"id": "sheets_kate.8.2", "in": "sheets_kate", "seq": 8, "who": "kate", "when": "always", "text": "Thirty-one, with him. He put himself last.", "from": "new"}
 {"id": "sheets_kate.9", "in": "sheets_kate", "seq": 9, "who": "denis", "when": "always", "text": "Where do they go now?", "from": "new"}
 {"id": "sheets_kate.10", "in": "sheets_kate", "seq": 10, "who": "kate", "when": "bedesman_is=town", "text": "The bedesman wants to borrow them next. I've said yes, if nobody puts a bowl down on them.", "from": "new"}
@@ -136,13 +137,13 @@
 {"id": "sheets_read.1", "in": "sheets_read", "seq": 1, "who": "telling", "when": "always", "text": "It's after dark, and nobody's gone to bed yet. The bedesman has Kate's copy, and is holding it out at arm's length to get the firelight on it.", "from": "new"}
 {"id": "sheets_read.2", "in": "sheets_read", "seq": 2, "who": "telling", "when": "always", "text": "Every name gets read out, slowly, and the desk it belongs to. The bedesman folds a finger down for each, and starts again at the thumb when they're all used up.", "from": "new"}
 {"id": "sheets_read.3", "in": "sheets_read", "seq": 3, "who": "bedesman", "when": "always", "text": "Which of them did the writing?", "from": "new"}
-{"id": "sheets_read.4", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names & lawrence_is=home", "text": "The last one. That's him over there, on the end of the bench.", "from": "new"}
-{"id": "sheets_read.4.2", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names & lawrence_is=desk", "text": "The last one. He's still at his desk, over the flats. It's the end one.", "from": "new"}
-{"id": "sheets_read.4.3", "in": "sheets_read", "seq": 4, "who": "kate", "when": "seen:mark_names", "text": "The last one. He had the end desk.", "from": "new"}
+{"id": "sheets_read.4", "in": "sheets_read", "seq": 4, "who": "kate", "when": "names_whole & lawrence_is=home", "text": "The last one. That's him over there, on the end of the bench.", "from": "new"}
+{"id": "sheets_read.4.2", "in": "sheets_read", "seq": 4, "who": "kate", "when": "names_whole & lawrence_is=desk", "text": "The last one. He's still at his desk, over the flats. It's the end one.", "from": "new"}
+{"id": "sheets_read.4.3", "in": "sheets_read", "seq": 4, "who": "kate", "when": "names_whole", "text": "The last one. He had the end desk.", "from": "new"}
 {"id": "sheets_read.4.4", "in": "sheets_read", "seq": 4, "who": "kate", "when": "always", "text": "I don't know. He never got as far as his own name.", "from": "new"}
-{"id": "sheets_read.5", "in": "sheets_read", "seq": 5, "who": "bedesman", "when": "seen:mark_names", "text": "Then I should have started with him.", "from": "path"}
+{"id": "sheets_read.5", "in": "sheets_read", "seq": 5, "who": "bedesman", "when": "names_whole", "text": "Then I should have started with him.", "from": "path"}
 {"id": "sheets_read.5.2", "in": "sheets_read", "seq": 5, "who": "bedesman", "when": "always", "text": "Then I'll say the ones he did once more, and that can be for him.", "from": "new"}
-{"id": "sheets_read.6", "in": "sheets_read", "seq": 6, "who": "telling", "when": "seen:mark_names", "text": "The bedesman finds the bottom of the page again, and reads out, \"Lawrence Betson, the end desk.\"", "from": "new"}
+{"id": "sheets_read.6", "in": "sheets_read", "seq": 6, "who": "telling", "when": "names_whole", "text": "The bedesman finds the bottom of the page again, and reads out, \"Lawrence Betson, the end desk.\"", "from": "new"}
 {"id": "sheets_read.6.2", "in": "sheets_read", "seq": 6, "who": "telling", "when": "always", "text": "The bedesman goes back to the top of the page, and begins again.", "from": "new"}
 {"id": "sheets_read.7", "in": "sheets_read", "seq": 7, "who": "lucy", "when": "always", "text": "Put that somewhere dry when you've done with it, Kate.", "from": "new"}
 {"id": "sheets_read.8", "in": "sheets_read", "seq": 8, "who": "kate", "when": "always", "text": "I've already made a place for it.", "from": "new"}

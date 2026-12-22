@@ -139,7 +139,6 @@
 {"id": "card_watch_told", "in": "card:o_watch", "seq": 1, "who": "telling", "when": "always", "text": "How should the camp be guarded at night? You can change it at any dusk. A stockade stays up once it's built.", "from": "new"}
 {"id": "o_watch.light", "in": "o_watch=light", "seq": 1, "who": "giles", "when": "always", "text": "I'll light them at dusk and put them out in the morning, and I'll bring in whatever's come up to look.", "from": "new"}
 {"id": "o_watch.stockade", "in": "o_watch=stockade", "seq": 1, "who": "giles", "when": "always", "text": "I'll mark out where the posts go tomorrow. Until it's shut, I'll keep the lamps lit.", "from": "new"}
-{"id": "o_watch.left", "in": "o_watch=left", "seq": 1, "who": "telling", "when": "pair_at=camp", "silent": true, "from": "new", "text": ""}
 {"id": "o_watch.left.v2", "in": "o_watch=left", "seq": 1, "who": "giles", "when": "always", "text": "At dusk the camp had no watch set. At full dark I lit the lamps. They were burning when I came off at first light.", "from": "path"}
 {"id": "o_watch.to_light", "in": "o_watch>light", "seq": 1, "who": "giles", "when": "done:stockade", "text": "The stockade can stay where it is. I'll light the lamps again.", "from": "new"}
 {"id": "o_watch.to_light.v2", "in": "o_watch>light", "seq": 1, "who": "giles", "when": "always", "text": "Nobody need bring any more posts. I'll light the lamps at dusk.", "from": "new"}

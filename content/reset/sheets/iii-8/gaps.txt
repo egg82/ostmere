@@ -51,6 +51,7 @@
 18. An offer whose `when` stops holding stays on screen if it can be left, so o_watch can be left after the camp is given away.
    Proposed: its left reply is silent with pair_at=camp, and the rates read pair_at. No change to the format.
    Ruled (design session 25): yes.
+   Changed since: it leaves the screen unanswered, so the silent reply is gone. watch_way stays unset, and nothing reads it with pair_at=camp.
 19. The step for o_split=in reads season=drift. Changed to in during III-9's Clear, it would cost nothing.
    Proposed: III-9 gives its own rate until its next turn.
    Ruled (design session 25): yes.
