@@ -575,3 +575,13 @@ P6. The mark on the board, where he sleeps, who sits beside him: three things ab
 P7. pool_houses in the joy place leads whenever the roofs were the first job, and the image under the roll is the roofs too. Proposed: the versions are about the inside of the houses, never the roofs being swept.
    Ruled (design session 54): yes: about the inside of the houses, and nobody sweeps a roof before the image does.
 FORMAT: a value of a state a beat `says` may be the id of an older beat, and then the scene is silent with nothing said by `check`: iv-3 has a beat called snares. Smallest change: `check` fails on it. Until then every group's id begins pool_.
+
+GAPS (the scenes)
+S1. hand.lost.beds is only true where the beds were taken off by order. Proposed: a second version, hand.lost.beds_cold.
+   Ruled (design session 55): yes.
+S2. pool_thompson.seam_told can't hold on o_told_seam=cold, which sets told_now=cold. Proposed: the line is for "nothing" only.
+   Ruled (design session 55): yes.
+S3. end_card.6 says "I was asked" where the path has "You were asked". Proposed: "I", since the card is a page of the journal.
+   Ruled (design session 55): yes.
+S4. A name filled from a state is printed as it's stored unless it comes first. Proposed: names come first, and pool_children.lamp_theirs names the setter and not whoever tends the lamp.
+   Ruled (design session 55): yes. The real game writes every name with its capital.
