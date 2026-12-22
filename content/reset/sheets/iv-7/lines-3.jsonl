@@ -198,7 +198,8 @@
 {"id": "return_iv7_bench", "in": "return", "seq": 3, "who": "telling", "when": "!done:first_pour & open:o_pupil", "text": "Florence hasn't poured a lamp housing yet. She's waiting for you to say whether she should take somebody on.", "from": "new"}
 {"id": "return_iv7_pour", "in": "return", "seq": 3, "who": "telling", "when": "!done:first_pour", "text": "The town's going to light the old cairns north of the city, and the first lamp housing hasn't been poured yet.", "from": "new"}
 {"id": "return_iv7_walk", "in": "return", "seq": 3, "who": "telling", "when": "open:o_walk", "text": "The lamp-setters are ready to go. Lucy still wants to know if you're walking with them.", "from": "new"}
-{"id": "return_iv7_gate", "in": "return", "seq": 3, "who": "telling", "when": "!seen:north_gate", "text": "The lamp-setters are putting lamps on the old cairns north of the city. The first one isn't lit yet.", "from": "new"}
+{"id": "return_iv7_gate", "in": "return", "seq": 3, "who": "telling", "when": "!seen:north_gate", "text": "The lamp-setters are going to put lamps on the old cairns north of the city. The first one isn't lit yet.", "from": "new"}
+{"id": "built_first_pour.away", "in": "built:first_pour", "seq": 1, "who": "lucy", "when": "player_is!=town", "text": "The first lamp housing's been poured.", "from": "new"}
 {"id": "return_iv7_spacing", "in": "return", "seq": 3, "who": "telling", "when": "open:o_spacing", "text": "The first lamp's lit, and the setters want to know how far apart you'd like the rest.", "from": "new"}
 {"id": "return_iv7_road_1", "in": "return", "seq": 3, "who": "telling", "when": "!done:road_1", "text": "The lamp-setters are out north of the city. The road isn't lit as far as the fourth cairn yet.", "from": "new"}
 {"id": "return_iv7_names", "in": "return", "seq": 3, "who": "telling", "when": "open:o_lamp_names & !waits:night_of_ash", "text": "The road's lit as far as the fourth cairn. Watson still wants to know if the lamps are to have numbers or Maud's names.", "from": "new"}
@@ -214,6 +215,6 @@
 {"id": "return_iv7_last", "in": "return", "seq": 3, "who": "telling", "when": "seen:last_lamp & !seen:B45", "text": "The setters are at the last lit lamp, and they're waiting for you before they go on.", "from": "new"}
 {"id": "return_iv7_after", "in": "return", "seq": 3, "who": "telling", "when": "seen:B45", "text": "The setters are home. The ash is still coming down.", "from": "new"}
 {"id": "return_iv7", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "The road's lit as far as the eighth cairn, and the setters are waiting there.", "from": "new"}
-{"id": "built_first_pour", "in": "built:first_pour", "seq": 1, "who": "lucy", "when": "always", "text": "The first lamp housing's been poured. It's in the forge yard.", "from": "new"}
+{"id": "built_first_pour", "in": "built:first_pour", "seq": 1, "who": "lucy", "when": "always", "text": "They've got the lead hot at the forge, for the first lamp housing.", "from": "new"}
 {"id": "built_road_1", "in": "built:road_1", "seq": 1, "who": "lucy", "when": "always", "text": "They've lit the road as far as the fourth cairn.", "from": "new"}
 {"id": "built_road_2", "in": "built:road_2", "seq": 1, "who": "lucy", "when": "always", "text": "They've lit the road as far as the eighth cairn.", "from": "new"}
