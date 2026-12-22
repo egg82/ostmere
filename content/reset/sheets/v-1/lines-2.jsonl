@@ -249,8 +249,9 @@
 {"id": "push_home.8", "in": "push_home", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "push_home.9.v3", "in": "push_home", "seq": 9, "who": "telling", "when": "o_press=on & !at_watch", "text": "On top of one of the packs there's a hare, stopped in the middle of a leap. Nobody wants it indoors, so Lucy puts it in the cold store.", "from": "new"}
 {"id": "push_home.9.v2", "in": "push_home", "seq": 9, "who": "telling", "when": "o_press=on", "text": "They've brought a hare home as well. It's stopped in the middle of a leap, and it's in the cold store, because nobody wanted it indoors.", "from": "new"}
-{"id": "v1.chatter.9034", "in": "chatter", "seq": 9034, "who": "mary", "when": "player_is=town & !no_meal & !bad_day & hare_home & seen:push_home & mary_is=town & !days:push_home>=4", "text": "It was taken, same as the walked ones.", "from": "path", "silent": true}
 {"id": "push_home.9", "in": "push_home", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "push_home.10", "in": "push_home", "seq": 10, "who": "mary", "when": "o_press=on & !at_watch & mary_is=town", "text": "It was taken, same as the walked ones.", "from": "path"}
+{"id": "push_home.10.v2", "in": "push_home", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "names_up.1.v2", "in": "names_up", "seq": 1, "who": "telling", "when": "sybil_is!=dead & frost_down!=sybil", "text": "Somebody's written names in pencil on the board for the walk past the last cairn. It's badly done, and there's a blot where Sybil's goes.", "from": "new"}
 {"id": "names_up.1", "in": "names_up", "seq": 1, "who": "telling", "when": "always", "text": "Somebody's written names in pencil on the board for the walk past the last cairn. It's badly done.", "from": "new"}
 {"id": "names_up.2.v2", "in": "names_up", "seq": 2, "who": "lucy", "when": "oliver_is!=town", "text": "There are names up for the walk past the last cairn.", "from": "new"}
