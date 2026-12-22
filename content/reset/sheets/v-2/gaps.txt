@@ -229,10 +229,15 @@ GAPS, second half
 30. The lines' hours for Lucy's job come from r_job_cans, two; the days on Edward's west card (fourteen until William goes, nine away) are counts for the real game, worked out by nobody. Proposed: yes.
    Ruled (design session 44): yes.
 31. A finder with frost_4: the table has one clause on how they hold the stone, but V-1 gives every mark as a lost toe. Proposed: the clause is about the foot, there and at home.
+   Ruled (design session 45): yes.
 32. found_seen: neither the asker nor the bedesman is on the walk. Proposed: a setter goes down, and both come up on the next oil cart, in one line, before the question.
+   Ruled (design session 45): yes.
 33. The stones card can't say "until the last course of the Hearth", since nobody says that name yet. Proposed: "She can still be carried home later", with what it costs. The line about the others who set lamps stands above both answers, as `told`.
+   Ruled (design session 45): yes. "The Hearth" isn't said, and the line about who will remember stands above both answers.
 34. found_by=setters: they never go past a lamp alone. Proposed: two of them went round together after a can that had blown away.
+   Ruled (design session 45): yes.
 35. Grace's card without Richard: the setters take turns, and it still costs the days in `cost`. Proposed: yes, they're the setters' own days.
+   Ruled (design session 45): yes.
 
 FORMAT: a scene can't shut older sheets' scenes. The smallest change: `holds_back`, a list of older beats, on a beat. Until then the build does it, by the list above.
    Ruled (design session 43): no new field. The build holds them from found_is, by the list above, and V-1's daily lines with them.
