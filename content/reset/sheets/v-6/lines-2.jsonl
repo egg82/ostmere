@@ -4,12 +4,11 @@
 {"id": "first_morning.3.hand", "in": "first_morning", "seq": 3, "who": "telling", "when": "course_of=hand", "text": "", "from": "new", "silent": true}
 {"id": "first_morning.3.book", "in": "first_morning", "seq": 3, "who": "telling", "when": "ash_line", "text": "TODO first_morning.3.book", "from": "new"}
 {"id": "first_morning.3", "in": "first_morning", "seq": 3, "who": "sorrel", "when": "always", "text": "TODO first_morning.3", "from": "new"}
-{"id": "first_morning.4.water", "in": "first_morning", "seq": 4, "who": "telling", "when": "night_rim=water", "text": "TODO first_morning.4.water", "from": "new"}
-{"id": "first_morning.4.near", "in": "first_morning", "seq": 4, "who": "telling", "when": "night_rim=near", "text": "TODO first_morning.4.near", "from": "new"}
-{"id": "first_morning.4.far", "in": "first_morning", "seq": 4, "who": "telling", "when": "night_rim=far", "text": "TODO first_morning.4.far", "from": "new"}
-{"id": "first_morning.4.bend", "in": "first_morning", "seq": 4, "who": "telling", "when": "night_rim=bend", "text": "TODO first_morning.4.bend", "from": "new"}
-{"id": "first_morning.4.house", "in": "first_morning", "seq": 4, "who": "telling", "when": "night_rim=house", "text": "TODO first_morning.4.house", "from": "new"}
-{"id": "first_morning.4", "in": "first_morning", "seq": 4, "who": "telling", "when": "always", "text": "TODO first_morning.4", "from": "new"}
+{"id": "first_morning.4.house", "in": "first_morning", "seq": 4, "who": "telling", "when": "seen:house_lit", "text": "TODO first_morning.4.house", "from": "new"}
+{"id": "first_morning.4.water", "in": "first_morning", "seq": 4, "who": "telling", "when": "light_cairn=water", "text": "TODO first_morning.4.water", "from": "new"}
+{"id": "first_morning.4.near", "in": "first_morning", "seq": 4, "who": "telling", "when": "light_cairn=near", "text": "TODO first_morning.4.near", "from": "new"}
+{"id": "first_morning.4.far", "in": "first_morning", "seq": 4, "who": "telling", "when": "light_cairn=far", "text": "TODO first_morning.4.far", "from": "new"}
+{"id": "first_morning.4.bend", "in": "first_morning", "seq": 4, "who": "telling", "when": "always", "text": "TODO first_morning.4.bend", "from": "new"}
 {"id": "dune.1.post", "in": "dune", "seq": 1, "who": "marian", "when": "dune_by=post", "text": "TODO dune.1.post", "from": "new"}
 {"id": "dune.1", "in": "dune", "seq": 1, "who": "marian", "when": "always", "text": "TODO dune.1", "from": "new"}
 {"id": "carried.1.setter", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=setter", "text": "TODO carried.1.setter", "from": "new"}
