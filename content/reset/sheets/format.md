@@ -14,7 +14,7 @@ none of them met. An act is walked from where the one before it ended, and walke
 | File | One record is | Fields |
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes` |
-| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states; `read_later` (stretch ids) |
+| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
@@ -51,6 +51,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - A person who matters has one state that says where they are, such as `martin_is`, with values like `town`, `post`,
   `road`, `hurt`, `hollowed`, `dead`. Beats and outcomes set it, and lines read it before that person speaks (GA9).
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
+- `"fixed": <condition>` on a state with a `rule` stops the rule: from the moment the condition first holds, the state keeps the value it had then,
+  whatever the rule reads later.
 - `sets` gives a state a value, and `"+1"` adds to a count.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.

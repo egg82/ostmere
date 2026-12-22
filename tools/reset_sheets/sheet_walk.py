@@ -128,7 +128,7 @@ def _walk_act(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: i
             by_share = [s.result() for s in shares]
         walked = [by_share[n % jobs][n // jobs] for n in range(runs)]
     ends = [r for r in walked if holds(upto[-1].head["ends"], r)]
-    return Walked({x for r in walked for x in r.said}, len(ends), [asdict(r) | {"rules": {}, "whens": {}} for r in ends])
+    return Walked({x for r in walked for x in r.said}, len(ends), [asdict(r) | {"rules": {}, "whens": {}, "fixed": {}} for r in ends])
 
 
 def _kept(upto: list[Sheet], act: list[Sheet], starts: list[Record], runs: int, cache: Path, jobs: int) -> Walked:

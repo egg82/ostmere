@@ -57,6 +57,8 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a rate that reads nothing": (lambda s: s["rates"].append({"id": "r", "when": "gone", "what": "x", "amount": 1}), "no state called 'gone'"),
     "a stage that needs nothing real": (lambda s: s["play"][0].update(needs=[{"stage": 1, "until": "gone"}]), "no state called 'gone'"),
     "closing a question nobody asks": (lambda s: s.head.update(closes=[{"when": "seen:K1", "offers": ["o_barn"]}]), "closes no offer called o_barn"),
+    "a rule fixed on nothing": (lambda s: s["states"].append({"id": "x", "kind": "flag", "rule": [], "fixed": "gone"}), "no state called 'gone'"),
+    "fixed with no rule": (lambda s: s["states"].append({"id": "x", "kind": "flag", "fixed": "always"}), "x is fixed and has no rule"),
     "closing a card on nothing": (lambda s: s.head.update(closes=[{"when": "gone", "cards": ["bay"]}]), "closes: no state called 'gone'"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
@@ -345,6 +347,21 @@ def test_a_later_stretch_closes_an_older_question_its_changes_and_a_card() -> No
         assert (offer["id"] in fresh.run.asked) is there
         assert (f"CAN STILL CHANGE {offer['id']}" in "".join(changing.page)) is there
         assert (card["id"] in [c["id"] for c in fresh.cards()]) is there
+
+
+def test_a_fixed_rule_keeps_what_it_gave_when_its_condition_first_held() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    both = [{"when": "bar=full", "value": "in"}, {"when": "always", "value": "out"}]
+    sheet["states"].extend([{"id": "bar", "kind": "choice", "start": "short"}, {"id": "held", "kind": "flag"},
+                            {"id": "moving", "kind": "choice", "rule": both}, {"id": "place", "kind": "choice", "rule": both, "fixed": "held"}])
+    run = Run()
+    run.add([sheet])
+    assert run.value("state", "place") == "out"
+    run.put({"bar": "full"})
+    assert run.value("state", "place") == "in"
+    run.put({"held": True})
+    run.put({"bar": "short"})
+    assert (run.value("state", "place"), run.value("state", "moving")) == ("in", "out")
 
 
 def test_a_question_comes_back_once_and_going_past_it_changes_nothing() -> None:

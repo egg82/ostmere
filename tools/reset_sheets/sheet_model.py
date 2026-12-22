@@ -112,6 +112,10 @@ class Run:
     states: dict[str, Value] = field(default_factory=dict[str, Value])
     rules: dict[str, list[Record]] = field(default_factory=dict[str, list[Record]])
     """States worked out from others: the first rule whose `when` holds gives the value."""
+    fixed: dict[str, str] = field(default_factory=dict[str, str])
+    """When each rule marked `fixed` is read for the last time."""
+    kept: dict[str, Value] = field(default_factory=dict[str, Value])
+    """What those rules gave then. They keep it from there on."""
     whens: dict[str, str] = field(default_factory=dict[str, str])
     """Each beat's `when`, for `waits:`."""
     seen: list[str] = field(default_factory=list[str])
@@ -138,6 +142,8 @@ class Run:
 
     def value(self, kind: str, name: str) -> Value:
         if kind == "state":
+            if name in self.kept:
+                return self.kept[name]
             if name in self.rules:
                 return next((r["value"] for r in self.rules[name] if conditions.parse(r["when"]).holds(self)), None)
             return self.states.get(name)
@@ -159,6 +165,11 @@ class Run:
         for name, value in sets.items():
             adds = isinstance(value, str) and value[:1] in "+-" and value[1:].isdigit()
             self.states[name] = int(str(self.states.get(name) or 0)) + int(value) if adds else value
+        self.settle()
+
+    def settle(self) -> None:
+        """Keep every rule whose `fixed` has come to hold, all of them as they stand at the same moment."""
+        self.kept |= {n: self.value("state", n) for n, when in self.fixed.items() if n not in self.kept and conditions.parse(when).holds(self)}
 
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
@@ -167,6 +178,7 @@ class Run:
             for s in sheet["states"]:
                 if "rule" in s:
                     self.rules[s["id"]] = s["rule"]
+                    self.fixed |= {s["id"]: s["fixed"]} if "fixed" in s else {}
                 else:
                     self.states.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
             self.whens.update((b["id"], b["when"]) for b in sheet["beats"])

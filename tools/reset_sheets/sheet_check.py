@@ -83,6 +83,10 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     for state in sheet["states"]:
         for rule in state.get("rule", []):
             yield from (f"state {state['id']}: {w}" for w in names.wrong(rule["when"]))
+        if "fixed" in state:
+            yield from (f"state {state['id']}: {w}" for w in names.wrong(state["fixed"]))
+            if "rule" not in state:
+                yield f"state {state['id']} is fixed and has no rule"
     yield from _lines(sheet, names)
     yield from _offers(sheet, names)
     yield from _beats(sheet, names)
