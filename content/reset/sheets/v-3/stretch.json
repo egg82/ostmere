@@ -1,0 +1,11 @@
+{
+  "id": "v-3",
+  "title": "From the even draw to the last lamp (B47 to B48)",
+  "opens": "seen:B47",
+  "ends": "seen:B48",
+  "hands_per_visit": 240,
+  "hands_source": "v-1's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "People willing to go. The board was seven names and is five, and the work past the lamps hasn't got any smaller.",
+  "tinker": "What goes back into the order and where, who stands at the far lamps, and who walks now that one of them won't.",
+  "starts_with": "The night of B47. Every lamp on the road is low or out, the season is the Still, and the lamp-house is four footing stones."
+}

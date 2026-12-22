@@ -1,0 +1,265 @@
+V-3, first half (the board, the page, the guesses, o_press_on, the lamps opened, o_stay_off, the ounces, the Leaners, the walls). Each: the question, the proposed answer, what it touches.
+
+NAMES. o_guard is i-4's, so this one is o_lamp_guard, with lamp_guard for who was told and far_guard for who really stands. The lamp-house's own guard is the second half's, under a name of its own. Leaners have leaners_way and no question.
+
+WHAT IS OUT WHEN IT OPENS, and the price. lamps_dark counts what is still out. No price here is a second one: the cards read v-2's r_draw_*.
+road_hold | spare_kept | out | low | to put back | card
+beacon | no | 3 | 9 | 0.75 of a day of the player's share | relight_road
+beacon, every second lamp lit | no | 2 | 4 | half a day of the player's share | relight_road
+beacon | yes | 0 | 12 | nothing | none
+lodge | either | 12, three stones cracked | 0 | 2.1 days and three stones | relight_road
+carry | either | 0 lamps; every carried stone cold | 12 | half a day | warm_carried
+plain | either | 0 | 12 | nothing: they come up by themselves | none
+home_hold | spare_kept | out | to put back | card
+ember, lamp, quick | no | the last two in ten | a quarter day, and 16 barley seed on quick | relight_home
+ember, lamp, quick | yes | nothing | nothing | none
+none | either | nothing | nothing | none
+A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_relit: one day of theirs for two or three lamps, three for twelve, and a lamp-night a night more for each). The card stays open, and lighting the road the old way ends it. Nothing waits for any of these cards.
+
+THE WALKER (stay_pick). Counted: times sent past the lamps, by the real game (most_sent). In play: both pushes, then the second, then the first, then v-2's walk round the cairn.
+who | whole means
+John, Giles, Oliver, Sybil, Hugh, Lewis, Vincent, in that order at a tie | in town, on their feet, no frost mark, not hollowed, not hurt second time, not at the gate, not already standing guard
+only Denis and Constance were ever sent | Denis; never Constance, who had no name up
+everybody sent carries a mark | Denis if he went, else the first of the seven who was sent and is on their feet
+nobody was ever sent | the first whole one of the seven, else Denis
+nobody can | nobody: peg_off never plays, and the walk past the lamps opens two days after the lamps
+Piers, Marian and Edith had no names up, and are never the one. Nor is the player.
+hurt, deep, away or dead before it's answered | the question leaves the screen (stayer_fit) and they are simply off the board. Back on their feet, it comes back
+stayer is set once, by the scene. A later hurt never turns it over.
+
+THE HOUSEHOLD (stay_home)
+walker | who speaks | if not in town
+John | Elizabeth | Thomasina
+Giles | Martin | nobody
+Oliver | Ursula, on wed=married only | nobody
+Sybil | Ralph | nobody
+Hugh | Isabella | -
+Vincent | Florence | lost: nobody
+Lewis | nobody | -
+Denis | Winifred | -
+
+WHAT IS IN EACH LAMP
+lamp | thing | needs | without
+first | a sock with dried meat in it | nothing: it's there | elizabeth_is dead: put back with no remark, and her answer isn't said
+further out | eleven words in Kate's writing, and Denis's under them | no older state takes either away | Denis at the watch (watch_by=denis): the paper is still there
+another | half a loaf with a bite out of it, and a note | - | -
+the last cairn's | the goat | goat_said | an empty lamp, and no line
+Anne tells the goat; anne_is away: John. The board's chalk goat is Maud's.
+
+O_LAMP_GUARD, hand-days this Still. Two visits left in it (r_ounces_still); a guard turns one away and the other goes to the next best place.
+what a visit takes | sum
+far lamps: 14 lamp-nights (1.6), two lamps out for two nights and a day longer on two walks of two (4), lighting them (1) | 6.6
+a cart leg: a load (math: worth about 4) | 4
+   From B48 the far lamps have light on both sides, so a visit turned away at the lamp-house goes to the carts.
+the lamp-house, for the second half: a load (4), two nights with no cauk sent (4, hollow 6), a step of warmth off two walks of two (2), lighting it (1) | 11, hollow 13
+answer | visits | price | whole sum
+nobody | 2 at the far lamps | 0 | 13.2
+a guard | 1 on a cart leg | 7 | 11
+the hunt, three walkers | 0 | 6, and 36 meals (0.4), and 0.36 x 7 for a hurt | 9
+the hunt, two walkers | 0 | 4, and 24 meals (0.3), and 0.5 x 7 for a hurt | 7.8
+the hunt, the player alone | 0 at 40 in a hundred, 2 at the far lamps at 60: 1.2 | 2, and 12 meals (0.1), and 0.6 x 1 for the day until they wake | 10.6
+lamp-house, once lit: nobody | 1 | 0 | 11
+lamp-house, once lit: a guard | 0 there, 1 on a cart leg | 7 | 11; hollow 11 against 13
+In the Drift a guard is 14: V-4 has to ask whether it is still worth it.
+
+WHO CAN STAND
+Giles | in town, on his feet, not hollowed, not at the gate, not out on press_walk, and with no mark but the den's (clawed) | grey, with which of these it is
+Davy | in town, on his feet, unmarked, no limp | grey: the far lamps are too far for his leg
+Either at the watch, Giles lost | not on screen
+keepers_way=work | a line of the card with the reason, not an answer
+neither can | the hunt, or nobody
+A guard an ounce hurts (guard_hurt) stops standing at once, and the other can be picked. A guard isn't sent on walks.
+THE HUNT empties the den, unless the player goes alone and falls (fell_alone): then ounces_left stays as it was, lamp_guard is nobody again, a guard can still be asked, and nobody hunts a second time. Read scarp_empty, never done:ounce_hunt, for whether the den is empty. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each; the player alone, 40 and 60. The den is a day out, and a fallen player wakes 24 hours later (r_den_hours).
+What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays, and with fell_alone the den was never emptied. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
+
+THE WALLS by visit, as played, at a course a visit. In the real game a course is half a day.
+player | first course | last course
+does what's next | 4 | 8
+leaves everything | 4 | 8
+gone twenty days before the board, before the lamps are opened, or between two courses | 4 | 8
+the lost setter's ring falls here (o_lost changed on visit 1; it comes on 4, and the peg on 5) | 4 | 8
+died, or was out past the cairn, when B47 came | 2 or 3 visits later, by when they are back | the same later
+never starts them | - | 10, the crew's
+Nothing holds the last course but its stone. After four days looked in on since the lamps were opened, the stone crew puts up what is missing (crew_walled; three days of theirs). Read walls_up, never done:walls.
+
+WHO STANDS IN
+speaker | away or dead | who instead
+Anne, the board | anne_is | John, then Baldwin
+Anne, the goat and the peg | anne_is | John; where John is the walker, Baldwin
+lamp_tended's name | not in town | nobody gets up
+the bedesman, silent | bedesman_is | not mentioned
+Catherine, Lucy, Maud, Thomasina | no older state takes them away | -
+Ulric, on a promise | ulric_is | Oliver, then the guess is somebody unnamed's
+John, on tracks | john_is | Anne
+Constance, for the far table | constance_is | nobody speaks for it; the names come off all the same
+
+THE FAR TABLE. The three whose names are up and who might eat there aren't told apart by any older state. Proposed: two unnamed names (r_stay_table), and Constance says it. She isn't a walker.
+   Ruled (design session 44): yes. Two of the guard who eat there, with no names.
+
+GAPS
+1. party_out has no older state: the real game sets it. Proposed: yes, as out_at is.
+   Ruled (design session 44): yes.
+2. A player who is out past the cairn is asked on the night itself, before the board is read; the board waits until they are back. Proposed: yes.
+   Ruled (design session 44): yes. The card says that they're still out there, and the night isn't told twice.
+3. The sock, the words and the loaf have no older state beside Elizabeth's own. Proposed: found here for the first time, except the sock.
+   Ruled (design session 44): yes.
+4. The goat: rulings-0 sends us to iv-7, but the teasing is v-1's (word_1, word_2). Proposed: goat_said reads those.
+   Ruled (design session 44): yes, V-1's. rulings-0 named the wrong sheet.
+5. Oliver's household before the wedding, and Lewis's: nobody speaks. Proposed: yes, and the silence is told once.
+   Ruled (design session 44): yes. Told by what the others at the table do, and once.
+6. The Leaners need a walk, and the path names none. scarp_walk is new: two walkers, ten points of cauk. Proposed: yes; nothing waits for it.
+   Ruled (design session 44): yes. Ten points of cauk is under V-2's stop of thirty, and it's the same store.
+7. o_stay_off, o_lamp_guard at the Drift, and o_lost have no last day. Proposed: the close shuts the first, V-4 the second.
+   Ruled (design session 44): the first stays open until the Hearth's last course; the second ends when the season turns, and V-4 asks again if it's still worth it at the Drift's price.
+8. relight_road's order is asked on order_short only, a flag the real game counts. Proposed: yes.
+   Ruled (design session 44): yes.
+9. A small V-1 evening can share visits 1 and 2 in play. Proposed: the build holds them, and the daily talk, on still_own.
+   Ruled (design session 44): yes: nothing of V-1's or V-2's shares visits 1 and 2.
+10. The numbers marked "worked out by nobody" in play and rates: yes, as starting sizes.
+   Ruled (design session 44): yes, as starting sizes.
+FORMAT: things tapped one by one inside a scene (the lamps). The smallest change: `"tap": true` on a line, which waits for it. Until then they play in order.
+   Ruled (design session 44): yes, `"tap": true`. The tool reads past it.
+FORMAT: a line struck through (the page's three beginnings). The smallest change: `"struck": true` on a line.
+   Ruled (design session 44): yes, `"struck": true`. The tool reads past it.
+FORMAT: an answer that is always grey (the keepers). Not needed: a line of the card says it.
+   Ruled (design session 44): nothing, as proposed.
+
+OLDER RECORDS that stop being true here (not edited)
+v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps off v-2's walks (tahr_hunt, walk_gully, walk_ring, walk_rocks, north_walk), and V-4's, everybody V-3's own walks leave out: stay_off, laid_up, frost_3_down, frost_4_down, frost_5_down, clawed_down, guard_hurt, far_guard and house_stands. ii-5's r_line_raids_still doesn't count the road's far end.
+
+V-3, second half (Thompson's two evenings, the small town, the tub, the lamp-house lit, o_keel, the lamp-house's guard).
+
+NAMES. supper_fault and own_supper (barley was taken), small_town, tub_shed, B48. light_scene gives one of the first four a visit. piece_way and piece_home for the loose piece; house_guard (told) and house_stands (really there) for the lamp-house.
+
+B48
+where the player is (b48_at) | what they have of it
+out past the last cairn (site) | they see it themselves; b48_seen is set. B48 plays while the player is out on that job, as B47 does. Whoever leads, and whoever touches the stone, came up with Anne on the last cart of stone. At the cairn or in the hollow, the same scene in another place
+home | at dusk, whoever led comes in and tells it, whole
+the watch, the post, on the road | it's brought to them there, whole
+fallen, on the way back to the warm stone | it waits, and has the first visit after they wake
+who | from
+who lights it (lit_by) | Anne, as her settled line says she will; anne_is not town: one of the three setters at the last cairn
+who led and tells it (b48_by) | John, Oliver, Sybil, Hugh, Giles, Vincent, Lewis: the first in town, whole, not off the board and not standing guard; else one of the three setters
+who touches the stone (stone_by) | Hugh, if he's on his feet, not deep and not off the board; Ralph; Sybil; else nobody can say what it was
+what they see first | how far the light goes; then that the hill of ash beside it has an edge, and the edge is cut stone; then how big; then rows of old letters
+the journal that night | which
+the letters | letters_known (seen:B42, iv-4: its journal has the word on Sorrel's wrist and the first place's name side by side): the settled page. Without it: only that there were letters, and what they looked like
+about Sorrel, tell_way unset or not, and never told | the unfinished line comes back, whole (unsaid_back)
+tell_way=tell, sorrel_told | nothing
+tell_way=tell, and lost by morning | nothing: the player did say it. Gap 13
+
+O_LAMP_GUARD, the lamp-house: the sum is above, 11 a visit (hollow 13) against 7. Its card says both, and that the rest go to the next best place.
+giles | as at the far lamps, and not off the board, and not already at the far lamps | else grey, with which of these it is
+davy | as at the far lamps, and not already there | else grey
+the hunt | on the other question. While somebody is out on it, or the den is empty, this one isn't on screen
+
+O_KEEL, in words the player has. Looked up: no sheet to V-2 says "Hearth" but for an ordinary fireplace, so the card can't.
+answer | what the card can say truly now
+take | cauk all through, as much as 60 points: six walks off the scarps. 3 cart-days (hollow 5). Whatever it's built into asks 20 in a hundred of its holder's share, where new stone asks 15
+leave | nothing to carry. All the cauk anybody wants has to be found. It can be fetched on any later walk
+60 points is 24 hand-days at V-2's 0.4 a point; 5 in a hundred is about a third of a day a season, for good.
+
+BY VISIT, as played
+player | supper_fault | small_town | own_supper | tub_shed | B48
+answers everything early, or leaves everything; the cairn or the hollow; each pick or none; no hall | 5 | 6 | 7 | 8 | 9
+gone twenty days before the guesses, before the lamps are opened, two visits after that, or before B48 | 5 | 6 | 7 | 8 | 9
+gone twenty days, and the walls are up on their return (visit 4) | 7 | 8 | 9 | 5 | 6
+at the watch, the post, on the road or past the last cairn from visit 9 | 5 | 6 | 7 | 8 | 9
+fallen from visit 9, awake on 11 | 5 | 6 | 7 | 8 | 11
+out past the cairn or fallen at B47, home on visit 3 | 7 | 8 | 9 | 10 | 11
+the lost setter's ring falls on 4 | 6 | 7 | 9 | 8 | 10
+never sends the crew | 5 | 6 | 7 | 10 | 11
+Thompson dead or away | - | 5 | - | 8 | 9
+Ulric or Oliver dead | 5 | 6 | 7 | - | 8
+Empty visits: none in the first four rows. 9 and 10 for somebody fallen. 8 and 9 where nobody is sent to the walls (the crew's four days). 6 and 7 without Thompson. 7 where nobody can take a name off. The play puts up one course a visit however long the player is away; the real game puts up all it has stone for.
+
+GAPS
+11. o_keel without the Hearth: the choice can be understood (cauk now, a heavier hold for good), but not what it's for. Proposed: ask it here, as it stands. If that isn't enough, move o_keel, piece_*, fetch_piece and the r_piece_ and r_new_claim rates whole to V-5, where the Hearth is first named; B48 loses nothing.
+   Ruled (design session 45): it's asked here, as it stands. It's a fair choice as far as it goes, a lot now against a heavier hold for good, and it can still be changed. V-5 puts the same two figures up again, once, when it first names what they're for.
+12. Nothing here can say what closes o_keel. Proposed: the card says "on any later walk", and V-5 warns the visit before the last course and closes it there. V-5 prices taking the building down (GB12).
+   Ruled (design session 45): yes.
+13. Told once, and lost by morning (tell_way=tell, !sorrel_told): no unfinished line. Proposed: yes; that player did say it.
+   Ruled (design session 45): yes.
+14. A player at home hears it from people who walked back, a day and a half later (hollow, two and a half). In play it's the visit after the walls. Proposed: the light is lit the evening the walls are up, and B48 is the dusk they come in; the real game counts the road.
+   Ruled (design session 45): yes.
+15. Away twenty days before the guesses or before the lamps are opened: B48 can't come within three visits, because the walls wait for the lamps to be opened. Proposed: leave it. The walls are that long, and there's something on every visit.
+   Ruled (design session 45): yes, leave it.
+16. Evenings still owed when the walls are up five days after the lamps were opened go after B48, into V-4. B48 waits for the tub only, one visit at most. Proposed: yes.
+   Ruled (design session 45): yes.
+17. A player who lives at the watch or the post has no light evenings until they're home. Proposed: yes; nothing replaces them.
+   Ruled (design session 45): yes.
+18. A thin pot (no_meal) doesn't hold either supper; each has a version. Proposed: yes.
+   Ruled (design session 45): yes.
+19. Giles off the board (stay_off) can't stand at the lamp-house, but can at the far lamps, by the first half. Proposed: yes; the far lamps have a setters' post, and he'd be going as a guard.
+   Ruled (design session 45): yes. The card at the lamp-house says why he's grey.
+20. Toby, Maud and Ivo: no older state can take any of them away, so no run lacks one. Proposed: no versions.
+   Ruled (design session 45): yes.
+21. r_piece_claim, r_new_claim and r_piece_cauk act on a building that isn't there yet. Proposed: V-4 shows the 60 on its cauk count; V-5 reads the other two.
+   Ruled (design session 45): yes.
+22. "The step of warmth" (r_last_lamp_warm) and V-2's half nights (walk_up) are two units. Proposed: the build says what a step is once, in half nights.
+   Ruled (design session 45): yes: half nights, everywhere the player reads it.
+23. nag.v3.walls can't play: it waits seven days looked in on, and the crew has put the walls up after four. Its settled line also says "the last lamp" before one is lit (CL22). Proposed: three days instead of seven, and "I've trimmed the lamp for it and put a cloth over it".
+   Ruled (design session 45): yes: three days, and the settled line gives way to "I've trimmed the lamp for it and put a cloth over it. I'll light it the evening the walls are up, and I'll come and tell you first."
+FORMAT: nothing new.
+
+Looked up: the bedesman has never said "good" by itself: new to them. Hugh's "Sorry" is his habit since V-1, so it's within the salt rule if nothing else of his here has it. Ulric's left hand and the adze are first seen here. The frog is III-8's and Ivo's. Robert's "it wanders" is II-6's, by Anne. Edith's and Lucy's real houses are never described: new here.
+
+OLDER RECORDS that stop being true here (not edited)
+v-3's o_lamp_guard: once the lamp is lit, the next visit falls on the lamp-house, not the far lamps. v-1's and v-2's lines that call the lamp at the last cairn "the last lamp" (last_lamp_is, Anne's sign): from B48 that's the lamp-house's.
+
+V-3, the road's scenes (road_read to peg_off), from their writer.
+24. Maud's names stop at the second lamp in iv-7. Proposed: the third is the Thin One (Lucy's joke there), the fourth Mary, the tenth Toby, the eleventh the Frog. The fifth to the ninth are only counted.
+   Ruled (design session 45): yes.
+25. Nobody left to read the board (Anne, John and Baldwin all away): a setter reads it, with no name. Proposed: yes.
+   Ruled (design session 45): yes.
+26. Whoever is out with party_out=others isn't known to the sheet, so John could speak at home while he's out. Proposed: the build holds him by the job, as for any walk; a visit he's missing from uses the next version.
+   Ruled (design session 45): yes.
+27. The player is never laid up by frost_5, so the card says so. The mark still counts on their walks. Proposed: yes.
+   Ruled (design session 45): yes.
+28. o_press_on=back or left charges fourteen lamp-nights of oil on road_hold=lodge too, whose lamps burn none. Proposed: nothing on lodge; the card and r_press_oil need a version.
+   Ruled (design session 45): yes: nothing on lodge, and a version of the card that names no oil. The second scene writer makes it.
+29. In the in_lamps scene a player at home is told, lamp by lamp, and taps each on the road's picture. Only out_at=road opens them by hand. Proposed: yes.
+   Ruled (design session 45): yes.
+ORDER. This part's goals stand in lines-1.jsonl, because the first that holds plays and the walls' goals must come after them.
+
+V-3, the evenings and the lamp (supper_fault to B48, the walls, the scarps, the piece and the lamp-house's guard), from their writer.
+Gap 28 is done: card_press_on_back.lodge, and r_press_oil is nothing on lodge.
+30. The journal's settled page needs the player to have seen the letters, and a player who is told hasn't. Proposed: whoever leads has a row of them copied in charcoal inside a sleeve. Nobody says whose they are.
+   Ruled (design session 46): yes.
+31. own_supper with years_are=gone has Lucy holding the spoon, so she is in that beat's `who` now. Proposed: yes; she says nothing there.
+   Ruled (design session 46): yes.
+32. The path has the frog next door by the gate, and the real one lives in a water barrel. Proposed: the small town's is made of mud.
+   Ruled (design session 46): yes: made of mud.
+33. The unfinished line needs letters_known too, or the page it speaks of was never read. Proposed: without it, no line. At home it is iv-5's, word for word; anywhere else it leaves out the fire.
+   Ruled (design session 46): yes. Without the letters known there's no such line.
+34. Mary says "tomorrow's", but the small town's day can fall between the two suppers. Proposed: own_supper says "Thompson's day at the pot" and not "the next day".
+   Ruled (design session 46): yes.
+35. A player still out past the last cairn answers o_keel and o_house_guard there, where the bedesman and Giles aren't. Proposed: those replies are told there; whoever reads stone was on the walk, and speaks for o_keel=take.
+   Ruled (design session 46): yes.
+
+V-3, the days between, from their writer.
+36. Somebody who does what's next has one visit between own_supper and B48, so of the four barley lines and Constance's second line they read two: Thompson's and Mary's. The others are for a slower player. Proposed: yes; none of them goes on after B48, because nothing passes between the runs of days.
+   Ruled (design session 46): yes.
+37. Who moves Constance's house: Constance herself, after dark. Nobody says so to anybody. Proposed: yes.
+   Ruled (design session 46): yes.
+
+From V-2's build review, by design session 47.
+The site: r_lit_* are V-2's r_site_* from the evening the lamp-house is lit (B48). Coats: V-2's wool_coats goes on past this stretch, one more for every four of tahr wool; a followed herd gives two a season, so one more every second season, and the real game's store decides it.
+
+V-3's build review, by design session 48. Every new size is proposed by the design session, worked out by nobody.
+Pressing on (pressed_first) saves the first course: stage 1 of the walls asks no stone, no cart-days and no hands.
+cord_way=north (v-2's r_cord_north): the build takes its day off here, as hours off each course.
+r_stay_wait is one of the guard, with no name, as the far table's two are. It is only a number: no walk card reads it. With stay_way=go they go back on.
+A walker lost or laid up after the answer costs nothing through the r_stay_ rates (stayer_fit), because whatever took them already does.
+Piers, Edith and Marian aren't asked again in this stretch. It has its six questions, and the board is meant to be short.
+The road's carts can't be guarded in this stretch.
+The flat oil figures count the fog already, and nothing multiplies them: not iv-5's r_still_lamps, and not the path's "twice".
+At home the old order stands, and relight_home doesn't ask about it.
+o_lamp_guard can't be changed to a guard once B48 has played. None and the hunt stay open, and the lamp-house has its own question.
+ounces_left is two, one after a visit, none once the den is empty. The real game counts the visits.
+The pack at the den (den_pack) comes home with the next party on scarp_walk.
+FORMAT: `least` is 1 on ounce_hunt, and one is enough only if it's the player. The sheet can't say that, so the build does.
+Pressing on from the last cairn (at_footings) is a night at the setters' fire, because the footings are there. From the hollow, or with the last two or three lamps out, it is the long walk on.
+The board's line for tracks: no older sheet puts "the road's line" on screen, so they are on the lamp board.
+ounce_hunt takes 12 meals for each who goes: 36 for three, 24 for two, 12 for one. Ruled by the design session. A hunt by two comes out cheaper by the sum above and stays so: the third walker buys 64 in a hundred that nobody's hurt, against 50.
+What cauk is for: no sheet to V-2 says it on screen, so card_keel_told says only that a great working could be built on the piece.
