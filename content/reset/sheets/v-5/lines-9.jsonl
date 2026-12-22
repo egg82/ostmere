@@ -180,7 +180,7 @@
 {"id": "card_light_page_holds", "in": "card:o_light_page", "seq": 14, "who": "telling", "when": "always", "text": "The last course can't be begun until you've chosen the page. Everything else goes on as it is.", "from": "new"}
 {"id": "o_light_page=supper.1", "in": "o_light_page=supper", "seq": 1, "who": "telling", "when": "always", "text": "You put a thread in the journal at the night Mary and Edward came.", "from": "new"}
 {"id": "o_light_page>supper.1", "in": "o_light_page>supper", "seq": 1, "who": "telling", "when": "always", "text": "You move the thread in the journal to the night Mary and Edward came.", "from": "new"}
-{"id": "o_light_page=mark.1", "in": "o_light_page=mark", "seq": 1, "who": "telling", "when": "always", "text": "You put a thread in the journal at the morning on the ridge.", "from": "new"}
+{"id": "o_light_page=mark.1", "in": "o_light_page=mark", "seq": 1, "who": "telling", "when": "always", "text": "You put a thread in the journal at the page about the bend in the road.", "from": "new"}
 {"id": "o_light_page>mark.1", "in": "o_light_page>mark", "seq": 1, "who": "telling", "when": "always", "text": "You move the thread in the journal to the morning on the ridge.", "from": "new"}
 {"id": "o_light_page=bowl.1", "in": "o_light_page=bowl", "seq": 1, "who": "telling", "when": "always", "text": "You put a thread in the journal at the night of the bowl.", "from": "new"}
 {"id": "o_light_page>bowl.1", "in": "o_light_page>bowl", "seq": 1, "who": "telling", "when": "always", "text": "You move the thread in the journal to the night of the bowl.", "from": "new"}
