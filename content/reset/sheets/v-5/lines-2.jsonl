@@ -128,6 +128,14 @@
 {"id": "return_v5_3.v6", "in": "return", "seq": 3, "who": "telling", "when": "waits:lay_talk", "text": "Denis and Richard still can't agree how the Hearth's stone should be laid.", "from": "new"}
 {"id": "return_v5_3.v7", "in": "return", "seq": 3, "who": "telling", "when": "open:o_stone_row", "text": "Denis and Richard are both waiting to hear how you want the Hearth's stone laid.", "from": "new"}
 {"id": "return_v5_3.v8", "in": "return", "seq": 3, "who": "telling", "when": "waits:rule_night", "text": "Kate has something to tell the whole town about the Hearth, and she's been waiting for you.", "from": "new"}
+{"id": "return_v5_3.hen", "in": "return", "seq": 3, "who": "telling", "when": "waits:hen_sits", "text": "One of the hens has sat down inside the Hearth, and she won't move.", "from": "new"}
+{"id": "return_v5_3.hen2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_hen & at_home", "text": "The hen's still sitting in the corner of the fire course. Toby's still waiting to hear if she's allowed.", "from": "new"}
+{"id": "return_v5_3.crock", "in": "return", "seq": 3, "who": "telling", "when": "waits:crock_found", "text": "Mary wants you to come and look at something under the cellar steps, on your own.", "from": "new"}
+{"id": "return_v5_3.crock2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_crock & at_home", "text": "The lid of the crock under the cellar steps is still lifting, and nobody's said when it's to be opened.", "from": "new"}
+{"id": "return_v5_3.gut", "in": "return", "seq": 3, "who": "telling", "when": "open:o_gut & at_home", "text": "Walter's still got one string, and the Warm folk would still trade him some gut.", "from": "new"}
+{"id": "return_v5_3.watson", "in": "return", "seq": 3, "who": "telling", "when": "waits:watson_column", "text": "Watson's here with his register, and he's asking everybody what they want written in it.", "from": "new"}
+{"id": "return_v5_3.trade", "in": "return", "seq": 3, "who": "telling", "when": "open:o_trade & at_home", "text": "There's still nothing written on your line in Watson's register.", "from": "new"}
+{"id": "return_v5_3.william", "in": "return", "seq": 3, "who": "telling", "when": "waits:william_in", "text": "William's home from the west, and he hasn't stopped talking yet.", "from": "new"}
 {"id": "return_v5_3.v9", "in": "return", "seq": 3, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "journal.v5.9701", "in": "journal", "seq": 9701, "who": "journal", "when": "seen:rule_night", "text": "Kate told everybody what the Hearth has to be paid with. A name takes the face and the voice, and they don't come back. A man by the door asked about his brother, and I didn't know his brother was dead.", "from": "new"}
 {"id": "journal.v5.9701.n", "in": "journal", "seq": 9701, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
