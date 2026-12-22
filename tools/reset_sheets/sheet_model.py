@@ -231,7 +231,7 @@ class Run:
 
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
-        start: dict[str, Value] = {"away": 0}
+        start: dict[str, Value] = {"away": 0, "just_back": False}
         for sheet in sheets:
             for s in sheet["states"]:
                 if "rule" in s:

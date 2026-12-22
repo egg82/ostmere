@@ -18,8 +18,8 @@ class Names:
 
     def __init__(self) -> None:
         self.by: dict[str, set[str]] = defaultdict(set)
-        self.by["state"] = {"away"}
-        self.values: dict[str, list[str]] = {"away": []}
+        self.by["state"] = {"away", "just_back"}
+        self.values: dict[str, list[str]] = {"away": [], "just_back": []}
         self.plays: set[str] = set(SLOTS)
         self.stretches: list[str] = []
 

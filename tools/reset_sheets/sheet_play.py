@@ -5,6 +5,7 @@ order the player gave, and a build waits for its stones. Nothing here can judge 
 """
 from __future__ import annotations
 
+import math
 import random
 
 from sheet_ask import Questions
@@ -128,7 +129,8 @@ class Table(Questions):
     def visit(self, order: list[str], away: int = 0) -> str:
         """One visit: what came of the last answer, what was built, the scenes that were waiting, what is asked and open."""
         run = self.run
-        run.day += away or 0.5
+        run.day = math.ceil(run.day + away) if away else run.day + 0.5
+        run.states["just_back"] = away >= AWAY > int(str(run.states["away"]))
         run.states["away"] = away
         if int(run.day) not in run.visited:
             run.visited.append(int(run.day))
@@ -171,13 +173,13 @@ class Table(Questions):
         return {p for c in self.cards() if self.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in self.run.sent.get(c["id"], [])}
 
     def scenes(self) -> None:
-        """Every scene a card brought, and the first few that were waiting; after days away only one of them all, a card's first (GA12).
+        """Every scene a card brought, and the first few that were waiting; just back from days away, only one of them all, a card's first (GA12).
         A scene opened by another waits a visit (GA1), unless it is `at_once`: those play after the rest, each looked for again
         once the one before it has played."""
         ready = [b for b in self.book.ordinary if self.lands(b)]
         brought = [b["id"] for b in ready if b["lands"].startswith("card:")]
         waiting = [b["id"] for b in ready if b["id"] not in brought][:SCENES]
-        plays = [*brought, *waiting][:1 if int(str(self.run.states["away"])) >= AWAY else None]
+        plays = [*brought, *waiting][:1 if self.run.states["just_back"] else None]
         order = ("night", "morning", "day", "dusk") if self.morning() else ("morning", "day", "dusk", "night")
         for beat in sorted((b for b in ready if b["id"] in plays), key=lambda b: order.index(b["light"])):
             self.scene(beat)

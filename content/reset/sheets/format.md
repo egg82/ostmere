@@ -52,6 +52,7 @@ A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each un
 | `sent:walk=davy`, `party:walk>=3` | Davy went on that job; three or more did |
 | `o_stay=room`, `o_stay!=no`, `heap<12`, `no_meal` | a state has that value; a flag is set |
 | `away>=3` | this visit comes after three days away |
+| `just_back` | this visit comes after three days away and the one before it didn't. A danger that must not meet somebody at the door waits with `!just_back`, never `away<3`: a player who always looks in every three days would never meet it |
 
 Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only records in itself or an earlier sheet.
 
@@ -77,8 +78,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
-  waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene and one
-  other in all, a finished card's if there is one (GA12). The rest wait, but `at_once` scenes still come on top.
+  waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene. If the player is
+  `just_back`, it plays one other in all, a finished card's if there is one (GA12). The rest wait, but `at_once` scenes still come on top.
+  Somebody who always looks in every few days is only just back the first time, so the story keeps its pace for them.
 - A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
   beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
 - `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
