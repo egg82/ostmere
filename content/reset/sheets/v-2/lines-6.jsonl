@@ -1,4 +1,4 @@
-{"id": "setter_found.1", "in": "setter_found", "seq": 1, "who": "telling", "when": "found_seen & site_is=hollow", "text": "You're going by on the north side of the last cairn, on the way to the scarp hollow. Everybody else has come up to this cairn from the road and stopped there.", "from": "new"}
+{"id": "setter_found.1", "in": "setter_found", "seq": 1, "who": "telling", "when": "found_seen & site_is=hollow", "text": "You're going by on the north side of the last cairn, on the way to the scarp hollow. Everybody else has kept to the road, and gone past the other side of it.", "from": "new"}
 {"id": "setter_found.1.v2", "in": "setter_found", "seq": 1, "who": "telling", "when": "found_seen", "text": "You're taking the stone for the north corner round behind the last cairn. It's the first time anybody has carried a stone round to this side.", "from": "new"}
 {"id": "setter_found.1.v3", "in": "setter_found", "seq": 1, "who": "telling", "when": "at_watch", "text": "The carter comes across the flats with a load. He leaves it on the cart and comes to find you.", "from": "new"}
 {"id": "setter_found.1.v4", "in": "setter_found", "seq": 1, "who": "telling", "when": "out_at=post", "text": "Somebody has come up to the Ashwood post from town. They come to find you before they've taken their pack off.", "from": "new"}
@@ -244,7 +244,7 @@
 {"id": "setter_home.2.v10", "in": "setter_home", "seq": 2, "who": "telling", "when": "asks_lost=ralph", "text": "Ralph stands nearest. He's brought the stool she used to sit on in the yard.", "from": "new"}
 {"id": "setter_home.2.v11", "in": "setter_home", "seq": 2, "who": "telling", "when": "asks_lost=martin", "text": "Martin stands nearest. He stood the last stand beside him this morning, and he hasn't slept since.", "from": "new"}
 {"id": "setter_home.2.v12", "in": "setter_home", "seq": 2, "who": "telling", "when": "asks_lost=john", "text": "John stands nearest, with his hood down.", "from": "new"}
-{"id": "setter_home.2.v13", "in": "setter_home", "seq": 2, "who": "telling", "when": "asks_lost=anne", "text": "Anne stands nearest. She's put out the lamp she was carrying.", "from": "new"}
+{"id": "setter_home.2.v13", "in": "setter_home", "seq": 2, "who": "telling", "when": "asks_lost=anne", "text": "Anne stands nearest, with her hood down.", "from": "new"}
 {"id": "setter_home.2.v14", "in": "setter_home", "seq": 2, "who": "telling", "when": "always", "text": "Nobody stands nearest. People leave a space there.", "from": "new"}
 {"id": "setter_home.3", "in": "setter_home", "seq": 3, "who": "telling", "when": "at_watch & bedesman_is=town & lost_is=sybil", "text": "The bedesman said her name, and everybody said it twice.", "from": "new"}
 {"id": "setter_home.3.v2", "in": "setter_home", "seq": 3, "who": "telling", "when": "at_watch & bedesman_is=town & lost_is=giles", "text": "The bedesman said his name, and everybody said it twice.", "from": "new"}
@@ -330,7 +330,7 @@
 {"id": "last_stone.4.v5", "in": "last_stone", "seq": 4, "who": "anne", "when": "always", "text": "The setters say there's no wind at the last cairn. We'll have fog in two days at most.", "from": "new"}
 {"id": "last_stone.5", "in": "last_stone", "seq": 5, "who": "constance", "when": "floor_plenty & constance_is=town & !at_watch", "text": "There was enough oil when I asked you, so you didn't argue, and I sent it north. I'd have liked you to ask me who'd go short if there hadn't been enough.", "from": "path"}
 {"id": "last_stone.5.v2", "in": "last_stone", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "last_stone.6", "in": "last_stone", "seq": 6, "who": "telling", "when": "!at_watch & no_meal", "text": "Somebody inside puts wood on the fire. You go in.", "from": "new"}
+{"id": "last_stone.6", "in": "last_stone", "seq": 6, "who": "telling", "when": "!at_watch & no_meal", "text": "Somebody puts wood on the fire. You go and sit down.", "from": "new"}
 {"id": "last_stone.6.v2", "in": "last_stone", "seq": 6, "who": "telling", "when": "!at_watch & hall_down", "text": "Somebody calls that the food's ready, and you go and sit down.", "from": "new"}
 {"id": "last_stone.6.v3", "in": "last_stone", "seq": 6, "who": "telling", "when": "!at_watch", "text": "Somebody calls from inside that the food's ready. You go in.", "from": "new"}
 {"id": "last_stone.6.v4", "in": "last_stone", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

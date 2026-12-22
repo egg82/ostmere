@@ -2,3 +2,5 @@
 {"id": "snd_idle", "when": "seen:idle_day & !days:idle_day>=1", "sound": "the yard with no hammer and no saw in it", "why": "the day when nothing happens"}
 {"id": "snd_voice", "when": "seen:francisca_voice & !days:francisca_voice>=1 & !found_is", "sound": "a whole hall laughing, and it goes on for longer than you'd expect", "why": "the evening Francisca does a voice"}
 {"id": "snd_herd", "when": "seen:herd_close & !days:herd_close>=1 & !found_is", "sound": "hooves on frozen rock, a long way off", "why": "the herd is on the map"}
+{"id": "snd_no_wind", "when": "seen:last_stone & !seen:B47", "sound": "the wind stops, and nothing takes its place", "why": "the sign: the wind has dropped"}
+{"id": "snd_b47", "when": "seen:B47 & !days:B47>=1", "sound": "the fires go quiet, all together, for as long as a breath", "why": "B47"}
