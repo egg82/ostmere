@@ -172,7 +172,7 @@
 {"id": "eaten.4", "in": "eaten", "seq": 4, "who": "lucy", "when": "always", "text": "Have you eaten?", "from": "new"}
 {"id": "eaten.5", "in": "eaten", "seq": 5, "who": "sorrel", "when": "always", "text": "Not yet. May I have that one?", "from": "new"}
 {"id": "eaten.6", "in": "eaten", "seq": 6, "who": "telling", "when": "always", "text": "She gives it to them, and goes to see about the wood.", "from": "new"}
-{"id": "years_out.1", "in": "years_out", "seq": 1, "who": "telling", "when": "always", "text": "Thompson has let his years go, and this morning he's as old as he ought to be. He's come to his shelf with a stick, and it takes him some time to sit down.", "from": "new"}
+{"id": "years_out.1", "in": "years_out", "seq": 1, "who": "telling", "when": "always", "text": "Thompson has let his years go, and he's as old as he ought to be. He's come to his shelf with a stick, and it takes him some time to sit down.", "from": "new"}
 {"id": "years_out.2", "in": "years_out", "seq": 2, "who": "telling", "when": "always", "text": "He opens his list book at the page where his wife's name used to be. He shuts it again.", "from": "new"}
 {"id": "years_out.3", "in": "years_out", "seq": 3, "who": "thompson", "when": "always", "text": "The cup, please. It is further away than it was.", "from": "new"}
 {"id": "chatter.v5.laugh", "in": "chatter", "seq": 1, "who": "telling", "when": "at_home & held_to_pages & o_tell_signed & signed_way!=tell & years_are=held & edith_is=town & thompson_is=town & seen:entry_night", "text": "Edith does the elder asking the price of a carrot, and Thompson laughs. It's a short, high laugh, and nobody has heard it before. Some of the people at the table look at him, and then at their bowls.", "from": "new"}

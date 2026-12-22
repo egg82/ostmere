@@ -115,7 +115,7 @@
 {"id": "card_tell_signed_dont", "in": "card:o_tell_signed", "seq": 5, "who": "telling", "when": "always", "text": "He goes on as he is, and he isn't sorry for anything that he could name. It takes none of your share.", "from": "new"}
 {"id": "o_tell_signed=dont.1", "in": "o_tell_signed=dont", "seq": 1, "who": "thompson", "when": "stage:hearth>=1", "text": "Is something wanted? No? Then there is a stone on the far side that rocks, and it would be a kindness to hold the lamp.", "from": "new"}
 {"id": "o_tell_signed=dont.1.v2", "in": "o_tell_signed=dont", "seq": 1, "who": "thompson", "when": "always", "text": "Is something wanted? No? Then there is string to be wound, and it would be a kindness to hold the end.", "from": "new"}
-{"id": "o_tell_signed>dont.1", "in": "o_tell_signed>dont", "seq": 1, "who": "telling", "when": "always", "text": "You don't bring it up with Thompson again. He asks you to pass him his spoon.", "from": "new"}
+{"id": "o_tell_signed>dont.1", "in": "o_tell_signed>dont", "seq": 1, "who": "telling", "when": "always", "text": "You don't bring it up with Thompson. He asks you to pass him his spoon.", "from": "new"}
 {"id": "o_tell_signed=left.1", "in": "o_tell_signed=left", "seq": 1, "who": "telling", "when": "always", "text": "You haven't said anything to Thompson about what he signed. He nods to you when you pass his shelf, as he always does.", "from": "new"}
 {"id": "card_tell_signed_away", "in": "card:o_tell_signed", "seq": 9, "who": "telling", "when": "always", "text": "You'd have to be at home to talk to him.", "from": "new"}
 {"id": "btn_roll_begin", "in": "card:roll_begin", "seq": 1, "who": "telling", "when": "always", "text": "Begin a list of the dead", "from": "new"}
