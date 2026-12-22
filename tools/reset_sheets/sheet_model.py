@@ -44,6 +44,13 @@ def value_cases(setting: Record) -> list[Record]:
     return cases or [{"when": "always", "values": values}]
 
 
+def greys_of(answer: Record, key: str) -> list[str]:
+    """`grey` is one line, or a list of {"when", "line"} where it can be that none holds and the answer isn't shown."""
+    grey: str | list[Record] | None = answer.get("grey")
+    listed: list[Record] = grey if isinstance(grey, list) else [{"when": "always", "line": grey}] if grey else []
+    return [g[key] for g in listed]
+
+
 def change_of(offer: Record) -> Record:
     """What an offer's answer can be changed to, and until when. No answers if it can't be."""
     none: Record = {"answers": [], "until": "always"}

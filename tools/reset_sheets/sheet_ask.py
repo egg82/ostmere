@@ -1,7 +1,7 @@
 """The questions of a visit: what is asked, answered, changed, and left by somebody who goes past it."""
 from __future__ import annotations
 
-from sheet_model import Record, change_of
+from sheet_model import Record, change_of, greys_of
 from sheet_page import Page
 from sheet_words import holds
 
@@ -99,7 +99,8 @@ class Questions(Page):
     def question(self, title: str, offer: Record, answers: list[Record]) -> None:
         self.page.append(f"\n{title} {offer['id']}")
         if title == "QUESTION":
-            self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"])]
+            greys = {self.named[i]["seq"] for a in offer["answers"] for i in greys_of(a, "line")}
+            self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"]) if x["seq"] not in greys]
         else:
             self.page += [f"  Now: {self.card_line(a['card'][0])}" for a in self.standing(offer)]
         for a in answers:

@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterator
 
 import sheet_conditions as conditions
-from sheet_model import Record, Sheet, change_of, settings_of, value_cases
+from sheet_model import Record, Sheet, change_of, greys_of, settings_of, value_cases
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
 CONDITIONAL = ("beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
@@ -130,8 +130,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                     yield f"offer {offer['id']}: nobody reacts to {a['id']}{' as a change' if mark == '>' else ''}"
                 wrong = [*names.unset(a["sets"]), *names.wrong(a.get("when", "always"))]
                 yield from (f"offer {offer['id']}: {w}" for w in wrong)
-                yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], *_greys(a, "line")] if i not in ids)
-                yield from (f"offer {offer['id']}: {a['id']}: {w}" for when in _greys(a, "when") for w in names.wrong(when))
+                yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], *greys_of(a, "line")] if i not in ids)
+                yield from (f"offer {offer['id']}: {a['id']}: {w}" for when in greys_of(a, "when") for w in names.wrong(when))
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
         if offer["told"] not in ids:
             yield f"offer {offer['id']}: no line {offer['told']}"
@@ -185,13 +185,6 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"card {card['id']}: {w}" for w in names.unset(o["sets"]))
     for s in sheet["screen"]:
         yield from (f"screen {s['id']}: no line {i}" for i in s.get("lines", []) if i not in ids)
-
-
-def _greys(answer: Record, key: str) -> list[str]:
-    """`grey` is one line, or a list of {"when", "line"} where it can be that none holds and the answer isn't shown."""
-    grey: str | list[Record] | None = answer.get("grey")
-    listed: list[Record] = grey if isinstance(grey, list) else [{"when": "always", "line": grey}] if grey else []
-    return [g[key] for g in listed]
 
 
 def _cases(price: int | Record | list[Record], what: str, names: Names) -> Iterator[str]:

@@ -593,6 +593,17 @@ def test_an_answer_is_greyed_for_some_and_hidden_from_the_rest() -> None:
     assert shown not in play(Run(seen=["K98", "K99"]), [], sheets=[sheet])
 
 
+def test_a_grey_line_shows_only_in_place_of_an_answer_that_cant_be_picked() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    offer = sheet["offers"][0]
+    line = {"id": "grey_test", "in": "card:" + offer["id"], "seq": 99, "who": "telling", "when": "always", "text": "Nobody can."}
+    sheet["lines"].append(line)
+    offer.update(when="always")
+    offer["answers"][0].update(when="seen:K99", grey="grey_test")
+    assert play(Run(), [], sheets=[sheet]).count("Nobody can.") == 1
+    assert "Nobody can." not in play(Run(seen=["K99"]), [], sheets=[sheet])
+
+
 def test_a_price_follows_its_condition() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     sheet.records["play"] = [{**sheet["play"][0], "when": "always", "stages": 1, "work_hh": 500,
