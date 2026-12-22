@@ -62,7 +62,7 @@
 {"id": "card_push_1.6.v8", "in": "card:push_1", "seq": 6, "who": "telling", "when": "watch_by=giles", "text": "Giles can't go. He's keeping the watch across the flats.", "from": "new"}
 {"id": "card_push_1.6.v7", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "Giles can't go. The city took too much of him.", "from": "new"}
 {"id": "card_push_1.6.v6", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_at=gate & (giles_is=town | giles_is=hollowed)", "text": "Giles can't go. He's on the gate.", "from": "new"}
-{"id": "card_push_1.6.v5", "in": "card:push_1", "seq": 6, "who": "telling", "when": "second_hurt=giles | giles_is=hurt", "text": "Giles can't go. He's hurt.", "from": "new"}
+{"id": "card_push_1.6.v5", "in": "card:push_1", "seq": 6, "who": "telling", "when": "second_off=giles | giles_is=hurt", "text": "Giles can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.6.v4", "in": "card:push_1", "seq": 6, "who": "telling", "when": "frost_down=giles", "text": "Giles can't go. He's laid up with frostbite.", "from": "new"}
 {"id": "card_push_1.6.v3", "in": "card:push_1", "seq": 6, "who": "telling", "when": "laid_up=giles", "text": "Giles can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.6.v2", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_is=town | giles_is=hollowed", "text": "Giles will go. He's a guard, and the carts have one fewer while he's out.", "from": "new"}
@@ -70,21 +70,21 @@
 {"id": "card_push_1.7.out", "in": "card:push_1", "seq": 7, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.7.v6", "in": "card:push_1", "seq": 7, "who": "telling", "when": "!pair_at | hugh_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.7.v5", "in": "card:push_1", "seq": 7, "who": "telling", "when": "hugh_is=hollowed & taken_way=deep", "text": "Hugh can't go. The city took too much of him.", "from": "new"}
-{"id": "card_push_1.7.v4", "in": "card:push_1", "seq": 7, "who": "telling", "when": "second_hurt=hugh | hugh_is=hurt", "text": "Hugh can't go. He's hurt.", "from": "new"}
+{"id": "card_push_1.7.v4", "in": "card:push_1", "seq": 7, "who": "telling", "when": "second_off=hugh | hugh_is=hurt", "text": "Hugh can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.7.v3", "in": "card:push_1", "seq": 7, "who": "telling", "when": "laid_up=hugh", "text": "Hugh can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.7.v2", "in": "card:push_1", "seq": 7, "who": "telling", "when": "hugh_is=town | hugh_is=hollowed", "text": "Hugh will go. He knows stone. Nobody works the face at the seam while he's out.", "from": "new"}
 {"id": "card_push_1.7", "in": "card:push_1", "seq": 7, "who": "telling", "when": "always", "text": "Hugh can't go. He isn't in town.", "from": "new"}
 {"id": "card_push_1.8.out", "in": "card:push_1", "seq": 8, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.8.v6", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.8.v5", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=hollowed", "text": "Lewis can't go. He hasn't been himself since the city.", "from": "new"}
-{"id": "card_push_1.8.v4", "in": "card:push_1", "seq": 8, "who": "telling", "when": "second_hurt=lewis | lewis_is=hurt", "text": "Lewis can't go. He's hurt.", "from": "new"}
+{"id": "card_push_1.8.v4", "in": "card:push_1", "seq": 8, "who": "telling", "when": "second_off=lewis | lewis_is=hurt", "text": "Lewis can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.8.v3", "in": "card:push_1", "seq": 8, "who": "telling", "when": "laid_up=lewis", "text": "Lewis can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.8.v2", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=town", "text": "Lewis will go. He can mend a lamp fitting where it stands. The forge has one person fewer.", "from": "new"}
 {"id": "card_push_1.8", "in": "card:push_1", "seq": 8, "who": "telling", "when": "always", "text": "Lewis can't go. He isn't in town.", "from": "new"}
 {"id": "card_push_1.9.out", "in": "card:push_1", "seq": 9, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.9.v6", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.9.v5", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=hollowed", "text": "Vincent can't go. He hasn't been himself since the city.", "from": "new"}
-{"id": "card_push_1.9.v4", "in": "card:push_1", "seq": 9, "who": "telling", "when": "second_hurt=vincent | vincent_is=hurt", "text": "Vincent can't go. He's hurt.", "from": "new"}
+{"id": "card_push_1.9.v4", "in": "card:push_1", "seq": 9, "who": "telling", "when": "second_off=vincent | vincent_is=hurt", "text": "Vincent can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.9.v3", "in": "card:push_1", "seq": 9, "who": "telling", "when": "laid_up=vincent", "text": "Vincent can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.9.v2", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=town", "text": "Vincent will go. He can keep a lamp glass from cracking. Nobody's at his bench while he's out.", "from": "new"}
 {"id": "card_push_1.9", "in": "card:push_1", "seq": 9, "who": "telling", "when": "always", "text": "Vincent can't go. He isn't in town.", "from": "new"}

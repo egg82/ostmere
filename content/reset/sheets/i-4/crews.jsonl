@@ -1,2 +1,2 @@
 {"crew": "hearth", "when": "always", "lead": "lucy", "members": ["lucy", {"person": "martin", "when": "guard_now!=martin"}], "size": 2, "hold": [], "source": "r_guard_hearth"}
-{"crew": "wood", "when": "always", "lead": null, "members": ["john", {"person": "martin", "when": "guard_now=john"}], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "wood", "when": "always", "lead": null, "members": [{"person": "john", "when": "guard_now!=john"}], "size": 2, "hold": [], "source": "people.jsonl; Martin's wood is his own share, and he stays in the hearth crew"}

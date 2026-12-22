@@ -1,4 +1,4 @@
-1. Ruled (design session 12): three cards with one name (cat_hunt_1 to 3) and cat_alone once, as written. The real game lets both hunts, the mourner's and the rut's, be tried every night, and their `source` says so.
+1. Ruled (design session 12): three cards with one name (cat_hunt_1 to 3), and cat_alone. cat_hunt_3, cat_alone and hunt_rut have `again: night`, so both hunts can be tried every night until one works.
    Each hunt has its own words on screen for the night and the result. Smallest change: a card may have `again`, a condition that starts it afresh with nobody sent. hunt_rut wants it too: the ruling keeps that hunt on the board until the Clear turns, and here it is tried once.
 2. Closed: o_ward opens only with 40 pale ash in the store (the flag is ash_forty, because i-3 already has an ash_short that means something else), so `left` can always pay.
 3. Closed: format.md lets a `takes` say "half", with `leaves` for what is always left; F3 says it so.

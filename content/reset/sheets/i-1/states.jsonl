@@ -9,6 +9,6 @@
 {"id": "bank_now", "kind": "choice", "values": ["hers", "his"], "rule": [{"when": "bank_way=his & !short_night", "value": "his"}, {"when": "bank_way=his | bank_way=hers", "value": "hers"}], "about": "How the hearth was really banked last night."}
 {"id": "heap", "kind": "count", "odd": true, "start": 264, "about": "Stones left in the near stone heap. It falls when a hand picks them up, for a build or for the 12 a night. Nothing puts them back."}
 {"id": "told_by", "kind": "choice", "values": ["lucy", "martin"], "about": "Who told the last coming-home scene, so the next one is somebody else's."}
-{"id": "no_meal", "kind": "flag", "odd": true, "about": "The pot has run dry (GA10). Crews leave their jobs to dig until everyone has a thin bowl."}
+{"id": "no_meal", "kind": "flag", "odd": true, "about": "The pot has run dry (GA10). Crews leave their jobs to dig until everyone has a thin bowl. It can't hold before stage:cook_pot>=1, when nobody eats from the pot yet."}
 {"id": "walkers_in", "kind": "flag", "about": "The four walkers have come in. II-3's walk_in sets it; from then on II-3's pot_two is the scene for an empty pot.", "read_later": ["ii-3"]}
 {"id": "city_open", "kind": "flag", "about": "The causeway has reached the far shore. III-9's B37 sets it. Declared here so that pot_empty, and III-4's pot_bare and bowls_up, can stop.", "read_later": ["iii-4", "iii-9", "iv-1"]}

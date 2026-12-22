@@ -66,7 +66,7 @@ never answers | left, a day after it was seen: the dig, and the crew goes at onc
 answers dig and sends nobody | the crew goes after four days looked in on; two for the later trips, because they know the way
 answers crack and sends nobody | it's the dig, and the crew goes: after four days looked in on for the first trip and the last, two for the second
 answers burn, and is at home | the player's own share does it, as it does the relighting
-is at the watch, the post or on the road | a burn can't be picked there, and the card says why. One not begun, or left half done, turns into the dig after the same days as a crack nobody goes down
+is at the watch, the post or on the road | a burn can't be picked there, and the card says why. One not begun turns into the dig after the same days as a crack nobody goes down, and one left half done turns into it at once
 changes to the crack or the burn late | the days count from the change (way_1_count to way_3_count), so it gets all of them
 falls in the crack | the trip counts, and is seen when they're awake: 36 hours later, in the hollow 60
 is away | the trips go on; the scene waits, one a visit

@@ -21,7 +21,7 @@
 {"name": "crafting, building, combat, arcana", "kind": "skill", "at_b4": "Each opens at level 1 with its first card, and its first top is 4. Combat is the old Melee (id melee).", "from": "no row in the first two days"}
 {"name": "gathering speed", "kind": "rate", "at_b4": "Each standing card's `makes` takes over, at any level held: 12 a hand-hour of wood and stones, 6 roots, 1 meat.", "from": "numbers/units.md"}
 {"name": "what the fire burns", "kind": "rate", "at_b4": "r_camp_fire takes over from the `fire` action.", "from": "i-1 rates.jsonl"}
-{"name": "what people eat", "kind": "rate", "at_b4": "The old rates run until the hearth's first layer stands, then the pot takes over.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml (n1_eating)"}
+{"name": "what people eat", "kind": "rate", "at_b4": "The old rates run until somebody first cooks at the hearth (stage:cook_pot>=1), then the pot takes over at 0.25 meals an hour a person.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml (n1_eating)"}
 {"name": "mix and standing orders", "kind": "state", "at_b4": "The shares carried over as they are.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
 {"name": "cold, hungry and tired", "kind": "state", "at_b4": "Ended and no longer shown. The pot and the fires take their place.", "from": "app/ashfall_app/rules/opening.toml"}
 {"name": "night clocks", "kind": "state", "at_b4": "Ended.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}

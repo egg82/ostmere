@@ -578,7 +578,7 @@
 {"field": "for", "value": "cold_street", "what": "each of the two streets, once, when its clerks have sat down"}
 {"field": "for", "value": "cracked stone, and a new stone", "what": "each lamp whose stone cracked, lamps_cracked of them; each takes a new stone as well"}
 {"field": "for", "value": "cracked_lamp", "what": "each road lamp whose lens has cracked"}
-{"field": "for", "value": "crate in lenses", "what": "each crate that comes home from the lens office"}
+{"field": "for", "value": "crate in lenses", "what": "each crate that `lenses` goes up by, whichever card raised it"}
 {"field": "for", "value": "crossing", "what": "each crossing of the flats, one way"}
 {"field": "for", "value": "dark lamp past the safe ones", "what": "each dark lamp past the safe ones on that walker's road: near_past or far_past"}
 {"field": "for", "value": "day of a run", "what": "each day that a run goes"}
@@ -731,3 +731,5 @@
 {"field": "scope", "value": "stages 1 to 3", "what": "only the card's first three stages"}
 {"field": "scope", "value": "the Hearth", "what": "only the Hearth"}
 {"field": "scope", "value": "whoever lives at the lamp-house", "what": "whoever lives_up names; with setters, the one on guard that night"}
+{"field": "scope", "value": "clerk_walks", "what": "clerks_first and clerks_home"}
+{"field": "scope", "value": "city_loads", "what": "city_day, near_street and walk_city, whose loads go by o_haul"}

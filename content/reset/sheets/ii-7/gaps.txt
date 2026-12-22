@@ -16,7 +16,7 @@
    Ruled: stands as proposed.
 8. The player's odds of dying on the wedge are in no source. Three in ten, the same as Richard's burn, is proposed by the sheet writer. If nobody is sent, Richard holds it.
    Ruled: stands as proposed.
-9. FORMAT: a card can't be tried again, so each fight with the dog is two cards (dog_off_1 and _2, dog_kill_1 and _2), and after two failures neither can be tried. Smallest change: ii-6's gap 1, a card's `again`.
+9. Closed: each fight with the dog is two cards (dog_off_1 and _2, dog_kill_1 and _2), and the second of each has `again: night`, as ii-6's gap 1.
    Ruled: two cards each. The real game lets either be tried every night.
 10. FORMAT: a card can't wait at a stage for an answer. The lift's `when` stops holding instead, so its card leaves the screen while o_wood_from, o_rope_from or o_evening is open. Smallest change: `holds_at`, a list of {"stage", "until"}, with the card still shown.
    Ruled: closed: the lift's card has `needs`.
