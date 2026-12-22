@@ -40,7 +40,13 @@ class Table(Questions):
     # ---- what the camp gets done ----
 
     def cards(self) -> list[Record]:
-        return [c for c in self.every("play") if not self.run.value("done", c["id"]) and holds(c["when"], self.run)]
+        is_open = [c for c in self.every("play") if not self.run.value("done", c["id"]) and holds(c["when"], self.run)]
+        taken = [old for c in is_open for old in self.takes_over(c)]
+        return [c for c in is_open if c["id"] not in taken] if taken else is_open
+
+    def takes_over(self, card: Record) -> list[str]:
+        """The older cards this one closes where they stand. Whoever was on them goes on with this one."""
+        return [t["card"] for t in card.get("takes_over", []) if holds(t["when"], self.run)]
 
     def work(self, order: list[str], hours: float) -> None:
         """Spend the hand-hours down the order. A build puts up one stage a visit at most, which is twelve hours.
@@ -48,11 +54,13 @@ class Table(Questions):
         Whoever was sent on a job has gone, so those jobs come first, named in the order or not."""
         rank = {c: n for n, c in enumerate([*self.run.sent, *(c for c in order if c not in self.run.sent)])}
         for card in sorted((c for c in self.cards() if c["id"] in rank), key=lambda c: rank[c["id"]]):
-            if self.waits(card):
+            for old in self.takes_over(card):
+                self.run.sent.setdefault(card["id"], self.run.sent.get(old, []))
+            if "lands" in card or self.waits(card):
                 continue
             if card["stages"] is None:
-                if hours >= card["work_hh"]:
-                    hours -= card["work_hh"]
+                if hours >= self.work_hh(card):
+                    hours -= self.work_hh(card)
                     self.run.stones += card.get("brings", {}).get("stones", 0)
                     self.finish(card, 1)
                 continue
@@ -79,13 +87,18 @@ class Table(Questions):
             self.built.append(card["id"])
             if not isinstance(card["who"], str):
                 party: Record = card["who"]
-                self.run.sent.setdefault(card["id"], [p for p in party["if_empty"] if p in self.able(party)][:self.places(party)])
+                self.run.sent.setdefault(card["id"], self.town_sends(party))
             if card.get("outcomes"):
                 self.outcome(card)
         if card["stages"] is None or self.run.value("done", card["id"]):
             for mark in card.get("marks", []):
                 if holds(mark["when"], self.run):
                     self.run.put(mark["sets"])
+
+    def town_sends(self, party: Record) -> list[str]:
+        """Who goes when the player sends nobody. A place left over goes to somebody with no name from the crew `fill` names."""
+        named, places = [p for p in party["if_empty"] if p in self.able(party)], self.places(party)
+        return [*named, *([f"{party['fill']} hand"] * places if "fill" in party else [])][:places]
 
     def outcome(self, card: Record) -> None:
         can = self.can_happen(card)
@@ -108,7 +121,7 @@ class Table(Questions):
         return any(n["stage"] == following and not holds(n["until"], self.run) for n in card.get("needs", []))
 
     def cost(self, card: Record) -> float:
-        return card["work_hh"] + sum(self.inputs(card).values()) / GATHER
+        return self.work_hh(card) + sum(self.inputs(card).values()) / GATHER
 
     def supplied(self, card: Record) -> bool:
         """Carry what stones there are to the build's own pile. False while it still waits for more."""
@@ -138,6 +151,7 @@ class Table(Questions):
         run.settle()
         self.pass_over()
         self.nights()
+        self.dawn()
         self.work(order, self.sheets[-1].head["hands_per_visit"] * (2 * away or 1))
         if away >= AWAY:
             self.say("return")
@@ -156,6 +170,12 @@ class Table(Questions):
             for state in self.book.states("nightly"):
                 if holds(state["nightly"]["when"], self.run):
                     self.run.states[state["id"]] = self.take(state["nightly"]["stones"]) < state["nightly"]["stones"]
+
+    def dawn(self) -> None:
+        """Do each card that `lands` as the first visit after a night opens."""
+        if self.morning():
+            for card in [c for c in self.cards() if c.get("lands") == "light"]:
+                self.finish(card, 1)
 
     def lands(self, beat: Record) -> bool:
         if beat["id"] in self.run.seen or not holds(beat["when"], self.run):

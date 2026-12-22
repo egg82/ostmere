@@ -62,6 +62,11 @@ class Page:
         inputs: dict[str, int] | list[Record] = card["inputs"]
         return next(i["inputs"] for i in inputs if holds(i["when"], self.run)) if isinstance(inputs, list) else inputs
 
+    def work_hh(self, card: Record) -> float:
+        """The hand-hours a card's next stage takes: one number, or the first of a list whose `when` holds."""
+        hours: float | list[Record] = card["work_hh"]
+        return next(h["work_hh"] for h in hours if holds(h["when"], self.run)) if isinstance(hours, list) else hours
+
     def odds(self, outcome: Record) -> float:
         """An outcome's odds now: one number, or the first of a list whose `when` holds."""
         odds: float | list[Record] = outcome["odds"]

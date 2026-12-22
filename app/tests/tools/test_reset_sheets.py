@@ -61,6 +61,17 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a rule fixed on nothing": (lambda s: s["states"].append({"id": "x", "kind": "flag", "rule": [], "fixed": "gone"}), "no state called 'gone'"),
     "fixed with no rule": (lambda s: s["states"].append({"id": "x", "kind": "flag", "fixed": "always"}), "x is fixed and has no rule"),
     "closing a card on nothing": (lambda s: s.head.update(closes=[{"when": "gone", "cards": ["bay"]}]), "closes: no state called 'gone'"),
+    "work that can run out": (lambda s: s["play"][0].update(work_hh=[{"when": "seen:K1", "work_hh": 1}]), "no work_hh that always fit"),
+    "a skill read from nowhere": (lambda s: s["play"][0].update(skill=[{"when": "gone", "skill": "mining"}, {"when": "always", "skill": "none"}]), "no state called 'gone'"),
+    "a card that lands at noon": (lambda s: s["play"][0].update(lands="noon"), "lands can't be 'noon'"),
+    "a heat nobody knows": (lambda s: s["play"][0].update(heat="low"), "heat can't be 'low'"),
+    "a street that isn't warm": (lambda s: s["play"][0].update(street="mill"), "street can't be 'mill'"),
+    "a card that starts again on nothing": (lambda s: s["play"][0].update(again="gone"), "no state called 'gone'"),
+    "a card that takes over none": (lambda s: s["play"][0].update(takes_over=[{"when": "always", "card": "barn"}]), "takes over no card: barn"),
+    "paid at a stage it hasn't got": (lambda s: s["play"][0].update(pays=[{"what": "x", "amount": 1, "stage": 99}]), "pays at stage 99"),
+    "places filled from no crew": (lambda s: s["play"][0].update(who={"slots": 1, "from": [], "if_empty": [], "fill": "mill"}), "fills its places from no crew: mill"),
+    "an answer that counts as maybe": (lambda s: s["offers"][0]["answers"][0].update(counts="maybe"), "can't count as maybe"),
+    "a pick that isn't one": (lambda s: s["offers"][0].update(pick="yes"), "pick can only be true"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
     "screen words nobody wrote": (lambda s: s["screen"][0].update(lines=["screen_fog"]), "no line screen_fog"),
     "an outcome nobody tells": (lambda s: s["play"][0].update(outcomes=[{"id": "fell", "odds": 1, "sets": {}}]), "nobody tells fell"),
@@ -554,7 +565,7 @@ def test_a_job_that_waits_goes_only_when_somebody_is_sent_or_the_wait_ends() -> 
     sheet = copy.deepcopy(SHEETS[0])
     job = {**sheet["play"][0], "when": "always", "stages": 1, "inputs": {}, "work_hh": 1,
            "who": {"slots": 1, "from": ["lucy", "player"], "if_empty": ["lucy"], "waits": "!seen:K1"}}
-    sheet.records["play"] = [job]
+    sheet.records["play"] = [job, *sheet["play"][1:]]
     sent, left = Run(), Run()
     play(left, [JOB], sheets=[sheet])
     assert left.value("done", JOB) is False
@@ -779,3 +790,48 @@ def test_the_last_stretches_come_after_the_numbered_ones() -> None:
     folders = ["after-the-ending", "the-close", "v-12", "v-2", "iv-6"]
     assert sorted(folders, key=story_order) == ["iv-6", "v-2", "v-12", "the-close", "after-the-ending"]
     assert [story_order(f)[0] for f in ("v-1", "the-close", "after-the-ending")] == [5, 5, 6]
+
+
+def test_work_follows_its_condition_and_none_is_done_at_once() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    card = sheets[0]["play"][0]
+    card.update(when="always", inputs={}, work_hh=[{"when": "o_stay=no", "work_hh": 0}, {"when": "always", "work_hh": 48}])
+    table = Table(sheets, Run())
+    assert table.cost(card) == 48
+    table.run.states["o_stay"] = "no"
+    assert table.cost(card) == 0
+
+
+def test_a_card_that_lands_is_done_only_as_a_morning_opens() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    card = sheets[0]["play"][0]
+    card.update(when="always", inputs={}, work_hh=0, stages=1, lands="light", marks=[])
+    table = Table(sheets, Run())
+    table.run.day = 0.5
+    table.dawn()
+    table.work([card["id"]], 99)
+    assert not table.run.value("done", card["id"])
+    table.run.day = 1
+    table.dawn()
+    assert table.run.value("done", card["id"])
+
+
+def test_a_crew_fills_the_places_nobody_named_can() -> None:
+    table = Table(SHEETS, Run())
+    party: Record = {"slots": 3, "from": ["lucy"], "if_empty": ["lucy"], "fill": "stone"}
+    assert table.town_sends(party) == ["lucy", "stone hand", "stone hand"]
+
+
+def test_a_card_that_takes_over_closes_the_older_one_and_keeps_its_people() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    old, new = sheets[0]["play"][:2]
+    old.update(when="always", stages=3)
+    new.update(when="always", inputs={}, work_hh=99, who={"slots": 1, "from": ["lucy"], "if_empty": [], "waits": "always"},
+               takes_over=[{"when": f"stage:{old['id']}>=1", "card": old["id"]}])
+    table = Table(sheets, Run())
+    assert old in table.cards()
+    table.run.sent[old["id"]] = ["lucy"]
+    table.run.stages[old["id"]] = 1
+    assert old not in table.cards()
+    table.work([new["id"]], 1)
+    assert table.run.sent[new["id"]] == ["lucy"]
