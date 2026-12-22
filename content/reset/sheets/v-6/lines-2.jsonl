@@ -44,7 +44,7 @@
 {"id": "what_it_takes.3", "in": "what_it_takes", "seq": 3, "who": "kate", "when": "always", "text": "TODO what_it_takes.3", "from": "new"}
 {"id": "what_it_takes.4", "in": "what_it_takes", "seq": 4, "who": "telling", "when": "always", "text": "TODO what_it_takes.4", "from": "new"}
 {"id": "bound_after.1", "in": "bound_after", "seq": 1, "who": "telling", "when": "always", "text": "TODO bound_after.1", "from": "new"}
-{"id": "bound_after.2", "in": "bound_after", "seq": 2, "who": "thompson", "when": "always", "text": "TODO bound_after.2", "from": "new"}
+{"id": "bound_after.2", "in": "bound_after", "seq": 2, "who": "telling", "when": "always", "text": "TODO bound_after.2", "from": "new"}
 {"id": "kate_after.1", "in": "kate_after", "seq": 1, "who": "telling", "when": "always", "text": "TODO kate_after.1", "from": "new"}
 {"id": "kate_after.2", "in": "kate_after", "seq": 2, "who": "kate", "when": "always", "text": "TODO kate_after.2", "from": "new"}
 {"id": "smith_after.1.bed", "in": "smith_after", "seq": 1, "who": "telling", "when": "seal_by=martin & (hurt_near=martin | hurt_far=martin) | seal_by=lewis & (hurt_near=lewis | hurt_far=lewis)", "text": "TODO smith_after.1.bed", "from": "new"}
@@ -155,9 +155,7 @@
 {"id": "tb_lewis.1.nothing.beside", "in": "tb_lewis", "seq": 1, "who": "telling", "when": "(lewis_gives=nothing) & table_place=beside", "text": "TODO tb_lewis.1.nothing.beside", "from": "new"}
 {"id": "tb_lewis.1.nothing", "in": "tb_lewis", "seq": 1, "who": "telling", "when": "lewis_gives=nothing", "text": "TODO tb_lewis.1.nothing", "from": "new"}
 {"id": "tb_lewis.1.keeps.beside", "in": "tb_lewis", "seq": 1, "who": "lewis", "when": "(lewis_gives=keeps) & table_place=beside", "text": "TODO tb_lewis.1.keeps.beside", "from": "new"}
-{"id": "tb_lewis.1.keeps", "in": "tb_lewis", "seq": 1, "who": "lewis", "when": "lewis_gives=keeps", "text": "TODO tb_lewis.1.keeps", "from": "new"}
-{"id": "tb_lewis.1.beside", "in": "tb_lewis", "seq": 1, "who": "lewis", "when": "table_place=beside", "text": "TODO tb_lewis.1.beside", "from": "new"}
-{"id": "tb_lewis.1.back", "in": "tb_lewis", "seq": 1, "who": "lewis", "when": "always", "text": "TODO tb_lewis.1.back", "from": "new"}
+{"id": "tb_lewis.1.keeps", "in": "tb_lewis", "seq": 1, "who": "lewis", "when": "always", "text": "TODO tb_lewis.1.keeps", "from": "new"}
 {"id": "tb_lewis.2.nothing", "in": "tb_lewis", "seq": 2, "who": "francisca", "when": "lewis_gives=nothing", "text": "TODO tb_lewis.2.nothing", "from": "new"}
 {"id": "tb_lewis.2", "in": "tb_lewis", "seq": 2, "who": "kate", "when": "always", "text": "TODO tb_lewis.2", "from": "new"}
 {"id": "table_bridget.1.copied.beside", "in": "table_bridget", "seq": 1, "who": "bridget", "when": "(names_go=copied) & table_place=beside", "text": "TODO table_bridget.1.copied.beside", "from": "new"}
