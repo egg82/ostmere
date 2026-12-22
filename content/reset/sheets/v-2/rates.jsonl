@@ -5,7 +5,7 @@
 {"id": "r_site_cauk", "when": "site_is=hollow", "what": "times the cauk that comes home in a day", "amount": 1.5, "source": "path V-2 and math/act-5.md, V-2"}
 {"id": "r_site_move", "when": "o_house_site", "what": "carts' days for each time the place is changed", "amount": 1, "source": "path V-2: a day's carrying. One cart: proposed by the first structure writer, worked out by nobody"}
 {"id": "r_oil_short", "when": "oil_falls>=1", "what": "lamp-nights the oil store falls by each night", "amount": -2, "source": "math/act-5.md, V-2: supply 14, other users 4, twelve lamps. Five once the road goes on to the hollow, which is V-3's"}
-{"id": "r_oil_hand", "when": "road_oil=hand & o_cold!=lodge", "what": "in a hundred of one person's day, more than v-1's 15, to cover two lamps", "amount": 7, "source": "math/act-5.md, V-2: a setter catching cinders covers 9 lamp-nights a day, so two are 22 in a hundred"}
+{"id": "r_oil_hand", "when": "oil_by=cinders & o_cold!=lodge", "what": "in a hundred of a setter's day, catching cinders for two lamps, on top of v-1's 15 where the far lamps are kept warm by hand", "amount": 22, "source": "math/act-5.md, V-2: a setter catching cinders covers 9 lamp-nights a day, so two are 22 in a hundred"}
 {"id": "r_oil_half", "when": "lamps_lit=second", "what": "half nights colder for each walker, with only every second lamp lit", "amount": -1, "source": "proposed by the first structure writer, worked out by nobody"}
 {"id": "r_oil_vincent", "when": "vincent_high", "what": "times the oil that a lamp in Vincent's care burns", "amount": 0.67, "source": "path V-2, Q15: a third less"}
 {"id": "r_dark_walk", "when": "road_dark", "what": "days longer for each walk past the last cairn", "amount": 1, "source": "rulings-0, the oil"}
