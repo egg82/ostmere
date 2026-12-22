@@ -7,7 +7,7 @@
 {"id": "combat_opens", "when": "done:hunt_wolf | done:stand_wolves", "lines": ["screen_combat"], "why": "The first fight opens Combat's page"}
 {"id": "store_full", "when": "seen:B5", "lines": ["card_full"], "why": "GA8, on any mix row whose store is full (I-1 gap 11)"}
 {"id": "no_dry_wood", "when": "wood_out", "lines": ["card_wood_out"], "why": "GA10, on the dry wood store (I-1 gap 11)"}
-{"id": "snd_fog", "when": "seen:FO1", "sound": "missing: slow dripping, and everything else a little muffled, until the season turns", "why": "With FO1"}
-{"id": "snd_catch", "when": "seen:B6", "sound": "missing: the coals hissing out, a silence, then one stick catching", "why": "With B6"}
-{"id": "snd_wolves", "when": "seen:wolves_near", "sound": "missing: no howl; breathing and paws in ash, on three sides", "why": "With wolves_near"}
-{"id": "music_b7", "when": "seen:wolves_near", "sound": "missing: a second, lower mood for the Still, until the season turns", "why": "I-1 gives the Still one mood until B7"}
+{"id": "snd_fog", "when": "seen:FO1 & season=still", "sound": "missing: slow dripping, and everything else a little muffled, until the season turns", "why": "With FO1", "plays": "bed"}
+{"id": "snd_catch", "when": "seen:B6", "sound": "missing: the coals hissing out, a silence, then one stick catching", "why": "With B6", "plays": "once"}
+{"id": "snd_wolves", "when": "seen:wolves_near", "sound": "missing: no howl; breathing and paws in ash, on three sides", "why": "With wolves_near", "plays": "once"}
+{"id": "music_b7", "when": "seen:wolves_near", "sound": "missing: a second, lower mood for the Still, until the season turns", "why": "I-1 gives the Still one mood until B7", "plays": "music"}

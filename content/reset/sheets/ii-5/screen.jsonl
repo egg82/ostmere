@@ -2,7 +2,7 @@
 {"id": "forage_top", "when": "seen:moths", "lines": ["card_forage.1105", "card_forage.1102"], "why": "Foraging's Act II top lifts; a line on the skill's page, never a question"}
 {"id": "arcana_top", "when": "jumped", "lines": ["card_arcana.1103"], "why": "Arcana's top lifts at either B23; a line on the skill's page"}
 {"id": "pelt_counts", "when": "jumped", "lines": ["card_coats.1104"], "why": "Singed coats are a store of their own and can't be combed"}
-{"id": "snd_moths", "when": "seen:moths & !days:moths>=1", "sound": "the gate's own sounds drop out for a breath, and come back", "why": "Y5, dead sound where the dust is"}
-{"id": "snd_dust_room", "when": "dust_full", "sound": "no sound at all while the store is on screen", "why": "GA42, a silent store"}
-{"id": "snd_wolves", "when": "pack_sits", "sound": "missing: many animals breathing, very low, under the yard's sounds", "why": "Y6, all the while they sit there"}
-{"id": "snd_frost", "when": "season=clear", "sound": "as i-4's Clear: no wind, and wood ticking", "why": "The Clear, all through"}
+{"id": "snd_moths", "when": "seen:moths & !days:moths>=1", "sound": "the gate's own sounds drop out for a breath, and come back", "why": "Y5, dead sound where the dust is", "plays": "once"}
+{"id": "snd_dust_room", "when": "dust_full", "sound": "no sound at all while the store is on screen", "why": "GA42, a silent store", "plays": "silence", "at": "town"}
+{"id": "snd_wolves", "when": "pack_sits", "sound": "missing: many animals breathing, very low, under the yard's sounds", "why": "Y6, all the while they sit there", "plays": "bed", "at": "town"}
+{"id": "snd_frost", "when": "season=clear", "sound": "as i-4's Clear: no wind, and wood ticking", "why": "The Clear, all through", "plays": "bed"}

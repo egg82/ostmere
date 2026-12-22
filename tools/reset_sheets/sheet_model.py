@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
+from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
 
 import sheet_conditions as conditions
+from sheet_memo import CLOCK, Listed, Memo, Name, Told, names
 
 Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
@@ -17,6 +19,8 @@ TALK = ("chatter", "nag", "journal", "screen")
 """The slots of the daily talk that a later stretch can close."""
 LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 """The folders not named for an act and a number."""
+READ_AS = {"states": "state", "kept": "state", "stages": "stage", "full": "stage", "sent": "sent", "asked": "open", "at": "at"}
+"""The fields of a run that conditions read by name, and the part of the run each is."""
 
 
 def story_order(folder: str) -> tuple[int, int, str]:
@@ -145,25 +149,72 @@ class Run:
     stones: int = 0
     """Stones carried home and not yet used."""
 
+    @cached_property
+    def memo(self) -> Memo:
+        return Memo()
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """Every field a condition reads tells the memo when it changes, whether it is written to or replaced."""
+        if name in READ_AS:
+            tell = partial(self.memo.changed, READ_AS[name])
+            for changed in {**getattr(self, name, {}), **value}:
+                tell(changed)
+            value = Told(value.items(), tell)
+        elif name in ("seen", "visited"):
+            value = Listed(value, partial(self.memo.changed, "seen") if name == "seen" else lambda _: self.memo.changed(*CLOCK))
+            self.memo.clear()
+        elif name == "said":
+            value = Listed(value)
+        elif name in ("rules", "whens"):
+            value = Told(value.items(), lambda _: self.memo.clear())
+            self.memo.clear()
+        elif name == "day":
+            self.memo.changed(*CLOCK)
+        super().__setattr__(name, value)
+
+    def __reduce__(self) -> tuple[Any, ...]:
+        return Run, tuple(getattr(self, f.name) for f in fields(self))
+
     def value(self, kind: str, name: str) -> Value:
         if kind == "state":
             if name in self.kept:
                 return self.kept[name]
-            if name in self.rules:
-                return next((r["value"] for r in self.rules[name] if conditions.parse(r["when"]).holds(self)), None)
-            return self.states.get(name)
+            return self.derived(kind, name) if name in self.rules else self.states.get(name)
+        if kind == "seen":
+            return name in self.seen
         if kind == "waits":
-            return name not in self.seen and conditions.parse(self.whens[name]).holds(self)
+            return self.derived(kind, name)
         if kind in ("days", "visited"):
             day, count = self.at.get(name, (None, 0))
             return None if day is None else int(self.day - day) if kind == "days" else len(self.visited) - count
+        if kind == "open":
+            return name in self.asked
+        if kind in ("sent", "party"):
+            sent = self.sent.get(name, [])
+            return sent if kind == "sent" else len(sent)
         stage = self.stages.get(name, 0)
-        return {"seen": name in self.seen, "stage": stage, "open": name in self.asked,
-                "done": 0 < self.full.get(name, 0) <= stage, "sent": self.sent.get(name, []),
-                "party": len(self.sent.get(name, []))}[kind]
+        return {"stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
+
+    def derived(self, kind: str, name: str) -> Value:
+        """What a rule gives now, or whether a scene is waiting."""
+        key: Name = (kind, name)
+        if key in self.memo.answers:
+            return self.memo.answers[key]
+        if kind == "waits":
+            when = self.whens[name]
+            return self.memo.keep(key, name not in self.seen and self.truth(when), lambda: [("seen", name), *names(when)])
+        rule = self.rules[name]
+        gives = next((r["value"] for r in rule if self.truth(r["when"])), None)
+        return self.memo.keep(key, gives, lambda: [n for r in rule for n in names(r["when"])])
+
+    def truth(self, when: str) -> bool:
+        """Whether a condition holds now."""
+        got: bool | None = self.memo.answers.get(when)
+        return self.memo.keep(when, conditions.parse(when).holds(self), lambda: names(when)) if got is None else got
 
     def mark(self, name: str) -> None:
-        self.at.setdefault(name, (self.day, len(self.visited)))
+        if name not in self.at:
+            self.at[name] = (self.day, len(self.visited))
 
     def put(self, sets: Record) -> None:
         """Store what a beat, an answer or an outcome sets. "+1" adds to a count."""
@@ -174,18 +225,25 @@ class Run:
 
     def settle(self) -> None:
         """Keep every rule whose `fixed` has come to hold, all of them as they stand at the same moment."""
-        self.kept |= {n: self.value("state", n) for n, when in self.fixed.items() if n not in self.kept and conditions.parse(when).holds(self)}
+        come = {n: self.value("state", n) for n, when in self.fixed.items() if n not in self.kept and self.truth(when)}
+        for name, value in come.items():
+            self.kept[name] = value
 
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
-        self.states.setdefault("away", 0)
+        start: dict[str, Value] = {"away": 0}
         for sheet in sheets:
             for s in sheet["states"]:
                 if "rule" in s:
                     self.rules[s["id"]] = s["rule"]
                     self.fixed |= {s["id"]: s["fixed"]} if "fixed" in s else {}
                 else:
-                    self.states.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
-            self.whens.update((b["id"], b["when"]) for b in sheet["beats"])
+                    start.setdefault(s["id"], s.get("start", 0 if s["kind"] == "count" else None))
+            for b in sheet["beats"]:
+                self.whens[b["id"]] = b["when"]
             for c in sheet["play"]:
                 self.full[c["id"]] = c["stages"] or 0
+        for name in start:
+            if name not in self.states:
+                self.states[name] = start[name]
+        self.memo.clear()

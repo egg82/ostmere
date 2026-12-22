@@ -4,6 +4,6 @@
 {"id": "tally_board_opens", "when": "seen:B11", "lines": ["card_tally_board.1", "card_tally_board.2"], "why": "Lucy's board of the dead, apart from the cellar's scored board"}
 {"id": "combat_top", "when": "seen:Z2", "lines": ["screen.301"], "why": "Combat's first top"}
 {"id": "foraging_top", "when": "seen:B12", "lines": ["screen.302"], "why": "Foraging's first top"}
-{"id": "snd_crows", "when": "seen:Z1", "sound": "missing: crows calling one at a time, ten calls, and nine from Z3 on", "why": "The count can be heard before anybody says it"}
-{"id": "snd_burning", "when": "seen:B11", "sound": "missing: one big fire outdoors and no music under it", "why": "With B11"}
-{"id": "snd_step", "when": "seen:DI2", "sound": "missing: iron on cut stone, once", "why": "With DI2"}
+{"id": "snd_crows", "when": "seen:Z1", "sound": "missing: crows calling one at a time, ten calls, and nine from Z3 on", "why": "The count can be heard before anybody says it", "plays": "once"}
+{"id": "snd_burning", "when": "seen:B11", "sound": "missing: one big fire outdoors and no music under it", "why": "With B11", "plays": "once"}
+{"id": "snd_step", "when": "seen:DI2", "sound": "missing: iron on cut stone, once", "why": "With DI2", "plays": "once"}

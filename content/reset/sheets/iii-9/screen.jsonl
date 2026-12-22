@@ -1,14 +1,14 @@
 {"id": "scr_clear_sign", "when": "seen:anne_frost & season=drift", "lines": ["screen.iii9.sign.v4", "screen.iii9.sign", "screen.iii9.sign.v5", "screen.iii9.sign.v2"], "why": "The card for the sign, GA1: three days at most, and what a Clear brings"}
 {"id": "scr_even", "when": "seen:one_long_leg & !days:one_long_leg>=3", "lines": ["screen.iii9.even", "screen.iii9.even.v2"], "why": "r_race_even: the two crews' hour a day, which nobody says in the scene when Anne speaks last"}
-{"id": "snd_race", "when": "race_morning", "sound": "missing: stones going down fast, and shouting, in the mornings, from out on the flats", "why": "Two crews are racing"}
-{"id": "snd_cart_stops", "when": "seen:cart_out & !days:cart_out>=1", "sound": "missing: a heavy cart rolling, and a thud of wood on wood", "why": "cart_out. It has reached the gate"}
-{"id": "snd_saw", "when": "cart_way=cut & o_cart_size!=left & !days:o_cart_size>=1", "sound": "missing: a two-handed saw going through oak", "why": "o_cart_size, cut"}
-{"id": "snd_great_cart", "when": "great_cart & seen:cart_goes", "sound": "missing: one heavy cart going by on stone, with no squeak in it, now and then by day", "why": "The great cart is on the causeway"}
-{"id": "snd_bank", "when": "seen:bank_drops & !days:bank_drops>=1", "sound": "missing: a long fall of earth and stone, a little way off", "why": "bank_drops. The face of the bank comes down"}
-{"id": "snd_quarry", "when": "dig_way=quarry & !seen:B37", "sound": "missing: a pick on stone by day, from down in the ground", "why": "The dig is a quarry"}
-{"id": "snd_ring", "when": "seen:what_they_bring & !days:what_they_bring>=1", "sound": "missing: three blows on an anvil", "why": "what_they_bring. Martin bends the nail"}
-{"id": "snd_bowls", "when": "seen:wedding_eel & !seen:wedding", "sound": "missing: a stack of wooden bowls dropped on a floor, and rolling", "why": "wedding_eel. Martin drops every bowl he has"}
-{"id": "snd_wedding", "when": "seen:wedding & !days:wedding>=1", "sound": "missing: a fiddle and dancing feet, then one string breaking, and the fiddle going on", "why": "wedding. Walter plays outside the Drift"}
-{"id": "snd_stamp", "when": "seen:lucy_stamps & !days:lucy_stamps>=1", "sound": "missing: two stamps of a boot, a little way off, on wet stone, on brush or on timber by deep_new", "why": "lucy_stamps. She is trying the newest section"}
-{"id": "snd_wasp", "when": "seen:B37 & !seen:wasp_table", "sound": "missing: one wasp at a window", "why": "wasp_table is the next thing to look in on"}
-{"id": "snd_toll", "when": "seen:toll & !seen:B37", "sound": "missing: a child whistling through a gap in his teeth, now and then on fine mornings", "why": "toll. Ivo has seen somebody coming"}
+{"id": "snd_race", "when": "race_morning", "sound": "missing: stones going down fast, and shouting, in the mornings, from out on the flats", "why": "Two crews are racing", "plays": "bed", "at": "watch"}
+{"id": "snd_cart_stops", "when": "seen:cart_out & !days:cart_out>=1", "sound": "missing: a heavy cart rolling, and a thud of wood on wood", "why": "cart_out. It has reached the gate", "plays": "once"}
+{"id": "snd_saw", "when": "cart_way=cut & o_cart_size!=left & !days:o_cart_size>=1", "sound": "missing: a two-handed saw going through oak", "why": "o_cart_size, cut", "plays": "once"}
+{"id": "snd_great_cart", "when": "great_cart & seen:cart_goes", "sound": "missing: one heavy cart going by on stone, with no squeak in it, now and then by day", "why": "The great cart is on the causeway", "plays": "bed", "at": "watch"}
+{"id": "snd_bank", "when": "seen:bank_drops & !days:bank_drops>=1", "sound": "missing: a long fall of earth and stone, a little way off", "why": "bank_drops. The face of the bank comes down", "plays": "once"}
+{"id": "snd_quarry", "when": "dig_way=quarry & !seen:B37", "sound": "missing: a pick on stone by day, from down in the ground", "why": "The dig is a quarry", "plays": "bed", "at": "town"}
+{"id": "snd_ring", "when": "seen:what_they_bring & !days:what_they_bring>=1", "sound": "missing: three blows on an anvil", "why": "what_they_bring. Martin bends the nail", "plays": "once"}
+{"id": "snd_bowls", "when": "seen:wedding_eel & !seen:wedding", "sound": "missing: a stack of wooden bowls dropped on a floor, and rolling", "why": "wedding_eel. Martin drops every bowl he has", "plays": "once"}
+{"id": "snd_wedding", "when": "seen:wedding & !days:wedding>=1", "sound": "missing: a fiddle and dancing feet, then one string breaking, and the fiddle going on", "why": "wedding. Walter plays outside the Drift", "plays": "once"}
+{"id": "snd_stamp", "when": "seen:lucy_stamps & !days:lucy_stamps>=1", "sound": "missing: two stamps of a boot, a little way off, on wet stone, on brush or on timber by deep_new", "why": "lucy_stamps. She is trying the newest section", "plays": "once"}
+{"id": "snd_wasp", "when": "seen:B37 & !seen:wasp_table", "sound": "missing: one wasp at a window", "why": "wasp_table is the next thing to look in on", "plays": "bed", "at": "town"}
+{"id": "snd_toll", "when": "seen:toll & !seen:B37", "sound": "missing: a child whistling through a gap in his teeth, now and then on fine mornings", "why": "toll. Ivo has seen somebody coming", "plays": "bed", "at": "watch"}

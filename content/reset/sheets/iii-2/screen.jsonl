@@ -4,10 +4,10 @@
 {"id": "line_blind", "when": "party:meet_walk>=1 & !days:meet_walk>=1", "why": "r_line_blind: the line's page says nobody is reading it today"}
 {"id": "road_red", "when": "seen:fire_1 & !seen:pot & !seen:met_home", "why": "The top of the town view has a red smear in the fog at night, larger after fire_2"}
 {"id": "glow_yard", "when": "seen:B29", "why": "The yard is lit red from the forge at night, from here on"}
-{"id": "snd_trench", "when": "stage:forge>=1 & !done:forge", "sound": "missing: several spades, out of time with each other", "why": "The forge's work, by day"}
-{"id": "snd_hall_full", "when": "seen:full_hall & !done:second_house", "sound": "missing: a great many people breathing and turning over", "why": "The hall, or the racks, at night"}
-{"id": "snd_buckets", "when": "seen:full_hall & !days:full_hall>=1", "sound": "missing: two wooden buckets hitting a floor, and water", "why": "full_hall"}
-{"id": "snd_bellows", "when": "seen:B29", "sound": "missing: one slow breath of a bellows, then another", "why": "The forge, while anybody works at it"}
-{"id": "snd_hammer", "when": "seen:spear_head", "sound": "missing: a hammer on iron", "why": "The forge, by day"}
-{"id": "snd_frames", "when": "stage:second_house>=1 & !done:second_house", "sound": "missing: a mallet on a wooden peg", "why": "The second house, by day"}
-{"id": "snd_stool", "when": "seen:stool_foot & !days:stool_foot>=1", "sound": "missing: one knock of iron on stone, and after it a wooden one", "why": "stool_foot"}
+{"id": "snd_trench", "when": "stage:forge>=1 & !done:forge", "sound": "missing: several spades, out of time with each other", "why": "The forge's work, by day", "plays": "bed", "at": "town"}
+{"id": "snd_hall_full", "when": "seen:full_hall & !done:second_house", "sound": "missing: a great many people breathing and turning over", "why": "The hall, or the racks, at night", "plays": "bed", "at": "town"}
+{"id": "snd_buckets", "when": "seen:full_hall & !days:full_hall>=1", "sound": "missing: two wooden buckets hitting a floor, and water", "why": "full_hall", "plays": "once"}
+{"id": "snd_bellows", "when": "seen:B29", "sound": "missing: one slow breath of a bellows, then another", "why": "The forge, while anybody works at it", "plays": "bed", "at": "town"}
+{"id": "snd_hammer", "when": "seen:spear_head", "sound": "missing: a hammer on iron", "why": "The forge, by day", "plays": "bed", "at": "town"}
+{"id": "snd_frames", "when": "stage:second_house>=1 & !done:second_house", "sound": "missing: a mallet on a wooden peg", "why": "The second house, by day", "plays": "bed", "at": "town"}
+{"id": "snd_stool", "when": "seen:stool_foot & !days:stool_foot>=1", "sound": "missing: one knock of iron on stone, and after it a wooden one", "why": "stool_foot", "plays": "once"}

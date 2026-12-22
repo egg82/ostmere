@@ -13,7 +13,7 @@
 {"id": "o_tell_not.2", "in": "o_tell=not", "seq": 2, "who": "telling", "when": "told_lost>=1", "text": "", "from": "new", "silent": true}
 {"id": "o_tell_not.2.v2", "in": "o_tell=not", "seq": 2, "who": "telling", "when": "always", "text": "You feel inside them. They're nearly dry.", "from": "new"}
 {"id": "o_tell_left.1", "in": "o_tell=left", "seq": 1, "who": "telling", "when": "always", "text": "You sit with Sorrel until the fire's low. Then you put your boots on, and they're dry.", "from": "new"}
-{"id": "o_tell_to_tell.1", "in": "o_tell>tell", "seq": 1, "who": "telling", "when": "always", "text": "You sit down at Sorrel's fire and tell them what the page says. They put down what they were doing to listen.", "from": "new"}
+{"id": "o_tell_to_tell.1", "in": "o_tell>tell", "seq": 1, "who": "telling", "when": "always", "text": "You sit down at Sorrel's fire, and they put down what they were doing to listen. You tell them what the page says: a holder refused, that holder's place was the first to fail, and its name is the word on Sorrel's wrist.", "from": "new"}
 {"id": "o_tell_to_tell.2", "in": "o_tell>tell", "seq": 2, "who": "sorrel", "when": "always", "text": "Thank you. Is it a long page?", "from": "new"}
 {"id": "o_tell_to_tell.3", "in": "o_tell>tell", "seq": 3, "who": "telling", "when": "always", "text": "You say that it's only the one side.", "from": "new"}
 {"id": "o_tell_to_tell.4", "in": "o_tell>tell", "seq": 4, "who": "telling", "when": "o_book=give", "text": "They write it down before they do anything else, and then they bank the fire.", "from": "new"}

@@ -36,9 +36,9 @@ class Questions(Page):
         Being away leaves nothing, and neither does a question that has gone off the screen. A `soon` question is left at the next visit, however long that is.
         Going past a second asking changes nothing: the first answer stands."""
         for offer in self.every("offers"):
-            if offer["id"] not in self.run.again and not self.still_stands(offer):
+            if offer["id"] not in self.run.asked or offer["id"] not in self.run.again and not self.still_stands(offer):
                 continue
-            since = self.run.day - self.run.asked.get(offer["id"], self.run.day)
+            since = self.run.day - self.run.asked[offer["id"]]
             soon = bool(since and offer["left"] and offer["left"].get("soon"))
             if not soon and (away or since < 1):
                 continue
@@ -49,7 +49,7 @@ class Questions(Page):
 
     def ask(self) -> None:
         for offer in self.every("offers"):
-            if offer["id"] not in self.run.again and not self.still_stands(offer):
+            if offer["id"] in self.run.asked and offer["id"] not in self.run.again and not self.still_stands(offer):
                 self.run.asked.pop(offer["id"], None)
             if self.run.states.get(offer["id"]) is not None and offer["id"] not in self.run.again:
                 self.run.asked.pop(offer["id"], None)
@@ -104,7 +104,7 @@ class Questions(Page):
     def question(self, title: str, offer: Record, answers: list[Record]) -> None:
         self.page.append(f"\n{title} {offer['id']}")
         if title == "QUESTION":
-            unseen = {self.named[i]["seq"] for a in offer["answers"] for i in [*greys_of(a, "line"), *self.hidden_card(a)]}
+            unseen = {self.book.named[i]["seq"] for a in offer["answers"] for i in [*greys_of(a, "line"), *self.hidden_card(a)]}
             self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"]) if x["seq"] not in unseen]
         else:
             self.page += [f"  Now: {self.card_line(a['card'][0])}" for a in self.standing(offer)]

@@ -1,3 +1,3 @@
-{"id": "snd_last_lamp", "when": "seen:B48", "sound": "missing: a wick catching, and then wind stopping", "why": "B48"}
-{"id": "snd_lamp_door", "when": "seen:road_read & done:relight_road", "sound": "missing: a small iron door shutting, and a wick catching", "why": "the road lit again"}
+{"id": "snd_last_lamp", "when": "seen:B48", "sound": "missing: a wick catching, and then wind stopping", "why": "B48", "plays": "once"}
+{"id": "snd_lamp_door", "when": "seen:road_read & done:relight_road", "sound": "missing: a small iron door shutting, and a wick catching", "why": "the road lit again", "plays": "once"}
 {"id": "scr_crew_walls", "when": "crew_walled", "lines": ["screen.v3.crew_walls"], "why": "the walls went up without being asked for"}

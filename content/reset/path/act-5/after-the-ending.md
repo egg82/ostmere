@@ -178,7 +178,7 @@ it starts empty at each turn. The places the lighting reached need nothing carri
   | Kate's shelf | "We read that whole shelf at the watch, and it was all about drains! Ralph cried, nearly." | "There's a book on that shelf at the watch, and I had to come home when I was only halfway through it. Is it rude to think about it while somebody's talking to you?" |
   | Baldwin's day | "That deep notch is for the day it was a year since the lighting. Everybody came home that night to see me cut it." | "On the day it was a year since the lighting, we sent Walter's fiddle out on a cart. They heard it at the watch on the third day and at the Ashwood post on the fifth, and I've cut a notch for each." |
   | Catherine's coughs | "Of everyone we kept home by the fire with a cough, who's still coughing? Nobody? Then who left their blanket on my bench?" | "The ones who went out to the far places, away from the coughs, did they eat properly out there? How much is properly?" |
-  | Davy's west | "I've been west with William, and there's a hill out there that nobody's named! I've told Maud." | "I waited a whole breath, like you said. Can I go west with William now? I'm packed, and I've eaten." |
+  | Davy's west | "I've been west with William, and there's a hill out there that nobody's named! I've told Maud." | "I waited a whole season, like you said. Can I go west with William now? I'm packed, and I've eaten." |
   | Ralph's water | "You'll want to know where the meltwater goes now. It goes down the new drain and into Mary's beds, and the turnips in the dug store are dry." | "You'll want to know the dug store's a pond, now that the food's up in the cellar. The water stops there and doesn't run on to anywhere else, and there's a frog in it." |
   | Richard's palisade | "Now the palisade's down, who'd have thought you could see so far from the beds?" | "Is that stake in the palisade leaning again, or is it me?" |
 
@@ -216,7 +216,7 @@ it starts empty at each turn. The places the lighting reached need nothing carri
 **What changes by ending.** The ending itself can't be changed now. It was fixed when the last course began.
 - **E-d's own question (new-after-kept-back; path-v1 section 3 has the rule).** Once a breath, somebody who kept their dead
   back from the roll wants to talk about them. *Sit with them* costs an evening of the player's share, and the Book page gains one thing only
-  that household knew. *Not tonight* has "Joan will sit with them instead, and put it in a song" under it, and it goes into a verse and not into the Book. Left, it is Joan as well, and
+  that household knew. *Not tonight* has "Joan will sit with her instead, and put it in a song" under it, and it goes into a verse and not into the Book. Left, it is Joan as well, and
   she says so the next day, with the names of whoever came and whoever they lost: "Nest wanted to talk to you last night about Leonard, and she told me instead. It's a verse in the ford song now. I'll sing it to you first, if you like." Closing the game isn't
   leaving it: whoever it was is still there (GB6). Who comes, in order, if they are in town and kept somebody back:
   - *Lucy,* mending a cart that doesn't need it. She doesn't say his name. "There was a man who used to load the cart with me. He'd have loaded this one the other way round. He was wrong every time, and I'd
