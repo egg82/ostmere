@@ -1,0 +1,7 @@
+{"id": "season_held", "when": "stone_held", "lines": ["screen.v6.season"], "why": "GB6, CL29: the season card counts nothing in this stretch, and says that a season is seven days and when the first seven start"}
+{"id": "map_rim", "when": "seen:first_morning", "lines": ["screen.v6.map"], "why": "The edge is drawn on the map where the light stopped, and it's the first look at it by day"}
+{"id": "death_words", "when": "stone_held & final_way=sorrel", "lines": ["screen.v6.death"], "why": "r1-76, r4-N2: what a death costs from now on. The same words stand on every chosen fight's card (gap 25)"}
+{"id": "snd_catch", "when": "seen:it_catches", "sound": "missing: a big fire taking hold", "why": "Step 1"}
+{"id": "snd_quiet", "when": "seen:nobody_holds", "sound": "missing: one loud fire, and no voices", "why": "Step 4: the song has run down"}
+{"id": "snd_lamps", "when": "stone_held", "sound": "missing: lamps coming up one after another, further off each time, and singing under it", "why": "The reply to o_hold_stone"}
+{"id": "snd_no_ash", "when": "seen:first_morning", "sound": "the ash's hiss on the roofs stops for good; what is left is people, birds if there are any, and the fire", "why": "No new ash"}
