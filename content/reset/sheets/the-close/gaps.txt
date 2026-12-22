@@ -1,0 +1,597 @@
+THE CLOSE: WHAT THE PATH LEAVES OPEN, AND THE TABLES
+"Proposed" is the first structure writer's, worked out by nobody. This part is the frame, the eight, the image and the card. The pool is the second writer's.
+
+THE EIGHT: CLAUSES BY RANK. Two places in each (one in fog): each takes the first that holds, the second leaving out the first's.
+Rank: what the player answered and hasn't heard about since, then what's rare, then the answers left, then the rest. A clause's `seq` is its place in the scene, not its rank.
+scene.clause | holds when | untrue on that morning when | what plays instead
+-- fin_rim: base all, alone, some, silent, bank, lamp, bend, house
+rim.cart | o_first_run=me | o_first_run=send | never: it says who drove it then | cart_left on a left
+rim.stay | rim_camp & lit_way=lit & !cart_slept=burned_out & !cart_slept=let_go | the fire went out (lit_way=dark), or it has been shown burned out or let go; the camp outside (V-5's row: it stands on the camp's road) | nothing
+rim.half | rim_half | the place is shut (no cart comes at all) or inside | nothing: a shut place is only outside
+rim.cold | !rim_edge=town & !rim_edge=bank | the light never got over the water | nothing
+rim.way | !rim_is=alone | nothing outside the walls is inside the line | nothing
+rim.cart_left | o_first_run=left | never | -
+-- fin_fog: base held, you, john, martin, elizabeth, edith, ran, base
+fog.elk | o_walked | the patch only where patch_marked; who ate it only where walked_meat=carried | the version without it
+-- fin_seam: base shut, silent, nicholas, marian, empty, silent, road, elk, patch, base
+seam.shed | nicholas_is=dead & seen:woodshed | nobody died, or Marian never counted it | nothing
+seam.sat | sat_last & !nicholas_is=dead | he is dead; sat_last with him alive only | nothing
+seam.hughs_father | alexander_is=town & !hughs_father_heard & !pile_way=guard & (pile_way=move | o_split) | he never came, he was heard on the night, or the pile was guarded | nothing
+seam.crack | o_seam & !o_seam=left | - | crack_left
+seam.price_ask | o_price=ask | - | -
+seam.burners | o_burners & !o_burners=left | the post is shut: its wall isn't there to hang anything on | the version told as past
+seam.crack_left | o_seam=left | - | -
+seam.price_left | o_price=left | the version with his wife only on name_given=baldwin | the version where nobody has given one
+seam.camp | camp_at & !camp_shut & (o_camp=near | o_camp=far | o_watch=light | o_watch=stockade) | the camp is shut | nothing
+seam.burners_left | o_burners=left | as burners | the version told as past
+seam.price_stand | o_price=stand | - | -
+-- fin_hand: base ember, lamp, quick, open, smokehouse, stewpot, renderer, plain
+hand.lost | lost_beds | lost_stones | lost_binding | nothing went cold | stand
+hand.price | light_price=ash | light_price=page: who minds has said so in V-6 (page_minds) | nothing
+hand.stand | anchor_at | it stood at the post and the post is shut | a past version
+-- fin_town3: base copied, read, sealed, left, base
+town3.piece | piece_in | the piece isn't in the Hearth | nothing
+town3.dig | o_dig & !o_dig=left | read from dig_way, as it can change | dig_left
+town3.way | o_way_in_hearth & !o_way_in_hearth=left | - | way_left
+town3.way_left | o_way_in_hearth=left & !o_dig=left | the dig was left too: one such line is enough | dig_left
+town3.dig_left | o_dig=left | - | -
+town3.took | brought | the slate is on Kate's shelf only where she read it (604) | the version for the shelf where the salt goes
+-- fin_sorrel: base told_book, told, book, base
+sorrel.untold | o_tell & !sorrel_told | Sorrel knows (sorrel_told) | words
+sorrel.words | sorrel_told & o_words | the record is said aloud only by Kate | own
+sorrel.letters | letters_key | o_letters=no | the key is in the book only where a book was given | nothing
+sorrel.teller | dawn_by | whoever was named isn't in town: dawn_by is worked out so | Francisca, then nothing
+-- fin_names: base roll, cut_vigil, cut, no, left, base
+names.twelve | hall_clerks=twelve | fewer than twelve walked home | clerk
+names.ring | o_ring=kneel | o_ring=outside | - | ring_left on a left
+names.ambrose | sat_up=both | sat_up=second | Ulric beside them only with him in town (605) | the version without him
+names.setter | lost_way=home & !course_of=table | lost_way=stones; under the roll the name has been given at the table | nothing
+names.clerk | clerk_is & !hall_clerks=twelve & (o_clerk=home | o_clerk=desk) | the count of twelve has the place | twelve
+names.piers | names_book & !course_of=table | no book; under the roll he was watched at the table (piers_brings) | nothing
+names.ambrose_left | o_sit_up=left & sat_up=no | Ulric out of town | the carters' version (605)
+names.ring_left | o_ring=left | - | -
+names.ambrose_no | sat_up=no & !o_sit_up=left | Ulric out of town | the carters' version (605)
+-- fin_road: base his_heard, yours_heard, yours, his, piles_drained, piles, fascines_drained, fascines, stone_drained, stone, base
+road.axe | axe_found | nobody searched in the dark | nothing
+road.bend | bend_way=cut | bend_way=lamp | read from bend_way, as a lamp can be cut later | bend_left
+road.haul | o_haul & laid_any | no causeway yet | nothing
+road.hill | o_hill & !o_hill=left & hill_name | - | hill_left
+road.bend_left | o_bend=left & bend_way=cloth | - | -
+road.hill_left | o_hill=left & hill_name | - | -
+road.lead | road_lead | - | -
+road.haul_open | laid_any & !o_haul | - | -
+
+THE SKIPS, FROM V-6'S OWN STATES
+post_heard (voice_1 to voice_4 = v6_post) | fin_seam.1 doesn't say who keeps the fire; the ground it stands on still plays
+hughs_father_heard (camp_voice=alexander at v6_camp, or pass_1 to pass_3 = v6_father), or pile_way=guard | seam.hughs_father
+robert_heard (v6_robert, which is also voice_1's last case, so it holds in most runs) | fin_road.1 takes its .heard version
+light_price=page (page_minds has said who minds) | hand.price
+course_of=table (names given at the table) | names.setter and names.piers; fin_names.1 is the roll
+course_of=hand (E-c) | fin_sorrel whole; fin_names opens on fin_town3 instead
+
+EVERY QUESTION THE EIGHT READ: sheet's id | asked in | a yes | a spoken no | left
+Never asked is unset, and every clause that reads one is false on it.
+o_vigil | i-4 | sit | lucy | left
+o_kitchen | i-7 | smokehouse, stewpot, renderer | none | never left
+o_hill | i-7 | frog, loaf | none | left
+o_walked | ii-1 | burn, smoke, render | walk | left
+o_book | ii-1 | give | no | never left
+o_hold | ii-2 | hold, run | none | never left
+o_ring | ii-3 | kneel | outside | left
+o_names | ii-3 | yes | no | left
+o_burners | ii-4 | tally, town | decline | left
+o_first_run | ii-4 | me, send | none | left
+o_bend | ii-6 | cut, lamp | none | left
+o_way | ii-7 | alone, party, line | none | never left
+o_ralph | iii-1 | sump, flats | none | left
+o_hand | iii-4 | ember, lamp, quick | none | never left
+o_seam | iii-5 | page, ash, reach, surge | none | left
+o_letters | iii-7 | kate, prudence | no | left
+o_camp | iii-8 | near, far | none | left
+o_watch | iii-8 | light, stockade | none | left
+o_split | iii-8 | in, camp | none | left
+o_haul | iii-8 | archivist, salvager, melter | none | never left
+o_price | iii-8 | ask | stand | left
+o_dig | iii-9 | close, quarry, deeper | none | left
+o_clerk | iv-1 | home, desk | none | left
+o_sit_up | iv-4 | sit | town | left
+o_tell | iv-5 | tell | not | left
+o_keep_page | iv-5 | keep, let | none | left
+o_words | iv-5 | own, record | none | left
+o_cold | iv-7 | carry, beacon, lodge | none | never left
+o_pages | v-4 | read | seal | left
+o_way_in_hearth | v-5 | open | closed | left
+o_sorrel_again | v-6 | told, thank | none | left
+o_first_job | v-6 | roofs, beds, ridge | none | left
+The path names these for the eight too, and they're read by how things stand: o_cutter (road_way), o_search (axe_found), o_lead (road_lead), o_site (site), o_fetch (post_shut), o_lit (lit_way), o_pile (pile_way), o_anchor (anchor_at), o_teller, o_teller_2 and o_his_place (dawn_by), o_bring (brought), o_lost (lost_way), o_orders (lost_*), o_light_price (light_price), o_lay (laid_*).
+Never read, since how things stand says the same: o_short_bar (rim_half), o_record (copies of the page), o_hugh, o_order.
+
+NAMES: THE PATH'S | THE SHEETS'
+O-first-run | o_first_run, run_went; oliver_cant: Walter and Joan went
+picks 1 to 5 | o_kitchen, o_way, o_hand, o_haul, o_cold (road_hold is what B47 finds)
+O-walked | o_walked, walked_meat, patch_marked. B20 | o_hold, caught
+O-burners | o_burners. O-price | o_price, price_way now. O-split | o_split, pair_at
+B32 | o_seam, seam. Hugh's stone | o_pile, pile_way. The post's site | o_site, site
+the waystation | lit_way, cart_slept. The camp's site and watch | o_camp, camp_at, o_watch
+O-pages | o_pages, wax_way, names_go. B30's take | brought. B36 | o_dig, dig_way. Nest's way in | o_way_in_hearth, way_in_now
+O-book, O-tell, O-letters | o_book, o_tell and sorrel_told, o_letters and letters_key. Told not to, or asked by Kate | o_keep_page=keep, =left
+the morning teller | teller_by; dawn_by is who is really there
+the vigil, the ring, O-names | o_vigil, o_ring, o_names and names_way
+Ambrose's vigil | o_sit_up, sat_up. The first clerk | o_clerk, clerk_is. Twelve or more | hall_clerks=twelve
+O-cutter, B17's search | o_cutter and road_way, axe_found. The bend | o_bend, bend_way. The hill | o_hill, hill_name. Ralph's drains | o_ralph=flats
+the first held working | anchor_at. Its orders on the night | lost_beds, lost_stones, lost_binding
+
+THE IMAGE AND THE CARD: ending | image, first that holds | the card's name and plain line
+roll | image_roofs: under the eaves on done:steep_roofs; again on o_first_job=roofs or left; else the base. Each for sweeper=nest and for Lucy | end_card.1.name.roll, end_card.2.plain.roll
+chequer, both ways | image_stool: one line, no version (D100) | .chequer
+sorrel | image_stone: the book on o_book=give, else the blanket; each with the cup on o_sorrel_again=thank | .sorrel
+The facts: end_card.3 days, .4 marks and names, .5 the share, .6 the counts (seven versions, so that a nought is left out, by asked_yes, asked_no, asked_left). All are the real game's numbers, with examples.
+
+GAPS
+1. The Warm folk "still say their dead into the crack", with how the seam was chosen, reads something no sheet stored. Proposed: the clause goes; seam.crack and seam.price_* say what was answered.
+   Ruled (design session 54): yes.
+2. "Whether Bridget kept it to the end" has no state. Proposed: the clause goes, and sorrel.teller says who is there.
+   Ruled (design session 54): yes.
+3. No state says that every stretch of the causeway sank (GB27). Proposed: that settled line isn't used.
+   Ruled (design session 54): yes.
+4. "A cartload or more in the home shed" isn't stored. Proposed: read seen:woodshed, the scene where Marian counts it. Her number is a blank.
+   Ruled (design session 54): yes.
+5. The waystation has no bar. Proposed: it's inside where the camp is, by V-5's row (it stands on the camp's road).
+   Ruled (design session 54): yes.
+6. "A road lit toward a place that stayed outside": only the cold road stores where its light stopped. Proposed: fin_rim.2 says it for that road alone.
+   Ruled (design session 54): yes.
+7. Which thing the player put last in the working's order has no clause of its own. Proposed: hand.stand may say it in a word, from o_order, and hand.lost takes its place.
+   Ruled (design session 54): no clause: hand.lost says what went cold, and that comes of the order the player gave.
+8. The clerk left at her desk without an answer has no line. Proposed: she goes to the pool, because the ring and Ambrose have settled lines for a left.
+   Ruled (design session 54): yes: a group of the pool's for Act IV, and only while she is at her desk and her place is open.
+9. Dig and way in both left: only the dig's settled line plays, then what came out of B30. Proposed: yes.
+   Ruled (design session 54): yes.
+10. hand.stand holds in nearly every run, and fog has one clause. Proposed: yes, they're the base in all but name.
+   Ruled (design session 54): yes.
+11. No scene reached five lines in the runs tried; four was the most. Proposed: the fifth is the line writers', for a clause that needs two sentences by two people.
+   Ruled (design session 54): yes, and four is the usual. A fifth only where two people speak.
+12. rim_post, rim_camp and rim_watch are worked out from bars. Proposed: the real game keeps them as they stood at stone_held, as V-6's gap 27 has it.
+   Ruled (design session 54): yes. The close plays straight away, so nothing moves before it.
+FORMAT: `play` finishes the whole close in one visit. Smallest change: none. Being closed half way was tried by taking the later scenes out of a save and coming back thirty days later: it went on from the next scene in all three endings.
+
+STATES WITH the-close IN read_later THAT NONE OF THE EIGHT READS (472), left for the pool's writer
+i-1: o_stay o_bank
+i-3: o_gate
+i-4: bear_went o_fat
+i-6: o_rack o_told o_cart asks_way o_bench bench_by o_cutter o_knot
+i-7: o_bag o_light o_search o_lamp
+ii-1: fish_way o_fiddle o_lesson
+ii-2: book_made o_stone stone_way fog_at
+ii-3: o_walkers o_barley barley_way
+ii-4: o_nest nest_way roof_hurt o_hall hall_kind run_went o_wood
+ii-5: o_reed o_guard_food o_guard_wood o_spear o_ashcap lettice_weak pack_speared spear_went o_jump jumped edith_house act2_way o_open_book book_opened o_build_2 o_half
+ii-6: o_larder larder_kind o_ward o_loads o_sing sung o_rut rut_went o_swarm o_lit
+ii-7: o_strip strip_way o_door o_hound dog_is o_palisade palisade_way o_evening evening_way
+iii-1: o_colony o_sybil o_sacks o_second second_is o_stand john_arm davy_limp oliver_knee baldwin_thumb o_care
+iii-2: strip_form o_house o_meet met o_iron iron_first o_tools
+iii-3: o_air o_hall_again o_count o_gate_spear o_lewis o_smith o_panes o_bring taken_way
+iii-4: palm_white o_anchor o_cradle cradle_kind o_greens greens_way o_newt o_quiet
+iii-5: lost_supper lost_mark lost_bowl o_melt melt_way forge_is o_rebuild forge_kind martin_arm martin_rest post_way o_fetch marian_terms marian_by marian_trader fuel_carried o_told_seam told_now
+iii-6: o_winifred o_nets o_read chronicle o_glass o_shirt marian_back
+iii-7: o_letters_2 o_snares o_sickbeds o_ladle ladle_by caps_shown o_sickfire o_carriers o_bowls o_martin_why martin_told far_table o_oil ralph_sees o_hoard o_let heard_forty o_heard o_pale o_toby bridget_is
+iii-8: william_is o_teller o_teller_2 teller_by asker o_asking o_message message_went b35_by price_way pair_at pair_settled o_lay o_posts o_bay shelf o_margin o_mine_2 o_tune o_hold_2
+iii-9: o_crews road_step dig_by words_said bridget_at o_cart_size gate_wide o_far_table table_way cellar_known lamp_hung william_fed o_table feast_way act3_way mixed strings_now o_strings
+iv-1: o_relay first_lead walk_hurt o_wasps street_lead my_slot taken_is o_way_out second_hurt o_hugh o_pile o_mark mark_way
+iv-2: o_place city_first o_retrain retrained o_water o_street first_case daybook_from o_daybook daybook_is clerks_in clerk_fell water_in deep_in broken_n
+iv-3: o_route o_stream stream_way seed_jar ward_is o_entry o_fountain o_clerk_out lawrence_is water_names lawrence_named prudence_knows entry_is water_cold
+iv-4: o_his_hands his_place o_his_place ambrose_buried o_keep_watch watch_by keepers_way alice_word o_alice_letter letter_way letter_gone cat_in o_keepers keepers_lost round_sorrel watson_is office_trust o_lens lens_is lenses lens_cool
+iv-5: o_record copy_book copy_box copy_shelf prudence_mark marian_way o_birth_lamp birth_was grace_is sack_from walter_way tell_way kept_by told_lost unsaid o_row row_is
+iv-6: oldest_is o_oldest oldest_way shelves_n shelf_ewer shelf_heron shelf_fish shelf_boy paper_in water_dead_is door_by dead_way o_water_dead o_pupil pupil_way pupil_is o_ledger years_are years_way list_lost ulric_bowl
+iv-7: apprentice o_cold_page frost_1 frost_2 o_edge edge_is keepers_sat o_lamp_names lamps_called o_ralph_dark ralph_eyes o_setters led_by far_by cast_by
+v-1: pegs_up o_press list_is hare_home frost_3 o_boots boots_are o_last_street o_gear o_road_oil turn_at two_go push_reach frost_4 fell_past o_push_names
+v-2: o_house_site site_is found_is wed o_herd herd_way o_notch notch_way o_slide found_by found_seen asks_lost o_lost o_lamp_called lamp_peg lamp_tended
+v-3: frost_5 stayer o_stay_off stay_way stayer_cool clawed fell_den leaner_came walls_up o_small_house b48_seen o_keel piece_home
+v-4: o_lamp_house lives_up house_light o_way_in_3 trips_home crack_fell_1 crack_hurt_1 crack_fell_2 crack_hurt_2 crack_fell_3 crack_hurt_3 fell_crack last_home o_dinners dinner_way light_hurt o_bright o_strays o_cairn cairn_is case_is words_way coat_on pocket_has button_on cord_west wax_way names_kept
+v-5: o_clay_hearth clay_way o_stone_row course_way oliver_high carts_last carts_stop post_cold post_bar post_read camp_cold camp_bar camp_read watch_cold watch_bar watch_read house_cold house_shut house_bar house_read bar_short o_short_bar short_way cauk_ahead built_bare piece_set last_begun dusk_named placed_out season_stands road_slack rim_far rim_watch light_way o_dusk o_hen hen_way o_gut string_broke o_crock crock_way trade_most trade_least o_trade trade_line andrew_word o_final holder binds_by stone_quiet o_kate_days kate_on roll_pages_in held_to_pages o_tell_signed signed_way signed_kept lost_naming lost_kate lost_clay page_naming page_kate page_clay o_light_price o_light_page light_page
+v-6: stone_held o_orders o_cold_road o_cold_odds o_cold_house light_far house_by hurt_near hurt_far hurt_house o_hold_stone seal_by placed_home some_hurt dune_by ash_line page_gone setter_name baldwin_gives ursula_way marian_gives lewis_gives piers_brings lettice_gives ulric_gives seam_gives mary_first o_table_place table_place
+
+THE POOL: SIX PLACES, 26 GROUPS (the second structure writer's; "proposed" is worked out by nobody)
+A place takes the first entry of its list that holds. A version belongs to the act of the question it reads, and holds its group only in that act's place (the joy place takes any).
+So a group that's shown always has a line: the place's condition is the sum of its versions' own.
+
+THE GROUPS: path's number | id | places | version (act): condition | untrue or changed by. By rank; the first true one plays, a list's rare versions going first.
+-- epi-1 | pool_gone | iii iv v
+nicholas (iii) | nicholas_is=dead & (o_fetch=keep | o_fetch=home) & !post_now=nicholas & !seam_a=shed & !seam_b=shed & marian_is=town | Marian; shown already by fin_seam
+deep_mark (iv) | taken_way=deep & (o_mark=none | o_mark=half | o_mark=nameless) | the taken one, and beside_is; the mark is mark_way
+deep_bed (iv) | taken_way=deep & (o_place=kin | o_place=fire) | the taken one; where he sleeps is place_is
+light_bed (iv) | taken_way=light & (o_place=kin | o_place=fire) | the taken one; where he sleeps is place_is
+stones (v) | lost_is & lost_way=stones & (o_lost=home | o_lost=stones) & !(setter_name & course_of=table) | the lost setter; named at the table under the roll
+home (v) | lost_is & lost_way=home & (o_lost=home | o_lost=stones) & !names_a=setter & !names_b=setter & !course_of=table | the lost setter; fin_names has said it, or the table has
+-- epi-2 | pool_taught | iv
+retrained (iv) | retrained & o_retrain=teach | the taken one, in his trade
+half_lewis (iv) | taken_is=lewis & taken_way=light & o_retrain=leave & retrain_way=leave & !retrained | Lewis, beside_is
+half_hugh (iv) | taken_is=hugh & taken_way=light & o_retrain=leave & retrain_way=leave & !retrained | Hugh
+half_vincent (iv) | taken_is=vincent & taken_way=light & o_retrain=leave & retrain_way=leave & !retrained | Vincent, beside_is
+half_giles (iv) | taken_is=giles & taken_way=light & o_retrain=leave & retrain_way=leave & !retrained | Giles, who speaks
+-- epi-3 | pool_second | iii
+mine_hugh (iii) | o_mine_2=hugh & hugh_is=town & !taken_is=hugh | Hugh
+smith_lewis (iii) | o_smith=lewis & lewis_is=town & !taken_is=lewis | Lewis
+mine_ralph (iii) | o_mine_2=ralph & ralph_is=town | Ralph
+smith_martin (iii) | o_smith=martin & martin_is=town | Martin
+-- epi-4 | pool_card_back | iv
+other (iv) | lesson_back & lesson_to=other & o_lesson_again=other | the taken one; Martin or Ralph has the card
+me (iv) | lesson_back & lesson_to=me & o_lesson_again=me | the taken one; the player has the card
+-- epi-5 | pool_far_table | iii
+told_martin (iii) | o_heard=martin & constance_is=town & martin_is=town | Constance, Martin
+told_her (iii) | o_heard=her & constance_is=town | Constance
+kept_quiet (iii) | o_heard=keep & (table_way=reserve | table_way=grown) & constance_is=town | Constance; the far table broken up
+end_grown (iii) | o_far_table=grown & table_way=grown & constance_is=town | Constance
+end_reserve (iii) | o_far_table=reserve & table_way=reserve & constance_is=town | Constance
+end_broken (iii) | o_far_table=broken & table_way=broken & constance_is=town | Constance
+hoard_draw (iii) | o_hoard=draw & constance_is=town | Constance
+hoard_stand (iii) | o_hoard=stand & constance_is=town | Constance
+count_private (iii) | o_count=no & count_way=private & constance_is=town | Constance
+count_wall (iii) | o_count=yes & count_way=wall & constance_is=town | Constance
+-- epi-6 | pool_guard | i ii iii iv v
+spear_edith (ii) | o_spear=edith & !o_gate_spear=giles & edith_is=town | Edith
+spear_martin (ii) | o_spear=martin & !o_gate_spear=giles & martin_is=town | Martin
+spear_davy (ii) | o_spear=davy & !o_gate_spear=giles & davy_is=town | Davy, who may be up a road
+limp (iii) | o_second=davy & davy_limp & davy_is=town | Davy
+knee (iii) | o_second=oliver & oliver_knee & oliver_is=town | Oliver
+thumb (iii) | o_second=baldwin & baldwin_thumb & baldwin_is=town | Baldwin
+gate_giles (iii) | o_gate_spear=giles & giles_is=town | Giles
+watch_keepers (iv) | o_keep_watch=keepers & watch_by=keepers & !watch_shut | nobody; the watch is shut
+watch_giles (iv) | o_keep_watch=giles & watch_by=giles & giles_is=road & !watch_shut | Giles; the watch is shut
+watch_davy (iv) | o_keep_watch=davy & watch_by=davy & davy_is=road & !watch_shut | Davy; the watch is shut
+house_lettice (v) | o_lamp_house=lettice & lives_up=lettice & !house_shut | Lettice; the lamp-house is shut
+house_davy (v) | o_lamp_house=davy & lives_up=davy & !house_shut & !hurt_house=davy | Davy; the lamp-house is shut, or V-6 showed him hurt
+house_oliver (v) | o_lamp_house=oliver & lives_up=oliver & !house_shut & !hurt_house=oliver | Oliver; as Davy
+first_john (i) | o_guard=john & john_is=town | John
+first_martin (i) | o_guard=martin & martin_is=town | Martin
+-- epi-7 | pool_worst_jobs | i ii v
+cart_on (i) | o_cart=yes & o_fork=on & john_is=town | John
+cart_back (i) | o_cart=yes & o_fork=back & john_is=town | John
+rack_rats (i) | o_rack=yes & o_told=rats & elizabeth_is=town | Lucy, Elizabeth
+rack_tell (i) | o_rack=yes & o_told=tell & elizabeth_is=town | Lucy, Elizabeth
+rack_silent (i) | o_rack=yes & o_told=left | Lucy
+cart_no (i) | o_cart=no & richard_is=town | Richard
+rack_no (i) | o_rack=no & martin_is=town | Martin
+hall_night (ii) | o_nest=leave & roof_hurt & (oliver_is=town | ulric_is=town) | Oliver, Ulric
+own_mark (v) | (frost_3=player | frost_4=player | frost_5=player) & (o_press=back | o_press=on) | nobody but the player
+boots (v) | o_boots=dress & boots_are=dressed | nobody
+boots_plain (v) | o_boots=keep & boots_are=plain | nobody
+coats (v) | o_gear=pelts | o_gear=oilcloth | o_gear=stones | nobody
+-- epi-8 | pool_galleries | iii
+dark (iii) | o_colony=dark | nobody
+lit (iii) | o_colony=lit | nobody
+panes (iii) | o_panes=yes | nobody
+-- epi-9 | pool_ward | ii
+dog_dead (ii) | o_hound=kill & dog_is=dead | nobody
+dog_gone (ii) | o_hound=off & dog_is=gone | nobody
+dog_door (ii) | o_hound=stay & dog_is=door | the dog
+dog_here (ii) | o_hound=stay & dog_is=here | the dog
+door_wedge (ii) | o_door=wedge | nobody
+ward_post (ii) | o_ward=post & !post_shut | nobody; the post is shut
+larder_iron (ii) | o_larder=iron & larder_kind=iron | nobody
+larder_ward (ii) | o_larder=ward & larder_kind=ward | nobody
+larder_dug (ii) | o_larder=dug & larder_kind=dug | nobody
+ward_walk (ii) | o_ward=walk | nobody
+ward_gate (ii) | o_ward=gate | nobody
+door_keep (ii) | o_door=keep | nobody
+-- epi-10 | pool_martin | i iii
+sent_home (iii) | martin_rest=home & martin_is=town | Martin
+anvil (iii) | o_lewis=anvil & martin_is=town | Martin; Lewis by how he is
+bowls_why (iii) | o_bowls=sick & o_martin_why=ask & martin_told & martin_is=town | Martin
+iron_cage (iii) | o_iron=cage & martin_is=town | Martin
+iron_pins (iii) | o_iron=pins & martin_is=town | Martin
+stay_no (i) | o_stay=no & martin_is=town | Martin; where he sleeps is martin_sleeps
+bank_his (i) | o_bank=his & martin_is=town | Martin
+stay_room (i) | o_stay=room & martin_is=town | Martin; where he sleeps is martin_sleeps
+stay_bay (i) | o_stay=bay & martin_is=town | Martin; where he sleeps is martin_sleeps
+-- epi-11 | pool_ground | i ii iii v
+bag_grind (i) | o_bag=grind & mary_is=town | Mary
+bag_sow (i) | o_bag=sow & mary_is=town & !lost_beds | Mary; what was sown died on the night
+ash_beds (i) | o_ash=beds & mary_is=town & !lost_beds | Mary; as bag_sow
+ask_stream (i) | o_mary=stream & mary_is=town | Mary
+ask_stone (i) | o_mary=stone & mary_is=town | Mary
+barley_eat (ii) | o_barley=eat & barley_way=eat & mary_is=town | Mary
+barley_half (ii) | o_barley=half & barley_way=half & !post_shut & !lost_beds & mary_is=town | Mary; the post is shut, or the beds died
+barley_sow (ii) | o_barley=sow & barley_way=sow & !lost_beds & mary_is=town | Mary; the beds died
+caps (ii) | (o_ashcap=test | o_ashcap=edith | o_ashcap=pick) & lettice_is=town | Lettice
+caps_mary (ii) | o_ashcap=mary & mary_is=town | Mary
+ladle_edith (iii) | o_ladle=edith & mary_is=town & edith_is=town | Mary, Edith
+ladle_lettice (iii) | o_ladle=lettice & mary_is=town & lettice_is=town | Mary, Lettice
+crock_now (v) | o_crock=now & crock_way=now & mary_is=town & lettice_is=town | Mary, Lettice
+crock_keep (v) | o_crock=keep & mary_is=town & lettice_is=town | Mary, Lettice
+second line, seed | seen:seed_basket | Lucy, Mary
+-- epi-12 | pool_household | i ii iii iv
+bear_lost (i) | bear_went=got_away & john_is=town | John
+fat_lamps (i) | (bear_went=killed | bear_went=one_hurt) & o_fat=lamps | nobody
+fat_pot (i) | (bear_went=killed | bear_went=one_hurt) & o_fat=pot | nobody
+family_hut (i) | o_family=hut | Richard's household, by who is in town
+family_warm (i) | o_family=warm | Richard's household, by who is in town
+stakes (ii) | o_palisade=stakes & palisade_way=stakes | nobody
+wall (ii) | o_palisade=stone & palisade_way=stone | nobody
+hedge (ii) | o_palisade=hedge & palisade_way=hedge & richard_is=town | Richard
+cradle_oliver (iii) | o_cradle=oliver & grace_is=town & thomasina_is=town | Thomasina, Oliver by name only
+cradle_richard (iii) | o_cradle=richard & grace_is=town & richard_is=town | Richard
+birth_lamp (iv) | (o_birth_lamp=lamp | o_birth_lamp=both) & grace_is=town & thomasina_is=town | Thomasina, Catherine
+birth_fire (iv) | o_birth_lamp=fire & grace_is=town & thomasina_is=town | Thomasina, Catherine
+-- epi-13 | pool_edward | i ii iii v
+ask_cord (i) | o_edward=cord & edward_is=town | Edward
+ask_fire (i) | o_edward=fire & edward_is=town | Edward
+fish_all (ii) | o_fish=all & fish_way=all & edward_is=town | Edward
+fish_some (ii) | o_fish=some & fish_way=some & edward_is=town & mary_is=town | Edward, Mary
+rope_hang (ii) | o_evening=hang & evening_way=hang & edward_is=town | Edward
+rope_give (ii) | o_evening=give & evening_way=give & edward_is=town | Edward
+cress (iii) | o_greens=table & edward_is=town & alice_is=town | Edward, Alice
+cord_west (v) | o_cord=west & cord_west & edward_is=town | Edward
+cord_north (v) | o_cord=north & edward_is=town | Edward
+-- epi-14 | pool_singers | i ii iii v joy
+choir_road (i) | o_choir=road & joan_is=town | Joan
+choir_field (i) | o_choir=field & joan_is=town | Joan
+sing_out (ii) | o_sing=out & sung=no & joan_is=town & john_is=town | Joan, John
+sing_yes (ii) | o_sing=sing & sung=yes & joan_is=town | Joan
+fiddle_walks (ii) | o_fiddle=walks & walter_is=town & edith_is=town & !string_broke | Walter, Edith; the string broke
+fiddle_racks (ii) | o_fiddle=racks & walter_is=town & edith_is=town & !string_broke | Walter, Edith; the string broke
+tune_now (iii) | o_tune=now & ulric_is=town & walter_is=town & !string_broke | Ulric, Isabella, Walter; the string broke
+tune_later (iii) | o_tune=later & joan_is=town | Joan
+gut (iii) | o_strings=gut & strings_now=full & walter_is=town | Walter
+gut_trade (v) | o_gut=trade & strings_now=full & walter_is=town | Walter
+gut_go (v) | o_gut=go & walter_is=town | Walter; what the fiddle has now is strings_now and string_broke
+-- epi-15 | pool_snares | i iii
+knot_keep (i) | o_knot=keep | nobody
+knot_lucy (i) | o_knot=lucy | Lucy
+wire_keep (i) | o_wire=keep | nobody
+wire_tell (i) | o_wire=tell | nobody
+wire (iii) | o_snares=wire & bridget_is=town | Bridget
+cord (iii) | o_snares=cord & bridget_is=town | Bridget
+-- epi-16 | pool_warm_folk | iii iv
+message_ivo (iii) | o_message=ivo & message_went=ivo | the elder
+message_lucy (iii) | o_message=lucy & message_went=lucy | the elder
+sacks_each (iii) | o_sacks=each | nobody
+sacks_none (iii) | o_sacks=none | nobody
+split_in (iii) | o_split=in & pair_at=town | Isabella
+split_camp (iii) | o_split=camp & pair_at=camp & !camp_shut | Isabella; the camp is shut
+hugh_deep (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=deep & alexander_is=town & !hughs_father_heard | Hugh, Alexander
+hugh_light (iv) | (o_hugh=press | o_hugh=leave) & taken_is=hugh & taken_way=light & alexander_is=town & !hughs_father_heard | Hugh, Alexander
+pile_move (iv) | o_pile=move & pile_way=move & !seam_a=hughs_father & !seam_b=hughs_father | nobody; fin_seam has said it
+hugh_press (iv) | o_hugh=press & hugh_is=town & !taken_is=hugh | Hugh
+hugh_leave (iv) | o_hugh=leave & hugh_is=town & !taken_is=hugh | Hugh
+-- epi-17 | pool_john_elizabeth | ii iii v
+strip_ask (ii) | o_strip=ask & strip_way=ask & john_is=town & elizabeth_is=town | John, Elizabeth
+strip_leave (ii) | o_strip=leave & strip_way=leave & john_is=town & elizabeth_is=town | John, Elizabeth
+asked_her (iii) | o_asking=told & john_is=town & elizabeth_is=town | John, Elizabeth
+asked_him (iii) | o_asking=again & john_is=town & elizabeth_is=town | John, Elizabeth
+shelf (iii) | o_bay=door & shelf & john_is=town & elizabeth_is=town | John, Elizabeth
+no_shelf (iii) | o_bay=household & john_is=town & elizabeth_is=town | John, Elizabeth
+plate_plain (iii) | o_table=plain & feast_way=plain & john_is=town & elizabeth_is=town | John, Elizabeth
+plate_full (iii) | o_table=full & feast_way=full & john_is=town & elizabeth_is=town & alice_is=town | John, Elizabeth, Alice
+cress_table (iii) | o_greens=table & greens_way=table & elizabeth_is=town | Elizabeth
+cress_stream (iii) | o_greens=stream & greens_way=stream & elizabeth_is=town | Elizabeth
+care_hands (iii) | o_care=hands & john_is=town & elizabeth_is=town | John, Elizabeth
+care_broth (iii) | o_care=broth & john_is=town & elizabeth_is=town | John, Elizabeth
+dinners (v) | o_dinners=pack & dinner_way=pack & elizabeth_is=town | Elizabeth
+second line, asking_left | epi_iii_of=pool_john_elizabeth & o_asking=left & seen:they_ask | John, Elizabeth
+second line, bay_left | epi_iii_of=pool_john_elizabeth & o_bay=left | John
+-- epi-18 | pool_helen_ursula | iii iv
+nets (iii) | o_nets=nets | Ursula
+traps (iii) | o_nets=traps | Ursula
+bowl_one (iv) | o_stream=no & stream_way=no | Helen
+lids (iv) | o_stream=yes & wed=married | Ursula, Oliver by name only
+children (iv) | o_stream=yes & stream_way=yes & !wed=married | Helen
+second line, eel | seen:wedding_eel | Helen; said before the first
+-- epi-19 | pool_casting | iv
+pupil_casts (iv) | o_pupil=press & (cast_by=davy | cast_by=lewis) | Davy or Lewis; Florence lost
+nobody_casts (iv) | (o_pupil=press | o_pupil=hers) & cast_by=nobody | nobody; Florence lost
+martin_casts (iv) | (o_pupil=press | o_pupil=hers) & cast_by=martin & martin_is=town | Martin; Florence lost
+pupil (iv) | o_pupil=press & pupil_way=press & florence_is=town | Florence, pupil_is
+her_no (iv) | o_pupil=hers & pupil_way=hers & florence_is=town | Florence
+-- epi-20 | pool_kate | iii iv v
+window_edith (iii) | o_margin=edith & edith_is=town | Edith
+window_look (iii) | o_margin=look & prudence_is=town | Prudence
+window_thompson (iii) | o_margin=thompson & thompson_is=town | Thompson, Kate
+crate (iii) | o_meet=send & met | Vincent by name only
+glass_lamp (iii) | o_glass=lamp | Kate
+glass_lens (iii) | o_glass=lens | Kate
+winifred (iii) | (o_winifred=salve | o_winifred=hands | o_winifred=warm) & winifred_is=town | Winifred
+told_all (iv) | o_entry=chronicle & entry_is=chronicle | Kate
+told_three (iv) | o_entry=between & entry_is=between | Kate
+told_lucy (iv) | o_entry=lucy & entry_is=lucy | Kate, Lucy
+line_empty (v) | o_trade=empty & trade_line=empty | nobody
+line_never (v) | o_trade=never & trade_line=never | Watson, Richard
+line_most (v) | o_trade=most & trade_line=most | nobody
+-- epi-21 | pool_thompson | iii iv v
+bars_looked (iii) | o_broke=looked & thompson_is=town | Thompson
+bars_iron (iii) | o_broke=iron & thompson_is=town | Thompson
+bars_no (iii) | o_bar_1=no & !bar_way_1 & seen:martin_two & thompson_is=town | Thompson, Martin
+seam_told (iii) | (o_told_seam=cold | o_told_seam=nothing) & told_now=nothing & thompson_is=town | Thompson
+letgo (iv) | o_ledger=letgo & years_are=gone & thompson_is=town | Thompson
+decline (iv) | o_ledger=decline & thompson_is=town | Thompson
+keep (iv) | o_ledger=keep & years_are=held & thompson_is=town | Thompson
+daybook_pack (iv) | o_daybook=keep & daybook_is=player | nobody
+daybook_kate (iv) | o_daybook=kate & daybook_is=kate | Kate
+daybook_back (iv) | o_daybook=back & daybook_is=thompson & thompson_is=town | Thompson
+signed_kept (v) | o_tell_signed=tell & signed_kept & thompson_is=town | Thompson
+signed_day (v) | o_tell_signed=tell & signed_way=tell & !signed_kept & thompson_is=town | Thompson
+signed_dont (v) | o_tell_signed=dont & signed_way=dont & thompson_is=town | Thompson
+-- epi-22 | pool_houses | i ii iii v joy
+sun_lamp (i) | o_sun=lamp | nobody
+sun_cellar (i) | o_sun=cellar | nobody
+cellar_cold (i) | o_cellar=cold | nobody
+cellar_roots (i) | o_cellar=roots | nobody
+reed_roof (ii) | o_reed=yes & edith_house & edith_is=town | Edith, Walter
+hall_under (ii) | o_hall=under & hall_kind=under | nobody
+hall_loft (ii) | o_hall=loft & hall_kind=loft | nobody
+hall_steep (ii) | o_hall=steep & hall_kind=steep | nobody
+second_house (iii) | o_house=build | nobody
+crowded (iii) | o_house=crowd | nobody
+cart_bed (v) | o_cart_bed=bed & ulric_is=town | Ulric
+clay_door (v) | o_clay_hearth=door & clay_way=door | nobody
+clay_footing (v) | o_clay_hearth=footing & clay_way=footing | nobody
+second line, green_lamp | lamp_hung | nobody
+-- epi-23 | pool_small_news | i iii iv v joy
+deer_left (i) | o_deer=leave & !melt_way=hunt | nobody; the deer hunted since
+sybil_cold (iii) | o_sybil=cold & sybil_is=town | Sybil
+sybil_peat (iii) | o_sybil=peat & sybil_is=town | Sybil
+ralph_sees (iii) | o_oil=ralph & ralph_sees & ralph_is=town & !ralph_eyes=dark | Ralph; given back to the dark
+gate_wide (iii) | o_cart_size=widen & gate_wide | Lewis only where he isn't the taken one
+cart_cut (iii) | o_cart_size=cut & oliver_is=town | Oliver
+ralph_dark (iv) | o_ralph_dark=dark & ralph_eyes=dark & ralph_is=town | Ralph
+letter_gone (iv) | o_alice_letter=send & letter_gone & alice_is=town | Alice
+button (iv) | o_alice_letter=not & !letter_gone & button_on & alice_is=town | Alice, William by name only
+lamps_maud (iv) | o_lamp_names=maud & lamps_called=maud | Maud by name only
+lamps_numbers (iv) | o_lamp_names=numbers & lamps_called=numbers | nobody
+ralph_days (iv) | o_ralph_dark=stay & ralph_eyes=stay & ralph_is=town | Ralph
+herd_follow (v) | o_herd=follow & herd_way=followed | nobody
+notch_no (v) | o_notch=no & baldwin_is=town | Baldwin
+notch_stop (v) | o_notch=stop & (notch_way=stop | notch_way=back) & baldwin_is=town | Baldwin
+notch_crews (v) | o_notch=crews & notch_way=crews | nobody
+herd_hunt (v) | o_herd=hunt & herd_way=hunted | nobody
+second line, goat | goat_said & seen:in_lamps & !pass_1=v6_goat & !pass_2=v6_goat & !pass_3=v6_goat | nobody
+-- epi-24 | pool_children | ii iii v joy
+stone_true (ii) | o_stone=true & stone_way=true | nobody
+stone_told (ii) | o_stone=stone & stone_way=stone & ivo_is=town | Ivo
+supper (iii) | o_ladle=children | Toby
+toby_sing (iii) | o_toby=sing | nobody
+toby_rope (iii) | o_toby=rope | Toby, Catherine
+toby_ursula (iii) | o_toby=ursula | Toby
+ridge (v) | o_small_house=ridge & small_house=ridge | Ivo by name only
+small_sorrel (v) | o_small_house=sorrel & small_house=sorrel | Sorrel
+small_fire (v) | o_small_house=fire & small_house=fire | nobody
+small_gate (v) | o_small_house=gate & small_house=gate | nobody
+lamp_theirs (v) | o_lamp_called=theirs & lamp_peg=theirs & lost_is & lamp_tended | the lost setter, lamp_tended
+lamp_grace (v) | o_lamp_called=grace & lamp_peg=grace & richard_is=town | Richard
+hen_round (v) | o_hen=round & hen_way=round | nobody
+hen_move (v) | o_hen=move & hen_way=move | nobody
+slide_leave (v) | o_slide=leave & slide_way=leave | nobody
+slide_grit (v) | o_slide=grit & slide_way=grit | nobody
+second line, toll | seen:toll & laid_any | nobody
+-- epi-25 | pool_walkers | ii
+post (ii) | o_walkers=post & nest_is=post & !post_shut | Nest; the post is shut
+town_davy (ii) | o_walkers=town & davy_is=town | Davy, who may be up a road
+town_lettice (ii) | o_walkers=town & lettice_is=town & mary_is=town | Lettice, Mary
+came_back (ii) | o_walkers=post & baldwin_is=town | Baldwin; for a post that shut
+-- epi-26 | pool_city | iv v
+oldest_burned (iv) | o_oldest=burn & oldest_is=burned | nobody
+oldest_copied (iv) | o_oldest=copy & oldest_is=there & shelves_n>=1 | Kate
+oldest_left (iv) | o_oldest=leave & oldest_is=there | nobody
+lens_unpick (iv) | o_lens=unpick & lens_is=lifted | nobody
+lens_break (iv) | o_lens=break & lens_is=broken | nobody
+row_unpick (iv) | o_row=unpick & row_is=lifted | nobody
+row_break (iv) | o_row=break & row_is=broken | nobody
+water_burned (iv) | o_water_dead=burn & water_dead_is=burned & bedesman_is=town | the bedesman
+water_shut (iv) | o_water_dead=leave & water_dead_is=shut & door_by | door_by
+lawrence_wrote (iv) | o_clerk_out=write & water_names=sheets | Kate
+lawrence_home (iv) | o_clerk_out=home & lawrence_is=home | Lawrence, by name on lawrence_named
+keepers_down (iv) | o_keepers=down & keepers_way=down & ralph_is=town | Ralph
+keepers_sat (iv) | o_edge=on & keepers_sat>=1 | nobody; one keeper has its own wording
+keepers_work (iv) | o_keepers=work & keepers_way=work & keepers_lost<6 | nobody
+ward_unpicked (iv) | o_fountain=unpick & ward_is=lifted | nobody
+ward_broken (iv) | o_fountain=break & ward_is=broken | nobody
+street_warm (iv) | o_street=leave & first_case=warm | nobody
+street_cold (iv) | o_street=break & first_case=cold | nobody
+cairn_unpicked (v) | o_cairn=unpick & cairn_is=unpicked | nobody
+cairn_broken (v) | o_cairn=break & cairn_is=broken | nobody
+cairn_whole (v) | o_cairn=leave & cairn_is=whole & !house_shut & !hurt_house | nobody; V-6 showed it at the door, or the lamp-house is shut
+second line, clerk_left | epi_iv_of=pool_city & o_clerk=left & clerk_is=desk & first_case=warm | the clerk at her desk (gap 8)
+pool_city and pool_john_elizabeth say at most two: the second is the next true version (also_pool_*), then the seconds above. The other seconds never hold a group.
+
+THE SIX LISTS, as they stand: first the rare entries (in brackets), then any version of the act's
+i: household [bear_lost], snares [knot_keep], small_news [deer_left], ground [bag_grind], edward [ask_cord], worst_jobs [cart_on, rack_rats], martin [stay_no], singers [choir_road], houses [sun_cellar], guard [first_martin], household, ground, edward, worst_jobs, martin, singers, houses, guard, snares, then left_i
+ii: ward [dog_dead], singers [sing_out], ground [barley_eat], household [stakes], walkers [post], houses [hall_loft], guard [spear_edith], worst_jobs [hall_night], edward [fish_all], children [stone_told], john_elizabeth [strip_ask], ward, singers, ground, household, walkers, houses, guard, worst_jobs, edward, children, john_elizabeth, then left_ii
+iii: warm_folk [split_camp], john_elizabeth [asked_her], snares [wire], singers [tune_now], kate [window_look], galleries [dark], martin [bowls_why], thompson [bars_no, seam_told], guard [limp, knee, thumb], gone [nicholas], far_table [told_martin, told_her, kept_quiet], children [supper], ground [ladle_lettice], household [cradle_oliver], edward [cress], second [mine_hugh, smith_lewis], helen_ursula, warm_folk, john_elizabeth, snares, singers, kate, small_news, galleries, houses, martin, thompson, guard, gone, far_table, children, ground, household, edward, second, then left_iii
+iv: city [oldest_copied], casting [pupil_casts, nobody_casts], warm_folk [hugh_deep, hugh_light], helen_ursula [bowl_one], kate [told_lucy], thompson [decline], household [birth_fire], small_news [ralph_dark], card_back, guard [watch_keepers, watch_davy], taught, gone [deep_mark], city [oldest_burned], casting, warm_folk, helen_ursula, kate, thompson, household, small_news, guard, gone, city, then left_iv
+v: city [cairn_unpicked], houses [cart_bed], john_elizabeth [dinners], small_news [notch_no], thompson [signed_dont], guard [house_lettice, house_davy], singers [gut_trade], gone [stones], worst_jobs [own_mark], kate [line_never], children [small_sorrel], ground [crock_now], edward [cord_west], city, small_news, thompson, guard, singers, gone, worst_jobs, kate, children, ground, houses, edward, then left_v
+joy: 1. houses on (o_first_job=roofs | o_first_job=left), small_news on o_first_job=beds, children on o_first_job=ridge; 2. singers on seen:dusk & walter_is=town & (strings_now=full | strings_now=last & !string_broke); 3. singers, houses, small_news, children; 4. first_job (beds, ridge, else the roofs)
+
+THE FALLBACKS: act | sentence | holds when. "rest" plays only where none of the others does, and names what stands with nobody asked.
+left_i | bank | o_bank=left
+left_i | ash | o_ash=left & mary_is=town
+left_i | rest | !o_bank=left & !(o_ash=left & mary_is=town)
+left_ii | roof | hall_kind=plain
+left_ii | barley | o_barley=left & mary_is=town
+left_ii | rest | !hall_kind=plain & !(o_barley=left & mary_is=town)
+left_iii | wedding | o_asking=left & seen:they_ask
+left_iii | count | o_count=left & count_way=private & constance_is=town
+left_iii | bar | o_split=left & seen:bar_lifted
+left_iii | rest | !(o_asking=left & seen:they_ask) & !(o_count=left & count_way=private & constance_is=town) & !(o_split=left & seen:bar_lifted)
+left_iv | lamps | o_lamp_names=left & lamps_called=numbers
+left_iv | entry | o_entry=left
+left_iv | rest | !(o_lamp_names=left & lamps_called=numbers) & !o_entry=left
+left_v | carts | o_short_bar=left
+left_v | setters | o_lamp_house=left & lives_up=setters & !house_shut
+left_v | rest | !o_short_bar=left & !(o_lamp_house=left & lives_up=setters & !house_shut)
+
+THE SKIPS: what has just been said | what the pool leaves out
+seam_a or seam_b=shed, or fin_seam's nicholas base (post_now) | pool_gone.nicholas
+names_a or names_b=setter; under the roll, the table (course_of=table) | pool_gone.home; pool_gone.stones where setter_name was given at the table
+seam_a or seam_b=hughs_father | pool_warm_folk.pile_move
+hughs_father_heard (V-6's father at the gate) | pool_warm_folk.hugh_deep and .hugh_light
+hurt_house=davy or oliver (V-6) | that one's pool_guard.house_*
+hurt_house, any (the Unpaid at the door on the night) | pool_city.cairn_whole
+pass_1 to pass_3=v6_goat | the goat, small_news's second line
+fin_names' clerk (o_clerk=home or desk) | the clerk is the pool's only on a left: pool_city.also.clerk_left
+o_price, o_seam, o_burners, o_first_run, o_camp, o_dig, brought, o_hill, o_bend | no version: the eight say them
+o_stay_off, stay_way (V-5's who-stands scene) | no version of epi-7
+
+CHANGES TO THE PATH'S ORDER | why
+every act: a list is read twice, first one rare version a group, then the path's order with any version | almost everybody has answered something in every group, so the first two or three hid the rest: at first six groups were never shown in 203 runs
+I: the fat (epi-12) goes from the first entry to the second reading; the bear that got away stays first | with it, epi-12 had 69 of 120 drawn runs
+II: only the hound killed is first; kept and driven off come in the second reading | the hound stays on a left as well as a yes, and epi-9 had 65 of 120 drawn runs
+II: epi-13, epi-24 and epi-17 added at the end | the path's own readers table names them for Act II, its list doesn't
+III: epi-18, first in the path's list, has only the second reading | nets or traps hold for everybody who answered, and Act IV's place shows the group
+III: epi-24, epi-11, epi-12, epi-13 added at the end | as Act II
+III: epi-3 added, last | it had no place in any list, so nobody could have met it
+IV: the oldest burned comes after the other rare ones; copied stays first | with both first the city had 55 of 120 drawn runs in Act IV and 46 in Act V
+V: epi-26 first only where the cairn was unpicked; the rest of it opens the second reading | the same
+V: epi-13 added, last | the cord is Act V's, and the list had no place for it
+all: "the first group in id order that holds and hasn't been" is left out | the lists are long enough: 8 of 1,500 places in 300 drawn runs came to a fallback
+
+SETTLED LINES NOT USED | why
+every "Left:" line of the groups but the fallbacks', John and Elizabeth's two and the clerk | never answered doesn't hold a group (GB8), so a line for it could never play
+epi-5: the end settled on the wedding morning; stores that never ran short; Francisca never answered | the first and third are lefts; no state for the second
+epi-7: the Wall's count, the chair, the standing order, a night hurt by name | no state for three; V-6 has just shown the fourth
+epi-12: the bear never hunted; Grace's first Clear | nobody was asked; no state
+epi-17: how often she was shown up | no count is read (the brief), and no state has it
+epi-20: Watson's trust, Vincent's crate as a grief | nobody was asked; only a crate met holds
+
+THE LEFTOVER STATES NO GROUP READS: why | states. The rest of the table above is read by a group.
+Another state says it | o_cutter o_search o_lit o_bring o_anchor post_way o_letters_2 o_teller o_teller_2 teller_by b35_by price_way pair_settled o_lay dig_by words_said clerks_in o_his_place o_record copy_book copy_box copy_shelf tell_way kept_by o_setters led_by far_by o_house_site site_is wax_way names_kept rim_far rim_watch o_final holder binds_by o_kate_days kate_on roll_pages_in o_light_price
+V-6 has just shown it | lost_supper lost_mark lost_bowl o_cold_page stayer o_stay_off stay_way stayer_cool placed_out andrew_word lost_naming lost_kate lost_clay page_naming page_kate page_clay o_light_page light_page stone_held o_orders o_cold_road o_cold_odds o_cold_house light_far house_by hurt_near hurt_far o_hold_stone seal_by placed_home some_hurt dune_by ash_line page_gone baldwin_gives ursula_way marian_gives lewis_gives piers_brings lettice_gives ulric_gives seam_gives mary_first o_table_place table_place
+Only the build needs it | asks_way nest_way run_went spear_went act2_way rut_went second_is john_arm strip_form iron_first cradle_kind forge_is forge_kind martin_arm marian_terms marian_by marian_trader o_read ladle_by caps_shown far_table heard_forty william_is asker bridget_at cellar_known act3_way first_lead street_lead my_slot mark_way city_first daybook_from seed_jar lawrence_named water_cold his_place letter_way watson_is marian_way sack_from oldest_way shelf_ewer shelf_heron shelf_fish shelf_boy dead_way pupil_is years_way apprentice edge_is pegs_up list_is turn_at two_go push_reach o_push_names found_is found_by found_seen asks_lost walls_up house_light trips_home last_home case_is words_way carts_last carts_stop post_cold post_bar post_read camp_cold camp_bar camp_read watch_cold watch_bar watch_read house_cold house_bar house_read bar_short short_way cauk_ahead built_bare piece_set last_begun dusk_named season_stands road_slack light_way o_dusk trade_most trade_least stone_quiet held_to_pages
+A count, or a chance | book_made fog_at lettice_weak pack_speared jumped book_opened palm_white fuel_carried marian_back road_step william_fed mixed walk_hurt second_hurt clerk_fell water_in deep_in broken_n prudence_knows ambrose_buried alice_word cat_in round_sorrel office_trust lenses lens_cool prudence_mark birth_was walter_way told_lost unsaid paper_in list_lost ulric_bowl frost_1 frost_2 hare_home fell_past clawed fell_den leaner_came b48_seen piece_home crack_fell_1 crack_hurt_1 crack_fell_2 crack_hurt_2 crack_fell_3 crack_hurt_3 fell_crack light_hurt coat_on pocket_has oliver_high
+Nobody's day differs now | o_gate o_bench bench_by o_light o_lamp o_lesson o_wood o_guard_food o_guard_wood o_jump o_open_book o_build_2 o_half o_loads o_rut o_swarm o_stand o_tools o_air o_hall_again o_newt o_quiet o_melt o_rebuild o_shirt o_sickbeds o_sickfire o_carriers o_let o_pale o_posts o_hold_2 o_crews o_relay o_wasps o_way_out o_water o_route o_his_hands o_last_street o_road_oil o_keel o_way_in_3 o_bright o_strays o_stone_row course_way
+In all 472: 190 read, 282 not.
+
+GAPS (the pool)
+P1. "The fiddle played on the night" has no state of its own. Proposed: read what V-6's dusk.5 reads (seen:dusk, Walter in town, strings_now, string_broke). It breaks if V-6's writer changes those conditions.
+   Ruled (design session 54): yes, with dusk.5's own words: he plays unless strings_now=last and string_broke. A game that never asked about strings has him playing.
+P2. The settled "Left:" lines inside groups can't play under GB8. Proposed: they're lost, but for the fallbacks'. Or a left may hold a group in a second reading after the fallback's, which would leave no fallback at all.
+   Ruled (design session 54): yes: they're lost, but for the fallbacks'.
+P3. "The carts went north when they were full" has no question of its own. Proposed: o_short_bar=left, the only question about carts in Act V.
+   Ruled (design session 54): yes.
+P4. The plain roof on the hall: o_hall is never left. Proposed: hall_kind=plain, which only holds where nobody chose.
+   Ruled (design session 54): yes.
+P5. A version's rank is mine where the path gives none. 261 versions are a great many: 86 of them weren't met in 383 runs, though each was shown at least once in a run made for it. Proposed: write them all, the settled first: a rare one is met by somebody who left most of an act.
+   Ruled (design session 54): write them all, the settled first. The rare ones are what makes one player's close their own.
+P6. The mark on the board, where he sleeps, who sits beside him: three things about one man, and a group says one. Proposed: the mark first.
+   Ruled (design session 54): yes, the mark first.
+P7. pool_houses in the joy place leads whenever the roofs were the first job, and the image under the roll is the roofs too. Proposed: the versions are about the inside of the houses, never the roofs being swept.
+   Ruled (design session 54): yes: about the inside of the houses, and nobody sweeps a roof before the image does.
+FORMAT: a value of a state a beat `says` may be the id of an older beat, and then the scene is silent with nothing said by `check`: iv-3 has a beat called snares. Smallest change: `check` fails on it. Until then every group's id begins pool_.
+
+GAPS (the scenes)
+S1. hand.lost.beds is only true where the beds were taken off by order. Proposed: a second version, hand.lost.beds_cold.
+   Ruled (design session 55): yes.
+S2. pool_thompson.seam_told can't hold on o_told_seam=cold, which sets told_now=cold. Proposed: the line is for "nothing" only.
+   Ruled (design session 55): yes.
+S3. end_card.6 says "I was asked" where the path has "You were asked". Proposed: "I", since the card is a page of the journal.
+   Ruled (design session 55): yes.
+S4. A name filled from a state is printed as it's stored unless it comes first. Proposed: names come first, and pool_children.lamp_theirs names the setter and not whoever tends the lamp.
+   Ruled (design session 55): yes. The real game writes every name with its capital.
+S5. The page counts marks with names, and in some runs nobody cut any. Proposed: end_card.4.names where names_way=cut, and else the marks alone.
+   Ruled (design session 55): yes.
+S6. A cold reader missed Sorrel in the third ending, where fin_sorrel is skipped. Proposed: leave it: the image is an empty place, and it's the first the player sees of it.
+   Ruled (design session 55): yes, meant.
+S7. Settled words changed after a cold read: hand.price.page_before, hand.price.never, image_stool.1, left_v.setters.
+   Ruled (design session 55): yes.
+S8. Settled words that two cold readers tripped on: fin_names.1.left, town3.dig_left, sorrel.untold.asked.
+   Ruled (design session 55): changed, by as few words as would do.
+S9. road.lead and road.haul_open could hardly ever play: the bend and the hill took both of fin_road's places. Proposed: hill_left goes last, below them.
+   Ruled (design session 55): yes.
