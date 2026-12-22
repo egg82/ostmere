@@ -1,1 +1,2 @@
 {"id": "snd_last_lamp", "when": "seen:B48", "sound": "missing: a wick catching, and then wind stopping", "why": "B48"}
+{"id": "snd_lamp_door", "when": "seen:road_read & done:relight_road", "sound": "missing: a small iron door shutting, and a wick catching", "why": "the road lit again"}
