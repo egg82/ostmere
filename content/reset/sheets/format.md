@@ -54,6 +54,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `sets` gives a state a value, and `"+1"` adds to a count.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
+  No scene of an earlier stretch plays either. (`play` doesn't enforce this.)
 - `season` is a state that only a beat turns. The beat that reads the sign and the beat that turns it are ordinary beats.
   A scene the turn must wait for is named in the turning beat's `when`.
 
@@ -127,7 +128,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` when (GB12). Somebody remarks the first time.
 - A later stretch shuts an older one's questions and cards with `closes` in its `stretch.json`: a list of `{"when", "offers", "cards"}`. While
-  the `when` holds, those questions aren't asked and their answers can't be changed, and those cards aren't on screen. Never the older sheet's own `until`, which can't name a later one.
+  the `when` holds, those questions aren't asked and their answers can't be changed, and those cards aren't on screen. Whoever is already out on one finishes it. Never the older sheet's own `until`, which can't name a later one.
 - `again` is a condition that asks an answered question once more, with the same answers. The first answer stands until a new one
   is given, and going past the second asking changes nothing.
 
