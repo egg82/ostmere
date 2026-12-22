@@ -14,7 +14,7 @@ from sheet_words import holds
 GATHER = 12
 """Items of any raw store one hand-hour brings in (numbers/units.md, the shared scale)."""
 SCENES = 3
-"""The most waiting scenes one visit plays; a visit after three days away plays one (GA12)."""
+"""The most waiting scenes one visit plays, besides those a card brought."""
 CHATTER = 2
 """The most chatter lines shown in one visit."""
 AWAY = 3
@@ -171,13 +171,15 @@ class Table(Questions):
         return {p for c in self.cards() if self.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in self.run.sent.get(c["id"], [])}
 
     def scenes(self) -> None:
-        """Every scene a card brought, and the first few that were waiting. A scene opened by another waits a visit (GA1),
-        unless it is `at_once`: those play after the rest, each looked for again once the one before it has played."""
+        """Every scene a card brought, and the first few that were waiting; after days away only one of them all, a card's first (GA12).
+        A scene opened by another waits a visit (GA1), unless it is `at_once`: those play after the rest, each looked for again
+        once the one before it has played."""
         ready = [b for b in self.book.ordinary if self.lands(b)]
-        most = 1 if int(str(self.run.states["away"])) >= AWAY else SCENES
-        waiting = [b for b in ready if not b["lands"].startswith("card:")][:most]
+        brought = [b["id"] for b in ready if b["lands"].startswith("card:")]
+        waiting = [b["id"] for b in ready if b["id"] not in brought][:SCENES]
+        plays = [*brought, *waiting][:1 if int(str(self.run.states["away"])) >= AWAY else None]
         order = ("night", "morning", "day", "dusk") if self.morning() else ("morning", "day", "dusk", "night")
-        for beat in sorted((b for b in ready if b in waiting or b["lands"].startswith("card:")), key=lambda b: order.index(b["light"])):
+        for beat in sorted((b for b in ready if b["id"] in plays), key=lambda b: order.index(b["light"])):
             self.scene(beat)
         while opened := next((b for b in self.book.at_once if self.lands(b)), None):
             self.scene(opened)
