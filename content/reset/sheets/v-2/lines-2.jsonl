@@ -89,6 +89,7 @@
 {"id": "idle_day.1.v2", "in": "idle_day", "seq": 1, "who": "telling", "when": "always", "text": "This is the day when nothing is going to happen. At first light everybody's up as usual, standing about in the hall with their hands at their sides.", "from": "new"}
 {"id": "idle_day.2", "in": "idle_day", "seq": 2, "who": "telling", "when": "always", "text": "Lucy sits down first, where everybody can see her.", "from": "new"}
 {"id": "idle_day.3", "in": "idle_day", "seq": 3, "who": "lucy", "when": "always", "text": "Somebody has to start, so the rest of them know it's allowed.", "from": "path"}
+{"id": "idle_day.4.v0", "in": "idle_day", "seq": 4, "who": "telling", "when": "hall_down", "text": "Three people sweep the yard. When it's done they stand and look at it, and one of them goes to find some ash.", "from": "new"}
 {"id": "idle_day.4", "in": "idle_day", "seq": 4, "who": "telling", "when": "always", "text": "Three people sweep the step. When it's done they stand and look at it, and one of them goes to find some ash.", "from": "new"}
 {"id": "idle_day.5", "in": "idle_day", "seq": 5, "who": "richard", "when": "richard_is=town", "text": "What do you do with your hands? I've asked two people already, and one of them gave me a bucket.", "from": "new"}
 {"id": "idle_day.5.v2", "in": "idle_day", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

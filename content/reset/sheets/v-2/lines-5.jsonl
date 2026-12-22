@@ -29,7 +29,7 @@
 {"id": "herd_to_hunt.1", "in": "o_herd>hunt", "seq": 1, "who": "john", "when": "followed_was & (done:walk_gully | done:walk_ring | done:walk_rocks | o_herd=follow & days:o_herd>=2) & herd_by=john", "text": "They're used to us now, so they'll let us walk right up.", "from": "new"}
 {"id": "herd_to_hunt.1.v2", "in": "o_herd>hunt", "seq": 1, "who": "oliver", "when": "followed_was & (done:walk_gully | done:walk_ring | done:walk_rocks | o_herd=follow & days:o_herd>=2) & herd_by=oliver", "text": "They're used to us now. We won't have to creep.", "from": "new"}
 {"id": "herd_to_hunt.1.v3", "in": "o_herd>hunt", "seq": 1, "who": "telling", "when": "followed_was & (done:walk_gully | done:walk_ring | done:walk_rocks | o_herd=follow & days:o_herd>=2)", "text": "The herd is used to people now. The walkers take the spears up with them this time.", "from": "new"}
-{"id": "herd_to_hunt.1.v4", "in": "o_herd>hunt", "seq": 1, "who": "telling", "when": "always", "text": "The spears come down off the wall.", "from": "new"}
+{"id": "herd_to_hunt.1.v4", "in": "o_herd>hunt", "seq": 1, "who": "telling", "when": "always", "text": "The spears come down off their hooks.", "from": "new"}
 {"id": "herd_to_follow.1", "in": "o_herd>follow", "seq": 1, "who": "telling", "when": "done:tahr_hunt", "text": "The walkers will look for the herd again once it's had time to settle. They won't take spears.", "from": "new"}
 {"id": "herd_to_follow.1.v2", "in": "o_herd>follow", "seq": 1, "who": "john", "when": "herd_by=john", "text": "We'll leave the spears here, then, and go where she goes.", "from": "new"}
 {"id": "herd_to_follow.1.v3", "in": "o_herd>follow", "seq": 1, "who": "oliver", "when": "herd_by=oliver", "text": "We'll leave the spears here, then. That's less to carry.", "from": "new"}

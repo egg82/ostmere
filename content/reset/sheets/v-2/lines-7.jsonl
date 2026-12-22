@@ -79,7 +79,7 @@
 {"id": "lamp_called_grace.1", "in": "o_lamp_called=grace", "seq": 1, "who": "telling", "when": "(at_watch | out_at=post | out_at=road | out_at=past | player_is=road)", "text": "The name goes up under the last peg.", "from": "new"}
 {"id": "lamp_called_grace.1.v2", "in": "o_lamp_called=grace", "seq": 1, "who": "richard", "when": "richard_is=town", "text": "I can go up. I'll get on the next cart.", "from": "new"}
 {"id": "lamp_called_grace.1.v3", "in": "o_lamp_called=grace", "seq": 1, "who": "telling", "when": "always", "text": "The name goes up under the last peg.", "from": "new"}
-{"id": "lamp_called_grace.2", "in": "o_lamp_called=grace", "seq": 2, "who": "telling", "when": "!(at_watch | out_at=post | out_at=road | out_at=past | player_is=road) & richard_is=town", "text": "One of the setters has come in for oil. Richard stops him at the door.", "from": "new"}
+{"id": "lamp_called_grace.2", "in": "o_lamp_called=grace", "seq": 2, "who": "telling", "when": "!(at_watch | out_at=post | out_at=road | out_at=past | player_is=road) & richard_is=town", "text": "One of the setters has come in for oil. Richard stops him before he can go.", "from": "new"}
 {"id": "lamp_called_grace.2.v2", "in": "o_lamp_called=grace", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "lamp_called_grace.3", "in": "o_lamp_called=grace", "seq": 3, "who": "richard", "when": "!(at_watch | out_at=post | out_at=road | out_at=past | player_is=road) & richard_is=town", "text": "Did you see Grace's lamp lit yourself?", "from": "path"}
 {"id": "lamp_called_grace.3.v2", "in": "o_lamp_called=grace", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -127,6 +127,7 @@
 {"id": "B47.2.v3", "in": "B47", "seq": 2, "who": "telling", "when": "b47_at=road", "text": "You look back. The lamp behind you is low.", "from": "new"}
 {"id": "B47.2.v4", "in": "B47", "seq": 2, "who": "telling", "when": "b47_at=post", "text": "Somebody puts more on. It doesn't catch.", "from": "new"}
 {"id": "B47.2.v5", "in": "B47", "seq": 2, "who": "telling", "when": "b47_at=watch", "text": "All of them, at once. There's no wind.", "from": "new"}
+{"id": "B47.2.v5b", "in": "B47", "seq": 2, "who": "telling", "when": "hall_down & b47_at=home", "text": "You go out into the yard. There's no wind.", "from": "new"}
 {"id": "B47.2.v6", "in": "B47", "seq": 2, "who": "telling", "when": "always", "text": "You go outside. There's no wind.", "from": "new"}
 {"id": "B47.3", "in": "B47", "seq": 3, "who": "telling", "when": "b47_at=waking", "text": "\"The lamps have all gone down,\" they say. \"It was all of them at once.\"", "from": "new"}
 {"id": "B47.3.v1b", "in": "B47", "seq": 3, "who": "telling", "when": "b47_at=past & road_dark", "text": "The fire's still in. It's very small.", "from": "new"}
