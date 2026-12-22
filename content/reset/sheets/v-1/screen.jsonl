@@ -4,3 +4,5 @@
 {"id": "snd_grey", "when": "on_push & seen:grey_night", "sound": "missing: near silence, frost creaking under boots, no wind", "why": "grey_night to push_home, for a player who is out there"}
 {"id": "snd_drip", "when": "seen:thaw", "sound": "missing: slow drips on hot stone, several at once", "why": "thaw"}
 {"id": "snd_cough", "when": "seen:cough_starts & coughing", "sound": "missing: several people coughing in a big room at night, some way off", "why": "cough_starts, and each night until it ends"}
+{"id": "snd_wet_ground", "when": "on_push & seen:push_2_3", "sound": "missing: boots on soft wet ground, no wind", "why": "push_2_3 to push_2_5, for a player who is out there"}
+{"id": "snd_reading", "when": "seen:denis_reads", "sound": "missing: a big room gone quiet, one low voice, a page turning", "why": "denis_reads"}
