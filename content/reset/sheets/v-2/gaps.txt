@@ -86,7 +86,7 @@ GAPS
 10. What makes a store "full for a week", "ill to death", oil_full, oil_nights and vincent_high: flags and counts the real game sets, as iv-7's oil_low is. Proposed: yes.
    Ruled (design session 43): yes.
 11. A player at the watch misses every scene here until they come home. 15 of 400 random players ended so, most of them before B46. Proposed: as V-1's gap 32, no new cart, and goal.v2.watch says what waits.
-   Ruled (design session 43): yes. goal.v2.watch comes before every goal here, the later visits' too.
+   Ruled (design session 43): yes. goal.v2.watch comes before every goal here, the later visits' too. (Session 46: goal.v2.watch_turn and goal.v2.watch_lost come before it, gap 48.)
 FORMAT: a later sheet can't close an older offer's change: o_stream's is open always, and its own note says V-2 closes it. The smallest change: `closes`, a list of older offers, on a beat. Until then wed can turn over if the player changes that answer after cask.
    Ruled (design session 43): no new field. `wed` is set once, by the evening's own lines (`sets` on every version that can play in that place), so a later change to o_stream can't turn it over. The build closes that change at seen:cask.
 
@@ -149,7 +149,7 @@ Mostly is half or more. At a tie, no before left before yes, as iv-6's plays_as 
 
 THE LAMP AT THE LAST CAIRN
 lamps_called | who asks (lamp_by) | away
-numbers | Watson, only where he's in town | Anne reads it off his column, then John
+numbers | Watson, who lives at the gatehouse (watson_is=watch): over in town for the evening with his list, or at his own table when the player keeps the watch | Anne reads it off his column, then John
 maud | Maud | no older state takes her away
 neither | Anne | John
 answer | who goes (lamp_tended) | days a season, cairn and hollow | what stops at home, on the card
@@ -263,3 +263,10 @@ From the build reviews, ruled by design session 46.
 45. r_site_walk, r_site_cauk and the six r_site_hold rates count from the evening the lamp-house is lit, so never in this stretch. V-3 has what switches them on. r_ring_nights and r_gully_cauk count from when the way is known.
 46. tahr_short is the real game's, by tahr_hunt's leaves_out: the hunt is grey while fewer than two can go.
 47. Three coats at most here: the wool this stretch can bring. V-3 adds the two a season off a herd that is followed. wool_coats, r_wool_coat, r_oil_ursula and r_draw_cold: sizes proposed by the design session, worked out by nobody.
+
+From the story tester and the cold readers, ruled by design session 46.
+48. At the watch the goals for the lost setter and for the turn come first, in versions of their own.
+49. house_site_left.1 plays before a stone can be laid, because the first stage waits for the answer. So it says that the stone is on its way up, and the settled words (footings.1.left) play at footings@1, when it is down.
+50. v2.journal.9444 reads o_setters and led_by: only a player who didn't lead gets it, and one who said yes and then no has a version.
+51. B47.4: three voices past the last cairn, at the post and at home. At the watch and on the road there are two people, so the player's own stone and one voice.
+52. The first asking of o_full ends at found_is, as the second does.
