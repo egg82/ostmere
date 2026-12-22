@@ -16,6 +16,7 @@
 {"id": "clear_ridge.1", "in": "clear_ridge", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_ridge.1", "from": "new"}
 {"id": "rule_night.1", "in": "rule_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO rule_night.1", "from": "new"}
 {"id": "last_dance.1", "in": "last_dance", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_dance.1", "from": "new"}
+{"id": "sent_for.1", "in": "sent_for", "seq": 1, "who": "telling", "when": "always", "text": "TODO sent_for.1", "from": "new"}
 {"id": "clear_in.11.full", "in": "clear_in", "seq": 11, "who": "telling", "when": "post_bar=full", "text": "TODO clear_in.11.full", "from": "new", "silent": true, "sets": {"post_read": "full"}}
 {"id": "clear_in.11.short", "in": "clear_in", "seq": 11, "who": "telling", "when": "post_bar=short", "text": "TODO clear_in.11.short", "from": "new", "silent": true, "sets": {"post_read": "short"}}
 {"id": "clear_in.11.empty", "in": "clear_in", "seq": 11, "who": "telling", "when": "post_bar=empty", "text": "TODO clear_in.11.empty", "from": "new", "silent": true, "sets": {"post_read": "empty"}}
