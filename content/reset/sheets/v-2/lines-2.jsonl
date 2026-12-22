@@ -96,6 +96,7 @@
 {"id": "idle_day.11.v2", "in": "idle_day", "seq": 11, "who": "richard", "when": "richard_is=town", "text": "Is anybody going to pick that up, or is that work?", "from": "new"}
 {"id": "idle_day.11.v3", "in": "idle_day", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "idle_day.12", "in": "idle_day", "seq": 12, "who": "telling", "when": "always", "text": "Baldwin cuts the notch before bed. It's so shallow that Ivo has to find it with his finger.", "from": "new"}
+{"id": "slide.1.v0", "in": "slide", "seq": 1, "who": "telling", "when": "hall_down", "text": "Water drips off the carts on the track below the gate, and it's frozen there. Ivo, Toby and Maud have polished it into a slide as long as the meat racks. It's dusk, and half the town has found a reason to be at the gate.", "from": "new"}
 {"id": "slide.1", "in": "slide", "seq": 1, "who": "telling", "when": "always", "text": "Water drips off the carts on the track below the gate, and it's frozen there. Ivo, Toby and Maud have polished it into a slide as long as the hall. It's dusk, and half the town has found a reason to be at the gate.", "from": "new"}
 {"id": "slide.2", "in": "slide", "seq": 2, "who": "ivo", "when": "always", "text": "You run, and then you stop running, and it keeps going!", "from": "new"}
 {"id": "slide.3", "in": "slide", "seq": 3, "who": "toby", "when": "always", "text": "The last person has to be right off before you go. If you fall over you still have to get off.", "from": "new"}
