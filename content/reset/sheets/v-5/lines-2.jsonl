@@ -136,6 +136,14 @@
 {"id": "return_v5_3.watson", "in": "return", "seq": 3, "who": "telling", "when": "waits:watson_column", "text": "Watson's here with his register, and he's asking everybody what they want written in it.", "from": "new"}
 {"id": "return_v5_3.trade", "in": "return", "seq": 3, "who": "telling", "when": "open:o_trade & at_home", "text": "There's still nothing written on your line in Watson's register.", "from": "new"}
 {"id": "return_v5_3.william", "in": "return", "seq": 3, "who": "telling", "when": "waits:william_in", "text": "William's home from the west, and he hasn't stopped talking yet.", "from": "new"}
+{"id": "return_v5_3.dance", "in": "return", "seq": 3, "who": "telling", "when": "waits:last_dance", "text": "The last dance of the Drift is tonight, and Ivo has asked three people if you'll be back for it.", "from": "new"}
+{"id": "return_v5_3.clear", "in": "return", "seq": 3, "who": "telling", "when": "waits:clear_in", "text": "The Drift is nearly over. The bars are read when the Clear comes in.", "from": "new"}
+{"id": "return_v5_3.caller", "in": "return", "seq": 3, "who": "telling", "when": "waits:bar_caller", "text": "Somebody has been looking at the map, and wants a word with you about it.", "from": "new"}
+{"id": "return_v5_3.short", "in": "return", "seq": 3, "who": "telling", "when": "open:o_short_bar & at_home", "text": "There's still a place outside the line on the map, and its people are waiting to hear what you'll do.", "from": "new"}
+{"id": "return_v5_3.way", "in": "return", "seq": 3, "who": "telling", "when": "waits:way_in_asked", "text": "The crew has left one side of the Hearth open. There's a question about it.", "from": "new"}
+{"id": "return_v5_3.way2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_way_in_hearth & at_home", "text": "One side of the Hearth is still open, and the crew wants to know if it stays like that.", "from": "new"}
+{"id": "return_v5_3.days", "in": "return", "seq": 3, "who": "telling", "when": "open:o_kate_days & at_home", "text": "Kate has the records on one side of her and a clean sheet for the names on the other. She wants to know which comes first.", "from": "new"}
+{"id": "return_v5_3.final", "in": "return", "seq": 3, "who": "telling", "when": "open:o_final & done:hearth", "text": "The five courses are up, and nobody has been named to hold the Hearth.", "from": "new"}
 {"id": "return_v5_3.v9", "in": "return", "seq": 3, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "journal.v5.9701", "in": "journal", "seq": 9701, "who": "journal", "when": "seen:rule_night", "text": "Kate told everybody what the Hearth has to be paid with. A name takes the face and the voice, and they don't come back. A man by the door asked about his brother, and I didn't know his brother was dead.", "from": "new"}
 {"id": "journal.v5.9701.n", "in": "journal", "seq": 9701, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -151,11 +159,11 @@
 {"id": "journal.v5.9706.n", "in": "journal", "seq": 9706, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v5.9707", "in": "journal", "seq": 9707, "who": "journal", "when": "o_stone_row=left & course_way=halves & stage:hearth>=5", "text": "I never said how the stone should be laid. I stood in the row for half of this morning before somebody told me that it was a day for pairs.", "from": "new"}
 {"id": "journal.v5.9707.n", "in": "journal", "seq": 9707, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "goal.v5.final", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=final & !last_begun", "text": "TODO goal.v5.final", "from": "new"}
-{"id": "goal.v5.roll", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=roll & !last_begun", "text": "TODO goal.v5.roll", "from": "new"}
-{"id": "goal.v5.paper", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=paper & !last_begun", "text": "TODO goal.v5.paper", "from": "new"}
-{"id": "goal.v5.seal", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=seal & !last_begun", "text": "TODO goal.v5.seal", "from": "new"}
-{"id": "goal.v5.sorrel", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=sorrel & !last_begun", "text": "TODO goal.v5.sorrel", "from": "new"}
+{"id": "goal.v5.final", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=final & !last_begun", "text": "The five courses are up. The last course can't be begun until you've said who will hold the Hearth.", "from": "new"}
+{"id": "goal.v5.roll", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=roll & !last_begun", "text": "You've said that the roll will help to pay for the Hearth, and the town has no written list of its dead yet. The last course is waiting for one to be begun.", "from": "new"}
+{"id": "goal.v5.paper", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=paper & !last_begun", "text": "The last course is waiting for the old binding page. It's in the city, on the bottom shelf in the registry. Send somebody to fetch it, or go yourself.", "from": "new"}
+{"id": "goal.v5.seal", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=seal & !last_begun", "text": "The last course is waiting for the seal, which has to be cut again. It's a day's work at the forge.", "from": "new"}
+{"id": "goal.v5.sorrel", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=sorrel & !last_begun", "text": "Sorrel has forgotten what Kate's page says about them, and they have to know it before they can hold the Hearth. You can tell them at the evening fire. The last course is waiting for that.", "from": "new"}
 {"id": "goal.v5.price", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=price & !last_begun", "text": "TODO goal.v5.price", "from": "new"}
 {"id": "goal.v5.ash", "in": "goal", "seq": 1, "who": "telling", "when": "last_waits=ash & !last_begun", "text": "TODO goal.v5.ash", "from": "new"}
 {"id": "goal.v5.last.nopiece", "in": "goal", "seq": 1, "who": "telling", "when": "!last_begun & !piece_in", "text": "TODO goal.v5.last.nopiece", "from": "new"}

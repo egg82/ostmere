@@ -13,3 +13,7 @@
 {"id": "crock_cellar", "at": "under the cellar steps", "when": "seen:crock_found & crock_way!=now & crock_way!=gone", "day": "a big crock with its lid a little up; tied down with cord if crock_way=keep", "night": "the same", "art": "missing: a big crock with a lid"}
 {"id": "crock_roof", "at": "the woodshed roof", "when": "crock_way=gone", "until": "season=clear", "day": "a crock lid lying on the roof", "night": "the same", "art": "missing: a crock lid"}
 {"id": "watson_pail", "at": "beside the Hearth", "when": "seen:watson_column", "until": "done:hearth", "day": "a pail with a ladle in it", "night": "the same", "art": "missing: a pail and ladle"}
+{"id": "fiddle_wall", "at": "the hall wall, or a rack post if hall_down", "when": "string_broke", "day": "a fiddle with no strings, hung up by its neck", "night": "the same", "art": "missing: a fiddle"}
+{"id": "rim_line", "at": "the map by the hall door", "when": "seen:clear_in", "day": "a line drawn round the places that are inside", "night": "the same", "art": "missing: a line on the map"}
+{"id": "way_in_gap", "at": "the Hearth's side, at the fire course", "when": "way_in_now=open & seen:way_in_asked", "day": "an opening big enough for somebody with a rake", "night": "the same", "art": "missing: an opening in a round stone wall"}
+{"id": "roll_string", "at": "over Kate's table", "when": "stage:roll_pages>=1", "until": "done:roll_pages", "day": "a page for each stage done, hung on a string to dry", "night": "the same", "art": "missing: pages on a string"}
