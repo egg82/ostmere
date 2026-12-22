@@ -585,3 +585,9 @@ S3. end_card.6 says "I was asked" where the path has "You were asked". Proposed:
    Ruled (design session 55): yes.
 S4. A name filled from a state is printed as it's stored unless it comes first. Proposed: names come first, and pool_children.lamp_theirs names the setter and not whoever tends the lamp.
    Ruled (design session 55): yes. The real game writes every name with its capital.
+S5. The page counts marks with names, and in some runs nobody cut any. Proposed: end_card.4.names where names_way=cut, and else the marks alone.
+   Ruled (design session 55): yes.
+S6. A cold reader missed Sorrel in the third ending, where fin_sorrel is skipped. Proposed: leave it: the image is an empty place, and it's the first the player sees of it.
+   Ruled (design session 55): yes, meant.
+S7. Settled words changed after a cold read: hand.price.page_before, hand.price.never, image_stool.1, left_v.setters.
+   Ruled (design session 55): yes.
