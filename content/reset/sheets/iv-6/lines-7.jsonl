@@ -6,6 +6,8 @@
 {"id": "btn_pupil_hers", "in": "card:o_pupil", "seq": 4, "who": "telling", "when": "always", "text": "Take her no", "from": "new"}
 {"id": "card_pupil_hers", "in": "card:o_pupil", "seq": 5, "who": "telling", "when": "always", "text": "Florence pours by herself, at her own pace, and nobody else's hands go in the lead. Each housing takes all of its lead and iron, and nobody else in town learns to pour it. You can change this until the first housing is poured.", "from": "new"}
 {"id": "grey_pupil_away", "in": "card:o_pupil", "seq": 6, "who": "telling", "when": "always", "text": "He's laid up, or away from town, so he can't ask her just now.", "from": "new"}
+{"id": "grey_pupil_flats", "in": "card:o_pupil", "seq": 7, "who": "telling", "when": "always", "text": "You're over the flats. It has to be said to her at home.", "from": "new"}
+{"id": "grey_ledger_flats", "in": "card:o_ledger", "seq": 10, "who": "telling", "when": "always", "text": "You're over the flats. It has to be said to him at home.", "from": "new"}
 {"id": "o_pupil_press.1.v2", "in": "o_pupil=press", "seq": 1, "who": "telling", "when": "asks_bench=davy", "text": "You ask her again, and this time Davy comes in past the basin and stands next to you.", "from": "new", "sets": {"pupil_is": "davy"}}
 {"id": "o_pupil_press.1", "in": "o_pupil=press", "seq": 1, "who": "telling", "when": "always", "text": "You ask her again, and this time Lewis comes in past the basin and stands next to you.", "from": "new", "sets": {"pupil_is": "lewis"}}
 {"id": "o_pupil_press.2.v2", "in": "o_pupil=press", "seq": 2, "who": "davy", "when": "asks_bench=davy", "text": "I'd wash every time. You could watch me do it.", "from": "new"}
@@ -20,7 +22,9 @@
 {"id": "o_pupil_hers.3.v2", "in": "o_pupil=hers", "seq": 3, "who": "telling", "when": "asks_bench=davy", "text": "Davy takes the basin down to the butt. He brings it back full, and only spills a bit.", "from": "new"}
 {"id": "o_pupil_hers.3.v3", "in": "o_pupil=hers", "seq": 3, "who": "telling", "when": "asks_bench=lewis", "text": "Lewis goes back to it. He stops at the basin on the way and washes his hands.", "from": "new"}
 {"id": "o_pupil_hers.3", "in": "o_pupil=hers", "seq": 3, "who": "telling", "when": "always", "text": "You fill it for her.", "from": "new"}
+{"id": "o_pupil_to_press.1.v3", "in": "o_pupil>press", "seq": 1, "who": "telling", "when": "season=still & asks_bench=davy", "text": "You go back to Florence about her bench, and you take Davy with you. She puts the mould down.", "from": "new", "sets": {"pupil_is": "davy"}}
 {"id": "o_pupil_to_press.1.v2", "in": "o_pupil>press", "seq": 1, "who": "telling", "when": "asks_bench=davy", "text": "You go back to Florence about her bench, and you take Davy with you. She puts the ladle down.", "from": "new", "sets": {"pupil_is": "davy"}}
+{"id": "o_pupil_to_press.1.v4", "in": "o_pupil>press", "seq": 1, "who": "telling", "when": "season=still", "text": "You go back to Florence about her bench, and you take Lewis with you. She puts the mould down.", "from": "new", "sets": {"pupil_is": "lewis"}}
 {"id": "o_pupil_to_press.1", "in": "o_pupil>press", "seq": 1, "who": "telling", "when": "always", "text": "You go back to Florence about her bench, and you take Lewis with you. She puts the ladle down.", "from": "new", "sets": {"pupil_is": "lewis"}}
 {"id": "o_pupil_to_press.2", "in": "o_pupil>press", "seq": 2, "who": "florence", "when": "always", "text": "Both hands. Turn them over.", "from": "new"}
 {"id": "o_pupil_to_press.3", "in": "o_pupil>press", "seq": 3, "who": "telling", "when": "always", "text": "She looks at them for longer than she needs to. Then she gives him her spare apron.", "from": "new"}
@@ -59,4 +63,5 @@
 {"id": "o_ledger_to_letgo.2", "in": "o_ledger>letgo", "seq": 2, "who": "thompson", "when": "always", "text": "It will be done tonight. A stick will be wanted by the morning, about the length of Bridget's.", "from": "new"}
 {"id": "o_ledger_to_letgo.3", "in": "o_ledger>letgo", "seq": 3, "who": "lucy", "when": "always", "text": "There's a broken hoe in the shed. I'll cut the handle down for you.", "from": "new"}
 {"id": "o_ledger_left.1", "in": "o_ledger=left", "seq": 1, "who": "telling", "when": "always", "text": "You haven't told Thompson what to do about his years, so he's going on as he was. In his list book he's written, \"The holder was consulted. An answer is awaited.\"", "from": "new"}
-{"id": "o_ledger_left.2", "in": "o_ledger=left", "seq": 2, "who": "telling", "when": "always", "text": "He shows you the page. Higher up there's a line with nothing on it, where he'd put down the price of salt.", "from": "new"}
+{"id": "o_ledger_left.2", "in": "o_ledger=left", "seq": 2, "who": "telling", "when": "player_is=town", "text": "He shows you the page. Higher up there's a line with nothing on it, where he'd put down the price of salt.", "from": "new"}
+{"id": "o_ledger_left.2.v2", "in": "o_ledger=left", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

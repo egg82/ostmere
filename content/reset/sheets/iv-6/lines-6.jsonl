@@ -11,12 +11,13 @@
 {"id": "page_read.9", "in": "page_read", "seq": 9, "who": "telling", "when": "always", "text": "They turn to their own page, the one for the mornings, and write it in under where the cups are. You wait until the ink's dry.", "from": "new"}
 {"id": "page_read.10", "in": "page_read", "seq": 10, "who": "sorrel", "when": "always", "text": "I'm going down for the water now. There are two buckets.", "from": "new"}
 {"id": "page_read.11", "in": "page_read", "seq": 11, "who": "telling", "when": "always", "text": "You take the other one.", "from": "new"}
+{"id": "florence_no.1.v2", "in": "florence_no", "seq": 1, "who": "telling", "when": "season=still", "text": "Florence is at the forge with the door wide open, cutting moulds and dusting them. The lead's for when the fog lifts. There's a basin of water on the step, and nobody goes in or out without using it.", "from": "new"}
 {"id": "florence_no.1", "in": "florence_no", "seq": 1, "who": "telling", "when": "always", "text": "Florence is pouring lead at the forge, with the door wide open and her face to the wind. There's a basin of water on the step, and nobody goes in or out without using it.", "from": "new"}
 {"id": "florence_no.2.v2", "in": "florence_no", "seq": 2, "who": "telling", "when": "asks_bench=davy", "text": "Davy's on the step, with his bad leg out in front of him. He's been watching her since breakfast.", "from": "new"}
 {"id": "florence_no.2.v3", "in": "florence_no", "seq": 2, "who": "telling", "when": "asks_bench=lewis", "text": "Lewis has left his own work, and he's watching her from the doorpost with his arms folded.", "from": "new"}
 {"id": "florence_no.2", "in": "florence_no", "seq": 2, "who": "telling", "when": "always", "text": "You ask her if she'd ever teach anybody to do that.", "from": "new"}
-{"id": "florence_no.3.v2", "in": "florence_no", "seq": 3, "who": "davy", "when": "asks_bench=davy", "text": "Can I learn that? I could do it standing still, and I've washed my hands already.", "from": "new"}
-{"id": "florence_no.3", "in": "florence_no", "seq": 3, "who": "lewis", "when": "asks_bench=lewis", "text": "I could do that. Let me stand next to you for a week, and I'd pour as clean as you.", "from": "new"}
+{"id": "florence_no.3.v2", "in": "florence_no", "seq": 3, "who": "davy", "when": "asks_bench=davy", "text": "Can I learn that? I could do it standing still, and I've washed my hands already.", "from": "new", "sets": {"bench_asked": "davy"}}
+{"id": "florence_no.3", "in": "florence_no", "seq": 3, "who": "lewis", "when": "asks_bench=lewis", "text": "I could do that. Let me stand next to you for a week, and I'd pour as clean as you.", "from": "new", "sets": {"bench_asked": "lewis"}}
 {"id": "florence_no.3.v3", "in": "florence_no", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "florence_no.4", "in": "florence_no", "seq": 4, "who": "florence", "when": "always", "text": "Lead goes in through the hands. I'm not putting it in anybody else's.", "from": "path"}
 {"id": "florence_no.5.v2", "in": "florence_no", "seq": 5, "who": "davy", "when": "asks_bench=davy", "text": "I could just carry it, to start with.", "from": "new"}
@@ -26,6 +27,9 @@
 {"id": "florence_no.6.v2", "in": "florence_no", "seq": 6, "who": "florence", "when": "asks_bench=davy", "text": "Carry what? It's all lead.", "from": "new"}
 {"id": "florence_no.6", "in": "florence_no", "seq": 6, "who": "florence", "when": "asks_bench=lewis", "text": "Burns get better.", "from": "new"}
 {"id": "florence_no.6.v3", "in": "florence_no", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "florence_no.7.v5", "in": "florence_no", "seq": 7, "who": "telling", "when": "season=still & asks_bench=davy", "text": "She goes on cutting. Davy looks round at you.", "from": "new"}
+{"id": "florence_no.7.v6", "in": "florence_no", "seq": 7, "who": "telling", "when": "season=still & asks_bench=lewis", "text": "She goes on cutting. Lewis looks over at you.", "from": "new"}
+{"id": "florence_no.7.v7", "in": "florence_no", "seq": 7, "who": "telling", "when": "season=still & taken_is=lewis", "text": "She dusts the mould, and starts cutting the next one.", "from": "new"}
 {"id": "florence_no.7.v2", "in": "florence_no", "seq": 7, "who": "telling", "when": "asks_bench=davy", "text": "She goes on pouring. Davy looks round at you.", "from": "new"}
 {"id": "florence_no.7.v3", "in": "florence_no", "seq": 7, "who": "telling", "when": "asks_bench=lewis", "text": "She goes on pouring. Lewis looks over at you.", "from": "new"}
 {"id": "florence_no.7.v4", "in": "florence_no", "seq": 7, "who": "telling", "when": "taken_is=lewis", "text": "She fills the next mould, and the one after it.", "from": "new"}
