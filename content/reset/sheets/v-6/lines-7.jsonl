@@ -5,9 +5,9 @@
 {"id": "o_table_place=back.1", "in": "o_table_place=back", "seq": 1, "who": "telling", "when": "always", "text": "You go and stand at the back. Thompson moves up to make room.", "from": "new"}
 {"id": "o_table_place=left.1", "in": "o_table_place=left", "seq": 1, "who": "telling", "when": "always", "text": "You're at the back as it is. Thompson moves up to make room, without looking round.", "from": "new"}
 {"id": "o_table_place>beside.1", "in": "o_table_place>beside", "seq": 1, "who": "kate", "when": "always", "text": "There's room here, next to me.", "from": "new"}
-{"id": "o_table_place>back.1", "in": "o_table_place>back", "seq": 1, "who": "telling", "when": "always", "text": "You cross the room to the back, and Thompson moves up.", "from": "new"}
+{"id": "o_table_place>back.1", "in": "o_table_place>back", "seq": 1, "who": "telling", "when": "always", "text": "You cross to the back, and Thompson moves up.", "from": "new"}
 {"id": "card_sorrel_again_told", "in": "card:o_sorrel_again", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel is offering to hold the Hearth. They hold it already, and they don't remember saying yes. Whatever you say, nothing else changes.", "from": "new"}
-{"id": "card_table_place_told", "in": "card:o_table_place", "seq": 1, "who": "telling", "when": "always", "text": "The households have come to give Kate the names of their dead, and they won't start until you've gone to stand somewhere. You can cross the room at any time until the last name is read.", "from": "new"}
+{"id": "card_table_place_told", "in": "card:o_table_place", "seq": 1, "who": "telling", "when": "always", "text": "The households have come to give Kate the names of their dead, and they won't start until you've gone to stand somewhere. You can change places at any time until the last name is read.", "from": "new"}
 {"id": "btn_sorrel_again_say", "in": "card:o_sorrel_again", "seq": 2, "who": "telling", "when": "always", "text": "Tell them they hold the Hearth now", "from": "new"}
 {"id": "card_sorrel_again_say", "in": "card:o_sorrel_again", "seq": 3, "who": "telling", "when": "always", "text": "You tell them that they've already offered, and that they hold the Hearth now.", "from": "new"}
 {"id": "btn_sorrel_again_thank", "in": "card:o_sorrel_again", "seq": 4, "who": "telling", "when": "always", "text": "Thank them", "from": "new"}
@@ -16,6 +16,7 @@
 {"id": "card_table_place_beside", "in": "card:o_table_place", "seq": 3, "who": "telling", "when": "always", "text": "People will say the names to you.", "from": "new"}
 {"id": "btn_table_place_back", "in": "card:o_table_place", "seq": 4, "who": "telling", "when": "always", "text": "Stand at the back", "from": "new"}
 {"id": "card_table_place_back", "in": "card:o_table_place", "seq": 5, "who": "telling", "when": "always", "text": "People will say the names to each other.", "from": "new"}
+{"id": "card_first_job_told.up", "in": "card:o_first_job", "seq": 1, "who": "telling", "when": "hurt_house=davy | hurt_house=oliver", "text": "The whole town does this one first, and it will be what people remember about these days.", "from": "new"}
 {"id": "card_first_job_told", "in": "card:o_first_job", "seq": 1, "who": "telling", "when": "always", "text": "The whole town does this one first, now that everybody is home, and it will be what people remember about these days.", "from": "path"}
 {"id": "btn_first_job_roofs", "in": "card:o_first_job", "seq": 2, "who": "telling", "when": "always", "text": "Sweep the roofs, to get the last of the ash off them", "from": "path"}
 {"id": "card_first_job_roofs", "in": "card:o_first_job", "seq": 3, "who": "telling", "when": "always", "text": "It takes the town {h} hours of work, and it brings in nothing. Nest would like it. She'd be in charge of the ladders.", "from": "new", "fills": {"h": {"from": "hand-hours for the roofs", "example": "96"}}}
