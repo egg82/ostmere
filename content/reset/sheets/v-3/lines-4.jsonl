@@ -134,7 +134,7 @@
 {"id": "B48.unsaid.v2", "in": "B48", "seq": 31, "who": "journal", "when": "unsaid_back & letters_known", "text": "I know what the page says about Sorrel, and I", "from": "new"}
 {"id": "B48.unsaid.z", "in": "B48", "seq": 31, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "goal.v3.keel", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_keel", "text": "There's a loose piece of the broken shell lying by the lamp-house. Say whether it should be brought home.", "from": "new"}
-{"id": "goal.v3.house_guard", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_house_guard", "text": "The last lamp is lit, and the ounces will come to the lamp-house next. Say who should stand guard there.", "from": "new"}
+{"id": "goal.v3.house_guard", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_house_guard", "text": "The last lamp is lit, and the ounces will come to the lamp-house next. Say whether anybody should stand guard there.", "from": "new"}
 {"id": "goal.v3.watch_lit", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "You're keeping the watch, across the flats. The last lamp is lit. Come home when you want to.", "from": "new"}
 {"id": "goal.v3.small_house", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_small_house", "text": "The children have built the town out of stone chips, and Toby has a flat stone for you. Put your house down in it.", "from": "new"}
 {"id": "goal.v3.walls", "in": "goal", "seq": 1, "who": "telling", "when": "walls_up=0", "text": "The lamp-house hasn't got any walls yet. It needs {n} courses of stone.", "from": "new", "fills": {"n": {"from": "the stages of walls", "example": "five"}}}

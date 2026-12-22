@@ -69,7 +69,7 @@
 {"id": "card_keel_leave", "in": "card:o_keel", "seq": 13, "who": "telling", "when": "always", "text": "Nobody has to cart anything. All the cauk the town wants has to be found up on the scarps, and the piece would have saved {p} points of it. A working built on new stone takes {b} in a hundred of its holder's share for good, and on the piece it's {a}.", "from": "new", "fills": {"p": {"from": "r_piece_cauk", "example": "sixty"}, "a": {"from": "r_piece_claim", "example": "twenty"}, "b": {"from": "r_new_claim", "example": "fifteen"}}}
 {"id": "keel_take.1", "in": "o_keel=take", "seq": 1, "who": "hugh", "when": "player_is=town & (!out_at | out_at=past) & stone_by=hugh", "text": "I'll tell the carters which piece it is. It's on the side nearest the door.", "from": "new"}
 {"id": "keel_take.1.v2", "in": "o_keel=take", "seq": 1, "who": "ralph", "when": "player_is=town & (!out_at | out_at=past) & stone_by=ralph", "text": "I'll go and see the carters. They'll need planks to get it up on the cart.", "from": "new"}
-{"id": "keel_take.1.v3", "in": "o_keel=take", "seq": 1, "who": "sybil", "when": "player_is=town & (!out_at | out_at=past) & stone_by=sybil", "text": "I'll go and tell the carters. It's further round than they'll think.", "from": "new"}
+{"id": "keel_take.1.v3", "in": "o_keel=take", "seq": 1, "who": "sybil", "when": "player_is=town & (!out_at | out_at=past) & stone_by=sybil", "text": "I'll go and tell the carters. It's heavier than they'll think.", "from": "new"}
 {"id": "keel_take.1.v4", "in": "o_keel=take", "seq": 1, "who": "telling", "when": "always", "text": "The carters are told where the piece is, and they go to look for some planks.", "from": "new"}
 {"id": "keel_take.change", "in": "o_keel>take", "seq": 1, "who": "telling", "when": "always", "text": "The carters are going to fetch the piece after all.", "from": "new"}
 {"id": "keel_leave.1", "in": "o_keel=leave", "seq": 1, "who": "bedesman", "when": "player_is=town & !out_at & bedesman_is=town", "text": "Good.", "from": "path"}
@@ -93,6 +93,7 @@
 {"id": "card_house_guard_giles_grey.v2", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "giles_at=gate", "text": "Giles can't. He's on the gate every night.", "from": "new"}
 {"id": "card_house_guard_giles_grey.v3", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "laid_up=giles | guard_hurt=giles | second_hurt=giles", "text": "Giles can't. He's hurt.", "from": "new"}
 {"id": "card_house_guard_giles_grey.v4", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "stay_off=giles", "text": "Giles can't. His name's off the party board, and the lamp-house is further out than he'll go.", "from": "new"}
+{"id": "card_house_guard_giles_grey.frost", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "frost_5=giles", "text": "Giles can't. He has frostbite, and he can't stand out all night in the cold.", "from": "new"}
 {"id": "card_house_guard_giles_grey.v5", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "always", "text": "Giles can't. He still has a mark from an old hurt, and he can't stand out all night in the cold.", "from": "new"}
 {"id": "card_house_guard_davy_grey", "in": "card:o_house_guard", "seq": 15, "who": "telling", "when": "lamp_guard=davy", "text": "Davy can't. He's already standing guard at the far lamps.", "from": "new"}
 {"id": "card_house_guard_davy_grey.v2", "in": "card:o_house_guard", "seq": 15, "who": "telling", "when": "laid_up=davy | guard_hurt=davy", "text": "Davy can't. He's hurt.", "from": "new"}
@@ -106,7 +107,7 @@
 {"id": "house_guard_giles.change.v2", "in": "o_house_guard>giles", "seq": 1, "who": "telling", "when": "always", "text": "Giles is going to stand guard at the lamp-house.", "from": "new"}
 {"id": "house_guard_davy.1", "in": "o_house_guard=davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at", "text": "I get the lamp-house? It's got a door! I'll go and pack.", "from": "new"}
 {"id": "house_guard_davy.1.v2", "in": "o_house_guard=davy", "seq": 1, "who": "telling", "when": "always", "text": "Word goes to Davy, and he packs for the lamp-house.", "from": "new"}
-{"id": "house_guard_davy.change", "in": "o_house_guard>davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at", "text": "Is it my turn at the lamp-house? I'll go and pack.", "from": "new"}
+{"id": "house_guard_davy.change", "in": "o_house_guard>davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at", "text": "Right, the lamp-house. I'll go and pack.", "from": "new"}
 {"id": "house_guard_davy.change.v2", "in": "o_house_guard>davy", "seq": 1, "who": "telling", "when": "always", "text": "Davy is going to stand guard at the lamp-house.", "from": "new"}
 {"id": "house_guard_none.1", "in": "o_house_guard=none", "seq": 1, "who": "john", "when": "player_is=town & !out_at & john_is=town", "text": "All right. I'll ask the setters to put a bar on the door.", "from": "new"}
 {"id": "house_guard_none.1.v2", "in": "o_house_guard=none", "seq": 1, "who": "telling", "when": "always", "text": "The setters put a bar on the lamp-house door.", "from": "new"}

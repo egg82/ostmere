@@ -66,6 +66,7 @@
 {"id": "card_lamp_guard_davy", "in": "card:o_lamp_guard", "seq": 14, "who": "telling", "when": "always", "text": "Davy stands guard at the far lamps every night until the season turns. No ounce gets in there. It takes {d} days of his work, and he can't go on any walk. The next visit falls on the carts instead, and takes {l} load.", "from": "new", "fills": {"d": {"from": "r_lamp_guard", "example": "seven"}, "l": {"from": "r_ounce_cart", "example": "one"}}}
 {"id": "card_lamp_guard_giles_grey", "in": "card:o_lamp_guard", "seq": 12, "who": "telling", "when": "giles_at=gate", "text": "Giles can't. He's on the gate every night.", "from": "new"}
 {"id": "card_lamp_guard_giles_grey.v2", "in": "card:o_lamp_guard", "seq": 12, "who": "telling", "when": "laid_up=giles | guard_hurt=giles | second_hurt=giles", "text": "Giles can't. He's hurt.", "from": "new"}
+{"id": "card_lamp_guard_giles_grey.frost", "in": "card:o_lamp_guard", "seq": 12, "who": "telling", "when": "frost_5=giles", "text": "Giles can't. He has frostbite, and he can't stand out all night in the cold.", "from": "new"}
 {"id": "card_lamp_guard_giles_grey.v3", "in": "card:o_lamp_guard", "seq": 12, "who": "telling", "when": "always", "text": "Giles can't. He still has a mark from an old hurt, and he can't stand out all night in the cold.", "from": "new"}
 {"id": "card_lamp_guard_davy_grey", "in": "card:o_lamp_guard", "seq": 15, "who": "telling", "when": "laid_up=davy | guard_hurt=davy", "text": "Davy can't. He's hurt.", "from": "new"}
 {"id": "card_lamp_guard_davy_grey.v2", "in": "card:o_lamp_guard", "seq": 15, "who": "telling", "when": "davy_limp", "text": "Davy can't. The far lamps are too far for his leg.", "from": "new"}
@@ -80,7 +81,7 @@
 {"id": "lamp_guard_giles.change.v2", "in": "o_lamp_guard>giles", "seq": 1, "who": "telling", "when": "always", "text": "Giles takes over at the far lamps tonight.", "from": "new"}
 {"id": "lamp_guard_davy.1", "in": "o_lamp_guard=davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at=post & !out_at=road", "text": "All night? On my own? I'll take the big coat.", "from": "new"}
 {"id": "lamp_guard_davy.1.v2", "in": "o_lamp_guard=davy", "seq": 1, "who": "telling", "when": "always", "text": "Word goes back to town, and Davy packs for the far lamps.", "from": "new"}
-{"id": "lamp_guard_davy.change", "in": "o_lamp_guard>davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at=post & !out_at=road", "text": "I'm on the far lamps tonight? I'll go and find the big coat!", "from": "new"}
+{"id": "lamp_guard_davy.change", "in": "o_lamp_guard>davy", "seq": 1, "who": "davy", "when": "player_is=town & !out_at=post & !out_at=road", "text": "I'll go and find the big coat!", "from": "new"}
 {"id": "lamp_guard_davy.change.v2", "in": "o_lamp_guard>davy", "seq": 1, "who": "telling", "when": "always", "text": "Davy takes over at the far lamps tonight.", "from": "new"}
 {"id": "lamp_guard_hunt.1", "in": "o_lamp_guard=hunt", "seq": 1, "who": "lucy", "when": "player_is=town & !out_at=post & !out_at=road", "text": "How many are going? Make it three. I don't like sums with people in them, and that's a worse one with two.", "from": "new"}
 {"id": "lamp_guard_hunt.1.v2", "in": "o_lamp_guard=hunt", "seq": 1, "who": "telling", "when": "always", "text": "Word goes back to town. Somebody starts getting the spears down.", "from": "new"}
