@@ -171,18 +171,31 @@ Empty visits: none in the first four rows. 9 and 10 for somebody fallen. 8 and 9
 
 GAPS
 11. o_keel without the Hearth: the choice can be understood (cauk now, a heavier hold for good), but not what it's for. Proposed: ask it here, as it stands. If that isn't enough, move o_keel, piece_*, fetch_piece and the r_piece_ and r_new_claim rates whole to V-5, where the Hearth is first named; B48 loses nothing.
+   Ruled (design session 45): it's asked here, as it stands. It's a fair choice as far as it goes, a lot now against a heavier hold for good, and it can still be changed. V-5 puts the same two figures up again, once, when it first names what they're for.
 12. Nothing here can say what closes o_keel. Proposed: the card says "on any later walk", and V-5 warns the visit before the last course and closes it there. V-5 prices taking the building down (GB12).
+   Ruled (design session 45): yes.
 13. Told once, and lost by morning (tell_way=tell, !sorrel_told): no unfinished line. Proposed: yes; that player did say it.
+   Ruled (design session 45): yes.
 14. A player at home hears it from people who walked back, a day and a half later (hollow, two and a half). In play it's the visit after the walls. Proposed: the light is lit the evening the walls are up, and B48 is the dusk they come in; the real game counts the road.
+   Ruled (design session 45): yes.
 15. Away twenty days before the guesses or before the lamps are opened: B48 can't come within three visits, because the walls wait for the lamps to be opened. Proposed: leave it. The walls are that long, and there's something on every visit.
+   Ruled (design session 45): yes, leave it.
 16. Evenings still owed when the walls are up five days after the lamps were opened go after B48, into V-4. B48 waits for the tub only, one visit at most. Proposed: yes.
+   Ruled (design session 45): yes.
 17. A player who lives at the watch or the post has no light evenings until they're home. Proposed: yes; nothing replaces them.
+   Ruled (design session 45): yes.
 18. A thin pot (no_meal) doesn't hold either supper; each has a version. Proposed: yes.
+   Ruled (design session 45): yes.
 19. Giles off the board (stay_off) can't stand at the lamp-house, but can at the far lamps, by the first half. Proposed: yes; the far lamps have a setters' post, and he'd be going as a guard.
+   Ruled (design session 45): yes. The card at the lamp-house says why he's grey.
 20. Toby, Maud and Ivo: no older state can take any of them away, so no run lacks one. Proposed: no versions.
+   Ruled (design session 45): yes.
 21. r_piece_claim, r_new_claim and r_piece_cauk act on a building that isn't there yet. Proposed: V-4 shows the 60 on its cauk count; V-5 reads the other two.
+   Ruled (design session 45): yes.
 22. "The step of warmth" (r_last_lamp_warm) and V-2's half nights (walk_up) are two units. Proposed: the build says what a step is once, in half nights.
+   Ruled (design session 45): yes: half nights, everywhere the player reads it.
 23. nag.v3.walls can't play: it waits seven days looked in on, and the crew has put the walls up after four. Its settled line also says "the last lamp" before one is lit (CL22). Proposed: three days instead of seven, and "I've trimmed the lamp for it and put a cloth over it".
+   Ruled (design session 45): yes: three days, and the settled line gives way to "I've trimmed the lamp for it and put a cloth over it. I'll light it the evening the walls are up, and I'll come and tell you first."
 FORMAT: nothing new.
 
 Looked up: the bedesman has never said "good" by itself: new to them. Hugh's "Sorry" is his habit since V-1, so it's within the salt rule if nothing else of his here has it. Ulric's left hand and the adze are first seen here. The frog is III-8's and Ivo's. Robert's "it wanders" is II-6's, by Anne. Edith's and Lucy's real houses are never described: new here.
