@@ -210,3 +210,9 @@ FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs`
 
 OLDER RECORDS that stop being true here, second half (not edited)
 iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil with road_oil=spirit; r_road_plain_share with road_oil=hand; r_beacon_second starts by itself once fill_in is done; any daily line that counts the road's lamps at four or six. iii-8: r_spirit_bowls for a lamp on the road (gap 19). iii-9 and iv-7: lines that have Constance, Denis, Marian, Piers or Edith at work in town, while they are on the push. The first half: r_bed_pelts is now the card clear_beds, so that twenty pelts aren't taken twice.
+
+From the scenes at home (seed_bed to nobody)
+36. light_step was 2 until o_road_oil was answered, so o_gear's cards gave every coat two nights, a visit before any lamp had gone out. Changed in states.jsonl: it's 0 until lamps_out has been seen, unless far_lamps=dark. Proposed: yes. It touches the figure on o_gear's cards and on cold_gear for one visit.
+37. Even so, with nothing else set, all three coats give three whole nights, and only the half nights differ. Written: the cards say which coat is half a night colder, and cold_gear's says that two halves make one. Proposed: yes.
+38. nobody, with watch_by=denis and Oliver off his feet (frost_3_down=oliver): Constance is the only one push_2 lets go, and it takes two. The scene still has Oliver get up. Proposed: Oliver goes anyway, and push_2's leaves_out lets him with seen:nobody. Not changed.
+39. Lucy's promise to the drivers plays on a change to a cart as well, where it wasn't made before, so V-3 can read cart_is=cart for it. Proposed: yes.
