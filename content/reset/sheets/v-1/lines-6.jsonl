@@ -1,10 +1,10 @@
-{"id": "push_2_1.1.player", "in": "push_2_1", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "It's getting light. You go out by the north gate in a coat that comes down past your knees. Everybody who's going has one on, and walks a bit wide.", "from": "new", "sets": {"on_push": true, "player_is": "road"}}
+{"id": "push_2_1.1.player", "in": "push_2_1", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "You go out by the north gate as it gets light, in a coat that comes down past your knees. Everybody who's going has one on, and walks a bit wide.", "from": "new", "sets": {"on_push": true, "player_is": "road"}}
 {"id": "push_2_1.1.v5", "in": "push_2_1", "seq": 1, "who": "telling", "when": "at_watch", "text": "The carter who comes over the flats says that the second party has gone north. They went out as it got light, in the new coats.", "from": "new"}
 {"id": "push_2_1.1.v4", "in": "push_2_1", "seq": 1, "who": "telling", "when": "two_go & watch_by=denis", "text": "Constance and Oliver go out by the north gate as it gets light. The new coats come down past their knees, and they both walk a bit wide.", "from": "new"}
 {"id": "push_2_1.1.v2", "in": "push_2_1", "seq": 1, "who": "telling", "when": "two_go", "text": "Denis and Constance go out by the north gate as it gets light. The new coats come down past their knees, and they both walk a bit wide.", "from": "new"}
 {"id": "push_2_1.1", "in": "push_2_1", "seq": 1, "who": "telling", "when": "always", "text": "The second party goes out by the north gate as it gets light. The new coats come down past their knees, and they walk a bit wide.", "from": "new"}
-{"id": "push_2_1.2.v4", "in": "push_2_1", "seq": 2, "who": "lucy", "when": "o_push_names=send & !sent:push_2=player & !at_watch", "text": "You said they could go, so I got them up early and fed them.", "from": "new"}
-{"id": "push_2_1.2.v3", "in": "push_2_1", "seq": 2, "who": "lucy", "when": "o_push_names=left & !sent:push_2=player & !at_watch", "text": "You never said yes or no to those names, so I got them up early and fed them.", "from": "new"}
+{"id": "push_2_1.2.v4", "in": "push_2_1", "seq": 2, "who": "lucy", "when": "o_push_names=send & !sent:push_2=player & !at_watch", "text": "You said they could go. I got them up early and fed them.", "from": "new"}
+{"id": "push_2_1.2.v3", "in": "push_2_1", "seq": 2, "who": "lucy", "when": "o_push_names=left & !sent:push_2=player & !at_watch", "text": "You never said yes or no to those names. I got them up early and fed them.", "from": "new"}
 {"id": "push_2_1.2.v2", "in": "push_2_1", "seq": 2, "who": "lucy", "when": "o_push_names=rub & !at_watch & !two_go", "text": "You rubbed the pencil names out, and then you sent people anyway. I'm glad somebody's going.", "from": "new"}
 {"id": "push_2_1.2", "in": "push_2_1", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_1.3.v2", "in": "push_2_1", "seq": 3, "who": "telling", "when": "sent:push_2=piers & !at_watch", "text": "Piers has tied up everybody's load, and he has one bag more on his own back than anybody else. Prudence is staying in, as he asked.", "from": "new"}
@@ -13,7 +13,7 @@
 {"id": "push_2_1.4.v3", "in": "push_2_1", "seq": 4, "who": "telling", "when": "sent:push_2=marian & marian_hard & !at_watch", "text": "Marian goes by with a clay pot slung in front of her, with a lid on it and a fire in it. She sees that you're staying behind, and she nods.", "from": "new"}
 {"id": "push_2_1.4.v2", "in": "push_2_1", "seq": 4, "who": "telling", "when": "sent:push_2=marian & !at_watch", "text": "Marian has a clay pot slung in front of her, with a lid on it and a fire in it. There's somebody from town sitting up with her clamp.", "from": "new"}
 {"id": "push_2_1.4", "in": "push_2_1", "seq": 4, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_1.5.v3", "in": "push_2_1", "seq": 5, "who": "edith", "when": "sent:push_2=edith & o_ask_edith=agree & !at_watch", "text": "I've done my one walk in two, after this. Walter's cooking until I'm back, so be kind about it.", "from": "new"}
+{"id": "push_2_1.5.v3", "in": "push_2_1", "seq": 5, "who": "edith", "when": "sent:push_2=edith & o_ask_edith=agree & !at_watch", "text": "This is my one walk in two. Walter's cooking until I'm back, so be kind about it.", "from": "new"}
 {"id": "push_2_1.5.v2", "in": "push_2_1", "seq": 5, "who": "edith", "when": "sent:push_2=edith & !at_watch", "text": "Walter's cooking until I'm back, so be kind about it.", "from": "new"}
 {"id": "push_2_1.5", "in": "push_2_1", "seq": 5, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_1.6.v3", "in": "push_2_1", "seq": 6, "who": "john", "when": "sent:push_2=john & sent:push_2=player", "text": "I'm frightened of it out there. I'm coming. I only wanted you to know before we start.", "from": "new"}
@@ -49,10 +49,10 @@
 {"id": "push_2_1.92.v3", "in": "push_2_1", "seq": 92, "who": "telling", "when": "risk_now=much", "from": "new", "silent": true, "sets": {"risk_is": "much"}, "text": ""}
 {"id": "push_2_1.92.v2", "in": "push_2_1", "seq": 92, "who": "telling", "when": "risk_now=some", "from": "new", "silent": true, "sets": {"risk_is": "some"}, "text": ""}
 {"id": "push_2_1.92", "in": "push_2_1", "seq": 92, "who": "telling", "when": "always", "from": "new", "silent": true, "sets": {"risk_is": "none"}, "text": ""}
-{"id": "push_2_2.1.v4", "in": "push_2_2", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "It's dusk when you get to the last cairn. The setters have a fire going on the side out of the wind, and they move up to make room.", "from": "new"}
+{"id": "push_2_2.1.v4", "in": "push_2_2", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "You get to the last cairn at dusk. The setters have a fire going on the side out of the wind, and they move up to make room.", "from": "new"}
 {"id": "push_2_2.1.v3", "in": "push_2_2", "seq": 1, "who": "telling", "when": "at_watch", "text": "There's word from the north gate. The second party's at the last cairn.", "from": "new"}
-{"id": "push_2_2.1.v2", "in": "push_2_2", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "It's dusk, and Anne's at the lamp board. She moves the small pegs up to the end of the row.", "from": "new"}
-{"id": "push_2_2.1", "in": "push_2_2", "seq": 1, "who": "telling", "when": "always", "text": "It's dusk. The small pegs on the lamp board have been moved up to the end of the row.", "from": "new"}
+{"id": "push_2_2.1.v2", "in": "push_2_2", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne's at the lamp board. She moves the small pegs up to the end of the row.", "from": "new"}
+{"id": "push_2_2.1", "in": "push_2_2", "seq": 1, "who": "telling", "when": "always", "text": "The small pegs on the lamp board have been moved up to the end of the row.", "from": "new"}
 {"id": "push_2_2.2.v2", "in": "push_2_2", "seq": 2, "who": "telling", "when": "sent:push_2=player & far_by=keeper", "text": "The stone keeper that had the last lamp is still sitting where it stopped. Somebody's put a blanket round it.", "from": "new"}
 {"id": "push_2_2.2", "in": "push_2_2", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_2.3.florence", "in": "push_2_2", "seq": 3, "who": "telling", "when": "sent:push_2=player & lost_is=florence", "text": "There are two lamps on the cairn, the one for the road and the one the town left. The setters fill both of them before they eat. You ask them about Florence. They've looked along the road and on the side the lamps are, and there's nothing to see.", "from": "new"}
@@ -87,10 +87,14 @@
 {"id": "push_2_2.6.v2", "in": "push_2_2", "seq": 6, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "They're sleeping beside the cairn tonight, in their coats.", "from": "new"}
 {"id": "push_2_2.6", "in": "push_2_2", "seq": 6, "who": "telling", "when": "always", "text": "They're sleeping beside the cairn tonight, in their coats.", "from": "new"}
 {"id": "push_2_2.7.v11", "in": "push_2_2", "seq": 7, "who": "john", "when": "sent:push_2=player & sent:push_2=john", "text": "I've been round the cairn twice. Nobody's walked here but us and the setters.", "from": "new"}
+{"id": "push_2_2.7.giles_light", "in": "push_2_2", "seq": 7, "who": "giles", "when": "sent:push_2=player & sent:push_2=giles & taken_is=giles & taken_way=light", "text": "At dusk I asked everybody's name. Tell me yours again.", "from": "new"}
 {"id": "push_2_2.7.v10", "in": "push_2_2", "seq": 7, "who": "giles", "when": "sent:push_2=player & sent:push_2=giles", "text": "At dusk I looked north for as long as there was light to do it. Nothing moved.", "from": "new"}
 {"id": "push_2_2.7.v9", "in": "push_2_2", "seq": 7, "who": "sybil", "when": "sent:push_2=player & sent:push_2=sybil", "text": "It's sat down hard tonight. Keep your boots inside your blanket.", "from": "new"}
+{"id": "push_2_2.7.hugh_light", "in": "push_2_2", "seq": 7, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh & taken_is=hugh & taken_way=light", "text": "Which of you do I share a blanket with? Somebody did tell me.", "from": "new"}
 {"id": "push_2_2.7.v8", "in": "push_2_2", "seq": 7, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "I keep looking up for a roof. That's no help to anybody.", "from": "new"}
+{"id": "push_2_2.7.lewis_light", "in": "push_2_2", "seq": 7, "who": "lewis", "when": "sent:push_2=player & sent:push_2=lewis & taken_is=lewis & taken_way=light", "text": "This lamp hook's good work. Who's your smith? I'd like to meet him.", "from": "new"}
 {"id": "push_2_2.7.v7", "in": "push_2_2", "seq": 7, "who": "lewis", "when": "sent:push_2=player & sent:push_2=lewis", "text": "Whoever bent this lamp hook did it with his hands. Give me a minute, and it'll hang straight.", "from": "new"}
+{"id": "push_2_2.7.vincent_light", "in": "push_2_2", "seq": 7, "who": "vincent", "when": "sent:push_2=player & sent:push_2=vincent & taken_is=vincent & taken_way=light", "text": "This scarf's got my letter sewn in it. Who'd do that for me?", "from": "new"}
 {"id": "push_2_2.7.v6", "in": "push_2_2", "seq": 7, "who": "vincent", "when": "sent:push_2=player & sent:push_2=vincent", "text": "Look how far that lamp throws tonight. There's nothing in the air to stop it.", "from": "new"}
 {"id": "push_2_2.7.v5", "in": "push_2_2", "seq": 7, "who": "oliver", "when": "sent:push_2=player & sent:push_2=oliver", "text": "I brought a bucket. It's for sitting on, so somebody sit on it.", "from": "new"}
 {"id": "push_2_2.7.v4", "in": "push_2_2", "seq": 7, "who": "edith", "when": "sent:push_2=player & sent:push_2=edith", "text": "Eat all of that. I'm not carrying it any further.", "from": "new"}
@@ -99,8 +103,8 @@
 {"id": "push_2_2.7", "in": "push_2_2", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.1.v4", "in": "push_2_3", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "You're past the last cairn, and there are no more lamps. The ground's frozen so hard that it rings when you walk on it.", "from": "new"}
 {"id": "push_2_3.1.v3", "in": "push_2_3", "seq": 1, "who": "telling", "when": "at_watch", "text": "The setter at the last cairn saw the second party's light last night. It was a long way out, and it was moving.", "from": "new"}
-{"id": "push_2_3.1.v2", "in": "push_2_3", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "It's dusk. Anne comes in from the gate and moves the small pegs out past the end of the row.", "from": "new"}
-{"id": "push_2_3.1", "in": "push_2_3", "seq": 1, "who": "telling", "when": "always", "text": "It's dusk. The small pegs on the lamp board are out past the end of the row.", "from": "new"}
+{"id": "push_2_3.1.v2", "in": "push_2_3", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne comes in from the gate at dusk and moves the small pegs out past the end of the row.", "from": "new"}
+{"id": "push_2_3.1", "in": "push_2_3", "seq": 1, "who": "telling", "when": "always", "text": "The small pegs on the lamp board are out past the end of the row.", "from": "new"}
 {"id": "push_2_3.2.v5", "in": "push_2_3", "seq": 2, "who": "telling", "when": "sent:push_2=player & boots_oiled>=1", "text": "The oiled boots still bend when you do. Everybody can smell them.", "from": "new"}
 {"id": "push_2_3.2.v4", "in": "push_2_3", "seq": 2, "who": "telling", "when": "sent:push_2=player", "text": "The new boots have gone stiff, but none of them has split.", "from": "new"}
 {"id": "push_2_3.2.v3", "in": "push_2_3", "seq": 2, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
@@ -121,25 +125,25 @@
 {"id": "push_2_3.6.v7", "in": "push_2_3", "seq": 6, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "Is anybody else warm? It's probably only me.", "from": "new"}
 {"id": "push_2_3.6.v6", "in": "push_2_3", "seq": 6, "who": "lewis", "when": "sent:push_2=player & sent:push_2=lewis", "text": "My water's gone back to being water.", "from": "new"}
 {"id": "push_2_3.6.v5", "in": "push_2_3", "seq": 6, "who": "oliver", "when": "sent:push_2=player & sent:push_2=oliver", "text": "This coat's for the cold. I don't know what it's for now.", "from": "new"}
-{"id": "push_2_3.6.v4", "in": "push_2_3", "seq": 6, "who": "edith", "when": "sent:push_2=player & sent:push_2=edith", "text": "That meat's gone soft. We'd better eat it tonight.", "from": "new"}
+{"id": "push_2_3.6.v4", "in": "push_2_3", "seq": 6, "who": "edith", "when": "sent:push_2=player & sent:push_2=edith", "text": "That meat's gone soft. I could cut it now.", "from": "new"}
 {"id": "push_2_3.6.v3", "in": "push_2_3", "seq": 6, "who": "piers", "when": "sent:push_2=player & sent:push_2=piers", "text": "I'm sweating. It isn't even a big bag.", "from": "new"}
 {"id": "push_2_3.6.v2", "in": "push_2_3", "seq": 6, "who": "marian", "when": "sent:push_2=player & sent:push_2=marian", "text": "I've carried this fire all day, and I could have left it at home.", "from": "new"}
 {"id": "push_2_3.6", "in": "push_2_3", "seq": 6, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.7.v2", "in": "push_2_3", "seq": 7, "who": "telling", "when": "sent:push_2=player & sent:push_2=marian", "text": "When you stop, Marian takes the lid off her pot and everybody holds a water bag over it. There's hardly any ice left in them.", "from": "new"}
 {"id": "push_2_3.7", "in": "push_2_3", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_3.8.v2", "in": "push_2_3", "seq": 8, "who": "telling", "when": "sent:push_2=player", "text": "There's a cliff to the north, a long way off, with goats along the edge of it. They're big, with coats down to their knees, and they stand in a row and watch you go by.", "from": "new"}
+{"id": "push_2_3.8.v2", "in": "push_2_3", "seq": 8, "who": "telling", "when": "sent:push_2=player", "text": "There's a cliff to the north, with goats along the edge of it. They're big, with coats down to their knees, and they stand and watch you go by.", "from": "new"}
 {"id": "push_2_3.8", "in": "push_2_3", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.9.v2", "in": "push_2_3", "seq": 9, "who": "telling", "when": "sent:push_2=player & sent:push_2=edith", "text": "One of them has come down to the flat. Edith goes after it with her knife and a rope, and you eat it where it fell. The bags stay shut.", "from": "new"}
 {"id": "push_2_3.9", "in": "push_2_3", "seq": 9, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.10", "in": "push_2_3", "seq": 10, "who": "telling", "when": "sent:push_2=player & sent:push_2=john & !sent:push_1=john & (sent:road_1=john | sent:road_2=john)", "text": "John feels in his coat pocket before he does anything else. There's bread in it. He breaks it up and passes it along.", "from": "new"}
 {"id": "push_2_3.10.v2", "in": "push_2_3", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "push_2_4.1.v4", "in": "push_2_4", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "It's dark, and you're at the top of the first rise. There's a red line in front of you, all along the bottom of the sky.", "from": "new"}
+{"id": "push_2_4.1.v4", "in": "push_2_4", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "You're at the top of the first rise, and it's dark. There's a red line in front of you, all along the bottom of the sky.", "from": "new"}
 {"id": "push_2_4.1.v3", "in": "push_2_4", "seq": 1, "who": "telling", "when": "at_watch", "text": "There's one line from the north gate. The setter at the last cairn has seen a light, low down on the grey and still moving.", "from": "new"}
 {"id": "push_2_4.1.v2", "in": "push_2_4", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne has kept her coat on. She's standing at the lamp board with her hand on the small pegs.", "from": "new"}
 {"id": "push_2_4.1", "in": "push_2_4", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's standing at the lamp board, looking at the small pegs.", "from": "new"}
 {"id": "push_2_4.2.v4", "in": "push_2_4", "seq": 2, "who": "telling", "when": "sent:push_2=player", "text": "Nobody says anything. You wait for it to go out, and it doesn't.", "from": "new"}
 {"id": "push_2_4.2.v3", "in": "push_2_4", "seq": 2, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_4.2.v2", "in": "push_2_4", "seq": 2, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "He's seen a light. It was low down on the grey, and it was still moving.", "from": "new"}
+{"id": "push_2_4.2.v2", "in": "push_2_4", "seq": 2, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "He's seen a light, the setter up there. It was low down on the grey, and it was still moving.", "from": "new"}
 {"id": "push_2_4.2", "in": "push_2_4", "seq": 2, "who": "lucy", "when": "always", "text": "He's seen a light, the setter up there. It was low down on the grey, and it was still moving.", "from": "new"}
 {"id": "push_2_4.3.v2", "in": "push_2_4", "seq": 3, "who": "telling", "when": "sent:push_2=player & sent:push_2=john", "text": "John sits down on his pack, facing it.", "from": "new"}
 {"id": "push_2_4.3", "in": "push_2_4", "seq": 3, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
@@ -173,15 +177,15 @@
 {"id": "push_2_4.16", "in": "push_2_4", "seq": 16, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_4.17.v2", "in": "push_2_4", "seq": 17, "who": "telling", "when": "sent:push_2=player", "text": "You go back up to the top. It's still red, and nobody puts the lamp out.", "from": "new"}
 {"id": "push_2_4.17", "in": "push_2_4", "seq": 17, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_5.1.v9", "in": "push_2_5", "seq": 1, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "You've come down off the rise and across to the foot of the scarps. It's warm enough here to carry your coat.", "from": "new"}
+{"id": "push_2_5.1.v9", "in": "push_2_5", "seq": 1, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "You've come down off the rise and across to the foot of the cliff. It's warm enough here to carry your coat.", "from": "new"}
 {"id": "push_2_5.1.v8", "in": "push_2_5", "seq": 1, "who": "telling", "when": "sent:push_2=player & push_reach=rise & turn_at=one", "text": "In the morning everybody says how many nights they've got left. One of you has one, so you turn round.", "from": "new"}
-{"id": "push_2_5.1.v7", "in": "push_2_5", "seq": 1, "who": "telling", "when": "sent:push_2=player & push_reach=rise", "text": "In the morning nobody can say when you were meant to turn round. Then somebody picks a pack up and starts south, and nobody argues.", "from": "new"}
+{"id": "push_2_5.1.v7", "in": "push_2_5", "seq": 1, "who": "telling", "when": "sent:push_2=player & push_reach=rise", "text": "In the morning nobody can say when you were meant to turn round. Then somebody picks a pack up and starts south.", "from": "new"}
 {"id": "push_2_5.1.v6", "in": "push_2_5", "seq": 1, "who": "telling", "when": "at_watch & push_reach=foot", "text": "There's word from the north gate. The walkers' light went on over the rise, and the setter lost it.", "from": "new"}
 {"id": "push_2_5.1.v5", "in": "push_2_5", "seq": 1, "who": "telling", "when": "at_watch", "text": "There's word from the north gate. The setter at the last cairn has their light again, and it's coming this way.", "from": "new"}
-{"id": "push_2_5.1.v4", "in": "push_2_5", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne & push_reach=foot", "text": "It's dusk. Anne's looking at the board, and she hasn't moved anything on it.", "from": "new"}
-{"id": "push_2_5.1.v3", "in": "push_2_5", "seq": 1, "who": "telling", "when": "push_reach=foot", "text": "It's dusk, and nobody has moved the small pegs.", "from": "new"}
-{"id": "push_2_5.1.v2", "in": "push_2_5", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "It's dusk. Anne's bringing the small pegs back to the end of the row, one at a time.", "from": "new"}
-{"id": "push_2_5.1", "in": "push_2_5", "seq": 1, "who": "telling", "when": "always", "text": "It's dusk. The small pegs are back at the end of the row.", "from": "new"}
+{"id": "push_2_5.1.v4", "in": "push_2_5", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne & push_reach=foot", "text": "Anne's looking at the board, and she hasn't moved anything on it.", "from": "new"}
+{"id": "push_2_5.1.v3", "in": "push_2_5", "seq": 1, "who": "telling", "when": "push_reach=foot", "text": "Nobody has moved the small pegs.", "from": "new"}
+{"id": "push_2_5.1.v2", "in": "push_2_5", "seq": 1, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne's bringing the small pegs back to the end of the row, one at a time.", "from": "new"}
+{"id": "push_2_5.1", "in": "push_2_5", "seq": 1, "who": "telling", "when": "always", "text": "The small pegs are back at the end of the row.", "from": "new"}
 {"id": "push_2_5.2.v7", "in": "push_2_5", "seq": 2, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "There are hoofprints all along the bottom, going to and fro. Then they go up.", "from": "new"}
 {"id": "push_2_5.2.v6", "in": "push_2_5", "seq": 2, "who": "telling", "when": "sent:push_2=player & push_reach=rise", "text": "You go by the horse again, and the birds and the hare. Then you put your coat back on.", "from": "new"}
 {"id": "push_2_5.2.v5", "in": "push_2_5", "seq": 2, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
@@ -201,7 +205,7 @@
 {"id": "push_2_5.6.v4", "in": "push_2_5", "seq": 6, "who": "telling", "when": "sent:push_2=player & push_reach=foot & turn_at=last", "text": "You open the last night's food. That's when you said you'd turn round, so in the morning you do.", "from": "new"}
 {"id": "push_2_5.6.v3b", "in": "push_2_5", "seq": 6, "who": "telling", "when": "sent:push_2=player & push_reach=foot & turn_at=one & low_night>=4", "text": "You've each got two nights left, and it's two nights back to the cairn, so in the morning you turn round.", "from": "new"}
 {"id": "push_2_5.6.v3", "in": "push_2_5", "seq": 6, "who": "telling", "when": "sent:push_2=player & push_reach=foot & turn_at=one", "text": "One of you is down to one night, so in the morning you turn round.", "from": "new"}
-{"id": "push_2_5.6.v2", "in": "push_2_5", "seq": 6, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "Nobody ever said when to turn round. In the morning somebody starts south, and nobody argues.", "from": "new"}
+{"id": "push_2_5.6.v2", "in": "push_2_5", "seq": 6, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "Nobody ever said when to turn round. In the morning somebody starts south, and you all go.", "from": "new"}
 {"id": "push_2_5.6", "in": "push_2_5", "seq": 6, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_5.7.v2", "in": "push_2_5", "seq": 7, "who": "telling", "when": "sent:push_2=player & push_reach=foot", "text": "It gets colder all the way back. By noon you've got everything on that you brought.", "from": "new"}
 {"id": "push_2_5.7", "in": "push_2_5", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
@@ -210,30 +214,30 @@
 {"id": "no_light.2.v2", "in": "no_light", "seq": 2, "who": "telling", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "Anne's sitting under the lamp board with a lamp to trim. The small pegs are out past the end of the row.", "from": "new"}
 {"id": "no_light.2", "in": "no_light", "seq": 2, "who": "telling", "when": "always", "text": "Somebody has stood a lamp under the board, and the small pegs are out past the end of the row.", "from": "new"}
 {"id": "no_light.3", "in": "no_light", "seq": 3, "who": "lucy", "when": "always", "text": "Somebody has to keep a pot warm, so there's something hot when they come in.", "from": "path"}
-{"id": "no_light.4.v3", "in": "no_light", "seq": 4, "who": "telling", "when": "sent:push_2=john & elizabeth_is=town", "text": "Elizabeth's sitting up for John, darning a sock. It isn't one of his.", "from": "new"}
+{"id": "no_light.4.v3", "in": "no_light", "seq": 4, "who": "telling", "when": "sent:push_2=john & elizabeth_is=town", "text": "Elizabeth's sitting up for John, darning a sock.", "from": "new"}
 {"id": "no_light.4.v2", "in": "no_light", "seq": 4, "who": "telling", "when": "sent:push_2=john & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for John. Anne moves that peg nearer to her own hand.", "from": "new"}
 {"id": "no_light.4", "in": "no_light", "seq": 4, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.5.v3", "in": "no_light", "seq": 5, "who": "telling", "when": "sent:push_2=sybil & ralph_is=town", "text": "Ralph's sitting up for Sybil, with a boot that wants a patch.", "from": "new"}
-{"id": "no_light.5.v2", "in": "no_light", "seq": 5, "who": "telling", "when": "sent:push_2=sybil & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Sybil. Anne moves that peg nearer to her own hand.", "from": "new"}
+{"id": "no_light.5.v2", "in": "no_light", "seq": 5, "who": "telling", "when": "sent:push_2=sybil & !at_watch & anne_is=town & frost_down!=anne", "text": "Sybil has nobody at home to sit up for her. Somebody from the next bed does it.", "from": "new"}
 {"id": "no_light.5", "in": "no_light", "seq": 5, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.6.v3", "in": "no_light", "seq": 6, "who": "telling", "when": "sent:push_2=lewis & martin_is=town", "text": "Martin's sitting up for Lewis. He's got a box of bent nails, and he's straightening them.", "from": "new"}
 {"id": "no_light.6.v2", "in": "no_light", "seq": 6, "who": "telling", "when": "sent:push_2=lewis & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Lewis. Anne moves that peg nearer to her own hand.", "from": "new"}
 {"id": "no_light.6", "in": "no_light", "seq": 6, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "no_light.7.v3", "in": "no_light", "seq": 7, "who": "telling", "when": "sent:push_2=giles & constance_is=town", "text": "Constance is sitting up for Giles with her tallies. She's added up the same page three times.", "from": "new"}
-{"id": "no_light.7.v2", "in": "no_light", "seq": 7, "who": "telling", "when": "sent:push_2=giles & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Giles. Anne moves that peg nearer to her own hand.", "from": "new"}
+{"id": "no_light.7.v3", "in": "no_light", "seq": 7, "who": "telling", "when": "sent:push_2=giles & constance_is=town", "text": "Constance is sitting up for Giles with her tallies.", "from": "new"}
+{"id": "no_light.7.v2", "in": "no_light", "seq": 7, "who": "telling", "when": "sent:push_2=giles & !at_watch & anne_is=town & frost_down!=anne", "text": "Giles has nobody at home to sit up for him. Somebody from the next bed does it.", "from": "new"}
 {"id": "no_light.7", "in": "no_light", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.8.v3", "in": "no_light", "seq": 8, "who": "telling", "when": "sent:push_2=hugh & pair_at", "text": "Isabella's sitting up for Hugh, putting a new edge on a hood.", "from": "new"}
 {"id": "no_light.8.v2", "in": "no_light", "seq": 8, "who": "telling", "when": "sent:push_2=hugh & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Hugh. Anne moves that peg nearer to her own hand.", "from": "new"}
 {"id": "no_light.8", "in": "no_light", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.9.v4", "in": "no_light", "seq": 9, "who": "telling", "when": "sent:push_2=vincent & florence_is=town", "text": "Florence is sitting up for Vincent with a lamp frame and a rag. The frame was clean before she started.", "from": "new"}
 {"id": "no_light.9.v3", "in": "no_light", "seq": 9, "who": "telling", "when": "sent:push_2=vincent & winifred_is=town", "text": "Winifred's sitting up for Vincent, with one of Kate's stockings to mend.", "from": "new"}
-{"id": "no_light.9.v2", "in": "no_light", "seq": 9, "who": "telling", "when": "sent:push_2=vincent & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Vincent. Anne moves that peg nearer to her own hand.", "from": "new"}
+{"id": "no_light.9.v2", "in": "no_light", "seq": 9, "who": "telling", "when": "sent:push_2=vincent & !at_watch & anne_is=town & frost_down!=anne", "text": "Vincent has nobody at home to sit up for him. Somebody from the next bed does it.", "from": "new"}
 {"id": "no_light.9", "in": "no_light", "seq": 9, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.10.v3", "in": "no_light", "seq": 10, "who": "telling", "when": "sent:push_2=piers & prudence_is=town", "text": "Prudence is sitting up for Piers, sewing the back of a book on.", "from": "new"}
 {"id": "no_light.10.v2", "in": "no_light", "seq": 10, "who": "telling", "when": "sent:push_2=piers & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Piers. Anne moves that peg nearer to her own hand.", "from": "new"}
 {"id": "no_light.10", "in": "no_light", "seq": 10, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.11.v3", "in": "no_light", "seq": 11, "who": "telling", "when": "sent:push_2=edith & walter_is=town", "text": "Walter's sitting up for Edith. He's scrubbing the pan he cooked supper in.", "from": "new"}
-{"id": "no_light.11.v2", "in": "no_light", "seq": 11, "who": "telling", "when": "sent:push_2=edith & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Edith. Anne moves that peg nearer to her own hand.", "from": "new"}
+{"id": "no_light.11.v2", "in": "no_light", "seq": 11, "who": "telling", "when": "sent:push_2=edith & !at_watch & anne_is=town & frost_down!=anne", "text": "Edith has nobody at home to sit up for her. Somebody from the next bed does it.", "from": "new"}
 {"id": "no_light.11", "in": "no_light", "seq": 11, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.12.v5", "in": "no_light", "seq": 12, "who": "telling", "when": "sent:push_2=marian & nicholas_over & (nicholas_is=town | nicholas_is=post)", "text": "Nicholas is over at the gatehouse tonight, and he's said that he'll sit up for Marian there.", "from": "new"}
 {"id": "no_light.12.v4", "in": "no_light", "seq": 12, "who": "telling", "when": "sent:push_2=marian & nicholas_is=post", "text": "Nicholas is up at the post, sitting by Marian's clamp until she's home.", "from": "new"}
@@ -246,7 +250,7 @@
 {"id": "no_light.14", "in": "no_light", "seq": 14, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.15", "in": "no_light", "seq": 15, "who": "lucy", "when": "always", "text": "You can do the wood, if you're staying up.", "from": "new"}
 {"id": "no_light.16", "in": "no_light", "seq": 16, "who": "telling", "when": "always", "text": "It's getting light when the word comes in from the gate. The setter can see them, and they're walking.", "from": "new"}
-{"id": "B46.1.v5b", "in": "B46", "seq": 1, "who": "telling", "when": "sent:push_2=player & fell_past & !party:push_2>=3", "text": "You wake up at home, on the warm stone. You're the second one in.", "from": "new", "sets": {"on_push": false, "player_is": "town"}}
+{"id": "B46.1.v5b", "in": "B46", "seq": 1, "who": "telling", "when": "sent:push_2=player & fell_past & !party:push_2>=3", "text": "You wake up at home, on the warm stone. The other one got in before you, and still has a coat on.", "from": "new", "sets": {"on_push": false, "player_is": "town"}}
 {"id": "B46.1.v5", "in": "B46", "seq": 1, "who": "telling", "when": "sent:push_2=player & fell_past", "text": "You wake up at home, on the warm stone. The others have got in before you, and they've still got their coats on.", "from": "new", "sets": {"on_push": false, "player_is": "town"}}
 {"id": "B46.1.player", "in": "B46", "seq": 1, "who": "telling", "when": "sent:push_2=player", "text": "You come in by the north gate at dusk with your hoods up. There are people standing on both sides of it, holding lamps.", "from": "new", "sets": {"on_push": false, "player_is": "town"}}
 {"id": "B46.1.v3", "in": "B46", "seq": 1, "who": "telling", "when": "at_watch", "text": "A cart has come over with the news. The second party got home at dusk, with nobody missing.", "from": "new"}
@@ -333,16 +337,16 @@
 {"id": "B46.7.v14", "in": "B46", "seq": 7, "who": "telling", "when": "at_watch", "text": "They saw a red line along the bottom of the sky, to the north. It was there all night, and it got warmer the further they walked.", "from": "new"}
 {"id": "B46.7.v13", "in": "B46", "seq": 7, "who": "denis", "when": "two_go & sent:push_2=denis", "text": "It was red, and it was low down, and it didn't go out.", "from": "new"}
 {"id": "B46.7.v12", "in": "B46", "seq": 7, "who": "oliver", "when": "two_go & sent:push_2=oliver", "text": "It was red, and it was low down, and it didn't go out.", "from": "new"}
-{"id": "B46.7.v11", "in": "B46", "seq": 7, "who": "oliver", "when": "sent:push_2=oliver", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v10", "in": "B46", "seq": 7, "who": "john", "when": "sent:push_2=john", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v9", "in": "B46", "seq": 7, "who": "vincent", "when": "sent:push_2=vincent", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v8", "in": "B46", "seq": 7, "who": "hugh", "when": "sent:push_2=hugh", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v7", "in": "B46", "seq": 7, "who": "lewis", "when": "sent:push_2=lewis", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v6", "in": "B46", "seq": 7, "who": "giles", "when": "sent:push_2=giles", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v5", "in": "B46", "seq": 7, "who": "sybil", "when": "sent:push_2=sybil", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v4", "in": "B46", "seq": 7, "who": "edith", "when": "sent:push_2=edith", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v3", "in": "B46", "seq": 7, "who": "piers", "when": "sent:push_2=piers", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
-{"id": "B46.7.v2", "in": "B46", "seq": 7, "who": "marian", "when": "sent:push_2=marian", "text": "It was red. The whole bottom of the sky was red, all night.", "from": "new"}
+{"id": "B46.7.v11", "in": "B46", "seq": 7, "who": "oliver", "when": "sent:push_2=oliver", "text": "I'd got my head down on the slope, and I trod on somebody's heel. The whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v10", "in": "B46", "seq": 7, "who": "john", "when": "sent:push_2=john", "text": "I was looking for the way down, and the whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v9", "in": "B46", "seq": 7, "who": "vincent", "when": "sent:push_2=vincent", "text": "I saw it in the lamp glass before I saw it. The whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v8", "in": "B46", "seq": 7, "who": "hugh", "when": "sent:push_2=hugh", "text": "I'd been looking at the rocks. When I looked up, the whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v7", "in": "B46", "seq": 7, "who": "lewis", "when": "sent:push_2=lewis", "text": "It was a dull red, the whole bottom of the sky, and it was the same red all night.", "from": "new"}
+{"id": "B46.7.v6", "in": "B46", "seq": 7, "who": "giles", "when": "sent:push_2=giles", "text": "It was an hour after dark. The whole bottom of the sky was red, and at first light it still was.", "from": "new"}
+{"id": "B46.7.v5", "in": "B46", "seq": 7, "who": "sybil", "when": "sent:push_2=sybil", "text": "There was no frost on the rise. I looked up from that, and the whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v4", "in": "B46", "seq": 7, "who": "edith", "when": "sent:push_2=edith", "text": "My hands were red, and I thought I'd cut myself. The whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v3", "in": "B46", "seq": 7, "who": "piers", "when": "sent:push_2=piers", "text": "I was tying up a bag, and the string was red. So was the whole bottom of the sky.", "from": "new"}
+{"id": "B46.7.v2", "in": "B46", "seq": 7, "who": "marian", "when": "sent:push_2=marian", "text": "I looked down to see if my fire had got out of the pot. The whole bottom of the sky was red.", "from": "new"}
 {"id": "B46.7", "in": "B46", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "B46.8.v13", "in": "B46", "seq": 8, "who": "telling", "when": "two_go | at_watch", "silent": true, "from": "new", "text": ""}
 {"id": "B46.8.v12", "in": "B46", "seq": 8, "who": "telling", "when": "sent:push_2=player", "text": "You say that it was more of a line.", "from": "new"}
@@ -363,16 +367,16 @@
 {"id": "B46.10.v14", "in": "B46", "seq": 10, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
 {"id": "B46.10.v13", "in": "B46", "seq": 10, "who": "oliver", "when": "two_go & sent:push_2=oliver", "text": "It was wider than the yard.", "from": "new"}
 {"id": "B46.10.v12", "in": "B46", "seq": 10, "who": "denis", "when": "sent:push_2=denis", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v11", "in": "B46", "seq": 10, "who": "oliver", "when": "sent:push_2=oliver", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v10", "in": "B46", "seq": 10, "who": "john", "when": "sent:push_2=john", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v9", "in": "B46", "seq": 10, "who": "vincent", "when": "sent:push_2=vincent", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v8", "in": "B46", "seq": 10, "who": "hugh", "when": "sent:push_2=hugh", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v7", "in": "B46", "seq": 10, "who": "lewis", "when": "sent:push_2=lewis", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v6", "in": "B46", "seq": 10, "who": "giles", "when": "sent:push_2=giles", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v5", "in": "B46", "seq": 10, "who": "sybil", "when": "sent:push_2=sybil", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v4", "in": "B46", "seq": 10, "who": "edith", "when": "sent:push_2=edith", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v3", "in": "B46", "seq": 10, "who": "piers", "when": "sent:push_2=piers", "text": "It was a lot wider than a lamp.", "from": "new"}
-{"id": "B46.10.v2", "in": "B46", "seq": 10, "who": "marian", "when": "sent:push_2=marian", "text": "It was a lot wider than a lamp.", "from": "new"}
+{"id": "B46.10.v11", "in": "B46", "seq": 10, "who": "oliver", "when": "sent:push_2=oliver", "text": "It was a lot wider than a lamp. I took my mitts off and put them in my pack.", "from": "new"}
+{"id": "B46.10.v10", "in": "B46", "seq": 10, "who": "john", "when": "sent:push_2=john", "text": "No. I sat down on my pack to wait for it to go out, and it was still there when it got light.", "from": "new"}
+{"id": "B46.10.v9", "in": "B46", "seq": 10, "who": "vincent", "when": "sent:push_2=vincent", "text": "I thought it might be the glass. I took it off our lamp and wiped it, and it was still there.", "from": "new"}
+{"id": "B46.10.v8", "in": "B46", "seq": 10, "who": "hugh", "when": "sent:push_2=hugh", "text": "Too wide for one. I put my hand up to shade my eyes, and it came out on both sides.", "from": "new"}
+{"id": "B46.10.v7", "in": "B46", "seq": 10, "who": "lewis", "when": "sent:push_2=lewis", "text": "No lamp's that wide. I held my hands out to it. I do that at the forge.", "from": "new"}
+{"id": "B46.10.v6", "in": "B46", "seq": 10, "who": "giles", "when": "sent:push_2=giles", "text": "No. I stood in front and watched it until it got light. It came no nearer.", "from": "new"}
+{"id": "B46.10.v5", "in": "B46", "seq": 10, "who": "sybil", "when": "sent:push_2=sybil", "text": "No. I wet a finger, to feel where the cold was coming from. It wasn't coming from there.", "from": "new"}
+{"id": "B46.10.v4", "in": "B46", "seq": 10, "who": "edith", "when": "sent:push_2=edith", "text": "No. I had my knife half out, and there was nothing there to use it on.", "from": "new"}
+{"id": "B46.10.v3", "in": "B46", "seq": 10, "who": "piers", "when": "sent:push_2=piers", "text": "I don't know of one that wide. I'd only just put the bag down, and I picked it up again.", "from": "new"}
+{"id": "B46.10.v2", "in": "B46", "seq": 10, "who": "marian", "when": "sent:push_2=marian", "text": "It went from one side to the other. I put the lid on my pot and held it shut.", "from": "new"}
 {"id": "B46.10", "in": "B46", "seq": 10, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "B46.11.v15", "in": "B46", "seq": 11, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
 {"id": "B46.11.v14", "in": "B46", "seq": 11, "who": "constance", "when": "two_go & sent:push_2=constance", "text": "It was warm. I had my hood down on the fourth day, and I didn't put it up again until the sixth.", "from": "new"}
