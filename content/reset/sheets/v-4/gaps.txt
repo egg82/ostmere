@@ -222,20 +222,35 @@ past the last cairn, or fallen, from 5 to 10 | 4 | 11 | 12 | 15 | 16
 
 GAPS
 18. The path calls three of the cairns the first, the fourth and the last, and names two by their shape. Proposed: a shape for each: low, leaning, split, tall, capped. The three new shapes are nobody's.
+   Ruled (design session 46): yes.
 19. Who breaks or unpicks: in the city only the player could. The path has three people and names none. Proposed: any two or three walkers, the player among them or not, so the case can be finished with the player away or fallen.
+   Ruled (design session 46): yes.
 20. The search has no odds in the math, and no hurt in the path. Proposed: nobody is hurt on the case's walks. The board never sends a party past its coldest walker's nights; a second walk is the price (r_case_again).
+   Ruled (design session 46): yes. Nights and people are the price of the case, and nobody is hurt on its walks.
 21. Two nights for a search, against the settled one for breaking. Proposed: yes. The first time they have to find it, take it down and build it up again.
+   Ruled (design session 46): yes.
 22. A search that would come home on a day that is kept for the first part's scenes, or with the first trip, waits a visit, all five cairns alike, so it says nothing about which is right.
+   Ruled (design session 46): yes.
 23. A card rolls once, so it can't roll a night's fight. Proposed: the real game sets house_hurt, as v-3's guard_hurt, and nobody is hurt while the game is closed.
+   Ruled (design session 46): yes.
 24. Somebody hurt with bright really chosen: the path dims only for left. Proposed: it stays bright, and the scene says it can be changed.
+   Ruled (design session 46): yes: what the player chose stays. Only a light nobody chose is turned down for them.
 25. The path has no number for the drain mark, the oil a dim lamp saves, the cinders, the cracks or the shorter light. Proposed: the ones in rates marked worked out by nobody.
+   Ruled (design session 46): yes, as starting sizes.
 26. iv-7 says a bound lamp can't be dimmed. v-3 has the last lamp burning three lamp-nights a night on every road. Proposed: it isn't bound, so it can be dimmed.
+   Ruled (design session 46): yes.
 27. Who says the words with the bedesman away. Proposed: Catherine, who kneels with them (debt 305).
+   Ruled (design session 46): yes.
 28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so.
+   Ruled (design session 46): yes, and the card says it before it's done.
 29. Leaving isn't offered once an unpick has begun, only break. Proposed: yes.
+   Ruled (design session 46): yes.
 30. iv-6's last case is over before the heron's shelf can be read, so it can't use up seal_known. Proposed: it's used up here, by the first book.
+   Ruled (design session 46): yes.
 31. Kate has no state that says she is away or dead. Proposed: no version for it.
+   Ruled (design session 46): yes. Kate is always there, so B49 needs no version for it either.
 FORMAT: work_hh is one number, so the free book is a rate (r_book_free) and a line. The smallest change: work_hh as a list of {"when", "work_hh"}, read as inputs are.
+   Ruled (design session 46): the format stays as it is. The rate and the line say it.
 
 OLDER RECORDS that the second part makes untrue (not edited)
 iv-6: r_shelf_heron holds for ever: read it with !case_first. Its three presses can still be open where the oldest's case was dropped, and Kate reads one book at a time across both.
