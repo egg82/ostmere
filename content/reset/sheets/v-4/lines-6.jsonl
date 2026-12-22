@@ -6,8 +6,8 @@
 {"id": "B49.2.v2", "in": "B49", "seq": 2, "who": "telling", "when": "always", "text": "She's kept a place for you on the bench. The sheet with the wax on it is by her elbow. She's borrowed your journal again, and it's open at the front.", "from": "new"}
 {"id": "B49.3", "in": "B49", "seq": 3, "who": "bridget", "when": "last_home=dry & sits_by=bridget", "text": "That end goes under the other. Push it back through, and it'll come.", "from": "new"}
 {"id": "B49.3.v2", "in": "B49", "seq": 3, "who": "lucy", "when": "last_home=dry", "text": "Give me that end. I'll hold it still, and you pull the other one.", "from": "new"}
-{"id": "B49.3.v3", "in": "B49", "seq": 3, "who": "bridget", "when": "sits_by=bridget", "text": "That corner's dry. The one by you isn't, quite.", "from": "new"}
-{"id": "B49.3.v4", "in": "B49", "seq": 3, "who": "lucy", "when": "always", "text": "That corner's dry. Leave the one by you till last.", "from": "new"}
+{"id": "B49.3.v3", "in": "B49", "seq": 3, "who": "bridget", "when": "sits_by=bridget", "text": "That last one's dry all the way through. I've had my hand on it.", "from": "new"}
+{"id": "B49.3.v4", "in": "B49", "seq": 3, "who": "lucy", "when": "always", "text": "That last one's dry all the way through. Nobody's to put a bowl down near it.", "from": "new"}
 {"id": "B49.4", "in": "B49", "seq": 4, "who": "telling", "when": "last_home=dry & sits_by=bridget", "text": "The cord comes away in one piece, and Bridget winds it round her hand. Kate folds the oilcloth back, one side and then the other. There are three sheets of paper inside.", "from": "new"}
 {"id": "B49.4.v2", "in": "B49", "seq": 4, "who": "telling", "when": "last_home=dry", "text": "The cord comes away in one piece, and Lucy winds it round her hand. Kate folds the oilcloth back, one side and then the other. There are three sheets of paper inside.", "from": "new"}
 {"id": "B49.4.v3", "in": "B49", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -30,8 +30,8 @@
 {"id": "B49.11.v3", "in": "B49", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B49.12", "in": "B49", "seq": 12, "who": "kate", "when": "last_home=dry", "text": "It fits. It fits all the way down to the bottom, look!", "from": "new"}
 {"id": "B49.12.v2", "in": "B49", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "B49.13", "in": "B49", "seq": 13, "who": "telling", "when": "last_home=dry", "text": "The last sheet has been folded in four. Kate opens it out under the lamp and puts a spoon on each corner.", "from": "new"}
-{"id": "B49.13.v2", "in": "B49", "seq": 13, "who": "telling", "when": "always", "text": "The last sheet has been folded in four. Kate slides the handle of a spoon into the fold and opens it out, a corner at a time.", "from": "new"}
+{"id": "B49.13", "in": "B49", "seq": 13, "who": "telling", "when": "last_home=dry", "text": "The last sheet's folded in four. Kate opens it out under the lamp and puts a spoon on each corner.", "from": "new"}
+{"id": "B49.13.v2", "in": "B49", "seq": 13, "who": "telling", "when": "always", "text": "It's folded in four. Kate slides the handle of a spoon into the fold and opens it out, a corner at a time.", "from": "new"}
 {"id": "B49.14", "in": "B49", "seq": 14, "who": "telling", "when": "always", "text": "It's a drawing, in ink. There's a circle, with small circles all round it. Each of the small ones has a tick beside it in pencil, and the ticks have been crossed through. The first has a short stroke through it, by itself. One long stroke goes through the rest.", "from": "new"}
 {"id": "B49.15", "in": "B49", "seq": 15, "who": "telling", "when": "always", "text": "This sheet's torn down one side as well. Kate lays it against the second strip in your journal, and it fits.", "from": "new"}
 {"id": "B49.16", "in": "B49", "seq": 16, "who": "bridget", "when": "sits_by=bridget", "text": "Do you want the lamp nearer?", "from": "new"}
@@ -42,7 +42,7 @@
 {"id": "B49.19.v2", "in": "B49", "seq": 19, "who": "kate", "when": "always", "text": "Shall I read the names? I'd have to break the wax, and I can't put it back, so once they're read they're read. It's three days of copying, and I wouldn't get to anything else while I did it. If it stays shut, nobody will ever know who they were.", "from": "new"}
 {"id": "B49.20", "in": "B49", "seq": 20, "who": "telling", "when": "sits_by=bridget", "text": "Bridget moves the lamp over beside it.", "from": "new"}
 {"id": "B49.20.v2", "in": "B49", "seq": 20, "who": "telling", "when": "always", "text": "Lucy moves the lamp over beside it.", "from": "new"}
-{"id": "wax_sheet.1", "in": "wax_sheet", "seq": 1, "who": "telling", "when": "pages_at=hall", "text": "The hall door's shut. When you put your hand to it, it opens by the width of a hand, and Toby looks out at you. He's whispering.", "from": "new"}
+{"id": "wax_sheet.1", "in": "wax_sheet", "seq": 1, "who": "telling", "when": "pages_at=hall", "text": "The hall door's shut. When you try it, it opens by the width of a hand, and Toby looks out at you. He's whispering.", "from": "new"}
 {"id": "wax_sheet.1.v2", "in": "wax_sheet", "seq": 1, "who": "telling", "when": "always", "text": "There's a blanket hung across the doorway where Kate's readers work. It moves aside by the width of a hand, and Toby looks out at you. He's whispering.", "from": "new"}
 {"id": "wax_sheet.2", "in": "wax_sheet", "seq": 2, "who": "toby", "when": "pages_at=hall & martin_is=town & !no_meal", "text": "You have to knock, and then you count to five, and then I open it this much. Martin isn't allowed in with the big pot. He has to pass it through in bowls.", "from": "path"}
 {"id": "wax_sheet.2.v2", "in": "wax_sheet", "seq": 2, "who": "toby", "when": "pages_at=hall & !no_meal", "text": "You have to knock, and then you count to five, and then I open it this much. Nobody's allowed in with the big pot. They have to pass it through in bowls.", "from": "new"}

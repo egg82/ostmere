@@ -404,6 +404,17 @@ GAPS
 50. The search's wait for a kept day (gap 22) has no words of its own on the five cards. Proposed: leave it to the card's own "The next stage can't start yet", which is the same on all five.
    Ruled (design session 49): yes.
 
+A2C, the pages
+
+51. The path has three sheets and never says what is on the torn one. Written: nothing, on either side.
+   Proposed: yes. The names are under the wax and the drawing is on the third, so nothing is lost by it.
+52. The path has stubs, and no number. Written: two, one for the empty sheet and one for the drawing, which is torn down the same side. The sheet of names isn't said to be torn.
+   Proposed: yes. V-5 may count on the drawing and the empty sheet being in the front of the player's journal.
+53. Kate can't know that the sheet under wax is names before it's open. Written: she feels short lines of ink through the back of it, and thinks so.
+   Proposed: yes. The card says that she thinks it, and only opening it makes it certain.
+54. With no hall there is no door to knock on. Written: a blanket across the doorway, and Toby has people say 'knock'.
+   Proposed: yes.
+
 OLDER RECORDS that the third part makes untrue (not edited)
 v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.
 V-1's beat and V-3's state that were both called crew_lit are road_filled and crew_relit now.
