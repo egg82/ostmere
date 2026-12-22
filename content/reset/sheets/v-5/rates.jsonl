@@ -55,8 +55,8 @@
 {"id": "r_carry_sat", "when": "keepers_help=sat", "what": "dark lamps more on the far cold road, past the stone keepers sitting there", "amount": 1, "source": "CL17"}
 {"id": "r_carry_home", "when": "keepers_help=home", "what": "dark lamps more on the near cold road, or the far road's first, with the stone keepers in front", "amount": 1, "source": "CL17"}
 {"id": "r_lens_dims", "when": "lens_whole", "what": "lamps on the cold road that only dim, that the night would have put out", "amount": 1, "source": "path V-5, new-5-who-stands, the lens office"}
-{"id": "r_oil_one", "when": "oil_lamps=1", "what": "lamps on the cold road that burn the chandler's oil that night", "amount": 1, "source": "path V-5, new-5-who-stands, the chandlery"}
-{"id": "r_oil_two", "when": "oil_lamps=2", "what": "lamps on the cold road that burn the chandler's oil that night", "amount": 2, "source": "path V-5, new-5-who-stands, the chandlery"}
+{"id": "r_oil_one", "when": "jar_lamps=1", "what": "lamps on the cold road that burn the chandler's oil that night", "amount": 1, "source": "path V-5, new-5-who-stands, the chandlery"}
+{"id": "r_oil_two", "when": "jar_lamps=2", "what": "lamps on the cold road that burn the chandler's oil that night", "amount": 2, "source": "path V-5, new-5-who-stands, the chandlery"}
 {"id": "r_cans", "when": "cans_full", "what": "dark lamps past the safe ones that carry no odds, for each road's carrier", "amount": 1, "source": "path V-5, new-5-who-stands: the first cold dusk counts against nobody. As a lamp: proposed by the fourth structure writer, worked out by nobody"}
 {"id": "r_odds", "when": "anybody_up", "what": "in a hundred, the odds of a hurt for each dark lamp past the safe ones", "amount": 10, "source": "math/echo-sizes.jsonl, the rows on who stands where: ten in a hundred each, seven days laid up"}
 {"id": "r_odds_swap", "when": "stay_way=go", "what": "in a hundred, the same odds for the walker whose place the player took, on the far cold road", "amount": 5, "source": "path V-5, new-5-who-stands, a step better. Half: proposed by the fourth structure writer, worked out by nobody"}
