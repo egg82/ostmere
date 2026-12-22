@@ -164,23 +164,41 @@ Never said, on any row: whose page it is, in front of the hall; what it says; th
 
 GAPS, second half
 16. "When anyone is down to one night" turns a party with three or four nights at the foot of the scarps, with nobody hurt. The path has that answer always turn at the first rise. Proposed: yes, or good coats buy nothing and the card's words aren't true. It touches B46, the evening with no light and V-2's first crossing.
+   Ruled (design session 42): yes. The card says so in plain words before they go: how far that answer takes this party.
 17. A hurt on the last night: five in ten with two nights, two in ten with three or four. The path gives no number. Proposed: yes, as starting sizes.
+   Ruled (design session 42): yes, as starting sizes.
 18. The sizes of a step: half a night, with pelts at seven, oilcloth and stones at six, and the dark road at two. The path gives the steps and not the starting figures. Proposed: yes.
+   Ruled (design session 42): yes, as starting sizes.
 19. Spirit on the road is two bowls a lamp a night (path), and iii-8's r_spirit_bowls is six bowls a lamp-night. Proposed: a road spirit lamp is small and burns a third of a measure, and its card says so.
+   Ruled (design session 42): yes.
 20. Warm stones still need boots: a pelt a pair, none when dressed. Proposed: yes, or the thaw's boots mean nothing to a Carry player.
+   Ruled (design session 42): yes.
 21. Two oilcloth coats can be cut from what Kate has, and a third waits for a city walk. Debt 52 says "a few sheets". Proposed: yes.
+   Ruled (design session 42): yes.
 22. On a bound road nothing is asked about the oil. Where plain lamps stand among the bound ones, iv-7's r_lodge_plain_oil goes on, and the far pair can still go dark (far_lamps). Proposed: yes.
+   Ruled (design session 42): yes.
 23. Spacing the lamps wider again has no card here: fill_in puts one at every cairn, as "nobody can stand a gap that long in the Clear". Rulings-0 leaves the spacing to the player. Proposed: V-2's road card has it.
+   Ruled (design session 42): yes: V-2's road card has the spacing, as one of the ways to close the oil's gap.
 24. Which load stays home while the cart is a bed is a setting on the push's card (cart_short). Proposed: yes.
+   Ruled (design session 42): yes.
 25. Piers, Marian and Edith can be put off and asked again until the push leaves. Marian's hard terms keep the player off this push for as long as the yes stands. Proposed: yes.
+   Ruled (design session 42): yes.
 26. A player's fall past the last cairn: sixty hours, from the math's two and a half days out. It can only happen on 'last' with two nights. Proposed: yes.
+   Ruled (design session 42): yes.
 27. The pencilled names on the second push come after three days looked in on, not a week, as gap 2 ruled for the first. Proposed: yes.
+   Ruled (design session 42): yes.
 28. The cough lasts six days, three more with the beds short and three more unless the sick moved out. No source has a number. Proposed: yes, as starting sizes.
+   Ruled (design session 42): yes, as starting sizes.
 29. fill_in's price is one of three, and a road can have more mixes of lamps than that. Proposed: the real game counts the cairns.
+   Ruled (design session 42): yes.
 30. A player on a push that reaches the foot comes home on the same visit as from the rise; r_foot_day has the day. Proposed: yes, since a mark with nothing in it is worse.
+   Ruled (design session 42): yes.
 31. A player who lives at the watch before the second push is never at the board. Proposed: push_cart fetches them home two days looked in on after the first coat, as thaw_cart did.
+   Ruled (design session 43): yes.
 FORMAT: a party can't say that two people won't go together. Marian's terms bar the player by the answer instead. The smallest change: `leaves_out` read again for each person as the others are picked.
+   Ruled (design session 42): no change. One pair in one stretch isn't worth a word in the format.
 FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs` holds the last stage instead.
+   Ruled (design session 42): nothing, as proposed.
 
 OLDER RECORDS that stop being true here, second half (not edited)
 iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil with road_oil=spirit; r_road_plain_share with road_oil=hand; r_beacon_second starts by itself once fill_in is done; any daily line that counts the road's lamps at four or six. iii-8: r_spirit_bowls for a lamp on the road (gap 19). iii-9 and iv-7: lines that have Constance, Denis, Marian, Piers or Edith at work in town, while they are on the push. The first half: r_bed_pelts is now the card clear_beds, so that twenty pelts aren't taken twice.
