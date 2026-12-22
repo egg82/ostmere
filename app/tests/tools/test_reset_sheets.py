@@ -9,7 +9,7 @@ import pytest
 import sheet_check as check
 import sheet_conditions as conditions
 import sheet_walk as walk
-from sheet_model import Record, Run, Sheet, load
+from sheet_model import Record, Run, Sheet, load, story_order
 from sheet_play import Table
 from sheet_words import spoken
 from sheets import ROOT
@@ -613,3 +613,88 @@ def test_a_cost_follows_its_condition() -> None:
     assert Table([sheet], run).filled(source) == "30"
     run.seen.append("K99")
     assert Table([sheet], run).filled(source) == "60"
+
+
+def scene(name: str, when: str = "always", **more: object) -> Record:
+    return {"id": name, "when": when, "lands": "visit", "light": "day", "who": ["lucy"], "where": "x", "sets": {}, **more}
+
+
+def words(name: str, where: str, who: str = "telling") -> Record:
+    return {"id": name, "in": where, "seq": 1, "who": who, "when": "always", "text": f"Now {name} speaks.", "from": "new"}
+
+
+def only_scenes(*beats: Record) -> Sheet:
+    """The first sheet with these scenes in place of its own, each with a line."""
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet.records["beats"] = list(beats)
+    sheet["lines"].extend(words(f"{b['id']}.1", b["id"]) for b in beats)
+    return sheet
+
+
+def test_at_once_scenes_chain_on_one_visit_after_the_ordinary_ones() -> None:
+    """Listed backwards, so each is found only by looking again; the last waits for nothing and still comes after."""
+    sheet = only_scenes(scene("free", at_once=True), scene("third", "seen:second", at_once=True),
+                        scene("second", "seen:first", at_once=True), scene("first", "seen:a", at_once=True),
+                        scene("a"), scene("b"), scene("c"), scene("d"))
+    run = Run()
+    play(run, [], sheets=[sheet])
+    assert run.seen == ["a", "b", "c", "free", "first", "second", "third"]
+
+
+def test_at_once_scenes_are_not_the_one_scene_after_days_away() -> None:
+    sheet = only_scenes(scene("a"), scene("b"), scene("next", "seen:a", at_once=True),
+                        scene("unbuilt", at_once=True, lands="card:walk_edge"))
+    run = Run()
+    play(run, [], 5, [sheet])
+    assert run.seen == ["a", "next"]
+
+
+def test_an_answer_can_open_an_at_once_scene() -> None:
+    sheet = only_scenes(scene("a"), scene("b"), scene("c"), scene("answered", "o_stay=room", at_once=True))
+    run = Run(asked={"o_stay": 0.5})
+    play(run, [], sheets=[sheet], o_stay="room")
+    assert run.seen == ["a", "b", "c", "answered"]
+
+
+def moods(beat: Record, *lines: Record, **state: object) -> Sheet:
+    """The first sheet and one scene more, with a state it could take its lines from."""
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["states"].append({"id": "mood", "kind": "choice", "values": ["glad", "sorry"], "about": "x", **state})
+    sheet["beats"].append(beat)
+    sheet["lines"].extend(lines)
+    return sheet
+
+
+BOTH = (words("glad.1", "glad", "lucy"), words("sorry.1", "sorry", "lucy"))
+
+
+@pytest.mark.parametrize(("value", "met"), [("glad", ["glad.1"]), ("sorry", ["sorry.1"]), (None, [])])
+def test_a_scene_says_the_lines_of_a_states_value(value: str | None, met: list[str]) -> None:
+    sheet = moods(scene("told", says="mood"), *BOTH, start=value)
+    run = Run()
+    play(run, [], sheets=[sheet])
+    assert "told" in run.seen and [x for x in run.said if x in ("glad.1", "sorry.1")] == met
+
+
+def test_a_scene_that_says_a_state_is_sound_and_its_lines_are_met() -> None:
+    sheet = moods(scene("told", says="mood"), *BOTH, start="glad")
+    assert check.problems([sheet]) == []
+    unmet = walk.coverage([sheet], 20)
+    assert not any("glad.1" in x for x in unmet) and any("nobody ever met line sorry.1" in x for x in unmet)
+
+
+@pytest.mark.parametrize(("sheet", "says"), [
+    (moods(scene("told", says="temper"), *BOTH), "says 'temper', which is no state with values"),
+    (moods(scene("told", says="away"), *BOTH), "says 'away', which is no state with values"),
+    (moods(scene("told", says="mood"), BOTH[0]), "beat told has no words for mood=sorry"),
+    (moods(scene("told", says="mood"), BOTH[0], words("sorry.1", "sorry", "martin")), "martin isn't in that scene"),
+])
+def test_a_scene_that_says_a_state_badly_is_found(sheet: Sheet, says: str) -> None:
+    found = check.problems([sheet])
+    assert any(says in p for p in found), found
+
+
+def test_the_last_stretches_come_after_the_numbered_ones() -> None:
+    folders = ["after-the-ending", "the-close", "v-12", "v-2", "iv-6"]
+    assert sorted(folders, key=story_order) == ["iv-6", "v-2", "v-12", "the-close", "after-the-ending"]
+    assert [story_order(f)[0] for f in ("v-1", "the-close", "after-the-ending")] == [5, 5, 6]

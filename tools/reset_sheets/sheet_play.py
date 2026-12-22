@@ -168,21 +168,29 @@ class Table(Questions):
         return {p for c in self.cards() if self.run.stages.get(c["id"], 0) < (c["stages"] or 1) for p in self.run.sent.get(c["id"], [])}
 
     def scenes(self) -> None:
-        """Every scene a card brought, and the first few that were waiting. A scene opened by another waits a visit (GA1)."""
-        ready = [b for b in self.every("beats") if self.lands(b)]
+        """Every scene a card brought, and the first few that were waiting. A scene opened by another waits a visit (GA1),
+        unless it is `at_once`: those play after the rest, each looked for again once the one before it has played."""
+        ready = [b for b in self.every("beats") if not b.get("at_once") and self.lands(b)]
         most = 1 if int(str(self.run.states["away"])) >= AWAY else SCENES
         waiting = [b for b in ready if not b["lands"].startswith("card:")][:most]
         order = ("night", "morning", "day", "dusk") if self.morning() else ("morning", "day", "dusk", "night")
         for beat in sorted((b for b in ready if b in waiting or b["lands"].startswith("card:")), key=lambda b: order.index(b["light"])):
-            self.page.append(f"\n[{beat['light']}, {beat['where']}]")
-            self.say(beat["id"])
-            self.run.seen.append(beat["id"])
-            self.run.mark(beat["id"])
-            self.run.put(beat["sets"])
-            for card in beat.get("reopens", []):
-                if holds(card["when"], self.run):
-                    self.run.stages[card["card"]] = 0
-                    self.run.sent.pop(card["card"], None)
+            self.scene(beat)
+        while opened := next((b for b in self.every("beats") if b.get("at_once") and self.lands(b)), None):
+            self.scene(opened)
+
+    def scene(self, beat: Record) -> None:
+        self.page.append(f"\n[{beat['light']}, {beat['where']}]")
+        where = self.run.value("state", beat["says"]) if "says" in beat else beat["id"]
+        if where is not None:
+            self.say(str(where))
+        self.run.seen.append(beat["id"])
+        self.run.mark(beat["id"])
+        self.run.put(beat["sets"])
+        for card in beat.get("reopens", []):
+            if holds(card["when"], self.run):
+                self.run.stages[card["card"]] = 0
+                self.run.sent.pop(card["card"], None)
 
     def talk(self) -> None:
         if self.hushed():
