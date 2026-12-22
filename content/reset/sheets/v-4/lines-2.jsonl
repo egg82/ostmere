@@ -188,11 +188,15 @@
 {"id": "goal.v4.last.v2", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3 & open:o_way_in_3", "text": "There's something lying on the floor inside the broken shell. Say how the last trip goes in for it.", "from": "new"}
 {"id": "goal.v4.last.v3", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3 & trip_3=crack", "text": "There's something lying on the floor inside the broken shell. The last trip goes down the crack for it.", "from": "new"}
 {"id": "goal.v4.last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3", "text": "There's something lying on the floor inside the broken shell. It takes one more trip to get to it.", "from": "new"}
-{"id": "goal.v4.come_home", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & !player_is=town", "text": "TODO goal.v4.come_home", "from": "new"}
-{"id": "goal.v4.drying", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet", "text": "TODO goal.v4.drying", "from": "new"}
-{"id": "goal.v4.dry", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49", "text": "TODO goal.v4.dry", "from": "new"}
-{"id": "goal.v4.shut", "in": "goal", "seq": 1, "who": "telling", "when": "wax_way!=read", "text": "TODO goal.v4.shut", "from": "new"}
-{"id": "goal.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v4", "from": "new"}
+{"id": "goal.v4.come_home", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & !player_is=town", "text": "What was inside the broken shell is on a table at home. Kate's waiting for you to come and see it.", "from": "new"}
+{"id": "goal.v4.drying", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet & done:sheets_dry & seen:torn_edge", "text": "The last sheet from the broken shell is dry, and Kate's waiting for you before she unfolds it.", "from": "new"}
+{"id": "goal.v4.drying.v2", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet & seen:torn_edge", "text": "There's one sheet from the broken shell still to dry. Kate will open it with you when it's ready.", "from": "new"}
+{"id": "goal.v4.drying.v3", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet", "text": "What was inside the broken shell came home wet. Kate's drying it a sheet at a time, and she'll show you each one.", "from": "new"}
+{"id": "goal.v4.dry", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49", "text": "What was inside the broken shell came home dry. Kate's going to undo it with you in the evening.", "from": "new"}
+{"id": "goal.v4.shut", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_pages", "text": "Kate has a sheet of names under Chequer wax. Say whether she should open it.", "from": "new"}
+{"id": "goal.v4.shut.v2", "in": "goal", "seq": 1, "who": "telling", "when": "wax_way!=read", "text": "There's a sheet of names from the broken shell, still under its wax. You can ask Kate to open it.", "from": "new"}
+{"id": "goal.v4", "in": "goal", "seq": 1, "who": "telling", "when": "!done:names_copy", "text": "Kate has opened the sheet from the broken shell, and she's copying the names.", "from": "new"}
+{"id": "goal.v4.v2", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "The names from the broken shell are in the chronicle.", "from": "new"}
 {"id": "nag.v4.shell", "in": "nag", "seq": 9401, "who": "ralph", "when": "ralph_is=town & visited:o_way_in>=3 & o_way_in & !o_way_in=left & trips_home<1 & !trip_out", "text": "You'll want to know that broken shell by the lamp-house is still full of ash to the top. Ash doesn't run off by itself, the way water does, so somebody will have to dig it out.", "from": "path", "silent": true}
 {"id": "return_v4_1", "in": "return", "seq": 1, "who": "telling", "when": "at_watch & season=drift", "text": "You've been gone {days} days. There's ash along the gatehouse sill, and your bed has been moved nearer the fire.", "from": "new", "fills": {"days": "away"}}
 {"id": "return_v4_1.v2", "in": "return", "seq": 1, "who": "telling", "when": "at_watch", "text": "You've been gone {days} days. Your bed at the gatehouse is where you left it, with a second blanket on it.", "from": "new", "fills": {"days": "away"}}
@@ -214,6 +218,11 @@
 {"id": "return_v4_3.t6", "in": "return", "seq": 3, "who": "telling", "when": "open:o_cairn", "text": "Kate's still waiting to hear what's to be done with the stone in the leaning cairn.", "from": "new"}
 {"id": "return_v4_3.t7", "in": "return", "seq": 3, "who": "telling", "when": "open:o_bright", "text": "Anne's still waiting to hear how the lamp-house is to be kept at night.", "from": "new"}
 {"id": "return_v4_3.t8", "in": "return", "seq": 3, "who": "telling", "when": "open:o_strays", "text": "Anne's still waiting to hear what to do about the strays.", "from": "new"}
+{"id": "return_v4_3.p1", "in": "return", "seq": 3, "who": "telling", "when": "waits:wax_sheet", "text": "The first sheet has come away from what was in the broken shell. Kate wants you to see it.", "from": "new"}
+{"id": "return_v4_3.p2", "in": "return", "seq": 3, "who": "telling", "when": "waits:torn_edge", "text": "Another sheet has come loose, and Kate wants you to see it.", "from": "new"}
+{"id": "return_v4_3.p3", "in": "return", "seq": 3, "who": "telling", "when": "waits:B49 & last_home=wet", "text": "The last sheet from the broken shell is dry. Kate hasn't unfolded it.", "from": "new"}
+{"id": "return_v4_3.p4", "in": "return", "seq": 3, "who": "telling", "when": "waits:B49", "text": "The parcel from the broken shell is on Kate's table with the cord still on. She's waiting for you.", "from": "new"}
+{"id": "return_v4_3.p5", "in": "return", "seq": 3, "who": "telling", "when": "open:o_pages", "text": "Kate's still waiting to hear whether she should open the sheet with the wax on it.", "from": "new"}
 {"id": "return_v4_3.v8", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v4.house", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=davy", "text": "Davy's living at the lamp-house, because I said he could. The carters tell me how he is before I've asked.", "from": "new"}
 {"id": "journal.v4.house.v2", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=oliver", "text": "Oliver's living at the lamp-house, because I asked him to. He's taken the door he made, and now I want to know if it fits.", "from": "new"}
