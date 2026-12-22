@@ -179,7 +179,8 @@
 {"id": "goal_iv7_gate", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:north_gate", "text": "Send the lamp-setters out from the north gate, and light the first lamp.", "from": "new"}
 {"id": "goal_iv7_road_1", "in": "goal", "seq": 1, "who": "telling", "when": "!done:road_1", "text": "Light the road as far as the fourth cairn.", "from": "new"}
 {"id": "goal_iv7_night", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:night_of_ash", "text": "Wait for the morning, and see what a night of ash has done to the lamps.", "from": "new"}
-{"id": "goal_iv7_edge", "in": "goal", "seq": 1, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "Say if the stone keepers should go on up the road or come home.", "from": "new"}
+{"id": "goal_iv7_edge", "in": "goal", "seq": 1, "who": "telling", "when": "seen:warm_edge & open:o_edge & keepers_lost!=5", "text": "Say if the stone keepers should go on up the road or come home.", "from": "new"}
+{"id": "goal_iv7_edge1", "in": "goal", "seq": 1, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "Say if the stone keeper should go on up the road or come home.", "from": "new"}
 {"id": "goal_iv7_road_2", "in": "goal", "seq": 1, "who": "telling", "when": "!done:road_2", "text": "Light the road as far as the eighth cairn.", "from": "new"}
 {"id": "goal_iv7_eighth", "in": "goal", "seq": 1, "who": "telling", "when": "done:road_2 & !seen:eighth_cairn", "text": "The setters have got to the eighth cairn. Hear how they are.", "from": "new"}
 {"id": "goal_iv7_floor", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_floor", "text": "Answer Constance about the oil for the two furthest lamps.", "from": "new"}
@@ -204,7 +205,8 @@
 {"id": "return_iv7_road_1", "in": "return", "seq": 3, "who": "telling", "when": "!done:road_1", "text": "The lamp-setters are out north of the city. The road isn't lit as far as the fourth cairn yet.", "from": "new"}
 {"id": "return_iv7_names", "in": "return", "seq": 3, "who": "telling", "when": "open:o_lamp_names & !waits:night_of_ash", "text": "The road's lit as far as the fourth cairn. Watson still wants to know if the lamps are to have numbers or Maud's names.", "from": "new"}
 {"id": "return_iv7_night", "in": "return", "seq": 3, "who": "telling", "when": "!seen:night_of_ash", "text": "The road's lit as far as the fourth cairn, and the ash is still coming down on it.", "from": "new"}
-{"id": "return_iv7_edge", "in": "return", "seq": 3, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "The stone keepers have stopped where the warm ground stops, and the setters are waiting to hear what you want done with them.", "from": "new"}
+{"id": "return_iv7_edge", "in": "return", "seq": 3, "who": "telling", "when": "seen:warm_edge & open:o_edge & keepers_lost!=5", "text": "The stone keepers have stopped where the warm ground stops, and the setters are waiting to hear what you want done with them.", "from": "new"}
+{"id": "return_iv7_edge1", "in": "return", "seq": 3, "who": "telling", "when": "seen:warm_edge & open:o_edge", "text": "The stone keeper has stopped where the warm ground stops, and the setters are waiting to hear what you want done with it.", "from": "new"}
 {"id": "return_iv7_ralph", "in": "return", "seq": 3, "who": "telling", "when": "open:o_ralph_dark", "text": "The setters are past the fourth cairn. Ralph's waiting to hear if you want him to work without his lamp again.", "from": "new"}
 {"id": "return_iv7_road_2", "in": "return", "seq": 3, "who": "telling", "when": "!done:road_2", "text": "The lamp-setters are working their way north. They've got as far as cairn number {n}.", "from": "new", "fills": {"n": "road_at"}}
 {"id": "return_iv7_eighth", "in": "return", "seq": 3, "who": "telling", "when": "done:road_2 & !seen:eighth_cairn", "text": "The setters have got to the eighth cairn, and they've stopped there.", "from": "new"}
