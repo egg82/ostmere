@@ -1,0 +1,80 @@
+V-2, first half (the site and its footings, Ursula and Oliver, the day-pole, the slide, the herd and its crossings, the oil, the cauk). Each: the question, the proposed answer, what it touches.
+
+NAMES. Three ids in the rulings were taken by older sheets: o_site is o_house_site here, with site_is for how it stands now; oil_short is oil_falls; herd_near is herd_close. The herd's warm hollow is `ring`, and "the scarp hollow" is only the site.
+
+THE SITE, a season's sum in hand-days, averaged over a Still, a Drift and a Clear. A load and a cart-day each count as one, a lamp-night as a ninth (a setter catching cinders covers nine a day), a point of cauk as 0.4 (two people, five points a day).
+what | last cairn | hollow
+loads to hold it: 5, 6, 8 against 4, 5, 6 | 6.3 | 5.0
+carting them: 3 and 5 cart-days a load | 19.0 | 25.0
+walks past it a night longer: two walks of four a season | 4.0 | 0
+four footing stones carted, once, over three seasons | 4.0 | 6.7
+three lamp housings, once, over three seasons | 0 | 1.0
+half as much cauk again: 17.5 points a season | 0 | -7.0
+the three lamps' own keep | 0 | plain 4.7, carry 2.3, beacon 2.4, lodge 0.5
+Sum: plain 33.3 and 35.3 (6 in a hundred dearer); carry 33.3 and 33.0 (1 cheaper); beacon 33.3 and 33.1 (1 cheaper); lodge 33.3 and 31.1 (7 cheaper). All within a tenth, with no starting size changed.
+
+THE FOOTINGS by visit. Visit 1 is the first after B46. Four stones; the fourth waits for found_is and nothing else.
+player | 1st | 2nd | 3rd | 4th
+does what's next | 2 | 3 | 4 | after the lost setter
+leaves everything | 3 (at the last cairn) | 4 | 5 | the same
+gone twenty days before being asked | 2 | 3 | 4 | the same
+gone twenty days between two stones | 2 | 3 | 4 | the same
+In the real game a stone is a day's work, and a dark road adds a day to each.
+
+THE HERD. o_herd | wool | meat | crossings | what it costs
+hunt | 8 at once | 120 meals | none, until the herd has been left alone seven days | three walkers for a day
+follow | 2 a season | none | all three, one at a time | one walker, two days each
+hunt after following | 8 at once | 120 | those learned drift over: every walk is a night longer, and the ring and the gully save nothing | the card says so before the tap
+follow after a hunt | what was taken stays, then 2 a season | - | open after seven days, so in V-3 | nothing
+left | none | none | none, and both answers stay open | nothing
+o_crossing | gives | learned already where tahr_way is set and it is picked first
+gully | loose cauk in half the days | the same
+ring | every walk in V-4 a night shorter | the same
+rocks | four wool | four wool, once (r_ring_first)
+left | gully, then ring, then rocks | the gully
+
+THE OIL. Lamp-nights the store falls by each night: 2 while the road ends at the last cairn, on either site; 5 once it runs to the hollow, which is V-3's.
+lamp-nights in store | nights at 2 | nights at 5
+75, a full store (iv-5's r_oil_cap) | 37 | 15
+30 (iv-5's r_oil_start) | 15 | 6
+way to close it | price | falls by
+spirit (v-1's o_road_oil) | two bowls a lamp a night, half a night colder | 0
+a setter catching cinders | 22 in a hundred of a day at 2 a night, 56 at 5 | 0
+every second lamp lit | half a night colder for each walker | 0
+Vincent at his top | nothing | 0
+the far lamps left dark | a day more on each walk and each footing stone, and nobody hurt | 0
+a bound road | - | never short, and has no oil card
+
+HOW LATE THE LOST SETTER COMES, for the evenings V-1 left. v1_left holds this stretch's evenings back for four days looked in on at most.
+left | the cask | the herd | how much later the first half ends
+none | 2 | 6 (5 with no idle day) | -
+three | 5 | 6 | not at all: the scenes that ask don't wait
+all eight | not played: only the four that push_2's player leaves, record_told included, come together from any save
+
+WHO STANDS IN
+speaker | away or dead | who instead
+Anne, at the board | anne_is | John, then Baldwin (v-1's frost_sign)
+John, on the herd | john_is | Oliver, then push_2_led
+Giles, on the new cairns | lost, hollowed or away | John's own settled line
+Oliver | oliver_is | nobody: cask waits until he is home. Dead, it never plays, and the lost setter mustn't wait for it
+Baldwin | not town or post | nobody: no day-pole, no idle day
+Ulric, for the carters | ulric_is, or in his cart | any carter, unnamed
+Constance, on the oil | constance_is | the line isn't said
+Constance, on the full store | constance_is | Ulric, only with table_way=broken; otherwise nobody asks
+Ursula, Helen, Lucy, Ivo, Toby, Maud | no older sheet has a state that takes them away | -
+
+GAPS
+1. wed reads stream_way, how things stood on the evening, and the words read o_stream. Rulings-0 reads all of it from o_stream, but a player who said no and then yes would hear "you said no". The debts' general rule has it this way. Proposed: yes.
+2. V-1's answer about warming the far lamps by hand doesn't close the shortfall: it stops the oil thickening, and the lamps still burn. Cinders are a second share. If it did, no player who had answered V-1 would ever be short. Proposed: yes.
+3. Short by two is one burning for every pick, as the math has it. By iv-7's own rates twelve lamps burn 24 plain, 12 on carry and 8 on beacon, against 10 to spare. Proposed: the rulings' two, and the real game counts.
+4. Four footing stones, a day each. Six meals a day for one walker, three on the hunt, 120 meals off it, 24 hand-hours a stone, a load a stone, five home crews: proposed by the first structure writer, worked out by nobody. Proposed: yes, as starting sizes.
+5. After a stopped day everything moves one visit: the slide is on 5 and the herd on 6. Proposed: yes, since the day has to be whole.
+6. One of V-1's evenings can share the idle day, because small_is can't read a later sheet. Proposed: the build holds V-1's small scenes while clear_own.
+7. The day-pole can't be asked for once found_is is set, though the path keeps it open until the Still. Proposed: yes, the grave half has nothing light in it.
+8. The first crossing known through tahr_way pays its wool as a rate, since its card never runs. Proposed: yes.
+9. Loose cauk opens with herd_close, not before. Proposed: yes: the herd is what leads anybody to the gullies.
+10. What makes a store "full for a week", "ill to death", oil_full, oil_nights and vincent_high: flags and counts the real game sets, as iv-7's oil_low is. Proposed: yes.
+FORMAT: a later sheet can't close an older offer's change: o_stream's is open always, and its own note says V-2 closes it. The smallest change: `closes`, a list of older offers, on a beat. Until then wed can turn over if the player changes that answer after cask.
+
+OLDER RECORDS that stop being true here (not edited)
+iv-3: o_stream's change after cask. v-1: r_spirit_oil and r_hand_setter go on, and neither counts supply. iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil give a different shortfall from the one here (gap 3). Daily lines with Oliver and Ursula as neighbours, once wed is set.
