@@ -12,11 +12,13 @@ Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
 FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
+LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
+"""The folders not named for an act and a number."""
 
 
 def story_order(folder: str) -> tuple[int, int, str]:
     act, _, number = folder.partition("-")
-    return ROMAN.get(act, 9), int(number) if number.isdigit() else 99, folder
+    return *LAST.get(folder, (ROMAN.get(act, 9), int(number) if number.isdigit() else 99)), folder
 
 
 @dataclass

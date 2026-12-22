@@ -3,6 +3,7 @@
 A build sheet holds everything the build needs for one stretch of the story: who is there, what happens, what is
 offered, what it costs, what is drawn and every word on screen. One folder a stretch, named for it (`i-1/`). Records are
 JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
+Stretches run by act and number; `the-close` comes after every `v-` stretch, in act five, and `after-the-ending` after it, as an act of its own.
 
 `python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through and lists the lines
 none of them met. An act is walked from where the one before it ended, and walked again only when one of them changes.
@@ -14,7 +15,7 @@ none of them met. An act is walked from where the one before it ended, and walke
 |---|---|---|
 | `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust) |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states; `read_later` (stretch ids) |
-| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves` |
+| `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets` |
@@ -61,7 +62,11 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
-  waits for the next visit. A visit after three days away plays the coming-home scene and one other (GA12).
+  waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene and one other (GA12).
+- A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
+  beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
+- `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
+  the state's `values` needs lines, and with no value the scene is silent.
 - A scene waits while somebody who speaks in the version that would play is out on a job. Every scene the player is in waits too, while the player is out on a job. (`sheets.py play` finishes every job by the next visit, so it never meets this.)
 - `waits_for` is a list of people in the beat's `who`. The scene waits while any of them is out on a job, though they don't speak in it.
 - `gives` and `takes` are what a scene puts in the stores or takes out: a list of `{"when", "what", "amount"}`, every one that holds,
@@ -76,7 +81,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 
 ## Lines
 
-- `in` is where a line plays: a beat (`K1`), a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
+- `in` is where a line plays: a beat (`K1`), a value of a state some beat `says`, a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
   (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
 - All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has

@@ -35,6 +35,7 @@ class Names:
         for s in sheet["states"]:
             self.by["state"].add(s["id"])
             self.values[s["id"]] = s.get("values", [])
+        self.plays |= {v for b in sheet["beats"] for v in self.values.get(b.get("says", ""), [])}
 
     def wrong(self, text: str) -> Iterator[str]:
         try:
@@ -88,6 +89,9 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
 def _lines(sheet: Sheet, names: Names) -> Iterator[str]:
     slots: dict[tuple[str, int], list[Record]] = defaultdict(list)
     casts = {b["id"]: b["who"] for b in sheet["beats"]}
+    for beat in sheet["beats"]:
+        for value in names.values.get(beat.get("says", ""), []):
+            casts[value] = [p for p in casts.get(value, beat["who"]) if p in beat["who"]]
     for line in sheet["lines"]:
         if not names.place(line["in"]):
             yield f"line {line['id']} plays nowhere: {line['in']!r}"
@@ -139,8 +143,13 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
         kind, _, card = beat["lands"].partition(":")
         if kind not in ("visit", "light", "card") or (kind == "card" and card.partition("@")[0] not in names.by["stage"]):
             yield f"beat {beat['id']} lands on nothing: {beat['lands']!r}"
-        if beat["id"] not in said:
-            yield f"beat {beat['id']} has no words"
+        if "says" not in beat:
+            if beat["id"] not in said:
+                yield f"beat {beat['id']} has no words"
+        elif not names.values.get(beat["says"]):
+            yield f"beat {beat['id']} says {beat['says']!r}, which is no state with values"
+        else:
+            yield from (f"beat {beat['id']} has no words for {beat['says']}={v}" for v in names.values[beat["says"]] if v not in said)
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
         yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
         for undone in beat.get("reopens", []):
