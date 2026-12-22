@@ -226,7 +226,7 @@ watson_column | Watson and up to six | watson_comes never seen | - | no scene, n
 last_dance | Walter, Joan, Edith | walter_is!=town | Joan and the singers | -
 william_back, william_in | William, Edward, Alice | will_now=road or never | the carrier from the west | never waits
 sybil_dark | Sybil, Ralph | Sybil dead (lost_is=sybil) | nobody: the fork stays untold | no scene
-alex_gate | Alexander, Hugh, Isabella | Hugh hollowed light or deep: two other versions | - | o_hugh not press, or the stone not moved: he never comes
+hughs_father | Alexander, Hugh, Isabella | Hugh hollowed light or deep: two other versions | - | o_hugh not press, or the stone not moved: he never comes
 clear_ridge | John, Anne, Thomasina, Grace, Richard | John or Anne away or hurt | the telling finds the lamp | grace_is=unborn: Thomasina alone
 still_in, shelf_supper | Maud, Mary; Watson, Lucy | watson_comes never seen | Lucy alone | -
 
@@ -263,7 +263,7 @@ every trade | the same | the one practised least, and the card says "least" (tra
 nothing | tending: every run has warmed something by hand | smithing
 
 WHICH VISIT, everything answered early
-6 ivo_footings | 7 hen_sits, o_hen | 9 crock_found, o_crock, with walter_string and o_gut where one string is left | 10 watson_column, o_trade | 11 william_back, sybil_dark | 12 last_dance, with alex_gate where he comes | 18 clear_ridge | waiting for the last turn: still_in, then shelf_supper
+6 ivo_footings | 7 hen_sits, o_hen | 9 crock_found, o_crock, with walter_string and o_gut where one string is left | 10 watson_column, o_trade | 11 william_back, sybil_dark | 12 last_dance, with hughs_father where he comes | 18 clear_ridge | waiting for the last turn: still_in, then shelf_supper
 The crock left: 10 crock_lid, 11 crock_bang, and sybil_dark goes to 12.
 William under nine days gone at the mark: william_in and sybil_dark on the first free visit after.
 
