@@ -388,3 +388,5 @@ GAPS
 46. No line says which place to feed, and the settled partner lines name one substitute at a time. Proposed: card_hearth.partner names the first place that is shut or left out; with all of them fed, cauk for stone.
 47. nag and goal stubs of the later parts now stand in lines-2, after A2a's: the first that holds plays. Proposed: keep them after.
 48. The Rim's line on the carts' card is settled as "the Rim is the edge of the land the Hearth will keep clear of ash", so the word is first explained there. Proposed: yes; B50 doesn't use it.
+49. The settled goal says "the piece of the broken keel", and every older card and goal calls it the broken shell; "keel" has never been explained on screen. Proposed: "the broken shell" here (goal.v5.rise.piece, card_hearth.piece, hearth@14).
+50. The row card's settled text has a sentence added, by lay_spare, on whether more stone is any use. Proposed: yes; the settled part is unchanged.
