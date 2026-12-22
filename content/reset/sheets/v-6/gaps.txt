@@ -53,7 +53,7 @@ WHO IS AT THE STONE
 ending | course_of | the button's answer | there | who instead
 the roll | table | table | the player, Kate, the bedesman where roll_pages_in | Kate always. The bedesman is never away
 the Chequer's, first way | bound | bound | Thompson | nobody: binds_by turns to kate when he can't
-the Chequer's, second way | seal | seal | Kate reads, the smith has cut the seal. Bridget has gone before it | Lewis, or Martin
+the Chequer's, second way | seal | seal | Kate reads, the smith has cut the seal (seal_by). Bridget has gone before it | Lewis, or Martin
 Sorrel | hand | hand | Sorrel, whose hand is on it already | nobody
 
 WHO ISN'T THERE
@@ -89,18 +89,34 @@ Nobody says that it was easy.
 
 GAPS
 1. o_hold is ii-2's id. The question is o_hold_stone. Proposed: yes. In the same way far_tonight and pass_1 to pass_3 stand for names older sheets have.
+   Ruled (design session 53): yes.
 2. What an order taken off gives back in lamps has no source. Proposed: beds 1, stones 2, what it feeds first 3, and 96 hand-hours to bind that again.
+   Ruled (design session 53): yes, with the 96. The real game's cards show the count of lamps before anything is picked.
 3. Which lamps come back first where a working lights both the causeway and the cold road? Proposed: the sheet counts them for both, since a dark causeway stops everything; the real game's order cards decide.
+   Ruled (design session 53): yes.
 4. feed takes a second thing off, the cheapest that isn't lost already (feed_item). Proposed: yes, and the card names it before it's picked. With nothing left it's grey.
+   Ruled (design session 53): yes.
 5. One o_cold_odds for both roads. Where the near road has odds too, on means both, and stop means the near one. Proposed: yes, and the card names both walkers.
+   Ruled (design session 53): yes. Stop leaves the light at the near road's last safe lamp and sends nobody up the far one.
 6. Orders changed at step 1 make the odds smaller than the board said, never larger. Proposed: roll the smaller (night_odds), by V-5's own row.
+   Ruled (design session 53): yes.
 7. What the dim house costs a carrier: "one step off their warmth" has no size. Proposed: a day longer off their work, and no new odds.
+   Ruled (design session 53): yes.
 8. Dim, nobody on the far road, and no beacon: on is grey. Proposed: yes, and stop is the only answer, so the card must say it plainly.
+   Ruled (design session 53): yes. The grey line says what would have been needed, once, and nobody says it aloud.
 9. Whether Oliver's guard or Oliver is hurt at the door. V-4 has a guard apart from him. Proposed: whoever is on guard, 2 in a hundred, named as Oliver only where nobody else is up there. hurt_house=oliver is that.
+   Ruled (design session 53): yes. V-4 has it that Oliver can be hurt though a setter stands guard, so hurt_house=oliver is true where he lives there.
 10. Frostbitten "in V-1" is read as frost_3 or frost_4 (the two pushes), not the older road's. Proposed: yes.
+   Ruled (design session 53): yes.
 11. No state says that a walker sleeps at the waystation. night_sleeper is the real game's, and `play` never meets it. Proposed: yes.
+   Ruled (design session 53): yes. His voice is written all the same.
 12. No state says who cut the seal again. Proposed: Martin, unless o_smith=lewis and Lewis is in town.
+   Ruled (design session 53): no: whoever was sent to cut it (seal_by, from sent:seal_cut).
 13. Somebody carried home hurt by the night isn't seen until the first morning. Proposed: Anne says on the night that they're coming home slowly, and the second writer has them carried in.
+   Ruled (design session 53): yes.
 14. The path has a stone left dead by the watch being short: the light crosses and the peg stays down, and the cold road is never asked. Proposed: as V-5's water.
+   Ruled (design session 53): yes.
 FORMAT: `hushes` holds back lines, and an older sheet's scene can still play in the night. In the random nights cairn_words, stone_home, real_age and last_night did (each after a state was forced; no play from V-5's own end has met one). Smallest change: while a state with hushes holds, only the latest open sheet's scenes play.
+   Ruled (design session 53): the tool stays as it is. From 114 real ends of V-5 no older scene came into the night. In the real game none may, and format.md will say so.
 FORMAT: `closes` takes a card off the screen, and `play` then counts whoever was on it as home. Smallest change: closed for new people, and whoever is out finishes.
+   Ruled (design session 53): yes, in format.md's words: closed for new people, and whoever is out finishes. V-5's button waits for everybody, so the night never meets it.
