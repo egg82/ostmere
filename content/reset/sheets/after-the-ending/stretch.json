@@ -5,6 +5,7 @@
  "ends": "all_told",
  "hands_per_visit": 240,
  "hands_source": "v-6's 240: about 40 working hands in town",
+ "visits": 240,
  "limit": "Holding the Rim. The carts can't fill all eight bars in any season, and the set worth filling is another one at every turn.",
  "tinker": "Which places the carts feed this season, which one is let go, what cauk is spent on, and whose hands go where.",
  "starts_with": "The end card's button. The player is at home, in the season of the lighting.",

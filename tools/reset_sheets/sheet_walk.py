@@ -24,7 +24,10 @@ from sheet_words import holds
 
 RUNS = 400
 VISITS = 30
-"""Visits a random player has for each sheet."""
+"""Visits a random player has for a sheet that doesn't say its own `visits`."""
+USUAL, FEWEST = 100, 100
+"""An act with a sheet that says its `visits` is walked by fewer players, for as many visits as RUNS players of the USUAL number would make,
+but never by fewer than FEWEST."""
 CACHE = Path.home() / ".cache/reset-sheets"
 CACHE_DAYS = 7
 JOBS = max(1, min(8, (os.cpu_count() or 2) // 2))
@@ -45,6 +48,16 @@ def acts(sheets: list[Sheet]) -> list[list[Sheet]]:
     return [list(group) for _, group in groupby(sheets, key=lambda s: story_order(s.id)[0])]
 
 
+def visits_in(act: list[Sheet]) -> int:
+    """The most visits a random player has in an act."""
+    return sum(s.head.get("visits", VISITS) for s in act)
+
+
+def players(act: list[Sheet], runs: int) -> int:
+    """How many of `runs` random players walk this act."""
+    return min(runs, max(FEWEST, runs * USUAL // visits_in(act))) if any("visits" in s.head for s in act) else runs
+
+
 def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet] | None = None) -> Run:
     """One random player to the end of the last sheet, who may answer late or never, change answers, send anybody who can
     go, move a card's setting, put one card off, leave another after its first stage, and go away. `act` is the part of the sheets walked here."""
@@ -57,7 +70,7 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
     rng.shuffle(order)
     lazy = rng.random()
     shunned = rng.choice(mine) if rng.random() < 0.3 else None
-    visits, table = VISITS * len(act), Table(sheets, run)
+    visits, table = visits_in(act), Table(sheets, run)
     for n in range(visits):
         table.fresh()
         _answer(table, rng, lazy)
@@ -154,10 +167,11 @@ def coverage(sheets: list[Sheet], runs: int = RUNS, cache: Path | None = None, j
     said, starts, upto, out = set[str](), list[Record](), list[Sheet](), list[str]()
     for act in acts(sheets):
         upto += act
-        walked = _kept(upto, act, starts, runs, cache, jobs) if cache else _walk_act(upto, act, starts, runs, jobs)
+        many = players(act, runs)
+        walked = _kept(upto, act, starts, many, cache, jobs) if cache else _walk_act(upto, act, starts, many, jobs)
         said |= walked.said
         starts = walked.ends
-        out.append(f"{walked.ended} of {runs} random players went from {act[0].id} to the end of {act[-1].id}")
+        out.append(f"{walked.ended} of {many} random players went from {act[0].id} to the end of {act[-1].id}")
         if not starts:
             out.append(f"nobody reached the end of {act[-1].id}, so nothing after it was walked")
             break
