@@ -595,6 +595,7 @@
 {"id": "share=most", "kind": "value", "text": "most", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
 {"id": "work_paid=o_page", "kind": "value", "text": "hold the seam shut under the forge", "where": "the close, {work}", "serves": "SC47", "from": "new"}
 {"id": "work_paid=o_far", "kind": "value", "text": "carry the forge's heat out to the Ashwood post", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_cold_page", "kind": "value", "text": "put a working on the lamps north of the city", "where": "the close, {work}", "serves": "SC47", "from": "new"}
 {"id": "heat_low", "kind": "state", "text": "The forge has only a low fire, and this needs a full heat. Feed the working, or move the forge up its list.", "where": "a card with heat", "serves": "SC25", "from": "new"}
 {"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't ruddle for the rest.", "where": "iii-4 anchor's card", "serves": "SC47", "from": "new"}
 {"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn, before it's sent", "serves": "SC28", "from": "new"}
