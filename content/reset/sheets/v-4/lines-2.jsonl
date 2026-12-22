@@ -172,9 +172,22 @@
 {"id": "goal.1.v10", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<1 & trip_out", "text": "The first party has gone to the broken shell by the lamp-house. You're waiting for them to come home.", "from": "new"}
 {"id": "goal.1.v11", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<1 & way_1 & !trip_out", "text": "Nobody has been inside the broken shell by the lamp-house. You've said how they should go in, and nobody has been sent.", "from": "new"}
 {"id": "goal.v4.none", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<1", "text": "Nobody has been inside the broken shell by the lamp-house.", "from": "path"}
-{"id": "goal.v4.watch", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "TODO goal.v4.watch", "from": "new"}
-{"id": "goal.v4.two", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2", "text": "TODO goal.v4.two", "from": "new"}
-{"id": "goal.v4.last", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3", "text": "TODO goal.v4.last", "from": "new"}
+{"id": "goal.v4.watch", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & trips_home>=1 & !seen:trip_home_1", "text": "You're keeping the watch, across the flats. The first party's home from the broken shell.", "from": "new"}
+{"id": "goal.v4.watch.v2", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & trips_home<2 & open:o_way_in_2", "text": "You're keeping the watch, across the flats. It takes two more trips to get inside the broken shell. Say how the next one goes in.", "from": "new"}
+{"id": "goal.v4.watch.v3", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & trips_home<2", "text": "You're keeping the watch, across the flats. It takes two more trips to get inside the broken shell.", "from": "new"}
+{"id": "goal.v4.watch.v4", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & trips_home<3 & seen:trip_home_2 & open:o_way_in_3", "text": "You're keeping the watch, across the flats. One more trip gets somebody inside the broken shell. Say how it goes in.", "from": "new"}
+{"id": "goal.v4.watch.v5", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & trips_home<3", "text": "You're keeping the watch, across the flats. One more trip gets somebody inside the broken shell.", "from": "new"}
+{"id": "goal.v4.watch.v6", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & !seen:trip_home_3", "text": "You're keeping the watch, across the flats. The last party's home from the broken shell.", "from": "new"}
+{"id": "goal.v4.watch.v7", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & !seen:B49", "text": "You're keeping the watch, across the flats. Kate has the parcel from the broken shell, and she's waiting for you.", "from": "new"}
+{"id": "goal.v4.watch.v8", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "You're keeping the watch, across the flats. Everything from the broken shell is at home.", "from": "new"}
+{"id": "goal.v4.two", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2 & !seen:trip_home_1", "text": "The first party's home from the broken shell, and they've something to tell you.", "from": "new"}
+{"id": "goal.v4.two.v2", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2 & open:o_way_in_2", "text": "It takes two more trips to get inside the broken shell. Say how the next one goes in.", "from": "new"}
+{"id": "goal.v4.two.v3", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2 & trip_2=crack", "text": "It takes two more trips to get inside the broken shell. The next goes down the crack.", "from": "new"}
+{"id": "goal.v4.two.v4", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2", "text": "It takes two more trips to get inside the broken shell.", "from": "new"}
+{"id": "goal.v4.last", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3 & !seen:trip_home_2", "text": "The second party's home from the broken shell, and they've something to tell you.", "from": "new"}
+{"id": "goal.v4.last.v2", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3 & open:o_way_in_3", "text": "There's something lying on the floor inside the broken shell. Say how the last trip goes in for it.", "from": "new"}
+{"id": "goal.v4.last.v3", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3 & trip_3=crack", "text": "There's something lying on the floor inside the broken shell. The last trip goes down the crack for it.", "from": "new"}
+{"id": "goal.v4.last.v4", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3", "text": "There's something lying on the floor inside the broken shell. It takes one more trip to get to it.", "from": "new"}
 {"id": "goal.v4.come_home", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & !player_is=town", "text": "TODO goal.v4.come_home", "from": "new"}
 {"id": "goal.v4.drying", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet", "text": "TODO goal.v4.drying", "from": "new"}
 {"id": "goal.v4.dry", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49", "text": "TODO goal.v4.dry", "from": "new"}
@@ -193,6 +206,14 @@
 {"id": "return_v4_3.v5", "in": "return", "seq": 3, "who": "telling", "when": "trips_home<1 & trip_out", "text": "The first party hasn't come home from the broken shell yet.", "from": "new"}
 {"id": "return_v4_3.v6", "in": "return", "seq": 3, "who": "telling", "when": "trips_home>=1 & !seen:trip_home_1", "text": "The first party's home from the broken shell, and they've been asking for you.", "from": "new"}
 {"id": "return_v4_3.v7", "in": "return", "seq": 3, "who": "telling", "when": "open:o_dinners", "text": "Elizabeth's still waiting to hear about the dinners in the carts.", "from": "new"}
+{"id": "return_v4_3.t1", "in": "return", "seq": 3, "who": "telling", "when": "trips_home=1 & seen:trip_home_1 & open:o_way_in_2", "text": "Nobody has said how the second party goes into the broken shell.", "from": "new"}
+{"id": "return_v4_3.t2", "in": "return", "seq": 3, "who": "telling", "when": "trips_home>=2 & !seen:trip_home_2", "text": "The second party's home from the broken shell, and they've been asking for you.", "from": "new"}
+{"id": "return_v4_3.t3", "in": "return", "seq": 3, "who": "telling", "when": "trips_home=2 & open:o_way_in_3", "text": "Nobody has said how the last party goes into the broken shell.", "from": "new"}
+{"id": "return_v4_3.t4", "in": "return", "seq": 3, "who": "telling", "when": "trips_home>=3 & !seen:trip_home_3", "text": "The last party's home from the broken shell, and they've brought something with them.", "from": "new"}
+{"id": "return_v4_3.t5", "in": "return", "seq": 3, "who": "telling", "when": "waits:light_hurts", "text": "Somebody has been hurt at the lamp-house. The carter has the message.", "from": "new"}
+{"id": "return_v4_3.t6", "in": "return", "seq": 3, "who": "telling", "when": "open:o_cairn", "text": "Kate's still waiting to hear what's to be done with the stone in the leaning cairn.", "from": "new"}
+{"id": "return_v4_3.t7", "in": "return", "seq": 3, "who": "telling", "when": "open:o_bright", "text": "Anne's still waiting to hear how the lamp-house is to be kept at night.", "from": "new"}
+{"id": "return_v4_3.t8", "in": "return", "seq": 3, "who": "telling", "when": "open:o_strays", "text": "Anne's still waiting to hear what to do about the strays.", "from": "new"}
 {"id": "return_v4_3.v8", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v4.house", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=davy", "text": "Davy's living at the lamp-house, because I said he could. The carters tell me how he is before I've asked.", "from": "new"}
 {"id": "journal.v4.house.v2", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=oliver", "text": "Oliver's living at the lamp-house, because I asked him to. He's taken the door he made, and now I want to know if it fits.", "from": "new"}
