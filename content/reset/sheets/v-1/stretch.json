@@ -1,0 +1,11 @@
+{
+  "id": "v-1",
+  "title": "From the cold road to the glow (B45 to B46)",
+  "opens": "seen:one_short",
+  "ends": "seen:B46",
+  "hands_per_visit": 240,
+  "hands_source": "iv-7's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "The road's lamps stop at the last cairn, and what the town wears and carries freezes past it. What it needs next is warm gear, out of the same pelts and hides that the beds want.",
+  "tinker": "Who goes past the last cairn, what they wear, what they eat out there, and what turns them round.",
+  "starts_with": "The morning after the last stretch of the road, with breakfast over. It is the last days of the Drift. The first scene says that the road is lit as far as it goes, who was lost on it, and that the Clear is three days off."
+}

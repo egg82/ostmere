@@ -1,5 +1,5 @@
-{"id": "sybil_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Sybil is.", "read_later": ["iii-3", "iii-5"]}
-{"id": "ralph_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ralph is.", "read_later": ["iii-3", "iii-8"]}
+{"id": "sybil_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Sybil is.", "read_later": ["iii-3", "iii-5", "v-1"]}
+{"id": "ralph_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ralph is.", "read_later": ["iii-3", "iii-8", "v-1"]}
 {"id": "oliver_fit", "kind": "flag", "rule": [{"when": "!oliver_cant | days:fall>=42", "value": true}], "about": "Oliver's arm has had its six weeks, or was never broken. oliver_cant stays set, so read this one.", "read_later": ["iii-2", "iii-3"]}
 {"id": "ulric_fit", "kind": "flag", "rule": [{"when": "!ulric_cant | days:fall>=21", "value": true}], "about": "Ulric's foot has had its three weeks, or was never crushed. ulric_cant stays set, so read this one.", "read_later": ["iii-2", "iii-3"]}
 {"id": "edith_gate", "kind": "flag", "rule": [{"when": "spear_with=davy & davy_is=town & done:lift_yard & !seen:carried_up & colony_way=lit & edith_is=town & !edith_cant", "value": true}], "about": "Edith has the gate by night, because the spear is Davy's, Davy has the carts and Richard is wanted in the yard.", "read_later": []}
@@ -29,7 +29,7 @@
 {"id": "push_went", "kind": "choice", "values": ["far", "back"], "about": "What the push came to. far: they reached the far gallery. back: they were driven back with nothing.", "read_later": ["iv-1"]}
 {"id": "john_arm", "kind": "flag", "about": "John's right arm is stiff for good, after the keepers.", "read_later": ["iv-1", "the-close"]}
 {"id": "davy_limp", "kind": "flag", "about": "Davy limps for good, after the keepers.", "read_later": ["iii-2", "iv-1", "the-close"]}
-{"id": "oliver_knee", "kind": "flag", "about": "Oliver has a slow knee for good, after the keepers.", "read_later": ["iii-2", "iii-6", "iv-1", "the-close"]}
+{"id": "oliver_knee", "kind": "flag", "about": "Oliver has a slow knee for good, after the keepers.", "read_later": ["iii-2", "iii-6", "iv-1", "v-1", "the-close"]}
 {"id": "baldwin_thumb", "kind": "flag", "about": "Baldwin's left thumb is crooked for good, and every notch he cuts leans.", "read_later": ["iii-2", "iv-1", "the-close"]}
 {"id": "o_care", "kind": "choice", "values": ["hands", "broth", "left"], "about": "The first answer to how John is looked after. left: he heals by himself.", "read_later": ["iii-2", "the-close"]}
 {"id": "care_way", "kind": "choice", "values": ["hands", "broth", "alone"], "about": "How John is being looked after now.", "read_later": ["iii-2", "iii-3", "iv-1"]}

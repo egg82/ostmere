@@ -22,7 +22,7 @@
 {"id": "guard_line", "kind": "choice", "values": ["none", "escort", "lamps", "both"], "start": "none", "about": "What guards the causeway's carts. It is a line on the season's works list.", "read_later": ["iv-5", "iv-6", "iv-7"]}
 {"id": "poles_gone", "kind": "flag", "odd": true, "about": "Raiders have cut the causeway's marker poles. Only the real game's raids set it, and never in this Clear: from the Still with pile_way=move, otherwise from the Drift.", "read_later": ["iv-5", "iv-6"]}
 {"id": "alice_word", "kind": "flag", "about": "Alice has been told that one of her sons is alive in a seam town in the west.", "read_later": ["iv-5", "v-1", "v-4", "the-close"]}
-{"id": "o_alice_letter", "kind": "choice", "values": ["send", "not", "left"], "about": "The first answer about Alice's letter west. left: it doesn't go, and she puts the paper away.", "read_later": ["the-close"]}
+{"id": "o_alice_letter", "kind": "choice", "values": ["send", "not", "left"], "about": "The first answer about Alice's letter west. left: it doesn't go, and she puts the paper away.", "read_later": ["v-1", "the-close"]}
 {"id": "letter_way", "kind": "choice", "values": ["send", "not"], "about": "Whether Alice's letter goes west on William's next run, as it stands now.", "read_later": ["iv-5", "iv-6", "v-1", "v-4", "the-close"]}
 {"id": "letter_gone", "kind": "flag", "about": "William has set out with Alice's letter, so it can't be taken back. Whichever stretch sends him off with it sets this.", "read_later": ["iv-5", "iv-6", "v-1", "v-4", "the-close"]}
 {"id": "coat_hung", "kind": "flag", "about": "Somebody has hung a wet coat on one of the keepers sitting in the gallery, and the player has been told.", "read_later": []}
