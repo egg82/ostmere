@@ -1,4 +1,5 @@
 {"id": "on_road", "kind": "flag", "about": "The player is out with the lamp-setters and sleeps where they sleep. player_is is road for as long as it holds, so the town's scenes and talk wait for them.", "read_later": ["v-1"]}
+{"id": "set_out", "kind": "flag", "about": "The player was out with the lamp-setters when they started from the north gate, whatever they said before or after."}
 {"id": "o_walk", "kind": "choice", "values": ["go", "stay", "left"], "about": "The first answer about whether the player walks with the setters. left: they stay at home.", "read_later": []}
 {"id": "apprentice", "kind": "choice", "values": ["none", "davy", "lewis"], "about": "Who had a place at Florence's bench when the first housing was poured. It can't change after that.", "read_later": ["v-1", "v-5", "the-close"]}
 {"id": "o_cold", "kind": "choice", "values": ["carry", "beacon", "lodge"], "about": "The kind of lamp the town meets the cold with. Unset: plain lamps, and it can still be answered.", "read_later": ["v-1", "v-2", "v-3", "v-5", "the-close"]}

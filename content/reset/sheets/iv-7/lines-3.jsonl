@@ -184,7 +184,7 @@
 {"id": "road_1_you_come_home_frostbitten", "in": "road_1=you come home frostbitten", "seq": 1, "who": "telling", "when": "always", "text": "The road's lit as far as the fourth cairn. You have frostbite, and you've lost two toes. You can still walk, and the mark of it stays.", "from": "new"}
 {"id": "card_row_unpick_lamp", "in": "card:o_row", "seq": 90, "who": "telling", "when": "seen:cairn_supper", "text": "It could hold a lamp there.", "from": "path"}
 {"id": "card_row_unpick_none", "in": "card:o_row", "seq": 90, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
-{"id": "nag_road", "in": "nag", "seq": 1, "who": "florence", "when": "visited:cairn_supper>=7 & done:first_pour & !stage:road_1>=1", "text": "The housings are poured, and they're cold enough to touch. Carry them up the road, and wash your hands after.", "from": "path"}
+{"id": "nag_road", "in": "nag", "seq": 1, "who": "florence", "when": "visited:cairn_supper>=7 & done:first_pour & !stage:road_1>=1", "text": "The first housing's poured, and it's cold enough to touch. Carry it up the road, and wash your hands after.", "from": "new"}
 {"id": "nag_road_none", "in": "nag", "seq": 1, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "journal_iv7_supper", "in": "journal", "seq": 7001, "who": "journal", "when": "seen:cairn_supper", "text": "Kate says the Chequer ran everything from somewhere up past the north gate, and that there's more she won't read us yet. Lucy wants lamps on the old cairns out there, and she wants to know who's going.", "from": "new"}
 {"id": "journal_iv7_supper_none", "in": "journal", "seq": 7001, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
