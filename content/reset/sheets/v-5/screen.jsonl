@@ -1,0 +1,4 @@
+{"id": "snd_pegs", "when": "seen:B50", "sound": "missing: a mallet on a wooden peg", "why": "B50"}
+{"id": "snd_clay_out", "when": "seen:clay_out", "sound": "missing: dry clay and stones coming apart", "why": "clay_out"}
+{"id": "snd_bucket_beat", "when": "course_way=row", "sound": "missing: a slow beat tapped on a bucket", "why": "o_stone_row, in the mornings"}
+{"id": "snd_fifth", "when": "stage:hearth>=3", "sound": "missing: one heavy stone set down on others", "why": "the Hearth reaching a fifth, and again at each fifth"}
