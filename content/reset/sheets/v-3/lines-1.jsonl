@@ -1,21 +1,10 @@
-{"id": "label_walls", "in": "card:walls", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_walls", "from": "new"}
-{"id": "text_walls", "in": "card:walls", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_walls", "from": "new"}
-{"id": "walls.1", "in": "walls@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.1", "from": "new"}
-{"id": "walls.2", "in": "walls@2", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.2", "from": "new"}
-{"id": "walls.3", "in": "walls@3", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.3", "from": "new"}
-{"id": "walls.4", "in": "walls@4", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.4", "from": "new"}
-{"id": "walls.5", "in": "walls@5", "seq": 1, "who": "telling", "when": "always", "text": "TODO walls.5", "from": "new"}
-{"id": "label_scarp_walk", "in": "card:scarp_walk", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_scarp_walk", "from": "new"}
-{"id": "text_scarp_walk", "in": "card:scarp_walk", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_scarp_walk", "from": "new"}
-{"id": "scarp_walk.1", "in": "scarp_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO scarp_walk.1", "from": "new"}
-{"id": "scarp_walk_out0", "in": "scarp_walk=both walkers come home whole", "seq": 1, "who": "telling", "when": "always", "text": "TODO scarp_walk_out0", "from": "new"}
 {"id": "goal.v3.press", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_press_on", "text": "There's a party still out past the last cairn. Say whether they should go on to the site or come back down the road.", "from": "new"}
 {"id": "goal.v3.watch_first", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & !seen:guesses", "text": "You're keeping the watch, across the flats. Every lamp on the road went low, and there'll be word in the morning.", "from": "new"}
 {"id": "goal.v3.watch_guard", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & open:o_lamp_guard", "text": "You're keeping the watch, across the flats. Something's been at the far lamps. Say what should be done about it.", "from": "new"}
 {"id": "goal.v3.watch_open", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & !seen:in_lamps", "text": "You're keeping the watch, across the flats. The setters are going to open every lamp on the road, to clean it.", "from": "new"}
 {"id": "goal.v3.watch_stay", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & open:o_stay_off", "text": "You're keeping the watch, across the flats. Somebody at home has taken their name off the party board. Say whether they can stay off it.", "from": "new"}
 {"id": "goal.v3.watch", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & walls_up<5", "text": "You're keeping the watch, across the flats. The lamp-house's walls are next. Come home when you want to see them.", "from": "new"}
-{"id": "goal.v3.watch_on", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch", "text": "You're keeping the watch, across the flats. The lamp-house's walls are up. Come home when you want to see them.", "from": "new"}
+{"id": "goal.v3.watch_on", "in": "goal", "seq": 1, "who": "telling", "when": "at_watch & !seen:B48", "text": "You're keeping the watch, across the flats. The lamp-house's walls are up. Come home when you want to see them.", "from": "new"}
 {"id": "goal.v3.dark", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:road_read & lamps_gone=12", "text": "Every lamp on the road went out. Tonight somebody will read out how each one is.", "from": "new"}
 {"id": "goal.v3.low", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:road_read", "text": "Every lamp on the road went low. Tonight somebody will read out how each one is.", "from": "new"}
 {"id": "goal.v3.count", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:guesses", "text": "The lamps have been counted. The setters are looking over the far end of the road, and there'll be word from them in the morning.", "from": "new"}
@@ -23,65 +12,3 @@
 {"id": "goal.v3.lit", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps & lamps_dark>=1", "text": "There are lamps out on the road. They need lighting again, and the setters have to open every one of them.", "from": "new"}
 {"id": "goal.v3.open", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:in_lamps", "text": "The setters are going to open every lamp on the road, to clean it. The lamp-house's walls come after that.", "from": "new"}
 {"id": "goal.v3.stay", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_stay_off", "text": "Somebody's taken their name off the party board. Say whether they can stay off it.", "from": "new"}
-{"id": "goal.v3.walls", "in": "goal", "seq": 1, "who": "telling", "when": "walls_up<5", "text": "TODO goal.v3.walls", "from": "new"}
-{"id": "goal.v3", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v3", "from": "new"}
-{"id": "nag.v3.walls", "in": "nag", "seq": 1, "who": "telling", "when": "visited:in_lamps>=7 & walls_up<5", "text": "TODO nag.v3.walls", "from": "new", "silent": true}
-{"id": "supper_fault.1", "in": "supper_fault", "seq": 1, "who": "telling", "when": "always", "text": "TODO supper_fault.1", "from": "new"}
-{"id": "own_supper.1", "in": "own_supper", "seq": 1, "who": "telling", "when": "always", "text": "TODO own_supper.1", "from": "new"}
-{"id": "small_town.1", "in": "small_town", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_town.1", "from": "new"}
-{"id": "tub_shed.1", "in": "tub_shed", "seq": 1, "who": "telling", "when": "always", "text": "TODO tub_shed.1", "from": "new"}
-{"id": "B48.1.site", "in": "B48", "seq": 1, "who": "telling", "when": "b48_at=site", "text": "TODO B48.1.site", "from": "new", "sets": {"b48_seen": true}}
-{"id": "B48.1", "in": "B48", "seq": 1, "who": "telling", "when": "always", "text": "TODO B48.1", "from": "new"}
-{"id": "B48.hill", "in": "B48", "seq": 10, "who": "telling", "when": "always", "text": "TODO B48.hill", "from": "new"}
-{"id": "B48.stone", "in": "B48", "seq": 20, "who": "telling", "when": "!stone_by=nobody", "text": "TODO B48.stone", "from": "new"}
-{"id": "B48.stone.v2", "in": "B48", "seq": 20, "who": "telling", "when": "always", "text": "TODO B48.stone.v2", "from": "new"}
-{"id": "B48.page.known", "in": "B48", "seq": 30, "who": "journal", "when": "letters_known", "text": "TODO B48.page.known", "from": "new"}
-{"id": "B48.page", "in": "B48", "seq": 30, "who": "journal", "when": "always", "text": "TODO B48.page", "from": "new"}
-{"id": "B48.unsaid", "in": "B48", "seq": 31, "who": "journal", "when": "unsaid_back", "text": "TODO B48.unsaid", "from": "new", "silent": true}
-{"id": "card_small_house_told", "in": "card:o_small_house", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_small_house_told", "from": "new"}
-{"id": "btn_small_house_gate", "in": "card:o_small_house", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_small_house_gate", "from": "new"}
-{"id": "card_small_house_gate", "in": "card:o_small_house", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_small_house_gate", "from": "new"}
-{"id": "small_house_gate.1", "in": "o_small_house=gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_gate.1", "from": "new"}
-{"id": "small_house_gate.change", "in": "o_small_house>gate", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_gate.change", "from": "new"}
-{"id": "btn_small_house_fire", "in": "card:o_small_house", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_small_house_fire", "from": "new"}
-{"id": "card_small_house_fire", "in": "card:o_small_house", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_small_house_fire", "from": "new"}
-{"id": "small_house_fire.1", "in": "o_small_house=fire", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_fire.1", "from": "new"}
-{"id": "small_house_fire.change", "in": "o_small_house>fire", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_fire.change", "from": "new"}
-{"id": "btn_small_house_sorrel", "in": "card:o_small_house", "seq": 14, "who": "telling", "when": "always", "text": "TODO btn_small_house_sorrel", "from": "new"}
-{"id": "card_small_house_sorrel", "in": "card:o_small_house", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_small_house_sorrel", "from": "new"}
-{"id": "small_house_sorrel.1", "in": "o_small_house=sorrel", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_sorrel.1", "from": "new"}
-{"id": "small_house_sorrel.change", "in": "o_small_house>sorrel", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_sorrel.change", "from": "new"}
-{"id": "btn_small_house_ridge", "in": "card:o_small_house", "seq": 16, "who": "telling", "when": "always", "text": "TODO btn_small_house_ridge", "from": "new"}
-{"id": "card_small_house_ridge", "in": "card:o_small_house", "seq": 17, "who": "telling", "when": "always", "text": "TODO card_small_house_ridge", "from": "new"}
-{"id": "small_house_ridge.1", "in": "o_small_house=ridge", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_ridge.1", "from": "new"}
-{"id": "small_house_ridge.change", "in": "o_small_house>ridge", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_ridge.change", "from": "new"}
-{"id": "small_house_left.1", "in": "o_small_house=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO small_house_left.1", "from": "new"}
-{"id": "card_keel_told", "in": "card:o_keel", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_keel_told", "from": "new"}
-{"id": "btn_keel_take", "in": "card:o_keel", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_keel_take", "from": "new"}
-{"id": "card_keel_take", "in": "card:o_keel", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_keel_take", "from": "new"}
-{"id": "keel_take.1", "in": "o_keel=take", "seq": 1, "who": "telling", "when": "always", "text": "TODO keel_take.1", "from": "new"}
-{"id": "keel_take.change", "in": "o_keel>take", "seq": 1, "who": "telling", "when": "always", "text": "TODO keel_take.change", "from": "new"}
-{"id": "btn_keel_leave", "in": "card:o_keel", "seq": 12, "who": "telling", "when": "always", "text": "TODO btn_keel_leave", "from": "new"}
-{"id": "card_keel_leave", "in": "card:o_keel", "seq": 13, "who": "telling", "when": "always", "text": "TODO card_keel_leave", "from": "new"}
-{"id": "keel_leave.1", "in": "o_keel=leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO keel_leave.1", "from": "new"}
-{"id": "keel_leave.change", "in": "o_keel>leave", "seq": 1, "who": "telling", "when": "always", "text": "TODO keel_leave.change", "from": "new"}
-{"id": "keel_left.1", "in": "o_keel=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO keel_left.1", "from": "new"}
-{"id": "card_house_guard_told", "in": "card:o_house_guard", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_house_guard_told", "from": "new"}
-{"id": "btn_house_guard_giles", "in": "card:o_house_guard", "seq": 10, "who": "telling", "when": "always", "text": "TODO btn_house_guard_giles", "from": "new"}
-{"id": "card_house_guard_giles", "in": "card:o_house_guard", "seq": 11, "who": "telling", "when": "always", "text": "TODO card_house_guard_giles", "from": "new"}
-{"id": "card_house_guard_giles_grey", "in": "card:o_house_guard", "seq": 12, "who": "telling", "when": "always", "text": "TODO card_house_guard_giles_grey", "from": "new"}
-{"id": "house_guard_giles.1", "in": "o_house_guard=giles", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_giles.1", "from": "new"}
-{"id": "house_guard_giles.change", "in": "o_house_guard>giles", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_giles.change", "from": "new"}
-{"id": "btn_house_guard_davy", "in": "card:o_house_guard", "seq": 13, "who": "telling", "when": "always", "text": "TODO btn_house_guard_davy", "from": "new"}
-{"id": "card_house_guard_davy", "in": "card:o_house_guard", "seq": 14, "who": "telling", "when": "always", "text": "TODO card_house_guard_davy", "from": "new"}
-{"id": "card_house_guard_davy_grey", "in": "card:o_house_guard", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_house_guard_davy_grey", "from": "new"}
-{"id": "house_guard_davy.1", "in": "o_house_guard=davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_davy.1", "from": "new"}
-{"id": "house_guard_davy.change", "in": "o_house_guard>davy", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_davy.change", "from": "new"}
-{"id": "btn_house_guard_none", "in": "card:o_house_guard", "seq": 16, "who": "telling", "when": "always", "text": "TODO btn_house_guard_none", "from": "new"}
-{"id": "card_house_guard_none", "in": "card:o_house_guard", "seq": 17, "who": "telling", "when": "always", "text": "TODO card_house_guard_none", "from": "new"}
-{"id": "house_guard_none.1", "in": "o_house_guard=none", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_none.1", "from": "new"}
-{"id": "house_guard_none.change", "in": "o_house_guard>none", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_none.change", "from": "new"}
-{"id": "house_guard_left.1", "in": "o_house_guard=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO house_guard_left.1", "from": "new"}
-{"id": "label_fetch_piece", "in": "card:fetch_piece", "seq": 1, "who": "telling", "when": "always", "text": "TODO label_fetch_piece", "from": "new"}
-{"id": "text_fetch_piece", "in": "card:fetch_piece", "seq": 2, "who": "telling", "when": "always", "text": "TODO text_fetch_piece", "from": "new"}
-{"id": "fetch_piece.1", "in": "fetch_piece@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO fetch_piece.1", "from": "new"}
