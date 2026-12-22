@@ -24,8 +24,8 @@ In the real game a stone is a day's work, and a dark road adds a day to each.
 THE HERD. o_herd | wool | meat | crossings | what it costs
 hunt | 8 at once | 120 meals | none, until the herd has been left alone seven days | three walkers for a day
 follow | 2 a season | none | all three, one at a time | one walker, two days each
-hunt after following | 8 at once | 120 | those learned drift over: every walk is a night longer, and the ring and the gully save nothing | the card says so before the tap
-follow after a hunt | what was taken stays, then 2 a season | - | open after seven days, so in V-3 | nothing
+hunt after following | 8 at once | 120 | those learned drift over: every walk is a night longer, and the ring and the gully save nothing, until the herd is followed again | the card says so before the tap
+follow after a hunt | what was taken stays, then 2 a season | - | open after seven days, so in V-3; one learned before the hunt is known again, with nothing walked twice | nothing
 left | none | none | none, and both answers stay open | nothing
 o_crossing | gives | learned already where tahr_way is set and it is picked first
 gully | loose cauk in half the days | the same
@@ -42,6 +42,7 @@ spirit (v-1's o_road_oil) | two bowls a lamp a night, half a night colder | 0
 a setter catching cinders | 22 in a hundred of a day at 2 a night, 56 at 5 | 0
 every second lamp lit | half a night colder for each walker | 0
 Vincent at his top | nothing | 0
+Ursula at her top | nothing: two lamp-nights more of eel oil | 0
 the far lamps left dark | a day more on each walk and each footing stone, and nobody hurt | 0
 a bound road | - | never short, and has no oil card
 
@@ -123,7 +124,7 @@ where the player is | what they get
 on the errand (found_seen) | seen, and the question is asked at the cairn
 at home | told in the hall by found_by
 at the watch | told by the carter, if they went there after the herd was seen: random players do. One who was there when V-2 opened sees nothing here until they come home (gap 11)
-at the post or on the road (out_at) | told where they are, by whoever comes in
+at the post or on the road (out_at, and player_is=road with it) | told where they are, by whoever comes in. The finding, last_stone and B47 come to them there; setter_home, setter_stones, lamp_name and every scene of the first half wait until they are home
 out past the cairn on another walk | told at the last cairn on the way back
 dead and waking | told when they've woken; the scene waits for that and nothing else
 
@@ -134,11 +135,11 @@ at home | the same clause, in the hall, as they take the bowl | - | the finder s
 
 O_LOST, each card in this order and at one length
 answer | what it takes | what is left behind | what stays open
-home | a day of the next walk | four loads, all that walk would have carried | nothing: they are home
+home | two people for a day, or the setters if nobody is sent | four loads, taken when the sled sets out | nothing: they are home
 stones | nothing today | N, by the cairn, and the others who set lamps will remember which was chosen | they can still be carried home, until the last course of the Hearth goes on
-left | as stones, by John's hands or found_by's | the same | the same
+left | as stones, by John's hands where he found them, else by the setters' or the walkers' | the same | the same
 What closes it is the last course. A beat of this sheet can't name it, so `until` is always, and the close's sheet shuts it.
-Changed from home to stones: only until the party is back with them. Changed to home at any time: setter_home plays then, and after B47 not before V-3's third day looked in on.
+Changed from home to stones: only until somebody has gone up with the sled. Changed to home at any time: setter_home plays then, and after B47 not before V-3's third day looked in on.
 
 NOTHING LIGHT AFTER THE FINDING. Bound by found_is: the day-pole and its change, idle_day, the slide and its change, the sled, the ditch, the full shelves, the cask, every small evening. The crews' cards (crews_off) go on, and from then their lines say who had the day and nothing else. V-1's evenings can't read this sheet: the build holds small_is, last_street and clear_beds from found_is on, as it does for clear_own (gap 6), and any still to come wait for V-3's third visit. The one light thing is chatter.v2.ivo, the day after the stone.
 
@@ -174,7 +175,7 @@ lamp | two lamps in ten, at the end, go out | none out, all low | a quarter day
 quick | two beds in ten, at the end, are left to the weather and what was sown is lost | none lost | a quarter day, and seed the store has
 none | no working, so nothing of one goes. The fires burn low for the night | the same | nothing
 the road (road_hold), twelve lamps | nothing spare | spare | to put back
-beacon, eight on the first working and four on the second | three out (two of the eight, one of the four), nine low | none out, twelve low | a quarter day a lamp
+beacon, eight on the first working and four on the second | three out (two of the eight, one of the four), nine low. A fifth of what is lit on each, rounded up: two out with every second lamp lit | none out, twelve low | a quarter day a lamp
 carry | twelve low, and every stone in every coat cold | the same: a stone holds nothing over | half a day of the share for a walk's stones
 plain, or never answered | twelve low, a blue bead over full cans, and fresh oil does nothing for a day | the same | nothing. They come up by themselves
 lodge | twelve out, three of their stones cracked | the same: each lamp is bound by itself | 0.12 of a day for each of nine; 0.33 and a new stone for each of three. 2.1 days in all
@@ -253,3 +254,12 @@ From the second pages reader, ruled by design session 46.
 From the third pages reader, ruled by design session 46.
 39. pot_dry_4 can share a visit with setter_home. The build holds it, as every other light scene, from found_is to B47.
 40. With no footing ever laid, three or four visits near the end have only the goal, which says what's waited for. Left so: that player has let the work stand.
+
+From the build reviews, ruled by design session 46.
+41. A walk's or a sent party's work_hh is hours for each person on it, as every sheet since Act II has it. Nobody multiplies it by hand: two walkers on a day's walk are 24 each. loose_cauk's 24 is the same.
+42. B47 is the one scene the build plays while the player is out on a job (b47_at=past). last_stone never is.
+43. What B47 took is set once, by its own lines: road_hold, home_hold, lamps_gone, lamps_cracked and spare_then. road_now and home_now are how things stand on any day, and only B47 reads them.
+44. A mark (frost_4) keeps somebody off their feet for V-1's seven days (frost_4_down) and no longer. The footings have nothing to do with it, and the player is never laid up by it.
+45. r_site_walk, r_site_cauk and the six r_site_hold rates count from the evening the lamp-house is lit, so never in this stretch. V-3 has what switches them on. r_ring_nights and r_gully_cauk count from when the way is known.
+46. tahr_short is the real game's, by tahr_hunt's leaves_out: the hunt is grey while fewer than two can go.
+47. Three coats at most here: the wool this stretch can bring. V-3 adds the two a season off a herd that is followed. wool_coats, r_wool_coat, r_oil_ursula and r_draw_cold: sizes proposed by the design session, worked out by nobody.
