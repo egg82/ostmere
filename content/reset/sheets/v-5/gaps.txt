@@ -293,7 +293,8 @@ GAPS
 OLDER STATES THAT NAME V-5 AND THAT NOTHING HERE READS YET (grep of the sheet, after this part)
 who_stands' : read by the fourth part: stayer, stay_way, frost_5 and clawed (by their *_down), crack_down (which reads crack_hurt_1 to 3), house_hurt. For its lines: stay_off, stayer_cool, vouch_off. V-6's: house_light, house_mark_full, o_cold. Proposed to be dropped here: apprentice, cast_by, lamp_tended, hollow_lamps.
 Lines for the scenes' writers: names_book, letters_key, o_reader, prudence_knows, entry_is (902), wed, nest_sleeps, o_lamp_called, lamp_peg, small_house, o_dinners, dinner_way, coat_on, pocket_has, own_tears, sits_by, pages_at, pages_first, last_home, words_way, words_by, words_eve, o_pupil, list_lost, tell_way, years_way.
-Read here through another state: walter_way (strings_now), grace_at (o_grace_sleeps), o_cord and cord_way (cord_west), o_lamp_house (lives_up), cauk_shell (cauk_ahead).
+Read here through another state: walter_way (strings_now), grace_at (o_grace_sleeps), o_cord and cord_way (cord_west), o_lamp_house (lives_up, in the scenes' `serves`).
+cauk_shell: V-4's count of cauk. No stage's inputs take it off, nor V-2's thirty; cauk_ahead reads only the cairn's stone and the piece. The table CAUK AHEAD adds all four, so the store has to supply the rest (gap 42).
 Not needed here, and proposed to be dropped from this stretch: o_way_in, o_way_in_2, o_way_in_3, trip_1 to trip_3, trips_home, vein_open, light_hurt, o_bright, o_strays, stray_way, stray_saves, case_first, o_cairn, cairn_way, case_is.
 
 FOURTH STRUCTURE PART (A1a3b): who_stands, o_stand_where, stand_board. Tables, then gaps from 31.
@@ -322,6 +323,7 @@ WHO CAN NEVER STAND, AND WHY, AS THE CARD SAYS IT
 always | Thompson, Kate, Sorrel, the bedesman, Bridget, Lucy, Joan, Walter, Edith, Thomasina, Anne: needed in the Hollow that night (card_stand_needed). The player lights it, and isn't on the board
 Lewis | he is the smith, unless it was he who took his name off
 Martin | only where Giles was the setter who was lost
+Whoever keeps the watch | anywhere but the causeway, and that only where a clerk who was walked home can keep the count (keeper_free, V-6 step 2)
 John, Davy | the far cold road only: Lucy has said no. John may, where he was let stay off or the player went for him
 Hugh, whole | anywhere but the near cold road, which he asked for
 Giles | beside Hugh, where he speaks for him
@@ -353,13 +355,26 @@ VISIT
 
 GAPS
 31. o_stand and oil_lamps are older sheets' ids (iii-1, and one more). The question is o_stand_where here. Proposed: yes.
+   Ruled (design session 52): yes.
 32. How much is a second pair of hands from the causeway? Proposed: two lamps more on the near cold road, as Hugh's father is.
+   Ruled (design session 52): yes.
 33. "Their warmth figure" has no state for each walker. Proposed: the ten in a hundred for each lamp stands for it, and Lawrence's cans take the first lamp off.
+   Ruled (design session 52): yes. The warmth figure isn't printed beside it.
 34. "A step better" for the walker the player went for. Proposed: half the odds.
+   Ruled (design session 52): yes.
 35. Hugh asks for the near cold road. If he is also the walker who took his name off, can he stand anywhere? Proposed: no, the near road or nowhere.
+   Ruled (design session 52): yes, the near road or nowhere. His line as the walker (seq 4) names no road; the road is in seq 5.
 36. "The smith": Lewis (seal_cut, roster L10). Proposed: he's greyed, unless he is the walker who took his name off.
+   Ruled (design session 52): yes.
 37. Giles at the gate (giles_at): the path has him stand with Hugh all the same. Proposed: the gate doesn't keep him home for this.
+   Ruled (design session 52): yes.
 38. The cold road starts across the flats, so rim_far now stops at `water` where the watch is outside. The first part's table didn't say so; V-6's step 3 does. Proposed: yes. Before the bars are first read, the card says nothing about it.
+   Ruled (design session 52): yes.
 39. When would the causeway's own lamps be dark? They burn oil. Proposed: causeway_dark is the real game's, and 0 in play.
+   Ruled (design session 52): yes, and only a working's lamps can: causeway_worked. Elsewhere the card says that its lamps burn oil and nobody is needed.
 40. The odds are printed here and rolled in V-6. Proposed: V-6's outcomes read near_odds and far_odds, by went_*.
+   Ruled (design session 52): yes.
 41. A name put up or moved after the answer has no line of its own. Proposed: the board shows it, and Lucy's line for John plays as he goes up on the far road. FORMAT: none needed; the build plays it.
+   Ruled (design session 52): no. Lucy's line is on the card, card_stand_john_far. Any other name just goes up.
+42. CAUK AHEAD counts V-2's thirty and V-4's digs, and the hearth card's inputs don't. Proposed: the card stays, the real game pays the cauk out of the store, and the card says how much is there already.
+   Ruled (design session 51): yes.

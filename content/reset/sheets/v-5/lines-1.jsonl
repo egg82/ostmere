@@ -21,6 +21,7 @@
 {"id": "who_stands.2.kate", "in": "who_stands", "seq": 2, "who": "kate", "when": "years_are=gone", "text": "TODO who_stands.2.kate", "from": "new"}
 {"id": "who_stands.2", "in": "who_stands", "seq": 2, "who": "thompson", "when": "always", "text": "TODO who_stands.2", "from": "new"}
 {"id": "who_stands.3", "in": "who_stands", "seq": 3, "who": "anne", "when": "always", "text": "TODO who_stands.3", "from": "new"}
+{"id": "who_stands.4.left", "in": "who_stands", "seq": 4, "who": "anne", "when": "stayer_here & o_stay_off=left & stay_way=stay", "text": "TODO who_stands.4.left", "from": "new"}
 {"id": "who_stands.4.john", "in": "who_stands", "seq": 4, "who": "john", "when": "stayer=john & can_john", "text": "TODO who_stands.4.john", "from": "new"}
 {"id": "who_stands.4.giles", "in": "who_stands", "seq": 4, "who": "giles", "when": "stayer=giles & can_giles", "text": "TODO who_stands.4.giles", "from": "new"}
 {"id": "who_stands.4.oliver", "in": "who_stands", "seq": 4, "who": "oliver", "when": "stayer=oliver & can_oliver", "text": "TODO who_stands.4.oliver", "from": "new"}
@@ -59,6 +60,7 @@
 {"id": "o_stand_where>nobody.1", "in": "o_stand_where>nobody", "seq": 1, "who": "anne", "when": "always", "text": "TODO o_stand_where>nobody.1", "from": "new"}
 {"id": "btn_stand_board", "in": "card:stand_board", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_stand_board", "from": "new"}
 {"id": "card_stand_board", "in": "card:stand_board", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_stand_board", "from": "new"}
+{"id": "card_stand_water.causeway", "in": "card:stand_board", "seq": 3, "who": "telling", "when": "cold_out & !causeway_held", "text": "TODO card_stand_water.causeway", "from": "new"}
 {"id": "card_stand_water", "in": "card:stand_board", "seq": 3, "who": "telling", "when": "cold_out", "text": "TODO card_stand_water", "from": "new"}
 {"id": "card_stand_water.none", "in": "card:stand_board", "seq": 3, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_near.safe", "in": "card:stand_board", "seq": 4, "who": "telling", "when": "on_near!=none & near_past=0", "text": "TODO card_stand_near.safe", "from": "new"}
@@ -70,6 +72,9 @@
 {"id": "card_stand_street.broken", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "street_way=break", "text": "TODO card_stand_street.broken", "from": "new"}
 {"id": "card_stand_street.warm", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "!street_way=break", "text": "TODO card_stand_street.warm", "from": "new"}
 {"id": "card_stand_street.none", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_causeway.stops", "in": "card:stand_board", "seq": 31, "who": "telling", "when": "!causeway_held", "text": "TODO card_stand_causeway.stops", "from": "new"}
+{"id": "card_stand_causeway.oil", "in": "card:stand_board", "seq": 31, "who": "telling", "when": "!street_way=break & (!causeway_worked | causeway_dark=0)", "text": "TODO card_stand_causeway.oil", "from": "new"}
+{"id": "card_stand_causeway.none", "in": "card:stand_board", "seq": 31, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "card_stand_glass.small", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "glass_lamp", "text": "TODO card_stand_glass.small", "from": "new"}
 {"id": "card_stand_glass.whole", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "lens_whole", "text": "TODO card_stand_glass.whole", "from": "new"}
 {"id": "card_stand_glass.left", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "lenses=0", "text": "TODO card_stand_glass.left", "from": "new"}
@@ -92,8 +97,10 @@
 {"id": "card_stand_hugh.pick", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "hugh_with=pick", "text": "TODO card_stand_hugh.pick", "from": "new"}
 {"id": "card_stand_hugh.none", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_needed", "in": "card:stand_board", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_stand_needed", "from": "new"}
-{"id": "card_stand_far_no", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "can_davy | can_john & !(stayer=john & o_stay_off!=left & !stay_way=ask)", "text": "TODO card_stand_far_no", "from": "new"}
+{"id": "card_stand_far_no", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "can_davy | can_john & !(stayer=john & (stay_way=go | stay_way=stay & o_stay_off!=left))", "text": "TODO card_stand_far_no", "from": "new"}
 {"id": "card_stand_far_no.none", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_john_far", "in": "card:stand_board", "seq": 32, "who": "lucy", "when": "on_far=john", "text": "I said no for John at the last cairn. This time he put his own name up, so I'll leave it there.", "from": "path"}
+{"id": "card_stand_john_far.none", "in": "card:stand_board", "seq": 32, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "card_stand_no_john.hollowed", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_john.hollowed", "from": "new"}
 {"id": "card_stand_no_john.away", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=road | john_is=post", "text": "TODO card_stand_no_john.away", "from": "new"}
 {"id": "card_stand_no_john.hurt", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "!can_john & !(john_is=dead | john_is=unmet)", "text": "TODO card_stand_no_john.hurt", "from": "new"}
@@ -103,6 +110,7 @@
 {"id": "card_stand_no_sybil.hurt", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "!can_sybil & !(sybil_is=dead | sybil_is=unmet)", "text": "TODO card_stand_no_sybil.hurt", "from": "new"}
 {"id": "card_stand_no_sybil.none", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_giles.hollowed", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_giles.hollowed", "from": "new"}
+{"id": "card_stand_no_giles.count", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "watch_by=giles & keeper_free", "text": "TODO card_stand_no_giles.count", "from": "new"}
 {"id": "card_stand_no_giles.watch", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "watch_by=giles", "text": "TODO card_stand_no_giles.watch", "from": "new"}
 {"id": "card_stand_no_giles.away", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=road | giles_is=post", "text": "TODO card_stand_no_giles.away", "from": "new"}
 {"id": "card_stand_no_giles.hurt", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "!can_giles & !(giles_is=dead | giles_is=unmet)", "text": "TODO card_stand_no_giles.hurt", "from": "new"}
@@ -119,6 +127,7 @@
 {"id": "card_stand_no_oliver.away", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "oliver_is=road | oliver_is=post", "text": "TODO card_stand_no_oliver.away", "from": "new"}
 {"id": "card_stand_no_oliver.hurt", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "!can_oliver & !(oliver_is=dead | oliver_is=unmet)", "text": "TODO card_stand_no_oliver.hurt", "from": "new"}
 {"id": "card_stand_no_oliver.none", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_davy.count", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "watch_by=davy & keeper_free", "text": "TODO card_stand_no_davy.count", "from": "new"}
 {"id": "card_stand_no_davy.watch", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "watch_by=davy", "text": "TODO card_stand_no_davy.watch", "from": "new"}
 {"id": "card_stand_no_davy.house", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "lives_up=davy", "text": "TODO card_stand_no_davy.house", "from": "new"}
 {"id": "card_stand_no_davy.away", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "davy_is=road | davy_is=post", "text": "TODO card_stand_no_davy.away", "from": "new"}
@@ -140,6 +149,7 @@
 {"id": "card_stand_no_marian.none", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_piers.asked", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "!can_piers & prudence_is=town & o_ask_piers=agree", "text": "TODO card_stand_no_piers.asked", "from": "new"}
 {"id": "card_stand_no_piers.none", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_denis.count", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "watch_by=denis & keeper_free", "text": "TODO card_stand_no_denis.count", "from": "new"}
 {"id": "card_stand_no_denis.watch", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "watch_by=denis", "text": "TODO card_stand_no_denis.watch", "from": "new"}
 {"id": "card_stand_no_denis.none", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_lewis.hollowed", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_lewis.hollowed", "from": "new"}
