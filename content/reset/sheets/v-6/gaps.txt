@@ -1,0 +1,106 @@
+V-6: WHAT THE PATH LEAVES OPEN, AND THE TABLES
+"Proposed" is the first structure writer's, worked out by nobody.
+
+FIRST STRUCTURE PART (A1a): from the dusk to the stone being held. Everything after stone_held is the second writer's.
+
+THE STAND-INS (A1a2 replaces them, keeping the ids)
+first_morning, second_day, B53, and the question o_first_job, which the stretch's `ends` reads. One TODO line each.
+
+EACH ROAD, AND WHAT STOPS THE LIGHT THERE (V-5's rows, read and not worked out again)
+road | what stops it | state | what the night can still change
+post, camp | their bar was short, or they're shut | rim_post, rim_camp | nothing
+causeway | only a working's lamps can be dark (causeway_worked), with nobody on it | causeway_held, night_causeway | lamps given back at step 1
+watch | not across, or its bar was short, or shut | night_watch | the causeway only
+near cold road | near_dark past near_pass | light_cairn=near | carry, and the odds. Never feed: those lamps aren't on a working
+far cold road | far_tonight past far_pass | light_cairn=far | carry, the odds, and feed on a beacon road
+lamp-house | its Unpaid (cairn_is=whole) | light_far=bend | o_cold_house
+its bar | short, or shut | night_rim=short, shut | nothing: the light gets there all the same
+far_tonight is far_dark less night_back. night_odds is V-5's far_odds for the lamps that are left.
+
+WHAT o_orders GIVES BACK, AND WHAT IT COSTS
+Pick 3 is o_hand, pick 5 is road_hold. The lamps and the 96 are proposed; the 84 and the 72 are math/echo-sizes.jsonl's.
+taken off | lamps, pick 5 beacon | lamps, plain, carry or lodge | costs | there to take with
+the beds | 1 | 0 | a sowing: 84 meals | the first working on the beds, or pick 3 quick and still_barley
+the stones at the end | 2 | 0 | 72 hand-hours, a crew a day late | pick 3 ember, or a chain with the warm wall
+what it feeds first | 3 | 0 | 96 hand-hours, bound again | the first working at the forge, the gallery or the post
+nothing (or stand) | 0 | 0 | whatever is last on the working at home goes unfed (night_last) | always
+pick 3 lamp: the last thing is the causeway's lamps, so standing costs nothing at home, and the lamps back can light the causeway on any pick 5.
+Does one win in every row? No. Beacon, one dark: the beds do it, or somebody on the far road does it for nothing. Beacon, five dark, somebody there: the first thing leaves two, both safe; the beds leave four, two of them on odds. Beacon, nobody there: only one dark can be cleared by the beds, and three need the dearest. Off a beacon road it changes no lamp on the cold road, only what goes cold at home, and there the beds are the cheapest wherever there are any.
+
+THE THREE COLD QUESTIONS
+question | asked when | answers, and where each gets the light
+o_cold_road | visit 2: the light is across and meets a dark lamp | carry: past the safe ones, to the end if they're all safe. Grey with nobody on the road of the first dark lamp. feed: feed_left lamps short of the end. Grey off a beacon road, or with nothing left to take off. stop: here
+o_cold_odds | visit 3: only on carry, with lamps past the safe ones | on: the end, at near_odds and night_odds. Grey if whoever would go was frostbitten in V-1. stop: the last safe lamp
+o_cold_house | visit 3 or 4: only at the last cairn, with the Unpaid still walking and somebody living there | on: the lamp-house. bright: door_fight, 5 in a hundred for Davy, 2 for anybody else, and the light comes in either way. dim: whoever carries is a day longer off their work, or the last lamp is fed; grey with neither. stop: one lamp short
+
+THE FOUR VOICES, first that hold
+place | state | needs | who has it instead
+camp | say_camp | inside, Alexander met and not beside Hugh, the stone moved or the split met and the pile not guarded | later in the order: Isabella where the camp was given, or one of its crew (camp_voice)
+Robert's road | say_robert | o_cutter answered, or the search | Anne says it, always. Never answered: last in the order
+the post | say_post | inside, Nicholas or Marian living there and not placed | nobody: it lights on the board
+the watch | say_watch | inside, and a clerk home or a street broken or left warm | watch_voice: its keeper; the clerk who counts, if the keeper is on the causeway; the carter for the stone keepers. Otherwise later in the order
+the waystation | night_sleeper | a walker asleep there | nobody
+the hall door | voice_2=v6_door | fewer than two places have anything to say | -
+
+ON THE WAY UP THE COLD ROAD (three at most, in this order)
+the lost setter's cairn | light_cairn=end, lost_way=stones | beside it: cairn_by, only if on that road or on none
+Alexander beside Hugh | the light is past where they stand, hugh_with=alexander | nobody
+the Unpaid that isn't there | cairn_is broken or unpicked | the setter at the lamp
+the goat | goat_said | the setter there
+the sixth cairn | keepers_help=sat | nobody speaks
+
+WHO IS AT THE STONE
+ending | course_of | the button's answer | there | who instead
+the roll | table | table | the player, Kate, the bedesman where roll_pages_in | Kate always. The bedesman is never away
+the Chequer's, first way | bound | bound | Thompson | nobody: binds_by turns to kate when he can't
+the Chequer's, second way | seal | seal | Kate reads, the smith has cut the seal. Bridget has gone before it | Lewis, or Martin
+Sorrel | hand | hand | Sorrel, whose hand is on it already | nobody
+
+WHO ISN'T THERE
+speaker | what can take them away | who instead
+Anne | nothing in any sheet: she is never dead, hurt or sent on a job | nobody needed. She has the board all night
+Joan, Thomasina, Kate, Thompson, the bedesman, Sorrel, Lucy | nothing in any sheet | -
+Walter | dead, or his string gone | the singers
+Edith | hurt | her line is silent
+Nicholas, Marian | dead, at home, placed | each other, then silence
+Davy, Oliver at the lamp-house | living elsewhere | the setters (house_by). Shut: nobody
+the three placed | they are on their roads | they speak nowhere in the Hollow
+
+THE NIGHT CAN'T STICK
+Random nights: 260 from eleven start saves, with who is placed, dead, hurt or away, every road, place, order and ending drawn at random, a third of them with everybody laid up, some visits a month apart, and a quarter of the questions gone past. Every one was held, in 3 to 8 visits, and no question left the screen without an answer.
+Everybody who speaks in the night's own scenes is Anne, or is chosen by a state that says they are there. The older jobs are all closed (closes, night_on), so nobody can be sent while it lasts. Somebody already out when it begins: V-5's button waits for them. deadlock.py lists nothing for v-6.
+Every question of the night is "left": null with its own holds, and reads only things nothing in the night changes. days: is in the second writer's stand-ins only; the bowl reads visited:.
+stop is never grey on the three cold questions, stand is never grey, and o_hold_stone always has one answer, by course_of.
+The hush: from dusk to stone_held a play's pages hold no chatter, nag, journal or screen line of any sheet; the goal is V-6's own by night_step; the stone heap's line and the standing cards that send nobody (the pot, the oil, the board) stay on screen, as they do every night.
+
+VISITS TO THE BUTTON, and the first morning after it
+night | the dusk | the roads | the odds | the cairns and the house's question | the house and the button | first morning
+easy (slack, the Unpaid gone) | 1 | 2 | - | - | 3 | 4, nothing asked but the button
+middling (one dark) | 1 | 2 | - | 3 | 4 | 5
+stretched, the odds taken | 1 | 2 | 3 | 4 | 5 | 6
+nobody placed, let it stop | 1 | 2 | - | - | 3 | 4
+fewest people | 1 | 2 | - | 3 | 4 | 5
+The watch outside | 1 | 2 | - | - | 3 | 4
+A placed carrier who is safe all the way makes a night the same length as an easy one, if the Unpaid is gone.
+
+WHAT AN EASY NIGHT SHOWS, IN ORDER
+the price going in; the charwood; the strings; it catches; the workings dim outward; Anne's line; a board with no thread, and one line of hers | the light leaves the gate; four places; the top row lights without stopping | the way up; the goat or the cairn; the house; the last peg; nobody holds it; the button | its reply.
+Nobody says that it was easy.
+
+GAPS
+1. o_hold is iii-4's id. The question is o_hold_stone. Proposed: yes. In the same way far_tonight and pass_1 to pass_3 stand for names older sheets have.
+2. What an order taken off gives back in lamps has no source. Proposed: beds 1, stones 2, what it feeds first 3, and 96 hand-hours to bind that again.
+3. Which lamps come back first where a working lights both the causeway and the cold road? Proposed: the sheet counts them for both, since a dark causeway stops everything; the real game's order cards decide.
+4. feed takes a second thing off, the cheapest that isn't lost already (feed_item). Proposed: yes, and the card names it before it's picked. With nothing left it's grey.
+5. One o_cold_odds for both roads. Where the near road has odds too, on means both, and stop means the near one. Proposed: yes, and the card names both walkers.
+6. Orders changed at step 1 make the odds smaller than the board said, never larger. Proposed: roll the smaller (night_odds), by V-5's own row.
+7. What the dim house costs a carrier: "one step off their warmth" has no size. Proposed: a day longer off their work, and no new odds.
+8. Dim, nobody on the far road, and no beacon: on is grey. Proposed: yes, and stop is the only answer, so the card must say it plainly.
+9. Whether Oliver's guard or Oliver is hurt at the door. V-4 has a guard apart from him. Proposed: whoever is on guard, 2 in a hundred, named as Oliver only where nobody else is up there. hurt_house=oliver is that.
+10. Frostbitten "in V-1" is read as frost_3 or frost_4 (the two pushes), not the older road's. Proposed: yes.
+11. No state says that a walker sleeps at the waystation. night_sleeper is the real game's, and `play` never meets it. Proposed: yes.
+12. No state says who cut the seal again. Proposed: Martin, unless o_smith=lewis and Lewis is in town.
+13. Somebody carried home hurt by the night isn't seen until the first morning. Proposed: Anne says on the night that they're coming home slowly, and the second writer has them carried in.
+14. The path has a stone left dead by the watch being short: the light crosses and the peg stays down, and the cold road is never asked. Proposed: as V-5's water.
+FORMAT: `hushes` holds back lines, and an older sheet's scene can still play in the night. In the random nights cairn_words, stone_home, real_age and last_night did (each after a state was forced; no play from V-5's own end has met one). Smallest change: while a state with hushes holds, only the latest open sheet's scenes play.
+FORMAT: `closes` takes a card off the screen, and `play` then counts whoever was on it as home. Smallest change: closed for new people, and whoever is out finishes.
