@@ -7,6 +7,5 @@
 {"id": "snd_gut", "when": "seen:walter_string & strings_now=full", "sound": "missing: gut strings being tuned", "why": "walter_string, o_gut"}
 {"id": "scr_rim_open", "when": "seen:clay_out", "lines": ["screen.v5.rim_top", "screen.v5.rim_bars"], "why": "the Rim screen, S-rim: its top, and under the bars"}
 {"id": "scr_rim_read", "when": "seen:clear_in", "lines": ["screen.v5.rim_bar", "screen.v5.rim_map"], "why": "the Rim screen once the bars have been read: each bar, and the map's line"}
-{"id": "scr_rim_jobs", "when": "seen:clear_in", "lines": ["screen.v5.rim_jobs"], "why": "S14: only where the daily jobs outnumber the people free for them, which the real game counts"}
 {"id": "snd_dance", "when": "seen:last_dance", "sound": "missing: a fiddle and feet on boards; singers and feet where walter_is!=town", "why": "last_dance"}
 {"id": "snd_string", "when": "string_broke", "sound": "missing: a fiddle string breaking", "why": "last_dance"}

@@ -414,3 +414,11 @@ SECOND SCENE WRITER (A2b): gaps from 51
    Ruled (design session 53): yes.
 57. The gut's settled text gives no card. Proposed, and written: the card says that one string breaks before long, and that the singers then sing without a fiddle.
    Ruled (design session 53): yes.
+
+THIRD SCENE PART (A2c): gaps from 58.
+58. The Rim screen's words have no place of their own: they stand as notes (screen.v5.rim_*), the top and the bars after clay_out, each bar and the map's line after clear_in. Proposed: the build prints them on the Rim screen, and there's no note.
+59. No state says that the daily jobs outnumber the people, or which place goes short first, so the settled line "There are more jobs than people to do them. The Tallyhouse watch will go short first." isn't written: it would show in every run. Proposed: a state the real game counts, and the line on it.
+60. short_other's first row is none on !send_on, so while o_short_bar is being asked it is always none, and the send card says that nobody goes short. In seven plays with a place short, the four versions that name one were never met. Proposed: drop !send_on from that row, so that the card can say which.
+61. The laugh, where the registry was read to the whole hall, reads seen:entry_night. Who else knows (Lucy, Prudence, the walker) isn't told. Proposed: yes.
+62. "My mother would have liked to be written down" has no state for walkers who stopped counting bowls. Proposed, and written: count_way=private.
+63. The path has Thompson say nothing aloud about being sorry, and gives no reply to being told. Proposed, and written: he asks to have the crossed line said again, then writes in his list book.
