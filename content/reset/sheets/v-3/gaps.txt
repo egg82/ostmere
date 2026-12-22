@@ -217,3 +217,12 @@ V-3, the road's scenes (road_read to peg_off), from their writer.
 29. In the in_lamps scene a player at home is told, lamp by lamp, and taps each on the road's picture. Only out_at=road opens them by hand. Proposed: yes.
    Ruled (design session 45): yes.
 ORDER. This part's goals stand in lines-1.jsonl, because the first that holds plays and the walls' goals must come after them.
+
+V-3, the evenings and the lamp (supper_fault to B48, the walls, the scarps, the piece and the lamp-house's guard), from their writer.
+Gap 28 is done: card_press_on_back.lodge, and r_press_oil is nothing on lodge.
+30. The journal's settled page needs the player to have seen the letters, and a player who is told hasn't. Proposed: whoever leads has a row of them copied in charcoal inside a sleeve. Nobody says whose they are.
+31. own_supper with years_are=gone has Lucy holding the spoon, so she is in that beat's `who` now. Proposed: yes; she says nothing there.
+32. The path has the frog next door by the gate, and the real one lives in a water barrel. Proposed: the small town's is made of mud.
+33. The unfinished line needs letters_known too, or the page it speaks of was never read. Proposed: without it, no line. At home it is iv-5's, word for word; anywhere else it leaves out the fire.
+34. Mary says "tomorrow's", but the small town's day can fall between the two suppers. Proposed: own_supper says "Thompson's day at the pot" and not "the next day".
+35. A player still out past the last cairn answers o_keel and o_house_guard there, where the bedesman and Giles aren't. Proposed: those replies are told there; whoever reads stone was on the walk, and speaks for o_keel=take.
