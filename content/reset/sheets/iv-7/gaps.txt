@@ -76,6 +76,8 @@ THE ORDER, at two visits a day: 1 salt_page or real_age; 2 cairn_supper (o_cold)
    Ruled (design session 38): yes.
 
 OLDER RECORDS that stop being true here (not edited)
+iv-4: o_keep_watch. From here giles_free and davy_free also ask that they aren't laid_up, frost_down, or with the party (sent on a stretch, until B45).
+iv-6: nest_again and worst_load, and any older job. The build reads frost_down wherever an older job reads laid_up, and the party that is waiting on the road counts as out until B45.
 iv-6: o_pupil's change (2). iv-4: keepers_crew's numbers (18); o_keepers is asked about again by first_housing where keepers_way=stand. iii-7: r_ralph_night once ralph_eyes=dark (r_ralph_night_stops). iv-2: r_arcana_sharper was already stopped by letgo. iv-3: entry_night after letgo, and ulric_bowl=back, read as far (IV-6, 32). Whatever cards hold warming stones by hand, the road's lamps by hand and stirring the mine's air: no sheet has a card by those names, so the real game's are the ones retired.
 iv-5: o_row's unpick text gets its one sentence from card_row_unpick_lamp, here.
 
@@ -90,8 +92,8 @@ Lucy | the player, on the road | nobody by dark; Florence, alone | florence | on
 Lucy | giles, and he can go | Giles | giles | one short: Giles | seated | walks back with them, or hears it at the gate
 Lucy | sybil, and she can go | Sybil | sybil | one short: Sybil | seated | the same
 Lucy | a working keeper | it sits down short of it; Florence, alone | florence | nobody short | seated; she took the housing out of its hands | the same
-Lucy | nobody | nobody by dark; Florence, alone | florence | nobody short | seated | the same
-Lucy | florence, or a name that can't go after all | Florence | florence | one short: Florence | seated | the same
+Lucy | nobody, or a keeper or the player who can't go after all | nobody by dark; Florence, alone | florence | nobody short | seated | the same
+Lucy | florence, or Giles or Sybil who can't go after all | Florence | florence | one short: Florence | seated | the same
 "Lucy leads" is an answer of no, or left, and the rows are the same for both. Lucy turns them back in every row. Nobody sees the moment in any.
 Florence off the board: with Giles or Sybil in the far slot it is their row, and she stays at home, because the lamp is up. With nobody, a keeper or the player there, it is that row. In the last row she's in the far slot, so she is on the board.
 The morning after: giles, Martin; sybil, William with Andrew's word, to Ralph; florence, her bowl, by apprentice. The player wakes in time for it in the first two rows.
@@ -137,7 +139,7 @@ Rates: iii-1 r_sybil_mary reads sybil_is already. iv-1 r_relay_hand and r_relay_
 iv-4's watch_by=giles can't be him: whoever keeps the watch is never in the far slot. iv-6's r_pupil rates read pupil_way: from here they read apprentice and cast_by.
 Chatter stops with the act. Goals, nags and journal lines that name any of the three were not read (no older file was searched for names inside its words).
 
-WHAT COMES BEFORE B45 AND WHAT WAITS. At home, B45 waits while anything left over is ready to play (road_late). A player on the road has it without them, and whatever is left comes in V-1.
+WHAT COMES BEFORE B45 AND WHAT WAITS. At home, the party stays at the eighth cairn while anything left over is ready to play (road_late), and last_lamp waits with it. B45 waits for none of it. A player on the road has both without them, and whatever is left comes in V-1. The party counts as out until B45, so a scene that is held only because one of them is out isn't counted in road_late: the two would wait for each other for ever. It comes in V-1.
 
 SCENES, THE FIRST PART (salt_page to night_of_ash; lines-2 and lines-3). Each: the question, the proposed answer, what it touches.
 33. Who tells the road's marks at home. Proposed: Lucy at the gate, Davy or Denis that evening, Denis the morning after. The gate is the city's, so a player at the watch is told there.
@@ -198,3 +200,24 @@ THE DAYS BETWEEN (lines-8).
    Ruled (design session 43): yes. The build writes down who the town sends on the day they go.
 58. floor_left.1 and .1b: Constance's settled words say that the far lamps 'go short in four days', and o_floor is only asked once they're out. Proposed: the blank stays, as the nights her share lasts, and the words become 'That will keep the far lamps lit for {n} days', after 'I have counted out a share myself'.
    Ruled (design session 43): yes, those words. The third pages reader makes the change, in .1 and .1b.
+
+FROM THE BUILD REVIEWS AND THE STORY TESTER (design session 43; ruled there, and written here by the structure editor).
+59. What the big working costs with no page left, or with the question left: 3 of pale ash (beacon) or 3 silver (lodge), as `store` costs. A cost on o_cold would grey the answer, so r_beacon_paid and r_lodge_paid take it, once, as soon as the store has 3. The working starts all the same.
+60. What a load is worth. Proposed by the design session, worked out by nobody:
+What | Loads
+a setter carries | 2
+the sled carries | 4
+a housing with its lens | 1
+a lamp's oil for the stretch | 1
+a full ration | a quarter of what the party carries
+half a ration | an eighth of what the party carries
+the housings two keepers carry | 2 fewer for the setters, on the second stretch as far as the sixth cairn; none fewer with edge_is=back
+a load nobody can carry | the stretch is 6 hours longer (r_party_late)
+The ruling had a full ration as one load for every four people and half as one for eight. The settled words on the cards, and math/act-4.md, have it as one load in every four, so that is what stands. Three setters carry 10, which is 7.5 besides a full ration, and 8.75 besides half. A stretch has 2 loads for each lamp: 2 or 4 at every third cairn, 4 at every second, 8 at every cairn. A plain party of three is on time on every stretch at every third and every second. At every cairn it is half a load over on a full ration, which counts as one, and on time on half.
+61. What the ration costs. math/act-4.md has no food for a night out, only the carrying. Proposed by the design session, worked out by nobody: one of meat or fat a setter a night, and half of that on half (r_ration_food, r_ration_food_half). An input can't read how many go, so it's a rate, and the road's cards print it.
+62. A cracked lens is lost. The lamp is dark until the next walk brings another, at one lens and half a day of whoever goes, here and in V-1. Proposed by the design session, worked out by nobody (r_crack_lens, r_crack_walk).
+63. The keepers on the road. The road's two come off whatever the crew has them doing, and the crew's card shows two fewer (one, where one is left).
+64. Dropped: a lit stretch doesn't move, for any kind of lamp. How much oil the beacon's source is fed, and where its second working takes over, are the build's defaults.
+65. Dropped: thirst. The road's water goes with the food.
+66. The carter. With watch_by=denis, Denis stays at the watch, and a carter with no name fetches the player and tells what was seen.
+67. lamps_bound and lamps_plain are counted by the real game as each stretch is lit, from ward_stones, deep_loads, silver and lodge_mix. No condition here can work out how far the stones go.
