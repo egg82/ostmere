@@ -111,4 +111,4 @@
 {"id": "goal.v4.two", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2", "text": "TODO goal.v4.two", "from": "new"}
 {"id": "goal.v4.last", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3", "text": "TODO goal.v4.last", "from": "new"}
 {"id": "goal.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v4", "from": "new"}
-{"id": "nag.v4.shell", "in": "nag", "seq": 1, "who": "ralph", "when": "ralph_is=town & visited:o_way_in>=3 & o_way_in & !o_way_in=left & trips_home<1 & !trip_out", "text": "TODO nag.v4.shell", "from": "new", "silent": true}
+{"id": "nag.v4.shell", "in": "nag", "seq": 9401, "who": "ralph", "when": "ralph_is=town & visited:o_way_in>=3 & o_way_in & !o_way_in=left & trips_home<1 & !trip_out", "text": "TODO nag.v4.shell", "from": "new", "silent": true}
