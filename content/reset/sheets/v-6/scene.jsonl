@@ -19,3 +19,5 @@
 {"id": "crock_out", "at": "the long table", "when": "seen:crock_supper", "day": "a crock with its cloth off", "night": "the same, lower", "art": "missing: a stoneware crock", "until": "seen:second_day"}
 {"id": "roll_table", "at": "the hall", "when": "stone_held & course_of=table & seen:table_ready", "day": "Kate's table turned to face the door, with a ruled page on it", "night": "the same, with a lamp", "art": "as Kate's table", "until": "seen:B53"}
 {"id": "seal_back", "at": "beside the player's bed", "when": "seen:smith_after", "day": "a small iron seal on a rag", "night": "the same", "art": "missing: an iron seal"}
+{"id": "lamp_board_easy", "at": "the hall wall", "when": "seen:dusk & !threads_any", "until": "stone_held", "day": "pegs in rows with no thread on any; each is turned up as its lamp answers", "night": "the same, by a lamp of its own", "art": "as lamp_board_night, without the threads"}
+{"id": "night_map", "at": "the map", "when": "seen:old_roads", "until": "stone_held", "day": "a low light along each road as far as it has got, and the lamp where it has stopped marked", "night": "the same", "art": "missing: road lights on the map, at half"}

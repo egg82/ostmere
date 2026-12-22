@@ -5,3 +5,6 @@
 {"id": "snd_quiet", "when": "seen:nobody_holds", "sound": "missing: one loud fire, and no voices", "why": "Step 4: the song has run down"}
 {"id": "snd_lamps", "when": "stone_held", "sound": "missing: lamps coming up one after another, further off each time, and singing under it", "why": "The reply to o_hold_stone"}
 {"id": "snd_no_ash", "when": "seen:first_morning", "sound": "the ash's hiss on the roofs stops for good; what is left is people, birds if there are any, and the fire", "why": "No new ash"}
+{"id": "snd_song", "when": "seen:dusk & !seen:cold_first", "sound": "missing: three women singing outdoors, with a fiddle where Walter plays", "why": "Step 1: the song starts at the dusk"}
+{"id": "snd_hand", "when": "seen:cold_first & cold_dark & !o_cold_road | seen:safe_end & odds_ask & !o_cold_odds | seen:at_door & house_ask & !o_cold_house", "sound": "the song stops in the middle; the fire goes on", "why": "Step 3: Joan has her hand up until the player has said"}
+{"id": "snd_song_on", "when": "seen:cold_first & !seen:nobody_holds & !(cold_dark & !o_cold_road) & !(odds_ask & !o_cold_odds) & !(seen:at_door & house_ask & !o_cold_house)", "sound": "missing: the same song, quieter, with no fiddle", "why": "Step 3: they go on from the next line"}
