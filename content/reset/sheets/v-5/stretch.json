@@ -10,7 +10,7 @@
   "starts_with": "The night of B49, in the Drift. The player is at home.",
   "closes": [
     {"when": "seen:B50", "talk": ["v-1", "v-2", "v-3"]},
-    {"when": "seen:still_in", "talk": ["v-4"]},
+    {"when": "seen:still_in | house_shut", "talk": ["v-4"]},
     {
       "when": "last_begun",
       "offers": [
