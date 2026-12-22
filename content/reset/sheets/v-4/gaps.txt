@@ -211,6 +211,15 @@ lodge | nothing: a bound lamp burns nothing, and the card says so | 0 | 4.9 | 4.
 Shuttering costs half a night off each walker, 2.1 a walk as above. The shorter light of a cracked lens isn't in the sum.
 A bound lamp shows nothing saved even with road_oil=spirit left over from before it was bound (stray_saves).
 
+BY VISIT, the second part's, as played (the first part's are above)
+player | walked_up | o_strays | anchor_found | cairn_eve | cairn_words or stone_home
+does what's next, or gone twenty days before 5, 6 or 9 | 4 | 7 | 8 | 11, three offices or more | 12; 11 with no cairn_eve
+an evening of V-3's left over | 5 | 7 | 8 | 11 | 12
+gone twenty days before 4 | 6 | 8 | 9 | 10 | 11
+the leaning cairn searched last of five | 4 | 7 | 13 | in V-5 | in V-5
+leaves everything | 4 | 7 | never | never | never
+past the last cairn, or fallen, from 5 to 10 | 4 | 11 | 12 | 15 | 16
+
 GAPS
 18. The path calls three of the cairns the first, the fourth and the last, and names two by their shape. Proposed: a shape for each: low, leaning, split, tall, capped. The three new shapes are nobody's.
 19. Who breaks or unpicks: in the city only the player could. The path has three people and names none. Proposed: any two or three walkers, the player among them or not, so the case can be finished with the player away or fallen.
