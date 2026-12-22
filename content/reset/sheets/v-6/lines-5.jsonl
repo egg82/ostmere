@@ -15,6 +15,7 @@
 {"id": "carried.1.john", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=john", "text": "John comes in from the near cold road on a cart, with one knee strapped.", "from": "new"}
 {"id": "carried.1.sybil", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=sybil", "text": "Sybil comes in from the near cold road on a cart, with her wrist in a splint.", "from": "new"}
 {"id": "carried.1.giles", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=giles", "text": "Giles comes in from the near cold road on a cart, with one foot wrapped up. He says he still can't feel it.", "from": "new"}
+{"id": "carried.1.hugh.father", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=hugh & hugh_with=alexander", "text": "Hugh comes in from the near cold road on a cart, with a bandage round his head. Alexander's walking beside it.", "from": "new"}
 {"id": "carried.1.hugh", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=hugh", "text": "Hugh comes in from the near cold road on a cart, with a bandage round his head.", "from": "new"}
 {"id": "carried.1.vincent", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=vincent", "text": "Vincent comes in from the near cold road on a cart, flat on his back.", "from": "new"}
 {"id": "carried.1.oliver", "in": "carried", "seq": 1, "who": "telling", "when": "hurt_near=oliver", "text": "Oliver comes in from the near cold road on a cart, with one ankle strapped.", "from": "new"}
@@ -109,7 +110,7 @@
 {"id": "second_day.5.silent", "in": "second_day", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "second_day.6.hand.told", "in": "second_day", "seq": 6, "who": "telling", "when": "course_of=hand & o_book=give & o_sorrel_again=told", "text": "Sorrel has written in their book that they hold the Hearth. They've read it this morning, and gone to sit with it.", "from": "new"}
 {"id": "second_day.6.hand.book", "in": "second_day", "seq": 6, "who": "telling", "when": "course_of=hand & o_book=give", "text": "There's a new line in Sorrel's book. It says, \"Offered to hold the Hearth.\"", "from": "new"}
-{"id": "second_day.6.hand", "in": "second_day", "seq": 6, "who": "telling", "when": "course_of=hand", "text": "Kate says that Sorrel was at the stone early, and offered to hold the Hearth.", "from": "new"}
+{"id": "second_day.6.hand", "in": "second_day", "seq": 6, "who": "telling", "when": "course_of=hand", "text": "Kate says that Sorrel was at the stone early again, and offered to hold the Hearth.", "from": "new"}
 {"id": "second_day.6.book", "in": "second_day", "seq": 6, "who": "telling", "when": "ash_line", "text": "Sorrel's book is open on the bench. It says, \"no ash today.\"", "from": "new"}
 {"id": "second_day.6", "in": "second_day", "seq": 6, "who": "telling", "when": "always", "text": "Sorrel tells one of the carters that there's no ash today. \"Is there not?\" he says, and he goes to see.", "from": "new"}
 {"id": "cold_jobs.1", "in": "cold_jobs", "seq": 1, "who": "mary", "when": "lost_beds", "text": "There's nothing alive in the warm beds. Would you find me two people with spades? I'll go and see what seed I've got left.", "from": "new"}
@@ -125,8 +126,8 @@
 {"id": "B53.2.book", "in": "B53", "seq": 2, "who": "telling", "when": "ash_line", "text": "Sorrel reads a line out of their book to whoever's nearest. \"No ash today.\"", "from": "new"}
 {"id": "B53.2", "in": "B53", "seq": 2, "who": "telling", "when": "always", "text": "Sorrel tells whoever's nearest that there's no ash today.", "from": "new"}
 {"id": "B53.3", "in": "B53", "seq": 3, "who": "lucy", "when": "always", "text": "I've got a list as long as my arm, and three of them want doing first. Which one is it?", "from": "new"}
-{"id": "journal.v6.ash", "in": "journal", "seq": 9601, "who": "journal", "when": "seen:first_morning", "text": "I went out early, and there was no ash on anything. I went round the yard twice.", "from": "new"}
-{"id": "journal.v6.ash.silent", "in": "journal", "seq": 9601, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "journal.v6.ash", "in": "journal", "seq": 9862, "who": "journal", "when": "seen:first_morning", "text": "I went out early, and there was no ash on anything. I went round the yard twice.", "from": "new"}
+{"id": "journal.v6.ash.silent", "in": "journal", "seq": 9862, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "screen.v6.season", "in": "screen", "seq": 9602, "who": "telling", "when": "stone_held", "text": "No season is on its way. The count has stopped.", "from": "new"}
 {"id": "screen.v6.season.silent", "in": "screen", "seq": 9602, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "screen.v6.map", "in": "screen", "seq": 9603, "who": "telling", "when": "seen:first_morning", "text": "There's a new line on the map, where the ash comes down now.", "from": "new"}

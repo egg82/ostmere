@@ -47,7 +47,7 @@
 {"id": "threads.2.ask", "in": "threads", "seq": 2, "who": "anne", "when": "orders_ask & (road_hold=beacon & lamps_dark=0 | causeway_worked & causeway_dark>=1)", "text": "{lamps}. Those are the ones that will go dark, unless you change what a working feeds.", "from": "new", "fills": {"lamps": {"from": "the numbers or names of the lamps that will go dark", "example": "The ninth, and the tenth"}}}
 {"id": "threads.2.nowork", "in": "threads", "seq": 2, "who": "anne", "when": "threads_any", "text": "{lamps}. Those are the ones that will go dark. There's nothing you could change here that would light them.", "from": "new", "fills": {"lamps": {"from": "the numbers or names of the lamps that will go dark", "example": "The ninth, and the tenth"}}}
 {"id": "threads.2.easy", "in": "threads", "seq": 2, "who": "telling", "when": "always", "text": "\"I got the thread out for nothing,\" she says, and she puts it back in her pocket.", "from": "new"}
-{"id": "bowl.1", "in": "bowl", "seq": 1, "who": "telling", "when": "always", "text": "Lucy comes across the yard to the Hearth with your bowl.", "from": "new"}
+{"id": "bowl.1", "in": "bowl", "seq": 1, "who": "telling", "when": "always", "text": "Lucy comes across the yard to the lamp board with your bowl.", "from": "new"}
 {"id": "bowl.2", "in": "bowl", "seq": 2, "who": "lucy", "when": "always", "text": "Somebody has to eat this. I've kept it hot twice.", "from": "path"}
 {"id": "old_roads.1", "in": "old_roads", "seq": 1, "who": "telling", "when": "always", "text": "The light leaves the gate and goes out along the old roads, one lamp and then the next. Anne turns up a peg for each.", "from": "new"}
 {"id": "v6_camp.1.alex.moved", "in": "v6_camp", "seq": 1, "who": "alexander", "when": "camp_voice=alexander & pile_way=move", "text": "You moved your stone out of our way, the night we came for it, and nobody was hurt.", "from": "path"}
@@ -70,6 +70,7 @@
 {"id": "v6_post.1.nicholas", "in": "v6_post", "seq": 1, "who": "nicholas", "when": "nicholas_is=post", "text": "MOTHER! IT'S ON OUR TRACK! IT'S PAST THE CLAMP AND THERE'S NOBODY CARRYING IT!", "from": "path"}
 {"id": "v6_post.1.marian", "in": "v6_post", "seq": 1, "who": "marian", "when": "marian_is=post", "text": "It's at the clamp. It's at the woodpile. It's at the door.", "from": "path"}
 {"id": "v6_post.1.none", "in": "v6_post", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "v6_post.2.edith.alone", "in": "v6_post", "seq": 2, "who": "edith", "when": "nicholas_is=post & edith_is=town & (went_causeway=marian | went_near=marian | went_far=marian | went_second=marian)", "text": "IT HASN'T WIPED ITS FEET!", "from": "new"}
 {"id": "v6_post.2.edith", "in": "v6_post", "seq": 2, "who": "edith", "when": "nicholas_is=post & edith_is=town", "text": "MOTHER! IT HASN'T WIPED ITS FEET!", "from": "new"}
 {"id": "v6_post.2.silent", "in": "v6_post", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "v6_watch.1.giles", "in": "v6_watch", "seq": 1, "who": "giles", "when": "watch_voice=giles", "text": "First pole lit at the gate end. Then the second. Then nine together, and then it was at the rail.", "from": "path"}
