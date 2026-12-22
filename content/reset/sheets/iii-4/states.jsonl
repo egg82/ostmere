@@ -40,3 +40,4 @@
 {"id": "smith_alone", "kind": "flag", "about": "Martin's arm is burned and the forge is down, so Lewis is the only smith and isn't sent below. III-5's burst sets it and the rebuild clears it. Declared here so that deep_walk and deep_again can leave him out.", "read_later": ["iii-5", "iii-8"]}
 {"id": "lists_on", "kind": "flag", "about": "From here a working's card has a list of what it feeds, and III-5's rates say what each thing gets. III-5 sets it.", "read_later": ["iii-5"]}
 {"id": "old_paper", "kind": "flag", "about": "A deep walk has brought old paper home, so there is some in the store.", "read_later": ["iii-6", "iii-8"]}
+{"id": "deep_sends", "kind": "choice", "values": ["off", "on"], "start": "off", "about": "Whether the deep walks go by themselves. A setting on the card.", "read_later": []}
