@@ -144,8 +144,8 @@
 {"id": "btn_last_course", "in": "card:last_course", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_last_course", "from": "new"}
 {"id": "card_last_course", "in": "card:last_course", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_last_course", "from": "new"}
 {"id": "last_course@1.1", "in": "last_course@1", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_course@1.1", "from": "new"}
-{"id": "btn_cart_back", "in": "card:cart_back", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_cart_back", "from": "new"}
-{"id": "card_cart_back", "in": "card:cart_back", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_cart_back", "from": "new"}
+{"id": "btn_watch_ride", "in": "card:watch_ride", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_watch_ride", "from": "new"}
+{"id": "card_watch_ride", "in": "card:watch_ride", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_watch_ride", "from": "new"}
 {"id": "goal.v5.start", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B50", "text": "TODO goal.v5.start", "from": "new"}
 {"id": "goal.v5.shut", "in": "goal", "seq": 1, "who": "telling", "when": "carts_stop=all & visited:B50>=7 & !done:hearth", "text": "TODO goal.v5.shut", "from": "new"}
 {"id": "goal.v5.rise", "in": "goal", "seq": 1, "who": "telling", "when": "!done:hearth", "text": "TODO goal.v5.rise", "from": "new"}
