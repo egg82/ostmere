@@ -157,6 +157,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
             yield f"beat {beat['id']} says {beat['says']!r}, which is no state with values"
         else:
             yield from (f"beat {beat['id']} has no words for {beat['says']}={v}" for v in names.values[beat["says"]] if v not in said)
+            yield from (f"beat {beat['id']} says {v}, which is a beat's own id" for v in names.values[beat["says"]] if v in names.by["seen"])
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
         yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
         for undone in beat.get("reopens", []):

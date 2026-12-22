@@ -746,6 +746,7 @@ def test_a_scene_that_says_a_state_is_sound_and_its_lines_are_met() -> None:
     (moods(scene("told", says="temper"), *BOTH), "says 'temper', which is no state with values"),
     (moods(scene("told", says="away"), *BOTH), "says 'away', which is no state with values"),
     (moods(scene("told", says="mood"), BOTH[0]), "beat told has no words for mood=sorry"),
+    (moods(scene("told", says="mood"), *BOTH, values=["glad", "K1"]), "beat told says K1, which is a beat's own id"),
     (moods(scene("told", says="mood"), BOTH[0], words("sorry.1", "sorry", "martin")), "martin isn't in that scene"),
 ])
 def test_a_scene_that_says_a_state_badly_is_found(sheet: Sheet, says: str) -> None:
