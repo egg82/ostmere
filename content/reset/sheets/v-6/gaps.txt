@@ -67,7 +67,7 @@ Davy, Oliver at the lamp-house | living elsewhere | the setters (house_by). Shut
 the three placed | they are on their roads | they speak nowhere in the Hollow
 
 THE NIGHT CAN'T STICK
-Random nights: 260 from eleven start saves, with who is placed, dead, hurt or away, every road, place, order and ending drawn at random, a third of them with everybody laid up, some visits a month apart, and a quarter of the questions gone past. Every one was held, in 3 to 8 visits, and no question left the screen without an answer.
+Random nights: 260 (40 and 220) from eleven start saves, with who is placed, dead, hurt or away, every road, place, order and ending drawn at random, a third of them with everybody laid up, some visits a month apart, and in the 220 a quarter of the questions gone past at first. Every one was held, in 3 to 8 visits, and no question left the screen without an answer.
 Everybody who speaks in the night's own scenes is Anne, or is chosen by a state that says they are there. The older jobs are all closed (closes, night_on), so nobody can be sent while it lasts. Somebody already out when it begins: V-5's button waits for them. deadlock.py lists nothing for v-6.
 Every question of the night is "left": null with its own holds, and reads only things nothing in the night changes. days: is in the second writer's stand-ins only; the bowl reads visited:.
 stop is never grey on the three cold questions, stand is never grey, and o_hold_stone always has one answer, by course_of.
@@ -88,7 +88,7 @@ the price going in; the charwood; the strings; it catches; the workings dim outw
 Nobody says that it was easy.
 
 GAPS
-1. o_hold is iii-4's id. The question is o_hold_stone. Proposed: yes. In the same way far_tonight and pass_1 to pass_3 stand for names older sheets have.
+1. o_hold is ii-2's id. The question is o_hold_stone. Proposed: yes. In the same way far_tonight and pass_1 to pass_3 stand for names older sheets have.
 2. What an order taken off gives back in lamps has no source. Proposed: beds 1, stones 2, what it feeds first 3, and 96 hand-hours to bind that again.
 3. Which lamps come back first where a working lights both the causeway and the cold road? Proposed: the sheet counts them for both, since a dark causeway stops everything; the real game's order cards decide.
 4. feed takes a second thing off, the cheapest that isn't lost already (feed_item). Proposed: yes, and the card names it before it's picked. With nothing left it's grey.
