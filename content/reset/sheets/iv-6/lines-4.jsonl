@@ -150,7 +150,7 @@
 {"id": "water_sits.1", "in": "water_sits", "seq": 1, "who": "telling", "when": "always", "text": "By dusk there's no steam left on the walls of the water office street. The clerks who still walk about in it have begun to go indoors.", "from": "new"}
 {"id": "water_sits.2.v2", "in": "water_sits", "seq": 2, "who": "telling", "when": "lawrence_is=desk", "text": "The rest come in by ones and twos. Each of them goes to their own desk and wipes the pen that's there.", "from": "new"}
 {"id": "water_sits.2", "in": "water_sits", "seq": 2, "who": "telling", "when": "always", "text": "They come in by ones and twos. Each of them goes to their own desk and wipes the pen that's there.", "from": "new"}
-{"id": "water_sits.3", "in": "water_sits", "seq": 3, "who": "denis", "when": "always", "text": "Should I light a lamp for them?", "from": "new"}
+{"id": "water_sits.3", "in": "water_sits", "seq": 3, "who": "denis", "when": "always", "text": "It's been getting colder in this street ever since you got the heron out. Should I light a lamp for them?", "from": "new"}
 {"id": "water_sits.4.v2", "in": "water_sits", "seq": 4, "who": "nest", "when": "nest_is=town", "text": "Not for them. Light one for us, on the step, so we can see to get back.", "from": "new"}
 {"id": "water_sits.4", "in": "water_sits", "seq": 4, "who": "kate", "when": "always", "text": "Put it on the step. I don't think they need it.", "from": "new"}
 {"id": "water_sits.5", "in": "water_sits", "seq": 5, "who": "telling", "when": "always", "text": "You stay until it's dark. Nobody gets up again. There are {n} of them, and they're dead, and they're all sitting straight.", "from": "new", "fills": {"n": {"from": "thirty-one less water_in", "example": "twenty-eight"}}}
