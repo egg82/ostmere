@@ -36,8 +36,8 @@ none of them met. Before that, a few players who always look in after the same g
 
 The five from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all. `i-1/handover.jsonl` lists what the first two days leave behind.
 
-A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. `lines-0.jsonl`, where there is one,
-is read first, and holds versions that have to be looked at before all the others.
+A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
+order, so versions that have to be looked at before all the others go at the top of the first.
 
 ## Conditions
 

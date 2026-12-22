@@ -366,7 +366,7 @@ GAPS
 412. The strains that go round again after all_told are the real game's. The sheet has no record for them. Proposed: yes.
    Ruled (design session 56): yes.
    Ruled since (question 185): they have one. The game picks the trouble (trouble_now) and who brings it (trouble_who), and trouble_can says whether they can. strain_round tells it, and its
-   `clears` is the one place that says what starts afresh. The question, its costs and its rates are the first round's own, and lines-0.jsonl has the words that would name the wrong person.
+   `clears` is the one place that says what starts afresh. The question, its costs and its rates are the first round's own, and the first lines of lines-1.jsonl are the words that would name the wrong person.
    No echo comes: every echo_<x> has been seen by then. davy_again and its states aren't cleared, or Davy would ask a second time for something somebody else had asked for.
    davy_west, nest_out and kate_out don't hold in the round, since nobody named goes anywhere.
 413. A child who crawls has no picture yet, nor a player who has aged twice. Proposed: art to be found, as each record's `missing` says.
