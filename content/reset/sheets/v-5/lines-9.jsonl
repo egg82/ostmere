@@ -60,29 +60,29 @@
 {"id": "card_stand_far_no", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "can_davy | can_john & !(stayer=john & (stay_way=go | stay_way=stay & o_stay_off!=left))", "text": "John: not the far cold road, because Lucy has said no.", "from": "new"}
 {"id": "card_stand_far_no.none", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_john.hollowed", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=hollowed & taken_way=deep", "text": "John: too badly hollowed to go.", "from": "new"}
-{"id": "card_stand_no_john.away", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=road | john_is=post", "text": "John: not at home.", "from": "new"}
+{"id": "card_stand_no_john.away", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=road | john_is=post | john_out", "text": "John: not at home.", "from": "new"}
 {"id": "card_stand_no_john.hurt", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "!can_john & !(john_is=dead | john_is=unmet)", "text": "John: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_john.none", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_sybil.hollowed", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "sybil_is=hollowed & taken_way=deep", "text": "Sybil: too badly hollowed to go.", "from": "new"}
-{"id": "card_stand_no_sybil.away", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "sybil_is=road | sybil_is=post", "text": "Sybil: not at home.", "from": "new"}
+{"id": "card_stand_no_sybil.away", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "sybil_is=road | sybil_is=post | sybil_out", "text": "Sybil: not at home.", "from": "new"}
 {"id": "card_stand_no_sybil.hurt", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "!can_sybil & !(sybil_is=dead | sybil_is=unmet)", "text": "Sybil: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_sybil.none", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_giles.hollowed", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "Giles: too badly hollowed to go.", "from": "new"}
 {"id": "card_stand_no_giles.count", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "watch_by=giles & keeper_free", "text": "Giles: keeps the watch. A clerk can do the counting that night, so he can stand on the causeway, and nowhere else.", "from": "new"}
 {"id": "card_stand_no_giles.watch", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "watch_by=giles", "text": "Giles: keeps the watch, and there's nobody else to do the counting that night.", "from": "new"}
-{"id": "card_stand_no_giles.away", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=road | giles_is=post", "text": "Giles: not at home.", "from": "new"}
+{"id": "card_stand_no_giles.away", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=road | giles_is=post | giles_out", "text": "Giles: not at home.", "from": "new"}
 {"id": "card_stand_no_giles.hurt", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "!can_giles & !(giles_is=dead | giles_is=unmet)", "text": "Giles: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_giles.none", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_hugh.hollowed", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "hugh_is=hollowed & taken_way=deep", "text": "Hugh: too badly hollowed to go.", "from": "new"}
-{"id": "card_stand_no_hugh.away", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "hugh_is=road | hugh_is=post", "text": "Hugh: not at home.", "from": "new"}
+{"id": "card_stand_no_hugh.away", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "hugh_is=road | hugh_is=post | hugh_out", "text": "Hugh: not at home.", "from": "new"}
 {"id": "card_stand_no_hugh.hurt", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "!can_hugh & !(hugh_is=dead | hugh_is=unmet) & pair_at", "text": "Hugh: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_hugh.none", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_vincent.hollowed", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "vincent_is=hollowed & taken_way=deep", "text": "Vincent: too badly hollowed to go.", "from": "new"}
-{"id": "card_stand_no_vincent.away", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "vincent_is=road | vincent_is=post", "text": "Vincent: not at home.", "from": "new"}
+{"id": "card_stand_no_vincent.away", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "vincent_is=road | vincent_is=post | vincent_out", "text": "Vincent: not at home.", "from": "new"}
 {"id": "card_stand_no_vincent.hurt", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "!can_vincent & !(vincent_is=dead | vincent_is=unmet)", "text": "Vincent: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_vincent.none", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_oliver.house", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "lives_up=oliver", "text": "Oliver: keeps the lamp-house.", "from": "new"}
-{"id": "card_stand_no_oliver.away", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "oliver_is=road | oliver_is=post", "text": "Oliver: not at home.", "from": "new"}
+{"id": "card_stand_no_oliver.away", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "oliver_is=road | oliver_is=post | oliver_out", "text": "Oliver: not at home.", "from": "new"}
 {"id": "card_stand_no_oliver.hurt", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "!can_oliver & !(oliver_is=dead | oliver_is=unmet)", "text": "Oliver: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_oliver.none", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_davy.count", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "watch_by=davy & keeper_free", "text": "Davy: keeps the watch. A clerk can do the counting that night, so he can stand on the causeway, and nowhere else.", "from": "new"}
@@ -101,17 +101,18 @@
 {"id": "card_stand_no_martin.needed", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "lost_is=giles & martin_is=town", "text": "Martin: needed at the Hearth that night.", "from": "new"}
 {"id": "card_stand_no_martin.hurt", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "!can_martin & !(martin_is=dead | martin_is=unmet)", "text": "Martin: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_martin.none", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "card_stand_no_marian.away", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "marian_is=road | marian_is=post", "text": "Marian: not at home.", "from": "new"}
+{"id": "card_stand_no_marian.away", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "marian_is=road | marian_is=post | marian_out", "text": "Marian: not at home.", "from": "new"}
 {"id": "card_stand_no_marian.asked", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "marian_is=town & o_ask_marian!=agree", "text": "Marian: hasn't put her name down for the cold road.", "from": "new"}
 {"id": "card_stand_no_marian.hurt", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "!can_marian & !(marian_is=dead | marian_is=unmet)", "text": "Marian: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_marian.none", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_piers.away", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "piers_out", "text": "Piers: not at home.", "from": "new"}
 {"id": "card_stand_no_piers.asked", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "!can_piers & prudence_is=town & o_ask_piers=agree", "text": "Piers: not well enough to go, or needed by Prudence.", "from": "new"}
 {"id": "card_stand_no_piers.none", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_denis.count", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "watch_by=denis & keeper_free", "text": "Denis: keeps the watch. A clerk can do the counting that night, so he can stand on the causeway, and nowhere else.", "from": "new"}
 {"id": "card_stand_no_denis.watch", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "watch_by=denis", "text": "Denis: keeps the watch, and there's nobody else to do the counting that night.", "from": "new"}
 {"id": "card_stand_no_denis.none", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "card_stand_no_lewis.hollowed", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=hollowed & taken_way=deep", "text": "Lewis: too badly hollowed to go.", "from": "new"}
-{"id": "card_stand_no_lewis.away", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=road | lewis_is=post", "text": "Lewis: not at home.", "from": "new"}
+{"id": "card_stand_no_lewis.away", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=road | lewis_is=post | lewis_out", "text": "Lewis: not at home.", "from": "new"}
 {"id": "card_stand_no_lewis.smith", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "stayer!=lewis & lewis_is!=dead & lewis_is!=unmet", "text": "Lewis: needed at the forge that night.", "from": "new"}
 {"id": "card_stand_no_lewis.hurt", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "!can_lewis & !(lewis_is=dead | lewis_is=unmet)", "text": "Lewis: not well enough to go.", "from": "new"}
 {"id": "card_stand_no_lewis.none", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
