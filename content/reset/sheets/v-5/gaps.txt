@@ -1,0 +1,93 @@
+V-5, first structure part: tables, then what the path leaves open.
+Sums are worked by sums.py in the writer's scratch folder, on math/act-5.md's sizes. "Proposed" is the first structure writer's, worked out by nobody.
+
+THE STAND-INS (their writers replace them; ids stay)
+full_table, william_back, who_stands, clear_ridge, last_dance: A1a3. rule_night, hall_evening, last_course: A1a2.
+
+A STAGE IS A FIFTEENTH
+Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks.
+
+PLACES: loads, cart-days there and back
+place | Still | Drift | Clear | sends
+Ashwood post | 4, 4 cd | 4, 4 cd | 6, 6 cd | charwood
+mining camp | 4, 8 cd | 6, 12 cd | 4, 8 cd | ruddle
+watch | 6, 12 cd | 4, 8 cd | 4, 8 cd | records
+lamp-house, cairn | 5, 15 cd | 6, 18 cd | 8, 24 cd | cauk
+lamp-house, hollow | 4, 20 cd | 5, 25 cd | 6, 30 cd | cauk, half as much again
+home's own stone | 7 cd | 7 cd | 7 cd | stone, until the fifth course is up
+
+CAN FOUR BARS BE FULL AT ONCE? Seven carts are 49 cart-days, 61 with Oliver at his top.
+site, season | the four, with home's 7 | left at 49 | left once the five are up | left with Oliver, building
+cairn, Still | 46 | 3 | 10 | 15
+cairn, Drift | 49 | 0 | 7 | 12
+cairn, Clear | 53 | 4 short | 3 | 8
+hollow, Still | 51 | 2 short | 5 | 10
+hollow, Drift | 56 | 7 short | 0 | 5
+hollow, Clear | 59 | 10 short | 3 short | 2
+So while the five go up, a player with the hollow and no Oliver can't fill all four in any season. Once the five are up home's stone stops, and the Still that stands has room for all four from either site: waiting for the last turn always gives everybody a way in. No size changes. The waystation and the caches are not in these sums (LEFT).
+
+DAYS TO THE FIFTH COURSE, marks' stops left out
+hungry | nothing ahead, cairn | hollow | stone in a row | if nothing could stand in
+nobody | 7.0 | 7.0 | 7.0 | 7.0
+the post | 10.5 | 10.5 | 9.0 | 14
+the camp | 10.5 | 8.4 | 10.5 | 14
+the watch | 14 | 14 | 14 | 14
+the lamp-house | 10.5 | 8.4 | 9.0 | 14
+all four, or no cart sent | 14 | 14 | 14 | 14
+A row does nothing with everybody fed, or with only the camp or the watch hungry. The card says so by lay_spare.
+
+CAUK AHEAD (V-2's thirty, V-4's count, the cairn's stone 40, the piece 60; they add)
+points ahead | nobody hungry | lamp-house | camp | both
+0 | 7.0 | 10.5 | 10.5 | 14
+30 | 7.0 | 8.4 | 9.5 | 12.6
+40 | 7.0 | 7.7 | 9.1 | 12.2
+60 | 7.0 | 7.0 | 8.4 | 11.2
+100 | 7.0 | 7.0 | 7.0 | 9.4
+130 | 7.0 | 7.0 | 7.0 | 8.0
+
+DOES ONE PLACE STARVED WIN EVERY SUM? In days, yes: from 60 points ahead the lamp-house goes hungry and the Hearth is no later. In carts, no, because its bar is short:
+site | saved by not feeding it, Drift / Clear | lost if it's outside: its first season free (Still) and half as much again to feed it for one season | 
+cairn | 18 / 24 | 15 + 7.5 = 22.5
+hollow | 25 / 30 | 20 + 10 = 30
+So it loses in the Drift, and is about even in the Clear. The one way that beats feeding it is to starve it while the five go up, feed it for the last seven days and wait for the last turn; that costs about a week and 14 points of charwood. No size changes: see gap 1.
+
+A SHUT PLACE sends nothing, can't have a full bar, stops the light, and nobody comes from it on the night of the bars. Its card (open_post and the rest) stays up: one load, there and back. The post, camp and lamp-house shut: their material can still be stood in for. The watch shut: no records come, and nothing stands in, so the five wait until a cart opens it. The goal has to say so.
+
+THE RIM'S LINE (rim_post, rim_camp, rim_watch, rim_far; V-6's night reads these rows)
+road | what it needs | what stops it
+the post, the camp | the bar full, not shut; no lamps | a short bar, or shut. The camp hangs on no other place
+the watch | the bar full, not shut; the causeway's lamps burn oil | a short bar. The first lamps are A1a3's board
+the cold road, any pick, lamps still out since B47 | lamps_dark=0 | dark: the first of them
+plain, carry, lodge (road_hold) | somebody placed on the first stretch | stretch: the last lamp or stone of it, that nobody has warmed
+beacon with room to spare (road_slack) | the lamp-house's bar | short
+beacon with none | the order set again, or somebody placed | dark: the end of the order; one on a full order, five on a stretched one
+the lamp-house | its bar full, not shut | short, shut
+Before the last turn "full" is as last read (*_read); once season_stands it is as it stands (*_bar).
+
+THE FIRE THAT WAITS
+2 points a night from a stack of 40, never below what the home fires need; then embers, and 14 to bring it back. A turn waited for is 6. The most it can ever cost: 40 + 14 = 54, under four days of a fed post, after twenty nights or two years.
+
+MARKS
+mark | ready | the scene | with its people away
+1, stage 3 | at once | full_table (A1a3) | theirs
+2, stage 6 | at once | count_told | Ulric; Oliver; the telling
+3, stage 9 | at once | william_back (A1a3) | theirs: he may not have left yet, or not be nine days gone
+4, stage 12 | at once; then who_stands on the next visit | hall_evening (A1a2), who_stands (A1a3) | theirs
+5, stage 15 | in the Clear, and the dance and the turn wait for nothing but visits | clear_ridge (A1a3) | theirs
+Every mark waits only for the player to be at home and awake, with no quiet day of Sorrel's on that visit.
+
+OLDER RATES THAT STOP BEING TRUE HERE
+v-2's r_site_cauk and v-4's r_lit_cauk go on, and r_house_far_cauk only points at them: the build uses one. v-4's r_house_loads (Oliver living up there, one load in six) adds to the lamp-house's cauk and to no bar. v-3's r_new_claim and r_piece_claim are read from B50 on.
+
+GAPS
+1. Starving the lamp-house costs no days from 60 points ahead. Proposed: leave it, since the Rim is the price, and say on the carts' card "it will be outside if its bar isn't full".
+2. If no cart is ever sent, does anything come home? Proposed: each place sends its own cart at half pace, so it takes 14 days and nobody is stuck. Oliver's line still comes after a week.
+3. A shut watch stops the five for good until a cart goes. Proposed: yes, with the goal naming it; it's the only thing that can.
+4. The path has the footing half a day faster. Proposed: r_clay_footing comes off the first fifth only.
+5. "No visit opens with o_final and anything else new". B50 waits for o_pages and V-4's leftovers, four visits at most. Proposed: yes.
+6. The carts' whole order can't be a state. FORMAT: a `setting` whose value is an ordered list. Until then carts_last is its foot and carts_stop what it leaves out.
+7. FORMAT: a state worked out from a sum (loads in seven days). Until then each *_bar is the real game's, and its rule here only gives `play` something true to show.
+8. last_course stands without what it needs. A1a2 adds O-final and the price to it.
+
+LEFT
+The waystation's and the caches' own bar: not declared, and in none of the sums. Named by the path as inside if the carts pass through them.
