@@ -61,9 +61,9 @@
 {"id": "seam.sat.home", "in": "fin_seam", "seq": 3, "who": "telling", "when": "(seam_a=sat | seam_b=sat) & post_shut", "text": "TODO seam.sat.home", "from": "new"}
 {"id": "seam.sat", "in": "fin_seam", "seq": 3, "who": "telling", "when": "(seam_a=sat | seam_b=sat)", "text": "TODO seam.sat", "from": "new"}
 {"id": "seam.3.silent", "in": "fin_seam", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "seam.crack.left", "in": "fin_seam", "seq": 4, "who": "telling", "when": "(seam_a=crack | seam_b=crack) & o_seam=left", "text": "TODO seam.crack.left", "from": "new"}
 {"id": "seam.crack.let", "in": "fin_seam", "seq": 4, "who": "telling", "when": "(seam_a=crack | seam_b=crack) & seam=surged", "text": "TODO seam.crack.let", "from": "new"}
 {"id": "seam.crack.held", "in": "fin_seam", "seq": 4, "who": "telling", "when": "(seam_a=crack | seam_b=crack)", "text": "TODO seam.crack.held", "from": "new"}
+{"id": "seam.crack_left", "in": "fin_seam", "seq": 4, "who": "telling", "when": "(seam_a=crack_left | seam_b=crack_left)", "text": "TODO seam.crack_left", "from": "new"}
 {"id": "seam.4.silent", "in": "fin_seam", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "seam.camp.near_stockade", "in": "fin_seam", "seq": 5, "who": "telling", "when": "(seam_a=camp | seam_b=camp) & camp_at=near & o_watch=stockade", "text": "TODO seam.camp.near_stockade", "from": "new"}
 {"id": "seam.camp.near", "in": "fin_seam", "seq": 5, "who": "telling", "when": "(seam_a=camp | seam_b=camp) & camp_at=near", "text": "TODO seam.camp.near", "from": "new"}
@@ -75,16 +75,17 @@
 {"id": "seam.alex.camp", "in": "fin_seam", "seq": 6, "who": "telling", "when": "(seam_a=alex | seam_b=alex) & o_split=camp", "text": "TODO seam.alex.camp", "from": "new"}
 {"id": "seam.alex.left", "in": "fin_seam", "seq": 6, "who": "telling", "when": "(seam_a=alex | seam_b=alex)", "text": "TODO seam.alex.left", "from": "new"}
 {"id": "seam.6.silent", "in": "fin_seam", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "seam.price.left_baldwin", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price | seam_b=price) & o_price=left & name_given=baldwin", "text": "TODO seam.price.left_baldwin", "from": "new"}
-{"id": "seam.price.left", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price | seam_b=price) & o_price=left", "text": "TODO seam.price.left", "from": "new"}
-{"id": "seam.price.ask", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price | seam_b=price) & o_price=ask", "text": "TODO seam.price.ask", "from": "new"}
-{"id": "seam.price.stand", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price | seam_b=price)", "text": "TODO seam.price.stand", "from": "new"}
+{"id": "seam.price_ask", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price_ask | seam_b=price_ask)", "text": "TODO seam.price_ask", "from": "new"}
+{"id": "seam.price_left.baldwin", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price_left | seam_b=price_left) & name_given=baldwin", "text": "TODO seam.price_left.baldwin", "from": "new"}
+{"id": "seam.price_left.nobody", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price_left | seam_b=price_left)", "text": "TODO seam.price_left.nobody", "from": "new"}
+{"id": "seam.price_stand", "in": "fin_seam", "seq": 7, "who": "telling", "when": "(seam_a=price_stand | seam_b=price_stand)", "text": "TODO seam.price_stand", "from": "new"}
 {"id": "seam.7.silent", "in": "fin_seam", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "seam.burners.home", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners) & post_shut", "text": "TODO seam.burners.home", "from": "new"}
 {"id": "seam.burners.tally", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners) & o_burners=tally", "text": "TODO seam.burners.tally", "from": "new"}
 {"id": "seam.burners.town", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners) & o_burners=town", "text": "TODO seam.burners.town", "from": "new"}
-{"id": "seam.burners.decline", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners) & o_burners=decline", "text": "TODO seam.burners.decline", "from": "new"}
-{"id": "seam.burners.left", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners)", "text": "TODO seam.burners.left", "from": "new"}
+{"id": "seam.burners.decline", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners | seam_b=burners)", "text": "TODO seam.burners.decline", "from": "new"}
+{"id": "seam.burners_left.home", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners_left | seam_b=burners_left) & post_shut", "text": "TODO seam.burners_left.home", "from": "new"}
+{"id": "seam.burners_left", "in": "fin_seam", "seq": 8, "who": "telling", "when": "(seam_a=burners_left | seam_b=burners_left)", "text": "TODO seam.burners_left", "from": "new"}
 {"id": "seam.8.silent", "in": "fin_seam", "seq": 8, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "fin_hand.1.ember", "in": "fin_hand", "seq": 1, "who": "telling", "when": "o_hand=ember", "text": "TODO fin_hand.1.ember", "from": "new"}
 {"id": "fin_hand.1.lamp", "in": "fin_hand", "seq": 1, "who": "telling", "when": "o_hand=lamp", "text": "TODO fin_hand.1.lamp", "from": "new"}
@@ -119,14 +120,14 @@
 {"id": "town3.2.silent", "in": "fin_town3", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "town3.dig.quarry", "in": "fin_town3", "seq": 3, "who": "telling", "when": "(town3_a=dig | town3_b=dig) & dig_way=quarry", "text": "TODO town3.dig.quarry", "from": "new"}
 {"id": "town3.dig.deeper", "in": "fin_town3", "seq": 3, "who": "telling", "when": "(town3_a=dig | town3_b=dig) & dig_way=deeper", "text": "TODO town3.dig.deeper", "from": "new"}
-{"id": "town3.dig.left", "in": "fin_town3", "seq": 3, "who": "telling", "when": "(town3_a=dig | town3_b=dig) & o_dig=left", "text": "TODO town3.dig.left", "from": "new"}
 {"id": "town3.dig.close", "in": "fin_town3", "seq": 3, "who": "telling", "when": "(town3_a=dig | town3_b=dig)", "text": "TODO town3.dig.close", "from": "new"}
+{"id": "town3.dig_left", "in": "fin_town3", "seq": 3, "who": "telling", "when": "(town3_a=dig_left | town3_b=dig_left)", "text": "TODO town3.dig_left", "from": "new"}
 {"id": "town3.3.silent", "in": "fin_town3", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "town3.piece", "in": "fin_town3", "seq": 4, "who": "telling", "when": "(town3_a=piece | town3_b=piece)", "text": "TODO town3.piece", "from": "new"}
 {"id": "town3.4.silent", "in": "fin_town3", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "town3.way.open", "in": "fin_town3", "seq": 5, "who": "telling", "when": "(town3_a=way | town3_b=way) & way_in_now=open", "text": "TODO town3.way.open", "from": "new"}
-{"id": "town3.way.left", "in": "fin_town3", "seq": 5, "who": "telling", "when": "(town3_a=way | town3_b=way) & o_way_in_hearth=left", "text": "TODO town3.way.left", "from": "new"}
 {"id": "town3.way.closed", "in": "fin_town3", "seq": 5, "who": "telling", "when": "(town3_a=way | town3_b=way)", "text": "TODO town3.way.closed", "from": "new"}
+{"id": "town3.way_left", "in": "fin_town3", "seq": 5, "who": "telling", "when": "(town3_a=way_left | town3_b=way_left)", "text": "TODO town3.way_left", "from": "new"}
 {"id": "town3.5.silent", "in": "fin_town3", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "fin_sorrel.1.told_book", "in": "fin_sorrel", "seq": 1, "who": "telling", "when": "sorrel_told & o_book=give", "text": "TODO fin_sorrel.1.told_book", "from": "new"}
 {"id": "fin_sorrel.1.told", "in": "fin_sorrel", "seq": 1, "who": "telling", "when": "sorrel_told", "text": "TODO fin_sorrel.1.told", "from": "new"}
@@ -167,10 +168,10 @@
 {"id": "names.5.silent", "in": "fin_names", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "names.ambrose.both", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose | names_b=ambrose) & sat_up=both", "text": "TODO names.ambrose.both", "from": "new"}
 {"id": "names.ambrose.second", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose | names_b=ambrose)", "text": "TODO names.ambrose.second", "from": "new"}
-{"id": "names.ambrose_no.left_ulric", "in": "fin_names", "seq": 6, "who": "ulric", "when": "(names_a=ambrose_no | names_b=ambrose_no) & o_sit_up=left & ulric_is=town", "text": "TODO names.ambrose_no.left_ulric", "from": "new"}
-{"id": "names.ambrose_no.left", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_no | names_b=ambrose_no) & o_sit_up=left", "text": "TODO names.ambrose_no.left", "from": "new"}
-{"id": "names.ambrose_no.no_ulric", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_no | names_b=ambrose_no) & ulric_is=town", "text": "TODO names.ambrose_no.no_ulric", "from": "new"}
-{"id": "names.ambrose_no.no", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_no | names_b=ambrose_no)", "text": "TODO names.ambrose_no.no", "from": "new"}
+{"id": "names.ambrose_left.ulric", "in": "fin_names", "seq": 6, "who": "ulric", "when": "(names_a=ambrose_left | names_b=ambrose_left) & ulric_is=town", "text": "TODO names.ambrose_left.ulric", "from": "new"}
+{"id": "names.ambrose_left", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_left | names_b=ambrose_left)", "text": "TODO names.ambrose_left", "from": "new"}
+{"id": "names.ambrose_no.ulric", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_no | names_b=ambrose_no) & ulric_is=town", "text": "TODO names.ambrose_no.ulric", "from": "new"}
+{"id": "names.ambrose_no", "in": "fin_names", "seq": 6, "who": "telling", "when": "(names_a=ambrose_no | names_b=ambrose_no)", "text": "TODO names.ambrose_no", "from": "new"}
 {"id": "names.6.silent", "in": "fin_names", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "names.setter.florence", "in": "fin_names", "seq": 7, "who": "telling", "when": "(names_a=setter | names_b=setter) & lost_is=florence", "text": "TODO names.setter.florence", "from": "new"}
 {"id": "names.setter.giles", "in": "fin_names", "seq": 7, "who": "telling", "when": "(names_a=setter | names_b=setter) & lost_is=giles", "text": "TODO names.setter.giles", "from": "new"}
@@ -191,20 +192,21 @@
 {"id": "road.3.silent", "in": "fin_road", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "road.bend.cut_his", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend) & bend_way=cut & road_way=robert", "text": "TODO road.bend.cut_his", "from": "new"}
 {"id": "road.bend.cut_yours", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend) & bend_way=cut", "text": "TODO road.bend.cut_yours", "from": "new"}
-{"id": "road.bend.lamp_his", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend) & bend_way=lamp & road_way=robert", "text": "TODO road.bend.lamp_his", "from": "new"}
-{"id": "road.bend.lamp_yours", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend) & bend_way=lamp", "text": "TODO road.bend.lamp_yours", "from": "new"}
-{"id": "road.bend.cloth", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend)", "text": "TODO road.bend.cloth", "from": "new"}
+{"id": "road.bend.lamp_his", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend) & road_way=robert", "text": "TODO road.bend.lamp_his", "from": "new"}
+{"id": "road.bend.lamp_yours", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend | road_b=bend)", "text": "TODO road.bend.lamp_yours", "from": "new"}
+{"id": "road.bend_left", "in": "fin_road", "seq": 4, "who": "telling", "when": "(road_a=bend_left | road_b=bend_left)", "text": "TODO road.bend_left", "from": "new"}
 {"id": "road.4.silent", "in": "fin_road", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "road.hill.frog", "in": "fin_road", "seq": 5, "who": "telling", "when": "(road_a=hill | road_b=hill) & hill_name=frog", "text": "TODO road.hill.frog", "from": "new"}
 {"id": "road.hill.loaf", "in": "fin_road", "seq": 5, "who": "edward", "when": "(road_a=hill | road_b=hill)", "text": "TODO road.hill.loaf", "from": "new"}
+{"id": "road.hill_left", "in": "fin_road", "seq": 5, "who": "telling", "when": "(road_a=hill_left | road_b=hill_left)", "text": "TODO road.hill_left", "from": "new"}
 {"id": "road.5.silent", "in": "fin_road", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "road.lead.anne", "in": "fin_road", "seq": 6, "who": "telling", "when": "(road_a=lead | road_b=lead) & road_lead=anne", "text": "TODO road.lead.anne", "from": "new"}
 {"id": "road.lead.martin", "in": "fin_road", "seq": 6, "who": "telling", "when": "(road_a=lead | road_b=lead)", "text": "TODO road.lead.martin", "from": "new"}
 {"id": "road.6.silent", "in": "fin_road", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "road.haul.archivist", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul) & o_haul=archivist", "text": "TODO road.haul.archivist", "from": "new"}
 {"id": "road.haul.salvager", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul) & o_haul=salvager", "text": "TODO road.haul.salvager", "from": "new"}
-{"id": "road.haul.melter", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul) & o_haul=melter", "text": "TODO road.haul.melter", "from": "new"}
-{"id": "road.haul.open", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul)", "text": "TODO road.haul.open", "from": "new"}
+{"id": "road.haul.melter", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul | road_b=haul)", "text": "TODO road.haul.melter", "from": "new"}
+{"id": "road.haul_open", "in": "fin_road", "seq": 7, "who": "telling", "when": "(road_a=haul_open | road_b=haul_open)", "text": "TODO road.haul_open", "from": "new"}
 {"id": "road.7.silent", "in": "fin_road", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "epi_i.1", "in": "epi_i", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_i.1", "from": "new"}
 {"id": "epi_ii.1", "in": "epi_ii", "seq": 1, "who": "telling", "when": "always", "text": "TODO epi_ii.1", "from": "new"}
