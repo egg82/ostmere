@@ -2,7 +2,7 @@
 {"id": "nest_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Nest is.", "read_later": ["ii-4", "v-1"]}
 {"id": "davy_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Davy is.", "read_later": ["ii-4", "v-1"]}
 {"id": "lettice_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Lettice is.", "read_later": ["ii-4", "ii-5", "v-1"]}
-{"id": "ambrose_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ambrose is.", "read_later": ["ii-4"]}
+{"id": "ambrose_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ambrose is.", "read_later": ["ii-4"], "on_board": "named"}
 {"id": "oliver_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Oliver is.", "read_later": ["ii-4", "v-1"]}
 {"id": "ulric_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ulric is.", "read_later": ["ii-4", "v-1"]}
 {"id": "bedesman_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where the bedesman is.", "read_later": ["ii-4"]}
