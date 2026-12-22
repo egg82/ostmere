@@ -1,0 +1,13 @@
+{"id": "roofs_clean", "at": "every roof", "when": "o_go_on", "day": "thatch the colour of thatch", "night": "the same, with firelight on the undersides", "art": "missing: the roofs without ash on them"}
+{"id": "rim_dunes", "at": "the edge of the map's near ground", "when": "o_go_on", "day": "a long low line of grey dunes, and clean ground this side of it", "night": "a dark line, and stars above it", "art": "missing: low grey dunes"}
+{"id": "ground_still", "at": "the ground", "when": "season_now=still", "day": "bare earth, and frost in the ruts", "night": "the same", "art": "as now, without the ash"}
+{"id": "ground_drift", "at": "the ground", "when": "season_now=drift", "day": "black grit along the bottoms of the walls, blown in from outside", "night": "the same", "art": "missing: coarse black drift against a wall"}
+{"id": "ground_clear", "at": "the ground", "when": "season_now=clear", "day": "green in the beds, and mud on the track", "night": "the same", "art": "as now, without the ash"}
+{"id": "roll_table_after", "at": "Kate's table", "when": "final_way=roll", "day": "the roll open at its last written page, and an empty bench on the other side", "night": "closed, with the lamp out", "art": "as roll table, v-6"}
+{"id": "next_pages_blank", "at": "Kate's table", "when": "final_way=chequer & pages_blank & seen:kate_line", "day": "the journal's front pages in oilcloth, one line on them", "night": "the same", "art": "missing: a book wrapped in oilcloth"}
+{"id": "next_pages_written", "at": "Kate's table", "when": "final_way=chequer & seen:pages_wrapped", "day": "the journal's front pages in oilcloth, tied with cord", "night": "the same", "art": "missing: a book wrapped in oilcloth"}
+{"id": "sorrel_at_stone", "at": "the Hearth", "when": "final_way=sorrel", "day": "a cushion on the stone, with a dent in it", "night": "the same", "art": "missing: a flat cushion"}
+{"id": "cockerel", "at": "the yard", "when": "seen:see_cockerel", "day": "a cockerel on the highest thing there is", "night": "on the hen's box, asleep", "art": "missing: a cockerel"}
+{"id": "chicks", "at": "Sorrel's fire", "when": "seen:see_chicks & !seen:see_soup", "day": "nine chicks, one of them always last", "night": "all of them under the hen", "art": "missing: nine chicks"}
+{"id": "young_hens", "at": "the yard", "when": "seen:see_soup", "day": "nine half-grown birds, one of them always last", "night": "in a row along the box", "art": "missing: nine young hens"}
+{"id": "cart_mended", "at": "the yard", "when": "seen:roll_lucy", "day": "a cart the right way up, with both its wheels on", "night": "the same", "art": "as now"}

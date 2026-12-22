@@ -1,0 +1,81 @@
+AFTER-THE-ENDING, the first month (A1c): tables, then what the path leaves open.
+"Proposed" is this writer's, worked out by nobody, unless a source is named.
+
+THE FIRST MONTH, day by day (days after the end card's button; first_next's rows)
+day | what | its test
+1 | the Rim's screen, then the roofs (first part) | 7, 14, 21 are the turns: first_turn and drift_ash are the first part's
+2 | the north gate asked for | 3 | hall_hands, which opens teach_on
+4 | browns_gate and o_browns | 5 | the cairn stop asked for
+6 | browns_work | 8 | glow_back, once walk_glow is done (on screen from day 6)
+9 | the wool camp asked for | 10 | an older case that has been ended since the button (case_*); otherwise nothing
+11 | rippons_gate and o_rippons | 12 | shelf_ask and o_shelves, if anything is left
+13 | the halt asked for, by both households | 15 | keepers_queue, if they were never given orders; otherwise shelf_used, once shelf_use is done
+16 | west_back, once walk_west is done (on screen from day 9) | 18 | south_back, once walk_south is done (from day 12)
+19 | rippons_work | 20 | lead_ask and o_spare_lead
+A thing whose test doesn't hold is passed over and the next one waits for its own day. After an absence they come one a day in that order. For a day after one of these scenes, and while the player stays at the watch, nothing else of the slots comes (first_rest).
+
+VISITS WITH NOTHING IN THEM, from plays to day 21
+a look a day, everything answered and every walk sent | 10, 17, 21
+a look a day, the walks sent but nothing left on the shelves | the same, and 12
+a look a day, nothing answered and nobody sent | 8, 10, 15, 16, 17, 18, 21
+two looks a day, everything answered | the same, and every evening from 1.5 on
+Under the Chequer days 10 and 17 are free for the ending's own of days 9 and 16, which wait a day behind the wool camp and the walk west.
+Day 10 is full where an older case has been ended by then.
+
+THE PATH'S NAMES AND THE SHEETS'
+Browns / Rippons | o_browns, o_rippons; in town: browns_in, rippons_in
+ward-stones, lenses, silver left | ward_stones, lenses, deep_loads (left_wards, left_lenses, left_silver)
+the keepers' orders | o_keepers, keepers_way (iv-4), keepers_lost
+Edward's cord west | cord_west (v-4) | Alice's letter | o_alice_letter, letter_way, letter_gone (iv-4)
+the ward | ward_is, o_fountain (iv-3), not o_ward | the lens office | lens_is, o_lens (iv-4) | the chandlery | row_is, o_row (iv-5)
+the oldest | oldest_is, o_oldest (iv-6) | the lamp-house's | cairn_is, o_cairn (v-4)
+o_lead is an older sheet's, about something else: the lead's question here is o_spare_lead
+
+GAPS
+301. The households' trades and habits: nothing in the path. Proposed in cast/roster/act-iv.md, 58 and 59: potter, weaver, plasterer, barber.
+   Ruled (design session 56): yes.
+302. What a mouth costs: 0.25 meals an hour each (math/act-3.md, People), and a child counts as one, as Ivo did. Two grown people bring 12 hand-hours a visit.
+   Ruled (design session 56): yes.
+303. A family that nobody answers is let in by Lucy, so left costs nothing and holds nothing up. The button for no is grey in every run, and o_*_no can't play.
+   Ruled (design session 56): yes.
+304. What is left on the shelves is worked out from what came home, not from what has been spent since. Proposed: the real game reads the store, and asks only about what is in it.
+   Ruled (design session 56): yes.
+305. No sheet counts lead, though every run's forge has poured some. Proposed: o_spare_lead is always asked, and the real game leaves it out where the store has none.
+   Ruled (design session 56): yes.
+306. 16 lead for a roof, and the same for the hall's valley, is two lamp housings' worth. Enough for one of the two, not both. Proposed.
+   Ruled (design session 56): yes.
+307. Each walk's one forbidden thing. The path names only the first. Proposed: the glow, no lamps; west, no cart; south, no iron, so the stone can't be cut or dug.
+   Ruled (design session 56): yes.
+308. How long the walks are: a day, three and two, for two people. Proposed. Nobody is hurt on any of them, so no card has a risk.
+   Ruled (design session 56): yes.
+309. The path gives "a line, a recipe, a person's news" and names no recipe. Proposed: none. The glow and the south bring a line and the west brings news.
+   Ruled (design session 56): yes, none.
+310. Whose letter goes west isn't said. Proposed: Edward's, to his nephew, or the town's where he isn't there. Alice's goes too only where it was written and never went.
+   Ruled (design session 56): yes.
+311. A keepers' answer given here plays iv-4's own words and its first morning (keepers_morning), which nobody has read against the time after.
+   Ruled (design session 56): yes. The writer of the first month reads them against it, and gives keepers_morning a version if a line is untrue by then.
+312. Teaching on: every practice card is done in the runs I have, so taking them off the closed list changes nothing there. teach_on is new: a shift of the player's a skill, nine skills, and a daily line for who does it now.
+   Ruled (design session 56): yes.
+313. A taught skill gives back one hand-hour a visit. Proposed.
+   Ruled (design session 56): yes.
+314. Fighting and still work aren't in teach_on: nothing here needs the first, and nobody may be left who can learn the second. Proposed.
+   Ruled (design session 56): yes.
+315. The six have no record in people.jsonl: the third writer's file, and they need sprites.
+   Ruled (design session 56): they're in people.jsonl now, with their art marked missing.
+316. first_turn and drift_ash (first part) aren't on a slot, so after a month away they can play beside something of mine. Proposed: leave it, since the turn is what the player came back to.
+   Ruled (design session 56): yes, leave it.
+317. Unpicking a stone and copying the list are done from the watch, and v-5's sent_for brings the player home from there once, whatever they're doing. iv-3's stay_ends has played by then.
+   So watch_back lets them go out again, and watch_home brings them in when the work is done or given up. Proposed; without them the ward, the lens office, the chandlery and the copying all stick.
+   Ruled (design session 56): yes, both.
+318. o_no on the two households is grey by a `when` that never holds here (!o_go_on). FORMAT: nothing to change, but the full check will list o_browns_no and o_rippons_no as lines nobody met.
+   Ruled (design session 56): yes.
+
+THE FIRST MONTH'S WORDS
+W7. keepers_morning.7.v5 (iv-4) has people guarding the miners every day, and nothing says whether that goes on after the lighting.
+   Ruled (design session 56): it does. The galleries are no safer for the Hearth being lit.
+W8. walk_south is two days for two; an old note puts the spring two weeks' walk away.
+   Ruled (design session 56): two days. No sheet has told the player a distance, and the sheet wins over the note.
+W9. walk_glow was a day for two, and v-4's where_house has the light seen eight days out and home.
+   Ruled (design session 56): eight days for two, 192 hand-hours and 96 meals. glow_back comes whenever they're home.
+W10. shelf_used speaks of several lenses and stones, and left_lenses and left_wards held at one.
+   Ruled (design session 56): they hold at three. One or two spare are no question: Watson puts them in a drawer.

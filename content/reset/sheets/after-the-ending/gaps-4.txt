@@ -1,0 +1,74 @@
+AFTER-THE-ENDING, the endings' own (A1a3): tables, then what the path leaves open. "Proposed" is this writer's, worked out by nobody, unless a source is named.
+
+WHAT EACH ENDING TAKES (math/act-5.md, section 6, with this sheet's clock; an evening is 17 percent of one day)
+count | the roll | the Chequer | Sorrel
+the standing claim, percent of the share | 15 (20 with the piece) | 10 (15 with the piece) | none
+the player's own share gone for good | none | none | 8 from the first morning, 16 from turn 3, 24 from turn 6, then no more
+average share lost over 30 days | 15.0 | 10.0 to 12.3 | 10.4
+over 60 days, every evening sat | 15.6 | 12.3 | 15.6
+over 90 days, every evening sat | 15.6 | 12.3 | 18.4
+over 90 days, no evening sat | 15.0 | 10.0 | 18.4
+evenings asked for in 90 days | 3 | 12 | none
+facts gone from the Book in 90 days | none | 12 with every evening sat, 24 with none | none
+faces gone, of whoever's name was given | every one of them, for good | none | none
+a death of the player's | late waking | late waking | late waking, and seven days at half share
+oil on the cold road | as before | as before | a quarter less, but not with the piece in
+After ninety days no ending is lighter on every count: the Chequer is lightest on the share and dearest in people; the roll is steady and costs no facts and nothing at a death; Sorrel saves the oil and the claim, and is dearest on the share and at a death.
+
+THE PATH'S NAMES AND THE SHEETS' IDS
+kept them back, under the roll | roll_next: lucy always; anne on robert_is=dead; nest and davy in town (nobody's state says they gave a name: v-6's tb_* and table_rest have neither); marian on marian_gives=older_kept; joan in town
+no string on the fiddle | strings_now=last | the teller | teller_by, o_teller | sat with at the footings | sorrel_keeps
+who holds it | final_way, holder | the keel's piece | piece_in | the day's first notch, the watch, the lamp-house | baldwin, watch_by, lives_up
+somebody was taught | anyone_taught, over practice_davy, o_build, o_build_2, o_wood, o_scav, o_craft, o_wayfind, ralph_taught, scav_taught | the hen | hen_way | Nest's own roof | nest_sleeps=hut
+always here, with no state of their own | lucy, kate, toby, maud, catherine
+
+HOW THE TURN'S TWO ARE STOOD IN FOR
+The real game picks two from what the player has read. The rule: each of the fourteen once a round, a want, then a tie, then the name; from the 22nd turn, or for somebody away or written on a page, the shared version (rest).
+The fourteen: Mary, Martin, Edward, Lucy, Thomasina, Richard, John, Ivo, Alice, Elizabeth, Joan, Anne, Walter, Edith.
+The rule doesn't give back what an evening kept, so `play` loses a name at the third round whatever was answered. The real game keeps count for each page.
+next_pages has to be worked on every visit, as rim_carts is: its mark is what notices a long absence.
+
+GAPS
+401. The rulings say the child has four scenes of her own; the path has three with her in them (3, 6 and 10).
+   Proposed: those three, each with a stand-in for whoever is beside her, so none can be skipped.
+   Ruled (design session 56): yes, those three.
+402. The fourteen aren't named anywhere. Proposed: the fourteen above, everybody met by II-1 with a state that says where they are, and Lucy. Toby and Maud are left out: a child losing a name reads as a joke.
+   Ruled (design session 56): yes, the fourteen as listed.
+403. A turn's question comes round 33 times. Proposed: one question, o_sit, whose answers never set a state called o_sit, so it is asked again at the next turn. FORMAT: a sentence saying that this is allowed.
+   Ruled (design session 56): yes. No format change: a question whose answers never set a state of its own id has always been askable again, and `play` does it.
+404. Anybody who kept their dead back and is away when their turn comes is passed over, and comes at a later one. After six, or when nobody is in town, the evening is quiet. Proposed: yes.
+   Ruled (design session 56): yes.
+405. Marian counts as in town only at marian_is=town. If she lives at the post she never comes. Proposed: yes; the path says in town.
+   Ruled (design session 56): yes.
+406. Lucy's "Joan will sit with them" can't be true at joan_is!=town. Proposed: the card says that somebody will, and the reaction is the telling's.
+   Ruled (design session 56): yes.
+407. An evening's size. Proposed: 17 percent of one day, from the math's 12.4 less 10 over seven days.
+   Ruled (design session 56): yes. The cost on each answer carries it. r_evening is out: a rate is true for as long as its `when` holds, so it took an evening from every day after the first.
+408. How many days a week the named people give to the worst jobs. Proposed: two, and one where only the dark is barred.
+   Ruled (design session 56): yes.
+409. When the player first looks for Sorrel on a board is the real game's. The rule here says the 18th day, for `play` only.
+   Ruled (design session 56): yes.
+410. Ten slots and five scenes under Sorrel, six at most under the roll. The rest are quiet, with no words, as the rulings want. Proposed: leave it.
+   Ruled (design session 56): yes, leave it.
+411. all_told waits for the ending's own as well: day 233 under the Chequer, 229 otherwise. The path's list leaves it out. Proposed: keep it, so that nothing comes after the settled words.
+   Ruled (design session 56): yes, keep it. The settled words come after everything, in every ending.
+412. The strains that go round again after all_told are the real game's. The sheet has no record for them. Proposed: yes.
+   Ruled (design session 56): yes.
+413. A child who crawls has no picture yet, nor a player who has aged twice. Proposed: art to be found, as each record's `missing` says.
+   Ruled (design session 56): yes.
+
+THE FADING'S WORDS
+W4. The path has the two of them at the pump, and no sheet has a pump.
+   Ruled (design session 56): the trough, which the town has had since ii-3. The ids keep their names.
+W5. worst_board and card_worst_told have versions for a board that already has other names on it (!city_first, iv-3's lucy_order).
+   Ruled (design session 56): yes.
+W6. Joan's sister and Lucy's own people are told to nobody before this stretch, so their ties are the unsung line and the carting.
+   Ruled (design session 56): yes. The sister is said once, on Joan's own evening under the roll.
+
+From three cold readers of whole plays (design session 57)
+R1. own_quiet_0 to own_quiet_9 and the like have no words. The build shows nothing for a scene with no words: no heading, no empty page.
+R2. o_sit's two names ({first}, {second}) are filled from the run, and each one's line on the card stands beside its name.
+R3. The walls' four cards open at the first turn, not on the first morning, which had six cards.
+R4. Every "left" reply to a trouble speaks of what's to be done, since the answer can still be changed until the season turns.
+R5. Baldwin's notches count his year, and nothing else on screen counts days since the lighting (goal_after.told counts days of the season).
+R6. "Breath" for a season stays out of the words on screen.

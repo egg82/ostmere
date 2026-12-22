@@ -1,0 +1,99 @@
+AFTER-THE-ENDING, the strains and the wants (A1b): tables, then what the path leaves open. Gaps are numbered from 201.
+"Proposed" is this writer's, worked out by nobody, unless a source is named. cd: cart-days. d: days of one person's work. Seasons in the order Still / Drift / Clear, the season the trouble falls in.
+
+WHAT EACH ANSWER COSTS, and the one that costs less in each season
+The sizes are proposed, inside the path's "7 to 14 cart-days, or two or three hands" but where the season makes one dearer. They are in rates-2 as r_str_<person>_<answer>.
+To set carts against hands: a cart-day is worth 1 d with seven carts (gaps.txt, check 2: 14 cd more made the best plan 77 into 91) and 0.6 d with ten (A1a's spare cd). Both were tried.
+person | first answer | second answer | cheaper in Still / Drift / Clear
+oliver | rest 14 / 14 / 14 cd | light 10 / 10 / 20 cd | light / light / rest
+marian | far 12 / 12 / 12 cd | rest 7 / 7 / 14 d | rest / rest / far
+ursula | weir 10 / 21 / 21 d | open 14 / 14 / 14 d | weir / open / open
+kate | stay 6 / 6 / 6 cd and 0 / 14 / 0 d | home 10 / 10 / 10 d | stay / home / stay
+baldwin | night 14 / 14 / 7 cd | round 11 / 11 / 11 cd | round / round / night
+catherine | fire 14 / 7 / 7 d | places 13 / 13 / 13 cd | places / fire / fire
+davy | go 7 / 14 / 7 d | wait 10 / 10 / 10 d | go / wait / go
+ralph | drain 21 / 21 / 21 d | cellar 28 / 14 / 14 d | drain / cellar / cellar
+richard | down 14 / 28 / 14 d | keep 21 / 21 / 21 d | down / keep / down
+nest, by the farthest place: home is the place's gift lost and the roof, less the days of the crew who are home
+  post | turn 15 / 15 / 15 d | home -10 / 18 / 10 d | home / turn / home
+  camp | turn 15 / 15 / 15 d | home -10 / 38 / -10 d | home / turn / home
+  watch | turn 15 / 15 / 15 d | home 10 / 18 / -10 d | home / turn / home
+  house | turn 15 / 15 / 15 d | home 10 / 18 / 10 d | home / turn / home
+  gate | turn 15 / 15 / 15 d | home 20 / 18 / -10 d | turn / turn / home
+  stop | turn 15 / 15 / 15 d | home -11 / 17 / 20 d | home / turn / turn
+  halt | turn 15 / 15 / 15 d | home -10 / 48 / -10 d | home / turn / home
+  wool | turn 15 / 15 / 15 d | home -26 / 16 / 10 d | home / turn / home
+No answer is cheaper in all three seasons, at either worth, so no size was changed after the check.
+Kate's Drift: 6 cd and 14 d of digging. Baldwin's nights are for seven carts: two days without carts, one in the Clear; with ten it's 20 / 20 / 10, and the table still turns the same way.
+Nest's second answer has no rate in the Still and the Clear: what it costs is the place standing outside for a season (crew_home).
+
+HOW ONE RUNS
+strain_<x> takes the slot and adds the one; o_str_<x> opens on it the same visit. falls_<x>: the season it falls in. way_<x>: the answer now, changed until bit_<x>. bit_<x> to over_<x>: its season, when its rates run. echo_<x> comes once it's over.
+Whoever can't come is passed over by strain_next and comes up again as soon as they can. When nobody can, strain_pass_<n>, want_pass_<n> or echo_pass_<n> adds the one and shows nothing.
+quiet_next is for visits with no slot in them, one thing at most: Davy home, a small one, the supper, then anything that was passed over, a breath apart, after the tenth.
+With nothing inside the Rim for three turns only Ursula, Davy, Ralph and Richard come. The other six wait, and come after the tenth if their turn went by.
+
+WHO IS PASSED OVER, AND WHEN
+oliver, marian, davy, ralph | dead or hurt, or hurt on the night of the lighting and less than six weeks ago | marian also while the post is shut
+nest | dead or hurt, or no place inside the Rim | kate | the watch shut | baldwin, richard | dead or hurt | ursula, catherine | never: no sheet has a state for them
+davy | also while William isn't in town. strings, edith | walter_is or edith_is not in town | edward | dead or hurt | william | not in town | piers, catherine | never
+Living at the post, the watch or the lamp-house passes nobody over: they come in with their place's cart. No older sheet lets any of the ten or the five die, so those tests never hold today.
+
+WHERE A SETTLED ECHO IS UNTRUE, and what reads it
+nest | "came down on nobody" | falls_nest!=drift: "That far roof's still up, ..." (settled) | echo_nest.1
+baldwin, by cart | "Walter's fiddle" | round_by=singers (settled) | echo_baldwin.1.singers_*
+baldwin, by cart | "at the watch on the third day and at the Ashwood post on the fifth" | either is shut: round_far=watch, post or neither (new words) | the same
+davy | "I waited a whole breath, like you said" | he was left, not told: o_str_davy=left: "You didn't say no last time! ..." (settled) | davy_again.1.left
+davy | the first echo, once he was left twice | one thing more (settled) | davy_west_back.2.left
+ralph | "into Mary's beds" | mary_is!=town (new words) | echo_ralph.1.drain_else
+richard | "palisade's down", "that stake" | wall_now=hedge or stone (settled) | echo_richard.1.*
+ralph, by the cellar | "now that the food's up in the cellar" | true for cellar_use=cold and roots alike
+marian | "The near wood's had its rest" | true for one season; the path has a breath | see gap 204
+
+THE WANTS' SIZES (path act-5: about a season of one place's carting, which is 4 to 16 cd). Two stages each; carts are for a stage. All proposed.
+want | first | second | hand-hours a stage
+edward | steps: 4 loads, 7 cd | chair: 2 loads, 3 cd | 168
+william | by the hall: 4, 6 | at the halt, or the gate: 4, 10 | 168
+piers | kate: 4, 6 | prudence: 4, 6 | 168
+strings | warm: 7 ruddle, 4 cd | west: 2, 8 and a breath's wait | 84
+edith | hall: 3, 6 | by the stream: 4, 8 | 168
+catherine | one room: 3, 6 | two: 6, 12 | 168
+
+THE PATH'S NAMES AND THE SHEETS'
+Walter's last string was let go | string_broke (v-5)
+the palisade rebuilt as a hedge, in stone | palisade_way=hedge, stone (ii-7), read as wall_now
+the farthest place the Rim holds | far_place, by days out: stop, the lamp-house in the hollow (site_is=hollow), wool, halt, the lamp-house, camp, watch, gate, post
+nothing inside for three turns | trade_apart | a halt on the west road | done:found_halt | the post shut, the watch shut | gone_post, gone_watch
+his bad leg | davy_limp (iii) | who holds Davy's work | watch_by=davy, lives_up=davy, gate_now=davy
+the dug store | no state. Nothing older says it can be missing | Ursula's weir | done:weir (ii-3)
+
+GAPS
+201. The path has several of these last a breath (light loads, the resting wood, the shelf, Davy away). The brief says a season, and the next trouble needs the carts back.
+   Proposed: a season for all ten, and the words say "till the season turns". Davy's "a whole breath" is the wait between his two askings, and is true.
+   Ruled (design session 56): yes: a season for all ten, in those words.
+202. Bringing Nest's crew home puts a real place outside. The bars are A1a's, so nothing here does it: crew_home names the place, and for-merge.txt has the one row that each bar_* needs.
+   Proposed: put the eight rows in. Until then her second answer costs nothing in the Still and the Clear.
+   Ruled (design session 56): yes, and the eight rows are in.
+203. No source prices Davy's second answer. Proposed: somebody else loads and leads for William, 10 d, and the card says so.
+   Ruled (design session 56): yes.
+204. "The near trees come back for good", "good for years" and "the next run is bigger" promise something after the season. Proposed: they stay words, with no rate, or the second answers win over a year.
+   Ruled (design session 56): yes, words only.
+205. Davy asks again in his echo's slot, so his second season falls with Ralph's trouble: two at once, 14 to 28 d each or less. It's the only place where two fall together.
+   Proposed: leave it. The path has him ask on the first morning of the next breath.
+   Ruled (design session 56): yes, leave it.
+206. Six wants and five slots where the string broke: the strings take Edith's, and the floor comes in a quiet visit at least two weeks after the strings are home. If they never come, it's never asked. Proposed: yes.
+   Ruled (design session 56): yes.
+207. The path's small ones come after no or left. Proposed: also where somebody was told yes and nothing has been begun a breath later (version "coming").
+   Ruled (design session 56): yes.
+208. Baldwin's year falls on day 134 to 141 after the lighting, if nobody is passed over. By the clock that's six breaths and a half; nothing says how many seasons a year of his notches has.
+   Proposed: his notches count it and nobody else does. If a year has a fixed length somewhere, his place in the order has to follow it.
+   Ruled (design session 56): yes: his notches count it.
+209. What Davy brings home: 6 oil. What the stakes and the stone give: 40 poles, a cart's worth, or 40 stone. All proposed. They come with the echo, so that changing the answer can't be used to make them.
+   Ruled (design session 56): yes.
+210. Ralph's second answer goes to the cellar, whether it was kept cold or for roots. Nothing is taken out of the stores. Proposed: yes; the card says it holds less.
+   Ruled (design session 56): yes.
+211. A trouble that comes up after the eleventh breath needs turns to go on. turn_n stops at 33 in `play`, so there it closes after two weeks and its rates never run. The real game goes on (gap 3).
+   Ruled (design session 56): yes.
+212. FORMAT: a beat with nothing to show has to have a line. Here that line is "silent" and reads seen:<its own beat>, which never holds. The smallest change: `"silent": true` on a beat, and it needs no words.
+   Twenty-five beats here use it, and `check` will list their lines among those that nobody met.
+   Ruled (design session 56): leave it. A tool change makes every act walk again, and the real game needs no scene for a slot with nothing in it.

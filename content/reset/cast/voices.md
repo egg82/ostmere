@@ -391,6 +391,32 @@ tells on people and expects thanks for it.
 town and tells you what she's called them. She copies Toby when Toby's looking.
 > "That hen's called Oliver now, because she's big and she won't come when you call her."
 
+## The two households (after the ending)
+
+They have been on the road for a long time and are new here, so they ask what things are for. None of them speaks of what
+they left, and none of them thanks the player for the lighting: they weren't here for it.
+
+**58a. Jerome.** Short, and about the thing in his hand. He says what is wrong with it before he says what is right with it.
+He doesn't ask questions; he says what he supposes, and waits to be put right.
+> "There's a crack in this one. You can't see it, but it sounds flat. It'll do for dry barley."
+
+**58b. Etheldreda.** Talks while she looks at something else, and comes back to what she was asked a sentence late. She says
+"this" and "that" about cloth without saying what she means. She is direct about money, food and beds.
+> "Whoever hemmed this was left-handed. No, we've eaten, thank you. The boy hasn't."
+
+**58c. Reginald.** Asks how far away things are, and wants the answer in days. He speaks for the cockerel as if it had told him.
+> "How far is it to the wash tubs? He doesn't like it when it's more than a day."
+
+**59a. Charles.** Slow and cheerful. He gives the size of a job first and then who could hold the other end. He calls every wall "she".
+> "That's two days, if somebody carries the lime. She's sound underneath. It's only the wind she lets in."
+
+**59b. Blanche.** Tells people to sit down, and to turn round, and asks them something while they can't move their heads. She
+repeats nothing she was told in the chair, and says so.
+> "Sit there. Other way. You sleep on your left, don't you? Who's got the bed by the door?"
+
+**59c. Magdalen.** Exact, and in order. She corrects her parents about the road, politely, and is right.
+> "It wasn't a barn, it was the place after the barn. That's this knot here."
+
 ## Lines the acts asked for (r5)
 
 By person, in roster order, each with its stretch and cue. "Checked" means the act file already holds the line and it

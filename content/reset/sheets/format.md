@@ -57,7 +57,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
   No scene of an earlier stretch plays either. (`play` doesn't enforce this.)
-- `season` is a state that only a beat turns. The beat that reads the sign and the beat that turns it are ordinary beats.
+- `season` is a state that only a beat turns, or, after the ending, a card's marks. The beat that reads the sign and the beat that turns it are ordinary beats.
   A scene the turn must wait for is named in the turning beat's `when`.
 
 ## Beats

@@ -1,0 +1,128 @@
+AFTER-THE-ENDING, first structure part (A1a): tables, then what the path leaves open.
+"Proposed" is this writer's, worked out by nobody, unless a source is named. cd: cart-days. Seasons in the order Still / Drift / Clear.
+
+THE CLOCK
+Turn t comes 7t days after the end card's button (turn_n, 1 to 33). A breath is three turns (breath_n, 1 to 11). season_now is counted on from season_lit.
+A strain is asked in the first, third or second season of its breath by turns, so never in the same season twice running. It bites at the next turn.
+kind | days after the button, first to last
+strain | 22 57 71 85 120 134 148 183 197 211
+want | 29 43 78 92 106
+the ending's own, roll and Sorrel | 36 50 64 99 113 127 162 176 190 225
+the ending's own, Chequer | two days after every turn: 9 16 23 and so on
+a thing to see | 32 46 81 95 109 144 158 172 207 221
+an echo | 60 74 88 123 137 151 186 200 214 228
+the first breath's askings | gate 2, stop 5, wool 9, halt 13
+One that was missed waits, and one comes a visit, in the order first, strain, own, want, echo, see.
+
+THE PLACES (math/act-5.md, sections 3 and V-5; the lamp-house's hollow from V-5)
+place | days out | Still: loads, cd | Drift | Clear | gift, days of one person's work a season over being outside
+post | 0.5 | 4, 4 cd | 4, 4 cd | 6, 6 cd | 4 / 4 / 24
+camp | 1 | 4, 8 cd | 6, 12 cd | 4, 8 cd | 4 / 24 / 4
+watch | 1 | 6, 12 cd | 4, 8 cd | 4, 8 cd | 24 / 4 / 4
+house | 1.5 | 5, 15 cd | 6, 18 cd | 8, 24 cd | 24 / 4 / 24
+house (hollow) | 2.5 | 4, 20 cd | 5, 25 cd | 6, 30 cd | 24 / 4 / 24
+gate | 1 | 4, 8 cd | 8, 16 cd | 4, 8 cd | 34 / 4 / 4
+stop | 2.5 | 5, 25 cd | 2, 10 cd | 3, 15 cd | 3 / 3 / 34
+halt | 1.75 | 3, 10.5 cd | 4, 14 cd | 6, 21 cd | 4 / 34 / 4
+wool | 2 | 2, 8 cd | 1, 4 cd | 1, 4 cd | 2 / 2 / 24
+all eight and home's 7 cd | | 97.5 | 93 | 101 | with the lamp-house in the hollow: 102.5 / 100 / 107
+The four old places' gifts are proposed: the math says only which seasons are their best (24 there and 4 elsewhere here). The herd hunted: the wool camp's are halved.
+Carts: 49 cd from seven, 7 more for each built, a quarter more on all with Oliver at his top (61.25, 78.75, 87.5). Outside costs half as much again. Hands: 2 each, the wool camp 4 / 2 / 2.
+
+THE THREE CHECKS (three.py in the writer's scratch folder; a bar paid this season holds the next; a spare cd is worth 0.6 of a day)
+1: no fleet holds all eight. 2: no one set is best in all three seasons. 3: founding none is poorer than founding any one, against the best plan with the old four alone.
+== lamp-house at the cairn, herd whole; all eight and home: 97.5 / 93 / 101
+7 carts       49 | 1 ok | 2 ok best 77, one set 53 (post+house+gate+wool) | 3 ok none 50, gate 55.8, stop 58.5, halt 58.2, wool 57.0
+7, Oliver  61.25 | 1 ok | 2 ok best 90, one set 65 (post+watch+house+gate+wool) | 3 ok none 58, gate 66.5, stop 65.9, halt 65.7, wool 64.3
+9 carts       63 | 1 ok | 2 ok best 91, one set 66 (post+watch+house+gate+wool) | 3 ok none 59, gate 67.5, stop 66.9, halt 66.8, wool 65.4
+9, Oliver  78.75 | 1 ok | 2 ok best 100, one set 81 (post+camp+watch+house+gate+wool) | 3 ok none 68, gate 77.0, stop 76.4, halt 76.2, wool 74.8
+10 carts      70 | 1 ok | 2 ok best 95, one set 75 (post+camp+watch+house+gate+wool) | 3 ok none 63, gate 71.7, stop 71.1, halt 71.0, wool 69.6
+10, Oliver  87.5 | 1 ok | 2 ok best 106, one set 91 (post+camp+watch+house+gate+halt+wool) | 3 ok none 73, gate 82.2, stop 81.6, halt 81.5, wool 80.1
+
+== lamp-house at the cairn, herd thin; all eight and home: 97.5 / 93 / 101
+7 carts       49 | 1 ok | 2 ok best 73, one set 51 (post+camp+watch+gate) | 3 ok none 50, gate 55.8, stop 58.5, halt 58.2, wool 53.0
+7, Oliver  61.25 | 1 ok | 2 ok best 86, one set 63 (post+camp+watch+gate+halt) | 3 ok none 58, gate 66.5, stop 65.9, halt 65.7, wool 60.3
+9 carts       63 | 1 ok | 2 ok best 87, one set 64 (post+camp+watch+gate+halt) | 3 ok none 59, gate 67.5, stop 66.9, halt 66.8, wool 61.4
+9, Oliver  78.75 | 1 ok | 2 ok best 96, one set 77 (post+camp+watch+gate+stop+halt) | 3 ok none 68, gate 77.0, stop 76.4, halt 76.2, wool 70.8
+10 carts      70 | 1 ok | 2 ok best 91, one set 71 (post+camp+watch+house+gate+wool) | 3 ok none 63, gate 71.7, stop 71.1, halt 71.0, wool 65.6
+10, Oliver  87.5 | 1 ok | 2 ok best 102, one set 86 (post+camp+watch+house+gate+halt+wool) | 3 ok none 73, gate 82.2, stop 81.6, halt 81.5, wool 76.1
+
+== lamp-house at the hollow, herd whole; all eight and home: 102.5 / 100 / 107
+7 carts       49 | 1 ok | 2 ok best 77, one set 52 (post+watch+gate+wool) | 3 ok none 46, gate 53.7, stop 52.6, halt 54.4, wool 52.9
+7, Oliver  61.25 | 1 ok | 2 ok best 86, one set 64 (post+camp+watch+gate+wool) | 3 ok none 54, gate 62.5, stop 62.3, halt 62.3, wool 60.9
+9 carts       63 | 1 ok | 2 ok best 87, one set 65 (post+camp+watch+gate+wool) | 3 ok none 55, gate 63.8, stop 63.3, halt 63.3, wool 62.0
+9, Oliver  78.75 | 1 ok | 2 ok best 97, one set 80 (post+camp+watch+gate+halt+wool) | 3 ok none 65, gate 73.6, stop 73.0, halt 72.8, wool 71.4
+10 carts      70 | 1 ok | 2 ok best 92, one set 74 (post+camp+watch+gate+halt+wool) | 3 ok none 59, gate 68.3, stop 67.7, halt 67.6, wool 66.2
+10, Oliver  87.5 | 1 ok | 2 ok best 102, one set 88 (post+camp+watch+gate+stop+halt+wool) | 3 ok none 70, gate 78.8, stop 78.2, halt 78.1, wool 76.7
+
+== lamp-house at the hollow, herd thin; all eight and home: 102.5 / 100 / 107
+7 carts       49 | 1 ok | 2 ok best 73, one set 51 (post+camp+watch+gate) | 3 ok none 46, gate 53.7, stop 52.6, halt 54.4, wool 48.9
+7, Oliver  61.25 | 1 ok | 2 ok best 82, one set 63 (post+camp+watch+gate+halt) | 3 ok none 54, gate 62.5, stop 62.3, halt 62.3, wool 56.9
+9 carts       63 | 1 ok | 2 ok best 83, one set 64 (post+camp+watch+gate+halt) | 3 ok none 55, gate 63.8, stop 63.3, halt 63.3, wool 58.0
+9, Oliver  78.75 | 1 ok | 2 ok best 93, one set 77 (post+camp+watch+gate+stop+halt) | 3 ok none 65, gate 73.6, stop 73.0, halt 72.8, wool 67.4
+10 carts      70 | 1 ok | 2 ok best 88, one set 70 (post+camp+watch+gate+halt+wool) | 3 ok none 59, gate 68.3, stop 67.7, halt 67.6, wool 62.2
+10, Oliver  87.5 | 1 ok | 2 ok best 98, one set 84 (post+camp+watch+gate+stop+halt+wool) | 3 ok none 70, gate 78.8, stop 78.2, halt 78.1, wool 72.7
+
+fails: 0
+All pass and no size was changed. In check 1 the closest is ten carts with Oliver in the Drift: 87.5 against 93. Without home's 7 cd it would be 86 and would FAIL, so home's hauling has to stay.
+Check 2 is the best round of seasons against the best set held for ever. Hands aren't in any sum.
+
+HOW LOADS ARE STOOD IN FOR
+rim_carts has a setting for each place (feed_*: all or none) and one for who goes short (feed_last). Its marks read the bars on the first visit after a turn, and only there does in_* change.
+`play` takes the settings as carried out, and only when all eight are fed (rim_over) does feed_last go short. The real game counts loads against carts and hands, sets bars by them, and takes raided loads off.
+`play` and the build have to work rim_carts on every visit; a visit that leaves it out reads the turn at the next one.
+
+WHO ASKS, AND WHO INSTEAD
+place | asks | what can take them away | instead
+gate | giles, davy, denis or the keepers, by watch_by | the watch shut; their own state not road | John in town, then Lucy
+stop | davy, oliver or the setters, by lives_up | the lamp-house shut; the keeper dead or hurt: the setters | Anne in town, then Lucy
+halt | the two households | nothing: the button for no is grey | Lucy, until the second writer names them
+wool | Alice | alice_is!=town | Edith in town, then Lucy. The settled line for a hunted herd is Alice's alone
+carts 1 to 3 | Richard, Nest, Ralph; Ivo, Hugh; Baldwin, Prudence | not in town | the next in the row, then whoever is free (rota)
+
+OLDER RECORDS THAT STOP BEING TRUE HERE
+v-5's r_need_*, r_home_haul, r_fleet for the fleet's size, r_fed, r_hungry, r_warm_first | o_go_on | r_rim_* and r_cart_* stand in place of them
+v-5's open_* cards can't come back (they read !dusk_named), so reopen_* do their work.
+Kept open from before: the five older cases' cards and questions, and the town's standing cards. The rest of the close's list stays closed, and every older stretch's daily talk.
+
+GAPS
+1. GB6: a closed game costs one turn at most, and never two questions. `play` can't hold the clock: sixty days away is eight turns. The real game adds one turn to turn_n and stops until somebody looks in.
+   Proposed: nothing here depends on it. What was missed comes one a visit.
+   Ruled (design session 55): yes.
+2. An absence of exactly three turns (or six) in `play` leaves the season the same, so the bars aren't read. It can't happen in the real game.
+   Ruled (design session 55): yes: nothing to do.
+3. After turn 33 season_now stands still in `play`. The real game goes on turning. Proposed: turn_n goes on counting there, and nothing written waits on it.
+   Ruled (design session 55): yes.
+4. FORMAT: `season` is "a state that only a beat turns", and a beat plays once. Here rim_carts's marks turn it, at the same moment the bars are read, so older records that read season stay true.
+   The smallest change is the sentence: "or, after the ending, a card's marks".
+   Ruled (design session 55): yes: the sentence is in format.md.
+5. "Needs nothing carried for its first season": taken as the bar for the first counted turn being full already. So nobody goes outside before the second turn.
+   Ruled (design session 55): yes.
+6. Nobody but Richard is named anywhere as having had the roofs. Proposed: the rows above. Needs a ruling.
+   Ruled (design session 55): yes, the rows as written.
+7. What a cart costs, and founding a place: no source. Proposed: 40 poles, 4 iron and four people for a day; one load there and back and two people for a day.
+   Ruled (design session 55): yes, as starting sizes.
+8. The old places are asked for once each too (path, Who asks). Proposed: only by the reopen_* card's words, so four askings stay four.
+   Ruled (design session 55): yes.
+9. The halt's asking waits for day 13 and not for the households, who aren't written yet. The second writer adds their scene to first_next's row.
+   Ruled (design session 55): yes.
+10. Dunes: breath by breath the camp's road, the watch's, the post's, the lamp-house's, then round again. A walled road is passed over, and the lamp-house's too while the cold road is lit. The order is proposed.
+   Ruled (design session 55): yes.
+11. Cauk: single lamps can be bedded from the first morning (bed_lamp), and the far road is a card from the seventh breath, as the rulings' table has it. A player with cauk to spare waits for that. Proposed: leave it.
+   Ruled (design session 55): yes: leave it.
+12. Twelve lamps to the last cairn and three more to the hollow is read out of "twelve or fifteen".
+   Ruled (design session 55): yes.
+13. herd_thin reads herd_way=hunted or a first answer of hunt.
+   Ruled (design session 55): yes.
+14. Bringing the dead home, and the cold past the Rim, are the board's own rules and have no record here.
+   Ruled (design session 55): yes.
+15. drift_ash says that a crew carts it home, with every road shut as well. Proposed: a line for that run which says only that it blew in at the gate.
+   Ruled (design session 55): yes.
+
+THE RIM'S WORDS
+W1. cart_2 could go to Ivo, who is a small boy.
+   Ruled (design session 56): no. It's Hugh's, or whoever's free.
+W2. reopen_camp, reopen_watch and reopen_house name nobody who asks.
+   Ruled (design session 56): yes, plain cards. Only the post's has somebody to say it.
+W3. card_rim_wool_yes.thin says "half the wool" in words and not as a blank.
+   Ruled (design session 56): yes. It's the size the path gives, and the rate has it.

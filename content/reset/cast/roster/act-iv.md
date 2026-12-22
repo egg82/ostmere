@@ -88,16 +88,29 @@ Close (epi-26): he wrote, and the bedesman has the water office by heart, all th
 does it" (or "The man from the water office does it" if nobody looked for his name). Fates: lives; his hands are bound or whole by the player's choice
 at IV-3. Voice: an office's words for things, like Judith's; his word is "Noted." Teach: none.
 
-**58. Jerome and Etheldreda Brown, with their boy Reginald** (ledger L97; drawn in `cast/draw-fill/`, seed 20261222), a man,
-a woman and a child, the first of the two households taken in after the ending (act-5 "something to see in each breath"):
-they carry a cockerel in a basket the whole road and cannot say why, and the hen hears him before anyone has the lid off;
-Toby asks whether he is allowed. Nest meets them at the gate with "Where do we sleep?" (S54). The composition is the cast
-writer's proposal, because act-5 gives none. Fates: arrive and stay. No voice entry: one or two lines at the gate.
-Teach: none.
+**58. The Browns, the first household** (ledger L97; drawn in `cast/draw-fill/`, seed 20261222). They arrive four days after
+the ending with a cockerel in a basket. They carried it the whole road and cannot say why, and the hen hears him before
+anyone has the lid off; Toby asks whether he is allowed. Nest meets them at the gate with "Where do we sleep?" (S54). They
+wait there for a visit, and the button for no is grey (GA6). All three stay in every run. Teach: none.
+- **58a. Jerome Brown**, about 40. Potter: the town has eaten out of salvage and turned wood since the start, and nobody in it
+  can throw a pot. He raps every pot and bowl with a knuckle and listens to it before he will eat from it.
+- **58b. Etheldreda Brown**, about 40. Weaver: the town wears hides and what came out of the city, and nobody has set up a loom. She
+  takes hold of the edge of a person's sleeve and turns it over to see how it was made, while they are talking.
+- **58c. Reginald Brown**, 8. No trade. He walks backwards when he is going somewhere new, so that he will know the way home. The
+  cockerel is his to feed.
 
-**59. Charles and Blanche Rippon, with their girl Magdalen** (ledger L97, same draw), the second household after the
-ending, a man, a woman and a child. Nest meets them at the gate with "Where do we sleep?" (S54). The composition is the cast writer's proposal. Fates: arrive and stay.
-No voice entry. Teach: none.
+**59. The Rippons, the second household** (ledger L97, same draw). They arrive a week after the Browns, by the same road, and meet
+Nest at the gate in the same way. The two households ask for the halt on the west road together, because they know how long that road is
+without one. All three stay in every run. Teach: none.
+- **59a. Charles Rippon**, about 50. Plasterer: the town's walls are stone, board and hide, and the wind comes through all of them. He wets his thumb
+  and holds it along a wall to find the draught, in any room he comes into.
+- **59b. Blanche Rippon**, about 45. Barber, and she draws teeth: until she came people cut their own hair with whatever was sharp,
+  and kept a bad tooth. She tells people which side they sleep on, from their hair.
+- **59c. Magdalen Rippon**, 10. No trade. She has a string with a knot in it for every night they slept on the road, and she can say where
+  each one was.
+
+The trades and the habits are the after-the-ending writer's proposal. No line says that any of the six was sent for, or what
+they lost on the way.
 
 The two clerks are always "Judith" for Judith Grainger (or "the hollowed clerk", which is all anyone can call her
 until her name is found) and "Watson" (or "the Office clerk") in every draft, never "the clerk" alone.
