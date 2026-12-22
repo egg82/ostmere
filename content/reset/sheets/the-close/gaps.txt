@@ -129,17 +129,29 @@ The facts: end_card.3 days, .4 marks and names, .5 the share, .6 the counts (sev
 
 GAPS
 1. The Warm folk "still say their dead into the crack", with how the seam was chosen, reads something no sheet stored. Proposed: the clause goes; seam.crack and seam.price_* say what was answered.
+   Ruled (design session 54): yes.
 2. "Whether Bridget kept it to the end" has no state. Proposed: the clause goes, and sorrel.teller says who is there.
+   Ruled (design session 54): yes.
 3. No state says that every stretch of the causeway sank (GB27). Proposed: that settled line isn't used.
+   Ruled (design session 54): yes.
 4. "A cartload or more in the home shed" isn't stored. Proposed: read seen:woodshed, the scene where Marian counts it. Her number is a blank.
+   Ruled (design session 54): yes.
 5. The waystation has no bar. Proposed: it's inside where the camp is, by V-5's row (it stands on the camp's road).
+   Ruled (design session 54): yes.
 6. "A road lit toward a place that stayed outside": only the cold road stores where its light stopped. Proposed: fin_rim.2 says it for that road alone.
+   Ruled (design session 54): yes.
 7. Which thing the player put last in the working's order has no clause of its own. Proposed: hand.stand may say it in a word, from o_order, and hand.lost takes its place.
+   Ruled (design session 54): no clause: hand.lost says what went cold, and that comes of the order the player gave.
 8. The clerk left at her desk without an answer has no line. Proposed: she goes to the pool, because the ring and Ambrose have settled lines for a left.
+   Ruled (design session 54): yes: a group of the pool's for Act IV, and only while she is at her desk and her place is open.
 9. Dig and way in both left: only the dig's settled line plays, then what came out of B30. Proposed: yes.
+   Ruled (design session 54): yes.
 10. hand.stand holds in nearly every run, and fog has one clause. Proposed: yes, they're the base in all but name.
+   Ruled (design session 54): yes.
 11. No scene reached five lines in the runs tried; four was the most. Proposed: the fifth is the line writers', for a clause that needs two sentences by two people.
+   Ruled (design session 54): yes, and four is the usual. A fifth only where two people speak.
 12. rim_post, rim_camp and rim_watch are worked out from bars. Proposed: the real game keeps them as they stood at stone_held, as V-6's gap 27 has it.
+   Ruled (design session 54): yes. The close plays straight away, so nothing moves before it.
 FORMAT: `play` finishes the whole close in one visit. Smallest change: none. Being closed half way was tried by taking the later scenes out of a save and coming back thirty days later: it went on from the next scene in all three endings.
 
 STATES WITH the-close IN read_later THAT NONE OF THE EIGHT READS (472), left for the pool's writer
