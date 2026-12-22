@@ -20,3 +20,15 @@
 {"id": "r_leaners_wide", "when": "leaners_way=wide & (seen:peg_off | done:scarp_walk)", "what": "nights longer for every walk round the scarps", "amount": 1, "source": "path V-3, a starting size"}
 {"id": "r_hollow_oil", "when": "hollow_lamps>=3 & oil_falls>=1", "what": "lamp-nights more that the oil store falls by each night, on top of v-2's two", "amount": -3, "source": "math/act-5.md, V-2: five once the road goes on to the hollow"}
 {"id": "r_crew_walls", "when": "crew_walled", "what": "days that the stone crew does no other work, once, for the walls it put up by itself", "amount": 3, "source": "math/act-5.md, V-3: walls N = 2.5 days. That the crew goes by itself: as v-2's r_crew_footings"}
+{"id": "r_last_lamp_oil", "when": "seen:B48", "what": "lamp-nights of oil a night for the lamp in the lamp-house", "amount": -3, "source": "math/act-5.md, V-3: 3 a bright night. Dim is V-4's"}
+{"id": "r_last_lamp_can", "when": "seen:B48", "what": "nights the lamp-house's own can lasts when no oil comes up", "amount": 4, "source": "math/act-5.md, V-3: reservoir four nights"}
+{"id": "r_last_lamp_warm", "when": "seen:B48", "what": "steps of warmth more for walkers on every walk past the lamp-house, while it's lit", "amount": 1, "source": "path V-3: past it they lose a step when it's out"}
+{"id": "r_house_load", "when": "ounce_next=lamp_house", "what": "loads that a visit to the lamp-house takes", "amount": 1, "source": "path V-3: a load and the light"}
+{"id": "r_house_dark", "when": "ounce_next=lamp_house", "what": "nights that the lamp-house is out after a visit, sending no cauk and warming nobody", "amount": 2, "source": "path V-3"}
+{"id": "r_house_relight", "when": "ounce_next=lamp_house", "what": "days of a setter's work to light it again after a visit", "amount": 1, "source": "proposed by the second structure writer, worked out by nobody"}
+{"id": "r_house_guard", "when": "house_stands!=nobody & season!=drift", "what": "days of one person's work a season, standing guard at the lamp-house", "amount": 7, "source": "math/act-5.md, V-3, a starting size. Whoever guards goes on no walk"}
+{"id": "r_house_guard_drift", "when": "house_stands!=nobody & season=drift", "what": "days of work a season, with nobody standing out alone in falling ash", "amount": 14, "source": "math/act-5.md, V-3"}
+{"id": "r_house_turned", "when": "house_stands!=nobody & season=still", "what": "visits a season that the guard at the lamp-house turns away. The rest go to the next best place", "amount": 1, "source": "path V-3, r5-raids"}
+{"id": "r_piece_cauk", "when": "piece_home", "what": "points of cauk that the piece stands in for", "amount": 60, "source": "path V-3, r4-N30 and math/act-5.md, Answers: a starting size"}
+{"id": "r_piece_claim", "when": "piece_home", "what": "in a hundred of a share that a working built on the piece asks of whoever holds it, for good", "amount": 20, "source": "path V-3, r4-N30: a starting size"}
+{"id": "r_new_claim", "when": "!piece_home", "what": "in a hundred of a share that the same working would ask on new stone", "amount": 15, "source": "path V-3, r4-N30: a starting size"}
