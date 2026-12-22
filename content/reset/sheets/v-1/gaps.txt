@@ -213,6 +213,10 @@ iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil with road_oil=spirit; r_roa
 
 From the scenes at home (seed_bed to nobody)
 36. light_step was 2 until o_road_oil was answered, so o_gear's cards gave every coat two nights, a visit before any lamp had gone out. Changed in states.jsonl: it's 0 until lamps_out has been seen, unless far_lamps=dark. Proposed: yes. It touches the figure on o_gear's cards and on cold_gear for one visit.
+   Ruled (design session 43): yes.
 37. Even so, with nothing else set, all three coats give three whole nights, and only the half nights differ. Written: the cards say which coat is half a night colder, and cold_gear's says that two halves make one. Proposed: yes.
+   Ruled (design session 43): yes.
 38. nobody, with watch_by=denis and Oliver off his feet (frost_3_down=oliver): Constance is the only one push_2 lets go, and it takes two. The scene still has Oliver get up. Proposed: Oliver goes anyway, and push_2's leaves_out lets him with seen:nobody. Not changed.
+   Ruled (design session 43): yes. A2c makes the change to push_2's leaves_out.
 39. Lucy's promise to the drivers plays on a change to a cart as well, where it wasn't made before, so V-3 can read cart_is=cart for it. Proposed: yes.
+   Ruled (design session 43): yes.
