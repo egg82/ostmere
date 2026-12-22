@@ -46,8 +46,10 @@
 {"id": "card_hearth.wait", "in": "card:hearth", "seq": 6, "who": "telling", "when": "!clay_way", "text": "The trench can't be dug until you've said what to do with the stones from the old clay hearth.", "from": "new"}
 {"id": "card_hearth.wait.v2", "in": "card:hearth", "seq": 6, "who": "telling", "when": "stage:hearth>=12 & !seen:who_stands", "text": "It's four fifths up. The crew stops here until it's been settled in the hall who'll be out on the roads when the Hearth is lit.", "from": "new"}
 {"id": "card_hearth.wait.v3", "in": "card:hearth", "seq": 6, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
-{"id": "hearth@1.1", "in": "hearth@1", "seq": 1, "who": "telling", "when": "clay_way=footing", "text": "You tread the mortar flat round the old hearth's stones, and they don't rock.", "from": "new"}
-{"id": "hearth@1.1.v2", "in": "hearth@1", "seq": 1, "who": "telling", "when": "always", "text": "The trench is dug and swept, and you lay the first grey stones along the string.", "from": "new"}
+{"id": "hearth@1.1", "in": "hearth@1", "seq": 1, "who": "telling", "when": "at_home & clay_way=footing", "text": "You tread the mortar flat round the old hearth's stones, and they don't rock.", "from": "new"}
+{"id": "hearth@1.1.v3", "in": "hearth@1", "seq": 1, "who": "telling", "when": "clay_way=footing", "text": "Somebody treads the mortar flat round the old hearth's stones, and they don't rock.", "from": "new"}
+{"id": "hearth@1.1.v2", "in": "hearth@1", "seq": 1, "who": "telling", "when": "at_home", "text": "The trench is dug and swept, and you lay the first grey stones along the string.", "from": "new"}
+{"id": "hearth@1.1.v4", "in": "hearth@1", "seq": 1, "who": "telling", "when": "always", "text": "The trench is dug and swept, and the first grey stones are laid along the string.", "from": "new"}
 {"id": "hearth@2.1", "in": "hearth@2", "seq": 1, "who": "telling", "when": "always", "text": "Kate comes in at the gate with the first of the records on her head, and mud up to her waist.", "from": "new"}
 {"id": "hearth@2.2", "in": "hearth@2", "seq": 2, "who": "kate", "when": "at_home", "text": "I've got mud in both boots, but the records didn't get wet at all! Where do you want them? Quick, before I drip on them.", "from": "path"}
 {"id": "hearth@2.2.v2", "in": "hearth@2", "seq": 2, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
