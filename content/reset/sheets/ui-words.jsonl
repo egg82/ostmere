@@ -565,7 +565,7 @@
 {"id": "filter", "kind": "bill", "text": "Charcoal for the filter", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "steep_bank", "kind": "bill", "text": "Digging the hall door out", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "stockade", "kind": "bill", "text": "The stockade's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "watch_hearth", "kind": "bill", "text": "Charcoal for the reading room", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "watch_hearth", "kind": "bill", "text": "Charcoal for the watch's hearth", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_hours", "kind": "state", "text": "Being worked off", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "bill_short", "kind": "state", "text": "Can't be paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
@@ -596,7 +596,7 @@
 {"id": "work_paid=o_page", "kind": "value", "text": "hold the seam shut under the forge", "where": "the close, {work}", "serves": "SC47", "from": "new"}
 {"id": "work_paid=o_far", "kind": "value", "text": "carry the forge's heat out to the Ashwood post", "where": "the close, {work}", "serves": "SC47", "from": "new"}
 {"id": "heat_low", "kind": "state", "text": "The forge has only a low fire, and this needs a full heat. Feed the working, or move the forge up its list.", "where": "a card with heat", "serves": "SC25", "from": "new"}
-{"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't ruddle for the rest.", "where": "iii-4 anchor's card", "serves": "SC47", "from": "new"}
+{"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't enough red ore for the rest.", "where": "iii-4 anchor's card", "serves": "SC47", "from": "new"}
 {"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn, before it's sent", "serves": "SC28", "from": "new"}
 {"id": "party_nights", "kind": "state", "text": "Somebody here can't stand that many nights in a row. It takes a second walk, and {n} days more in all.", "where": "v-4's cairn walks, before they're sent", "serves": "SC28", "from": "new"}
 {"id": "second_job", "kind": "button", "text": "Add another job there", "where": "the search cards", "serves": "SC22", "from": "new"}
