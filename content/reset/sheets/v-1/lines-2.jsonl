@@ -266,7 +266,7 @@
 {"id": "frost_sign.4", "in": "frost_sign", "seq": 4, "who": "lucy", "when": "always", "text": "The road's lit now, all the way to the last cairn. There's a board up for whoever will go past it. Nobody goes until we've been to the ring.", "from": "new"}
 {"id": "thaw.1.v2", "in": "thaw", "seq": 1, "who": "telling", "when": "hall_down", "text": "The packs from the walk are in a row by the fire, under the rack roof, and they've started to drip. The children are sitting in front of them to watch.", "from": "new"}
 {"id": "thaw.1", "in": "thaw", "seq": 1, "who": "telling", "when": "always", "text": "The packs from the walk are in a row along the hearthstones, and they've started to drip. The children are sitting in front of them to watch.", "from": "new"}
-{"id": "thaw.2", "in": "thaw", "seq": 2, "who": "toby", "when": "always", "text": "Boots are allowed to drip on the stones. Lamps aren't, because of the oil. Lamps have to drip in the bucket.", "from": "new"}
+{"id": "thaw.2", "in": "thaw", "seq": 2, "who": "toby", "when": "always", "text": "Boots can drip on the stones. Lamps can't, because of the oil. Lamps have to drip in the bucket.", "from": "new"}
 {"id": "thaw.3.v2", "in": "thaw", "seq": 3, "who": "maud", "when": "constance_is=town", "text": "That boot's called Constance now, because it won't bend and she won't either.", "from": "path"}
 {"id": "thaw.3", "in": "thaw", "seq": 3, "who": "maud", "when": "always", "text": "I've got names for all of them but that boot.", "from": "new"}
 {"id": "thaw.4.v2", "in": "thaw", "seq": 4, "who": "constance", "when": "constance_is=town", "text": "Then turn it round. The toe's still frozen.", "from": "new"}

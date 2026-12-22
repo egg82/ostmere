@@ -125,6 +125,7 @@
 {"id": "goal_v1_boots", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_boots", "text": "Tell Helen whether the next boots are to have eel oil on them.", "from": "new"}
 {"id": "goal_v1_street", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_last_street", "text": "Tell the bedesman what to do for the clerks in the city.", "from": "new"}
 {"id": "goal_v1_gear", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_gear", "text": "Tell Alice what to make the walkers' coats of.", "from": "new"}
+{"id": "goal_v1_oil_away", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_road_oil & anne_is!=town", "text": "Say how the far lamps are to be kept lit.", "from": "new"}
 {"id": "goal_v1_oil", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_road_oil", "text": "Tell Anne how to keep the far lamps lit.", "from": "new"}
 {"id": "goal_v1_cart", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_cart_bed", "text": "Tell Lucy if Ulric's cart is a cart or a bed.", "from": "new"}
 {"id": "goal_v1_going_me_2", "in": "goal", "seq": 1, "who": "telling", "when": "sent:push_2=player & !stage:push_2>=1", "text": "Go out by the north gate with the others as soon as it's light.", "from": "new"}
@@ -165,6 +166,7 @@
 {"id": "return_v1_boots", "in": "return", "seq": 3, "who": "telling", "when": "open:o_boots", "text": "Helen's still waiting to hear about the eel oil for the boots.", "from": "new"}
 {"id": "return_v1_street", "in": "return", "seq": 3, "who": "telling", "when": "open:o_last_street", "text": "The bedesman's waiting to hear what to do for the clerks in the city.", "from": "new"}
 {"id": "return_v1_gear", "in": "return", "seq": 3, "who": "telling", "when": "open:o_gear", "text": "Alice is waiting to hear what the walkers' coats are to be made of.", "from": "new"}
+{"id": "return_v1_oil_away", "in": "return", "seq": 3, "who": "telling", "when": "open:o_road_oil & anne_is!=town", "text": "The far lamps have been going out at night, and nobody's said what to do about them.", "from": "new"}
 {"id": "return_v1_oil", "in": "return", "seq": 3, "who": "telling", "when": "open:o_road_oil", "text": "The far lamps have been going out at night, and Anne's waiting to hear what to do about them.", "from": "new"}
 {"id": "return_v1_cart", "in": "return", "seq": 3, "who": "telling", "when": "open:o_cart_bed", "text": "Ulric's cart is still in the yard with a bed on it, and Lucy hasn't loaded it.", "from": "new"}
 {"id": "return_v1_ask_piers", "in": "return", "seq": 3, "who": "telling", "when": "open:o_ask_piers & !stage:push_2>=1", "text": "Piers hasn't heard yet if you want him on the walk north.", "from": "new"}

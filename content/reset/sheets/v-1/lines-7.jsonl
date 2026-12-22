@@ -44,7 +44,7 @@
 {"id": "grace_morning.6", "in": "grace_morning", "seq": 6, "who": "thomasina", "when": "always", "text": "Thank you, Catherine. We were up in any case.", "from": "new"}
 {"id": "denis_reads.1.v2", "in": "denis_reads", "seq": 1, "who": "telling", "when": "watch_by=denis", "text": "Denis has come over the flats with the cart. When the tables are clear he sits down under the lamp with a book.", "from": "new"}
 {"id": "denis_reads.1", "in": "denis_reads", "seq": 1, "who": "telling", "when": "always", "text": "When the tables are clear, Denis sits down under the lamp with a book. It's out of his second box, the one he turned back for.", "from": "new"}
-{"id": "denis_reads.2.v2", "in": "denis_reads", "seq": 2, "who": "winifred", "when": "winifred_is=town", "text": "Thank you, Denis. Kate does like to be read to. Thank you.", "from": "new"}
+{"id": "denis_reads.2.v2", "in": "denis_reads", "seq": 2, "who": "winifred", "when": "winifred_is=town", "text": "Kate does like to be read to.", "from": "new"}
 {"id": "denis_reads.2", "in": "denis_reads", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "denis_reads.3", "in": "denis_reads", "seq": 3, "who": "denis", "when": "always", "text": "It's about sinking wells. I thought I'd start with one where I'd know if it was wrong.", "from": "new"}
 {"id": "denis_reads.4", "in": "denis_reads", "seq": 4, "who": "telling", "when": "always", "text": "He reads slowly, with a finger under the words. People stop talking, one bench at a time.", "from": "new"}
@@ -59,7 +59,7 @@
 {"id": "denis_reads.10", "in": "denis_reads", "seq": 10, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "denis_reads.11.v2", "in": "denis_reads", "seq": 11, "who": "telling", "when": "winifred_is=town", "text": "Winifred finds you while the benches are being put back.", "from": "new"}
 {"id": "denis_reads.11", "in": "denis_reads", "seq": 11, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "denis_reads.12.v2", "in": "denis_reads", "seq": 12, "who": "winifred", "when": "winifred_is=town", "text": "Did you see my Kate? She was saying the hard words for him, I saw her lips go. I knew that she was teaching him, but I didn't know he could do that. Thank you for sitting with us.", "from": "new"}
+{"id": "denis_reads.12.v2", "in": "denis_reads", "seq": 12, "who": "winifred", "when": "winifred_is=town", "text": "Did you see my Kate? She was saying the hard words for him, I saw her lips go. I knew that she was teaching him, but I didn't know he could do that.", "from": "new"}
 {"id": "denis_reads.12", "in": "denis_reads", "seq": 12, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "william_coat.1", "in": "william_coat", "seq": 1, "who": "telling", "when": "always", "text": "William puts a hand in his coat at supper, looking for a crust. He stops, and looks across at Edward.", "from": "new"}
 {"id": "william_coat.2", "in": "william_coat", "seq": 2, "who": "william", "when": "always", "text": "Edward, I've got news of your nephew, and I've had it in this coat since I came home, and I meant to tell you the first night, and then there was the flour to get in and somebody gave me bread, and I'm ashamed of myself.", "from": "new"}
@@ -209,11 +209,11 @@
 {"id": "card_grace_sleeps_sick", "in": "card:o_grace_sleeps", "seq": 11, "who": "telling", "when": "always", "text": "They sleep in the reading room until they're better, and Grace stays where she is. Kate's readers have to work at the supper tables, and they read more slowly. The cough's over {d} days sooner, and Catherine's needed for that much less.", "from": "new", "fills": {"d": {"from": "r_grace_sooner", "example": "three"}}}
 {"id": "btn_grace_sleeps_forge", "in": "card:o_grace_sleeps", "seq": 12, "who": "telling", "when": "always", "text": "Move Grace and Thomasina to the forge", "from": "new"}
 {"id": "card_grace_sleeps_forge", "in": "card:o_grace_sleeps", "seq": 13, "who": "telling", "when": "always", "text": "It's warm in the forge, and nobody there is coughing. The fire has to be kept low at night, so nobody works iron after dark until the cough's over. Lamp fittings come more slowly.", "from": "new"}
-{"id": "grace_sleeps_sick.1", "in": "o_grace_sleeps=sick", "seq": 1, "who": "thomasina", "when": "always", "text": "Thank you. We'll carry their bedding over ourselves.", "from": "new"}
+{"id": "grace_sleeps_sick.1", "in": "o_grace_sleeps=sick", "seq": 1, "who": "thomasina", "when": "always", "text": "We'll carry their bedding over ourselves.", "from": "new"}
 {"id": "grace_sleeps_sick.2.v2", "in": "o_grace_sleeps=sick", "seq": 2, "who": "winifred", "when": "winifred_is=town", "text": "Thank you, that's mine, thank you. Is Kate coming too? No, she isn't coughing. Thank you.", "from": "new"}
 {"id": "grace_sleeps_sick.2", "in": "o_grace_sleeps=sick", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "grace_sleeps_forge.1.v2", "in": "o_grace_sleeps=forge", "seq": 1, "who": "martin", "when": "martin_is=town", "text": "Grace woke four times. So everybody in the forge woke four times, and that's an even share.", "from": "path"}
-{"id": "grace_sleeps_forge.1", "in": "o_grace_sleeps=forge", "seq": 1, "who": "thomasina", "when": "always", "text": "Grace woke four times, and so did everybody else in the forge. We've thanked them all.", "from": "new"}
+{"id": "grace_sleeps_forge.1", "in": "o_grace_sleeps=forge", "seq": 1, "who": "thomasina", "when": "always", "text": "Grace woke four times, and so did everybody else in the forge.", "from": "new"}
 {"id": "grace_sleeps_forge.2.v2", "in": "o_grace_sleeps=forge", "seq": 2, "who": "ivo", "when": "martin_is=town", "text": "Martin sang to her! I heard him all the way from the door!", "from": "new"}
 {"id": "grace_sleeps_forge.2", "in": "o_grace_sleeps=forge", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "grace_sleeps_forge.3.v2", "in": "o_grace_sleeps=forge", "seq": 3, "who": "martin", "when": "martin_is=town", "text": "I was counting.", "from": "new"}
@@ -226,7 +226,7 @@
 {"id": "grace_sleeps_left.2.v2", "in": "o_grace_sleeps=left", "seq": 2, "who": "richard", "when": "richard_is=town", "text": "Is it warmer down your end of the hall?", "from": "path"}
 {"id": "grace_sleeps_left.2", "in": "o_grace_sleeps=left", "seq": 2, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "grace_sleeps_to_sick.1.v2", "in": "o_grace_sleeps>sick", "seq": 1, "who": "thomasina", "when": "o_grace_sleeps!=left", "text": "We'll bring Grace back tonight, then. We've thanked everybody in the forge.", "from": "new"}
-{"id": "grace_sleeps_to_sick.1", "in": "o_grace_sleeps>sick", "seq": 1, "who": "thomasina", "when": "always", "text": "We'll take the blanket down, then. Thank you.", "from": "new"}
+{"id": "grace_sleeps_to_sick.1", "in": "o_grace_sleeps>sick", "seq": 1, "who": "thomasina", "when": "always", "text": "We'll take the blanket down, then.", "from": "new"}
 {"id": "grace_sleeps_to_forge.1.v2", "in": "o_grace_sleeps>forge", "seq": 1, "who": "thomasina", "when": "o_grace_sleeps=left", "text": "We'll carry her over to the forge tonight, then.", "from": "new"}
 {"id": "grace_sleeps_to_forge.1", "in": "o_grace_sleeps>forge", "seq": 1, "who": "thomasina", "when": "always", "text": "We'll carry her over to the forge tonight, then. Everybody who was moved can come back.", "from": "new"}
 {"id": "journal_v1_north_me_foot", "in": "journal", "seq": 8806, "who": "journal", "when": "seen:B46 & sent:push_2=player & push_reach=foot", "text": "What's past the last cairn. A red line low down in the north, all night. Goats on a cliff, with coats to their knees, and the way they go up it. A hare, some small birds and a horse, all stopped. The further we went, the less I had on.", "from": "new"}

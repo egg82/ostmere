@@ -54,9 +54,9 @@
 {"id": "road_lit.3", "in": "road_lit", "seq": 3, "who": "telling", "when": "always", "text": "You count them from the gate. Somebody next to you is counting as well, and you don't get the same number.", "from": "new"}
 {"id": "cough_starts.1.v2", "in": "cough_starts", "seq": 1, "who": "telling", "when": "hall_down", "text": "It's the middle of the night. Somebody's coughing under the rack roof, and then somebody else is. It's mostly the beds nearest the fire.", "from": "new"}
 {"id": "cough_starts.1", "in": "cough_starts", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night. Somebody's coughing in the hall, and then somebody else is. It's mostly the beds along the warm wall.", "from": "new"}
-{"id": "cough_starts.2", "in": "cough_starts", "seq": 2, "who": "toby", "when": "always", "text": "You're not allowed to do it lying down. Catherine said. You have to sit up.", "from": "new"}
+{"id": "cough_starts.2", "in": "cough_starts", "seq": 2, "who": "toby", "when": "always", "text": "You have to sit up to do it. Catherine said.", "from": "new"}
 {"id": "cough_starts.3", "in": "cough_starts", "seq": 3, "who": "telling", "when": "always", "text": "They're all sitting up. Catherine's going along the row with a lamp and a can of hot water.", "from": "new"}
-{"id": "cough_starts.4", "in": "cough_starts", "seq": 4, "who": "winifred", "when": "winifred_is=town", "text": "Thank you. I've had some. Give mine to the next bed.", "from": "new"}
+{"id": "cough_starts.4", "in": "cough_starts", "seq": 4, "who": "winifred", "when": "winifred_is=town", "text": "I've had some. Give mine to the next bed.", "from": "new"}
 {"id": "cough_starts.4.none", "in": "cough_starts", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "cough_starts.5", "in": "cough_starts", "seq": 5, "who": "catherine", "when": "always", "text": "It isn't much, and nobody's going to die of it. It comes of this many people breathing the same air. I'll see to them every day until it's gone, and somebody else can do my hours on the crew.", "from": "new"}
 {"id": "cough_starts.6.v2", "in": "cough_starts", "seq": 6, "who": "catherine", "when": "!done:clear_beds", "text": "Who's got the pelts for these beds? They'd be over it days sooner if they were warm.", "from": "new"}
@@ -97,6 +97,6 @@
 {"id": "nobody.4", "in": "nobody", "seq": 4, "who": "telling", "when": "always", "text": "Then Oliver gets up. He takes the pencil from him and writes his underneath.", "from": "new"}
 {"id": "nobody.5.v2", "in": "nobody", "seq": 5, "who": "oliver", "when": "watch_by=denis", "text": "I'll carry whatever I'm given. I've got my own mitts now.", "from": "new"}
 {"id": "nobody.5", "in": "nobody", "seq": 5, "who": "denis", "when": "always", "text": "I'm no good at it. I can walk a long way if nobody hurries me.", "from": "new"}
-{"id": "nobody.6", "in": "nobody", "seq": 6, "who": "constance", "when": "constance_is=town", "text": "I'm slow, and I'm saying so now. We'll be twice as long as anybody else would be.", "from": "new"}
+{"id": "nobody.6", "in": "nobody", "seq": 6, "who": "constance", "when": "constance_is=town", "text": "I'm slow. We'll be twice as long as anybody else would be.", "from": "new"}
 {"id": "nobody.6.none", "in": "nobody", "seq": 6, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "nobody.7", "in": "nobody", "seq": 7, "who": "lucy", "when": "always", "text": "Eat first. Then come and try the coats on.", "from": "new"}

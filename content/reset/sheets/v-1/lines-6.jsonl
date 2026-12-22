@@ -76,7 +76,7 @@
 {"id": "push_2_2.7.v11", "in": "push_2_2", "seq": 7, "who": "john", "when": "sent:push_2=player & sent:push_2=john", "text": "I've been round the cairn twice. Nobody's walked here but us and the setters.", "from": "new"}
 {"id": "push_2_2.7.v10", "in": "push_2_2", "seq": 7, "who": "giles", "when": "sent:push_2=player & sent:push_2=giles", "text": "At dusk I looked north for as long as there was light to do it. Nothing moved.", "from": "new"}
 {"id": "push_2_2.7.v9", "in": "push_2_2", "seq": 7, "who": "sybil", "when": "sent:push_2=player & sent:push_2=sybil", "text": "It's sat down hard tonight. Keep your boots inside your blanket.", "from": "new"}
-{"id": "push_2_2.7.v8", "in": "push_2_2", "seq": 7, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "I keep looking up for a roof. Sorry. That's no help to anybody.", "from": "new"}
+{"id": "push_2_2.7.v8", "in": "push_2_2", "seq": 7, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "I keep looking up for a roof. That's no help to anybody.", "from": "new"}
 {"id": "push_2_2.7.v7", "in": "push_2_2", "seq": 7, "who": "lewis", "when": "sent:push_2=player & sent:push_2=lewis", "text": "Whoever bent this lamp hook did it with his hands. Give me a minute, and it'll hang straight.", "from": "new"}
 {"id": "push_2_2.7.v6", "in": "push_2_2", "seq": 7, "who": "vincent", "when": "sent:push_2=player & sent:push_2=vincent", "text": "Look how far that lamp throws tonight. There's nothing in the air to stop it.", "from": "new"}
 {"id": "push_2_2.7.v5", "in": "push_2_2", "seq": 7, "who": "oliver", "when": "sent:push_2=player & sent:push_2=oliver", "text": "I brought a bucket. It's for sitting on, so somebody sit on it.", "from": "new"}
@@ -105,7 +105,7 @@
 {"id": "push_2_3.6.v10", "in": "push_2_3", "seq": 6, "who": "vincent", "when": "sent:push_2=player & sent:push_2=vincent", "text": "Look along the ground. The air's bending, the way it does over a stove.", "from": "new"}
 {"id": "push_2_3.6.v9", "in": "push_2_3", "seq": 6, "who": "john", "when": "sent:push_2=player & sent:push_2=john", "text": "I've got my coat open. Have you got yours open?", "from": "new"}
 {"id": "push_2_3.6.v8", "in": "push_2_3", "seq": 6, "who": "giles", "when": "sent:push_2=player & sent:push_2=giles", "text": "At noon I had two scarves on. I've had none on since the last stop.", "from": "new"}
-{"id": "push_2_3.6.v7", "in": "push_2_3", "seq": 6, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "Is anybody else warm? Sorry. It's probably only me.", "from": "new"}
+{"id": "push_2_3.6.v7", "in": "push_2_3", "seq": 6, "who": "hugh", "when": "sent:push_2=player & sent:push_2=hugh", "text": "Is anybody else warm? It's probably only me.", "from": "new"}
 {"id": "push_2_3.6.v6", "in": "push_2_3", "seq": 6, "who": "lewis", "when": "sent:push_2=player & sent:push_2=lewis", "text": "My water's gone back to being water.", "from": "new"}
 {"id": "push_2_3.6.v5", "in": "push_2_3", "seq": 6, "who": "oliver", "when": "sent:push_2=player & sent:push_2=oliver", "text": "This coat's for the cold. I don't know what it's for now.", "from": "new"}
 {"id": "push_2_3.6.v4", "in": "push_2_3", "seq": 6, "who": "edith", "when": "sent:push_2=player & sent:push_2=edith", "text": "That meat's gone soft. We'd better eat it tonight.", "from": "new"}
