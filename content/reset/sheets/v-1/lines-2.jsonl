@@ -198,13 +198,13 @@
 {"id": "push_home.1.v2", "in": "push_home", "seq": 1, "who": "telling", "when": "at_watch", "text": "A cart has come over with the news. The walkers got home at dusk, all of them, with packs that nobody could open.", "from": "new"}
 {"id": "push_home.1", "in": "push_home", "seq": 1, "who": "telling", "when": "always", "text": "The walkers come in by the north gate at dusk, all of them, with their feet flat. Nobody can get a pack open, so they put them down in a row.", "from": "new"}
 {"id": "push_home.2.v9", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=player", "text": "One of your boots has to be cut off. You've lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v8", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=john", "text": "John has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v7", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=giles", "text": "Giles has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v6", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=sybil", "text": "Sybil has an arm round somebody's neck on each side. She's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v5", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=hugh", "text": "Hugh has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v4", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=lewis", "text": "Lewis has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v3", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=vincent", "text": "Vincent has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
-{"id": "push_home.2.v2", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=oliver", "text": "Oliver has an arm round somebody's neck on each side. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v8", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=john", "text": "John has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v7", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=giles", "text": "Giles has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v6", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=sybil", "text": "Sybil has an arm round somebody's neck. She's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v5", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=hugh", "text": "Hugh has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v4", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=lewis", "text": "Lewis has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v3", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=vincent", "text": "Vincent has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
+{"id": "push_home.2.v2", "in": "push_home", "seq": 2, "who": "telling", "when": "frost_3=oliver", "text": "Oliver has an arm round somebody's neck. He's lost a toe to the frost.", "from": "new"}
 {"id": "push_home.2", "in": "push_home", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "push_home.3.v4", "in": "push_home", "seq": 3, "who": "telling", "when": "frost_3=player & (frost_1=player | frost_2=player)", "text": "It's the second time the frost has marked you.", "from": "new"}
 {"id": "push_home.3.v3", "in": "push_home", "seq": 3, "who": "telling", "when": "frost_3=sybil & (frost_1=sybil | frost_2=sybil)", "text": "It's the second time the frost has marked her.", "from": "new"}
