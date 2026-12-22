@@ -282,6 +282,7 @@ GAPS
    Ruled (design session 53): yes.
 27. light_far, night_rim, night_watch, rim_post, rim_camp and house_by are rules, worked out again whenever they are read, and the bars, the places and who lives where can change after the stone is held. Proposed: the real game keeps them as they stood at stone_held. FORMAT: the smallest change is a field on a state, `fixed`: a condition from which its rule isn't read again.
    Ruled (design session 53): yes: as they stood at stone_held. The close plays straight away, so nothing can move before it. `fixed` goes into the format with after-the-ending's sheet, which is the first to need it.
+   Done with after-the-ending: light_far, night_rim, night_watch and house_by here. V-5's rim_post and rim_camp can't name a later state, so after-the-ending keeps them itself (lit_post, lit_camp).
 28. Where nobody is home on the first evening to have the page, or the crock, nobody else says their words. Proposed: yes, as in the tables above.
    Ruled (design session 53): yes.
 
