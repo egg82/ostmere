@@ -471,6 +471,14 @@
     "seal_cut",
     "last_course"
    ]
+  },
+  {
+   "when": "stone_held",
+   "offers": [],
+   "cards": [
+    "hand_on_stone",
+    "carry_home"
+   ]
   }
  ]
 }

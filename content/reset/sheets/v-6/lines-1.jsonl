@@ -134,9 +134,6 @@
 {"id": "nobody_holds.2.seal", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "course_of=seal", "text": "TODO nobody_holds.2.seal", "from": "new"}
 {"id": "nobody_holds.2.hand", "in": "nobody_holds", "seq": 2, "who": "telling", "when": "always", "text": "TODO nobody_holds.2.hand", "from": "new"}
 {"id": "nobody_holds.3", "in": "nobody_holds", "seq": 3, "who": "telling", "when": "always", "text": "TODO nobody_holds.3", "from": "new"}
-{"id": "first_morning.1", "in": "first_morning", "seq": 1, "who": "telling", "when": "always", "text": "TODO first_morning.1", "from": "new"}
-{"id": "second_day.1", "in": "second_day", "seq": 1, "who": "telling", "when": "always", "text": "TODO second_day.1", "from": "new"}
-{"id": "B53.1", "in": "B53", "seq": 1, "who": "telling", "when": "always", "text": "TODO B53.1", "from": "new"}
 {"id": "card_orders_told", "in": "card:o_orders", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_orders_told", "from": "new"}
 {"id": "btn_orders_set", "in": "card:o_orders", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_orders_set", "from": "new"}
 {"id": "card_orders_set", "in": "card:o_orders", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_orders_set", "from": "new"}
@@ -306,6 +303,12 @@
 {"id": "goal.v6.door", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=door", "text": "TODO goal.v6.door", "from": "new"}
 {"id": "goal.v6.north", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=north", "text": "TODO goal.v6.north", "from": "new"}
 {"id": "goal.v6.hold", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold", "text": "TODO goal.v6.hold", "from": "new"}
+{"id": "goal.v6.held", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=held", "text": "TODO goal.v6.held", "from": "new"}
+{"id": "goal.v6.evening", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=evening", "text": "TODO goal.v6.evening", "from": "new"}
+{"id": "goal.v6.second", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=second", "text": "TODO goal.v6.second", "from": "new"}
+{"id": "goal.v6.table", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=table", "text": "TODO goal.v6.table", "from": "new"}
+{"id": "goal.v6.third", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=third", "text": "TODO goal.v6.third", "from": "new"}
+{"id": "goal.v6.job", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=job", "text": "TODO goal.v6.job", "from": "new"}
 {"id": "goal.v6", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v6", "from": "new"}
 {"id": "return.v6.dusk", "in": "return", "seq": 3, "who": "telling", "when": "night_step=dusk", "text": "TODO return.v6.dusk", "from": "new"}
 {"id": "return.v6.orders", "in": "return", "seq": 3, "who": "telling", "when": "night_step=orders", "text": "TODO return.v6.orders", "from": "new"}
@@ -315,4 +318,10 @@
 {"id": "return.v6.door", "in": "return", "seq": 3, "who": "telling", "when": "night_step=door", "text": "TODO return.v6.door", "from": "new"}
 {"id": "return.v6.north", "in": "return", "seq": 3, "who": "telling", "when": "night_step=north", "text": "TODO return.v6.north", "from": "new"}
 {"id": "return.v6.hold", "in": "return", "seq": 3, "who": "telling", "when": "night_step=hold", "text": "TODO return.v6.hold", "from": "new"}
+{"id": "return.v6.held", "in": "return", "seq": 3, "who": "telling", "when": "after_step=held", "text": "TODO return.v6.held", "from": "new"}
+{"id": "return.v6.evening", "in": "return", "seq": 3, "who": "telling", "when": "after_step=evening", "text": "TODO return.v6.evening", "from": "new"}
+{"id": "return.v6.second", "in": "return", "seq": 3, "who": "telling", "when": "after_step=second", "text": "TODO return.v6.second", "from": "new"}
+{"id": "return.v6.table", "in": "return", "seq": 3, "who": "telling", "when": "after_step=table", "text": "TODO return.v6.table", "from": "new"}
+{"id": "return.v6.third", "in": "return", "seq": 3, "who": "telling", "when": "after_step=third", "text": "TODO return.v6.third", "from": "new"}
+{"id": "return.v6.job", "in": "return", "seq": 3, "who": "telling", "when": "after_step=job", "text": "TODO return.v6.job", "from": "new"}
 {"id": "return.v6", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "TODO return.v6", "from": "new"}
