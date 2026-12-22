@@ -107,7 +107,7 @@ The waystation's and the caches' own bar: not declared, and in none of the sums.
 FROM THE PLAYS
 9. The bars read as the Clear comes in count the Drift's loads, and from the cairn the Drift just fits. So a player at the cairn who fed everybody has every bar full that night, and o_short_bar isn't asked. It's asked from the hollow, after a raid, or where a place was left out. The path says somebody will be short that night. Proposed: leave the sizes, and bar_caller plays its "every bar full" version; the Clear's shortage then bites on the last turn's reading, and nobody comes about that one but the goal and the map.
    Ruled (design session 49): yes. A player at the cairn who fed everybody has earned that line, and the question is asked wherever somebody is short.
-10. Nothing older brings a player home from the watch when a scene waits. Here sent_for does it once, and the card watch_ride every time after. Proposed: the same for V-6.
+10. Nothing older brings a player home from the watch, the post or the road when a scene waits. Here sent_for does it once, and the card watch_ride every time after. Proposed: the same for V-6.
    Ruled (design session 49): yes, and V-6 the same if it has a scene that can wait.
 
 VISITS IN THE PLAYS (one stage a visit, stand-ins in, so the fed pace; `play` can't slow the bar for a hungry place)

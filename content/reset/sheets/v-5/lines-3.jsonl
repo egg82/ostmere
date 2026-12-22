@@ -102,4 +102,6 @@
 {"id": "open_house@1.1", "in": "open_house@1", "seq": 1, "who": "telling", "when": "always", "text": "The lamp-house has its lamp lit again, and the carter brings down the first of the cauk.", "from": "new"}
 {"id": "built:open_house.1", "in": "built:open_house", "seq": 1, "who": "telling", "when": "always", "text": "The lamp-house is open again.", "from": "new"}
 {"id": "btn_watch_ride", "in": "card:watch_ride", "seq": 1, "who": "telling", "when": "always", "text": "Ride home on the cart", "from": "new"}
+{"id": "card_watch_ride.post", "in": "card:watch_ride", "seq": 2, "who": "telling", "when": "out_at=post", "text": "A cart's going home from the Ashwood post today, and there's room for you on it. It costs nothing. Something at home is waiting for you.", "from": "new"}
+{"id": "card_watch_ride.road", "in": "card:watch_ride", "seq": 2, "who": "telling", "when": "out_at=road", "text": "A cart's going your way, back towards home, and there's room for you on it. It costs nothing. Something at home is waiting for you.", "from": "new"}
 {"id": "card_watch_ride", "in": "card:watch_ride", "seq": 2, "who": "telling", "when": "always", "text": "A cart's going home from the watch today, and there's room for you on it. It costs nothing. Something at home is waiting for you.", "from": "new"}
