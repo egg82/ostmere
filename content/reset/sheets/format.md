@@ -18,7 +18,7 @@ none of them met. An act is walked from where the one before it ended, and walke
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
-| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets` |
+| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
@@ -87,6 +87,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
   `when: always`, or `"silent": true` where nothing need be said.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
+- A line with `"tap": true` waits until the player taps the thing it's about, which the scene's `picture` names. `play` doesn't wait: it shows the scene's lines in order.
+- `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
