@@ -57,9 +57,9 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
     rng.shuffle(order)
     lazy = rng.random()
     shunned = rng.choice(mine) if rng.random() < 0.3 else None
-    visits = VISITS * len(act)
+    visits, table = VISITS * len(act), Table(sheets, run)
     for n in range(visits):
-        table = Table(sheets, run)
+        table.fresh()
         _answer(table, rng, lazy)
         away = rng.choice((3, 5, 14, 60)) if rng.random() < 0.08 else 0
         _send(table, rng, lazy)
@@ -105,9 +105,8 @@ def _set(table: Table, moves: random.Random) -> None:
 
 def _odd(table: Table, rng: random.Random) -> None:
     """States the reader's plain numbers never reach (a bare pot) come up now and then."""
-    for state in table.every("states"):
-        if state.get("odd"):
-            table.run.states[state["id"]] = rng.random() < 0.1
+    for state in table.book.states("odd"):
+        table.run.states[state["id"]] = rng.random() < 0.1
 
 
 def _one(upto: list[Sheet], size: int, starts: list[Record], n: int) -> Run:

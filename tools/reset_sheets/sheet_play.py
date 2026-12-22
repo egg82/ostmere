@@ -99,7 +99,7 @@ class Table(Questions):
     def stops(self, card: Record) -> bool:
         """A build waits at a mark until the scene on it has been seen (GB1), and for what its next stage `needs`."""
         here = f"card:{card['id']}@{self.run.stages.get(card['id'], 0)}"
-        return self.needs(card) or any(b["lands"] == here and b["id"] not in self.run.seen for b in self.every("beats"))
+        return self.needs(card) or any(b["id"] not in self.run.seen for b in self.book.landing.get(here, []))
 
     def needs(self, card: Record) -> bool:
         """The card's next stage can't start yet, because its `until` doesn't hold."""
@@ -151,12 +151,14 @@ class Table(Questions):
     def nights(self) -> None:
         """What each night takes: Martin's ring of stones, if the player chose it."""
         if self.morning():
-            for state in self.every("states"):
-                if "nightly" in state and holds(state["nightly"]["when"], self.run):
+            for state in self.book.states("nightly"):
+                if holds(state["nightly"]["when"], self.run):
                     self.run.states[state["id"]] = self.take(state["nightly"]["stones"]) < state["nightly"]["stones"]
 
     def lands(self, beat: Record) -> bool:
-        if beat["id"] in self.run.seen or not holds(beat["when"], self.run) or self.out() & set(beat.get("waits_for", [])):
+        if beat["id"] in self.run.seen or not holds(beat["when"], self.run):
+            return False
+        if beat.get("waits_for") and self.out() & set(beat["waits_for"]):
             return False
         kind, _, card = beat["lands"].partition(":")
         if kind == "card":
@@ -171,13 +173,13 @@ class Table(Questions):
     def scenes(self) -> None:
         """Every scene a card brought, and the first few that were waiting. A scene opened by another waits a visit (GA1),
         unless it is `at_once`: those play after the rest, each looked for again once the one before it has played."""
-        ready = [b for b in self.every("beats") if not b.get("at_once") and self.lands(b)]
+        ready = [b for b in self.book.ordinary if self.lands(b)]
         most = 1 if int(str(self.run.states["away"])) >= AWAY else SCENES
         waiting = [b for b in ready if not b["lands"].startswith("card:")][:most]
         order = ("night", "morning", "day", "dusk") if self.morning() else ("morning", "day", "dusk", "night")
         for beat in sorted((b for b in ready if b in waiting or b["lands"].startswith("card:")), key=lambda b: order.index(b["light"])):
             self.scene(beat)
-        while opened := next((b for b in self.every("beats") if b.get("at_once") and self.lands(b)), None):
+        while opened := next((b for b in self.book.at_once if self.lands(b)), None):
             self.scene(opened)
 
     def scene(self, beat: Record) -> None:
@@ -197,9 +199,9 @@ class Table(Questions):
         if self.hushed():
             return
         act = max(story_order(s.id)[0] for s in self.sheets if holds(s.head["opens"], self.run))
-        mine = {x["id"]: n for n, s in enumerate(self.sheets) if story_order(s.id)[0] == act for x in s["lines"] if x["in"] == "chatter"}
+        mine = self.book.chatter(act)
         for where, most in (("chatter", CHATTER), ("nag", 1), ("journal", None), ("screen", None)):
-            fresh = [x for x in self.slot(where) if x["id"] not in self.run.said]
+            fresh = self.unsaid(where)
             if where == "chatter":
                 fresh = sorted((x for x in fresh if x["id"] in mine), key=lambda x: -mine[x["id"]])
             for line in fresh[:most]:

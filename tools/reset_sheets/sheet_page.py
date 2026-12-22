@@ -1,15 +1,11 @@
 """What one visit's page says: which lines play now, with their blanks filled."""
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Iterator
 from itertools import combinations
 
+from sheet_book import Book
 from sheet_model import Record, Run, Sheet, closed, value_cases
 from sheet_words import holds, picked, spoken
-
-WAITING = 3
-"""The `seq` of the coming-home scene that says what is waiting."""
 
 
 class Page:
@@ -17,42 +13,34 @@ class Page:
 
     def __init__(self, sheets: list[Sheet], run: Run) -> None:
         self.run = run
+        run.add(sheets)
+        self.written = closed(sheets)
+        self.sheets: list[Sheet] = []
+        self.fresh()
+
+    def fresh(self) -> None:
+        """An empty page for the next visit, with the records of every stretch that is open now."""
         self.page: list[str] = []
         self.built: list[str] = []
-        run.add(sheets)
-        sheets = closed(sheets)
-        self.sheets = [s for s in sheets if s is sheets[0] or holds(s.head["opens"], run)]
-        self.lines = defaultdict[str, list[Record]](list)
-        self.named: dict[str, Record] = {}
-        for line in self.every("lines"):
-            self.lines[line["in"]].append(line)
-            self.named.setdefault(line["id"], line)
+        now = [s for s in self.written if s is self.written[0] or holds(s.head["opens"], self.run)]
+        if now != self.sheets:
+            self.sheets, self.book = now, Book(now)
 
-    def every(self, kind: str) -> Iterator[Record]:
-        for sheet in self.sheets:
-            yield from sheet[kind]
+    def every(self, kind: str) -> list[Record]:
+        return self.book.records[kind]
 
     def slot(self, where: str) -> list[Record]:
-        if where == "return":
-            return self.coming_home()
-        if where == "goal" or where.startswith("built:"):
-            mine = ([x for x in s["lines"] if x["in"] == where] for s in reversed(self.sheets))
-            return picked(next((x for x in mine if x), list[Record]()), self.run)
-        return picked(self.lines[where] if where in self.lines else [], self.run)
+        return picked(self.book.waiting if where == "return" and self.hushed() else self.book.slots.get(where, []), self.run)
 
-    def coming_home(self) -> list[Record]:
-        """The coming-home scene. A later stretch takes over only the `seq` it has lines for, so the openers carry on."""
-        latest: dict[int, list[Record]] = {}
-        for sheet in self.sheets:
-            mine = [x for x in sheet["lines"] if x["in"] == "return"]
-            latest |= {n: [x for x in mine if x["seq"] == n] for n in {x["seq"] for x in mine}}
-        if self.hushed():
-            latest = {n: lines for n, lines in latest.items() if n == WAITING}
-        return picked((x for lines in latest.values() for x in lines), self.run)
+    def unsaid(self, where: str) -> list[Record]:
+        """The lines of a slot that speaks each of its lines once, without those already said."""
+        said = self.run.said
+        left = [versions for versions in self.book.slots.get(where, []) if any(x["id"] not in said for x in versions)]
+        return [x for x in picked(left, self.run) if x["id"] not in said]
 
     def hushed(self) -> bool:
         """The player is somewhere the town's daily talk can't reach: a state that `hushes` holds."""
-        return any(s.get("hushes") and self.run.value("state", s["id"]) for s in self.every("states"))
+        return any(self.run.value("state", s["id"]) for s in self.book.states("hushes"))
 
     def able(self, party: Record) -> list[str]:
         """Who a job can take now: everybody in `from` but those it leaves out while their `when` holds."""
@@ -119,8 +107,7 @@ class Page:
 
     def name(self, who: str) -> str:
         """What a speaker is called on screen: the latest stretch's `name` for them, which somebody has until they give their own."""
-        people = (p for sheet in reversed(self.sheets) for p in sheet["people"])
-        return next((p["name"] for p in people if p["person"] == who and "name" in p and holds(p["when"], self.run)), who.capitalize())
+        return next((p["name"] for p in self.book.called.get(who, []) if holds(p["when"], self.run)), who.capitalize())
 
     def say(self, where: str) -> None:
         for line in self.slot(where):
@@ -133,7 +120,7 @@ class Page:
 
     def card_line(self, name: str) -> str:
         """The version that holds now of the line called `name`."""
-        line = self.named[name]
+        line = self.book.named[name]
         return next(self.words(x) for x in self.slot(line["in"]) if x["seq"] == line["seq"])
 
     def risk(self, card: Record) -> str:
