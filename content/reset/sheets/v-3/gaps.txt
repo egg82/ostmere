@@ -69,7 +69,13 @@ THE HUNT always empties the den. The odds say who pays: three walkers, 64 in a h
 What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
 
 THE WALLS by visit, as played, at a course a visit. In the real game a course is half a day.
-(see PLAYED)
+player | first course | last course
+does what's next | 4 | 8
+leaves everything | 4 | 8
+gone twenty days before the board, before the lamps are opened, or between two courses | 4 | 8
+the lost setter's ring falls here (o_lost changed on visit 1; it comes on 4, and the peg on 5) | 4 | 8
+died, or was out past the cairn, when B47 came | 2 or 3 visits later, by when they are back | the same later
+never starts them | - | 10, the crew's
 Nothing holds the last course but its stone. After four days looked in on since the lamps were opened, the stone crew puts up what is missing (crew_walled; three days of theirs). Read walls_up, never done:walls.
 
 WHO STANDS IN
