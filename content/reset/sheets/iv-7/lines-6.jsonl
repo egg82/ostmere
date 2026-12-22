@@ -114,7 +114,7 @@
 {"id": "B45.8d", "in": "B45", "seq": 9, "who": "telling", "when": "far_now=sybil & sent:road_3=sybil", "text": "Sybil's pack is on the sled, under the pans.", "from": "new"}
 {"id": "B45.8e", "in": "B45", "seq": 9, "who": "telling", "when": "far_now=florence & on_road & sent:road_3=florence", "text": "Florence's pack is on the sled.", "from": "new"}
 {"id": "B45.8f", "in": "B45", "seq": 9, "who": "telling", "when": "far_now=florence & sent:road_3=florence", "text": "Florence's pack is on the sled, under the pans.", "from": "new"}
-{"id": "B45.8g", "in": "B45", "seq": 9, "who": "telling", "when": "on_road & !(led_by=player | far_now=player) & !(far_now=giles | far_now=sybil | far_now=florence)", "text": "Then she takes you all home along the lamps.", "from": "new"}
+{"id": "B45.8g", "in": "B45", "seq": 9, "who": "telling", "when": "on_road & !(led_by=player | far_now=player) & !(far_now=giles | far_now=sybil | far_now=florence)", "text": "Then Lucy takes the rest of you home along the lamps.", "from": "new"}
 {"id": "B45.8h", "in": "B45", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "B45.9", "in": "B45", "seq": 10, "who": "telling", "when": "says_why=richard & (led_by=player | far_now=player)", "text": "Richard has stayed up to let them in. One of the setters tells him that they should have gone out after her.", "from": "new"}
 {"id": "B45.9b", "in": "B45", "seq": 10, "who": "telling", "when": "says_why=richard & on_road & far_now=giles", "text": "Richard's at the north gate to let you in. One of the setters tells him that you should all have gone out after Giles.", "from": "new"}
