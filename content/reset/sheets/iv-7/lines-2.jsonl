@@ -33,6 +33,7 @@
 {"id": "cairn_supper.2b", "in": "cairn_supper", "seq": 2, "who": "denis", "when": "always", "text": "Here's a thing I'd like to know. What did anybody ever want with cairns out there, north of the city? There isn't even a well.", "from": "new"}
 {"id": "cairn_supper.3", "in": "cairn_supper", "seq": 3, "who": "telling", "when": "always", "text": "That stops the talk. People look at Kate, who's got her mouth full. She holds up one finger until she's swallowed.", "from": "new"}
 {"id": "cairn_supper.4", "in": "cairn_supper", "seq": 4, "who": "kate", "when": "always", "text": "The Chequer ran its whole great working from up there, in the cold. It says so in the record of the Breaking. There's more in it, and I'm not reading you the rest yet.", "from": "path"}
+{"id": "cairn_supper.5h", "in": "cairn_supper", "seq": 5, "who": "telling", "when": "thompson_is!=town", "text": "She picks up her spoon again. Somebody asks for the bread, and it starts down the table from hand to hand.", "from": "new"}
 {"id": "cairn_supper.5", "in": "cairn_supper", "seq": 5, "who": "telling", "when": "always", "text": "She picks up her spoon again. Thompson's looking into his bowl. Somebody asks for the bread, and it starts down the table from hand to hand.", "from": "new"}
 {"id": "cairn_supper.6", "in": "cairn_supper", "seq": 6, "who": "anne", "when": "anne_is=town", "text": "If each of those cairns had a lamp on it, you could walk north in the dark and always have a light to come home by. I could set them.", "from": "new"}
 {"id": "cairn_supper.6b", "in": "cairn_supper", "seq": 6, "who": "richard", "when": "richard_is=town", "text": "Would a lamp stand on one of those cairns, if somebody carried it out there?", "from": "new"}
@@ -56,8 +57,8 @@
 {"id": "first_housing.3", "in": "first_housing", "seq": 3, "who": "telling", "when": "player_is!=town", "text": "", "silent": true, "from": "new"}
 {"id": "first_housing.3b", "in": "first_housing", "seq": 3, "who": "telling", "when": "always", "text": "The lead goes in, as bright as water. The smoke comes up off it and goes straight out of the door, and the ash on the sill turns to mud.", "from": "new"}
 {"id": "first_housing.4", "in": "first_housing", "seq": 4, "who": "telling", "when": "player_is!=town", "text": "", "silent": true, "from": "new"}
-{"id": "first_housing.4b", "in": "first_housing", "seq": 4, "who": "davy", "when": "apprentice=davy", "text": "It's in! I didn't spill any! I spilled a bit.", "from": "new"}
-{"id": "first_housing.4c", "in": "first_housing", "seq": 4, "who": "lewis", "when": "apprentice=lewis", "text": "It's gone into all four corners. Look at that. There's not a bubble in it.", "from": "new"}
+{"id": "first_housing.4b", "in": "first_housing", "seq": 4, "who": "davy", "when": "apprentice=davy & florence_is=town", "text": "It's in! I didn't spill any! I spilled a bit.", "from": "new"}
+{"id": "first_housing.4c", "in": "first_housing", "seq": 4, "who": "lewis", "when": "apprentice=lewis & florence_is=town", "text": "It's gone into all four corners. Look at that. There's not a bubble in it.", "from": "new"}
 {"id": "first_housing.4d", "in": "first_housing", "seq": 4, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "first_housing.5", "in": "first_housing", "seq": 5, "who": "lucy", "when": "player_is!=town", "text": "You can put it down, but wash your hands after. Florence made me promise to say that.", "from": "new"}
 {"id": "first_housing.5b", "in": "first_housing", "seq": 5, "who": "martin", "when": "florence_is!=town", "text": "It'll be cold enough to lift by noon. There's a basin on the step for your hands.", "from": "new"}
@@ -105,6 +106,7 @@
 {"id": "north_gate.6b", "in": "north_gate", "seq": 6, "who": "telling", "when": "on_road", "text": "The setters go out past the gate with the sled, and most of them look back at the lamp.", "from": "new"}
 {"id": "north_gate.6c", "in": "north_gate", "seq": 6, "who": "lucy", "when": "always", "text": "They all kept stopping to look at it. Every one of them told me they were checking the wick.", "from": "new"}
 {"id": "north_gate.7", "in": "north_gate", "seq": 7, "who": "davy", "when": "on_road & sent:road_1=davy & davy_is=town & laid_up!=davy & anne_is=town", "text": "I'm not looking at it. I'm checking that it's straight.", "from": "new"}
+{"id": "north_gate.7a", "in": "north_gate", "seq": 7, "who": "florence", "when": "on_road & sent:road_1=florence & (anne_is=town | john_is=town & laid_up!=john | davy_is=town & laid_up!=davy) & apprentice!=none", "text": "I'm looking at the join. I didn't do that one.", "from": "new"}
 {"id": "north_gate.7b", "in": "north_gate", "seq": 7, "who": "florence", "when": "on_road & sent:road_1=florence & (anne_is=town | john_is=town & laid_up!=john | davy_is=town & laid_up!=davy)", "text": "I'm looking at the join. That's my join.", "from": "new"}
 {"id": "north_gate.7c", "in": "north_gate", "seq": 7, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "lamps_news.1", "in": "lamps_news", "seq": 1, "who": "telling", "when": "on_road & davy_is=town & laid_up!=davy & frost_down!=davy", "text": "The setters have stopped for the night by the last lamp they lit. Lucy comes up the road with the oil cans, and Davy's behind her with the rest.", "from": "new"}
@@ -154,6 +156,14 @@
 {"id": "night_of_ash.3d", "in": "night_of_ash", "seq": 3, "who": "denis", "when": "o_cold=lodge", "text": "They've pushed it back in, and they're packing the gaps. They've left a mallet there for next time.", "from": "new"}
 {"id": "night_of_ash.3e", "in": "night_of_ash", "seq": 3, "who": "denis", "when": "o_cold=beacon", "text": "They're filling them from the far end now, and working back.", "from": "new"}
 {"id": "night_of_ash.3f", "in": "night_of_ash", "seq": 3, "who": "denis", "when": "always", "text": "They were out there with rags when I left. It'll want doing every morning that it comes down like this.", "from": "new"}
+{"id": "night_of_ash.4v1", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & o_cold=beacon & lamps_called=maud", "text": "Somebody shouts down the road that the Goat's done, and they're starting on Oliver.", "from": "new"}
+{"id": "night_of_ash.4v2", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & o_cold=beacon & lamps_called=numbers", "text": "Somebody shouts down the road that number two's done, and they're starting on number one.", "from": "new"}
+{"id": "night_of_ash.4v3", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & o_cold=lodge & lamps_called=maud", "text": "Oliver hasn't been touched.", "from": "new"}
+{"id": "night_of_ash.4v4", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & o_cold=lodge & lamps_called=numbers", "text": "Number one hasn't been touched.", "from": "new"}
+{"id": "night_of_ash.4v5", "in": "night_of_ash", "seq": 4, "who": "denis", "when": "o_cold=beacon & lamps_called=maud", "text": "They'd finished the Goat when I left, and they were starting on Oliver.", "from": "new"}
+{"id": "night_of_ash.4v6", "in": "night_of_ash", "seq": 4, "who": "denis", "when": "o_cold=beacon & lamps_called=numbers", "text": "They'd finished number two when I left, and they were starting on number one.", "from": "new"}
+{"id": "night_of_ash.4v7", "in": "night_of_ash", "seq": 4, "who": "denis", "when": "o_cold=lodge & lamps_called=maud", "text": "It never touched Oliver.", "from": "new"}
+{"id": "night_of_ash.4v8", "in": "night_of_ash", "seq": 4, "who": "denis", "when": "o_cold=lodge & lamps_called=numbers", "text": "It never touched number one.", "from": "new"}
 {"id": "night_of_ash.4", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & lamps_called=maud", "text": "Somebody shouts up the road that Oliver's done, and they're starting on the Goat.", "from": "new"}
 {"id": "night_of_ash.4b", "in": "night_of_ash", "seq": 4, "who": "telling", "when": "on_road & lamps_called=numbers", "text": "Somebody shouts up the road that number one's done, and they're starting on number two.", "from": "new"}
 {"id": "night_of_ash.4c", "in": "night_of_ash", "seq": 4, "who": "denis", "when": "lamps_called=maud", "text": "They'd finished Oliver, and they were starting on the Goat.", "from": "new"}
