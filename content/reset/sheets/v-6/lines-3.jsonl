@@ -201,8 +201,8 @@
 {"id": "return.v6.door", "in": "return", "seq": 3, "who": "telling", "when": "night_step=door", "text": "The light is one lamp short of the lamp-house, and Joan has her hand up. They're waiting for you to say.", "from": "new"}
 {"id": "return.v6.north", "in": "return", "seq": 3, "who": "telling", "when": "night_step=north", "text": "Anne's at the lamp board, with her hand on the pegs for the north road.", "from": "new"}
 {"id": "return.v6.hold", "in": "return", "seq": 3, "who": "telling", "when": "night_step=hold", "text": "The Hearth is burning at half. Nobody's holding it, and everybody's waiting.", "from": "new"}
-{"id": "return.v6.held", "in": "return", "seq": 3, "who": "telling", "when": "after_step=held", "text": "It's early, and people have come out into the yard to see the roofs.", "from": "new"}
-{"id": "return.v6.evening", "in": "return", "seq": 3, "who": "telling", "when": "after_step=evening", "text": "It's getting dark, and supper's nearly ready.", "from": "new"}
+{"id": "return.v6.held", "in": "return", "seq": 3, "who": "telling", "when": "after_step=held", "text": "There's no ash coming down. People keep going out into the yard to look up.", "from": "new"}
+{"id": "return.v6.evening", "in": "return", "seq": 3, "who": "telling", "when": "after_step=evening", "text": "There's supper to go in to, and a place kept at the table for you.", "from": "new"}
 {"id": "return.v6.second", "in": "return", "seq": 3, "who": "telling", "when": "after_step=second", "text": "The gate's open, and somebody's been posted there to watch the road.", "from": "new"}
 {"id": "return.v6.table", "in": "return", "seq": 3, "who": "telling", "when": "after_step=table", "text": "The queue is waiting at Kate's table.", "from": "new"}
 {"id": "return.v6.third", "in": "return", "seq": 3, "who": "telling", "when": "after_step=third", "text": "Everybody who can walk is home, and there's work waiting.", "from": "new"}

@@ -39,7 +39,7 @@
 {"id": "tb_ursula.3.alone", "in": "tb_ursula", "seq": 3, "who": "ursula", "when": "ursula_way=alone", "text": "Helen.", "from": "path"}
 {"id": "tb_ursula.3", "in": "tb_ursula", "seq": 3, "who": "telling", "when": "always", "text": "Ursula takes her arm, and they go home. Neither of them has given Kate a name.", "from": "new"}
 {"id": "tb_ursula.4.alone", "in": "tb_ursula", "seq": 4, "who": "telling", "when": "ursula_way=alone", "text": "Kate waits, with her pen over the page. Ursula shakes her head, and goes back past the queue to the door.", "from": "new"}
-{"id": "tb_ursula.4.silent", "in": "tb_ursula", "seq": 4, "who": "telling", "when": "always", "silent": true, "from": "new"}
+{"id": "tb_ursula.4.silent", "in": "tb_ursula", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "tb_marian.1.kept.beside", "in": "tb_marian", "seq": 1, "who": "marian", "when": "(marian_gives=older_kept) & table_place=beside", "text": "I'll give you Cornelius and Barbara. That's my side of it. Your side is that nobody asks me about Nicholas.", "from": "new"}
 {"id": "tb_marian.1.kept", "in": "tb_marian", "seq": 1, "who": "marian", "when": "marian_gives=older_kept", "text": "I'll give the list Cornelius and Barbara. That's my side of it. Nobody asks me about Nicholas, and that's yours.", "from": "new"}
 {"id": "tb_marian.1.beside", "in": "tb_marian", "seq": 1, "who": "marian", "when": "table_place=beside", "text": "I'll give you Cornelius and Barbara, and you can have the pair for nothing. Don't tell anybody I said that.", "from": "new"}
