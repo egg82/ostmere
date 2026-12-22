@@ -25,6 +25,8 @@
 {"id": "pool_far_table.end_grown", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_grown", "text": "TODO pool_far_table.end_grown", "from": "new"}
 {"id": "pool_far_table.end_reserve", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_reserve", "text": "TODO pool_far_table.end_reserve", "from": "new"}
 {"id": "pool_far_table.end_broken", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=end_broken", "text": "TODO pool_far_table.end_broken", "from": "new"}
+{"id": "pool_far_table.hoard_draw", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=hoard_draw", "text": "TODO pool_far_table.hoard_draw", "from": "new"}
+{"id": "pool_far_table.hoard_stand", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=hoard_stand", "text": "TODO pool_far_table.hoard_stand", "from": "new"}
 {"id": "pool_far_table.count_private", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=count_private", "text": "TODO pool_far_table.count_private", "from": "new"}
 {"id": "pool_far_table.count_wall", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "say_pool_far_table=count_wall", "text": "TODO pool_far_table.count_wall", "from": "new"}
 {"id": "pool_far_table.silent1", "in": "pool_far_table", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -165,6 +167,8 @@
 {"id": "pool_john_elizabeth.plate_full", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=plate_full", "text": "TODO pool_john_elizabeth.plate_full", "from": "new"}
 {"id": "pool_john_elizabeth.cress_table", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=cress_table", "text": "TODO pool_john_elizabeth.cress_table", "from": "new"}
 {"id": "pool_john_elizabeth.cress_stream", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=cress_stream", "text": "TODO pool_john_elizabeth.cress_stream", "from": "new"}
+{"id": "pool_john_elizabeth.care_hands", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=care_hands", "text": "TODO pool_john_elizabeth.care_hands", "from": "new"}
+{"id": "pool_john_elizabeth.care_broth", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=care_broth", "text": "TODO pool_john_elizabeth.care_broth", "from": "new"}
 {"id": "pool_john_elizabeth.dinners", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "say_pool_john_elizabeth=dinners", "text": "TODO pool_john_elizabeth.dinners", "from": "new"}
 {"id": "pool_john_elizabeth.silent1", "in": "pool_john_elizabeth", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "pool_john_elizabeth.also.strip_ask", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=strip_ask", "text": "TODO pool_john_elizabeth.also.strip_ask", "from": "new"}
@@ -177,6 +181,8 @@
 {"id": "pool_john_elizabeth.also.plate_full", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=plate_full", "text": "TODO pool_john_elizabeth.also.plate_full", "from": "new"}
 {"id": "pool_john_elizabeth.also.cress_table", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=cress_table", "text": "TODO pool_john_elizabeth.also.cress_table", "from": "new"}
 {"id": "pool_john_elizabeth.also.cress_stream", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=cress_stream", "text": "TODO pool_john_elizabeth.also.cress_stream", "from": "new"}
+{"id": "pool_john_elizabeth.also.care_hands", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=care_hands", "text": "TODO pool_john_elizabeth.also.care_hands", "from": "new"}
+{"id": "pool_john_elizabeth.also.care_broth", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=care_broth", "text": "TODO pool_john_elizabeth.also.care_broth", "from": "new"}
 {"id": "pool_john_elizabeth.also.dinners", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=dinners", "text": "TODO pool_john_elizabeth.also.dinners", "from": "new"}
 {"id": "pool_john_elizabeth.also.asking_left", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=asking_left", "text": "TODO pool_john_elizabeth.also.asking_left", "from": "new"}
 {"id": "pool_john_elizabeth.also.bay_left", "in": "pool_john_elizabeth", "seq": 2, "who": "telling", "when": "also_pool_john_elizabeth=bay_left", "text": "TODO pool_john_elizabeth.also.bay_left", "from": "new"}
@@ -201,6 +207,7 @@
 {"id": "pool_kate.crate", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=crate", "text": "TODO pool_kate.crate", "from": "new"}
 {"id": "pool_kate.glass_lamp", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=glass_lamp", "text": "TODO pool_kate.glass_lamp", "from": "new"}
 {"id": "pool_kate.glass_lens", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=glass_lens", "text": "TODO pool_kate.glass_lens", "from": "new"}
+{"id": "pool_kate.winifred", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=winifred", "text": "TODO pool_kate.winifred", "from": "new"}
 {"id": "pool_kate.told_all", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_all", "text": "TODO pool_kate.told_all", "from": "new"}
 {"id": "pool_kate.told_three", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_three", "text": "TODO pool_kate.told_three", "from": "new"}
 {"id": "pool_kate.told_lucy", "in": "pool_kate", "seq": 1, "who": "telling", "when": "say_pool_kate=told_lucy", "text": "TODO pool_kate.told_lucy", "from": "new"}
@@ -296,6 +303,8 @@
 {"id": "pool_city.keepers_down", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=keepers_down", "text": "TODO pool_city.keepers_down", "from": "new"}
 {"id": "pool_city.keepers_sat", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=keepers_sat", "text": "TODO pool_city.keepers_sat", "from": "new"}
 {"id": "pool_city.keepers_work", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=keepers_work", "text": "TODO pool_city.keepers_work", "from": "new"}
+{"id": "pool_city.ward_unpicked", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=ward_unpicked", "text": "TODO pool_city.ward_unpicked", "from": "new"}
+{"id": "pool_city.ward_broken", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=ward_broken", "text": "TODO pool_city.ward_broken", "from": "new"}
 {"id": "pool_city.street_warm", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=street_warm", "text": "TODO pool_city.street_warm", "from": "new"}
 {"id": "pool_city.street_cold", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=street_cold", "text": "TODO pool_city.street_cold", "from": "new"}
 {"id": "pool_city.cairn_unpicked", "in": "pool_city", "seq": 1, "who": "telling", "when": "say_pool_city=cairn_unpicked", "text": "TODO pool_city.cairn_unpicked", "from": "new"}
@@ -317,6 +326,8 @@
 {"id": "pool_city.also.keepers_down", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=keepers_down", "text": "TODO pool_city.also.keepers_down", "from": "new"}
 {"id": "pool_city.also.keepers_sat", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=keepers_sat", "text": "TODO pool_city.also.keepers_sat", "from": "new"}
 {"id": "pool_city.also.keepers_work", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=keepers_work", "text": "TODO pool_city.also.keepers_work", "from": "new"}
+{"id": "pool_city.also.ward_unpicked", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=ward_unpicked", "text": "TODO pool_city.also.ward_unpicked", "from": "new"}
+{"id": "pool_city.also.ward_broken", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=ward_broken", "text": "TODO pool_city.also.ward_broken", "from": "new"}
 {"id": "pool_city.also.street_warm", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=street_warm", "text": "TODO pool_city.also.street_warm", "from": "new"}
 {"id": "pool_city.also.street_cold", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=street_cold", "text": "TODO pool_city.also.street_cold", "from": "new"}
 {"id": "pool_city.also.cairn_unpicked", "in": "pool_city", "seq": 2, "who": "telling", "when": "also_pool_city=cairn_unpicked", "text": "TODO pool_city.also.cairn_unpicked", "from": "new"}
