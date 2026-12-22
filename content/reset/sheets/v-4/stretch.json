@@ -7,5 +7,6 @@
   "hands_source": "v-1's 240: math/act-4.md, Units, about 40 working hands in town",
   "limit": "The far end. The longest road the town has ever run stops at one house, and somebody has to stand at its door, and what comes home from there comes a cart at a time.",
   "tinker": "Who lives up there, which way in goes last, who is spared for it, and how bright the light is kept.",
+  "closes": [{"when": "cord_west", "offers": ["o_cord"], "cards": []}],
   "starts_with": "The dusk of B48. The season is the Still, the lamp-house is built and lit, and a great broken shell lies beside it, full of ash."
 }
