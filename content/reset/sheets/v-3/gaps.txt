@@ -13,7 +13,7 @@ home_hold | spare_kept | out | to put back | card
 ember, lamp, quick | no | the last two in ten | a quarter day, and seed on quick | relight_home
 ember, lamp, quick | yes | nothing | nothing | none
 none | either | nothing | nothing | none
-A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_lit: a day of theirs, two lamp-nights a night more). Nothing waits for any of these cards.
+A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_relit: a day of theirs, two lamp-nights a night more). Nothing waits for any of these cards.
 
 THE WALKER (stay_pick). Counted: times sent past the lamps, by the real game (most_sent). In play: both pushes, then the second, then the first, then v-2's walk round the cairn.
 who | whole means
