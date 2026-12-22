@@ -775,6 +775,45 @@ def test_a_scene_that_says_a_state_badly_is_found(sheet: Sheet, says: str) -> No
     assert any(says in p for p in found), found
 
 
+def come_round() -> Sheet:
+    """A trouble whose season is fixed when it's told, and a scene that brings it round again while `mood` is glad."""
+    clears = [{"when": "mood=glad", "scene": "told", "states": ["way", "falls"]}]
+    sheet = moods(scene("round", "seen:told & mood=glad & way", says="mood", repeats=True, clears=clears), *BOTH)
+    sheet["beats"].insert(0, scene("told"))
+    sheet["lines"].append(words("told.1", "told"))
+    sheet["states"].extend([
+        {"id": "way", "kind": "choice", "values": ["far", "near"], "about": "x"},
+        {"id": "now", "kind": "choice", "values": ["still", "drift"], "about": "x"},
+        {"id": "falls", "kind": "choice", "values": ["still", "drift"], "fixed": "seen:told", "about": "x",
+         "rule": [{"when": "now=still", "value": "drift"}, {"when": "always", "value": "still"}]},
+    ])
+    return sheet
+
+
+def test_a_scene_that_clears_starts_a_trouble_afresh_each_time_it_comes_round() -> None:
+    sheet, run = come_round(), Run()
+    assert check.problems([sheet]) == []
+    play(run, [], sheets=[sheet])
+    assert run.value("state", "falls") == "still"
+    for season, falls in (("still", "drift"), ("drift", "still")):
+        run.put({"way": "far", "now": season, "mood": "glad"})
+        play(run, [], 4, [sheet])
+        assert (run.value("state", "way"), run.value("state", "falls"), run.value("days", "told")) == (None, falls, 0)
+    assert run.seen.count("round") == 2 and "told" in run.seen
+
+
+@pytest.mark.parametrize(("planted", "says"), [
+    ({"when": "gone"}, "no state called 'gone'"),
+    ({"scene": "gone"}, "beat round clears no scene: gone"),
+    ({"states": ["gone"]}, "beat round clears no state: gone"),
+])
+def test_a_scene_that_clears_what_isnt_there_is_found(planted: Record, says: str) -> None:
+    sheet = come_round()
+    sheet["beats"][-1]["clears"][0].update(planted)
+    found = check.problems([sheet])
+    assert any(says in p for p in found), found
+
+
 def test_the_last_stretches_come_after_the_numbered_ones() -> None:
     folders = ["after-the-ending", "the-close", "v-12", "v-2", "iv-6"]
     assert sorted(folders, key=story_order) == ["iv-6", "v-2", "v-12", "the-close", "after-the-ending"]

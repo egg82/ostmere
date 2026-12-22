@@ -229,6 +229,15 @@ class Run:
         for name, value in come.items():
             self.kept[name] = value
 
+    def forget(self, states: list[str], scene: str) -> None:
+        """These states are as they were before anything set or fixed them, and the scene has only just played."""
+        for name in states:
+            self.kept.pop(name, None)
+            if name not in self.rules:
+                self.states[name] = None
+        self.at[scene] = (self.day, len(self.visited))
+        self.settle()
+
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
         start: dict[str, Value] = {"away": 0, "just_back": False}

@@ -173,6 +173,11 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
             if undone["card"] not in names.by["stage"]:
                 yield f"beat {beat['id']} reopens no card: {undone['card']}"
+        for cleared in beat.get("clears", []):
+            yield from (f"beat {beat['id']}: {w}" for w in names.wrong(cleared["when"]))
+            yield from (f"beat {beat['id']} clears no state: {s}" for s in cleared["states"] if s not in names.by["state"])
+            if cleared["scene"] not in names.by["seen"]:
+                yield f"beat {beat['id']} clears no scene: {cleared['scene']}"
         for case in [*beat.get("takes", []), *beat.get("gives", [])]:
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(case["when"]))
 

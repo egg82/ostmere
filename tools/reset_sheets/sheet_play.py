@@ -158,7 +158,7 @@ class Table(Questions):
                     self.run.states[state["id"]] = self.take(state["nightly"]["stones"]) < state["nightly"]["stones"]
 
     def lands(self, beat: Record) -> bool:
-        if beat["id"] in self.run.seen or not holds(beat["when"], self.run):
+        if beat["id"] in self.run.seen and not beat.get("repeats") or not holds(beat["when"], self.run):
             return False
         if beat.get("waits_for") and self.out() & set(beat["waits_for"]):
             return False
@@ -188,6 +188,8 @@ class Table(Questions):
 
     def scene(self, beat: Record) -> None:
         self.page.append(f"\n[{beat['light']}, {beat['where']}]")
+        for cleared in [c for c in beat.get("clears", []) if holds(c["when"], self.run)]:
+            self.run.forget(cleared["states"], cleared["scene"])
         where = self.run.value("state", beat["says"]) if "says" in beat else beat["id"]
         if where is not None:
             self.say(str(where))
