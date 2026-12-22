@@ -270,3 +270,6 @@ From the story tester and the cold readers, ruled by design session 46.
 50. v2.journal.9444 reads o_setters and led_by: only a player who didn't lead gets it, and one who said yes and then no has a version.
 51. B47.4: three voices past the last cairn, at the post and at home. At the watch and on the road there are two people, so the player's own stone and one voice.
 52. The first asking of o_full ends at found_is, as the second does.
+
+FOR THE BUILD
+o_cord's card closes once cord_west holds, which V-4 sets when William goes west. A sheet names only itself or earlier ones, so its `change` can't say so.

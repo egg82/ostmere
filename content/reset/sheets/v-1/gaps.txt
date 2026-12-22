@@ -225,6 +225,7 @@ From the scenes at home (seed_bed to nobody)
 From the second push (push_2_1 to B46)
 40. No sheet sets letter_gone, so nothing says that Alice's letter went. Written: william_coat takes letter_way=send as gone, and has a line for a letter that was called back. Proposed: yes, and whichever stretch sends William west sets letter_gone.
    Ruled (design session 43): yes. V-4 sends him west next, and sets it.
+   Ruled (design session 50): william_coat sets letter_gone itself where letter_way=send, so iv-4's card can't call the letter back after it.
 41. With three or four nights, turning on the last night's food gets the party no further and may cost a toe, so nobody has a reason to choose it. Written: the card says so plainly. Proposed: yes for V-1, unless the design session wants it to buy something.
    Ruled (design session 43): yes: it matters to a party with two nights, and the card is honest with the others.
 42. frost_3_down counts its seven days from the day push_1 leaves, so it ends about five days after push_home. Found by the first pages reader.
