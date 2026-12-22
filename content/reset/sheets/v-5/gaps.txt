@@ -188,13 +188,24 @@ o_tell, o_record, o_book, o_teller | iv-5, ii-1, iii-8 | FORMAT below
 
 GAPS
 11. FORMAT: a later sheet can't close an older question. Smallest change: `closes` in stretch.json, a list of {"when", "offers", "cards"}. It matters most for o_ledger: letting go after the last course would take away the binding that was chosen.
+   Ruled (design session 50): yes, done: `closes` in stretch.json, as format.md has it. The third structure writer writes the entries, from the table above.
 12. The path's ash is 240, 360, 480 with a store of 360; iii-5 has charged 300, then 450, then 675. Proposed: the sheets win; the settled card's figures are blanks, and its version for two goes.
+   Ruled (design session 50): yes.
 13. When is the price taken? Proposed: ash out of the store when the last course is begun; the page at the lighting, by V-6, which sets lost_supper, lost_mark, lost_bowl, lost_naming, lost_kate or lost_clay.
+   Ruled (design session 50): yes, and V-6 is told so in its own rulings.
 14. The rulings' o_price is o_light_price here: i-to-v already has an o_price. Proposed: yes.
+   Ruled (design session 50): yes.
 15. Stand-in pages: naming, kate, clay. Proposed: yes; who shared each is in the table, and V-6 needs a line each for minding and for telling it again.
+   Ruled (design session 50): yes.
 16. Three mornings: the real game counts them from the first, in any act. Here the rule reads days:told_dawn>=2. Proposed: yes.
+   Ruled (design session 50): yes.
 17. B50 on years_are=gone & !paper_in: the paper isn't home, so Kate can't read from it. Proposed: Thompson says it himself.
+   Ruled (design session 50): yes.
 18. How much slower is the grammar without him? No size anywhere. Proposed: only the walk for the paper, and only the Chequer way waits on it.
+   Ruled (design session 50): yes.
 19. Hours Sorrel sits: 3, or 4 with the piece. No source has a size.
+   Ruled (design session 50): yes.
 20. Thompson is never away, hurt or dead in any sheet. binds_by reads thompson_is all the same.
+   Ruled (design session 50): yes.
 21. At a tool's visit the hearth goes up a stage whatever Kate is doing, as with a hungry place (gap 7). r_kate_records is for the build.
+   Ruled (design session 50): yes.
