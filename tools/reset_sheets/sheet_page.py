@@ -81,7 +81,7 @@ class Page:
 
     def filled(self, source: str | Record) -> str:
         if isinstance(source, dict):
-            return source["example"]
+            return spoken(int(str(self.run.states["away"]))) if source["from"] == "away" else source["example"]
         kind, _, name = source.partition(":")
         if kind == "stage":
             return str(self.run.stages.get(name, 0))

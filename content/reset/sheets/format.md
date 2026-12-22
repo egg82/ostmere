@@ -109,6 +109,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
+  `play` prints the example, except where `from` is `away`, which it counts itself.
   Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - A journal page keeps the words and numbers it was written with, whatever changes later.
