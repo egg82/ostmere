@@ -1,0 +1,104 @@
+V-3, first half (the board, the page, the guesses, o_press_on, the lamps opened, o_stay_off, the ounces, the Leaners, the walls). Each: the question, the proposed answer, what it touches.
+
+NAMES. o_guard is i-4's, so this one is o_lamp_guard, with lamp_guard for who was told and far_guard for who really stands. The lamp-house's own guard is the second half's, under a name of its own. Leaners have leaners_way and no question.
+
+WHAT IS OUT WHEN IT OPENS, and the price. lamps_dark counts what is still out. No price here is a second one: the cards read v-2's r_draw_*.
+road_hold | spare_kept | out | low | to put back | card
+beacon | no | 3 | 9 | 0.75 of a day of the player's share | relight_road
+beacon | yes | 0 | 12 | nothing | none
+lodge | either | 12, three stones cracked | 0 | 2.1 days and three stones | relight_road
+carry | either | 0 lamps; every carried stone cold | 12 | half a day | warm_carried
+plain | either | 0 | 12 | nothing: they come up by themselves | none
+home_hold | spare_kept | out | to put back | card
+ember, lamp, quick | no | the last two in ten | a quarter day, and seed on quick | relight_home
+ember, lamp, quick | yes | nothing | nothing | none
+none | either | nothing | nothing | none
+A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_lit: a day of theirs, two lamp-nights a night more). Nothing waits for any of these cards.
+
+THE WALKER (stay_pick). Counted: times sent past the lamps, by the real game (most_sent). In play: both pushes, then the second, then the first, then v-2's walk round the cairn.
+who | whole means
+John, Giles, Oliver, Sybil, Hugh, Lewis, Vincent, in that order at a tie | in town, on their feet, no frost mark, not hollowed, not hurt second time, not at the gate, not already standing guard
+only Denis and Constance were ever sent | Denis; never Constance, who had no name up
+everybody sent carries a mark | Denis if he went, else the first of the seven who was sent and is on their feet
+nobody was ever sent | the first whole one of the seven, else Denis
+nobody can | nobody: peg_off never plays, and the walk past the lamps opens two days after the lamps
+Piers, Marian and Edith had no names up, and are never the one. Nor is the player.
+hurt, deep, away or dead before it's answered | the question leaves the screen (stayer_fit) and they are simply off the board. Back on their feet, it comes back
+stayer is set once, by the scene. A later hurt never turns it over.
+
+THE HOUSEHOLD (stay_home)
+walker | who speaks | if not in town
+John | Elizabeth | Thomasina
+Giles | Martin | nobody
+Oliver | Ursula, on wed=married only | nobody
+Sybil | Ralph | nobody
+Hugh | Isabella | -
+Vincent | Florence | lost: nobody
+Lewis | nobody | -
+Denis | Winifred | -
+
+WHAT IS IN EACH LAMP
+lamp | thing | needs | without
+first | a sock with dried meat in it | nothing: it's there | elizabeth_is dead: put back with no remark, and her answer isn't said
+further out | eleven words in Kate's writing, and Denis's under them | no older state takes either away | Denis at the watch (watch_by=denis): the paper is still there
+another | half a loaf with a bite out of it, and a note | - | -
+the last cairn's | the goat | goat_said | an empty lamp, and no line
+Anne tells the goat; anne_is away: John. The board's chalk goat is Maud's.
+
+O_LAMP_GUARD, hand-days this Still. Two visits left in it (r_ounces_still); a guard turns one away and the other goes to the next best place.
+what a visit takes | sum
+far lamps: 14 lamp-nights (1.6), two lamps out for two nights and a day longer on two walks of two (4), lighting them (1) | 6.6
+a cart leg: a load (math: worth about 4) | 4
+the lamp-house, for the second half: a load (4), two nights with no cauk sent (4, hollow 6), a step of warmth off two walks of two (2), lighting it (1) | 11, hollow 13
+answer | visits | price | whole sum
+nobody | 2 at the far lamps | 0 | 13.2
+a guard | 1 on a cart leg | 7 | 11
+the hunt | 0 | 6, and 36 meals (0.4), and 0.36 x 7 for a hurt | 9
+lamp-house, once lit: nobody | 1 | 0 | 11
+lamp-house, once lit: a guard | 0 there, 1 on a cart leg | 7 | 11; hollow 11 against 13
+In the Drift a guard is 14: V-4 has to ask whether it is still worth it.
+
+WHO CAN STAND
+Giles | in town, on his feet, unmarked, not hollowed, not at the gate | grey, with which of these it is
+Davy | in town, on his feet, unmarked, no limp | grey: the far lamps are too far for his leg
+Either at the watch, Giles lost | not on screen
+keepers_way=work | a line of the card with the reason, not an answer
+neither can | the hunt, or nobody
+A guard an ounce hurts (guard_hurt) stops standing at once, and the other can be picked. A guard isn't sent on walks.
+THE HUNT always empties the den. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each. A fallen player wakes 60 hours later.
+What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
+
+THE WALLS by visit, as played, at a course a visit. In the real game a course is half a day.
+(see PLAYED)
+Nothing holds the last course but its stone. After four days looked in on since the lamps were opened, the stone crew puts up what is missing (crew_walled; three days of theirs). Read walls_up, never done:walls.
+
+WHO STANDS IN
+speaker | away or dead | who instead
+Anne, the board | anne_is | John, then Baldwin
+Anne, the goat and the peg | anne_is | John; where John is the walker, Baldwin
+lamp_tended's name | not in town | nobody gets up
+the bedesman, silent | bedesman_is | not mentioned
+Catherine, Lucy, Maud, Thomasina | no older state takes them away | -
+Ulric, on a promise | ulric_is | Oliver, then the guess is somebody unnamed's
+John, on tracks | john_is | Anne
+Constance, for the far table | constance_is | nobody speaks for it; the names come off all the same
+
+THE FAR TABLE. The three whose names are up and who might eat there aren't told apart by any older state. Proposed: two unnamed names (r_stay_table), and Constance says it. She isn't a walker.
+
+GAPS
+1. party_out has no older state: the real game sets it. Proposed: yes, as out_at is.
+2. A player who is out past the cairn is asked on the night itself, before the board is read; the board waits until they are back. Proposed: yes.
+3. The sock, the words and the loaf have no older state beside Elizabeth's own. Proposed: found here for the first time, except the sock.
+4. The goat: rulings-0 sends us to iv-7, but the teasing is v-1's (word_1, word_2). Proposed: goat_said reads those.
+5. Oliver's household before the wedding, and Lewis's: nobody speaks. Proposed: yes, and the silence is told once.
+6. The Leaners need a walk, and the path names none. scarp_walk is new: two walkers, ten points of cauk. Proposed: yes; nothing waits for it.
+7. o_stay_off, o_lamp_guard at the Drift, and o_lost have no last day. Proposed: the close shuts the first, V-4 the second.
+8. relight_road's order is asked on order_short only, a flag the real game counts. Proposed: yes.
+9. A small V-1 evening can share visits 1 and 2 in play. Proposed: the build holds them, and the daily talk, on still_own.
+10. The numbers marked "worked out by nobody" in play and rates: yes, as starting sizes.
+FORMAT: things tapped one by one inside a scene (the lamps). The smallest change: `"tap": true` on a line, which waits for it. Until then they play in order.
+FORMAT: a line struck through (the page's three beginnings). The smallest change: `"struck": true` on a line.
+FORMAT: an answer that is always grey (the keepers). Not needed: a line of the card says it.
+
+OLDER RECORDS that stop being true here (not edited)
+v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps the walker off them. ii-5's r_line_raids_still doesn't count the road's far end.
