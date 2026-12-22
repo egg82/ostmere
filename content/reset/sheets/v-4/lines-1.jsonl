@@ -110,6 +110,10 @@
 {"id": "goal.v4.none", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<1", "text": "TODO goal.v4.none", "from": "new"}
 {"id": "goal.v4.two", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<2", "text": "TODO goal.v4.two", "from": "new"}
 {"id": "goal.v4.last", "in": "goal", "seq": 1, "who": "telling", "when": "trips_home<3", "text": "TODO goal.v4.last", "from": "new"}
+{"id": "goal.v4.come_home", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & !player_is=town", "text": "TODO goal.v4.come_home", "from": "new"}
+{"id": "goal.v4.drying", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49 & last_home=wet", "text": "TODO goal.v4.drying", "from": "new"}
+{"id": "goal.v4.dry", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:B49", "text": "TODO goal.v4.dry", "from": "new"}
+{"id": "goal.v4.shut", "in": "goal", "seq": 1, "who": "telling", "when": "wax_way!=read", "text": "TODO goal.v4.shut", "from": "new"}
 {"id": "goal.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v4", "from": "new"}
 {"id": "nag.v4.shell", "in": "nag", "seq": 9401, "who": "ralph", "when": "ralph_is=town & visited:o_way_in>=3 & o_way_in & !o_way_in=left & trips_home<1 & !trip_out", "text": "TODO nag.v4.shell", "from": "new", "silent": true}
 {"id": "card_bright_told", "in": "card:o_bright", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_bright_told", "from": "new"}
@@ -228,3 +232,44 @@
 {"id": "nag.v4.case.read", "in": "nag", "seq": 9402, "who": "kate", "when": "seen:walked_up & !done:cairn_leaning & visited:walked_up>=7 & player_is=town & case_first", "text": "TODO nag.v4.case.read", "from": "new"}
 {"id": "nag.v4.case.none", "in": "nag", "seq": 9402, "who": "kate", "when": "seen:walked_up & !done:cairn_leaning & visited:walked_up>=7 & player_is=town", "text": "TODO nag.v4.case.none", "from": "new"}
 {"id": "nag.v4.case.n", "in": "nag", "seq": 9402, "who": "telling", "when": "always", "text": "TODO nag.v4.case.n", "from": "new", "silent": true}
+{"id": "tub_full.1", "in": "tub_full", "seq": 1, "who": "telling", "when": "always", "text": "TODO tub_full.1", "from": "new"}
+{"id": "tub_holds.1", "in": "tub_holds", "seq": 1, "who": "telling", "when": "always", "text": "TODO tub_holds.1", "from": "new"}
+{"id": "coat_pocket.1", "in": "coat_pocket", "seq": 1, "who": "telling", "when": "always", "text": "TODO coat_pocket.1", "from": "new"}
+{"id": "dune_shape.1", "in": "dune_shape", "seq": 1, "who": "telling", "when": "always", "text": "TODO dune_shape.1", "from": "new"}
+{"id": "ledger_column.1", "in": "ledger_column", "seq": 1, "who": "telling", "when": "always", "text": "TODO ledger_column.1", "from": "new"}
+{"id": "wax_sheet.1", "in": "wax_sheet", "seq": 1, "who": "telling", "when": "always", "text": "TODO wax_sheet.1", "from": "new"}
+{"id": "torn_edge.1", "in": "torn_edge", "seq": 1, "who": "telling", "when": "always", "text": "TODO torn_edge.1", "from": "new"}
+{"id": "B49.1", "in": "B49", "seq": 1, "who": "telling", "when": "always", "text": "TODO B49.1", "from": "new"}
+{"id": "william_eve.1", "in": "william_eve", "seq": 1, "who": "telling", "when": "always", "text": "TODO william_eve.1", "from": "new"}
+{"id": "william_eve.button", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=none & alice_is=town & alice_word", "text": "TODO william_eve.button", "from": "new", "sets": {"button_on": true}}
+{"id": "william_eve.letter", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=now", "text": "TODO william_eve.letter", "from": "new", "sets": {"letter_gone": true}}
+{"id": "william_eve.before", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=before", "text": "TODO william_eve.before", "from": "new", "sets": {"letter_gone": true}}
+{"id": "william_eve.none", "in": "william_eve", "seq": 2, "who": "telling", "when": "always", "text": "TODO william_eve.none", "from": "new", "silent": true}
+{"id": "william_eve.cord", "in": "william_eve", "seq": 3, "who": "telling", "when": "cord_way=west", "text": "TODO william_eve.cord", "from": "new", "sets": {"cord_west": true}}
+{"id": "william_eve.no_cord", "in": "william_eve", "seq": 3, "who": "telling", "when": "always", "text": "TODO william_eve.no_cord", "from": "new", "silent": true}
+{"id": "card_pages_told", "in": "card:o_pages", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_pages_told", "from": "new"}
+{"id": "btn_pages_read", "in": "card:o_pages", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_pages_read", "from": "new"}
+{"id": "card_pages_read", "in": "card:o_pages", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_pages_read", "from": "new"}
+{"id": "o_pages=read.1", "in": "o_pages=read", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_pages=read.1", "from": "new"}
+{"id": "btn_pages_seal", "in": "card:o_pages", "seq": 4, "who": "telling", "when": "always", "text": "TODO btn_pages_seal", "from": "new"}
+{"id": "card_pages_seal", "in": "card:o_pages", "seq": 5, "who": "telling", "when": "always", "text": "TODO card_pages_seal", "from": "new"}
+{"id": "o_pages=seal.1", "in": "o_pages=seal", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_pages=seal.1", "from": "new"}
+{"id": "o_pages=left.1", "in": "o_pages=left", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_pages=left.1", "from": "new"}
+{"id": "o_pages>read.1", "in": "o_pages>read", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_pages>read.1", "from": "new"}
+{"id": "btn_first_sheet", "in": "card:first_sheet", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_first_sheet", "from": "new"}
+{"id": "card_first_sheet", "in": "card:first_sheet", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_first_sheet", "from": "new"}
+{"id": "built:first_sheet.1", "in": "built:first_sheet", "seq": 1, "who": "telling", "when": "always", "text": "TODO built:first_sheet.1", "from": "new"}
+{"id": "btn_sheets_dry", "in": "card:sheets_dry", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_sheets_dry", "from": "new"}
+{"id": "card_sheets_dry", "in": "card:sheets_dry", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_sheets_dry", "from": "new"}
+{"id": "built:sheets_dry.1", "in": "built:sheets_dry", "seq": 1, "who": "telling", "when": "always", "text": "TODO built:sheets_dry.1", "from": "new"}
+{"id": "btn_names_copy", "in": "card:names_copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_names_copy", "from": "new"}
+{"id": "card_names_copy", "in": "card:names_copy", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_names_copy", "from": "new"}
+{"id": "built:names_copy.1", "in": "built:names_copy", "seq": 1, "who": "telling", "when": "always", "text": "TODO built:names_copy.1", "from": "new"}
+{"id": "journal.v4.drawing", "in": "journal", "seq": 9441, "who": "journal", "when": "seen:B49", "text": "TODO journal.v4.drawing", "from": "new"}
+{"id": "screen.v4.drift", "in": "screen", "seq": 9441, "who": "telling", "when": "seen:drift_down & season=drift", "text": "TODO screen.v4.drift", "from": "new"}
+{"id": "chatter.v4.toby_nine", "in": "chatter", "seq": 9451, "who": "toby", "when": "shelf_boy & last_home=dry & seen:B49", "text": "TODO chatter.v4.toby_nine", "from": "new"}
+{"id": "chatter.v4.pocket_later", "in": "chatter", "seq": 9452, "who": "alice", "when": "alice_is=town & coat_on & pocket_has=book & days:o_book>=0 & days:coat_pocket>=1 & !days:o_book>=2", "text": "TODO chatter.v4.pocket_later", "from": "new"}
+{"id": "journal.v4.drawing.n", "in": "journal", "seq": 9441, "who": "telling", "when": "always", "text": "TODO journal.v4.drawing.n", "from": "new", "silent": true}
+{"id": "screen.v4.drift.n", "in": "screen", "seq": 9441, "who": "telling", "when": "always", "text": "TODO screen.v4.drift.n", "from": "new", "silent": true}
+{"id": "chatter.v4.toby_nine.n", "in": "chatter", "seq": 9451, "who": "telling", "when": "always", "text": "TODO chatter.v4.toby_nine.n", "from": "new", "silent": true}
+{"id": "chatter.v4.pocket_later.n", "in": "chatter", "seq": 9452, "who": "telling", "when": "always", "text": "TODO chatter.v4.pocket_later.n", "from": "new", "silent": true}
