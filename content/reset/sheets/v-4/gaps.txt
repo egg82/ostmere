@@ -64,7 +64,7 @@ NOBODY IS STUCK SHORT OF THE THIRD TRIP
 the player | what happens
 never answers | left, a day after it was seen: the dig, and the crew goes at once
 answers dig and sends nobody | the crew goes after four days looked in on; two for the later trips, because they know the way
-answers crack and sends nobody | after four days looked in on it's the dig, and the crew goes
+answers crack and sends nobody | it's the dig, and the crew goes: after four days looked in on for the first trip and the last, two for the second
 answers burn | the player's own share does it, as it does the relighting
 falls in the crack | the trip counts, and is seen when they're awake: 36 hours later, in the hollow 60
 is away | the trips go on; the scene waits, one a visit
@@ -79,7 +79,7 @@ the same, a dig or a burn last | 1 | 2 | 5 | 6 | 7 | 9 | 11 | 3, 4, 8, 10
 three cracks | 1 | 2 | 5 | 6 | 7 | 8 | 9 | 3, 4
 leaves everything | 1 | 2 | 5 | 6 | 7 | 10 | 13 | 3, 4, 8, 9, 11, 12
 answers dig and sends nobody | 1 | 2 | 5 | 6 | 10 | 14 | 18 | 3, 4, 7 to 9, 11 to 13, 15 to 17
-answers crack and sends nobody | 1 | 2 | 5 | 6 | 10 | 18 | 26, worked out and not played | as above, and longer
+answers crack and sends nobody | 1 | 2 | 5 | 6 | 10 | 14 | 22, worked out and not played | as above, and longer
 gone twenty days before 1, or from 6 on, and does what's next | 1 | 2 | 5 | 6 | 7 | 9 | 10 | 3, 4, 8
 gone twenty days before 2 | 1 | 2 | 3 | 6 | 7 | 9 | 10 | 4, 5, 8
 gone twenty days before 3 | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 6
@@ -92,24 +92,43 @@ Questions: o_lamp_house on 1, o_way_in on 2, o_dinners with under_seats, the oth
 
 GAPS
 1. The path has one person's share and no sum for the three who could live there. Proposed: the table above, with six loads home a season, and five nights in a hundred (two, where the guard is somebody else).
+   Ruled (design session 46): yes, as starting sizes.
 2. rulings-0 has Davy's as a lamp and a guard in one; v-3's note says the same of Oliver. The path gives Oliver the lamp only. Proposed: the path's, so house_guard is cleared for Davy and Lettice, and stays for Oliver until the turn.
+   Ruled (design session 46): yes, the path's: Oliver minds the lamp and nothing else.
 3. A frostbitten Davy: the path asks for a whole leg only. Proposed: grey, as v-3 greys him for a guard, because he'd be the guard here as well.
+   Ruled (design session 46): yes.
 4. Nobody can be asked at all. Proposed: no question; Lucy says that the setters have it in turns, and the question comes when somebody is back.
+   Ruled (design session 46): yes.
 5. The path's two days for a dig leave out the walk up. Proposed: THE FIRST PARTY'S WALK, above; the card says how long until they're home.
+   Ruled (design session 46): yes.
 6. The path asks once and "each later trip is asked again"; `again` asks once only. Proposed: three questions, one card's wording, with the count on it.
+   Ruled (design session 46): yes: three questions with one card's wording.
 7. Answered and nobody sent: four days looked in on, then the crew. For later digs that is eight visits with nothing. Proposed: two days for them, and four for any crack, so nobody loses a dry last trip in a hurry.
+   Ruled (design session 46): yes, but the second crack waits two days as well. Only the last trip can lose anybody the dry way, so only that one keeps four.
 8. nag.v4.shell has seven days in the path, and the crew goes after four. Proposed: three days, only while nobody has been sent.
+   Ruled (design session 46): yes: three days, while nobody has been sent.
 9. "With the Alone pick" the crack is the player's own walk. No sheet has a pick called that. Proposed: the player is one of those who can be sent, always.
+   Ruled (design session 46): yes.
 10. Edith "goes along on either", and a burn has nothing for her to change. Proposed: a dig only, and not two running (her condition).
+   Ruled (design session 46): yes.
 11. Marian on hard terms goes only while the player stays at home, and a burn is the player's. Proposed: she can't be set then, and the card doesn't raise it.
+   Ruled (design session 46): yes.
 12. What a fallen player carried on the last crack: "what was won by that trip is won". Proposed: dry, and it comes in on the next cart, the evening they're awake.
+   Ruled (design session 46): yes: a trip that got there counts.
 13. Who reads stone with Sybil lost and Hugh deep: the path has "whoever reads stone". Proposed: Ralph; with him away, nobody, and they prop the roof.
+   Ruled (design session 46): yes.
 14. dinner_way: a quarter of a day a trip and half a load a season against an eighth of the setters' road work. Left as the path has them; the sum hangs on how many carts go up, and it's a small question.
+   Ruled (design session 46): yes. It's a small question and may stay one.
 15. No Elizabeth in town: no dinners, no scene. Proposed: yes; nothing replaces it.
+   Ruled (design session 46): yes.
 16. Whoever lives up there has their own state at road, as at the watch. A scene that brings Oliver down for a day reads lives_up=oliver. Proposed: yes.
+   Ruled (design session 46): yes.
 17. The numbers marked "worked out by nobody" in rates. Proposed: yes, as starting sizes.
+   Ruled (design session 46): yes, as starting sizes.
 FORMAT: `pays` can't depend on who went or on its order, so Piers's second load and the last dig's twenty are in `marks`, on cauk_shell. The smallest change: `pays` as a list of {"when", "pays"}, read as `inputs` are.
+   Ruled (design session 46): the format stays as it is. `marks` holds it, and the card says both sizes.
 FORMAT: nothing can add a store's number across sheets, so cauk_shell counts this stretch's only. The real game's store adds v-2's and v-3's.
+   Ruled (design session 46): yes. The real game's store adds them.
 
 OLDER RECORDS that stop being true here (not edited)
 v-3: r_lamp_guard_drift and r_house_guard_drift never hold, because both guards end at the turn; r_house_guard while Davy lives there. o_lamp_guard and o_house_guard can't be changed after it. ounce_next still names a place in the Drift: read it with season=still.
