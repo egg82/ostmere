@@ -341,6 +341,10 @@ READ AS PAGES, THE NIGHT
 
 THE MORNINGS READ AS PAGES (second reader; numbered M so as not to meet the first reader's)
 M1. what_it_takes.2 (path) says an entry takes the face in a few days. table_bridget.1 has her give her mother's name last, and B52.2 has the face gone that same night. Where roll_pages_in doesn't hold, name_read.1 has the same trouble: every name on the page is from that evening. Proposed: B52 plays on a later evening in the real game, with B53 after it; or table_bridget.1 puts her mother's name among those Kate has already, and never/read/sealed keep the later evening. Not touched.
+   Ruled (design session 55): what_it_takes.2 says "a few days at the most", and then both evenings are true. Nothing moves.
 M2. after_step is `job` only while o_first_job is open. Somebody back after twenty days found the question left, and return.v6.job and goal.v6.job still asked it. The rule in states.jsonl has `& !o_first_job` now, so the goal is goal.v6.third until the close opens. Proposed: yes.
+   Ruled (design session 55): yes.
 M3. Lines at the table named a room, a window and a door, and hall_down has none. They read true under both now; the beats' `where` ("the hall", "the hall door", "under the hall's eaves") still names a hall. Proposed: the real game draws the rack roof there and shows no `where`.
+   Ruled (design session 55): yes.
 M4. Visits with nothing to see or decide: the evening between second_day and B53 under the Chequer's and Sorrel, and the one between B52 and B53 under the roll. An evening visit before second_day after five or twenty days has only the coming-home line and daily lines, since second_day waits for a morning. Proposed: leave them; in the real game somebody who looks in the next morning meets none of the first two.
+   Ruled (design session 55): yes: leave them.
