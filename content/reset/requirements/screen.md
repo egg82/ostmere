@@ -1,0 +1,285 @@
+# Requirements: the screen, scenes, sound and UI
+
+**Spoilers: beats, questions and cards are named by id, and some ids give things away.**
+
+Written from the build sheets (step 14 of issue 949). Each requirement names what it serves. Paths under "Serves" start at
+`content/reset/`, and `format.md` is `sheets/format.md`. Paths under "Carried by" start at `app/client/src/`. "Issue UI" is the part of
+issue 949 called "UI: what to fix". Engine, saves and time are in the state requirements.
+
+"The phone" means portrait at 360 pixels wide, the width today's text is measured against (`docs/design/opening-screen/attention.md:17`).
+"The late save" means one save from late in Act IV and one from V-5. In one tester's plays those are the visits with the most on screen.
+
+## Finding your way
+
+| Going to | Most taps from the home screen | Today, read from the code |
+|---|---|---|
+| The newest question | 0 to see that it's there, 1 to answer it | 1, a sheet (`ui/asks/asks.ts`) |
+| Your own mix, open for editing | 1 | Edit, in a row that scrolls away on a phone (`ui/hands/hands.ts`) |
+| Another person's day | 2 | Town, then Change (`ui/town/personpage.ts`) |
+| The stores | 1 | Town, then a scroll past the people (`ui/partseat.ts`) |
+| The place you were last at, or one a card or question names | 1 | Map, then a scroll through its list (`ui/map/mappage.ts`) |
+| Any other place | 2 | the same |
+| A new page in the Book | 2, and it opens on that page | Book opens on the Chronicle, whatever is new (`ui/book/book.ts`) |
+| The season card, the goal | 0 for the short form, 1 for the whole | the goal is in the head; there is no season card |
+
+**SC1.** No place takes more taps than the table gives, on the phone and on a desktop.
+Serves: Issue UI ("Too many taps to reach a place"). Carried by: `ui/tabs.ts`, `ui/panelnav.ts`, `ui/partseat.ts`. Checked by: a scripted tap to each row on the late save, which counts them.
+
+**SC2.** When a card, question, goal or note names a place, a person or a store with a page of its own, tapping the name opens that page. Back returns to where the player was, at the same scroll.
+Serves: Issue UI; the sheets send the player to pages by name, as in `ii-5:line_page`, `iii-5:nights_left` and `iii-4:wall_page`. Carried by: `ui/back.ts`; the links are new. Checked by: following one of each and going back.
+
+**SC3.** A tab, store, skill page or board isn't shown until the record that opens it holds. Its first showing is marked until the player opens it.
+Serves: `i-6/screen.jsonl`, `spellcraft_opens`, `i-7/screen.jsonl`, `map_opens`, `iii-1/screen.jsonl`, `store_ore`. Carried by: Unlocks, `ui/feedback/fresh.ts`. Checked by: one table of screen ids against what the page draws.
+
+**SC4.** The page reports which screen opened, from which one, and which Book page was read, as ids only.
+Serves: Issue UI ("Add screen changes to it (ids only)"). Carried by: `telemetry.ts`. Checked by: a client test that the payload holds only ids and counts.
+
+## How a scene plays
+
+**SC5.** A scene has its own view: the picture above, who is speaking, and the line. It isn't played through today's three-row strip, because scene lines run to 490 characters and whole scenes to 45 lines.
+Serves: `iii-9/beats.jsonl`, `wedding_eel`, `iv-3/lines-6.jsonl`, `B40.8`. Carried by: new; `ui/story/story.ts` and `game/story/arrivals.ts` have the ordering. Checked by: a look at both on the phone.
+
+**SC6.** The player moves a scene on by tapping anywhere, and a line never goes by itself. Lines already shown stay readable by scrolling up. "Show the rest" puts the whole scene on screen at once, stopping at the next thing to tap (SC8).
+Serves: the 45-line scene above, and issue 949's rule that every line reads in one pass. Carried by: `ui/feedback/reveal.ts`, reworked. Checked by: playing `wedding_eel` by single taps and by "Show the rest".
+
+**SC7.** A visit plays its scenes in the format's order, each with a clear end. Closing the page in the middle loses nothing: the scene starts again from its first line, in the same versions, and counts as seen only once its last line has shown.
+Serves: format.md, Beats and "All of a scene's versions are picked before its first line plays". Carried by: Story; the resume is new. Checked by: reloading halfway through a scene that sets something.
+
+**SC8.** A line marked `tap` waits for the thing it's about. That thing is marked in the picture by more than colour, and a button with its name does the same job.
+Serves: `v-3/lines-2.jsonl`, `in_lamps.first`. Carried by: new. Checked by: finishing `in_lamps` by touch, then by keyboard.
+
+**SC9.** A line marked `struck` is drawn struck through, and a screen reader is told it was crossed out.
+Serves: `v-3/lines-2.jsonl`, `road_read.page1`. Carried by: new, a line style. Checked by: a look at `road_read`.
+
+**SC10.** The three voices look different without relying on colour: a person has a face and a name, `telling` has neither, and `journal` is in the journal's hand.
+Serves: format.md, Lines (`who`). Carried by: `ui/asks/asknode.ts` (faces), `css/tokens.css` (the hand). Checked by: a look at one scene that has all three, in greyscale.
+
+**SC11.** Somebody who hasn't given a name is shown by the `name` in `people.jsonl`, everywhere on screen. An id is never shown. The name changes at the line where they give it.
+Serves: iv-4 gap 42. Carried by: People; the change in mid-scene is new. Checked by: `watson_comes`, before and after its ninth line.
+
+**SC12.** While a scene plays, the people in its `who` stand where its picture puts them and everybody else is at their own spot. The scene's `light` grades the picture as night, morning, day or dusk.
+Serves: format.md, Beats (`light`, `who`). Carried by: `scene/scene.ts`, `scene/light.ts`. Checked by: the stills, one for each light.
+
+**SC13.** A scene whose `where` is "nowhere" and which has no lines shows nothing and takes no tap.
+Serves: `after-the-ending/beats-2.jsonl`, `strain_pass_1`. Carried by: Story. Checked by: a count of scenes opened with no line, which must be none.
+
+**SC14.** What a scene puts in the stores or takes out is shown by name and amount when it ends.
+Serves: `i-2/beats.jsonl`, `B7`, `i-3/beats.jsonl`, `WA2`. Carried by: Stores, `ui/ledger/`. Checked by: the stores before and after `WA2` against what was shown.
+
+**SC15.** The close plays through as one sitting, one scene after another, and ends on its own screen with a button that goes on.
+Serves: `the-close/beats.jsonl`, `fin_fog` onward, `close_hush`. Carried by: `ui/story/end.ts`, reworked. Checked by: a look at the whole close on the phone.
+
+## Questions
+
+**SC16.** Every open question can be reached from the home screen, newest first there and oldest first on the Book's "Waiting on you" page. Both say who asks, and the page is always complete.
+Serves: `ii-3/screen.jsonl`, `waiting_page` (GA41), `path/act-3/iii-8.md`, "III-8. From Bridget to the Warm folk's price (B34 → B35, path pick 4)". Carried by: `ui/asks/asks.ts`; the page is new. Checked by: the two lists against the save's open questions.
+
+**SC17.** A question shows its text, then each answer with its cost and what the player has of it, then `told`. Nothing is paid or settled until the player confirms an answer.
+Serves: format.md, Offers; `i-1/offers.jsonl`, `o_bank`; S7 and S23. Carried by: Offers and quests, `ui/asks/asknode.ts`. Checked by: a look at `o_bank` on the phone.
+
+**SC18.** An answer that can't be picked is greyed with its written reason. One that can't be paid for is greyed by the game, which names what is short and by how much. An answer with neither a reason nor a true `when` isn't on screen at all.
+Serves: format.md, Offers (`grey`). Carried by: `ui/cards/cardneeds.ts`; the hidden case is new. Checked by: a table test over the three cases. A tester was once shown a hidden answer (`Davy`), so test that case by name.
+
+**SC19.** A question that is never left shows its `holds` line. A question that can be left goes only after it has been on screen, a day has passed and the player has gone past it again, or on the next visit where it is marked `soon`.
+Serves: `i-5/offers.jsonl`, `o_deer`; GA2. Carried by: Offers and quests. Checked by: closing the page with a question open for a month, which must leave it open.
+
+**SC20.** An answer that can still be changed isn't listed with the open questions. It is on the page of the thing or person it's about, showing how things stand now, what each change costs and what ends the chance.
+Serves: format.md, Offers (`change`); the playtest finding that old questions bury new ones. Carried by: new, on the place and person pages. Checked by: the late save's home screen, which lists no answered question except one that `again` has asked once more.
+
+**SC21.** `o_final` can be read side by side, one row for each heading in its text, and one answer at a time on the phone. The settled words are not cut.
+Serves: `v-5/offers.jsonl`, `o_final`; its text is the longest of any card and is marked up with headings. Carried by: new. Checked by: a look on the phone and on a desktop.
+
+## The work page and its cards
+
+This section and the next answer two playtest findings. In one tester's saved plays from Act IV on, the reader printed 20 to 33 cards on most visits. About nine in ten were word for word the same as on the visit before, and they were most of the words on the page.
+
+**SC22.** The work page has three groups, in this order: what is new or changed since the player last looked, what is under way, and what could be started. A card's first showing, a new stage, a need met and a changed price all count as a change, and the changed part is marked.
+Serves: a playtest finding, that long cards of old jobs bury what is new. Carried by: `ui/cards/cardgroups.ts`, `ui/feedback/fresh.ts`. Checked by: the late save after one visit with one new card, which must be first and be the only one marked.
+
+**SC23.** A closed card is its name, its place, its state and the one number that matters now (time left, what is short, or its price). The rest opens on a tap.
+Serves: the same finding; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's work page on the phone, with no closed card over three lines.
+
+**SC24.** A card is kept at its place. The work page shows only cards that can be acted on now or that somebody is out on. A standing card, one that only holds a setting or that shows a count, is on its place's page.
+Serves: the playtest finding that a finished place's cards should stand at that place; iv-2 gap 16. Carried by: `ui/map/mappage.ts`, which already takes walks off the Tasks page. Needs a place on each card (ruling 1). Checked by: a list of every card id by page on the late save.
+
+**SC25.** A build's card shows every stage in order, what each takes, which are done, and what the next one waits for in words.
+Serves: format.md, Cards ("a bet the player can see") and `needs`; `ii-7/play.jsonl`, `lift`. Carried by: Cards, `game/cards/needwords.ts`. Checked by: a look at `lift` waiting and not waiting.
+
+**SC26.** Every price is the one that will be charged. Where it depends on something, the card shows the one that holds now, and shows both when the player's next tap would change it.
+Serves: format.md, Cards (`inputs`); iv-6 gap 14. Carried by: Cards. Checked by: comparing price shown with price paid for every card a played save meets.
+
+**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody.
+Serves: `iv-1/play.jsonl`, `city_walk`; format.md (`leaves_out`, `least`, `if_empty`). Carried by: new, the party board. Checked by: `city_walk` with one person hurt and one away.
+
+**SC28.** The odds shown are for the party as it's picked now. Beside each other name are the odds with that person along. All of it is on screen before anybody is sent.
+Serves: `ii-2/screen.jsonl`, `party_board`; format.md (odds printed for each party). Carried by: Combat's odds, with a new layout. Checked by: the numbers against the reader's `chances` for `stand_wolves` and `city_walk`.
+
+**SC29.** Until `odds_known` holds the card says that nobody knows. After that, a chance above nothing is never shown as 0%, and one short of certain is never shown as 100%.
+Serves: `i-2/play.jsonl`, `hunt_wolf`; the exception that numbers on screen are true. Carried by: Knowledge. Checked by: a table test with a 2% chance and with chances that don't round to 100.
+
+**SC30.** A setting is changed on its own card at any time, takes effect at once, and shows what the choice changes. Where a card has a setting for each place, each is set on that place's row.
+Serves: `iv-7/play.jsonl`, `road_1`, and `rim_carts` in `after-the-ending/play.jsonl`, `rim_carts`. Carried by: new. Checked by: a look at `rim_carts` on the phone.
+
+**SC31.** When a job ends, the player sees which outcome came, its line, who was hurt and for how long, before the card goes or starts again.
+Serves: format.md, Cards (`outcomes`); `iv-1/screen.jsonl`, `scr_bed_walk`. Carried by: `ui/story/story.ts`. Checked by: one job forced to each of its outcomes.
+
+## Places
+
+**SC32.** Every outpost and every place with standing cards has one page: its picture, who is there, its stores and counts, its cards, its changeable answers, and the line that reaches it.
+Serves: `iii-5/screen.jsonl`, `nights_left`, `ii-5/screen.jsonl`, `line_page`, `iii-3/screen.jsonl`, `map_stair`. Carried by: `ui/map/mappage.ts`, extended. Checked by: a look at the Ashwood post's page in III-5 and V-5.
+
+**SC33.** A place that is finished folds to one line saying what it became. Its page still holds what happened there.
+Serves: a playtest finding, about streets already finished with. Carried by: `ui/book/completed.ts`, by place. Checked by: a street, before and after its last job.
+
+**SC34.** The map shows only what the sheets have opened, and draws new ground, sheets and lines when they come.
+Serves: `ii-7/screen.jsonl`, `map_sheets`, `iv-7/screen.jsonl`, `scr_map_cold`, `v-6/screen.jsonl`, `map_rim`. Carried by: Town map and world map. Checked by: stills of the map at the end of each act.
+
+**SC35.** A road's page shows where the next raid would go, what it would take, what guards it and what each guard costs.
+Serves: `ii-5/screen.jsonl`, `line_page`, `ii-6/screen.jsonl`, `cart_sizes`, `iii-4/screen.jsonl`, `post_quiet_line`. Carried by: Combat (supply), with a new page. Checked by: the page's forecast against the next raid with nothing changed.
+
+**SC36.** The Rim screen has a bar for each place, with what has arrived and what is on the road counted separately, and says which place goes short first. Its words stand on that screen and aren't repeated as notes.
+Serves: `v-5/screen.jsonl`, `scr_rim_open`, v-5 gap 58. Carried by: new, reached from the map. Checked by: a look in V-5 and after the ending.
+
+## The mix editor
+
+**SC37.** On the phone, the bar, the cards in the mix, and what the edit does to stores and goals are readable together, without scrolling between a change and its effect. The largest mix in the late save is the case to fit.
+Serves: Issue UI ("it should be the best screen in the game"); `sheets/i-1/stretch.json` (`tinker`). Carried by: `ui/mixes/editor.ts`, laid out again. Checked by: a look at that mix at 360 wide.
+
+**SC38.** Each share can be set by dragging, by plus and minus buttons, and by typing a number. No change needs a precise finger. Primary controls are at least 44 pixels, as `docs/decisions/feedback.md` already asks.
+Serves: Issue UI ("precise fingers"). Carried by: `ui/mixes/sharebar.ts`. Checked by: setting an exact share for each card by buttons alone.
+
+**SC39.** The effect of an edit shows as the player makes it, before saving. Undo steps back through the edits, and leaving keeps them as a draft.
+Serves: Issue UI (one mix saved 27 times in about 12 minutes, which I take to mean saving was how the player saw the effect). Carried by: `ui/mixes/mixpreview.ts`, `ui/mixes/editordrafts.ts`; undo is new. Checked by: one tuning session in the telemetry, counting saves.
+
+**SC40.** For each open goal the editor says when it lands at this mix and which store limits it, and tapping that store shows the cards that make it. It states facts and never suggests a fix.
+Serves: S3; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/mixes/goaltimes.ts`; the tap is new. Checked by: the time shown against the time it lands with nothing changed.
+
+**SC41.** The player can move between people inside the editor: their own day, then each person or crew with a row.
+Serves: `i-1/screen.jsonl`, `martins_row`, `i-2/screen.jsonl`, `marys_row`, `i-6/screen.jsonl`, `pair_row`. Carried by: `ui/town/personmix.ts` and the editor, made one screen. Checked by: changing three people's days without leaving it.
+
+**SC42.** The bar shows every claim on the player's day against the whole of it, and what fails first when it is over. From IV-2 it also shows people free against jobs that need somebody.
+Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv-2/screen.jsonl`, `scr_share`; Q16. Carried by: `ui/mixes/sharebar.ts`; claims are new. Checked by: a save with claims over the whole day.
+
+**SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
+Serves: `i-2/screen.jsonl`, `store_full` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
+
+## The goal, the season and the stores
+
+**SC44.** One goal line is always on screen. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. Where it names a step that waits on a walk or a job, tapping it goes to that place or card.
+Serves: format.md, the slots table (`goal`); #945. Carried by: `ui/story/aim.ts`. Checked by: the page against the reader's goal on one saved play.
+
+**SC45.** The season has a card in the head: its name, what it changes, and, from the sign on, what comes next and the days left at most. When nothing is counting it says so.
+Serves: `i-3/screen.jsonl`, `drift_card`, `iii-3/screen.jsonl`, `card_sign`, `v-6/screen.jsonl`, `season_held`; GA1. Carried by: new; the head is `ui/story/headseat.ts`. Checked by: stills at a sign, a turn and the held season.
+
+**SC46.** Every store shows what it holds, its rate and how long it lasts. Tapping a rate lists everything that changes it, each by its source. The town's stores and each outpost's are grouped, so no row grows without end.
+Serves: `rates.jsonl` in every stretch, such as `i-1/rates.jsonl`, `r_camp_fire`; `i-3/screen.jsonl`, `meals_until`, `iii-3/screen.jsonl`, `count_row`. Carried by: Stores and caps; Modifiers. Checked by: the list adding up to the rate, for every store in the late save.
+
+**SC47.** Every number the player sees is read from the game when it's drawn, including numbers inside written lines. A count nobody has taken is left out and never shown as nought.
+Serves: format.md, Lines (`fills`); the exception that numbers on screen are true. Carried by: `game/page/text.ts`. Checked by: a script that finds any `{` or any example value left in the page's text.
+
+## Talk, the journal and notes
+
+**SC48.** Daily talk is at most two lines a visit, each once in a game, shown with the speaker's face, and never in front of a scene or a question. Tapping it shows where that person is.
+Serves: format.md, the slots table (`chatter`). Carried by: Living world, `ui/story/story.ts`. Checked by: one saved play, counted.
+
+**SC49.** A nag is one a visit, once each, and looks like talk, with no badge and no colour of alarm. One raid line plays for each raid when somebody next looks in.
+Serves: format.md (`nag`, `raid`); GA3; S22 ("Push is out"). Carried by: Story. Checked by: a save with a build left for a week of visits.
+
+**SC50.** While a hushing state holds, no talk, nag, journal page or note appears, and the coming-home scene says only what is waiting. What was held back appears later if it is still true.
+Serves: format.md, States (`hushes`). Carried by: Gates. Checked by: a visit during `mourning` and the one after it.
+
+**SC51.** The Book marks every new page by name and says how many there are. The mark on the tab leads straight to the first one, each clears when it has been shown, and when all are read the Book says so.
+Serves: Issue UI ("The Book doesn't mark new pages well"). Carried by: `ui/book/book.ts`, `ui/book/journalnav.ts`. Checked by: a visit that brings two journal pages, a person's page and a question.
+
+**SC52.** The Book holds the journal, the people, what happened, "Waiting on you" and, from B33, the town's long work. A person's page changes when the story changes what is known of them, and says when something has gone from it.
+Serves: `ii-3/screen.jsonl`, `waiting_page`, `iii-6/lines-3.jsonl`, `B33.8`, `after-the-ending/screen.jsonl`, `scr_fade`. Carried by: Knowledge; Chronicle and unwrap. Checked by: a look at each page in the late save.
+
+**SC53.** A note on screen shows once, beside the thing it's about where that thing is on screen, and stays until the player dismisses it. It can be read again in the Book.
+Serves: `i-1/screen.jsonl`, `heap_count`, `iii-5/screen.jsonl`, `two_buttons`. Carried by: `ui/lessons/lessonspot.ts`. Checked by: a look at three notes on the phone.
+
+## Coming home
+
+**SC54.** After three days away, the first thing on screen is the coming-home scene: the opener, what was finished if anything was, then what is waiting, each of those last a link. One other scene plays, and the rest wait for the next visit.
+Serves: format.md (`return`, `built:`); GA12. Carried by: Chronicle and unwrap, `game/book/awaylines.ts`. Checked by: returns after 3, 21 and 60 days.
+
+**SC55.** The town is drawn from the save at once, and says it is catching up until it has. No number is shown as current before then, and nothing can be tapped that depends on one.
+Serves: issue 949, "coming back must be fast", and the exception that the game opens quickly. Carried by: `ui/story/catchingup.ts`. Checked by: a return after a day on a slowed connection.
+
+**SC56.** Being away is never shown as a failing: no streak, no count of visits missed, no red total. What was lost and why is stated once.
+Serves: S22; S6. Carried by: Chronicle and unwrap. Checked by: a look at the 60-day return.
+
+## The town picture
+
+**SC57.** Every building, prop and effect shows from its `when` until its `until`, by the same conditions the story uses. A build shows each of its stages.
+Serves: `i-1/scene.jsonl`, `frost`, `i-2/scene.jsonl`, `fog`. Carried by: `scene/conditions.ts`, given the sheets' language. Checked by: the stills, compared with the reader's list of what holds.
+
+**SC58.** Day and night each have their own drawing where the sheet gives one. The town's day and night follow the story's clock and not the player's.
+Serves: `scene.jsonl` (`day`, `night`); `docs/decisions/clock.md`. Carried by: Clock, `scene/light.ts`. Checked by: one still for each, in each act.
+
+**SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night. Somebody who is away isn't drawn. Two people never share a spot.
+Serves: `people.jsonl`. Carried by: Living world. Checked by: a script over random players that lists everybody who shares a spot or has none, which must come back empty.
+
+**SC60.** Tapping a person in the picture says who they are, what they're doing and why they can't be sent, and links to their page.
+Serves: `people.jsonl` (`job`); Issue UI. Carried by: `ui/town/personpage.ts`; the tap is new. Checked by: tapping five people on the phone, including two who stand close together.
+
+**SC61.** On the phone the picture shows the part of town where something is happening, and can be dragged to the rest. It never pushes the question or the goal off the first screen.
+Serves: `scene.jsonl` (`at`), whose places spread over the whole town; Issue UI ("mostly on a phone"). Carried by: `scene/crop.ts`, `scene/focus.ts`. Checked by: the late save on the phone.
+**SC71.** The town's heading, everywhere it shows, uses the name the story has given the town by then.
+Serves: the beat that names the town; #38. Carried by: Living world. Checked by: the heading before and after that beat.
+
+**SC72.** The town page can group its people, search them and pin some, and stays quick to read with everybody the sheets bring.
+Serves: the cast at the end of the story; #86. Carried by: `ui/town/`. Checked by: finding one person by name in the late save, on the phone.
+
+**SC73.** A journal page may carry a sketch. A page without one looks finished, and no page waits for one.
+Serves: issue 949 (the art stays); #30. Carried by: `ui/book/`. Checked by: a look at a page of each kind.
+
+## Sound
+
+**SC62.** Each sound plays for its own condition, in one of four ways: once, as a bed, as music, or as a silence that takes others away. A silence is a sound record like any other.
+Serves: `ii-5/screen.jsonl`, `snd_dust_room`, `i-2/screen.jsonl`, `music_b7`, `v-6/screen.jsonl`, `snd_hand`. Carried by: `audio/slots.ts`, `audio/bed.ts`, `audio/piece.ts`, `audio/cues.ts`. Needs a field (ruling 2). Checked by: a list of what would play for each beat, with no sound files needed.
+
+**SC63.** A sound that belongs to a place plays only while that place is on screen.
+Serves: `iii-4/screen.jsonl`, `snd_post_quiet`. Carried by: `audio/bed.ts`. Checked by: opening and closing the post's page while `quiet_on` holds.
+
+**SC64.** Whatever a sound tells the player is also on screen in words or in the picture. If no line or drawing already says it, a short caption does.
+Serves: `i-4/screen.jsonl`, `snd_crows`, whose count can be heard before anybody says it. Carried by: new, a caption. Checked by: playing I-4 muted and being able to give the count.
+
+**SC65.** One tap mutes everything, and the choice is kept on that device. Nothing plays while the page is hidden. A sound whose file is missing is silent and breaks nothing.
+Serves: every `missing:` sound; `docs/design/sound.md`. Carried by: `audio/mute.ts`, `audio/locator.ts`. Checked by: a run with no sound files at all.
+**SC74.** The owner picks every sound and piece of music by ear, from candidates screened by machine and put in the listening room.
+Serves: every `sound` in the sheets and the cues in `docs/design/sound.md`; #80, #259. Carried by: the listening room. Checked by: a list of sounds with no pick, which play as silence (SC65).
+
+## For every player and every screen
+
+**SC66.** Every screen works at 360 pixels wide in portrait with no sideways scroll. Fixed bars clear the phone's own edges, and the longest real names and lines wrap and are never cut.
+Serves: Issue UI ("mostly on a phone"). Carried by: `css/phone-frame.css`. Checked by: screenshots of every screen on the late save, with the longest line from the sheets.
+
+**SC67.** Colour never carries a meaning alone. New, short, greyed, full and running each have a word, a mark or a shape as well, and text meets the contrast the tests already hold.
+Serves: SC18, SC22 and SC43. Carried by: `css/tokens.css`, `app/tests/client/test_client_contrast.py`. Checked by: the same screenshots in greyscale.
+
+**SC68.** With reduced motion set, everything that moves has a still form that says the same thing. Nothing flashes more than three times a second.
+Serves: scenes, fades and season turns; `docs/decisions/feedback.md`. Carried by: `reducedMotion` in `ui/dom.ts`. Checked by: one scene and one turn with it set.
+
+**SC69.** Everything can be reached and used by keyboard and read by a screen reader, in the order it's drawn. A new scene line is announced once. Nothing needs hover, and nothing needs a drag.
+Serves: SC6, SC8, SC38. Carried by: `ui/dom.ts`, `ui/back.ts`. Checked by: one scene, one question and one mix edit by keyboard alone.
+
+**SC70.** Text can be made larger without anything overlapping, and no reading is timed.
+Serves: a story told in this many words. Carried by: the root text size in `css/tokens.css`. Checked by: the late save at twice the text size.
+
+## What the sheets left open, and the ruling
+
+1. **Which place is each card at?** Questions and scenes have a `where`; cards have nothing. SC24, SC32 and SC33 depend on it.
+   Ruled: `place` on every card, scene and question, from one short list of places with pages. A card for a job anywhere in town says `town` and stays on the work page. The free-text `where` stays, because the reader prints it.
+2. **How does each sound play?** `sound` is prose, so once, bed, music and silence can't be told apart except by reading it.
+   Ruled: `plays` (`once`, `bed`, `music`, `silence`), `at` for one that belongs to a place, and `asset` once the owner has picked it by ear.
+3. **Is the player warned that a question will be settled without them?** `told` says something follows, not that going past it counts as an answer.
+   Ruled: yes, on every question that can be left, in one general line that doesn't say what happens. A clock the player can't see is unfair, and most of all for the `soon` ones. The line is in the file of UI words.
+4. **Who writes the UI's own words?** Builders write none (issue 949, step 21), and the sheets don't have them all. Eleven screen records have no line, among them `store_ore`, `store_clay`, `store_iron`, `skill_smithing` and `skill_scribing`. Items and outcomes have ids (`charwood`, `percent_of_your_day`) and no written name.
+   Ruled: one file of UI words from the design session: every store, item, skill, outcome, setting value, button and state. Today's words stay where they're still true.
+5. **What do the many silent lines with text mean?** Thousands of lines have both `"silent": true` and words.
+   Ruled: they play when their `when` holds, as the reader plays them now, and `silent` only means that no other version is needed (`tools/reset_sheets/sheet_check.py:118`). format.md should say so, because it reads as though they never speak.
+6. **Which light is the town in between scenes?** Scenes have four lights; people and buildings have day and night.
+   Ruled: the town follows the story's clock. Morning and day use the day records, dusk and night use the night ones, and only the grade differs between the two in each pair.
+7. **Does "Show the rest" (SC6) spoil the scenes that depend on a pause?** Ruled: no. It is the player's choice, and it stops at each thing to tap.
+8. **Do Rules keep a tab of their own on the phone?** With a mix bar pinned and the stores one tap away, the bottom bar is full.
+   Ruled: the tabs are Work, Town, Map and Book. Rules open from the mix bar, beside the mixes they switch.
