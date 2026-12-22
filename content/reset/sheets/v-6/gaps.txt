@@ -323,5 +323,8 @@ THE DAYS AFTER (A2b)
 
 THE DAILY LINES (B)
 45. No nag for the first job. o_first_job is `left` with `soon`, so Lucy has chosen by the next visit, and a line that waits seven visits could never play. Proposed: none.
+   Ruled (design session 55): yes, none.
 46. `closes` ends chatter, nags, journal pages and screen notes, and not `raid`, and no state says that raids stop. So raid.v5.9760 can still speak in these three mornings, and raid.v6.9860 is for them. Proposed: in the real game the latest stretch's raid line is used first, as a goal line is.
+   Ruled (design session 55): yes. format.md says so under the `raid` slot; no tool change.
 47. No new opener for somebody coming home. V-5's are true here, and a `seq` 1 in this sheet would take over the night's as well. Proposed: none.
+   Ruled (design session 55): yes, none.

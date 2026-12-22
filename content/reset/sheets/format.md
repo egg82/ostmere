@@ -105,7 +105,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
-| `raid` | one a raid on the road, when somebody next looks in. Only the real game has raids, so `play` never speaks these |
+| `raid` | one a raid on the road, when somebody next looks in, from the latest stretch with one that holds. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
