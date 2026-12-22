@@ -110,7 +110,7 @@
 {"id": "hand.5.silent", "in": "fin_hand", "seq": 5, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "fin_town3.1.copied", "in": "fin_town3", "seq": 1, "who": "telling", "when": "names_go=copied", "text": "TODO fin_town3.1.copied", "from": "new"}
 {"id": "fin_town3.1.read", "in": "fin_town3", "seq": 1, "who": "telling", "when": "names_go=read", "text": "TODO fin_town3.1.read", "from": "new"}
-{"id": "fin_town3.1.sealed", "in": "fin_town3", "seq": 1, "who": "telling", "when": "o_pages=seal", "text": "TODO fin_town3.1.sealed", "from": "new"}
+{"id": "fin_town3.1.sealed", "in": "fin_town3", "seq": 1, "who": "telling", "when": "names_go=sealed", "text": "TODO fin_town3.1.sealed", "from": "new"}
 {"id": "fin_town3.1.left", "in": "fin_town3", "seq": 1, "who": "telling", "when": "o_pages=left", "text": "TODO fin_town3.1.left", "from": "new"}
 {"id": "fin_town3.1.base", "in": "fin_town3", "seq": 1, "who": "telling", "when": "always", "text": "TODO fin_town3.1.base", "from": "new"}
 {"id": "town3.took.stone", "in": "fin_town3", "seq": 2, "who": "telling", "when": "(town3_a=took | town3_b=took) & brought=stone", "text": "TODO town3.took.stone", "from": "new"}
