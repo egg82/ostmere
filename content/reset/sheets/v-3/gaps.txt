@@ -56,6 +56,7 @@ answer | visits | price | whole sum
 nobody | 2 at the far lamps | 0 | 13.2
 a guard | 1 on a cart leg | 7 | 11
 the hunt | 0 | 6, and 36 meals (0.4), and 0.36 x 7 for a hurt | 9
+the hunt, the player alone | 0 at 40 in a hundred, 2 at the far lamps at 60: 1.2 | 2, and 12 meals (0.1), and 0.6 x 1 for the day until they wake | 10.6
 lamp-house, once lit: nobody | 1 | 0 | 11
 lamp-house, once lit: a guard | 0 there, 1 on a cart leg | 7 | 11; hollow 11 against 13
 In the Drift a guard is 14: V-4 has to ask whether it is still worth it.
@@ -67,8 +68,8 @@ Either at the watch, Giles lost | not on screen
 keepers_way=work | a line of the card with the reason, not an answer
 neither can | the hunt, or nobody
 A guard an ounce hurts (guard_hurt) stops standing at once, and the other can be picked. A guard isn't sent on walks.
-THE HUNT always empties the den. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each; the player alone, 40 and 60. The den is a day out, and a fallen player wakes 24 hours later (r_den_hours).
-What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
+THE HUNT empties the den, unless the player goes alone and falls (fell_alone): then ounces_left stays as it was, lamp_guard is nobody again, a guard can still be asked, and nobody hunts a second time. Read scarp_empty, never done:ounce_hunt, for whether the den is empty. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each; the player alone, 40 and 60. The den is a day out, and a fallen player wakes 24 hours later (r_den_hours).
+What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays, and with fell_alone the den was never emptied. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
 
 THE WALLS by visit, as played, at a course a visit. In the real game a course is half a day.
 player | first course | last course
@@ -257,3 +258,7 @@ o_lamp_guard can't be changed to a guard once B48 has played. None and the hunt 
 ounces_left is two, one after a visit, none once the den is empty. The real game counts the visits.
 The pack at the den (den_pack) comes home with the next party on scarp_walk.
 FORMAT: `least` is 1 on ounce_hunt, and one is enough only if it's the player. The sheet can't say that, so the build does.
+Pressing on from the last cairn (at_footings) is a night at the setters' fire, because the footings are there. From the hollow, or with the last two or three lamps out, it is the long walk on.
+The board's line for tracks: no older sheet puts "the road's line" on screen, so they are on the lamp board.
+ounce_hunt's 36 meals are three walkers' and 12 are one's. Two walkers still pay 36: nobody has ruled on it.
+What cauk is for: no sheet to V-2 says it on screen, so card_keel_told says only that a great working could be built on the piece.
