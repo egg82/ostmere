@@ -84,6 +84,7 @@ GAPS
    Ruled (design session 43): yes.
 10. What makes a store "full for a week", "ill to death", oil_full, oil_nights and vincent_high: flags and counts the real game sets, as iv-7's oil_low is. Proposed: yes.
    Ruled (design session 43): yes.
+11. A player at the watch misses every scene here until they come home. 15 of 400 random players ended so, most of them before B46. Proposed: as V-1's gap 32, no new cart, and goal.v2.watch says what waits.
 FORMAT: a later sheet can't close an older offer's change: o_stream's is open always, and its own note says V-2 closes it. The smallest change: `closes`, a list of older offers, on a beat. Until then wed can turn over if the player changes that answer after cask.
    Ruled (design session 43): no new field. `wed` is set once, by the evening's own lines (`sets` on every version that can play in that place), so a later change to o_stream can't turn it over. The build closes that change at seen:cask.
 
