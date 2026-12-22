@@ -96,11 +96,16 @@ class Questions(Page):
         name = offer["id"]
         return "again" in offer and name not in self.run.asked and name not in self.run.again and holds(offer["again"], self.run)
 
+    def hidden_card(self, answer: Record) -> list[str]:
+        """The button and text of an answer that can't be picked and has no grey line to say why: it isn't on screen at all."""
+        shown = holds(answer.get("when", "always"), self.run) or self.grey(answer)
+        return [] if shown else answer["card"]
+
     def question(self, title: str, offer: Record, answers: list[Record]) -> None:
         self.page.append(f"\n{title} {offer['id']}")
         if title == "QUESTION":
-            greys = {self.named[i]["seq"] for a in offer["answers"] for i in greys_of(a, "line")}
-            self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"]) if x["seq"] not in greys]
+            unseen = {self.named[i]["seq"] for a in offer["answers"] for i in [*greys_of(a, "line"), *self.hidden_card(a)]}
+            self.page += ["  " + self.words(x) for x in self.slot("card:" + offer["id"]) if x["seq"] not in unseen]
         else:
             self.page += [f"  Now: {self.card_line(a['card'][0])}" for a in self.standing(offer)]
         for a in answers:
