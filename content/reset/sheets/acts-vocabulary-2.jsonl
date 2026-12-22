@@ -1,521 +1,3 @@
-{"field": "on", "value": "cap", "what": "the most a store, cart, place or party can hold, or the warmth a walker can stand"}
-{"field": "on", "value": "hours", "what": "work somebody has to give; take uses it up, add gives it back or brings more hands"}
-{"field": "on", "value": "lesser_need", "what": "the smaller amount a held thing gets by on"}
-{"field": "on", "value": "mark", "what": "the meter on a walker that fills across the flats"}
-{"field": "on", "value": "need", "what": "what a fire, a working, a mouth or a job takes; `of` is the thing taken, or the thing that needs when the unit says what it takes"}
-{"field": "on", "value": "odds", "what": "the chance of `of`; of walk, hunt or a person it is the chance that it goes well"}
-{"field": "on", "value": "raids", "what": "how often raids or beasts come; scope says where. Never below none. Amounts with the scope lone_wolves are added up by themselves, never below none, before they join the line's"}
-{"field": "on", "value": "said", "what": "a pays entry that a state, a card or a rate named in `by` already does; it acts on nothing"}
-{"field": "on", "value": "share", "what": "the part of a person's day they have left; a claim is take, percent and fraction are of the whole day"}
-{"field": "on", "value": "shown", "what": "a number only said on screen; it acts on nothing"}
-{"field": "on", "value": "speed", "what": "how fast a card or a skill's work goes"}
-{"field": "on", "value": "split", "what": "how a thing is shared out until the player changes it"}
-{"field": "on", "value": "store", "what": "what a store holds goes up or down"}
-{"field": "on", "value": "time", "what": "how long a hurt, a wait, a walk or a build takes"}
-{"field": "on", "value": "top", "what": "how many levels a skill can reach past its old top"}
-{"field": "on", "value": "worth", "what": "a price or a worth that is compared or quoted"}
-{"field": "on", "value": "yield", "what": "what a card, bed, seam or person brings in"}
-{"field": "op", "value": "add", "what": "the amount goes on; a negative amount comes off"}
-{"field": "op", "value": "divide", "what": "divided by the amount; no record uses it yet"}
-{"field": "op", "value": "set", "what": "is the amount, whatever it was"}
-{"field": "op", "value": "take", "what": "the amount comes off"}
-{"field": "op", "value": "times", "what": "multiplied by the amount"}
-{"field": "per", "value": "day", "what": "every day"}
-{"field": "per", "value": "each", "what": "for each of what `for` says"}
-{"field": "per", "value": "hour", "what": "every hour"}
-{"field": "per", "value": "night", "what": "every night"}
-{"field": "per", "value": "once", "what": "one time"}
-{"field": "per", "value": "season", "what": "once a season"}
-{"field": "per", "value": "visit", "what": "every time it is visited"}
-{"field": "per", "value": "week", "what": "every seven days"}
-{"field": "unit", "value": "bad_nights", "what": "a count of bad nights"}
-{"field": "unit", "value": "band_worth", "what": "how much a band of raiders wants it"}
-{"field": "unit", "value": "beds", "what": "a count of beds"}
-{"field": "unit", "value": "beds_covered", "what": "a count of beds covered"}
-{"field": "unit", "value": "beds_of_barley", "what": "a count of beds of barley"}
-{"field": "unit", "value": "caps_in_place_of_strips", "what": "a count of caps in place of strips"}
-{"field": "unit", "value": "cards", "what": "a count of cards"}
-{"field": "unit", "value": "cards_retired", "what": "a count of cards retired"}
-{"field": "unit", "value": "cartloads", "what": "a count of cartloads"}
-{"field": "unit", "value": "carts", "what": "a count of carts"}
-{"field": "unit", "value": "casks", "what": "a count of casks"}
-{"field": "unit", "value": "charwood_loads", "what": "a count of charwood loads"}
-{"field": "unit", "value": "crates", "what": "a count of crates"}
-{"field": "unit", "value": "crew_days", "what": "a count of crew days"}
-{"field": "unit", "value": "crews", "what": "a count of crews"}
-{"field": "unit", "value": "dawns", "what": "a count of dawns"}
-{"field": "unit", "value": "days", "what": "days"}
-{"field": "unit", "value": "days_ahead", "what": "a count of days ahead"}
-{"field": "unit", "value": "days_of_four", "what": "a count of days of four"}
-{"field": "unit", "value": "entries", "what": "a count of entries"}
-{"field": "unit", "value": "evenings", "what": "a count of evenings"}
-{"field": "unit", "value": "flag", "what": "1 is yes, 0 is no"}
-{"field": "unit", "value": "fraction", "what": "part of what it acts on, one being all"}
-{"field": "unit", "value": "fraction_of_base", "what": "part of the run's base price"}
-{"field": "unit", "value": "fraction_of_claim", "what": "part of a working's claim"}
-{"field": "unit", "value": "fraction_of_load", "what": "part of one load"}
-{"field": "unit", "value": "guards", "what": "a count of guards"}
-{"field": "unit", "value": "half_days", "what": "a count of half days"}
-{"field": "unit", "value": "half_nights", "what": "half nights out that a walker can stand"}
-{"field": "unit", "value": "hand_hours", "what": "hours of one person's work"}
-{"field": "unit", "value": "hours", "what": "a count of hours"}
-{"field": "unit", "value": "housings", "what": "a count of housings"}
-{"field": "unit", "value": "kinds_of_work", "what": "a count of kinds of work"}
-{"field": "unit", "value": "lamp_nights", "what": "a count of lamp nights"}
-{"field": "unit", "value": "lamps", "what": "a count of lamps"}
-{"field": "unit", "value": "legs_guarded", "what": "a count of legs guarded"}
-{"field": "unit", "value": "lengths_per_eight", "what": "a count of lengths per eight"}
-{"field": "unit", "value": "levels", "what": "a count of levels"}
-{"field": "unit", "value": "loads", "what": "a count of loads"}
-{"field": "unit", "value": "loads_a_stay", "what": "a count of loads a stay"}
-{"field": "unit", "value": "map_sheets", "what": "a count of map sheets"}
-{"field": "unit", "value": "meals", "what": "a count of meals"}
-{"field": "unit", "value": "measures", "what": "measures from a seam"}
-{"field": "unit", "value": "mornings", "what": "a count of mornings"}
-{"field": "unit", "value": "nights", "what": "a count of nights"}
-{"field": "unit", "value": "nights_of_the_road", "what": "one night of all the oil the road burns"}
-{"field": "unit", "value": "nights_of_wood", "what": "a night's wood off the stack"}
-{"field": "unit", "value": "packs", "what": "a count of packs"}
-{"field": "unit", "value": "packs_of_two_pelts", "what": "a count of packs of two pelts"}
-{"field": "unit", "value": "people", "what": "a count of people"}
-{"field": "unit", "value": "people_days", "what": "a count of people days"}
-{"field": "unit", "value": "per_hand_hour", "what": "a count of per hand hour"}
-{"field": "unit", "value": "percent", "what": "hundredths of what it acts on"}
-{"field": "unit", "value": "percent_of_a_raid", "what": "hundredths of one raid"}
-{"field": "unit", "value": "percent_points", "what": "hundredths added to or taken from odds"}
-{"field": "unit", "value": "pieces", "what": "a count of pieces"}
-{"field": "unit", "value": "places", "what": "a count of places"}
-{"field": "unit", "value": "points", "what": "a count of points"}
-{"field": "unit", "value": "raids", "what": "a count of raids"}
-{"field": "unit", "value": "roads", "what": "a count of roads"}
-{"field": "unit", "value": "roots", "what": "a count of roots"}
-{"field": "unit", "value": "roots_per_hand_hour", "what": "a count of roots per hand hour"}
-{"field": "unit", "value": "runs", "what": "a count of runs"}
-{"field": "unit", "value": "sacks", "what": "a count of sacks"}
-{"field": "unit", "value": "seasons", "what": "a count of seasons"}
-{"field": "unit", "value": "sections", "what": "a count of sections"}
-{"field": "unit", "value": "share_of_first_load", "what": "a count of share of first load"}
-{"field": "unit", "value": "share_of_forge_heat", "what": "a count of share of forge heat"}
-{"field": "unit", "value": "share_of_lost", "what": "a count of share of lost"}
-{"field": "unit", "value": "sheets", "what": "a count of sheets"}
-{"field": "unit", "value": "shifts", "what": "a count of shifts"}
-{"field": "unit", "value": "snares", "what": "a count of snares"}
-{"field": "unit", "value": "solo_cards", "what": "a count of solo cards"}
-{"field": "unit", "value": "sowings", "what": "a count of sowings"}
-{"field": "unit", "value": "stages", "what": "a count of stages"}
-{"field": "unit", "value": "steps", "what": "a count of steps"}
-{"field": "unit", "value": "suppers", "what": "a count of suppers"}
-{"field": "unit", "value": "teams", "what": "a count of teams"}
-{"field": "unit", "value": "tenths", "what": "things in every ten"}
-{"field": "unit", "value": "visits", "what": "a count of visits"}
-{"field": "unit", "value": "walks", "what": "a count of walks"}
-{"field": "unit", "value": "ward_stone_numbers", "what": "a count of ward stone numbers"}
-{"field": "unit", "value": "warm_streets", "what": "a count of warm streets"}
-{"field": "unit", "value": "weeks", "what": "a count of weeks"}
-{"field": "of", "value": "ambrose", "what": "the people ii-3 id"}
-{"field": "of", "value": "anchor", "what": "the play iii-4 id"}
-{"field": "of", "value": "anne", "what": "the people i-6 id"}
-{"field": "of", "value": "arcana", "what": "the skill in ui-words"}
-{"field": "of", "value": "at_home", "what": "the states v-5 id"}
-{"field": "of", "value": "at_watch", "what": "the states iv-2 id"}
-{"field": "of", "value": "baldwin", "what": "the people ii-3 id"}
-{"field": "of", "value": "bar_camp", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_gate", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_halt", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_house", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_post", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_stop", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_watch", "what": "the states after-the-ending id"}
-{"field": "of", "value": "bar_wool", "what": "the states after-the-ending id"}
-{"field": "of", "value": "barley", "what": "the barley bed"}
-{"field": "of", "value": "barley_seed", "what": "the item in ui-words"}
-{"field": "of", "value": "bars_split", "what": "the states iii-4 id"}
-{"field": "of", "value": "beams", "what": "the item in ui-words"}
-{"field": "of", "value": "bear_hurt", "what": "the states i-4 id"}
-{"field": "of", "value": "bed", "what": "the trade's root bed"}
-{"field": "of", "value": "beds", "what": "the item in ui-words"}
-{"field": "of", "value": "birth", "what": "the play iv-5 id"}
-{"field": "of", "value": "book_fund", "what": "the play v-4 id"}
-{"field": "of", "value": "bridget", "what": "the people iii-7 id"}
-{"field": "of", "value": "broken_n", "what": "the states iv-2 id"}
-{"field": "of", "value": "brought", "what": "the states iii-3 id"}
-{"field": "of", "value": "building", "what": "the skill in ui-words"}
-{"field": "of", "value": "bundles", "what": "the item in ui-words"}
-{"field": "of", "value": "cairn_case", "what": "the play v-4 id"}
-{"field": "of", "value": "cairn_unpick", "what": "the play v-4 id"}
-{"field": "of", "value": "camp", "what": "the play iii-8 id"}
-{"field": "of", "value": "camp_bar", "what": "the states v-5 id"}
-{"field": "of", "value": "camp_lamps", "what": "the scene iii-8 id"}
-{"field": "of", "value": "cans_full", "what": "the states v-5 id"}
-{"field": "of", "value": "carry_loads", "what": "the item in ui-words"}
-{"field": "of", "value": "cart", "what": "any cart"}
-{"field": "of", "value": "cart_days", "what": "the item in ui-words"}
-{"field": "of", "value": "cart_way", "what": "the states iii-9 id"}
-{"field": "of", "value": "cart_with", "what": "the states iii-1 id"}
-{"field": "of", "value": "carters", "what": "the carters"}
-{"field": "of", "value": "carts_last", "what": "the setting in ui-words"}
-{"field": "of", "value": "cast_by", "what": "the states iv-7 id"}
-{"field": "of", "value": "catherine", "what": "the people iii-6 id"}
-{"field": "of", "value": "caught", "what": "the states ii-2 id"}
-{"field": "of", "value": "cauk", "what": "the item in ui-words"}
-{"field": "of", "value": "causeway_line", "what": "the play iv-4 id"}
-{"field": "of", "value": "chandlery", "what": "the mark of anybody working in the chandlery"}
-{"field": "of", "value": "charcoal", "what": "the item in ui-words"}
-{"field": "of", "value": "charwood", "what": "the item in ui-words"}
-{"field": "of", "value": "chequer_tools", "what": "Chequer tools, lenses and clockwork; nothing uses them"}
-{"field": "of", "value": "chewed_paper", "what": "the item in ui-words"}
-{"field": "of", "value": "chitin", "what": "the item in ui-words"}
-{"field": "of", "value": "choir_work", "what": "the states i-5 id"}
-{"field": "of", "value": "city_day", "what": "the play iv-1 id"}
-{"field": "of", "value": "city_first", "what": "the setting in ui-words"}
-{"field": "of", "value": "city_walk", "what": "the play iv-1 id"}
-{"field": "of", "value": "clawed_down", "what": "the states v-3 id"}
-{"field": "of", "value": "clay", "what": "the item in ui-words"}
-{"field": "of", "value": "clear_beds", "what": "the play v-1 id"}
-{"field": "of", "value": "clear_lands", "what": "the beats v-1 id"}
-{"field": "of", "value": "clerk_name", "what": "the play iv-3 id"}
-{"field": "of", "value": "clerk_steps", "what": "the states iv-1 id"}
-{"field": "of", "value": "clerks_first", "what": "the play iv-2 id"}
-{"field": "of", "value": "cold_gear", "what": "the play v-1 id"}
-{"field": "of", "value": "cold_lit", "what": "the states after-the-ending id"}
-{"field": "of", "value": "combat", "what": "the skill in ui-words"}
-{"field": "of", "value": "constance", "what": "the people iii-3 id"}
-{"field": "of", "value": "cooking", "what": "the skill in ui-words"}
-{"field": "of", "value": "copy_ewer", "what": "the play iv-6 id"}
-{"field": "of", "value": "cord", "what": "the item in ui-words"}
-{"field": "of", "value": "coughing", "what": "the states v-1 id"}
-{"field": "of", "value": "count_way", "what": "the states iii-3 id"}
-{"field": "of", "value": "course_way", "what": "the states v-5 id"}
-{"field": "of", "value": "crack_down", "what": "the states v-4 id"}
-{"field": "of", "value": "crafting", "what": "the skill in ui-words"}
-{"field": "of", "value": "crates", "what": "the item in ui-words"}
-{"field": "of", "value": "crews_off", "what": "the play v-2 id"}
-{"field": "of", "value": "crossing", "what": "the way over the flats"}
-{"field": "of", "value": "cut_stone", "what": "the item in ui-words"}
-{"field": "of", "value": "davy", "what": "the people ii-3 id"}
-{"field": "of", "value": "daybook_is", "what": "the states iv-2 id"}
-{"field": "of", "value": "deep_again", "what": "the play iii-4 id"}
-{"field": "of", "value": "deep_down", "what": "the states iii-4 id"}
-{"field": "of", "value": "deep_haul", "what": "the play iv-6 id"}
-{"field": "of", "value": "deep_in", "what": "the states iv-2 id"}
-{"field": "of", "value": "deep_stacks", "what": "the mark of anybody working in the deep stacks"}
-{"field": "of", "value": "deep_walk", "what": "the play iii-4 id"}
-{"field": "of", "value": "denis", "what": "Denis, or Denis's crew"}
-{"field": "of", "value": "dig", "what": "the play iii-9 id"}
-{"field": "of", "value": "dog_hurt", "what": "the states ii-7 id"}
-{"field": "of", "value": "dry_wood", "what": "the item in ui-words"}
-{"field": "of", "value": "dune", "what": "the dune crew"}
-{"field": "of", "value": "dust", "what": "the item in ui-words"}
-{"field": "of", "value": "edge_is", "what": "the states iv-7 id"}
-{"field": "of", "value": "edith_cant", "what": "the states ii-2 id"}
-{"field": "of", "value": "edith_is", "what": "the states ii-1 id"}
-{"field": "of", "value": "edward", "what": "the people i-2 id"}
-{"field": "of", "value": "eel_oil", "what": "the item in ui-words"}
-{"field": "of", "value": "elizabeth_cant", "what": "the states ii-2 id"}
-{"field": "of", "value": "elizabeth_is", "what": "the states i-5 id"}
-{"field": "of", "value": "facts", "what": "the facts the Book holds"}
-{"field": "of", "value": "far_anchor", "what": "the play iii-5 id"}
-{"field": "of", "value": "far_by", "what": "the states iv-7 id"}
-{"field": "of", "value": "far_guard", "what": "the states v-3 id"}
-{"field": "of", "value": "far_lamps", "what": "the states iv-7 id"}
-{"field": "of", "value": "far_walk", "what": "the play v-6 id"}
-{"field": "of", "value": "fat", "what": "the item in ui-words"}
-{"field": "of", "value": "fell_crack", "what": "the states v-4 id"}
-{"field": "of", "value": "fell_den", "what": "the states v-3 id"}
-{"field": "of", "value": "fell_far", "what": "the states iv-1 id"}
-{"field": "of", "value": "fell_past", "what": "the states v-1 id"}
-{"field": "of", "value": "fill_in", "what": "the play v-1 id"}
-{"field": "of", "value": "final_way", "what": "the states v-5 id"}
-{"field": "of", "value": "first_face", "what": "the play iii-1 id"}
-{"field": "of", "value": "first_pour", "what": "the play iv-7 id"}
-{"field": "of", "value": "fish", "what": "the item in ui-words"}
-{"field": "of", "value": "flats_drain", "what": "the play iii-1 id"}
-{"field": "of", "value": "floor", "what": "the sleeping floor"}
-{"field": "of", "value": "floor_again", "what": "the play iii-1 id"}
-{"field": "of", "value": "floor_is", "what": "the states iv-7 id"}
-{"field": "of", "value": "florence", "what": "the people iii-2 id"}
-{"field": "of", "value": "footings", "what": "the play v-2 id"}
-{"field": "of", "value": "foraging", "what": "the skill in ui-words"}
-{"field": "of", "value": "forge", "what": "the forge, or the smiths"}
-{"field": "of", "value": "frost_1", "what": "the states iv-7 id"}
-{"field": "of", "value": "frost_3", "what": "the states v-1 id"}
-{"field": "of", "value": "frost_4", "what": "the states v-1 id"}
-{"field": "of", "value": "frost_5", "what": "the states v-3 id"}
-{"field": "of", "value": "gallery", "what": "the gallery lamps"}
-{"field": "of", "value": "gate_by", "what": "the states ii-2 id"}
-{"field": "of", "value": "gate_lamps", "what": "the scene i-4 id"}
-{"field": "of", "value": "giles", "what": "the people iii-3 id"}
-{"field": "of", "value": "glass_lamp", "what": "the states v-5 id"}
-{"field": "of", "value": "great_cart", "what": "the states iii-9 id"}
-{"field": "of", "value": "greens", "what": "the greens bed"}
-{"field": "of", "value": "greens_hand", "what": "the play iii-4 id"}
-{"field": "of", "value": "guard_now", "what": "the states i-4 id"}
-{"field": "of", "value": "guards", "what": "standing guards"}
-{"field": "of", "value": "hall_loft", "what": "the play ii-4 id"}
-{"field": "of", "value": "hand_hours", "what": "the item in ui-words"}
-{"field": "of", "value": "heads_and_pins", "what": "the heads and pins the forge makes"}
-{"field": "of", "value": "hearth", "what": "the hearth, or Lucy's crew at it"}
-{"field": "of", "value": "hearth_carts", "what": "the play v-5 id"}
-{"field": "of", "value": "hides", "what": "the item in ui-words"}
-{"field": "of", "value": "holder", "what": "the states v-5 id"}
-{"field": "of", "value": "home_hold", "what": "the states v-2 id"}
-{"field": "of", "value": "hours_of_your_work", "what": "the item in ui-words"}
-{"field": "of", "value": "house_bar", "what": "the states v-5 id"}
-{"field": "of", "value": "house_dim_carry", "what": "the states v-6 id"}
-{"field": "of", "value": "house_hurt", "what": "the states v-4 id"}
-{"field": "of", "value": "house_light", "what": "the states v-4 id"}
-{"field": "of", "value": "house_room", "what": "the scene ii-6 id"}
-{"field": "of", "value": "house_stands", "what": "the states v-3 id"}
-{"field": "of", "value": "humphrey", "what": "the people ii-6 id"}
-{"field": "of", "value": "hunt_boar", "what": "the play ii-2 id"}
-{"field": "of", "value": "hunt_hurt", "what": "the states ii-6 id"}
-{"field": "of", "value": "hunt_melt", "what": "the play iii-5 id"}
-{"field": "of", "value": "hurt", "what": "whoever is hurt, or being hurt"}
-{"field": "of", "value": "hurt_far", "what": "the states v-6 id"}
-{"field": "of", "value": "hurt_house", "what": "the states v-6 id"}
-{"field": "of", "value": "hurt_near", "what": "the states v-6 id"}
-{"field": "of", "value": "hurt_who", "what": "the states iv-6 id"}
-{"field": "of", "value": "hush_day", "what": "the states iv-6 id"}
-{"field": "of", "value": "idle_day", "what": "the beats v-2 id"}
-{"field": "of", "value": "in_camp", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_gate", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_halt", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_house", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_post", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_stop", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_watch", "what": "the states after-the-ending id"}
-{"field": "of", "value": "in_wool", "what": "the states after-the-ending id"}
-{"field": "of", "value": "iron", "what": "the item in ui-words"}
-{"field": "of", "value": "iron_axes", "what": "the play iii-2 id"}
-{"field": "of", "value": "iron_nails", "what": "the play iii-2 id"}
-{"field": "of", "value": "iron_picks", "what": "the play iii-2 id"}
-{"field": "of", "value": "jar_lamps", "what": "the states v-5 id"}
-{"field": "of", "value": "jars", "what": "the item in ui-words"}
-{"field": "of", "value": "john", "what": "the people i-3 id"}
-{"field": "of", "value": "john_cant", "what": "the states ii-2 id"}
-{"field": "of", "value": "john_is", "what": "the states i-3 id"}
-{"field": "of", "value": "kate", "what": "the people iii-6 id"}
-{"field": "of", "value": "keepers", "what": "the stone keepers"}
-{"field": "of", "value": "keepers_crew", "what": "the play iv-4 id"}
-{"field": "of", "value": "keepers_out", "what": "the setting in ui-words"}
-{"field": "of", "value": "keepers_way", "what": "the states iv-4 id"}
-{"field": "of", "value": "ladder_by", "what": "the states iv-2 id"}
-{"field": "of", "value": "laid_up", "what": "the states iv-6 id"}
-{"field": "of", "value": "lamp_nights", "what": "the item in ui-words"}
-{"field": "of", "value": "lamp_tended", "what": "the states v-2 id"}
-{"field": "of", "value": "lamps", "what": "the item in ui-words"}
-{"field": "of", "value": "larder_ward", "what": "the play ii-6 id"}
-{"field": "of", "value": "lawrence_hand", "what": "the states iv-3 id"}
-{"field": "of", "value": "lead", "what": "the item in ui-words"}
-{"field": "of", "value": "leader", "what": "the mark of whoever led a clerk out"}
-{"field": "of", "value": "lens", "what": "the item in ui-words"}
-{"field": "of", "value": "lens_case", "what": "the play iv-4 id"}
-{"field": "of", "value": "lens_cold", "what": "the states iv-6 id"}
-{"field": "of", "value": "lens_is", "what": "the states iv-4 id"}
-{"field": "of", "value": "lens_lift", "what": "the play iv-4 id"}
-{"field": "of", "value": "lens_office", "what": "the mark of anybody at the lens office"}
-{"field": "of", "value": "lens_strip", "what": "the play iv-4 id"}
-{"field": "of", "value": "lens_walk", "what": "the play iv-4 id"}
-{"field": "of", "value": "lens_whole", "what": "the states v-5 id"}
-{"field": "of", "value": "lesson_smith", "what": "the play iii-3 id"}
-{"field": "of", "value": "lesson_to", "what": "the states iv-2 id"}
-{"field": "of", "value": "lettice", "what": "the people ii-3 id"}
-{"field": "of", "value": "lettice_is", "what": "the states ii-3 id"}
-{"field": "of", "value": "lewis", "what": "the people iii-3 id"}
-{"field": "of", "value": "lift", "what": "the play ii-7 id"}
-{"field": "of", "value": "lift_yard", "what": "the play iii-1 id"}
-{"field": "of", "value": "line", "what": "the road the raids are on"}
-{"field": "of", "value": "list_lost", "what": "the states iv-6 id"}
-{"field": "of", "value": "lives_up", "what": "the states v-4 id"}
-{"field": "of", "value": "load_house", "what": "the play ii-6 id"}
-{"field": "of", "value": "load_sacks", "what": "the play iii-5 id"}
-{"field": "of", "value": "loads", "what": "the item in ui-words"}
-{"field": "of", "value": "long_poles", "what": "the item in ui-words"}
-{"field": "of", "value": "loose_cauk", "what": "the play v-2 id"}
-{"field": "of", "value": "lost_binding", "what": "the states v-6 id"}
-{"field": "of", "value": "lost_stones", "what": "the states v-6 id"}
-{"field": "of", "value": "lucy", "what": "the people i-1 id"}
-{"field": "of", "value": "marian", "what": "the people ii-2 id"}
-{"field": "of", "value": "mark", "what": "the meter on a walker"}
-{"field": "of", "value": "martin", "what": "the people i-1 id"}
-{"field": "of", "value": "martin_cant", "what": "the states ii-2 id"}
-{"field": "of", "value": "martin_is", "what": "the states i-1 id"}
-{"field": "of", "value": "mary", "what": "Mary, or Mary's crew"}
-{"field": "of", "value": "meals", "what": "the item in ui-words"}
-{"field": "of", "value": "meat", "what": "the item in ui-words"}
-{"field": "of", "value": "meet_walk", "what": "the play iii-2 id"}
-{"field": "of", "value": "mining", "what": "the skill in ui-words"}
-{"field": "of", "value": "mourner_hair", "what": "the item in ui-words"}
-{"field": "of", "value": "names", "what": "the item in ui-words"}
-{"field": "of", "value": "names_copy", "what": "the play v-4 id"}
-{"field": "of", "value": "near_roots", "what": "the states i-6 id"}
-{"field": "of", "value": "near_snares", "what": "the scene i-3 id"}
-{"field": "of", "value": "near_trees", "what": "the trees standing near the camp, counted down"}
-{"field": "of", "value": "near_walk", "what": "the play v-6 id"}
-{"field": "of", "value": "nearest_unpaid", "what": "the mark of whoever stands nearest the Unpaid"}
-{"field": "of", "value": "nest", "what": "the people ii-3 id"}
-{"field": "of", "value": "nicholas", "what": "the people ii-2 id"}
-{"field": "of", "value": "night_off", "what": "the setting in ui-words"}
-{"field": "of", "value": "nights_of_wood", "what": "the item in ui-words"}
-{"field": "of", "value": "notches", "what": "the states iii-1 id"}
-{"field": "of", "value": "o_cold", "what": "the offers iv-7 id"}
-{"field": "of", "value": "o_crock", "what": "the offers v-5 id"}
-{"field": "of", "value": "o_guard_food", "what": "the states ii-5 id"}
-{"field": "of", "value": "o_hand", "what": "the offers iii-4 id"}
-{"field": "of", "value": "o_haul", "what": "the offers iii-8 id"}
-{"field": "of", "value": "o_letters", "what": "the offers iii-7 id"}
-{"field": "of", "value": "o_nets", "what": "the offers iii-6 id"}
-{"field": "of", "value": "o_ward", "what": "the states ii-6 id"}
-{"field": "of", "value": "office_trust", "what": "the states iv-4 id"}
-{"field": "of", "value": "oil_nights", "what": "the states v-2 id"}
-{"field": "of", "value": "oilcloth", "what": "the item in ui-words"}
-{"field": "of", "value": "old_paper", "what": "the item in ui-words"}
-{"field": "of", "value": "older_dig", "what": "the play iii-9 id"}
-{"field": "of", "value": "oldest_case", "what": "the play iv-6 id"}
-{"field": "of", "value": "oldest_is", "what": "the states iv-6 id"}
-{"field": "of", "value": "oliver", "what": "the people ii-3 id"}
-{"field": "of", "value": "oliver_cant", "what": "the states ii-4 id"}
-{"field": "of", "value": "oliver_is", "what": "the states ii-3 id"}
-{"field": "of", "value": "ore", "what": "the item in ui-words"}
-{"field": "of", "value": "ore_cart", "what": "the play iii-1 id"}
-{"field": "of", "value": "ounce_next", "what": "the states v-3 id"}
-{"field": "of", "value": "ounces_left", "what": "the states v-3 id"}
-{"field": "of", "value": "pale_ash", "what": "the item in ui-words"}
-{"field": "of", "value": "pans", "what": "the salt pans"}
-{"field": "of", "value": "peat", "what": "the item in ui-words"}
-{"field": "of", "value": "pelts", "what": "the item in ui-words"}
-{"field": "of", "value": "piece_home", "what": "the states v-3 id"}
-{"field": "of", "value": "placed_home", "what": "the states v-6 id"}
-{"field": "of", "value": "player", "what": "the person in ui-words"}
-{"field": "of", "value": "player_is", "what": "the states i-2 id"}
-{"field": "of", "value": "pool_fish", "what": "the play iii-7 id"}
-{"field": "of", "value": "post", "what": "the Ashwood post, or its crew"}
-{"field": "of", "value": "post_bar", "what": "the states v-5 id"}
-{"field": "of", "value": "post_roof", "what": "the play ii-4 id"}
-{"field": "of", "value": "practice_scavenge", "what": "the play iii-9 id"}
-{"field": "of", "value": "press_free", "what": "the states iv-1 id"}
-{"field": "of", "value": "press_seal", "what": "the play iv-4 id"}
-{"field": "of", "value": "price_run", "what": "the play iv-1 id"}
-{"field": "of", "value": "prudence", "what": "the people iii-6 id"}
-{"field": "of", "value": "pupil_way", "what": "the states iv-6 id"}
-{"field": "of", "value": "push_1", "what": "the play v-1 id"}
-{"field": "of", "value": "push_2", "what": "the play v-1 id"}
-{"field": "of", "value": "quiet_way", "what": "the states iii-4 id"}
-{"field": "of", "value": "raid", "what": "any raid"}
-{"field": "of", "value": "ralph", "what": "the people iii-1 id"}
-{"field": "of", "value": "ration", "what": "the setting in ui-words"}
-{"field": "of", "value": "reading", "what": "the states iii-6 id"}
-{"field": "of", "value": "reading_room", "what": "the reading room"}
-{"field": "of", "value": "records", "what": "the item in ui-words"}
-{"field": "of", "value": "registry", "what": "the mark of anybody working in the registry"}
-{"field": "of", "value": "registry_read", "what": "the play iv-3 id"}
-{"field": "of", "value": "richard", "what": "the people i-3 id"}
-{"field": "of", "value": "road", "what": "the road crew, or the road"}
-{"field": "of", "value": "road_1", "what": "the play iv-7 id"}
-{"field": "of", "value": "road_2", "what": "the play iv-7 id"}
-{"field": "of", "value": "road_3", "what": "the play iv-7 id"}
-{"field": "of", "value": "road_hold", "what": "the states v-2 id"}
-{"field": "of", "value": "road_iron", "what": "the item in ui-words"}
-{"field": "of", "value": "road_lamps", "what": "the causeway's lamps"}
-{"field": "of", "value": "road_way", "what": "the states i-6 id"}
-{"field": "of", "value": "robert", "what": "the people i-6 id"}
-{"field": "of", "value": "roots", "what": "the item in ui-words"}
-{"field": "of", "value": "row_case", "what": "the play iv-5 id"}
-{"field": "of", "value": "row_cold", "what": "the scene iv-5 id"}
-{"field": "of", "value": "row_is", "what": "the states iv-5 id"}
-{"field": "of", "value": "row_lift", "what": "the play iv-5 id"}
-{"field": "of", "value": "row_walk", "what": "the play iv-5 id"}
-{"field": "of", "value": "ruddle", "what": "the item in ui-words"}
-{"field": "of", "value": "sand", "what": "the item in ui-words"}
-{"field": "of", "value": "scavenging", "what": "the skill in ui-words"}
-{"field": "of", "value": "scribes", "what": "Kate's crew"}
-{"field": "of", "value": "scribing", "what": "the skill in ui-words"}
-{"field": "of", "value": "seal_known", "what": "the states iv-6 id"}
-{"field": "of", "value": "seam_ashwood", "what": "the Ashwood's seam"}
-{"field": "of", "value": "seam_town", "what": "the seam under the town"}
-{"field": "of", "value": "season", "what": "the heading in ui-words"}
-{"field": "of", "value": "second_house", "what": "the play iii-2 id"}
-{"field": "of", "value": "second_hurt", "what": "the states iv-1 id"}
-{"field": "of", "value": "section", "what": "the play iii-8 id"}
-{"field": "of", "value": "setters", "what": "Anne's setters"}
-{"field": "of", "value": "sheets_dry", "what": "the play v-4 id"}
-{"field": "of", "value": "shell_warm", "what": "the states v-4 id"}
-{"field": "of", "value": "shoes_late", "what": "the states iv-1 id"}
-{"field": "of", "value": "shovel_roofs", "what": "the play i-3 id"}
-{"field": "of", "value": "sick", "what": "the sick beds"}
-{"field": "of", "value": "signed_way", "what": "the states v-5 id"}
-{"field": "of", "value": "silver", "what": "the item in ui-words"}
-{"field": "of", "value": "singed_coats", "what": "the item in ui-words"}
-{"field": "of", "value": "site", "what": "the states ii-2 id"}
-{"field": "of", "value": "small", "what": "the children's bed"}
-{"field": "of", "value": "smithing", "what": "the skill in ui-words"}
-{"field": "of", "value": "smoked_strips", "what": "the item in ui-words"}
-{"field": "of", "value": "smoking_rack", "what": "the scene i-2 id"}
-{"field": "of", "value": "snare_runs", "what": "the play iii-7 id"}
-{"field": "of", "value": "sorrel", "what": "the people ii-1 id"}
-{"field": "of", "value": "sorrel_told", "what": "the states iv-5 id"}
-{"field": "of", "value": "sort_paper", "what": "the play iv-2 id"}
-{"field": "of", "value": "spellcraft", "what": "the skill in ui-words"}
-{"field": "of", "value": "spirit_still", "what": "the play iii-8 id"}
-{"field": "of", "value": "splice", "what": "the play iii-1 id"}
-{"field": "of", "value": "stakes", "what": "the item in ui-words"}
-{"field": "of", "value": "stamp_office_street", "what": "the mark of anybody working in that street"}
-{"field": "of", "value": "stand_board", "what": "the play v-5 id"}
-{"field": "of", "value": "stayer", "what": "the states v-3 id"}
-{"field": "of", "value": "stone", "what": "the stone crew; as a store, stone"}
-{"field": "of", "value": "stone_held", "what": "the states v-6 id"}
-{"field": "of", "value": "stones", "what": "the item in ui-words"}
-{"field": "of", "value": "stray_way", "what": "the states v-4 id"}
-{"field": "of", "value": "street_day", "what": "the play iv-1 id"}
-{"field": "of", "value": "street_mouth", "what": "the beats iv-1 id"}
-{"field": "of", "value": "sweep_house", "what": "the play iii-4 id"}
-{"field": "of", "value": "sybil", "what": "the people iii-1 id"}
-{"field": "of", "value": "tahr_wool", "what": "the item in ui-words"}
-{"field": "of", "value": "taken_is", "what": "the states iv-1 id"}
-{"field": "of", "value": "thomasina", "what": "the people i-3 id"}
-{"field": "of", "value": "thompson", "what": "the people iii-2 id"}
-{"field": "of", "value": "tools", "what": "the forge's tools"}
-{"field": "of", "value": "town", "what": "everybody in town, or anybody's hours"}
-{"field": "of", "value": "trade_bed", "what": "the play iii-8 id"}
-{"field": "of", "value": "trade_run", "what": "the play iii-8 id"}
-{"field": "of", "value": "ulric", "what": "the people ii-3 id"}
-{"field": "of", "value": "ulric_cant", "what": "the states ii-4 id"}
-{"field": "of", "value": "ulric_is", "what": "the states ii-3 id"}
-{"field": "of", "value": "vincent", "what": "the people iii-2 id"}
-{"field": "of", "value": "walk", "what": "every walk card"}
-{"field": "of", "value": "walked_meat", "what": "the item in ui-words"}
-{"field": "of", "value": "walker", "what": "a walker, or a walker's mark"}
-{"field": "of", "value": "wall", "what": "the wall"}
-{"field": "of", "value": "walls", "what": "the play v-3 id"}
-{"field": "of", "value": "ward_case", "what": "the play iv-3 id"}
-{"field": "of", "value": "ward_is", "what": "the states iv-3 id"}
-{"field": "of", "value": "ward_stones", "what": "the item in ui-words"}
-{"field": "of", "value": "warm_hearth", "what": "the play v-5 id"}
-{"field": "of", "value": "warm_stone", "what": "a warm stone away from the fire"}
-{"field": "of", "value": "watch_bar", "what": "the states v-5 id"}
-{"field": "of", "value": "watch_bed", "what": "the play iv-3 id"}
-{"field": "of", "value": "watch_footings", "what": "the play iv-2 id"}
-{"field": "of", "value": "watch_lamps", "what": "the play iv-3 id"}
-{"field": "of", "value": "watch_stones", "what": "the play iv-3 id"}
-{"field": "of", "value": "water_cold", "what": "the states iv-3 id"}
-{"field": "of", "value": "water_office_street", "what": "the mark of anybody working in that street"}
-{"field": "of", "value": "water_shut_crew", "what": "the play iv-6 id"}
-{"field": "of", "value": "water_walk", "what": "the play iv-3 id"}
-{"field": "of", "value": "watson", "what": "the people iv-4 id"}
-{"field": "of", "value": "wayfinding", "what": "the skill in ui-words"}
-{"field": "of", "value": "went_causeway", "what": "the states v-5 id"}
-{"field": "of", "value": "went_far", "what": "the states v-5 id"}
-{"field": "of", "value": "went_near", "what": "the states v-5 id"}
-{"field": "of", "value": "went_second", "what": "the states v-5 id"}
-{"field": "of", "value": "william", "what": "the people iii-8 id"}
-{"field": "of", "value": "winifred", "what": "the people iii-6 id"}
-{"field": "of", "value": "wolf_hair", "what": "the item in ui-words"}
-{"field": "of", "value": "wolf_pelts", "what": "the item in ui-words"}
-{"field": "of", "value": "wood_carts", "what": "the item in ui-words"}
-{"field": "of", "value": "woodcutting", "what": "the skill in ui-words"}
-{"field": "of", "value": "works_list", "what": "the season's works"}
-{"field": "of", "value": "worst_outcome", "what": "a party's worst outcomes"}
-{"field": "of", "value": "yard", "what": "the lift yard"}
 {"field": "scope", "value": "Ashwood seam", "what": "only Ashwood seam"}
 {"field": "scope", "value": "B24", "what": "the beats ii-6 id"}
 {"field": "scope", "value": "B26", "what": "the beats ii-7 id"}
@@ -535,7 +17,6 @@
 {"field": "scope", "value": "air below", "what": "only air below"}
 {"field": "scope", "value": "an old outpost outside", "what": "only an old outpost outside"}
 {"field": "scope", "value": "anchor", "what": "the play iii-4 id"}
-{"field": "scope", "value": "antler pick cards", "what": "only antler pick cards"}
 {"field": "scope", "value": "archive_door", "what": "the beats iv-1 id"}
 {"field": "scope", "value": "ash_to", "what": "the states i-6 id"}
 {"field": "scope", "value": "ashcap_known", "what": "the states ii-5 id"}
@@ -677,7 +158,6 @@
 {"field": "scope", "value": "foraging", "what": "the skill in ui-words"}
 {"field": "scope", "value": "forge", "what": "the forge, or the smiths"}
 {"field": "scope", "value": "forge only", "what": "only forge only"}
-{"field": "scope", "value": "forge's charcoal heat", "what": "only forge's charcoal heat"}
 {"field": "scope", "value": "forge's pile", "what": "only forge's pile"}
 {"field": "scope", "value": "found_gate", "what": "the play after-the-ending id"}
 {"field": "scope", "value": "found_halt", "what": "the play after-the-ending id"}
@@ -831,10 +311,7 @@
 {"field": "scope", "value": "o_wayfind", "what": "the offers ii-7 id"}
 {"field": "scope", "value": "o_wood", "what": "the offers ii-4 id"}
 {"field": "scope", "value": "oil on the cold road", "what": "only oil on the cold road"}
-{"field": "scope", "value": "old clockwork", "what": "only old clockwork"}
-{"field": "scope", "value": "old metal", "what": "only old metal"}
 {"field": "scope", "value": "old paper", "what": "only old paper"}
-{"field": "scope", "value": "old ruin-picking card", "what": "only old ruin-picking card"}
 {"field": "scope", "value": "old_paper", "what": "the item in ui-words"}
 {"field": "scope", "value": "oliver if he lives there, else the guard", "what": "only oliver if he lives there, else the guard"}
 {"field": "scope", "value": "one cart's load", "what": "only one cart's load"}
@@ -850,7 +327,6 @@
 {"field": "scope", "value": "pack_sits", "what": "the states ii-5 id"}
 {"field": "scope", "value": "palisade", "what": "only palisade"}
 {"field": "scope", "value": "palisade_and_roofs", "what": "only palisade and roofs"}
-{"field": "scope", "value": "paper, clockwork and metal", "what": "only paper, clockwork and metal"}
 {"field": "scope", "value": "parties with the player", "what": "only parties with the player"}
 {"field": "scope", "value": "party_board", "what": "the scene iv-7 id"}
 {"field": "scope", "value": "peat_cut", "what": "the play iii-1 id"}
@@ -859,7 +335,6 @@
 {"field": "scope", "value": "picked kind", "what": "only picked kind"}
 {"field": "scope", "value": "piers", "what": "the people iii-6 id"}
 {"field": "scope", "value": "pile_guard", "what": "only pile guard"}
-{"field": "scope", "value": "piles, as many as shoes_due", "what": "only piles, as many as shoes due"}
 {"field": "scope", "value": "player", "what": "the person in ui-words"}
 {"field": "scope", "value": "player_held_light", "what": "only player held light"}
 {"field": "scope", "value": "pool", "what": "only pool"}
@@ -889,7 +364,6 @@
 {"field": "scope", "value": "reading_lamp", "what": "only reading lamp"}
 {"field": "scope", "value": "reading_room", "what": "the reading room"}
 {"field": "scope", "value": "reserve", "what": "only reserve"}
-{"field": "scope", "value": "rest", "what": "only rest"}
 {"field": "scope", "value": "retie_runs", "what": "the play iii-8 id"}
 {"field": "scope", "value": "ring_cache", "what": "the play ii-2 id"}
 {"field": "scope", "value": "road", "what": "the road crew, or the road"}
@@ -953,7 +427,6 @@
 {"field": "scope", "value": "stand_went=wolf_killed", "what": "a condition: it holds for this only while the condition does"}
 {"field": "scope", "value": "still", "what": "the season in ui-words"}
 {"field": "scope", "value": "stockade", "what": "the play iii-8 id"}
-{"field": "scope", "value": "stone axe cards", "what": "only stone axe cards"}
 {"field": "scope", "value": "stone crew does no other work", "what": "only stone crew does no other work"}
 {"field": "scope", "value": "stone that comes in", "what": "only stone that comes in"}
 {"field": "scope", "value": "stone_cutting", "what": "only stone cutting"}
@@ -967,8 +440,6 @@
 {"field": "scope", "value": "sump", "what": "the play iii-1 id"}
 {"field": "scope", "value": "swarm_way", "what": "the states ii-6 id"}
 {"field": "scope", "value": "taken_is", "what": "the states iv-1 id"}
-{"field": "scope", "value": "tallow", "what": "the item in ui-words"}
-{"field": "scope", "value": "tallow lamps for the galleries", "what": "only tallow lamps for the galleries"}
 {"field": "scope", "value": "tallow_lamps", "what": "the play i-4 id"}
 {"field": "scope", "value": "tender", "what": "only tender"}
 {"field": "scope", "value": "the Book", "what": "only the Book"}
@@ -1020,7 +491,6 @@
 {"field": "scope", "value": "wall_stakes", "what": "the play ii-7 id"}
 {"field": "scope", "value": "wall_stone", "what": "the play ii-7 id"}
 {"field": "scope", "value": "ward_gate", "what": "the states ii-6 id"}
-{"field": "scope", "value": "ward_walk", "what": "the states ii-6 id"}
 {"field": "scope", "value": "warm stones", "what": "only warm stones"}
 {"field": "scope", "value": "warm stones: -1 in place of -2", "what": "only warm stones: -1 in place of -2"}
 {"field": "scope", "value": "warm stones: 2 in place of 1", "what": "only warm stones: 2 in place of 1"}
@@ -1066,35 +536,198 @@
 {"field": "scope", "value": "who catch the fever", "what": "only who catch the fever"}
 {"field": "scope", "value": "whoever had the lesson", "what": "only whoever had the lesson"}
 {"field": "scope", "value": "whoever lives there", "what": "only whoever lives there"}
-{"field": "scope", "value": "whoever stands at the lamp-house", "what": "only whoever stands at the lamp-house"}
 {"field": "scope", "value": "wood", "what": "the wood crew"}
 {"field": "scope", "value": "wood_from", "what": "the states ii-7 id"}
-{"field": "scope", "value": "wooden peg cards", "what": "only wooden peg cards"}
 {"field": "scope", "value": "work done out on the walk", "what": "only work done out on the walk"}
 {"field": "scope", "value": "work_in_street_alone", "what": "only work in street alone"}
 {"field": "scope", "value": "working", "what": "only working"}
 {"field": "scope", "value": "worst_way", "what": "the states after-the-ending id"}
 {"field": "scope", "value": "wraps", "what": "the item in ui-words"}
 {"field": "scope", "value": "yard", "what": "the lift yard"}
-{"field": "crew", "value": "carriers", "what": "the trade run's usual carriers"}
-{"field": "crew", "value": "carters", "what": "the carters"}
-{"field": "crew", "value": "denis", "what": "Denis, or Denis's crew"}
-{"field": "crew", "value": "dune", "what": "the dune crew"}
-{"field": "crew", "value": "forge", "what": "the forge, or the smiths"}
-{"field": "crew", "value": "forge_yard", "what": "the forge yard's crew"}
-{"field": "crew", "value": "hearth", "what": "the hearth, or Lucy's crew at it"}
-{"field": "crew", "value": "keepers", "what": "the stone keepers"}
-{"field": "crew", "value": "lamp_makers", "what": "the lamp makers"}
-{"field": "crew", "value": "lamplighters", "what": "the lamplighters"}
-{"field": "crew", "value": "mary", "what": "Mary, or Mary's crew"}
-{"field": "crew", "value": "party", "what": "whoever is on the walk"}
-{"field": "crew", "value": "post", "what": "the Ashwood post, or its crew"}
-{"field": "crew", "value": "road", "what": "the road crew, or the road"}
-{"field": "crew", "value": "roofs", "what": "the roof crew"}
-{"field": "crew", "value": "scribes", "what": "Kate's crew"}
-{"field": "crew", "value": "setters", "what": "Anne's setters"}
-{"field": "crew", "value": "stone", "what": "the stone crew; as a store, stone"}
-{"field": "crew", "value": "stream", "what": "the stream crew"}
-{"field": "crew", "value": "walkers", "what": "the walkers"}
-{"field": "crew", "value": "water_office_clerks", "what": "the clerks who still walk in the water office street"}
-{"field": "crew", "value": "wood", "what": "the wood crew"}
+{"field": "for", "value": "three_days", "what": "every third day while the rate holds"}
+{"field": "scope", "value": "not for the city", "what": "only jobs in the city are barred"}
+{"field": "scope", "value": "no heavy work, no far jobs", "what": "light work in town is still done"}
+{"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}
+{"field": "for", "value": "after_dark", "what": "each hour after dark that the fire is kept in"}
+{"field": "for", "value": "answer_read_at_home", "what": "each answer or piece of news read at home while somebody waits for it across the flats"}
+{"field": "for", "value": "arcana_level", "what": "each Arcana level the player has gained since the act opened"}
+{"field": "for", "value": "bed", "what": "each bed of the kind `what` names: the new ones, or the ones that get ash"}
+{"field": "for", "value": "bed with no pelt", "what": "each bed at home that has no pelt yet"}
+{"field": "for", "value": "bound_lamp", "what": "each road lamp bound to a stone, lamps_bound of them"}
+{"field": "for", "value": "bound_lamp_more_than_last", "what": "each lamp bound, where every one takes more than the one before it: one stone, then two, and so on"}
+{"field": "for", "value": "build, once", "what": "once for each build, whatever is being built"}
+{"field": "for", "value": "bundle", "what": "each bundle a clerk walk brings home"}
+{"field": "for", "value": "cairn searched", "what": "each cairn searched, once"}
+{"field": "for", "value": "cairn that had no lamp", "what": "each cairn on the road that had no lamp when the crew came to it, once"}
+{"field": "for", "value": "cairn_stone_bound", "what": "each cairn's own stone that is bound, where there is no ward-stone"}
+{"field": "for", "value": "carrying place left free, as far as the last cairn", "what": "each carrying place in the party with nothing in it, as far as the last cairn"}
+{"field": "for", "value": "cart", "what": "each cart of the kind `what` names"}
+{"field": "for", "value": "cart home", "what": "each cart that comes home"}
+{"field": "for", "value": "cart's trip to the lamp-house and back", "what": "each trip a cart makes to the lamp-house and back"}
+{"field": "for", "value": "cask", "what": "each cask the card fills"}
+{"field": "for", "value": "cask of salt", "what": "each cask of salt made"}
+{"field": "for", "value": "change", "what": "each time the player changes the answer"}
+{"field": "for", "value": "change of reading", "what": "each time the player changes what is read"}
+{"field": "for", "value": "change over", "what": "each time she changes from one to the other"}
+{"field": "for", "value": "chest_stone", "what": "each chest stone"}
+{"field": "for", "value": "city_end_lamps", "what": "the lamps at the causeway's city end, taken together as one need"}
+{"field": "for", "value": "clerk", "what": "each clerk walked home, as many as `what` says: clerks_in from the stamp office street, water_in from the water office"}
+{"field": "for", "value": "cold night, each dark lamp", "what": "each cold night, once for every lamp that is dark in it"}
+{"field": "for", "value": "cold road", "what": "each of the two cold roads"}
+{"field": "for", "value": "cold_keeper", "what": "each stone keeper on a cold job"}
+{"field": "for", "value": "cold_street", "what": "each of the two streets, once, when its clerks have sat down"}
+{"field": "for", "value": "cracked stone, and a new stone", "what": "each lamp whose stone cracked, lamps_cracked of them; each takes a new stone as well"}
+{"field": "for", "value": "cracked_lamp", "what": "each road lamp whose lens has cracked"}
+{"field": "for", "value": "crate in lenses", "what": "each crate that comes home from the lens office"}
+{"field": "for", "value": "crossing", "what": "each crossing of the flats, one way"}
+{"field": "for", "value": "dark lamp past the safe ones", "what": "each dark lamp past the safe ones on that walker's road: near_past or far_past"}
+{"field": "for", "value": "day of a run", "what": "each day that a run goes"}
+{"field": "for", "value": "day_of_copying", "what": "each day of work the copying takes"}
+{"field": "for", "value": "day_of_food", "what": "each day's food in store at the gatehouse"}
+{"field": "for", "value": "day_of_work", "what": "each day of work the job at the stone takes"}
+{"field": "for", "value": "death", "what": "each death of the player's"}
+{"field": "for", "value": "death, on a chosen fight's card", "what": "the one death that a chosen fight's card warns of; the card shows it and it isn't charged again"}
+{"field": "for", "value": "deep walk", "what": "each deep walk that comes home"}
+{"field": "for", "value": "deer", "what": "each deer killed"}
+{"field": "for", "value": "dig with ralph on it", "what": "each dig that Ralph is sent on"}
+{"field": "for", "value": "dimmed_lamp", "what": "each road lamp that is dimmed"}
+{"field": "for", "value": "elk killed", "what": "each elk killed"}
+{"field": "for", "value": "fallen_section", "what": "each section of piles that has fallen, fallen_n of them"}
+{"field": "for", "value": "feed a day", "what": "each feed the working is set to, `feeds` of them, every day"}
+{"field": "for", "value": "first of book_fund, book_crew, book_survey", "what": "whichever of the three cards is read first, once"}
+{"field": "for", "value": "five loads", "what": "every five loads for the road"}
+{"field": "for", "value": "footing stone", "what": "each of the lamp-house's footing stones, as it goes up"}
+{"field": "for", "value": "four_loads", "what": "every four loads the road's party can carry"}
+{"field": "for", "value": "fresh_hurt", "what": "each time somebody is freshly hurt across the flats"}
+{"field": "for", "value": "guarded_place", "what": "each place with a guard on it"}
+{"field": "for", "value": "half_day_away", "what": "each half-day the player's hand is off the stone, while the game is open"}
+{"field": "for", "value": "hauler", "what": "each person hauling"}
+{"field": "for", "value": "hour on a guard night", "what": "each hour the player spends on guard at night"}
+{"field": "for", "value": "hour the reading crew works", "what": "each hand-hour the reading crew works"}
+{"field": "for", "value": "housing", "what": "each lamp housing made or carried"}
+{"field": "for", "value": "hunt", "what": "each time the hunt pays"}
+{"field": "for", "value": "iron made", "what": "each iron made"}
+{"field": "for", "value": "jar", "what": "each jar of old oil"}
+{"field": "for", "value": "job_over_there", "what": "each job across the flats, once"}
+{"field": "for", "value": "keeper_lost", "what": "each stone keeper sent into a warm street, keepers_lost of them"}
+{"field": "for", "value": "laid_pile_section", "what": "each section of piles that is laid, laid_piles of them"}
+{"field": "for", "value": "lamp", "what": "each lamp on the road"}
+{"field": "for", "value": "lamp dark with its stone whole", "what": "each lamp that went dark with its stone whole: lamps_gone less lamps_cracked"}
+{"field": "for", "value": "lamp on a live cinder", "what": "each far lamp that burns on a live cinder"}
+{"field": "for", "value": "lamp on the road", "what": "each road lamp that burns spirit"}
+{"field": "for", "value": "lamp pane", "what": "each lamp pane made"}
+{"field": "for", "value": "lamp that went out", "what": "each lamp that went out, lamps_gone of them"}
+{"field": "for", "value": "lamp whose lens cracks; one lens with it", "what": "each lamp whose lens cracks; each takes a new lens as well"}
+{"field": "for", "value": "lamp with a cracked lens", "what": "each lamp whose lens has cracked"}
+{"field": "for", "value": "lamp-night of spirit", "what": "each lamp-night of spirit made"}
+{"field": "for", "value": "lamp_bound", "what": "each lamp bound, once, as it is bound"}
+{"field": "for", "value": "leg pinned", "what": "each leg that is pinned"}
+{"field": "for", "value": "leg pinned, each season turn", "what": "each leg that is pinned, at every season turn the rate holds for"}
+{"field": "for", "value": "lens that cracks", "what": "each lens that cracks"}
+{"field": "for", "value": "level", "what": "each level of the skill"}
+{"field": "for", "value": "load", "what": "each load of the kind `what` names"}
+{"field": "for", "value": "load after the first", "what": "each load after the first, on top of the one before"}
+{"field": "for", "value": "load_without_place", "what": "each load that nobody in the party has a place to carry"}
+{"field": "for", "value": "meal", "what": "each meal eaten at the lit table"}
+{"field": "for", "value": "measure moved", "what": "each measure the working moves in a day"}
+{"field": "for", "value": "meat", "what": "each piece of meat"}
+{"field": "for", "value": "name", "what": "each clerk's name looked for"}
+{"field": "for", "value": "named_evening", "what": "each evening of the list book that `what` names"}
+{"field": "for", "value": "next great working", "what": "the next great working, once"}
+{"field": "for", "value": "notch on Marian's sticks, on each run", "what": "each notch on Marian's sticks, on every run"}
+{"field": "for", "value": "one of Prudence's lessons", "what": "each lesson Prudence gives"}
+{"field": "for", "value": "one of the fevered", "what": "each of the sick who has a fever"}
+{"field": "for", "value": "one of the sick", "what": "each of the sick, sick_n of them"}
+{"field": "for", "value": "one with sore gums, as many as there are beds of greens", "what": "each of the sick with sore gums, gums_n of them, but no more than there are beds of greens"}
+{"field": "for", "value": "other home crew", "what": "each crew at home but that one"}
+{"field": "for", "value": "paid_brush_stretch", "what": "each brush stretch of the causeway whose upkeep is paid for"}
+{"field": "for", "value": "paid_stone_stretch", "what": "each stone stretch of the causeway whose upkeep is paid for"}
+{"field": "for", "value": "paid_stretch", "what": "each stretch of the causeway whose upkeep is paid for, stone or brush"}
+{"field": "for", "value": "pelt", "what": "each unsinged pelt that is combed"}
+{"field": "for", "value": "person placed", "what": "each person placed on that road for the night"}
+{"field": "for", "value": "person who is out", "what": "each person who is out on a job when it comes"}
+{"field": "for", "value": "person with a lasting mark from the keepers", "what": "each person with one of the marks `what` lists"}
+{"field": "for", "value": "place the light reaches, first season", "what": "each place the light reaches, in its first season"}
+{"field": "for", "value": "place with its bar full", "what": "each place the light reaches whose bar is full"}
+{"field": "for", "value": "place with its bar not full", "what": "each place the light reaches whose bar isn't full"}
+{"field": "for", "value": "plain lamp standing in (lamps_gone)", "what": "each plain lamp standing in for one that went out, lamps_gone of them"}
+{"field": "for", "value": "plain_lamp", "what": "each road lamp with no stone, lamps_plain of them"}
+{"field": "for", "value": "plain_lamp_warmed", "what": "each plain road lamp warmed by hand"}
+{"field": "for", "value": "point of the named partner material", "what": "each point of the partner material that `what` names"}
+{"field": "for", "value": "raid", "what": "each raid"}
+{"field": "for", "value": "raid on a fuel cart", "what": "each raid that stops a fuel cart"}
+{"field": "for", "value": "raid on an ordinary cart", "what": "each raid that stops an ordinary cart"}
+{"field": "for", "value": "raid on screen", "what": "each raid the screen gives warning of"}
+{"field": "for", "value": "raid on the great cart", "what": "each raid that stops the great cart"}
+{"field": "for", "value": "road's carrier", "what": "the one carrier on each cold road"}
+{"field": "for", "value": "road_lamp", "what": "each lamp on the road"}
+{"field": "for", "value": "root", "what": "each root"}
+{"field": "for", "value": "row", "what": "each row of the rack, which is one stage of the card"}
+{"field": "for", "value": "run", "what": "each run, as it goes"}
+{"field": "for", "value": "run fallen", "what": "each near run that has fallen"}
+{"field": "for", "value": "run west", "what": "each run William makes west"}
+{"field": "for", "value": "run, per run refused", "what": "each run, once for every run refused since the last name was given, refused_runs of them"}
+{"field": "for", "value": "sack", "what": "each sack bought"}
+{"field": "for", "value": "sack brought home", "what": "each sack brought home"}
+{"field": "for", "value": "second_job_same_stay", "what": "the second job the player does in one stay, once"}
+{"field": "for", "value": "section built again after upkeep slipped", "what": "each section built again after its upkeep was let slip"}
+{"field": "for", "value": "section laid now", "what": "each section laid while the rate holds"}
+{"field": "for", "value": "section of piles, each Clear", "what": "each section of piles standing at the start of a Clear, shoes_due of them"}
+{"field": "for", "value": "section of piles, once", "what": "each section of piles standing, once and not at every Clear"}
+{"field": "for", "value": "setter", "what": "each setter"}
+{"field": "for", "value": "shelf", "what": "each shelf of the ledger copied"}
+{"field": "for", "value": "sinking_section", "what": "each stone section still sinking, `sinking` of them"}
+{"field": "for", "value": "six loads home from the lamp-house", "what": "every six loads that come home from the lamp-house"}
+{"field": "for", "value": "sled", "what": "the one sled the party takes"}
+{"field": "for", "value": "sleeper", "what": "each person who slept above the moths"}
+{"field": "for", "value": "split bar", "what": "each bar that split and left warm pieces, bars_split of them"}
+{"field": "for", "value": "split with the town", "what": "each time Marian and the town split something"}
+{"field": "for", "value": "stage", "what": "each stage of the card"}
+{"field": "for", "value": "stay_change", "what": "each time the player goes over to stay, or comes home from staying"}
+{"field": "for", "value": "stone", "what": "each warm stone"}
+{"field": "for", "value": "stone section", "what": "each section of the causeway laid in stone"}
+{"field": "for", "value": "stretch", "what": "each stretch of a lit road"}
+{"field": "for", "value": "stretch of the road", "what": "each stretch of the lamp road"}
+{"field": "for", "value": "sunk_brush_stretch", "what": "each brush stretch under the ash: sunk_n of them, but no more than laid_bundles"}
+{"field": "for", "value": "sunk_stone_stretch", "what": "each stone stretch under the ash: sunk_n less laid_bundles, and never below none"}
+{"field": "for", "value": "sunk_stretch", "what": "each stretch under the ash, sunk_n of them"}
+{"field": "for", "value": "time hurt, on any walk with that person", "what": "each time that person was hurt there, on every walk they go on after"}
+{"field": "for", "value": "trip", "what": "each trip, by whoever `what` names"}
+{"field": "for", "value": "trip of that cart", "what": "each trip that cart makes"}
+{"field": "for", "value": "trip of the player's", "what": "each cartload the player takes out to the post, fuel_trips of them"}
+{"field": "for", "value": "undimmed_road_lamp", "what": "each lamp on the road that isn't dimmed"}
+{"field": "for", "value": "unsearched_room", "what": "each room still to search"}
+{"field": "for", "value": "walk", "what": "each walk, or each walk of the kind `what` names"}
+{"field": "for", "value": "walk in V-4", "what": "each walk of V-4's"}
+{"field": "for", "value": "walk in the walker's place", "what": "each walk the player goes on in the walker's place"}
+{"field": "for", "value": "walk into the city", "what": "each walk into the city"}
+{"field": "for", "value": "walk past the lamp-house", "what": "each walk that goes past the lamp-house"}
+{"field": "for", "value": "walk past the last cairn", "what": "each walk that goes past the last cairn"}
+{"field": "for", "value": "walk round the scarps", "what": "each walk that goes round the scarps"}
+{"field": "for", "value": "walk with that person on it", "what": "each walk that person goes on"}
+{"field": "for", "value": "walk_of_five", "what": "each walk with five people on it"}
+{"field": "for", "value": "walk_or_load", "what": "each walk to the house, and each load"}
+{"field": "for", "value": "walker", "what": "each walker in the party"}
+{"field": "for", "value": "walker in a tahr-wool coat", "what": "each walker in a tahr-wool coat, coats_wool of them at most"}
+{"field": "for", "value": "walker on the road", "what": "each walker on the road"}
+{"field": "for", "value": "walker past the lamp-house or sleeping there", "what": "each walker past the lamp-house, and whoever sleeps there"}
+{"field": "for", "value": "walker past the lamp-house, while lit", "what": "each walker past the lamp-house, while it's lit"}
+{"field": "for", "value": "walker with warm stones", "what": "each walker who has warm stones in place of a pelt coat, coats_stones of them"}
+{"field": "for", "value": "walker_past_two", "what": "each walker in the party past the first two"}
+{"field": "for", "value": "ward", "what": "each ward laid"}
+{"field": "for", "value": "ward laid again, each season", "what": "each ward the season's bill lays again"}
+{"field": "for", "value": "ward_stone", "what": "each ward-stone that silver stands in for"}
+{"field": "for", "value": "ward_stone_seated", "what": "each ward-stone seated under a lamp"}
+{"field": "for", "value": "watch_crew", "what": "each of the crew living at the gatehouse, the player left out"}
+{"field": "for", "value": "week_hurt", "what": "each week that somebody is laid up"}
+{"field": "for", "value": "working_keeper", "what": "each stone keeper at work, keepers_out of them unless `what` leaves some out"}
+{"field": "scope", "value": "a party on cairn_low, cairn_leaning, cairn_split, cairn_tall, cairn_capped, cairn_unpick or cairn_case that is short of nights", "what": "only a party on one of these cards whose coldest walker can't stand all the nights the card asks for, and which hasn't got the warm shell"}
+{"field": "scope", "value": "dig_ore", "what": "the play iii-1 id"}
+{"field": "scope", "value": "every walk in V-4: the five searches and cairn_unpick", "what": "only the five cairn searches and cairn_unpick"}
+{"field": "scope", "value": "fat", "what": "the item in ui-words"}
+{"field": "scope", "value": "fell_timber", "what": "the play iii-1 id"}
+{"field": "scope", "value": "hunt_rut", "what": "the play ii-6 id"}
+{"field": "scope", "value": "smoke_meat", "what": "the play i-3 id"}
+{"field": "scope", "value": "stages 1 to 3", "what": "only the card's first three stages"}
+{"field": "scope", "value": "the Hearth", "what": "only the Hearth"}
+{"field": "scope", "value": "whoever lives at the lamp-house", "what": "whoever lives_up names; with setters, the one on guard that night"}

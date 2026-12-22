@@ -1,0 +1,2 @@
+{"crew": "racks", "when": "always", "lead": null, "members": ["walter", {"person": "edith", "when": "gate_by!=edith"}], "size": 2, "hold": [], "source": "r_gate_racks"}
+{"crew": "stream", "when": "always", "lead": null, "members": [], "size": 2, "hold": [], "source": "ii-5 reed_roof"}

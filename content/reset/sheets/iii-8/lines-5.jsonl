@@ -172,3 +172,6 @@
 {"id": "return.iii8.3.v8", "in": "return", "seq": 3, "who": "edward", "when": "season=drift & snare_way=cord & done:snare_runs & !done:retie_runs & seen:turn_drift & edward_is=town", "text": "The near runs want tying again. The cord's cut.", "from": "new"}
 {"id": "return.iii8.3.v9", "in": "return", "seq": 3, "who": "lucy", "when": "seen:turn_drift & season=drift & section_due & laid_here>=2 & !away>=14", "text": "The road's {n} sections out, and the next one's ready to lay.", "from": "new", "fills": {"n": "laid_here"}}
 {"id": "return.iii8.3.v10", "in": "return", "seq": 3, "who": "lucy", "when": "always", "text": "The job board's full. Start wherever you like.", "from": "new"}
+{"id": "card_tie_brush.1", "in": "card:tie_brush", "seq": 1, "who": "telling", "when": "always", "text": "Tie brush", "from": "new"}
+{"id": "card_tie_brush.2", "in": "card:tie_brush", "seq": 2, "who": "telling", "when": "always", "text": "It's cut and tied in bundles as wide as the road. Each pair of hands ties {m_bundles} an hour.", "from": "new", "fills": {"m_bundles": {"from": "tie_brush's makes, bundles", "example": "6"}}}
+{"id": "screen_tie_brush", "in": "screen", "seq": 3801, "who": "telling", "when": "lay_way=fascines", "text": "You can cut brush and tie it into bundles for the road now.", "from": "new", "silent": true}

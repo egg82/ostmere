@@ -7,3 +7,4 @@
 {"id": "snd_lid_cracks", "when": "done:stamp_case & !days:street_cold>=1", "sound": "missing: thick iron cracking once", "why": "street_cold.1", "plays": "once"}
 {"id": "snd_daybook", "when": "seen:B39 & !days:B39>=1", "sound": "missing: one stiff page being turned, in a room with nobody else in it", "why": "B39, once, and no music under it", "plays": "once"}
 {"id": "snd_tear", "when": "seen:torn_page & !days:torn_page>=1", "sound": "missing: one sheet of thick paper torn slowly against a ruler", "why": "torn_page.n4, once", "plays": "once"}
+{"id": "scr_street_thin", "when": "street_loads>=9", "lines": ["screen.street_thin"], "why": "answer 83: three loads or fewer left"}

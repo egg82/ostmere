@@ -27,3 +27,4 @@
 {"id": "o_book", "kind": "choice", "values": ["give", "no"], "about": "Whether Sorrel has been given a book to write in. Unanswered, it stays open to the Hearth's last course.", "read_later": ["ii-2", "the-close"]}
 {"id": "book_sewn", "kind": "flag", "about": "Edward sewed the book though the player never said yes, and it lies on the spoon shelf. II-2's third asking sets it, and giving it then costs nothing.", "read_later": ["ii-2"]}
 {"id": "hall_down", "kind": "flag", "about": "The hall has no roof. II-4's fall sets it, and a finished rebuild clears it. Nothing before II-4 does either.", "read_later": ["ii-2", "ii-3", "ii-4", "ii-5", "v-1"]}
+{"id": "walked_out", "kind": "flag", "odd": true, "about": "The walked strips have all been eaten. The real game sets it, and sets walk_food to plain with it.", "read_later": []}

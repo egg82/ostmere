@@ -1,0 +1,356 @@
+{"id": "deep_load", "kind": "setting", "text": "What they bring home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feeds", "kind": "setting", "text": "Fed each day", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_pay", "kind": "setting", "text": "What you pay", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_take", "kind": "setting", "text": "What the runs bring home", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iii-8/card_trade_goods"}
+{"id": "lay_way", "kind": "setting", "text": "What it's laid in", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lead_pick", "kind": "setting", "text": "Who walks in front", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-1/card_city_walk_front"}
+{"id": "second_pick", "kind": "setting", "text": "Who goes second", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-1/card_city_walk_front"}
+{"id": "street_lead_pick", "kind": "setting", "text": "Who walks in front", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-1/card_city_walk_front"}
+{"id": "street_second_pick", "kind": "setting", "text": "Who goes second", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-1/card_city_walk_front"}
+{"id": "mouth_pick", "kind": "setting", "text": "Who holds the corner", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-2/card_search_upper_text"}
+{"id": "city_first", "kind": "setting", "text": "Whose name is at the top", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-3/card_lucy_order_text"}
+{"id": "guard_line", "kind": "setting", "text": "Who guards the carts", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-4/card_causeway_line"}
+{"id": "keepers_out", "kind": "setting", "text": "Keepers working", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "keepers_at", "kind": "setting", "text": "Where they work", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "vincent_goes", "kind": "setting", "text": "Does Vincent come over?", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_face", "kind": "setting", "text": "One face of the mine, at night", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-5/card_oil_store_text"}
+{"id": "old_oil", "kind": "setting", "text": "The chandlery's jars", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-5/card_old_oil_jars"}
+{"id": "relay_rule", "kind": "setting", "text": "Stretches to keep out of the ash", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "bring_paper", "kind": "setting", "text": "The paper Thompson asked for", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-6/deep_paper"}
+{"id": "cold_way", "kind": "setting", "text": "The clerks who are still there", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "nest_now", "kind": "setting", "text": "The nest", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "fresh_way", "kind": "setting", "text": "When somebody's cut", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-6/card_fresh_rule"}
+{"id": "spacing", "kind": "setting", "text": "How far apart the lamps are", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-7/card_road_1_text"}
+{"id": "ration", "kind": "setting", "text": "What the party eats", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-7/card_road_1_text"}
+{"id": "lodge_mix", "kind": "setting", "text": "The next lamp when the stones run out", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-7/card_road_1_mix"}
+{"id": "dimmed", "kind": "setting", "text": "Furthest lamps turned down", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "far_slot", "kind": "setting", "text": "The far place", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "turn_at", "kind": "setting", "text": "When they turn back", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cart_short", "kind": "setting", "text": "What the cart leaves at home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last", "kind": "setting", "text": "Which crew goes last", "where": "the card that holds it", "serves": "SC30", "from": "sheet:v-2/text_crews_off"}
+{"id": "lamps_lit", "kind": "setting", "text": "Lamps lit", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "oil_by", "kind": "setting", "text": "Who catches cinders", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lit_first", "kind": "setting", "text": "Which end to start from", "where": "the card that holds it", "serves": "SC30", "from": "sheet:v-3/text_relight_road.order"}
+{"id": "leaners_way", "kind": "setting", "text": "The way round the Leaners", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "burn_with", "kind": "setting", "text": "Who comes with you", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "carts_last", "kind": "setting", "text": "Which place comes last", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "carts_stop", "kind": "setting", "text": "Carts skip", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_causeway", "kind": "setting", "text": "On the causeway", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_near", "kind": "setting", "text": "On the near half of the cold road", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_far", "kind": "setting", "text": "On the far half of the cold road", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_second", "kind": "setting", "text": "Second on the near half", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_glass", "kind": "setting", "text": "Who has the lamp with the small lenses", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_off", "kind": "setting", "text": "What goes cold tonight", "where": "the card that holds it", "serves": "SC30", "from": "sheet:v-6/btn_night_orders"}
+{"id": "lead_place", "kind": "setting", "text": "Which roof", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "teach_what", "kind": "setting", "text": "Which kind of work", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_teach_on_text"}
+{"id": "page_1", "kind": "setting", "text": "Page 1", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page_2", "kind": "setting", "text": "Page 2", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page_3", "kind": "setting", "text": "Page 3", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page_4", "kind": "setting", "text": "Page 4", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page_5", "kind": "setting", "text": "Page 5", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "teller_by", "kind": "setting", "text": "Who says good morning", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_morning_teller"}
+{"id": "feed_post", "kind": "setting", "text": "The Ashwood post", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed_camp", "kind": "setting", "text": "The camp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed_watch", "kind": "setting", "text": "The watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed_house", "kind": "setting", "text": "The lamp-house", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed_gate", "kind": "setting", "text": "The north gate", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_gate"}
+{"id": "feed_stop", "kind": "setting", "text": "The cairn stop", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_stop"}
+{"id": "feed_halt", "kind": "setting", "text": "The halt on the west road", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_halt"}
+{"id": "feed_wool", "kind": "setting", "text": "The wool camp", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_found_wool"}
+{"id": "feed_last", "kind": "setting", "text": "Which place goes short", "where": "the card that holds it", "serves": "SC30", "from": "sheet:after-the-ending/card_rim_carts_text"}
+{"id": "dune_order", "kind": "setting", "text": "When a road is buried", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_load=ruddle", "kind": "value", "text": "All ruddle", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_load=paper", "kind": "value", "text": "Half ruddle, half old paper", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_pay=roots", "kind": "value", "text": "Roots alone", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_pay=one", "kind": "value", "text": "One load of clay, and roots", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_pay=two", "kind": "value", "text": "Two loads of clay, and roots", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_take=oil", "kind": "value", "text": "Eel oil and ruddle", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "trade_take=wraps", "kind": "value", "text": "Wraps", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lay_way=stone", "kind": "value", "text": "Stone", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lay_way=fascines", "kind": "value", "text": "Bundles of brush", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lay_way=piles", "kind": "value", "text": "Iron-shod piles", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "city_first=true", "kind": "value", "text": "Yours", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "city_first=false", "kind": "value", "text": "Other people's", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "guard_line=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "guard_line=escort", "kind": "value", "text": "An escort", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "guard_line=lamps", "kind": "value", "text": "Nobody, but they cross at night by lamp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "guard_line=both", "kind": "value", "text": "An escort, at night by lamp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "keepers_at=causeway", "kind": "value", "text": "Hauling stone for the causeway", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "keepers_at=paper", "kind": "value", "text": "Carrying old paper", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "keepers_at=watch", "kind": "value", "text": "Standing at the watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "vincent_goes=yes", "kind": "value", "text": "Yes", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "vincent_goes=no", "kind": "value", "text": "No, he stays at home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_face=open", "kind": "value", "text": "Open", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_face=shut", "kind": "value", "text": "Shut", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "old_oil=keep", "kind": "value", "text": "Keep them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "old_oil=burn", "kind": "value", "text": "Burn them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "relay_rule=all", "kind": "value", "text": "All of them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "relay_rule=three", "kind": "value", "text": "Three", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "relay_rule=two", "kind": "value", "text": "Two", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "relay_rule=one", "kind": "value", "text": "One", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "relay_rule=none", "kind": "value", "text": "None", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "bring_paper=no", "kind": "value", "text": "Leave it", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "bring_paper=yes", "kind": "value", "text": "Bring it up next", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cold_way=as_water", "kind": "value", "text": "As at the water office", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cold_way=burn", "kind": "value", "text": "Burn them by name", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cold_way=leave", "kind": "value", "text": "Shut the door on them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "nest_now=leave", "kind": "value", "text": "Leave it", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "nest_now=smoke", "kind": "value", "text": "Smoke it out", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "nest_now=cut", "kind": "value", "text": "Cut it down", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "fresh_way=turn", "kind": "value", "text": "Leave your work and close the wound", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "fresh_way=finish", "kind": "value", "text": "Finish the day's work first", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "spacing=third", "kind": "value", "text": "Every third cairn", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "spacing=second", "kind": "value", "text": "Every second cairn", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "spacing=every", "kind": "value", "text": "Every cairn", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "ration=full", "kind": "value", "text": "Full", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "ration=half", "kind": "value", "text": "Half", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lodge_mix=plain", "kind": "value", "text": "Plain", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lodge_mix=dim", "kind": "value", "text": "Dim", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "dimmed=none", "kind": "value", "text": "None", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "dimmed=one", "kind": "value", "text": "One", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "dimmed=two", "kind": "value", "text": "Two", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "far_slot=keeper", "kind": "value", "text": "A stone keeper", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "far_slot=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "turn_at=unsaid", "kind": "value", "text": "You haven't told them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "turn_at=one", "kind": "value", "text": "When anybody has one night left", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "turn_at=last", "kind": "value", "text": "When the last night begins", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cart_short=stores", "kind": "value", "text": "Food and stores", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "cart_short=lamps", "kind": "value", "text": "Oil for the lamps", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last=hides", "kind": "value", "text": "Hides", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last=wood", "kind": "value", "text": "Wood", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last=stone", "kind": "value", "text": "Stone", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last=forge", "kind": "value", "text": "Forge", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "crew_last=readers", "kind": "value", "text": "Readers", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lamps_lit=every", "kind": "value", "text": "Every lamp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lamps_lit=second", "kind": "value", "text": "Every second lamp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "oil_by=nobody", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "oil_by=cinders", "kind": "value", "text": "A setter", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lit_first=gate", "kind": "value", "text": "The gate end", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "lit_first=far", "kind": "value", "text": "The far end", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "leaners_way=wide", "kind": "value", "text": "The wide way, a night longer", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "leaners_way=close", "kind": "value", "text": "Close past them", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "burn_with=nobody", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "burn_with=marian", "kind": "value", "text": "Marian", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "carts_stop=none", "kind": "value", "text": "Nowhere", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "carts_stop=all", "kind": "value", "text": "Everywhere", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_causeway=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_near=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_far=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_second=none", "kind": "value", "text": "Nobody", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_glass=causeway", "kind": "value", "text": "Whoever is on the causeway", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_glass=near", "kind": "value", "text": "Whoever is on the near half", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "stand_glass=far", "kind": "value", "text": "Whoever is on the far half", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_off=none", "kind": "value", "text": "Nothing", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_off=beds", "kind": "value", "text": "Seed beds", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_off=stones", "kind": "value", "text": "Stones", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "night_off=first", "kind": "value", "text": "Whatever a working feeds first", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "teach_what=wood", "kind": "value", "text": "Woodcutting", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page=none", "kind": "value", "text": "Leave it empty", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page=rule", "kind": "value", "text": "A rule", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page=mix", "kind": "value", "text": "A mix", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page=knot", "kind": "value", "text": "Your knot", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "page=place", "kind": "value", "text": "A place", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "dune_order=none", "kind": "value", "text": "Nobody goes", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "dune_order=shovels", "kind": "value", "text": "Send a crew with shovels", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=post", "kind": "value", "text": "The Ashwood post", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=camp", "kind": "value", "text": "The camp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=watch", "kind": "value", "text": "The watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=house", "kind": "value", "text": "The lamp-house", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=gate", "kind": "value", "text": "The north gate", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=stop", "kind": "value", "text": "The cairn stop", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=halt", "kind": "value", "text": "The halt on the west road", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=wool", "kind": "value", "text": "The wool camp", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "*=setter", "kind": "value", "text": "One of the setters", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed=all", "kind": "value", "text": "Send carts", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "feed=none", "kind": "value", "text": "Send none", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "can_leave", "kind": "state", "text": "If you leave this for more than a day, it's settled without you.", "where": "every question with a `left`, not when `again` asks it", "serves": "SC19", "from": "new"}
+{"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
+{"id": "answer_cost", "kind": "state", "text": "Costs", "where": "questions", "serves": "SC17", "from": "new"}
+{"id": "answer_free", "kind": "state", "text": "Costs nothing", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.takes_nothing"}
+{"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
+{"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
+{"id": "answered", "kind": "state", "text": "You chose: {answer}", "where": "place and person pages", "serves": "SC20", "from": "new"}
+{"id": "change_until", "kind": "state", "text": "You can change this until {when}.", "where": "where the sheet gives words for `until`", "serves": "SC20", "from": "new"}
+{"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
+{"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
+{"id": "work_empty", "kind": "state", "text": "Nothing to do here right now.", "where": "work page", "serves": "SC22", "from": "new"}
+{"id": "changed", "kind": "state", "text": "Changed", "where": "cards", "serves": "SC22", "from": "new"}
+{"id": "ready_in", "kind": "state", "text": "About {t} left", "where": "cards", "serves": "SC23", "from": "new"}
+{"id": "waiting_for", "kind": "state", "text": "Waiting for {n} more {what}", "where": "cards", "serves": "SC23", "from": "sheet:i-1/card_waiting_for"}
+{"id": "waits_answer", "kind": "state", "text": "Waits on your answer: {ask}", "where": "cards", "serves": "SC25", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.held"}
+{"id": "waits_scene", "kind": "state", "text": "Waits until you've seen what happened", "where": "cards", "serves": "SC25", "from": "new"}
+{"id": "stage_of", "kind": "state", "text": "Stage {n} of {all}", "where": "cards", "serves": "SC25", "from": "new"}
+{"id": "stage_done", "kind": "state", "text": "Built", "where": "cards", "serves": "SC25", "from": "new"}
+{"id": "stage_next", "kind": "state", "text": "Next", "where": "cards", "serves": "SC25", "from": "new"}
+{"id": "stage_later", "kind": "state", "text": "Later", "where": "cards", "serves": "SC25", "from": "new"}
+{"id": "price_now", "kind": "state", "text": "Now {n}", "where": "cards", "serves": "SC26", "from": "new"}
+{"id": "price_after", "kind": "state", "text": "Then {n}", "where": "cards", "serves": "SC26", "from": "new"}
+{"id": "nobody_going", "kind": "state", "text": "Nobody picked yet", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "least", "kind": "state", "text": "At least {n}", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "least_most", "kind": "state", "text": "At least {n}, at most {m}", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "need_more_people", "kind": "state", "text": "{n} more needed", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "party_full", "kind": "state", "text": "No room for more", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "if_nobody", "kind": "state", "text": "If you send nobody, {people} will go.", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "waits_sent", "kind": "state", "text": "Nobody goes unless you send them.", "where": "party board", "serves": "SC27", "from": "sheet:iv-4/card_lens_walk_text"}
+{"id": "out_until", "kind": "state", "text": "Back in {t}", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "out_on", "kind": "state", "text": "Out: {card}", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "hurt", "kind": "state", "text": "Hurt, up in {t}", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "away", "kind": "state", "text": "Away", "where": "cards", "serves": "SC27", "from": "new"}
+{"id": "odds_unknown", "kind": "state", "text": "Nobody knows the chances.", "where": "cards", "serves": "SC29", "from": "new"}
+{"id": "odds", "kind": "state", "text": "{p}%", "where": "cards", "serves": "SC28", "from": "new"}
+{"id": "odds_with", "kind": "state", "text": "With {person}: {p}%", "where": "cards", "serves": "SC28", "from": "new"}
+{"id": "odds_under", "kind": "state", "text": "less than 1%", "where": "cards", "serves": "SC29", "from": "new"}
+{"id": "odds_over", "kind": "state", "text": "more than 99%", "where": "cards", "serves": "SC29", "from": "new"}
+{"id": "odds_none", "kind": "state", "text": "can't happen", "where": "cards", "serves": "SC29", "from": "new"}
+{"id": "odds_sure", "kind": "state", "text": "certain", "where": "cards", "serves": "SC29", "from": "new"}
+{"id": "result", "kind": "state", "text": "What happened", "where": "when a job ends", "serves": "SC31", "from": "new"}
+{"id": "retired", "kind": "state", "text": "No longer done", "where": "mix rows", "serves": "SC43", "from": "new"}
+{"id": "retired_mix", "kind": "state", "text": "{card} is no longer done, so this mix can't run.", "where": "cards", "serves": "SC43", "from": "new"}
+{"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
+{"id": "finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
+{"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_takes", "kind": "state", "text": "It would take {n} {item}.", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard", "kind": "state", "text": "Guarded by {who}", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_unguarded", "kind": "state", "text": "Nobody is guarding it.", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_cost", "kind": "state", "text": "Guarding costs {cost}", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "arrived", "kind": "state", "text": "Arrived: {n}", "where": "Rim screen", "serves": "SC36", "from": "new"}
+{"id": "on_road", "kind": "state", "text": "On the road: {n}", "where": "Rim screen", "serves": "SC36", "from": "new"}
+{"id": "bar_need", "kind": "state", "text": "{n} of {all}", "where": "Rim screen", "serves": "SC36", "from": "new"}
+{"id": "first_short", "kind": "state", "text": "{place} goes short first.", "where": "Rim screen", "serves": "SC36", "from": "new"}
+{"id": "none_short", "kind": "state", "text": "No place goes short.", "where": "Rim screen", "serves": "SC36", "from": "new"}
+{"id": "draft", "kind": "state", "text": "Not saved yet", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "idle", "kind": "state", "text": "idle", "where": "mix editor", "serves": "SC42", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.idle"}
+{"id": "now", "kind": "state", "text": "now", "where": "mix editor", "serves": "SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.now"}
+{"id": "after", "kind": "state", "text": "after", "where": "mix editor", "serves": "SC39", "from": "today:app/ashfall_app/rules/opening.toml#ui.mix.after"}
+{"id": "goal_in", "kind": "state", "text": "in {d}", "where": "mix editor", "serves": "SC40", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.in"}
+{"id": "goal_never", "kind": "state", "text": "never", "where": "mix editor", "serves": "SC40", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.never"}
+{"id": "goal_limited", "kind": "state", "text": "held back by {store} (you have {n})", "where": "mix editor", "serves": "SC40", "from": "new"}
+{"id": "makes", "kind": "state", "text": "Cards that make {store}", "where": "mix editor", "serves": "SC40", "from": "new"}
+{"id": "makes_none", "kind": "state", "text": "No card you have makes {store}.", "where": "mix editor", "serves": "SC40", "from": "new"}
+{"id": "your_day", "kind": "state", "text": "Your day", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "day_of", "kind": "state", "text": "{person}'s day", "where": "mix editor", "serves": "SC41", "from": "sheet:i-1/card_row_martin"}
+{"id": "claims", "kind": "state", "text": "Already spoken for: {n}% of your day", "where": "mix editor", "serves": "SC42", "from": "new"}
+{"id": "over", "kind": "state", "text": "{n}% over. {what} won't get done.", "where": "mix editor", "serves": "SC42", "from": "new"}
+{"id": "free_people", "kind": "state", "text": "People free: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
+{"id": "jobs_waiting", "kind": "state", "text": "Jobs that need somebody: {n}", "where": "mix editor", "serves": "SC42", "from": "new"}
+{"id": "store_full", "kind": "state", "text": "Full: {item}", "where": "mix editor", "serves": "SC43", "from": "new"}
+{"id": "wasted", "kind": "state", "text": "{n} {item} an hour wasted", "where": "mix editor", "serves": "SC43", "from": "new"}
+{"id": "season_next", "kind": "state", "text": "{season} comes next, in {n} days at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
+{"id": "season_next_one", "kind": "state", "text": "{season} comes next, in a day at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
+{"id": "season_open", "kind": "state", "text": "Nothing is counting down to the next season.", "where": "head and stores", "serves": "SC45", "from": "new"}
+{"id": "amount", "kind": "state", "text": "{n} / {cap}", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.store.amount"}
+{"id": "empties", "kind": "state", "text": "empty in {d}", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.empties"}
+{"id": "fills", "kind": "state", "text": "full in {d}", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.fills"}
+{"id": "steady", "kind": "state", "text": "steady", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.store.steady"}
+{"id": "store_empty", "kind": "state", "text": "empty", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.store.empty"}
+{"id": "full", "kind": "state", "text": "full", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.full"}
+{"id": "per_hour", "kind": "state", "text": "{n} an hour", "where": "head and stores", "serves": "SC46", "from": "new"}
+{"id": "rate_none", "kind": "state", "text": "Nothing is changing it.", "where": "head and stores", "serves": "SC46", "from": "new"}
+{"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
+{"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
+{"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "new", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "all_read", "kind": "state", "text": "You've read every page.", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
+{"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
+{"id": "journal_empty", "kind": "state", "text": "You haven't written anything yet.", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "people_empty", "kind": "state", "text": "You haven't met anybody yet.", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "happened_empty", "kind": "state", "text": "Nothing has happened yet.", "where": "Book", "serves": "SC51", "from": "new"}
+{"id": "notes_empty", "kind": "state", "text": "No notes yet.", "where": "notes", "serves": "SC53", "from": "new"}
+{"id": "page_lost", "kind": "state", "text": "Something you knew about {person} is gone from this page.", "where": "person's page", "serves": "SC52", "from": "new"}
+{"id": "catching_up", "kind": "state", "text": "Catching up on the time away… {percent}%", "where": "coming home", "serves": "SC55 SC56", "from": "today:app/ashfall_app/rules/opening.toml#ui.catching_up"}
+{"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
+{"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}
+{"id": "gained", "kind": "state", "text": "Into the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
+{"id": "spent", "kind": "state", "text": "Out of the stores: {n} {item}", "where": "end of a scene", "serves": "SC14", "from": "new"}
+{"id": "doing", "kind": "state", "text": "{person}: {job}", "where": "town picture", "serves": "SC60", "from": "new"}
+{"id": "cant_send", "kind": "state", "text": "{person} can't be sent now: {why}", "where": "town picture", "serves": "SC60", "from": "new"}
+{"id": "see_page", "kind": "state", "text": "See {person}'s page", "where": "town picture", "serves": "SC60", "from": "new"}
+{"id": "see_own_page", "kind": "state", "text": "See your page", "where": "town picture", "serves": "SC60", "from": "new"}
+{"id": "sound", "kind": "state", "text": "Sound", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.row"}
+{"id": "sound_on", "kind": "state", "text": "Sound on", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.on"}
+{"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
+{"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
+{"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}
+{"id": "less_motion", "kind": "state", "text": "Less movement", "where": "settings", "serves": "SC70", "from": "new"}
+{"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_hours", "kind": "state", "text": "Being worked off", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "bill_short", "kind": "state", "text": "Can't be paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "deep_sends", "kind": "setting", "text": "Who sends the walks", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_sends=off", "kind": "value", "text": "You pick each party", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "deep_sends=on", "kind": "value", "text": "The walks go by themselves", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "last_work=scavenging", "kind": "value", "text": "the scrap", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=woodcutting", "kind": "value", "text": "the wood", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=foraging", "kind": "value", "text": "the beds", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=crafting", "kind": "value", "text": "the mending", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=arcana", "kind": "value", "text": "the old books", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=combat", "kind": "value", "text": "the guard", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=cooking", "kind": "value", "text": "the pot", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=building", "kind": "value", "text": "the building work", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=spellcraft", "kind": "value", "text": "a working", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=wayfinding", "kind": "value", "text": "the map", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=mining", "kind": "value", "text": "the mine", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "last_work=smithing", "kind": "value", "text": "the forge", "where": "iii-5 burst_left", "serves": "SC47", "from": "new"}
+{"id": "share=hardly_any", "kind": "value", "text": "hardly any", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=twentieth", "kind": "value", "text": "a twentieth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=tenth", "kind": "value", "text": "a tenth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=fifth", "kind": "value", "text": "a fifth", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=quarter", "kind": "value", "text": "a quarter", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=third", "kind": "value", "text": "a third", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=half", "kind": "value", "text": "half", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "share=most", "kind": "value", "text": "most", "where": "the close, the share of the work", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_page", "kind": "value", "text": "hold the seam shut under the forge", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_far", "kind": "value", "text": "carry the forge's heat out to the Ashwood post", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "work_paid=o_cold_page", "kind": "value", "text": "put a working on the lamps north of the city", "where": "the close, {work}", "serves": "SC47", "from": "new"}
+{"id": "heat_low", "kind": "state", "text": "The forge has only a low fire, and this needs a full heat. Feed the working, or move the forge up its list.", "where": "a card with `heat`, while fed_forge=lesser and its next stage is waiting to start; not when the forge gets nothing", "serves": "SC25", "from": "new"}
+{"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't enough red ore for the rest.", "where": "iii-4 anchor's card, on a day when the store paid for fewer feeds than `feeds` is set to; {n} is the feeds paid for, {m} the feeds set", "serves": "SC47", "from": "new"}
+{"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn in v-2 to v-4, once the party is picked and before it's sent, while its coldest walker's half nights add up to less than nothing and !road_dark", "serves": "SC28", "from": "new"}
+{"id": "party_nights", "kind": "state", "text": "Somebody here can't stand that many nights in a row. It takes a second walk, and that's {n} more day for each of them.", "where": "v-4's cairn walks that r_case_again names, once the party is picked and before it's sent, while its coldest walker can't stand all the nights the card asks for, cairn_is=whole and the party hasn't got the warm shell; {n} is r_case_again as it stands, one walker's, in words", "serves": "SC28", "from": "new"}
+{"id": "bar_way_1=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_1=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_1=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_2=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=split", "kind": "value", "text": "with more red ore", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=clean", "kind": "value", "text": "with a slower heat", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "bar_way_3=collar", "kind": "value", "text": "with more iron", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=forge", "kind": "value", "text": "forge", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=gallery", "kind": "value", "text": "gallery", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=beds", "kind": "value", "text": "beds", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "o_anchor=post", "kind": "value", "text": "post", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=forge", "kind": "value", "text": "forge", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=gallery", "kind": "value", "text": "gallery", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=beds", "kind": "value", "text": "beds", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "anchor_at=post", "kind": "value", "text": "post", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "want=mary", "kind": "value", "text": "She had her mother's barley put by in small bags, and she wanted to sow it in the warm ground.", "where": "Book, Mary's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-7/bag_ask.2"}
+{"id": "tie=mary", "kind": "value", "text": "Her husband was called Bartholomew. He used to put salt on his food while she was still carrying it.", "where": "Book, Mary's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iv-7/chatter_iv7b_8625"}
+{"id": "want=martin", "kind": "value", "text": "He came here with a spear shaft that had no head on it, and he wanted iron to make one.", "where": "Book, Martin's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-1/SL4.1 sheet:i-1/SL4.1.2 sheet:i-2/CO2.4.2"}
+{"id": "tie=martin", "kind": "value", "text": "There was a young man with a cough on the ford road with him. Martin split their food down the middle every night, because that was the rule, and the young man needed more than he did.", "where": "Book, Martin's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-7/o_martin_why_ask.2 sheet:iii-7/o_martin_why_to_ask.2"}
+{"id": "want=edward", "kind": "value", "text": "He wanted a chair with four good legs, like the one he used to make rope in. The ash came down on that one.", "where": "Book, Edward's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-2/CO1.6"}
+{"id": "tie=edward", "kind": "value", "text": "He has a nephew who calls himself a roper. The nephew left him by the road.", "where": "Book, Edward's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:v-2/edward_coil.5 sheet:v-2/edward_coil.5.v2"}
+{"id": "want=lucy", "kind": "value", "text": "When the first iron came home, she wanted a proper hook over the fire.", "where": "Book, Lucy's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-6/first_iron.7.3 sheet:ii-6/first_iron.7.4 sheet:ii-6/first_iron.7.5 sheet:ii-6/first_iron.7.6"}
+{"id": "tie=lucy", "kind": "value", "text": "She used to be a carter. She heard of somebody once who died, and was found sitting by the fire the next morning.", "where": "Book, Lucy's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-2/B20_woke.5 sheet:ii-7/first_wake.3 sheet:ii-7/woke_full.3"}
+{"id": "want=thomasina", "kind": "value", "text": "There was one needle between three of them, and she was waiting for the forge to make some more.", "where": "Book, Thomasina's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-5/chatter.2756"}
+{"id": "tie=thomasina", "kind": "value", "text": "Her mother was called Grace. They lost her on the way here.", "where": "Book, Thomasina's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-3/doors.11"}
+{"id": "want=richard", "kind": "value", "text": "He wanted every bucket back by the trough before dark.", "where": "Book, Richard's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-6/chatter.1477"}
+{"id": "tie=richard", "kind": "value", "text": "He's Thomasina's husband. They came to the gate together, with John and Ivo.", "where": "Book, Richard's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-3/at_gate.3"}
+{"id": "want=john", "kind": "value", "text": "He wanted the mark on your wrist drawn on his own, to see if the door would open for him.", "where": "Book, John's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-7/B25.8"}
+{"id": "tie=john", "kind": "value", "text": "His mother was called Grace, and she was slow on her feet. He asked William to look out for her on the road.", "where": "Book, John's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-8/william_bread.20"}
+{"id": "tie=ivo", "kind": "value", "text": "The baby's his sister. She's called Grace.", "where": "Book, Ivo's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:v-5/ivo_footings.2 sheet:v-5/ivo_footings.2.v2 sheet:v-5/ivo_footings.2.v3 sheet:v-5/ivo_footings.2.v5"}
+{"id": "want=alice", "kind": "value", "text": "She wanted any buttons you found. There was hardly a coat in her basket with one on.", "where": "Book, Alice's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-6/chatter.2909.v2"}
+{"id": "tie=alice", "kind": "value", "text": "Her two boys went west together.", "where": "Book, Alice's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-8/william_bread.18"}
+{"id": "want=elizabeth", "kind": "value", "text": "She wanted something short sung at her wedding, because there'd be food.", "where": "Book, Elizabeth's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-9/chatter.3625"}
+{"id": "tie=elizabeth", "kind": "value", "text": "She married John, and you were at the wedding.", "where": "Book, Elizabeth's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-9/journal.3787 sheet:iii-9/journal.3787.v2 sheet:iii-9/journal.3787.v3"}
+{"id": "want=joan", "kind": "value", "text": "She wanted to know everybody's name before she went to sleep, so that she could put them all in a verse.", "where": "Book, Joan's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-5/T7.5 sheet:i-5/T7.8"}
+{"id": "tie=joan", "kind": "value", "text": "There's a line in her old song that nobody sings. You're supposed to wait for it.", "where": "Book, Joan's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-9/chatter.3650"}
+{"id": "want=anne", "kind": "value", "text": "She wanted a lamp on each of the cairns north of the city, so that there'd always be a light to come home by.", "where": "Book, Anne's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iv-7/cairn_supper.6"}
+{"id": "tie=anne", "kind": "value", "text": "She came here with her brother, Robert. They'd seen your smoke at noon, and kept it straight in front of them.", "where": "Book, Anne's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-6/T9.2"}
+{"id": "want=walter", "kind": "value", "text": "His fiddle was down to one string, and he wouldn't tell you himself. Edith asked you to buy him some more.", "where": "Book, Walter's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-9/card_strings_told"}
+{"id": "tie=walter", "kind": "value", "text": "He played a tune from a mill town. They used to dance to it there, after the threshing.", "where": "Book, Walter's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iii-8/the_tune.5"}
+{"id": "want=edith", "kind": "value", "text": "She wanted a roof for herself and Walter, and somewhere to do her voices.", "where": "Book, Edith's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-5/card_reed_told sheet:ii-5/roof_ask.5.2 sheet:ii-5/roof_ask.6"}
+{"id": "tie=edith", "kind": "value", "text": "Her father was a butcher, and so is she.", "where": "Book, Edith's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:ii-1/I5.2"}
+{"id": "cart_size", "kind": "setting", "text": "Carts on the line", "where": "the line's page", "serves": "SC30", "from": "new"}
+{"id": "cart_size=big", "kind": "value", "text": "Big carts", "where": "the line's page", "serves": "SC30", "from": "new"}
+{"id": "cart_size=small", "kind": "value", "text": "Small carts", "where": "the line's page", "serves": "SC30", "from": "new"}

@@ -1,0 +1,3 @@
+{"crew": "roofs", "when": "always", "lead": "nest", "members": ["nest", "denis"], "size": 3, "hold": [], "source": "maths act 5"}
+{"crew": "scribes", "when": "always", "lead": "kate", "members": ["kate", "prudence", "piers", {"person": "denis", "when": "seen:ward_opens & done:watch_room"}], "size": 3, "hold": ["kate"], "source": "r_denis_scribe"}
+{"crew": "water_office_clerks", "when": "always", "lead": null, "members": [], "size": 0, "hold": [], "source": "takes no hands from the town"}

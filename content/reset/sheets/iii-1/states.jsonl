@@ -1,4 +1,4 @@
-{"id": "sybil_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Sybil is.", "read_later": ["iii-3", "iii-5", "v-1"]}
+{"id": "sybil_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Sybil is.", "read_later": ["iii-3", "iii-5", "v-1"], "on_board": "named"}
 {"id": "ralph_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Ralph is.", "read_later": ["iii-3", "iii-8", "v-1"]}
 {"id": "oliver_fit", "kind": "flag", "rule": [{"when": "!oliver_cant | days:fall>=42", "value": true}], "about": "Oliver's arm has had its six weeks, or was never broken. oliver_cant stays set, so read this one.", "read_later": ["iii-2", "iii-3"]}
 {"id": "ulric_fit", "kind": "flag", "rule": [{"when": "!ulric_cant | days:fall>=21", "value": true}], "about": "Ulric's foot has had its three weeks, or was never crushed. ulric_cant stays set, so read this one.", "read_later": ["iii-2", "iii-3"]}

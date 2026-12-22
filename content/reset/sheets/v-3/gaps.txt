@@ -11,7 +11,7 @@ lodge | either | 12, three stones cracked | 0 | 2.1 days and three stones | reli
 carry | either | 0 lamps; every carried stone cold | 12 | half a day | warm_carried
 plain | either | 0 | 12 | nothing: they come up by themselves | none
 home_hold | spare_kept | out | to put back | card
-ember, lamp, quick | no | the last two in ten | a quarter day, and 16 barley seed on quick | relight_home
+ember, lamp, quick | no | the last two in ten | a quarter day | relight_home
 ember, lamp, quick | yes | nothing | nothing | none
 none | either | nothing | nothing | none
 A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_relit: one day of theirs for two or three lamps, three for twelve, and a lamp-night a night more for each). The card stays open, and lighting the road the old way ends it. Nothing waits for any of these cards.

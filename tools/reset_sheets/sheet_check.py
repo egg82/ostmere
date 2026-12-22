@@ -5,7 +5,9 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 
+import sheet_cards as cards
 import sheet_conditions as conditions
+import sheet_crews as crews
 from sheet_model import Record, Sheet, change_of, greys_of, settings_of, value_cases
 
 SLOTS = ("chatter", "return", "goal", "nag", "journal", "screen", "raid")
@@ -22,6 +24,8 @@ class Names:
         self.values: dict[str, list[str]] = {"away": [], "just_back": []}
         self.plays: set[str] = set(SLOTS)
         self.stretches: list[str] = []
+        self.people: set[str] = set()
+        self.crews: set[str] = set()
 
     def add(self, sheet: Sheet) -> None:
         beats, offers, cards = ({r["id"] for r in sheet[k]} for k in ("beats", "offers", "play"))
@@ -36,6 +40,8 @@ class Names:
         for s in sheet["states"]:
             self.by["state"].add(s["id"])
             self.values[s["id"]] = s.get("values", [])
+        self.people |= {p["person"] for p in sheet["people"]}
+        self.crews |= {c["crew"] for c in sheet["crews"]}
         self.plays |= {v for b in sheet["beats"] for v in self.values.get(b.get("says", ""), [])}
 
     def wrong(self, text: str) -> Iterator[str]:
@@ -94,6 +100,7 @@ def _sheet(sheet: Sheet, names: Names) -> Iterator[str]:
     yield from _offers(sheet, names)
     yield from _beats(sheet, names)
     yield from _play(sheet, names)
+    yield from crews.problems(sheet, names)
 
 
 def _lines(sheet: Sheet, names: Names) -> Iterator[str]:
@@ -123,6 +130,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
     said = {line["in"] for line in sheet["lines"]}
     ids = {line["id"]: line["in"] for line in sheet["lines"]}
     for offer in sheet["offers"]:
+        if offer.get("pick", True) is not True:
+            yield f"offer {offer['id']}: pick can only be true"
         for key in ("told", "holds"):
             if ids.get(offer.get(key), f"card:{offer['id']}") != f"card:{offer['id']}":
                 yield f"offer {offer['id']}: its {key} line is in {ids[offer[key]]!r}, where nobody sees it"
@@ -136,6 +145,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
             yield f"offer {offer['id']}: never left, and no line says what waits for it"
         for mark, answers in groups:
             for a in answers:
+                if a.get("counts", "no") != "no":
+                    yield f"offer {offer['id']}: {a['id']} can't count as {a['counts']}"
                 if f"{offer['id']}{mark}{a['id']}" not in said:
                     yield f"offer {offer['id']}: nobody reacts to {a['id']}{' as a change' if mark == '>' else ''}"
                 wrong = [*names.unset(a["sets"]), *names.wrong(a.get("when", "always"))]
@@ -167,6 +178,11 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
             if undone["card"] not in names.by["stage"]:
                 yield f"beat {beat['id']} reopens no card: {undone['card']}"
+        for cleared in beat.get("clears", []):
+            yield from (f"beat {beat['id']}: {w}" for w in names.wrong(cleared["when"]))
+            yield from (f"beat {beat['id']} clears no state: {s}" for s in cleared["states"] if s not in names.by["state"])
+            if cleared["scene"] not in names.by["seen"]:
+                yield f"beat {beat['id']} clears no scene: {cleared['scene']}"
         for case in [*beat.get("takes", []), *beat.get("gives", [])]:
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(case["when"]))
 
@@ -185,7 +201,8 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         for s in settings_of(card):
             yield from (f"card {card['id']}: its setting {w}" for c in value_cases(s) for v in c["values"] for w in names.unset({s["state"]: v}))
             yield from (f"card {card['id']}: {w}" for w in _cases(value_cases(s), "values", names))
-        yield from (f"card {card['id']}: {w}" for w in _cases(card["inputs"], "inputs", names))
+        yield from (f"card {card['id']}: {w}" for w in cards.problems(card, names.wrong, names.by["stage"], names.crews))
+        yield from (f"card {card['id']}: {w}" for k in ("inputs", "work_hh", "skill") for w in _cases(card[k], k, names))
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
@@ -198,7 +215,7 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"screen {s['id']}: no line {i}" for i in s.get("lines", []) if i not in ids)
 
 
-def _cases(price: int | Record | list[Record], what: str, names: Names) -> Iterator[str]:
+def _cases(price: str | int | Record | list[Record], what: str, names: Names) -> Iterator[str]:
     """A price or a number of places is one thing, or a list of {"when", what} whose last always holds."""
     listed: list[Record] = price if isinstance(price, list) else [{"when": "always"}]
     for case in listed:

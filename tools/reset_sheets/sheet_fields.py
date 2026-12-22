@@ -1,30 +1,29 @@
 """Check the fields a build reads against the lists they come from: pages, pictures, spots and the vocabulary of what a rate acts on."""
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 
-from sheet_model import Record, Sheet
+from sheet_model import Record, Sheet, shared
+from sheet_standing import problems as standing
 
+OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
+"""What may be left as null."""
 PLAYS = ("once", "bed", "music", "silence", "stop")
 
 
-def _list(root: Path, name: str) -> list[Record]:
-    return [json.loads(line) for line in (root / name).read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
-    pages, pictures = {p["place"] for p in _list(root, "pages.jsonl")}, {p["picture"] for p in _list(root, "pictures.jsonl")}
-    spots, words = {s["id"] for s in _list(root, "spots.jsonl")}, defaultdict[str, set[str | None]](set)
-    for word in _list(root, "acts-vocabulary.jsonl"):
+    pages, pictures = {p["place"] for p in shared(root, "pages")}, {p["picture"] for p in shared(root, "pictures")}
+    spots, words = {s["id"] for s in shared(root, "spots")}, defaultdict[str, set[str | None]](set)
+    for word in shared(root, "acts-vocabulary"):
         words[word["field"]].add(word["value"])
     out, rates = list[str](), set[str]()
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
-    return out
+    ui = shared(root, "ui-words")
+    return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"})
 
 
 def _places(sheet: Sheet, pages: set[str], pictures: set[str], spots: set[str]) -> Iterator[str]:
@@ -44,8 +43,8 @@ def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> I
     pays = [(name, p) for name, entries in paid for p in entries]
     for name, record in [*((f"rate {r['id']}", r) for r in sheet["rates"]), *pays]:
         acts: Record = record.get("acts") or Record()
-        for key in ("on", "op", "of"):
-            if (key == "on" or key in acts) and acts.get(key) not in words[key]:
+        for key in ("on", "op", "of", "per", "scope", "for"):
+            if (key == "on" or key in acts) and acts.get(key) not in words[key] | OPEN.get(key, set()):
                 yield f"{name}: {key} {acts.get(key)} isn't in the vocabulary"
         yield from (f"{name}: takes over {r}, which isn't an earlier rate" for r in record.get("takes_over", list[str]()) if r not in rates)
         if record.get("amount") is None:

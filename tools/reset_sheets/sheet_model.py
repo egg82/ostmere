@@ -13,7 +13,7 @@ from sheet_memo import CLOCK, Listed, Memo, Name, Told, names
 
 Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
-FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
+FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates", "crews")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 TALK = ("chatter", "nag", "journal", "screen")
 """The slots of the daily talk that a later stretch can close."""
@@ -229,6 +229,15 @@ class Run:
         for name, value in come.items():
             self.kept[name] = value
 
+    def forget(self, states: list[str], scene: str) -> None:
+        """These states are as they were before anything set or fixed them, and the scene has only just played."""
+        for name in states:
+            self.kept.pop(name, None)
+            if name not in self.rules:
+                self.states[name] = None
+        self.at[scene] = (self.day, len(self.visited))
+        self.settle()
+
     def add(self, sheets: list[Sheet]) -> None:
         """Take in what the sheets declare: each state's start or rule, each card's stages."""
         start: dict[str, Value] = {"away": 0, "just_back": False}
@@ -247,3 +256,11 @@ class Run:
             if name not in self.states:
                 self.states[name] = start[name]
         self.memo.clear()
+
+
+def shared(root: Path, stem: str) -> list[Record]:
+    """Every record of a list that stands beside the stretches' folders, in one file or split into `<stem>-1.jsonl` and so on."""
+    paths = sorted([*root.glob(f"{stem}.jsonl"), *root.glob(f"{stem}-*.jsonl")])
+    if not paths:
+        raise FileNotFoundError(f"no {stem}.jsonl in {root}")
+    return [json.loads(line) for path in paths for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]

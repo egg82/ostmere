@@ -1,0 +1,4 @@
+{"crew": "post", "when": "walkers_way=post", "lead": null, "members": ["baldwin", "nest", "davy", "lettice"], "size": 4, "hold": ["baldwin", "nest", "davy", "lettice"], "source": "people.jsonl"}
+{"crew": "walkers", "when": "always", "lead": null, "members": ["baldwin", "nest", "davy", "lettice"], "size": 4, "hold": [], "source": "people.jsonl"}
+{"crew": "roofs", "when": "always", "lead": "nest", "members": ["nest"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "pot", "when": "walkers_way=town", "lead": "mary", "members": ["mary", "lettice", "thomasina"], "size": 3, "hold": [], "source": "people.jsonl"}
