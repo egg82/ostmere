@@ -364,3 +364,5 @@ Ellen Swalwell, laundress, Watson's grandmother, with one daughter left at the q
 weights; Rand, under-clerk of weights; Horne and Lambert, copyists. Thompson knew those four. Sent west, to the seam, for
 lead: Newton, porter, with a wife; Liddle, porter, with his mother and three children. Six children, all nine: Rose,
 Clement, Oswald, Philippa, Daniel and Susan. The first names come from a list typed for this draw.
+**L103. Two names for Act V, drawn by cast/draw-r4's rule, seed 20261221 (iv-7's gap 53).** Mary's husband is Bartholomew.
+Lewis's wife is Margery. Every name already in a reset file was left out of the draw.

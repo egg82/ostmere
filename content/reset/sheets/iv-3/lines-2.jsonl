@@ -18,7 +18,7 @@
 {"id": "helen_breakfast.1.2", "in": "helen_breakfast", "seq": 1, "who": "telling", "when": "always", "text": "Everybody's at breakfast. Helen's put out two bowls, side by side, and she's eating from one of them.", "from": "new"}
 {"id": "helen_breakfast.2", "in": "helen_breakfast", "seq": 2, "who": "telling", "when": "ivo_is=town", "text": "Across from her, Ivo's lying along the bench with his chin on the wood, saying \"come on, then\" to a spoon.", "from": "new"}
 {"id": "helen_breakfast.2.2", "in": "helen_breakfast", "seq": 2, "who": "telling", "when": "always", "text": "Across from her, Maud's lying along the bench with her chin on the wood, saying \"come on, then\" to a spoon.", "from": "new"}
-{"id": "helen_breakfast.3", "in": "helen_breakfast", "seq": 3, "who": "helen", "when": "always", "text": "That's what my son David used to say to the fish. Ursula, have you got a dry net?", "from": "new"}
+{"id": "helen_breakfast.3", "in": "helen_breakfast", "seq": 3, "who": "helen", "when": "always", "text": "That's what my husband David used to say to the fish. Ursula, have you got a dry net?", "from": "new"}
 {"id": "helen_breakfast.4", "in": "helen_breakfast", "seq": 4, "who": "ursula", "when": "always", "text": "There's one on the rail. What do you want it for?", "from": "new"}
 {"id": "helen_breakfast.5", "in": "helen_breakfast", "seq": 5, "who": "helen", "when": "always", "text": "I'm down at the warm stream every morning now, and I could do with more hands. I thought I'd ask for the children.", "from": "new"}
 {"id": "helen_breakfast.6", "in": "helen_breakfast", "seq": 6, "who": "toby", "when": "always", "text": "How far in would we have to go?", "from": "new"}
