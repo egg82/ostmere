@@ -71,7 +71,7 @@ course_of=hand (E-c) | fin_sorrel whole; fin_names opens on fin_town3 instead
 
 EVERY QUESTION THE EIGHT READ: sheet's id | asked in | a yes | a spoken no | left
 Never asked is unset, and every clause that reads one is false on it.
-o_vigil | i-4 | sit, lucy | none | left
+o_vigil | i-4 | sit | lucy | left
 o_kitchen | i-7 | smokehouse, stewpot, renderer | none | never left
 o_hill | i-7 | frog, loaf | none | left
 o_walked | ii-1 | burn, smoke, render | walk | left
@@ -79,7 +79,7 @@ o_book | ii-1 | give | no | never left
 o_hold | ii-2 | hold, run | none | never left
 o_ring | ii-3 | kneel | outside | left
 o_names | ii-3 | yes | no | left
-o_burners | ii-4 | tally | town, decline | left
+o_burners | ii-4 | tally, town | decline | left
 o_first_run | ii-4 | me, send | none | left
 o_bend | ii-6 | cut, lamp | none | left
 o_way | ii-7 | alone, party, line | none | never left
@@ -103,6 +103,8 @@ o_pages | v-4 | read | seal | left
 o_way_in_hearth | v-5 | open | closed | left
 o_sorrel_again | v-6 | told, thank | none | left
 o_first_job | v-6 | roofs, beds, ridge | none | left
+The path names these for the eight too, and they're read by how things stand: o_cutter (road_way), o_search (axe_found), o_lead (road_lead), o_site (site), o_fetch (post_shut), o_lit (lit_way), o_pile (pile_way), o_anchor (anchor_at), o_teller, o_teller_2 and o_his_place (dawn_by), o_bring (brought), o_lost (lost_way), o_orders (lost_*), o_light_price (light_price), o_lay (laid_*).
+Never read, since how things stand says the same: o_short_bar (rim_half), o_record (copies of the page), o_hugh, o_order.
 
 NAMES: THE PATH'S | THE SHEETS'
 O-first-run | o_first_run, run_went; oliver_cant: Walter and Joan went
