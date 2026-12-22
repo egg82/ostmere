@@ -338,7 +338,7 @@
 {"id": "B46.7.v13", "in": "B46", "seq": 7, "who": "denis", "when": "two_go & sent:push_2=denis", "text": "It was red, and it was low down, and it didn't go out.", "from": "new"}
 {"id": "B46.7.v12", "in": "B46", "seq": 7, "who": "oliver", "when": "two_go & sent:push_2=oliver", "text": "It was red, and it was low down, and it didn't go out.", "from": "new"}
 {"id": "B46.7.v11", "in": "B46", "seq": 7, "who": "oliver", "when": "sent:push_2=oliver", "text": "I'd got my head down on the slope, and I trod on somebody's heel. The whole bottom of the sky was red.", "from": "new"}
-{"id": "B46.7.v10", "in": "B46", "seq": 7, "who": "john", "when": "sent:push_2=john", "text": "I was looking for the way down, and the whole bottom of the sky was red.", "from": "new"}
+{"id": "B46.7.v10", "in": "B46", "seq": 7, "who": "john", "when": "sent:push_2=john", "text": "I was looking for the way down, and I could see it. The whole bottom of the sky was red.", "from": "new"}
 {"id": "B46.7.v9", "in": "B46", "seq": 7, "who": "vincent", "when": "sent:push_2=vincent", "text": "I saw it in the lamp glass before I saw it. The whole bottom of the sky was red.", "from": "new"}
 {"id": "B46.7.v8", "in": "B46", "seq": 7, "who": "hugh", "when": "sent:push_2=hugh", "text": "I'd been looking at the rocks. When I looked up, the whole bottom of the sky was red.", "from": "new"}
 {"id": "B46.7.v7", "in": "B46", "seq": 7, "who": "lewis", "when": "sent:push_2=lewis", "text": "It was a dull red, the whole bottom of the sky, and it was the same red all night.", "from": "new"}
@@ -372,9 +372,9 @@
 {"id": "B46.10.v9", "in": "B46", "seq": 10, "who": "vincent", "when": "sent:push_2=vincent", "text": "I thought it might be the glass. I took it off our lamp and wiped it, and it was still there.", "from": "new"}
 {"id": "B46.10.v8", "in": "B46", "seq": 10, "who": "hugh", "when": "sent:push_2=hugh", "text": "Too wide for one. I put my hand up to shade my eyes, and it came out on both sides.", "from": "new"}
 {"id": "B46.10.v7", "in": "B46", "seq": 10, "who": "lewis", "when": "sent:push_2=lewis", "text": "No lamp's that wide. I held my hands out to it. I do that at the forge.", "from": "new"}
-{"id": "B46.10.v6", "in": "B46", "seq": 10, "who": "giles", "when": "sent:push_2=giles", "text": "No. I stood in front and watched it until it got light. It came no nearer.", "from": "new"}
+{"id": "B46.10.v6", "in": "B46", "seq": 10, "who": "giles", "when": "sent:push_2=giles", "text": "No. I stood in front and watched it until it got light.", "from": "new"}
 {"id": "B46.10.v5", "in": "B46", "seq": 10, "who": "sybil", "when": "sent:push_2=sybil", "text": "No. I wet a finger, to feel where the cold was coming from. It wasn't coming from there.", "from": "new"}
-{"id": "B46.10.v4", "in": "B46", "seq": 10, "who": "edith", "when": "sent:push_2=edith", "text": "No. I had my knife half out, and there was nothing there to use it on.", "from": "new"}
+{"id": "B46.10.v4", "in": "B46", "seq": 10, "who": "edith", "when": "sent:push_2=edith", "text": "There was nobody there to hold one. I had my knife half out.", "from": "new"}
 {"id": "B46.10.v3", "in": "B46", "seq": 10, "who": "piers", "when": "sent:push_2=piers", "text": "I don't know of one that wide. I'd only just put the bag down, and I picked it up again.", "from": "new"}
 {"id": "B46.10.v2", "in": "B46", "seq": 10, "who": "marian", "when": "sent:push_2=marian", "text": "It went from one side to the other. I put the lid on my pot and held it shut.", "from": "new"}
 {"id": "B46.10", "in": "B46", "seq": 10, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}

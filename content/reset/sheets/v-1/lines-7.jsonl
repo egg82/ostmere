@@ -50,7 +50,7 @@
 {"id": "denis_reads.3", "in": "denis_reads", "seq": 3, "who": "denis", "when": "always", "text": "It's about sinking wells. I thought I'd start with one where I'd know if it was wrong.", "from": "new"}
 {"id": "denis_reads.4", "in": "denis_reads", "seq": 4, "who": "telling", "when": "always", "text": "He reads slowly, with a finger under the words. People stop talking, one bench at a time.", "from": "new"}
 {"id": "denis_reads.5", "in": "denis_reads", "seq": 5, "who": "denis", "when": "always", "text": "It says to dig until you reach water, and then stand in it and dig as deep again. No. You'd be swinging a pick under water, and I can't hit a post with one in the dry.", "from": "path"}
-{"id": "denis_reads.6", "in": "denis_reads", "seq": 6, "who": "telling", "when": "always", "text": "A page later he comes to a word and stops dead. Across the room, Kate shapes it with her lips. He says it and goes on.", "from": "new"}
+{"id": "denis_reads.6", "in": "denis_reads", "seq": 6, "who": "telling", "when": "always", "text": "A page later he comes to a word and stops dead. Across the tables, Kate shapes it with her lips. He says it and goes on.", "from": "new"}
 {"id": "denis_reads.7.v2", "in": "denis_reads", "seq": 7, "who": "telling", "when": "winifred_is=town", "text": "It happens again further down. By then Winifred's watching Kate.", "from": "new"}
 {"id": "denis_reads.7", "in": "denis_reads", "seq": 7, "who": "telling", "when": "always", "text": "It happens again further down.", "from": "new"}
 {"id": "denis_reads.8", "in": "denis_reads", "seq": 8, "who": "telling", "when": "always", "text": "He reads until it's time for bed. Then he shuts the book.", "from": "new"}
