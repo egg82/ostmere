@@ -5,7 +5,7 @@ offered, what it costs, what is drawn and every word on screen. One folder a str
 JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
 Stretches run by act and number; `the-close` comes after every `v-` stretch, in act five, and `after-the-ending` after it, as an act of its own.
 
-`python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through and lists the lines
+`python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through (fewer where an act says its `visits`) and lists the lines
 none of them met. An act is walked from where the one before it ended, and walked again only when one of them changes.
 `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
 
@@ -13,8 +13,8 @@ none of them met. An act is walked from where the one before it ended, and walke
 
 | File | One record is | Fields |
 |---|---|---|
-| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes` |
-| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `read_later` (stretch ids) |
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits` |
+| `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `source` |
@@ -24,6 +24,8 @@ none of them met. An act is walked from where the one before it ended, and walke
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
+
+`visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB.
 
@@ -53,6 +55,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
 - `"fixed": <condition>` on a state with a `rule` stops the rule: from the moment the condition first holds, the state keeps the value it had then,
   whatever the rule reads later.
+- `"odd": true` is for a state only the real game can set, such as an empty store. For `check`'s random players it is on after about one visit in ten;
+  `play` leaves it at its `start`.
+- `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few.
 - `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
@@ -65,7 +70,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `lands` is `visit` (the next time the player looks in), `light` (the first visit after a night has passed) or
   `card:<id>@<stage>` (that stage was just finished). A build stops at a stage a beat lands on until the beat has been seen.
 - A visit plays every scene its finished cards brought, and up to three that were waiting. A scene that another scene opens
-  waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene and one other (GA12).
+  waits for the next visit, unless it is marked `at_once`. A visit after three days away plays the coming-home scene and one
+  other in all, a finished card's if there is one (GA12). The rest wait, but `at_once` scenes still come on top.
 - A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
   beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
 - `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
@@ -88,7 +94,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
 - All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
-  `when: always`, or `"silent": true` where nothing need be said.
+  `when: always`, or `"silent": true` where nothing need be said. `silent` only means that no version has to hold: a line marked with it
+  that has words still plays when its `when` holds.
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
 - A line with `"tap": true` waits until the player taps the thing it's about, which the scene's `picture` names. `play` doesn't wait: it shows the scene's lines in order.
 - `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
@@ -97,6 +104,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
   Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
+- A journal page keeps the words and numbers it was written with, whatever changes later.
 
 | Slot | Speaks |
 |---|---|
@@ -109,8 +117,9 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
 For `goal` and `built:`, the latest stretch that has any line for the slot speaks and the earlier ones don't. `return` works by
-`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. The same
-goes for a person's records in `people.jsonl`. Of a person's records in one stretch, the first whose `when` holds is the one used. Journal lines from earlier stretches can still play,
+`seq`: 1 is the opener, 2 what was finished, 3 what is waiting, and a later stretch replaces only the ones it writes. A person's
+records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
+If none of them holds, the stretch before's are looked at, and so on. Journal lines from earlier stretches can still play,
 and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
 
 ## Offers
