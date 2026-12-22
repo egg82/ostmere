@@ -109,6 +109,15 @@ def test_a_planted_fault_is_found(name: str) -> None:
     assert any(says in p for p in found), (name, found)
 
 
+def test_a_choice_can_be_cleared() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheets[0]["beats"][0]["sets"].update(o_stay=None)
+    assert check.problems(sheets) == []
+    run = Run(states={"o_stay": "room"})
+    run.put({"o_stay": None})
+    assert conditions.parse("!o_stay").holds(run)
+
+
 def test_a_line_that_can_never_play_is_reported() -> None:
     sheet = copy.deepcopy(SHEETS[0])
     line(sheet, "chatter.3").update(when="o_stay=no & o_stay=room")

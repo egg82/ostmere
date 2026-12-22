@@ -53,7 +53,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
 - `"fixed": <condition>` on a state with a `rule` stops the rule: from the moment the condition first holds, the state keeps the value it had then,
   whatever the rule reads later.
-- `sets` gives a state a value, and `"+1"` adds to a count.
+- `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,
   journal or screen line plays, and the coming-home scene says only `seq` 3. They play later, if they still hold.
   No scene of an earlier stretch plays either. (`play` doesn't enforce this.)
