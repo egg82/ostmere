@@ -161,3 +161,5 @@
 {"id": "journal_v3_9355.z", "in": "journal", "seq": 9355, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "screen.v3.crew_walls", "in": "screen", "seq": 9350, "who": "telling", "when": "crew_walled", "text": "The stone crew has put up what was left of the lamp-house's walls. They didn't wait to be asked.", "from": "new"}
 {"id": "screen.v3.crew_walls.z", "in": "screen", "seq": 9350, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "screen.v3.crew_lit", "in": "screen", "seq": 9351, "who": "telling", "when": "crew_lit", "text": "The setters have stood plain lamps in for the ones that were still out on the road. It took them a day, and plain lamps burn more oil.", "from": "new"}
+{"id": "screen.v3.crew_lit.z", "in": "screen", "seq": 9351, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
