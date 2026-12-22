@@ -10,7 +10,7 @@
 {"id": "record_asked.3", "in": "record_asked", "seq": 3, "who": "kate", "when": "always", "text": "The rest of the record is about one person, and nobody's told them what it says. Would you want to hear yours read out at supper, in front of everybody? So, not yet.", "from": "path"}
 {"id": "record_asked.4", "in": "record_asked", "seq": 4, "who": "telling", "when": "always", "text": "It goes quiet. One after another, people turn round and look at you.", "from": "new"}
 {"id": "record_asked.5.v5", "in": "record_asked", "seq": 5, "who": "constance", "when": "asks_kate=constance", "text": "Then I'll wait. I've asked, and everybody heard me ask.", "from": "new"}
-{"id": "record_asked.5.v4", "in": "record_asked", "seq": 5, "who": "hugh", "when": "asks_kate=hugh", "text": "Sorry. I shouldn't have asked it in front of everyone.", "from": "new"}
+{"id": "record_asked.5.v4", "in": "record_asked", "seq": 5, "who": "hugh", "when": "asks_kate=hugh", "text": "I shouldn't have asked it in front of everyone.", "from": "new"}
 {"id": "record_asked.5.v3", "in": "record_asked", "seq": 5, "who": "isabella", "when": "asks_kate=isabella", "text": "Then we'll wait until they choose to tell us.", "from": "new"}
 {"id": "record_asked.5.v2", "in": "record_asked", "seq": 5, "who": "anne", "when": "asks_kate=anne & !at_watch & anne_is=town & frost_down!=anne", "text": "All right. I won't ask again.", "from": "new"}
 {"id": "record_asked.5", "in": "record_asked", "seq": 5, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
