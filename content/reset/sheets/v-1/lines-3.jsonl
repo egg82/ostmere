@@ -118,6 +118,7 @@
 {"id": "goal_v1_late", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:empty_ring & road_late", "text": "See to what's waiting for you at home. The town will go out to the ring when you have.", "from": "new"}
 {"id": "goal_v1_ring", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:empty_ring", "text": "Go out to the ring with everybody else at dusk.", "from": "new"}
 {"id": "goal_v1_names", "in": "goal", "seq": 1, "who": "telling", "when": "seen:names_up & !stage:push_1>=1", "text": "Send people past the last cairn, or let the names on the board go.", "from": "new"}
+{"id": "goal_v1_board_roof", "in": "goal", "seq": 1, "who": "telling", "when": "!stage:push_1>=1 & hall_down", "text": "Send people past the last cairn. The board for it is under the rack roof.", "from": "new"}
 {"id": "goal_v1_board", "in": "goal", "seq": 1, "who": "telling", "when": "!stage:push_1>=1", "text": "Send people past the last cairn. The board for it is by the hall door.", "from": "new"}
 {"id": "goal_v1_out", "in": "goal", "seq": 1, "who": "telling", "when": "stage:push_1>=1 & !seen:push_home", "text": "Wait for the walkers to come home. The lamp board shows how far they've got.", "from": "new"}
 {"id": "goal_v1_thaw", "in": "goal", "seq": 1, "who": "telling", "when": "seen:push_home & !seen:thaw", "text": "Get the walkers' packs thawed and see what's in them.", "from": "new"}
@@ -154,6 +155,7 @@
 {"id": "return_v1_ring", "in": "return", "seq": 3, "who": "telling", "when": "!seen:empty_ring", "text": "The ring's been swept, and people are waiting for you before they go out to it.", "from": "new"}
 {"id": "return_v1_names", "in": "return", "seq": 3, "who": "telling", "when": "seen:names_up & !stage:push_1>=1", "text": "There are names in pencil on the board. They'll go past the last cairn if you don't send anybody else.", "from": "new"}
 {"id": "return_v1_going", "in": "return", "seq": 3, "who": "telling", "when": "!at_watch & stage:push_1>=1 & !seen:push_goes", "text": "The packs for the walk past the last cairn are by the north gate.", "from": "new"}
+{"id": "return_v1_board_roof", "in": "return", "seq": 3, "who": "telling", "when": "!stage:push_1>=1 & hall_down", "text": "Nobody's been sent past the last cairn yet. The board's under the rack roof.", "from": "new"}
 {"id": "return_v1_board", "in": "return", "seq": 3, "who": "telling", "when": "!stage:push_1>=1", "text": "Nobody's been sent past the last cairn yet. The board's by the hall door.", "from": "new"}
 {"id": "return_v1_out", "in": "return", "seq": 3, "who": "telling", "when": "seen:push_goes & !seen:push_home", "text": "The walkers are still out past the last cairn. The lamp board shows how far they've got.", "from": "new"}
 {"id": "return_v1_thaw", "in": "return", "seq": 3, "who": "telling", "when": "seen:push_home & !seen:thaw", "text": "The walkers are home, and their packs are still frozen shut.", "from": "new"}
