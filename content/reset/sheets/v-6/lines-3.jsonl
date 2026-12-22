@@ -186,13 +186,13 @@
 {"id": "goal.v6.door", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=door", "text": "The light is one lamp short of the lamp-house, and the Unpaid is in its way. Say whether it goes on.", "from": "new"}
 {"id": "goal.v6.north", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=north", "text": "The light is on the north road. See how far it gets.", "from": "new"}
 {"id": "goal.v6.hold", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold", "text": "The Hearth is burning at half, and nobody's holding it. Go to the stone.", "from": "new"}
-{"id": "goal.v6.held", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=held", "text": "TODO goal.v6.held", "from": "new"}
-{"id": "goal.v6.evening", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=evening", "text": "TODO goal.v6.evening", "from": "new"}
-{"id": "goal.v6.second", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=second", "text": "TODO goal.v6.second", "from": "new"}
-{"id": "goal.v6.table", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=table", "text": "TODO goal.v6.table", "from": "new"}
-{"id": "goal.v6.third", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=third", "text": "TODO goal.v6.third", "from": "new"}
-{"id": "goal.v6.job", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=job", "text": "TODO goal.v6.job", "from": "new"}
-{"id": "goal.v6", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "TODO goal.v6", "from": "new"}
+{"id": "goal.v6.held", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=held", "text": "The Hearth is held, and the ash has stopped falling. See what the valley looks like in the morning.", "from": "new"}
+{"id": "goal.v6.evening", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=evening", "text": "Everybody will be in for supper. Go and eat with them.", "from": "new"}
+{"id": "goal.v6.second", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=second", "text": "Be at the gate, in case anybody's coming home.", "from": "new"}
+{"id": "goal.v6.table", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=table", "text": "The households are giving Kate the names of their dead. Be there while they do.", "from": "new"}
+{"id": "goal.v6.third", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=third", "text": "Everybody who can walk is home. See what the town needs next.", "from": "new"}
+{"id": "goal.v6.job", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=job", "text": "Lucy wants to know which job the whole town does first.", "from": "new"}
+{"id": "goal.v6", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "There's a lot of work to do. See what the town needs next.", "from": "new"}
 {"id": "return.v6.dusk", "in": "return", "seq": 3, "who": "telling", "when": "night_step=dusk", "text": "It's dusk, and the Hearth is waiting to be lit.", "from": "new"}
 {"id": "return.v6.orders", "in": "return", "seq": 3, "who": "telling", "when": "night_step=orders", "text": "The Hearth is lit. Anne's at the lamp board, waiting for you to say if the orders change.", "from": "new"}
 {"id": "return.v6.roads", "in": "return", "seq": 3, "who": "telling", "when": "night_step=roads", "text": "The Hearth is lit, and the light's at the gate. The old roads are next.", "from": "new"}
@@ -201,10 +201,10 @@
 {"id": "return.v6.door", "in": "return", "seq": 3, "who": "telling", "when": "night_step=door", "text": "The light is one lamp short of the lamp-house, and Joan has her hand up. They're waiting for you to say.", "from": "new"}
 {"id": "return.v6.north", "in": "return", "seq": 3, "who": "telling", "when": "night_step=north", "text": "Anne's at the lamp board, with her hand on the pegs for the north road.", "from": "new"}
 {"id": "return.v6.hold", "in": "return", "seq": 3, "who": "telling", "when": "night_step=hold", "text": "The Hearth is burning at half. Nobody's holding it, and everybody's waiting.", "from": "new"}
-{"id": "return.v6.held", "in": "return", "seq": 3, "who": "telling", "when": "after_step=held", "text": "TODO return.v6.held", "from": "new"}
-{"id": "return.v6.evening", "in": "return", "seq": 3, "who": "telling", "when": "after_step=evening", "text": "TODO return.v6.evening", "from": "new"}
-{"id": "return.v6.second", "in": "return", "seq": 3, "who": "telling", "when": "after_step=second", "text": "TODO return.v6.second", "from": "new"}
-{"id": "return.v6.table", "in": "return", "seq": 3, "who": "telling", "when": "after_step=table", "text": "TODO return.v6.table", "from": "new"}
-{"id": "return.v6.third", "in": "return", "seq": 3, "who": "telling", "when": "after_step=third", "text": "TODO return.v6.third", "from": "new"}
-{"id": "return.v6.job", "in": "return", "seq": 3, "who": "telling", "when": "after_step=job", "text": "TODO return.v6.job", "from": "new"}
-{"id": "return.v6", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "TODO return.v6", "from": "new"}
+{"id": "return.v6.held", "in": "return", "seq": 3, "who": "telling", "when": "after_step=held", "text": "It's early, and people have come out into the yard to see the roofs.", "from": "new"}
+{"id": "return.v6.evening", "in": "return", "seq": 3, "who": "telling", "when": "after_step=evening", "text": "It's getting dark, and supper's nearly ready.", "from": "new"}
+{"id": "return.v6.second", "in": "return", "seq": 3, "who": "telling", "when": "after_step=second", "text": "The gate's open, and somebody's been posted there to watch the road.", "from": "new"}
+{"id": "return.v6.table", "in": "return", "seq": 3, "who": "telling", "when": "after_step=table", "text": "The queue is waiting at Kate's table.", "from": "new"}
+{"id": "return.v6.third", "in": "return", "seq": 3, "who": "telling", "when": "after_step=third", "text": "Everybody who can walk is home, and there's work waiting.", "from": "new"}
+{"id": "return.v6.job", "in": "return", "seq": 3, "who": "telling", "when": "after_step=job", "text": "Lucy has her list out, and she's waiting for you to say which job comes first.", "from": "new"}
+{"id": "return.v6", "in": "return", "seq": 3, "who": "telling", "when": "always", "text": "There's a lot of work waiting.", "from": "new"}
