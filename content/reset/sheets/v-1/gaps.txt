@@ -195,6 +195,8 @@ GAPS, second half
    Ruled (design session 42): yes.
 31. A player who lives at the watch before the second push is never at the board. Proposed: push_cart fetches them home two days looked in on after the first coat, as thaw_cart did.
    Ruled (design session 43): yes.
+32. Each cart brings the player home once, and o_beds lets them go back over and stay. Every home scene waits then, and nothing says so: 18 of 400 random players ended there.
+   Ruled (design session 43): no new cart. The goals have an at_watch version that says what waits at home and that they can come home.
 FORMAT: a party can't say that two people won't go together. Marian's terms bar the player by the answer instead. The smallest change: `leaves_out` read again for each person as the others are picked.
    Ruled (design session 42): no change. One pair in one stretch isn't worth a word in the format.
 FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs` holds the last stage instead.
