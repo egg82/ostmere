@@ -1,0 +1,6 @@
+{"crew": "racks", "when": "always", "lead": null, "members": ["lettice"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "wood", "when": "always", "lead": null, "members": ["richard", "marian", "nicholas", "humphrey"], "size": 3, "hold": [], "source": "people.jsonl"}
+{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin", "lewis"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "roofs", "when": "always", "lead": "nest", "members": ["nest", "prudence"], "size": 3, "hold": [], "source": "people.jsonl"}
+{"crew": "carters", "when": "always", "lead": null, "members": ["oliver", "denis", "richard", "nest", "ralph", "hugh", "baldwin", "prudence"], "size": 7, "hold": [], "source": "people.jsonl"}
+{"crew": "dune", "when": "dune_order=shovels", "lead": null, "members": [], "size": 2, "hold": [], "source": "people.jsonl"}

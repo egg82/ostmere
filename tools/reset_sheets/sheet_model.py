@@ -13,7 +13,7 @@ from sheet_memo import CLOCK, Listed, Memo, Name, Told, names
 
 Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
-FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates")
+FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates", "crews")
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 TALK = ("chatter", "nag", "journal", "screen")
 """The slots of the daily talk that a later stretch can close."""

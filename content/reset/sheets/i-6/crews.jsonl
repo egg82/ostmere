@@ -1,0 +1,1 @@
+{"crew": "road", "when": "always", "lead": "robert", "members": ["robert", "anne", {"person": "alice", "when": "choir_work=road"}, {"person": "elizabeth", "when": "choir_work=road"}, {"person": "joan", "when": "choir_work=road"}], "size": 2, "hold": [], "source": "people.jsonl"}

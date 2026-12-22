@@ -1,0 +1,3 @@
+{"crew": "field", "when": "choir_work=field & season!=still", "lead": null, "members": ["alice", "elizabeth", "joan"], "size": 3, "hold": [], "source": "people.jsonl"}
+{"crew": "road", "when": "choir_work=road & season!=still", "lead": null, "members": ["alice", "elizabeth", "joan"], "size": 3, "hold": [], "source": "people.jsonl"}
+{"crew": "pot", "when": "always", "lead": "mary", "members": ["mary", "thomasina"], "size": 2, "hold": [], "source": "people.jsonl"}

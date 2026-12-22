@@ -1,0 +1,6 @@
+{"crew": "causeway", "when": "relay_way=sybil", "lead": "sybil", "members": ["sybil"], "size": 1, "hold": ["sybil"], "source": "r_relay_hand"}
+{"crew": "causeway", "when": "always", "lead": "richard", "members": ["richard"], "size": 1, "hold": ["richard"], "source": "r_relay_hand"}
+{"crew": "road", "when": "always", "lead": "anne", "members": ["anne"], "size": 2, "hold": [], "source": "maths act 5"}
+{"crew": "carters", "when": "always", "lead": null, "members": ["nicholas", "ulric"], "size": 4, "hold": [], "source": "maths act 4"}
+{"crew": "carriers", "when": "always", "lead": null, "members": [], "size": 2, "hold": [], "source": "whoever went on iii-8/trade_run last"}
+{"crew": "party", "when": "always", "lead": null, "members": [], "size": null, "hold": [], "source": "whoever is on the walk"}

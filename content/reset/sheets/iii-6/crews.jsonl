@@ -1,0 +1,2 @@
+{"crew": "stream", "when": "always", "lead": "ursula", "members": ["ursula", "helen"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "scribes", "when": "always", "lead": "kate", "members": ["kate", "prudence", "piers"], "size": 3, "hold": ["kate"], "source": "people.jsonl"}

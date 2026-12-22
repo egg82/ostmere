@@ -21,6 +21,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite` |
+| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
@@ -28,6 +29,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `when` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
+| `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
@@ -201,6 +203,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   one of `stamp`, `water`, `lens`, `row` and `stacks`.
 - A job has `who` as `{"slots": 4, "least": 2, "from": [...], "if_empty": [...]}`. `least` is left out when one person is enough.
   `hours_out` is how long somebody is gone, the walk included, and `work_hh` is only the work. Where a card's text gives days, the text wins.
+  Only a party's card, or one that names a walker, has it: a crew's card is a line in the mix, however far off the work is. It is the base, and the live rates on that time add to it.
+  Where the text gives no time, it is the way there and back and `work_hh` shared by those sent, rounded up to 12 hours. A night away is 24 and home by dark is 12, and nobody is gone for less than the nights the card shows.
   `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   Nobody who is laid up, standing guard or told to stay off the walks goes on any walk, whichever sheet the card is in: a card's own `leaves_out` adds to that.
@@ -241,6 +245,23 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
 
+## Crews and the season's bill
+
+- `crews.jsonl` is read as `people.jsonl` is: the latest stretch's records first, and the first whose `when` holds. A stretch writes a crew only when it changes.
+- `members` are person ids, or `{"person", "when"}`. One counts only while in town, on their feet and on no job. Places `size` has left over are filled from people in no crew, in
+  `people.jsonl` order. A state's name as `size` means that many; `null` means as many as go. `party`, `carriers` and `water_office_clerks` are never filled.
+- The player can move anybody except those in `hold`. A person in two crews is where the player last put them, else in the latest stretch's, then the first in file order.
+- A person's day is 24 hand-hours. A crew's standing card is a line in the mix, and a build that names the crew takes its hours until its own are spent. When claims pass the
+  hands there are, the last in the mix goes short first. An empty crew's standing card stops, and a build that waits on it is worked by anybody free.
+- `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
+- The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that, for weeks the player visited. It runs in `order`, which the player can change. A line is paid
+  whole or not at all, one that can't be paid is passed over for the next, and nobody owes. A price in hand-hours is a line in the mix until it is worked off.
+- `price` names the rates, card or question the amount is read from; a question's is the cost of the answer that stands. A rate named there is charged by the bill and by nothing else. `joins` and `leaves` are conditions.
+- `sets` is what paying sets. `unpaid` lasts until the line is paid: `sets`, `off` (rates and cards that stop counting), `on` (rates that start) or `holds` (states that hold whatever
+  their rule says). `null` means nothing is lost. `back` is `pay` (the next payment, or paid from the list on any day), `answer` (asked again), the cards and rates that build it again, or `null`.
+- The first Still's bill is taken once, on the first visit after `seen:lift_night`; until then guards stand unpaid and wolf-wards are down. An open `wall_stakes` takes its hair before any ward does.
+- A line's name in `ui-words.jsonl` has its `id` and the kind `bill`.
+
 ## Rules for writers
 
 - Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`
@@ -271,9 +292,10 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `follows` means with whatever the words name, `work` means at the running card's spot, and `none` means nobody is drawn. A row fills in the order of
   `people.jsonl`, whoever is in the scene first, and when a picture's places are gone the rest aren't drawn. With no `day` or `night`, somebody isn't there.
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
-  isn't the whole town. `for` is what `"per": "each"` counts. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
+  isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds.
+- `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there.
 - `with` on a crew or a party is who goes along and takes no place.
 - `seq` may be a decimal, to put a line between two others.
