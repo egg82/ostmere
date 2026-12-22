@@ -11,7 +11,7 @@ import sheet_walk as walk
 from sheet_model import Run, Sheet
 from sheet_play import Table
 
-from tests.tools.test_reset_sheets import JOB, SHEETS, only_scenes, play, scene, without, words
+from tests.tools.reset.test_reset_sheets import JOB, SHEETS, only_scenes, play, scene, without, words
 
 
 def test_a_regular_reaches_the_end_or_is_told_where_they_stick() -> None:
