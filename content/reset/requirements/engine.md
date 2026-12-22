@@ -43,16 +43,16 @@ screen are true, and the game opens quickly after time away.
 
 ## 4. Coming home
 
-- **EN24. A visit after three days or more away opens with the coming-home scene and plays one other.** It comes before anything else, what was left included. Serves: F "Beats", GA12, v-6 gap 53 (ruled). Carried by: Chronicle and unwrap. Checked by: scenario at two days and three.
+- **EN24. A visit after three days or more away opens with the coming-home scene, and plays one other if the visit before it wasn't such a return too (`just_back`).** Otherwise it plays as many as any visit. The coming-home scene comes before anything else, what was left included. Serves: F "Beats", GA12, v-6 gap 53 (ruled). Carried by: Chronicle and unwrap. Checked by: scenario at two days and three, and somebody who looks in every three days and every seven, from the start to the end.
 - **EN25. The opener, what was finished and what is waiting each come from the latest stretch that wrote that part, and `away` picks the version.** `away` holds for that visit only. Serves: F "Conditions", "Lines", the `return` lines. Carried by: Chronicle and unwrap. Checked by: scenario at 3, 14 and 60 days in one stretch an act.
 - **EN26. The same version never opens two such visits running.** Serves: W "Rules every act keeps (Phase 2)", `return.1` and its `sets`. Carried by: Chronicle and unwrap. Checked by: scenario, two equal absences.
 
 ## 5. Questions
 
 - **EN27. A question stays on screen while its `when` holds, and another question opening never takes it off.** If the `when` stops, it goes unanswered and its day for `left` starts again. Serves: F "Offers". Carried by: Offers and quests. Checked by: scenario, a `when` that reads `open:`.
-- **EN28. A question is left when its card was seen, a day has passed, and the player goes past it again.** A `soon` one is left at the next visit, and one with no `left` never is. Being away never leaves an ordinary question. Serves: F "Offers", GA2. Carried by: Offers and quests. Checked by: scenario for each, with and without ten days away.
+- **EN28. A question is left when its card was seen, a day has passed, and the player goes past it again.** A `soon` one is left at the next visit, and one with no `left` never is. The visit somebody is `just_back` on never leaves an ordinary question. Serves: F "Offers", GA2. Carried by: Offers and quests. Checked by: scenario for each, with and without ten days away.
 - **EN29. The save keeps yes, no and left apart.** Serves: GA6, GB8, `plays_no`. Carried by: Offers and quests. Checked by: static, every outcome has a reaction.
-- **EN30. An answer can be changed to what `change` lists until its `until` holds, at the change's own cost.** What was spent stays spent. Serves: F "Offers", GB12. Carried by: Offers and quests. Checked by: scenario, change and change back.
+- **EN30. An answer can be changed to what `change` lists for as long as its `until` holds, at the change's own cost.** What was spent stays spent. Serves: F "Offers", GB12. Carried by: Offers and quests. Checked by: scenario, change and change back.
 - **EN31. A question with `again` is asked once more, and leaving the second asking changes nothing.** Serves: F "Offers", `o_guard_food`, `o_tell`. Carried by: Offers and quests. Checked by: scenario, asked again and left.
 - **EN32. An answer that can't be picked is grey with its line, or absent where no `grey` line holds.** The game greys one the player can't pay for and says what is short. Serves: F "Offers". Carried by: Offers and quests. Checked by: scenario, a cost one over the store.
 - **EN33. A cost is taken once, when the answer is given, by the first case that holds, and an answer can give things.** Serves: F "Offers", `o_sun`, `o_bag`. Carried by: Offers and quests. Checked by: static, every list of costs ends in `always`.
@@ -134,7 +134,7 @@ screen are true, and the game opens quickly after time away.
 - It tells an outcome before its scene (EN22), and tells what was left before the coming-home scene (EN24).
 - It leaves every setting at its start (EN39), and doesn't wait for a `tap`, which is the screen's requirement.
 
-`odd` and `nightly` on a state aren't described in `format.md`. The format also allows outcomes on an unlimited card, which no sheet uses.
+The format also allows outcomes on an unlimited card, which no sheet uses.
 
 ## 13. What the sheets left open, and the ruling
 

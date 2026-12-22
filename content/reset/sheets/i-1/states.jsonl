@@ -7,7 +7,7 @@
 {"id": "bank_way", "kind": "choice", "values": ["hers", "his"], "about": "Whose way is picked now."}
 {"id": "short_night", "kind": "flag", "nightly": {"when": "bank_way=his & seen:B5", "stones": 12}, "about": "Last night there were fewer than 12 stones at home or in the heap, so the hearth was banked Lucy's way."}
 {"id": "bank_now", "kind": "choice", "values": ["hers", "his"], "rule": [{"when": "bank_way=his & !short_night", "value": "his"}, {"when": "bank_way=his | bank_way=hers", "value": "hers"}], "about": "How the hearth was really banked last night."}
-{"id": "heap", "kind": "count", "start": 264, "about": "Stones left in the near stone heap. It falls when a hand picks them up, for a build or for the 12 a night. Nothing puts them back."}
+{"id": "heap", "kind": "count", "odd": true, "start": 264, "about": "Stones left in the near stone heap. It falls when a hand picks them up, for a build or for the 12 a night. Nothing puts them back."}
 {"id": "told_by", "kind": "choice", "values": ["lucy", "martin"], "about": "Who told the last coming-home scene, so the next one is somebody else's."}
 {"id": "no_meal", "kind": "flag", "odd": true, "about": "The pot has run dry (GA10). Crews leave their jobs to dig until everyone has a thin bowl."}
 {"id": "walkers_in", "kind": "flag", "about": "The four walkers have come in. II-3's walk_in sets it; from then on II-3's pot_two is the scene for an empty pot.", "read_later": ["ii-3"]}

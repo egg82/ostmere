@@ -95,7 +95,6 @@
 {"id": "journal.v5.9762.n", "in": "journal", "seq": 9762, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v5.9763", "in": "journal", "seq": 9763, "who": "journal", "when": "season_stands & !dusk_named & visited:still_in>=5", "text": "There's been fog every morning this week. I've mended my gloves. I walked all the way round the wall, and I could hear people talking on the other side of it.", "from": "new"}
 {"id": "journal.v5.9763.n", "in": "journal", "seq": 9763, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "built:roll_begin.1", "in": "built:roll_begin", "seq": 1, "who": "telling", "when": "always", "text": "Kate has been to every door while you were gone, and the town has a written list of its dead.", "from": "new"}
 {"id": "built:roll_pages.1", "in": "built:roll_pages", "seq": 1, "who": "telling", "when": "always", "text": "Kate has written the roll's first pages.", "from": "new"}
 {"id": "built:fetch_paper.1", "in": "built:fetch_paper", "seq": 1, "who": "telling", "when": "always", "text": "The binding page is home from the city.", "from": "new"}
 {"id": "built:seal_cut.1", "in": "built:seal_cut", "seq": 1, "who": "telling", "when": "always", "text": "The seal has been cut.", "from": "new"}

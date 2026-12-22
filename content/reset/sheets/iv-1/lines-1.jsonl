@@ -1,4 +1,3 @@
-{"id": "board_up.2", "in": "board_up", "seq": 2, "who": "telling", "when": "gallery_can", "text": "", "from": "new", "silent": true, "sets": {"gallery_said": true}}
 {"id": "thin_table.2", "in": "thin_table", "seq": 2, "who": "telling", "when": "table_way=broken & ulric_is=town", "text": "", "from": "new", "silent": true, "sets": {"table_said": true}}
 {"id": "thin_table.4", "in": "thin_table", "seq": 4, "who": "telling", "when": "clerk_is=home", "text": "", "from": "new", "silent": true, "sets": {"bowl_said": true}}
 {"id": "up_again.2", "in": "up_again", "seq": 2, "who": "telling", "when": "lewis_is=hurt & (walk_hurt=lewis | stung_first=lewis)", "text": "", "from": "new", "silent": true, "sets": {"lewis_is": "town"}}

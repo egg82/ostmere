@@ -85,6 +85,16 @@ def walk(sheets: list[Sheet], seed: int, run: Run | None = None, act: list[Sheet
     return run
 
 
+def one_visit(table: Table, rng: random.Random, lazy: float, order: list[str], away: int) -> None:
+    """One visit by somebody who does every job, for the players of `sheet_regulars`."""
+    table.fresh()
+    _answer(table, rng, lazy)
+    _send(table, rng, lazy)
+    _set(table, rng)
+    table.visit(order, away)
+    _odd(table, rng)
+
+
 def _answer(table: Table, rng: random.Random, lazy: float) -> None:
     for offer in list(table.every("offers")):
         change, open_now = change_of(offer), offer["id"] in table.run.asked
@@ -119,7 +129,11 @@ def _set(table: Table, moves: random.Random) -> None:
 def _odd(table: Table, rng: random.Random) -> None:
     """States the reader's plain numbers never reach (a bare pot) come up now and then."""
     for state in table.book.states("odd"):
-        table.run.states[state["id"]] = rng.random() < 0.1
+        now = rng.random() < 0.1
+        if state["kind"] == "flag":
+            table.run.states[state["id"]] = now
+        elif state["kind"] == "choice":
+            table.run.states[state["id"]] = rng.choice(state["values"]) if now else None
 
 
 def _one(upto: list[Sheet], size: int, starts: list[Record], n: int) -> Run:
