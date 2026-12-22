@@ -171,7 +171,7 @@ A player with no working at all has the last home row and the plain one: a night
 
 RATES. An older rate that stops being true here: for the one day after B47, iv-7's r_carry_share, r_beacon_share and the oil rates, and every r_need_* and fed_* of Acts III and IV: r_draw_source stands over them. r_oil_short goes on.
 
-THE END CAN'T STALL. The last stone waits for found_is. The finding waits for herd_close, never for a footing, an evening, Oliver or an answer. A player who has the stone crew at other work has goal.v2, which says that the season stands until the footings are in, and nag.v2.footings after a week. Seven days looked in on after the finding, the crew has laid what was missing by itself (crew_laid; r_crew_footings, four days of the crew), and the sign comes. Read stones_in, never done:footings.
+THE END CAN'T STALL. The last stone waits for found_is. The finding waits for herd_close, never for a footing, an evening, Oliver or an answer. A player who has the stone crew at other work has goal.v2, which says that the season stands until the footings are in, and nag.v2.footings, two days looked in on after the finding. Four days looked in on after it, the crew has laid what was missing by itself (crew_laid; r_crew_footings, four days of the crew), and the sign comes. Read stones_in, never done:footings.
 
 THE LOST SETTER'S VISIT, as played (saves/; first number the finding, second B47)
 player | finding | B47
@@ -184,7 +184,7 @@ twenty days away between the finding and the stone, or before B47 | 10 | 14
 the day-pole asked late (no food until the herd) | 8, two visits after the idle day | 12
 the player changes their mind before noon | 8 | 12
 nobody able to walk | 8 | 12
-no footing ever laid by the player | 10 (8 left) | 26 (24 left), the crew's week
+no footing ever laid by the player | 10 (8 left) | 20 (18 left), the crew's four days
 All eight of V-1's evenings was not played: no save has more than four.
 It comes earlier for the player with more left over, because days are counted from the herd, and V-1's evenings don't push the herd back.
 

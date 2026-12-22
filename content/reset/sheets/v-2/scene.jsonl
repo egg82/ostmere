@@ -1,0 +1,9 @@
+{"id": "wed_cask", "at": "the nets by the racks", "when": "wed=married", "until": "seen:B47", "day": "a small cask with its lid on", "night": "the same", "art": "missing: a cask with a lid"}
+{"id": "sent_casks", "at": "the nets by the racks", "when": "wed=stopped", "until": "seen:B47", "day": "two small casks with no nets on", "night": "the same", "art": "missing: a cask without a lid"}
+{"id": "gate_slide", "at": "the track below the gate", "when": "seen:slide", "until": "slide_way=grit | seen:B47", "day": "a strip of ice as long as the hall", "night": "the same, with the gate lamp on it", "art": "missing: a long strip of polished ice"}
+{"id": "racks_slide", "at": "behind the racks", "when": "slide_way=grit & !seen:ditch", "until": "seen:B47", "day": "a shorter strip of ice", "night": "the same", "art": "as gate_slide, half as long"}
+{"id": "ditch_cart", "at": "the ditch below the gate", "when": "seen:ditch", "until": "days:ditch>=1", "day": "a cart on its side", "night": "the same", "art": "as the town's cart, on its side"}
+{"id": "footing_1", "at": "the lamp-house's site, by site_is", "when": "stones_in>=1", "day": "a squared stone set flat in the ground, one corner of a house", "night": "the same", "art": "missing: a footing stone"}
+{"id": "footing_2", "at": "the lamp-house's site, by site_is", "when": "stones_in>=2", "day": "a squared stone set flat in the ground, one corner of a house", "night": "the same", "art": "missing: a footing stone"}
+{"id": "footing_3", "at": "the lamp-house's site, by site_is", "when": "stones_in>=3", "day": "a squared stone set flat in the ground, one corner of a house", "night": "the same", "art": "missing: a footing stone"}
+{"id": "footing_4", "at": "the lamp-house's site, by site_is", "when": "stones_in>=4", "day": "a squared stone set flat in the ground, one corner of a house", "night": "the same", "art": "missing: a footing stone"}

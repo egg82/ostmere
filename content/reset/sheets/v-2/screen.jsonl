@@ -1,0 +1,2 @@
+{"id": "snd_slide", "when": "seen:slide & !slide_way=grit", "sound": "children on ice, a long way off, at dusk", "why": "the slide can be heard from the hall"}
+{"id": "snd_idle", "when": "seen:idle_day & !days:idle_day>=1", "sound": "the yard with no hammer and no saw in it", "why": "the day when nothing happens"}
