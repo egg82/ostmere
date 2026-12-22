@@ -218,5 +218,10 @@ From the scenes at home (seed_bed to nobody)
    Ruled (design session 43): yes.
 38. nobody, with watch_by=denis and Oliver off his feet (frost_3_down=oliver): Constance is the only one push_2 lets go, and it takes two. The scene still has Oliver get up. Proposed: Oliver goes anyway, and push_2's leaves_out lets him with seen:nobody. Not changed.
    Ruled (design session 43): yes. A2c makes the change to push_2's leaves_out.
+   Done: push_2's leaves_out has it.
 39. Lucy's promise to the drivers plays on a change to a cart as well, where it wasn't made before, so V-3 can read cart_is=cart for it. Proposed: yes.
    Ruled (design session 43): yes.
+
+From the second push (push_2_1 to B46)
+40. No sheet sets letter_gone, so nothing says that Alice's letter went. Written: william_coat takes letter_way=send as gone, and has a line for a letter that was called back. Proposed: yes, and whichever stretch sends William west sets letter_gone.
+41. With three or four nights, turning on the last night's food gets the party no further and may cost a toe, so nobody has a reason to choose it. Written: the card says so plainly. Proposed: yes for V-1, unless the design session wants it to buy something.

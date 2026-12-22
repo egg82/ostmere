@@ -95,8 +95,8 @@
 {"id": "push_2_3.2", "in": "push_2_3", "seq": 2, "who": "telling", "when": "always", "text": "The setter saw their light. It was a long way out, and it was moving.", "from": "new"}
 {"id": "push_2_3.3.v4", "in": "push_2_3", "seq": 3, "who": "telling", "when": "sent:push_2=player", "text": "Some time after noon you take a mitt off to do up a strap. You forget to put it on again.", "from": "new"}
 {"id": "push_2_3.3.v3", "in": "push_2_3", "seq": 3, "who": "telling", "when": "at_watch", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_3.3.v2", "in": "push_2_3", "seq": 3, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "He says it's the coldest night he's had up there, and that they weren't walking like people who were cold.", "from": "new"}
-{"id": "push_2_3.3", "in": "push_2_3", "seq": 3, "who": "telling", "when": "always", "text": "He says it's the coldest night he's had up there, and that they weren't walking like people who were cold.", "from": "new"}
+{"id": "push_2_3.3.v2", "in": "push_2_3", "seq": 3, "who": "anne", "when": "!at_watch & anne_is=town & frost_down!=anne", "text": "He says it's the coldest night he's had up there. He's got the good coat on over the old one.", "from": "new"}
+{"id": "push_2_3.3", "in": "push_2_3", "seq": 3, "who": "telling", "when": "always", "text": "He says it's the coldest night he's had up there. He's got the good coat on over the old one.", "from": "new"}
 {"id": "push_2_3.4.v2", "in": "push_2_3", "seq": 4, "who": "telling", "when": "sent:push_2=player", "text": "An hour after that your hood's down, and so is everybody else's.", "from": "new"}
 {"id": "push_2_3.4", "in": "push_2_3", "seq": 4, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_3.5.v2", "in": "push_2_3", "seq": 5, "who": "telling", "when": "sent:push_2=player", "text": "Then the frost stops. The ground in front of you is grey and wet, and your boots sink in a little.", "from": "new"}
@@ -138,7 +138,7 @@
 {"id": "push_2_4.7", "in": "push_2_4", "seq": 7, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_4.8.v2", "in": "push_2_4", "seq": 8, "who": "telling", "when": "sent:push_2=player & sent:push_2=vincent", "text": "Vincent takes the glass off the lamp, wipes it and puts it back.", "from": "new"}
 {"id": "push_2_4.8", "in": "push_2_4", "seq": 8, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "push_2_4.9.v2", "in": "push_2_4", "seq": 9, "who": "telling", "when": "sent:push_2=player & sent:push_2=oliver", "text": "Oliver puts his bucket down and stands beside it.", "from": "new"}
+{"id": "push_2_4.9.v2", "in": "push_2_4", "seq": 9, "who": "telling", "when": "sent:push_2=player & sent:push_2=oliver", "text": "Oliver takes his mitts off and puts them away in his pack.", "from": "new"}
 {"id": "push_2_4.9", "in": "push_2_4", "seq": 9, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "push_2_4.10.v2", "in": "push_2_4", "seq": 10, "who": "telling", "when": "sent:push_2=player & sent:push_2=edith", "text": "Edith has stopped with her knife half out of its case.", "from": "new"}
 {"id": "push_2_4.10", "in": "push_2_4", "seq": 10, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
@@ -222,8 +222,7 @@
 {"id": "no_light.12.v3", "in": "no_light", "seq": 12, "who": "telling", "when": "sent:push_2=marian & nicholas_is=town", "text": "Nicholas is sitting up for Marian, stitching a strap.", "from": "new"}
 {"id": "no_light.12.v2", "in": "no_light", "seq": 12, "who": "telling", "when": "sent:push_2=marian & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Marian. Anne moves that peg nearer to her own hand.", "from": "new"}
 {"id": "no_light.12", "in": "no_light", "seq": 12, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
-{"id": "no_light.13.v3", "in": "no_light", "seq": 13, "who": "telling", "when": "sent:push_2=oliver & always", "text": "Ursula's sitting up for Oliver with a net. She says that it has to be mended tonight.", "from": "new"}
-{"id": "no_light.13.v2", "in": "no_light", "seq": 13, "who": "telling", "when": "sent:push_2=oliver & !at_watch & anne_is=town & frost_down!=anne", "text": "There's nobody at home to sit up for Oliver. Anne moves that peg nearer to her own hand.", "from": "new"}
+{"id": "no_light.13.v2", "in": "no_light", "seq": 13, "who": "telling", "when": "sent:push_2=oliver", "text": "Ursula's sitting up for Oliver with a net. She says that it has to be mended tonight.", "from": "new"}
 {"id": "no_light.13", "in": "no_light", "seq": 13, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}
 {"id": "no_light.14.v2", "in": "no_light", "seq": 14, "who": "telling", "when": "!sent:push_2=oliver & !sent:push_2=john & !sent:push_2=vincent & !sent:push_2=hugh & !sent:push_2=lewis & !sent:push_2=giles & !sent:push_2=sybil & !sent:push_2=edith & !sent:push_2=piers & !sent:push_2=marian", "text": "There are people still up who'd usually be asleep by now. They've all got something to mend.", "from": "new"}
 {"id": "no_light.14", "in": "no_light", "seq": 14, "who": "telling", "when": "always", "silent": true, "from": "new", "text": ""}

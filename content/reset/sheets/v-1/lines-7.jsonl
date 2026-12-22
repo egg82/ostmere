@@ -93,7 +93,7 @@
 {"id": "card_push_2.5.v2", "in": "card:push_2", "seq": 5, "who": "telling", "when": "stage:push_2>=1", "silent": true, "from": "new", "text": ""}
 {"id": "card_push_2.5", "in": "card:push_2", "seq": 5, "who": "telling", "when": "always", "text": "The number beside a walker's name is how many nights past the last cairn their coat is good for.", "from": "new"}
 {"id": "card_push_2.6.v5", "in": "card:push_2", "seq": 6, "who": "telling", "when": "stage:push_2>=1 & ration=half", "text": "They took half rations, so each of them lasts half a night less in the cold.", "from": "new"}
-{"id": "card_push_2.6.v4", "in": "card:push_2", "seq": 6, "who": "telling", "when": "stage:push_2>=1 & cart_is=bed", "text": "They took full rations, and they slept in the bed at the last cairn.", "from": "new"}
+{"id": "card_push_2.6.v4", "in": "card:push_2", "seq": 6, "who": "telling", "when": "stage:push_2>=1 & cart_is=bed", "text": "They took full rations, and they've got the bed at the last cairn to sleep in on the way.", "from": "new"}
 {"id": "card_push_2.6.v3", "in": "card:push_2", "seq": 6, "who": "telling", "when": "stage:push_2>=1", "text": "They took full rations.", "from": "new"}
 {"id": "card_push_2.6.v2", "in": "card:push_2", "seq": 6, "who": "telling", "when": "wears_oil & light_step=2 & steps_up=0", "text": "You set what they eat. Everybody takes a full ration this time, because on half of one the thinnest coat wouldn't last two nights.", "from": "new"}
 {"id": "card_push_2.6", "in": "card:push_2", "seq": 6, "who": "telling", "when": "always", "text": "You set what they eat. A full ration takes up as much room as one person's load. Half a ration leaves that room free, and each walker lasts half a night less in the cold.", "from": "new"}
