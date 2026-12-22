@@ -1,0 +1,207 @@
+IV-6, first half (the sign, the turn, the causeway's works, the oldest's case, Thompson at the stair, the oldest's question, the copying, the words, Watson's page). Each: the question, the proposed answer, what it touches.
+
+EVERY WAY o_oldest COMES UP, AND HOW IT ENDS. Visits are counted from wasps_mend (1), at two visits a day. "B44 free" is oldest_done with the turn and its quiet day over.
+How it goes                              | Comes up by            | Ends by                                  | Home            | At the watch    | Away five or twenty days
+found, burned at once                    | desk_found, visit 3    | left_down_there                          | words 4 or 5, asked 5 to 8, free 9 | the break brings them home: the same | the card waits; nothing is lost
+found, burned from two days after the sign | desk_found            | left_down_there                          | the break starts when the Drift's first day is over | the same | the same
+found, left or gone past                 | desk_found, visit 3    | the answer, or a day after the card      | free 9          | free 9          | left when they next look in
+never begun                              | oldest_asked, visit 9  | leave, or left a day after               | free 11         | free 11         | the three days of visits don't count while they're away
+begun and dropped (some presses, a wrong place) | oldest_asked, three days of visits after the last piece | the same          | free 10 or later | the same       | the same
+a press or a search sent for and never finished | oldest_asked, seven days of visits after the last piece | the same          | the same        | the same        | the same
+copied in part and dropped               | desk_found, visit 3    | two_books, two days of visits after the last mark or reading | one shelf: free 9 | the same | it waits; the two days are days they looked in
+copied, and the shelf left half done     | desk_found, visit 3    | two_books, the same                      | free 9          | the same        | the same; a player sitting at the desk is never counted as having stopped
+chosen and never started                 | desk_found, visit 3    | two_books, two days of visits after four_shelves | free 9  | free 9          | the same
+copied whole                             | desk_found, visit 3    | two_books, a day after the eighth mark   | free 14 or 15   | free 14         | a shelf waits half done and loses nothing
+changed to burn, any time before         | either                 | left_down_there                          | two or three visits after the break | the same | the same
+changed to copy after leaving            | either                 | two_books, as above; if it has played once, B44 is free when the copying pauses | free when they stop | the same | the same
+changed to leave part way                | either                 | two_books on the next visit (with nothing copied: at once) | next visit | next visit | next visit
+Played, all of them, by plays.sh in the scratch folder, but for a press sent and never finished, which `play` can't show. Every run ended except one with the bedesman hurt for good, and B44 needs them at home too.
+
+THE CASE, every place against every press's answer, checked by hand
+Place (card)                  | Seating plan: who sits beside it | Entry book: first entered | Day book: opened
+Counting hall (oldest_hall)   | a clerk    out   | before   stays | every day      stays
+Seal room (oldest_seals)      | nobody     stays | before   stays | once a season  out
+Standing orders (oldest_orders) | nobody   stays | after    out   | every day      stays
+Strongroom (oldest_strong)    | nobody     stays | before   stays | once a year    out
+Master's desk (oldest_desk)   | nobody     stays | before   stays | every day      stays
+Reads                         | 'No clerk sits there.': 4 left | 'Before the Essart.': 4 left | 'Every day.': 3 left
+None: five places. Plan and entries: seals, strongroom, desk. Plan and day book: orders, desk. Entries and day book: hall, desk. All three: the desk.
+
+WHERE THE STREETS' NUMBER LANDS: broken_n counts this one too. 1: no other was broken. 2: one was. 3 to 5: two or more before it, the version that says the words once for all of them.
+
+1. `shelves` is a scene of iv-3's, and one name can't be both, so the count is `shelves_n`. Proposed: yes; iv-7, v-4 and the close read it under that name.
+   Ruled (design session 37): yes.
+2. "After six visits" is three days looked in on (visited:oldest_named>=3), because `visited` counts days and not visits. Proposed: yes.
+   Ruled (design session 37): yes.
+3. Somebody who begins the case and drops it would never be asked. Proposed: asked as well, three days of visits after the last piece; seven if a press or a search is still out. Nobody's numbers.
+   Ruled (design session 37): yes.
+4. A press that comes in after oldest_asked still counts, and finding the desk then opens burn and copy on the same card. desk_found has a version. Proposed: yes.
+   Ruled (design session 37): yes.
+5. A shelf's second mark and its reading share a visit, so that a shelf is a day (the rulings' table), and nothing else does. Proposed: yes.
+   Ruled (design session 37): yes.
+6. One shelf is open at a time. A half-done one is finished before another is started. Proposed: yes; the card says so.
+   Ruled (design session 37): yes.
+7. The first half-day waits for a short scene, four_shelves, because the player has to see the carvings before picking by them. Proposed: yes.
+   Ruled (design session 37): yes.
+8. The words for the hundred are said at home the evening of the break where the player went from home, and on the next visit where they were at the watch. Proposed: yes.
+   Ruled (design session 37): yes.
+9. Watson's page is 'that evening' in the path. Here it's the visit after the break, so that the evening belongs to the words. Proposed: yes.
+   Ruled (design session 37): yes.
+10. "Five loads each way by the walk" is read as five loads a trip and five trips: 24 loads, one ward-stone, one lens or one of silver each. Proposed: yes. It touches iv-7's lamps.
+   Ruled (design session 37): yes, where five is a full party: one load for each person who goes past the mouth, and one for the player alone.
+11. The deep stacks' six ward-stones aren't added to `ward_stones`, whose `about` says lifted anchors. Proposed: iv-7 reads deep_loads (the first six are ward-stones, then lenses, then silver).
+   Ruled (design session 37): yes.
+12. Keeping the Drift off the causeway: 600 stones or 12 cord, and a crew day, once a Drift for each stretch, an hour more a crossing for each sunk one, four soft stretches at most. Nobody's numbers. Proposed: starting sizes.
+   Ruled (design session 37): yes, as starting sizes.
+13. The setting starts at all, since iv-1's crew has been paying for every stretch. Brush stretches count as soft, after iv-1's four stone ones. Proposed: yes.
+   Ruled (design session 37): yes.
+14. A stretch let go and paid for later in the Drift is laid again at the dearer price (900 stones or 48 cord), and the card shows both prices before the tap. Proposed: yes.
+   Ruled (design session 37): yes.
+15. Clerks can be walked home from the deep stacks as iv-2's were, with a count of their own (deep_in) and beds_gone in place of beds_full. Proposed: yes; the hall full of clerks (IV-6's second half) and the close add deep_in to clerks_in and water_in.
+   Ruled (design session 37): yes.
+16. The heron's, the fish's and the boy's scenes have a version without Thompson, William or Toby, and nobody waits for them. The ewer's has one without Watson. Proposed: yes.
+   Ruled (design session 37): yes.
+17. If the lessons have run to a finish, the boy's sheet saves nothing there. Proposed: yes, and nobody says so.
+   Ruled (design session 37): yes, nobody says so.
+18. Days sooner for Denis (4), hours for the strip (96), streets a Clear (1): nobody's numbers. Proposed: starting sizes.
+   Ruled (design session 37): yes, as starting sizes.
+19. An answer is cheap to turn into burn, so the break's card says what isn't copied and will be gone (oldest_case_lost). Proposed: yes.
+   Ruled (design session 37): yes.
+
+OLDER RECORDS that stop being true at the turn (not edited)
+iv-5: r_old_oil_burn (r_old_oil_burn_clear takes over), r_fog_beds, r_watch_sacks_still, r_hearth_nights, and the card watch_fuel, all reading season=still, so they stop by themselves. season_iv5, scr_season_iv5, snd_fog_bell, snd_fog_wheels, still_fog_flats, lamps_blue and bells_still too. r_oil_* go on, without the fog.
+iv-5: r_sack_back starts (the loan), and row_strip opens where row_is=lifted.
+iv-4: r_still_lamps and r_line_lamps_still stop; r_line_lamps holds again. poles_cut's Still clause stops. iv-4's hearth wood stays iv-4's: it reads season=clear, so the watch's hearth has no rate in the Drift. Proposed: the second half writes one.
+   Ruled (design session 37): yes, the second half writes the watch's hearth a rate for the Drift.
+iv-3: the r_need_*_still_* rates stop.
+iv-1: r_sink goes on under the ash for the stretches that are paid for, and r_ash_keep_stone is on top. A sunk stretch draws nothing, so r_sink counts sinking less sunk_n: it has to be told.
+   Ruled (design session 37): the second half writes a rate here that takes the sunk stretches off it. iv-1 isn't edited.
+iv-2: beds_full doesn't count deep_in, so clerks_home can send one more home than there are beds for. Proposed, at the tidy pass: it adds deep_in.
+   Ruled (design session 37): yes, at the tidy pass. Until then clerks_home's card here stops at the beds that are left, deep_in counted.
+iv-3, iv-4, iv-5: Kate's and the player's own cards for older cases don't list this one's presses and searches in `leaves_out`. This one lists theirs.
+iv-5: soft_words and kate_again can share a visit with the break. The words wait a visit for them.
+After read_ewer: iv-3's scribe day for a clerk's name (r_shelf_ewer takes its place).
+
+SECOND HALF (Sorrel and the page, the water office, the nest, the fresh hurt, o_pupil, the evenings, B44 and o_ledger). Each: the question, the proposed answer, what it touches.
+
+o_ledger, EVERY WAY. "Moved" is seen:entry_night (ulric_bowl=far): Ulric took his bowl to the other end when the registry was read out.
+Answer                  | States                                              | The same evening                                        | The next morning (IV-7's first visit)                     | The week after                              | Bowl moved       | Not moved
+keep                    | years_are=held, years_way=keep, list_lost=1         | he thanks them; the price of salt is gone from his book | as he was; he opens the book at salt and turns the page   | what he teaches goes on; next loss is IV-7's | stays far        | stays beside
+letgo                   | years_are=gone, years_way=letgo, list_lost=0        | he shuts the book; nothing is gone from it              | his real age, at the hall's fire, hands unsteady; he lives | no teaching, no great working, no more losses | goes back beside | stays beside
+decline                 | years_are=held, years_way=decline, list_lost=1      | 'The holder was consulted. The question was returned.'  | as keep                                                   | as keep                                     | stays far        | stays beside
+left                    | years_are=held, years_way unset, list_lost=1        | nothing; a day later 'An answer is awaited.'            | as keep                                                   | as keep; it can still be answered           | stays far        | stays beside
+keep, then letgo later  | years_are=gone, list_lost as it stood that day      | as letgo, and the card listed what was already gone     | as letgo                                                  | as letgo; what was lost stays lost          | goes back beside | stays beside
+left or decline, then keep or letgo: the same as that answer from that evening, and list_lost doesn't go up twice.
+
+THE WATER OFFICE'S LAST DAY. Nobody on its card is sent; iv-3's water_walk does the walking, and ash_walk once the Drift is in.
+ward_is=lifted: card the day before (water_last_day), water_sits that evening, water_desks the next morning with o_water_dead.
+  lawrence_is=desk: his name is on the card; he sits down with the rest, and his name is said first. home: he isn't there. dead can't be, with the stone lifted, before that evening.
+  burn: the burning waits for the Drift's first day to pass and for the bedesman. Then water_fire, and the office can be stripped (12 loads).
+  leave: Nest shuts the door; Denis where nest_is!=town. 12 loads stay. A crew sent anyway comes back empty (crew_sent_back), once.
+  left: the same two, and whoever shut it says that nobody told them to. Asked for afterwards: the burning, by o_water_dead's change, after either shut door.
+ward_is=broken: denis_hinges, without the chair where o_clerk_out was answered. shut or never begun: nothing.
+
+SORREL'S READING MORNING (page_read). It needs page_ready, something that keeps it (kept_by) and Sorrel not knowing now.
+  told, and it kept: it never plays; they know already. told, and it was lost, the page now in their book: it plays, and 'whether you knew' is still asked, because they don't remember being told.
+  never told (tell_way=not or unset, o_keep_page answered): it plays. Never, and the page isn't in their book: it can't.
+  After it: sorrel_told is true, iv-5's first_light keeps it, told_dawn plays on the next visit and soft_words two days after. unsaid isn't shown while sorrel_told.
+
+20. iv-5's told_dawn would follow page_read and reads as the morning after a telling. Proposed: iv-5 writes it a version for tell_way!=tell (they read it themselves, yesterday). It touches iv-5's wording.
+   Ruled (design session 37): yes. IV-5's editors write it.
+21. rulings-0 say IV-5's daily line shows who has asked for the bench. None does (looked for Florence, lead and apprentice in iv-4's and iv-5's lines). Proposed: florence_no says it, and a daily line of IV-6's shows him at the forge door the day before.
+   Ruled (design session 37): yes. IV-5's daily lines now have him ask once, so florence_no is her answer to him.
+22. The asker is worked out again each visit, so he can be laid up while the question is open. Proposed: press goes grey (grey_pupil_away) till he's up. A left question counts as hers.
+   Ruled (design session 37): yes.
+23. o_pupil's change has no end here, because only IV-7 knows its first housing. Proposed: iv-7 closes it. It touches iv-7's first card.
+   Ruled (design session 37): yes.
+24. asks_way is Act I's, worked out from three answers. Proposed: the real game sets plays_no or plays_left, plays_as reads them first and asks_way otherwise.
+   Ruled (design session 37): yes.
+25. The hall's count (hall_clerks) leaves out the first clerk at her desk, as clerks_in does. Nobody can be walked home from the lens office or the chandlery, so they send nobody. Proposed: yes. Six and twelve need beds built since, which only the real game has.
+   Ruled (design session 37): yes.
+26. "The town does as it did here": cold_way starts as the water office's answer, and where there wasn't one it's a shut door. Proposed: yes. Their strip cards in iv-4 and iv-5 then pay nothing (r_cold_shut).
+   Ruled (design session 37): yes.
+27. The last warm day is seven days looked in on after mark_stone, so nobody away misses the card that says so. Proposed: yes; the lens office and the chandlery count the same way.
+   Ruled (design session 37): yes.
+28. A grown nest cut in the Drift stings two for certain, as the path's card has it; a small one is iv-1's six in ten. Proposed: yes. The small nest's 4 bundles and the door's quarter more time are nobody's numbers.
+   Ruled (design session 37): yes.
+29. Whoever is hurt keeps their *_is as town, and laid_up says who is off their feet for two days. This sheet's cards read it; older cards don't. Proposed: yes, and the tidy pass adds it to theirs.
+   Ruled (design session 37): yes. Being laid up counts as being out on a job, so the general rule keeps them off older cards too, and none of those is edited.
+30. Turning back costs half a day of the player's (12 hand-hours). Nobody's number. Proposed: a starting size.
+   Ruled (design session 37): yes, as a starting size.
+31. Whether Ulric was in town on entry_night isn't kept, so ulric_bowl says far whenever that evening has been. Proposed: yes; a line about it also wants ulric_is=town.
+   Ruled (design session 37): yes.
+32. The entry can still be given to the whole town after letgo. Then iv-3's entry_night has Ulric move away from a man whose years are gone, and ulric_bowl says back. Proposed: iv-7 reads it as far from then, or the tidy pass gives entry_night a version.
+   Ruled (design session 37): iv-7 reads it as far from then on. iv-3 can't name a state of this sheet's, so it isn't edited.
+33. B44 waits for Florence's no and the children's game for the first six days of visits after the sign, and for neither after that. Proposed: yes.
+   Ruled (design session 37): yes.
+34. The watch's hearth in the Drift: 3 sacks, between iv-4's 2 and iv-5's 4. Nobody's number. Proposed: a starting size.
+   Ruled (design session 37): yes, as a starting size.
+35. iv-1's wasps can still be dealt with by its own card in the Drift, where nobody had. Proposed: the tidy pass shuts wasp_cure at the turn, since nest_again takes over.
+   Ruled (design session 37): yes, and IV-6's structure editor does it: wasp_cure wants season!=drift.
+36. A player who goes back to the watch after home_by_cart, and stays, isn't fetched again. Proposed: leave it; o_beds brings them home on any visit, and the goal line says that they're wanted there (goal_iv6_home).
+   Ruled (design session 37): yes.
+37. Where the player is across the flats until late, florence_no, asking_game, names_down, denis_hinges, stamped_rota and line_north play on IV-7's first evenings. In most runs line_north does. Proposed: yes; florence_no goes first there.
+   Ruled (design session 37): yes.
+
+FORMAT: a card that can be done again and again can't roll (only a card with stages does), so worst_load is a card of one stage that stands for every haul at the causeway's worst. Smallest change: `outcomes` on a card without stages rolls each time it's done.
+   Ruled (design session 37): no change. One card in one stretch isn't worth a word in the format.
+
+FOR THE DAYS BETWEEN (B): Giles on the last stand of the night, which eats first, once, where giles_is=town & watch_by!=giles (act4-debts 48). Judith's blank sheet, the day of water_desks, clerk_is=home. Ulric's question about how many, where water_fire hasn't room. Carters saying good evening to the door, water_dead_is=shut. Walter's stool at hall_clerks=six. Florence's shorter lines and the washing, pupil_way=press. Whoever asked for the bench at the forge door, the day before florence_no. Kate's page in her box, a week after o_keep_page=left; the angry mornings, sorrel_told & kept_by=book (both from IV-5).
+
+OLDER RECORDS that this half makes untrue (not edited)
+iv-3: water_walk stops at the turn (ash_walk takes over). r_water_led, r_water_bowl and r_water_mind have no season and go on, and ash_walk's card reads the first; r_water_slow ends with water_cold. iv-4: r_lens_slow with lens_cold; lens_strip pays nothing behind a shut door. iv-5: r_row_slow with row_cold; row_strip the same; told_dawn after page_read (20). iv-2: r_arcana_sharper once years_are=gone; chatter_book_reader's walker sits away from Thompson, which stays true. iv-1: r_sink under the ash (r_sink_off), wasp_cure (35). iv-3: entry_night after letgo (32).
+
+THE SCENES, A2a (the sign and the stair). Each: the question, the proposed answer, what it touches.
+38. goal_iv6_copy comes before goal_iv6_done, so once the copying has stopped the goal still says to copy. Proposed: A2b adds `& !oldest_done` to goal_iv6_copy and return_iv6_copy.
+   Ruled (design session 38): yes, and A2b does it.
+39. drift_in picks its lines before it sets the season, so sunk_n is still 0 there. Its two lines about sunk stretches read relay_rule and soft_n instead. Proposed: yes; the states aren't changed.
+   Ruled (design session 38): yes.
+40. No state says whether Denis is in town. He speaks at home only where watch_by isn't him, as in iv-5. Proposed: yes.
+   Ruled (design session 38): yes.
+41. Hours and meals for a clerk from the deep stacks (card_deep_clerks_text) have no rate here; the fills name iv-2's. Proposed: the same figures as iv-2's clerks_home.
+   Ruled (design session 38): yes, as a starting size.
+42. At the watch throughout, after leaving the oldest, three visits running have no scene (6 to 8, before the Drift); after burning it, one. Proposed: listed, not padded.
+   Ruled (design session 38): yes. The daily lines give the watch at least two to choose from on those visits.
+
+THE SCENES, A2b (the ledger and the cold office). Each: the question, the proposed answer, what it touches.
+43. The ledger's names are nobody's yet. Drawn by the cast's method (seed 20261219): Cooke, Hodgson, Ellen Swalwell (Watson's grandmother), Richeson, Rand, Horne, Lambert, Newton, Liddle, and six children, Rose, Clement, Oswald, Philippa, Daniel and Susan. The first names come from a list typed for this draw. Proposed: yes; the cast's ledger takes them.
+   Ruled (design session 39): yes. The tidy pass puts them in the cast's ledger.
+44. The path has nobody's place name for where a quarter was sent. Proposed: 'north', 'east' and 'west, to the seam, for lead', and the seam town is the one with the fish over its doors. It touches iv-7's run.
+   Ruled (design session 39): yes. IV-7 writes William's run to the town with the fish over its doors.
+45. Ulric says that there aren't as many names on the town's own board as there were clerks. No state counts the board. Proposed: the tidy pass checks the board's count against the fewest clerks (31 less water_in), and gives him a version if it can be larger.
+   Ruled (design session 39): he only says it where it must be true: the structure editor gives water_fire's last line `water_in<12` (at least twenty clerks), and it's silent otherwise. The question and the number stand by themselves.
+46. No state says where Toby is, so he's always at home. Proposed: yes; he speaks in read_boy whenever the player's at home.
+   Ruled (design session 39): yes.
+47. Goals and returns are read in the files' order, so goal_iv6_copy, goal_iv6_water and their returns stay in lines-1.jsonl, before lines-2. Proposed: yes; A2c's goals stay there too.
+   Ruled (design session 39): yes, and A2c's stay there too.
+
+THE SCENES, A2c (the evenings and the last one). Each: the question, the proposed answer, what it touches.
+48. o_ledger's card lists what is still in his list book, and it can be read again after iv-7's and v-3's losses. Proposed: the versions for two and three losses (ledger_book_now.v3, .v2) are written here, in the path's order: salt, the Unpaid's names, his wife's. It touches iv-7 and v-3, and nobody meets them in this stretch.
+   Ruled (design session 39): yes.
+49. letgo ends the stretch that evening, so nobody sees the morning after here. Proposed: iv-7's first visit shows his real age, the stick (a hoe handle that Lucy cuts down) and Ulric's bowl back beside his where ulric_bowl=back & ulric_is=town. No line of this stretch mentions the bowl.
+   Ruled (design session 39): yes. IV-7's real_age has them.
+50. The Bridget line follows margaret.md's, in plainer words and without its last sentence (the one about waiting a breath). Proposed: yes; whoever writes her later can still use that sentence.
+   Ruled (design session 39): yes.
+51. For a Sorrel who was told once and lost it, page_read has the player say so. Proposed: yes; iv-5's same_morning has shown it.
+   Ruled (design session 39): yes.
+52. The path has Maud's "Not now," with a comma, because a tag follows it. Proposed: "Not now." with a full stop, marked new.
+   Ruled (design session 39): yes.
+
+THE DAYS BETWEEN (B). Each: the question, the proposed answer, what it touches.
+53. Ulric's question about how many, where the player was across the flats for water_fire: no state says whether he asked it at home, so a daily line could ask it twice. Proposed: left out.
+   Ruled (design session 40): yes, left out.
+54. After letgo, rulings-b want a line about what Thompson can no longer look up, but nothing goes from his list book then. Proposed: left out; IV-7's first visit shows the rest.
+   Ruled (design session 40): yes, left out. His real age is enough, and IV-7's first visit has it.
+55. chatter_iv5b_florence_bench goes on after florence_no, and no state of IV-5's or older was found that says she has answered. Proposed: the tidy pass stops it.
+   Ruled (design session 40): yes, at the tidy pass.
+56. nag_iv6b_8241 (the ledger not found for a week) only plays where a press or a search is out that long, because oldest_asked comes first. Proposed: yes.
+   Ruled (design session 40): yes.
+
+THE STRUCTURE EDITOR (session 42's rulings). What the build has to know, and nothing to decide.
+57. With the Quick hand nobody is laid up until o_fresh is answered. Between the fall and the answer nobody can be sent who is sitting on that step.
+58. A walker who is out on a job counts as not there, so B44.4 falls to its silent version. The scene doesn't wait for them.
+59. o_pupil's press is grey too while whoever asked is out on a job, as it is while they're laid up (22).
+60. Ruling 29 covers iv-4's o_keep_watch as well: nobody laid up can be named for the watch.
+61. The real game keeps each hurt by itself. The first is the scene and the question. Any later one, at the nest or on an ordinary walk, in this stretch or after it, follows fresh_way by r_fresh_turn, r_fresh_up and r_fresh_down. Where the first was never asked about, because the player was away past its two days, fresh_way stands at turn and the setting's card opens.
+62. Daily lines wait for a speaker who is out on a job, as scenes do.
+63. Copying taken up again after it had stopped has its two days afresh from desk_again, once. After a second stop it counts as dropped until a shelf is sent for.
