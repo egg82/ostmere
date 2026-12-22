@@ -18,6 +18,107 @@
 {"id": "william_back.1", "in": "william_back", "seq": 1, "who": "telling", "when": "always", "text": "TODO william_back.1", "from": "new"}
 {"id": "hall_evening.1", "in": "hall_evening", "seq": 1, "who": "telling", "when": "always", "text": "TODO hall_evening.1", "from": "new"}
 {"id": "who_stands.1", "in": "who_stands", "seq": 1, "who": "telling", "when": "always", "text": "TODO who_stands.1", "from": "new"}
+{"id": "card_stand_told", "in": "card:o_stand", "seq": 1, "who": "telling", "when": "always", "text": "TODO card_stand_told", "from": "new"}
+{"id": "btn_stand_names", "in": "card:o_stand", "seq": 2, "who": "telling", "when": "always", "text": "TODO btn_stand_names", "from": "new"}
+{"id": "card_stand_names", "in": "card:o_stand", "seq": 3, "who": "telling", "when": "always", "text": "TODO card_stand_names", "from": "new"}
+{"id": "card_stand_names_grey", "in": "card:o_stand", "seq": 4, "who": "telling", "when": "always", "text": "TODO card_stand_names_grey", "from": "new"}
+{"id": "btn_stand_nobody", "in": "card:o_stand", "seq": 5, "who": "telling", "when": "always", "text": "TODO btn_stand_nobody", "from": "new"}
+{"id": "card_stand_nobody", "in": "card:o_stand", "seq": 6, "who": "telling", "when": "always", "text": "TODO card_stand_nobody", "from": "new"}
+{"id": "o_stand=names.1", "in": "o_stand=names", "seq": 1, "who": "anne", "when": "always", "text": "TODO o_stand=names.1", "from": "new"}
+{"id": "o_stand=nobody.1", "in": "o_stand=nobody", "seq": 1, "who": "anne", "when": "always", "text": "TODO o_stand=nobody.1", "from": "new"}
+{"id": "o_stand=left.1.up", "in": "o_stand=left", "seq": 1, "who": "anne", "when": "anybody_up", "text": "TODO o_stand=left.1.up", "from": "new"}
+{"id": "o_stand=left.1", "in": "o_stand=left", "seq": 1, "who": "anne", "when": "always", "text": "TODO o_stand=left.1", "from": "new"}
+{"id": "o_stand>nobody.1", "in": "o_stand>nobody", "seq": 1, "who": "anne", "when": "always", "text": "TODO o_stand>nobody.1", "from": "new"}
+{"id": "btn_stand_board", "in": "card:stand_board", "seq": 1, "who": "telling", "when": "always", "text": "TODO btn_stand_board", "from": "new"}
+{"id": "card_stand_board", "in": "card:stand_board", "seq": 2, "who": "telling", "when": "always", "text": "TODO card_stand_board", "from": "new"}
+{"id": "card_stand_water", "in": "card:stand_board", "seq": 3, "who": "telling", "when": "cold_out", "text": "TODO card_stand_water", "from": "new"}
+{"id": "card_stand_water.none", "in": "card:stand_board", "seq": 3, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_near.safe", "in": "card:stand_board", "seq": 4, "who": "telling", "when": "on_near!=none & near_past=0", "text": "TODO card_stand_near.safe", "from": "new"}
+{"id": "card_stand_near.odds", "in": "card:stand_board", "seq": 4, "who": "telling", "when": "on_near!=none", "text": "TODO card_stand_near.odds", "from": "new"}
+{"id": "card_stand_near.none", "in": "card:stand_board", "seq": 4, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_far.safe", "in": "card:stand_board", "seq": 5, "who": "telling", "when": "on_far!=none & far_past=0", "text": "TODO card_stand_far.safe", "from": "new"}
+{"id": "card_stand_far.odds", "in": "card:stand_board", "seq": 5, "who": "telling", "when": "on_far!=none", "text": "TODO card_stand_far.odds", "from": "new"}
+{"id": "card_stand_far.none", "in": "card:stand_board", "seq": 5, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_street.broken", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "street_way=break", "text": "TODO card_stand_street.broken", "from": "new"}
+{"id": "card_stand_street.warm", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "!street_way=break", "text": "TODO card_stand_street.warm", "from": "new"}
+{"id": "card_stand_street.none", "in": "card:stand_board", "seq": 6, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_glass.small", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "glass_lamp", "text": "TODO card_stand_glass.small", "from": "new"}
+{"id": "card_stand_glass.whole", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "lens_whole", "text": "TODO card_stand_glass.whole", "from": "new"}
+{"id": "card_stand_glass.left", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "lenses=0", "text": "TODO card_stand_glass.left", "from": "new"}
+{"id": "card_stand_glass.none", "in": "card:stand_board", "seq": 7, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_oil", "in": "card:stand_board", "seq": 8, "who": "telling", "when": "oil_lamps>=1", "text": "TODO card_stand_oil", "from": "new"}
+{"id": "card_stand_oil.none", "in": "card:stand_board", "seq": 8, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_cans", "in": "card:stand_board", "seq": 9, "who": "telling", "when": "cans_full", "text": "TODO card_stand_cans", "from": "new"}
+{"id": "card_stand_cans.none", "in": "card:stand_board", "seq": 9, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_keepers.sat", "in": "card:stand_board", "seq": 10, "who": "telling", "when": "keepers_help=sat", "text": "TODO card_stand_keepers.sat", "from": "new"}
+{"id": "card_stand_keepers.home", "in": "card:stand_board", "seq": 10, "who": "telling", "when": "keepers_help=home", "text": "TODO card_stand_keepers.home", "from": "new"}
+{"id": "card_stand_keepers.none", "in": "card:stand_board", "seq": 10, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_ralph", "in": "card:stand_board", "seq": 11, "who": "telling", "when": "can_ralph & ralph_dark", "text": "TODO card_stand_ralph", "from": "new"}
+{"id": "card_stand_ralph.none", "in": "card:stand_board", "seq": 11, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_vincent", "in": "card:stand_board", "seq": 12, "who": "telling", "when": "vincent_high", "text": "TODO card_stand_vincent", "from": "new"}
+{"id": "card_stand_vincent.none", "in": "card:stand_board", "seq": 12, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_anne", "in": "card:stand_board", "seq": 13, "who": "telling", "when": "anne_high", "text": "TODO card_stand_anne", "from": "new"}
+{"id": "card_stand_anne.none", "in": "card:stand_board", "seq": 13, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_hugh.alexander", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "hugh_with=alexander", "text": "TODO card_stand_hugh.alexander", "from": "new"}
+{"id": "card_stand_hugh.giles", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "hugh_with=giles", "text": "TODO card_stand_hugh.giles", "from": "new"}
+{"id": "card_stand_hugh.pick", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "hugh_with=pick", "text": "TODO card_stand_hugh.pick", "from": "new"}
+{"id": "card_stand_hugh.none", "in": "card:stand_board", "seq": 14, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_needed", "in": "card:stand_board", "seq": 15, "who": "telling", "when": "always", "text": "TODO card_stand_needed", "from": "new"}
+{"id": "card_stand_far_no", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "can_davy | can_john & !(stayer=john & o_stay_off!=left & !stay_way=ask)", "text": "TODO card_stand_far_no", "from": "new"}
+{"id": "card_stand_far_no.none", "in": "card:stand_board", "seq": 16, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_john.hollowed", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_john.hollowed", "from": "new"}
+{"id": "card_stand_no_john.away", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "john_is=road | john_is=post", "text": "TODO card_stand_no_john.away", "from": "new"}
+{"id": "card_stand_no_john.hurt", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "!can_john & !(john_is=dead | john_is=unmet)", "text": "TODO card_stand_no_john.hurt", "from": "new"}
+{"id": "card_stand_no_john.none", "in": "card:stand_board", "seq": 17, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_sybil.hollowed", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "sybil_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_sybil.hollowed", "from": "new"}
+{"id": "card_stand_no_sybil.away", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "sybil_is=road | sybil_is=post", "text": "TODO card_stand_no_sybil.away", "from": "new"}
+{"id": "card_stand_no_sybil.hurt", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "!can_sybil & !(sybil_is=dead | sybil_is=unmet)", "text": "TODO card_stand_no_sybil.hurt", "from": "new"}
+{"id": "card_stand_no_sybil.none", "in": "card:stand_board", "seq": 18, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_giles.hollowed", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_giles.hollowed", "from": "new"}
+{"id": "card_stand_no_giles.watch", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "watch_by=giles", "text": "TODO card_stand_no_giles.watch", "from": "new"}
+{"id": "card_stand_no_giles.away", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "giles_is=road | giles_is=post", "text": "TODO card_stand_no_giles.away", "from": "new"}
+{"id": "card_stand_no_giles.hurt", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "!can_giles & !(giles_is=dead | giles_is=unmet)", "text": "TODO card_stand_no_giles.hurt", "from": "new"}
+{"id": "card_stand_no_giles.none", "in": "card:stand_board", "seq": 19, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_hugh.hollowed", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "hugh_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_hugh.hollowed", "from": "new"}
+{"id": "card_stand_no_hugh.away", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "hugh_is=road | hugh_is=post", "text": "TODO card_stand_no_hugh.away", "from": "new"}
+{"id": "card_stand_no_hugh.hurt", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "!can_hugh & !(hugh_is=dead | hugh_is=unmet) & pair_at", "text": "TODO card_stand_no_hugh.hurt", "from": "new"}
+{"id": "card_stand_no_hugh.none", "in": "card:stand_board", "seq": 20, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_vincent.hollowed", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "vincent_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_vincent.hollowed", "from": "new"}
+{"id": "card_stand_no_vincent.away", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "vincent_is=road | vincent_is=post", "text": "TODO card_stand_no_vincent.away", "from": "new"}
+{"id": "card_stand_no_vincent.hurt", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "!can_vincent & !(vincent_is=dead | vincent_is=unmet)", "text": "TODO card_stand_no_vincent.hurt", "from": "new"}
+{"id": "card_stand_no_vincent.none", "in": "card:stand_board", "seq": 21, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_oliver.house", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "lives_up=oliver", "text": "TODO card_stand_no_oliver.house", "from": "new"}
+{"id": "card_stand_no_oliver.away", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "oliver_is=road | oliver_is=post", "text": "TODO card_stand_no_oliver.away", "from": "new"}
+{"id": "card_stand_no_oliver.hurt", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "!can_oliver & !(oliver_is=dead | oliver_is=unmet)", "text": "TODO card_stand_no_oliver.hurt", "from": "new"}
+{"id": "card_stand_no_oliver.none", "in": "card:stand_board", "seq": 22, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_davy.watch", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "watch_by=davy", "text": "TODO card_stand_no_davy.watch", "from": "new"}
+{"id": "card_stand_no_davy.house", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "lives_up=davy", "text": "TODO card_stand_no_davy.house", "from": "new"}
+{"id": "card_stand_no_davy.away", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "davy_is=road | davy_is=post", "text": "TODO card_stand_no_davy.away", "from": "new"}
+{"id": "card_stand_no_davy.hurt", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "!can_davy & !(davy_is=dead | davy_is=unmet)", "text": "TODO card_stand_no_davy.hurt", "from": "new"}
+{"id": "card_stand_no_davy.none", "in": "card:stand_board", "seq": 23, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_ralph.away", "in": "card:stand_board", "seq": 24, "who": "telling", "when": "ralph_is=road | ralph_is=post", "text": "TODO card_stand_no_ralph.away", "from": "new"}
+{"id": "card_stand_no_ralph.hurt", "in": "card:stand_board", "seq": 24, "who": "telling", "when": "!can_ralph & !(ralph_is=dead | ralph_is=unmet)", "text": "TODO card_stand_no_ralph.hurt", "from": "new"}
+{"id": "card_stand_no_ralph.none", "in": "card:stand_board", "seq": 24, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_florence.away", "in": "card:stand_board", "seq": 25, "who": "telling", "when": "florence_is=road | florence_is=post", "text": "TODO card_stand_no_florence.away", "from": "new"}
+{"id": "card_stand_no_florence.hurt", "in": "card:stand_board", "seq": 25, "who": "telling", "when": "!can_florence & !(florence_is=dead | florence_is=unmet)", "text": "TODO card_stand_no_florence.hurt", "from": "new"}
+{"id": "card_stand_no_florence.none", "in": "card:stand_board", "seq": 25, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_martin.away", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "martin_is=road | martin_is=post", "text": "TODO card_stand_no_martin.away", "from": "new"}
+{"id": "card_stand_no_martin.needed", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "lost_is=giles & martin_is=town", "text": "TODO card_stand_no_martin.needed", "from": "new"}
+{"id": "card_stand_no_martin.hurt", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "!can_martin & !(martin_is=dead | martin_is=unmet)", "text": "TODO card_stand_no_martin.hurt", "from": "new"}
+{"id": "card_stand_no_martin.none", "in": "card:stand_board", "seq": 26, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_marian.away", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "marian_is=road | marian_is=post", "text": "TODO card_stand_no_marian.away", "from": "new"}
+{"id": "card_stand_no_marian.asked", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "marian_is=town & o_ask_marian!=agree", "text": "TODO card_stand_no_marian.asked", "from": "new"}
+{"id": "card_stand_no_marian.hurt", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "!can_marian & !(marian_is=dead | marian_is=unmet)", "text": "TODO card_stand_no_marian.hurt", "from": "new"}
+{"id": "card_stand_no_marian.none", "in": "card:stand_board", "seq": 27, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_piers.asked", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "!can_piers & prudence_is=town & o_ask_piers=agree", "text": "TODO card_stand_no_piers.asked", "from": "new"}
+{"id": "card_stand_no_piers.none", "in": "card:stand_board", "seq": 28, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_denis.watch", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "watch_by=denis", "text": "TODO card_stand_no_denis.watch", "from": "new"}
+{"id": "card_stand_no_denis.none", "in": "card:stand_board", "seq": 29, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "card_stand_no_lewis.hollowed", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=hollowed & taken_way=deep", "text": "TODO card_stand_no_lewis.hollowed", "from": "new"}
+{"id": "card_stand_no_lewis.away", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "lewis_is=road | lewis_is=post", "text": "TODO card_stand_no_lewis.away", "from": "new"}
+{"id": "card_stand_no_lewis.smith", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "stayer!=lewis & lewis_is!=dead & lewis_is!=unmet", "text": "TODO card_stand_no_lewis.smith", "from": "new"}
+{"id": "card_stand_no_lewis.hurt", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "!can_lewis & !(lewis_is=dead | lewis_is=unmet)", "text": "TODO card_stand_no_lewis.hurt", "from": "new"}
+{"id": "card_stand_no_lewis.none", "in": "card:stand_board", "seq": 30, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "clear_ridge.1", "in": "clear_ridge", "seq": 1, "who": "telling", "when": "always", "text": "TODO clear_ridge.1", "from": "new"}
 {"id": "rule_night.1", "in": "rule_night", "seq": 1, "who": "telling", "when": "always", "text": "TODO rule_night.1", "from": "new"}
 {"id": "last_dance.1", "in": "last_dance", "seq": 1, "who": "telling", "when": "always", "text": "TODO last_dance.1", "from": "new"}
@@ -336,3 +437,65 @@
 {"id": "o_trade>most.1", "in": "o_trade>most", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_trade>most.1", "from": "new"}
 {"id": "o_trade>never.1", "in": "o_trade>never", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_trade>never.1", "from": "new"}
 {"id": "o_trade>empty.1", "in": "o_trade>empty", "seq": 1, "who": "telling", "when": "always", "text": "TODO o_trade>empty.1", "from": "new"}
+{"id": "walk_out.21.john", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=john", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "john"}}
+{"id": "walk_out.21.sybil", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=sybil", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "sybil"}}
+{"id": "walk_out.21.giles", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=giles", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "giles"}}
+{"id": "walk_out.21.hugh", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=hugh", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "hugh"}}
+{"id": "walk_out.21.vincent", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=vincent", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "vincent"}}
+{"id": "walk_out.21.oliver", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=oliver", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "oliver"}}
+{"id": "walk_out.21.davy", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=davy", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "davy"}}
+{"id": "walk_out.21.ralph", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=ralph", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "ralph"}}
+{"id": "walk_out.21.florence", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=florence", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "florence"}}
+{"id": "walk_out.21.martin", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=martin", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "martin"}}
+{"id": "walk_out.21.marian", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=marian", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "marian"}}
+{"id": "walk_out.21.piers", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=piers", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "piers"}}
+{"id": "walk_out.21.denis", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=denis", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "denis"}}
+{"id": "walk_out.21.lewis", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=lewis", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "lewis"}}
+{"id": "walk_out.21.setter", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=setter", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "setter"}}
+{"id": "walk_out.21.none", "in": "walk_out", "seq": 21, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "walk_out.22.john", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=john", "silent": true, "text": "", "from": "new", "sets": {"went_near": "john"}}
+{"id": "walk_out.22.sybil", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=sybil", "silent": true, "text": "", "from": "new", "sets": {"went_near": "sybil"}}
+{"id": "walk_out.22.giles", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=giles", "silent": true, "text": "", "from": "new", "sets": {"went_near": "giles"}}
+{"id": "walk_out.22.hugh", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=hugh", "silent": true, "text": "", "from": "new", "sets": {"went_near": "hugh"}}
+{"id": "walk_out.22.vincent", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=vincent", "silent": true, "text": "", "from": "new", "sets": {"went_near": "vincent"}}
+{"id": "walk_out.22.oliver", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=oliver", "silent": true, "text": "", "from": "new", "sets": {"went_near": "oliver"}}
+{"id": "walk_out.22.davy", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=davy", "silent": true, "text": "", "from": "new", "sets": {"went_near": "davy"}}
+{"id": "walk_out.22.ralph", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=ralph", "silent": true, "text": "", "from": "new", "sets": {"went_near": "ralph"}}
+{"id": "walk_out.22.florence", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=florence", "silent": true, "text": "", "from": "new", "sets": {"went_near": "florence"}}
+{"id": "walk_out.22.martin", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=martin", "silent": true, "text": "", "from": "new", "sets": {"went_near": "martin"}}
+{"id": "walk_out.22.marian", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=marian", "silent": true, "text": "", "from": "new", "sets": {"went_near": "marian"}}
+{"id": "walk_out.22.piers", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=piers", "silent": true, "text": "", "from": "new", "sets": {"went_near": "piers"}}
+{"id": "walk_out.22.denis", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=denis", "silent": true, "text": "", "from": "new", "sets": {"went_near": "denis"}}
+{"id": "walk_out.22.lewis", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=lewis", "silent": true, "text": "", "from": "new", "sets": {"went_near": "lewis"}}
+{"id": "walk_out.22.setter", "in": "walk_out", "seq": 22, "who": "telling", "when": "on_near=setter", "silent": true, "text": "", "from": "new", "sets": {"went_near": "setter"}}
+{"id": "walk_out.22.none", "in": "walk_out", "seq": 22, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "walk_out.23.john", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=john", "silent": true, "text": "", "from": "new", "sets": {"went_far": "john"}}
+{"id": "walk_out.23.sybil", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=sybil", "silent": true, "text": "", "from": "new", "sets": {"went_far": "sybil"}}
+{"id": "walk_out.23.giles", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=giles", "silent": true, "text": "", "from": "new", "sets": {"went_far": "giles"}}
+{"id": "walk_out.23.hugh", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=hugh", "silent": true, "text": "", "from": "new", "sets": {"went_far": "hugh"}}
+{"id": "walk_out.23.vincent", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=vincent", "silent": true, "text": "", "from": "new", "sets": {"went_far": "vincent"}}
+{"id": "walk_out.23.oliver", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=oliver", "silent": true, "text": "", "from": "new", "sets": {"went_far": "oliver"}}
+{"id": "walk_out.23.ralph", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=ralph", "silent": true, "text": "", "from": "new", "sets": {"went_far": "ralph"}}
+{"id": "walk_out.23.florence", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=florence", "silent": true, "text": "", "from": "new", "sets": {"went_far": "florence"}}
+{"id": "walk_out.23.martin", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=martin", "silent": true, "text": "", "from": "new", "sets": {"went_far": "martin"}}
+{"id": "walk_out.23.marian", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=marian", "silent": true, "text": "", "from": "new", "sets": {"went_far": "marian"}}
+{"id": "walk_out.23.piers", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=piers", "silent": true, "text": "", "from": "new", "sets": {"went_far": "piers"}}
+{"id": "walk_out.23.denis", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=denis", "silent": true, "text": "", "from": "new", "sets": {"went_far": "denis"}}
+{"id": "walk_out.23.lewis", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=lewis", "silent": true, "text": "", "from": "new", "sets": {"went_far": "lewis"}}
+{"id": "walk_out.23.setter", "in": "walk_out", "seq": 23, "who": "telling", "when": "on_far=setter", "silent": true, "text": "", "from": "new", "sets": {"went_far": "setter"}}
+{"id": "walk_out.23.none", "in": "walk_out", "seq": 23, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
+{"id": "walk_out.24.john", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=john", "silent": true, "text": "", "from": "new", "sets": {"went_second": "john"}}
+{"id": "walk_out.24.sybil", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=sybil", "silent": true, "text": "", "from": "new", "sets": {"went_second": "sybil"}}
+{"id": "walk_out.24.giles", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=giles", "silent": true, "text": "", "from": "new", "sets": {"went_second": "giles"}}
+{"id": "walk_out.24.vincent", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=vincent", "silent": true, "text": "", "from": "new", "sets": {"went_second": "vincent"}}
+{"id": "walk_out.24.oliver", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=oliver", "silent": true, "text": "", "from": "new", "sets": {"went_second": "oliver"}}
+{"id": "walk_out.24.davy", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=davy", "silent": true, "text": "", "from": "new", "sets": {"went_second": "davy"}}
+{"id": "walk_out.24.ralph", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=ralph", "silent": true, "text": "", "from": "new", "sets": {"went_second": "ralph"}}
+{"id": "walk_out.24.florence", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=florence", "silent": true, "text": "", "from": "new", "sets": {"went_second": "florence"}}
+{"id": "walk_out.24.martin", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=martin", "silent": true, "text": "", "from": "new", "sets": {"went_second": "martin"}}
+{"id": "walk_out.24.marian", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=marian", "silent": true, "text": "", "from": "new", "sets": {"went_second": "marian"}}
+{"id": "walk_out.24.piers", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=piers", "silent": true, "text": "", "from": "new", "sets": {"went_second": "piers"}}
+{"id": "walk_out.24.denis", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=denis", "silent": true, "text": "", "from": "new", "sets": {"went_second": "denis"}}
+{"id": "walk_out.24.lewis", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=lewis", "silent": true, "text": "", "from": "new", "sets": {"went_second": "lewis"}}
+{"id": "walk_out.24.setter", "in": "walk_out", "seq": 24, "who": "telling", "when": "on_second=setter", "silent": true, "text": "", "from": "new", "sets": {"went_second": "setter"}}
+{"id": "walk_out.24.none", "in": "walk_out", "seq": 24, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
