@@ -14,7 +14,7 @@
 {"id": "tub_full.6.v2", "in": "tub_full", "seq": 6, "who": "oliver", "when": "always", "text": "That's a tub for sitting in, and it's for me.", "from": "path"}
 {"id": "tub_full.7.v2", "in": "tub_full", "seq": 7, "who": "telling", "when": "oliver_knee", "text": "He holds on to somebody's shoulder and gets his bad knee over the side. Then he sits down in it, with his boots on, while it empties.", "from": "new"}
 {"id": "tub_full.7.v3", "in": "tub_full", "seq": 7, "who": "telling", "when": "always", "text": "He gets in with his boots on, and he sits there while it empties.", "from": "new"}
-{"id": "tub_full.8.v2", "in": "tub_full", "seq": 8, "who": "toby", "when": "always", "text": "You're not allowed boots in the bath. Grandmother said.", "from": "new"}
+{"id": "tub_full.8.v2", "in": "tub_full", "seq": 8, "who": "toby", "when": "always", "text": "You're not allowed boots in a tub. Grandmother said.", "from": "new"}
 {"id": "tub_full.9.v2", "in": "tub_full", "seq": 9, "who": "telling", "when": "wed=married", "text": "Ursula's got her husband's coat over her arm. She's looking at the wet ground.", "from": "new"}
 {"id": "tub_full.9.v3", "in": "tub_full", "seq": 9, "who": "telling", "when": "always", "text": "Ursula has come up from the nets. She's looking at the wet ground.", "from": "new"}
 {"id": "tub_full.10.v2", "in": "tub_full", "seq": 10, "who": "ursula", "when": "always", "text": "A man once filled a new tub and gave up on it the same night. The wood hadn't had time to swell. You keep on filling it.", "from": "path"}
@@ -33,7 +33,7 @@
 {"id": "tub_holds.2.v4", "in": "tub_holds", "seq": 2, "who": "telling", "when": "tub_by=oliver & lives_up=oliver", "text": "Oliver runs his hand round the outside, and it comes away dry. He puts his bag on today's cart and climbs up after it.", "from": "new"}
 {"id": "tub_holds.2.v5", "in": "tub_holds", "seq": 2, "who": "telling", "when": "tub_by=oliver", "text": "Oliver runs his hand round the outside, and it comes away dry. He goes back to work.", "from": "new"}
 {"id": "tub_holds.2.v6", "in": "tub_holds", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "tub_holds.3.v2", "in": "tub_holds", "seq": 3, "who": "lucy", "when": "tub_by=ulric", "text": "He's at the gate. He's been out there since before it was light, and he says he's waiting for a cart. There isn't one due.", "from": "new"}
+{"id": "tub_holds.3.v2", "in": "tub_holds", "seq": 3, "who": "lucy", "when": "tub_by=ulric", "text": "He's at the gate. He's been out there since before it was light. I asked him what for, and he said the weather.", "from": "new"}
 {"id": "tub_holds.3.v3", "in": "tub_holds", "seq": 3, "who": "lucy", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "tub_holds.4.v2", "in": "tub_holds", "seq": 4, "who": "telling", "when": "tub_by=ulric", "text": "Oliver walks out to the gate and stands next to him. They both look at the road.", "from": "new"}
 {"id": "tub_holds.4.v3", "in": "tub_holds", "seq": 4, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -86,7 +86,7 @@
 {"id": "william_eve.button.v2", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=none & alice_is=town & alice_word", "text": "Alice cuts a button off her own sleeve. She sews it on the inside of the cuff, where one of her boys will find it, and bites off the thread.", "from": "new", "sets": {"button_on": true}}
 {"id": "william_eve.letter", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=now & alice_is=town & alice_word", "text": "Alice takes her letter out from under the sewing and gives it to him. He puts it inside his coat, with the list.", "from": "new", "sets": {"letter_gone": true}}
 {"id": "william_eve.letter.v2", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=now", "text": "Alice's letter is on the table with the list. He puts them both inside his coat.", "from": "new", "sets": {"letter_gone": true}}
-{"id": "william_eve.before", "in": "william_eve", "seq": 2, "who": "alice", "when": "letter_now=before & alice_is=town & alice_word & seen:william_coat", "text": "If he's written me an answer, don't you carry it in with the flour.", "from": "new", "sets": {"letter_gone": true}}
+{"id": "william_eve.before", "in": "william_eve", "seq": 2, "who": "alice", "when": "letter_now=before & alice_is=town & alice_word & seen:william_coat", "text": "If my boy's written me an answer, don't you carry it in with the flour.", "from": "new", "sets": {"letter_gone": true}}
 {"id": "william_eve.before.v2", "in": "william_eve", "seq": 2, "who": "alice", "when": "letter_now=before & alice_is=town & alice_word", "text": "That letter of mine. Did you see it put into his hand?", "from": "new", "sets": {"letter_gone": true}}
 {"id": "william_eve.before.v3", "in": "william_eve", "seq": 2, "who": "telling", "when": "letter_now=before", "text": "He puts the list inside his coat, and a loaf on the top of the bag.", "from": "new", "sets": {"letter_gone": true}}
 {"id": "william_eve.none", "in": "william_eve", "seq": 2, "who": "telling", "when": "always", "text": "He puts the list inside his coat, and a loaf on the top of the bag.", "from": "new"}
@@ -94,6 +94,7 @@
 {"id": "william_eve.2.2.v3", "in": "william_eve", "seq": 2.2, "who": "william", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "william_eve.2.4.v2", "in": "william_eve", "seq": 2.4, "who": "alice", "when": "alice_is=town & alice_word", "text": "And are you eating? You've gone thin.", "from": "new"}
 {"id": "william_eve.2.4.v3", "in": "william_eve", "seq": 2.4, "who": "alice", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "william_eve.2.6.v2.thin", "in": "william_eve", "seq": 2.6, "who": "william", "when": "alice_is=town & alice_word & no_meal", "text": "There was one thin bowl today, and I had all of it, and I ran my finger round it after.", "from": "new"}
 {"id": "william_eve.2.6.v2", "in": "william_eve", "seq": 2.6, "who": "william", "when": "alice_is=town & alice_word", "text": "I had two bowls tonight, and the end of a loaf, and then the other end.", "from": "new"}
 {"id": "william_eve.2.6.v3", "in": "william_eve", "seq": 2.6, "who": "william", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "william_eve.cord", "in": "william_eve", "seq": 3, "who": "telling", "when": "cord_way=west & edward_is=town", "text": "Edward comes over with his cord, coiled and tied. He puts it in the bag himself, under everything else.", "from": "new", "sets": {"cord_west": true}}
@@ -113,11 +114,11 @@
 {"id": "flame_leans.4.v2", "in": "flame_leans", "seq": 4, "who": "ulric", "when": "v4_at=home & ulric_is=town", "text": "I'll count this one, and when the next one's coming I'll tell you so to your face.", "from": "new"}
 {"id": "flame_leans.4.v3", "in": "flame_leans", "seq": 4, "who": "oliver", "when": "v4_at=home & oliver_is=town", "text": "I'll count the days of this one. When the next one's coming, you'll hear it from me.", "from": "new"}
 {"id": "flame_leans.4.v4", "in": "flame_leans", "seq": 4, "who": "ulric", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "flame_leans.5.v2", "in": "flame_leans", "seq": 5, "who": "ralph", "when": "v4_at=home & ralph_is=town", "text": "That broken shell's packed with ash, and it's frozen hard. Somebody has to say how we go in.", "from": "new"}
+{"id": "flame_leans.5.v2", "in": "flame_leans", "seq": 5, "who": "ralph", "when": "v4_at=home & ralph_is=town", "text": "That broken shell's packed with ash, and it's frozen hard. Tell me which way you'd like us to go in, and I'll fetch my tools.", "from": "new"}
 {"id": "flame_leans.5.v3", "in": "flame_leans", "seq": 5, "who": "sybil", "when": "v4_at=home & sybil_is=town", "text": "The broken shell's still full of ash, and it's frozen. Tell me how you want us to go in.", "from": "new"}
 {"id": "flame_leans.5.v4", "in": "flame_leans", "seq": 5, "who": "hugh", "when": "v4_at=home & hugh_is=town", "text": "The broken shell's still full of ash. Sorry. It's frozen as well, and nobody's said how we go in.", "from": "new"}
 {"id": "flame_leans.5.v5", "in": "flame_leans", "seq": 5, "who": "anne", "when": "v4_at=home & anne_is=town", "text": "The broken shell's still full of frozen ash, and nobody has said how we go in.", "from": "new"}
-{"id": "flame_leans.5.v6", "in": "flame_leans", "seq": 5, "who": "telling", "when": "always", "text": "The broken shell's still full of frozen ash. Somebody has to say how to go in.", "from": "new"}
+{"id": "flame_leans.5.v6", "in": "flame_leans", "seq": 5, "who": "telling", "when": "always", "text": "The broken shell's still full of frozen ash, and nobody has said how to go in.", "from": "new"}
 {"id": "under_seats.1", "in": "under_seats", "seq": 1, "who": "telling", "when": "ulric_is=town", "text": "Ulric stops you at the gate. He's holding something wrapped in a bit of blanket.", "from": "new"}
 {"id": "under_seats.1.v2", "in": "under_seats", "seq": 1, "who": "telling", "when": "john_is=town", "text": "John stops you at the gate. He looks round before he says anything.", "from": "new"}
 {"id": "under_seats.1.v3", "in": "under_seats", "seq": 1, "who": "telling", "when": "always", "text": "Elizabeth's at the gate, loading a cart. There's something under the seat, wrapped in a bit of blanket, and she sees you looking at it.", "from": "new"}
@@ -197,13 +198,13 @@
 {"id": "journal.v4.house.v2", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=oliver", "text": "Oliver's living at the lamp-house, because I asked him to. He's taken the door he made, and now I want to know if it fits.", "from": "new"}
 {"id": "journal.v4.house.v3", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & lives_up=lettice", "text": "Lettice is living at the lamp-house, because I asked her to. She sends the crusts back when she doesn't think much of them.", "from": "new"}
 {"id": "journal.v4.house.v4", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2 & o_lamp_house=left", "text": "I never said who should live at the lamp-house, so the setters are taking turns. I can still send somebody.", "from": "new"}
-{"id": "journal.v4.house.v5", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2", "text": "I've brought everybody home from the lamp-house again, and the setters are taking turns up there.", "from": "new"}
+{"id": "journal.v4.house.v5", "in": "journal", "seq": 9431, "who": "journal", "when": "days:o_lamp_house>=2", "text": "I've given the lamp-house back to the setters, and they're taking turns up there.", "from": "new"}
 {"id": "journal.v4.house.v6", "in": "journal", "seq": 9431, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v4.tub", "in": "journal", "seq": 9432, "who": "journal", "when": "seen:tub_holds & tub_by=ulric", "text": "The tub's holding water. Oliver told me something about the staves, and I haven't told Ulric.", "from": "new"}
 {"id": "journal.v4.tub.v2", "in": "journal", "seq": 9432, "who": "journal", "when": "seen:tub_holds & tub_by=oliver", "text": "The tub's holding water. Oliver finished it himself, and he's put a lid on it.", "from": "new"}
 {"id": "journal.v4.tub.v3", "in": "journal", "seq": 9432, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal.v4.dinners", "in": "journal", "seq": 9433, "who": "journal", "when": "days:o_dinners>=2 & dinner_way=stop", "text": "The drivers stop under a lamp now and cook, because I asked for that. The road smells of onions.", "from": "new"}
-{"id": "journal.v4.dinners.v2", "in": "journal", "seq": 9433, "who": "journal", "when": "days:o_dinners>=2 & o_dinners!=left", "text": "I've let Elizabeth go on putting dinners under the cart seats. She still says they're socks.", "from": "new"}
+{"id": "journal.v4.dinners.v2", "in": "journal", "seq": 9433, "who": "journal", "when": "days:o_dinners>=2 & o_dinners!=left", "text": "I've let Elizabeth go on putting dinners under the cart seats. All the drivers still pretend to be surprised.", "from": "new"}
 {"id": "journal.v4.dinners.v3", "in": "journal", "seq": 9433, "who": "journal", "when": "days:o_dinners>=2", "text": "I never said anything about the dinners under the cart seats, so there are breakfasts as well.", "from": "new"}
 {"id": "journal.v4.dinners.v4", "in": "journal", "seq": 9433, "who": "journal", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "screen.v4.sign", "in": "screen", "seq": 9440, "who": "telling", "when": "seen:flame_leans & season=still", "text": "The Drift is coming, in three days at most. There'll be strays on the road, guards with the carts will have to go in twos, and whatever grows at home will give half as much.", "from": "new", "silent": true}
