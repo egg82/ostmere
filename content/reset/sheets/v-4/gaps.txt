@@ -247,6 +247,7 @@ GAPS
    Ruled (design session 46): yes.
 28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so.
    Ruled (design session 46): yes, and the card says it before it's done.
+   Taken off the card since (design session 51): nothing in V-4 asks where the stone goes.
 29. Leaving isn't offered once an unpick has begun, only break. Proposed: yes.
    Ruled (design session 46): yes.
 30. iv-6's last case is over before the heron's shelf can be read, so it can't use up seal_known. Proposed: it's used up here, by the first book.
