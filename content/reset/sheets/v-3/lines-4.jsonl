@@ -1,6 +1,6 @@
 {"id": "supper_fault.1", "in": "supper_fault", "seq": 1, "who": "telling", "when": "no_meal", "text": "It's supper, and it's thin. There's some barley in it and a lot of hot water. Thompson has picked nine grains out of his bowl and put them in a row on the table.", "from": "new"}
 {"id": "supper_fault.1.v2", "in": "supper_fault", "seq": 1, "who": "telling", "when": "always", "text": "It's supper, and it's barley and turnip. Thompson has picked nine grains out of his bowl and put them in a row on the table.", "from": "new"}
-{"id": "supper_fault.2", "in": "supper_fault", "seq": 2, "who": "toby", "when": "always", "text": "You're not allowed to take bits out. You have to eat it how it comes.", "from": "new"}
+{"id": "supper_fault.2", "in": "supper_fault", "seq": 2, "who": "toby", "when": "always", "text": "You can't take bits out. You have to eat it how it comes.", "from": "new"}
 {"id": "supper_fault.3", "in": "supper_fault", "seq": 3, "who": "telling", "when": "always", "text": "He moves three of the nine to one side and looks at them. Then he eats all nine, and what's in the bowl, and puts his spoon down.", "from": "new"}
 {"id": "supper_fault.4", "in": "supper_fault", "seq": 4, "who": "thompson", "when": "always", "text": "One grain in three has split. The bowl was finished anyway.", "from": "path"}
 {"id": "supper_fault.5", "in": "supper_fault", "seq": 5, "who": "telling", "when": "always", "text": "People stop talking, all the way down the table.", "from": "new"}
@@ -15,7 +15,7 @@
 {"id": "supper_fault.12", "in": "supper_fault", "seq": 12, "who": "telling", "when": "years_are=gone", "text": "The big spoon's too heavy for him these days, so Lucy reaches over and takes it. Thompson gets up and stands behind her, and looks at where she's put her hand.", "from": "new"}
 {"id": "supper_fault.12.v2", "in": "supper_fault", "seq": 12, "who": "telling", "when": "always", "text": "He takes it. He looks for somewhere to put it down, and then he lays it across his knees.", "from": "new"}
 {"id": "supper_fault.13", "in": "supper_fault", "seq": 13, "who": "thompson", "when": "years_are=gone", "text": "It should be held lower down.", "from": "new"}
-{"id": "supper_fault.13.v2", "in": "supper_fault", "seq": 13, "who": "thompson", "when": "always", "text": "At what hour is it begun?", "from": "new"}
+{"id": "supper_fault.13.v2", "in": "supper_fault", "seq": 13, "who": "thompson", "when": "always", "text": "At what hour does Mary begin?", "from": "new"}
 {"id": "supper_fault.14", "in": "supper_fault", "seq": 14, "who": "lucy", "when": "years_are=gone", "text": "Here? All right. You say what to do and I'll do it.", "from": "new"}
 {"id": "supper_fault.14.v2", "in": "supper_fault", "seq": 14, "who": "mary", "when": "always", "text": "Before it's light. I'll knock.", "from": "new"}
 {"id": "supper_fault.15", "in": "supper_fault", "seq": 15, "who": "ivo", "when": "always", "text": "Thompson's doing the supper! Tomorrow! Thompson is!", "from": "new"}
@@ -26,11 +26,11 @@
 {"id": "own_supper.2", "in": "own_supper", "seq": 2, "who": "prudence", "when": "prudence_is=town", "text": "It came to the same both times. I've written it down twice, because he asked me to.", "from": "new"}
 {"id": "own_supper.2.z", "in": "own_supper", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "own_supper.3", "in": "own_supper", "seq": 3, "who": "telling", "when": "always", "text": "The turnips are to be cut to the length of a thumb joint. Toby's been given the knife, and one turnip that's already cut, to copy.", "from": "new"}
-{"id": "own_supper.4", "in": "own_supper", "seq": 4, "who": "toby", "when": "always", "text": "It's got to be his thumb. I'm not allowed to use mine, so I have to keep going and asking him for it.", "from": "new"}
+{"id": "own_supper.4", "in": "own_supper", "seq": 4, "who": "toby", "when": "always", "text": "It's got to be his thumb. Mine's too short, so I have to keep going and asking him for it.", "from": "new"}
 {"id": "own_supper.5", "in": "own_supper", "seq": 5, "who": "telling", "when": "years_are=gone", "text": "Nobody may lift the lid. Lucy's standing next to the pot with the big spoon, and Thompson's standing next to Lucy.", "from": "new"}
 {"id": "own_supper.5.v2", "in": "own_supper", "seq": 5, "who": "telling", "when": "always", "text": "Nobody may lift the lid. Thompson's standing next to the pot with the big spoon, and he's been there since midday.", "from": "new"}
 {"id": "own_supper.6", "in": "own_supper", "seq": 6, "who": "mary", "when": "always", "text": "I only want to see if it's caught on the bottom.", "from": "new"}
-{"id": "own_supper.7", "in": "own_supper", "seq": 7, "who": "thompson", "when": "always", "text": "It has been listened to. It has not caught.", "from": "new"}
+{"id": "own_supper.7", "in": "own_supper", "seq": 7, "who": "thompson", "when": "always", "text": "I have listened to it. It has not caught.", "from": "new"}
 {"id": "own_supper.8", "in": "own_supper", "seq": 8, "who": "telling", "when": "years_are=gone", "text": "Supper's an hour late, and Ivo's asleep with his face on the table. Lucy carries the pot over. Thompson goes round behind her and has every bowl filled to the same height.", "from": "new"}
 {"id": "own_supper.8.v2", "in": "own_supper", "seq": 8, "who": "telling", "when": "always", "text": "Supper's an hour late, and Ivo's asleep with his face on the table. Thompson carries the pot over, and fills every bowl to the same height.", "from": "new"}
 {"id": "own_supper.9", "in": "own_supper", "seq": 9, "who": "ulric", "when": "ulric_is=town", "text": "Who cooked this?", "from": "path"}
