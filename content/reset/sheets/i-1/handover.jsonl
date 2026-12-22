@@ -1,0 +1,27 @@
+{"name": "cart_news", "kind": "state", "at_b4": "Done. It is what says the story has reached B4, and the build opens i-1 on it, not on `always`.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "who walked to the ridge", "kind": "state", "at_b4": "Keep `you` or `lucy` in the save. No sheet reads it.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml (o_cart)"}
+{"name": "season", "kind": "state", "at_b4": "still", "from": "i-1 states.jsonl"}
+{"name": "heap", "kind": "store", "at_b4": "Set to 264, whatever was picked up before.", "from": "i-1 states.jsonl"}
+{"name": "lucy", "kind": "person", "at_b4": "In town and named.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml (n1_named)"}
+{"name": "player", "kind": "person", "at_b4": "In town.", "from": "i-1"}
+{"name": "her shelter", "kind": "building", "at_b4": "Built.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml (n1_shelter)"}
+{"name": "woodstack", "kind": "building", "at_b4": "Built or not, as the save has it.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "lean-to", "kind": "building", "at_b4": "Built.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "larder", "kind": "building", "at_b4": "Built.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "smoking rack", "kind": "building", "at_b4": "Built. The strips on it are the smoked store.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "drying wall", "kind": "building", "at_b4": "Stands.", "from": "app/ashfall_app/rules/opening.toml"}
+{"name": "the player's stool", "kind": "prop", "at_b4": "Given to Lucy. Assumed from the chain of cards, not played through.", "from": "app/ashfall_app/rules/days/week_one/day_two.toml (give_stool)"}
+{"name": "warm stone", "kind": "prop", "at_b4": "There, drawn as the camp stone.", "from": "i-1 scene.jsonl"}
+{"name": "snares", "kind": "building", "at_b4": "How many of the 3 are set.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "damp_wood, dry_wood, stones, roots", "kind": "store", "at_b4": "What the save holds, under the caps the Camp levels gave.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "smoked_strips", "kind": "store", "at_b4": "What the save's `smoked` holds, under its cap.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "meat", "kind": "store", "at_b4": "What the save's `catch` holds, under its cap.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml"}
+{"name": "clay, pelts, poles, stakes, pale_ash, fat", "kind": "store", "at_b4": "0. Each opens with the first card that makes it. Each opens with a cap of 36, a starting size.", "from": "no store in the first two days"}
+{"name": "scavenging, woodcutting, foraging, cooking", "kind": "skill", "at_b4": "The level held is the top. Each lift adds three to it.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "crafting, building, combat, arcana", "kind": "skill", "at_b4": "Each opens at level 1 with its first card, and its first top is 4. Combat is the old Melee (id melee).", "from": "no row in the first two days"}
+{"name": "gathering speed", "kind": "rate", "at_b4": "The sheets' 12 raw a hand-hour takes over, at any level held.", "from": "numbers/units.md"}
+{"name": "what the fire burns", "kind": "rate", "at_b4": "r_camp_fire takes over from the `fire` action.", "from": "i-1 rates.jsonl"}
+{"name": "what people eat", "kind": "rate", "at_b4": "The old rates run until the hearth's first layer stands, then the pot takes over.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml (n1_eating)"}
+{"name": "mix and standing orders", "kind": "state", "at_b4": "The shares carried over as they are.", "from": "app/ashfall_app/rules/opening.toml, app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
+{"name": "cold, hungry and tired", "kind": "state", "at_b4": "Ended and no longer shown. The pot and the fires take their place.", "from": "app/ashfall_app/rules/opening.toml"}
+{"name": "night clocks", "kind": "state", "at_b4": "Ended.", "from": "app/ashfall_app/rules/days/week_one/day_one.toml, app/ashfall_app/rules/days/week_one/day_two.toml"}
