@@ -234,7 +234,7 @@
 {"id": "clamp_again.2r", "in": "clamp_again", "seq": 2, "who": "nicholas", "when": "o_quiet=left", "text": "LAST DRIFT I ASKED THE WHOLE HALL TO HELP ME WATCH THE CLAMP, AND THEN I WENT HOME BEFORE IT GOT DARK, AND IT BURNED THROUGH! SO THIS TIME I'M NOT GOING HOME!", "from": "new"}
 {"id": "clamp_again.2s", "in": "clamp_again", "seq": 2, "who": "nicholas", "when": "always", "text": "I ASKED YOU FOR HELP WATCHING THE CLAMP LAST DRIFT, AND YOU SAID NO, AND IT BURNED THROUGH! SO THIS TIME I'VE BUILT TWO SMALL ONES! IF ONE BURNS THROUGH, IT'S ONLY HALF THE SHOUTING!", "from": "path"}
 {"id": "clamp_again.3", "in": "clamp_again", "seq": 3, "who": "telling", "when": "nicholas_is=dead", "text": "", "silent": true, "from": "new"}
-{"id": "clamp_again.3b", "in": "clamp_again", "seq": 3, "who": "telling", "when": "always", "text": "Somebody drops a spoon at the far end. He comes round the fire and sits down next to you.", "from": "new"}
+{"id": "clamp_again.3b", "in": "clamp_again", "seq": 3, "who": "telling", "when": "always", "text": "Somebody drops a spoon at the far end. Nicholas comes round the fire and sits down next to you.", "from": "new"}
 {"id": "clamp_again.4", "in": "clamp_again", "seq": 4, "who": "telling", "when": "nicholas_is=dead", "text": "", "silent": true, "from": "new"}
 {"id": "clamp_again.4b", "in": "clamp_again", "seq": 4, "who": "nicholas", "when": "always", "text": "It's going well!", "from": "new"}
 {"id": "cold_pages.1", "in": "cold_pages", "seq": 1, "who": "telling", "when": "page_supper & page_mark & page_bowl", "text": "Thompson has an empty lamp housing on the bench in the forge yard. Your journal's open beside it, and three pages are lying loose on top.", "from": "new"}
