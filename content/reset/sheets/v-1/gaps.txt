@@ -197,6 +197,9 @@ GAPS, second half
    Ruled (design session 43): yes.
 32. Each cart brings the player home once, and o_beds lets them go back over and stay. Every home scene waits then, and nothing says so: 18 of 400 random players ended there.
    Ruled (design session 43): no new cart. The goals have an at_watch version that says what waits at home and that they can come home.
+33. The outcome line of push_1 plays when its last stage is done, so a player on the push reads "Everybody's home" above the last morning on the grey. Proposed: the real game shows an outcome after the scene its stage brought.
+34. The journal's list for a player who was on the push and never answered. The settled last item, "my answer, which never reached them", isn't true of them. Written: "My answer, which I never gave them."
+35. Ralph's settled line about the keeper, for a push Sybil isn't on, has no scene: he never goes, and grey_night is told by Anne. Proposed: left out.
 FORMAT: a party can't say that two people won't go together. Marian's terms bar the player by the answer instead. The smallest change: `leaves_out` read again for each person as the others are picked.
    Ruled (design session 42): no change. One pair in one stretch isn't worth a word in the format.
 FORMAT: a card's stages can't be fewer on one answer. Proposed: nothing; `needs` holds the last stage instead.
