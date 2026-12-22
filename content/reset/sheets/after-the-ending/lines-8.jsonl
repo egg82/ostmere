@@ -121,7 +121,7 @@
 {"id": "built:cart_1.1", "in": "built:cart_1", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "There's a new cart in the yard."}
 {"id": "built:cart_2.1", "in": "built:cart_2", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "There's a second new cart in the yard."}
 {"id": "built:cart_3.1", "in": "built:cart_3", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "There's a third new cart in the yard."}
-{"id": "built:bed_far.1", "in": "built:bed_far", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "The lamps on the far road are bedded in cauk."}
+{"id": "built:bed_far.1", "in": "built:bed_lamp", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "The lamps on the far road are bedded in cauk."}
 {"id": "built:bed_far_end.1", "in": "built:bed_far_end", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "The last lamps at the far end of the road are bedded in cauk."}
 {"id": "built:wall_post.1", "in": "built:wall_post", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "The Ashwood post has its wall."}
 {"id": "built:wall_camp.1", "in": "built:wall_camp", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "The mining camp has its wall."}

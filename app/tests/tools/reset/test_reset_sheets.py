@@ -71,6 +71,7 @@ PLANTS: dict[str, tuple[Callable[[Sheet], object], str]] = {
     "a card that takes over none": (lambda s: s["play"][0].update(takes_over=[{"when": "always", "card": "barn"}]), "takes over no card: barn"),
     "paid at a stage it hasn't got": (lambda s: s["play"][0].update(pays=[{"what": "x", "amount": 1, "stage": 99}]), "pays at stage 99"),
     "places filled from no crew": (lambda s: s["play"][0].update(who={"slots": 1, "from": [], "if_empty": [], "fill": "mill"}), "fills its places from no crew: mill"),
+    "a party that goes on from no card": (lambda s: s["play"][0].update(who={"slots": 1, "from": [], "if_empty": [], "party_of": ["mill"]}), "goes on from no card: mill"),
     "an answer that counts as maybe": (lambda s: s["offers"][0]["answers"][0].update(counts="maybe"), "can't count as maybe"),
     "a pick that isn't one": (lambda s: s["offers"][0].update(pick="yes"), "pick can only be true"),
     "a card with no label": (lambda s: without(s, "card:bay"), "has no label"),
@@ -433,6 +434,17 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
         Table([sheet], run).send("walk_edge", ["lucy"])
     run.seen.append("K1")
     assert "Odds: knocked down 25%, won 75%." in play(run, [], sheets=[sheet])
+
+
+def test_only_somebody_named_may_go_alone_where_two_are_needed() -> None:
+    sheet = copy.deepcopy(SHEETS[0])
+    sheet["play"][0].update(who={"slots": 2, "least": 2, "alone": ["lucy"], "from": ["lucy", "martin"], "if_empty": []})
+    table = Table([sheet], Run())
+    assert table.parties(sheet["play"][0]) == [("lucy",), ("lucy", "martin")]
+    with pytest.raises(SystemExit):
+        table.send("walk_edge", ["martin"])
+    table.send("walk_edge", ["lucy"])
+    assert table.run.sent["walk_edge"] == ["lucy"]
 
 
 def test_a_job_leaves_out_whoever_cannot_go() -> None:

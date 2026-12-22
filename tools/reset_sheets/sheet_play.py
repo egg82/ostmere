@@ -33,7 +33,7 @@ class Table(Questions):
             raise SystemExit(f"{card} is {who}'s")
         party: Record = who
         able = self.able(party)
-        if not party.get("least", 1) <= len(people) <= self.places(party) or not set(people) <= set(able):
+        if not self.enough(party, people) or len(people) > self.places(party) or not set(people) <= set(able):
             raise SystemExit(f"{card} takes {party.get('least', 1)} to {self.places(party)} of {', '.join(able)}")
         self.run.sent[card] = people
 

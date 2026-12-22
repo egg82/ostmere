@@ -114,7 +114,10 @@ def _send(table: Table, rng: random.Random, lazy: float) -> None:
             able, least = table.able(party), party.get("least", 1)
             if "waits" in party and rng.random() < lazy:
                 continue
-            if len(able) >= least:
+            alone = [p for p in able if p in party.get("alone", [])]
+            if alone and rng.random() < 0.25:
+                table.send(card["id"], alone[:1])
+            elif len(able) >= least:
                 table.send(card["id"], rng.sample(able, rng.randint(least, min(table.places(party), len(able)))))
 
 

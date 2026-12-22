@@ -18,9 +18,11 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     spots, words = {s["id"] for s in shared(root, "spots")}, defaultdict[str, set[str | None]](set)
     for word in shared(root, "acts-vocabulary"):
         words[word["field"]].add(word["value"])
-    out, rates = list[str](), set[str]()
+    out, rates, drawn = list[str](), set[str](), set[str]()
     for sheet in sheets:
         rates |= {f"{sheet.id}/{r['id']}" for r in sheet["rates"]}
+        drawn |= {s["id"] for s in sheet["scene"]}
+        out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_places(sheet, pages, pictures, spots), *_acts(sheet, words, rates))]
     ui = shared(root, "ui-words")
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"})

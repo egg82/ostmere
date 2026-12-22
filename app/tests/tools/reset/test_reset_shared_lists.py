@@ -28,3 +28,9 @@ def test_a_rate_that_acts_on_something_unlisted_is_found(key: str) -> None:
     rate["acts"][key] = "no such thing"
     assert fields.problems(SHEETS, ROOT) == []
     assert f"{sheets[0].id}: rate {rate['id']}: {key} no such thing isn't in the vocabulary" in fields.problems(sheets, ROOT)
+
+
+def test_a_scene_record_that_takes_over_none_is_found() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheets[0]["scene"][0]["takes_over"] = ["barn"]
+    assert f"{sheets[0].id}: scene {sheets[0]['scene'][0]['id']} takes over barn, which isn't an earlier one" in fields.problems(sheets, ROOT)

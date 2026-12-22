@@ -213,7 +213,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `hours_out` is how long somebody is gone for the whole card, the walk included but not the flats on a card with `crosses`, shared evenly over its stages, and `work_hh` is only the work of one stage. A stage with no work and no price takes none of it, and the others keep their own shares. Where a card's text gives days, the text wins.
   Only a party's card, one that names a walker, or a crew's with `crosses` has it: any other crew's card is a line in the mix, however far off the work is. A few others are named exceptions, such as `footings` and `walls`, and are read the same way. It is the base, and the live rates on that time add to it: one for each stage goes on that stage, and any other on the whole before it is shared.
   Where the text gives no time, it is the way there and back and `work_hh` shared by those sent, rounded up to 12 hours. A night away is 24 and home by dark is 12, and nobody is gone for less than the nights the card shows.
-  `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place, and so may `least`.
+  `slots` may be a list of `{"when", "slots"}`, read as `inputs` are, where something opens another place. `alone` names whoever may go by themselves where `least` is two.
   `party_of` is a list of cards: the people out on one of them go on with this card as they are, and nobody is picked. The older card waits, and finishes when this one does, with its `pays`, its `marks` and its lines.
   `leaves_out` is a list of `{"person", "when"}`: whoever can't go just now.
   Nobody who is laid up, standing guard or told to stay off the walks goes on any walk, whichever sheet the card is in: a card's own `leaves_out` adds to that.
@@ -308,7 +308,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `acts`, on a rate and on each entry of `pays`: `on` (what kind of thing), `of` (which one), `op` (`add`, `take`, `times`, `divide`, `set`), `per`, and `scope` where it
   isn't the whole town. `for` is what `"per": "each"` counts: a state or a thing there are so many of now, which multiplies it, or a card, a beat or a raid, and then it acts once each time that happens. `amount` is never read with its sign turned. `said` means that something else does the work, and `shown` that a number is only shown.
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
-- `takes_over` on a rate names the older rates it replaces while its `when` holds.
+- `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked.
