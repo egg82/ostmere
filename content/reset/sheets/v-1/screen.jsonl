@@ -1,0 +1,5 @@
+{"id": "scr_season_v1_sign", "when": "seen:frost_sign & season=drift", "lines": ["season_v1_sign"], "why": "GA1: the season card warns of the Clear, three days ahead"}
+{"id": "scr_season_v1", "when": "seen:clear_lands & season=clear", "lines": ["season_v1"], "why": "GA1: the season card turns to the Clear. Its count is the real game's"}
+{"id": "snd_ring_bare", "when": "seen:empty_ring", "sound": "missing: a crowd standing still outdoors, with wind and no fire", "why": "empty_ring"}
+{"id": "snd_grey", "when": "on_push & seen:grey_night", "sound": "missing: near silence, frost creaking under boots, no wind", "why": "grey_night to push_home, for a player who is out there"}
+{"id": "snd_drip", "when": "seen:thaw", "sound": "missing: slow drips on hot stone, several at once", "why": "thaw"}
