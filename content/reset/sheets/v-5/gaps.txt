@@ -2,7 +2,7 @@ V-5, first structure part: tables, then what the path leaves open.
 Sums are worked by sums.py in the writer's scratch folder, on math/act-5.md's sizes. "Proposed" is the first structure writer's, worked out by nobody.
 
 THE STAND-INS (their writers replace them; ids stay)
-full_table, william_back, who_stands, clear_ridge, last_dance: A1a3.
+who_stands: the fourth structure writer.
 
 A STAGE IS A FIFTEENTH
 Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks. No player ever sees a fifteenth: a card that says one or two fifths reads the stage, as fifths.
@@ -72,11 +72,11 @@ THE FIRE THAT WAITS
 
 MARKS
 mark | ready | the scene | with its people away
-1, stage 3 | at once | full_table (A1a3) | theirs
+1, stage 3 | at once | full_table | carts_in and the third part's tables
 2, stage 6 | at once | count_told | Ulric; Oliver; the telling
-3, stage 9 | at once | william_back (A1a3) | theirs: he may not have left yet, or not be nine days gone
+3, stage 9 | at once | william_back | will_now: the carrier's word
 4, stage 12 | at once; then who_stands on the next visit | hall_evening (A1a2), who_stands (A1a3) | theirs
-5, stage 15 | in the Clear, and the dance and the turn wait for nothing but visits | clear_ridge (A1a3) | theirs
+5, stage 15 | in the Clear, and the dance and the turn wait for nothing but visits | clear_ridge | the telling finds the lamp
 Every mark waits only for the player to be at home and awake, with no quiet day of Sorrel's on that visit.
 
 OLDER RATES THAT STOP BEING TRUE HERE
@@ -112,15 +112,15 @@ FROM THE PLAYS
 
 VISITS IN THE PLAYS (one stage a visit, stand-ins in, so the fed pace; `play` can't slow the bar for a hungry place)
 player | visits to the end | with no scene and no question
-everything answered early (fourteen starts), or no cart, one place hungry, or shut and opened | 22 | 5
-everything left | 24 | 7
+everything answered early (home, no_hall, lost_sybil, and nine changes to home) | 23 | 2, one with a question
+everything left | 25 | 4, one with a question
 twenty days away before visit 1, 3, 6, 9, 13 or 17 | 22 | 5
 waits for the last turn | 28 | 10
 waits 30 visits past the last turn | 57 | 39
 at the post, past the cairn or waking, from visit 6 to 11 | 25 | 8
 at the watch once; three times | 23; 24 | 5; 6
 the piece fetched after the fifth course | 26 | 9
-The five empty ones are 6, 7, 9, 10 and the one between walk_out and light_eve. The first four are A1a3's days.
+The rows below the second are the first writer's, from before the scenes at and between the marks were in. The empty ones now are the visit o_light_page is asked on, and the one between walk_out and light_eve.
 
 SECOND STRUCTURE PART (A1a2): tables, then gaps from 11.
 "Proposed" is the second structure writer's, worked out by nobody.
@@ -209,3 +209,80 @@ GAPS
    Ruled (design session 50): yes.
 21. At a tool's visit the hearth goes up a stage whatever Kate is doing, as with a hungry place (gap 7). r_kate_records is for the build.
    Ruled (design session 50): yes.
+
+THIRD STRUCTURE PART (A1a3): tables, then gaps from 22.
+"Proposed" is the third structure writer's, worked out by nobody. who_stands and o_stand are the fourth's.
+
+WHO SPEAKS, AND WHO INSTEAD
+scene | speaks | what can take them away | instead | nobody
+full_table | Humphrey, Edith | the post shut: he lives in the hall already; Edith driving | the same words, from inside the hall | without Edith it's told
+full_table | Nicholas's joke | nicholas_is=dead | Marian and her seat, if the camp isn't shut | the camp shut too: she gives it to whoever is standing
+full_table | Davy, Lettice (the bowls) | one keeps the lamp-house or the watch, or lives at the post: in with that cart; dead | the telling, for one of them | neither: not said
+ivo_footings | Ivo; Martin; Richard only on o_grace_sleeps=left | Martin or Richard hurt | the telling answers Ivo | o_grace_sleeps never asked: he says that she sleeps now
+hen_sits | Toby, Maud, Catherine, Richard | nothing in any sheet moves the first three; Richard hurt | Toby says it all | -
+crock_found, crock_lid, crock_bang | Mary, Lettice | Lettice dead or hurt | Mary alone, with her half | Mary is in town in every run (iii-7 brings her back)
+walter_string | Walter, Edith | Edith on a cart | Walter alone | walter_is!=town: no scene and no question
+watson_column | Watson and up to six | watson_comes never seen | - | no scene, no question; watson_is=watch: in on the records cart
+last_dance | Walter, Joan, Edith | walter_is!=town | Joan and the singers | -
+william_back, william_in | William, Edward, Alice | will_now=road or never | the carrier from the west | never waits
+sybil_dark | Sybil, Ralph | Sybil dead (lost_is=sybil) | nobody: the fork stays untold | no scene
+alex_gate | Alexander, Hugh, Isabella | Hugh hollowed light or deep: two other versions | - | o_hugh not press, or the stone not moved: he never comes
+clear_ridge | John, Anne, Thomasina, Grace, Richard | John or Anne away or hurt | the telling finds the lamp | grace_is=unborn: Thomasina alone
+still_in, shelf_supper | Maud, Mary; Watson, Lucy | watson_comes never seen | Lucy alone | -
+
+THE NIGHT OF THE CARTS (carts_in; the watch is always open by then, because the Hearth waits for it)
+shut | carts | who is there from outside | what is left out
+nothing | four | the post, the camp, the watch, the lamp-house | nothing
+the post | three | the camp, the watch, the lamp-house | the post's cart. Humphrey is in the hall, Nicholas and Marian too if they walked home (debt 404)
+the camp | three | the post, the watch, the lamp-house | Isabella and Hugh only if pair_at=camp
+the lamp-house | three | the post, the camp, the watch | whoever kept it is in town, and still counts the bowls
+two of them | two | the watch and one | as above
+all three | one | the watch's cart | the bowls are still short: Lucy has the whole town in for it
+the watch | none | the Hearth hasn't reached a mark, and the goal says why | the scene comes at the first mark after it's opened
+Fewest people: the player, Lucy, Mary, Humphrey and the watch's driver. The number over the bowls is a blank, counted that night, and a version without a number holds for none over.
+
+WHAT WILLIAM BRINGS (read in william_back on will_now=home, and in william_in)
+older answer | state | what is said
+Edward's cord went | cord_west | the nephew's own word, and Edward asks how the loaf was
+the cord went north, is under the bed, or was never asked for | !cord_west | nothing about a cord, and nobody remarks on it
+Alice's button | button_on | the boy found it, on his own coat; Alice 'You told me not now...' (o_alice_letter=not) or 'You never said if I could write to him' (left)
+her letter | letter_gone | the answer: he had the middle read again; the bed is in it (debt 804)
+never told of a son, or not in town | neither | Alice isn't in it
+nothing taken | none of the three | Andrew's word to Sybil, and what he ate on the way
+always, with Sybil in town | andrew_word | who Andrew is, said as he gives it (debt 805)
+lost_is=sybil | - | gap 23
+will_now | at the mark | later
+home | all of the above | -
+road | the carrier: how many days off he is | william_in brings it all, on a visit after his nine days
+never | the carrier: Andrew's word only, with who Andrew is | nothing
+
+THE TWO TRADES IN WATSON'S COLUMN
+the player has practised | most | never
+some trades | the one with the most practice; a tie goes to the one practised last | the first untried, in the order the screen lists them
+every trade | the same | the one practised least, and the card says "least" (trade_tried_all)
+nothing | tending: every run has warmed something by hand | smithing
+
+WHICH VISIT, everything answered early
+6 ivo_footings | 7 hen_sits, o_hen | 9 crock_found, o_crock, with walter_string and o_gut where one string is left | 10 watson_column, o_trade | 11 william_back, sybil_dark | 12 last_dance, with alex_gate where he comes | 18 clear_ridge | waiting for the last turn: still_in, then shelf_supper
+The crock left: 10 crock_lid, 11 crock_bang, and sybil_dark goes to 12.
+William under nine days gone at the mark: william_in and sybil_dark on the first free visit after.
+
+OLDER RATES THAT STOP BEING TRUE HERE
+iii-9's r_strings_run: its run is closed with o_strings once walter_string has played; gut still on order comes in with that scene. v-4's r_william_away ends when will_then=home, or at william_in.
+
+GAPS
+22. The path has the crock and Watson on one evening. Two questions, and a third with the string. Proposed: the string shares the crock's visit, and Watson comes on the next.
+23. IV-7 already gave Ralph Andrew's word where the cold took Sybil. Proposed: here William tells Ralph he has told Andrew about her, and Ralph's settled line answers that.
+24. Rulings: Alexander on the visit before the hall evening, which is the night of the bars and full. Proposed: the visit before that, by day, before the dance; missed, the day of the hall evening.
+25. FORMAT: `visited:` counts days looked in on, not visits, so a question can't lapse on the second visit. Here crock_lid and crock_bang count them. Smallest change: `looked:X>=2`. Not needed for this sheet.
+26. The hen's corner has no time for closing. Proposed: three fifths up. After that the change to the box is gone.
+27. o_gut's price. The math says half a day of ruddle at most. Proposed: 7 of the hundred points, a flat half day.
+28. William not nine days gone at the third mark. Proposed: the carrier's word holds the mark, and he brings the rest himself later (rulings: he never holds it up).
+29. With nothing practised, what does Watson name? Proposed: tending, and smithing.
+30. The visit between the button and the lighting has no scene. Proposed: leave it to the writer of the days between; it's one evening, and the dusk is named.
+
+OLDER STATES THAT NAME V-5 AND THAT NOTHING HERE READS YET (grep of the sheet, after this part)
+who_stands' (the fourth writer): apprentice, o_cold, cast_by, stayer, stay_way, stay_off, stayer_cool, frost_5, clawed, crack_down, crack_hurt_1 to 3, house_hurt, house_mark_full, house_light, lamp_tended, hollow_lamps, vouch_off.
+Lines for the scenes' writers: names_book, letters_key, o_reader, prudence_knows, entry_is (902), wed, nest_sleeps, o_lamp_called, lamp_peg, small_house, o_dinners, dinner_way, coat_on, pocket_has, own_tears, sits_by, pages_at, pages_first, last_home, words_way, words_by, words_eve, o_pupil, list_lost, tell_way, years_way.
+Read here through another state: walter_way (strings_now), grace_at (o_grace_sleeps), o_cord and cord_way (cord_west), o_lamp_house (lives_up), cauk_shell (cauk_ahead).
+Not needed here, and proposed to be dropped from this stretch: o_way_in, o_way_in_2, o_way_in_3, trip_1 to trip_3, trips_home, vein_open, light_hurt, o_bright, o_strays, stray_way, stray_saves, case_first, o_cairn, cairn_way, case_is.
