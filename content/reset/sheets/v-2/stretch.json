@@ -1,0 +1,11 @@
+{
+  "id": "v-2",
+  "title": "From the glow to the even draw (B46 to B47)",
+  "opens": "seen:B46",
+  "ends": "seen:B47",
+  "hands_per_visit": 240,
+  "hands_source": "v-1's 240: math/act-4.md, Units, about 40 working hands in town",
+  "limit": "Oil. The road is lit to its end and burns two lamps' worth a night more than comes in. The card names the night the store runs out.",
+  "tinker": "Which lamps burn and on what, who goes after the herd, and which of its crossings they learn first.",
+  "starts_with": "The morning after the second push is home. The Clear holds, the road is lit as far as the last cairn, and a house has to be built where it ends."
+}
