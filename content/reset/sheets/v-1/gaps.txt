@@ -231,3 +231,13 @@ From the second push (push_2_1 to B46)
    Ruled (design session 43): right as it is, a starting size. No line says how long they're off their feet.
 43. A board nobody answered has its party picked when the job ends, so B46 can name somebody who was off their feet when it left.
    Ruled (design session 43): the build writes down who the town sends on the day they go, as iv-7's gap 57 has it. No line changes.
+
+From the readers' rulings (sessions 43 and 44)
+44. two_go: Denis and Constance, or Oliver for one of them, take twice as long. sheets.py plays them at the ordinary pace. The build doubles each stage of push_2 while two_go holds (r_two_days).
+45. What the second push can do is fixed as it leaves: push_2_1 sets low_night, push_reach and risk_is from low_now, reach_now and risk_now, and B46 sets tahr_way. V-2 reads the kept ones. The road's oil and the coats can still be changed, and move only the *_now states.
+46. Somebody who is out on a push can't be given the watch: the build greys that name in iv-7's o_keep_watch until they're home.
+47. While Piers is on push_2 the build keeps Prudence off every job, and he can't go while she's on one. Older cards can't know of him.
+48. no_light waits for Ralph, Walter and Prudence (waits_for), and push_2's last stage waits for no_light. Whoever is out on a job with no end has to be home by the next visit, as `play` has it, or the push would never come in.
+49. Edith never goes on two walks running: V-2 reads sent:push_2=edith for the walk after this one. tahr_killed counts as hunting the herd.
+50. Constance is always in town by now: no sheet sets constance_is to anything else after iii-7. The versions of push_2_1 and push_2's card for her being away are gone.
+51. A free carrying place is worth half a day of a setter's work, 12 hand-hours, as far as the last cairn. Nothing is brought home from past it. Proposed by the design session, worked out by nobody.

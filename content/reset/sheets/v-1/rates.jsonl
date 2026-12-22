@@ -3,7 +3,6 @@
 {"id": "r_push_guard", "when": "stage:push_1>=1 & !seen:push_home & sent:push_1=giles", "what": "guards on the carts", "amount": -1, "source": "iv-7's r_lost_guard"}
 {"id": "r_push_lost", "when": "seen:push_home & (o_press=back | o_press=left)", "what": "loads of food lost to the cold, once, with what the push still carried", "amount": 0.5, "source": "path V-1: the stores carried are lost; math/act-5.md, V-1: the night ration is half a load a party"}
 {"id": "r_press_night", "when": "o_press=on", "what": "more nights out for the first push", "amount": 1, "source": "path V-1"}
-{"id": "r_press_gear", "when": "seen:push_home & o_press=on", "what": "pelts or hides that one walker's gear for the second push doesn't cost, once", "amount": 4, "source": "path V-1, a starting size"}
 {"id": "r_led_further", "when": "led_by=player & stage:push_1>=2", "what": "nights further out that the first push gets, for finding the lamp waiting", "amount": 1, "source": "path V-1, M60"}
 {"id": "r_frost_3_mark", "when": "frost_3", "what": "the mark of a lost toe, shown for good beside whoever came home frostbitten", "amount": 1, "source": "path V-1, Q51"}
 {"id": "r_frost_3_days", "when": "frost_3 & frost_3!=player", "what": "days off their feet, so that they miss the second push", "amount": 7, "source": "path V-1: off the second push. The number is proposed by the design session, worked out by nobody"}
@@ -18,7 +17,7 @@
 {"id": "r_spirit_step", "when": "road_oil=spirit", "what": "half nights less for each walker, but not for warm stones", "amount": -1, "source": "path V-1, r4-N16"}
 {"id": "r_hand_player", "when": "road_oil=hand & o_cold=beacon", "what": "in a hundred of the player's share, warming the far lamps", "amount": 15, "source": "path V-1, a starting size"}
 {"id": "r_hand_setter", "when": "road_oil=hand & o_cold!=beacon", "what": "in a hundred of one setter's day, warming the far lamps", "amount": 15, "source": "path V-1, a starting size"}
-{"id": "r_dark_step", "when": "light_step=2 & seen:lamps_out", "what": "half nights less for each walker, and one for warm stones", "amount": -2, "source": "path V-1: further than under spirit. The size: proposed by the second structure writer, worked out by nobody"}
+{"id": "r_dark_step", "when": "light_step=2", "what": "half nights less for each walker, and one for warm stones", "amount": -2, "source": "path V-1: further than under spirit. The size: proposed by the second structure writer, worked out by nobody"}
 {"id": "r_dark_crack", "when": "road_oil=dark", "what": "the chance each cold night that a dark lamp's lens cracks, until the setter takes it in after three nights", "amount": 0.1, "source": "path V-1, M26; the number: proposed by the design session, worked out by nobody"}
 {"id": "r_dark_lens", "when": "road_oil=dark", "what": "dark nights before a lens is taken in, and lighting that lamp again costs a walk", "amount": 3, "source": "path V-1, GB28"}
 {"id": "r_cart_bed_step", "when": "cart_is=bed", "what": "half nights more for each walker", "amount": 1, "source": "path V-1: a step better"}

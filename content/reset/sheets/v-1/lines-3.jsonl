@@ -5,8 +5,8 @@
 {"id": "card_press_back", "in": "card:o_press", "seq": 11, "who": "telling", "when": "always", "text": "They come home from there. Nobody's hurt. The food that's left is lost to the cold, and you only find out what freezes first. More of it freezes while you decide.", "from": "new"}
 {"id": "btn_press_on.v2", "in": "card:o_press", "seq": 12, "who": "telling", "when": "on_push", "text": "Go on for one more night", "from": "new"}
 {"id": "btn_press_on", "in": "card:o_press", "seq": 12, "who": "telling", "when": "always", "text": "Tell them to go on for one more night", "from": "new"}
-{"id": "card_press_on.v2", "in": "card:o_press", "seq": 13, "who": "telling", "when": "on_push", "text": "You find out everything that freezes, and the next walk's gear costs {p} pelts less. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"p": {"from": "r_press_gear", "example": "four"}, "d": {"from": "r_frost_3_days", "example": "seven"}}}
-{"id": "card_press_on", "in": "card:o_press", "seq": 13, "who": "telling", "when": "always", "text": "They find out everything that freezes, and the next walk's gear costs {p} pelts less. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"p": {"from": "r_press_gear", "example": "four"}, "d": {"from": "r_frost_3_days", "example": "seven"}}}
+{"id": "card_press_on.v2", "in": "card:o_press", "seq": 13, "who": "telling", "when": "on_push", "text": "You find out everything that freezes, and one walker's gear for the next walk costs nothing. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"d": {"from": "r_frost_3_days", "example": "seven"}}}
+{"id": "card_press_on", "in": "card:o_press", "seq": 13, "who": "telling", "when": "always", "text": "They find out everything that freezes, and one walker's gear for the next walk costs nothing. Somebody's likely to be hurt by the frost, and nobody knows how likely. They'd be off their feet for {d} days. The food goes on freezing while you decide.", "from": "new", "fills": {"d": {"from": "r_frost_3_days", "example": "seven"}}}
 {"id": "press_back.1.v4", "in": "o_press=back", "seq": 1, "who": "telling", "when": "on_push", "text": "Nobody argues. They start doing up the packs, and the buckles won't close.", "from": "new"}
 {"id": "press_back.1.v3", "in": "o_press=back", "seq": 1, "who": "telling", "when": "at_watch", "text": "The carter says it over to himself twice, so that he'll have it right at the gate.", "from": "new"}
 {"id": "press_back.1.v2", "in": "o_press=back", "seq": 1, "who": "anne", "when": "anne_is=town & frost_down!=anne", "text": "Turn back. I'll tell the first setter myself, and he can take it from there.", "from": "new"}
@@ -43,17 +43,21 @@
 {"id": "card_push_1.2.v3", "in": "card:push_1", "seq": 2, "who": "telling", "when": "!seen:empty_ring", "text": "People walk out past the last cairn to see what's there. It takes {m} meals. Nobody knows how likely they are to be hurt. The party won't leave until the town has been to the ring.", "from": "new", "fills": {"m": "input:push_1.meals"}}
 {"id": "card_push_1.2.v2", "in": "card:push_1", "seq": 2, "who": "telling", "when": "stage:push_1>=1", "text": "People have walked out past the last cairn to see what's there. Nobody knows how likely they are to be hurt. They'll send word back if they have to choose, and they can't wait long for an answer, because the food freezes.", "from": "new"}
 {"id": "card_push_1.2", "in": "card:push_1", "seq": 2, "who": "telling", "when": "always", "text": "People walk out past the last cairn to see what's there. It takes {m} meals. Nobody knows how likely they are to be hurt. They'll send word back if they have to choose, and they can't wait long for an answer, because the food freezes.", "from": "new", "fills": {"m": "input:push_1.meals"}}
+{"id": "card_push_1.3.out", "in": "card:push_1", "seq": 3, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.3.v2", "in": "card:push_1", "seq": 3, "who": "telling", "when": "player_is=town", "text": "You can go yourself. You get up again if you die, and so you walk in front.", "from": "new"}
 {"id": "card_push_1.3", "in": "card:push_1", "seq": 3, "who": "telling", "when": "always", "text": "You can't go. You aren't at home.", "from": "new"}
+{"id": "card_push_1.4.out", "in": "card:push_1", "seq": 4, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.4.v4", "in": "card:push_1", "seq": 4, "who": "telling", "when": "sybil_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.4.v3", "in": "card:push_1", "seq": 4, "who": "telling", "when": "frost_down=sybil", "text": "Sybil can't go. She's laid up with frostbite.", "from": "new"}
 {"id": "card_push_1.4.v2", "in": "card:push_1", "seq": 4, "who": "telling", "when": "sybil_is=town", "text": "Sybil will go. She knows the signs of the cold. Somebody else has to see to the cold store.", "from": "new"}
 {"id": "card_push_1.4", "in": "card:push_1", "seq": 4, "who": "telling", "when": "always", "text": "Sybil can't go. She isn't in town.", "from": "new"}
+{"id": "card_push_1.5.out", "in": "card:push_1", "seq": 5, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.5.v5", "in": "card:push_1", "seq": 5, "who": "telling", "when": "john_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.5.v4", "in": "card:push_1", "seq": 5, "who": "telling", "when": "frost_down=john", "text": "John can't go. He's laid up with frostbite.", "from": "new"}
 {"id": "card_push_1.5.v3", "in": "card:push_1", "seq": 5, "who": "telling", "when": "laid_up=john", "text": "John can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.5.v2", "in": "card:push_1", "seq": 5, "who": "telling", "when": "john_is=town", "text": "John will go. He can find the way back in bad light. Home has one person fewer to haul.", "from": "new"}
 {"id": "card_push_1.5", "in": "card:push_1", "seq": 5, "who": "telling", "when": "always", "text": "John can't go. He isn't in town.", "from": "new"}
+{"id": "card_push_1.6.out", "in": "card:push_1", "seq": 6, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.6.v9", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.6.v8", "in": "card:push_1", "seq": 6, "who": "telling", "when": "watch_by=giles", "text": "Giles can't go. He's keeping the watch across the flats.", "from": "new"}
 {"id": "card_push_1.6.v7", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_is=hollowed & taken_way=deep", "text": "Giles can't go. The city took too much of him.", "from": "new"}
@@ -63,24 +67,28 @@
 {"id": "card_push_1.6.v3", "in": "card:push_1", "seq": 6, "who": "telling", "when": "laid_up=giles", "text": "Giles can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.6.v2", "in": "card:push_1", "seq": 6, "who": "telling", "when": "giles_is=town | giles_is=hollowed", "text": "Giles will go. He's a guard, and the carts have one fewer while he's out.", "from": "new"}
 {"id": "card_push_1.6", "in": "card:push_1", "seq": 6, "who": "telling", "when": "always", "text": "Giles can't go. He isn't in town.", "from": "new"}
+{"id": "card_push_1.7.out", "in": "card:push_1", "seq": 7, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.7.v6", "in": "card:push_1", "seq": 7, "who": "telling", "when": "!pair_at | hugh_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.7.v5", "in": "card:push_1", "seq": 7, "who": "telling", "when": "hugh_is=hollowed & taken_way=deep", "text": "Hugh can't go. The city took too much of him.", "from": "new"}
 {"id": "card_push_1.7.v4", "in": "card:push_1", "seq": 7, "who": "telling", "when": "second_hurt=hugh | hugh_is=hurt", "text": "Hugh can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.7.v3", "in": "card:push_1", "seq": 7, "who": "telling", "when": "laid_up=hugh", "text": "Hugh can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.7.v2", "in": "card:push_1", "seq": 7, "who": "telling", "when": "hugh_is=town | hugh_is=hollowed", "text": "Hugh will go. He knows stone. Nobody works the face at the seam while he's out.", "from": "new"}
 {"id": "card_push_1.7", "in": "card:push_1", "seq": 7, "who": "telling", "when": "always", "text": "Hugh can't go. He isn't in town.", "from": "new"}
+{"id": "card_push_1.8.out", "in": "card:push_1", "seq": 8, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.8.v6", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.8.v5", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=hollowed", "text": "Lewis can't go. He hasn't been himself since the city.", "from": "new"}
 {"id": "card_push_1.8.v4", "in": "card:push_1", "seq": 8, "who": "telling", "when": "second_hurt=lewis | lewis_is=hurt", "text": "Lewis can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.8.v3", "in": "card:push_1", "seq": 8, "who": "telling", "when": "laid_up=lewis", "text": "Lewis can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.8.v2", "in": "card:push_1", "seq": 8, "who": "telling", "when": "lewis_is=town", "text": "Lewis will go. He can mend a lamp fitting where it stands. The forge has one person fewer.", "from": "new"}
 {"id": "card_push_1.8", "in": "card:push_1", "seq": 8, "who": "telling", "when": "always", "text": "Lewis can't go. He isn't in town.", "from": "new"}
+{"id": "card_push_1.9.out", "in": "card:push_1", "seq": 9, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.9.v6", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=dead", "text": "", "from": "new", "silent": true}
 {"id": "card_push_1.9.v5", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=hollowed", "text": "Vincent can't go. He hasn't been himself since the city.", "from": "new"}
 {"id": "card_push_1.9.v4", "in": "card:push_1", "seq": 9, "who": "telling", "when": "second_hurt=vincent | vincent_is=hurt", "text": "Vincent can't go. He's hurt.", "from": "new"}
 {"id": "card_push_1.9.v3", "in": "card:push_1", "seq": 9, "who": "telling", "when": "laid_up=vincent", "text": "Vincent can't go. He's laid up.", "from": "new"}
 {"id": "card_push_1.9.v2", "in": "card:push_1", "seq": 9, "who": "telling", "when": "vincent_is=town", "text": "Vincent will go. He can keep a lamp glass from cracking. Nobody's at his bench while he's out.", "from": "new"}
 {"id": "card_push_1.9", "in": "card:push_1", "seq": 9, "who": "telling", "when": "always", "text": "Vincent can't go. He isn't in town.", "from": "new"}
+{"id": "card_push_1.10.out", "in": "card:push_1", "seq": 10, "who": "telling", "when": "stage:push_1>=1", "from": "new", "silent": true, "text": ""}
 {"id": "card_push_1.10.v2", "in": "card:push_1", "seq": 10, "who": "telling", "when": "oliver_is=town", "text": "Oliver will go. He says so whenever anybody walks past the board.", "from": "new"}
 {"id": "card_push_1.10", "in": "card:push_1", "seq": 10, "who": "telling", "when": "always", "text": "Oliver can't go. He isn't in town.", "from": "new"}
 {"id": "card_push_1.11.v3", "in": "card:push_1", "seq": 11, "who": "telling", "when": "davy_is=dead", "text": "", "from": "new", "silent": true}
@@ -132,6 +140,7 @@
 {"id": "goal_v1_going_2", "in": "goal", "seq": 1, "who": "telling", "when": "party:push_2>=1 & !stage:push_2>=1", "text": "Wait for the second party to leave by the north gate. They'll go as soon as it's light.", "from": "new"}
 {"id": "goal_v1_names_2", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_push_names", "text": "Send the people whose names are on the board, or rub them out.", "from": "new"}
 {"id": "goal_v1_nobody", "in": "goal", "seq": 1, "who": "telling", "when": "seen:nobody & !stage:push_2>=1", "text": "Send the two whose names are on the board, or let them go by themselves.", "from": "new"}
+{"id": "goal_v1_lamps", "in": "goal", "seq": 1, "who": "telling", "when": "stage:cold_gear>=2 & !stage:push_2>=1 & !(done:fill_in | road_full)", "text": "Get a lamp put at every cairn. The second party can't leave until there is one.", "from": "new"}
 {"id": "goal_v1_north", "in": "goal", "seq": 1, "who": "telling", "when": "stage:cold_gear>=2 & !stage:push_2>=1", "text": "Send a second party past the last cairn. There's a coat for each of them.", "from": "new"}
 {"id": "goal_v1_coats", "in": "goal", "seq": 1, "who": "telling", "when": "seen:seed_bed & !stage:cold_gear>=2 & done:clear_beds", "text": "Get two coats made for the walkers. The beds have all got their pelts.", "from": "new"}
 {"id": "goal_v1_work", "in": "goal", "seq": 1, "who": "telling", "when": "seen:seed_bed & !stage:cold_gear>=2", "text": "Get two coats made for the walkers, and pelts for the beds.", "from": "new"}
@@ -174,6 +183,7 @@
 {"id": "return_v1_ask_marian", "in": "return", "seq": 3, "who": "telling", "when": "open:o_ask_marian & !stage:push_2>=1", "text": "Marian hasn't heard yet if you want her on the walk north.", "from": "new"}
 {"id": "return_v1_names_2", "in": "return", "seq": 3, "who": "telling", "when": "open:o_push_names", "text": "There are names in pencil on the board for the walk north, and nobody's sent them or rubbed them out.", "from": "new"}
 {"id": "return_v1_nobody", "in": "return", "seq": 3, "who": "telling", "when": "seen:nobody & !stage:push_2>=1", "text": "There are two names on the board for the walk north, and they haven't left yet.", "from": "new"}
+{"id": "return_v1_lamps", "in": "return", "seq": 3, "who": "telling", "when": "stage:cold_gear>=2 & !stage:push_2>=1 & !(done:fill_in | road_full)", "text": "The new coats are ready, and nobody can go north in them until there's a lamp at every cairn.", "from": "new"}
 {"id": "return_v1_north", "in": "return", "seq": 3, "who": "telling", "when": "stage:cold_gear>=2 & !stage:push_2>=1", "text": "The new coats are ready, and nobody's gone north in them yet.", "from": "new"}
 {"id": "return_v1_going_2", "in": "return", "seq": 3, "who": "telling", "when": "!at_watch & stage:push_2>=1 & !seen:push_2_1", "text": "The packs for the second walk past the last cairn are by the north gate.", "from": "new"}
 {"id": "return_v1_work", "in": "return", "seq": 3, "who": "telling", "when": "seen:seed_bed & !stage:cold_gear>=2", "text": "There are coats to make for the walkers, and the beds want pelts.", "from": "new"}
