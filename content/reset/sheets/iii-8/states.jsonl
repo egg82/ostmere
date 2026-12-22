@@ -57,4 +57,4 @@
 {"id": "o_hold_2", "kind": "choice", "values": ["yes", "no", "left"], "about": "The first answer about a second held working. left: no.", "read_later": ["the-close"]}
 {"id": "hold_2", "kind": "choice", "values": ["yes", "no"], "about": "Whether the player wants a second held working now. It holds whatever the first leaves short.", "read_later": ["iii-9"]}
 {"id": "below_far", "kind": "count", "start": 0, "about": "The furthest any walk below has got, in paces. The real game keeps it.", "read_later": ["iii-9", "iv-1"]}
-{"id": "hugh_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "town", "about": "Where Hugh is. town covers the camp too: pair_at says which of the two he lives in.", "read_later": ["iv-2", "iv-3", "v-1"]}
+{"id": "hugh_is", "kind": "choice", "values": ["unmet", "town", "post", "road", "hurt", "hollowed", "dead"], "start": "unmet", "about": "Where Hugh is. town covers the camp too: pair_at says which of the two he lives in.", "read_later": ["iv-2", "iv-3", "v-1"]}

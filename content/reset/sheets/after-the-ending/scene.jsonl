@@ -11,3 +11,5 @@
 {"id": "chicks", "at": "Sorrel's fire", "when": "seen:see_chicks & !seen:see_soup", "day": "nine chicks, one of them always last", "night": "all of them under the hen", "art": "missing: nine chicks"}
 {"id": "young_hens", "at": "the yard", "when": "seen:see_soup", "day": "nine half-grown birds, one of them always last", "night": "in a row along the box", "art": "missing: nine young hens"}
 {"id": "cart_mended", "at": "the yard", "when": "seen:roll_lucy", "day": "a cart the right way up, with both its wheels on", "night": "the same", "art": "as now"}
+{"id": "small_house_upper", "at": "the upper small house by the lane", "when": "browns_in", "day": "a small house with a door on the lane", "night": "its window lit, or dark if they're out", "art": "missing: a small house with a door on the lane, two alike"}
+{"id": "small_house_middle", "at": "the middle small house by the lane", "when": "rippons_in", "day": "a small house with a door on the lane", "night": "its window lit, or dark if they're out", "art": "missing: a small house with a door on the lane, two alike"}

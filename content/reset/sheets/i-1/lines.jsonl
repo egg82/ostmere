@@ -132,6 +132,8 @@
 {"id": "built_walk_edge.1", "in": "built:walk_edge", "seq": 1, "who": "lucy", "when": "always", "text": "You've been round the edge of the camp.", "from": "new"}
 {"id": "screen_still", "in": "screen", "seq": 1, "who": "telling", "when": "seen:K1", "text": "The Still is a season with no wind. Fog is coming, and wood dries slowly in fog.", "from": "new", "silent": true}
 {"id": "screen_crafting", "in": "screen", "seq": 2, "who": "telling", "when": "done:clay_hearth", "text": "Crafting can go up three more levels. The next thing it teaches is hafting, which is fixing a head onto a shaft.", "from": "new", "silent": true}
+{"id": "screen_ground", "in": "screen", "seq": 3, "who": "telling", "when": "always", "text": "The ground near the camp is picked clean. Wood and roots are a walk away now, so an hour brings in much less than it did.", "from": "new"}
+{"id": "screen_needs", "in": "screen", "seq": 4, "who": "telling", "when": "always", "text": "There's somebody to share the fire with now, so you don't have to watch your own cold, hunger and tiredness any more.", "from": "new"}
 {"id": "card_o_stay.1", "in": "card:o_stay", "seq": 1, "who": "telling", "when": "always", "text": "Martin asks if he can stay. Where does he sleep?", "from": "new"}
 {"id": "card_stay_told", "in": "card:o_stay", "seq": 2, "who": "telling", "when": "always", "text": "Martin will remember where you put him.", "from": "path"}
 {"id": "btn_stay_room", "in": "card:o_stay.room", "seq": 1, "who": "telling", "when": "always", "text": "Room at your fire", "from": "new"}
@@ -163,7 +165,7 @@
 {"id": "card_clay_hearth.1", "in": "card:clay_hearth", "seq": 1, "who": "telling", "when": "always", "text": "Build a clay hearth", "from": "new"}
 {"id": "card_clay_hearth.2", "in": "card:clay_hearth", "seq": 2, "who": "telling", "when": "always", "text": "It holds a pot, so you can make stew. It burns {n} dry wood an hour, on top of the {m} an hour the camp fire burns.", "from": "new", "fills": {"n": {"from": "rate r_hearth", "example": "2"}, "m": {"from": "rate r_camp_fire", "example": "1"}}}
 {"id": "card_larder_floor.1", "in": "card:larder_floor", "seq": 1, "who": "telling", "when": "always", "text": "Lay a stone floor in the larder", "from": "new"}
-{"id": "card_larder_floor.2", "in": "card:larder_floor", "seq": 2, "who": "telling", "when": "always", "text": "The roots keep longer off the wet ground, and nothing can dig its way in.", "from": "new"}
+{"id": "card_larder_floor.2", "in": "card:larder_floor", "seq": 2, "who": "telling", "when": "always", "text": "With a stone floor under them you can stack more roots in the larder, and nothing can dig its way in.", "from": "new"}
 {"id": "card_rack_roof.1", "in": "card:rack_roof", "seq": 1, "who": "telling", "when": "always", "text": "Put a roof over the drying wood", "from": "new"}
 {"id": "card_rack_roof.2", "in": "card:rack_roof", "seq": 2, "who": "telling", "when": "always", "text": "Wood goes on drying under it when the fog comes in.", "from": "new"}
 {"id": "card_watch_fire.1", "in": "card:watch_fire", "seq": 1, "who": "telling", "when": "always", "text": "Build a fire at the gap", "from": "new"}
@@ -174,7 +176,7 @@
 {"id": "card_stream_bed.2", "in": "card:stream_bed", "seq": 2, "who": "telling", "when": "always", "text": "It takes half a day there and back, and you come home wet. You carry {n} stones.", "from": "new", "fills": {"n": {"from": "stones stream_bed brings", "example": "60"}}}
 {"id": "card_heap", "in": "card:heap", "seq": 1, "who": "telling", "when": "heap>=12", "text": "The stone heap has about {n} stones left. When they're gone, the next ones are further away.", "from": "new", "fills": {"n": "heap"}}
 {"id": "card_heap.2", "in": "card:heap", "seq": 1, "who": "telling", "when": "always", "text": "There's nothing left in the stone heap worth carrying. The next stones come from the stream.", "from": "new"}
-{"id": "card_trees", "in": "card:trees", "seq": 1, "who": "telling", "when": "always", "text": "There are about {n} loads of wood left standing near the camp.", "from": "new", "fills": {"n": {"from": "the near trees' count (gap 4)", "example": "0"}}}
+{"id": "card_trees", "in": "card:trees", "seq": 1, "who": "telling", "when": "always", "text": "There are about {n} loads of wood left standing near the camp.", "from": "new", "fills": {"n": {"from": "the near trees' count, which starts at r_near_trees", "example": "sixty"}}}
 {"id": "card_row_martin", "in": "card:row_martin", "seq": 1, "who": "telling", "when": "always", "text": "Martin's day", "from": "new"}
 {"id": "card_ready_in", "in": "card:ready_in", "seq": 1, "who": "telling", "when": "always", "text": "Finished in about {t}", "from": "new", "fills": {"t": {"from": "time to the next stage at this mix", "example": "9 hours"}}}
 {"id": "card_waiting_for", "in": "card:waiting_for", "seq": 1, "who": "telling", "when": "always", "text": "Waiting for {n} more {what}", "from": "new", "fills": {"n": {"from": "what the stage is short of", "example": "12"}, "what": {"from": "the store that takes longest", "example": "stones"}}}

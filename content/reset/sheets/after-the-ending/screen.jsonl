@@ -4,7 +4,7 @@
 {"id": "scr_hands", "when": "final_way=sorrel & seen:sorrel_hands", "lines": ["screen_after.hands"], "why": "M4: the share bar is drawn with the player's hands on it"}
 {"id": "scr_order", "when": "o_worst", "lines": ["screen_after.order"], "why": "Q85: the standing order stays on the party board and can be changed there"}
 {"id": "scr_roll", "when": "final_way=roll & o_go_on", "lines": ["screen_after.roll"], "why": "E-d: how long the roll is. Never whether it's enough"}
-{"id": "snd_cockerel", "when": "seen:see_cockerel", "sound": "missing: a cockerel, some way off", "why": "Once each morning, and never on time"}
-{"id": "snd_laugh", "when": "seen:see_laugh", "sound": "missing: a baby laughing", "why": "The scene's own, once"}
-{"id": "snd_gap", "when": "o_roll_joan=not & walter_is=town & strings_now!=last | o_roll_joan=left & walter_is=town & strings_now!=last", "sound": "missing: a fiddle tune with a gap of one line", "why": "The tune with one line left out"}
-{"id": "snd_case", "when": "o_roll_joan=not & walter_is=town & strings_now=last | o_roll_joan=left & walter_is=town & strings_now=last", "sound": "missing: fingers tapping on a wooden case, with a gap of one line", "why": "GB11: the same, tapped on the case"}
+{"id": "snd_cockerel", "when": "seen:see_cockerel", "sound": "missing: a cockerel, some way off", "why": "Once each morning, and never on time", "plays": "once"}
+{"id": "snd_laugh", "when": "seen:see_laugh", "sound": "missing: a baby laughing", "why": "The scene's own, once", "plays": "once"}
+{"id": "snd_gap", "when": "o_roll_joan=not & walter_is=town & strings_now!=last | o_roll_joan=left & walter_is=town & strings_now!=last", "sound": "missing: a fiddle tune with a gap of one line", "why": "The tune with one line left out", "plays": "music"}
+{"id": "snd_case", "when": "o_roll_joan=not & walter_is=town & strings_now=last | o_roll_joan=left & walter_is=town & strings_now=last", "sound": "missing: fingers tapping on a wooden case, with a gap of one line", "why": "GB11: the same, tapped on the case", "plays": "music"}

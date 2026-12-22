@@ -17,3 +17,4 @@
 {"id": "night_frost", "at": "all open ground", "when": "seen:T1 & season=clear & !deer_over", "day": "white until the sun is up, then bare", "night": "white everywhere but a ring round each fire", "art": "missing: frosted ground, with the rings"}
 {"id": "ridge_row", "at": "the top of the ridge", "when": "seen:ridge_sun & season=clear", "day": "first thing only: a row of people, lit from the head down", "night": "not seen", "art": "missing: the row, small, from behind"}
 {"id": "melt_strip", "at": "the melt, past the palisade on the stream side", "when": "seen:T2", "day": "a strip of wet green grass; cropped and empty on done:hunt_deer or seen:deer_gone", "night": "dark", "art": "missing: the strip, green and cropped"}
+{"id": "wood_store", "at": "SHED (570, 296)", "when": "stage:hall>=1", "day": "a thatched roof on posts, with the wood under it", "night": "dark", "art": "today's woodshed"}
