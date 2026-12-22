@@ -34,7 +34,7 @@
 {"id": "still_in.14.short", "in": "still_in", "seq": 14, "who": "telling", "when": "house_bar=short", "text": "", "from": "new", "silent": true, "sets": {"house_read": "short"}}
 {"id": "still_in.14.empty", "in": "still_in", "seq": 14, "who": "telling", "when": "house_bar=empty", "text": "", "from": "new", "silent": true, "sets": {"house_read": "empty"}}
 {"id": "still_in.14.shut", "in": "still_in", "seq": 14, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true, "sets": {"house_read": "shut"}}
-{"id": "walk_out.1.up", "in": "walk_out", "seq": 1, "who": "telling", "when": "anybody_up", "text": "It's early, and the gate's open. Anne lights the hand lamps one from another and gives them out.", "from": "new"}
+{"id": "walk_out.1.up", "in": "walk_out", "seq": 1, "who": "telling", "when": "anybody_up", "text": "It's early, and the gate's open. Anne has the hand lamps lit and ready.", "from": "new"}
 {"id": "walk_out.1", "in": "walk_out", "seq": 1, "who": "telling", "when": "always", "text": "It's early, and there's no name on the board. Anne opens the gate, looks up the road, and shuts it again.", "from": "new"}
 {"id": "walk_out.2.setter", "in": "walk_out", "seq": 2, "who": "telling", "when": "on_causeway=setter", "text": "One of Anne's setters goes down to the causeway.", "from": "new"}
 {"id": "walk_out.2", "in": "walk_out", "seq": 2, "who": "telling", "when": "on_causeway!=none", "text": "{who} goes down to the causeway.", "from": "new", "fills": {"who": "on_causeway"}}
@@ -48,9 +48,9 @@
 {"id": "walk_out.4.setter", "in": "walk_out", "seq": 4, "who": "telling", "when": "on_far=setter", "text": "One of Anne's setters has the far cold road, and is out of sight before the sun's up.", "from": "new"}
 {"id": "walk_out.4", "in": "walk_out", "seq": 4, "who": "telling", "when": "on_far!=none", "text": "{who} has the far cold road, and is out of sight before the sun's up.", "from": "new", "fills": {"who": "on_far"}}
 {"id": "walk_out.4.n", "in": "walk_out", "seq": 4, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
-{"id": "walk_out.5", "in": "walk_out", "seq": 5, "who": "lucy", "when": "anybody_up", "text": "They've all got bread, and I've told them to eat it today, before it freezes.", "from": "new"}
+{"id": "walk_out.5", "in": "walk_out", "seq": 5, "who": "lucy", "when": "anybody_up", "text": "There's bread packed, and I've said to eat it today, before it freezes.", "from": "new"}
 {"id": "walk_out.5.n", "in": "walk_out", "seq": 5, "who": "lucy", "when": "always", "text": "Is that everybody in? Then come and get warm.", "from": "new"}
-{"id": "walk_out.6", "in": "walk_out", "seq": 6, "who": "anne", "when": "anybody_up", "text": "They'll be home two days after it's lit. I've told them that, and I've told them which lamps.", "from": "new"}
+{"id": "walk_out.6", "in": "walk_out", "seq": 6, "who": "anne", "when": "anybody_up", "text": "It's home again two days after it's lit. I've said so, and I've said which lamps.", "from": "new"}
 {"id": "walk_out.6.n", "in": "walk_out", "seq": 6, "who": "anne", "when": "always", "text": "My setters went out last night. They each know which lamp.", "from": "new"}
 {"id": "walk_out.21.john", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=john", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "john"}}
 {"id": "walk_out.21.sybil", "in": "walk_out", "seq": 21, "who": "telling", "when": "on_causeway=sybil", "silent": true, "text": "", "from": "new", "sets": {"went_causeway": "sybil"}}
@@ -230,9 +230,10 @@
 {"id": "shelf_supper.2.n", "in": "shelf_supper", "seq": 2, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "shelf_supper.3", "in": "shelf_supper", "seq": 3, "who": "telling", "when": "always", "text": "Lucy puts a bowl on the top course for you, and eats hers standing beside it.", "from": "new"}
 {"id": "shelf_supper.4", "in": "shelf_supper", "seq": 4, "who": "lucy", "when": "always", "text": "Somebody has to say it's supper, so you'll come and eat it.", "from": "path"}
+{"id": "journal.9730.one", "in": "journal", "seq": 9730, "who": "journal", "when": "seen:walk_out & (on_far=none & (on_causeway!=none & on_near=none | on_causeway=none & on_near!=none & on_second=none & !(on_near=hugh & hugh_with=alexander)) | on_causeway=none & on_near=none & on_far!=none)", "text": "One person went out this morning. I'd put the name on the board myself, and I watched the lamp as far as the bend.", "from": "new"}
 {"id": "journal.9730", "in": "journal", "seq": 9730, "who": "journal", "when": "seen:walk_out & anybody_up", "text": "They went out this morning with their lamps. I put the names on the board, and I watched them as far as the bend.", "from": "new"}
 {"id": "journal.9730.v2", "in": "journal", "seq": 9730, "who": "journal", "when": "seen:walk_out & o_stand_where=nobody", "text": "I said that nobody should go out on the roads, and nobody has. It's Anne's setters who are at the lamps.", "from": "new"}
-{"id": "journal.9730.v3", "in": "journal", "seq": 9730, "who": "journal", "when": "seen:walk_out", "text": "Nobody's name went up on the board, because I never put one there. Anne's setters are at the lamps.", "from": "new"}
+{"id": "journal.9730.v3", "in": "journal", "seq": 9730, "who": "journal", "when": "seen:walk_out", "text": "Nobody from the board went out this morning. Anne's setters are at the lamps.", "from": "new"}
 {"id": "journal.9730.n", "in": "journal", "seq": 9730, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "journal.9731", "in": "journal", "seq": 9731, "who": "journal", "when": "done:last_course & light_price=ash", "text": "I raked my own ash into baskets today, to pay for the lighting. It took longer than laying the course did.", "from": "new"}
 {"id": "journal.9731.v2", "in": "journal", "seq": 9731, "who": "journal", "when": "done:last_course & light_page=supper", "text": "I'm paying for the lighting with a page out of this book. It's the one about the night Mary and Edward came. I've read it twice today.", "from": "new"}
