@@ -60,7 +60,7 @@
 {"id": "small_town.8", "in": "small_town", "seq": 8, "who": "ivo", "when": "always", "text": "She's always somewhere else when you go and look!", "from": "path"}
 {"id": "small_town.9", "in": "small_town", "seq": 9, "who": "telling", "when": "wed=married", "text": "The biggest house is Oliver's. It has a lid on it, made of bark.", "from": "new"}
 {"id": "small_town.9.z", "in": "small_town", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "small_town.10", "in": "small_town", "seq": 10, "who": "maud", "when": "wed=married", "text": "That's for the wedding. It comes off, so you can see if they're in.", "from": "new"}
+{"id": "small_town.10", "in": "small_town", "seq": 10, "who": "maud", "when": "wed=married", "text": "That was for the wedding. It comes off, so you can see if they're in.", "from": "new"}
 {"id": "small_town.10.z", "in": "small_town", "seq": 10, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "small_town.11", "in": "small_town", "seq": 11, "who": "telling", "when": "constance_is=town", "text": "Constance's house is at the far end next to Ambrose's, a long way from the pot.", "from": "new"}
 {"id": "small_town.11.z", "in": "small_town", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
@@ -159,7 +159,8 @@
 {"id": "journal_v3_9355.v2", "in": "journal", "seq": 9355, "who": "journal", "when": "days:o_house_guard>=1 & house_stands=davy", "text": "Davy's standing guard at the lamp-house. I asked him, and he took his own blanket.", "from": "new"}
 {"id": "journal_v3_9355.v3", "in": "journal", "seq": 9355, "who": "journal", "when": "days:o_house_guard>=1 & house_guard=nobody & !scarp_empty", "text": "Nobody's standing guard at the lamp-house. If an ounce gets in, the light goes out.", "from": "new"}
 {"id": "journal_v3_9355.z", "in": "journal", "seq": 9355, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
-{"id": "screen.v3.crew_walls", "in": "screen", "seq": 9350, "who": "telling", "when": "crew_walled", "text": "The stone crew has put up what was left of the lamp-house's walls. They didn't wait to be asked.", "from": "new"}
+{"id": "screen.v3.crew_walls.part", "in": "screen", "seq": 9350, "who": "telling", "when": "crew_walled & stage:walls>=1", "text": "The stone crew has put up the rest of the lamp-house's walls. They didn't wait to be asked.", "from": "new"}
+{"id": "screen.v3.crew_walls", "in": "screen", "seq": 9350, "who": "telling", "when": "crew_walled", "text": "The stone crew has put up the lamp-house's walls. They didn't wait to be asked.", "from": "new"}
 {"id": "screen.v3.crew_walls.z", "in": "screen", "seq": 9350, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "screen.v3.crew_lamps.party", "in": "screen", "seq": 9351, "who": "telling", "when": "crew_relit & lamps_gone=3 & (o_press_on=back | o_press_on=left)", "text": "The last three lamps on the road are lit again. The party did it on their way home, so it took none of the setters' time. They're plain lamps, and they burn more oil.", "from": "new"}
 {"id": "screen.v3.crew_lamps", "in": "screen", "seq": 9351, "who": "telling", "when": "crew_relit", "text": "The setters have stood plain lamps in for the ones that were still out on the road. It took them a day, and plain lamps burn more oil.", "from": "new"}
