@@ -94,3 +94,16 @@ The waystation's and the caches' own bar: not declared, and in none of the sums.
 
 FROM THE PLAYS
 9. The bars read as the Clear comes in count the Drift's loads, and from the cairn the Drift just fits. So a player at the cairn who fed everybody has every bar full that night, and o_short_bar isn't asked. It's asked from the hollow, after a raid, or where a place was left out. The path says somebody will be short that night. Proposed: leave the sizes, and bar_caller plays its "every bar full" version; the Clear's shortage then bites on the last turn's reading, and nobody comes about that one but the goal and the map.
+10. Nothing older brings a player home from the watch when a scene waits. Here sent_for does it once, and the card cart_back every time after. Proposed: the same for V-6.
+
+VISITS IN THE PLAYS (one stage a visit, stand-ins in, so the fed pace; `play` can't slow the bar for a hungry place)
+player | visits to the end | with no scene and no question
+everything answered early (fourteen starts), or no cart, one place hungry, or shut and opened | 22 | 5
+everything left | 24 | 7
+twenty days away before visit 1, 3, 6, 9, 13 or 17 | 22 | 5
+waits for the last turn | 28 | 10
+waits 30 visits past the last turn | 57 | 39
+at the post, past the cairn or waking, from visit 6 to 11 | 25 | 8
+at the watch once; three times | 23; 24 | 5; 6
+the piece fetched after the fifth course | 26 | 9
+The five empty ones are 6, 7, 9, 10 and the one between walk_out and light_eve. The first four are A1a3's days.
