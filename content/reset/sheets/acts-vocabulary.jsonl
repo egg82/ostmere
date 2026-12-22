@@ -1107,3 +1107,186 @@
 {"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}
 {"field": "of", "value": "city_job", "what": "any job over the flats that r_trip is added to"}
 {"field": "of", "value": "pupil_is", "what": "whoever the pupil is, the states iv-6 id"}
+{"field": "for", "value": "after_dark", "what": "each hour after dark that the fire is kept in"}
+{"field": "for", "value": "answer_read_at_home", "what": "each answer or piece of news read at home while somebody waits for it across the flats"}
+{"field": "for", "value": "arcana_level", "what": "each Arcana level the player has gained since the act opened"}
+{"field": "for", "value": "bed", "what": "each bed of the kind `what` names: the new ones, or the ones that get ash"}
+{"field": "for", "value": "bed with no pelt", "what": "each bed at home that has no pelt yet"}
+{"field": "for", "value": "bound_lamp", "what": "each road lamp bound to a stone, lamps_bound of them"}
+{"field": "for", "value": "bound_lamp_more_than_last", "what": "each lamp bound, where every one takes more than the one before it: one stone, then two, and so on"}
+{"field": "for", "value": "build, once", "what": "once for each build, whatever is being built"}
+{"field": "for", "value": "bundle", "what": "each bundle a clerk walk brings home"}
+{"field": "for", "value": "cairn searched", "what": "each cairn searched, once"}
+{"field": "for", "value": "cairn that had no lamp", "what": "each cairn on the road that had no lamp when the crew came to it, once"}
+{"field": "for", "value": "cairn_stone_bound", "what": "each cairn's own stone that is bound, where there is no ward-stone"}
+{"field": "for", "value": "carrying place left free, as far as the last cairn", "what": "each carrying place in the party with nothing in it, as far as the last cairn"}
+{"field": "for", "value": "cart", "what": "each cart of the kind `what` names"}
+{"field": "for", "value": "cart home", "what": "each cart that comes home"}
+{"field": "for", "value": "cart's trip to the lamp-house and back", "what": "each trip a cart makes to the lamp-house and back"}
+{"field": "for", "value": "cask", "what": "each cask the card fills"}
+{"field": "for", "value": "cask of salt", "what": "each cask of salt made"}
+{"field": "for", "value": "change", "what": "each time the player changes the answer"}
+{"field": "for", "value": "change of reading", "what": "each time the player changes what is read"}
+{"field": "for", "value": "change over", "what": "each time she changes from one to the other"}
+{"field": "for", "value": "chest_stone", "what": "each chest stone"}
+{"field": "for", "value": "city_end_lamps", "what": "the lamps at the causeway's city end, taken together as one need"}
+{"field": "for", "value": "clerk", "what": "each clerk walked home, as many as `what` says: clerks_in from the stamp office street, water_in from the water office"}
+{"field": "for", "value": "cold night, each dark lamp", "what": "each cold night, once for every lamp that is dark in it"}
+{"field": "for", "value": "cold road", "what": "each of the two cold roads"}
+{"field": "for", "value": "cold_keeper", "what": "each stone keeper on a cold job"}
+{"field": "for", "value": "cold_street", "what": "each of the two streets, once, when its clerks have sat down"}
+{"field": "for", "value": "cracked stone, and a new stone", "what": "each lamp whose stone cracked, lamps_cracked of them; each takes a new stone as well"}
+{"field": "for", "value": "cracked_lamp", "what": "each road lamp whose lens has cracked"}
+{"field": "for", "value": "crate in lenses", "what": "each crate that comes home from the lens office"}
+{"field": "for", "value": "crossing", "what": "each crossing of the flats, one way"}
+{"field": "for", "value": "dark lamp past the safe ones", "what": "each dark lamp past the safe ones on that walker's road: near_past or far_past"}
+{"field": "for", "value": "day of a run", "what": "each day that a run goes"}
+{"field": "for", "value": "day_of_copying", "what": "each day of work the copying takes"}
+{"field": "for", "value": "day_of_food", "what": "each day's food in store at the gatehouse"}
+{"field": "for", "value": "day_of_work", "what": "each day of work the job at the stone takes"}
+{"field": "for", "value": "death", "what": "each death of the player's"}
+{"field": "for", "value": "death, on a chosen fight's card", "what": "the one death that a chosen fight's card warns of; the card shows it and it isn't charged again"}
+{"field": "for", "value": "deep walk", "what": "each deep walk that comes home"}
+{"field": "for", "value": "deer", "what": "each deer killed"}
+{"field": "for", "value": "dig with ralph on it", "what": "each dig that Ralph is sent on"}
+{"field": "for", "value": "dimmed_lamp", "what": "each road lamp that is dimmed"}
+{"field": "for", "value": "elk killed", "what": "each elk killed"}
+{"field": "for", "value": "fallen_section", "what": "each section of piles that has fallen, fallen_n of them"}
+{"field": "for", "value": "feed a day", "what": "each feed the working is set to, `feeds` of them, every day"}
+{"field": "for", "value": "first of book_fund, book_crew, book_survey", "what": "whichever of the three cards is read first, once"}
+{"field": "for", "value": "five loads", "what": "every five loads for the road"}
+{"field": "for", "value": "footing stone", "what": "each of the lamp-house's footing stones, as it goes up"}
+{"field": "for", "value": "four_loads", "what": "every four loads the road's party can carry"}
+{"field": "for", "value": "fresh_hurt", "what": "each time somebody is freshly hurt across the flats"}
+{"field": "for", "value": "guarded_place", "what": "each place with a guard on it"}
+{"field": "for", "value": "half_day_away", "what": "each half-day the player's hand is off the stone, while the game is open"}
+{"field": "for", "value": "hauler", "what": "each person hauling"}
+{"field": "for", "value": "hour on a guard night", "what": "each hour the player spends on guard at night"}
+{"field": "for", "value": "hour the reading crew works", "what": "each hand-hour the reading crew works"}
+{"field": "for", "value": "housing", "what": "each lamp housing made or carried"}
+{"field": "for", "value": "hunt", "what": "each time the hunt pays"}
+{"field": "for", "value": "iron made", "what": "each iron made"}
+{"field": "for", "value": "jar", "what": "each jar of old oil"}
+{"field": "for", "value": "job_over_there", "what": "each job across the flats, once"}
+{"field": "for", "value": "keeper_lost", "what": "each stone keeper sent into a warm street, keepers_lost of them"}
+{"field": "for", "value": "laid_pile_section", "what": "each section of piles that is laid, laid_piles of them"}
+{"field": "for", "value": "lamp", "what": "each lamp on the road"}
+{"field": "for", "value": "lamp dark with its stone whole", "what": "each lamp that went dark with its stone whole: lamps_gone less lamps_cracked"}
+{"field": "for", "value": "lamp on a live cinder", "what": "each far lamp that burns on a live cinder"}
+{"field": "for", "value": "lamp on the road", "what": "each road lamp that burns spirit"}
+{"field": "for", "value": "lamp pane", "what": "each lamp pane made"}
+{"field": "for", "value": "lamp that went out", "what": "each lamp that went out, lamps_gone of them"}
+{"field": "for", "value": "lamp whose lens cracks; one lens with it", "what": "each lamp whose lens cracks; each takes a new lens as well"}
+{"field": "for", "value": "lamp with a cracked lens", "what": "each lamp whose lens has cracked"}
+{"field": "for", "value": "lamp-night of spirit", "what": "each lamp-night of spirit made"}
+{"field": "for", "value": "lamp_bound", "what": "each lamp bound, once, as it is bound"}
+{"field": "for", "value": "leg pinned", "what": "each leg that is pinned"}
+{"field": "for", "value": "leg pinned, each season turn", "what": "each leg that is pinned, at every season turn the rate holds for"}
+{"field": "for", "value": "lens that cracks", "what": "each lens that cracks"}
+{"field": "for", "value": "level", "what": "each level of the skill"}
+{"field": "for", "value": "load", "what": "each load of the kind `what` names"}
+{"field": "for", "value": "load after the first", "what": "each load after the first, on top of the one before"}
+{"field": "for", "value": "load_without_place", "what": "each load that nobody in the party has a place to carry"}
+{"field": "for", "value": "meal", "what": "each meal eaten at the lit table"}
+{"field": "for", "value": "measure moved", "what": "each measure the working moves in a day"}
+{"field": "for", "value": "meat", "what": "each piece of meat"}
+{"field": "for", "value": "name", "what": "each clerk's name looked for"}
+{"field": "for", "value": "named_evening", "what": "each evening of the list book that `what` names"}
+{"field": "for", "value": "next great working", "what": "the next great working, once"}
+{"field": "for", "value": "notch on Marian's sticks, on each run", "what": "each notch on Marian's sticks, on every run"}
+{"field": "for", "value": "one of Prudence's lessons", "what": "each lesson Prudence gives"}
+{"field": "for", "value": "one of the fevered", "what": "each of the sick who has a fever"}
+{"field": "for", "value": "one of the sick", "what": "each of the sick, sick_n of them"}
+{"field": "for", "value": "one with sore gums, as many as there are beds of greens", "what": "each of the sick with sore gums, gums_n of them, but no more than there are beds of greens"}
+{"field": "for", "value": "other home crew", "what": "each crew at home but that one"}
+{"field": "for", "value": "paid_brush_stretch", "what": "each brush stretch of the causeway whose upkeep is paid for"}
+{"field": "for", "value": "paid_stone_stretch", "what": "each stone stretch of the causeway whose upkeep is paid for"}
+{"field": "for", "value": "paid_stretch", "what": "each stretch of the causeway whose upkeep is paid for, stone or brush"}
+{"field": "for", "value": "pelt", "what": "each unsinged pelt that is combed"}
+{"field": "for", "value": "person placed", "what": "each person placed on that road for the night"}
+{"field": "for", "value": "person who is out", "what": "each person who is out on a job when it comes"}
+{"field": "for", "value": "person with a lasting mark from the keepers", "what": "each person with one of the marks `what` lists"}
+{"field": "for", "value": "place the light reaches, first season", "what": "each place the light reaches, in its first season"}
+{"field": "for", "value": "place with its bar full", "what": "each place the light reaches whose bar is full"}
+{"field": "for", "value": "place with its bar not full", "what": "each place the light reaches whose bar isn't full"}
+{"field": "for", "value": "plain lamp standing in (lamps_gone)", "what": "each plain lamp standing in for one that went out, lamps_gone of them"}
+{"field": "for", "value": "plain_lamp", "what": "each road lamp with no stone, lamps_plain of them"}
+{"field": "for", "value": "plain_lamp_warmed", "what": "each plain road lamp warmed by hand"}
+{"field": "for", "value": "point of the named partner material", "what": "each point of the partner material that `what` names"}
+{"field": "for", "value": "raid", "what": "each raid"}
+{"field": "for", "value": "raid on a fuel cart", "what": "each raid that stops a fuel cart"}
+{"field": "for", "value": "raid on an ordinary cart", "what": "each raid that stops an ordinary cart"}
+{"field": "for", "value": "raid on screen", "what": "each raid the screen gives warning of"}
+{"field": "for", "value": "raid on the great cart", "what": "each raid that stops the great cart"}
+{"field": "for", "value": "road's carrier", "what": "the one carrier on each cold road"}
+{"field": "for", "value": "road_lamp", "what": "each lamp on the road"}
+{"field": "for", "value": "root", "what": "each root"}
+{"field": "for", "value": "row", "what": "each row of the rack, which is one stage of the card"}
+{"field": "for", "value": "run", "what": "each run, as it goes"}
+{"field": "for", "value": "run fallen", "what": "each near run that has fallen"}
+{"field": "for", "value": "run west", "what": "each run William makes west"}
+{"field": "for", "value": "run, per run refused", "what": "each run, once for every run refused since the last name was given, refused_runs of them"}
+{"field": "for", "value": "sack", "what": "each sack bought"}
+{"field": "for", "value": "sack brought home", "what": "each sack brought home"}
+{"field": "for", "value": "second_job_same_stay", "what": "the second job the player does in one stay, once"}
+{"field": "for", "value": "section built again after upkeep slipped", "what": "each section built again after its upkeep was let slip"}
+{"field": "for", "value": "section laid now", "what": "each section laid while the rate holds"}
+{"field": "for", "value": "section of piles, each Clear", "what": "each section of piles standing at the start of a Clear, shoes_due of them"}
+{"field": "for", "value": "section of piles, once", "what": "each section of piles standing, once and not at every Clear"}
+{"field": "for", "value": "setter", "what": "each setter"}
+{"field": "for", "value": "shelf", "what": "each shelf of the ledger copied"}
+{"field": "for", "value": "sinking_section", "what": "each stone section still sinking, `sinking` of them"}
+{"field": "for", "value": "six loads home from the lamp-house", "what": "every six loads that come home from the lamp-house"}
+{"field": "for", "value": "sled", "what": "the one sled the party takes"}
+{"field": "for", "value": "sleeper", "what": "each person who slept above the moths"}
+{"field": "for", "value": "split bar", "what": "each bar that split and left warm pieces, bars_split of them"}
+{"field": "for", "value": "split with the town", "what": "each time Marian and the town split something"}
+{"field": "for", "value": "stage", "what": "each stage of the card"}
+{"field": "for", "value": "stay_change", "what": "each time the player goes over to stay, or comes home from staying"}
+{"field": "for", "value": "stone", "what": "each warm stone"}
+{"field": "for", "value": "stone section", "what": "each section of the causeway laid in stone"}
+{"field": "for", "value": "stretch", "what": "each stretch of a lit road"}
+{"field": "for", "value": "stretch of the road", "what": "each stretch of the lamp road"}
+{"field": "for", "value": "sunk_brush_stretch", "what": "each brush stretch under the ash: sunk_n of them, but no more than laid_bundles"}
+{"field": "for", "value": "sunk_stone_stretch", "what": "each stone stretch under the ash: sunk_n less laid_bundles, and never below none"}
+{"field": "for", "value": "sunk_stretch", "what": "each stretch under the ash, sunk_n of them"}
+{"field": "for", "value": "time hurt, on any walk with that person", "what": "each time that person was hurt there, on every walk they go on after"}
+{"field": "for", "value": "trip", "what": "each trip, by whoever `what` names"}
+{"field": "for", "value": "trip of that cart", "what": "each trip that cart makes"}
+{"field": "for", "value": "trip of the player's", "what": "each cartload the player takes out to the post, fuel_trips of them"}
+{"field": "for", "value": "undimmed_road_lamp", "what": "each lamp on the road that isn't dimmed"}
+{"field": "for", "value": "unsearched_room", "what": "each room still to search"}
+{"field": "for", "value": "walk", "what": "each walk, or each walk of the kind `what` names"}
+{"field": "for", "value": "walk in V-4", "what": "each walk of V-4's"}
+{"field": "for", "value": "walk in the walker's place", "what": "each walk the player goes on in the walker's place"}
+{"field": "for", "value": "walk into the city", "what": "each walk into the city"}
+{"field": "for", "value": "walk past the lamp-house", "what": "each walk that goes past the lamp-house"}
+{"field": "for", "value": "walk past the last cairn", "what": "each walk that goes past the last cairn"}
+{"field": "for", "value": "walk round the scarps", "what": "each walk that goes round the scarps"}
+{"field": "for", "value": "walk with that person on it", "what": "each walk that person goes on"}
+{"field": "for", "value": "walk_of_five", "what": "each walk with five people on it"}
+{"field": "for", "value": "walk_or_load", "what": "each walk to the house, and each load"}
+{"field": "for", "value": "walker", "what": "each walker in the party"}
+{"field": "for", "value": "walker in a tahr-wool coat", "what": "each walker in a tahr-wool coat, coats_wool of them at most"}
+{"field": "for", "value": "walker on the road", "what": "each walker on the road"}
+{"field": "for", "value": "walker past the lamp-house or sleeping there", "what": "each walker past the lamp-house, and whoever sleeps there"}
+{"field": "for", "value": "walker past the lamp-house, while lit", "what": "each walker past the lamp-house, while it's lit"}
+{"field": "for", "value": "walker with warm stones", "what": "each walker who has warm stones in place of a pelt coat, coats_stones of them"}
+{"field": "for", "value": "walker_past_two", "what": "each walker in the party past the first two"}
+{"field": "for", "value": "ward", "what": "each ward laid"}
+{"field": "for", "value": "ward laid again, each season", "what": "each ward the season's bill lays again"}
+{"field": "for", "value": "ward_stone", "what": "each ward-stone that silver stands in for"}
+{"field": "for", "value": "ward_stone_seated", "what": "each ward-stone seated under a lamp"}
+{"field": "for", "value": "watch_crew", "what": "each of the crew living at the gatehouse, the player left out"}
+{"field": "for", "value": "week_hurt", "what": "each week that somebody is laid up"}
+{"field": "for", "value": "working_keeper", "what": "each stone keeper at work, keepers_out of them unless `what` leaves some out"}
+{"field": "scope", "value": "a party on cairn_low, cairn_leaning, cairn_split, cairn_tall, cairn_capped, cairn_unpick or cairn_case that is short of nights", "what": "only a party on one of these cards whose coldest walker can't stand all the nights the card asks for, and which hasn't got the warm shell"}
+{"field": "scope", "value": "dig_ore", "what": "the play iii-1 id"}
+{"field": "scope", "value": "every walk in V-4: the five searches and cairn_unpick", "what": "only the five cairn searches and cairn_unpick"}
+{"field": "scope", "value": "fat", "what": "the item in ui-words"}
+{"field": "scope", "value": "fell_timber", "what": "the play iii-1 id"}
+{"field": "scope", "value": "hunt_rut", "what": "the play ii-6 id"}
+{"field": "scope", "value": "smoke_meat", "what": "the play i-3 id"}
+{"field": "scope", "value": "stages 1 to 3", "what": "only the card's first three stages"}
+{"field": "scope", "value": "the Hearth", "what": "only the Hearth"}
+{"field": "scope", "value": "whoever lives at the lamp-house", "what": "whoever lives_up names; with setters, the one on guard that night"}
