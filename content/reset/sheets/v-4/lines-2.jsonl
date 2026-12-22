@@ -72,7 +72,7 @@
 {"id": "coat_pocket.6.v2", "in": "coat_pocket", "seq": 6, "who": "alice", "when": "always", "text": "Down. Now hold this end.", "from": "new"}
 {"id": "coat_pocket.7.v2", "in": "coat_pocket", "seq": 7, "who": "telling", "when": "always", "text": "It takes her that evening and the next one. The new coat's five colours of wool, and it has a pocket on the inside, on the left. The old one's was in the same place, and that was sewn shut.", "from": "new"}
 {"id": "coat_pocket.8.v2", "in": "coat_pocket", "seq": 8, "who": "alice", "when": "kept_by=book", "text": "Try the book in it.", "from": "new"}
-{"id": "coat_pocket.8.v3", "in": "coat_pocket", "seq": 8, "who": "alice", "when": "always", "text": "It's a pocket. I expect somebody will find something to put in it.", "from": "path"}
+{"id": "coat_pocket.8.v3", "in": "coat_pocket", "seq": 8, "who": "alice", "when": "always", "text": "It's a pocket. I expect somebody will find something to put in it.", "from": "path", "sets": {"coat_empty": true}}
 {"id": "coat_pocket.9.v2", "in": "coat_pocket", "seq": 9, "who": "telling", "when": "kept_by=book", "text": "It goes in as far as the top edge. Sorrel leaves it there, and does the coat up.", "from": "new"}
 {"id": "coat_pocket.9.v3", "in": "coat_pocket", "seq": 9, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "william_eve.1", "in": "william_eve", "seq": 1, "who": "telling", "when": "letter_now=none & alice_is=town & alice_word & hall_down", "text": "It's evening, under the rack roof. Alice has William's coat across her knee, with one cuff turned back.", "from": "new"}
