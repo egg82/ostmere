@@ -202,3 +202,12 @@ Looked up: the bedesman has never said "good" by itself: new to them. Hugh's "So
 
 OLDER RECORDS that stop being true here (not edited)
 v-3's o_lamp_guard: once the lamp is lit, the next visit falls on the lamp-house, not the far lamps. v-1's and v-2's lines that call the lamp at the last cairn "the last lamp" (last_lamp_is, Anne's sign): from B48 that's the lamp-house's.
+
+V-3, the road's scenes (road_read to peg_off), from their writer.
+24. Maud's names stop at the second lamp in iv-7. Proposed: the third is the Thin One (Lucy's joke there), the fourth Mary, the tenth Toby, the eleventh the Frog. The fifth to the ninth are only counted.
+25. Nobody left to read the board (Anne, John and Baldwin all away): a setter reads it, with no name. Proposed: yes.
+26. Whoever is out with party_out=others isn't known to the sheet, so John could speak at home while he's out. Proposed: the build holds him by the job, as for any walk; a visit he's missing from uses the next version.
+27. The player is never laid up by frost_5, so the card says so. The mark still counts on their walks. Proposed: yes.
+28. o_press_on=back or left charges fourteen lamp-nights of oil on road_hold=lodge too, whose lamps burn none. Proposed: nothing on lodge; the card and r_press_oil need a version.
+29. In the in_lamps scene a player at home is told, lamp by lamp, and taps each on the road's picture. Only out_at=road opens them by hand. Proposed: yes.
+ORDER. This part's goals stand in lines-1.jsonl, because the first that holds plays and the walls' goals must come after them.
