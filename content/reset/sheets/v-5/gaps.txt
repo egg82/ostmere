@@ -383,10 +383,18 @@ FIRST SCENE WRITER (A2a): gaps from 43
 
 GAPS
 43. No source has the fact V-4 left for Kate about the names under wax. Proposed: an entry needs somebody who remembers the person, so those names can't go on the list. B50.12 (nobody left who knew their faces) and, on wax_way=read, rule_night.13.
+   Ruled (design session 52): the source is V-4's path and its for-v-5.txt: Kate's two sentences. rule_night has them now; B50.12 stays.
 44. B50 has to say that one person holds a lit Hearth, because O-final opens there; the path has the hall learn it on rule_night. Proposed: B50.8 says it to the few who are there, and the cost waits for rule_night.
+   Ruled (design session 52): yes.
 45. On daybook_is=player the path has Kate take the daybook and ask how long you've had it. No state sets that here. Proposed: she reads the page and the daybook stays as it is; her speech goes unless a state is wanted.
+   Ruled (design session 52): her settled speech plays, and the daybook is Kate's from then on (daybook_is=kate, set by the line).
 46. No line says which place to feed, and the settled partner lines name one substitute at a time. Proposed: card_hearth.partner names the first place that is shut or left out; with all of them fed, cauk for stone.
+   Ruled (design session 52): yes.
 47. nag and goal stubs of the later parts now stand in lines-2, after A2a's: the first that holds plays. Proposed: keep them after.
+   Ruled (design session 52): yes.
 48. The Rim's line on the carts' card is settled as "the Rim is the edge of the land the Hearth will keep clear of ash", so the word is first explained there. Proposed: yes; B50 doesn't use it.
+   Ruled (design session 52): yes.
 49. The settled goal says "the piece of the broken keel", and every older card and goal calls it the broken shell; "keel" has never been explained on screen. Proposed: "the broken shell" here (goal.v5.rise.piece, card_hearth.piece, hearth@14).
+   Ruled (design session 52): yes, everywhere in this stretch: "the piece of the broken shell", in the settled cards of O-final too, where the path says "keel".
 50. The row card's settled text has a sentence added, by lay_spare, on whether more stone is any use. Proposed: yes; the settled part is unchanged.
+   Ruled (design session 52): yes.
