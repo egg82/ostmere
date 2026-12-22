@@ -126,3 +126,260 @@ W2. reopen_camp, reopen_watch and reopen_house name nobody who asks.
    Ruled (design session 56): yes, plain cards. Only the post's has somebody to say it.
 W3. card_rim_wool_yes.thin says "half the wool" in words and not as a blank.
    Ruled (design session 56): yes. It's the size the path gives, and the rate has it.
+
+AFTER-THE-ENDING, the strains and the wants (A1b): tables, then what the path leaves open. Gaps are numbered from 201.
+"Proposed" is this writer's, worked out by nobody, unless a source is named. cd: cart-days. d: days of one person's work. Seasons in the order Still / Drift / Clear, the season the trouble falls in.
+
+WHAT EACH ANSWER COSTS, and the one that costs less in each season
+The sizes are proposed, inside the path's "7 to 14 cart-days, or two or three hands" but where the season makes one dearer. They are in rates-2 as r_str_<person>_<answer>.
+To set carts against hands: a cart-day is worth 1 d with seven carts (gaps.txt, check 2: 14 cd more made the best plan 77 into 91) and 0.6 d with ten (A1a's spare cd). Both were tried.
+person | first answer | second answer | cheaper in Still / Drift / Clear
+oliver | rest 14 / 14 / 14 cd | light 10 / 10 / 20 cd | light / light / rest
+marian | far 12 / 12 / 12 cd | rest 7 / 7 / 14 d | rest / rest / far
+ursula | weir 10 / 21 / 21 d | open 14 / 14 / 14 d | weir / open / open
+kate | stay 6 / 6 / 6 cd and 0 / 14 / 0 d | home 10 / 10 / 10 d | stay / home / stay
+baldwin | night 14 / 14 / 7 cd | round 11 / 11 / 11 cd | round / round / night
+catherine | fire 14 / 7 / 7 d | places 13 / 13 / 13 cd | places / fire / fire
+davy | go 7 / 14 / 7 d | wait 10 / 10 / 10 d | go / wait / go
+ralph | drain 21 / 21 / 21 d | cellar 28 / 14 / 14 d | drain / cellar / cellar
+richard | down 14 / 28 / 14 d | keep 21 / 21 / 21 d | down / keep / down
+nest, by the farthest place: home is the place's gift lost and the roof, less the days of the crew who are home
+  post | turn 15 / 15 / 15 d | home -10 / 18 / 10 d | home / turn / home
+  camp | turn 15 / 15 / 15 d | home -10 / 38 / -10 d | home / turn / home
+  watch | turn 15 / 15 / 15 d | home 10 / 18 / -10 d | home / turn / home
+  house | turn 15 / 15 / 15 d | home 10 / 18 / 10 d | home / turn / home
+  gate | turn 15 / 15 / 15 d | home 20 / 18 / -10 d | turn / turn / home
+  stop | turn 15 / 15 / 15 d | home -11 / 17 / 20 d | home / turn / turn
+  halt | turn 15 / 15 / 15 d | home -10 / 48 / -10 d | home / turn / home
+  wool | turn 15 / 15 / 15 d | home -26 / 16 / 10 d | home / turn / home
+No answer is cheaper in all three seasons, at either worth, so no size was changed after the check.
+Kate's Drift: 6 cd and 14 d of digging. Baldwin's nights are for seven carts: two days without carts, one in the Clear; with ten it's 20 / 20 / 10, and the table still turns the same way.
+Nest's second answer has no rate in the Still and the Clear: what it costs is the place standing outside for a season (crew_home).
+
+HOW ONE RUNS
+strain_<x> takes the slot and adds the one; o_str_<x> opens on it the same visit. falls_<x>: the season it falls in. way_<x>: the answer now, changed until bit_<x>. bit_<x> to over_<x>: its season, when its rates run. echo_<x> comes once it's over.
+Whoever can't come is passed over by strain_next and comes up again as soon as they can. When nobody can, strain_pass_<n>, want_pass_<n> or echo_pass_<n> adds the one and shows nothing.
+quiet_next is for visits with no slot in them, one thing at most: Davy home, a small one, the supper, then anything that was passed over, a breath apart, after the tenth.
+With nothing inside the Rim for three turns only Ursula, Davy, Ralph and Richard come. The other six wait, and come after the tenth if their turn went by.
+
+WHO IS PASSED OVER, AND WHEN
+oliver, marian, davy, ralph | dead or hurt, or hurt on the night of the lighting and less than six weeks ago | marian also while the post is shut
+nest | dead or hurt, or no place inside the Rim | kate | the watch shut | baldwin, richard | dead or hurt | ursula, catherine | never: no sheet has a state for them
+davy | also while William isn't in town. strings, edith | walter_is or edith_is not in town | edward | dead or hurt | william | not in town | piers, catherine | never
+Living at the post, the watch or the lamp-house passes nobody over: they come in with their place's cart. No older sheet lets any of the ten or the five die, so those tests never hold today.
+
+WHERE A SETTLED ECHO IS UNTRUE, and what reads it
+nest | "came down on nobody" | falls_nest!=drift: "That far roof's still up, ..." (settled) | echo_nest.1
+baldwin, by cart | "Walter's fiddle" | round_by=singers (settled) | echo_baldwin.1.singers_*
+baldwin, by cart | "at the watch on the third day and at the Ashwood post on the fifth" | either is shut: round_far=watch, post or neither (new words) | the same
+davy | "I waited a whole breath, like you said" | he was left, not told: o_str_davy=left: "You didn't say no last time! ..." (settled) | davy_again.1.left
+davy | the first echo, once he was left twice | one thing more (settled) | davy_west_back.2.left
+ralph | "into Mary's beds" | mary_is!=town (new words) | echo_ralph.1.drain_else
+richard | "palisade's down", "that stake" | wall_now=hedge or stone (settled) | echo_richard.1.*
+ralph, by the cellar | "now that the food's up in the cellar" | true for cellar_use=cold and roots alike
+marian | "The near wood's had its rest" | true for one season; the path has a breath | see gap 204
+
+THE WANTS' SIZES (path act-5: about a season of one place's carting, which is 4 to 16 cd). Two stages each; carts are for a stage. All proposed.
+want | first | second | hand-hours a stage
+edward | steps: 4 loads, 7 cd | chair: 2 loads, 3 cd | 168
+william | by the hall: 4, 6 | at the halt, or the gate: 4, 10 | 168
+piers | kate: 4, 6 | prudence: 4, 6 | 168
+strings | warm: 7 ruddle, 4 cd | west: 2, 8 and a breath's wait | 84
+edith | hall: 3, 6 | by the stream: 4, 8 | 168
+catherine | one room: 3, 6 | two: 6, 12 | 168
+
+THE PATH'S NAMES AND THE SHEETS'
+Walter's last string was let go | string_broke (v-5)
+the palisade rebuilt as a hedge, in stone | palisade_way=hedge, stone (ii-7), read as wall_now
+the farthest place the Rim holds | far_place, by days out: stop, the lamp-house in the hollow (site_is=hollow), wool, halt, the lamp-house, camp, watch, gate, post
+nothing inside for three turns | trade_apart | a halt on the west road | done:found_halt | the post shut, the watch shut | gone_post, gone_watch
+his bad leg | davy_limp (iii) | who holds Davy's work | watch_by=davy, lives_up=davy, gate_now=davy
+the dug store | no state. Nothing older says it can be missing | Ursula's weir | done:weir (ii-3)
+
+GAPS
+201. The path has several of these last a breath (light loads, the resting wood, the shelf, Davy away). The brief says a season, and the next trouble needs the carts back.
+   Proposed: a season for all ten, and the words say "till the season turns". Davy's "a whole breath" is the wait between his two askings, and is true.
+   Ruled (design session 56): yes: a season for all ten, in those words.
+202. Bringing Nest's crew home puts a real place outside. The bars are A1a's, so nothing here does it: crew_home names the place, and for-merge.txt has the one row that each bar_* needs.
+   Proposed: put the eight rows in. Until then her second answer costs nothing in the Still and the Clear.
+   Ruled (design session 56): yes, and the eight rows are in.
+203. No source prices Davy's second answer. Proposed: somebody else loads and leads for William, 10 d, and the card says so.
+   Ruled (design session 56): yes.
+204. "The near trees come back for good", "good for years" and "the next run is bigger" promise something after the season. Proposed: they stay words, with no rate, or the second answers win over a year.
+   Ruled (design session 56): yes, words only.
+205. Davy asks again in his echo's slot, so his second season falls with Ralph's trouble: two at once, 14 to 28 d each or less. It's the only place where two fall together.
+   Proposed: leave it. The path has him ask on the first morning of the next breath.
+   Ruled (design session 56): yes, leave it.
+206. Six wants and five slots where the string broke: the strings take Edith's, and the floor comes in a quiet visit at least two weeks after the strings are home. If they never come, it's never asked. Proposed: yes.
+   Ruled (design session 56): yes.
+207. The path's small ones come after no or left. Proposed: also where somebody was told yes and nothing has been begun a breath later (version "coming").
+   Ruled (design session 56): yes.
+208. Baldwin's year falls on day 134 to 141 after the lighting, if nobody is passed over. By the clock that's six breaths and a half; nothing says how many seasons a year of his notches has.
+   Proposed: his notches count it and nobody else does. If a year has a fixed length somewhere, his place in the order has to follow it.
+   Ruled (design session 56): yes: his notches count it.
+209. What Davy brings home: 6 oil. What the stakes and the stone give: 40 poles, a cart's worth, or 40 stone. All proposed. They come with the echo, so that changing the answer can't be used to make them.
+   Ruled (design session 56): yes.
+210. Ralph's second answer goes to the cellar, whether it was kept cold or for roots. Nothing is taken out of the stores. Proposed: yes; the card says it holds less.
+   Ruled (design session 56): yes.
+211. A trouble that comes up after the eleventh breath needs turns to go on. turn_n stops at 33 in `play`, so there it closes after two weeks and its rates never run. The real game goes on (gap 3).
+   Ruled (design session 56): yes.
+212. FORMAT: a beat with nothing to show has to have a line. Here that line is "silent" and reads seen:<its own beat>, which never holds. The smallest change: `"silent": true` on a beat, and it needs no words.
+   Twenty-five beats here use it, and `check` will list their lines among those that nobody met.
+   Ruled (design session 56): leave it. A tool change makes every act walk again, and the real game needs no scene for a slot with nothing in it.
+
+AFTER-THE-ENDING, the first month (A1c): tables, then what the path leaves open.
+"Proposed" is this writer's, worked out by nobody, unless a source is named.
+
+THE FIRST MONTH, day by day (days after the end card's button; first_next's rows)
+day | what | its test
+1 | the Rim's screen, then the roofs (first part) | 7, 14, 21 are the turns: first_turn and drift_ash are the first part's
+2 | the north gate asked for | 3 | hall_hands, which opens teach_on
+4 | browns_gate and o_browns | 5 | the cairn stop asked for
+6 | browns_work | 8 | glow_back, once walk_glow is done (on screen from day 6)
+9 | the wool camp asked for | 10 | an older case that has been ended since the button (case_*); otherwise nothing
+11 | rippons_gate and o_rippons | 12 | shelf_ask and o_shelves, if anything is left
+13 | the halt asked for, by both households | 15 | keepers_queue, if they were never given orders; otherwise shelf_used, once shelf_use is done
+16 | west_back, once walk_west is done (on screen from day 9) | 18 | south_back, once walk_south is done (from day 12)
+19 | rippons_work | 20 | lead_ask and o_spare_lead
+A thing whose test doesn't hold is passed over and the next one waits for its own day. After an absence they come one a day in that order. For a day after one of these scenes, and while the player stays at the watch, nothing else of the slots comes (first_rest).
+
+VISITS WITH NOTHING IN THEM, from plays to day 21
+a look a day, everything answered and every walk sent | 10, 17, 21
+a look a day, the walks sent but nothing left on the shelves | the same, and 12
+a look a day, nothing answered and nobody sent | 8, 10, 15, 16, 17, 18, 21
+two looks a day, everything answered | the same, and every evening from 1.5 on
+Under the Chequer days 10 and 17 are free for the ending's own of days 9 and 16, which wait a day behind the wool camp and the walk west.
+Day 10 is full where an older case has been ended by then.
+
+THE PATH'S NAMES AND THE SHEETS'
+Browns / Rippons | o_browns, o_rippons; in town: browns_in, rippons_in
+ward-stones, lenses, silver left | ward_stones, lenses, deep_loads (left_wards, left_lenses, left_silver)
+the keepers' orders | o_keepers, keepers_way (iv-4), keepers_lost
+Edward's cord west | cord_west (v-4) | Alice's letter | o_alice_letter, letter_way, letter_gone (iv-4)
+the ward | ward_is, o_fountain (iv-3), not o_ward | the lens office | lens_is, o_lens (iv-4) | the chandlery | row_is, o_row (iv-5)
+the oldest | oldest_is, o_oldest (iv-6) | the lamp-house's | cairn_is, o_cairn (v-4)
+o_lead is an older sheet's, about something else: the lead's question here is o_spare_lead
+
+GAPS
+301. The households' trades and habits: nothing in the path. Proposed in cast/roster/act-iv.md, 58 and 59: potter, weaver, plasterer, barber.
+   Ruled (design session 56): yes.
+302. What a mouth costs: 0.25 meals an hour each (math/act-3.md, People), and a child counts as one, as Ivo did. Two grown people bring 12 hand-hours a visit.
+   Ruled (design session 56): yes.
+303. A family that nobody answers is let in by Lucy, so left costs nothing and holds nothing up. The button for no is grey in every run, and o_*_no can't play.
+   Ruled (design session 56): yes.
+304. What is left on the shelves is worked out from what came home, not from what has been spent since. Proposed: the real game reads the store, and asks only about what is in it.
+   Ruled (design session 56): yes.
+305. No sheet counts lead, though every run's forge has poured some. Proposed: o_spare_lead is always asked, and the real game leaves it out where the store has none.
+   Ruled (design session 56): yes.
+306. 16 lead for a roof, and the same for the hall's valley, is two lamp housings' worth. Enough for one of the two, not both. Proposed.
+   Ruled (design session 56): yes.
+307. Each walk's one forbidden thing. The path names only the first. Proposed: the glow, no lamps; west, no cart; south, no iron, so the stone can't be cut or dug.
+   Ruled (design session 56): yes.
+308. How long the walks are: a day, three and two, for two people. Proposed. Nobody is hurt on any of them, so no card has a risk.
+   Ruled (design session 56): yes.
+309. The path gives "a line, a recipe, a person's news" and names no recipe. Proposed: none. The glow and the south bring a line and the west brings news.
+   Ruled (design session 56): yes, none.
+310. Whose letter goes west isn't said. Proposed: Edward's, to his nephew, or the town's where he isn't there. Alice's goes too only where it was written and never went.
+   Ruled (design session 56): yes.
+311. A keepers' answer given here plays iv-4's own words and its first morning (keepers_morning), which nobody has read against the time after.
+   Ruled (design session 56): yes. The writer of the first month reads them against it, and gives keepers_morning a version if a line is untrue by then.
+312. Teaching on: every practice card is done in the runs I have, so taking them off the closed list changes nothing there. teach_on is new: a shift of the player's a skill, nine skills, and a daily line for who does it now.
+   Ruled (design session 56): yes.
+313. A taught skill gives back one hand-hour a visit. Proposed.
+   Ruled (design session 56): yes.
+314. Fighting and still work aren't in teach_on: nothing here needs the first, and nobody may be left who can learn the second. Proposed.
+   Ruled (design session 56): yes.
+315. The six have no record in people.jsonl: the third writer's file, and they need sprites.
+   Ruled (design session 56): they're in people.jsonl now, with their art marked missing.
+316. first_turn and drift_ash (first part) aren't on a slot, so after a month away they can play beside something of mine. Proposed: leave it, since the turn is what the player came back to.
+   Ruled (design session 56): yes, leave it.
+317. Unpicking a stone and copying the list are done from the watch, and v-5's sent_for brings the player home from there once, whatever they're doing. iv-3's stay_ends has played by then.
+   So watch_back lets them go out again, and watch_home brings them in when the work is done or given up. Proposed; without them the ward, the lens office, the chandlery and the copying all stick.
+   Ruled (design session 56): yes, both.
+318. o_no on the two households is grey by a `when` that never holds here (!o_go_on). FORMAT: nothing to change, but the full check will list o_browns_no and o_rippons_no as lines nobody met.
+   Ruled (design session 56): yes.
+
+THE FIRST MONTH'S WORDS
+W7. keepers_morning.7.v5 (iv-4) has people guarding the miners every day, and nothing says whether that goes on after the lighting.
+   Ruled (design session 56): it does. The galleries are no safer for the Hearth being lit.
+W8. walk_south is two days for two; an old note puts the spring two weeks' walk away.
+   Ruled (design session 56): two days. No sheet has told the player a distance, and the sheet wins over the note.
+W9. walk_glow was a day for two, and v-4's where_house has the light seen eight days out and home.
+   Ruled (design session 56): eight days for two, 192 hand-hours and 96 meals. glow_back comes whenever they're home.
+W10. shelf_used speaks of several lenses and stones, and left_lenses and left_wards held at one.
+   Ruled (design session 56): they hold at three. One or two spare are no question: Watson puts them in a drawer.
+
+AFTER-THE-ENDING, the endings' own (A1a3): tables, then what the path leaves open. "Proposed" is this writer's, worked out by nobody, unless a source is named.
+
+WHAT EACH ENDING TAKES (math/act-5.md, section 6, with this sheet's clock; an evening is 17 percent of one day)
+count | the roll | the Chequer | Sorrel
+the standing claim, percent of the share | 15 (20 with the piece) | 10 (15 with the piece) | none
+the player's own share gone for good | none | none | 8 from the first morning, 16 from turn 3, 24 from turn 6, then no more
+average share lost over 30 days | 15.0 | 10.0 to 12.3 | 10.4
+over 60 days, every evening sat | 15.6 | 12.3 | 15.6
+over 90 days, every evening sat | 15.6 | 12.3 | 18.4
+over 90 days, no evening sat | 15.0 | 10.0 | 18.4
+evenings asked for in 90 days | 3 | 12 | none
+facts gone from the Book in 90 days | none | 12 with every evening sat, 24 with none | none
+faces gone, of whoever's name was given | every one of them, for good | none | none
+a death of the player's | late waking | late waking | late waking, and seven days at half share
+oil on the cold road | as before | as before | a quarter less, but not with the piece in
+After ninety days no ending is lighter on every count: the Chequer is lightest on the share and dearest in people; the roll is steady and costs no facts and nothing at a death; Sorrel saves the oil and the claim, and is dearest on the share and at a death.
+
+THE PATH'S NAMES AND THE SHEETS' IDS
+kept them back, under the roll | roll_next: lucy always; anne on robert_is=dead; nest and davy in town (nobody's state says they gave a name: v-6's tb_* and table_rest have neither); marian on marian_gives=older_kept; joan in town
+no string on the fiddle | strings_now=last | the teller | teller_by, o_teller | sat with at the footings | sorrel_keeps
+who holds it | final_way, holder | the keel's piece | piece_in | the day's first notch, the watch, the lamp-house | baldwin, watch_by, lives_up
+somebody was taught | anyone_taught, over practice_davy, o_build, o_build_2, o_wood, o_scav, o_craft, o_wayfind, ralph_taught, scav_taught | the hen | hen_way | Nest's own roof | nest_sleeps=hut
+always here, with no state of their own | lucy, kate, toby, maud, catherine
+
+HOW THE TURN'S TWO ARE STOOD IN FOR
+The real game picks two from what the player has read. The rule: each of the fourteen once a round, a want, then a tie, then the name; from the 22nd turn, or for somebody away or written on a page, the shared version (rest).
+The fourteen: Mary, Martin, Edward, Lucy, Thomasina, Richard, John, Ivo, Alice, Elizabeth, Joan, Anne, Walter, Edith.
+The rule doesn't give back what an evening kept, so `play` loses a name at the third round whatever was answered. The real game keeps count for each page.
+next_pages has to be worked on every visit, as rim_carts is: its mark is what notices a long absence.
+
+GAPS
+401. The rulings say the child has four scenes of her own; the path has three with her in them (3, 6 and 10).
+   Proposed: those three, each with a stand-in for whoever is beside her, so none can be skipped.
+   Ruled (design session 56): yes, those three.
+402. The fourteen aren't named anywhere. Proposed: the fourteen above, everybody met by II-1 with a state that says where they are, and Lucy. Toby and Maud are left out: a child losing a name reads as a joke.
+   Ruled (design session 56): yes, the fourteen as listed.
+403. A turn's question comes round 33 times. Proposed: one question, o_sit, whose answers never set a state called o_sit, so it is asked again at the next turn. FORMAT: a sentence saying that this is allowed.
+   Ruled (design session 56): yes. No format change: a question whose answers never set a state of its own id has always been askable again, and `play` does it.
+404. Anybody who kept their dead back and is away when their turn comes is passed over, and comes at a later one. After six, or when nobody is in town, the evening is quiet. Proposed: yes.
+   Ruled (design session 56): yes.
+405. Marian counts as in town only at marian_is=town. If she lives at the post she never comes. Proposed: yes; the path says in town.
+   Ruled (design session 56): yes.
+406. Lucy's "Joan will sit with them" can't be true at joan_is!=town. Proposed: the card says that somebody will, and the reaction is the telling's.
+   Ruled (design session 56): yes.
+407. An evening's size. Proposed: 17 percent of one day, from the math's 12.4 less 10 over seven days.
+   Ruled (design session 56): yes. The cost on each answer carries it. r_evening is out: a rate is true for as long as its `when` holds, so it took an evening from every day after the first.
+408. How many days a week the named people give to the worst jobs. Proposed: two, and one where only the dark is barred.
+   Ruled (design session 56): yes.
+409. When the player first looks for Sorrel on a board is the real game's. The rule here says the 18th day, for `play` only.
+   Ruled (design session 56): yes.
+410. Ten slots and five scenes under Sorrel, six at most under the roll. The rest are quiet, with no words, as the rulings want. Proposed: leave it.
+   Ruled (design session 56): yes, leave it.
+411. all_told waits for the ending's own as well: day 233 under the Chequer, 229 otherwise. The path's list leaves it out. Proposed: keep it, so that nothing comes after the settled words.
+   Ruled (design session 56): yes, keep it. The settled words come after everything, in every ending.
+412. The strains that go round again after all_told are the real game's. The sheet has no record for them. Proposed: yes.
+   Ruled (design session 56): yes.
+413. A child who crawls has no picture yet, nor a player who has aged twice. Proposed: art to be found, as each record's `missing` says.
+   Ruled (design session 56): yes.
+
+THE FADING'S WORDS
+W4. The path has the two of them at the pump, and no sheet has a pump.
+   Ruled (design session 56): the trough, which the town has had since ii-3. The ids keep their names.
+W5. worst_board and card_worst_told have versions for a board that already has other names on it (!city_first, iv-3's lucy_order).
+   Ruled (design session 56): yes.
+W6. Joan's sister and Lucy's own people are told to nobody before this stretch, so their ties are the unsung line and the carting.
+   Ruled (design session 56): yes. The sister is said once, on Joan's own evening under the roll.
+
+From three cold readers of whole plays (design session 57)
+R1. own_quiet_0 to own_quiet_9 and the like have no words. The build shows nothing for a scene with no words: no heading, no empty page.
+R2. o_sit's two names ({first}, {second}) are filled from the run, and each one's line on the card stands beside its name.
+R3. The walls' four cards open at the first turn, not on the first morning, which had six cards.
+R4. Every "left" reply to a trouble speaks of what's to be done, since the answer can still be changed until the season turns.
+R5. Baldwin's notches count his year, and nothing else on screen counts days since the lighting (goal_after.told counts days of the season).
+R6. "Breath" for a season stays out of the words on screen.

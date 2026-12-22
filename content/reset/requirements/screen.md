@@ -61,7 +61,7 @@ Serves: iv-4 gap 42. Carried by: People; the change in mid-scene is new. Checked
 Serves: format.md, Beats (`light`, `who`). Carried by: `scene/scene.ts`, `scene/light.ts`. Checked by: the stills, one for each light.
 
 **SC13.** A scene whose `where` is "nowhere" and which has no lines shows nothing and takes no tap.
-Serves: `after-the-ending/beats-2.jsonl`, `strain_pass_1`. Carried by: Story. Checked by: a count of scenes opened with no line, which must be none.
+Serves: `after-the-ending/beats.jsonl`, `strain_pass_1`. Carried by: Story. Checked by: a count of scenes opened with no line, which must be none.
 
 **SC14.** What a scene puts in the stores or takes out is shown by name and amount when it ends.
 Serves: `i-2/beats.jsonl`, `B7`, `i-3/beats.jsonl`, `WA2`. Carried by: Stores, `ui/ledger/`. Checked by: the stores before and after `WA2` against what was shown.
@@ -100,7 +100,7 @@ Serves: a playtest finding, that long cards of old jobs bury what is new. Carrie
 Serves: the same finding; `i-1/screen.jsonl`, `which_is_short`. Carried by: `ui/cards/cardrow.ts`. Checked by: the late save's work page on the phone, with no closed card over three lines.
 
 **SC24.** A card is kept at its place. The work page shows only cards that can be acted on now or that somebody is out on. A standing card, one that only holds a setting or that shows a count, is on its place's page.
-Serves: the playtest finding that a finished place's cards should stand at that place; iv-2 gap 16. Carried by: `ui/map/mappage.ts`, which already takes walks off the Tasks page. Needs a place on each card (ruling 1). Checked by: a list of every card id by page on the late save.
+Serves: the playtest finding that a finished place's cards should stand at that place; iv-2 gap 16. Carried by: `ui/map/mappage.ts`, which already takes walks off the Tasks page. Checked by: a list of every card id by page on the late save.
 
 **SC25.** A build's card shows every stage in order, what each takes, which are done, and what the next one waits for in words.
 Serves: format.md, Cards ("a bet the player can see") and `needs`; `ii-7/play.jsonl`, `lift`. Carried by: Cards, `game/cards/needwords.ts`. Checked by: a look at `lift` waiting and not waiting.
@@ -216,7 +216,7 @@ Serves: `i-1/scene.jsonl`, `frost`, `i-2/scene.jsonl`, `fog`. Carried by: `scene
 **SC58.** Day and night each have their own drawing where the sheet gives one. The town's day and night follow the story's clock and not the player's.
 Serves: `scene.jsonl` (`day`, `night`); `docs/decisions/clock.md`. Carried by: Clock, `scene/light.ts`. Checked by: one still for each, in each act.
 
-**SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night. Somebody who is away isn't drawn. Two people never share a spot.
+**SC59.** Everybody in town is at the spot, in the pose and with the sprite of their first record that holds, by day and by night. Somebody who is away isn't drawn. A spot holds as many as it says. Whoever is in the scene is placed first, and when a picture's places are gone the rest aren't drawn.
 Serves: `people.jsonl`. Carried by: Living world. Checked by: a script over random players that lists everybody who shares a spot or has none, which must come back empty.
 
 **SC60.** Tapping a person in the picture says who they are, what they're doing and why they can't be sent, and links to their page.
@@ -235,8 +235,8 @@ Serves: issue 949 (the art stays); #30. Carried by: `ui/book/`. Checked by: a lo
 
 ## Sound
 
-**SC62.** Each sound plays for its own condition, in one of four ways: once, as a bed, as music, or as a silence that takes others away. A silence is a sound record like any other.
-Serves: `ii-5/screen.jsonl`, `snd_dust_room`, `i-2/screen.jsonl`, `music_b7`, `v-6/screen.jsonl`, `snd_hand`. Carried by: `audio/slots.ts`, `audio/bed.ts`, `audio/piece.ts`, `audio/cues.ts`. Needs a field (ruling 2). Checked by: a list of what would play for each beat, with no sound files needed.
+**SC62.** Each sound plays for its own condition, in the way its `plays` says: once, as a bed, as music, as a silence that takes the others away, or as a stop that ends a bed. At most two beds play at once, the latest stretch's first.
+Serves: `ii-5/screen.jsonl`, `snd_dust_room`, `i-2/screen.jsonl`, `music_b7`, `v-6/screen.jsonl`, `snd_hand`. Carried by: `audio/slots.ts`, `audio/bed.ts`, `audio/piece.ts`, `audio/cues.ts`. Checked by: a list of what would play for each beat, with no sound files needed.
 
 **SC63.** A sound that belongs to a place plays only while that place is on screen.
 Serves: `iii-4/screen.jsonl`, `snd_post_quiet`. Carried by: `audio/bed.ts`. Checked by: opening and closing the post's page while `quiet_on` holds.
