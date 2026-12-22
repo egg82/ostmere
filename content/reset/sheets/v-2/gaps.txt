@@ -65,16 +65,27 @@ Ursula, Helen, Lucy, Ivo, Toby, Maud | no older sheet has a state that takes the
 
 GAPS
 1. wed reads stream_way, how things stood on the evening, and the words read o_stream. Rulings-0 reads all of it from o_stream, but a player who said no and then yes would hear "you said no". The debts' general rule has it this way. Proposed: yes.
+   Ruled (design session 43): yes, and see FORMAT below for how wed is kept.
 2. V-1's answer about warming the far lamps by hand doesn't close the shortfall: it stops the oil thickening, and the lamps still burn. Cinders are a second share. If it did, no player who had answered V-1 would ever be short. Proposed: yes.
+   Ruled (design session 43): yes.
 3. Short by two is one burning for every pick, as the math has it. By iv-7's own rates twelve lamps burn 24 plain, 12 on carry and 8 on beacon, against 10 to spare. Proposed: the rulings' two, and the real game counts.
+   Ruled (design session 43): yes.
 4. Four footing stones, a day each. Six meals a day for one walker, three on the hunt, 120 meals off it, 24 hand-hours a stone, a load a stone, five home crews: proposed by the first structure writer, worked out by nobody. Proposed: yes, as starting sizes.
+   Ruled (design session 43): yes.
 5. After a stopped day everything moves one visit: the slide is on 5 and the herd on 6. Proposed: yes, since the day has to be whole.
+   Ruled (design session 43): yes.
 6. One of V-1's evenings can share the idle day, because small_is can't read a later sheet. Proposed: the build holds V-1's small scenes while clear_own.
+   Ruled (design session 43): yes: the build holds V-1's small scenes while clear_own.
 7. The day-pole can't be asked for once found_is is set, though the path keeps it open until the Still. Proposed: yes, the grave half has nothing light in it.
+   Ruled (design session 43): yes.
 8. The first crossing known through tahr_way pays its wool as a rate, since its card never runs. Proposed: yes.
+   Ruled (design session 43): yes.
 9. Loose cauk opens with herd_close, not before. Proposed: yes: the herd is what leads anybody to the gullies.
+   Ruled (design session 43): yes.
 10. What makes a store "full for a week", "ill to death", oil_full, oil_nights and vincent_high: flags and counts the real game sets, as iv-7's oil_low is. Proposed: yes.
+   Ruled (design session 43): yes.
 FORMAT: a later sheet can't close an older offer's change: o_stream's is open always, and its own note says V-2 closes it. The smallest change: `closes`, a list of older offers, on a beat. Until then wed can turn over if the player changes that answer after cask.
+   Ruled (design session 43): no new field. `wed` is set once, by the evening's own lines (`sets` on every version that can play in that place), so a later change to o_stream can't turn it over. The build closes that change at seen:cask.
 
 OLDER RECORDS that stop being true here (not edited)
 iv-3: o_stream's change after cask. v-1: r_spirit_oil and r_hand_setter go on, and neither counts supply. iv-7: r_road_plain_oil, r_carry_oil and r_beacon_oil give a different shortfall from the one here (gap 3). Daily lines with Oliver and Ursula as neighbours, once wed is set.
