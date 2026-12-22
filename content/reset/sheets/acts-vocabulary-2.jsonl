@@ -548,7 +548,7 @@
 {"field": "scope", "value": "not for the city", "what": "only jobs in the city are barred"}
 {"field": "scope", "value": "no heavy work, no far jobs", "what": "light work in town is still done"}
 {"field": "scope", "value": "lowest", "what": "the least it can come to, not what it starts at"}
-{"field": "for", "value": "after_dark", "what": "each hour after dark that the fire is kept in"}
+{"field": "for", "value": "after_dark", "what": "each of the twelve hours after dark that the fire is kept in"}
 {"field": "for", "value": "answer_read_at_home", "what": "each answer or piece of news read at home while somebody waits for it across the flats"}
 {"field": "for", "value": "arcana_level", "what": "each Arcana level the player has gained since the act opened"}
 {"field": "for", "value": "bed", "what": "each bed of the kind `what` names: the new ones, or the ones that get ash"}

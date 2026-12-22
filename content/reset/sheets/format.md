@@ -184,6 +184,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `amount` the number. A line or a card may say the number, but this is where the build reads it.
 - An answer whose effect isn't in `sets`, `cost`, a card's `pays` or a rate does nothing.
 - Everybody's day is 24 hand-hours, the player's too.
+- It is dark for twelve hours, the last twelve before dawn, in every season. A rate `for` `after_dark` acts in those hours and no others.
 - A daily claim in hand-hours is a line of its own in the mix, filled before the shares the player sets. If there aren't the hands for it, nothing happens and nothing is owed.
 - What burns, pays or makes runs every night. What hurts, marks or cracks is rolled once for each dawn after a day the player looked in, and never for days away.
 - `days` is for how many days a rate acts from when its `when` first holds, once in the game. Days while the `when` doesn't hold aren't used up.
@@ -193,7 +194,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 
 ## Cards
 
-- A build puts up about one stage every twelve hours, and its card shows what each stage takes, so the order is a bet the player can
+- The sheets are sized for a build to put up about one stage every twelve hours. Nothing holds it to that: a stage is done when its inputs are in, its work is done and any `needs` hold. Its card shows what each stage takes, so the order is a bet the player can
   see.
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
@@ -249,7 +250,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 - A share buys hand-hours: a tenth of one person's day is 2.4 of them. `makes` is what each hand-hour brings in, before the rates that act on it, and a rate that sets the same thing replaces it and is never a second income.
 - `takes` is per item made of the first thing in `makes`, not per hand-hour. What comes with it, such as the sand in the clay, takes nothing more.
-- A full store loses what won't fit, and a card that takes nothing goes on. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds.
+- A full store loses what won't fit, and a card that takes nothing goes on. What comes out of something that can run out, such as `heap` or `near_trees`, isn't lost: what won't fit is left where it was. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds.
 - An empty input stops the card, its share goes to the rest of the mix, and it starts again by itself when there is an hour's worth for one pair of hands.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
