@@ -73,8 +73,8 @@
 {"id": "first_line.n2", "in": "first_line", "seq": 2, "who": "telling", "when": "daybook_is=kate", "text": "The daybook's on the shelf behind her, tied up with the page that Thompson tore out.", "from": "new"}
 {"id": "first_line.n2.v2", "in": "first_line", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "first_line.n3", "in": "first_line", "seq": 3, "who": "kate", "when": "always", "text": "Nobody's ever written down who's died here. Did you know that? I'm going to, and this is going to be the first line of it.", "from": "new"}
-{"id": "first_line.n4", "in": "first_line", "seq": 4, "who": "bedesman", "when": "bedesman_is=town", "text": "Then begin with Robert, who cut the road. I said the words for him, and I can say them to you slowly.", "from": "new"}
-{"id": "first_line.n4.v2", "in": "first_line", "seq": 4, "who": "kate", "when": "always", "text": "I'm beginning with Robert, because he cut the road.", "from": "new"}
+{"id": "first_line.n4", "in": "first_line", "seq": 4, "who": "bedesman", "when": "bedesman_is=town", "text": "Then begin with Robert, Anne's brother, who cut the road. I said the words for him, and I can say them to you slowly.", "from": "new"}
+{"id": "first_line.n4.v2", "in": "first_line", "seq": 4, "who": "kate", "when": "always", "text": "I'm beginning with Robert, Anne's brother, because he cut the road.", "from": "new"}
 {"id": "first_line.n5", "in": "first_line", "seq": 5, "who": "telling", "when": "always", "text": "She writes it very small, right at the top, so that there's plenty of room.", "from": "new"}
 {"id": "first_line.n6", "in": "first_line", "seq": 6, "who": "bedesman", "when": "bedesman_is=town & nicholas_is=dead", "text": "Put Nicholas under him. He carried two sacks at a time.", "from": "new"}
 {"id": "first_line.n6.v2", "in": "first_line", "seq": 6, "who": "kate", "when": "nicholas_is=dead", "text": "And then Nicholas. He carried two sacks at a time.", "from": "new"}

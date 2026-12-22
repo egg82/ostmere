@@ -358,3 +358,11 @@ Both old tables were spent, so the draw used a new list of English names in use 
 Surnames, as the Chequer wrote them, in this order: Myddleton, Tayler, Robson, Kent, Litster, Reede, Todd, Crawforth,
 Humble, Horsley, Marshall, Noble, Bullock, Wilkinson, Coltman, Stoute, Emerson, Grinwell, Burden. Mathew and Nixon were
 passed over by ear. The clerk at her desk isn't among them.
+**L102. The names in the oldest ledger, drawn (the cast's method, seed 20261219; iv-6's gap 43).** It lists people moved
+out of the city. The quay, sent north: Cooke, water-carrier, with a wife and two children; Hodgson, water-carrier, alone;
+Ellen Swalwell, laundress, Watson's grandmother, with one daughter left at the quay. Sent east: Richeson, clerk of
+weights; Rand, under-clerk of weights; Horne and Lambert, copyists. Thompson knew those four. Sent west, to the seam, for
+lead: Newton, porter, with a wife; Liddle, porter, with his mother and three children. Six children, all nine: Rose,
+Clement, Oswald, Philippa, Daniel and Susan. The first names come from a list typed for this draw.
+**L103. Two names for Act V, drawn by cast/draw-r4's rule, seed 20261221 (iv-7's gap 53).** Mary's husband is Bartholomew.
+Lewis's wife is Margery. Every name already in a reset file was left out of the draw.

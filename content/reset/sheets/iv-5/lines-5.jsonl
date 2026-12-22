@@ -28,19 +28,19 @@
 {"id": "o_words_own.1.v3", "in": "o_words=own", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Shall I let him go on as he is, then?", "from": "new"}
 {"id": "o_words_own.1.v6", "in": "o_words=own", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Then I'll leave him alone.", "from": "new"}
 {"id": "o_words_own.1.v4", "in": "o_words=own", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "Thank you. I'll tell Ivo that he's got it right.", "from": "new"}
-{"id": "o_words_own.1.v5", "in": "o_words=own", "seq": 1, "who": "telling", "when": "always", "text": "It'll be said in Sorrel's own words in the mornings.", "from": "new"}
+{"id": "o_words_own.1.v5", "in": "o_words=own", "seq": 1, "who": "telling", "when": "always", "text": "It'll be told in the gentler words in the mornings.", "from": "new"}
 {"id": "o_words_record.1", "in": "o_words=record", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "Right. I'll go back to it tomorrow.", "from": "new"}
 {"id": "o_words_record.1.v2", "in": "o_words=record", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "I'll say it letter for letter. I've still got my copy of that line.", "from": "new"}
 {"id": "o_words_record.1.v3", "in": "o_words=record", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Will you say it over to me once, so that I can hear if he's got it?", "from": "new"}
 {"id": "o_words_record.1.v6", "in": "o_words=record", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "Then I'll have him say it to me first, while he washes.", "from": "new"}
 {"id": "o_words_record.1.v4", "in": "o_words=record", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "Thank you. I'll go over it with Ivo tonight, until he has it.", "from": "new"}
 {"id": "o_words_record.1.v5", "in": "o_words=record", "seq": 1, "who": "telling", "when": "always", "text": "It'll be said in the record's words in the mornings.", "from": "new"}
-{"id": "o_words_left.1", "in": "o_words=left", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "You didn't say which, so I've kept to Sorrel's own words.", "from": "new"}
-{"id": "o_words_left.1.v2", "in": "o_words=left", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "You didn't say which, so I've gone on with Sorrel's own words. I've written them down, so they'll stay the same.", "from": "new"}
+{"id": "o_words_left.1", "in": "o_words=left", "seq": 1, "who": "bridget", "when": "dawn_by=bridget", "text": "You didn't say which, so I've kept to the gentler words.", "from": "new"}
+{"id": "o_words_left.1.v2", "in": "o_words=left", "seq": 1, "who": "kate", "when": "dawn_by=kate", "text": "You didn't say which, so I've gone on with the gentler words. I've written them down, so they'll stay the same.", "from": "new"}
 {"id": "o_words_left.1.v3", "in": "o_words=left", "seq": 1, "who": "richard", "when": "dawn_by=ivo & lying_in & richard_is=town", "text": "Did you want it changed? He's still saying it in Sorrel's own words, isn't he?", "from": "new"}
 {"id": "o_words_left.1.v6", "in": "o_words=left", "seq": 1, "who": "catherine", "when": "dawn_by=ivo & lying_in", "text": "You didn't say which, so he's still saying it Sorrel's way.", "from": "new"}
 {"id": "o_words_left.1.v4", "in": "o_words=left", "seq": 1, "who": "thomasina", "when": "dawn_by=ivo", "text": "You didn't say which, so I've let Ivo keep to Sorrel's own words.", "from": "new"}
-{"id": "o_words_left.1.v5", "in": "o_words=left", "seq": 1, "who": "telling", "when": "always", "text": "You didn't say which, so it's still told in Sorrel's own words.", "from": "new"}
+{"id": "o_words_left.1.v5", "in": "o_words=left", "seq": 1, "who": "telling", "when": "always", "text": "You didn't say which, so it's still told in the gentler words.", "from": "new"}
 {"id": "card_birth", "in": "card:birth", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina's baby", "from": "new"}
 {"id": "card_birth_text", "in": "card:birth", "seq": 2, "who": "telling", "when": "always", "text": "Catherine sees to it, on the night she said. Nobody can be put on it or taken off it. The worst that can happen is a hard night, and then Thomasina has a day longer in bed.", "from": "new"}
 {"id": "birth_out_1", "in": "birth=Thomasina has seven days in bed", "seq": 1, "who": "telling", "when": "always", "text": "It's tonight, as Catherine said.", "from": "new"}
@@ -70,7 +70,7 @@
 {"id": "btn_keep_page_let", "in": "card:o_keep_page", "seq": 4, "who": "telling", "when": "always", "text": "Leave it in Sorrel's book", "from": "new"}
 {"id": "card_keep_page_let", "in": "card:o_keep_page", "seq": 5, "who": "telling", "when": "always", "text": "The page stays in the back of Sorrel's book. It costs nothing. Sorrel may come to it one morning, and they would read it by themselves, in the Chequer's own words.", "from": "new"}
 {"id": "card_words_told", "in": "card:o_words", "seq": 1, "who": "telling", "when": "always", "text": "Each morning Sorrel is told what the page says, and the words have changed a little. Which words should be used from now on? Both are true.", "from": "new"}
-{"id": "btn_words_own", "in": "card:o_words", "seq": 2, "who": "telling", "when": "always", "text": "Sorrel's own words", "from": "new"}
+{"id": "btn_words_own", "in": "card:o_words", "seq": 2, "who": "telling", "when": "always", "text": "The gentler words", "from": "new"}
 {"id": "card_words_own", "in": "card:o_words", "seq": 3, "who": "telling", "when": "always", "text": "This is the gentler way it has come to be told: \"Somebody was holding it, and they said no.\" It costs nothing.", "from": "new"}
 {"id": "btn_words_record", "in": "card:o_words", "seq": 4, "who": "telling", "when": "always", "text": "The record's words", "from": "new"}
 {"id": "card_words_record", "in": "card:o_words", "seq": 5, "who": "telling", "when": "always", "text": "This is exactly what the Chequer wrote, which is harder to hear: \"One holder declined. No cause entered. Place lost.\" It costs nothing.", "from": "new"}
