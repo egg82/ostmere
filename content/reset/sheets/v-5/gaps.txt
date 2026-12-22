@@ -398,3 +398,12 @@ GAPS
    Ruled (design session 52): yes, everywhere in this stretch: "the piece of the broken shell", in the settled cards of O-final too, where the path says "keel".
 50. The row card's settled text has a sentence added, by lay_spare, on whether more stone is any use. Proposed: yes; the settled part is unchanged.
    Ruled (design session 52): yes.
+
+SECOND SCENE WRITER (A2b): gaps from 51
+51. The number over the bowls is counted that night. Proposed: Lucy asks enough people in that it's never under two, so one line holds with one cart in or four.
+52. watson_is stays `watch` after watson_column, but the path has him carrying water to the stone crew for days. Proposed: people.jsonl keeps him by the Hearth until done:hearth, and the state isn't changed.
+53. More than six people have a settled line for Watson's column. Proposed: Winifred speaks only where Edward doesn't, Francisca only where Edith doesn't, and Davy's list is told. Winifred's and Francisca's are free for the daily talk where they weren't said.
+54. Ulric's settled "I've counted the days to every season since we came in off the road" goes, by debt 402. Proposed, and written: "I've counted every day of this one, and the Clear's the last one I'll do it for."
+55. will_now=never with Sybil lost leaves the carrier with nothing to bring. Proposed, and written: he knocked at every door, nobody had a message, and he's come about the carts.
+56. william_back's `who` had no Sybil, and she's given the word in it. Proposed, and done: she's added.
+57. The gut's settled text gives no card. Proposed, and written: the card says that one string breaks before long, and that the singers then sing without a fiddle.
