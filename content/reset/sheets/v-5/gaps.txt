@@ -448,3 +448,4 @@ READ AS PAGES (gaps from 69)
    Ruled (design session 55): yes.
 71. chatter 9819 can't come out in `play`, where the ride home comes first. Proposed: it stays, for the real game, where a cart takes a day.
    Ruled (design session 55): yes.
+72. In a play where scenes ran late (sorrel), the last course was begun before way_in_asked had a visit. Proposed: once the five courses are up, v5_evening gives it the next free visit, before the scenes that only pass the time.

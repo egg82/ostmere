@@ -113,8 +113,8 @@
 {"id": "alex_gate.5", "in": "alex_gate", "seq": 5, "who": "telling", "when": "taken_is=hugh & taken_way=deep", "text": "They're still at it at noon, when somebody brings two bowls.", "from": "new"}
 {"id": "alex_gate.5.v2", "in": "alex_gate", "seq": 5, "who": "telling", "when": "no_meal", "text": "He's found a place on the bench, and somebody shares a thin bowl with him.", "from": "new"}
 {"id": "alex_gate.5.v3", "in": "alex_gate", "seq": 5, "who": "telling", "when": "always", "text": "He's given a bowl and a place on the bench. When it's empty he wipes it out with his bread.", "from": "new"}
-{"id": "hall_evening.1", "in": "hall_evening", "seq": 1, "who": "telling", "when": "no_meal", "text": "It's after supper, what there was of it. The Hearth's four fifths up, and the crew has put its tools away. Most people have stayed at the table to mend things.", "from": "new"}
-{"id": "hall_evening.1.v2", "in": "hall_evening", "seq": 1, "who": "telling", "when": "always", "text": "It's after supper. The Hearth's four fifths up, and the crew has put its tools away. Most people have stayed at the table to mend things.", "from": "new"}
+{"id": "hall_evening.1", "in": "hall_evening", "seq": 1, "who": "telling", "when": "no_meal", "text": "It's after supper, what there was of it. The crew has put its tools away. Most people have stayed at the table to mend things.", "from": "new"}
+{"id": "hall_evening.1.v2", "in": "hall_evening", "seq": 1, "who": "telling", "when": "always", "text": "It's after supper. The crew has put its tools away. Most people have stayed at the table to mend things.", "from": "new"}
 {"id": "hall_evening.2", "in": "hall_evening", "seq": 2, "who": "telling", "when": "o_sit_up=sit", "text": "", "from": "new", "silent": true}
 {"id": "hall_evening.2.v2", "in": "hall_evening", "seq": 2, "who": "telling", "when": "o_sit_up=town", "text": "There's a gap on the widowers' bench where Ambrose sat. Nobody's sitting in it.", "from": "new"}
 {"id": "hall_evening.2.v3", "in": "hall_evening", "seq": 2, "who": "telling", "when": "ulric_is=town", "text": "There's a gap on the widowers' bench where Ambrose sat, and Ulric has put his cap on it. He takes it off when you come by.", "from": "new"}
@@ -172,7 +172,7 @@
 {"id": "eaten.4", "in": "eaten", "seq": 4, "who": "lucy", "when": "always", "text": "Have you eaten?", "from": "new"}
 {"id": "eaten.5", "in": "eaten", "seq": 5, "who": "sorrel", "when": "always", "text": "Not yet. May I have that one?", "from": "new"}
 {"id": "eaten.6", "in": "eaten", "seq": 6, "who": "telling", "when": "always", "text": "She gives it to them, and goes to see about the wood.", "from": "new"}
-{"id": "years_out.1", "in": "years_out", "seq": 1, "who": "telling", "when": "always", "text": "Thompson has let his years go, and he's as old as he ought to be. He's come to his shelf with a stick, and it takes him some time to sit down.", "from": "new"}
+{"id": "years_out.1", "in": "years_out", "seq": 1, "who": "telling", "when": "always", "text": "Thompson has come to his shelf with a stick, and it takes him some time to sit down.", "from": "new"}
 {"id": "years_out.2", "in": "years_out", "seq": 2, "who": "telling", "when": "always", "text": "He opens his list book at the page where his wife's name used to be. He shuts it again.", "from": "new"}
 {"id": "years_out.3", "in": "years_out", "seq": 3, "who": "thompson", "when": "always", "text": "The cup, please. It is further away than it was.", "from": "new"}
 {"id": "chatter.v5.laugh", "in": "chatter", "seq": 1, "who": "telling", "when": "at_home & held_to_pages & o_tell_signed & signed_way!=tell & years_are=held & edith_is=town & thompson_is=town & seen:entry_night", "text": "Edith does the elder asking the price of a carrot, and Thompson laughs. It's a short, high laugh, and nobody has heard it before. Some of the people at the table look at him, and then at their bowls.", "from": "new"}
