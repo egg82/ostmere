@@ -37,16 +37,16 @@
 {"id": "walk_out.1.up", "in": "walk_out", "seq": 1, "who": "telling", "when": "anybody_up", "text": "It's early, and the gate's open. Anne lights the hand lamps one from another and gives them out.", "from": "new"}
 {"id": "walk_out.1", "in": "walk_out", "seq": 1, "who": "telling", "when": "always", "text": "It's early, and there's no name on the board. Anne opens the gate, looks up the road, and shuts it again.", "from": "new"}
 {"id": "walk_out.2.setter", "in": "walk_out", "seq": 2, "who": "telling", "when": "on_causeway=setter", "text": "One of Anne's setters goes down to the causeway.", "from": "new"}
-{"id": "walk_out.2", "in": "walk_out", "seq": 2, "who": "telling", "when": "on_causeway!=none", "text": "{who} goes down to the causeway.", "from": "new", "fills": {"who": {"from": "who stands on the causeway (on_causeway)", "example": "Oliver"}}}
+{"id": "walk_out.2", "in": "walk_out", "seq": 2, "who": "telling", "when": "on_causeway!=none", "text": "{who} goes down to the causeway.", "from": "new", "fills": {"who": "on_causeway"}}
 {"id": "walk_out.2.n", "in": "walk_out", "seq": 2, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "walk_out.3.father", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near=hugh & hugh_with=alexander", "text": "Hugh takes the near cold road, and Alexander goes with him, carrying the oil.", "from": "new"}
 {"id": "walk_out.3.setter2", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near=hugh & on_second=setter", "text": "Hugh takes the near cold road with one of Anne's setters.", "from": "new"}
-{"id": "walk_out.3.two", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near=hugh & on_second!=none", "text": "Hugh and {who} take the near cold road together.", "from": "new", "fills": {"who": {"from": "who stands beside Hugh (on_second)", "example": "Giles"}}}
+{"id": "walk_out.3.two", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near=hugh & on_second!=none", "text": "{who} goes up the near cold road with Hugh, a few steps behind him.", "from": "new", "fills": {"who": "on_second"}}
 {"id": "walk_out.3.setter", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near=setter", "text": "One of Anne's setters takes the near cold road.", "from": "new"}
-{"id": "walk_out.3", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near!=none", "text": "{who} takes the near cold road.", "from": "new", "fills": {"who": {"from": "who stands on the near cold road (on_near)", "example": "Vincent"}}}
+{"id": "walk_out.3", "in": "walk_out", "seq": 3, "who": "telling", "when": "on_near!=none", "text": "{who} takes the near cold road.", "from": "new", "fills": {"who": "on_near"}}
 {"id": "walk_out.3.n", "in": "walk_out", "seq": 3, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "walk_out.4.setter", "in": "walk_out", "seq": 4, "who": "telling", "when": "on_far=setter", "text": "One of Anne's setters has the far cold road, and is out of sight before the sun's up.", "from": "new"}
-{"id": "walk_out.4", "in": "walk_out", "seq": 4, "who": "telling", "when": "on_far!=none", "text": "{who} has the far cold road, and is out of sight before the sun's up.", "from": "new", "fills": {"who": {"from": "who stands on the far cold road (on_far)", "example": "Ralph"}}}
+{"id": "walk_out.4", "in": "walk_out", "seq": 4, "who": "telling", "when": "on_far!=none", "text": "{who} has the far cold road, and is out of sight before the sun's up.", "from": "new", "fills": {"who": "on_far"}}
 {"id": "walk_out.4.n", "in": "walk_out", "seq": 4, "who": "telling", "when": "always", "text": "", "silent": true, "from": "new"}
 {"id": "walk_out.5", "in": "walk_out", "seq": 5, "who": "lucy", "when": "anybody_up", "text": "They've all got bread, and I've told them to eat it today, before it freezes.", "from": "new"}
 {"id": "walk_out.5.n", "in": "walk_out", "seq": 5, "who": "lucy", "when": "always", "text": "Is that everybody in? Then come and get warm.", "from": "new"}
