@@ -11,10 +11,10 @@ lodge | either | 12, three stones cracked | 0 | 2.1 days and three stones | reli
 carry | either | 0 lamps; every carried stone cold | 12 | half a day | warm_carried
 plain | either | 0 | 12 | nothing: they come up by themselves | none
 home_hold | spare_kept | out | to put back | card
-ember, lamp, quick | no | the last two in ten | a quarter day, and seed on quick | relight_home
+ember, lamp, quick | no | the last two in ten | a quarter day, and 16 barley seed on quick | relight_home
 ember, lamp, quick | yes | nothing | nothing | none
 none | either | nothing | nothing | none
-A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_relit: a day of theirs, two lamp-nights a night more). Nothing waits for any of these cards.
+A player who never relights: on the fourth day looked in on after the board, the setters stand plain lamps in (crew_relit: one day of theirs for two or three lamps, three for twelve, and a lamp-night a night more for each). The card stays open, and lighting the road the old way ends it. Nothing waits for any of these cards.
 
 THE WALKER (stay_pick). Counted: times sent past the lamps, by the real game (most_sent). In play: both pushes, then the second, then the first, then v-2's walk round the cairn.
 who | whole means
@@ -50,6 +50,7 @@ O_LAMP_GUARD, hand-days this Still. Two visits left in it (r_ounces_still); a gu
 what a visit takes | sum
 far lamps: 14 lamp-nights (1.6), two lamps out for two nights and a day longer on two walks of two (4), lighting them (1) | 6.6
 a cart leg: a load (math: worth about 4) | 4
+   From B48 the far lamps have light on both sides, so a visit turned away at the lamp-house goes to the carts.
 the lamp-house, for the second half: a load (4), two nights with no cauk sent (4, hollow 6), a step of warmth off two walks of two (2), lighting it (1) | 11, hollow 13
 answer | visits | price | whole sum
 nobody | 2 at the far lamps | 0 | 13.2
@@ -60,13 +61,13 @@ lamp-house, once lit: a guard | 0 there, 1 on a cart leg | 7 | 11; hollow 11 aga
 In the Drift a guard is 14: V-4 has to ask whether it is still worth it.
 
 WHO CAN STAND
-Giles | in town, on his feet, unmarked, not hollowed, not at the gate | grey, with which of these it is
+Giles | in town, on his feet, not hollowed, not at the gate, not out on press_walk, and with no mark but the den's (clawed) | grey, with which of these it is
 Davy | in town, on his feet, unmarked, no limp | grey: the far lamps are too far for his leg
 Either at the watch, Giles lost | not on screen
 keepers_way=work | a line of the card with the reason, not an answer
 neither can | the hunt, or nobody
 A guard an ounce hurts (guard_hurt) stops standing at once, and the other can be picked. A guard isn't sent on walks.
-THE HUNT always empties the den. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each. A fallen player wakes 60 hours later.
+THE HUNT always empties the den. The odds say who pays: three walkers, 64 in a hundred that nobody does, 12 each; two, 50 and 25 each; the player alone, 40 and 60. The den is a day out, and a fallen player wakes 24 hours later (r_den_hours).
 What V-4 reads: scarp_empty holds for this Still only and lapses with the season; done:ounce_hunt stays. New ounces come from further north the next Still, and the unhunted tahr spread on the scarps (V-4's walk cards).
 
 THE WALLS by visit, as played, at a course a visit. In the real game a course is half a day.
@@ -122,7 +123,7 @@ FORMAT: an answer that is always grey (the keepers). Not needed: a line of the c
    Ruled (design session 44): nothing, as proposed.
 
 OLDER RECORDS that stop being true here (not edited)
-v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps the walker off them. ii-5's r_line_raids_still doesn't count the road's far end.
+v-2: r_draw_* once its card is done; r_oil_short is 5 with r_hollow_oil; goal.v2 and its kind. v-2's walk cards know nothing of stay_off: the build keeps off v-2's walks (tahr_hunt, walk_gully, walk_ring, walk_rocks, north_walk), and V-4's, everybody V-3's own walks leave out: stay_off, laid_up, frost_3_down, frost_4_down, frost_5_down, clawed_down, guard_hurt, far_guard and house_stands. ii-5's r_line_raids_still doesn't count the road's far end.
 
 V-3, second half (Thompson's two evenings, the small town, the tub, the lamp-house lit, o_keel, the lamp-house's guard).
 
@@ -130,7 +131,7 @@ NAMES. supper_fault and own_supper (barley was taken), small_town, tub_shed, B48
 
 B48
 where the player is (b48_at) | what they have of it
-out past the last cairn (site) | they see it themselves; b48_seen is set. At the cairn or in the hollow, the same scene in another place
+out past the last cairn (site) | they see it themselves; b48_seen is set. B48 plays while the player is out on that job, as B47 does. Whoever leads, and whoever touches the stone, came up with Anne on the last cart of stone. At the cairn or in the hollow, the same scene in another place
 home | at dusk, whoever led comes in and tells it, whole
 the watch, the post, on the road | it's brought to them there, whole
 fallen, on the way back to the warm stone | it waits, and has the first visit after they wake
@@ -242,3 +243,17 @@ V-3, the days between, from their writer.
 
 From V-2's build review, by design session 47.
 The site: r_lit_* are V-2's r_site_* from the evening the lamp-house is lit (B48). Coats: V-2's wool_coats goes on past this stretch, one more for every four of tahr wool; a followed herd gives two a season, so one more every second season, and the real game's store decides it.
+
+V-3's build review, by design session 48. Every new size is proposed by the design session, worked out by nobody.
+Pressing on (pressed_first) saves the first course: stage 1 of the walls asks no stone, no cart-days and no hands.
+cord_way=north (v-2's r_cord_north): the build takes its day off here, as hours off each course.
+r_stay_wait is one of the guard, with no name, as the far table's two are. It is only a number: no walk card reads it. With stay_way=go they go back on.
+A walker lost or laid up after the answer costs nothing through the r_stay_ rates (stayer_fit), because whatever took them already does.
+Piers, Edith and Marian aren't asked again in this stretch. It has its six questions, and the board is meant to be short.
+The road's carts can't be guarded in this stretch.
+The flat oil figures count the fog already, and nothing multiplies them: not iv-5's r_still_lamps, and not the path's "twice".
+At home the old order stands, and relight_home doesn't ask about it.
+o_lamp_guard can't be changed to a guard once B48 has played. None and the hunt stay open, and the lamp-house has its own question.
+ounces_left is two, one after a visit, none once the den is empty. The real game counts the visits.
+The pack at the den (den_pack) comes home with the next party on scarp_walk.
+FORMAT: `least` is 1 on ounce_hunt, and one is enough only if it's the player. The sheet can't say that, so the build does.
