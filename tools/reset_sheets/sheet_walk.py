@@ -119,7 +119,11 @@ def _set(table: Table, moves: random.Random) -> None:
 def _odd(table: Table, rng: random.Random) -> None:
     """States the reader's plain numbers never reach (a bare pot) come up now and then."""
     for state in table.book.states("odd"):
-        table.run.states[state["id"]] = rng.random() < 0.1
+        now = rng.random() < 0.1
+        if state["kind"] == "flag":
+            table.run.states[state["id"]] = now
+        elif state["kind"] == "choice":
+            table.run.states[state["id"]] = rng.choice(state["values"]) if now else None
 
 
 def _one(upto: list[Sheet], size: int, starts: list[Record], n: int) -> Run:

@@ -20,7 +20,7 @@
 {"id": "coats_warm", "kind": "count", "about": "How many of the cold coats aren't oilcloth. They are handed out before the oilcloth ones.", "read_later": ["v-2"]}
 {"id": "boots_oiled", "kind": "count", "about": "How many of the new pairs of boots were dressed in eel oil when they were made.", "read_later": ["v-2"]}
 {"id": "oilcloth_in", "kind": "flag", "rule": [{"when": "o_haul=archivist | o_haul=salvager | shelves_n>=1 | done:oilcloth_walk", "value": true}], "about": "There is oilcloth enough in the town for all four coats without another walk to the city.", "read_later": ["v-2"]}
-{"id": "pelts_short", "kind": "flag", "about": "There aren't pelts enough in the store for the next coat and the beds both. The real game counts them.", "read_later": ["v-2"]}
+{"id": "pelts_short", "kind": "flag", "odd": true, "about": "There aren't pelts enough in the store for the next coat and the beds both. The real game counts them.", "read_later": ["v-2"]}
 {"id": "road_full", "kind": "flag", "rule": [{"when": "lamps_1>=4 & lamps_2>=4 & lamps_3>=4", "value": true}], "about": "There is a lamp at every one of the twelve old cairns.", "read_later": ["v-2", "v-3"]}
 {"id": "crew_filled", "kind": "flag", "about": "Two setters put a lamp at every cairn without being told, because two coats had been ready for days and the road still had gaps in it.", "read_later": ["v-2"]}
 {"id": "cairns_full", "kind": "flag", "rule": [{"when": "done:fill_in | road_full | crew_filled", "value": true}], "about": "There is a lamp at every old cairn, whoever put it there, so the second push can leave.", "read_later": ["v-2", "v-3"]}

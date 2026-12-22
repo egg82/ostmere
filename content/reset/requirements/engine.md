@@ -134,7 +134,7 @@ screen are true, and the game opens quickly after time away.
 - It tells an outcome before its scene (EN22), and tells what was left before the coming-home scene (EN24).
 - It leaves every setting at its start (EN39), and doesn't wait for a `tap`, which is the screen's requirement.
 
-`odd` and `nightly` on a state aren't described in `format.md`. The format also allows outcomes on an unlimited card, which no sheet uses.
+The format also allows outcomes on an unlimited card, which no sheet uses.
 
 ## 13. What the sheets left open, and the ruling
 

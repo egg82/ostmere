@@ -62,8 +62,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - Keep the first answer to a question apart from how things stand now, if it can be changed: `o_stay` and `martin_sleeps`.
 - `"fixed": <condition>` on a state with a `rule` stops the rule: from the moment the condition first holds, the state keeps the value it had then,
   whatever the rule reads later.
-- `"odd": true` is for a state only the real game can set, such as an empty store. For `check`'s random players it is on after about one visit in ten;
-  `play` leaves it at its `start`.
+- `"odd": true` is for a state only the real game can set, such as an empty store. Nothing in the sheets sets it. For `check`'s random players
+  a flag is on, and a choice has one of its values, after about one visit in ten; a count, like every state in `play`, stays at its `start`.
 - `"nightly": {"when", "stones"}` takes that many stones each night while its `when` holds, and the state is whether there were too few.
 - `sets` gives a state a value, and `"+1"` adds to a count. `null` leaves a flag or a choice with no value, as it was before anything set it.
 - `"hushes": true` is for a state that puts the player where the town's daily talk can't reach them. While it holds, no chatter, nag,

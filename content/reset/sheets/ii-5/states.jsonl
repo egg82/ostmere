@@ -31,4 +31,4 @@
 {"id": "o_half", "kind": "choice", "values": ["yes", "no", "left"], "about": "Whether half the food is carried out of the larder. left: it all stays in.", "read_later": ["ii-6", "the-close"]}
 {"id": "half_way", "kind": "choice", "values": ["yes"], "about": "Half the food is to be carried out of the larder, as it stands now.", "read_later": ["ii-6"]}
 {"id": "half_out", "kind": "flag", "rule": [{"when": "done:carry_half", "value": true}], "about": "Half the food is outside the larder, under covers.", "read_later": ["ii-6"]}
-{"id": "raid_took", "kind": "choice", "values": ["food", "wood", "larder"], "about": "What the last raid took: the food going out, the wood coming home, or the larder. The real game sets it, for the raid lines.", "read_later": []}
+{"id": "raid_took", "kind": "choice", "odd": true, "values": ["food", "wood", "larder"], "about": "What the last raid took: the food going out, the wood coming home, or the larder. The real game sets it, for the raid lines.", "read_later": []}
