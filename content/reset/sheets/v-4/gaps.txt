@@ -321,7 +321,8 @@ looks in twice a day | H+1 the sheet under wax and the door; H+2 the hen and the
 once a day | the same three visits | the same
 away twenty days at any point | one sheet more on each visit after, never two | B49 on the first or second visit back
 no hall (pages_at=readers) | the same, at the table where Kate's readers work, with a hanging for a door | the same table
-at the watch, the post, on the road, past the last cairn or fallen | it waits for them to come home, and the goal line says so | the same
+at the watch | the day after H a cart comes for them (pages_cart), as in v-1, and the rows above follow | the same
+at the post, on the road, past the last cairn or fallen | it waits for them to come home, and the goal line says so | the same
 Each sheet waits for the last one to have been seen (sheets_dry's needs).
 
 KATE HAS ONE JOB
@@ -374,6 +375,7 @@ GAPS
 39. With the pages dry, Toby has no scene to ask his question in. Proposed: a line of his after B49. It can be missed.
 40. An evening not yet seen when B49 plays goes on into V-5, one a visit. Proposed: yes, and V-5 counts William's nine days from seen:william_eve.
 41. What makes it too late to open the wax sheet has no state before V-5. Proposed: o_pages can be changed until V-5 or V-6 closes it, and its card says that the goal will say so first.
+42. A player who has settled at the watch would never have reached B49. Written: pages_cart brings them home, as v-1's three carts do, even with a shelf half copied. Proposed: yes; the copying waits.
 
 OLDER RECORDS that the third part makes untrue (not edited)
 v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.
