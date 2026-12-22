@@ -272,14 +272,23 @@ iii-9's r_strings_run: its run is closed with o_strings once walter_string has p
 
 GAPS
 22. The path has the crock and Watson on one evening. Two questions, and a third with the string. Proposed: the string shares the crock's visit, and Watson comes on the next.
+   Ruled (design session 51): yes.
 23. IV-7 already gave Ralph Andrew's word where the cold took Sybil. Proposed: here William tells Ralph he has told Andrew about her, and Ralph's settled line answers that.
+   Ruled (design session 51): yes.
 24. Rulings: Alexander on the visit before the hall evening, which is the night of the bars and full. Proposed: the visit before that, by day, before the dance; missed, the day of the hall evening.
+   Ruled (design session 51): yes.
 25. FORMAT: `visited:` counts days looked in on, not visits, so a question can't lapse on the second visit. Here crock_lid and crock_bang count them. Smallest change: `looked:X>=2`. Not needed for this sheet.
+   Ruled (design session 51): no change to the format: the two scenes count the visits.
 26. The hen's corner has no time for closing. Proposed: three fifths up. After that the change to the box is gone.
+   Ruled (design session 51): yes.
 27. o_gut's price. The math says half a day of ruddle at most. Proposed: 7 of the hundred points, a flat half day.
+   Ruled (design session 51): yes.
 28. William not nine days gone at the third mark. Proposed: the carrier's word holds the mark, and he brings the rest himself later (rulings: he never holds it up).
+   Ruled (design session 51): yes.
 29. With nothing practised, what does Watson name? Proposed: tending, and smithing.
+   Ruled (design session 51): yes.
 30. The visit between the button and the lighting has no scene. Proposed: leave it to the writer of the days between; it's one evening, and the dusk is named.
+   Ruled (design session 51): yes, one evening, and it asks nothing. Whoever is on a job comes home by it.
 
 OLDER STATES THAT NAME V-5 AND THAT NOTHING HERE READS YET (grep of the sheet, after this part)
 who_stands' (the fourth writer): apprentice, o_cold, cast_by, stayer, stay_way, stay_off, stayer_cool, frost_5, clawed, crack_down, crack_hurt_1 to 3, house_hurt, house_mark_full, house_light, lamp_tended, hollow_lamps, vouch_off.
