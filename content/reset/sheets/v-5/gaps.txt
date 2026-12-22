@@ -5,7 +5,7 @@ THE STAND-INS (their writers replace them; ids stay)
 full_table, william_back, who_stands, clear_ridge, last_dance: A1a3. rule_night, hall_evening, last_course: A1a2.
 
 A STAGE IS A FIFTEENTH
-Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks.
+Fifteen stages, and a mark is every third (3, 6, 9, 12, 15): 7, 7 and 6 points of each material. `play` puts up one a visit, which is the fed pace (seven days). The real game lets the bar rise by the loads, and stops it at the same five marks. No player ever sees a fifteenth: a card that says one or two fifths reads the stage, as fifths.
 
 PLACES: loads, cart-days there and back
 place | Still | Drift | Clear | sends
@@ -24,7 +24,7 @@ cairn, Clear | 53 | 4 short | 3 | 8
 hollow, Still | 51 | 2 short | 5 | 10
 hollow, Drift | 56 | 7 short | 0 | 5
 hollow, Clear | 59 | 10 short | 3 short | 2
-So while the five go up, a player with the hollow and no Oliver can't fill all four in any season. Once the five are up home's stone stops, and the Still that stands has room for all four from either site: waiting for the last turn always gives everybody a way in. No size changes. The waystation and the caches are not in these sums (LEFT).
+So while the five go up, a player with the hollow and no Oliver can't fill all four in any season. Once the five are up home's stone stops, and the Still that stands has room for all four from either site: waiting for the last turn always gives everybody a way in. No size changes. The waystation and the caches have no bar and are in no sum.
 
 DAYS TO THE FIFTH COURSE, marks' stops left out
 hungry | nothing ahead, cairn | hollow | stone in a row | if nothing could stand in
@@ -51,11 +51,14 @@ cairn | 18 / 24 | 15 + 7.5 = 22.5
 hollow | 25 / 30 | 20 + 10 = 30
 So it loses in the Drift, and is about even in the Clear. The one way that beats feeding it is to starve it while the five go up, feed it for the last seven days and wait for the last turn; that costs about a week and 14 points of charwood. No size changes: see gap 1.
 
+A place is shut here only if it was shut when the stretch opened; one that is sent nothing goes on at half pace.
+SENT FIRST (short_way=send): bar_from's bar is full, and short_other's is short in its stead, where seven carts can't fill all four (bars_bind). Where bar_from was short because the order left it out, sending puts it back in.
 A SHUT PLACE sends nothing, can't have a full bar, stops the light, and nobody comes from it on the night of the bars. Its card (open_post and the rest) stays up: one load, there and back. The post, camp and lamp-house shut: their material can still be stood in for. The watch shut: no records come, and nothing stands in, so the five wait until a cart opens it. The goal has to say so.
 
 THE RIM'S LINE (rim_post, rim_camp, rim_watch, rim_far; V-6's night reads these rows)
 road | what it needs | what stops it
 the post, the camp | the bar full, not shut; no lamps | a short bar, or shut. The camp hangs on no other place
+the waystation, the caches | they have no bar and send nothing: inside wherever a cart still passes them on its way to a place that's inside | the camp outside, for the waystation, which stands on the camp's road (iii-1: the first ore spends a night there)
 the watch | the bar full, not shut; the causeway's lamps burn oil | a short bar. The first lamps are A1a3's board
 the cold road, any pick, lamps still out since B47 | lamps_dark=0 | dark: the first of them
 plain, carry, lodge (road_hold) | somebody placed on the first stretch | stretch: the last lamp or stone of it, that nobody has warmed
