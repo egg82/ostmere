@@ -1,0 +1,460 @@
+V-4, first part (who lives at the lamp-house, the sign and the turn, the three ways in, the cauk, the dinners). Each: the question, the proposed answer, what it touches.
+
+NAMES. lives_up for who lives there now, o_lamp_house for the first answer. way_1 to way_3 for the way that is set, trip_1 to trip_3 for the way a trip really takes. V-3's house_guard is another job.
+
+O_LAMP_HOUSE, hand-days a season, all in (7 is one share; a load counts as 4; six loads a season come home from there: worked out by nobody)
+who | Still, bright | Drift, bright | dim, either season | how
+davy, or lettice on his terms | 7 + 2.1 = 9.1 | 7 + 7 + 2.1 = 16.1 | 7 | one share for the lamp and the guard, a second in the Drift, five nights in a hundred laid up for seven days
+oliver | 7 + 7 + 0.9 - 4 = 10.9 | 7 + 14 + 0.9 - 4 = 17.9 | 7 - 4 = 3 | the guard is a share more, two in the Drift, stood by a setter beside him, two nights in a hundred that he's laid up for seven days; one load in six more
+the setters, in turns | 14.9 | 21.9 | 7 | as oliver, with no loads
+Davy's or Lettice's is the lower sum while it's bright, Oliver's while it's dim. Neither wins in every row.
+THE GUARDS IN THE DRIFT
+place | what one visit takes | what a guard costs | worth asking
+far lamps | 6.6 (v-3's table) | 14, and turns one visit | no
+lamp-house, against the ounces | 11, hollow 13 | 14, and turns one visit | no
+So neither is asked again: drift_down sets lamp_guard and house_guard to nobody, and says so once. A guard against the Unpaid is o_bright's, the second writer's.
+
+WHO CAN BE ASKED TO LIVE THERE
+state | Davy | Oliver | Lettice
+in town, whole | yes | yes | no
+limps | grey, with Lucy's reason | - | yes, in his place
+frostbitten on the road, laid up, hurt on guard | grey | - | only if Oliver can't either
+standing guard at the far lamps | grey: he's there already | - | the same
+standing guard at the lamp-house | yes, and he stops being its other guard | - | no
+at the watch or the post, on the road, dead | not on screen | not on screen | yes, if neither can
+hurt, hurt at the lamp-house, or laid up after a walk | - | grey | the same
+a slow knee, or off the party board | - | yes: he goes up on a cart, and it isn't a walk | -
+married to Ursula or not | - | yes; only the empty place differs | -
+Lettice away or dead too | - | - | nobody is asked. The setters have it, and Lucy says so (house_can)
+Whoever comes back on their feet later, the question comes up then, or the change does.
+
+THE WAYS IN, one trip
+way | costs | brings | as the last trip
+dig | two people, two days (4 hand-days) | ten points of cauk (4) | twenty points (8), and what's inside is wet
+crack | one person, one day; one in four of seven days laid up and a mark (2.75) | a sheet of oilcloth (3) | the sheet, and what's inside is dry (3 more)
+burn | two days of the player's share, six lamp-nights (2.7) | four nights a party can sleep in there (4 to 6 if a walk past the lamp-house follows, else nothing) | the same, and what's inside is wet
+with Piers on a dig | - | ten points more (4) | the same
+with Edith on a dig | - | a pair of hands, and not two trips running | the same
+with Marian on a burn | six lamp-nights less (0.7) | - | the same
+THE MIXES, whole | cost | brings
+three digs | 12 | 40 points; wet
+two digs, the crack last | 10.75 | 20 points, one sheet; dry
+two cracks, the dig last | 9.5 | 20 points, two sheets; wet
+three cracks | 8.25 | three sheets; dry
+one of each, the crack last | 9.45 | 10 points, one sheet, four nights; dry
+one of each, the dig last | 9.45 | 20 points, one sheet, four nights; wet
+three burns | 8.1 | twelve nights; wet
+Any order of the first two gives the same. Only the last is worth more for being last.
+
+WHO DOES WHAT
+job | first | who stands in
+digging | Ralph, with whoever is sent | Sybil, Hugh, John, Oliver, Giles, Vincent, Lewis, in that order; with nobody, two of the stone crew with no names
+reading the stone (shell_reader) | Sybil | Hugh, not if he's deep; Ralph; else nobody: they prop the roof, and it's said
+holding a lamp for Ralph | nobody, with ralph_dark | his partner, two lamp-nights a dig
+down the crack | the player, Sybil, John, Giles, Hugh, Lewis, Vincent, Oliver: one | never Piers, Marian or Edith; with nobody, the dig
+the burn | the player, and Marian if she agreed and not on hard terms | grey for a player whose hand holds nothing (o_hand)
+THE CARTS
+job | who | who stands in
+stops the player at the gate | Ulric (town) | John; then Elizabeth's own line
+says what is under every seat | John | nobody; Elizabeth says it
+answers for it | Elizabeth | with her not in town there are no dinners, no scene and no question
+says how many carts there are | the road's card, before John | -
+
+NOBODY IS STUCK SHORT OF THE THIRD TRIP
+the player | what happens
+never answers | left, a day after it was seen: the dig, and the crew goes at once
+answers dig and sends nobody | the crew goes after four days looked in on; two for the later trips, because they know the way
+answers crack and sends nobody | it's the dig, and the crew goes: after four days looked in on for the first trip and the last, two for the second
+answers burn, and is at home | the player's own share does it, as it does the relighting
+is at the watch, the post or on the road | a burn can't be picked there, and the card says why. One not begun, or left half done, turns into the dig after the same days as a crack nobody goes down
+changes to the crack or the burn late | the days count from the change (way_1_count to way_3_count), so it gets all of them
+falls in the crack | the trip counts, and is seen when they're awake: 36 hours later, in the hollow 60
+is away | the trips go on; the scene waits, one a visit
+
+THE TURN waits for who_lives and flame_leans to have been seen, two days since the sign, and a player whom news can reach. Fallen, or out past the last cairn: the first visit after. No answer holds it.
+THE FIRST PARTY'S WALK. The first trip comes home after the turn whichever way it took, because whoever goes has a day and a half to walk up there first (hollow, two and a half). After that they sleep at the lamp-house, and what comes home comes with the carts.
+
+BY VISIT, as played (a dig or a burn is two visits, a crack one; free is for the other two parts)
+player | who_lives | flame_leans | under_seats | drift_down | trip_home_1 | _2 | _3 | nothing of mine on
+does what's next, the crack last | 1 | 2 | 5 | 6 | 7 | 9 | 10 | 3, 4, 8
+the same, a dig or a burn last | 1 | 2 | 5 | 6 | 7 | 9 | 11 | 3, 4, 8, 10
+three cracks | 1 | 2 | 5 | 6 | 7 | 8 | 9 | 3, 4
+leaves everything | 1 | 2 | 5 | 6 | 7 | 10 | 13 | 3, 4, 8, 9, 11, 12
+answers dig and sends nobody | 1 | 2 | 5 | 6 | 10 | 14 | 18 | 3, 4, 7 to 9, 11 to 13, 15 to 17
+answers crack and sends nobody | 1 | 2 | 5 | 6 | 10 | 14 | 22, worked out and not played | as above, and longer
+gone twenty days before 1, or from 6 on, and does what's next | 1 | 2 | 5 | 6 | 7 | 9 | 10 | 3, 4, 8
+gone twenty days before 2 | 1 | 2 | 3 | 6 | 7 | 9 | 10 | 4, 5, 8
+gone twenty days before 3 | 1 | 2 | 3 | 4 | 5 | 7 | 8 | 6
+gone twenty days before 9, and leaves everything | 1 | 2 | 5 | 6 | 7 | 11 | 14 | 3, 4, 8 to 10, 12, 13
+past the last cairn, or fallen, at the start; home on 4 | 4 | 5 | 8 | 9 | 10 | 12 | 13 | 6, 7, 11
+the same from 5; home on 10 | 1 | 2 | 5 | 10 | 11 | 13 | 14 | 3, 4, 12
+at the watch, the post or on the road from 5 | as the first row; under_seats waits for home
+hardly anybody left to walk; the crew goes | 1 | 2 | 5 | 6 | 10 | 14 | 15 | 3, 4, 7 to 9, 11 to 13
+Questions: o_lamp_house on 1, o_way_in on 2, o_dinners with under_seats, the other two ways in with the first and second homecoming. Never two of mine on a visit.
+
+GAPS
+1. The path has one person's share and no sum for the three who could live there. Proposed: the table above, with six loads home a season, and five nights in a hundred (two, where the guard is somebody else).
+   Ruled (design session 46): yes, as starting sizes.
+2. rulings-0 has Davy's as a lamp and a guard in one; v-3's note says the same of Oliver. The path gives Oliver the lamp only. Proposed: the path's, so house_guard is cleared for Davy and Lettice, and stays for Oliver until the turn.
+   Ruled (design session 46): yes, the path's: Oliver minds the lamp and nothing else.
+3. A frostbitten Davy: the path asks for a whole leg only. Proposed: grey, as v-3 greys him for a guard, because he'd be the guard here as well.
+   Ruled (design session 46): yes.
+4. Nobody can be asked at all. Proposed: no question; Lucy says that the setters have it in turns, and the question comes when somebody is back.
+   Ruled (design session 46): yes.
+5. The path's two days for a dig leave out the walk up. Proposed: THE FIRST PARTY'S WALK, above; the card says how long until they're home.
+   Ruled (design session 46): yes.
+6. The path asks once and "each later trip is asked again"; `again` asks once only. Proposed: three questions, one card's wording, with the count on it.
+   Ruled (design session 46): yes: three questions with one card's wording.
+7. Answered and nobody sent: four days looked in on, then the crew. For later digs that is eight visits with nothing. Proposed: two days for them, and four for any crack, so nobody loses a dry last trip in a hurry.
+   Ruled (design session 46): yes, but the second crack waits two days as well. Only the last trip can lose anybody the dry way, so only that one keeps four.
+8. nag.v4.shell has seven days in the path, and the crew goes after four. Proposed: three days, only while nobody has been sent.
+   Ruled (design session 46): yes: three days, while nobody has been sent.
+9. "With the Alone pick" the crack is the player's own walk. No sheet has a pick called that. Proposed: the player is one of those who can be sent, always.
+   Ruled (design session 46): yes.
+10. Edith "goes along on either", and a burn has nothing for her to change. Proposed: a dig only, and not two running (her condition).
+   Ruled (design session 46): yes.
+11. Marian on hard terms goes only while the player stays at home, and a burn is the player's. Proposed: she can't be set then, and the card doesn't raise it.
+   Ruled (design session 46): yes.
+12. What a fallen player carried on the last crack: "what was won by that trip is won". Proposed: dry, and it comes in on the next cart, the evening they're awake.
+   Ruled (design session 46): yes: a trip that got there counts.
+13. Who reads stone with Sybil lost and Hugh deep: the path has "whoever reads stone". Proposed: Ralph; with him away, nobody, and they prop the roof.
+   Ruled (design session 46): yes.
+14. dinner_way: a quarter of a day a trip and half a load a season against an eighth of the setters' road work. Left as the path has them; the sum hangs on how many carts go up, and it's a small question.
+   Ruled (design session 46): yes. It's a small question and may stay one.
+15. No Elizabeth in town: no dinners, no scene. Proposed: yes; nothing replaces it.
+   Ruled (design session 46): yes.
+16. Whoever lives up there has their own state at road, as at the watch. A scene that brings Oliver down for a day reads lives_up=oliver. Proposed: yes.
+   Ruled (design session 46): yes.
+17. The numbers marked "worked out by nobody" in rates. Proposed: yes, as starting sizes.
+   Ruled (design session 46): yes, as starting sizes.
+FORMAT: `pays` can't depend on who went or on its order, so Piers's second load and the last dig's twenty are in `marks`, on cauk_shell. The smallest change: `pays` as a list of {"when", "pays"}, read as `inputs` are.
+   Ruled (design session 46): the format stays as it is. `marks` holds it, and the card says both sizes.
+FORMAT: nothing can add a store's number across sheets, so cauk_shell counts this stretch's only. The real game's store adds v-2's and v-3's.
+   Ruled (design session 46): yes. The real game's store adds them.
+
+OLDER RECORDS that stop being true here (not edited)
+v-3: r_lamp_guard_drift and r_house_guard_drift never hold, because both guards end at the turn; r_house_guard while Davy lives there. o_lamp_guard and o_house_guard can't be changed after it. ounce_next still names a place in the Drift: read it with season=still.
+
+V-4, second part (the case with its five cairns and three books, what's done with it, the light, the strays).
+
+NAMES. o_cairn for the first answer and cairn_way for now (o_anchor is an older sheet's). book_fund, book_crew, book_survey for the presses. cairn_is for the stone. light_hurt for the first one hurt, house_hurt for who is laid up now.
+
+THE CASE. The anchor is in the leaning cairn. All five can be searched from the first evening, with nothing read.
+card | the cairn, as the walkers saw it | paid for by | wind | faces
+cairn_low, "the low cairn" | rough field stone in the lee of a scarp; its open side looks back toward the town | somebody else | out of it | away from the glow
+cairn_leaning, "the leaning cairn" | squared stone out on the flat; the wind has pushed it over; its open side looks at the glow | the fund | in it | the glow
+cairn_split, "the split cairn" | squared stone down in a gully where the air is still; its open side looks at the gully's wall | the fund | out of it | away from the glow
+cairn_tall, "the tall cairn" | squared stone behind a shoulder of rock; its open side looks at the glow | the fund | out of it | the glow
+cairn_capped, "the capped cairn" | rough field stone on a bare ridge, one flat stone on top; its open side looks at the glow | somebody else | in it | the glow
+book | question | what it says | fits
+the cairn fund's | Who paid for it? | "Squared stone was bought for its footing, out of the cairn fund." | leaning, split, tall
+the road crew's | Is it in the wind or out of it? | "It was set out in the wind, and the crew was paid extra for the day." | leaning, capped
+the surveyor's | Which way does it face? | "It was set to face the glow." | leaning, tall, capped
+None: five. Fund and crew: the leaning one. Fund and survey: leaning, tall. Crew and survey: leaning, capped. All three: the leaning one.
+Ways to work it out: fund and crew; all three in any order; either other pair and one search that comes up empty. The descriptions alone fit all five, because no book has been read.
+A book costs a scribe day (2 hand-days), two a day with kate_top. A search costs 5 hand-days and two nights out. The first book is free with seal_known (r_book_free), whichever it is.
+
+WHAT IT COSTS TO FIND IT, hand-days, on average, the right search counted (worked out by hand: 2 a book, 5 a search, every cairn that still fits as likely as another)
+player | books | searches | all | with the first book free
+guesses at once | 0 | 3 | 15 | 15
+the fund, then guesses | 2 | 2 | 12 | 10
+the crew's, then guesses | 2 | 1.5 | 9.5 | 7.5
+the surveyor's, then guesses | 2 | 2 | 12 | 10
+fund and crew's | 4 | 1 | 9 | 7
+fund and surveyor's, or crew's and surveyor's, then guesses | 4 | 1.5 | 11.5 | 9.5
+all three | 6 | 1 | 11 | 9
+The luckiest guess is 5, the unluckiest 25. Asking is cheaper on average, and a guess can beat it.
+
+BREAK, UNPICK, LEAVE, once it's found
+answer | people, nights | hand-days | brings | gone
+break | two, one night | 2 | the Unpaid gone for good; the guard's share off the board | the stone
+unpick | three, three nights | 9 | the same, and the stone whole: forty points of cauk (16 hand-days at 0.4 a point, v-2's gaps) | nothing
+unpick given up for break at the stone | three, the nights spent, and one more | 5 to 8 | as break | the stone, and the nights
+leave, or left | nobody | 0 | nothing; it can be taken up again | the guard's share or the walkers' half night, every night
+Break is seven hand-days cheaper and two nights sooner; a night of guard is 1.3 to 2.1. For a player with o_keel=take the forty points matter less: the piece already stands for sixty.
+The nights: v-2's r_ring_nights takes one off, never below one. A warm shell (shell_warm) takes four off a party's count. Dim takes half a night from each walker. Where the coldest still can't stand them, it's two walks (r_case_again).
+
+THE BEDESMAN'S WORDS, only where the stone is broken (debt 103; words_way, words_eve, words_by). The cairn doesn't add to broken_n.
+broken_n | the oldest is there | the oldest is burned
+0 or 1 | few | few (the oldest itself is the one)
+2 | two: they ask first | few (one office)
+3 | many, and they come the night before | again (two offices)
+4 or more | many, and the night before | again, and the night before
+Away, hurt or dead: Catherine says the words, in a version of her own, and nobody comes the night before.
+
+KATE ON THE OLDEST'S LEDGER, eight, the first that fits (ledger_says)
+name | when | she says
+heron | the heron's shelf was copied and read out | settled; the first book is free
+heron_unread | it was copied, and never read out | that it's copied and still in the pile, and nothing is free
+other | only other shelves were copied | nothing
+burned | burned with nothing copied | settled: 'You had the oldest's ledger burned...'
+to_burn | the player said to burn it, and it isn't done yet | that it's still on the shelf, waiting for the fire
+never_said | nobody ever answered | settled: '...you never said what to do with it...'
+none_copied | copying was chosen, and no shelf was finished (debt 104) | that it was going to be copied, and isn't yet
+leave | the player said to leave it | settled: '...you said to leave that ledger where it is...'
+
+O_BRIGHT, hand-days over one Drift (seven days), above what the place costs dim. The guard is O_LAMP_HOUSE's: 16.1 less 7, and 14.9 for the others. Dim saves two lamp-nights of oil a night, 1.6 (a ninth each: v-2's gaps). Half a night off each walker is taken as 2.1 a walk (one day more for a party of two): worked out by nobody.
+who lives there | bright costs | dim costs, with 0, 3, 5 and 8 walks as far as the lamp-house or past it | bright is cheaper from
+davy, or lettice | 9.1 + 1.6 = 10.7 | 0, 6.3, 10.5, 16.8 | six walks
+oliver | 14.9 + 1.6 = 16.5 | the same | eight walks
+nobody, the setters in turns | 16.5 | the same | eight walks
+Three trips in and two searches are five walks. Neither wins in every row.
+The end of the Still: hunted out (scarp_empty), the guard stands against the Unpaid only. Not hunted, he stands against both, and the ounce visit he turns (11, hollow 13: v-3's table) is on bright's side.
+In the Drift the ounces are north, so hunted or not there's one thing to stand against, and the card says which.
+Once the stone is broken or unpicked, bright costs only its oil, and the setters turn the lamp up again.
+Who can be hurt: Davy, Oliver or Lettice, if one of them lives there. With Oliver there the setters send somebody to stand guard with him; nobody picks them, the days are theirs, and he's the one hurt (house_hurt=oliver), at the separate guard's odds. With the setters minding the lamp, one of them is hurt (house_hurt=setters). The player never stands there, so a bright night can't hurt them.
+With house_mark_full no slot goes grey. The setters take the guard in turns, at the separate guard's price and odds, so the one hurt is a setter whoever lives there, and Lucy's settled line shows on o_bright's card as the reason.
+
+O_STRAYS, hand-days over one Drift, twelve lamps, six of them on cinders (worked out by hand; a lamp-night a ninth, a load of 84 bowls 4)
+the road's lamps | a cinder saves | that comes to | catching costs | net | shuttering is cheaper with
+plain | 2 lamp-nights a lamp | 9.3 | 3.5 of a setter + 1.4 at the bench = 4.9 | 4.4 to the good | never
+carry | 1 | 4.7 | 4.9 | 0.2 to the bad | no walks out
+beacon | 0.67 | 3.1 | 4.9 | 1.8 to the bad | no walks out
+any of these on spirit | 2 bowls a lamp, no oil | 4 | 4.9 | 0.9 to the bad | no walks out
+lodge | nothing: a bound lamp burns nothing, and the card says so | 0 | 4.9 | 4.9 to the bad | two walks or fewer
+Shuttering costs half a night off each walker, 2.1 a walk as above. The shorter light of a cracked lens isn't in the sum.
+A bound lamp shows nothing saved even with road_oil=spirit left over from before it was bound (stray_saves).
+
+BY VISIT, the second part's, as played (the first part's are above)
+player | walked_up | o_strays | anchor_found | cairn_eve | cairn_words or stone_home
+does what's next, or gone twenty days before 5, 6 or 9 | 4 | 7 | 8 | 11, three offices or more | 12; 11 with no cairn_eve
+an evening of V-3's left over | 5 | 7 | 8 | 11 | 12
+gone twenty days before 4 | 6 | 8 | 9 | 10 | 11
+the leaning cairn searched last of five | 4 | 7 | 13 | in V-5 | in V-5
+leaves everything | 4 | 7 | never | never | never
+past the last cairn, or fallen, from 5 to 10 | 4 | 11 | 12 | 15 | 16
+
+GAPS
+18. The path calls three of the cairns the first, the fourth and the last, and names two by their shape. Proposed: a shape for each: low, leaning, split, tall, capped. The three new shapes are nobody's.
+   Ruled (design session 46): yes.
+19. Who breaks or unpicks: in the city only the player could. The path has three people and names none. Proposed: any two or three walkers, the player among them or not, so the case can be finished with the player away or fallen.
+   Ruled (design session 46): yes.
+20. The search has no odds in the math, and no hurt in the path. Proposed: nobody is hurt on the case's walks. The board never sends a party past its coldest walker's nights; a second walk is the price (r_case_again).
+   Ruled (design session 46): yes. Nights and people are the price of the case, and nobody is hurt on its walks.
+21. Two nights for a search, against the settled one for breaking. Proposed: yes. The first time they have to find it, take it down and build it up again.
+   Ruled (design session 46): yes.
+22. A search that would come home on a day that is kept for the first part's scenes, or with the first trip, waits a visit, all five cairns alike, so it says nothing about which is right.
+   Ruled (design session 46): yes.
+23. A card rolls once, so it can't roll a night's fight. Proposed: the real game sets house_hurt, as v-3's guard_hurt, and nobody is hurt while the game is closed.
+   Ruled (design session 46): yes.
+24. Somebody hurt with bright really chosen: the path dims only for left. Proposed: it stays bright, and the scene says it can be changed.
+   Ruled (design session 46): yes: what the player chose stays. Only a light nobody chose is turned down for them.
+25. The path has no number for the drain mark, the oil a dim lamp saves, the cinders, the cracks or the shorter light. Proposed: the ones in rates marked worked out by nobody.
+   Ruled (design session 46): yes, as starting sizes.
+26. iv-7 says a bound lamp can't be dimmed. v-3 has the last lamp burning three lamp-nights a night on every road. Proposed: it isn't bound, so it can be dimmed.
+   Ruled (design session 46): yes.
+27. Who says the words with the bedesman away. Proposed: Catherine, who kneels with them (debt 305).
+   Ruled (design session 46): yes.
+28. An unpicked stone goes into ward_stones, so Lodge could put it under a lamp. Proposed: allowed. Then it doesn't stand for the forty points, and the card says so where the cold road is held by its cairns (road_hold=lodge). Nobody else can put a stone under a lamp, so their card leaves it out.
+   Ruled (design session 46): yes, and the card says it before it's done.
+   Taken off the card since (design session 51): nothing in V-4 asks where the stone goes.
+29. Leaving isn't offered once an unpick has begun, only break. Proposed: yes.
+   Ruled (design session 46): yes.
+30. iv-6's last case is over before the heron's shelf can be read, so it can't use up seal_known. Proposed: it's used up here, by the first book.
+   Ruled (design session 46): yes.
+31. Kate has no state that says she is away or dead. Proposed: no version for it.
+   Ruled (design session 46): yes. Kate is always there, so B49 needs no version for it either.
+FORMAT: work_hh is one number, so the free book is a rate (r_book_free) and a line. The smallest change: work_hh as a list of {"when", "work_hh"}, read as inputs are.
+   Ruled (design session 46): the format stays as it is. The rate and the line say it.
+
+OLDER RECORDS that the second part makes untrue (not edited)
+iv-6: r_shelf_heron holds for ever: read it with !case_first. Its three presses can still be open where the oldest's case was dropped, and Kate reads one book at a time across both.
+v-2: r_oil_hand while stray_way=catch in the Drift: r_stray_setter takes its place. v-3: r_last_lamp_oil is three, and with house_light=dim r_dim_oil comes off it; r_dim_step cancels r_last_lamp_warm.
+v-4, first part, edited: five guard and hurt rates stop when the stone is gone; davy_fits, oliver_fits and lettice_fits leave out whoever a bright night has laid up; house_light's about.
+
+V-4, third part (the evenings, the pages wet and dry, B49, o_pages).
+
+NAMES. o_pages for the first answer and wax_way for how the sheet under wax stands now (names_way is an older sheet's). v4_evening picks the one evening a visit may have. pages_first is on from the third homecoming to B49.
+
+LOOKED UP
+what | found, and where
+the tub, first part | v-3's tub_shed: behind the woodshed, under sacking; Ulric promised it at supper two Drifts ago. It needs ulric_is=town and !oliver_is=dead. The save leftover hasn't seen it, and neither has oli_dead
+water | v-3's tub_shed has none in it. iii's lines have a clean well; o_stream is only about the children and Helen. So it's carried from the well, and "the water" is safe in every run
+the old coat | ii-1: four coats, not a good one in it. ii-2: Alice has it to mend: "There's a pocket in the lining sewn shut, and I've left it alone." No sheet says who sewed it
+the letter | iv-4: letter_way send, not or unset; letter_gone is set by no sheet before this one. v-1's gap 40: send counts as gone
+William | v-1 has him home, v-2's cord card promises "his next run". No sheet sends him west after iv-1
+torn pages | iii-5: "There's a ragged edge near the front of your journal, where the page was." (lost_supper, lost_mark, lost_bowl; iv-7's o_cold_page sets them too). No line found that says pages are missing from the very front: the stubs are news
+the circles | i-4, cut in the board: "a circle, with small circles all round it". The second is ii-6's B24, in the lit wall: "a ring of marks round nothing. One mark by itself, close by." So this is the third
+the Chequer's wax | iv-1's Kate: a bundle with the round seal is one that somebody still wanted, and the square one means they'd finished with it. iv-3, iv-4 and iv-6 have seals on doors, or drawn. So this one can be read by its shape: gap 34
+the hen | iii-6: Toby, "You're not allowed to call a hen after Mother." Later hens are Grace, Thompson and Two. So it's said here that Maud did it anyway
+Kate | her end of the table; with the player at the watch, the watch's reading room. No state of hers says hurt, away or dead (gap 31)
+Bridget | bridget_is is only ever set to town, so far
+last warm day | v-1's last_street, still waiting where lens_cold or row_cold holds. This stretch's evenings wait for it (waits:last_street)
+the shape | no line found with "dunes" or "size of a hill"
+older states that name v-4 as a reader and that nothing in v-4 reads | store_week, full_by, lost_way, herd_way, goat_said, gully_known, leaners_way, nest_sleeps, sat_up, fell_den, asks_lost: they are for the days between
+
+WHOSE TUB (tub_by)
+Ulric | Oliver | who made it | who carries water | who says what
+in town | in town, on his feet | ulric | Ulric | Oliver has the short staves for the player alone, while Ulric is at the well; next visit Ulric is at the gate, and Oliver goes out to thank him
+in town | lives at the lamp-house | ulric | Ulric | the same; Oliver came down on today's cart, and a setter minds the lamp
+in town | hurt, laid up, at the post or on the road | - | - | it waits for him
+away or dead, the first part seen | on his feet | oliver | Oliver | he finished what Ulric had begun. Nobody is thanked at the gate
+away or dead, the first part never seen | any | - | - | there is no tub, and no scene
+any | dead | - | - | no scene
+married or stopped (wed) changes one clause: where Ursula stands, and what she is to him. A slow knee: he's helped over the side. In the Drift: ash on the water.
+
+THE COAT (pocket_has)
+kept_by | page_ready | the pocket
+book | yes or no | it's the book's size, and the book moves into it that evening
+kate | - | empty: "It's a pocket. I expect somebody will find something to put in it."
+unset, no book yet | - | the same
+a book given later | - | Alice's one line, "that's what the pocket's for" (chatter 9452)
+It takes nothing from the walkers: it's cut from what was left over, so it has no rate.
+
+THE BUTTON (letter_now)
+letter_way | o_alice_letter | letter_gone | letter_now | that evening
+send | send | unset or set | before | it went on his last run; no button
+send | not or left | unset | now | it goes with him; letter_gone is set; no button
+not | any | unset | none | the button
+unset | unset | unset | none | the button, as "one of her boys"
+not | any | set | before | it had gone already
+Alice not in town, or not told that a son is alive | | | | no button, and she isn't in the scene
+William hurt, away or dead | | | | no scene, and no letter goes
+Edward's coil goes only with cord_way=west; cord_west then says that it has left.
+
+THE OLDEST'S LEDGER
+who | reads | when
+Kate | ledger_says, eight versions | the second part's walked_up
+Watson | shelf_ewer | the evening of the first trip home; later if the player heard that elsewhere. Not copied: no scene
+Toby | shelf_boy, wet | in wax_sheet
+Toby | shelf_boy, dry | a line of his after B49 (chatter), because three people sit at that table
+the fish's shelf only, burned, left, never answered | - | neither Watson nor Toby says anything
+
+THE PAGES, visits after the third homecoming (H)
+player | wet | dry
+looks in twice a day | H+1 the sheet under wax and the door; H+2 the hen and the torn edge; H+3 B49 | H+1 B49, all three things in one evening
+once a day | the same three visits | the same
+away twenty days at any point | one sheet more on each visit after, never two | B49 on the first or second visit back
+no hall (pages_at=readers) | the same, at the table where Kate's readers work, with a hanging for a door | the same table
+at the watch | the day after H a cart comes for them (pages_cart), as in v-1, and the rows above follow | the same
+at the post, on the road, past the last cairn or fallen | it waits for them to come home, and the goal line says so | the same
+Each sheet waits for the last one to have been seen (sheets_dry's needs).
+
+KATE HAS ONE JOB
+her reading about the cairns | stops at the third homecoming (pages_first), until B49. A book she is in the middle of is finished: it takes a day
+the first sheet | her readers', so that day is there for her to finish in
+the second and third | hers
+the names | hers, for three days, from the moment that's the answer; the cairns' books wait
+iv-6's older books | the same list as the cairns' books keep. Sending her to one while the pages dry would hold the next sheet for a day: see gap 35
+
+B49
+state | who sits there | what's in it
+wet | Kate, the player, Bridget | the drawing
+dry | the same | the wax, the stubs, the drawing
+Bridget not in town | Lucy in her place (sits_by) | the same
+own_tears 0 | | the stubs, and nothing to tell them from
+own_tears 1, 2, 3 | | the stubs, and the player's own ragged edges farther in, told apart by which pages they were
+page_ready, kept_by, daybook_is, any value | | nothing changes
+
+BY VISIT, the whole stretch, as played. Two scenes a visit at most, two new questions at most. + means the same visit
+L who_lives (o_lamp_house), F flame_leans (o_way_in), TUB tub_full, TH tub_holds, WU walked_up (o_bright), US under_seats (o_dinners), WIL william_eve, D drift_down, T1 trip_home_1 (o_way_in_2, o_strays), COAT coat_pocket, WAT ledger_column, DUNE dune_shape, T2 trip_home_2 (o_way_in_3), T3 trip_home_3, AF anchor_found (o_cairn), CE cairn_eve, CW cairn_words, SH stone_home, WAX wax_sheet, TORN torn_edge, B49 (o_pages)
+player | visits 1, 2, 3 ... | with no scene
+does what's next, the crack last | L F TUB TH+WU US+WIL D T1+COAT AF T2 T3 B49 | 0 of 11
+the same, a dig last | L F TUB TH+WU US+WIL D T1+COAT T2 DUNE T3 WAX TORN B49 | 0 of 13
+leaves everything | L F TUB TH+WU US+WIL D T1+COAT DUNE - T2 - - T3 WAX TORN B49 | 3 of 16
+three cracks | L F TUB TH+WU US+WIL D T1+COAT T2 T3 B49 | 0 of 10
+three burns | L F TUB TH+WU US+WIL D T1+COAT DUNE T2 - T3 WAX TORN B49 | 1 of 14
+Watson's shelf copied | T1+WAT, then COAT by itself (after T2 with a crack second) | 0
+Oliver dead or away | L F - WU+WIL US D T1+COAT, then as above | 1 more
+three offices broken, the crack last | ... AF T2 T3 B49, and CE and CW come after it, in V-5 | 0 of 11
+three offices broken, a dig last | ... AF+T2 CE T3 CW+WAX TORN B49 | 0 of 13
+the stone unpicked | ... AF+T2 DUNE T3 SH+WAX TORN B49 | 0 of 13
+V-3's evenings all to come, the crack last | tub_shed+L supper_fault+F small_town own_supper US+WU D T1+WIL AF+TUB T2 T3 B49; TH and COAT in V-5 | 0 of 11
+twenty days away before 3 | L F US D T1+WU WIL T2 AF+T3 B49; the tub and the coat in V-5 | 0 of 9
+twenty days away before 9, leaves everything | L F TUB TH+WU US+WIL D T1+COAT DUNE - - T2 - - T3 WAX TORN B49 | 4 of 17
+twenty days away before 12 or 13 (a dig last) | as with nobody away: one sheet a visit | 0 of 13
+at the watch from 5 to 9 | L F TUB TH+WU - D T1 T2 - US+T3 WAX TORN B49; WIL and COAT in V-5 | 2 of 13
+past the last cairn, or fallen, just after T3 | T3 - - - WAX TORN B49 | 3 of 16
+past the last cairn at the start, home on 4 | - - - and then as the first rows | 3
+The visits still empty are a player's who leaves everything, between two trips. Nothing is put in them.
+FROM THE TABLE IN rulings-0: William's evening is on 5 and not 8, so that he is well gone by B49, and the coat on 7 and not 6, because the turn shares its visit with nothing.
+
+GAPS
+32. Ulric dead or away before he has begun the tub: nobody else promised one. Proposed: no tub and no scene; if he'd begun it, Oliver finishes it.
+   Ruled (design session 48): yes.
+33. Oliver at the post or the watch: he would have to walk home for a tub. Proposed: it waits, and with him never home it never plays.
+   Ruled (design session 48): yes.
+34. iv-1's Kate says that a round seal is one somebody still wanted, and a square one means they'd finished with it. Proposed: this one is round, and nobody but the picture remarks on it.
+   Ruled (design session 48): yes.
+35. Sending Kate to one of iv-6's old books while the pages dry holds the next sheet for a day. Proposed: leave iv-6's cards alone, and have the build count pages_first and names_copy as jobs of hers on every card.
+   Ruled (design session 48): yes: iv-6's cards stay as they are, and the build counts pages_first and names_copy as jobs of hers on every card.
+36. The first sheet's day is the readers', not Kate's. Proposed: yes; otherwise a half-read book about the cairns would hold up B49.
+   Ruled (design session 48): yes.
+37. Edward's and Alice's answers can still be changed on V-2's and iv-4's cards after William has left. Proposed: the build closes o_cord on cord_west, and o_alice_letter on letter_gone, which this stretch now sets.
+   Ruled (design session 48): yes. The design session closes both cards on those states once those sheets are next open.
+38. iv-4's card for the letter stays open between V-1, where it has gone, and William's evening here. A player who calls it back then is told in V-1 that it went, and gets a button here. Proposed: close it once v-1's william_coat has been seen with letter_way=send.
+   Ruled (design session 48): yes, with gap 37.
+39. With the pages dry, Toby has no scene to ask his question in. Proposed: a line of his after B49. It can be missed.
+   Ruled (design session 48): yes.
+40. An evening not yet seen when B49 plays goes on into V-5, one a visit. Proposed: yes, and V-5 counts William's nine days from seen:william_eve.
+   Ruled (design session 48): yes.
+41. What makes it too late to open the wax sheet has no state before V-5. Proposed: o_pages can be changed until V-5 or V-6 closes it, and its card says that the goal will say so first.
+   Ruled (design session 48): yes. V-5's goal says it, and the change closes at the last course.
+42. A player who has settled at the watch would never have reached B49. Written: pages_cart brings them home, as v-1's three carts do, even with a shelf half copied. Proposed: yes; the copying waits.
+   Ruled (design session 48): yes: the copying waits.
+43. A change on o_lamp_house's card couldn't say who came home, because lives_up is already the new one when the reply is picked. Written: house_was, which each change sets to whoever lived there until then. Nothing else reads it.
+   Ruled (design session 49): yes.
+44. v-3's journal 9352 (journal_v3_9352.v4) can first play after the turn, where drift_down has cleared the guard: it then says that nobody guards the far lamps and that it was up to the player. Proposed: season=still in its `when`, once v-3 is next open.
+   Ruled (design session 49): yes, and V-3's second structure editor has done it.
+45. William's days west and back: gap 40 has nine, words-and-ids has ten. Written: a blank, filled from the party board, with nine as its example.
+   Ruled (design session 49): yes: the blank, with nine as its example. The board's own count wins in the build.
+46. The older sheets' season cards show the sign too, with the days left, and this one had only the turn. Written: screen.v4.sign (screen 9440), silent like theirs.
+   Ruled (design session 49): yes.
+47. Nothing says why whoever sees the room on the second trip comes home without what's in it. Written: a fallen slab lies across the middle of the floor, and the third trip gets past it whichever way it goes.
+   Ruled (design session 49): yes.
+48. Nothing says how Kate knows that the stone is in one of the five cairns. Written: she says that it will be, with no reason, and her crew's three books are about those cairns.
+   Ruled (design session 49): yes.
+49. A player who falls on the last crack: gap 12 has it come home on the next cart. Written: they had tied it on before they fell, so it's in their pack.
+   Ruled (design session 49): yes.
+50. The search's wait for a kept day (gap 22) has no words of its own on the five cards. Proposed: leave it to the card's own "The next stage can't start yet", which is the same on all five.
+   Ruled (design session 49): yes.
+
+A2C, the pages
+
+51. The path has three sheets and never says what is on the torn one. Written: nothing, on either side.
+   Proposed: yes. The names are under the wax and the drawing is on the third, so nothing is lost by it.
+   Ruled (design session 50): yes.
+52. The path has stubs, and no number. Written: two, one for the empty sheet and one for the drawing, which is torn down the same side. The sheet of names isn't said to be torn.
+   Proposed: yes. V-5 may count on the drawing and the empty sheet being in the front of the player's journal.
+   Ruled (design session 50): yes.
+53. Kate can't know that the sheet under wax is names before it's open. Written: she feels short lines of ink through the back of it, and thinks so.
+   Proposed: yes. The card says that she thinks it, and only opening it makes it certain.
+   Ruled (design session 50): yes.
+54. With no hall there is no door to knock on. Written: a blanket across the doorway, and Toby has people say 'knock'.
+   Proposed: yes.
+   Ruled (design session 50): yes.
+
+OLDER RECORDS that the third part makes untrue (not edited)
+v-2: o_cord's change, once cord_west. iv-4: o_alice_letter's change, as gap 38. iii-8's and iv-1's william_is=road are earlier trips. v-3's goal lines end at who_lives.
+V-1's beat and V-3's state that were both called crew_lit are road_filled and crew_relit now.
+v-4, first and second parts, edited: the three books' leaves_out (pages_first, the names); cairn_eve, cairn_words, stone_home and light_hurts wait for B49; the `what` of r_dim_step and r_book_free says what each stands against.
+
+V-4, the build reviews.
+
+WHO SPEAKS WHEN A TRIP COMES HOME, and what plays with them out
+scene | who speaks | with them out on a job
+trip_home_1 | whoever went: Ralph, Sybil, John or Giles for a dig; Sybil or John for the crack | the telling's version, on !<name>_out
+trip_home_2 | the same way: Ralph, Sybil, Hugh or Oliver; Sybil or John | the telling's version
+trip_home_3 | Kate | she can be on a book about the cairns: it waits for nothing, so the scene waits a day at most
+any of them, with the player on a dig, down the crack or at a cairn | the player is in every scene | it waits for them, and none of those jobs waits for it
+Whoever went on trip N isn't on a cairn's card, or on the cards for the stone, until trip_home_N has been seen (<name>_due). The next trip's cards aren't open before then either.
+
+JOBS THAT WAIT FOR A SCENE, and who is in both
+job | waits for | who could be on the job and in the scene | now
+sheets_dry, the third sheet | torn_edge | Kate | the scene lands on the card
+the five searches, coming home | the first part's scenes, and trip_home_1 | the player, in all of them; whoever dug | a search with the player on it waits for nothing; the rest as above. Once the stone is found, the others wait for nothing
+cairn_case, setting out | cairn_eve | the player | they can't be sent until it has been seen
+names_copy, the three books, first_sheet, cairn_unpick, the trips | no scene | - | nothing to mend
+who_lives | Oliver not being out: he is in it and doesn't speak (waits_for) | Oliver, on v-3's scarp_walk | nothing to mend, as far as that card's own `needs` go
+
+NOTES FOR THE BUILD
+An unpick given up at the stone: cairn_case's party is cairn_unpick's, the three who are there. Nobody is picked and nobody sets out; it is one night more, 18 meals and no walk. work_hh is one number, so it stays at 48 for the three as well.
+Anybody laid up, by any stretch, is unfit on every older card that is still open (v-3's scarp_walk): crack_down and house_hurt are states an older sheet can't name.
+The days of a way in count from the last change. The sheet can only count from the first change to a crack or a burn, because a beat plays once: way_N_count is that beat. It has no words, the build shows nothing for it, and it's `at_once` so that it takes no scene's place on a visit. The smallest change to the format: `visited:` and `days:` read a state, from when it was last set.
+A burn whose first day is being spent counts as begun, though its first stage isn't up.
+
+GAPS
+55. The path has the lamp-house melt ice on its cinders for water, a few a night, and show it on the card. Dropped.
+   Ruled (design session 51): yes.
+57. A search tells its result on its second stage, when they're home, and not on its first, when they're still out there.
+   Ruled (design session 51): yes.
