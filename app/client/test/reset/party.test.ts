@@ -80,6 +80,21 @@ await wait();
 assert.equal(c.querySelector(".party-foot")!.querySelector(".refused")!.textContent, "Bertrand Attercliffe: In bed until Thursday.");
 assert.equal(person(c, "p02").getAttribute("aria-pressed"), "true");
 
+// refused for somebody who has been hurt since: the reply has no days, so the line takes them from the party asked about next
+let laid = false;
+p = await page(["sending/board"], (s) => {
+  const party = s.party;
+  s.act = () => { laid = true; return Promise.resolve({ kind: "refused", why: "hurt", blocked: null, cannot_go: [{ person: "p02", name: "Sunniva Attercliffe", because: "That can't be done now." }], view: null }); };
+  s.party = async (r) => {
+    const got = await party(r);
+    return laid && got.kind === "party" ? { ...got, party: { ...got.party, hurts: [{ person: "p02", name: "Sunniva Attercliffe", bed_until: 100 * 365 * 86_400, work_until: 0 }] } } : got;
+  };
+});
+c = await open(p, "c21");
+send(c).click();
+await wait(20);
+assert.ok(/^Sunniva Attercliffe: Hurt, up in [^.]+\.$/.test(c.querySelector(".party-foot")!.querySelector(".refused")!.textContent));
+
 // settings: what each choice changes, one tap, the place on its row
 p = await page(["sending/settings", "sending/changed"]);
 c = await open(p, "c27");
@@ -126,5 +141,8 @@ const has = (file: string, rule: RegExp): void => { assert.ok(rule.test(rules(fi
 has("party", /^\.party-foot \{ display: flex; flex-direction: column; box-sizing: border-box; max-height: calc\(100dvh - [^;]*var\(--bar-h\)\); \}$/m);
 for (const part of ["outcomes", "foot-words"]) has("party", new RegExp(`^\\.${part} \\{[^}]*overflow-y: auto`, "m"));
 has("party", /^\.party-foot > \.main-button \{ flex: none;/m);
+// a place's page has its Back bar where the home screen has its tabs, so the foot stands above that bar there, wide screens too
+has("places", /^\.visit-page \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
+has("places", /^\.visit-page \.party-foot \{ bottom: var\(--bar-h\); max-height: [^}]*var\(--bar-h\)\); \}$/m);
 has("questions", /^\.moved \{ max-height: \d+dvh; overflow-y: auto; \}$/m);
 has("shell", /^\.more \{[^}]*mask-image: linear-gradient/m);

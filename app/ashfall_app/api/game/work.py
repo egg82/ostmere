@@ -1,4 +1,5 @@
 """Questions, the work page's cards, and the party board."""
+from ...economy.cards import Wait
 from ...game.work import CardChange, CardGroup, CardTap, Matters
 from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
@@ -25,6 +26,8 @@ class Block(Wire):
     """The written reason."""
     short: list[Amount]
     """What is missing, and how much of it."""
+    waits_for: list[Wait]
+    """What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each."""
 
 
 class Answer(Wire):
@@ -52,7 +55,8 @@ class Question(Wire):
     place: Id
     paragraphs: list[Words]
     answers: list[Answer]
-    told: Words
+    told: Words | None
+    """What follows from answering. Null: nothing is said of it."""
     asked_at: At
     new: bool
     again: bool
@@ -73,7 +77,7 @@ class Changeable(Wire):
     """On this person's page. Null: on the place's."""
     paragraphs: list[Words]
     answers: list[Answer]
-    told: Words
+    told: Words | None
 
 
 class Stage(Wire):
@@ -187,5 +191,11 @@ class Card(Wire):
     links: list[Link]
     work: HandSeconds
     """In each stage, or in a round of a card with no stages. 0: it takes none."""
+    nobody_on: bool
+    """It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
+    of its end time."""
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
+    blocked: Block | None
+    """Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
+    or the card says so in `price` and `stages`."""

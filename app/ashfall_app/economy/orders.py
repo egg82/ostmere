@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.mixes import delete_mix
-from .state import Day, Economy, Mix, Rule
+from .state import Day, Economy, Mix, Queued, Rule
 
 
 @dataclass(frozen=True)
@@ -51,7 +51,12 @@ class BillOrdered:
     """Every line there is, whatever its season."""
 
 
-type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered
+@dataclass(frozen=True)
+class QueueSet:
+    queue: tuple[Queued, ...]
+
+
+type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet
 
 
 def ordered(economy: Economy, order: Order) -> Economy:
@@ -70,6 +75,8 @@ def ordered(economy: Economy, order: Order) -> Economy:
             return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on)})
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
+        case QueueSet(queue):
+            return replace(economy, orders=replace(economy.orders, queue=queue))
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case StoreSplit(store, parts):

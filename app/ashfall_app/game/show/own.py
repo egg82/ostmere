@@ -25,7 +25,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
              "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
-             "rate_none", "not_counted", "catching_up", "sound_on", "sound_off",
+             "rate_none", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",
              )
 """A heading is `heading/<id>`, since other words share its id, and the plural of an item is `many/<id>`."""
 

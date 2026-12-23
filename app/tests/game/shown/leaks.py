@@ -93,7 +93,7 @@ def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bo
 def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
     """Each line as it is written, its blanks in it."""
     yield from (s.text for s in told)
-    yield from (f"Day {s.dawn + 1}" for s in told)   # the title of its page in the Book
+    yield from (f"Day {s.dawn + 2}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
         if s.kind == "ui-words":
@@ -141,7 +141,7 @@ def _held(catalogue: Catalogue, facts: Facts, where: str, held: bool) -> Iterato
 
 def _answers(catalogue: Catalogue, facts: Facts, name: OfferId, held: bool) -> Iterator[str]:
     q = catalogue.questions[name]
-    keys = {q.told, *([q.holds] if q.holds else [])}
+    keys = {*([q.told] if q.told else []), *([q.holds] if q.holds else [])}
     for a in (*q.answers, *q.changes):
         greyed = next((c.value for c in a.greys if facts.holds(c.when)), None)
         if held or facts.holds(a.when) or greyed or _stands(facts, a.sets):

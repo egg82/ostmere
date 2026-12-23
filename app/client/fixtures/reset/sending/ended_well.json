@@ -862,7 +862,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c21",
@@ -894,7 +896,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c22",
@@ -926,7 +930,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c23",
@@ -959,7 +965,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c24",
@@ -993,7 +1001,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c25",
@@ -1026,7 +1036,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c26",
@@ -1056,7 +1068,9 @@
     "count": null,
     "links": [],
     "work": 0,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    }
   ],
   "stores": [
@@ -1369,6 +1383,7 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "felt": [],
   "needs": [],
   "picture": {
    "drawing": "town",
@@ -2198,6 +2213,7 @@
     "new": false
    }
   ],
+  "opened": null,
   "own_words": [
    {
     "word": "next",
@@ -2894,6 +2910,10 @@
    {
     "word": "sound_off",
     "text": "Sound off"
+   },
+   {
+    "word": "nobody_on",
+    "text": "Nobody is working on this. Give it a share of your mix."
    }
   ]
  }

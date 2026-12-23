@@ -44,6 +44,7 @@ export function workersOf(view: View, card: string): Wire["Thing"][] {
 
 /** When it ends or its people are back: the later news first, since a job that is out ends when they are back. */
 export function whenText(ctx: ScreenContext, card: Card): string | null {
+  if (card.nobody_on) return ctx.word("nobody_on");
   if (card.back_at !== null) return ctx.word("out_until", { t: span(card.back_at - ctx.now()) });
   if (card.ready_at !== null) return ctx.word("ready_in", { t: span(card.ready_at - ctx.now()) });
   return null;

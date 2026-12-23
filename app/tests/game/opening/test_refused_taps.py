@@ -4,6 +4,10 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
+from ashfall_app.api.game.convert_work import card
+from ashfall_app.api.game.names import Names
+from ashfall_app.api.game.work import Block
 from ashfall_app.design.cards import Again, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
@@ -15,13 +19,17 @@ from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.actions import Refusal, Send, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save, decode, encode
-from ashfall_app.game.work import CardTap
+from ashfall_app.game.work import CardTap, Named
 from tests.economy.small import HOUR
 from tests.game.joined import book, job, start, units
+from tests.game.opening import plays
+from tests.game.opening.player import Player, begun, catalogue, stops
 from tests.story.small import flag
 
 RACK = CardId("rack")
 LONG = 90 * HOUR
+EARLY = 100
+"""Seconds into the recorded play."""
 
 
 def made(opening: bool) -> Catalogue:
@@ -66,6 +74,24 @@ def test_one_that_waits_for_something_else_is_refused_with_the_wait() -> None:
     assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,)) and shown(save, catalogue) == (None, got)
 
 
+def sent(save: Save, catalogue: Catalogue) -> Block | None:
+    seen = view(save, catalogue)
+    rack = next(c for c in seen.cards if c.card == RACK)
+    return card(Names(replace(seen, names={**seen.names, (Named.CARD, RACK): "the rack"})), rack).blocked
+
+
+def test_the_wire_says_what_is_short_by_name_and_what_it_waits_for() -> None:
+    catalogue = made(True)
+    words = (Screen("ui-words", "item:ore", ALWAYS, {"text": "ore"}), Screen("ui-words", "state:cant_now", ALWAYS, {"text": "Not now"}))
+    catalogue = replace(catalogue, screens=(*catalogue.screens, *words))
+    short = sent(there(catalogue, ore=60), catalogue)
+    assert short and (short.reason, [(a.name, a.units) for a in short.short], short.waits_for) == (None, [("ore", units(41))], [])
+    assert sent(there(catalogue, ore=200), catalogue) is None
+    waiting = replace(catalogue, cards={**catalogue.cards, RACK: replace(catalogue.cards[RACK], needs={1: flag("built")})})
+    kept = sent(there(waiting, ore=200), waiting)
+    assert kept and (kept.reason, kept.short, kept.waits_for) == ("Not now", [], [Wait.NEEDS])
+
+
 @pytest.mark.parametrize("ore", [60, 200])
 def test_after_the_opening_the_tap_is_kept(ore: int) -> None:
     catalogue = made(False)
@@ -85,4 +111,23 @@ def test_a_rule_can_tap_only_a_card_of_the_opening(opening: bool) -> None:
     if opening:
         assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)
     else:
-        assert got == Refusal(Why.GONE)
+        assert got == Refusal(Why.NOT_OPENING)
+
+
+@pytest.fixture(scope="session")
+def early() -> Player:
+    """The recorded play, for as long as it takes to have a card that waits. The time gate times a shared fixture by itself."""
+    player = begun(catalogue()[0])
+    stops(player, (r for r in plays.rows("base") if r["kind"] == "act" and r["at"] <= EARLY), EARLY)
+    return player
+
+
+def test_every_card_of_the_real_opening_that_lacks_something_says_so_on_the_wire(early: Player) -> None:
+    seen = view(early.save, early.made)
+    sent = {c.card: c for c in wire_view(seen).cards}
+    lacking = {c.card: c.lacks for c in seen.cards if c.lacks}
+    assert lacking, "some card on screen waits for something by then"
+    for name, lacks in lacking.items():
+        blocked = sent[name].blocked
+        assert blocked and sent[name].one_tap is None and blocked.waits_for == list(lacks.waits)
+        assert [(a.store, a.units) for a in blocked.short] == list(lacks.short) and (blocked.short or blocked.reason)

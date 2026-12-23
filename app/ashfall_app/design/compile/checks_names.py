@@ -92,13 +92,16 @@ def _records(made: Catalogue) -> Iterator[tuple[str, int, Any]]:
     yield from ((f"{s.stretch}/{s.kind}/{s.id}", order.get(s.stretch, len(order)), s) for s in made.screens)
     yield from ((i, order[at], e) for i, e in made.effects.items() if (at := i.partition("/")[0]) in order)
     yield from ((f"bill/{b.id}", len(order), b) for b in made.bill)
+    yield from ((f"{r.stretch}/carried/{r.id}", len(order), r) for r in made.carried)
 
 
-def _bars(closes: list[tuple[int, Close]], name: str, at: int, record: Any) -> list[Condition]:
-    """What later stretches' `closes` put at the end of this record's conditions (EN34)."""
+def _bars(closes: list[tuple[int, Close]], untils: Mapping[str, Condition], name: str, at: int, record: Any) -> list[Condition]:
+    """What later stretches' `closes` (EN34) and its own carried row's `until` put at the end of this record's conditions."""
     talk = isinstance(record, Line) and record.where in (Slot.CHATTER, Slot.NAG, Slot.JOURNAL, Slot.SCREEN)
-    return [Not(c.when) for order, c in closes if order > at
-            if name in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
+    bare = name.rpartition("/")[2]
+    bars: list[Condition] = [Not(c.when) for order, c in closes if order > at
+                             if bare in (*c.questions, *c.cards) or talk and record.stretch in c.talk]
+    return [*bars, Not(untils[name])] if name in untils else bars
 
 
 def _own(when: Condition, bars: list[Condition]) -> Condition:
@@ -143,8 +146,9 @@ def names(made: Catalogue) -> Iterator[str]:
     homes, seen = _homes(made), dict[tuple[int, int, bool], list[str]]()
     order = {s.id: s.order for s in made.stretches}
     closes = [(s.order, c) for s in made.stretches for c in s.closes]
+    untils = {f"{r.stretch}/{r.id}": r.until for r in made.carried if r.until is not None}
     for name, at, record in _records(made):
-        bars = _bars(closes, name.rpartition("/")[2], at, record)
+        bars = _bars(closes, untils, name, at, record)
         if isinstance(record, Beat | Line):
             yield from (f"{name}: {p}" for p in _hushers(made, record.hush))
             record = replace(record, hush=ALWAYS)

@@ -5,7 +5,7 @@ from enum import Enum
 from ..design.conditions import Value
 from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
 from ..economy.cards import Wait
-from ..economy.state import Part, PartyRule, Rule
+from ..economy.state import Part, PartyRule, Queued, Rule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
 
 
@@ -63,6 +63,13 @@ class SetRules:
 
 
 @dataclass(frozen=True)
+class SetQueue:
+    """The whole of what the player's hands do next, in order. Only the opening has one (ruling 463)."""
+
+    queue: tuple[Queued, ...]
+
+
+@dataclass(frozen=True)
 class PlacePerson:
     person: PersonId
     crew: CrewId
@@ -104,8 +111,8 @@ class SceneShown:
     beat: BeatId
 
 
-type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SetOrder | SplitStore
-               | PayBill | SceneShown)
+type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
+               | SplitStore | PayBill | SceneShown)
 
 
 class Why(Enum):
@@ -123,6 +130,12 @@ class Why(Enum):
     NOT_OFFERED = "not_offered"
     BAD_SHAPE = "bad_shape"
     """A mix over the whole, a nesting circle, an order that isn't a reordering. The page can't make one."""
+    UNKNOWN_CARD = "unknown_card"
+    NOT_OPENING = "not_opening"
+    """The queue and the rules that tap take the opening's cards alone."""
+    QUEUE_FULL = "queue_full"
+    QUEUED = "queued"
+    """An entry of the queue names the mix, so it can't be deleted."""
     NOT_BUILT = "not_built"
     """The part of the game that would do it isn't there yet. It goes before the release."""
 

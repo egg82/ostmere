@@ -793,11 +793,20 @@
             },
             "title": "Short",
             "type": "array"
+          },
+          "waits_for": {
+            "description": "What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.",
+            "items": {
+              "$ref": "#/components/schemas/Wait"
+            },
+            "title": "Waits For",
+            "type": "array"
           }
         },
         "required": [
           "reason",
-          "short"
+          "short",
+          "waits_for"
         ],
         "title": "Block",
         "type": "object"
@@ -1153,6 +1162,11 @@
             "$ref": "#/components/schemas/HandSeconds",
             "description": "In each stage, or in a round of a card with no stages. 0: it takes none."
           },
+          "nobody_on": {
+            "description": "It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place\nof its end time.",
+            "title": "Nobody On",
+            "type": "boolean"
+          },
           "one_tap": {
             "anyOf": [
               {
@@ -1163,6 +1177,17 @@
               }
             ],
             "description": "What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."
+          },
+          "blocked": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Block"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,\nor the card says so in `price` and `stages`."
           }
         },
         "required": [
@@ -1188,7 +1213,9 @@
           "count",
           "links",
           "work",
-          "one_tap"
+          "nobody_on",
+          "one_tap",
+          "blocked"
         ],
         "title": "Card",
         "type": "object"
@@ -1380,7 +1407,14 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1664,6 +1698,33 @@
         ],
         "title": "ErrorCode",
         "type": "string"
+      },
+      "Felt": {
+        "additionalProperties": false,
+        "description": "A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.",
+        "properties": {
+          "need": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "costs_now": {
+            "$ref": "#/components/schemas/Words",
+            "description": "What it costs while it is on, drawn beside the name."
+          },
+          "tone": {
+            "$ref": "#/components/schemas/Tone"
+          }
+        },
+        "required": [
+          "need",
+          "name",
+          "costs_now",
+          "tone"
+        ],
+        "title": "Felt",
+        "type": "object"
       },
       "Figure": {
         "additionalProperties": false,
@@ -2502,6 +2563,32 @@
         "title": "OpenRequest",
         "type": "object"
       },
+      "Opened": {
+        "additionalProperties": false,
+        "description": "What of the page has opened, in the opening. A store that hasn't isn't sent at all.",
+        "properties": {
+          "open_parts": {
+            "items": {
+              "$ref": "#/components/schemas/PagePart"
+            },
+            "title": "Open Parts",
+            "type": "array"
+          },
+          "open_skills": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Open Skills",
+            "type": "array"
+          }
+        },
+        "required": [
+          "open_parts",
+          "open_skills"
+        ],
+        "title": "Opened",
+        "type": "object"
+      },
       "Option": {
         "additionalProperties": false,
         "properties": {
@@ -2578,6 +2665,18 @@
         ],
         "title": "Otherwise",
         "type": "object"
+      },
+      "PagePart": {
+        "description": "A part of the page, by the id of the opening's `screen` record that says when it opens.",
+        "enum": [
+          "book",
+          "mix",
+          "ring",
+          "ledger",
+          "craft"
+        ],
+        "title": "PagePart",
+        "type": "string"
       },
       "Part": {
         "discriminator": {
@@ -3281,7 +3380,15 @@
             "type": "array"
           },
           "told": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What follows from answering. Null: nothing is said of it."
           },
           "asked_at": {
             "$ref": "#/components/schemas/At"
@@ -4400,6 +4507,16 @@
         "title": "Thing",
         "type": "object"
       },
+      "Tone": {
+        "description": "How the page colours a need.",
+        "enum": [
+          "cold",
+          "hungry",
+          "tired"
+        ],
+        "title": "Tone",
+        "type": "string"
+      },
       "Units": {
         "description": "An amount of a store in engine units: 3600000 to one item.",
         "type": "integer"
@@ -4576,7 +4693,16 @@
             "title": "Roads",
             "type": "array"
           },
+          "felt": {
+            "description": "The player's own needs, in the order to draw them. Empty: none is on.",
+            "items": {
+              "$ref": "#/components/schemas/Felt"
+            },
+            "title": "Felt",
+            "type": "array"
+          },
           "needs": {
+            "description": "What places need, for the Rim screen.",
             "items": {
               "$ref": "#/components/schemas/NeedBar"
             },
@@ -4648,6 +4774,17 @@
             "title": "Screens",
             "type": "array"
           },
+          "opened": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Opened"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the opening is over, and all of it is open."
+          },
           "own_words": {
             "items": {
               "$ref": "#/components/schemas/Word"
@@ -4681,6 +4818,7 @@
           "party_order",
           "bill",
           "roads",
+          "felt",
           "needs",
           "picture",
           "people",
@@ -4691,6 +4829,7 @@
           "book",
           "sounds",
           "screens",
+          "opened",
           "own_words"
         ],
         "title": "View",
@@ -4703,6 +4842,21 @@
           "journal"
         ],
         "title": "Voice",
+        "type": "string"
+      },
+      "Wait": {
+        "description": "Why a card's next stage hasn't started.",
+        "enum": [
+          "light",
+          "heat",
+          "needs",
+          "pile",
+          "tap",
+          "party",
+          "day",
+          "nothing"
+        ],
+        "title": "Wait",
         "type": "string"
       },
       "Waste": {
@@ -4764,6 +4918,10 @@
           "party_size",
           "not_offered",
           "bad_shape",
+          "unknown_card",
+          "not_opening",
+          "queue_full",
+          "queued",
           "not_built"
         ],
         "title": "Why",

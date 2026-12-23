@@ -284,7 +284,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c01",
@@ -334,7 +336,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c02",
@@ -390,7 +394,9 @@
      }
     ],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c03",
@@ -445,7 +451,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c04",
@@ -475,7 +483,9 @@
     "count": "14 doors painted",
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c05",
@@ -531,7 +541,9 @@
      }
     ],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c06",
@@ -581,7 +593,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c07",
@@ -631,7 +645,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c08",
@@ -681,7 +697,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c09",
@@ -731,7 +749,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c10",
@@ -781,7 +801,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c11",
@@ -831,7 +853,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c12",
@@ -881,7 +905,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c13",
@@ -931,7 +957,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c14",
@@ -981,7 +1009,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c15",
@@ -1031,7 +1061,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c16",
@@ -1081,7 +1113,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c17",
@@ -1131,7 +1165,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c18",
@@ -1181,7 +1217,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c19",
@@ -1231,7 +1269,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c20",
@@ -1281,7 +1321,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c21",
@@ -1331,7 +1373,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c22",
@@ -1381,7 +1425,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c23",
@@ -1431,7 +1477,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c24",
@@ -1481,7 +1529,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c25",
@@ -1531,7 +1581,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c26",
@@ -1581,7 +1633,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c27",
@@ -1631,7 +1685,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c28",
@@ -1681,7 +1737,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    },
    {
     "card": "c29",
@@ -1731,7 +1789,9 @@
     "count": null,
     "links": [],
     "work": 21600,
-    "one_tap": null
+    "nobody_on": false,
+    "one_tap": null,
+    "blocked": null
    }
   ],
   "stores": [
@@ -2074,6 +2134,7 @@
   "party_order": [],
   "bill": null,
   "roads": [],
+  "felt": [],
   "needs": [],
   "picture": {
    "drawing": "town",
@@ -3248,6 +3309,7 @@
     "new": false
    }
   ],
+  "opened": null,
   "own_words": [
    {
     "word": "next",
@@ -3944,6 +4006,10 @@
    {
     "word": "sound_off",
     "text": "Sound off"
+   },
+   {
+    "word": "nobody_on",
+    "text": "Nobody is working on this. Give it a share of your mix."
    }
   ]
  }

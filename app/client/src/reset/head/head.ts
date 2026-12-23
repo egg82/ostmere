@@ -1,9 +1,10 @@
-// What stands above every screen: the goal, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
+// What stands above every screen: the goal, the needs that are on, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
 // card, write a Folded and add its row to FOLDED; its tile stands beside the others and its panel opens under them.
 import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
+import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
 import { putNotes } from "../talk/notes";
 import { turned } from "./rates";
@@ -26,6 +27,7 @@ const TICK_MS = 5000;
 export class Head {
   readonly node = el("div", "page-head");
   private readonly goal: GoalLine;
+  private readonly felt = new FeltRow();
   private readonly tiles = el("div", "head-tiles");
   /** The notes about a store stand under the tiles while the stores are folded away, and in their rows when they aren't. */
   private readonly notes = el("div", "head-notes");
@@ -53,10 +55,11 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    this.node.append(this.goal.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
+    this.node.append(this.goal.node, this.felt.node, this.tiles, ...this.cards.map((c) => c.card.panel), this.notes);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
+      watch.observe(this.felt.node);
       watch.observe(this.tiles);
     }
     this.unfold(null);
@@ -67,6 +70,7 @@ export class Head {
   draw(view: View, whole: boolean, home: boolean, under: HTMLElement): void {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
+    this.felt.draw(view, whole);
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
@@ -140,6 +144,6 @@ export class Head {
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
     style.setProperty("--goal-h", `${tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.tiles)}px`);
+    style.setProperty("--head-h", `${tall(this.goal.node) + tall(this.felt.node) + tall(this.tiles)}px`);
   }
 }

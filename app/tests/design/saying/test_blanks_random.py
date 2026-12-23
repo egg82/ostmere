@@ -21,6 +21,7 @@ from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.desk import kept
 from ashfall_app.story.lines import UNKNOWN, fill, versions, worth
 from ashfall_app.story.reading import Working
 
@@ -58,6 +59,7 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts, save: Save) -> bool
 def faults(made: Catalogue, part: int) -> tuple[int, list[str]]:
     save = rolled(made, 0)
     work = Working(save.story, made, facts_of(save, made, Seam()), since(save.calendar), numbers(save, made, Seam()))
+    work.numbers = kept(work.numbers, work.facts)
     mine = tuple(made.lines)[part::PARTS]
     spoken, found = 0, list[str]()
     for line in (each for where in mine for each in versions(made, where, work.facts) if each.blanks):

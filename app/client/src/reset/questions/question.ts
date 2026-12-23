@@ -78,7 +78,7 @@ class QuestionScreen implements Screen {
 
   /** What follows from answering, and from not answering. */
   private after(q: Asked): HTMLElement[] {
-    const out = [el("p", "told", q.told)];
+    const out = q.told === null ? [] : [el("p", "told", q.told)];
     if (isChange(q)) out.push(el("p", "leave", this.ctx.word("change_for_now")));
     else if (q.holds !== null) out.push(el("p", "leave", q.holds));
     else if (!q.again) out.push(el("p", "leave", this.ctx.word(q.soon ? "can_leave_soon" : "can_leave")));

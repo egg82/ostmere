@@ -10,7 +10,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId, StoreId
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, Otherwise, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
+from ..state import CardShare, Day, Economy, MixShare, Otherwise, QueuedMix, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
 from ..stores import Town, amount_in
 
 type Shares = Mapping[CardId, Fraction]
@@ -42,7 +42,8 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
             if not retired_in(town, rule.mix):
                 return Runs(rule.mix, tuple(passed))
             passed.append(n)
-    return Runs(day.active, tuple(passed))
+    head = town.economy.orders.queue[0] if who == PLAYER and town.economy.orders.queue else None
+    return Runs(head.mix if isinstance(head, QueuedMix) else day.active, tuple(passed))
 
 
 def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
@@ -62,12 +63,16 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
 
 
 def retired(town: Town, card: CardId) -> bool:
+    if card in town.plan.catalogue.heirs:
+        return town.facts.holds(town.plan.catalogue.heirs[card][0])
     work = town.plan.catalogue.cards[card].standing
     return work is not None and work.retired_by is not None and town.facts.holds(work.retired_by)
 
 
 def share_to(town: Town, card: CardId) -> CardId | None:
     """The card that has the share of one that is retired, None where the share stands idle."""
+    if card in town.plan.catalogue.heirs:
+        return town.plan.catalogue.heirs[card][1]
     work = town.plan.catalogue.cards[card].standing
     return first(work.share_to, town.facts.holds) if work else None
 
@@ -130,16 +135,18 @@ def _comes_on(rule: Rule, when: StoreLevel) -> int:
 
 
 def marks(economy: Economy) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule comes on or lets go, as measures.Turn."""
+    """What a store crosses as a rule comes on or lets go, or the head of the queue is done, as measures.Turn."""
     levels = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
-    return [(when.store, line + when.over) for rule, when in levels for line in (_comes_on(rule, when), when.until)]
+    head = [(first.store, first.level) for first in economy.orders.queue[:1] if isinstance(first, QueuedMix)]
+    return head + [(when.store, line + when.over) for rule, when in levels for line in (_comes_on(rule, when), when.until)]
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:
-    """The rules that run it go with it, and it leaves every mix that holds it, whose share of it is then idle."""
+    """The rules that run it and its entries in the queue go with it, and it leaves every mix that holds it, whose share of it is then idle."""
     mixes = tuple(replace(m, parts=tuple(p for p in m.parts if not (isinstance(p, MixShare) and p.mix == mix)))
                   for m in economy.mixes if m.id != mix)
-    return replace(economy, mixes=mixes, days={who: _without(day, mix) for who, day in economy.days.items()})
+    queue = tuple(entry for entry in economy.orders.queue if not (isinstance(entry, QueuedMix) and entry.mix == mix))
+    return replace(economy, mixes=mixes, orders=replace(economy.orders, queue=queue), days={who: _without(day, mix) for who, day in economy.days.items()})
 
 
 def _without(day: Day, mix: MixId) -> Day:

@@ -1,23 +1,4 @@
-{"kind": "chips", "id": "cold", "field": "label_key", "value": "chip_cold", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "cost_key", "value": "chip_cold_cost", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "tone", "value": "cold", "part": "F1h"}
-{"kind": "chips", "id": "cold", "field": "opens", "value": "done:strike_fire", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "label_key", "value": "chip_hungry", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "cost_key", "value": "chip_hungry_cost", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "tone", "value": "hungry", "part": "F1h"}
-{"kind": "chips", "id": "hungry", "field": "opens", "value": "always", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "label_key", "value": "chip_tired", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "cost_key", "value": "chip_tired_cost", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "tone", "value": "tired", "part": "F1h"}
-{"kind": "chips", "id": "tired", "field": "opens", "value": "always", "part": "F1h"}
-{"kind": "stores", "id": "damp_wood", "field": "opens", "value": "seen:t_first_wood", "part": "F1h"}
-{"kind": "stores", "id": "dry_wood", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
-{"kind": "stores", "id": "stones", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
-{"kind": "stores", "id": "nails", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "stores", "id": "flint", "field": "one_time", "value": false, "part": "F1g"}
-{"kind": "stores", "id": "flint", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
-{"kind": "stores", "id": "roots", "field": "opens", "value": "seen:t_hungry", "part": "F1h"}
-{"kind": "stores", "id": "camp", "field": "opens", "value": "seen:t_wall", "part": "F1h"}
 {"kind": "stores", "id": "settled", "field": "label_key", "value": "store_settled", "part": "F1d"}
 {"kind": "stores", "id": "settled", "field": "cap_items", "value": 3, "part": "F1d"}
 {"kind": "stores", "id": "evening", "field": "label_key", "value": "store_evening", "part": "F1d"}
@@ -26,19 +7,14 @@
 {"kind": "stores", "id": "fullness", "field": "label_key", "value": "store_fullness", "part": "F1e"}
 {"kind": "stores", "id": "energy", "field": "label_key", "value": "store_energy", "part": "F1e"}
 {"kind": "stores", "id": "wire", "field": "one_time", "value": false, "part": "F1g"}
-{"kind": "stores", "id": "wire", "field": "opens", "value": "done:evening", "part": "F1h"}
 {"kind": "stores", "id": "tinder_fungus", "field": "one_time", "value": true, "part": "F1g"}
-{"kind": "stores", "id": "tinder_fungus", "field": "opens", "value": "done:evening", "part": "F1h"}
-{"kind": "stores", "id": "catch", "field": "opens", "value": "seen:t_snare_1", "part": "F1h"}
 {"kind": "stores", "id": "stock_ready", "field": "label_key", "value": "store_stock_ready", "part": "F1d"}
 {"kind": "stores", "id": "stock_ready", "field": "cap_items", "value": 2, "part": "F1d"}
-{"kind": "stores", "id": "smoked", "field": "opens", "value": "done:build_smoke_rack", "part": "F1h"}
 {"kind": "stores", "id": "night", "field": "label_key", "value": "store_night", "part": "F1d"}
 {"kind": "stores", "id": "night", "field": "cap_items", "value": 20, "part": "F1d"}
 {"kind": "stores", "id": "h7_clock", "field": "label_key", "value": "store_h7_clock", "part": "F1d"}
 {"kind": "stores", "id": "h7_clock", "field": "cap_items", "value": 3, "part": "F1d"}
 {"kind": "stores", "id": "h7_clock", "field": "initial_items", "value": 3, "part": "F1d"}
-{"kind": "stores", "id": "wattle", "field": "opens", "value": "done:evening", "part": "F1h"}
 {"kind": "stores", "id": "evening_2", "field": "label_key", "value": "store_evening_2", "part": "F1d"}
 {"kind": "stores", "id": "evening_2", "field": "cap_items", "value": 5, "part": "F1d"}
 {"kind": "stores", "id": "night_2", "field": "label_key", "value": "store_night_2", "part": "F1d"}
@@ -47,7 +23,6 @@
 {"kind": "stores", "id": "walk", "field": "cap_items", "value": 1, "part": "F1d"}
 {"kind": "stores", "id": "walk_out", "field": "label_key", "value": "store_walk_out", "part": "F1d"}
 {"kind": "stores", "id": "walk_out", "field": "cap_items", "value": 75, "part": "F1d"}
-{"kind": "stores", "id": "n1_worked", "field": "opens", "value": null, "part": "F1h"}
 {"kind": "camp", "id": "stand_up", "field": "slowed_hands", "value": "its work fills the camp at the pace of the hands", "part": "F1e"}
 {"kind": "cards", "id": "stand_up", "field": "site", "value": {"no_site": "the player stands up, looks round and searches a coat where they lay in the ruin, before any camp is built; no layer marks the spot"}, "part": "F1h"}
 {"kind": "cards", "id": "stand_up", "field": "only_player", "value": "alone", "part": "F1h"}
@@ -259,13 +234,9 @@
 {"kind": "offers", "id": "o_cart_go", "field": "queues", "value": ["walk_ridge"], "part": "F1k"}
 {"kind": "places", "id": "p_ridge", "field": "whole", "value": {"id": "p_ridge", "stamp": "mountain", "at": [0, 2], "reveal": {"unlock_kind": "card", "id": "walk_ridge"}, "label_key": "place_ridge", "walks": ["walk_ridge"]}, "part": "F1h"}
 {"kind": "skills", "id": "scavenging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_find"}, {"level": 4, "pays_key": "pays_unknown"}], "part": "F1d"}
-{"kind": "skills", "id": "scavenging", "field": "opens", "value": "seen:t_nail", "part": "F1h"}
 {"kind": "skills", "id": "woodcutting", "field": "levels", "value": [{"level": 2, "pays_key": "pays_crafts"}, {"level": 3, "pays_key": "pays_unknown"}], "part": "F1d"}
-{"kind": "skills", "id": "woodcutting", "field": "opens", "value": "done:knap_edge", "part": "F1h"}
 {"kind": "skills", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_unknown"}], "part": "F1d"}
-{"kind": "skills", "id": "foraging", "field": "opens", "value": "seen:t_hungry", "part": "F1h"}
 {"kind": "skills", "id": "cooking", "field": "levels", "value": [{"level": 2, "pays_key": "pays_smoke_batch"}, {"level": 3, "pays_key": "pays_cook_faster"}, {"level": 4, "pays_key": "pays_cook_faster"}, {"level": 5, "pays_key": "pays_cook_faster"}, {"level": 6, "pays_key": "pays_cook_faster"}], "part": "F1d"}
-{"kind": "skills", "id": "cooking", "field": "opens", "value": "done:build_smoke_rack", "part": "F1h"}
 {"kind": "skill_levels", "id": "scavenging", "field": "levels", "value": [{"level": 4, "pays_key": "pays_find"}, {"level": 5, "pays_key": "pays_find"}, {"level": 6, "pays_key": "pays_find"}, {"level": 7, "pays_key": "pays_scav_faster"}, {"level": 8, "pays_key": "pays_scav_faster"}, {"level": 9, "pays_key": "pays_roof_beam"}, {"level": 10, "pays_key": "pays_scav_faster"}, {"level": 11, "pays_key": "pays_lintel"}, {"level": 12, "pays_key": "pays_doorway"}, {"level": 13, "pays_key": "pays_scav_faster"}, {"level": 14, "pays_key": "pays_cut_stones"}, {"level": 15, "pays_key": "pays_chimney"}, {"level": 16, "pays_key": "pays_scav_faster"}, {"level": 17, "pays_key": "pays_scav_faster"}, {"level": 18, "pays_key": "pays_scav_faster"}, {"level": 19, "pays_key": "pays_scav_faster"}, {"level": 20, "pays_key": "pays_scav_faster"}], "part": "F1d"}
 {"kind": "skill_levels", "id": "woodcutting", "field": "levels", "value": [{"level": 3, "pays_key": "pays_builds"}, {"level": 4, "pays_key": "pays_wc_faster"}, {"level": 5, "pays_key": "pays_wc_faster"}, {"level": 6, "pays_key": "pays_deadfall"}, {"level": 7, "pays_key": "pays_wc_faster"}, {"level": 8, "pays_key": "pays_wc_faster"}, {"level": 9, "pays_key": "pays_tipped_birch"}, {"level": 10, "pays_key": "pays_wc_faster"}, {"level": 11, "pays_key": "pays_wc_faster"}, {"level": 12, "pays_key": "pays_green_birch"}, {"level": 13, "pays_key": "pays_hung_birch"}, {"level": 14, "pays_key": "pays_wc_faster"}, {"level": 15, "pays_key": "pays_clear_view"}, {"level": 16, "pays_key": "pays_wc_faster"}, {"level": 17, "pays_key": "pays_split_birch"}, {"level": 18, "pays_key": "pays_thick_birch"}, {"level": 19, "pays_key": "pays_wc_faster"}, {"level": 20, "pays_key": "pays_wc_faster"}], "part": "F1d"}
 {"kind": "skill_levels", "id": "foraging", "field": "levels", "value": [{"level": 2, "pays_key": "pays_find"}, {"level": 3, "pays_key": "pays_for_faster"}, {"level": 4, "pays_key": "pays_for_faster"}, {"level": 5, "pays_key": "pays_root_hollow"}, {"level": 6, "pays_key": "pays_furrow"}, {"level": 7, "pays_key": "pays_for_faster"}, {"level": 8, "pays_key": "pays_for_faster"}, {"level": 9, "pays_key": "pays_for_faster"}, {"level": 10, "pays_key": "pays_for_faster"}, {"level": 11, "pays_key": "pays_for_faster"}, {"level": 12, "pays_key": "pays_for_faster"}, {"level": 13, "pays_key": "pays_for_faster"}, {"level": 14, "pays_key": "pays_for_faster"}, {"level": 15, "pays_key": "pays_for_faster"}, {"level": 16, "pays_key": "pays_for_faster"}, {"level": 17, "pays_key": "pays_for_faster"}, {"level": 18, "pays_key": "pays_for_faster"}, {"level": 19, "pays_key": "pays_for_faster"}, {"level": 20, "pays_key": "pays_for_faster"}], "part": "F1d"}

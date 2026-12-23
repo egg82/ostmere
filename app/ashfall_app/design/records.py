@@ -210,7 +210,8 @@ class Question:
     when: Condition
     who: tuple[PersonId, ...]
     place: PlaceId
-    told: LineKey
+    told: LineKey | None
+    """What follows from answering. None: a question of the opening, which says nothing beside its own words."""
     answers: tuple[Answer, ...]
     left: Left | None
     holds: LineKey | None
@@ -244,6 +245,8 @@ class Stretch:
     closes: tuple[Close, ...] = ()
     drops_waiting: bool = False
     """As it opens, the scenes that wait are dropped for good."""
+    second_day: Condition | None = None
+    """On a stretch that is handed over: from when what is said in it is of Day 2. All before it is of Day 1 (ruling 449)."""
 
 
 @dataclass(frozen=True)

@@ -13,7 +13,7 @@ from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import EndedView, EndView, HomeSpoken, HurtView, Link, NoteView, PartView, SceneView, Spoken
+from .told import EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
     CardGroup, CardTap,
@@ -67,7 +67,7 @@ class QuestionView:
     question: OfferId
     lines: tuple[str, ...]
     answers: tuple[AnswerView, ...]
-    told: str
+    told: str | None
     change: bool
     asks: tuple[PersonId, ...]
     place: PlaceId
@@ -144,6 +144,7 @@ class CardView:
     work: int
     """Seconds of one person's work in a stage, or in a round of a card with no stages."""
     one_tap: CardTap | None
+    nobody_on: bool
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
 
@@ -280,6 +281,10 @@ class View:
     """The player's first."""
     greyed_mixes: Mapping[MixId, CardId]
     """Each with the retired card it holds (SC43)."""
+    felt: tuple[FeltView, ...] = ()
+    """In the sheets' order. `needs` is what places need, and these are the player's own."""
+    opened: OpenView | None = None
+    """None: the opening is over, and every part of the page is open."""
     rim_top: tuple[str, ...] = ()
     """The Rim screen's own words, over its bars (SC36). They aren't also among `notes`."""
     rim_under: tuple[str, ...] = ()

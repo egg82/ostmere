@@ -6,7 +6,7 @@ from ..design.records import Beat, Line
 from ..design.scenes.landing import landing
 from .lines import fill, versions
 from .reading import Working
-from .state import Finish, Result, Said
+from .state import HANDED, Finish, Result, Said
 
 
 def tell(work: Working, after: BeatId | None = None) -> tuple[Result, ...]:
@@ -40,5 +40,14 @@ def _result(work: Working, finish: Finish, after: BeatId | None) -> Result:
     return Result(finish, spoken, after)
 
 
-def said(work: Working, line: Line) -> Said:
-    return Said(line.id, fill(work, line), work.now.dawn)
+def said(work: Working, line: Line, words: str | None = None) -> Said:
+    """Every line that is said is made here, and has its day from the start."""
+    return Said(line.id, fill(work, line) if words is None else words, _day(work))
+
+
+def _day(work: Working) -> int:
+    """Dawns since the hand-over (rulings 449 and 420). Until it is made, 0 on the second day of the stretch that it ends and -1 before."""
+    second = next((s.second_day for s in work.catalogue.stretches if s.second_day is not None), None)
+    if second is None or HANDED in work.story.since:
+        return work.now.dawn
+    return 0 if work.facts.holds(second) else -1

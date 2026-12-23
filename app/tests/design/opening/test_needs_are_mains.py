@@ -2,7 +2,7 @@
 from fractions import Fraction
 
 from tests.design.opening.opening_sheets import Row, rows
-from tests.design.opening.test_opening_is_mains import NEEDS, old
+from tests.design.opening.test_opening_is_mains import NEEDS, main, old
 
 
 def field(kind: str, name: str, of: str) -> list[Row]:
@@ -46,3 +46,15 @@ def test_the_fills_and_the_slower_hands() -> None:
 def test_a_need_has_no_word_as_a_store() -> None:
     items = {r["id"] for r in rows("ui-words") if r["kind"] == "item"}
     assert "wattle" in items and not items & {r["need"] for r in rows("needs")}
+
+
+def test_each_need_is_told_in_mains_words_and_order() -> None:
+    word = {(r["kind"], r["id"]): r["from"].partition("#")[2] for r in rows("ui-words")}
+    rate = {r["id"]: of_ten_thousand(r["amount"]) for r in rows("rates")}
+    first = {u["id"] for u in main()[0]["start"] if u["unlock_kind"] == "chip"}
+    assert len(rows("needs")) == len(old("chips"))
+    for need, chip in zip(rows("needs"), old("chips"), strict=True):
+        told, (effect,) = need["told"], chip["effects"]
+        assert (told["state"], told["tone"], told["opens"] == "always") == (chip["id"], chip["tone"], chip["id"] in first)
+        assert (word["need", chip["id"]], word["need_cost", chip["id"]]) == (chip["label_key"], chip["cost_key"])
+        assert (rate[told["rate"]] if told["rate"] else of_ten_thousand(need["slows"]["hands"])) == effect["amount_bp"]

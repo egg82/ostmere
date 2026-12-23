@@ -8,10 +8,13 @@ NOTE = "words for people"
 FROM = "where the design took it from"
 CASES = "when"
 CARRIED = {
-    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting",
+    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board mark_of goes_out[].when goes_out[].rates",
     "thresholds": "state measures of set level ends",
-    "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands",
+    "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
+             "told.state told.opens told.tone told.rate",
+    "opens": "id kind when",
+    "carried": "keeps id to amount back leaves until",
     "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from",
@@ -52,6 +55,7 @@ DROPPED = {
     "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
     "thresholds": {"source": FROM},
     "needs": {"source": FROM},
+    "opens": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},

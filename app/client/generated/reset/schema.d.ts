@@ -245,6 +245,11 @@ export interface components {
              * @description What is missing, and how much of it.
              */
             short: components["schemas"]["Amount"][];
+            /**
+             * Waits For
+             * @description What else a card of the opening waits for. `reason` is then only that it can't be done now: the sheets have no words for each.
+             */
+            waits_for: components["schemas"]["Wait"][];
         };
         /**
          * BookMarks
@@ -374,8 +379,19 @@ export interface components {
             links: components["schemas"]["Link"][];
             /** @description In each stage, or in a round of a card with no stages. 0: it takes none. */
             work: components["schemas"]["HandSeconds"];
+            /**
+             * Nobody On
+             * @description It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
+             *     of its end time.
+             */
+            nobody_on: boolean;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
+            /**
+             * @description Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
+             *     or the card says so in `price` and `stages`.
+             */
+            blocked: components["schemas"]["Block"] | null;
         };
         /**
          * CardChange
@@ -460,7 +476,7 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            told: components["schemas"]["Words"] | null;
         };
         /**
          * Chapter
@@ -557,6 +573,17 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "no_account" | "cross_site" | "not_found" | "no_such_code" | "stale" | "catching_up" | "confirm_merge" | "too_many_saves" | "last_save" | "not_json" | "too_large" | "invalid_decision" | "rate_limited" | "save_unavailable";
+        /**
+         * Felt
+         * @description A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.
+         */
+        Felt: {
+            need: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** @description What it costs while it is on, drawn beside the name. */
+            costs_now: components["schemas"]["Words"];
+            tone: components["schemas"]["Tone"];
+        };
         /** Figure */
         Figure: {
             person: components["schemas"]["Id"];
@@ -845,6 +872,16 @@ export interface components {
              */
             arriving: boolean;
         };
+        /**
+         * Opened
+         * @description What of the page has opened, in the opening. A store that hasn't isn't sent at all.
+         */
+        Opened: {
+            /** Open Parts */
+            open_parts: components["schemas"]["PagePart"][];
+            /** Open Skills */
+            open_skills: components["schemas"]["Id"][];
+        };
         /** Option */
         Option: {
             option: components["schemas"]["Id"];
@@ -877,6 +914,12 @@ export interface components {
              */
             kind: "otherwise";
         };
+        /**
+         * PagePart
+         * @description A part of the page, by the id of the opening's `screen` record that says when it opens.
+         * @enum {string}
+         */
+        PagePart: "book" | "mix" | "ring" | "ledger" | "craft";
         Part: components["schemas"]["CardPart"] | components["schemas"]["MixPart"];
         /**
          * Party
@@ -1114,7 +1157,8 @@ export interface components {
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
             answers: components["schemas"]["Answer"][];
-            told: components["schemas"]["Words"];
+            /** @description What follows from answering. Null: nothing is said of it. */
+            told: components["schemas"]["Words"] | null;
             asked_at: components["schemas"]["At"];
             /** New */
             new: boolean;
@@ -1508,6 +1552,12 @@ export interface components {
             id: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
         };
+        /**
+         * Tone
+         * @description How the page colours a need.
+         * @enum {string}
+         */
+        Tone: "cold" | "hungry" | "tired";
         /** @description An amount of a store in engine units: 3600000 to one item. */
         Units: number;
         /**
@@ -1573,7 +1623,15 @@ export interface components {
             bill: components["schemas"]["BillCard"] | null;
             /** Roads */
             roads: components["schemas"]["Road"][];
-            /** Needs */
+            /**
+             * Felt
+             * @description The player's own needs, in the order to draw them. Empty: none is on.
+             */
+            felt: components["schemas"]["Felt"][];
+            /**
+             * Needs
+             * @description What places need, for the Rim screen.
+             */
             needs: components["schemas"]["NeedBar"][];
             /** @description The town. Null: there is no drawing of it. */
             picture: components["schemas"]["Picture"] | null;
@@ -1598,6 +1656,8 @@ export interface components {
             sounds: components["schemas"]["Sound"][];
             /** Screens */
             screens: components["schemas"]["Screen"][];
+            /** @description Null: the opening is over, and all of it is open. */
+            opened: components["schemas"]["Opened"] | null;
             /** Own Words */
             own_words: components["schemas"]["Word"][];
         };
@@ -1606,6 +1666,12 @@ export interface components {
          * @enum {string}
          */
         Voice: "person" | "telling" | "journal";
+        /**
+         * Wait
+         * @description Why a card's next stage hasn't started.
+         * @enum {string}
+         */
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "nothing";
         /**
          * Waste
          * @description A card in the running mix whose store is full.
@@ -1621,7 +1687,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "party_size" | "not_offered" | "bad_shape" | "not_built";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "party_size" | "not_offered" | "bad_shape" | "unknown_card" | "not_opening" | "queue_full" | "queued" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since

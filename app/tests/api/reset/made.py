@@ -14,7 +14,7 @@ from ashfall_app.game.show.own import OWN_WORDS
 from ashfall_app.game.told import HomePart, LinkTo, Voice
 from ashfall_app.game.work import CardChange, CardGroup, CardTap, Matters, ScreenKind
 from tests.api.reset.made_party import PARTIES
-from tests.api.reset import made_book as books, made_head as head, made_map as drawn, made_places as at, made_talk as talk
+from tests.api.reset import made_book as books, made_head as head, made_map as drawn, made_opening as early, made_places as at, made_talk as talk
 from tests.api.reset.made_parts import (
     DAY, LONG, MILL, NOW, PEOPLE, Q, QUAY, STORES, TOWN, amount, answer, card, day, line, link, picture, price, stores,
 )
@@ -40,9 +40,9 @@ def view(**over: object) -> r.Shown:
         "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q))],
-        "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None,
+        "bar": d.DayBar(claims=[], hands=None), "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "felt": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
-        "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
+        "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK)],
         "own_words": own_words(),
     }
     return r.Shown(kind="view", view=View.model_validate({**base, **over}))
@@ -101,12 +101,12 @@ def scene_light(light: Light) -> r.Shown:
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
     """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
-    short = k.Block(reason=None, short=[amount(1, 7)])
-    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[])
+    short = k.Block(reason=None, short=[amount(1, 7)], waits_for=[])
+    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], waits_for=[])
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
-                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
                 answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
@@ -166,6 +166,7 @@ def thirty_cards() -> r.Shown:
                     matters=Matters.SHORT, price=[price(1, 6, 2), price(5, 2, 2)])
     for i in range(2, 9):
         cards[i] = card(i, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, ready_at=NOW + i * 5000)
+    cards[8] = card(8, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, nobody_on=True)
     cards[9] = card(9, CardGroup.UNDER_WAY, matters=Matters.TIME_LEFT, back_at=NOW + DAY, out=[SUNNIVA], least=1, most=2)
     cards[5] = card(5, CardGroup.UNDER_WAY, stages=[], price=[], matters=Matters.NOTHING, one_tap=CardTap.STOP, out=[ORLA, PIM], least=1, most=2)
     cards[4] = card(4, CardGroup.UNDER_WAY, stages=[], matters=Matters.NOTHING)
@@ -325,7 +326,8 @@ MADE: dict[str, Callable[[], Wire]] = {
     "head/ends": lambda: view(**head.ends()), "head/bare": lambda: view(**head.bare()),
     "place/hard": lambda: view(**at.hard()), "place/early": lambda: view(**at.early()),
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
-    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
+    "first_day": lambda: view(**early.first_day()),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], waits_for=[])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},
     **{name: lambda make=make: view(**make()) for name, make in drawn.MADE.items()},

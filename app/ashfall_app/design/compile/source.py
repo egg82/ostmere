@@ -73,19 +73,28 @@ class Source:
     """That no later stretch's `hushes` state holds, for a stretch's scenes (EN12)."""
     silence: list[Condition] = field(default_factory=list[Condition])
     """That no stretch's does, for the town's daily talk (EN12)."""
+    over: dict[str, Condition] = field(default_factory=dict[str, Condition])
+    """That a stretch with a carried.jsonl hasn't ended: nothing of it takes part after that."""
+    outlives: dict[tuple[str, str], Condition] = field(default_factory=dict[tuple[str, str], Condition])
+    """What stands in place of that for a card or rate that goes on."""
     kinds: dict[str, str] = field(default_factory=dict[str, str])
     """Each state's kind."""
 
     def __post_init__(self) -> None:
         for order, (at, r) in enumerate(self.rows["stretch"]):
             self.stretches[at] = Stretch(StretchId(at), order, story_order(at)[0], self.when(r["opens"]), self.when(r["ends"]),
-                                         tuple(self._close(c) for c in r.get("closes", ())), r.get("drops_waiting", False))
+                                         tuple(self._close(c) for c in r.get("closes", ())), r.get("drops_waiting", False),
+                                         self.when(r["second_day"]) if "second_day" in r else None)
             for entry in r.get("closes", ()):
                 bar = Not(self.when(entry["when"]))
                 for name in (*entry.get("offers", ()), *entry.get("cards", ())):
                     self.shut.setdefault(name, []).append(bar)
                 for name in entry.get("talk", ()):
                     self.quiet.setdefault(name, []).append(bar)
+        for at, r in self.rows.get("carried", ()):
+            self.over[at] = Not(self.stretches[at].ends)
+            if "until" in r:
+                self.outlives[at, r["id"]] = Not(self.when(r["until"]))
         self.kinds = {r["id"]: r["kind"] for _, r in self.rows["states"]}
         for at, r in self.rows["states"]:
             if r.get("hushes"):
@@ -124,9 +133,10 @@ class Source:
             raise ValueError(f"no spot in a picture is called {name}")
         return name
 
-    def opened(self, at: str, when: Condition, *more: Condition) -> Condition:
-        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1)."""
-        return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more)
+    def opened(self, at: str, when: Condition, *more: Condition, name: str = "") -> Condition:
+        """With the stretch having opened joined: nothing of a stretch takes part before it (EN1). `name` is a card's or a rate's."""
+        over = self.outlives.get((at, name), self.over.get(at))
+        return both(Atom(Fact.OPENED, self.stretches[at].id), when, *more, *(() if over is None else (over,)))
 
     def cases[T](self, value: Any, key: str, make: Callable[[Any], T]) -> Cases[T]:
         """A value, or the sheets' list of {"when", key}, first match first."""

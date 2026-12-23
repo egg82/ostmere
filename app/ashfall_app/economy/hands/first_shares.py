@@ -1,8 +1,9 @@
 """What a rate on a card's first share of the player's day does to the saved mixes (rulings 394 and 395; format.md, "Rates")."""
 import math
-from collections.abc import Iterator
+from collections.abc import Container, Iterator
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
+from itertools import count
 
 from ...design.effects import CardTarget, Effect
 from ...design.ids import PLAYER
@@ -59,8 +60,7 @@ class _Own:
                     yield from self._inside(part.mix, (*outer, mix))
 
     def new(self, name: str, words: str, parts: tuple[Part, ...]) -> MixId:
-        n = next(n for n in range(1, len(self.mixes) + 2) if f"{name}.{n}" not in self.mixes)
-        ident = MixId(f"{name}.{n}")
+        ident = fresh(self.mixes, name)
         self.mixes[ident] = Mix(ident, words, parts)
         return ident
 
@@ -106,6 +106,11 @@ class _Own:
         else:
             out[at] = replace(out[at], share_bp=out[at].share_bp + more)
         return tuple(p for p in out if p.share_bp)
+
+
+def fresh(mixes: Container[str], name: str) -> MixId:
+    """The id of a mix that the game makes, by the card or the mix it is made for."""
+    return next(MixId(ident) for n in count(1) if (ident := f"{name}.{n}") not in mixes)
 
 
 def _named(day: Day) -> tuple[MixId, ...]:

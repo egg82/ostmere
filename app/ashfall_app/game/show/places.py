@@ -3,6 +3,7 @@ from ...design.ids import PlaceId
 from ..drawn import PlaceView
 from ...design.evaluate import first
 from ...design.sides import words
+from ..told import OpenView
 from ..work import ScreenKind, ScreenView
 from .desk import Desk
 
@@ -19,6 +20,13 @@ def screens(d: Desk) -> tuple[ScreenView, ...]:
     """Those the first day has. No field in the sheets says which record opens each of the others."""
     looked = d.real.page.looked.screens
     return tuple(ScreenView(s, s.value not in looked) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.BOOK))
+
+
+def opened(d: Desk) -> OpenView | None:
+    if not d.first_day:
+        return None
+    parts, skills = d.catalogue.opens.parts, d.catalogue.opens.skills
+    return OpenView(tuple(p for p, when in parts.items() if d.facts.holds(when)), tuple(s for s, when in skills.items() if d.facts.holds(when)))
 
 
 def page_name(d: Desk, place: str) -> str | None:
