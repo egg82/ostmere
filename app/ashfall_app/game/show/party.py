@@ -20,14 +20,31 @@ from ..told import HurtView
 from ..work import Named
 from .desk import Desk, desk
 from .kept import kept_words
-from .picked import WHY, Picked, could_go, keeps, picked, unmet
+from .picked import WHY, Picked, could_go, keeps, not_built, picked, unmet
 from .said import called
 
 MEALS = StoreId("meals")
 
 
 def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
-    d, card = desk(save, catalogue, Seam()), catalogue.cards.get(card_id)
+    return _asked(desk(save, catalogue, Seam()), card_id, people)
+
+
+def if_empty(d: Desk, card: Card) -> Party | None:
+    """Those who leave with nothing more from the player (SC27), as the board would say of them if they were picked. Those the player has
+    named are set aside, and nobody is tapped."""
+    state = state_of(d.save.economy, card.id)
+    if not isinstance(card.doer, ByParty) or state.trip or not_built(card):
+        return None
+    town = d.at.town
+    unnamed = replace(town, economy=replace(town.economy, cards={**town.economy.cards, card.id: replace(state, next_party=())}))
+    now = parties.party_now(unnamed, card)
+    got = _asked(d, card.id, now.people) if now.goes and now.people else None
+    return got if isinstance(got, Party) else None
+
+
+def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
+    card = d.catalogue.cards.get(card_id)
     if card is None or card not in d.cards or not isinstance(card.doer, ByParty):
         return Refusal(Why.GONE)
     got = picked(d.at.town, card, people)

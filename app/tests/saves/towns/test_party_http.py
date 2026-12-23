@@ -33,3 +33,18 @@ def test_the_board_of_a_card_whose_odds_are_known_names_what_can_come_of_it(town
     got: Any = town.post("/party", {"after": view["actions"], "card": WALK, "person_ids": [PLAYER]})
     assert got.status_code == 200 and got.json()["kind"] == "party", got.text
     assert got.json()["party"]["odds"] == {"known": True, "chances": [{"outcome": "won", "name": "it is won", "percent": 100}]}
+
+
+def walk_of(view: Any) -> Any:
+    return next(c for c in view["cards"] if c["card"] == WALK)
+
+
+def test_a_card_says_who_goes_if_nobody_is_sent_as_the_board_would_have_them_picked(town: Town) -> None:
+    view = served(town, empty=(A,), waits=flag("never"), inputs={"ore": 99})
+    said = walk_of(view)["if_empty"]
+    asked = town.post("/party", {"after": view["actions"], "card": WALK, "person_ids": [A]}).json()["party"]
+    assert [t["id"] for t in said["going"]] == [A] and said == asked
+
+
+def test_a_card_that_waits_to_be_sent_says_that_nobody_goes(town: Town) -> None:
+    assert walk_of(served(town, empty=(A,), waits=ALWAYS, inputs={"ore": 99}))["if_empty"] is None
