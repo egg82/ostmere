@@ -154,5 +154,5 @@
 {"id": "camp_6", "when": "camp_level_6", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_one.toml camp_levels"}
 {"id": "camp_7", "when": "camp_level_7", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml camp_levels"}
 {"id": "camp_8", "when": "camp_level_8", "lands": "now", "light": "day", "who": [], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml camp_levels"}
-{"id": "H1", "when": "stage:evening>=1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "H1"}
+{"id": "H1", "when": "stage:evening>=1", "lands": "now", "light": "dusk", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "H1"}
 {"id": "offer_o_cart", "when": "done:build_shelter", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "days/week_one/day_two.toml offers o_cart"}
