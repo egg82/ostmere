@@ -12,6 +12,9 @@ seeded = ["cloth", "rect 1 1 seed | grid 10 4 2 3 | at 3 3"]
 bedroll = "1"
 folded = "1 | sub 0 13 16 12"
 floor = "1 | grid 4 2 19 28"
+folded_bowl = ["folded", "wooden_bowls.one | at 18 2"]
+_head = "oval 7 7 hide2"
+round_two = ["_head | each 6,0 15,0", "oval 16 14 hide3 | each 0,6 11,6", "rect 27 8 hide3 | at 0 13", "rect 27 1 hide2 | at 0 20", "line 13 9 13 19 hide2"]
 
 [covered_shape]
 _flat = "1 | sub 0 7 16 17 | turn | size 38 13 | ramp sacking"
