@@ -13,7 +13,7 @@ from typing import Any
 from PIL import Image, ImageChops, ImageDraw
 
 from draw import kit, parts, rim, valley
-from draw.place import LIP
+from draw.place import LIP, canvas
 
 HERE = Path(__file__).resolve().parent
 T = kit.T
@@ -140,15 +140,26 @@ def _wide(strip: Image.Image, width: int) -> Image.Image:
     return out
 
 
+def _bank(edge: list[int]) -> Image.Image:
+    """The rim in open country: haze coming up over it, and stones and tufts in uneven knots, none of the ruin's coping."""
+    rng, sheet, out, x = random.Random(SEED), kit.load(kit.ASH_B), valley.rim_haze(edge), 0
+    while x < len(edge) - T:
+        c, r = rng.choice(rim.STONES + rim.TUFTS)
+        bit = kit.tile(sheet, c, r)
+        bit = kit.grade(bit.crop(bit.getbbox()), 0.25, (0.93, 1.0, 1.1), 0.8, 0.8)
+        foot = edge[x + bit.width // 2] + rng.randint(0, 9)
+        out.alpha_composite(bit, (x, foot - bit.height))
+        x += rng.choice((20, 26, 70, 110, 150))
+    return out
+
+
 def far(img: Image.Image, foot: int, walls: bool) -> None:
     """Today's low ground past the rim, its haze and its trees, with the rim at row `foot`; `walls` stands the ruin on it."""
-    rng, ruin = random.Random(SEED), parts.ruin()
-    if not walls:
-        ruin = Image.new("RGBA", ruin.size)
+    rng, ruin = random.Random(SEED), parts.ruin() if walls else canvas()
     edge = rim.edge(ruin)
     low = valley.lowland(rng, edge)
     low.alpha_composite(valley.trees(rng))
-    low.alpha_composite(parts.behind(valley.drop(rng, edge, ruin), ruin.getchannel("A")))
+    low.alpha_composite(parts.behind(valley.drop(rng, edge, ruin), ruin.getchannel("A")) if walls else _bank(edge))
     low.alpha_composite(ruin)
     strip = _wide(low, img.width)
     img.alpha_composite(strip.crop((0, max(0, int(LIP) - foot), img.width, strip.height)).crop((0, 0, img.width, img.height)))
