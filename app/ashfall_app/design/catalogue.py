@@ -1,11 +1,11 @@
 """The catalogue: every record of content/reset/sheets, compiled, in one file in the image. Nothing else holds content."""
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from functools import cached_property
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, Card, Crew
-from .conditions import Cases, Condition, Join, Value
+from .conditions import Cases, Condition, Fact, Join, Value
 from .effects import Effect
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
@@ -75,3 +75,21 @@ class Catalogue:
     def whens(self) -> Mapping[str, Condition]:
         """What has to hold for each scene to play, a hush included: what `waits:` reads."""
         return {str(b.id): Join(True, (b.when, b.hush)) for b in self.beats.values()}
+
+    @cached_property
+    def settles_by(self) -> frozenset[StateId]:
+        """The states the game counts whose change can settle something in the story for good. Time stops as one changes, since what
+        held for a while and holds no longer would else be missed."""
+        whens = [s.opens for s in self.stretches] + [s.ends for s in self.stretches] + [*self.whens.values()]
+        whens += [w for q in self.questions.values() for w in (q.when, q.again) if w is not None]
+        whens += [s.fixed for s in self.states.values() if s.fixed is not None]
+        todo = {str(s.id) for s in self.states.values() if s.fixed is not None} | _states(whens)
+        out = set[str]()
+        while todo:
+            out.add(name := todo.pop())
+            todo |= _states(case.when for case in self.rules.get(name, ())) - out
+        return frozenset(s.id for s in self.states.values() if s.measured and s.id in out)
+
+
+def _states(whens: Iterable[Condition]) -> set[str]:
+    return {name for when in whens for fact, name in when.reads if fact is Fact.STATE}

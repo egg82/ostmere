@@ -1,0 +1,69 @@
+"""What the player tells people and stores to do, one change at a time. `game` has checked that each can be done."""
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
+
+from ..design.ids import ConsumerId, CrewId, PersonId
+from ..engine.core.ids import MixId, StoreId
+from .hands.mixes import delete_mix
+from .state import Day, Economy, Mix, MixRule
+
+
+@dataclass(frozen=True)
+class MixSaved:
+    """A new one, or another form of the one with its id, which keeps its place."""
+
+    mix: Mix
+
+
+@dataclass(frozen=True)
+class MixDeleted:
+    mix: MixId
+
+
+@dataclass(frozen=True)
+class MixRun:
+    who: PersonId | CrewId
+    mix: MixId
+
+
+@dataclass(frozen=True)
+class RulesSet:
+    who: PersonId | CrewId
+    rules: tuple[MixRule, ...]
+
+
+@dataclass(frozen=True)
+class Placed:
+    person: PersonId
+    crew: CrewId
+
+
+@dataclass(frozen=True)
+class StoreSplit:
+    store: StoreId
+    parts: Mapping[ConsumerId, int]
+    """Basis points. With none the store goes in equal parts again."""
+
+
+type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit
+
+
+def ordered(economy: Economy, order: Order) -> Economy:
+    match order:
+        case MixSaved(mix):
+            had = any(m.id == mix.id for m in economy.mixes)
+            return replace(economy, mixes=tuple(mix if m.id == mix.id else m for m in economy.mixes) if had else (*economy.mixes, mix))
+        case MixDeleted(mix):
+            return delete_mix(economy, mix)
+        case MixRun(who, mix):
+            return replace(economy, days={**economy.days, who: replace(economy.days.get(who, Day(None)), active=mix)})
+        case RulesSet(who, rules):
+            day = economy.days.get(who, Day(None))
+            held = [day.rules[n] for n in day.on]
+            on = tuple(n for n, rule in enumerate(rules) if rule in held)
+            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on)})
+        case Placed(person, crew):
+            return replace(economy, placed={**economy.placed, person: crew})
+        case StoreSplit(store, parts):
+            splits = {s: p for s, p in economy.orders.splits.items() if s != store}
+            return replace(economy, orders=replace(economy.orders, splits={**splits, store: parts} if parts else splits))

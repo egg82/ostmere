@@ -8,7 +8,7 @@ from ..design.cards import Outcome, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
-from ..design.ids import OutcomeId, PersonId, StateId
+from ..design.ids import ConsumerId, OutcomeId, PersonId, StateId
 from ..design.records import Move
 from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
@@ -19,8 +19,10 @@ from .changes import in_piles, move, pay, show, tell_raids
 from .changes import price as price_of
 from .loop import Loop
 from .night import Dawned, passed
+from .orders import Order, ordered
 from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
+from .stores import Town
 
 
 @dataclass(frozen=True)
@@ -62,9 +64,9 @@ class LightCame:
     before the visit's scenes are picked."""
 
 
-type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame
-"""All that a visit can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, and what the
-player has now been shown."""
+type Change = Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Order
+"""All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
+player has now been shown, and what they have ordered."""
 
 
 @dataclass(frozen=True)
@@ -102,15 +104,16 @@ def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
                    frozenset(), {}, {}, first_dawn - NIGHTFALL)
 
 
-def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int) -> Step:
-    """Event by event up to `to`, or to the first stage that finishes, setting that falls or card that starts afresh (`Step.stopped`).
+def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None) -> Step:
+    """Event by event up to `to`, or to the first stage that finishes, setting that falls, card that starts afresh, party that leaves
+    or `watched` count that changes (`Step.stopped`).
     Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
     pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes."""
     loop = Loop(economy, catalogue, facts)
     loop.now()
     before = dict(loop.live.counts)
-    finished = loop.run(to)
-    stopped = finished is not None or bool(loop.sets or loop.afresh)
+    finished = loop.run(to, watched)
+    stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh)
     return replace(_step(loop, before, facts, finished, loop.afresh), sets=loop.sets, stopped=stopped)
 
 
@@ -157,6 +160,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = chosen(town.economy, card, setting)
             case RaidsTold():
                 after = tell_raids(town.economy)
+            case _:
+                after = ordered(town.economy, change)
         for store, n in went.items():
             moved[store] = moved.get(store, 0) + n
             if more := in_piles(after, store) - in_piles(town.economy, store):
@@ -175,6 +180,17 @@ def held(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -
 def price(economy: Economy, catalogue: Catalogue, facts: Facts, cost: tuple[Effect, ...]) -> Mapping[StoreId, int]:
     """What `apply` would take from each store for all of a cost, in engine units, if there is enough. Hours come to nothing here."""
     return price_of(Loop(economy, catalogue, facts).now().town, cost)
+
+
+def town(economy: Economy, catalogue: Catalogue, facts: Facts) -> Town:
+    """As it is now, to ask economy/cards.py and economy/hands about."""
+    return Loop(economy, catalogue, facts).now().town
+
+
+def users(economy: Economy, catalogue: Catalogue, facts: Facts, store: StoreId) -> frozenset[ConsumerId]:
+    """Everything that draws on it now, by the name that a split of it uses."""
+    lines = Loop(economy, catalogue, facts).now().table.lines
+    return frozenset(ConsumerId(line.source) for line in lines if line.store == store and line.want < 0)
 
 
 def measure(economy: Economy, catalogue: Catalogue, facts: Facts) -> Mapping[StateId, Value]:
