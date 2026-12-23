@@ -161,6 +161,16 @@ def test_after_the_opening_it_is_lit_by_the_clock(after_dawn: int, clock: Light)
     assert lit(after_dawn, state__cart_news=True) is clock
 
 
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+@pytest.mark.parametrize("news", [{}, {"state__cart_news": True}], ids=["both_open", "opening_over"])
+def test_the_player_is_still_there_once_the_opening_is_over(news: dict[str, Any], light: Light, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sheets, "STRETCHES", ("i-0", "i-1"))
+    seen = sheets.look(compiled(), light=light, state__player_is="town", done__build_lean_to=True, **LIT, **news)
+    assert seen is not None
+    assert [f.person for f in seen.figures].count(PLAYER) == 1
+
+
 DUSKED = LIT | {"done__evening": True, "seen__t_settled": True}
 
 
