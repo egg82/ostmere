@@ -4,11 +4,15 @@ from fractions import Fraction
 
 import pytest
 
+from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.compile.checks import AWAITS_429
+from ashfall_app.design.compile.checks import hurt as hurt_problems
 from ashfall_app.design.conditions import Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import CardTarget, Do, Effect, On, PersonTarget, Per
+from ashfall_app.design.effects import CardTarget, Do, Effect, Laid, On, PersonTarget, Per, StateTarget
 from ashfall_app.design.ids import EffectId, StateId
-from ashfall_app.economy.cardlife.hurts import DOWN, HURTS
+from ashfall_app.design.records import StateKind
+from ashfall_app.economy.cardlife.hurts import DOWN
 from ashfall_app.economy.cardlife.parties import Cant, Why, party_now
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.steps import LightCame
@@ -23,12 +27,14 @@ HURT: dict[Name, Value] = {**OPEN, (Fact.STATE, "davy_limp"): True}
 NOON = DAY // 2
 
 
-def days(name: str, amount: int, *off: CardTarget, op: Do = Do.SET) -> Effect:
+def days(name: str, amount: int, *off: CardTarget, op: Do = Do.SET, hurt: Laid | None = None, clears: str | None = None,
+         unit: str = "days") -> Effect:
+    """As the sheets mark them: a rate is a `work` one where it names cards, unless it says otherwise."""
     return Effect(EffectId(name), On.TIME, name, op, Fraction(amount), Per.ONCE, None, (PersonTarget(A),), when=Atom(Fact.STATE, "davy_limp"),
-                  within=off, unit="days")
+                  within=off, unit=unit, hurt=hurt or (Laid.WORK if off else Laid.BED), clears=None if clears is None else StateId(clears))
 
 
-MADE = small(days("iii-1/r_davy_down", 2), days("iii-1/r_davy_after", 3, CardTarget(WALK)), cards=(walk(), walk("other")), mouths=2)
+MADE = small(days("down", 2), days("after", 3, CardTarget(WALK)), cards=(walk(), walk("other")), mouths=2)
 
 
 def on(economy: Economy, to: int, looks: bool, made: Catalogue = MADE, stops: tuple[int, ...] = ()) -> Economy:
@@ -83,7 +89,7 @@ def test_a_hurt_comes_once_and_ends_the_same_wherever_the_span_is_cut() -> None:
 
 def test_the_hours_of_the_card_a_hurt_keeps_them_from_go_to_the_rest() -> None:
     saw, sew = line("saw", {"wood": 1}), line("sew", {"cord": 1})
-    made = small(days("iii-1/r_davy_after", 3, CardTarget(saw.id)), cards=(saw, sew), mouths=2)
+    made = small(days("after", 3, CardTarget(saw.id)), cards=(saw, sew), mouths=2)
     workers = hands_now(town(holding(), made, HURT).now().town)
     assert all(saw.id in plan for w in workers for plan in w.plans), "nobody is hurt yet"
     loop = town(holding(), made, HURT)
@@ -116,8 +122,48 @@ def test_the_dead_leave_their_place_empty_and_the_hurt_are_waited_for() -> None:
     assert alone.run(HOUR) is None and not state_of(alone.economy, WALK).trip
 
 
+def told(loop: Played, to: int) -> list[Sets]:
+    """What the loop hands the story on its way to `to`."""
+    out: list[Sets] = []
+    while loop.run(to) is not None or loop.sets:
+        out += loop.sets
+        loop.put()
+    return out
+
+
+def test_days_count_only_where_the_rate_says_it_is_a_hurt() -> None:
+    plain = replace(days("down", 2), hurt=None)
+    assert not on(holding(), DAY, looks=True, made=small(plain, cards=(walk(),), mouths=2)).hurts
+
+
+def test_work_days_with_no_card_to_keep_them_from_still_start_once_they_are_up() -> None:
+    made = small(days("down", 2), days("after", 3, hurt=Laid.WORK), cards=(walk(),), mouths=2)
+    hurt, = on(holding(), HOUR, looks=True, made=made).hurts
+    assert (hurt.work, hurt.work_until - hurt.bed_until, hurt.up) == ("after", 3 * DAY, False)
+
+
+@pytest.mark.parametrize(("unit", "amount", "over"), [("days", 3, 5), ("weeks", 1, 9)])
+def test_what_a_hurt_clears_ends_when_its_days_are_over_and_not_before(unit: str, amount: int, over: int) -> None:
+    """Ruling 410: `of` the person, once, and `clears` the flag. Two days in bed come first."""
+    made = small(days("down", 2), days("after", amount, CardTarget(WALK), clears="a_cant", unit=unit), cards=(walk(),), counts=("a_cant",), mouths=2)
+    economy = on(holding(), (over - 1) * DAY, looks=True, made=made)
+    hurt, = economy.hurts
+    loop = town(economy, made, HURT)
+    assert told(loop, hurt.work_until - 1) == [] and loop.economy.hurts
+    assert told(loop, hurt.work_until) == [{StateId("a_cant"): SetTo(None)}] and not loop.economy.hurts
+
+
 def test_every_hurt_on_the_sheets_is_a_number_of_days_for_somebody(made: Catalogue) -> None:
-    for name in HURTS:
-        rate = made.effects[name]
-        assert rate.unit == "days" and rate.per is Per.ONCE and isinstance(rate.amount, Fraction) and rate.reaches, name
+    assert len(made.hurts) == 23
+    for rate in made.hurts:
+        if rate.id not in AWAITS_429:
+            assert rate.unit == "days" and rate.per is Per.ONCE and isinstance(rate.amount, Fraction) and rate.reaches, rate.id
     assert all(state in made.states for state in DOWN) and OTHER not in made.cards
+
+
+def test_only_the_six_that_wait_are_of_a_flag(made: Catalogue) -> None:
+    """Ruling 429. When the sheets have them of the person, the list of them goes."""
+    flags = {e.id for e in made.hurts for t in e.reaches if isinstance(t, StateTarget) and made.states[t.state].kind is StateKind.FLAG}
+    assert flags == AWAITS_429 and not list(hurt_problems(made))
+    stray = replace(made.effects[EffectId("ii-2/r_cant_john")], id=EffectId("ii-2/r_new"))
+    assert list(hurt_problems(replace(made, effects={**made.effects, stray.id: stray}))) == ["ii-2/r_new: a hurt is of a person, not of a flag"]
