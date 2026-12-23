@@ -1,0 +1,39 @@
+// The line of rarer things beside the tiles: back to the mix, add a card, save as a new mix or delete this one, and who else has it.
+import { el } from "../../ui/dom";
+import { listed } from "../shell/amounts";
+import type { ScreenContext } from "../shell/screen";
+import type { Editing } from "./editing";
+import { offered } from "./offered";
+import { kept } from "./shares";
+
+export function mixTools(ctx: ScreenContext, on: { back(): void; add(): void; saveNew(): void; drop(): void }): { node: HTMLElement; draw(now: Editing, label: string): void } {
+  const node = el("div", "mix-tools");
+  const [back, add, saveNew, drop] = [on.back, on.add, on.saveNew, on.drop].map((press) => {
+    const b = el("button", "quiet-button");
+    b.type = "button";
+    b.addEventListener("click", press);
+    return b;
+  }) as [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
+  const sharers = el("p", "mix-sharers");
+  node.append(back, add, saveNew, drop, sharers);
+  return {
+    node,
+    draw: (now, label) => {
+      const { view, mix } = now;
+      const home = now.showing.kind === "mix";
+      const others = now.users.people;
+      node.classList.toggle("first", !home);
+      back.textContent = `\u2039\u00a0\u00a0${label}`;
+      back.setAttribute("aria-label", `${ctx.word("back")}, ${label}`);
+      add.textContent = ctx.word("add");
+      saveNew.textContent = ctx.word("save_new");
+      drop.textContent = ctx.word("delete_mix");
+      drop.hidden = !home || mix.mix === "";
+      back.hidden = home;
+      add.hidden = !home || offered(view, mix, now.draft.now).length === 0;
+      saveNew.hidden = !home || now.stopped || kept(now.draft.now).length === 0;
+      sharers.textContent = home && others.length > 0 ? ctx.word("mix_users", { people: listed(others) }) : "";
+      sharers.hidden = sharers.textContent === "";
+    },
+  };
+}

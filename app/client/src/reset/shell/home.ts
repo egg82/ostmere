@@ -1,5 +1,9 @@
-// The page when nothing plays: the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+// The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
+import { Layer } from "../../ui/back";
 import { el, setText } from "../../ui/dom";
+import { Drafts } from "../mixes/drafts";
+import { MixPage } from "../mixes/page";
+import { Newest } from "../questions/newest";
 import { newCards, workPage } from "../work/work";
 import type { Screen, ScreenContext, View } from "./screen";
 import { townScreen } from "./town";
@@ -8,6 +12,8 @@ import type { WordId } from "./words";
 export interface TabContext extends ScreenContext {
   /** Goes to a place's own page. */
   toPlace(place: string): void;
+  /** Opens the mix page on this person's day, over the tab. */
+  toDay(owner: string): void;
 }
 
 export interface Tab extends Screen {
@@ -32,10 +38,11 @@ const TABS: readonly TabRow[] = [
 ];
 
 /** Opens on the first tab there is, which is the work page. */
-export function homeScreen(ctx: ScreenContext): Screen {
+export function homeScreen(ctx: ScreenContext, last: { tab: View["screens"][number]["screen"] | null }): Screen {
   const node = el("div", "home-screen");
   const page = el("main", "tab-page");
   const nav = el("nav", "tab-bar");
+  const newest = new Newest(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
   const tabs = TABS.map((row) => {
@@ -48,15 +55,39 @@ export function homeScreen(ctx: ScreenContext): Screen {
     button.addEventListener("click", () => { go(row.id); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toPlace: (place) => { go("town"); open()?.tab?.showPlace?.(place); } };
+  const tabCtx: TabContext = { ...ctx, toPlace: (place) => { go("town"); open()?.tab?.showPlace?.(place); }, toDay };
   nav.append(...tabs.map((t) => t.button));
-  node.append(page, nav);
+  node.append(newest.node, page, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
+
+  const days = new MixPage(ctx, new Drafts(browserStore()), () => { closeDay(); });
+  const layer = new Layer(() => { closeDay(); });
+  let cameFrom = 0;
+
+  function toDay(owner: string): void {
+    if (!view) return;
+    cameFrom = window.scrollY;
+    layer.set(true);
+    days.show(owner);
+    node.replaceChildren(days.node);
+    window.scrollTo(0, 0);
+    days.draw(view);
+  }
+
+  function closeDay(): void {
+    if (!days.node.isConnected) return;
+    layer.set(false);
+    node.replaceChildren(newest.node, page, nav);
+    if (view) draw(view);
+    window.scrollTo(0, cameFrom);
+    page.querySelector<HTMLElement>(".to-day")?.focus({ preventScroll: true });
+  }
 
   function go(id: TabRow["id"]): void {
     if (id === on || !view) return;
     open()?.tab?.left?.();
     on = id;
+    last.tab = id;
     const t = open();
     if (!t) return;
     t.tab ??= t.row.make(tabCtx);
@@ -67,9 +98,11 @@ export function homeScreen(ctx: ScreenContext): Screen {
 
   function draw(next: View): void {
     view = next;
+    if (days.node.isConnected) { days.draw(next); return; }
     const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
-    if (!usable.some((t) => t.row.id === on)) { go(usable[0]!.row.id); return; }
+    if (!usable.some((t) => t.row.id === on)) { go((usable.find((t) => t.row.id === last.tab) ?? usable[0]!).row.id); return; }
+    newest.draw(next);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     nav.hidden = usable.length < 2;
     for (const t of tabs) {
@@ -82,5 +115,14 @@ export function homeScreen(ctx: ScreenContext): Screen {
       t.count.hidden = n === 0;
     }
   }
-  return { node, draw, left: () => open()?.tab?.left?.() };
+  return { node, draw, left: () => { layer.set(false); open()?.tab?.left?.(); } };
+}
+
+/** Null where the browser refuses to keep anything. */
+function browserStore(): Storage | null {
+  try {
+    return window.localStorage ?? null;
+  } catch {
+    return null;
+  }
 }
