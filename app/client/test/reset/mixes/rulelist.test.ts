@@ -1,7 +1,7 @@
 // The day's rules on the mix page (SC75): every rule in its place, a tap rule by the card's name, a passed one marked.
 import assert from "node:assert/strict";
-import { FakeEvent } from "../fake-dom";
-import { changed, page, wait } from "./page";
+import { FakeEvent } from "../../fake-dom";
+import { changed, page, wait } from "../page";
 
 const p = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
