@@ -208,7 +208,7 @@ def fields(found: Mapping[str, object]) -> Any:
             return {str(k): back(v, str(k)) for k, v in value.items()}
         if _is_tuple(value):
             if value and hasattr(value[0], "when"):
-                return cases(value, key)
+                return cases(value, {"views": "size"}.get(key, key), lambda v: list(v) if _is_tuple(v) else v)
             return [back(v, key) for v in value]
         return Fraction(repr(value)) if isinstance(value, float) else value
     return full(back(found, ""))

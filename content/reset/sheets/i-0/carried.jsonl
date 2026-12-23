@@ -19,6 +19,7 @@
 {"keeps": "card", "id": "build_smoke_rack"}
 {"keeps": "card", "id": "give_stool"}
 {"keeps": "card", "id": "set_snare"}
+{"keeps": "card", "id": "make_room"}
 {"keeps": "share", "id": "n1_cut", "to": "cut_wood"}
 {"keeps": "share", "id": "n1_gather", "to": "cut_wood"}
 {"keeps": "share", "id": "n1_forage", "to": "dig_roots"}

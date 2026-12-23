@@ -12,7 +12,7 @@ from ..design.effects import PersonTarget, StateTarget
 from ..design.ids import PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.core.units import QUANTITY_SCALE
+from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.hurts import mended
 from .cardlife.odds import can_hurt, odds_now, parts
 from .changes import held, shift
@@ -202,14 +202,14 @@ def base(card: Card, facts: Facts) -> int:
 
 
 def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
-    """Hands on each stage under way that is worked by the hour, and the hand-seconds it still wants. One that passes at its skill's
+    """Hands on each stage under way that is worked by the hour, and the thousandths of a hand-second it still wants. One that passes at its skill's
     pace goes on as if one pair of hands were on it."""
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
             whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
-            out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole - state.work.start_value)
+            out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
     return out
 
 

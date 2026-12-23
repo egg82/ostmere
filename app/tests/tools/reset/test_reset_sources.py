@@ -43,11 +43,17 @@ def test_a_card_or_a_person_can_be_the_name(shown: Record) -> None:
     assert sources.problems(broken("r_hearth", {"shown_as": shown}), UI, OWN) == []
 
 
+@pytest.mark.parametrize("on", ["store", "need", "yield"])
+def test_a_running_rate_of_any_kind_needs_a_name(on: str) -> None:
+    acts: Record = next(r for r in SHEETS[AT]["rates"] if r["id"] == "r_hearth")["acts"]
+    assert sources.problems(broken("r_hearth", {"acts": acts | {"on": on}, "shown_as": None}), UI, OWN) == [f"{SHEETS[AT].id}: rate r_hearth: {UNNAMED}"]
+
+
 def test_a_source_with_no_name_is_found_from_the_sheets_own_check() -> None:
     assert f"{SHEETS[AT].id}: rate r_hearth: {UNNAMED}" in fields.problems(broken("r_hearth", {"shown_as": None}), ROOT)
 
 
-@pytest.mark.parametrize("change", [{"on": "yield"}, {"per": "once"}, {"of": "hand_hours"}, {"unit": "measures"}, {"op": "times"}])
+@pytest.mark.parametrize("change", [{"on": "cap"}, {"per": "once"}, {"of": "hand_hours"}, {"unit": "measures"}, {"op": "times"}])
 def test_a_name_on_what_changes_no_stores_rate_is_found(change: Record) -> None:
     acts: Record = next(r for r in SHEETS[AT]["rates"] if r["id"] == "r_hearth")["acts"]
     assert sources.problems(broken("r_hearth", {"acts": acts | change}), UI, OWN) == [f"{SHEETS[AT].id}: rate r_hearth: {NO_PART}"]

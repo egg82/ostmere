@@ -432,6 +432,10 @@
 {"id": "cause_post_made", "kind": "cause", "text": "Made at the post", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_post_carts", "kind": "cause", "text": "Carts to the post", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_warm_beds", "kind": "cause", "text": "The warm beds", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_moving_air", "kind": "cause", "text": "Moving the air", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_heating_water", "kind": "cause", "text": "Heating the water", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_moths", "kind": "cause", "text": "The moths", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_wall_map", "kind": "cause", "text": "The map on the wall", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_reading_lamps", "kind": "cause", "text": "Reading lamps", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_sick_fire", "kind": "cause", "text": "The sick-fire", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_near_runs", "kind": "cause", "text": "The near runs", "where": "stores", "serves": "SC46", "from": "new"}

@@ -26,7 +26,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
-| `pictures.jsonl` | one picture the game draws | `picture`, `shows`, `size`, `states`, `art` |
+| `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
@@ -421,7 +421,10 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
-- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there.
+- `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
+- `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
+- `ash` on a picture is the condition under which there can be ash in its air and on its ground. The season says how much. A picture without it has none.
+- `at` on a spot is the foot of whoever or whatever stands there, and its first place where it has a `row`. `box` is the ground it covers: left, top, right and bottom.
 - `spot`, in a person's `day` and `night` and on a scene record, is where they stand. It may be a list of `{"when", "spot"}`, first match first.
   `during` on a spot is a note for whoever draws the picture, and no condition: a spot can always be used, and a person's or a scene record's own `when` says who or what is there.
   `before` on a `day` or a `night` is for what stays as it was: `{"spot": "night", "pose": "day"}`, either or both, says which side to read it from in the next of that person's records down whose `when` holds.
@@ -443,7 +446,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   An `amount` of `game` comes from the thing `from` names, in words for the builder.
 - `claim_as` on a rate that takes some of somebody's day is what the day bar calls it, an id of the kind `claim` in `ui-words.jsonl`. What a question's answer takes goes by the words on that answer's button.
 - `shown_as` on a rate is the name of its row where a store's rate is opened up: exactly one of `{"card"}` (its label), `{"person"}` (their name) and `{"word"}`, an id of the kind `cause` in `ui-words.jsonl`. Rates of one store with the same `shown_as` are one row, with their sum.
-  It is on every rate `on` a `store`, or a `need` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
+  It is on every rate `on` a `store`, or a `need` or `yield` of one, that is `per` `hour`, `day`, `night` or `week`, and on no other. A rate that is `per: used` has no row: it changes the row of what uses or makes the thing. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
@@ -490,10 +493,12 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
+- `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.
 - `"passes": true` on a card: nobody does it, and its `work_hh`, which is over 0, goes by itself. It has no `who`, `crew`, `hours_out`, `at_share`, `kind`, `lands` or `at_once`, and takes no `own_days`. It may have no label.
 - `"skill": null` on a standing card: it trains nothing.
 - An offer may leave out `told` and `holds`.
-- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names. It is only for `add` on a `store`.
+- `queues` on an answer is a list of cards that go to the front of the player's queue as it is given, in that order.
+- `"per": "hand_hour"` in a rate's `acts`: once for each hand-hour put into the one card that `for` names, a standing card too. It is only for `add` on a `store`, and no skill, level or rate on the card's work makes it more. What goes into `camp` always comes this way, and never from a card's `makes`.
 - A crew with no word of its own has no row.
 
 ## What a story read can't judge

@@ -13,7 +13,7 @@ from ashfall_app.economy.state import CardState, Economy, Finished
 from ashfall_app.economy.steps import CardsShown, Dawn, Reopen, Step, apply, dawn, run
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.small import DAY, HOUR, OPEN, begun, card, small
+from tests.economy.small import DAY, HAND_HOUR, HOUR, OPEN, begun, card, small
 from tests.economy.towns import facts_of, holding
 
 JOB, NEW = CardId("job"), CardId("new")
@@ -111,7 +111,7 @@ def test_a_season_starts_an_unfinished_card_afresh_with_what_its_stage_was_given
     assert ends(loop, 7).stage == 1 and loop.run(8 * HOUR) is None
     turned = at_dawn(loop.economy, runs, SEASONS, Dawn.TURN).economy
     state = state_of(turned, JOB)
-    assert (state.stage, state.work, state.given, dict(state.pile)) == (0, None, 2 * HOUR, {StoreId("wood"): units(4)})
+    assert (state.stage, state.work, state.given, dict(state.pile)) == (0, None, 2 * HAND_HOUR, {StoreId("wood"): units(4)})
     again = begun(turned, made, hands={"job": 1})
     first = ends(again, 5)
     assert (first.stage, first.at) == (1, 12 * HOUR), "two of its six hours were done"

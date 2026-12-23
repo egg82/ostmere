@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from ...design.evaluate import first
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
-from ..shares import Held, Source
+from ..shares import Held, Source, Table
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_short, open_backings
 from .cellar import packed
 
@@ -27,6 +27,12 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
                           tuple(card for card, s in wants if s == store), behind.get(store),
                           town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()))
     return out
+
+
+def gone_out(town: Town, table: Table, store: StoreId) -> tuple[str, ...]:
+    """What on the list of an empty store wants some of it and gets none, in the order it went out."""
+    stopped = {str(line.source) for line in table.lines if line.store == store and line.want < 0 and not line.gets}
+    return tuple(name for name in first_out(town, store) if name in stopped)
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:

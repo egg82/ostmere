@@ -22,7 +22,7 @@ from ...economy.stages import goes, under_way
 from ...economy.state import CardState, Day, StoreLevel
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ...engine.core.units import QUANTITY_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView
@@ -48,7 +48,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
 def _ready(d: Desk) -> Mapping[CardId, int]:
     now, out = d.save.economy.time, {c: s.ends for c, s in d.save.economy.cards.items() if s.ends is not None}
     for card, (hands, left) in paces(d.at.town, d.at.table.hands).items():
-        when = reaches(hands / RATE_SCALE, now, left) if left else now
+        when = reaches(hands, now, left) if left else now
         if when is not None:
             out[card] = when
     return out
