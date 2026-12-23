@@ -11,16 +11,18 @@ from ..design.conditions import Facts
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.state import Pause
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from .balance import table
+from .settling.balance import table
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
 from .measures import FULL, WEEK, Seen, counts, turns
 from .night import LIT, darkened
 from .plan import plan_of
+from .mixes import latched, marks
+from .people import hands_now, room_now
 from .shares import NONE, Table, Worker
 from .state import CardState, Economy, Finished, Trip
-from .stores import (Backing, Town, amount_in, backings_now, cap, hands_now, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, backings_now, cap, how_held, is_out, lasts_now, leaves_now, open_backings, put, uses, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -104,7 +106,7 @@ class Loop:
         caps = {s: cap(town, s) for s in sorted(stores)}
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
-        return Instant(town, table(running, workers, held), caps, wants, full)
+        return Instant(town, table(running, workers, held, room_now(town, workers)), caps, wants, full)
 
     def run(self, to: int) -> Finished | None:
         while True:
@@ -142,12 +144,12 @@ def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
-    marked = turns(Seen(at.town, at.table, at.full))
+    marked = [*turns(Seen(at.town, at.table, at.full)), *marks(economy)]
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
-        marks = [at.caps[store], *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
+        lines = [at.caps[store], *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
                  *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
-        out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in marks]
+        out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     for (card, store), left in at.wants.items():
@@ -178,12 +180,12 @@ def after(at: Instant, to: int) -> Economy:
 
 
 def _noted(at: Instant) -> Economy:
-    """Who lives off what comes in, and since when each store has been full."""
+    """Who lives off what comes in, since when each store has been full, and which rules a store has set off."""
     economy = at.town.economy
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL)}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
-    return replace(economy, pauses=tuple(short), tallies=tallies)
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy))
 
 
 def _paused(at: Instant, store: StoreId) -> list[Pause]:

@@ -24,13 +24,14 @@ def _alike(served: Sequence[int], rows: Sequence[Row]) -> list[Fraction]:
     """They rise together, and each row that is used up stops those that use it, so there is a turn for each thing at most."""
     at = [ZERO] * len(served)
     for rank in sorted(set(served)):
-        rising = {i for i, its in enumerate(served) if its == rank}
+        rising: set[int] = {i for i, its in enumerate(served) if its == rank}
         while rising:
-            uses = [(sum((n for i, n in row.items() if i in rising), ZERO), room - _used(row, at), row) for row, room in rows]
+            uses: list[tuple[Fraction, Fraction, Mapping[int, Fraction]]] = [
+                (sum((n for i, n in row.items() if i in rising), ZERO), room - _used(row, at), row) for row, room in rows]
             by = min([1 - max(at[i] for i in rising), *(room / n for n, room, _ in uses if n > 0)])
             for i in rising:
                 at[i] += by
-            stopped = {i for n, room, row in uses if n > 0 and room == n * by for i, own in row.items() if own > 0}
+            stopped: set[int] = {i for n, room, row in uses if n > 0 and room == n * by for i, own in row.items() if own > 0}
             rising = {i for i in rising - stopped if at[i] < 1}
     return at
 

@@ -21,7 +21,7 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by pool until again lands crosses "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by at_share pool until again lands crosses "
             "street heat takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "

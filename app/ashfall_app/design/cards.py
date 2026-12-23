@@ -140,6 +140,8 @@ class Card:
     crosses: bool = False
     street: str | None = None
     full_heat: bool = False
+    at_share: bool = False
+    """The player alone works it at the share set for it, and isn't out meanwhile (EN97)."""
 
 
 @dataclass(frozen=True)

@@ -9,11 +9,12 @@ from ..design.cards import ByParty, Card, EachSeason, Sets, SetTo
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
-from ..design.ids import PersonId, StateId
+from ..design.ids import PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
+from .mixes import has_share
 from .stages import between, finished, goes, needs_met, own_days, price
 from .state import CardState, Economy, Finished, Trip
 from .stores import Town, amount_in, put, wanting
@@ -74,7 +75,7 @@ def is_open(town: Town, card: Card) -> bool:
 
 
 def all_day(town: Town) -> tuple[CardId, ...]:
-    """Cards that have the player's whole share now (EN105). Item E3 leaves the player no hours for anything else."""
+    """Cards that have the player's whole share now (EN105)."""
     return tuple(c for c, s in town.economy.cards.items() if s.whole_day)
 
 
@@ -90,14 +91,14 @@ def _start(town: Town, card: Card) -> Economy:
     economy, facts, state = town.economy, town.facts, state_of(town.economy, card.id)
     trip = state.trip
     if isinstance(card.doer, ByParty) and trip is None:
-        trip = town.leaves(town, card)
+        trip = _alone(town, card) if card.at_share else town.leaves(town, card)
         if trip is None:
             return economy
     settings = trip.settings if trip else set_now(card, facts)
     took = {store: int(n * QUANTITY_SCALE) for store, n in price(card, facts).items() if n}
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
-    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip else None
+    lasts = int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     started = replace(state, work=Segment(economy.time, 0, 0), ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
@@ -106,6 +107,12 @@ def _start(town: Town, card: Card) -> Economy:
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+
+
+def _alone(town: Town, card: Card) -> Trip | None:
+    """The player begins once it has a share. `sent:` and the marks read who it was, as of any party."""
+    now = town.economy.time
+    return Trip((PLAYER,), (), now, now, set_now(card, town.facts)) if has_share(town, PLAYER, card.id) else None
 
 
 def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:

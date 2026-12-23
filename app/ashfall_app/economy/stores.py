@@ -60,11 +60,6 @@ class Town:
     lasts: Callable[["Town", Card, Trip], int | None]
 
 
-def hands_now(town: Town) -> tuple[Worker, ...]:
-    """Everybody who works, with what they do. Nobody works yet: item E3 fills this from the mixes (economy/mixes.py)."""
-    return ()
-
-
 def leaves_now(town: Town, card: Card) -> Trip | None:
     """The party that goes out on a card as its stage could start, None while nobody does. Nobody goes yet: item E5 picks them
     from the card's `next_party`, or `if_empty` where nobody has to be sent, with the settings as they are now

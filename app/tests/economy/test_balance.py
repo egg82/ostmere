@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import ConsumerId, PersonId
-from ashfall_app.economy.balance import table
+from ashfall_app.economy.settling.balance import table
 from ashfall_app.economy.shares import Held, Table, Use, Worker
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units

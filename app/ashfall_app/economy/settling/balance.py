@@ -10,11 +10,11 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
 
-from ..design.ids import ConsumerId, PersonId
-from ..engine.core.ids import CardId, StoreId
+from ...design.ids import ConsumerId, PersonId
+from ...engine.core.ids import CardId, StoreId
 from .forms import NOTHING, Form, Left, Unsettled, fixed, levels, total
 from .most import Row, most
-from .shares import NONE, WHOLE, Amounts, Held, Line, Source, Table, Use, Worker
+from ..shares import NONE, WHOLE, Amounts, Held, Line, Source, Table, Use, Worker
 
 type Hands = tuple[tuple[Mapping[CardId, Form], ...], ...]
 """By worker and then by plan."""
@@ -72,6 +72,8 @@ class _Problem:
     uses: tuple[Use, ...]
     workers: tuple[Worker, ...]
     held: Mapping[StoreId, Held]
+    room: Mapping[CardId, Fraction]
+    """The most hands on a card, for one that has so many places."""
 
     @cached_property
     def whole(self) -> Mapping[CardId, Fraction]:
@@ -111,8 +113,8 @@ class _Problem:
 
     @cached_property
     def limited(self) -> Mapping[CardId, int]:
-        """The cards that a gate limits, each with the place of its own level, after the gates'."""
-        cards = {CardId(u.source): None for u in self.uses if u.worked and any(u.source in g.weights for g in self.gates)}
+        """The cards that a gate or their places limit, each with the place of its own level, after the gates'."""
+        cards = {CardId(u.source): None for u in self.uses if u.worked and any(u.source in g.weights for g in self.gates)} | dict.fromkeys(self.room)
         return {card: len(self.gates) + n for n, card in enumerate(cards)}
 
     @cached_property
@@ -146,6 +148,7 @@ class _Problem:
     def limit(self, at: tuple[Form | None, ...], source: Source) -> Form | None:
         """The pace that the gates leave it, None when none of them holds it back."""
         allowed = [level.by(n) for i, n in self.by_use.get(source, ()) if (level := at[i]) is not None]
+        allowed += [fixed(self.room[CardId(source)])] if source in self.room else []
         return min(allowed, key=lambda form: form.value, default=None)
 
     def paces(self, at: tuple[Form | None, ...], hands: Mapping[CardId, Form]) -> dict[Source, Form]:
@@ -176,24 +179,25 @@ class _Problem:
     def without(self) -> tuple[Hands, dict[Source, Fraction]]:
         """Every pace with no hands handed on. The equal parts here are of what each wants. Nothing is used that isn't there, and
         whatever is held back is held by a store that comes out even (most.py)."""
-        bound = [u for u in self.uses if any(u.source in g.weights for g in self.gates)]
-        wants = {u.source: self.whole.get(CardId(u.source), NONE) if u.worked else WHOLE for u in self.uses}
+        wants: dict[Source, Fraction] = {**self.whole, **{
+            u.source: self.whole.get(CardId(u.source), NONE) if u.worked else WHOLE for u in self.uses}}
+        bound = {s: i for i, s in enumerate({**{s: None for gate in self.gates for s in gate.weights}, **dict.fromkeys(self.room)})}
         rows = [self._row(gate, bound, wants) for gate in self.gates if not gate.before]
-        parts = most([max(len(g.before) for g in self.gates if u.source in g.weights) for u in bound], rows)
-        part = {u.source: n for u, n in zip(bound, parts, strict=True)}
+        rows += [({bound[card]: wants.get(card, NONE)}, places) for card, places in self.room.items()]
+        parts = most([max((len(g.before) for g in self.gates if s in g.weights), default=0) for s in bound], rows)
+        part = dict(zip(bound, parts, strict=True))
         hands = tuple(tuple({c: form.by(part.get(c, WHOLE)) for c, form in plan.items()} for plan in plans) for plans in self.hands({})[0])
-        return hands, {s: want * part.get(s, WHOLE) for s, want in wants.items()}
+        return hands, {u.source: wants[u.source] * part.get(u.source, WHOLE) for u in self.uses}
 
-    def _row(self, gate: _Gate, bound: list[Use], wants: Mapping[Source, Fraction]) -> Row:
+    def _row(self, gate: _Gate, bound: Mapping[Source, int], wants: Mapping[Source, Fraction]) -> Row:
         """What fills a full store without being slowed by it is lost there, so it takes no room."""
         row, there = dict[int, Fraction](), NONE
-        place = {u.source: i for i, u in enumerate(bound)}
         for use in self.uses:
             takes = _of(use.takes, gate.store)
             makes = _of(use.makes[:1] if use.takes else (), gate.store) if gate.full else _of(use.makes, gate.store)
             more = (makes - takes if gate.full else takes - makes) * wants[use.source]
-            if use.source in place:
-                row[place[use.source]] = more
+            if use.source in bound:
+                row[bound[use.source]] = more
             else:
                 there -= more
         return row, there
@@ -234,8 +238,9 @@ def _each(workers: tuple[Worker, ...], hands: Hands) -> dict[PersonId, Mapping[C
     return out
 
 
-def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[StoreId, Held]) -> Table:
-    problem = _Problem(uses, tuple(w for w in workers if w.whole), held)
+def table(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[StoreId, Held],
+          room: Mapping[CardId, Fraction] | None = None) -> Table:
+    problem = _Problem(uses, tuple(w for w in workers if w.whole), held, room or {})
     try:
         by_plan, paces = problem.settled()
     except Unsettled:

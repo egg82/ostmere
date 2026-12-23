@@ -8,10 +8,10 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.ids import ConsumerId, PersonId
-from ashfall_app.economy import balance
-from ashfall_app.economy.balance import table
-from ashfall_app.economy.forms import Unsettled
-from ashfall_app.economy.most import Row, most
+from ashfall_app.economy.settling import balance
+from ashfall_app.economy.settling.balance import table
+from ashfall_app.economy.settling.forms import Unsettled
+from ashfall_app.economy.settling.most import Row, most
 from ashfall_app.economy.shares import Amounts, Held, Table, Use, Worker
 from ashfall_app.engine.core.ids import CardId, StoreId
 
