@@ -1075,6 +1075,11 @@ export interface components {
             card: components["schemas"]["Id"];
             /** Going */
             going: components["schemas"]["Thing"][];
+            /**
+             * Unnamed
+             * @description How many leave beside `going`. They are counted and not named.
+             */
+            unnamed: number;
             odds: components["schemas"]["Odds"] | null;
             /** Others */
             others: components["schemas"]["Candidate"][];

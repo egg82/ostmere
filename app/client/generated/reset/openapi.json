@@ -3116,6 +3116,11 @@
             "title": "Going",
             "type": "array"
           },
+          "unnamed": {
+            "description": "How many leave beside `going`. They are counted and not named.",
+            "title": "Unnamed",
+            "type": "integer"
+          },
           "odds": {
             "anyOf": [
               {
@@ -3196,6 +3201,7 @@
         "required": [
           "card",
           "going",
+          "unnamed",
           "odds",
           "others",
           "blocked",

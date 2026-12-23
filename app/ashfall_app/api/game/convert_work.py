@@ -68,7 +68,7 @@ def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
 
 def party(n: Names, card_id: str, p: Party) -> work.Party:
     return work.Party(
-        card=card_id, going=n.things(Named.PERSON, p.people), odds=_odds(n, p.odds),
+        card=card_id, going=n.things(Named.PERSON, p.people), unnamed=p.unnamed, odds=_odds(n, p.odds),
         others=[work.Candidate(person=who, name=n(Named.PERSON, who), kept=_kept(n, x) if isinstance(x, Refusal) else None,
                                odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
         blocked=block(n, p.refusal),

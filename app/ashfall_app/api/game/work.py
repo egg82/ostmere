@@ -140,6 +140,8 @@ class Party(Wire):
 
     card: Id
     going: list[Thing]
+    unnamed: int
+    """How many leave beside `going`. They are counted and not named."""
     odds: Odds | None
     others: list[Candidate]
     blocked: Block | None
