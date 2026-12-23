@@ -1,0 +1,67 @@
+[cord_basket]
+_coil = ["rect 7 2 cord", "rect 5 1 linen | at 1 0", "rect 1 1 bark | each 1,1 4,1"]
+_heap = ["oval 9 5 cord", "line 1 2 7 2 bark", "line 2 1 6 1 linen", "line 2 3 6 3 bark"]
+fill_1 = ["1", "_coil | sub 0 0 6 1 | at 2 4"]
+fill_2 = ["1", "_coil | at 2 3"]
+fill_3 = ["1", "_heap | sub 0 0 9 5 | at 1 0"]
+fill_4 = ["1", "_heap | at 1 0", "_heap | size 7 5 | at 2 -3"]
+
+[wooden_bowls]
+one = "1"
+five = ["1 | each 6,0 18,0", "1 | each 0,6 12,6 24,6"]
+full = "2 | swap blue broth"
+upturned = "1 | sub 0 3 12 8 | upend | swap any wood"
+floor = ["1 | each 0,0 17,4", "upturned | at 9 11", "1 | at 27 13"]
+
+[mushrooms]
+_cap = "1 | sub 0 1 9 7 | ramp tallow"
+_pair = "1 | sub 12 4 11 8 | ramp tallow"
+_red = "1 | sub 31 4 9 8 | ramp tallow"
+caps = ["_cap | at 2 0", "_pair | at 11 3", "_red | at 0 7"]
+strings = ["line 0 0 34 2 cord", "_cap | sub 0 0 9 6 | each 2,1 20,2", "_red | sub 0 0 9 6 | each 11,2", "line 0 10 34 12 cord", "_red | sub 0 0 9 6 | each 3,11 20,13", "_cap | sub 0 0 9 6 | at 12 12"]
+cloth = ["rect 36 20 linen | rim bone", "_cap | each 3,2 21,8", "_red | each 13,3 5,11", "_pair | at 23 1"]
+basket = ["2 | at 0 5", "_cap | each -1,2 5,2", "_red | at 2 -1"]
+over_fire = ["_cap | each 0,0 18,1", "_red | at 9 3", "rect 1 1 ink | each 3,1 5,3 6,1 12,5 14,7 21,2 23,4 24,2"]
+
+[tubs]
+_side = "1 | sub 0 9 14 4 | swap any wood"
+_tub = ["1 | swap blue broth", "_side | at 0 9", "_side | at 0 12"]
+_empty = ["1 | sub 0 0 14 9 | swap any wood", "oval 10 6 wooddark | at 2 2", "oval 9 4 ink | at 3 2", "_side | each 0,9 0,12"]
+empty = "_empty"
+fat_1 = ["_empty", "rect 6 1 bone | at 4 5"]
+fat_2 = ["_empty", "oval 8 3 bone | at 3 4"]
+fat_3 = ["_empty", "oval 10 6 bone | at 2 2", "rect 4 1 white | at 4 4"]
+tan_1 = ["_empty", "rect 6 1 rust | at 4 5"]
+tan_2 = ["_empty", "oval 8 3 rust | at 3 4"]
+tan_3 = ["_empty", "oval 10 6 rust | at 2 2", "rect 3 1 clay | at 4 4"]
+upturned = ["_side | each 0,4 0,7", "oval 14 7 wood", "oval 12 5 woodlight | at 1 1", "line 3 3 10 3 wood"]
+cask = "2 | halve | sub 0 0 16 20"
+cask_open = "2 | halve | sub 16 0 16 20"
+cask_banded = "2 | halve | sub 32 0 16 20 | swap grey+blue blackiron"
+wide = "_empty | size 26 16"
+leaking = ["wide", "oval 14 4 water | at 17 14", "rect 1 5 water | at 22 10"]
+sacked = "3 | swap yellow+light sacking"
+
+[crocks_and_pots]
+crock = "1"
+stoneware = "2 | swap green+blue stone"
+lid = "3 | sub 0 0 14 8 | ramp clay"
+big_pot = "4 | size 26 24 | ramp blackiron"
+pan = "4 | sub 0 0 13 7 | ramp blackiron"
+
+[cellar_stores]
+_sack = "1"
+_crock = "2"
+_meat = "3 | swap red+purple dried"
+_shelf = ["rect 62 3 wood", "rect 62 1 woodlight", "rect 62 1 bark | at 0 3"]
+_turnips = "5 | drop green | each 0,6 9,6 5,1"
+_carrots = "4 | each 0,3 6,5 3,0"
+kind_1 = ["_shelf | at 0 12", "_meat | row 5 12 | at 0 -2", "_sack | row 2 14 | at 0 18", "_crock | row 2 15 | at 30 26"]
+kind_2 = ["_shelf | at 0 12", "_crock | row 4 15 | at 1 -2", "_carrots | at 0 20", "_turnips | at 24 19", "_sack | at 48 19"]
+
+[road_lamps]
+dark = "1 | ramp lead"
+lit = "2 | swap blue+purple+green lead"
+_frame = "rect 2 24 ink | each 0,2 14,2"
+framed = ["_frame", "rect 16 2 ink", "rect 14 1 stonedark | at 1 0", "rect 1 3 stonedark | at 7 2", "lit | at 4 4"]
+caked = ["dark", "dark | sub 0 0 4 10 | ramp ash"]

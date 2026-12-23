@@ -5,6 +5,7 @@ offered, what it costs, what is drawn and every word on screen. One folder a str
 JSONL, one a line, so they can be converted without retyping. Nothing is keyed to a date.
 Stretches run by act and number; `the-close` comes after every `v-` stretch, in act five, and `after-the-ending` after it, as an act of its own.
 
+`python tools/reset_sheets/sheets.py sums` checks only the sums behind the lines' blanks (Sums), in seconds.
 `python tools/reset_sheets/sheets.py check` fails on what the rules below call an error, then sends 400 random players through (fewer where an act says its `visits`) and lists the lines
 none of them met. Before that, a few players who always look in after the same gap (1, 3, 7 or 30 days) go through the whole story, and it says where one gets stuck. An act is walked from where the one before it ended, and walked again only when one of them changes.
 `play` runs the sheets as a story, one visit at a time. Start from `i-1/`, the worked example.
@@ -30,12 +31,14 @@ none of them met. Before that, a few players who always look in after the same g
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
+| `sums.jsonl` | how one blank is worked out, beside the stretches' folders | `stretch`, `from`, `source`, `as` |
+| `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
-The six from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
+The six from `pages.jsonl` to `acts-vocabulary.jsonl`, `sums.jsonl` and `sum-names.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
 order, so versions that have to be looked at before all the others go at the top of the first.
@@ -129,7 +132,8 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
-  `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows.
+  `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows,
+  which `sums.jsonl` says how to work out (Sums).
   `play` prints the example, except where `from` is `away`, which it counts itself.
   Every price in a line is a blank, so a changed cost never makes a line untrue. Numbers in speech and in the journal come out as words.
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
@@ -150,6 +154,56 @@ For `goal` and `built:`, the latest stretch that has any line for the slot speak
 records in `people.jsonl` fall back: the latest stretch's are looked at first, in file order, and the first whose `when` holds is the one used.
 If none of them holds, the stretch before's are looked at, and so on. Journal lines from earlier stretches can still play,
 and so can chatter from earlier stretches of the same act. An act's chatter stops when the next act opens.
+
+## Sums
+
+A blank filled by `{"from", "example"}` has one row in `sums*.jsonl`, `{"stretch", "from", "source", "as"}`, joined on the
+line's stretch and the fill's `from`. `from` stays as words for people and `source` is the sum the game works out. Lines of one stretch
+with the same `from` share the row. `check` refuses such a blank with no row, a row no blank uses, a sum that doesn't parse, and a name
+in it that isn't there.
+
+A sum is made of these, with `+ - * /` and brackets, and `min(a, b, ...)` `max(a, b, ...)` `round(a)` `up(a)` `down(a)` `abs(a)`:
+
+```
+12, 0.5                      a plain number
+heap                         a state that is a count (a choice only where `say:` is used)
+rate:iii-4/r_moves           a rate's amount, whether or not its `when` holds (the stretch is always written)
+input:walls.stone_loads      one stage's input as it stands now; input:walls.stone_loads*all for every stage together
+cost:o_read.roads.scribes_days   an answer's cost as it stands now
+work:lamp_glass              a card's work_hh for one stage
+stages:hall  stage:hall      how many stages a card has, and how many are done
+pays:drag_fetch.meals        what a card pays of one item
+gives:B22.meals  takes:grown.stakes   what a scene gives or takes; in that scene's own lines, what it actually moved
+                             (a take stops at what was there, and `all` is the amount), so no min() with a store is needed
+makes:cut_wood.damp_wood     what a standing card makes in a hand-hour; uses:cook_pot.roots what it takes for one of the first thing it makes
+now:dig_ore.ore              the same as makes:, with the rates that act on it today
+by_itself:drying_wall        what it makes an hour with nobody on it. All three as the record has them: a line about today adds the rate itself
+store:pale_ash  cap:pale_ash   what a store holds, and what it can hold (an `item` in ui-words)
+days:news  visited:start     as in conditions
+away                         days since the last visit
+odds:push_gallery.home       an outcome's chance, in a hundred, for the party picked now;
+                             an outcome whose id has spaces or commas is written with _ for each run of them
+slots:gate_walk  least:gate_walk   how many can go on a job, and the fewest that can
+input:section.timber@lay_way=piles   the case that would hold if lay_way were piles; anything not named stays as it is in the run
+odds:ounce_hunt.home@3       the odds for a party of three. @ goes on input, odds, slots and cost, and more than one can follow:
+                             @state=value, @flag, @!flag, @3 (a party of three), @stage=0 (stages of that card done), @sent=davy
+there:search_upper           hours of a job by its hours_out alone; out:search_upper the same with the rates that add to it (the crossing)
+flats:search_upper           the crossing's part of out:, 0 where nobody crosses, so out: less flats: is the time over there with its own rates
+ready:hall                   days until a card's next stage lands at today's mix
+lasts:meals                  days a store lasts at today's rate
+people:eating  people:town  people:sleeping_loft   a head count the game keeps
+game:<name>                  anything else only the game knows
+```
+
+- Every `people:` and `game:` name is listed once in `sum-names.jsonl` with its meaning.
+- A blank that depends on something is a list of `{"when", "source"}`, first match first, the last `always`.
+- `say:<state>` prints a choice as its word in ui-words. It stands alone.
+- The sum is always the number the line says, not the rate's own: "a quarter faster" from a rate of 1.25 is `rate:... - 1`,
+  "a third less" from 0.67 is `1 - rate:...`, "a tenth" from 10 percent is `rate:... / 100`, "half a day" from 12 hours is `rate:... / 24`.
+- `as` is how the number is said, and is optional: `words` where the text wants it written out, `noun:night` where it needs its noun with it
+  (one night, two nights). It also takes `fraction` (a third), `in every` (two in every five), `times` (twice), `again` (half as much
+  again), `share` (all of it), `days` (half a day), `article` (a, an), `roughly` (nearly eight), `noun` (one hide), `ordinal` and `capital`.
+- A fill that isn't `{"from", "example"}` is its own sum: a state, `stage:`, `input:`, `cost:`, or `built`, which lists what was finished.
 
 ## Offers
 
