@@ -368,12 +368,18 @@
 {"record": "iii-2/hearthstone_bare", "day": "stone_cold", "night": "stone_cold", "fit": "best", "wants": null}
 {"record": "iii-2/forge_bellows", "day": [{"when": "o_stay=bay", "state": "bellows_old"}, {"when": "always", "state": "bellows"}], "night": [{"when": "o_stay=bay", "state": "bellows_old"}, {"when": "always", "state": "bellows"}], "fit": "best", "wants": null}
 {"record": "iii-2/forge_lit", "day": "stone_hot", "night": "stone_hot", "fit": "near", "wants": "red fog above at night, and the dimmer banked stone"}
+{"record": "iii-2/forge_blanket", "piece": "bedrolls", "day": "folded", "night": "bedroll", "fit": "near", "wants": "the blanket with Martin under it at night"}
 {"record": "iii-2/clay_heap", "day": "heap", "night": "heap", "fit": "near", "wants": "the cover over the clay"}
 {"record": "iii-2/house_two", "day": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "night": [{"when": "done:second_house", "state": "whole"}, {"when": "stage:second_house>=3", "state": "walls"}, {"when": "stage:second_house>=2", "state": "half_walls"}, {"when": "always", "state": "footing"}], "fit": "near", "wants": "the hung covers, the half thatch and the lit window"}
+{"record": "iii-2/bundles", "piece": "bedrolls", "day": "folded", "night": "floor", "fit": "near", "wants": "bedding rolled against the benches by day, and beds over all the floor at night"}
 {"record": "iii-2/road_fire_far", "day": null, "night": "red", "fit": "best", "wants": null}
 {"record": "iii-2/road_fire_near", "day": null, "night": "fire", "fit": "near", "wants": "the thread of smoke by day, and three shadows"}
+{"record": "iii-2/gate_lamp_high", "piece": "road_lamps", "day": "dark", "night": "lit", "fit": "near", "wants": "the lamp at the top of its post, higher than before"}
+{"record": "iii-2/pot_stone", "piece": "crocks_and_pots", "day": "big_pot", "night": "big_pot", "fit": "near", "wants": "the lid on the pot, and the flat stone under it"}
 {"record": "iii-2/crate", "day": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "night": [{"when": "met", "state": "whole"}, {"when": "always", "state": "broken"}], "fit": "best", "wants": null}
 {"record": "iii-2/ploughshare", "day": "blade", "night": "blade", "fit": "best", "wants": null}
+{"record": "iii-2/iron_foot", "piece": "office_furniture", "day": "stool", "night": "stool", "fit": "near", "wants": "the short leg ending in iron"}
+{"record": "iii-2/carts_pinned", "piece": "carts_and_sleds", "day": "whole", "night": "whole", "fit": "near", "wants": "iron pins through the latches"}
 {"record": "iii-2/cage_pen", "day": "pen", "night": "pen", "fit": "best", "wants": null}
 {"record": "iii-2/iron_tools", "day": [{"when": "done:iron_axes & done:iron_picks", "state": "tool_board"}, {"when": "done:iron_axes", "state": "axe"}, {"when": "done:iron_picks", "state": "pick"}, {"when": "always", "state": "nails"}], "night": [{"when": "done:iron_axes & done:iron_picks", "state": "tool_board"}, {"when": "done:iron_axes", "state": "axe"}, {"when": "done:iron_picks", "state": "pick"}, {"when": "always", "state": "nails"}], "fit": "near", "wants": "the nails beside the tools when more than one is done"}
 {"record": "iii-2/thompson_tub", "day": "upturned", "night": "upturned", "fit": "best", "wants": null}
