@@ -6,7 +6,7 @@ import type { Last } from "../work/last";
 import type { Actions } from "./actions";
 import type { Art } from "./art";
 import type { Opened } from "./fresh";
-import type { Press } from "./press";
+import type { Press } from "../work/press";
 import type { Trail } from "./trail";
 import type { WordId } from "./words";
 

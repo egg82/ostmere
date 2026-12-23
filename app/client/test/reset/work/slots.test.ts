@@ -2,7 +2,7 @@
 // come back to; a card comes or goes only with no finger down and 1.5 seconds after the last press.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { FakeEvent } from "../../fake-dom";
+import { fakeDocument, FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
 type Card = Wire["Card"];
@@ -26,7 +26,7 @@ let cards = set(base.cards, could[3]!, { group: "changed", changes: ["need_met"]
 cards = set(cards, could[4]!, { group: "under_way" });
 cards = set(cards, under[2]!, { group: "could_start" });
 cards = [...cards].reverse();   // and the server's order is another
-send(p, cards, { ended: [{ card: under[3]!, name: "a job", result: null, lines: [], hurts: [] } as unknown as Wire["Ended"]] });
+send(p, cards, { ended: [{ card: under[3]!, name: "a job", result: null, lines: [], hurts: [] } as Wire["Ended"]] });
 assert.deepEqual(groups(p), first, "no card changes group or order while the page stays open");
 assert.ok(card(p, could[3]!).textContent.includes("Can go on now"), "what changed is marked where the card stands");
 assert.deepEqual(counts(p), first.map((g) => String(g.length)));
@@ -51,7 +51,7 @@ await wait(20);
 assert.deepEqual(groups(p), want(), "another page and back opens it afresh");
 
 // the browser put away: what the server says on the way back is what the groups are made from
-const seen = (state: string): void => { Object.assign(document, { visibilityState: state }); (document as unknown as { fire(e: { type: string }, capture: boolean): void }).fire({ type: "visibilitychange" }, false); };
+const seen = (state: string): void => { Object.assign(document, { visibilityState: state }); fakeDocument.fire(new FakeEvent("visibilitychange"), false); };
 p = await page(["thirty_cards"]);
 seen("hidden");
 p.server.open = () => new Promise(() => undefined);
@@ -120,7 +120,7 @@ const lay = (): void => {
   p.root.querySelectorAll(".work-card").forEach((n) => {
     n.getBoundingClientRect = () => {
       const top = p.root.querySelectorAll(".work-card").indexOf(n) * 100 - window.scrollY;
-      return { top, bottom: top + 100 } as unknown as ReturnType<typeof n.getBoundingClientRect>;
+      return { ...n.rect, top, bottom: top + 100 };
     };
   });
 };

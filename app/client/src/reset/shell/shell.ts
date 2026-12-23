@@ -9,7 +9,7 @@ import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
 import { Last } from "../work/last";
 import { Opened } from "./fresh";
-import { Press } from "./press";
+import { Press } from "../work/press";
 import { storyNow } from "./clock";
 import { held as keyboard, toTitle } from "./focus";
 import type { Held, Sent } from "./held";

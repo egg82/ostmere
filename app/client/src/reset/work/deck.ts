@@ -1,0 +1,100 @@
+// The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
+// with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
+import { el, place, rekey } from "../../ui/dom";
+import { goneNodes } from "../party/ended";
+import type { ScreenContext, View } from "../shell/screen";
+import { CardRow } from "./card";
+import { going, type Card } from "./facts";
+import type { Looked } from "./looked";
+import { Slots } from "./slots";
+
+type Group = NonNullable<Card["group"]>;
+const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" }[] = [
+  { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
+];
+function section({ group, word }: (typeof GROUPS)[number]) {
+  const box = el("section", `work-group ${group}`);
+  const title = el("h2", "group-title");
+  const list = el("ul", "card-list");
+  const gone = el("ul", "card-list gone");
+  box.append(title, gone, list);
+  return { group, word, box, title, gone, list };
+}
+
+export class Deck {
+  private readonly groups = GROUPS.map(section);
+  private readonly slots = new Slots(GROUPS.map((g) => g.group));
+  private rows = new Map<string, CardRow>();
+  private late: number | undefined;
+
+  /** `again` draws the page once more, for what waits. */
+  constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement, private readonly looked: Looked, private readonly again: () => void) {}
+
+  get boxes(): HTMLElement[] { return this.groups.map((g) => g.box); }
+  row(card: string): CardRow | undefined { return this.rows.get(card); }
+  /** Whether it is on the page, or will be as the page is next opened. */
+  shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
+  /** The next draw is an opening of the page. */
+  forget(): void { this.slots.forget(); }
+
+  /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
+   *  In the opening the rest stand still, whatever is under way: a card done over and over would change groups at every tap. */
+  private groupOf(c: Card, view: View): Group {
+    if (this.looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
+    if (view.opened !== null) return "could_start";
+    return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
+  }
+
+  /** Puts the cards in the page. Call what it gives back once the rest of the page is drawn, to hold the screen still. */
+  draw(view: View): () => void {
+    const { ctx, slots, looked } = this;
+    const opening = view.opened !== null;
+    const there = new Map(view.cards.map((c) => [c.card, c]));
+    // one that has gone to its place stands here until the page is opened again
+    const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
+    const wanted = new Map(cards.map((c) => [c.card, this.groupOf(c, view)]));
+    const wait = ctx.press.wait(), opened = slots.open;
+    const stand = slots.take(wanted, wait === 0);
+    window.clearTimeout(this.late);
+    if (slots.waits(wanted)) this.late = window.setTimeout(this.again, wait);
+    const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
+    const next = rekey(Array.from(stand.values()).flat(), (id) => id, this.rows, (id) => new CardRow(ctx, looked, id));
+    for (const [id, row] of this.rows) if (!next.has(id)) looked.drop(row.top);
+    for (const [id, row] of next) if (!this.rows.has(id)) looked.follow(row.top);
+    this.rows = next;
+    for (const g of this.groups) {
+      const mine = stand.get(g.group)!;
+      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !next.has(e.card)) }) : []));
+      const n = mine.length + g.gone.childElementCount;
+      g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
+      g.title.hidden = opening && g.group === "could_start";
+      g.box.hidden = n === 0;
+      place(g.list, mine.map((id) => next.get(id)!.node));
+    }
+    for (const [id, row] of next) {
+      const c = there.get(id);
+      // one that is over stands as it was until it may go, and can't be tapped
+      row.node.classList.toggle("over", !c);
+      if (c) { row.node.removeAttribute("inert"); row.draw(c, view); } else row.node.setAttribute("inert", "");
+    }
+    return steady;
+  }
+}
+
+/** Holds what is on screen where it is while cards come and go: by the card with the focus, or, when none in view has it, on a
+ *  scrolled page by the first card in view that `stays`. The browser's own scroll anchoring is off (work.css). */
+function keepStill(page: HTMLElement, rows: Map<string, CardRow>, stays: (card: string) => boolean): () => void {
+  const at = page.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+  const had = at ? Array.from(rows.values()).find((r) => r.node.contains(at)) : undefined;
+  const inView = (r: CardRow): boolean => {
+    const box = r.node.getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight;
+  };
+  const row = had && (window.scrollY === 0 || inView(had)) ? had
+    : window.scrollY > 0 ? Array.from(rows).find(([id, r]) => stays(id) && inView(r))?.[1] : undefined;
+  const was = row?.node.getBoundingClientRect().top ?? 0;
+  return () => {
+    if (had?.node.isConnected && at && document.activeElement !== at) at.focus({ preventScroll: true });
+    if (row?.node.isConnected) window.scrollBy(0, row.node.getBoundingClientRect().top - was);
+  };
+}
