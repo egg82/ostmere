@@ -477,3 +477,7 @@
 {"id": "unpin", "kind": "button", "text": "Unpin", "where": "the town's list of people", "serves": "SC72", "from": "new"}
 {"id": "find_person", "kind": "heading", "text": "Find somebody", "where": "the search box over the town's list of people", "serves": "SC72", "from": "new"}
 {"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}
+{"id": "out_rack", "kind": "state", "text": "the smoking rack", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "out_gap", "kind": "state", "text": "the fire at the gap", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "out_hearth", "kind": "state", "text": "the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "out_camp", "kind": "state", "text": "the camp fire", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}

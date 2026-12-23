@@ -12,7 +12,7 @@
 {"id": "john_asks.1.3", "in": "john_asks", "seq": 1, "who": "telling", "when": "always", "text": "It's dark. John is sitting up in the bed by the door, with his right arm strapped across him and a lamp beside him. Anne has just come in off the road.", "from": "new"}
 {"id": "john_asks.2", "in": "john_asks", "seq": 2, "who": "john", "when": "cart_lost", "text": "How many carts have they taken?", "from": "new"}
 {"id": "john_asks.2.2", "in": "john_asks", "seq": 2, "who": "john", "when": "always", "text": "Have they taken any carts?", "from": "new"}
-{"id": "john_asks.3", "in": "john_asks", "seq": 3, "who": "anne", "when": "cart_lost", "text": "{n}, since you were hurt. The last one was by the fourth marker stake.", "from": "new", "fills": {"n": {"from": "carts robbed since carried_up, in words", "example": "One"}}}
+{"id": "john_asks.3", "in": "john_asks", "seq": 3, "who": "anne", "when": "cart_lost", "text": "{n}, since you were hurt. The last one was by the fourth marker stake.", "from": "new", "fills": {"n": {"from": "carts robbed since carried_up, in words", "example": "One", "zero": "none"}}}
 {"id": "john_asks.3.2", "in": "john_asks", "seq": 3, "who": "anne", "when": "always", "text": "No, they've all come in. But something's been walking about by the fourth marker stake.", "from": "new"}
 {"id": "john_asks.4", "in": "john_asks", "seq": 4, "who": "john", "when": "always", "text": "What was the ground like there? Was it wet?", "from": "new"}
 {"id": "john_asks.5", "in": "john_asks", "seq": 5, "who": "anne", "when": "always", "text": "It was dark, John. I saw that there were prints, and I kept walking.", "from": "new"}
