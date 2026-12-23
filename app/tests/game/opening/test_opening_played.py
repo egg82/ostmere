@@ -14,7 +14,8 @@ OFF = {74: 1, 75: 1, 76: 1, 87: 3, 107: -1, 108: -1, 109: -1, 126: -1}
 """Seconds that a row comes late, by its number in the recording. Every other row comes at its own second."""
 
 
-HALF = UNTIL // 2
+QUARTERS = (64, 160, 320, UNTIL)
+"""Where the play is cut into parts that take about as long as each other: its first minute has the most taps."""
 
 
 def acts(after: int, to: int) -> Iterator[Row]:
@@ -22,17 +23,30 @@ def acts(after: int, to: int) -> Iterator[Row]:
 
 
 @pytest.fixture(scope="session")
-def halfway() -> Player:
-    """A fixture of its own, which each test names first: the time gate times each shared fixture by itself."""
+def first() -> Player:
+    """The play goes on from one fixture to the next. Each test names them all in order, since the time gate times each shared fixture by
+    itself."""
     player = begun(catalogue()[0])
-    stops(player, acts(-1, HALF), HALF)
+    stops(player, acts(-1, QUARTERS[0]), QUARTERS[0])
     return player
 
 
 @pytest.fixture(scope="session")
-def beside(halfway: Player) -> list[Row]:
-    stops(halfway, acts(HALF, UNTIL), UNTIL)
-    return compared(plays.rows("base"), halfway.seen, UNTIL)
+def second(first: Player) -> Player:
+    stops(first, acts(QUARTERS[0], QUARTERS[1]), QUARTERS[1])
+    return first
+
+
+@pytest.fixture(scope="session")
+def third(second: Player) -> Player:
+    stops(second, acts(QUARTERS[1], QUARTERS[2]), QUARTERS[2])
+    return second
+
+
+@pytest.fixture(scope="session")
+def beside(third: Player) -> list[Row]:
+    stops(third, acts(QUARTERS[2], UNTIL), UNTIL)
+    return compared(plays.rows("base"), third.seen, UNTIL)
 
 
 def held(rows: list[Row]) -> list[Row]:
@@ -40,7 +54,7 @@ def held(rows: list[Row]) -> list[Row]:
 
 
 @pytest.mark.timeout(60)
-def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(halfway: Player, beside: list[Row]) -> None:
+def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(first: Player, second: Player, third: Player, beside: list[Row]) -> None:
     rows = held(beside)
     assert len(rows) == 80 and [r["n"] for r in rows if r["played"] is None] == []
     assert [r["played"] for r in rows] == sorted(r["played"] for r in rows)
@@ -48,14 +62,14 @@ def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(half
 
 
 @pytest.mark.timeout(60)
-def test_no_row_has_moved(halfway: Player, beside: list[Row]) -> None:
+def test_no_row_has_moved(first: Player, second: Player, third: Player, beside: list[Row]) -> None:
     assert {r["n"]: r["off"] for r in held(beside) if r["off"]} == OFF
 
 
 @pytest.mark.timeout(60)
-def test_the_card_that_ends_at_300_is_told_before_the_line_that_opens_with_it(halfway: Player, beside: list[Row]) -> None:
+def test_the_card_that_ends_at_300_is_told_before_the_line_that_opens_with_it(first: Player, second: Player, third: Player, beside: list[Row]) -> None:
     assert beside
-    then = [r["id"] for r in halfway.seen if r["at"] == 300]
+    then = [r["id"] for r in third.seen if r["at"] == 300]
     assert then.index("knap_edge") < then.index("l_knap_2") < then.index("l_retire") < then.index("t_stack") < then.index("l_stack")
 
 
