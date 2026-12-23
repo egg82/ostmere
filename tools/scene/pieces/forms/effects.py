@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw
 
 from draw import kit
 from pieces.forms.drawn import (
-    blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, silhouettes, sky, speckle, wave)
+    blown, cracked, dunes, flame, fog, glow, loop, marks, over, painted, patch, plume, ridges, silhouettes, sky, speckle, trodden,
+    wave)
 from pieces.ops import CLEAR, swap
 from pieces.palette import INKS, RAMPS, Rgb
 from pieces.recipe import States
@@ -186,7 +187,8 @@ def ashed_causeway(_: Sequence[Image.Image]) -> States:
     """Drifts to lay over the causeway's own stones, and the trodden way round one."""
     ash = [RAMPS["ash"][2], RAMPS["ash"][2], RAMPS["ash"][3], RAMPS["ash"][1]]
     drift = over((patch(80, 26, ash, 250, 34), 0, 2), (patch(52, 14, [RAMPS["ash"][3], INKS["white"]], 230, 35), 10, 3), size=(80, 30))
-    return {"drift": drift, "way_round": patch(104, 44, [RAMPS["mud"][3], RAMPS["mud"][2]], 190, 36, 0.8)}
+    way = trodden(136, 38, 4, 36)
+    return {"drift": drift, "way_round": way, "drift_and_way": over((way, 0, 3), (drift, 28, 0), size=(136, 41))}
 
 
 def round_bare_patch(_: Sequence[Image.Image]) -> States:
@@ -217,11 +219,12 @@ def red_line(_: Sequence[Image.Image]) -> States:
 
 
 def ash_dunes(_: Sequence[Image.Image]) -> States:
-    grey, dark = RAMPS["ash"], [(16, 18, 26), (22, 25, 34), (30, 34, 44), (52, 58, 70)]
-    far = [(20, 34, 7), (62, 30, 10), (104, 38, 8), (146, 30, 11)]
-    near = [(18, 30, 15), (56, 34, 20), (92, 26, 14)]
-    return {"horizon": dunes(160, 12, far, grey, 1.1), "horizon_night": dunes(160, 12, far, dark, 1.1), "road": dunes(112, 22, near, grey, 1.4),
-            "road_night": dunes(112, 22, near, dark, 1.4), "low": dunes(96, 8, [(24, 28, 5), (62, 34, 7)], grey, 0.8)}
+    grey, dark = RAMPS["ash"], [(16, 18, 26), (22, 25, 34), (30, 34, 44), (88, 96, 110)]
+    far = [(30, 90, 8), (78, 84, 10), (128, 96, 9), (52, 80, 6), (102, 76, 7), (156, 84, 6)]
+    near = [(48, 70, 13), (86, 80, 18), (62, 64, 8), (98, 40, 5)]
+    low = [(30, 70, 6), (74, 80, 7), (52, 60, 4)]
+    return {"horizon": ridges(160, 12, far, grey, 39), "horizon_night": ridges(160, 12, far, dark, 39), "road": ridges(112, 22, near, grey, 40),
+            "road_night": ridges(112, 22, near, dark, 40), "low": ridges(96, 8, low, grey, 41)}
 
 
 def burning_stick(_: Sequence[Image.Image]) -> States:
