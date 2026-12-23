@@ -110,7 +110,7 @@ def waits(town: Town, card: Card) -> tuple[Wait, ...]:
 def is_open(town: Town, card: Card) -> bool:
     """A job somebody has gone on isn't closed when its `when` stops holding."""
     state = state_of(town.economy, card.id)
-    return goes(card) and not finished(state, card) and not shut(town, card) and (state.trip is not None or town.facts.holds(card.when))
+    return (state.trip is not None or town.facts.holds(card.when)) and goes(card) and not finished(state, card) and not shut(town, card)
 
 
 def all_day(town: Town) -> tuple[CardId, ...]:

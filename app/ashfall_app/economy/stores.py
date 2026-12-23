@@ -73,7 +73,7 @@ class Town:
     def builds(self) -> tuple[Card, ...]:
         """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
         return tuple(c for c in self.plan.builds if between(state := self.economy.cards.get(c.id, CardState()), c)
-                     and not shut(self, c) and (state.trip is not None or self.facts.holds(c.when)))
+                     and (state.trip is not None or self.facts.holds(c.when)) and not shut(self, c))
 
 
 def lesser_heat_now(town: Town) -> bool:

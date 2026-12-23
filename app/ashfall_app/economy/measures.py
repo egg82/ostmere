@@ -2,6 +2,7 @@
 brings a count adds its row to ROWS and takes it off OWED. Where the sheets also set such a state, this count wins."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Atom, Condition, Fact, Op, Value
@@ -39,6 +40,14 @@ class Seen:
     table: Table
     full: frozenset[StoreId]
     workers: tuple[Worker, ...]
+
+    @cached_property
+    def kinds(self) -> Mapping[str, int]:
+        return _kinds(self.town, tuple(self.town.plan.catalogue.questions.values()))
+
+    @cached_property
+    def of_this_act(self) -> Mapping[str, int]:
+        return _kinds(self.town, _of_this_act(self.town))
 
 
 type Turn = tuple[StoreId, int]
@@ -123,18 +132,18 @@ def _of_this_act(town: Town) -> tuple[Question, ...]:
 
 def _mostly(kind: str) -> Callable[[Seen], bool]:
     def asked(seen: Seen) -> bool:
-        kinds = _kinds(seen.town, _of_this_act(seen.town))
+        kinds = seen.of_this_act
         return sum(kinds.values()) >= LEAST_ANSWERS and 2 * kinds[kind] > sum(kinds.values())
     return asked
 
 
 def _mixed(seen: Seen) -> bool:
-    given = sum(_kinds(seen.town, _of_this_act(seen.town)).values())
+    given = sum(seen.of_this_act.values())
     return given >= LEAST_ANSWERS and not any(_mostly(kind)(seen) for kind in ("no", "left"))
 
 
 def _all(kind: str) -> Row:
-    return Row(lambda seen: _kinds(seen.town, tuple(seen.town.plan.catalogue.questions.values()))[kind])
+    return Row(lambda seen: seen.kinds[kind])
 
 
 DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "table_way", Op.IS, "grown")}

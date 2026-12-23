@@ -30,6 +30,9 @@ class Fact(Enum):
     """That a scene was waiting as a stretch that `drops_waiting` opened, by the scene's id. The save keeps it. No sheet writes
     it: `waits:` reads it."""
 
+    __hash__ = object.__hash__
+    """Enum's own is a call in Python for each name that is looked up."""
+
 
 class Op(Enum):
     TRUE = ""
