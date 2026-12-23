@@ -30,7 +30,7 @@ from pieces.ops import trim
 from pieces.recipe import SHAPES, States, states
 
 Row = dict[str, Any]
-Recipe = dict[str, str | list[str]]
+Recipe = dict[str, str | list[str] | dict[str, str]]
 KINDS = ("building", "prop")
 
 
@@ -69,7 +69,7 @@ def cut(part: Row, packs: Path) -> Image.Image:
 
 def borrowed(recipe: Recipe) -> set[str]:
     """The other pieces a recipe takes states from."""
-    layers = [t for v in recipe.values() for t in ([v] if isinstance(v, str) else v)]
+    layers = [t for v in recipe.values() if not isinstance(v, dict) for t in ([v] if isinstance(v, str) else v)]
     starts = [t.split("|")[0].split() for t in layers]
     return {s[0].rpartition(".")[0] for s in starts if s[0] not in SHAPES and "." in s[0]}
 

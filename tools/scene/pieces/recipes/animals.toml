@@ -37,3 +37,58 @@ _grey = "1 | ramp stone"
 standing = "_grey"
 lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
+
+[brass_dog]
+_ribs = ["rect 2 3 ink | row 5 5 | at 1 0", "rect 2 4 ink | row 5 5 | at 0 3", "rect 2 2 ink | row 5 5 | at 1 7"]
+_sit = "wolf_low.sitting | trim"
+_lie = "wolf_low.lying | trim"
+_bone = "1 | ramp bone"
+_brass = "1 | ramp brass"
+walk_1 = ["_bone | sub 0 0 65 66", "_brass | sub 18 30 26 22 | at 18 30", "_ribs | at 20 41"]
+stand = ["_bone | sub 65 0 65 66", "_brass | sub 83 30 26 22 | at 18 30", "_ribs | at 20 41"]
+walk_2 = ["_bone | sub 130 0 65 66", "_brass | sub 148 30 26 22 | at 18 30", "_ribs | at 20 41"]
+sitting = ["_sit | ramp bone", "_sit | ramp brass | sub 18 10 14 14 | at 18 10", "_ribs | sub 0 2 11 7 | slope 4 | at 19 17"]
+lying = ["_lie | ramp bone", "_lie | ramp brass | sub 18 5 26 13 | at 18 5", "_ribs | sub 0 2 23 7 | at 19 11"]
+ribs = "lying | mul 0.68 0.68 0.72"
+
+[hanging_deer]
+_deer = "1 | sub 7 14 30 29 | turn | clear 18 0 12 30"
+deer = ["rect 44 4 wooddark", "rect 44 2 wood", "line 17 3 17 9 cord", "line 21 3 20 9 cord", "rect 2 9 deer1 | at 17 9", "rect 2 9 deer2 | at 20 9", "rect 2 2 outline | each 17,8 20,8", "_deer | at 6 16", "rect 2 10 deer1 | at 20 32", "rect 2 11 deer2 | at 17 33", "rect 2 1 outline | each 20,42 17,44"]
+
+[hens]
+hen_left_1 = "1 | sub 0 36 42 36"
+hen_left_2 = "1 | sub 42 36 42 36"
+hen_left_3 = "1 | sub 84 36 42 36"
+hen_right_1 = "1 | sub 0 72 42 36"
+hen_right_2 = "1 | sub 42 72 42 36"
+hen_right_3 = "1 | sub 84 72 42 36"
+cockerel_left_1 = "2 | sub 0 36 42 36"
+cockerel_left_2 = "2 | sub 42 36 42 36"
+cockerel_left_3 = "2 | sub 84 36 42 36"
+cockerel_right_1 = "2 | sub 0 72 42 36"
+cockerel_right_2 = "2 | sub 42 72 42 36"
+cockerel_right_3 = "2 | sub 84 72 42 36"
+chick_left_1 = "3 | sub 0 36 42 36"
+chick_left_2 = "3 | sub 42 36 42 36"
+chick_left_3 = "3 | sub 84 36 42 36"
+chick_right_1 = "3 | sub 0 72 42 36"
+chick_right_2 = "3 | sub 42 72 42 36"
+chick_right_3 = "3 | sub 84 72 42 36"
+young_left = "1 | sub 42 36 42 36 | trim | size 11 10"
+young_right = "1 | sub 42 72 42 36 | trim | size 11 10"
+box = ["4", "5 | sub 2 2 23 9 | size 13 7 | at 1 0", "4 | sub 0 9 16 7 | at 0 9"]
+box_hen = ["4", "hen_left_1 | trim | at 1 -7", "4 | sub 0 7 16 9 | at 0 7"]
+
+[robed_figure]
+down_step_1 = "1 | sub 0 0 48 48 | swap brown+yellow+red+green greywood"
+down_stand = "1 | sub 48 0 48 48 | swap brown+yellow+red+green greywood"
+down_step_2 = "1 | sub 96 0 48 48 | swap brown+yellow+red+green greywood"
+left_step_1 = "1 | sub 0 48 48 48 | swap brown+yellow+red+green greywood"
+left_stand = "1 | sub 48 48 48 48 | swap brown+yellow+red+green greywood"
+left_step_2 = "1 | sub 96 48 48 48 | swap brown+yellow+red+green greywood"
+right_step_1 = "1 | sub 0 96 48 48 | swap brown+yellow+red+green greywood"
+right_stand = "1 | sub 48 96 48 48 | swap brown+yellow+red+green greywood"
+right_step_2 = "1 | sub 96 96 48 48 | swap brown+yellow+red+green greywood"
+up_step_1 = "1 | sub 0 144 48 48 | swap brown+yellow+red+green greywood"
+up_stand = "1 | sub 48 144 48 48 | swap brown+yellow+red+green greywood"
+up_step_2 = "1 | sub 96 144 48 48 | swap brown+yellow+red+green greywood"

@@ -6,9 +6,9 @@ from collections.abc import Callable, Sequence
 
 from PIL import Image
 
-from pieces.forms import animals, land
+from pieces.forms import animals, land, nests
 from pieces.recipe import States
 
 Form = Callable[[Sequence[Image.Image]], States]
 FORMS: dict[str, Form] = {
-    "deer_and_elk": animals.deer_and_elk, "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall}
+    "deer_and_elk": animals.deer_and_elk, "paper_nests": nests.paper_nests, "second_ridge": land.second_ridge, "short_drying_wall": land.short_drying_wall}

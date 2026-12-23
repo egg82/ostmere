@@ -1,5 +1,5 @@
-"""The colours recipes name: `RAMPS` run dark to light, `INKS` are single pixels' colours. Made things are warm, the
-found world is cool (draw/props.py)."""
+"""The colours recipes name: `RAMPS` run dark to light, `INKS` are single pixels' colours, a ramp's own shades among them
+(`hide0` its darkest). Made things are warm, the found world is cool (draw/props.py)."""
 from __future__ import annotations
 
 Rgb = tuple[int, int, int]
@@ -44,6 +44,11 @@ RAMPS: dict[str, tuple[Rgb, ...]] = {name: _rgb(text) for name, text in {
     "ember": "5a1a10 b0401a ee8a2c ffd873",
     "white": "6d7078 a3a6aa d2d2cd f4f1e6",
     "red": "3b1216 71232a a23a3a c9685a",
+    "bone": "2e2428 706254 9e8e72 ccbe9a f0e6c8",
+    "brass": "2e2428 623e22 966228 ce983e fad678",
+    "chitin": "2c2a30 4a4a52 686970 8a8c90 b2b5b4 d4d6d0",
+    "hot": "601e1c a62c1e de5424 fa9c3e",
+    "ice": "3f5d78 6d92ad a3c4d6 dceef4",
     "blue": "1f2a40 35486b 566f94 88a0b8",
 }.items()}
 
@@ -54,4 +59,4 @@ INKS: dict[str, Rgb] = {name: _rgb(text)[0] for name, text in {
     "wood": "9a6b42", "woodlight": "c79c66", "wooddark": "6c4630", "earth": "41322a", "mud": "2c231c", "stone": "8b8b8c",
     "stonedark": "5f5f64", "water": "557b7c", "hide": "a87c55", "red": "a23a3a", "green": "667d50", "blue": "566f94",
     "ink": "2b2730", "straw": "d6bd7c", "clay": "ab7150", "print": "3a3a40", "linen": "c4b89c", "bone": "e2dac2",
-}.items()}
+}.items()} | {f"{ramp}{i}": shade for ramp, shades in RAMPS.items() for i, shade in enumerate(shades)}

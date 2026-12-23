@@ -61,3 +61,19 @@ blankets = ["1 | ramp hide | at 0 0", "1 | ramp bear | at 44 0", "_ring | at 23 
 [coat_pegs]
 _coat = "1 | sub 4 4 9 16"
 row = ["rect 60 1 wood", "rect 60 1 bark | at 0 1", "_coat | ramp hide | each 3,2 45,2", "_coat | ramp bear | at 17 2", "_coat | ramp tan | at 31 2"]
+
+[socks_on_line]
+_sock = { o = "linen0", a = "linen2", b = "linen3", rows = "oooo. obao. obao. obao. obaoo obbao oooo." }
+_brown = "_sock | ramp hide"
+line = ["line 0 2 30 4 cord", "line 30 4 60 2 cord", "_sock | each 5,2 11,3 38,3 44,3", "_brown | each 22,3 28,4 52,2"]
+
+[blanket_shelter]
+_cloth = "1 | sub 1 5 14 19 | ramp sacking"
+shelter = ["rect 3 24 bark | each 2,0 62,0", "rect 1 24 wood | each 2,0 62,0", "line 3 2 63 2 cord", "line 47 2 38 23 ink", "line 47 2 40 23 ink", "line 47 2 42 23 ink", "line 47 2 44 23 ink", "line 47 2 46 23 ink", "line 47 2 48 23 ink", "line 47 2 50 23 ink", "line 47 2 52 23 ink", "line 47 2 54 23 ink", "line 47 2 39 23 ink", "line 47 2 41 23 ink", "line 47 2 43 23 ink", "line 47 2 45 23 ink", "line 47 2 47 23 ink", "line 47 2 49 23 ink", "line 47 2 51 23 ink", "line 47 2 53 23 ink", "line 47 2 56 23 sacking1", "line 47 2 57 23 sacking2", "_cloth | size 32 22 | lean 9 | at 6 2"]
+
+[shape_under_sacking]
+_half = "1 | sub 0 5 16 20 | turn | ramp sacking | mul 0.88 0.9 0.94"
+shape = ["_half | flip | size 26 15 | at 18 1", "_half | size 24 16 | sub 0 0 21 16", "rect 3 1 sacking1 | each 19,6 22,10 18,12"]
+
+[wrapped_thing]
+thing = "1 | trim | ramp linen"

@@ -1,0 +1,94 @@
+[holes_and_pits]
+walled = "1 | ramp stone"
+_hole = ["rect 24 16 wood0", "rect 22 14 earth2 | at 1 1", "rect 20 12 ink | at 2 2", "rect 20 3 earth0 | at 2 2"]
+_heap = "2 | sub 15 0 12 9 | ramp earth | size 18 12"
+hole = ["_hole", "_heap | at 27 4"]
+trench = ["rect 68 14 wood0", "rect 66 12 earth2 | at 1 1", "rect 64 10 ink | at 2 2", "rect 64 3 earth0 | at 2 2", "_heap | each 4,-10 20,-8 38,-10"]
+_ladder = "3"
+ladder_1 = ["_hole", "_ladder | sub 0 0 15 26 | at 5 -14"]
+ladder_2 = ["_hole", "_ladder | sub 0 0 15 19 | at 5 -7"]
+ladder_3 = ["_hole", "_ladder | sub 0 0 15 13 | at 5 -1"]
+slab = ["rect 26 16 stonedark", "rect 24 13 stone | at 1 1", "rect 24 1 stone3 | at 1 1", "rect 1 1 stonedark | each 6,5 17,8 9,11 20,4"]
+
+[stone_house]
+_stone = "1 | ramp stone"
+_course = "_stone | sub 0 34 46 12 | row 3 32 | sub 0 0 104 12"
+_door = ["_stone | sub 0 0 28 12 | at 0 0", "rect 16 24 ink | at 6 10", "_stone | sub 0 12 6 20 | each 0,10 22,10"]
+stage_1 = "_course"
+stage_2 = ["_course | each 0,-9 0,0", "rect 18 21 ink | at 43 -9"]
+_walls = ["_course | each 0,-27 0,-18 0,-9 0,0", "_door | at 38 -20"]
+stage_3 = "_walls"
+_window = ["rect 14 14 stonedark", "rect 10 10 ink | at 2 2", "rect 1 10 stonedark | at 6 2", "rect 10 1 stonedark | at 2 6"]
+_lit = "_window | swap dark ember"
+whole = ["_walls", "_window | each 14,12 76,12", "steep_roofs._gable | swap brown+red brownstone | at -4 -88"]
+lit = ["whole", "rect 10 10 glow | each 20,102 82,102", "rect 1 10 stonedark | each 24,102 86,102", "rect 10 1 stonedark | each 20,106 82,106"]
+_low = ["_course | sub 0 0 64 12 | each 0,-18 0,-9 0,0", "_door | at 18 -20"]
+_roof = "steep_roofs._gable | swap brown+red brownstone | size 72 62"
+small_dark = ["_low", "_window | sub 0 0 14 14 | at 3 9", "_roof | at -4 -56"]
+small_lit = ["small_dark", "rect 10 10 glow | at 9 67", "rect 1 10 stonedark | at 13 67", "rect 10 1 stonedark | at 9 71"]
+
+[stone_rooms]
+_wall = "2 | sub 0 146 128 26 | ramp stone"
+_floor = "cellar._earth | sub 0 8 32 16 | ramp stone | mul 0.62 0.62 0.66 | grid 4 4 32 16"
+bare = ["rect 128 64 stonedark | at 0 26", "_floor | at 0 26", "_wall"]
+_hearth = "1 | halve | ramp stone"
+hearth = ["bare", "_hearth | at 42 -16"]
+cut_lines = ["bare", "line 14 8 26 20 frost1", "line 30 6 30 21 frost1", "line 36 9 48 18 frost1", "line 48 9 36 18 frost1", "line 56 20 70 7 frost1", "ring 11 11 frost1 | at 78 8", "line 96 8 112 8 frost1", "line 96 13 108 13 frost1", "line 96 18 112 18 frost1"]
+cot = ["rect 2 5 bark | each 3,8 37,8", "rect 42 8 hide2 | at 0 1", "rect 42 1 hide3 | at 0 1", "rect 44 2 wood | each -1,0 -1,8", "rect 44 1 bark | each -1,2 -1,10", "rect 3 10 cord | each 6,0 33,0"]
+
+[stone_and_iron_doors]
+_rock = "2 | trim"
+_set = ["_rock | sub 0 0 8 26 | size 12 34 | at 0 0", "_rock | sub 27 0 8 26 | size 12 34 | at 27 0", "_rock | sub 0 0 35 5 | size 39 7 | at 0 -4", "rect 17 28 ink | at 11 2"]
+stone_shut = ["_set", "1 | at 12 2"]
+stone_carved = ["_set", "1 | at 12 2", "5 | trim | ramp stone | size 12 7 | at 14 13"]
+_iron = "3 | ramp iron"
+iron = ["_set", "_iron | at 12 2"]
+black = ["_set", "3 | ramp blackiron | at 12 2", "rect 5 5 blackiron0 | at 21 19"]
+_gate = "4 | clear 32 22 16 10 | ramp iron"
+gate = ["_gate | sub 0 0 26 24", "_gate | sub 26 0 1 24 | at 25 1", "_gate | sub 27 0 21 24 | at 27 0"]
+_post = "near_snares._stake | size 6 24"
+gate_roped = ["_post | each 0,0 34,0", "line 4 7 20 11 cord", "line 20 11 35 7 cord", "line 4 8 20 12 cord0", "line 20 12 35 8 cord0"]
+
+[cut_stones]
+one = "1 | sub 0 0 16 16 | trim | ramp white"
+fist = "one | size 6 5"
+three = "1 | trim | ramp white"
+_pile = "2 | ramp white"
+_low = "_pile | sub 0 32 48 32"
+heap = ["_low | each 0,0 40,4", "_low | sub 0 0 48 16 | at 18 -13"]
+small_heap = "_low"
+_slab = ["rect 22 16 stonedark", "rect 20 13 stone | at 1 1", "rect 20 1 stone3 | at 1 1"]
+in_floor = ["_slab | grid 3 2 21 15", "one | size 14 10 | at 25 18"]
+carved = ["_slab", "3 | sub 0 0 16 12 | trim | ramp stone | at 4 4"]
+papers = ["4 | each 0,2 13,0 7,8", "ring 34 28 red | at -2 -2"]
+
+[bare_line]
+line = "1 | turn | sub 3 0 40 16 | ramp earth | row 4 40"
+
+[clay_heap]
+heap = ["oval 38 30 mud0 | sub 0 0 38 19", "oval 34 28 mud2 | sub 0 0 34 17 | at 2 1", "oval 20 11 mud3 | at 6 3", "oval 9 6 mud3 | at 24 9", "oval 8 5 mud1 | each 5,12 17,13 27,14", "rect 3 1 brownstone2 | each 11,4 25,9 8,8", "oval 9 6 mud0 | at 37 13", "oval 7 4 mud2 | at 38 14"]
+taken_apart = "2 | clear 8 12 26 19 | clear 11 8 20 5 | ramp clay"
+
+[reading_room]
+_wall = ["1 | sub 0 0 40 29", "1 | sub 98 0 32 29 | at 40 0", "1 | sub 98 0 32 29 | at 72 0", "1 | sub 40 0 14 29 | at 98 0"]
+footing = "_wall | sub 0 21 112 8"
+courses = "_wall | sub 0 12 112 17"
+_post = "steep_roofs._pole | sub 0 38 6 30"
+_posts = "_post | each 0,0 38,0 70,0 106,0"
+posts = ["courses | at 0 13", "_posts"]
+_roof = "2 | sub 0 0 112 79"
+frame = ["_wall | at 0 76", "_roof | drop blue+grey+green"]
+whole = ["_wall | at 0 76", "_roof"]
+
+[towers_and_gatehouse]
+_tower = "1 | drop green | sub 15 136 49 64"
+_shaft = "_tower | sub 0 22 49 40"
+_slit = ["rect 5 11 stone0", "rect 3 9 ink | at 1 1"]
+_slit_lit = ["_slit", "rect 3 9 glow | at 1 1"]
+tower = ["_shaft | each 0,60 0,98", "_tower", "_slit | each 21,32 21,62 21,92"]
+tower_lit = ["tower", "_slit_lit | each 21,32 21,62 21,92"]
+_curtain = "_tower | sub 12 26 24 36"
+_arch = ["oval 24 24 stone0", "rect 24 24 stone0 | at 0 12", "oval 20 20 ink | at 2 2", "rect 20 24 ink | at 2 12"]
+gatehouse = ["_curtain | grid 2 2 24 36 | at 48 24", "steep_roofs._gable | swap brown+red brownstone | size 62 54 | at 41 -18", "_arch | at 60 60", "_slit | each 51,42 88,42", "_shaft | each 0,58 96,58", "_tower | each 0,0 96,0", "_slit | each 22,34 22,64 118,34 118,64"]
+bell_1 = { a = "brass1", b = "brass2", c = "brass0", rows = "..a.. .aba. .aba. .aba. abbba cc.c." }
+bell_2 = "bell_1 | flip"
