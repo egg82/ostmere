@@ -2,18 +2,28 @@
 visit can be told apart from a fault."""
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
+from functools import partial
 
 from sheet_memo import names
 from sheet_model import Record, Run, Sheet, Value
 from sheet_play import Table
 
-STORY_ORDER, HUSHED, OUT = "EN15", "EN12", "EN19"
-RULES = (STORY_ORDER, HUSHED, OUT)
+STORY_ORDER, HUSHED, OUT, LAST_DAY = "EN15", "EN12", "EN19", "EN63"
+RULES = (STORY_ORDER, HUSHED, OUT, LAST_DAY)
 
 
 def last_look(run: Run) -> int:
     """The last day before this one that somebody looked in on."""
     return max((day for day in run.visited if day < int(run.day)), default=0)
+
+
+def by_dawns(run: Run, scene: str) -> int | None:
+    """`sign:` as the game's save of this run has it. The reader counts a day from the time the sign came, and the day after the last look
+    from the sign's date, which after an afternoon's sign is a day further on."""
+    if scene not in run.at:
+        return None
+    days = int(run.day - run.at[scene][0])
+    return min(days, days - (int(run.day) - last_look(run)) + 1)
 
 
 class Ruled(Table):
@@ -34,6 +44,8 @@ class Ruled(Table):
 
     def _visit(self, run: Run, jobs: Mapping[str, str], rules: Sequence[str]) -> tuple[str, ...]:
         self.run, self.jobs, self.rules, self.played, self.page = deepcopy(run), jobs, tuple(rules), list[str](), []
+        if LAST_DAY in self.rules:
+            self.run.since_sign = partial(by_dawns, self.run)
         self.book.ordinary = [b | {"light": "day"} for b in self._ordinary] if STORY_ORDER in rules else self._ordinary
         self.scenes()
         return tuple(self.played)
