@@ -8,6 +8,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.records import Screen
 from ashfall_app.game.known import Seam
+from ashfall_app.game.show.desk import Words
 from ashfall_app.game.show.own import own_words
 from ashfall_app.game.show.whole import shown
 from tests.design.design_sheets import compiled
@@ -32,3 +33,10 @@ def test_a_price_has_the_singular_of_a_word_that_has_a_plural_and_none_for_the_r
     made = replace(made, cards={c.id: c for c in (shed, *rest)}, screens=(*made.screens, wood))
     view = wire_view(shown(begun(made), made, Seam()))
     assert {p.store: (p.name, p.one) for c in view.cards for p in c.price} == {"wood": ("planks", "plank"), "oil": ("the oil", None)}
+
+
+def test_one_meal_of_the_reserve_is_said_in_the_singular() -> None:
+    """Ruling 537."""
+    words = Words(compiled())
+    assert words.one_of["reserve_meals"].startswith("meal in ")
+    assert words.own["item:reserve_meals"] == words.one_of["reserve_meals"].replace("meal", "meals", 1)
