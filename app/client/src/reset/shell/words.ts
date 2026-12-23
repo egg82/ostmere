@@ -11,6 +11,7 @@ export const WORDS = [
   "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
+  "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

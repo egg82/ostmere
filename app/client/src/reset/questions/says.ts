@@ -27,12 +27,11 @@ export function since(at: number, now: number): string {
 /** Everybody who asks, by face and name, and since when. */
 export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View): HTMLElement {
   const node = el("span", "asks");
-  for (const who of q.asks) {
-    const one = el("span", "asker");
-    const drawn = view.people.find((p) => p.person === who.id)?.face ?? null;
-    one.append(face(ctx.art, who.id, drawn, who.name), el("span", "", ctx.word("asked_by", { person: who.name })));
-    node.append(one);
-  }
+  const one = el("span", "asker");
+  for (const who of q.asks) one.append(face(ctx.art, who.id, view.people.find((p) => p.person === who.id)?.face ?? null, who.name));
+  const names = q.asks.map((who) => who.name);
+  one.append(el("span", "", names.length > 1 ? ctx.word("asked_by_many", { people: LIST.format(names) }) : ctx.word("asked_by", { person: names[0]! })));
+  node.append(one);
   const when = el("span", "since", since(q.asked_at, view.at));
   if (q.new) when.prepend(el("b", "", ctx.word("new")), " ");
   node.append(when);

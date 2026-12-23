@@ -58,22 +58,52 @@ one(p, ".all-waiting").click();
 one(p, '[data-question="q1"]').click();
 pick(p, "a1").click(); p.main().click();
 await wait(5);
-assert.equal(one(p, ".moved").textContent, "Changed");
+const MOVED = "Something changed before that went through, so nothing was done. Here's how things stand now.";
+assert.equal(one(p, ".moved").textContent, MOVED);
 assert.equal(p.main().hidden, true, "the old pick can still be confirmed");
 assert.equal(pick(p, "a1").getAttribute("aria-disabled"), "true");
 like(one(p, ".answers").textContent, /You have 2\.9Not enough buttons: 1\.1 more needed/);
 
-// no answer came: the page is as it was, and the same press asks again
+// no answer came: said, the pick stands, nothing is sent again by itself, and one press tries it again
 let down = true;
 p = await page(["questions"], (s) => { const act = s.act; s.act = (r) => (down ? Promise.reject(new Error("offline")) : act(r)); });
 one(p, ".question-row").click();
 pick(p, "a8").click(); p.main().click();
 await wait(5);
+assert.equal(one(p, ".moved").textContent, "The game didn't answer. What you did may not have been saved.");
+assert.equal(p.main().textContent, "Try again");
 assert.equal(pick(p, "a8").getAttribute("aria-pressed"), "true");
 down = false;
+await wait(80);
+assert.equal(p.server.asked.length, 0, "sent again by itself");
 p.main().click();
 await wait(5);
-assert.equal(p.server.asked.length, 1);
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "answer", question: "q3", answer: "a8" }]);
+
+// refused with no written reason
+p = await page(["questions"], (s) => { s.act = () => Promise.resolve({ kind: "refused", why: "busy", blocked: null, cannot_go: [], view: null }); });
+one(p, ".question-row").click();
+pick(p, "a8").click(); p.main().click();
+await wait(5);
+assert.equal(one(p, ".moved").textContent, "That can't be done now.");
+
+// the question has gone: back where it was opened from, and told so until dismissed
+p = await page(["questions", "asked/gone"]);
+one(p, ".all-waiting").click();
+one(p, '[data-question="q1"]').click();
+pick(p, "a1").click(); p.main().click();
+await wait(5);
+assert.deepEqual(rows(p), ["q2", "q3"]);
+assert.equal(one(p, ".given p").textContent, "That question isn't open any more.");
+one(p, ".given .quiet-button").click();
+assert.equal(p.root.querySelector(".given"), null);
+
+// three people ask it: one line for the question
+p = await page(["asked/three"]);
+const names = payload<Wire["Shown"]>("asked/three").view.questions.at(-1)!.asks.map((w) => w.name);
+assert.equal(names.length, 3);
+assert.deepEqual(p.root.querySelectorAll(".asker").map((a) => a.querySelectorAll("span").at(-1)!.textContent), [`${names[0]}, ${names[1]}, and ${names[2]} ask`]);
+assert.equal(p.root.querySelectorAll(".asker .face").length, 3);
 
 // an answer that can't be picked: its written reason, what is short, or not on screen
 const HIDDEN = "Ask the weathercock";

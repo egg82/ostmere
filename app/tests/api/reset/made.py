@@ -24,7 +24,8 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "tab_work", "tab_town", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
              "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
-             "work_empty", "start", "stop", "hours", "many/hours")
+             "work_empty", "start", "stop", "hours", "many/hours",
+             "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many")
 ORLA, BERTRAND, SUNNIVA, PIM = PEOPLE[:4]
 
 
@@ -123,6 +124,19 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
                                  told="She'll notice.") for who in (None, ORLA.id)])
+
+
+def without(q: str) -> View:
+    """The save after `q` closed by itself."""
+    view = questions().view
+    return view.model_copy(update={"questions": [x for x in view.questions if x.question != q]})
+
+
+def three_ask() -> r.Shown:
+    """The newest question is three people's."""
+    view = questions().view
+    newest = view.questions[-1].model_copy(update={"asks": [ORLA, BERTRAND, PIM]})
+    return r.Shown(kind="view", view=view.model_copy(update={"questions": [*view.questions[:-1], newest]}))
 
 
 def answered(q: str, **over: object) -> r.Shown:
@@ -289,6 +303,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "asked/reply": lambda: answered("q1", scene=w.Scene(scene_id="b5", picture=picture("street", Light.DAY, 3), moved=[], lines=[
         line(1, "Red, then. I'll want the big brush.", Voice.PERSON, ORLA)])),
     "asked/moved": lambda: refused(Why.STALE, now=questions(have=2.96).view),
+    "asked/gone": lambda: refused(Why.GONE, now=without("q1")), "asked/three": three_ask,
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)])),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),

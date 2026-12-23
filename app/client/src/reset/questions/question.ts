@@ -2,6 +2,7 @@
 // paid. An answer that can still be changed is the same page. The reply is the scene that comes in the server's answer.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
+import { whyNot } from "../shell/refusal";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
@@ -16,7 +17,7 @@ export function questionScreen(ctx: ScreenContext): Screen {
 class QuestionScreen implements Screen {
   readonly node = el("main", "question-screen");
   private readonly text = el("div", "question-text");
-  /** Says that the save had moved on, and what is on screen is new. */
+  /** Says why the last confirm wasn't done. */
   private readonly moved = el("p", "moved");
   private readonly side = el("div", "question-side");
   private readonly chosen = el("p", "chosen");
@@ -28,6 +29,8 @@ class QuestionScreen implements Screen {
   private answers: Answers | null = null;
   private picked: Answer | null = null;
   private sending = false;
+  /** No answer came to the last confirm: the pick stands, and the button offers to try it again. */
+  private unanswered = false;
 
   constructor(private readonly ctx: ScreenContext) {
     const bar = el("div", "foot-bar");
@@ -35,8 +38,8 @@ class QuestionScreen implements Screen {
     this.moved.setAttribute("role", "status");
     this.chosen.setAttribute("role", "status");
     this.text.tabIndex = -1;
-    bar.append(this.chosen, this.back, this.find, this.confirm);
-    this.node.append(this.moved, this.text, this.side, bar);
+    bar.append(this.moved, this.chosen, this.back, this.find, this.confirm);
+    this.node.append(this.text, this.side, bar);
     this.back.addEventListener("click", () => ctx.asking.close());
     this.find.addEventListener("click", () => this.toAnswers());
     this.confirm.addEventListener("click", () => void this.send());
@@ -61,7 +64,6 @@ class QuestionScreen implements Screen {
     }
     setText(this.back, this.ctx.word("back"));
     setText(this.find, this.ctx.word("answer"));
-    setText(this.confirm, this.ctx.word("confirm"));
     this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view)]), ...asked.paragraphs.map((t) => el("p", "", t)));
     this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
@@ -81,6 +83,9 @@ class QuestionScreen implements Screen {
 
   private pick(a: Answer | null): void {
     if (this.sending) return;
+    if (this.unanswered) setText(this.moved, "");
+    this.unanswered = false;
+    setText(this.confirm, this.ctx.word("confirm"));
     this.picked = a;
     this.answers?.mark(a?.answer ?? null);
     this.chosen.replaceChildren();
@@ -100,19 +105,24 @@ class QuestionScreen implements Screen {
     if (!asked || !picked || this.sending) return;
     tapFeedback();
     this.sending = true;
+    this.unanswered = false;
+    setText(this.moved, "");
     this.confirm.setAttribute("aria-busy", "true");
     let refused;
     try {
       refused = await ctx.actions.act({ kind: "answer", question: asked.question, answer: picked.answer });
       if (refused && !refused.view) await ctx.actions.open();   // refused against this very count: what is on screen is old
     } catch {
-      return;   // no answer came: still here, and the next press asks again
+      this.unanswered = true;
+      setText(this.moved, ctx.word("no_answer"));
+      setText(this.confirm, ctx.word("try_again"));
+      return;
     } finally {
       this.sending = false;
       this.confirm.removeAttribute("aria-busy");
     }
     if (!refused) return ctx.asking.close(picked);
-    setText(this.moved, ctx.word("changed"));
+    setText(this.moved, whyNot(ctx, refused));
     ctx.done();
     this.node.querySelector<HTMLElement>(`[data-answer="${picked.answer}"]`)?.focus({ preventScroll: true });
   }

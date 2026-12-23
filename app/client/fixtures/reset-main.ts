@@ -1,6 +1,6 @@
 // FIXTURE entry, never shipped (node build.mjs --fixtures build-dev): the new game's page on payloads of fixtures/reset, opened as
 // reset.html#open=scene_taps&then=scene_day,close_end. `open` is a file's name; each scene that ends or answer given brings the next of
-// `then`. `part=changeable` stands in for a place's page, with the answers on it that can still be changed.
+// `then`. `drop=1` leaves the first thing asked for unanswered. `part=changeable` stands in for a place's page, with the answers on it that can still be changed.
 import { start } from "../src/reset/index";
 import type { Wire } from "../src/api/reset";
 import { changeableCard } from "../src/reset/questions/changeable";
@@ -18,6 +18,9 @@ const names = [hash.get("open") ?? "quiet", ...(hash.get("then") ?? "").split(",
 addEventListener("hashchange", () => location.reload());
 
 const server = fixtureServer(await Promise.all(names.map((n) => load(n))), await load<Wire["Shown"]>("quiet"));
+let drop = Number(hash.get("drop") ?? 0);
+const act = server.act;
+server.act = (request) => (drop-- > 0 ? Promise.reject(new Error("no answer")) : act(request));
 Object.assign(window, { asked: server.asked });   // for a script that drives the page
 const root = document.getElementById("page");
 if (!root) throw new Error("reset.html has no #page");

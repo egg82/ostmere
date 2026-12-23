@@ -5,7 +5,7 @@
 .question-text { padding: 1rem 0 .25rem; }
 .question-text > p { max-width: 40rem; margin: .75rem 0 0; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); }
 .moved:empty { display: none; }
-.moved { margin: 1rem 0 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
+.moved { flex: 1 0 100%; margin: 0; padding: .4rem .75rem; font-weight: 500; color: var(--ink-hi); border-left: 3px solid var(--ember); background: var(--ask-ground); }
 .asks { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
 .asker { display: flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--ink-hi); }
 .since { font-size: var(--t-meta); color: var(--ink-dim); }
@@ -78,8 +78,7 @@
 
 @media (min-width: 60rem) {
   /* the question on the left stays while its answers scroll */
-  .question-screen:not(.wide) { display: grid; grid-template: "moved moved" "text side" 1fr "bar bar" / 1fr 1fr; column-gap: 2.5rem; max-width: 68rem; }
-  .question-screen:not(.wide) > .moved { grid-area: moved; }
+  .question-screen:not(.wide) { display: grid; grid-template: "text side" 1fr "bar bar" / 1fr 1fr; column-gap: 2.5rem; max-width: 68rem; }
   .question-screen:not(.wide) > .question-text { grid-area: text; position: sticky; top: 0; align-self: start; max-height: calc(100dvh - 5rem); overflow-y: auto; box-sizing: border-box; }
   .question-screen:not(.wide) > .question-side { grid-area: side; }
   .question-screen:not(.wide) > .foot-bar { grid-area: bar; }

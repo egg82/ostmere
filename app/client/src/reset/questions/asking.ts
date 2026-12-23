@@ -12,6 +12,8 @@ export const isChange = (q: Asked): q is Wire["Changeable"] => !("asked_at" in q
 export class Asking {
   /** The answer just given, until the player dismisses it or opens another question. */
   given: Wire["Answer"] | null = null;
+  /** The question the player was on isn't open any more, until they dismiss that or open another. */
+  gone = false;
   private id: string | null = null;
   private list = false;
   private readonly question = new Layer(() => { this.id = null; this.redraw(); });
@@ -26,6 +28,7 @@ export class Asking {
   open(id: string): void {
     this.id = id;
     this.given = null;
+    this.gone = false;
     this.question.set(true);
     this.redraw();
   }
@@ -56,6 +59,7 @@ export class Asking {
     const found = [...view.questions, ...view.changeable].find((q) => q.question === this.id) ?? null;
     if (!found) {
       this.id = null;
+      this.gone = true;
       this.question.set(false);
     }
     return found;

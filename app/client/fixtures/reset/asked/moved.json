@@ -1369,6 +1369,42 @@
    {
     "word": "many/hours",
     "text": "hours of work"
+   },
+   {
+    "word": "need_met",
+    "text": "Can go on now"
+   },
+   {
+    "word": "stage_new",
+    "text": "New stage"
+   },
+   {
+    "word": "moved_on",
+    "text": "Something changed before that went through, so nothing was done. Here's how things stand now."
+   },
+   {
+    "word": "ask_gone",
+    "text": "That question isn't open any more."
+   },
+   {
+    "word": "cant_now",
+    "text": "That can't be done now."
+   },
+   {
+    "word": "no_answer",
+    "text": "The game didn't answer. What you did may not have been saved."
+   },
+   {
+    "word": "try_again",
+    "text": "Try again"
+   },
+   {
+    "word": "goes_on_here",
+    "text": "Work that goes on here: {n}"
+   },
+   {
+    "word": "asked_by_many",
+    "text": "{people} ask"
    }
   ]
  }
