@@ -34,8 +34,9 @@ export function startWay(ctx: ScreenContext, started: (card: string) => void): {
       doing.draw(view);
       const later = held(view, card) && card.opens_at === null;   // else "When ready" stands here
       const could = card.blocked === null && (card.one_tap === "start" || runOnce(view, card) !== null);
+      const next = view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);   // its row says "in Next" in Start's place
       button.setAttribute("aria-disabled", String(later));
-      button.hidden = view.opened === null || open || !(could || later) || card.settings.length > 0 || card.most > 0 || runOf(view, card) !== null || mixOn(card);
+      button.hidden = view.opened === null || open || next || !(could || later) || card.settings.length > 0 || card.most > 0 || runOf(view, card) !== null || mixOn(card);
       show();
     },
   };

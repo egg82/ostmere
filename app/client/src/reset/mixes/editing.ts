@@ -20,7 +20,7 @@ export class Editing {
   /** The mix picked for somebody and not saved yet. */
   readonly picked = new Map<string, string>();
 
-  constructor(public view: View, readonly drafts: Drafts) {}
+  constructor(public view: View, readonly drafts: Drafts, private readonly firstName: string) {}
 
   get day(): Day {
     return this.view.days.find((d) => d.owner === this.owner) ?? this.view.days[0]!;
@@ -69,9 +69,10 @@ export class Editing {
     ];
   }
 
-  /** What a new mix is called until the player names it: its cards in order, and a number where another has that name. */
+  /** What a new mix is called until the player names it: today's name for the first, and after it its cards in order, with a number where another has that name. */
   get given(): string {
     const { view, mix } = this;
+    if (view.mixes.length === 0) return this.firstName;
     const name = kept(this.draft.now).map((p) => nameOf(view, mix, refOf(p))).join(" + ").slice(0, LONGEST_NAME).trim();
     let n = 1;
     const said = (): string => (n === 1 ? name : `${name} ${n}`);

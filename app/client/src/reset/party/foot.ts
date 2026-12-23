@@ -96,7 +96,7 @@ export class Foot {
 /** When they would be back, what they take with them, and that the cold makes it longer. */
 function tripOf(ctx: ScreenContext, party: Party): string {
   const food = itemsNeeded(party.food_units);
-  const takes = [...(party.food_units > 0 ? [`${food} ${ctx.word("many/meals")}`] : []), ...party.fuel.map((f) => `${itemsNeeded(f.units)} ${f.name}`)];
+  const takes = [...(party.food_units > 0 ? [`${food} ${ctx.word(food === "1" ? "meals" : "many/meals")}`] : []), ...party.fuel.map((f) => `${itemsNeeded(f.units)} ${f.name}`)];
   const parts = [...(party.trip > 0 ? [ctx.word("out_until", { t: span(party.trip) })] : []), ...(takes.length > 0 ? [`${ctx.word("answer_cost")} ${takes.join(", ")}`] : [])];
   return [parts.join(" \u00b7 "), ...(party.cold.length > 0 ? [ctx.word("party_cold")] : [])].filter((t) => t !== "").join(". ");
 }
