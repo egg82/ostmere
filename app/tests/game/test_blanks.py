@@ -65,10 +65,11 @@ def reads(text: str, n: str, where: Slot | str = "talk", who: str = "telling", s
     return spoken(start(made), made, line, Seam())
 
 
-def test_a_plain_number_is_in_digits_only_on_what_the_game_says_on_a_card() -> None:
+def test_a_plain_number_is_in_digits_only_where_the_games_voice_says_it_on_a_card_a_goal_or_a_screen() -> None:
     said = [reads("It is {n}.", "14", where, who) for where, who in (
-        ("card:wall", "telling"), ("card:o_way=left", "telling"), ("card:wall", "martin"), (Slot.SCREEN, "telling"), ("talk", "telling"))]
-    assert said == ["It is 14.", "It is 14.", "It is fourteen.", "It is fourteen.", "It is fourteen."]
+        ("card:wall", "telling"), ("card:o_way=left", "telling"), ("card:wall", "martin"), (Slot.SCREEN, "telling"), (Slot.GOAL, "telling"), (Slot.SCREEN, "martin"), (Slot.CHATTER, "telling"),
+        (Slot.JOURNAL, "telling"), (Slot.RETURN, "telling"), ("talk", "telling"))]
+    assert said == ["It is 14.", "It is 14.", "It is fourteen.", "It is 14.", "It is 14.", *["It is fourteen."] * 5]
     assert reads("It is {n}.", "14", "card:wall", style="words") == "It is fourteen."
 
 

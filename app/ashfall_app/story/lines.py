@@ -19,8 +19,9 @@ from ..engine.core.units import QUANTITY_SCALE
 from .reading import Working
 
 CARD, TELLING = "card:", "telling"
-"""What a card's own lines play in, and the game's own voice. A plain number is in digits on a card or a button that voice says, and
-in words everywhere else, notes included (EN74)."""
+"""What a card's own lines play in, and the game's own voice."""
+FIGURED = (Slot.GOAL, Slot.SCREEN)
+"""With cards and their buttons, where a plain number that voice says is in digits. Everywhere else it is in words (EN74)."""
 
 
 def speaks(line: Line, facts: Facts) -> bool:
@@ -74,7 +75,8 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
     def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
         rest = work.numbers(facts)
         return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
-    plain = digits if str(line.where).startswith(CARD) and line.who == TELLING else words
+    shown = line.where in FIGURED or str(line.where).startswith(CARD)
+    plain = digits if shown and line.who == TELLING else words
     answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(_word, work.catalogue))
     return said(answer, blank.style, plain, *around)
 
