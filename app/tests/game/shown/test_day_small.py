@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case, Fact
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.records import Answer
