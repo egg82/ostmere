@@ -26,6 +26,14 @@ beams_6 = ["_short | at 0 14", "_post | sub 0 0 6 48 | lean -16 | at 24 0", "_lo
 beams_7 = ["_short | sub 0 14 6 20 | at 0 28", "_beam | row 2 30 | at 8 41", "_log | at 34 33"]
 beams_8 = ["_log | at 0 0", "_log | flip | at 24 6", "_beam | at 8 14"]
 old_poles = "_beam | row 2 28 | each 2,10 0,15 5,5 9,0"
+pull_1 = ["beams_1", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_2 = ["beams_2", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_3 = ["beams_3", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_4 = ["beams_4", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_5 = ["beams_5", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_6 = ["beams_6", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_7 = ["beams_7", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
+pull_8 = ["beams_8 | at 5 30", "rect 1 1 ink | fade 0.004 | each -31,0 96,49"]
 
 [smoking_rack]
 _poles = "1 | drop blue | clear 18 28 10 26 | swap any wood"

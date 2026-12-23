@@ -10,6 +10,8 @@ ladder_2 = ["_hole", "_ladder | sub 0 0 15 19 | at 5 -7", "rect 1 1 ink | fade 0
 ladder_3 = ["_hole", "_ladder | sub 0 0 15 13 | at 5 -1", "rect 1 1 ink | fade 0.004 | each 0,-14 23,15"]
 slab = ["rect 26 16 stonedark", "rect 24 13 stone | at 1 1", "rect 24 1 stone3 | at 1 1", "rect 1 1 stonedark | each 6,5 17,8 9,11 20,4"]
 boarded = ["rect 30 20 soot", "rect 26 16 ink | at 2 2", "rect 36 6 wood | at -3 7", "rect 36 1 woodlight | at -3 7", "rect 36 1 wooddark | at -3 12", "rect 1 1 ink | each -1,9 30,9"]
+dig_hole = ["hole | at 2 6", "rect 1 1 ink | fade 0.004 | each -16,0 43,21"]
+dig_walled = ["walled", "rect 1 1 ink | fade 0.004 | each -16,0 43,21"]
 
 [stone_house]
 _stone = "1 | ramp stone"

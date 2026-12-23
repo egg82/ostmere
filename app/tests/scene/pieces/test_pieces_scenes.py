@@ -152,8 +152,7 @@ def test_a_piece_from_todays_scene_says_where_it_stands():
     assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
-SLIDES = {"i-3/gap_wall", "i-3/stream_wall", "i-5/ruin_beams", "i-5/hall_up", "i-5/bed_edges", "ii-2/site_elk_stakes",
-          "ii-2/site_patch_stakes", "ii-3/walls_post", "ii-4/hall_frame", "ii-4/post_roofed", "ii-6/dug_hole", "ii-7/wall_up"}
+SLIDES: set[str] = set()
 """The staged records whose drawing still changes size, so slides sideways as it is built. It only shrinks."""
 
 

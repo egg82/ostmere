@@ -17,6 +17,12 @@ half_plank = ["walls", "_gable | swap grey+blue+green greywood | sub 0 0 56 96"]
 low_whole = ["1 | sub 2 78 36 30 | at 0 58", "1 | sub 2 78 20 30 | flip | at 34 58", "1 | sub 2 14 46 64 | size 54 64"]
 under_earth = "clay_heap.heap"
 loft_timber = ["pole_bridge.planks", "roof_props.prop | turn | each 2,-7 6,-3"]
+hall_posts = ["posts", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+hall_frame = ["frame", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+hall_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+hall_half_thatch = ["half_thatch", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+hall_low = ["low_whole | at 28 32", "rect 1 1 ink | fade 0.004 | each 0,0 110,119"]
+thatch_walls = ["walls", "rect 1 1 ink | fade 0.004 | each 0,0 108,119"]
 
 [cellar]
 _earth = "1 | sub 48 40 32 24 | ramp earth"
@@ -60,6 +66,10 @@ holes = "oval 4 3 ink | each 0,8 5,4 11,2 18,1 25,2 31,4 36,8 3,13 9,16 16,17 23
 _side = "wall_1 | each 0,10 0,34"
 stockade_side = "wall_3 | row 2 56"
 stockade_round = ["stockade_side", "_side | each 0,14 133,14", "wall_2 | at 0 72", "wall_2 | at 102 72", "wall_gate.shut | trim | size 55 36 | at 47 72"]
+rising_1 = ["wall_1", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
+rising_2 = ["wall_2", "rect 1 1 ink | fade 0.004 | each 0,2 92,37"]
+staked = ["holes | at 0 9", "rect 1 1 ink | fade 0.004 | each 0,1 39,28"]
+raised_roof = ["roof", "rect 1 1 ink | fade 0.004 | each 0,0 86,73"]
 
 [charcoal_clamp]
 clamp = "1 | sub 0 0 80 44 | size 40 24 | ramp mud"
