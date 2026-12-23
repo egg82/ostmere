@@ -74,6 +74,18 @@ def states_of(rows: Sequence[Screen]) -> States:
         (r.id, side): words(r.fields[side]) for r in rows if r.kind == "scenes" for side in ("day", "night")}
 
 
+def sprite(person: PersonId, record: Screen) -> str:
+    """The piece that one of their records draws them as."""
+    return str(record.fields.get("piece") or person)
+
+
+def face_of(person: PersonId, records: Sequence[Screen], drawn: Collection[str], facts: Facts) -> str | None:
+    """The piece whose face they have now: that of their first record that holds, as a picture has them. Where that one draws
+    nobody and there is no figure by their own name, any that the records give. `drawn` is every piece with a pose row."""
+    now = next((sprite(person, record) for record in records if facts.holds(record.when)), person)
+    return next((piece for piece in (now, *(sprite(person, record) for record in records)) if piece in drawn), None)
+
+
 def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts, spots: Mapping[str, Screen],
            instead: Mapping[str, Cases[str]], states: States, work: str | None) -> Stand | Lost | None:
     """From their first record that holds. `work` is the spot of the card in their hands, None with none. None: that side draws
@@ -99,7 +111,7 @@ def stands(person: PersonId, records: Sequence[Screen], side: str, facts: Facts,
     pose = _read(records, at, side, "pose", facts)
     if pose is None:
         return Lost.NOWHERE
-    piece = str(records[at].fields.get("piece") or person)
+    piece = sprite(person, records[at])
     if (piece, pose[0]) not in states:
         return Lost.NO_ROW
     state = first(states[(piece, pose[0])], facts.holds)

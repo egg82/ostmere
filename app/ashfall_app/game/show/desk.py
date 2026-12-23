@@ -9,7 +9,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING
-from ...design.records import Line, Slot
+from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -51,6 +51,11 @@ class Words:
         """Hours, places and carts: they are no store to the player (525)."""
         self.page = own_words(catalogue)
         self.people = catalogue.named
+        self.looks: dict[str, list[Screen]] = {}
+        for s in catalogue.screens:
+            if s.kind == "people":
+                self.looks.setdefault(s.id, []).append(s)
+        self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
 
