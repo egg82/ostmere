@@ -6,14 +6,16 @@ from ...design.conditions import Fact, Value
 from ...design.effects import PersonTarget
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
+from ...design.saying.sums import NoNumber
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.hands.people import in_town
-from ...economy.loop import reaches
+from ...economy.settling.spans import reaches
 from ...economy.stages import goes, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
+from ...story.lines import word
 from ..page import CardLook
 from ..screen import CardView
 from .picked import comes_off, not_built
@@ -105,11 +107,19 @@ def _usual(d: Desk, party: ByParty | None, state: CardState) -> tuple[PersonId, 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:
     out = list[SettingView]()
     for state, options in values.items():
-        rows = tuple((written(v), words, None) for v in options if (words := d.words.own.get(f"value:{state}={written(v)}")))
+        rows = tuple((written(v), words, None) for v in options if (words := _option(d, state, v)))
         now = d.facts.value((Fact.STATE, state))
         if rows and f"setting:{state}" in d.words.own and not isinstance(now, frozenset):
             out.append(SettingView(state, None, written(now), rows, None))
     return tuple(out)
+
+
+def _option(d: Desk, state: StateId, value: Value) -> str | None:
+    try:
+        said = word(d.catalogue, d.facts, state, value)
+    except NoNumber:
+        return None
+    return said if isinstance(said, str) else written(int(said))
 
 
 def written(value: Value) -> str:

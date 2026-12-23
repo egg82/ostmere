@@ -90,7 +90,8 @@ class Day(Wire):
 
 class Claim(Wire):
     source: Id
-    name: Words
+    name: Words | None
+    """Null: the sheets have no word for it."""
     share: Share
     fails: bool
 

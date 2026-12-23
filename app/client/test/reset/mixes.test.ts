@@ -122,6 +122,17 @@ assert.deepEqual(one(p, ".day-words").children.slice(0, 3).map((n) => n.textCont
 set(p, ".head-pick", "g1", "change");
 assert.equal(one(p, ".day-words").children.length, 1);
 
+// the last to be filled is the first to fail, and a claim the sheets have no word for is only counted
+const words = async (...claims: [string | null, number, boolean][]): Promise<[string, string][]> => {
+  const over = payload<Wire["Shown"]>("largest_mix");
+  over.view.bar = { claims: claims.map(([name, share, fails], i) => ({ source: `r${i}`, name, share, fails })), hands: null };
+  const drawn = await opened(["largest_mix"], (server) => { server.open = () => Promise.resolve(over); });
+  return one(drawn, ".day-words").children.slice(0, -1).map((n) => [n.textContent, n.className]);
+};
+assert.deepEqual(await words(["The gate", 7000, true], ["The well", 5000, true]),
+  [["Already spoken for: 120% of your day", ""], ["20% over. The well, The gate won't get done.", "day-over"]]);
+assert.deepEqual(await words(["The gate", 7000, false], [null, 5000, true]), [["Already spoken for: 120% of your day", "day-over"]]);
+
 // a goal's store shows the cards that make it, and the same tap goes back
 press(all(p, ".effect-goal")[1]!);
 assert.deepEqual(all(p, ".mix-tile").map((t) => t.dataset["part"]), ["card:c05"]);

@@ -1,11 +1,10 @@
-"""Until the ending the story turns the seasons (EN63). A scene that sets `season` turns it, and a `days:` of another scene in its `when`
-is that sign's count. The old season's scenes that it waits for are named in the same `when`."""
+"""Until the ending the story turns the seasons (EN63). A scene that sets `season` turns it, and a `sign:` in its `when` is a sign's
+count. The old season's scenes that it waits for are named in the same `when`."""
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition, Fact, Join, Name, Not, Op, Value
-from ..design.evaluate import holds
+from ..design.conditions import Condition, Fact, Join, Not, Op
 from ..design.ids import BeatId
 from ..design.records import Beat
 from .reading import SEASON, Working
@@ -31,14 +30,6 @@ class _ById:
         return isinstance(other, _ById) and other.catalogue is self.catalogue
 
 
-def can_play(beat: Beat, work: Working) -> bool:
-    """Its `when`. For a scene that turns the season, a sign's days go no further than the last one the player looked in on, so a count
-    that ran out while they were away ends at the light after they are back."""
-    if SEASON not in beat.sets:
-        return work.facts.holds(beat.when)
-    return holds(beat.when, lambda name: _counted(work, name))
-
-
 def looked_in(story: Story, now: Since) -> Story:
     """At a dawn: somebody looked in on the day that has just ended."""
     return replace(story, season=replace(story.season, looked_in=now.dawn - 1))
@@ -58,14 +49,6 @@ def _may_turn(beat: Beat, story: Story) -> bool:
     return beat.id not in story.seen and beat.id not in story.dropped and beat.stretch in story.opened
 
 
-def _counted(work: Working, name: Name) -> Value | frozenset[str]:
-    got, sign = work.facts.value(name), work.story.seen.get(BeatId(name[1]))
-    if name[0] is not Fact.DAYS or sign is None:
-        return got
-    assert isinstance(got, int)
-    return min(got, work.story.season.looked_in + 1 - sign.dawn)
-
-
 def counts(catalogue: Catalogue) -> tuple[tuple[Beat, tuple[Count, ...]], ...]:
     """Every scene that turns the season on a sign's count, with its counts."""
     return _counts(_ById(catalogue))
@@ -81,7 +64,7 @@ def _counts(key: _ById) -> tuple[tuple[Beat, tuple[Count, ...]], ...]:
 def _in(when: Condition) -> tuple[Count, ...]:
     if isinstance(when, Join):
         return tuple(count for part in when.parts for count in _in(part))
-    if isinstance(when, Not) or when.fact is not Fact.DAYS or when.op is not Op.AT_LEAST:
+    if isinstance(when, Not) or when.fact is not Fact.SIGN or when.op is not Op.AT_LEAST:
         return ()
     assert isinstance(when.against, int)
     return (Count(BeatId(when.name), when.against),)

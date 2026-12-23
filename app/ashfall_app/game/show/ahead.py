@@ -46,7 +46,7 @@ def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None) -> Fo
     lands = dict[CardId, int]()
     for done in gone.finished:
         lands.setdefault(done.card, done.at)
-    landings = tuple(Landing(card, lands.get(card), watch.short.get(card)) for card in goals)
+    landings = tuple(Landing(card, lands.get(card, watch.home.get(card)), watch.short.get(card)) for card in goals)
     return Forecast(gone.save.economy.time, landings, watch.rates or {}, watch.fills, watch.empties, {})
 
 
@@ -57,6 +57,8 @@ class _Watch:
         self.rates: dict[StoreId, Fraction] | None = None
         self.fills, self.empties = dict[StoreId, int](), dict[StoreId, int]()
         self.short = dict[CardId, StoreId]()
+        self.home = dict[CardId, int]()
+        """When a card that finishes only at a visit is done but for that (EN51)."""
 
     @staticmethod
     def _at_stage(economy: Economy, card: CardId) -> tuple[int, int]:
@@ -65,6 +67,9 @@ class _Watch:
 
     def see(self, at: Instant) -> None:
         economy = at.town.economy
+        for card in self._stage:
+            if state_of(economy, card).held:
+                self.home.setdefault(card, economy.time)
         if self.rates is None:
             self.rates = {store: rate for store, rate in at.table.rates.items() if rate}
         for store, cap in at.caps.items():

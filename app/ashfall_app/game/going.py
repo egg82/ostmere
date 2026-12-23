@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..economy.state import Finished
-from ..economy.steps import Dawn, Step, Stop
+from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
 from ..story import steps
 from ..story.state import Finish
@@ -42,8 +42,16 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
 
 
 def here(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
-    """All that can begin or finish at this very instant, after something else than time has changed the save."""
-    return go(save, catalogue, save.economy.time, seam).save
+    """All that can begin or finish at this very instant, with somebody looking in: what stops one step short finishes too (EN51)."""
+    save = go(save, catalogue, save.economy.time, seam).save
+    while stopped_short(save):
+        step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), (Watched(),))
+        save = go(kept(replace(save, economy=step.economy), catalogue, step, seam), catalogue, save.economy.time, seam).save
+    return save
+
+
+def stopped_short(save: Save) -> bool:
+    return any(state.held for state in save.economy.cards.values())
 
 
 def kept(save: Save, catalogue: Catalogue, step: Step, seam: Seam) -> Save:

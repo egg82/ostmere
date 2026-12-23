@@ -16,7 +16,7 @@ from ...engine.core.units import RATE_SCALE
 from ..shares import NONE
 from ..state import Economy, Learned, Trip
 from ..stores import Town, acts
-from .pupils import LESSONS, SHARPER, pupil
+from .pupils import pupil, sharper_of
 from .tops import HOUR, NEW, is_second, lift_of, reach
 
 A_LESSON = 12 * HOUR
@@ -54,7 +54,7 @@ def _taught(town: Town, card: Card, trip: Trip | None) -> bool:
 
 def _is_player(town: Town, who: Target) -> bool:
     if isinstance(who, StateTarget):
-        return pupil(who.state, town.facts.value((Fact.STATE, who.state))) == PLAYER
+        return pupil(town.plan.catalogue, who.state, town.facts.value((Fact.STATE, who.state))) == PLAYER
     return who == PersonTarget(PLAYER)
 
 
@@ -90,7 +90,7 @@ def rising(town: Town, each: Mapping[PersonId, Hands]) -> tuple[Hands, Mapping[S
         card = town.plan.catalogue.cards[ident]
         if (skill := skill_of(card, town.facts)) is None or not hands:
             continue
-        if ident not in LESSONS:
+        if not card.lesson:
             out[skill] = out.get(skill, NONE) + hands
         elif _taught(town, card, state.trip if (state := town.economy.cards.get(ident)) else None):
             lessons[ident] = hands
@@ -99,9 +99,8 @@ def rising(town: Town, each: Mapping[PersonId, Hands]) -> tuple[Hands, Mapping[S
 
 def _sharper(town: Town, skill: SkillId) -> Fraction:
     by = Fraction(1)
-    for name in SHARPER.get(skill, ()):
-        effect = town.plan.catalogue.effects.get(name)
-        if effect and isinstance(effect.amount, Fraction) and acts(town, effect):
+    for effect in sharper_of(town.plan.catalogue).get(skill, ()):
+        if isinstance(effect.amount, Fraction) and acts(town, effect):
             by *= effect.amount
     return by
 
@@ -142,7 +141,7 @@ def _worked(rate: Fraction, since: int, to: int) -> int:
 
 
 def turns_at(town: Town, each: Mapping[PersonId, Hands]) -> list[tuple[Fraction, int]]:
-    """What a level or the end of a head start waits for: the pace as loop.reaches reads a rate, and the hand-seconds of work left."""
+    """What a level or the end of a head start waits for: the pace as spans.reaches reads a rate, and the hand-seconds of work left."""
     out: list[tuple[Fraction, int]] = []
     for skill, rate in rising(town, each)[1].items():
         learned = town.economy.skills.get(skill, NEW)
@@ -163,7 +162,7 @@ def came_back(town: Town, card: Card, trip: Trip | None, work: Fraction) -> Econ
     more = int(work * HOUR / (len(trip.people) if trip else 1))
     if skill is None or not mine or not more:
         return town.economy
-    if card.id in LESSONS:
+    if card.lesson:
         return _with(town.economy, {skill: _save(_at(learned, town.economy.time), more)})
     if skill not in town.economy.skills:
         return town.economy

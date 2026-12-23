@@ -131,6 +131,8 @@ class Blank:
     sum: Cases[SumId]
     style: str
     """The sheets' `as`: words, noun, fraction and so on."""
+    zero: str = ""
+    """"none" where no noun follows the blank, so a zero in words is not "no"."""
 
 
 @dataclass(frozen=True)

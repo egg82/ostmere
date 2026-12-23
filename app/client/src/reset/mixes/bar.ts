@@ -42,7 +42,7 @@ export function dayBar(ctx: ScreenContext): { node: HTMLElement; draw(shown: Bar
     mix.style.width = wide(WHOLE);
     end.style.left = wide(WHOLE);
     end.hidden = !day?.over;
-    words.replaceChildren(...(day?.words ?? []).map((w, i) => el("p", day?.over && i === 1 ? "day-over" : "", w)),
+    words.replaceChildren(...(day?.words ?? []).map((w) => el("p", w.over ? "day-over" : "", w.text)),
       el("p", "heard-only", `${ctx.word("idle")} ${percent(lie.idle)}%`));
     words.hidden = false;
   }

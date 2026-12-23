@@ -57,6 +57,8 @@ class StorySource:
             return ident in self.story.dropped
         if fact in (Fact.DAYS, Fact.VISITED):
             return self._since(fact, ident)
+        if fact is Fact.SIGN:
+            return self._sign(BeatId(ident))
         return self._rest.value(name)
 
     def _state(self, name: StateId) -> Value | frozenset[str]:
@@ -72,6 +74,10 @@ class StorySource:
         if then is None:
             return None
         return self._now.dawn - then.dawn if fact is Fact.DAYS else self._now.visited - then.visited
+
+    def _sign(self, scene: BeatId) -> int | None:
+        then = self.story.seen.get(scene)
+        return None if then is None else min(self._now.dawn, self.story.season.looked_in + 1) - then.dawn
 
 
 class _NothingOpen:

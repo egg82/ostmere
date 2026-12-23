@@ -6,10 +6,11 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.effects import Do, On
 from ashfall_app.design.ids import EffectId, PersonId
+from ashfall_app.economy.cardlife.odds import can_hurt
 from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardState, Trip
-from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
+from ashfall_app.economy.steps import Dawn, LightCame, Watched, apply, dawn
 from ashfall_app.economy.went import as_it_went
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, HOUR, OPEN, begun, there
@@ -104,6 +105,10 @@ def test_the_cards_of_first_light_and_of_the_forge(made: Catalogue) -> None:
         assert loop.run(DAY) is None and waits(loop.now().town, card) == (Wait.LIGHT,)
         lit = begun(apply(loop.economy, only, loop.live, (LightCame(),)).economy, only)
         done = lit.run(DAY)
+        if can_hurt(made, card, state_of(lit.economy, card.id).chances):
+            assert done is None and state_of(lit.economy, card.id).held
+            lit = begun(apply(lit.economy, only, lit.live, (Watched(),)).economy, only)
+            done = lit.run(DAY)
         assert done and done.card == name and lit.run(9 * DAY) is None
 
 

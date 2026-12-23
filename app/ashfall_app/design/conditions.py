@@ -21,6 +21,9 @@ class Fact(Enum):
     OPEN = "open"
     DAYS = "days"
     VISITED = "visited"
+    SIGN = "sign"
+    """Days since a season's sign, by the sign's scene, no further than the day after the last one the player looked in on before
+    today (EN63)."""
     SENT = "sent"
     PARTY = "party"
     OPENED = "opened"
@@ -110,8 +113,8 @@ class Facts(Protocol):
     implementation keeps each worked-out answer until a name it read changes; what it keeps is never saved."""
 
     def value(self, name: Name) -> Value | frozenset[str]:
-        """A set only for SENT (who is on that job). DAYS and VISITED are None before the thing first happened, and an
-        ordering against None is false."""
+        """A set only for SENT (who is on that job). DAYS, VISITED and SIGN are None before the thing first happened,
+        and an ordering against None is false."""
         ...
 
     def holds(self, when: Condition) -> bool: ...

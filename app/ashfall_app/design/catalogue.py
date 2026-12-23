@@ -5,9 +5,9 @@ from functools import cached_property
 from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
-from .cards import BillLine, Card, Crew
+from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
-from .effects import Effect
+from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .records import Beat, Line, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
@@ -72,6 +72,34 @@ class Catalogue:
             for state in line.holds:
                 held[state] = (*held.get(state, ()), Case[Value](Atom(Fact.UNPAID, str(line.id), Op.TRUE), True))
         return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values() if s.rule is not None}
+
+    @cached_property
+    def called(self) -> Mapping[str, str]:
+        """What ui-words calls each thing, by id."""
+        return {s.id: str(s.fields["text"]) for s in self.screens if s.kind == "ui-words"}
+
+    @cached_property
+    def named(self) -> Mapping[str, tuple[Screen, ...]]:
+        """The rows that name each person, the latest stretch's first."""
+        order = {s.id: s.order for s in self.stretches}
+        found: dict[str, list[Screen]] = {}
+        for row in sorted((s for s in self.screens if s.kind == "people" and "name" in s.fields), key=lambda s: -order.get(s.stretch, 0)):
+            found.setdefault(row.id, []).append(row)
+        return {who: tuple(rows) for who, rows in found.items()}
+
+    @cached_property
+    def speeds(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self.effects.values() if e.on is On.SPEED)
+
+    @cached_property
+    def hurts(self) -> tuple[Effect, ...]:
+        return tuple(e for e in self.effects.values() if e.hurt)
+
+    @cached_property
+    def left_with(self) -> Mapping[StateId, PersonId]:
+        """Whose a lesson is where the question that names its pupil was left: by the state that is its crew."""
+        return {card.doer.crew.state: card.left for card in self.cards.values()
+                if card.left and isinstance(card.doer, ByCrew) and isinstance(card.doer.crew, StateTarget)}
 
     @cached_property
     def taken_by(self) -> Mapping[CardId, tuple[Condition, ...]]:

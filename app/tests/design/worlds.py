@@ -18,7 +18,7 @@ NOW = 1000
 NOBODY = "nobody"
 type Key = tuple[str, str]
 """A raw name: the part of the run, and the name there."""
-PARTS = {Fact.DONE: "stage", Fact.PARTY: "sent"}
+PARTS = {Fact.DONE: "stage", Fact.PARTY: "sent", Fact.SIGN: "days"}
 
 
 class OfRun:
@@ -104,7 +104,7 @@ def make_run(domain: Domain, rng: random.Random, names: Iterable[Name], limits: 
     drawn: dict[Key, Value] = {}
     for fact, name in sorted(names, key=lambda n: (n[0].value, n[1])):
         if fact is not Fact.WAITS and not (fact is Fact.STATE and name in built.rules):
-            for key in [("days", name), ("visited", name)] if fact in (Fact.DAYS, Fact.VISITED) else [(raw(fact), name)]:
+            for key in [("days", name), ("visited", name)] if fact in (Fact.DAYS, Fact.VISITED, Fact.SIGN) else [(raw(fact), name)]:
                 if key not in drawn:
                     drawn[key] = rng.choice(limits.get(key) or domain.values(key))
     parts: defaultdict[str, dict[str, Value]] = defaultdict(dict)
@@ -117,4 +117,5 @@ def make_run(domain: Domain, rng: random.Random, names: Iterable[Name], limits: 
     base = built.reader
     return Run(states=parts["state"], rules=base.rules, whens=base.whens, full=base.full, stages=stages,
                sent=sent, asked={n: NOW for n, v in parts["open"].items() if v},
-               seen=[n for n, v in parts["seen"].items() if v], at=at, day=NOW, visited=list(range(domain.visits)))
+               seen=[n for n, v in parts["seen"].items() if v], at=at, day=NOW,
+               visited=[*range(domain.visits - 1), NOW - rng.choice((1, 2, 3, 5, 40))])   # the last look is what `sign:` counts by

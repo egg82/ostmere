@@ -106,7 +106,7 @@ def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
                         "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start,
-                        "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e),
+                        "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as,
                         "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
@@ -149,7 +149,7 @@ def card(c: Card) -> Said:
         "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)} for o in c.outcomes],
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
-        "by_itself": s and s.by_itself, "retired_by": s and s.retired_by and when(s.retired_by),
+        "by_itself": s and s.by_itself, "thins": s and dict(s.thins), "retired_by": s and s.retired_by and when(s.retired_by),
         "pool": s and s.pool, "share_to": cases(s.share_to, "card") if s else None,
         "at_once": c.at_once, "at_share": c.at_share, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),

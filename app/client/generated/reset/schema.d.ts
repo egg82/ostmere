@@ -477,7 +477,8 @@ export interface components {
         /** Claim */
         Claim: {
             source: components["schemas"]["Id"];
-            name: components["schemas"]["Words"];
+            /** @description Null: the sheets have no word for it. */
+            name: components["schemas"]["Words"] | null;
             share: components["schemas"]["Share"];
             /** Fails */
             fails: boolean;

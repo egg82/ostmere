@@ -9,7 +9,7 @@ from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
 from . import blanks
 from .calendar import LONG_AWAY, Asks, look_in, since
-from .going import here, kept
+from .going import here, kept, stopped_short
 from .joint import facts_of, settled, taken_in
 from .known import Seam
 from .save import Save
@@ -32,6 +32,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     last = save.calendar.last_seen
     look = look_in(save.calendar, now, asks)
     save = replace(save, calendar=look.calendar)
+    if stopped_short(save):
+        save = here(save, catalogue, seam)
     if not look.began and not save.story.owed:
         return LookedIn(save, False)
     calendar = look.calendar
