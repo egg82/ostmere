@@ -2580,6 +2580,18 @@
     "text": "{mix} can't run, so this rule is passed over."
    },
    {
+    "word": "delete_rule",
+    "text": "Delete rule"
+   },
+   {
+    "word": "heading/rule_when",
+    "text": "When"
+   },
+   {
+    "word": "heading/rule_until",
+    "text": "Until"
+   },
+   {
     "word": "heading/goal",
     "text": "Goal"
    },
