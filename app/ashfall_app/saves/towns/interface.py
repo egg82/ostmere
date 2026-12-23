@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from ...design.catalogue import Catalogue
-from ...economy.steps import Forecast
 from ...engine.core.ids import CardId, LineKey
 from ...game.actions import Action, Refusal
 from ...game.page import Look
 from ...game.save import Save
+from ...game.screen import Forecast
 
 RETRY_AFTER_S = 3
 

@@ -7,6 +7,7 @@ from ..design.conditions import Value
 from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
 from ..economy.state import Mix, Orders
+from ..economy.steps import Forecast as Forecast
 from ..economy.steps import Landing, Odds
 from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
