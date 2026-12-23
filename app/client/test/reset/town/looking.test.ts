@@ -1,11 +1,11 @@
 // A place's picture: dragged about from its focus (SC61), a tap telling who is there (SC60), and a drawing that is missing.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { fixtureArt } from "../../fixtures/reset-art";
-import { Pictured } from "../../src/reset/scene/picture";
-import { under } from "../../src/reset/places/looking";
-import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { fixtureArt } from "../../../fixtures/reset-art";
+import { Pictured } from "../../../src/reset/scene/picture";
+import { under } from "../../../src/reset/places/looking";
+import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, type Page } from "../page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => p.root.querySelector(sel)!;

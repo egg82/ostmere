@@ -1,8 +1,8 @@
 // The town page's people (SC72): grouped by crew, searched by name, pinned first and kept.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { page, payload, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, type Page } from "../page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const names = (p: Page): string[] => all(p, ".townsfolk .person-name").map((n) => n.textContent);
