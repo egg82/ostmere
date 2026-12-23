@@ -46,6 +46,13 @@
 .mix-tools > button { font-size: var(--t-body); text-align: left; }
 .mix-tools.first { order: -1; padding-top: 0; }
 .mix-sharers { color: var(--ink-dim); flex: 1 1 8rem; }
+.mix-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: .5rem .25rem; }
+.mix-ask > :not(button) { grid-column: 1 / -1; }
+.mix-ask[hidden], .mix-ask > [hidden] { display: none; }
+.ask-title { color: var(--ink-hi); font-weight: 700; font-size: var(--t-body); }
+.ask-users { color: var(--ink-dim); }
+.ask-field { display: flex; flex-direction: column; gap: 4px; color: var(--ink-hi); font-weight: 700; }
+.ask-name { min-height: 2.75rem; box-sizing: border-box; padding: 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; font-weight: 400; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .mix-twice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 4px; }
 .twice-title { grid-column: 1 / -1; color: var(--ink-hi); font-weight: 700; }
 .twice-one { font-size: var(--t-body); text-align: left; padding: .4rem .6rem; }

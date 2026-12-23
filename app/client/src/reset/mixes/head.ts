@@ -6,7 +6,7 @@ export interface Choice { id: string; text: string }
 export interface HeadShown { people: Choice[]; owner: string; mixes: Choice[]; mix: string; undo: boolean; save: boolean; saving: boolean }
 export interface HeadHooks { back(): void; person(id: string): void; mix(id: string): void; undo(): void; save(): void }
 
-export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement; draw(shown: HeadShown): void } {
+export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement; save: HTMLElement; draw(shown: HeadShown): void } {
   const node = el("header", "mix-head");
   const button = (className: string, press: () => void): HTMLButtonElement => {
     const b = el("button", className);
@@ -29,7 +29,7 @@ export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement;
     back.setAttribute("aria-label", ctx.word("back"));
     undo.setAttribute("aria-label", ctx.word("undo"));
     person.setAttribute("aria-label", ctx.word("heading/people"));
-    mix.setAttribute("aria-label", ctx.word("change"));
+    mix.setAttribute("aria-label", ctx.word("heading/which_mix"));
     fill(person, shown.people, shown.owner);
     fill(mix, shown.mixes, shown.mix);
     undo.disabled = !shown.undo;
@@ -38,7 +38,7 @@ export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement;
     if (shown.saving) save.setAttribute("aria-busy", "true");
     else save.removeAttribute("aria-busy");
   }
-  return { node, draw };
+  return { node, save, draw };
 }
 
 /** Redrawn only when it differs, since a phone closes an open picker whose choices change. */

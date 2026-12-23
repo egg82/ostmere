@@ -4,7 +4,8 @@ import type { Wire } from "../../api/reset";
 import { items } from "../shell/amounts";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { whyNot } from "../shell/refusal";
+import { noAnswer, whyNot } from "../shell/refusal";
+import { askSheet, type Asking } from "./ask";
 import { dayBar } from "./bar";
 import { shareDock } from "./dock";
 import { stepped, undone, type Draft, type Drafts } from "./drafts";
@@ -41,6 +42,10 @@ export class MixPage implements Screen {
   private owner = "";
   private chosen: Ref | null = null;
   private saving = false;
+  private asking: Asking | null = null;
+  /** What got no answer, to be asked again. */
+  private retry: (() => void) | null = null;
+  private readonly sheet;
   /** What each gave to the card added last, shown while the shares are still as that left them. */
   private gave: { parts: readonly Part[]; by: Map<string, number> } | null = null;
 
@@ -48,11 +53,13 @@ export class MixPage implements Screen {
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
     this.head = mixHead(ctx, {
       back: close, person: (id) => { this.show(id); }, mix: (id) => { this.now?.picked.set(this.owner, id); this.restart(); },
-      undo: () => { this.edit(undone); }, save: () => { void this.save(false); },
+      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
     });
     this.bar = dayBar(ctx);
     this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
-    this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); }, saveNew: () => { void this.save(true); } });
+    this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
+      saveNew: () => { this.ask({ kind: "name" }); }, drop: () => { this.askDelete(); } });
+    this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
     this.effect = effects(ctx, (store) => {
       const on = this.now?.showing;
       this.look(on?.kind === "store" && on.store === store ? { kind: "mix" } : { kind: "store", store });
@@ -63,7 +70,7 @@ export class MixPage implements Screen {
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
     });
     this.said.setAttribute("role", "status");
-    this.body.append(this.notice, this.twice.node, this.grid.node, this.tools.node);
+    this.body.append(this.notice, this.twice.node, this.sheet.node, this.grid.node, this.tools.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.body, this.effect.node, this.said, this.dock.node);
   }
 
@@ -79,19 +86,19 @@ export class MixPage implements Screen {
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
-    if (news) this.ask();
+    if (news) this.foresee();
     this.redraw();
   }
 
-  private ask(): void {
+  private foresee(): void {
     this.forecast.try(this.now?.trying() ?? []);
   }
 
   private edit(how: (d: Draft) => Draft): void {
     if (!this.now) return;
     this.drafts.keep(this.now.mix.mix, how(this.now.draft));
-    this.said.textContent = "";
-    this.ask();
+    this.quiet();
+    this.foresee();
     this.redraw();
   }
 
@@ -106,9 +113,9 @@ export class MixPage implements Screen {
 
   private restart(): void {
     this.chosen = null;
-    this.said.textContent = "";
+    this.quiet();
     if (this.now) this.now.showing = { kind: "mix" };
-    this.ask();
+    this.foresee();
     this.redraw();
   }
 
@@ -120,24 +127,65 @@ export class MixPage implements Screen {
     this.grid.focus();
   }
 
-  private async save(asNew: boolean): Promise<void> {
-    if (this.saving || !this.now) return;
+  /** Forgets what was asked and what came of it. */
+  private quiet(): void {
+    this.said.textContent = "";
+    this.asking = null;
+    this.retry = null;
+  }
+
+  private ask(asking: Asking | null): void {
+    this.quiet();
+    this.asking = asking;
+    this.redraw();
+    if (!asking) this.grid.focus();
+  }
+
+  private askDelete(): void {
+    if (!this.now) return;
+    const { people, mixes, ruled } = this.now.users;
+    this.ask({ kind: "delete", mix: this.now.mix.mix, ruled, users: [...people, ...mixes] });
+  }
+
+  private async save(): Promise<void> {
+    if (!this.now) return;
     const from = this.now.mix.mix, { owner } = this;
-    const doing: Action[] = asNew ? this.now.tryingAsNew() : this.now.trying();
+    await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
+  }
+
+  private async saveAs(name: string): Promise<void> {
+    if (!this.now) return;
+    const from = this.now.mix.mix, { owner } = this;
+    await this.send(this.now.tryingAsNew(name), from, () => { this.now?.picked.delete(owner); this.asking = null; }, () => this.saveAs(name));
+  }
+
+  private async drop(mix: string): Promise<void> {
+    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; }, () => this.drop(mix));
+  }
+
+  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
+  private async send(doing: Action[], from: string, done: () => void, again: () => Promise<void>): Promise<void> {
+    if (this.saving) return;
     this.saving = true;
+    this.retry = null;
+    this.said.textContent = "";
     this.redraw();
     try {
       for (const action of doing) {
         const got = await this.ctx.actions.act(action);
-        if (got) { this.said.textContent = whyNot(this.ctx, got); return; }
-        if (action.kind === "save_mix") this.drafts.drop(from);
+        if (got) {
+          if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
+          this.said.textContent = whyNot(this.ctx, got);
+          return;
+        }
+        if (action.kind === "save_mix" || action.kind === "delete_mix") this.drafts.drop(from);
       }
-      this.now.picked.delete(owner);
+      done();
     } catch {
-      this.said.textContent = this.ctx.word("draft");
+      this.retry = () => { void again(); };
     } finally {
       this.saving = false;
-      this.ask();
+      this.foresee();
       this.redraw();
     }
   }
@@ -155,7 +203,7 @@ export class MixPage implements Screen {
     this.title.textContent = mine ? ctx.word("your_day") : ctx.word("day_of", { person: day.name });
     this.head.draw({
       people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mixes: this.mixes(now), mix: mix.mix, saving: this.saving,
-      undo: draft.steps.length > 0, save: now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
+      undo: draft.steps.length > 0, save: this.retry !== null || now.trying().length > 0 && kept(draft.now).length > 0 && !elsewhere,
     });
     this.bar.draw({ view, bar: mine ? after?.bar ?? view.bar : null, parts: draft.now, chosen: key });
     this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : "";
@@ -171,8 +219,12 @@ export class MixPage implements Screen {
     const limit = now.showing.kind === "store" ? now.showing.store : null;
     this.effect.draw({ view, after, waiting: this.forecast.waiting, full: full.filter((f) => f !== null), limit });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
-    this.said.hidden = this.said.textContent === "";
-    this.dock.draw(on ? { name: nameOf(view, mix, on), share: shareOf(draft.now, on), idle: idleOf(draft.now) } : null);
+    const asked = this.asking, unanswered = this.retry !== null;
+    this.sheet.draw(asked, mix.name, unanswered, asked ? this.said.textContent : "");
+    this.grid.node.hidden = this.tools.node.hidden = asked !== null;
+    if (unanswered && !asked) noAnswer(ctx, this.said, this.head.save);
+    this.said.hidden = asked !== null || this.said.textContent === "";
+    this.dock.draw(on && !asked ? { name: nameOf(view, mix, on), share: shareOf(draft.now, on), idle: idleOf(draft.now) } : null);
   }
 
   private wasted({ waste }: Shown): string | null {

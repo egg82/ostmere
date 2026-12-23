@@ -8,3 +8,14 @@
 {"id": "stage_new", "kind": "state", "text": "New stage"}
 {"id": "goes_on_here", "kind": "state", "text": "Work that goes on here: {n}"}
 {"id": "asked_by_many", "kind": "state", "text": "{people} ask"}
+{"id": "mix_moved", "kind": "state", "text": "This mix was changed somewhere else while you were editing it.", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "keep_mine", "kind": "button", "text": "Keep mine", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "use_saved", "kind": "button", "text": "Use the saved one", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "mix_users", "kind": "state", "text": "Also used by {people}", "where": "mix editor", "serves": "SC41", "from": "new"}
+{"id": "an_hour", "kind": "heading", "text": "an hour", "where": "mix editor, over a column of rates", "serves": "SC39", "from": "new"}
+{"id": "which_mix", "kind": "heading", "text": "Mix", "where": "mix editor, beside the list of mixes", "serves": "SC37", "from": "new"}
+{"id": "name_mix", "kind": "heading", "text": "Name this mix", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "delete_mix_sure", "kind": "state", "text": "Delete {mix}? You can't get it back.", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "delete_mix_ruled", "kind": "state", "text": "A rule runs {mix}. If you delete the mix, the rule goes too.", "where": "mix editor", "serves": "SC39 SC75", "from": "new"}
+{"id": "delete_yes", "kind": "button", "text": "Delete", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
+{"id": "delete_no", "kind": "button", "text": "Keep it", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}

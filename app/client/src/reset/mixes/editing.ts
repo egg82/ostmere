@@ -41,19 +41,28 @@ export class Editing {
     return retired !== null && (shareOf(now, { kind: "card", id: retired.id }) > 0 || now.some((p) => p.kind === "mix" && p.share > 0));
   }
 
+  /** Who else has the mix the player runs, or has a rule for it, and the mixes that hold it. */
+  get users(): { people: string[]; mixes: string[]; ruled: boolean } {
+    const { view, mix, day } = this;
+    const ruled = (d: Day): boolean => d.rules.some((r) => r.mix === mix.mix);
+    const people = view.days.filter((d) => d.owner !== day.owner && (d.active === mix.mix || d.running === mix.mix || ruled(d))).map((d) => d.name);
+    const mixes = view.mixes.filter((m) => m.parts.some((p) => p.kind === "mix" && p.mix === mix.mix)).map((m) => m.name);
+    return { people, mixes, ruled: view.days.some(ruled) };
+  }
+
   /** What saving would send, and what the forecast is asked about. */
   trying(): Action[] {
     const { mix, draft, day } = this;
-    if (this.stopped) return [];
+    if (this.stopped || mix.mix === "") return [];
     return [
-      ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, parts: kept(draft.now) } as const] : []),
+      ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
       ...(mix.mix !== "" && mix.mix !== day.active ? [{ kind: "run_mix", owner: day.owner, mix: mix.mix } as const] : []),
     ];
   }
 
-  tryingAsNew(): Action[] {
+  tryingAsNew(name: string): Action[] {
     const mix = freeId(this.view);
-    return [{ kind: "save_mix", mix, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
+    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
   }
 
   tiles(): Shown[] {

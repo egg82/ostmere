@@ -3255,16 +3255,60 @@
     "text": "People"
    },
    {
-    "word": "change",
-    "text": "Change"
-   },
-   {
     "word": "more",
     "text": "Show more"
    },
    {
     "word": "less",
     "text": "Show less"
+   },
+   {
+    "word": "mix_moved",
+    "text": "This mix was changed somewhere else while you were editing it."
+   },
+   {
+    "word": "keep_mine",
+    "text": "Keep mine"
+   },
+   {
+    "word": "use_saved",
+    "text": "Use the saved one"
+   },
+   {
+    "word": "mix_users",
+    "text": "Also used by {people}"
+   },
+   {
+    "word": "heading/an_hour",
+    "text": "an hour"
+   },
+   {
+    "word": "heading/which_mix",
+    "text": "Mix"
+   },
+   {
+    "word": "heading/name_mix",
+    "text": "Name this mix"
+   },
+   {
+    "word": "delete_mix",
+    "text": "Delete mix"
+   },
+   {
+    "word": "delete_mix_sure",
+    "text": "Delete {mix}? You can't get it back."
+   },
+   {
+    "word": "delete_mix_ruled",
+    "text": "A rule runs {mix}. If you delete the mix, the rule goes too."
+   },
+   {
+    "word": "delete_yes",
+    "text": "Delete"
+   },
+   {
+    "word": "delete_no",
+    "text": "Keep it"
    }
   ]
  }

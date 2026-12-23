@@ -17,9 +17,9 @@ export function conflict(ctx: ScreenContext, on: { take(): void; keep(): void })
     draw: (both) => {
       node.hidden = both === null;
       if (!both) return;
-      title.textContent = ctx.word("changed");
-      saved.draw(ctx.word("now"), both.saved);
-      mine.draw(ctx.word("draft"), both.mine);
+      title.textContent = ctx.word("mix_moved");
+      saved.draw(ctx.word("use_saved"), both.saved);
+      mine.draw(ctx.word("keep_mine"), both.mine);
     },
   };
 }

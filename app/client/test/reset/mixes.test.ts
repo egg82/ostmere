@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/drafts";
+import { Editing } from "../../src/reset/mixes/editing";
 import { alike, holds, idleOf, joined, kept, nudged, typed, withShare, type Part } from "../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../fake-dom";
 import { page, payload, wait, type Page } from "./page";
@@ -75,7 +76,7 @@ press(one(p, ".to-day"));
 assert.equal(shares(p)[2], "7.3%");
 press(button(p, "Save"));
 await wait(20);
-assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "save_mix", mix: "m1", parts: [c("c00", 4700), c("c01", 2300), c("c04", 725)] }]);
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "save_mix", mix: "m1", name: null, parts: [c("c00", 4700), c("c01", 2300), c("c04", 725)] }]);
 assert.equal(held(button(p, "Save"), "disabled"), true);
 
 // a mix with a card that is gone: named, greyed, and right again once the card is out
@@ -94,6 +95,7 @@ p.server.act = () => Promise.resolve({ kind: "refused", why: "stale", blocked: n
 press(button(p, "Save"));
 await wait(20);
 assert.equal(one(p, ".mix-twice").hidden, false);
+assert.equal(one(p, ".mix-page > .refused").textContent, "Something changed before that went through, so nothing was done. Here's how things stand now.");
 assert.deepEqual([shares(p)[0], held(button(p, "Save"), "disabled")], ["49%", true]);
 press(all(p, ".twice-one")[0]!);
 assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
@@ -145,3 +147,50 @@ assert.equal(all(p, ".mix-tile").length, before.length + 1);
 assert.ok(all(p, ".tile-gave").length > 0 && all(p, ".tile-gave")[0]!.textContent.startsWith("\u2212"));
 press(button(p, "\u21b6"));
 assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
+
+// a new mix is named before it is saved
+const submit = (p: Page): void => { one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit")); };
+p = await opened(SMALL);
+press(button(p, "Save as new"));
+assert.equal(held(one(p, ".mix-ask > .main-button"), "disabled"), true);
+submit(p);
+set(p, ".ask-name", " Fridays ", "input");
+assert.equal(p.server.asked.length, 0);
+submit(p);
+await wait(20);
+assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", "Fridays"], ["run_mix", null]]);
+assert.equal(one(p, ".mix-ask").hidden, true);
+
+// deleting asks first and says who else has the mix; a rule that runs it goes with it
+p = await opened(SMALL);
+press(button(p, "Delete mix"));
+assert.deepEqual([one(p, ".ask-title").textContent, one(p, ".ask-users").hidden], ["Delete Weekdays? You can't get it back.", true]);
+press(button(p, "Keep it"));
+assert.equal(one(p, ".mix-ask").hidden, true);
+Object.assign(all(p, ".head-pick")[1]!, { value: "m2" });
+all(p, ".head-pick")[1]!.dispatchEvent(new FakeEvent("change"));
+press(button(p, "Delete mix"));
+assert.equal(one(p, ".ask-users").textContent, "Also used by Bertrand Attercliffe");
+assert.equal(p.server.asked.length, 0);
+submit(p);
+await wait(20);
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
+assert.equal(all(p, "option").filter((o) => held(o, "value") === "m2").length, 0);
+const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
+ruledView.days[1]!.rules = [{ when: { kind: "store", store: "s04", at_least: 1 } as never, unless: [], mix: "m1" }];
+assert.deepEqual(new Editing(ruledView, new Drafts(null)).users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
+
+// no answer: the line says so and the button asks again
+p = await opened(SMALL);
+press(all(p, ".dock-nudge")[0]!);
+const answered = p.server.act;
+p.server.act = () => Promise.reject(new Error("no network"));
+press(button(p, "Save"));
+await wait(20);
+assert.equal(one(p, ".mix-page > .refused").textContent, "The game didn't answer. What you did may not have been saved.");
+assert.equal(shares(p)[0], "49%");
+p.server.act = answered;
+press(button(p, "Try again"));
+await wait(20);
+assert.equal(p.server.asked[0]!.action.kind, "save_mix");
+assert.equal(one(p, ".mix-page > .refused").hidden, true);

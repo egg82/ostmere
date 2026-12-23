@@ -1,6 +1,6 @@
 // Starting and stopping a card that nobody has to be picked for, and why it wasn't done, at the card.
 import { el, setText } from "../../ui/dom";
-import { whyNot } from "../shell/refusal";
+import { noAnswer, whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Part } from "./parts";
 
@@ -30,7 +30,7 @@ export function tapPart(ctx: ScreenContext): Part {
       if (got) { refused.textContent = whyNot(ctx, got); node.hidden = false; }
     } catch {
       unanswered = view;
-      refused.textContent = ctx.word("no_answer");
+      noAnswer(ctx, refused, button);
     } finally {
       button.removeAttribute("aria-busy");
       label();

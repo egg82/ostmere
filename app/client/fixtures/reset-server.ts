@@ -64,8 +64,15 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
 /** The view with a mix saved or chosen, as the real server would answer. The numbers stay as they are. */
 function mixed(view: Wire["View"], action: Action): Wire["View"] {
   if (action.kind === "run_mix") return { ...view, days: view.days.map((d) => (d.owner === action.owner ? { ...d, active: action.mix, running: action.mix } : d)) };
+  if (action.kind === "delete_mix") {
+    const gone = (id: string | null): string | null => (id === action.mix ? null : id);
+    return {
+      ...view, mixes: view.mixes.filter((m) => m.mix !== action.mix),
+      days: view.days.map((d) => ({ ...d, active: gone(d.active), running: gone(d.running), rules: d.rules.filter((r) => r.mix !== action.mix) })),
+    };
+  }
   if (action.kind !== "save_mix") return view;
   const old = view.mixes.find((m) => m.mix === action.mix);
-  const saved = { mix: action.mix, name: old?.name ?? action.mix, parts: action.parts, retired: null };
+  const saved = { mix: action.mix, name: action.name ?? old?.name ?? action.mix, parts: action.parts, retired: null };
   return { ...view, mixes: old ? view.mixes.map((m) => (m === old ? saved : m)) : [...view.mixes, saved] };
 }

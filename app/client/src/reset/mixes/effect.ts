@@ -46,7 +46,7 @@ export function effects(ctx: ScreenContext, toStore: (store: string) => void): {
     full.replaceChildren(...shown.full.map((f) => el("p", "", f)));
     const stores = storeLines(ctx, view, after);
     head.replaceChildren(el("span", "", ctx.word("heading/stores")), " ",
-      el("span", "", ctx.word("per_hour", { n: "" }).trim()));
+      el("span", "", ctx.word("heading/an_hour")));
     head.hidden = stores.length === 0;
     list.replaceChildren(...stores.slice(0, all ? stores.length : MOST_STORES).map((s) => storeRow(ctx, s)));
     more.hidden = stores.length <= MOST_STORES;

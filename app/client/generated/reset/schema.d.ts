@@ -317,7 +317,10 @@ export interface components {
             /** @description Null until the game shows it. */
             hands: components["schemas"]["Hands"] | null;
         };
-        /** DeleteMix */
+        /**
+         * DeleteMix
+         * @description Every rule that runs the mix is removed by the server in the same action.
+         */
         DeleteMix: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -911,6 +914,8 @@ export interface components {
              */
             kind: "save_mix";
             mix: components["schemas"]["Id"];
+            /** @description What the player called it. Null: it keeps the name it has. */
+            name: components["schemas"]["Words"] | null;
             /** Parts */
             parts: components["schemas"]["Part"][];
         };
