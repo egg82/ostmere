@@ -26,6 +26,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
              "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed",
              "delete_rule", "heading/rule_when", "heading/rule_until",
+             "new_rule", "rules_how", "rules_full", "heading/rule_run",
              "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "wood_out", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",
              "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
