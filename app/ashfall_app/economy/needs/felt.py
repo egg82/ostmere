@@ -17,7 +17,7 @@ def filling(needs: tuple[Need, ...], facts: KeptFacts, running: Set[Source], pau
         fill = need.fill
         if fill and fill.card is not None:
             out.append(Use(fill.card, makes=((need.store, _amount(fill, facts)),), worked=True))
-        elif fill and fill.rate in running and str(fill.rate) not in waits:
+        elif fill and fill.rate is not None and fill.rate in running and str(fill.rate) not in waits:
             out.append(Use(fill.rate, makes=((need.store, _amount(fill, facts)),)))
     return tuple(out)
 

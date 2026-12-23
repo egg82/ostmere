@@ -6,7 +6,7 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Fact
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.needs import Need, NeedFill, NeedSlows
@@ -89,3 +89,14 @@ def test_a_need_ends_at_its_other_level() -> None:
     assert counted(loop, "cold") is True
     through(loop, 4)
     assert counted(loop, "cold") is False
+
+
+@pytest.mark.parametrize(("lit", "pace", "gains"), [(False, 1, 2400), (True, Fraction(4, 5), 3600)])
+def test_what_waits_for_a_card_that_is_done(lit: bool, pace: Fraction, gains: int) -> None:
+    """The cold slows nobody before the fire is struck, and rest gives more once there is a stool."""
+    done = Atom(Fact.STATE, "lit")
+    needs = (Need(StoreId("warmth"), None, NeedSlows(COLD, done, Fraction(4, 5))),
+             Need(StoreId("energy"), NeedFill(None, REST, Fraction(2400), (Case(done, Fraction(3, 2)),))))
+    loop = begun(holding(warmth=0, wood=0, fullness=10, energy=5), opening(needs), {**OPEN, (Fact.STATE, "lit"): lit}, hands={"rest": 1})
+    assert fit(town_of(loop), PLAYER) == pace
+    assert there(through(loop, 4).economy, "energy") == 5 + Fraction(4 * (gains - 54), 3600)

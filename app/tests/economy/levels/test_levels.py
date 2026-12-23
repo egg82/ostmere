@@ -15,7 +15,7 @@ from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy
 from tests.economy.cardlife.test_card_rules import A, JOB, PARTY, job
 from tests.economy.skills.test_skills import CARVE, lift, town
-from tests.economy.small import HOUR, Number, Played, begun, counted, line, rate, small, went
+from tests.economy.small import HOUR, Number, Played, begun, counted, line, rate, small
 from tests.economy.towns import holding
 
 COLD = Level(Measures.STORE, "heat", True, Fraction(3), Fraction(5))
