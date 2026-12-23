@@ -45,7 +45,7 @@ def asked() -> Asked:
     for row in table("scenes.jsonl"):
         for side in (row["day"], row["night"]):
             states = [side] if isinstance(side, str) else [case["state"] for case in side or ()]
-            out |= {(str(piece_of[row["record"]]), state) for state in states if state}
+            out |= {(str(row.get("piece") or piece_of[row["record"]]), state) for state in states if state}
     return out
 
 

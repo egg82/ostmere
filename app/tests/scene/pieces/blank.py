@@ -9,7 +9,7 @@ from PIL import Image
 
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from pieces import build, figures, recipe, things   # tools/scene, on the path from the line above
+from pieces import build, figures, recipe, things, today   # tools/scene, on the path from the line above
 
 
 def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str, set[str]]:
@@ -32,6 +32,7 @@ def drawings(monkeypatch: pytest.MonkeyPatch, wanted: Iterable[str]) -> dict[str
     monkeypatch.setattr(build, "cut", cut)
     for name in ("layer", "stack", "drawing"):
         monkeypatch.setattr(recipe, name, painted)
+    monkeypatch.setattr(today, "scene", painted)
     monkeypatch.setattr(figures, "thing", thing)
     monkeypatch.setattr(figures, "worn", worn)
     book, table = build.recipes(), {r["id"]: r for r in build.rows()}

@@ -1,0 +1,51 @@
+"""A piece's states as today's scene code draws them: the functions are called, never copied.
+
+    { today = "day_three.daythree_fire.hearth 1 @0 | day_three.daythree_fire.pot" }
+
+Layers from the back to the front, each a function under tools/scene and its words: a whole number, `walls` for the ruin's
+outline, or `@n` for the n-th picture of the several that it returns. They draw on the whole scene at its own scale, so a
+piece's states are cut out by one box and stay in register; the middle of that box's bottom edge is the piece's foot."""
+from __future__ import annotations
+
+import importlib
+from collections.abc import Mapping
+from typing import Any
+
+from PIL import Image
+
+
+def layer(text: str) -> Image.Image:
+    path, *words = text.split()
+    module, _, name = path.rpartition(".")
+    picked = [int(w[1:]) for w in words if w.startswith("@")]
+    made: Any = getattr(importlib.import_module(module), name)(*[word(w) for w in words if not w.startswith("@")])
+    return made[picked[0]] if picked else made
+
+
+def word(text: str) -> int | Image.Image:
+    if text != "walls":
+        return int(text)
+    from draw import parts
+    return parts.ruin().getchannel("A")
+
+
+def scene(text: str) -> Image.Image:
+    """The state on the whole scene."""
+    first, *rest = [layer(t) for t in text.split("|")]
+    out = first.copy()
+    for img in rest:
+        out.alpha_composite(img)
+    return out
+
+
+def box(made: Mapping[str, Image.Image]) -> tuple[int, int, int, int]:
+    """What holds every state."""
+    boxes = [b for i in made.values() if (b := i.getchannel("A").getbbox())]
+    if len(boxes) != len(made) or not boxes:
+        raise ValueError(f"today's code drew nothing for one of {sorted(made)}")
+    return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
+
+
+def foot(made: Mapping[str, Image.Image]) -> list[int]:
+    left, _, right, bottom = box(made)
+    return [(left + right) // 2, bottom]

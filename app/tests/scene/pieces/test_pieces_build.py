@@ -1,5 +1,6 @@
 """tools/scene/pieces: the builder on made-up images of a few pixels, and every building and prop row accounted for.
 No bought art is needed or read."""
+import importlib
 import json
 import sys
 from pathlib import Path
@@ -9,7 +10,8 @@ from PIL import Image
 
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
-from pieces import build   # tools/scene, on the path from the line above
+from day_three import daythree_made   # tools/scene, on the path from the line above
+from pieces import build, today
 from pieces.forms import FORMS
 from pieces.dress import OPS
 from pieces.palette import INKS
@@ -71,13 +73,21 @@ def test_a_drawing_is_its_letters_and_must_be_square_cornered():
         drawing({"rows": "a ab", "a": "black", "b": "white"})
 
 
+def there(path: str) -> bool:
+    module, _, name = path.rpartition(".")
+    return callable(getattr(importlib.import_module(module), name, None))
+
+
 def recipe_problems(piece: str, recipe: build.Recipe, n_parts: int, drawn: bool, book: dict[str, build.Recipe]) -> list[str]:
     """What is wrong in a recipe that can be told without the art: what a layer starts from, and its operations' words."""
     out: list[str] = []
     seen: set[str] = set()
     for name, layers in recipe.items():
         if isinstance(layers, dict):
-            drawing(layers)
+            if "today" in layers:
+                out += [f"{piece}/{name}: today's code has no {t.split()[0]}" for t in layers["today"].split("|") if not there(t.split()[0])]
+            else:
+                drawing(layers)
             seen.add(name)
             continue
         for text in [layers] if isinstance(layers, str) else layers:
@@ -117,6 +127,8 @@ def test_every_recipe_can_be_followed():
 
 def test_planted_faults_in_a_recipe_are_caught():
     assert recipe_problems("p", {"s": ["1", "3 | flip"]}, 2, False, {}) == ["p/s: no part 3"]
+    assert recipe_problems("p", {"s": {"today": "draw.parts.stool | draw.parts.nosuch 1"}}, 0, False, {}) == [
+        "p/s: today's code has no draw.parts.nosuch"]
     assert recipe_problems("p", {"s": "t", "t": "q.r"}, 0, False, {}) == ["p/s: t is not an earlier state", "p/t: no state q.r"]
     with pytest.raises(TypeError):
         recipe_problems("p", {"s": "1 | size 4"}, 1, False, {})
@@ -139,3 +151,16 @@ def test_the_manifest_lists_what_was_built(packs: Path, tmp_path: Path, monkeypa
     assert build.main() == 0
     manifest = json.loads((tmp_path / "out/manifest.json").read_text())
     assert list(manifest) == ["a"] and manifest["a"]["states"]["whole"]["size"] == [4, 4]
+
+
+def test_what_todays_code_draws_is_called_and_stands_on_one_foot_in_every_state():
+    made = {f"stage_{n}": today.scene(f"day_three.daythree_made.larder_floor {n}") for n in (1, 2, 3)}
+    assert made["stage_3"].tobytes() == daythree_made.larder_floor(3).tobytes()
+    left, top, right, bottom = today.box(made)
+    assert today.foot(made) == [(left + right) // 2, bottom]
+    for img in made.values():
+        back = Image.new("RGBA", img.size)
+        back.paste(img.crop((left, top, right, bottom)), (left, top))
+        assert back.tobytes() == img.tobytes()
+    with pytest.raises(ValueError, match="drew nothing"):
+        today.box({"empty": Image.new("RGBA", (4, 4))})
