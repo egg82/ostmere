@@ -1,8 +1,8 @@
 # Day two: from B3 through the evening, the second night and story day 3 to B4, as data merged after day_one.toml
 # (schema.Chapter, chapters.merge). Story spoilers: never shown to the owner. Spec: content/team/day-two.md.
 # In schema.CHAPTERS: it ships. Its lines are checked written by tests/rules/content/loading/test_day_two.py.
-# Its numbers are set by the pacing simulator's day-two routes (tests/daytwo); its lines were written to the states
-# those routes give (content/team/briefs/day-two-lines-brief.md).
+# Its numbers were set on the states of day-two routes; its lines were written to the states
+# those routes gave (content/team/briefs/day-two-lines-brief.md).
 version = 1
 end_feature = "cart_news"
 
@@ -513,8 +513,8 @@ modifiers = [
 ]
 
 # The rack's yield from the catch, trimmed from the first Take stock to B5 (day_four.toml, t_rack_lean_off): the store
-# sits full through days two and three, and a tap landing 4 on it dropped two thirds of its making
-# (tests/dayone/absence/caploss.py). Lifted at B5 because G2's smoked gate is paced by the rack's full rate
+# sits full through days two and three, and a tap landing 4 on it dropped two thirds of its making.
+# Lifted at B5 because G2's smoked gate is paced by the rack's full rate
 # (days-four-to-seven-numbers.md, "Why the hunt's bar is long"); 6250 and 16000 cancel exactly.
 [[triggers]]
 id = "t_rack_lean"

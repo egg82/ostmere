@@ -11,10 +11,10 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-A_PATHS = ("tests/saves", "tests/accounts")
+A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
-C_PATHS = ("tests/rules", "tests/harness")
-D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db")
+C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire")
+D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts")
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
 

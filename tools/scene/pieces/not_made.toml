@@ -1,5 +1,6 @@
 # Pieces with no recipe. `missing`: the packs can't give it, and why. `left`: still to make, and where; this list only shrinks.
 [missing]
+clean_roofs = "nothing to draw: it is the roofs with the scene's own layer of ash left off"
 
 [left]
-kates_lens = "for item A2: it is set over one eye in a person's own frames, so it is made with those frames"
+crows = "for item A2: the bird recolours well, its beak opened by a pixel is still to draw"

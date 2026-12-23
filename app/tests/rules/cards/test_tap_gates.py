@@ -1,6 +1,6 @@
 """Progress never needs the same tap repeated by hand (docs/decisions/pacing.md): the narrow hard check (tap_gates.py)
 on the shipped opening, its controls, and its reach against the played routes. Heavy manual repetition anywhere else
-is the readout's to report (report.py), never a failure here."""
+is taste, never a failure here."""
 from dataclasses import replace
 
 import pytest

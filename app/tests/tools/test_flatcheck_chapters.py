@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from tests.dayone.player.beats import BEATS_YAML
-from tests.dayone.player.story import FLATCHECK
 
+BEATS_YAML = Path(__file__).resolve().parents[3] / "content" / "beats.yaml"
+FLATCHECK = BEATS_YAML.parent / "team" / "tools" / "flatcheck.py"
 SHIPPED = BEATS_YAML.read_text()
 L3_TURN = "turn: up, cost: none, advances: [C-promise-20], moves: [N1, PC]"
 G2_PAYS = 'cost: none, pays: [C-promise-22], moves: [PC, N1]'

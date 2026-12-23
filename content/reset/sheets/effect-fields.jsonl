@@ -1,0 +1,8 @@
+{"word": "walker", "walkers_less": 0, "why": "270, and format.md's Rates: each one who went on that card, the player included"}
+{"word": "walker_past_two", "walkers_less": 2, "why": "r_walk_eats: each walker past the first two"}
+{"rates": ["iv-2/r_street_paper"], "walkers_less": 1, "why": "270: for the party less one"}
+{"rates": ["iv-1/r_find_paper", "iv-1/r_find_tools", "iv-1/r_find_silver", "iv-1/r_find_mix", "iv-1/r_find_mix_tools", "iv-1/r_find_mix_silver"], "walkers_at_most": {"card": "iv-2/near_street", "of": 12, "less": "street_loads"}, "why": "270, corrected"}
+{"rates": ["iii-8/r_price_floor"], "floor_of": ["iii-8/r_price_full", "iii-8/r_price_notch"], "floor_before": ["iii-8/r_price_elder", "iii-8/r_price_split", "iii-8/r_price_ask", "iii-8/r_price_refused"], "why": "273"}
+{"rates": ["v-1/r_push_cold_store", "v-1/r_push2_cold_store", "iv-7/r_lost_store"], "instead": {"when": "ralph_is!=town", "person": "mary"}, "why": "273: ralph where ralph_is=town, else mary, never both"}
+{"rates": ["v-5/r_clay_footing"], "stages": [1, 2, 3], "why": "273, EN138"}
+{"rates": ["iii-5/r_leg_guard"], "change": "guard_wood", "why": "276"}
