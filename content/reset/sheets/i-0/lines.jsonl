@@ -143,6 +143,7 @@
 {"id": "l_furrow", "in": "t_furrow", "seq": 1, "who": "telling", "when": "always", "text": "you follow a furrow under the ash. roots grow all along it.", "from": "old:l_furrow"}
 {"id": "l_her_row", "in": "t_n1_works", "seq": 1, "who": "telling", "when": "always", "text": "the woman's gone for roots. nobody asked her to.", "from": "old:l_her_row"}
 {"id": "l_her_first", "in": "t_her_first", "seq": 1, "who": "telling", "when": "always", "text": "the woman's back with what she went for.", "from": "old:l_her_first"}
+{"id": "l_her_rule", "in": "t_her_rule", "seq": 1, "who": "telling", "when": "always", "text": "you tell the woman when to work at what. she nods and gets on with it.", "from": "old:l_her_rule"}
 {"id": "l_evening_2", "in": "t_dusk_2", "seq": 1, "who": "telling", "when": "always", "text": "dusk. two at the fire.", "from": "old:l_evening_2"}
 {"id": "l_night_2a", "in": "t_night_2", "seq": 1, "who": "telling", "when": "always", "text": "from up on the ridge, wood grinding over stone. it goes on.", "from": "old:l_night_2a"}
 {"id": "l_night_2b", "in": "t_night_2", "seq": 2, "who": "telling", "when": "always", "text": "then nothing. lucy heard it. she sleeps, or seems to.", "from": "old:l_night_2b"}

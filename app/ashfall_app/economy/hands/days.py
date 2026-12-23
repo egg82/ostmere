@@ -147,3 +147,5 @@ class Day:
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
     slowed: tuple[CardId, frozenset[StateId]] | None = None
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
+    made: tuple[int, ...] = ()
+    """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""

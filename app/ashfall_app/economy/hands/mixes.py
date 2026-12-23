@@ -160,4 +160,4 @@ def delete_mix(economy: Economy, mix: MixId) -> Economy:
 def _without(day: Day, mix: MixId) -> Day:
     kept = [i for i, rule in enumerate(day.rules) if isinstance(rule, TapRule) or rule.mix != mix]
     return replace(day, active=None if day.active == mix else day.active, rules=tuple(day.rules[i] for i in kept),
-                   on=tuple(new for new, old in enumerate(kept) if old in day.on))
+                   on=tuple(new for new, old in enumerate(kept) if old in day.on), made=tuple(new for new, old in enumerate(kept) if old in day.made))

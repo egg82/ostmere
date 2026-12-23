@@ -224,8 +224,7 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
     chips = {c["when"]["id"]: c["on_line_key"] for c in main()[0]["chips"] if "on_line_key" in c}
     spoken = [t for t in old("triggers") if t["id"] in sheet]
     assert list(sheet) == [t["id"] for t in spoken]
-    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open", "t_her_rule"}
-    assert {("triggers", "t_her_rule", "when"), ("triggers", "t_her_rule", "line_keys")} <= owed()
+    assert {t["id"] for t in old("triggers")} - set(sheet) == {"t_evening", "t_night", "t_screen_open"}
     for trigger in spoken:
         outcome, name = trigger["outcome"], trigger["id"]
         assert {g["what"]: g["amount"] for g in sheet[name].get("gives", ())} == items(outcome.get("stores", [])), name

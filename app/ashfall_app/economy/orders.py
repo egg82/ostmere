@@ -77,7 +77,9 @@ def ordered(town: Town, order: Order) -> Economy:
             day = economy.days.get(who, Day(None))
             held = [day.rules[n] for n in day.on]
             on = tuple(n for n, rule in enumerate(rules) if rule in held)
-            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on)})
+            given = [rule for n, rule in enumerate(day.rules) if n not in day.made]
+            made = tuple(n for n, rule in enumerate(rules) if rule not in given)
+            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, made=made)})
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
         case QueueSet(queue, starts):
