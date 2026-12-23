@@ -54,9 +54,13 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
 
 
 def _claim(d: Desk, claim: ClaimView) -> str:
-    """The card on screen that it is worked on. The sheets have no word for any other claim."""
-    shown = {c.id for c in d.cards}
+    """The rate's own word, or the answer's button (455), or else the card on screen that it is worked on."""
     effect = d.catalogue.effects.get(EffectId(claim.source))
+    if effect and effect.claim_as:
+        return d.words.own.get(f"claim:{effect.claim_as}", "")
+    if button := next((c.words for c in d.save.economy.claims if c.source == claim.source and c.words), ""):
+        return button
+    shown = {c.id for c in d.cards}
     return next((_card(d, t.card) for t in (effect.within if effect else ()) if isinstance(t, CardTarget) and t.card in shown), "")
 
 

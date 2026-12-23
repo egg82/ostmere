@@ -6,13 +6,20 @@ import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.design.ids import PLAYER, EffectId, StateId
+from ashfall_app.design.records import Answer
 from ashfall_app.economy.state import CardShare, Mix, MixShare, Part
-from ashfall_app.engine.core.ids import CardId, MixId
+from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId
+from ashfall_app.game.actions import GiveAnswer
+from ashfall_app.game.answers import Given, give
 from ashfall_app.game.api import view
-from ashfall_app.game.save import Save
+from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.story.state import Asked, Since
 from tests.economy.small import rate
+from tests.story import small
 from tests.game.shown.test_view_small import begun, book, word
 
 SHED, LATE = CardId("shed"), CardId("late")
@@ -50,6 +57,36 @@ def test_a_claim_has_the_name_of_its_card_on_screen_and_no_name_without_one():
     made = claiming(claim("a", 10, SHED), claim("b", 10), claim("c", 10, LATE))
     wire = wire_view(view(begun(made), made)).bar
     assert [(c.source, c.name) for c in wire.claims] == [("a", "name_shed"), ("b", None), ("c", None)], "late isn't on screen yet"
+
+
+def test_a_rate_that_has_a_claim_word_goes_by_it_whether_or_not_its_card_is_on_screen():
+    """Ruling 455."""
+    made = claiming(replace(claim("a", 10, SHED), claim_as="claim_x"), replace(claim("b", 10), claim_as="claim_x"))
+    made = replace(made, screens=(*made.screens, word("claim", "claim_x")))
+    wire = wire_view(view(begun(made), made)).bar
+    assert [(c.source, c.name) for c in wire.claims] == [("a", "the claim_x"), ("b", "the claim_x")]
+
+
+def test_what_an_answer_takes_goes_by_its_button_as_it_read_when_it_was_given():
+    """Ruling 455: the first id in the answer's `card`, in the version that held then."""
+    dig = Effect(EffectId("o_ash/dig"), On.HOURS, "hand_hours", Do.TAKE, Fraction(3), Per.ONCE, None, (PersonTarget(PLAYER),), unit="hand_hours")
+    made = book()
+    ash, met = OfferId("o_ash"), StateId("met")
+    then = small.line("btn_yes_then", "card:o_ash", 3, small.flag("met"))
+    lines = (then, *made.lines["card:o_ash"])
+    yes = Answer(AnswerId("yes"), (LineKey("btn_yes_then"), LineKey("why_no")), ALWAYS, (), (Case(ALWAYS, (dig,)),), (), {})
+    question = replace(made.questions[ash], answers=(yes,))
+    made = replace(made, lines={**made.lines, "card:o_ash": lines}, questions={ash: question})
+
+    def having_met(save: Save, holds: bool) -> Save:
+        return replace(save, story=replace(save.story, states={**save.story.states, met: holds}))
+
+    asked = having_met(begun(made), True)
+    asked = replace(asked, story=replace(asked.story, asked={ash: Asked(Since(0, 1))}))
+    got = give(asked, made, GiveAnswer(ash, AnswerId("yes")), Seam())
+    assert isinstance(got, Given)
+    later = having_met(decode(encode(got.save)), False)
+    assert [(c.source, c.name) for c in wire_view(view(later, made)).bar.claims] == [("o_ash/dig", "btn_yes_then")]
 
 
 @pytest.mark.parametrize(("mixes", "names", "called"), [

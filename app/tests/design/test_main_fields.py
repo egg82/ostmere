@@ -43,6 +43,13 @@ def test_a_rates_new_fields(made: Catalogue) -> None:
     assert rate(made, "v-4/r_case_again").each == (Measured("game:short_party"),)
 
 
+def test_every_claim_word_a_rate_names_is_one_the_sheets_have(made: Catalogue) -> None:
+    """Ruling 455."""
+    words = {s.id.removeprefix("claim:") for s in made.screens if s.kind == "ui-words" and s.id.startswith("claim:")}
+    named = {e.claim_as for e in made.effects.values() if e.claim_as}
+    assert named and named <= words, sorted(named - words)
+
+
 def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
