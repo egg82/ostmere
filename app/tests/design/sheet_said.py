@@ -1,0 +1,133 @@
+"""The sheets read as plain JSON, apart from the compile code: each record in one normal form that a compiled one can be
+turned back into. A number is a Fraction, a condition a tree of tuples, a field that may be a list of cases always one."""
+import ast
+import json
+import re
+from collections import defaultdict
+from collections.abc import Iterator, Mapping
+from fractions import Fraction
+from typing import Any
+
+type Rows = dict[str, list[tuple[str, dict[str, Any]]]]
+
+ATOM = re.compile(r"[A-Za-z_][\w.\-]*(?::[\w.\-]+)?(?:\s*(?:!=|>=|<=|=|<|>)\s*[\w.\-]+)?")
+CONDITIONS = {"when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits"}
+CASES = {"inputs": "inputs", "work_hh": "work_hh", "skill": "skill", "hours_out": "hours", "odds": "odds", "slots": "slots",
+         "values": "values", "cost": "cost", "grey": "line", "source": "source"}
+"""A field that may be a list of cases, and the key its value has in one."""
+DRAWN = {"spot": "spot", "caption": "caption"}
+"""The same on a page's record, where one value stays as it is."""
+NUMBERS = {"amount", "work_hh", "hours", "odds", "slots", "seq", "stones", "days", "sized_hh", "cart_days", "by_itself", "least",
+           "stages", "stage", "order", "upto", "size"}
+NOTES = {
+    "stretch": "hands_per_visit hands_source visits limit tinker starts_with title",
+    "states": "about read_later", "beats": "where picture serves", "offers": "where serves",
+    "play": "source who_words", "lines": "from", "rates": "what source from", "crews": "source", "people": "job sprite",
+    "scene": "at art", "screen": "why sound", "handover": "from", "pages": "why", "pictures": "shows art", "pieces": "shows how",
+    "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "",
+}
+"""Words for people and where a thing came from, which format.md gives no part in the game."""
+
+
+def rows(files: Mapping[str, str]) -> Rows:
+    out: Rows = defaultdict(list)
+    for path in sorted(files):
+        folder, _, name = path.rpartition("/")
+        kind = re.sub(r"(-\d+)?\.jsonl?$", "", name)
+        texts = [files[path]] if name.endswith(".json") else files[path].splitlines()
+        out[kind] += [(folder, json.loads(t, parse_float=Fraction)) for t in texts if t.strip()]
+    return out
+
+
+def every(*parts: Any) -> Any:
+    """`&`, flat, without what always holds."""
+    return _flat("and", parts)
+
+
+def _flat(sign: str, parts: Any) -> Any:
+    out = [q for p in parts for q in (p[1] if p[0] == sign else (p,))]
+    return out[0] if len(out) == 1 else (sign, tuple(out))
+
+
+def condition(text: str) -> Any:
+    if text.strip() == "always":
+        return every()
+    atoms: list[str] = []
+
+    def named(found: re.Match[str]) -> str:
+        atoms.append(re.sub(r"\s", "", found[0]))
+        return f"a{len(atoms) - 1}"
+
+    code = ATOM.sub(named, text).replace("!", " not ").replace("&", " and ").replace("|", " or ")
+
+    def tree(node: ast.expr) -> Any:
+        if isinstance(node, ast.BoolOp):
+            return _flat("and" if isinstance(node.op, ast.And) else "or", [tree(v) for v in node.values])
+        if isinstance(node, ast.UnaryOp):
+            return "not", tree(node.operand)
+        assert isinstance(node, ast.Name)
+        return "atom", atoms[int(node.id[1:])]
+
+    return tree(ast.parse(code.strip(), mode="eval").body)
+
+
+def number(value: Any) -> Any:
+    """`game`, `all`, `room`, a state's name: a word stays one."""
+    plain = isinstance(value, bool) or value is None or isinstance(value, str) and not re.fullmatch(r"-?[\d.]+(/\d+)?", value)
+    return value if plain else Fraction(value)
+
+
+def normal(value: Any, key: str = "") -> Any:
+    listed = isinstance(value, list) and value and isinstance(value[0], dict) and "when" in value[0]
+    if (key in CASES or key in DRAWN and listed) and value is not None:
+        inner = (CASES | DRAWN)[key]
+        return [{"when": condition(c["when"]), inner: _plain(c[inner], inner)}
+                for c in (value if listed else [{"when": "always", inner: value}])]
+    return _plain(value, key)
+
+
+def _plain(value: Any, key: str) -> Any:
+    if key in ("inputs", "cost", "brings", "makes_each"):
+        return {k: number(v) for k, v in value.items()}
+    if key == "sets":
+        return value
+    if isinstance(value, dict):
+        return {k: normal(v, k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_plain(v, key) if not isinstance(v, dict) else _plain(v, "") for v in value]
+    if key in CONDITIONS and isinstance(value, str):
+        return condition(value)
+    return number(value) if key in NUMBERS else value
+
+
+def full(value: Any) -> Any:
+    """Without what says nothing: null, false, `always`, and empty lists and objects. A record of `sets` is kept whole."""
+    if isinstance(value, dict):
+        inner = {k: v if k == "sets" else full(v) for k, v in value.items()}
+        return {k: v for k, v in inner.items() if v is not None and v is not False and v != [] and v != {} and v != [{}] and v != every()}
+    if isinstance(value, list):
+        return [full(v) for v in value]
+    return value
+
+
+def said(kind: str, record: dict[str, Any]) -> dict[str, Any]:
+    """A state's `values` and a sound's `ends` are lists of names, and not the cases and the condition those words are elsewhere."""
+    names = {k: record[k] for k in ("values", "ends") if kind in ("states", "screen") and k in record}
+    return full(normal({k: v for k, v in record.items() if k not in NOTES[kind].split() and k not in names}) | names)
+
+
+def leaves(value: Any, at: str = "") -> Iterator[tuple[str, Any]]:
+    if isinstance(value, dict):
+        for k, v in value.items():
+            yield from leaves(v, f"{at}.{k}")
+    elif isinstance(value, list):
+        for v in value:
+            yield from leaves(v, at)
+    else:
+        yield at, value
+
+
+def tally(value: Any) -> tuple[int, int, int]:
+    """Numbers, conditions, and everything else."""
+    kinds = [2 if isinstance(v, str | bool) or v is None else 1 if isinstance(v, tuple) else 0 for _, v in leaves(value)]
+    return kinds.count(0), kinds.count(1), kinds.count(2)

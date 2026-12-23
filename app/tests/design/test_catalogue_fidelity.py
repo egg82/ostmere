@@ -1,0 +1,281 @@
+"""The compiled catalogue says what the sheets say: every record of every kind, field by field, against the plain JSON."""
+from collections import Counter
+from collections.abc import Callable, Iterable
+from functools import cache
+from typing import Any
+
+import pytest
+import sheet_back as back
+from sheet_said import Rows, condition, every, full, leaves, rows, said, tally
+from test_compile_sheets import compiled, files
+
+from ashfall_app.design.effects import Effect
+
+type Said = dict[str, Any]
+type Pair = tuple[str, Said, Said]
+"""A record's name, what the sheet says and what the catalogue says."""
+
+ACTS = ["i", "ii", "iii", "iv", "v"]
+TALK = {"chatter", "nag", "journal", "screen"}
+PAGE = ("scene", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names")
+
+
+@cache
+def raw() -> Rows:
+    return rows(files())
+
+
+@cache
+def order() -> list[str]:
+    def place(at: str) -> tuple[int, int]:
+        act, _, n = at.partition("-")
+        return {"the-close": (5, 99), "after-the-ending": (6, 0)}.get(at) or (ACTS.index(act) + 1, int(n))
+    return sorted((at for at, _ in raw()["stretch"]), key=place)
+
+
+def in_order(kind: str, latest_first: bool = False) -> list[tuple[str, Said]]:
+    return sorted(raw()[kind], key=lambda r: order().index(r[0]) * (-1 if latest_first else 1) if r[0] else 0)
+
+
+@cache
+def opening() -> dict[str, Any]:
+    return {at: condition(r["opens"]) for at, r in raw()["stretch"]}
+
+
+def gate(at: str) -> Any:
+    """What the compile puts before each record of a stretch."""
+    return opening()[at]
+
+
+@cache
+def shuts(field: str, name: str) -> list[Any]:
+    return [("not", condition(c["when"])) for _, r in in_order("stretch") for c in r.get("closes", ()) if name in c.get(field, ())]
+
+
+@cache
+def hushes(at: str) -> list[Any]:
+    return [("not", ("atom", r["id"])) for s, r in in_order("states") if r.get("hushes") and order().index(at) < order().index(s)]
+
+
+def own(at: str, got: Any, bars: Iterable[Any]) -> Any:
+    """The record's own condition: the stretch's part in front and the later stretches' bars behind are checked and taken off."""
+    found, front, behind = (list(every(c)[1]) if every(c)[0] == "and" else [c] for c in (got, gate(at), every(*bars)))
+    assert found[:len(front)] == front and found[len(found) - len(behind):] == behind, at
+    return every(*found[len(front):len(found) - len(behind)])
+
+
+def target(field: str, phrase: str, rate: str = "") -> Said:
+    found = [r for _, r in raw()["targets"] if (r["field"], r["phrase"]) == (field, phrase)]
+    return next((r for r in found if rate in r.get("rates", ())), next((r for r in found if "rates" not in r), {}))
+
+
+def with_stores(record: Said) -> Said:
+    for key in ("gives", "takes"):
+        for g in record.get(key, ()):
+            g.pop("source", None)
+            g["what"], = (target("gift", g["what"]) or target("of", g["what"]) or {"ids": [g["what"]]})["ids"]
+    return record
+
+
+def whole_rate(name: str) -> str:
+    """A rate's id with its stretch, which another record may leave out."""
+    homes = [at for at, r in raw()["rates"] if r["id"] == name]
+    return name if "/" in name else f"{homes[0]}/{name}"
+
+
+def counting(r: Said, at: str = "") -> Said:
+    """What a word of `acts` adds to its `when`. A `for` is checked by what it counts and not by its word."""
+    held = [target(w, r["acts"].get(w, ""), at) for w in ("scope", "for")]
+    more = [condition(" | ".join(t["ids"])) for t in held if t.get("kind") == "when"]
+    joined = every(r.get("when", every()), *more)
+    acts = {k: v for k, v in r["acts"].items() if k != "for"}
+    return full(r | {"when": joined, "acts": acts, "amount": "game" if r["amount"] == "all" else r["amount"]})
+
+
+def stretches() -> Iterable[Pair]:
+    for (_, r), s in zip(in_order("stretch"), compiled()[0].stretches, strict=True):
+        plain = {k: v for k, v in said("stretch", r).items() if k != "closes"}
+        yield s.id, plain, full({"id": s.id, "opens": back.when(s.opens), "ends": back.when(s.ends)})
+
+
+def states() -> Iterable[Pair]:
+    for (_, r), s in zip(in_order("states"), compiled()[0].states.values(), strict=True):
+        yield s.id, said("states", ({"start": 0} if r["kind"] == "count" else {}) | r), full(back.state(s))
+
+
+def beats() -> Iterable[Pair]:
+    for (at, r), b in zip(in_order("beats"), compiled()[0].beats.values(), strict=True):
+        got = back.beat(b)
+        yield b.id, with_stores(said("beats", r)), full(got | {"when": own(at, got["when"], hushes(at))})
+
+
+def offers() -> Iterable[Pair]:
+    for (at, r), q in zip(in_order("offers"), compiled()[0].questions.values(), strict=True):
+        got, want, bars = back.question(q), said("offers", r), shuts("offers", q.id)
+        parts = [*want["answers"], *want.get("change", {}).get("answers", ())]
+        for a in (*parts, want.get("left", {})):
+            with_stores(a)
+        for a in parts:
+            a |= {"counts": "no"} if a["id"] == "no" else {}
+        if bars and "change" in want:
+            want["change"]["until"] = every(want["change"].get("until", every()), *bars)
+        if bars and "again" in want:
+            want["again"] = every(condition(want["again"]), *bars)
+        elif "again" in want:
+            want["again"] = condition(want["again"])
+        yield q.id, want, full(got | {"when": own(at, got["when"], bars)})
+
+
+def play() -> Iterable[Pair]:
+    for (at, r), c in zip(in_order("play"), compiled()[0].cards.values(), strict=True):
+        bars, got = shuts("cards", c.id), back.card(c)
+        yield c.id, _card(r, bars), full(got | {"when": own(at, got["when"], bars)})
+
+
+def _card(r: Said, bars: list[Any]) -> Said:
+    want = said("play", r)
+    want["pays"] = [counting({k: v for k, v in p.items() if k not in ("what", "from")}) for p in want.get("pays", ())
+                    if p["acts"]["on"] != "said"]
+    if "needs" in want:
+        stages = dict.fromkeys(n["stage"] for n in want["needs"])
+        want["needs"] = [{"stage": s, "until": every(*(n["until"] for n in want["needs"] if n["stage"] == s))} for s in stages]
+    if "pool" in want:
+        want["pool"] = whole_rate(want["pool"])
+    if isinstance(r.get("setting"), dict):
+        want["setting"] = [want["setting"]]
+    again = r.get("again")
+    if again and again != "night" and not again.startswith("season:"):
+        want["again"] = every(condition(again), *bars)
+    who = r["who"]
+    if isinstance(who, dict):
+        want.pop("crew", None)
+        asked = condition(who["waits"]) if "waits" in who else every() if r.get("outcomes") else ("not", every())
+        want["who"] |= {"waits": ("waits", asked), "least": want["who"].get("least", 1)}
+        always_out = [m["person"] if isinstance(m, dict) and "when" not in m else m for m in want["who"].get("leaves_out", [])]
+        want["who"]["leaves_out"] = always_out + _laid_up(r, who)
+    else:
+        del want["who"]
+        crew = want.setdefault("crew", {"kind": "anyone"})
+        if "slots" in crew:
+            crew["slots"] = r["crew"]["slots"]
+        if "per" in crew:
+            crew["per"], = target("per", crew["per"])["ids"]
+    return full(want)
+
+
+def _laid_up(r: Said, who: Said) -> list[str]:
+    """EN106, as test_catalogue_walks.py reads it."""
+    from test_catalogue_walks import is_walk, named_states
+    reads_off = any("second_off" in m["when"] for m in who.get("leaves_out", ()))
+    return ["second_off" if s == "second_hurt" and reads_off else s for s in named_states()] if is_walk(r) else []
+
+
+def lines() -> Iterable[Pair]:
+    got = {n.id: n for group in compiled()[0].lines.values() for n in group}
+    kinds = {r["id"]: r["kind"] for _, r in raw()["states"]}
+    sums = {(r["stretch"], r["from"]): r for _, r in raw()["sums"]}
+    assert len(got) == len(raw()["lines"])
+    for at, r in raw()["lines"]:
+        want, made = said("lines", r), back.line(got[r["id"]])
+        for name, fill in r.get("fills", {}).items():
+            row = sums[at, fill["from"]] if isinstance(fill, dict) else {"source": f"say:{fill}" if kinds.get(fill) == "choice" else fill}
+            want["fills"][name] = said("sums", {k: v for k, v in row.items() if k in ("source", "as")})
+        talk = r["in"] in TALK
+        bars = [*(shuts("talk", at) if talk else ()), *(hushes(at) if talk or r["in"] == "return" and r["seq"] != 3 else ())]
+        slot = talk or r["in"] in ("goal", "raid", "return")
+        yield r["id"], want, full(made | {"when": own(at, made["when"], bars) if slot else made["when"]})
+
+
+def rates() -> Iterable[Pair]:
+    effects = compiled()[0].effects
+    assert len(raw()["rates"]) == sum(1 for i in effects if i.count("/") == 1)
+    for at, r in raw()["rates"]:
+        name = f"{at}/{r['id']}"
+        got, want = back.rate(effects[name]), counting(said("rates", r), name)
+        want |= {"id": name}
+        if "takes_over" in want:
+            want["takes_over"] = [whole_rate(i) for i in want["takes_over"]]
+        yield name, want, full(got | {"when": own(at, got["when"], ())})
+
+
+def crews() -> Iterable[Pair]:
+    for (at, r), c in zip(in_order("crews", True), compiled()[0].crews, strict=True):
+        got = back.crew(c)
+        yield f"{at}/{c.crew}", said("crews", r), full(got | {"when": own(at, got["when"], ())})
+
+
+def people() -> Iterable[Pair]:
+    made = [s for s in compiled()[0].screens if s.kind == "people"]
+    assert {r["person"] for _, r in raw()["people"]} == set(compiled()[0].people)
+    for (at, r), s in zip(in_order("people", True), made, strict=True):
+        want = said("people", r)
+        for part in ("day", "night"):
+            want.get(part, {}).pop("at", None)
+        yield f"{at}/{s.id}", want, back.fields(s.fields) | full({"person": s.id, "when": own(at, back.when(s.when), ())})
+
+
+def bill() -> Iterable[Pair]:
+    named = {f"{at}/{r['id']}": r["id"] for kind in ("play", "offers") for at, r in raw()[kind]}
+    for (_, r), b in zip(raw()["bill"], compiled()[0].bill, strict=True):
+        want = said("bill", r)
+        bare: Callable[[list[str]], list[str]] = lambda ids: [named.get(i, i) for i in ids]
+        want |= {"price": bare(r["price"]), "seasons": sorted(r["seasons"]), "pays": sorted(r["pays"])}
+        want["unpaid"] = want.get("unpaid", {}) | {k: bare(want["unpaid"][k]) for k in ("off", "on") if k in want.get("unpaid", {})}
+        if isinstance(r["back"], list):
+            want["back"] = bare(r["back"])
+        yield b.id, full({"unpaid": {"sets": {}}} | want | {"sets": r.get("sets", {})}), full(back.bill(b))
+
+
+def page(kind: str) -> Iterable[Pair]:
+    key = {"pages": "place", "pictures": "picture", "handover": "name", "sum-names": "name"}.get(kind, "id")
+    made = [s for s in compiled()[0].screens if s.kind == kind]
+    for (at, r), s in zip(in_order(kind), made, strict=True):
+        want = said(kind, r)
+        same = {x["id"]: a for a, x in raw()[kind]} if kind in ("scene", "screen") else {}
+        shared = {i for i, n in Counter(x.get("id") for _, x in raw()[kind]).items() if n > 1} if same else set()
+        for field in ("same_as", "ends", "keeps", "takes_over"):
+            if same and field in want:
+                listed = want[field] if isinstance(want[field], list) else [want[field]]
+                full_names = [i if i.rpartition("/")[2] in shared and "/" in i else
+                              f"{at}/{i}" if i in shared else i.rpartition("/")[2] for i in listed]
+                want[field] = full_names if isinstance(want[field], list) else full_names[0]
+        name = f"{r['kind']}:{r[key]}" if kind == "ui-words" else f"{at}/{r[key]}" if r[key] in shared else r[key]
+        assert s.id == name
+        opens = want.pop("opens", None)
+        want |= {"when": want.pop("when", opens or every())}
+        yield name, full(want), full(back.fields(s.fields) | {key: r[key], "when": own(at, back.when(s.when), ()) if at else back.when(s.when)})
+
+
+KINDS: dict[str, Callable[[], Iterable[Pair]]] = {
+    "stretch": stretches, "states": states, "beats": beats, "offers": offers, "play": play, "lines": lines, "rates": rates,
+    "crews": crews, "people": people, "bill": bill, **{k: lambda k=k: page(k) for k in PAGE}}
+
+
+def differs(want: Said, got: Said) -> list[str]:
+    said_, made = Counter(leaves(want)), Counter(leaves(got))
+    return sorted({f"{at}: sheet {v!r}"[:200] for at, v in said_ - made} | {f"{at}: catalogue {v!r}"[:200] for at, v in made - said_})
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_every_record_says_what_its_sheet_says(kind: str) -> None:
+    compared, wrong, records = [0, 0, 0], list[str](), 0
+    for name, want, got in KINDS[kind]():
+        records += 1
+        compared = [a + b for a, b in zip(compared, tally(want), strict=True)]
+        if want != got:
+            wrong.append(f"{name} {differs(want, got) or 'order'}")
+    print(f"kind={kind} records={records} numbers={compared[0]} conditions={compared[1]} others={compared[2]} wrong={len(wrong)}")
+    assert sum(compared) and not wrong, "\n".join(wrong[:12])
+
+
+def test_every_kind_of_file_is_compared() -> None:
+    elsewhere = {"sums", "targets", "acts-vocabulary"}
+    assert set(raw()) == set(KINDS) | elsewhere
+
+
+def test_an_effect_that_counts_something_says_what() -> None:
+    effects: Iterable[Effect] = compiled()[0].effects.values()
+    counts = {f"{at}/{r['id']}" for at, r in raw()["rates"] if r["acts"].get("for")}
+    whens = {f"{at}/{r['id']}" for at, r in raw()["rates"]
+             if target("for", r["acts"].get("for", ""), f"{at}/{r['id']}").get("kind") in ("when", "none")}
+    assert counts and counts - whens <= {e.id for e in effects if e.each}
