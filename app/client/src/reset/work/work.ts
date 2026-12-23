@@ -52,7 +52,11 @@ export function workPage(ctx: TabContext): Tab {
   const groupOf = (c: Card, view: View): Group =>
     (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : view.opened !== null ? "could_start" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
+  /** The view on screen as the browser came back: what the server says next is still part of coming back. */
+  let back: View | null = null;
+
   function draw(sent: View): void {
+    if (back && sent !== back) { back = null; slots.forget(); }
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
     looked.take(view.cards, opening);
@@ -93,8 +97,15 @@ export function workPage(ctx: TabContext): Tab {
     draw(shown);
   };
   window.setTimeout(tick, TICK_MS);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") looked.hidden(); });
-  return { node, draw, showCard: (card) => rows.get(card)?.show(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { looked.hidden(); return; }
+    if (!node.isConnected || !shown) return;
+    back = shown;
+    slots.forget();
+    draw(shown);
+    ctx.recount();
+  });
+  return { node, draw, showCard: (card) => rows.get(card)?.show(), away: () => slots.forget(), left: () => { slots.forget(); looked.left(); }, fresh: () => looked.fresh };
 }
 
 /** Holds what the player is at where it is on screen while cards move from group to group around it. */

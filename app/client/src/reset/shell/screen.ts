@@ -26,6 +26,8 @@ export interface Screen {
   goTo?(to: Where): void;
   /** The player went to something else, and the node is out of the page or about to be. */
   left?(): void;
+  /** Something is over it: the node is out of sight, and will be back. */
+  away?(): void;
 }
 
 export interface ScreenContext {

@@ -170,6 +170,7 @@ export class Shell {
     this.scrolls.set(was, window.scrollY);
     const at = keyboard(was.node);
     if (at) this.hands.set(wasAt, at);
+    if (!(this.up?.key === "scene" && this.under.has("home"))) was.away?.();   // a scene in the opening isn't leaving (waitsUnder)
     was.node.replaceWith(screen.node);   // the head stays, and what is in focus or open in it
     return at ? "from the keyboard" : "moved";
   }
@@ -190,6 +191,7 @@ export class Shell {
       this.asItWas = new AsItWas(this.art, sent);
       if (this.mounted) this.scrolls.set(this.mounted, window.scrollY);
       this.hide(true);
+      this.mounted?.away?.();
       this.root.prepend(this.asItWas.node);
       this.root.setAttribute("aria-busy", "true");
       window.scrollTo(0, 0);
