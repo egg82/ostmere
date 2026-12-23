@@ -8,3 +8,10 @@
 {"id": "keeps_going", "when": "done:evening", "lines": [], "why": "opening.toml features"}
 {"id": "night", "when": "seen:t_nightfall", "lines": [], "why": "days/week_one/day_one.toml features"}
 {"id": "morning", "when": "seen:t_morning", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "lean_to", "when": "done:build_lean_to", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "larder", "when": "done:build_larder", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "smoke_rack", "when": "done:build_smoke_rack", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "prints", "when": "seen:t_prints", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "n1", "when": "done:take_stock", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "roots_to_stock", "when": "seen:t_stock_ready", "lines": [], "why": "days/week_one/day_one.toml features"}
+{"id": "screen", "when": "done:screen_fire", "lines": [], "why": "days/week_one/day_one.toml features"}

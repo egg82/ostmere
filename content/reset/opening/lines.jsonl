@@ -41,8 +41,31 @@
 {"id": "c_look_out", "in": "card:look_out", "seq": 1, "who": "telling", "when": "always", "text": "Look out past the gap", "from": "old:c_look_out"}
 {"id": "l_look_out_1", "in": "look_out@1", "seq": 1, "who": "telling", "when": "always", "text": "fog fills the valley below, steam rising through it. old fields, still in rows.", "from": "old:l_look_out_1"}
 {"id": "l_look_out_2", "in": "look_out@1", "seq": 2, "who": "telling", "when": "always", "text": "the ridge, where the light was: something dark and square.", "from": "old:l_look_out_2"}
+{"id": "c_set_snare", "in": "card:set_snare", "seq": 1, "who": "telling", "when": "always", "text": "Set a snare", "from": "old:c_set_snare"}
+{"id": "c_set_snare_stage", "in": "card:set_snare", "seq": 2, "who": "telling", "when": "always", "text": "snare", "from": "old:c_set_snare_stage"}
+{"id": "l_snare_1", "in": "set_snare@1", "seq": 1, "who": "telling", "when": "always", "text": "there is already a snare set on an animal trail, rusted to flakes.", "from": "old:l_snare_1"}
+{"id": "l_snare_2", "in": "set_snare@2", "seq": 1, "who": "telling", "when": "always", "text": "you set the second snare a stride from the first, along the same run.", "from": "old:l_snare_2"}
+{"id": "l_snare_3", "in": "set_snare@3", "seq": 1, "who": "telling", "when": "always", "text": "the third snare goes in fast. you have the knot now.", "from": "old:l_snare_3"}
+{"id": "c_look_over_camp", "in": "card:look_over_camp", "seq": 1, "who": "telling", "when": "always", "text": "Walk round the camp", "from": "old:c_look_over_camp"}
+{"id": "l_camp_daylight", "in": "look_over_camp@1", "seq": 1, "who": "telling", "when": "always", "text": "ash has settled on all you left out, and on you too. the roots by the wall have gone soft.", "from": "old:l_camp_daylight"}
+{"id": "c_build_lean_to", "in": "card:build_lean_to", "seq": 1, "who": "telling", "when": "always", "text": "Build a lean-to", "from": "old:c_build_lean_to"}
+{"id": "l_lean_to", "in": "build_lean_to@1", "seq": 1, "who": "telling", "when": "always", "text": "birch poles, leaned. the open side faces the ridge.", "from": "old:l_lean_to"}
+{"id": "c_build_larder", "in": "card:build_larder", "seq": 1, "who": "telling", "when": "always", "text": "Build a larder", "from": "old:c_build_larder"}
+{"id": "l_larder", "in": "build_larder@1", "seq": 1, "who": "telling", "when": "always", "text": "a larder of piled stone, a hand's width off the ground.", "from": "old:l_larder"}
+{"id": "c_build_smoke_rack", "in": "card:build_smoke_rack", "seq": 1, "who": "telling", "when": "always", "text": "Build a smoking rack", "from": "old:c_build_smoke_rack"}
+{"id": "l_rack", "in": "build_smoke_rack@1", "seq": 1, "who": "telling", "when": "always", "text": "a birch rack over a smouldering knot of fungus.", "from": "old:l_rack"}
+{"id": "l_cooking_open", "in": "build_smoke_rack@1", "seq": 2, "who": "telling", "when": "always", "text": "cooking, the slow way: meat, smoke, and a long wait.", "from": "old:l_cooking_open"}
+{"id": "c_smoke_catch", "in": "card:smoke_catch", "seq": 1, "who": "telling", "when": "always", "text": "Smoke the catch", "from": "old:c_smoke_catch"}
+{"id": "up_smoked", "in": "card:smoke_catch", "seq": 3, "who": "telling", "when": "always", "text": "smoked stock for the stew and the hunts", "from": "old:up_smoked"}
+{"id": "c_smoke_roots", "in": "card:smoke_roots", "seq": 1, "who": "telling", "when": "always", "text": "Smoke roots", "from": "old:c_smoke_roots"}
+{"id": "up_smoked_smoke_roots", "in": "card:smoke_roots", "seq": 3, "who": "telling", "when": "always", "text": "smoked stock for the stew and the hunts", "from": "old:up_smoked"}
 {"id": "c_cook_roots", "in": "card:cook_roots", "seq": 1, "who": "telling", "when": "always", "text": "Roast roots", "from": "old:c_roast_roots"}
 {"id": "up_cook_roots", "in": "card:cook_roots", "seq": 3, "who": "telling", "when": "always", "text": "a full belly for a while", "from": "old:up_cook_roots"}
+{"id": "c_take_stock", "in": "card:take_stock", "seq": 1, "who": "telling", "when": "always", "text": "Take stock", "from": "old:c_take_stock"}
+{"id": "l_b3_1", "in": "take_stock@1", "seq": 1, "who": "telling", "when": "always", "text": "you count the food twice. the count holds. you look up.", "from": "old:l_b3_1"}
+{"id": "l_b3_2", "in": "take_stock@1", "seq": 2, "who": "telling", "when": "always", "text": "a figure comes out of the ash at the gap. alone.", "from": "old:l_b3_2"}
+{"id": "l_b3_3", "in": "take_stock@1", "seq": 3, "who": "telling", "when": "always", "text": "the woman looks over the larder, then sits on your side of the fire.", "from": "old:l_b3_3"}
+{"id": "l_b3_4", "in": "take_stock@1", "seq": 4, "who": "telling", "when": "always", "text": "the woman eats. you do sums for two.", "from": "old:l_b3_4"}
 {"id": "c_weave_wattle", "in": "card:weave_wattle", "seq": 1, "who": "telling", "when": "always", "text": "Weave wattle", "from": "old:c_weave_wattle"}
 {"id": "c_screen_fire", "in": "card:screen_fire", "seq": 1, "who": "telling", "when": "always", "text": "Build a screen round the fire", "from": "old:c_screen_fire"}
 {"id": "c_screen_fire_stage", "in": "card:screen_fire", "seq": 2, "who": "telling", "when": "always", "text": "panel", "from": "old:c_screen_fire_stage"}
@@ -69,11 +92,41 @@
 {"id": "l_wire_1", "in": "t_wire_1", "seq": 1, "who": "telling", "when": "always", "text": "wire from the ruins. it rings when you flick it.", "from": "old:l_wire_1"}
 {"id": "l_wire_2", "in": "t_wire_2", "seq": 1, "who": "telling", "when": "always", "text": "a second wire. you work the kinks out.", "from": "old:l_wire_2"}
 {"id": "l_wire_3", "in": "t_wire_3", "seq": 1, "who": "telling", "when": "always", "text": "more wire, stiff with rust at one end.", "from": "old:l_wire_3"}
+{"id": "l_tinder", "in": "t_tinder", "seq": 1, "who": "telling", "when": "always", "text": "bracket fungus on dead birch, dry inside.", "from": "old:l_tinder"}
+{"id": "l_first_catch", "in": "t_first_catch", "seq": 1, "who": "telling", "when": "always", "text": "an ashrat in a snare, gone quiet.", "from": "old:l_first_catch"}
+{"id": "l_rack_shown", "in": "t_rack_shown", "seq": 1, "who": "telling", "when": "always", "text": "meat goes off fast on warm ground. hung in smoke, it lasts.", "from": "old:l_rack_shown"}
+{"id": "l_smoke_1", "in": "t_first_smoke", "seq": 1, "who": "telling", "when": "always", "text": "no wind. the smoke stands straight up. you could steer by it.", "from": "old:l_smoke_1"}
+{"id": "l_smoke_roots", "in": "t_smoke_roots", "seq": 1, "who": "telling", "when": "always", "text": "roots will smoke too. they come out like leather.", "from": "old:l_smoke_roots"}
+{"id": "l_prints_1", "in": "t_prints", "seq": 1, "who": "telling", "when": "always", "text": "one set of prints, from the gap to the larder.", "from": "old:l_prints_1"}
+{"id": "l_prints_2", "in": "t_prints", "seq": 2, "who": "telling", "when": "always", "text": "three roots gone. in their place, a strip of smoked meat. not from your rack.", "from": "old:l_prints_2"}
+{"id": "l_cooking_2", "in": "t_cooking_2", "seq": 1, "who": "telling", "when": "always", "text": "you get the knack of packing the rack. more fits.", "from": "old:l_cooking_2"}
 {"id": "l_wc_faster", "in": "t_wc_4", "seq": 1, "who": "telling", "when": "always", "text": "you stop fighting the grain. the wood comes quicker.", "from": "old:l_wc_faster"}
+{"id": "l_scav_faster", "in": "t_scav_7", "seq": 1, "who": "telling", "when": "always", "text": "you've learned which heaps are worth turning over.", "from": "old:l_scav_faster"}
+{"id": "l_for_faster", "in": "t_for_3", "seq": 1, "who": "telling", "when": "always", "text": "you can tell the good roots by their leaves now.", "from": "old:l_for_faster"}
+{"id": "l_cook_faster", "in": "t_cook_3", "seq": 1, "who": "telling", "when": "always", "text": "you learn how smoke climbs through the rack. the meat and roots cure quicker.", "from": "old:l_cook_faster"}
 {"id": "l_deadfall", "in": "t_deadfall", "seq": 1, "who": "telling", "when": "always", "text": "you cut into a birch long down. it's dry to the heart.", "from": "old:l_deadfall"}
+{"id": "l_tipped_birch", "in": "t_tipped_birch", "seq": 1, "who": "telling", "when": "always", "text": "a birch has tipped over. stones came up in its roots.", "from": "old:l_tipped_birch"}
+{"id": "l_green_birch", "in": "t_green_birch", "seq": 1, "who": "telling", "when": "always", "text": "you drop a green birch in one piece. it takes two trips.", "from": "old:l_green_birch"}
+{"id": "l_hung_birch", "in": "t_hung_birch", "seq": 1, "who": "telling", "when": "always", "text": "a dead birch hangs in a live one. you cut the live one, and both come down.", "from": "old:l_hung_birch"}
+{"id": "l_clear_view", "in": "t_clear_view", "seq": 1, "who": "telling", "when": "always", "text": "the near scrub is cut back. from the fire you see out the gap in the walls.", "from": "old:l_clear_view"}
+{"id": "l_thick_birch", "in": "t_thick_birch", "seq": 1, "who": "telling", "when": "always", "text": "you fell a birch thicker than you are. the ground jumps when it lands.", "from": "old:l_thick_birch"}
+{"id": "l_split_birch", "in": "t_split_birch", "seq": 1, "who": "telling", "when": "always", "text": "an old birch stands split down its length. half the work is done.", "from": "old:l_split_birch"}
+{"id": "l_roof_beam", "in": "t_roof_beam", "seq": 1, "who": "telling", "when": "always", "text": "you drag a roof beam from the rubble. under the rot, it's sound.", "from": "old:l_roof_beam"}
+{"id": "l_lintel", "in": "t_lintel", "seq": 1, "who": "telling", "when": "always", "text": "you lever a lintel out of the rubble. the wall under it was holding nothing up.", "from": "old:l_lintel"}
+{"id": "l_doorway", "in": "t_doorway", "seq": 1, "who": "telling", "when": "always", "text": "a doorframe stands on its own, no walls to it. you step through, not round.", "from": "old:l_doorway"}
+{"id": "l_cut_stones", "in": "t_cut_stones", "seq": 1, "who": "telling", "when": "always", "text": "you clear the ash off a kerb of cut stone. the blocks lift out whole.", "from": "old:l_cut_stones"}
+{"id": "l_chimney", "in": "t_chimney", "seq": 1, "who": "telling", "when": "always", "text": "a fallen chimney, its stones still squared, soot on one face.", "from": "old:l_chimney"}
+{"id": "l_root_hollow", "in": "t_root_hollow", "seq": 1, "who": "telling", "when": "always", "text": "a hollow full of roots, thick ones, clean of grit.", "from": "old:l_root_hollow"}
+{"id": "l_furrow", "in": "t_furrow", "seq": 1, "who": "telling", "when": "always", "text": "you follow a furrow under the ash. roots grow all along it.", "from": "old:l_furrow"}
 {"id": "l_camp_1", "in": "camp_1", "seq": 1, "who": "telling", "when": "always", "text": "you've stopped tripping on the rubble.", "from": "old:l_camp_1"}
 {"id": "l_camp_2", "in": "camp_2", "seq": 1, "who": "telling", "when": "always", "text": "you could find anything here in the dark. there isn't much to find.", "from": "old:l_camp_2"}
 {"id": "l_camp_3", "in": "camp_3", "seq": 1, "who": "telling", "when": "always", "text": "seven lengths of wet wood fit along the wall now. you know which seven.", "from": "old:l_camp_3"}
+{"id": "l_camp_4", "in": "camp_4", "seq": 1, "who": "telling", "when": "always", "text": "you find a better way to hang the catch.", "from": "old:l_camp_4"}
+{"id": "l_camp_5", "in": "camp_5", "seq": 1, "who": "telling", "when": "always", "text": "you cut the strips thinner. the same catch goes further.", "from": "old:l_camp_5"}
+{"id": "l_camp_6", "in": "camp_6", "seq": 1, "who": "telling", "when": "always", "text": "the larder holds half as much again as it did. you'll need it.", "from": "old:l_camp_6"}
+{"id": "aim_two", "in": "goal", "seq": 1, "who": "telling", "when": "done:take_stock", "text": "store up enough for both of you.", "from": "old:aim_two"}
+{"id": "aim_worth", "in": "goal", "seq": 1, "who": "telling", "when": "seen:t_prints", "text": "be worth coming back to.", "from": "old:aim_worth"}
+{"id": "aim_hold", "in": "goal", "seq": 1, "who": "telling", "when": "done:look_over_camp", "text": "keep the camp standing, whoever's out there.", "from": "old:aim_hold"}
 {"id": "aim_food", "in": "goal", "seq": 1, "who": "telling", "when": "seen:t_morning", "text": "find food that isn't roots.", "from": "old:aim_food"}
 {"id": "aim_night", "in": "goal", "seq": 1, "who": "telling", "when": "done:evening", "text": "see the night out.", "from": "old:aim_night"}
 {"id": "aim_stay", "in": "goal", "seq": 1, "who": "telling", "when": "done:knap_edge", "text": "make this somewhere you could stay.", "from": "old:aim_stay"}
@@ -81,4 +134,9 @@
 {"id": "aim_fire", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "you're freezing. a fire, before dark.", "from": "old:aim_fire"}
 {"id": "n_day_b2", "in": "journal", "seq": 1, "who": "journal", "when": "done:strike_fire", "text": "fire, by my own hand. the first thing i've made, that i know of", "from": "old:n_day_b2"}
 {"id": "j_coat_first", "in": "journal", "seq": 1, "who": "journal", "when": "done:search_coat", "text": "found a book inside my coat, the first pages torn out at the stitching. a stub of charcoal was wrapped in with it. i don't remember putting either there", "from": "old:j_coat_first"}
-{"id": "j_knap_first", "in": "journal", "seq": 1, "who": "journal", "when": "done:knap_edge", "text": "split a flint for an edge. it broke wrong and cut two of my fingers open. wiping the blood off, i found a mark inside my wrist, old and neater than any scar. i don't know how i got it", "from": "old:j_knap_first"}
+{"id": "j_knap_first", "in": "journal", "seq": 1, "who": "journal", "when": "stage:knap_edge>=1", "text": "split a flint for an edge. it broke wrong and cut two of my fingers open. wiping the blood off, i found a mark inside my wrist, old and neater than any scar. i don't know how i got it", "from": "old:j_knap_first"}
+{"id": "n_day_b3", "in": "journal", "seq": 1, "who": "journal", "when": "done:take_stock", "text": "so i'm not the only one left. a woman came in out of the grey and sat down like it was her fire", "from": "old:n_day_b3"}
+{"id": "j_prints_first", "in": "journal", "seq": 1, "who": "journal", "when": "seen:t_prints", "text": "one set of prints from the gap to the larder. three roots gone. a strip of smoked meat left on the warm stone, and i never smoked it", "from": "old:j_prints_first"}
+{"id": "j_snares_first", "in": "journal", "seq": 1, "who": "journal", "when": "stage:set_snare>=1", "text": "found an old snare on an animal trail, rusted to flakes, and set two of mine beside it. the last one went in fast. my hands knew the knot", "from": "old:j_snares_first"}
+{"id": "j_thick_birch_first", "in": "journal", "seq": 1, "who": "journal", "when": "seen:t_thick_birch", "text": "felled a birch thicker than i am. the ground jumped when it landed, and so did i", "from": "old:j_thick_birch_first"}
+{"id": "j_screen_first", "in": "journal", "seq": 1, "who": "journal", "when": "stage:screen_fire>=1", "text": "staked a wattle panel beside the fire, then a second at an angle to it. sat in the corner between them, and the heat stayed with me", "from": "old:j_screen_first"}
