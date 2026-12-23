@@ -157,7 +157,7 @@ def page(ids: Ids) -> Page:
     hurt = Hurt(PersonId(ids.people[1]), EffectId("i-1/r"), NOW, NOW + 5, NOW + 10)
     look = Look(frozenset({"work", "book"}), frozenset({PlaceId("post")}), frozenset({"flats"}), frozenset({StoreId(ids.wood[0])}),
                 frozenset({OfferId(ids.open[0])}), frozenset(LineKey(f"l_journal_{n}") for n in range(700)),
-                {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)})
+                {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)}, frozenset(PersonId(p) for p in ids.people))
     return Page(look, tuple(Note(said(f"l_note_{n}"), True) for n in range(150)),
                 LastVisit((said("l_home"),), (Ended(Result(finish, (said("l_end"),)), (hurt,)),), (said("l_talk"),)))
 

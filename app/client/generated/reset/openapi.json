@@ -2442,6 +2442,16 @@
             "title": "Other Ids",
             "type": "array"
           },
+          "people_ids": {
+            "default": [],
+            "description": "Whom the town's picture draws while it is on screen: they have been met. Only those it does draw now are kept.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "People Ids",
+            "type": "array"
+          },
           "talk_ids": {
             "default": [],
             "description": "Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an\nanswer's reply and the coming home come again with every view, a reload included.",

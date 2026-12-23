@@ -1,8 +1,10 @@
-"""What the page says was seen, as it stands now: a card, to be kept as the player last saw it (SC22), and the pages of the Book."""
+"""What the page says was seen, as it stands now: a card, to be kept as the player last saw it (SC22), the pages of the Book and whom the
+town's picture draws."""
 from collections.abc import Mapping
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
+from ...design.ids import PersonId
 from ...economy.cards import Wait, asks, is_open, state_of, waits
 from ...economy.stages import goes, under_way
 from ...economy.stores import Town
@@ -13,6 +15,7 @@ from ..page import CardLook
 from ..save import Save
 from .book import book
 from .desk import desk
+from .places import town_picture
 
 
 def card_looks(save: Save, catalogue: Catalogue, cards: tuple[CardId, ...]) -> Mapping[CardId, CardLook]:
@@ -29,6 +32,14 @@ def pages_there(save: Save, catalogue: Catalogue, pages: tuple[str, ...]) -> fro
     if not pages:
         return frozenset()
     return frozenset(pages) & {there.page for part in book(desk(save, catalogue, Seam())) for there in part.pages}
+
+
+def people_drawn(save: Save, catalogue: Catalogue, people: frozenset[PersonId]) -> frozenset[PersonId]:
+    """Those of `people` that the town's picture draws. Any other id is left out: it would be met without having been seen."""
+    if not people:
+        return frozenset()
+    there = town_picture(desk(save, catalogue, Seam()))
+    return people & {f.person for f in there.figures} if there else frozenset()
 
 
 def _look(town: Town, card: Card) -> CardLook:
