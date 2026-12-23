@@ -3,10 +3,11 @@ they do."""
 from dataclasses import replace
 
 from ashfall_app.api.game.convert import wire_book, wire_view
+from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.told import BookPart, PageView, PartView, Spoken, Voice
 from tests.api.reset.view_made import made_view
 
-SAID = Spoken(line="x1", text="Painted it.", voice=Voice.JOURNAL, person=None, name=None, face=None, struck=False, tap=None, links=())
+SAID = Spoken(line=LineKey("x1"), text="Painted it.", voice=Voice.JOURNAL, person=None, name=None, face=None, struck=False, tap=None, links=())
 
 
 def page(i: str, new: bool, *lines: Spoken) -> PageView:
