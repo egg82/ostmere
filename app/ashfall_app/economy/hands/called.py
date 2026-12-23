@@ -1,21 +1,36 @@
 """A rule or the head of the queue that taps a card, in the opening alone (rulings 462 and 463)."""
 from dataclasses import replace
 
+from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
 from ..cards import Wait, started, state_of, waits
-from ..stages import finished
+from ..stages import finished, under_way
 from ..state import Day, Economy, Queued, QueuedTap, TapRule
 from ..stores import Town, amount_in
+from .by_share import can_share, lent
 from .mixes import Runs, retired_in, runs
 
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the head of the queue."""
-    for step in (_left, started, called, _next):
+    for step in (_left, _handed, started, called, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
+
+
+def _handed(town: Town) -> Economy:
+    """A bar that a share began has all of the hands once its card is tapped."""
+    economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    for card, state in economy.cards.items():
+        if day.tap is None and state.tapped and can_share(town.plan.catalogue.cards[card]) and under_way(state):
+            return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card)})
+    return economy
+
+
+def _tappable(town: Town, card: Card) -> bool:
+    return waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card)
 
 
 def _left(town: Town) -> Economy:
@@ -47,7 +62,7 @@ def _next(town: Town) -> Economy:
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, day)
-    ready = waits(town, card) == (Wait.TAP,) and now.mix is None and (card.passes or now.card is None)
+    ready = _tappable(town, card) and now.mix is None and (card.passes or now.card is None)
     return _tapped(town, card.id) if ready else town.economy
 
 
@@ -59,7 +74,7 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or n not in day.on:
             continue
         card = town.plan.catalogue.cards[rule.card]
-        if waits(town, card) == (Wait.TAP,) and (card.passes or _free(town, day, n)):
+        if _tappable(town, card) and (card.passes or _free(town, day, n)):
             return _tapped(town, card.id)
     return town.economy
 

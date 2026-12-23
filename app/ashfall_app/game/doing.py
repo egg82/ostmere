@@ -10,6 +10,7 @@ from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cards import is_open, state_of, taps
+from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.stages import between, finished
@@ -154,7 +155,7 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
 
 def _can_tap(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
-    return taps(card, town.facts) and between(state, card) and not state.tapped
+    return taps(card, town.facts) and between(state, card) and not state.tapped or lent(state, card)
 
 
 def _has(town: Town, mix: MixId) -> bool:
