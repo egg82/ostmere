@@ -35,3 +35,6 @@
 :is(.place-row, .to-person):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .visit-page { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; }
 .visit-page > .foot-bar { margin: auto 0 0; }
+/* Its Back bar stands where the home screen has its tabs, so what else is stuck to the foot of the screen stands above it. */
+.visit-page { --bar-h: calc(3.95rem + 1px + env(safe-area-inset-bottom)); }
+.visit-page .party-foot { bottom: var(--bar-h); max-height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h)); }

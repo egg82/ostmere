@@ -66,6 +66,8 @@ class Board implements Part {
     const { ctx, card, pick } = this;
     if (!card || this.node.hidden) return;
     if (pick.party) this.know(pick.party);
+    const { last } = this;
+    if (last) this.doing.retell((person) => hurtOf(ctx, last, person));
     setText(this.title, ctx.word("heading/who_can_go"));
     setText(this.size, ctx.word("least_most", { n: String(card.least), m: String(card.most) }));
     setText(this.empty, card.if_empty ? ctx.word("if_nobody", { people: LIST.format(card.if_empty.going.map((t) => t.name)) }) : ctx.word("waits_sent"));
