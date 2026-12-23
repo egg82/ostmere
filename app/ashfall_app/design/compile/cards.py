@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ...engine.core.ids import CardId, OfferId, SkillId, StoreId
-from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, Setting, Standing)
+from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, SaysLeft, Setting, Standing)
 from ..conditions import ALWAYS, Condition, Not, Value
 from ..effects import CrewTarget, Effect, PersonTarget, StateTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
@@ -96,7 +96,8 @@ class Cards:
         return Standing(flow("makes"), flow("takes"), None if r.get("by_itself") is None else exact(r["by_itself"]),
                         self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
                         self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else (),
-                        tuple((StateId(name), int(exact(made))) for name, made in r.get("thins", {}).items()))
+                        tuple((StateId(name), int(exact(made))) for name, made in r.get("thins", {}).items()),
+                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None)
 
     def heir(self, name: str) -> CardId:
         if all(name != r["id"] or r.get("kind") != "standing" for _, r in self.src.rows["play"]):

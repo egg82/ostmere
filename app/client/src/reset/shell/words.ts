@@ -1,5 +1,5 @@
 // The page's own words, by their ids in content/reset/sheets/ui-words-*.jsonl, with `heading/` before a heading's
-// id and `many/` before an item's for its plural. The server sends the ones a view needs (own_words).
+// id, `wait/` before a wait's, and `many/` before an item's for its plural. The server sends the ones a view needs (own_words).
 import type { Wire } from "../../api/reset";
 
 /** Every one the page asks for. test/reset/words.test.ts holds them to the sheets. */
@@ -9,18 +9,18 @@ export const WORDS = [
   "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
   "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
   "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
-  "ready_in", "out_until", "waiting_for", "stage_of", "stage_done", "stage_next", "stage_later",
+  "ready_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next", "stage_later",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_limited",
   "work_empty", "start", "stop", "hours", "many/hours",
   "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open", "rate_none", "wood_out", "not_counted", "catching_up",
   "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
   "heading/who_can_go", "send", "send_one", "go", "least_most", "need_more_people", "party_full", "nobody_going", "if_nobody",
-  "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "full_day", "many/meals",
+  "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "full_day", "meals", "many/meals",
   "save", "save_new", "add", "undo", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
   "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
   "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-  "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
+  "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",
   "heading/book", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",

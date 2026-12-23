@@ -1,9 +1,9 @@
 // A scene, played: the picture above, then the lines, one at a press. A tap anywhere goes on, nothing goes by itself, and a line
 // that waits goes on only by the thing it is about. The end of the last line is reported; a reload starts from the first again.
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
-import { items } from "../shell/amounts";
+import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { Pictured } from "./picture";
+import { lightWord, Pictured } from "./picture";
 import { playOf, restOf, type Play } from "./play";
 import { Saying } from "./saying";
 
@@ -60,7 +60,7 @@ class SceneScreen implements Screen {
     this.reported = null;
     this.saying.clear();
     this.picture.point(null);
-    this.picture.draw(play.picture, play.picture && this.ctx.word(play.picture.light));
+    this.picture.draw(play.picture, play.picture && this.ctx.word(lightWord(play.picture.light)));
     setText(this.rest, this.ctx.word("show_rest"));
     this.buttons();
     this.main.focus({ preventScroll: true });
@@ -131,7 +131,7 @@ class SceneScreen implements Screen {
 
   private close(): void {
     this.saying.moved((this.play?.moved ?? []).map((a) => ({
-      out: a.units < 0, text: this.ctx.word(a.units < 0 ? "spent" : "gained", { n: items(a.units), item: a.name }),
+      out: a.units < 0, text: this.ctx.word(a.units < 0 ? "spent" : "gained", { n: (a.units < 0 ? itemsNeeded : itemsHeld)(a.units), item: a.name }),
     })));
     this.buttons();
   }

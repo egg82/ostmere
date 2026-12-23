@@ -20,7 +20,7 @@ class Piece(Wire):
     """Which of the piece's drawings. None: nothing says yet, and it is left out."""
     x: int
     y: int
-    """Its foot. A piece further down is drawn over one further up in the same layer."""
+    """Its foot. A piece further down is drawn over one further up in the same layer, but the `ground` layer's are drawn in the order that they are listed in."""
     layer: Layer
     """The layers are drawn in the order that they are listed in. People stand."""
     loop: Loop | None
@@ -41,6 +41,15 @@ class Focus(Wire):
     y: int
 
 
+class Box(Wire):
+    """A part of a picture, from its top left corner to its bottom right."""
+
+    x0: int
+    y0: int
+    x1: int
+    y1: int
+
+
 class Picture(Wire):
     drawing: Id
     shows: Words
@@ -52,6 +61,8 @@ class Picture(Wire):
     figures: list[Figure]
     focus: Focus | None
     """Where something is happening, for a screen that can't show it all. Null: nowhere in particular."""
+    ash: list[Box]
+    """The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none."""
 
 
 class Person(Wire):

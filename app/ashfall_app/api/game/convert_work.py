@@ -53,7 +53,7 @@ def _answer(n: Names, a: AnswerView) -> work.Answer:
 
 def _price(n: Names, rows: Iterable[tuple[str, int, int | None]]) -> list[work.Price]:
     """Rows of a store, what is needed and what there is."""
-    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have) for s, need, have in rows]
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
 
 def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
@@ -97,5 +97,5 @@ def card(n: Names, c: CardView) -> work.Card:
         usual=list(c.usual),
         settings=[_setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
         work=c.work, nobody_on=c.nobody_on, one_tap=c.one_tap, blocked=block(n, c.lacks), queue_as=c.queue_as, opens_at=c.opens_at, glows=c.glows,
-        times=c.times,
+        times=c.times, done_work=c.done_work,
     )

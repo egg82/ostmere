@@ -1,9 +1,10 @@
-// A place's picture to look about in (SC61) and to tap people in (SC60): drawn no smaller than its own pixels, so on a phone it
-// shows the part where something is happening and is dragged to the rest. A tap says who is there, by the button of each.
+// A place's picture to look about in (SC61) and to tap people in (SC60): all of an early town shows, as wide as
+// today's page has it, and of a later one the part where something is happening, dragged to the rest. A tap says who is there, by the button of each.
 import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
 import { face } from "../scene/face";
-import { Pictured } from "../scene/picture";
+import { isWhole, scaleIn } from "../scene/cover";
+import { lightWord, Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 
 type Picture = Wire["Picture"];
@@ -62,7 +63,7 @@ export class Looking {
     const focus = `${picture.drawing}/${picture.focus?.x},${picture.focus?.y}`;
     if (focus !== this.focus) this.at = null;
     this.focus = focus;
-    this.picture.draw(picture, this.ctx.word(picture.light));
+    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)));
     const figures = [...picture.figures].sort((a, b) => a.y - b.y || a.x - b.x);   // the order they are drawn and reached in
     this.buttons = keyed(this.taps, figures, (f) => f.person, this.buttons, (f) => {
       const button = el("button", "figure-tap");
@@ -78,9 +79,14 @@ export class Looking {
 
   private fit(): void {
     const picture = this.drawn;
-    const w = this.box.clientWidth, h = this.box.clientHeight;
+    const w = this.box.clientWidth;
     if (!picture || !(w > 0)) return;
-    this.scale = Math.max(1, w / picture.width, h / picture.height);
+    const art = [picture.width, picture.height] as const;
+    this.box.dataset["whole"] = String(isWhole(art));
+    this.box.style.maxHeight = "";   // what the page gives it, before it is as low as its picture
+    this.scale = scaleIn([w, this.box.clientHeight], art);
+    this.box.style.maxHeight = `${picture.height * this.scale}px`;
+    const h = this.box.clientHeight;
     const { scale } = this;
     for (const node of [this.art, this.picture.node]) {
       node.style.width = `${picture.width * scale}px`;

@@ -201,6 +201,7 @@ assert.deepEqual([shares(p), all(p, ".tile-gave").length], [before, 0]);
 const submit = (p: Page): void => { one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit")); };
 p = await opened(SMALL);
 press(button(p, "Save as new"));
+set(p, ".ask-name", " ", "input");
 assert.equal(held(one(p, ".mix-ask > .main-button"), "disabled"), true);
 submit(p);
 set(p, ".ask-name", " Fridays ", "input");
@@ -227,7 +228,7 @@ assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix
 assert.equal(all(p, "option").filter((o) => held(o, "value") === "m2").length, 0);
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
 ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, level_units: 1, until_units: 0, name: "marbles" }, mix: "m1" }];
-assert.deepEqual(new Editing(ruledView, new Drafts(null)).users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
+assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again
 p = await opened(SMALL);

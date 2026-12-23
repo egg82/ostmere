@@ -2,7 +2,7 @@
 drawn next to one of those (format.md, `with`)."""
 from collections import Counter
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ...design.cards import Card
 from ...design.conditions import Cases, Facts
@@ -41,8 +41,12 @@ class Placed:
     """`figures.states_of` the scene records."""
     feet: Mapping[str, Point]
     """`figures.feet_of` them. Whatever is beside a thing keeps to the thing's spot."""
+    grounds: Mapping[str, Point]
+    """`figures.grounds_of` the spots. A thing whose row has no foot stands on its spot's; a person never does."""
     layers: Mapping[str, Layer]
     """`figures.layers_of` them."""
+    burns: Mapping[tuple[str, str], str]
+    """`figures.burns_of` them."""
     side: str
     work: str | None
     _beside: Counter[Point] = field(default_factory=Counter[Point])
@@ -94,13 +98,17 @@ class Placed:
         found = ((person, got, self.person(person)) for person, got in self.people.items())
         return tuple(FigureView(person, got.piece, got.pose, *at) for person, got, at in found if at is not None)
 
-    def pieces(self) -> tuple[PieceView, ...]:
-        """One whose row shows nothing now isn't drawn, but what goes with it still has its place."""
+    def pieces(self, inside: Callable[[int, int], bool]) -> tuple[PieceView, ...]:
+        """One whose row shows nothing now isn't drawn, but what goes with it still has its place. `inside` is asked of where a thing
+        stands: a drawing may hang over the edge."""
         order = [*Layer]
         out: list[PieceView] = []
         for ident, record in self.scene.items():
             at, cases = self.piece(ident), self.states.get((ident, self.side))
             state = None if cases is None else first(cases, self.facts.holds)
-            if at is not None and (cases is None or state is not None):
-                out.append(PieceView(str(record.fields["piece"]), state, *self.feet.get(ident, at), layer=self.layers.get(ident, Layer.STANDING)))
-        return tuple(sorted(out, key=lambda p: (order.index(p.layer), p.y, p.x)))
+            if at is not None and inside(*at) and (cases is None or state is not None):
+                foot = self.feet.get(ident) or self.grounds.get(spot_of(record, self.facts, self.work) or "", at)
+                seen = PieceView(str(record.fields["piece"]), state, *foot, layer=self.layers.get(ident, Layer.STANDING))
+                flames = None if state is None else self.burns.get((ident, state))
+                out += [seen] if flames is None else [seen, replace(seen, state=flames, layer=Layer.FLAME)]
+        return tuple(sorted(out, key=lambda p: (order.index(p.layer), *((0, 0) if p.layer is Layer.GROUND else (p.y, p.x)))))

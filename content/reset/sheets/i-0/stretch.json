@@ -2,5 +2,6 @@
   "id": "i-0",
   "opens": "always",
   "ends": "cart_news",
-  "second_day": "seen:t_h1"
+  "second_day": "seen:t_h1",
+  "dark_until": "done:look_around"
 }

@@ -964,6 +964,36 @@
         "title": "BookShown",
         "type": "object"
       },
+      "Box": {
+        "additionalProperties": false,
+        "description": "A part of a picture, from its top left corner to its bottom right.",
+        "properties": {
+          "x0": {
+            "title": "X0",
+            "type": "integer"
+          },
+          "y0": {
+            "title": "Y0",
+            "type": "integer"
+          },
+          "x1": {
+            "title": "X1",
+            "type": "integer"
+          },
+          "y1": {
+            "title": "Y1",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x0",
+          "y0",
+          "x1",
+          "y1"
+        ],
+        "title": "Box",
+        "type": "object"
+      },
       "Camp": {
         "additionalProperties": false,
         "description": "The camp's level, from the first one reached. It isn't among `stores`.",
@@ -1310,6 +1340,17 @@
             ],
             "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
             "title": "Times"
+          },
+          "done_work": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HandSeconds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."
           }
         },
         "required": [
@@ -1341,7 +1382,8 @@
           "queue_as",
           "glows",
           "opens_at",
-          "times"
+          "times",
+          "done_work"
         ],
         "title": "Card",
         "type": "object"
@@ -2213,11 +2255,12 @@
         "type": "object"
       },
       "Layer": {
-        "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING).",
+        "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.",
         "enum": [
           "ground",
           "ground_light",
           "standing",
+          "flame",
           "light"
         ],
         "title": "Layer",
@@ -2225,6 +2268,7 @@
       },
       "Light": {
         "enum": [
+          "dark",
           "night",
           "morning",
           "day",
@@ -3380,6 +3424,14 @@
               }
             ],
             "description": "Where something is happening, for a screen that can't show it all. Null: nowhere in particular."
+          },
+          "ash": {
+            "description": "The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.",
+            "items": {
+              "$ref": "#/components/schemas/Box"
+            },
+            "title": "Ash",
+            "type": "array"
           }
         },
         "required": [
@@ -3390,7 +3442,8 @@
           "light",
           "pieces",
           "figures",
-          "focus"
+          "focus",
+          "ash"
         ],
         "title": "Picture",
         "type": "object"
@@ -3418,7 +3471,7 @@
             "type": "integer"
           },
           "y": {
-            "description": "Its foot. A piece further down is drawn over one further up in the same layer.",
+            "description": "Its foot. A piece further down is drawn over one further up in the same layer, but the `ground` layer's are drawn in the order that they are listed in.",
             "title": "Y",
             "type": "integer"
           },
@@ -3685,13 +3738,25 @@
               }
             ],
             "description": "None: nobody has counted."
+          },
+          "one": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The store's name for one of it, where its word has a plural."
           }
         },
         "required": [
           "store",
           "name",
           "need_units",
-          "have_units"
+          "have_units",
+          "one"
         ],
         "title": "Price",
         "type": "object"

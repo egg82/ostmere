@@ -66,7 +66,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -87,7 +88,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c01",
@@ -122,7 +124,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -143,7 +146,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c02",
@@ -178,7 +182,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -199,7 +204,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c03",
@@ -234,7 +240,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -255,7 +262,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c04",
@@ -290,7 +298,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -311,7 +320,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c05",
@@ -346,7 +356,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -367,7 +378,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c06",
@@ -402,7 +414,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -423,7 +436,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c07",
@@ -458,7 +472,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -479,7 +494,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c08",
@@ -514,7 +530,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -535,7 +552,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c09",
@@ -570,7 +588,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -591,7 +610,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c10",
@@ -626,7 +646,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -647,7 +668,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c11",
@@ -682,7 +704,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -703,7 +726,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [
@@ -1611,7 +1635,15 @@
    "focus": {
     "x": 320,
     "y": 360
-   }
+   },
+   "ash": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 960,
+     "y1": 832
+    }
+   ]
   },
   "people": [
    {
@@ -1792,7 +1824,15 @@
      "focus": {
       "x": 320,
       "y": 360
-     }
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ]
     },
     "reached": null,
     "counts": [],
@@ -1915,7 +1955,15 @@
      "focus": {
       "x": 320,
       "y": 360
-     }
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ]
     },
     "reached": null,
     "counts": [],
@@ -2155,6 +2203,14 @@
     "text": "Waiting for {n} more {what}"
    },
    {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
+   },
+   {
     "word": "stage_of",
     "text": "Stage {n} of {all}"
    },
@@ -2331,6 +2387,10 @@
     "text": "Can work a full day in {t}"
    },
    {
+    "word": "meals",
+    "text": "meal"
+   },
+   {
     "word": "many/meals",
     "text": "meals"
    },
@@ -2501,6 +2561,10 @@
    {
     "word": "new_mix",
     "text": "New mix"
+   },
+   {
+    "word": "first_mix",
+    "text": "Main"
    },
    {
     "word": "delete_mix_ruled",

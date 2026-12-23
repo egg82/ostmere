@@ -36,6 +36,7 @@ def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -
         figures=[p.Figure(person=t.id, name=t.name, sprite=f"sprite_{t.id}", pose="standing", x=100 + 22 * (i % 30), y=340 + 40 * (i // 30))
                  for i, t in enumerate(PEOPLE[:figures])],
         focus=p.Focus(x=320, y=360),
+        ash=[p.Box(x0=0, y0=0, x1=960, y1=832)],
     )
 
 
@@ -44,7 +45,7 @@ def amount(store: int, items: float) -> Amount:
 
 
 def price(store: int, need: float, have: float) -> Price:
-    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q))
+    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), one=None)
 
 
 def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:
@@ -81,7 +82,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         card=f"c{i:02}", name=f"Repaint the {('green door', 'north shed', 'long fence behind the bakery', 'boat')[i % 4]} ({i + 1})",
         paragraphs=["Two coats, and a day to dry between them."], at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
-        ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[],
+        ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], done_work=None,
         work=6 * 3600, nobody_on=False, one_tap=None, blocked=None, queue_as=None, opens_at=None, glows=False, times=None,
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})

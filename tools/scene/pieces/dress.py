@@ -8,6 +8,7 @@ from collections.abc import Callable
 from PIL import Image
 
 from draw import kit
+from draw.figures import weathered
 from pieces import ops
 from pieces.palette import INKS, RAMPS
 from pieces.ops import CLEAR, Px, light, remap, shade_of
@@ -136,4 +137,4 @@ def broad(sheet: Image.Image, n: int, top: int = 20) -> Image.Image:
     return out
 
 
-OPS: dict[str, Callable[..., Image.Image]] = ops.OPS | {f.__name__: f for f in (dress, cloth, ink, soften, tall, broad)}
+OPS: dict[str, Callable[..., Image.Image]] = ops.OPS | {f.__name__: f for f in (dress, cloth, ink, soften, weathered, tall, broad)}

@@ -1,7 +1,9 @@
 /* A place's page and the list of places (places/). The stores' rows are the head's (css/head.css) and the cards the work page's. */
 .place-page { padding: 0 0 1rem; }
-.looking-box { height: 30dvh; overflow: auto; background: var(--stage); cursor: grab; scrollbar-width: none; }
-.looking-art { position: relative; min-width: 100%; }
+.looking-box { height: 60dvh; overflow: auto; background: var(--stage); cursor: grab; scrollbar-width: none; }
+.looking-box[data-whole="false"] { height: 30dvh; }   /* a part of a later town, dragged about in */
+@media (min-width: 46rem) { .looking-box[data-whole="false"] { height: 60dvh; } }
+.looking-art { position: relative; margin: 0 auto; overflow: hidden; }
 /* a button over each person, their feet at its foot; it is seen only when it has the focus */
 .figure-tap { position: absolute; width: 44px; min-height: 44px; transform: translate(-50%, -100%); margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
 .figure-tap:focus-visible { outline: 3px solid var(--ink-hi); box-shadow: 0 0 0 5px var(--bg); }

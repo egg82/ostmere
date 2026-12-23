@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
 import { blockedLines } from "../shell/refusal";
-import { itemsHeld, itemsNeeded, listed } from "../shell/amounts";
+import { listed, itemsHeld, itemsNeeded } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked } from "../talk/leads";
 

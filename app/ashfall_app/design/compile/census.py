@@ -9,7 +9,7 @@ NOTE = "words for people"
 FROM = "where the design took it from"
 CASES = "when"
 CARRIED = {
-    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day",
+    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk drops_waiting second_day dark_until",
     "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board mark_of goes_out[].when goes_out[].rates",
     "thresholds": "state measures of set level ends",
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
@@ -27,7 +27,7 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* retired_by pool until again lands crosses "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by pool until again lands crosses "
             "street heat at_once lesson crew.left passes glows takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
@@ -47,7 +47,7 @@ CARRIED = {
     "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
-    "scenes": "record piece foot layer day day[].when day[].state night night[].when night[].state fit", "files": "piece state file frames ms",
+    "scenes": "record piece foot layer burns[].state burns[].flames day day[].when day[].state night night[].when night[].state fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }

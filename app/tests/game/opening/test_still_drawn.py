@@ -69,6 +69,14 @@ def test_what_was_built_stands_over_the_hand_over_until_its_until_holds_and_agai
     assert "opened_larder" in drawn(put_so(built, stages={"clay_hearth": 0}), book, light)
 
 
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_ground_is_worn_once_the_opening_has_ended_and_ever_after(light: Light) -> None:
+    was = before("base")
+    now = over(was)
+    later = put_so(now, "K3", "B5", "B16")
+    assert [("worn_ground" in drawn(save, compiled(), light)) for save in (was, now, later)] == [False, True, True]
+
+
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
     was = put_so(before("base"), stages={"ring_it": 1})
     fire = [r for r in with_larder().screens if r.kind == "scene" and r.id == "i-0/camp_fire"]
@@ -103,7 +111,7 @@ def ended(save: Save, name: str) -> Save | None:
     """The save as ruling 527 says this one goes. None: it never does."""
     match name:
         case "larder": return put_so(save, states={"larder_burned": True})
-        case "smoke_rack": return put_so(save, "B7")
+        case "smoke_rack": return put_so(save, "B5")
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, stages={"clay_hearth": 1})
@@ -112,7 +120,7 @@ def ended(save: Save, name: str) -> Save | None:
 
 def test_the_rows_are_those_of_the_ruling() -> None:
     drawn_after = {r["id"] for r in rows("carried") if r["keeps"] == "outlives"} & {r["id"] for r in rows("scene")}
-    assert drawn_after == set(BUILT)
+    assert drawn_after == {*BUILT, "worn_ground"}
 
 
 @pytest.mark.parametrize("name", BUILT)
@@ -136,7 +144,7 @@ def test_the_woodstack_never_goes() -> None:
     assert "opened_woodstack" in drawn(put_so(now, *compiled().beats), compiled())
 
 
-APART = {"clay_hearth": {"fireback", "i-1/camp_fire", "i-1/ground_glow"}}
+APART = {"clay_hearth": {"worn_ground", "fireback", "i-1/camp_fire", "i-1/ground_glow"}}
 """By spot, the records that are drawn at it together and are different things. Two at a spot that aren't here are one thing twice."""
 
 
@@ -155,12 +163,13 @@ def test_nothing_is_drawn_twice_as_a_stretch_starts(stretch: str, side: str) -> 
     facts, at = facts_of(at_start(stretch), book, Seam()), defaultdict[str | None, set[str]](set)
     for name, record in shown(facts, side, drawn_as(by_kind["scene"], by_kind["scenes"])).items():
         at[spot_of(record, facts, None)].add(name)
-    assert set(BUILT) - {"smoke_rack"} <= set().union(*at.values())
+    assert set(BUILT) - ({"smoke_rack"} if stretch == "i-2" else set()) <= set().union(*at.values())
     assert {spot: names for spot, names in at.items() if len(names) > 1 and not names <= APART.get(str(spot), set())} == {}
 
 
 def test_there_is_one_rack_whatever_has_become_of_it() -> None:
-    """i-2's own rack is drawn whole, so it takes over the opening's poles."""
+    """i-2's own rack is drawn whole, so the opening's goes as i-2 opens (ruling 533)."""
     now = at_start("i-2")
-    for save in (at_start("i-1"), now, put_so(now, "B7"), put_so(now, "B7", stages={"fill_rack": 1})):
-        assert len([p for p in drawn(save, compiled()) if p in ("opened_rack", "smoking_rack")]) == 1
+    saves = (at_start("i-1"), now, put_so(now, "B7"), put_so(now, "B7", stages={"fill_rack": 1}))
+    racks = [[p for p in drawn(save, compiled()) if p in ("opened_rack", "smoking_rack")] for save in saves]
+    assert racks == [["opened_rack"], ["smoking_rack"], ["smoking_rack"], ["smoking_rack"]]

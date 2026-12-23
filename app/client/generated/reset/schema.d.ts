@@ -312,6 +312,20 @@ export interface components {
             chapters: components["schemas"]["Chapter"][];
         };
         /**
+         * Box
+         * @description A part of a picture, from its top left corner to its bottom right.
+         */
+        Box: {
+            /** X0 */
+            x0: number;
+            /** Y0 */
+            y0: number;
+            /** X1 */
+            x1: number;
+            /** Y1 */
+            y1: number;
+        };
+        /**
          * Camp
          * @description The camp's level, from the first one reached. It isn't among `stores`.
          */
@@ -432,6 +446,8 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
+            /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
+            done_work: components["schemas"]["HandSeconds"] | null;
         };
         /**
          * CardChange
@@ -749,15 +765,15 @@ export interface components {
         /**
          * Layer
          * @description What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in
-         *     the same layer (people are with STANDING).
+         *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "light";
+        Layer: "ground" | "ground_light" | "standing" | "flame" | "light";
         /**
          * Light
          * @enum {string}
          */
-        Light: "night" | "morning" | "day" | "dusk";
+        Light: "dark" | "night" | "morning" | "day" | "dusk";
         /**
          * Line
          * @description One line. A tap shows the next; nothing goes by itself.
@@ -1156,6 +1172,11 @@ export interface components {
             figures: components["schemas"]["Figure"][];
             /** @description Where something is happening, for a screen that can't show it all. Null: nowhere in particular. */
             focus: components["schemas"]["Focus"] | null;
+            /**
+             * Ash
+             * @description The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.
+             */
+            ash: components["schemas"]["Box"][];
         };
         /**
          * Piece
@@ -1169,7 +1190,7 @@ export interface components {
             x: number;
             /**
              * Y
-             * @description Its foot. A piece further down is drawn over one further up in the same layer.
+             * @description Its foot. A piece further down is drawn over one further up in the same layer, but the `ground` layer's are drawn in the order that they are listed in.
              */
             y: number;
             /** @description The layers are drawn in the order that they are listed in. People stand. */
@@ -1263,6 +1284,8 @@ export interface components {
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
+            /** @description The store's name for one of it, where its word has a plural. */
+            one: components["schemas"]["Words"] | null;
         };
         /**
          * Problem

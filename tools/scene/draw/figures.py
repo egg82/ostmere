@@ -39,16 +39,21 @@ def from_behind(feet: tuple[float, float], tweak: Callable[[Image.Image], Image.
     return stand(kit.walker(*PLAYER_SHEET, "up"), feet, tweak=tweak, held=held)
 
 
-def stand(src: Image.Image, feet: tuple[float, float], flip: bool = False,
-          tweak: Callable[[Image.Image], Image.Image] | None = None, held: Iterable[Held] = (),
-          behind: Iterable[Held] = ()) -> Image.Image:
-    """`figure` for any sprite frame: graded, cropped and stood with its feet on a spot."""
+def weathered(src: Image.Image) -> Image.Image:
+    """Clothes drained and a little browner, the skin close to its own tones."""
     sprite = kit.grade(src, **CLOTHES)
     skin = Image.eval(src.convert("RGB").convert("HSV").getchannel("H"), lambda h: 255 if h < 40 else 0)   # hue 0-50 deg
     warm = Image.eval(src.convert("RGB").convert("HSV").getchannel("S"), lambda v: 255 if v > 100 else 0)
     bright = Image.eval(src.convert("RGB").convert("HSV").getchannel("V"), lambda v: 255 if v > 150 else 0)
     mask = ImageChops.multiply(ImageChops.multiply(skin, warm), bright)
-    sprite = kit.keep_alpha(sprite, Image.composite(kit.grade(src, **SKIN).convert("RGB"), sprite.convert("RGB"), mask))
+    return kit.keep_alpha(sprite, Image.composite(kit.grade(src, **SKIN).convert("RGB"), sprite.convert("RGB"), mask))
+
+
+def stand(src: Image.Image, feet: tuple[float, float], flip: bool = False,
+          tweak: Callable[[Image.Image], Image.Image] | None = None, held: Iterable[Held] = (),
+          behind: Iterable[Held] = ()) -> Image.Image:
+    """`figure` for any sprite frame: graded, cropped and stood with its feet on a spot."""
+    sprite = weathered(src)
     if flip:
         sprite = sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     box = sprite.getchannel("A").getbbox()

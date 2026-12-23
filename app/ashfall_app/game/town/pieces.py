@@ -9,7 +9,7 @@ from ...design.records import Screen
 from ...design.sides import listed, words
 
 
-def _is_condition(value: object) -> TypeGuard[Condition]:
+def is_condition(value: object) -> TypeGuard[Condition]:
     return isinstance(value, (Atom, Not, Join))
 
 
@@ -28,7 +28,7 @@ def shown(facts: Facts, side: str, scene: Sequence[Screen]) -> dict[str, Screen]
     for record in holding:
         until = record.fields.get("until")
         if record.id in taken or not record.fields.get("piece") or not record.fields.get(side) \
-                or (_is_condition(until) and facts.holds(until)):
+                or (is_condition(until) and facts.holds(until)):
             continue
         out[record.id] = record
     return out

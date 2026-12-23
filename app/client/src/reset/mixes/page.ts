@@ -1,7 +1,7 @@
 // The mix page (SC37 to SC43): one person's day, the cards in their mix, and what an edit does, on one phone screen.
 import { el } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
-import { items } from "../shell/amounts";
+import { itemsRate } from "../shell/amounts";
 import type { Action } from "../shell/actions";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { noAnswer, whyNot } from "../shell/refusal";
@@ -61,7 +61,7 @@ export class MixPage implements Screen {
     this.bar = dayBar(ctx);
     this.grid = tileGrid(ctx, (r) => { this.chosen = r; this.redraw(); }, (r) => { this.join(r); });
     this.tools = mixTools(ctx, { back: () => { this.look({ kind: "mix" }); }, add: () => { this.look({ kind: "add" }); },
-      saveNew: () => { this.ask({ kind: "name" }); }, drop: () => { this.askDelete(); } });
+      saveNew: () => { this.ask({ kind: "name", given: this.now?.given ?? "" }); }, drop: () => { this.askDelete(); } });
     this.sheet = askSheet(ctx, { yes: (name) => { void (this.asking?.kind === "delete" ? this.drop(this.asking.mix) : this.saveAs(name)); }, no: () => { this.ask(null); } });
     this.effect = effects(ctx, (store) => {
       const on = this.now?.showing;
@@ -86,7 +86,7 @@ export class MixPage implements Screen {
 
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
-    this.now ??= new Editing(view, this.drafts);
+    this.now ??= new Editing(view, this.drafts, this.ctx.word("first_mix"));
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
@@ -154,7 +154,6 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
-    if (this.now.first) { this.ask({ kind: "name" }); return; }
     const from = this.now.mix.mix, { owner } = this;
     await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
   }
@@ -237,7 +236,7 @@ export class MixPage implements Screen {
 
   private wasted({ waste }: Shown): string | null {
     if (!waste) return null;
-    return `${this.ctx.word("store_full", { item: waste.name })}, ${this.ctx.word("wasted", { n: items(waste.wasted * HOUR), item: waste.name })}`;
+    return `${this.ctx.word("store_full", { item: waste.name })}, ${this.ctx.word("wasted", { n: itemsRate(waste.wasted * HOUR), item: waste.name })}`;
   }
 
   /** What the tiles are. */

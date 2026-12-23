@@ -14,7 +14,7 @@ none of them met. Before that, a few players who always look in after the same g
 
 | File | One record is | Fields |
 |---|---|---|
-| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day` |
+| `stretch.json` | the stretch | `id`, `opens`, `ends` (conditions), `hands_per_visit` (hand-hours), `limit` (what stops being good enough), `tinker` (what the player would want to adjust), `closes`, `visits`, `drops_waiting`, `second_day`, `dark_until` |
 | `states.jsonl` | one thing the save remembers | `id`, `kind` (`flag`, `choice`, `count`), `values`, `start`, `about`; `rule` if it is worked out from other states, and `fixed` if it stops being; `odd`, `nightly`, `on_board`, `mark_of`; `read_later` (stretch ids) |
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
@@ -88,6 +88,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   A turn comes every seven days of that clock, so an absence brings one at most, however long it was.
   `turn_n`, `turn_step` and `breath_n` are written out as far as the eleventh breath and go on past it the same way, with no end. A rule that names every fourth breath, as `dune_now` does, goes on too.
 - `second_day` is for the opening's `stretch.json` alone: the condition from which what is said is of Day 2. All before it is of Day 1, whatever the dawns, and the day of the hand-over is Day 2 as well. Each dawn after that adds one.
+- `dark_until` is for the opening's `stretch.json` alone: until it first holds, the town's picture is drawn in the dark the player wakes in, whatever the hour. After it the day and the night are the story's clock's.
 - While the close plays, from `fin_rim` to `o_go_on`, the town stands still: no rate, feed, upkeep, hurt, raid or season runs. At `o_go_on` every earlier stretch's scene that is waiting is dropped,
   but not one that lands on a stage of a card still on screen, nor one that such a card `needs`, by name or through a state's rule. One that comes true later still plays.
   The stretch that opens then says so with `"drops_waiting": true`. A dropped scene never plays, even if its `when` ends and holds again. It isn't seen, and `waits:` no longer holds for it.
@@ -276,7 +277,7 @@ game:<name>                  anything else only the game knows
 - A `floor` is the least a store is drawn down to, by costs, cards, rates and the bill. What a scene `takes` goes under it, and so does a rate with `"past_floor": true`. The working on the wolves is a scene.
 - `in` on a cap says what it is the cap of, when that isn't the town's store: `walk_bag`, `pool` and the rest of its rows in the vocabulary. What such a thing holds is its own, and the store's cap stays as it was. The cellar's cap on meat is shared by meat and smoked strips, one for one, and its roots are two to a meal.
   On a `time` it says which time is meant, when that isn't the trip's own hours: `between`, `flats_again` or `late`. On a `speed` it is `learning` where the levels come faster and not the work.
-- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
+- `goes_out` on a store's empty state lists what burns from it, first to stop first: the first list whose `when` holds. While the store is empty, the parts these would each get of what comes in are put together, and the last to stop is fed first, each up to its whole draw. One that gets less than that still burns. One that gets nothing is out, and the state holds only while one is. `goes_out_with` on a later rate puts it beside the one it names. `out_as` on each is its words in the list of what is out.
 - A rate `for` a count, such as `grown_days`, acts once for each that it stands at. One `for` `short_party` acts only on such a job, once.
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
@@ -290,7 +291,7 @@ game:<name>                  anything else only the game knows
   see.
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
-  first that holds is used and the last is `always`. `work_hh` and `skill` may be lists of `{"when", "work_hh"}` and `{"when", "skill"}`, read the same way, and a stage with no work and no price is done at once. `"stages": null` can be done as often as the player likes, and `brings` says what for. The player can take its people off it between one trip and the next.
+  first that holds is used and the last is `always`. `work_hh` and `skill` may be lists of `{"when", "work_hh"}` and `{"when", "skill"}`, read the same way, and a stage with no work and no price is done at once. A stage's price is taken whole as its work starts, once: at the tap, on a card the player taps, in the opening too. Only a standing card takes as it goes. `"stages": null` can be done as often as the player likes, and `brings` says what for. The player can take its people off it between one trip and the next.
 - Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
 - What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
   A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
@@ -357,12 +358,13 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A share buys hand-hours: a tenth of one person's day is 2.4 of them. `makes` is what each hand-hour brings in, before the rates that act on it, and a rate that sets the same thing replaces it and is never a second income.
 - `takes` is per item made of the first thing in `makes`, not per hand-hour. What comes with it, such as the sand in the clay, takes nothing more.
 - A full store loses what won't fit, and a card that takes nothing goes on. What comes out of something that can run out, such as `heap` or `near_trees`, isn't lost: what won't fit is left where it was. A card that `takes` something never makes what won't fit: while the first thing in its `makes` is full, it makes only as much as is being used, takes only what that needs, and the rest of its share goes to the rest of the mix. A store isn't full while an open build still wants some of what it holds: what comes in fills the store first, and what it can't hold goes to the piles of the builds that want it, in equal parts.
-- While a store is empty, everything that draws on it lives off what comes in, in equal parts, and what one can't use goes to the others. All go back to their whole draw when it holds an hour of them together.
+- While a store is empty, everything that draws on it lives off what comes in, in equal parts, and what one can't use goes to the others. The rates in a `goes_out` list share out their parts in its order. All go back to their whole draw when it holds an hour of them together.
   A card does only the work its part feeds, and the rest of its share goes to the rest of the mix. With nothing coming in it stops, and it starts again by itself.
   A mix with nothing else in it stays the running mix. Its hands go to the town's cards, and the player's stay idle.
   Freed hands are handed on once, and only to cards that nothing holds back. A card that is held back keeps its pace even if they feed the store it waits for: what they make builds up there, and the card goes back to its whole draw at the combined hour. If handing on empties or fills another store, the cards on it slow down and what that frees is idle.
   All of this is worked out again from the start whenever a store runs out, fills or reaches the hour, a card ends or a mix changes.
 - `thins` on a standing card counts something down that it never stops for: one of `near_trees` for every 24 it makes, down to none. A line about it isn't shown once none are left.
+  `says_left` beside it is `{"when", "word"}`: while its `when` holds and any are left, the card says how many with that word, an id of the kind `state` in `ui-words.jsonl`.
 - `slots` on a standing card's `crew` is the most people who can work on it at once, for each thing `per` names. A `face` is an ore face that its card has opened (`first_face`, then `sump`), lit or dark. The rest of their hands go to the rest of the mix.
 - Everybody eats 0.25 meals an hour, a child too, from the first hand-hour on `cook_pot`: from the town's store, or from an outpost's own where it has one. Somebody out on a job whose card takes food eats that. Every rate that gives a number of mouths is `shown`.
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
@@ -472,7 +474,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 
 ## The opening's own files and fields
 
-The first two days are the stretch `i-0`. The files and fields below, `second_day` and `same_pace` are its alone: `check` refuses them in any other stretch.
+The first two days are the stretch `i-0`. The files and fields below, `second_day`, `dark_until` and `same_pace` are its alone: `check` refuses them in any other stretch.
 
 | File | One record is | Fields |
 |---|---|---|
@@ -489,8 +491,10 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
   - `state`: it stays as it is set. `count`: it is set to `amount`.
   - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
   - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any.
-  - `outlives`: the card or rate goes on until `until`. `to` is the card that follows it, if one does.
+  - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
+    A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
+- `dark_until` in `stretch.json` is a condition. Until it first holds, the town's picture is darker than on any night, at whatever hour. After that it is lit as on any other day or night.
 - `"lands": "now"` on a beat: the scene comes in the instant its `when` holds. It can't be `at_once` or `repeats`, and may have no words.
 - `"again": "tap"` on a card: each tap does it again.
 - `"glows": true` on a card: it glows until it is first done. Only one does at a time, the first in file order that can be started, and it goes on glowing while something else has the hands. A tap on it cuts in on a line that the queue or a rule runs.

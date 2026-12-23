@@ -25,11 +25,12 @@
 {"keeps": "share", "id": "n1_forage", "to": "dig_roots"}
 {"keeps": "share", "id": "n1_scavenge", "to": "scavenge"}
 {"keeps": "build", "id": "raised_bed", "back": ["damp_wood", "stones"], "leaves": "old_bed"}
+{"keeps": "outlives", "id": "worn_ground", "until": "!always"}
 {"keeps": "outlives", "id": "cook_roots", "to": "cook_pot", "until": "stage:cook_pot>=1"}
 {"keeps": "outlives", "id": "need_eating", "until": "stage:cook_pot>=1"}
 {"keeps": "card", "id": "build_fireback"}
 {"keeps": "outlives", "id": "larder", "until": "larder_burned"}
-{"keeps": "outlives", "id": "smoke_rack", "until": "seen:B7 & !stage:fill_rack>=1"}
+{"keeps": "outlives", "id": "smoke_rack", "until": "seen:B5"}
 {"keeps": "outlives", "id": "lean_to", "until": "seen:map_sheet"}
 {"keeps": "outlives", "id": "shelter", "until": "seen:B16"}
 {"keeps": "outlives", "id": "woodstack", "until": "!always"}

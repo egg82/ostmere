@@ -1,6 +1,6 @@
 // One rule of the list: its line, the two levels of a store's rule, and the buttons that move it and take it out.
 import { el, setText, tapFeedback } from "../../../ui/dom";
-import { itemsNeeded } from "../../shell/amounts";
+import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext } from "../../shell/screen";
 import { leveled, moved, units, type Rule, type StoreRule } from "./ruleset";
 
@@ -78,7 +78,7 @@ function levelFields(ctx: ScreenContext, set: (which: Which, to: number) => void
     input.addEventListener("change", () => {
       const to = units(input.value);
       if (to !== null) set(which, to);
-      else if (now) input.value = itemsNeeded(now[which]);
+      else if (now) input.value = itemsSet(now[which]);
     });
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); });
     label.append(says, input);
@@ -92,7 +92,7 @@ function levelFields(ctx: ScreenContext, set: (which: Which, to: number) => void
       for (const { which, word, says, input } of fields) {
         setText(says, ctx.word(`heading/${word}`));
         input.setAttribute("aria-label", `${ctx.word(`heading/${word}`)}: ${line}`);
-        if (document.activeElement !== input) input.value = itemsNeeded(when[which]);
+        if (document.activeElement !== input) input.value = itemsSet(when[which]);
       }
     },
   };

@@ -57,7 +57,8 @@
         "store": "s00",
         "name": "buttons",
         "need_units": 14400000,
-        "have_units": 144000000
+        "have_units": 144000000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -79,7 +80,8 @@
         "store": "s01",
         "name": "red paint",
         "need_units": 57600000,
-        "have_units": 32400000
+        "have_units": 32400000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -323,7 +325,8 @@
         "store": "s00",
         "name": "buttons",
         "need_units": 7200000,
-        "have_units": 144000000
+        "have_units": 144000000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -371,7 +374,8 @@
         "store": "s00",
         "name": "buttons",
         "need_units": 7200000,
-        "have_units": 144000000
+        "have_units": 144000000,
+        "one": null
        }
       ],
       "cost_work": 0,
@@ -417,7 +421,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -438,7 +443,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c01",
@@ -473,7 +479,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -494,7 +501,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    },
    {
     "card": "c02",
@@ -529,7 +537,8 @@
       "store": "s01",
       "name": "red paint",
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "one": null
      }
     ],
     "price_if_tapped": null,
@@ -550,7 +559,8 @@
     "queue_as": null,
     "glows": false,
     "opens_at": null,
-    "times": null
+    "times": null,
+    "done_work": null
    }
   ],
   "stores": [
@@ -997,7 +1007,15 @@
    "focus": {
     "x": 320,
     "y": 360
-   }
+   },
+   "ash": [
+    {
+     "x0": 0,
+     "y0": 0,
+     "x1": 960,
+     "y1": 832
+    }
+   ]
   },
   "people": [
    {
@@ -1178,7 +1196,15 @@
      "focus": {
       "x": 320,
       "y": 360
-     }
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ]
     },
     "reached": null,
     "counts": [],
@@ -1301,7 +1327,15 @@
      "focus": {
       "x": 320,
       "y": 360
-     }
+     },
+     "ash": [
+      {
+       "x0": 0,
+       "y0": 0,
+       "x1": 960,
+       "y1": 832
+      }
+     ]
     },
     "reached": null,
     "counts": [],
@@ -1541,6 +1575,14 @@
     "text": "Waiting for {n} more {what}"
    },
    {
+    "word": "wait/store",
+    "text": "{store} {n}"
+   },
+   {
+    "word": "wait/have",
+    "text": " · have {have}"
+   },
+   {
     "word": "stage_of",
     "text": "Stage {n} of {all}"
    },
@@ -1717,6 +1759,10 @@
     "text": "Can work a full day in {t}"
    },
    {
+    "word": "meals",
+    "text": "meal"
+   },
+   {
     "word": "many/meals",
     "text": "meals"
    },
@@ -1887,6 +1933,10 @@
    {
     "word": "new_mix",
     "text": "New mix"
+   },
+   {
+    "word": "first_mix",
+    "text": "Main"
    },
    {
     "word": "delete_mix_ruled",

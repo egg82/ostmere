@@ -18,7 +18,7 @@ SHEETS = build.ROOT / "content/reset/sheets"
 
 
 UNNAMED = {"after-the-ending": 10, 
-           "iii-1": 15, "iii-2": 6, "iii-3": 6, "iii-4": 8,
+           "iii-3": 6, "iii-4": 8,
            "iii-5": 16, "iii-6": 11, "iii-7": 24, "iii-8": 14, "iii-9": 10, "iv-1": 14, "iv-2": 13, "iv-3": 24, "iv-4":
            17, "iv-5": 8, "iv-6": 9, "iv-7": 13, "v-1": 11, "v-2": 17, "v-5": 6, "v-6": 8}
 """How many records of each stretch name no piece, in the sheet or in a row of their own. It only shrinks; none for a
@@ -140,14 +140,15 @@ def test_a_row_names_the_piece_of_a_record_that_has_none():
 
 
 def footless(table: list[dict[str, Any]], today: Mapping[str, Any]) -> list[str]:
-    """A drawing cut from today's scene says where its own foot is, or null where the sheet has moved the thing. No other has one."""
-    return [r["record"] for r in table if ("foot" in r) != (r.get("piece") in today)]
+    """A drawing cut from today's scene says where its own foot is, or null where the sheet has moved the thing. Another's row has a
+    foot only where the spot's ground isn't the place for it, and never null."""
+    return [r["record"] for r in table if ("foot" not in r if r.get("piece") in today else "foot" in r and not r["foot"])]
 
 
 def test_a_piece_from_todays_scene_says_where_it_stands():
     today = build.todays()["scene"]
     assert sum(r.get("piece") in today for r in rows()) >= 19 and footless(rows(), today) == []
-    assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
+    assert footless([{"record": "a", "piece": "x"}, {"record": "b", "piece": "y", "foot": None}, {"record": "c", "piece": "y", "foot": [1, 2]}], {"x": "prop"}) == ["a", "b"]
 
 
 def test_planted_faults_in_the_scenes_are_caught():

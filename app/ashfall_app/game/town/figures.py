@@ -8,7 +8,7 @@ from ...design.conditions import ALWAYS, Case, Cases, Facts
 from ...design.evaluate import first
 from ...design.ids import PersonId, StateId
 from ...design.records import Company, Screen
-from ...design.sides import TOWN, parts, point, told, words
+from ...design.sides import TOWN, listed, parts, point, told, words
 from ..drawn import FigureView, Layer
 
 
@@ -79,9 +79,24 @@ def feet_of(rows: Sequence[Screen]) -> dict[str, tuple[int, int]]:
     return {r.id: point(r.fields["foot"]) for r in rows if r.fields.get("foot")}
 
 
+def _corners(box: object) -> tuple[int, int, int, int]:
+    left, top, right, bottom = (int(str(n)) for n in listed(box))
+    return left, top, right, bottom
+
+
+def grounds_of(spots: Sequence[Screen]) -> dict[str, tuple[int, int]]:
+    """The bottom middle of each spot that says what ground it covers (ruling 539)."""
+    return {s.id: ((left + right) // 2, bottom) for s in spots if s.fields.get("box") for left, _, right, bottom in [_corners(s.fields["box"])]}
+
+
 def layers_of(rows: Sequence[Screen]) -> dict[str, Layer]:
     """What the rows of `scenes` lay their drawings with, where one doesn't stand."""
     return {r.id: Layer(r.fields["layer"]) for r in rows if "layer" in r.fields}
+
+
+def burns_of(rows: Sequence[Screen]) -> dict[tuple[str, str], str]:
+    """By a row of `scenes` and a state of its drawing: the state that has only what burns in it, which is drawn over it."""
+    return {(r.id, str(b["state"])): str(b["flames"]) for r in rows for b in map(parts, listed(r.fields.get("burns")))}
 
 
 def sprite(person: PersonId, record: Screen) -> str:

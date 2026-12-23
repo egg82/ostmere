@@ -14,7 +14,7 @@ const rows = ["i-0/ui-words.jsonl", ...readdirSync(SHEETS).filter((f) => f.start
 const coming = read("../tests/api/reset/coming_words.jsonl");
 assert.deepEqual(coming.filter((c) => rows.some((r) => r.id === c.id && r.kind === c.kind && r.text !== c.text)), []);
 assert.ok(rows.length > 300);
-const text = new Map([...rows, ...coming].flatMap((r): [string, string][] => [[r.kind === "heading" ? `heading/${r.id}` : r.id, r.text], ...(r.plural ? [[`many/${r.id}`, r.plural] as [string, string]] : [])]));
+const text = new Map([...rows, ...coming].flatMap((r): [string, string][] => [[r.kind === "heading" || r.kind === "wait" ? `${r.kind}/${r.id}` : r.id, r.text], ...(r.plural ? [[`many/${r.id}`, r.plural] as [string, string]] : [])]));
 assert.deepEqual(WORDS.filter((w) => !text.has(w)), []);
 const { view } = payload<Wire["Shown"]>("scene_taps");
 for (const w of WORDS) assert.equal(view.own_words.find((o) => o.word === w)?.text, text.get(w), w);

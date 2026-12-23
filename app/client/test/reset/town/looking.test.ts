@@ -27,7 +27,7 @@ const buttons = all(p, ".figure-tap");
 const drawn = [...figures].sort((a, b) => a.y - b.y || a.x - b.x);
 assert.deepEqual(buttons.map((b) => b.getAttribute("aria-label")), drawn.map((f) => f.name));
 
-// laid out on a phone: no smaller than its own pixels, and scrolled to where something is happening
+// laid out on a phone: as wide a part of it as today's page fits (768), and scrolled to where something is happening
 const box = one(p, ".looking-box");
 const scrolled = box as FakeEl & { scrollLeft: number; scrollTop: number };
 const art = one(p, ".looking-art");
@@ -36,9 +36,10 @@ size(360, 222);
 const focus = seen.focus ?? { x: seen.width / 2, y: seen.height / 2 };
 const again = async (): Promise<void> => { all(p, ".tab").find((t) => t.dataset["tab"] === "work")!.click(); all(p, ".tab").find((t) => t.dataset["tab"] === "town")!.click(); };
 await again();
-assert.equal(art.style["width"], `${seen.width}px`);
-assert.equal(scrolled.scrollLeft, focus.x - 180);
-assert.equal(scrolled.scrollTop, focus.y - 111);
+const scale = 360 / 768;
+assert.equal(art.style["width"], `${seen.width * scale}px`);
+assert.equal(scrolled.scrollLeft, focus.x * scale - 180);
+assert.equal(scrolled.scrollTop, focus.y * scale - 111);
 // where the player dragged to is kept
 Object.assign(box, { scrollLeft: 400, scrollTop: 90 });
 box.dispatchEvent(new FakeEvent("scroll"));
@@ -59,9 +60,9 @@ assert.equal(card.hidden, true);
 
 // a finger between two who stand close says both
 const two = all(p, ".figure-tap").find((b) => b.dataset["person"] === "p01")!;
-two.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: figures[0]!.x + 11, clientY: figures[0]!.y - 20 }));
+two.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: figures[0]!.x * scale + 5, clientY: figures[0]!.y * scale - 20 }));
 const said = all(p, ".who-card .person-name").map((n) => n.textContent);
-assert.deepEqual(said, under(figures, 1, { x: figures[0]!.x + 11, y: figures[0]!.y - 20 }).map((f) => f.name));
+assert.deepEqual(said, under(figures, scale, { x: figures[0]!.x * scale + 5, y: figures[0]!.y * scale - 20 }).map((f) => f.name));
 assert.ok(said.includes(figures[0]!.name) && said.includes(figures[1]!.name));
 
 // missing drawings: a person stands as their initial, a piece and the ground are left out; a toned one is marked

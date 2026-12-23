@@ -1,6 +1,6 @@
 // The stores (SC46): the town's and each outpost's under their own names, and on a tap of a rate, everything that changes it.
 import { el, keyed, rekey, setText } from "../../ui/dom";
-import { heldAt, itemsHeld, listed } from "../shell/amounts";
+import { heldAt, listed, itemsHeld } from "../shell/amounts";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { putNotes } from "../talk/notes";

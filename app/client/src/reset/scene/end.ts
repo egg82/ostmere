@@ -1,7 +1,7 @@
 // The end of the close: a screen of its own, all its lines at once, and the button that goes on.
 import { el, setText } from "../../ui/dom";
 import type { Screen, ScreenContext } from "../shell/screen";
-import { Pictured } from "./picture";
+import { lightWord, Pictured } from "./picture";
 
 export function endScreen(ctx: ScreenContext, past: Set<string>): Screen {
   const node = el("main", "end-screen");
@@ -18,7 +18,7 @@ export function endScreen(ctx: ScreenContext, past: Set<string>): Screen {
     draw: (view) => {
       const { end } = view;
       if (!end) return;
-      picture.draw(view.picture, view.picture && ctx.word(view.picture.light));
+      picture.draw(view.picture, view.picture && ctx.word(lightWord(view.picture.light)));
       setText(on, end.button);
       const now = end.lines.map((l) => l.line).join(" ");
       if (now === drawn) return;

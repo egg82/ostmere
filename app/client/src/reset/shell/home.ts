@@ -3,6 +3,7 @@ import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
+import { browserStore, Drafts } from "../mixes/drafts";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { placesTab } from "../places/list";
@@ -18,6 +19,8 @@ import type { WordId } from "./words";
 export interface TabContext extends ScreenContext {
   /** Opens the mix page on this person's day, over the tab. */
   toDay(owner: string): void;
+  /** The mixes as they were left, not saved. */
+  readonly drafts: Drafts;
   /** The tab's screen has turned to another of its pages, or looked at something: its count and where the player is. */
   recount(): void;
 }
@@ -81,12 +84,12 @@ export function homeScreen(ctx: ScreenContext): Screen {
     button.addEventListener("click", () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const tabCtx: TabContext = { ...ctx, toDay, recount };
+  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, back.node, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  const day = dayOver(ctx, node, () => { if (view) draw(view); });
+  const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string): void {
     if (view) day.open(owner, view);

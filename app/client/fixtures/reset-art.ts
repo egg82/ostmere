@@ -8,7 +8,7 @@ const svg = (w: number, h: number, inside: string): string =>
 
 export const fixtureArt: Art = {
   // a sheet of the map is paper with a river on it, seen from above
-  drawing: (id) => (id.startsWith("map") ? svg(960, 832, '<rect width="960" height="832" fill="#8d8268"/><path d="M0 300 C300 380 560 260 960 460" fill="none" stroke="#56657a" stroke-width="46"/>'
+  drawing: (id) => (id === "ash" ? svg(480, 288, '<path d="M40 30h3v3h-3z M210 90h2v2h-2z M330 200h3v3h-3z M120 240h2v2h-2z M440 60h2v2h-2z" fill="#c4bcb0"/>') : id.startsWith("map") ? svg(960, 832, '<rect width="960" height="832" fill="#8d8268"/><path d="M0 300 C300 380 560 260 960 460" fill="none" stroke="#56657a" stroke-width="46"/>'
     + '<rect x="24" y="24" width="912" height="784" fill="none" stroke="#4a4232" stroke-width="6"/>') : svg(960, 832, '<rect width="960" height="832" fill="#56604a"/><rect width="960" height="210" fill="#7c8894"/>'
     + '<path d="M0 420 L960 560 V680 L0 540 Z" fill="#8b7c62"/>')),
   piece: (id) => (id.startsWith("map") ? svg(640, 300, '<path d="M0 260 L220 120 L420 170 L640 20" fill="none" stroke="#4a4232" stroke-width="10" stroke-dasharray="24 14"/>') : svg(150, 130, `<path d="M0 50 L75 0 L150 50 Z" fill="#3a2c28"/><rect x="10" y="50" width="130" height="80" fill="${colour(id)}"/><rect x="60" y="80" width="30" height="50" fill="#2a1d18"/>`)),

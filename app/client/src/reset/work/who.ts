@@ -1,7 +1,7 @@
 // Who is on an open card, when it ends or lands, and what a full store wastes on it.
 import { el } from "../../ui/dom";
 import { face } from "../scene/face";
-import { heldAt, items } from "../shell/amounts";
+import { heldAt, itemsHeld, itemsRate } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { named } from "../talk/leads";
@@ -25,7 +25,7 @@ export function whoPart(ctx: ScreenContext): Part {
         people.append(row);
       }
       const facts = [whenText(ctx, card), ...landing(ctx, view, card), ...fullOf(view, card.card).flatMap((f) => [
-        ctx.word("store_full", { item: f.name }), ctx.word("wasted", { n: items(f.wasted * HOUR), item: f.name })])];
+        ctx.word("store_full", { item: f.name }), ctx.word("wasted", { n: itemsRate(f.wasted * HOUR), item: f.name })])];
       node.replaceChildren(...(on.length > 0 ? [people] : []), ...facts.filter((f) => f !== null).map((f) => el("p", "when", f)));
       node.hidden = node.childElementCount === 0;
     },
@@ -38,5 +38,5 @@ function landing(ctx: ScreenContext, view: View, card: Card): string[] {
   const when = lands.lands_at === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(lands.lands_at - ctx.now()) });
   const store = lands.short_of && view.stores.find((s) => s.store === lands.short_of?.id);
   if (!store?.now) return [when];
-  return [`${when}, ${ctx.word("goal_limited", { store: store.name, n: items(heldAt(store.now, ctx.now())) })}`];
+  return [`${when}, ${ctx.word("goal_limited", { store: store.name, n: itemsHeld(heldAt(store.now, ctx.now())) })}`];
 }

@@ -1,7 +1,7 @@
 // The day's rules, first to last (SC75): when each holds, what it sets or taps, whether it is passed over, and the changes to the list.
 import type { Wire } from "../../../api/reset";
 import { el, keyed } from "../../../ui/dom";
-import { itemsNeeded } from "../../shell/amounts";
+import { itemsSet } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { canMake, newRule } from "./rulenew";
@@ -11,7 +11,7 @@ import { setRules, type Rule } from "./ruleset";
 function lineOf(ctx: ScreenContext, when: Rule["when"], mix: string): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
   if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
-  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n: itemsNeeded(when.level_units), m: itemsNeeded(when.until_units), mix });
+  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n: itemsSet(when.level_units), m: itemsSet(when.until_units), mix });
 }
 
 /** What each rule is about, whatever its levels, with a count where two are about the same: a row lives through its own changes. */

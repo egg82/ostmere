@@ -22,10 +22,18 @@ def cleared() -> Image.Image:
 
 def camp_fire(lit: int) -> Image.Image:
     ring, _ = parts.campfire_split("camp_campfire_unlit")
-    _, top = parts.campfire_split("camp_campfire_lit" if lit else "camp_campfire_unlit")
     out = baked("ring", parts.at_fire(ring))
-    out.alpha_composite(baked("fire_lit" if lit else "fire_laid", parts.at_fire(top)))
+    out.alpha_composite(_wood(lit))
     return out
+
+
+def flames() -> Image.Image:
+    return _wood(1)
+
+
+def _wood(lit: int) -> Image.Image:
+    _, top = parts.campfire_split("camp_campfire_lit" if lit else "camp_campfire_unlit")
+    return baked("fire_lit" if lit else "fire_laid", parts.at_fire(top))
 
 
 def fireback() -> Image.Image:

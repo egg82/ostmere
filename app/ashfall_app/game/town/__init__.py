@@ -7,13 +7,14 @@ from ...design.conditions import Facts
 from ...design.evaluate import first
 from ...design.ids import PlaceId
 from ...design.records import Screen
-from ...design.sides import point, words
+from ...design.sides import cases, point, words
 from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
+from .ash import ash_over
 from .company import Placed
-from .figures import Stand, feet_of, layers_of, seated, standing, states_of, whereabouts
+from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, whereabouts
 from .files import files_of
 from .now import Now, focus
 from .pieces import drawn_as, shown
@@ -22,9 +23,19 @@ _SIZE = re.compile(r"(\d+) x (\d+)(;.*)?")
 """`size` in pictures.jsonl. The map's says it has none of its own."""
 
 
+_HALF = 28
+"""Half of somebody standing. Whose foot is no further than this below the part that shows is seen, cut by its edge."""
+
+
 def light_at(calendar: Calendar, at: int) -> Light:
     """The light between scenes (screen.md, ruling 6): day from a dawn to nightfall, night from then to the next."""
     return Light.DAY if (at - next_dawn(calendar)) % DAY < NIGHTFALL else Light.NIGHT
+
+
+def town_light(catalogue: Catalogue, facts: Facts, calendar: Calendar, at: int) -> Light:
+    """`light_at`'s, but dark in the opening until its `dark_until` holds (ruling 534)."""
+    dark = any(s.dark_until is not None and not facts.holds(s.dark_until) and not facts.holds(s.ends) for s in catalogue.stretches)
+    return Light.DARK if dark else light_at(calendar, at)
 
 
 def _said(value: object, facts: Facts) -> str | None:
@@ -50,11 +61,20 @@ def work_spot(catalogue: Catalogue, facts: Facts, running: Collection[CardId]) -
     return next((spot for spot in spots if spot is not None), None)
 
 
+def _size(record: Screen | None, facts: Facts) -> tuple[int, int] | None:
+    """How much of it shows, from its top left corner: the first of its `views` that holds, or all of it."""
+    size = _SIZE.fullmatch(str(record.fields["size"])) if record else None
+    if record is None or size is None:
+        return None
+    views = cases(record.fields.get("views"))
+    return (int(size[1]), int(size[2])) if not views else point(first(views, facts.holds))
+
+
 def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now = Now()) -> Picture | None:
     """One picture by its own name, such as a scene's backdrop. None: the sheets give it no size in pixels, or don't have it."""
     record = next((p for p in _of(catalogue, "pictures") if p.id == name), None)
-    size = _SIZE.fullmatch(str(record.fields["size"])) if record else None
-    if size is None:
+    size = _size(record, facts)
+    if record is None or size is None:
         return None
     side = "day" if light in (Light.MORNING, Light.DAY) else "night"
     spots = _of(catalogue, "spots")
@@ -71,18 +91,23 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     placed = Placed(facts, name, at, instead, catalogue.cards, shown(facts, side, drawn_as(_of(catalogue, "scene"), _of(catalogue, "scenes"))),
                     {**{p: got for p, got in everyone.items() if isinstance(got, Stand) and got.beside}, **there.crowded}, here,
                     {f.person: (f.x, f.y) for f in seats},
-                    states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), layers_of(_of(catalogue, "scenes")), side, anybodys)
+                    states_of(_of(catalogue, "scenes")), feet_of(_of(catalogue, "scenes")), grounds_of(spots), layers_of(_of(catalogue, "scenes")),
+                    burns_of(_of(catalogue, "scenes")), side, anybodys)
     files = files_of(_of(catalogue, "files"))
-    pieces = tuple(files.piece(p) for p in placed.pieces())
-    figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)))
+
+    def inside(x: int, y: int) -> bool:
+        return 0 <= x <= size[0] and 0 <= y <= size[1] + _HALF
+
+    pieces = tuple(files.piece(p) for p in placed.pieces(inside))
+    figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
-    return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", int(size[1]), int(size[2]), light,
-                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at]))
+    return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", *size, light,
+                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), ash_over(record, facts, size))
 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:
     """The picture of a place's page. None: there is no such page, or it hasn't opened. `light` is the playing scene's, or
-    else `light_at`'s; `now` is `now_of` the save."""
+    else `town_light`'s; `now` is `now_of` the save."""
     record = next((p for p in _of(catalogue, "pages") if p.id == page), None)
     if record is None or not facts.holds(record.when):
         return None
