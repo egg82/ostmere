@@ -31,4 +31,4 @@ def test_a_count_missed_waits_a_day_and_one_kept_does_not(made: Catalogue) -> No
                       calendar=replace(save.calendar, dawns=3, days=3, visited_days=(0, looked)))
         got = look(now, alone, days=0)
         assert (names(got) == [TURN]) is plays
-        assert seasons.SEASON in made.beats[TURN].sets and (Fact.DAYS, SIGN) in beat.when.reads
+        assert seasons.SEASON in made.beats[TURN].sets and (Fact.SIGN, SIGN) in beat.when.reads

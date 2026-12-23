@@ -8,7 +8,7 @@ _TOKEN = re.compile(r"\s*(?:(?P<sym>[&|!()](?!=))|(?P<atom>[A-Za-z_][\w.\-]*(?::
                     r"(?:\s*(?P<op>!=|>=|<=|=|<|>)\s*(?P<val>[\w.\-]+))?)")
 _PREFIXED = {f.value: f for f in Fact if f not in (Fact.STATE, Fact.OPENED, Fact.DROPPED, Fact.UNPAID)}
 _ORDERINGS = (Op.AT_LEAST, Op.AT_MOST, Op.OVER, Op.UNDER)
-_NUMBERS = (Fact.STAGE, Fact.DAYS, Fact.VISITED, Fact.PARTY)
+_NUMBERS = (Fact.STAGE, Fact.DAYS, Fact.VISITED, Fact.SIGN, Fact.PARTY)
 
 type _Token = tuple[int, str | Atom]
 

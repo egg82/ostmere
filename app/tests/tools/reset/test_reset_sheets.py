@@ -201,7 +201,7 @@ def test_a_walked_act_is_kept_until_something_it_depends_on_changes(tmp_path: Pa
 @pytest.mark.parametrize(("text", "want"), [
     ("always", True), ("a", True), ("!a", False), ("n>=3", True), ("n<3", False), ("c=x|c=y", True), ("!(a&n<3)", True),
     ("c!=x", False), ("missing", False), ("!missing & (c=y | n>2)", True), ("days:K1>=2", True), ("days:K1>=3", False),
-    ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
+    ("sign:K1>=1", True), ("sign:K1>=2", False), ("sign:K2>=0", False), ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
     ("party:walk>=1", True), ("party:walk>=2", False), ("party:hunt>=1", False),
 ])
 def test_conditions(text: str, want: bool) -> None:
