@@ -693,6 +693,7 @@
     "active": "m1",
     "running": "m1",
     "rules": [],
+    "passed": [],
     "full": []
    }
   ],

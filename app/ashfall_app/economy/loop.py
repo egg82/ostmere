@@ -137,7 +137,7 @@ def after(at: Instant, to: int) -> Economy:
     for store in {*stores, *at.table.rates}:
         there = amount_in(economy, store)
         value = there + moved(at.table.rates.get(store, NONE), economy.time, to)
-        stores[store] = put(store, max(0, min(value, max(there, at.caps[store]))), to)
+        stores[store] = put(max(0, min(value, max(there, at.caps[store]))), to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

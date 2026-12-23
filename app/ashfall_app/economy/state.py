@@ -8,18 +8,64 @@ from ..design.conditions import Value
 from ..design.ids import BillId, ConsumerId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.core.state import Pause, StoreState
-from ..engine.mixes.mixes import Mix
-from ..engine.orders.orders import Condition as Threshold
-from ..engine.orders.orders import Latch
+from ..engine.core.state import Pause
+
+
+@dataclass(frozen=True)
+class CardShare:
+    card: CardId
+    share_bp: int
+
+
+@dataclass(frozen=True)
+class MixShare:
+    """Another mix dropped into this one, all its shares scaled by `share_bp`."""
+
+    mix: MixId
+    share_bp: int
+
+
+type Part = CardShare | MixShare
+
+
+@dataclass(frozen=True)
+class Mix:
+    """Basis points of one person's or crew's time. They add up to the whole at most; the rest is idle."""
+
+    id: MixId
+    name: str
+    parts: tuple[Part, ...]
+
+
+@dataclass(frozen=True)
+class StoreLevel:
+    """Holds once the store is over, or under, `level`, and goes on holding until it is back at `until`. Engine units."""
+
+    store: StoreId
+    over: bool
+    level: int
+    until: int
+
+
+@dataclass(frozen=True)
+class SeasonIs:
+    season: str
+    """A value of the state `season`."""
+
+
+@dataclass(frozen=True)
+class Otherwise:
+    """Always holds."""
+
+
+type RuleKind = StoreLevel | SeasonIs | Otherwise
 
 
 @dataclass(frozen=True)
 class MixRule:
-    """While `when` holds and no `unless` does, `mix` runs over the owner's own. The first rule that is on wins."""
+    """While `when` holds, `mix` runs over the owner's own. The first rule that holds and whose mix can run wins."""
 
-    when: Threshold
-    unless: tuple[Threshold, ...]
+    when: RuleKind
     mix: MixId
 
 
@@ -29,7 +75,8 @@ class Day:
 
     active: MixId | None
     rules: tuple[MixRule, ...] = ()
-    latches: tuple[Latch, ...] = ()
+    on: tuple[int, ...] = ()
+    """The positions in `rules` of the StoreLevel rules that are latched on."""
 
 
 @dataclass(frozen=True)
@@ -149,7 +196,7 @@ class RaidState:
 @dataclass(frozen=True)
 class Economy:
     time: int
-    stores: Mapping[StoreId, StoreState]
+    stores: Mapping[StoreId, Segment]
     skills: Mapping[SkillId, Segment]
     """Experience. The level is worked out."""
     cards: Mapping[CardId, CardState]

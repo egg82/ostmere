@@ -9,11 +9,13 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from ashfall_app.economy.state import Economy
+from ashfall_app.design.ids import PersonId
+from ashfall_app.economy.state import Day, Economy, MixRule, Otherwise, RuleKind, SeasonIs, StoreLevel
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.codec import codec
 from ashfall_app.game.page import Page
 from ashfall_app.game.save import TAGS, SaveFormatError, decode, encode, save_codec
+from ashfall_app.engine.core.ids import MixId, StoreId
 from ashfall_app.game.versions import SAVE_FORMAT
 from ashfall_app.story.state import Story
 from tests.game.late_save import late_save, small_save
@@ -121,3 +123,25 @@ class Hue(Enum):
 def test_a_type_the_text_cannot_hold_is_refused_before_any_save(hint: object):
     with pytest.raises(TypeError):
         codec(hint, TAGS)
+
+
+def ruled(when: RuleKind) -> str:
+    save = small_save()
+    day = Day(None, (MixRule(when, MixId("m")),))
+    return encode(replace(save, economy=replace(save.economy, days={PersonId("p"): day})))
+
+
+@pytest.mark.parametrize(("when", "word"), [
+    (StoreLevel(StoreId("s"), True, 9, 7), "store"), (SeasonIs("wet"), "season"), (Otherwise(), "otherwise")])
+def test_each_kind_of_rule_comes_back_from_the_save(when: RuleKind, word: str):
+    text = ruled(when)
+    assert json.loads(text)["economy"]["days"]["p"]["rules"][0]["when"]["is"] == word
+    assert decode(text).economy.days[PersonId("p")].rules[0].when == when
+
+
+@pytest.mark.parametrize("word", ["at_least", "at_most", "after_time", "level", "count", "unlocked", "running", "lane_rules"])
+def test_a_tag_of_the_old_game_is_refused(word: str):
+    text = ruled(Otherwise())
+    path = ("economy", "days", "p", "rules", 0, "when")
+    with pytest.raises(SaveFormatError, match="wanted .*otherwise"):
+        decode(changed(text, *path, to={"is": word}))

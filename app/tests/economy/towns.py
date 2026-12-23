@@ -33,6 +33,6 @@ def facts_of(catalogue: Catalogue, facts: Mapping[Name, Value]) -> KeptFacts:
 
 def holding(time: int = 0, **stores: int) -> Economy:
     """A town whose dawns are at every whole day."""
-    return Economy(time, {StoreId(s): put(StoreId(s), units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
+    return Economy(time, {StoreId(s): put(units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
                    (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
                    time // 86_400 * 86_400 + NIGHTFALL)
