@@ -159,12 +159,13 @@ SLIDES = {"i-3/gap_wall", "i-3/stream_wall", "i-5/ruin_beams", "i-5/hall_up", "i
 
 def staged(table: list[dict[str, Any]], every: Mapping[str, dict[str, Any]]) -> dict[str, tuple[str, list[str]]]:
     """The piece and states of every record whose states go by a stage or a count."""
-    there, out = asked(table, every), {}
+    there = asked(table, every)
+    out: dict[str, tuple[str, list[str]]] = {}
     for r in table:
-        cases = [c for side in (r["day"], r["night"]) if isinstance(side, list) for c in side]
+        cases: list[dict[str, Any]] = [c for side in (r["day"], r["night"]) if isinstance(side, list) for c in side]
         if any("stage:" in c["when"] or "laid_" in c["when"] for c in cases):
-            states = [s for side in (r["day"], r["night"])
-                      for s in ([side] if isinstance(side, str) else [c["state"] for c in side or ()]) if s]
+            sides: list[Any] = [r["day"], r["night"]]
+            states: list[str] = [c["state"] for c in cases if c["state"]] + [s for s in sides if isinstance(s, str)]
             states += [b["flames"] for b in r.get("burns", ())]
             out[r["record"]] = (there[r["record"]]["piece"], list(dict.fromkeys(states)))
     return out
