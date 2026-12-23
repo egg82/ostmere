@@ -7,7 +7,7 @@ from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Case, Cases, Value
 from ..effects import Effect
 from ..ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
-from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
+from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Level, Line, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
 from ..sets import read_sets
 from ..targets import exact
@@ -20,7 +20,7 @@ def people(record: Json, key: str) -> tuple[PersonId, ...]:
     return tuple(PersonId(p) for p in record.get(key, ()))
 
 
-def state(src: Source, at: str, r: Json) -> StateDef:
+def state(src: Source, at: str, r: Json, levels: Mapping[str, Level]) -> StateDef:
     kind, night = StateKind(r["kind"]), r.get("nightly")
     start: Value = r.get("start", 0 if kind is StateKind.COUNT else None)
     rule: Cases[Value] | None = tuple(Case(src.when(c["when"]), c["value"]) for c in r["rule"]) if "rule" in r else None
@@ -29,7 +29,7 @@ def state(src: Source, at: str, r: Json) -> StateDef:
                     (src.when(night["when"]), exact(night["stones"])) if night else None,
                     StretchId(at) if r.get("hushes") else None, r.get("on_board"),
                     src.cases(r["goes_out"], "rates", lambda listed: tuple(src.rate(at, i) for i in listed)) if "goes_out" in r else (),
-                    StretchId(at))
+                    StretchId(at), levels.get(r["id"]))
 
 
 def beat(src: Source, at: str, r: Json) -> Beat:

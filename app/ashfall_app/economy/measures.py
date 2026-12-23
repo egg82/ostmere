@@ -13,6 +13,7 @@ from ..design.records import Question
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .hands.bar import is_full
+from .limits import levels
 from .plan import FOOD, Plan
 from .shares import NONE, Table, Worker
 from .stores import DRY_WOOD, EMPTY, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
@@ -221,7 +222,9 @@ OWED: Mapping[str, tuple[str, ...]] = {
 
 def check(catalogue: Catalogue) -> None:
     """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
-    counted = {s.id for s in catalogue.states.values() if s.measured}
+    counted = {s.id for s in catalogue.states.values() if s.measured and s.level is None}
+    if both := {s.id for s in catalogue.states.values() if s.level is not None} & ROWS.keys():
+        raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]
     if lost := counted - ROWS.keys() - set(owed):
         raise ValueError(f"nothing counts {sorted(lost)}: give each a row in economy/measures.py")
@@ -234,8 +237,8 @@ def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
 
 
 def counts(seen: Seen) -> dict[StateId, Value]:
-    return {name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}
+    return {**{name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}, **levels.held(seen.town, seen.table)}
 
 
 def turns(seen: Seen) -> list[Turn]:
-    return [turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)]
+    return [*(turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)), *levels.turns(seen.town.plan)]
