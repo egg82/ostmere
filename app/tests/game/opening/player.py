@@ -9,12 +9,12 @@ from typing import Any
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Atom, Fact
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import PLAYER, CrewId
 from ashfall_app.economy.skills.tops import NEW, reach
-from ashfall_app.economy.state import CardShare, StoreLevel, TapRule
-from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
+from ashfall_app.economy.state import CardShare, MixRule, Otherwise, StoreLevel, TapRule
+from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, SceneShown, Send, SetRules, Why
+from ashfall_app.game.actions import Action, GiveAnswer, RunMix, SaveMix, SceneShown, Send, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, new_save, view, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -25,6 +25,7 @@ from tests.economy.small import DAY, HOUR
 
 Row = dict[str, Any]
 HANDS = MixId("hands")
+CREW = CrewId("n1")
 SKILLS = ("scavenging", "woodcutting", "foraging", "cooking")
 """Main starts every skill at level 1."""
 TOO_EARLY = (55, 56)
@@ -118,11 +119,29 @@ class Player:
                 if self.tap is None:
                     self.do(at, RunMix(PLAYER, self.mix))
             case "orders":
-                self.do(at, SetRules(PLAYER, tuple(
-                    TapRule(StoreLevel(StoreId(o["subject"]["store"]), False, o["value"] * QUANTITY_SCALE, o["release"] * QUANTITY_SCALE), CardId(o["then"]))
-                    for o in r["orders"] if o["when"] == "AtMost")))
+                hers = [o for o in r["orders"] if isinstance(o["then"], str) and o["then"].startswith("n1_")]
+                self.do(at, SetRules(PLAYER, tuple(self.rule(at, o) for o in r["orders"] if o not in hers)))
+                if hers:
+                    self.do(at, SetRules(CREW, tuple(self.rule(at, o) for o in hers)))
+            case "answer":
+                self.do(at, GiveAnswer(OfferId(str(NEW_NAMES.get(r["id"], r["id"]))), AnswerId(r["answer"].removeprefix("o_cart_"))))
+                if r["answer"] == "o_cart_go":  # main sends the player at once: its answer queues the card, which content/reset/opening/owed.jsonl lists
+                    self.tapped(at, "walk_ridge", True)
             case other:
                 raise ValueError(other)
+
+    def rule(self, at: int, order: Row) -> TapRule | MixRule:
+        """Only the player's rules tap a card: one of hers runs a mix of its card alone."""
+        then: Any = order["then"]
+        when = Otherwise() if order["when"] == "AfterTime" else StoreLevel(
+            StoreId(order["subject"]["store"]), False, order["value"] * QUANTITY_SCALE, order["release"] * QUANTITY_SCALE)
+        if not isinstance(then, str):
+            return MixRule(when, MixId(then["mix"]))
+        if not then.startswith("n1_") and isinstance(when, StoreLevel):
+            return TapRule(when, CardId(then))
+        if all(m.id != then for m in self.save.economy.mixes):
+            self.do(at, SaveMix(MixId(then), (CardShare(CardId(then), 10_000),), then))
+        return MixRule(when, MixId(then))
 
     def levels(self, save: Save) -> tuple[int, ...]:
         return tuple(reach(save.economy.skills.get(SkillId(s), NEW), self.made.effects).level for s in SKILLS)

@@ -9,7 +9,7 @@ from tests.design.test_compile_sheets import files
 OPENING = SHEETS / "i-0"
 OWED = SHEETS.parent / "opening"
 """Where `owed.jsonl` stands, which no compiler reads: what no sheet has a field for."""
-NEW_NAMES = {"scavenge": "scavenge_opening", "walk_out": "walk_out_opening"}
+NEW_NAMES = {"scavenge": "scavenge_opening", "walk_out": "walk_out_opening", "o_cart": "o_cart_opening"}
 """Main's names that the sheets had to change."""
 type Row = dict[str, Any]
 
