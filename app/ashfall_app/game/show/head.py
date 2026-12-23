@@ -11,7 +11,8 @@ from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ...story.lines import speaks
 from ..blanks import season_left
-from ..screen import FeltView, SeasonView, StoreView
+from ..told import FeltView
+from ..screen import SeasonView, StoreView
 from .desk import Desk
 
 

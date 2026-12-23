@@ -8,6 +8,7 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.facts import KeptFacts
+from ...design.ids import OPENING
 from ...design.records import Line, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
@@ -112,10 +113,17 @@ class Desk:
             return is_open(town, card)
         return not finished(state_of(town.economy, card.id), card) and not shut(town, card) and self.facts.holds(card.when)
 
+    @property
+    def first_day(self) -> bool:
+        """The opening is on, and nothing after it has opened."""
+        return self.save.story.opened == frozenset({OPENING})
+
     @cached_property
     def stores(self) -> tuple[StoreId, ...]:
         """What the town has ever held, and what a card on screen asks for. A scene's gift alone opens none before it is read. A need is told
-        by the states it brings, and is no store to the player."""
+        by the states it brings, and is no store to the player. In the opening each opens by its own record."""
+        if self.first_day:
+            return tuple(s for s, when in self.catalogue.opens.stores.items() if self.facts.holds(when))
         there, looked = self.save.economy.stores, self.real.page.looked.stores
         asked = {store for card in self.cards for store in price(card, self.facts)}
         had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}

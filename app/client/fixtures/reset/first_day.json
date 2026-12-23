@@ -941,6 +941,15 @@
     "new": false
    }
   ],
+  "opened": {
+   "open_parts": [
+    "book",
+    "mix"
+   ],
+   "open_skills": [
+    "k1"
+   ]
+  },
   "own_words": [
    {
     "word": "next",

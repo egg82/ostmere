@@ -21,6 +21,7 @@ from .census import census
 from .given import given
 from .levels import levels_of
 from .needs import needs_of
+from .opens import opens_of
 from .page import Pages
 from .source import Json, Source, read
 
@@ -159,7 +160,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         {c.id: c for _, c in src.each("play", cards.card)},
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
-        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset(), needs_of(src))
+        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), frozenset(), needs_of(src), opens_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]}}
     made = replace(made, carried=carries(src, ids))
     return made, tuple(src.problems)

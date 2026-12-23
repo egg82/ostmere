@@ -10,6 +10,7 @@ from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
+from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
 from .parts.levels import Level
 from .records import Beat, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
@@ -61,6 +62,7 @@ class Catalogue:
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
     needs: tuple[Need, ...] = ()
+    opens: Opens = Opens()
     carried: tuple[Carry, ...] = ()
     """What a stretch leaves in the save as it ends."""
 
