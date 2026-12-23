@@ -97,7 +97,8 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     if isinstance(given, Refusal):
         return given
     kept = replace(given.save, page=replied(given.save.page, given.lines))
-    brought = _looked_in(here(kept, catalogue, Seam()), catalogue, now, Asks.READS)
+    after = here(kept, catalogue, Seam())
+    brought = _looked_in(after, catalogue, now, Asks.READS) if after.story.owed else visits.LookedIn(after, False)
     return Done(counted(brought.save, action), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines))
 
 
