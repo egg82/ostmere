@@ -53,10 +53,13 @@ assert.equal(one(p, ".plan-title").textContent, "Plan");
 assert.equal(one(p, ".plan-sub").textContent, "Run until…");
 assert.deepEqual(texts(p, ".plan-mix"), ["Weekdays", "Sundays"]);
 assert.equal(asked.length, 0);
+const focused = (): string => (document.activeElement as HTMLElement).textContent!;
+assert.equal(focused(), "Weekdays");
 
 // a mix picked: what would end it, each with when; a store's shares under it, and a store with shares alone is named
 await press(p, ".plan-mix", 1);
 assert.deepEqual(asked, [[{ kind: "run_mix", owner: "player", mix: "m3" }]]);
+assert.equal(focused(), "red paint 40 5 hours");
 assert.equal(one(p, ".plan-title").textContent, "Sundays until…");
 assert.deepEqual(texts(p, ".plan-goal-name"), ["red paint 40", "Painting 5"]);
 assert.deepEqual(texts(p, ".plan-time"), ["5 hours", "9 hours"]);
