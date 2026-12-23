@@ -46,12 +46,12 @@ def describe(body: bytes) -> Asked:
     req = _obj(body)
     after = req.get("after")
     when = after if isinstance(after, int) and not isinstance(after, bool) else None
-    dec = _as_obj(req.get("decision"))
+    dec = _as_obj(req.get("decision")) or _as_obj(req.get("action"))   # the old game's word, and the new one's
     if dec is None:
         return Asked("none", None, when)
     kind = dec.get("kind")
     target = next((v for k in _TARGET_KEYS if isinstance(v := dec.get(k), str)), None)
-    if target is None and isinstance(mix := dec.get("mix_id"), str):
+    if target is None and isinstance(mix := dec.get("mix_id", dec.get("mix")), str):
         target = logs.tag(mix)   # a mix id is the player's own text
     return Asked(kind if isinstance(kind, str) else "invalid", target[:_MAX_ID] if target else None, when)
 

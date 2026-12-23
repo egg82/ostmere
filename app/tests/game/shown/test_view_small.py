@@ -14,10 +14,12 @@ from ashfall_app.design.records import Answer, HomePart, Question, Screen, Slot
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Why
-from ashfall_app.game.api import view
+from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Ended, LastVisit, Look, Note
 from ashfall_app.game.save import Save
+from ashfall_app.game.seen import card_looks
 from ashfall_app.game.work import CardChange, Named
 from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
 from tests.story import small
@@ -65,6 +67,23 @@ def begun(made: Catalogue, unread: bool = False) -> Save:
         story = replace(story, unshown=(scene,), states={**story.states, StateId("met"): True}, seen={BeatId("B1"): Since(0, 1)},
                         asked={ASH: Asked(Since(0, 1))})
     return replace(save, economy=replace(save.economy, stores=wood), story=story)
+
+
+@pytest.mark.parametrize(("then", "now", "work", "marks"), [
+    (0, 100, None, (CardChange.NEED_MET,)), (100, 100, None, ()), (0, 0, None, ()), (0, 100, Segment(0, 0, 0), ()),
+])
+def test_a_card_is_marked_once_what_it_was_short_of_is_there(then: int, now: int, work: Segment | None, marks: tuple[CardChange, ...]):
+    """Against the card as it was last looked at (SC22), which the same rule kept. One under way is waiting for nothing."""
+    made = book()
+
+    def holding(wood: int) -> Save:
+        save = begun(made)
+        return replace(save, economy=replace(save.economy, stores={WOOD: Segment(0, units(wood), 0)}))
+
+    save = holding(now)
+    save = look(save, Look(cards=card_looks(holding(then), made, (SHED,))), frozenset())
+    save = replace(save, economy=replace(save.economy, cards={SHED: CardState(work=work)}))
+    assert next(c for c in view(save, made).cards if c.card == SHED).changes == marks
 
 
 def test_an_unread_scene_holds_back_what_it_changed():

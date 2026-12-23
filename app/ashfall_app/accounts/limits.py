@@ -236,8 +236,8 @@ def made_in(conn: Connection, kind: str, account_id: int, now: datetime) -> Refu
     return None if found is None else Refusal(kind, found.retry_after_s)
 
 
-def decided_in(conn: Connection, save_id: int, now: datetime) -> Refusal | None:
-    """Counts one decision on the save, in the caller's transaction, which holds the save's row: that serialises the
+def decided_in(conn: Connection, save_id: int | str, now: datetime) -> Refusal | None:
+    """Counts one decision on the save (`town:<account>` for a new game's), in the caller's transaction, which holds the save's row: that serialises the
     save's count, so the kind is not locked and decisions on different saves never wait on each other. A decision
     that then fails rolls its count back with it."""
     table = _decisions()

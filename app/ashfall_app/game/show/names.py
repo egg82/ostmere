@@ -1,5 +1,5 @@
 """The written name of every id in a view, and of no other (SC11). An id that has no word now isn't in it."""
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 
 from ...economy.state import CardShare
 from ...engine.core.ids import CardId
@@ -16,13 +16,12 @@ type Names = Mapping[tuple[Named, str], str]
 
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
-          pages: Iterable[str]) -> Names:
+          pages: Iterable[str], refusals: Sequence[Refusal]) -> Names:
     own = d.words.own
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
     of_cards = {c.card for c in cards} | {e.card for e in ended} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources} | {
         c for s in stores for c in s.made_by}
-    refusals: list[Refusal] = [a.refusal for q in questions for a in q.answers if a.refusal]
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
         s for day in days for _, s, _ in day.full}

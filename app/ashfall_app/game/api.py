@@ -20,7 +20,7 @@ from .doing import do
 from .going import go, here
 from .joint import settled
 from .known import Seam
-from .page import Ended, LastVisit, Look, looked, told
+from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
 from .screen import Party, View
 from .show.whole import shown
@@ -96,7 +96,8 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
-    return Done(counted(here(given.save, catalogue, Seam()), action), seen.scenes, (*seen.lines, *given.lines))
+    kept = replace(given.save, page=replied(given.save.page, given.lines))
+    return Done(counted(here(kept, catalogue, Seam()), action), seen.scenes, (*seen.lines, *given.lines))
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
@@ -110,16 +111,16 @@ def _ended(seen: visits.LookedIn) -> tuple[Ended, ...]:
     return tuple(Ended(result, ()) for result in seen.results)
 
 
-def look(save: Save, look: Look, dismissed: frozenset[LineKey]) -> Save:
-    """What the player has opened, read or dismissed. It isn't an action: it carries no count and moves none. A question that is
+def look(save: Save, look: Look, dismissed: frozenset[LineKey], shown: frozenset[LineKey] = frozenset()) -> Save:
+    """What the player has opened, read or dismissed, and the replies that have been on screen. It isn't an action: it carries no count and moves none. A question that is
     looked at can be left from the next day on (EN28)."""
     seen = cards_seen(save.story, look.questions, since(save.calendar))
-    return replace(save, story=seen, page=looked(save.page, look, dismissed))
+    return replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
 
 
-def view(save: Save, catalogue: Catalogue) -> View:
-    """Reads and changes nothing."""
-    return shown(save, catalogue, Seam())
+def view(save: Save, catalogue: Catalogue, refusal: Refusal | None = None) -> View:
+    """Reads and changes nothing. With the words and names that `refusal` needs, which this save's own questions may not hold."""
+    return shown(save, catalogue, Seam(), refusal)
 
 
 def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:

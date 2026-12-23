@@ -15,6 +15,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..page import CardLook
 from ..screen import CardView
+from ..seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView
 from .desk import Desk
 
@@ -39,8 +40,7 @@ def _card(d: Desk, card: Card, ready: int | None) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     running, trip = under_way(state) or state.trip is not None, state.trip
-    could = goes(card) and not running and not set(why) - {Wait.TAP}
-    changes = _changes(state, takes, could, d.real.page.looked.cards.get(card.id)) if goes(card) else ()
+    changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(

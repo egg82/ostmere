@@ -1,4 +1,5 @@
 """Questions that are open and answers that can still be changed (SC17 to SC21)."""
+from collections.abc import Iterable
 from fractions import Fraction
 
 from ...design.effects import Effect
@@ -7,6 +8,7 @@ from ...economy.changes import claimed
 from ...engine.core.ids import LineKey, StoreId
 from ...story import questions
 from ...story.questions import Choice, Shown
+from ..actions import Refusal
 from ..answers import refused
 from ..calendar import DAY
 from ..screen import AnswerView, QuestionView
@@ -18,9 +20,9 @@ def asked(d: Desk) -> tuple[QuestionView, ...]:
     return tuple(_question(d, q) for q in questions.shown(d.work) if q.asked is not None or not d.held)
 
 
-def reasons(d: Desk, shown: tuple[QuestionView, ...]) -> dict[LineKey, str]:
-    lines = [a.refusal.line for q in shown for a in q.answers if a.refusal is not None and a.refusal.line is not None]
-    return {key: d.line(key) for key in lines}
+def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
+    """By the key that a refusal has, which is the line's first version (389), the words of the version that holds."""
+    return {r.line: d.line(r.line) for r in refusals if r.line is not None}
 
 
 def _question(d: Desk, shown: Shown) -> QuestionView:

@@ -29,7 +29,7 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     if r is None:
         return None
     if r.line is not None:
-        reason = n.words[r.line]
+        reason = n.words[r.line] or None
     else:
         reason = None if r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
     return work.Block(reason=reason, short=n.amounts(r.short))

@@ -3,6 +3,7 @@ database, wires the systems into the service locator (services.py) and mounts th
 
 import logging
 import os
+import time
 from collections.abc import AsyncGenerator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import replace
@@ -20,6 +21,7 @@ from .accounts.csrf import CsrfMiddleware
 from .accounts.service import PgAccounts
 from .api.routes import PUBLIC_URL, routes as game_routes
 from .api.service import Game
+from .catalogue_file import CATALOGUE, load_catalogue
 from .build_header import name_every_answer
 from .clock import Clock, system
 from .db import engine as db
@@ -32,6 +34,8 @@ from .saves.interface import MAX_SAVES, Ruleset
 from .saves.builds.manifest import registered
 from .saves.ruleset import build_release, ruleset
 from .saves.service import PgSaves
+from .saves.towns.interface import NullTowns, Towns
+from .saves.towns.service import PgTowns
 from .services import Services
 from .web import page
 from .writer.live import build_writer
@@ -74,7 +78,20 @@ def wire(database: db.Database | None, rs: Ruleset, clock: Clock) -> Services:
     rs = registered(database.engine, rs)
     key = rate_key()
     accounts = PgAccounts(database.engine, clock, key, join_key(os.environ), max_saves=MAX_SAVES, arrivals=rs.arrivals)
-    return Services(accounts=accounts, saves=PgSaves(database.engine, rs, clock), writer=build_writer(os.environ))
+    return Services(accounts=accounts, saves=PgSaves(database.engine, rs, clock),
+                    towns=towns_on(database, clock), writer=build_writer(os.environ))
+
+
+def towns_on(database: db.Database, clock: Clock, path: Path = CATALOGUE) -> Towns:
+    """The new game, or its null in a checkout, which has no compiled catalogue. The image can't be built without one."""
+    log = logging.getLogger("ashfall.app")
+    if not path.is_file():
+        logs.warning(log, "app.catalogue", state="missing")
+        return NullTowns()
+    began = time.perf_counter()
+    catalogue = load_catalogue(path)
+    logs.info(log, "app.catalogue", state="ok", digest=catalogue.digest, ms=int((time.perf_counter() - began) * 1000))
+    return PgTowns(database.engine, catalogue, clock)
 
 
 def join_key(env: Mapping[str, str]) -> bytes | None:
