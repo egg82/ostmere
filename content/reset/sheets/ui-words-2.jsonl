@@ -510,9 +510,6 @@
 {"id": "claim_lucy_job", "kind": "claim", "text": "Lucy's job", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_hearth", "kind": "claim", "text": "Holding the Hearth", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_light_day", "kind": "claim", "text": "The day of the lighting", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
-{"id": "claim_causeway", "kind": "claim", "text": "Standing on the causeway", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
-{"id": "claim_near_road", "kind": "claim", "text": "Standing on the near cold road", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
-{"id": "claim_far_road", "kind": "claim", "text": "Standing on the far cold road", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_stones", "kind": "claim", "text": "Warming the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_binding", "kind": "claim", "text": "Binding the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_beds", "kind": "claim", "text": "Warming the beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
