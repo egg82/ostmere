@@ -164,6 +164,7 @@ def events(at: Instant) -> list[int]:
     for (card, store), left in at.wants.items():
         more = left - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
+    out += [case.ends for case in economy.cases]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
