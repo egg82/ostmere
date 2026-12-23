@@ -147,7 +147,8 @@ def card(c: Card) -> Said:
         "hours_out": cases(c.hours_out, "hours") if c.hours_out is not None else None,
         "needs": [{"stage": n, "until": when(w)} for n, w in c.needs.items()], "brings": dict(c.brings),
         "pays": [effect(e) | {"stage": n} for e, n in c.pays], "marks": [{"when": when(m.when), "sets": sets(m.sets)} for m in c.marks],
-        "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)} for o in c.outcomes],
+        "outcomes": [{"id": o.id, "when": when(o.when), "odds": cases(o.odds, "odds"), "sets": sets(o.sets)}
+                     | ({"worst": True} if o.worst else {}) | ({"harms": True} if o.harms else {}) for o in c.outcomes],
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
         "by_itself": s and s.by_itself, "thins": s and dict(s.thins), "retired_by": s and s.retired_by and when(s.retired_by),

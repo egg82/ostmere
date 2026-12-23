@@ -12,12 +12,18 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, N
 from ashfall_app.design.ids import PLAYER, OutcomeId, StateId
 from ashfall_app.economy.cardlife.odds import HARM, can_hurt, roll
 from ashfall_app.economy.cards import state_of
+from ashfall_app.economy.hands.people import hands_now
+from ashfall_app.economy.state import Learned
+from ashfall_app.economy.steps import town
 from ashfall_app.engine.core.ids import SkillId, StoreId
 from ashfall_app.game.actions import Refusal, Why
 from ashfall_app.game.api import advance, forecast, party, visit
+from ashfall_app.game.joint import facts_of
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import Party
 from tests.economy.cardlife.test_parties import A, B, walk
+from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import DAY, HOUR
 from tests.game.joined import start
 from tests.game.test_send import WALK, made as game_of, out, sent, why
@@ -93,12 +99,22 @@ def test_a_span_cut_anywhere_stops_at_the_same_place(card: Card) -> None:
         assert advance(cut, game, end).save == whole
 
 
+def on_the_walk(save: Save, game: Catalogue) -> bool:
+    there = town(save.economy, game, facts_of(save, game, Seam()))
+    return any(WALK in plan for worker in hands_now(there) for plan in worker.plans)
+
+
 def test_nobody_works_or_learns_on_one_that_has_stopped() -> None:
     skilled = risky(hours=None, skill=(Case[SkillId | None](ALWAYS, SkillId("combat")),))
     game = game_with(skilled)
+    game = replace(game, effects={**game.effects, LIFT.id: LIFT})
     save = sent(start(game), game, PLAYER)
-    at_the_stop, later = (advance(save, game, days * DAY).save.economy for days in (2, 6))
-    assert state_of(at_the_stop, WALK).held and at_the_stop.skills == later.skills
+    risen = replace(save.economy, skills={SkillId("combat"): Learned(lifts=(LIFT.id,))})
+    stopped, gone = (advance(replace(save, economy=risen), game, days * DAY).save for days in (2, 6))
+    at_the_stop, later = stopped.economy, gone.economy
+    assert on_the_walk(replace(save, economy=risen), game) and not on_the_walk(stopped, game)
+    learned, since = (economy.skills[SkillId("combat")].work.start_value for economy in (at_the_stop, later))
+    assert state_of(at_the_stop, WALK).held and learned > 0 and since == learned
     assert state_of(at_the_stop, WALK).work == state_of(later, WALK).work
 
 
@@ -120,6 +136,13 @@ def test_a_party_of_whom_nothing_can_come_is_refused_and_nothing_raises() -> Non
 NEVER_HURT = {"hunt_lone", "walk_1", "hunt_boar", "first_cart", "hunt_rut", "push_gallery", "drive_elk", "street_walk", "tahr_hunt",
               "walk_gully", "walk_ring", "walk_rocks", "north_walk", "scarp_walk"}
 """Read one by one in the sheets. A card that is new here is read, then named here or its state in odds.HARM."""
+
+
+def test_what_can_hurt_is_what_the_outcome_says_and_a_worst_one_need_not() -> None:
+    made = game_of(risky())
+    said = walk(outcomes=(comes("won", "1"), replace(comes("lost", "1"), harms=True), replace(comes("hurt", "1"), worst=True)))
+    assert can_hurt(made, said, ((OutcomeId("lost"), 1),))
+    assert not can_hurt(made, said, ((OutcomeId("lost"), 0), (OutcomeId("hurt"), 1), (OutcomeId("won"), 1)))
 
 
 def test_every_real_card_that_can_hurt_somebody_is_known_to(made: Catalogue) -> None:

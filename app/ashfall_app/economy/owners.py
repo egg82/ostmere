@@ -24,8 +24,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E4": {On.STORE: {"every": 5}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 8},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 33, "people": 37}},
-    # Lasting marks, the dog, the ward and one good lesson (EN107, EN108); whom a bright night lays up.
-    "E6": {On.ODDS: {"percent_points": 10, "steps": 1, "percent": 2}},
+    # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
+    "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 3, "fires season": 8}, On.YIELD: {"fires season": 2, "fraction": 1},
             On.HOURS: {"season": 55, "week": 2}},

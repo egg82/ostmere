@@ -72,6 +72,10 @@ class Outcome:
     when: Condition
     odds: Cases[Fraction]
     sets: Sets
+    worst: bool = False
+    """A level takes its points off these (ruling 442)."""
+    harms: bool = False
+    """It hurts, lays up or kills somebody (ruling 457)."""
 
 
 @dataclass(frozen=True)

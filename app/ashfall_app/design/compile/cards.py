@@ -55,8 +55,8 @@ class Cards:
              for stage in dict.fromkeys(n["stage"] for n in r.get("needs", ()))},
             tuple((effect, stage) for effect, stage in paid if effect is not None), self.stores(r.get("brings", {})),
             tuple(Mark(src.when(m["when"]), read_sets(m["sets"])) for m in r.get("marks", ())),
-            tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]))
-                  for o in r.get("outcomes", ())),
+            tuple(Outcome(OutcomeId(o["id"]), src.when(o.get("when")), src.cases(o["odds"], "odds", exact), read_sets(o["sets"]), o.get("worst", False),
+                          o.get("harms", False)) for o in r.get("outcomes", ())),
             src.when(r.get("odds_known")),
             tuple(Setting(StateId(s["state"]), src.cases(s["values"], "values", choices)) for s in settings),
             self.standing(r) if standing else None, src.when(r["until"]) if "until" in r else None,
