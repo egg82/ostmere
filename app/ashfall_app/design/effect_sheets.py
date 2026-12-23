@@ -103,8 +103,9 @@ def _gifts(at: str, record: Record, maker: EffectCompiler, moves: list[str]) -> 
 
 
 def _answers(offer: Record) -> Iterator[Record]:
+    change: Record = offer.get("change") or {}
     yield from _list(offer.get("answers"))
-    yield from (c | {"id": f"change/{c.get('id', n)}"} for n, c in enumerate(_list(offer.get("change"))))
+    yield from (c | {"id": f"change/{c['id']}"} for c in _list(change.get("answers")))
     left = offer.get("left")
     if left:
         yield from _list([left])

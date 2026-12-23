@@ -1,0 +1,97 @@
+"""Every field of every record is carried by a type or dropped for a reason. A field on neither list fails the compile."""
+from collections.abc import Iterator
+from typing import Any
+
+from .source import Json, Row, is_list, is_record
+
+NOTE = "words for people"
+FROM = "where the design took it from"
+CASES = "when"
+CARRIED = {
+    "stretch": "id opens ends closes[].when closes[].offers closes[].cards closes[].talk",
+    "states": "id kind values start rule[].when rule[].value fixed odd hushes nightly.when nightly.stones on_board",
+    "beats": "id when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
+             "takes[].when takes[].what takes[].each takes[].amount takes[].leaves says repeats at_once waits_for "
+             "reopens[].when reopens[].card clears[].when clears[].scene clears[].states",
+    "offers": "id when who place told holds pick again answers[].* change.until change.answers[].* left.sets.* left.soon "
+              "left.cost.* left.gives[].when left.gives[].what left.gives[].each left.gives[].amount",
+    "answer": "id card when counts sets.* cost.* cost[].when cost[].cost.* grey grey[].when grey[].line gives[].when "
+              "gives[].what gives[].each gives[].amount",
+    "play": "id when kind stages place inputs.* inputs[].when inputs[].inputs.* work_hh work_hh[].when work_hh[].work_hh skill "
+            "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
+            "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
+            "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* odds_known setting.* setting[].* "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself retired_by pool until again lands crosses "
+            "street heat takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
+            "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
+            "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
+            "who.party_of who.held who.fill",
+    "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
+    "rates": "id when amount takes_over cart_days sized_hh upto days acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for",
+    "crews": "crew when lead members members[].person members[].when size hold",
+    "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
+              "night.spot[].spot day night piece name",
+    "scene": "id when until day night piece spot spot[].when spot[].spot takes_over",
+    "screen": "id when lines plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
+    "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.*",
+    "handover": "name kind at_b4", "pages": "place name opens picture", "pictures": "picture size states",
+    "pieces": "id kind from pack file box cut credit parts[].pack parts[].file parts[].box parts[].cut",
+    "spots": "id picture at for holds footprint.w footprint.h box door row shares", "sums": "stretch from source as source[].when "
+    "source[].source", "sum-names": "name", "ui-words": "id kind text plural comes_by unit",
+    "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
+    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
+}
+DROPPED = {
+    "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
+                "limit": NOTE, "tinker": NOTE, "starts_with": NOTE},
+    "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
+    "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
+    "offers": {"where": NOTE, "serves": FROM},
+    "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},
+    "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM, "from": NOTE}, "crews": {"source": FROM},
+    "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
+    "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
+    "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
+    "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
+    "spots": {"when": NOTE, "during": NOTE},
+    "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
+    "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},
+}
+
+
+def paths(value: Any, at: str = "") -> Iterator[str]:
+    if is_record(value):
+        for key, inner in value.items():
+            yield from paths(inner, f"{at}.{key}" if at else key)
+        return
+    listed = value if is_list(value) else []
+    if any(isinstance(v, dict) for v in listed):
+        for inner in listed:
+            yield from paths(inner, f"{at}[]" if isinstance(inner, dict) else at)
+    else:
+        yield at
+
+
+def census(rows: dict[str, list[Row]]) -> Iterator[str]:
+    for kind, listed in rows.items():
+        if kind not in CARRIED:
+            yield f"{kind}: no such kind of file"
+            continue
+        for at, r in listed:
+            for path in _unknown(kind, r):
+                yield f"{at}/{kind}: field {path} is neither carried nor dropped"
+            change: Json = r.get("change") or {"answers": []}
+            answers: list[Json] = [*r["answers"], *change["answers"]] if kind == "offers" else []
+            for answer in answers:
+                yield from (f"{at}/{r['id']}: answer's field {p} is neither carried nor dropped" for p in _unknown("answer", answer))
+
+
+def _unknown(kind: str, record: Json) -> list[str]:
+    known = set(CARRIED[kind].split()) | set(DROPPED.get(kind, ()))
+    return [p for p in dict.fromkeys(paths(record)) if p not in known and not any(
+        k.endswith(".*") and p.startswith(k[:-1]) for k in known) and not _empty(p, known)]
+
+
+def _empty(path: str, known: set[str]) -> bool:
+    """A null or an empty list where the field has parts: the parts are known."""
+    return any(k.startswith((f"{path}.", f"{path}[].")) for k in known)
