@@ -137,7 +137,8 @@ def _opening(work: Working, arrival: Arrival) -> Told:
     """Scenes are picked before anything here is said, so they are those that could play as the visit began."""
     if not arrival.began:
         picks = scenes.brought_since(work, arrival.last)
-        return replace(_told(work), results=results.tell(work), more=True, progress=Progress(picks))
+        told = results.tell(work)
+        return replace(_told(work), results=told, more=True, progress=Progress(picks))
     picks = scenes.picks(work, arrival.after_night, arrival.just_back)
     home = returns.coming_home(work, arrival.last) if arrival.long_away else ()
     left = questions.passed_over(work, arrival.just_back)
