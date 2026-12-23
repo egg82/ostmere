@@ -9,12 +9,7 @@
    "links": []
   },
   "landings": [],
-  "season": {
-   "name": "The dry weeks",
-   "effects": [],
-   "next": null,
-   "days_left": null
-  },
+  "season": null,
   "home": [],
   "scene": null,
   "end": null,

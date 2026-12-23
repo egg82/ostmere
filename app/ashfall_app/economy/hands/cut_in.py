@@ -20,6 +20,14 @@ def busy_with(town: Town) -> CardId | None:
     return tap if town.facts.holds(town.plan.catalogue.cards[tap].when) else None
 
 
+def line_held(town: Town, card: Card) -> CardId | None:
+    """The tapped card, a line's run too, that keeps the hands from a tap of this line. A cure isn't held: it is next in the queue."""
+    tap = town.economy.days.get(PLAYER, Day(None)).tap
+    if tap is None or tap == card.id or not card.standing or not town.facts.holds(town.plan.catalogue.cards[tap].when):
+        return None
+    return None if cures_shown(town, card) else tap
+
+
 def cuts_in(town: Town, card: Card) -> bool:
     """A tap of it takes the hands from the card that has them. A card that glows is to cut in here too, once a card can glow (F1h)."""
     busy = busy_with(town)

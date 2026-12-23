@@ -9,6 +9,7 @@ export function seasonCard(ctx: ScreenContext): Folded {
   return {
     panel,
     draw(view) {
+      if (view.season === null) return null;
       const { name, effects, next, days_left } = view.season;
       const sign = next === null || days_left === null ? null : { next, days_left };
       const said = sign === null ? ctx.word("season_open") : turns(ctx, sign);

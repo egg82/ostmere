@@ -24,7 +24,7 @@ def test_a_new_save_opens_on_the_openings_first_screen_and_nothing_of_the_next_s
     assert [s["screen"] for s in v["screens"]] == ["work", "town", "book"]
     for later in ("stores", "skills", "people", "questions", "notes", "talk", "orders", "mixes", "needs", "home", "landings", "roads"):
         assert v[later] == [], later
-    assert (v["scene"], v["bill"], v["camp"]) == (None, None, None)
+    assert (v["scene"], v["bill"], v["camp"], v["season"], v["felt"]) == (None, None, None, None, [])
 
 
 def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_reads(town: Town, made: Catalogue):
@@ -36,3 +36,14 @@ def test_a_job_that_ends_while_the_page_is_open_is_told_once_however_often_it_re
             v = town.open(arriving=False)["view"]
             assert [e["card"] for e in v["ended"]] == ["stand_up"] * stage
             assert [x["line"] for e in v["ended"] for x in e["lines"]] == ["l_up_1", "l_up_2"][:stage]
+
+
+def test_a_new_save_begins_fed_and_rested_as_mains_does(town: Town, made: Catalogue):
+    """Main's recording (tests/game/opening/plays.jsonl) has t_hungry at 420 and t_tired at 452."""
+    _begun(town, made)
+    came: dict[int, list[str]] = {}
+    for at, wait in ((0, 0), (419, 419), (420, 1), (451, 31), (452, 1)):
+        town.game.clock.tick(wait)
+        town.open(arriving=False)
+        came[at] = sorted(town.save().story.seen)
+    assert came == {0: [], 419: [], 420: ["t_hungry"], 451: ["t_hungry"], 452: ["t_hungry", "t_tired"]}

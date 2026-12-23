@@ -17,7 +17,7 @@ from tests.economy.small import HOUR, OPEN, Played, line, rate, small, there, th
 CRAFT = SkillId("craft")
 CARVE: Card = replace(line("carve", {"spoons": 1}), skill=(Case(ALWAYS, CRAFT),))
 TOP = Effect(EffectId("top"), On.TOP, "craft", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(CRAFT),), sized_hh=Fraction(19))
-"""Its levels come at 4, 10 and 19 hours."""
+"""Its levels, the second to the fourth, come at 4, 10 and 19 hours."""
 LARGER = Atom(Fact.SEEN, "larger", Op.TRUE)
 
 
@@ -40,7 +40,7 @@ def is_on(loop: Played) -> CardId:
 
 
 def test_it_runs_until_the_skill_is_at_the_level() -> None:
-    loop = through(lined(SkillAt(CRAFT, 2)), 10 * HOUR - 1)
+    loop = through(lined(SkillAt(CRAFT, 3)), 10 * HOUR - 1)
     assert is_on(loop) == "carve" and len(loop.economy.orders.queue) == 1
     assert is_on(through(loop, 10 * HOUR)) == "dig" and loop.economy.orders.queue == ()
 
@@ -62,7 +62,7 @@ def test_the_share_is_of_the_room_there_is_now() -> None:
 
 
 @pytest.mark.parametrize("cut", [1, 3 * HOUR - 1, 3 * HOUR, 4 * HOUR + 7, 10 * HOUR])
-@pytest.mark.parametrize("until", [SkillAt(CRAFT, 1), StoreShare(StoreId("wood"), 2500)])
+@pytest.mark.parametrize("until", [SkillAt(CRAFT, 2), StoreShare(StoreId("wood"), 2500)])
 def test_cut_anywhere_the_save_is_the_same(until: Until, cut: int) -> None:
     whole, parts = (through(lined(until), at) for at in (12 * HOUR, cut))
     through(parts, 12 * HOUR)

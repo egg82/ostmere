@@ -3,7 +3,7 @@ of them, each with its second. A tap there isn't enough for is tried again until
 
 A line of the mix (`kind: standing`) has no tap here: for one the player runs a mix of it alone for as long as its bar takes."""
 from collections.abc import Iterator
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import Any
 
 from ashfall_app.design.catalogue import Catalogue
@@ -184,8 +184,7 @@ class Player:
 
 def begun(made: Catalogue) -> Player:
     save = new_save(made, 7, DAY)
-    skills = {SkillId(s): replace(NEW, old=1) for s in SKILLS}
-    player = Player(made, visit(replace(save, economy=replace(save.economy, skills=skills)), made, 0, True).save)
+    player = Player(made, visit(save, made, 0, True).save)
     player.opens(0)
     player.chips(0, (False,) * len(FELT))
     return player
