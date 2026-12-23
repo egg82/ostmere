@@ -17,7 +17,7 @@ export function frameAt({ frames, ms }: Loop, now: number): number {
   return Math.floor(now / ms) % frames;
 }
 
-/** The loops of one picture. `show` is given anew each time it is drawn. */
+/** The loops of one picture. `show` is given anew each time it is drawn, and a loop ends with the picture it was in. */
 export class Loops {
   private timers: number[] = [];
 
@@ -26,11 +26,15 @@ export class Loops {
   }
 
   show(running: { loop: Loop; frames: HTMLElement[] }[]): void {
-    this.timers.forEach((timer) => window.clearInterval(timer));
-    this.timers = running.map(({ loop, frames }) => {
-      const turn = (): void => { const at = frameAt(loop, Date.now()); frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; }); };
+    this.timers.forEach((timer) => window.clearTimeout(timer));
+    this.timers = running.map(() => 0);
+    running.forEach(({ loop, frames }, i) => {
+      const turn = (): void => {
+        const at = frameAt(loop, Date.now());
+        frames.forEach((frame, n) => { frame.style.visibility = n === at ? "" : "hidden"; });
+        this.timers[i] = window.setTimeout(() => { if (frames[0]?.isConnected) turn(); }, loop.ms);
+      };
       turn();
-      return window.setInterval(turn, loop.ms);
     });
   }
 }
