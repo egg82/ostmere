@@ -8,7 +8,6 @@ from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Holder, Measured, On, Per, PlaceTarget, StoreTarget
 from ..design.ids import EffectId, PlaceId, StateId
-from ..design.records import Level
 from ..engine.core.ids import CardId, StoreId
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import HAND_HOURS, by_awaited, first_share, held_daily, owed_once
@@ -227,11 +226,6 @@ class Plan:
     @cached_property
     def measured(self) -> frozenset[StateId]:
         return frozenset(s.id for s in self.catalogue.states.values() if s.measured)
-
-    @cached_property
-    def levels(self) -> Mapping[StateId, Level]:
-        """The states that an amount sets."""
-        return {s.id: s.level for s in self.catalogue.states.values() if s.level is not None}
 
 
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
