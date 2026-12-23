@@ -11,6 +11,7 @@ from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
 from .records import Beat, Level, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .parts.carried import Carry
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
@@ -59,6 +60,8 @@ class Catalogue:
     reserved: frozenset[str]
     """Ids a release had and this one doesn't. The compile refuses to reuse one (EN77)."""
     needs: tuple[Need, ...] = ()
+    carried: tuple[Carry, ...] = ()
+    """What a stretch leaves in the save as it ends."""
 
     @cached_property
     def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:

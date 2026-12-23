@@ -1,0 +1,12 @@
+{"keeps": "state", "id": "cart_news"}
+{"keeps": "count", "id": "heap", "amount": 264}
+{"keeps": "store", "id": "damp_wood", "to": "damp_wood"}
+{"keeps": "store", "id": "dry_wood", "to": "dry_wood"}
+{"keeps": "store", "id": "stones", "to": "stones"}
+{"keeps": "store", "id": "roots", "to": "roots"}
+{"keeps": "share", "id": "gather_wood", "to": "cut_wood"}
+{"keeps": "share", "id": "woodcutting", "to": "cut_wood"}
+{"keeps": "share", "id": "scavenge_opening", "to": "scavenge"}
+{"keeps": "share", "id": "forage", "to": "dig_roots"}
+{"keeps": "share", "id": "cook_roots", "to": "cook_roots"}
+{"keeps": "build", "id": "screen_fire", "back": ["damp_wood", "stones"], "leaves": "old_screen"}

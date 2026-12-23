@@ -48,7 +48,7 @@ class Cards:
         season = again.removeprefix("season:") if again and again.startswith("season:") else None
         return Card(
             CardId(name), StretchId(at), PlaceId(r["place"]),
-            src.opened(at, src.when(r["when"]), *src.shut.get(name, ())), self.doer(r), r["stages"],
+            src.opened(at, src.when(r["when"]), *src.shut.get(name, ()), name=name), self.doer(r), r["stages"],
             src.cases(r["inputs"], "inputs", self.stores), src.cases(r["work_hh"], "work_hh", exact), skill,
             src.cases(r["hours_out"], "hours", int) if "hours_out" in r else None,
             {stage: both(*(src.when(n["until"]) for n in r["needs"] if n["stage"] == stage))
