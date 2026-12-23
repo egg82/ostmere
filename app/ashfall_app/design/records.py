@@ -151,6 +151,9 @@ class Blank:
     """"none" where no noun follows the blank, so a zero in words is not "no"."""
     never: str = ""
     """The words in place of the number where the store it counts isn't going down."""
+    people: tuple[tuple[PersonId, Condition], ...] = ()
+    """For a fill that counts people, in place of `sum`: each with what must hold for them to be one of those there. Whoever is
+    out on a job isn't counted."""
 
 
 @dataclass(frozen=True)

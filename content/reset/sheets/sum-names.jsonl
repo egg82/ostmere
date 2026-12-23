@@ -19,7 +19,6 @@
 {"name": "game:days_to_clear_end", "means": "days until the Clear ends"}
 {"name": "game:fire_meals_saved", "means": "meals carried out of the fire"}
 {"name": "game:map_sheets", "means": "sheets of the map in all"}
-{"name": "game:rope_people", "means": "people on the rope, the player among them"}
 {"name": "game:carts_robbed", "means": "carts robbed since carried_up"}
 {"name": "game:days_digging_ore", "means": "days it took to dig the ore in store"}
 {"name": "game:iron_could_make", "means": "iron that the ore and charcoal in store would make"}

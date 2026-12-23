@@ -29,7 +29,7 @@ def blanks(sheets: list[Sheet]) -> dict[Blank, list[str]]:
     for sheet in sheets:
         for line in sheet["lines"]:
             for fill in _fills(line).values():
-                if isinstance(fill, dict):
+                if isinstance(fill, dict) and "people" not in fill:
                     out.setdefault((sheet.id, str(fill.get("from"))), []).append(line["id"])
     return out
 
