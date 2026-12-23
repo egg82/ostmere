@@ -195,6 +195,10 @@
 {"id": "need_more_people", "kind": "state", "text": "{n} more needed", "where": "party board", "serves": "SC27", "from": "new"}
 {"id": "party_full", "kind": "state", "text": "No room for more", "where": "party board", "serves": "SC27", "from": "new"}
 {"id": "if_nobody", "kind": "state", "text": "If you send nobody, {people} will go.", "where": "party board", "serves": "SC27", "from": "new"}
+{"id": "and_others", "kind": "state", "text": "{people} and {n} others", "where": "party board, for {people} in `if_nobody`, when some of those going aren't named, 2 or more; {people} is the names, joined with commas", "serves": "SC27", "from": "new"}
+{"id": "and_others_one", "kind": "state", "text": "{people} and 1 other", "where": "party board, for {people} in `if_nobody`, when one of those going isn't named; {people} is the names, joined with commas", "serves": "SC27", "from": "new"}
+{"id": "only_others", "kind": "state", "text": "{n} people", "where": "party board, for {people} in `if_nobody`, when none of those going is named, 2 or more", "serves": "SC27", "from": "new"}
+{"id": "only_others_one", "kind": "state", "text": "1 person", "where": "party board, for {people} in `if_nobody`, when one goes and isn't named", "serves": "SC27", "from": "new"}
 {"id": "waits_sent", "kind": "state", "text": "Nobody goes unless you send them.", "where": "party board", "serves": "SC27", "from": "sheet:iv-4/card_lens_walk_text"}
 {"id": "out_until", "kind": "state", "text": "Back in {t}", "where": "cards", "serves": "SC27", "from": "new"}
 {"id": "out_on", "kind": "state", "text": "Out: {card}", "where": "cards", "serves": "SC27", "from": "new"}
