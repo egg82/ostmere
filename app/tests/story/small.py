@@ -9,6 +9,7 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, J
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Beat, Line, Move, OnStage, OnVisit, Slot, StateDef, StateKind, Stretch
 from ashfall_app.design.scenes.moves import Held, comes_to
+from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.state import Economy, Orders, RaidState
 from ashfall_app.economy.steps import Change, Step
 from ashfall_app.engine.core.ids import CardId, LineKey, StoreId
@@ -121,7 +122,7 @@ class World(NothingKnown):
 
 def economy() -> Economy:
     return Economy(0, {}, {}, {}, (), {}, (), (), (), (), {},
-                   Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {})
+                   Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {}, DAY - NIGHTFALL)
 
 
 def new(book: Catalogue) -> Save:

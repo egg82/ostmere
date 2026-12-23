@@ -1,5 +1,5 @@
 // The new game's page on payloads of fixtures/reset, against the fake DOM.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import { Actions } from "../../src/reset/shell/actions";
 import { Held } from "../../src/reset/shell/held";
@@ -9,6 +9,9 @@ import { fixtureServer, type FixtureServer, type Payload } from "../../fixtures/
 import { fakeDocument, install, type FakeEl } from "../fake-dom";
 
 export const payload = <T extends Payload>(name: string): T => JSON.parse(readFileSync(`fixtures/reset/${name}.json`, "utf8")) as T;
+/** The files under `dir` that end so, by their paths from it. */
+export const filesIn = (dir: string, end: string): string[] =>
+  readdirSync(dir).flatMap((f) => (f.endsWith(end) ? [f] : f.includes(".") ? [] : filesIn(`${dir}/${f}`, end).map((g) => `${f}/${g}`)));
 export const wait = (ms = 0): Promise<void> => new Promise((done) => { setTimeout(done, ms); });
 
 export interface Page {
@@ -30,7 +33,7 @@ class Watch {
 /** The page once its first line is up. `change` may break the server first. */
 export async function page(names: string[], change: (server: FixtureServer) => void = () => undefined): Promise<Page> {
   install();
-  Object.assign(globalThis, { IntersectionObserver: Watch });
+  Object.assign(globalThis, { IntersectionObserver: Watch, getComputedStyle: () => ({ bottom: "0px" }) });
   Object.assign(window, { scrollTo: () => undefined, scrollBy: () => undefined });
   fakeDocument.body.replaceChildren();
   const made = document.createElement("div");

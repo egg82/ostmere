@@ -8,6 +8,9 @@ body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-bo
 .home-screen, .town-screen { max-width: 46rem; margin: 0 auto; }
 .town-screen > .picture { height: 45dvh; }
 
+/* A part that scrolls by itself, while more of it lies below (ui/morecue.ts): it fades out there. */
+.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
+
 /* The two kinds of button: what goes on, and what is beside it. Both are a thumb tall (44 px at the smallest text). */
 .main-button, .quiet-button { min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; box-shadow: var(--drop); font: inherit; font-size: var(--t-story); line-height: 1.2; transition: transform var(--settle-ms) var(--settle-ease); }
 .main-button { font-weight: 500; color: var(--on-ember); background: var(--ember); }

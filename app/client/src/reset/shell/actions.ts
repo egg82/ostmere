@@ -24,14 +24,16 @@ export class Actions {
 
   /** What a card would say of this party. Nothing is sent. */
   async party(card: string, people: string[]): Promise<Wire["Party"] | Refused | null> {
-    const got = await this.server.party({ after: this.count(), card, person_ids: people });
-    return got.kind === "party" ? got.party : got.kind === "refused" ? this.refusal(got) : null;
+    const after = this.count();
+    const got = await this.server.party({ after, card, person_ids: people });
+    return got.kind === "party" ? got.party : got.kind === "refused" ? this.late(got, after) : null;
   }
 
   /** How things would stand after these. Nothing is saved. */
   async preview(trying: Action[]): Promise<Wire["Preview"] | Refused | null> {
-    const got = await this.server.preview({ after: this.count(), trying });
-    return got.kind === "preview" ? got : got.kind === "refused" ? this.refusal(got) : null;
+    const after = this.count();
+    const got = await this.server.preview({ after, trying });
+    return got.kind === "preview" ? got : got.kind === "refused" ? this.late(got, after) : null;
   }
 
   /** What the player has opened or dismissed, so that its mark clears. */
@@ -59,6 +61,11 @@ export class Actions {
       this.held.take(got);
       if (got.kind === "view") return null;
     }
+  }
+
+  /** What is only asked about doesn't wait its turn, so the view in its refusal may be older than one that has come since. */
+  private late(got: Refused, after: number): Refused {
+    return this.count() === after ? this.refusal(got) : got;
   }
 
   /** A stale page is given the view it should have had. */
