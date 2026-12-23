@@ -35,16 +35,6 @@ class OfRun:
         return next((CardId(card) for card, party in self.run.sent.items() if person in party), None)
 
 
-class One:
-    """A run in which every name has one value, to ask the reader what an atom makes of it."""
-
-    def __init__(self, got: Value) -> None:
-        self.got = got
-
-    def value(self, kind: str, name: str) -> Value:
-        return self.got
-
-
 @dataclass
 class Domain:
     """What each raw name may be, from each state's declared kind and the numbers and people conditions compare with."""
