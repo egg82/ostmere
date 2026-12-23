@@ -6,7 +6,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.game.api import view
-from ashfall_app.game.screen import QuestionView
+from ashfall_app.game.views.choices import QuestionView
 from ashfall_app.story.state import Asked, Since
 from tests.api.reset.view_made import made_view
 from tests.design.opening.opening_sheets import first_two

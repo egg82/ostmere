@@ -13,11 +13,11 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OutcomeId, PersonId
 from ashfall_app.economy.cardlife.odds import roll
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.steps import begin, odds
+from ashfall_app.economy.steps import Odds, begin, odds
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance, party
 from ashfall_app.game.save import Save
-from ashfall_app.game.screen import Odds, Party
+from ashfall_app.game.views.choices import Party
 from tests.economy.cardlife.test_parties import A, B, walk
 from tests.economy.small import DAY, HOUR
 from tests.economy.towns import facts_of

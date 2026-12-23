@@ -22,7 +22,8 @@ from .joint import settled
 from .known import Seam
 from .page import Ended, LastVisit, Look, looked, replied, told
 from .save import Save
-from .screen import Party, View
+from .screen import View
+from .views.choices import Party
 from .show.ahead import ahead, runs_to, tried
 from .show.party import party as party_shown
 from .show.whole import shown

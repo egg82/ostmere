@@ -1,32 +1,19 @@
 """What a visit's page is given to draw, worked out from a save by `game.api.view`. Amounts are engine units and times are
 seconds since the save began, unless a field says otherwise."""
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
-from ..design.conditions import Value
 from ..design.effects import Target
-from ..design.ids import BillId, ConsumerId, EffectId, PersonId, PlaceId, StateId
+from ..design.ids import BillId, ConsumerId, EffectId, PlaceId, StateId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
-from ..economy.steps import Landing, Odds
-from ..engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
+from ..economy.steps import Landing
+from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
-from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, HurtView, Link, NoteView, OpenView, PartView, SceneView, Spoken
-from .work import (
-    CardChange,
-    CardGroup, CardTap,
-    DayView,
-    Queueing,
-    QueueView,
-    GuardView,
-    Matters,
-    Named,
-    ScreenView,
-    SettingView,
-    StageView,
-)
+from .told import CampView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, Spoken
+from .views.choices import CardView, QuestionView
+from .work import DayView, GuardView, Named, QueueView, ScreenView
 
 
 @dataclass(frozen=True)
@@ -49,111 +36,6 @@ class StoreView:
     new: bool
     camp: bool = False
     """Drawn as the camp's bar (`View.camp`), and as no store."""
-
-
-@dataclass(frozen=True)
-class AnswerView:
-    answer: AnswerId
-    lines: tuple[str, ...]
-    refusal: Refusal | None
-    cost: tuple[tuple[StoreId, int, int], ...]
-    """Each with what it costs and what the player has (SC17)."""
-    hours: int
-    """Hand-seconds of the player's or the town's that it costs."""
-    sections: tuple[tuple[str | None, str], ...]
-    """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
-    stands: bool
-    """How things stand now, for a question that can be changed or is asked again."""
-
-
-@dataclass(frozen=True)
-class QuestionView:
-    question: OfferId
-    lines: tuple[str, ...]
-    answers: tuple[AnswerView, ...]
-    told: str | None
-    change: bool
-    asks: tuple[PersonId, ...]
-    place: PlaceId
-    about: PersonId | None
-    """Whose page a changeable answer is on. None: the place's (SC20)."""
-    asked_at: int
-    new: bool
-    again: bool
-    holds: str | None
-    """For one that is never left."""
-    soon: bool
-    """Left as soon as the player has gone past it, not a day later (EN28)."""
-    links: tuple[Link, ...]
-
-
-@dataclass(frozen=True)
-class Party:
-    """One party on one card, before anybody is sent: all that the card has to say of it (SC27, SC28, EN101)."""
-
-    people: tuple[PersonId, ...]
-    odds: Odds | None
-    """None for a card with no outcomes, and while nobody is picked."""
-    others: tuple[tuple[PersonId, Refusal | Odds | None], ...]
-    """Everybody else who could go: why they can't, or the odds with them along."""
-    refusal: Refusal | None
-    """Why this party can't be sent as it is."""
-    out: int | None
-    """Seconds from leaving to back. None: it is worked by the hour. The cold's extra day is item S's, with `cold` and `coats`."""
-    cold: tuple[PersonId, ...]
-    """Walkers the night is too much for. Any at all makes the walk a day longer."""
-    coats: tuple[PersonId, ...]
-    """Who gets the coats there are."""
-    food: int
-    fuel: tuple[tuple[StoreId, int], ...]
-    hurts: tuple[HurtView, ...] = ()
-    """Those a hurt keeps from this card, picked or not, and for how long."""
-    names: Mapping[tuple[Named, str], str] = field(default_factory=dict[tuple[Named, str], str])
-    """The written name of every id in it that has one, for a party asked about by itself."""
-
-
-@dataclass(frozen=True)
-class CardView:
-    card: CardId
-    lines: tuple[str, ...]
-    stage: int
-    stages: int | None
-    inputs: tuple[tuple[StoreId, int | None, int], ...]
-    """Each with what there is towards it, in the pile and the store together, and what the stage takes, with the food of a party that would leave as it starts. None: nobody has counted."""
-    least: int
-    most: int
-    """Both 0 for a card that nobody is picked for."""
-    if_empty: Party | None
-    """Who goes if the player sends nobody. None: nobody does."""
-    usual: tuple[PersonId, ...]
-    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
-    settings: Mapping[StateId, tuple[Value, ...]]
-    back_at: int | None
-    """When those who are out come back. None: nobody is out, and a job in the town has nobody out."""
-    place: PlaceId
-    group: CardGroup | None
-    """None: it is on its place's page and not on the work page (SC24)."""
-    changes: tuple[CardChange, ...]
-    matters: Matters
-    ready_at: int | None
-    """When the stage under way is done."""
-    out: tuple[PersonId, ...]
-    stage_rows: tuple[StageView, ...]
-    if_tapped: tuple[tuple[StoreId, int], ...] | None
-    """The price after the player's next tap, where that tap changes it (SC26)."""
-    setting_rows: tuple[SettingView, ...]
-    """`settings` as the card shows them."""
-    count: str | None
-    links: tuple[Link, ...]
-    work: int
-    """Seconds of one person's work in a stage, or in a round of a card with no stages."""
-    one_tap: CardTap | None
-    nobody_on: bool
-    lacks: Refusal | None = None
-    """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
-    queue_as: Queueing | None = None
-    opens_at: int | None = None
-    glows: bool = False
 
 
 @dataclass(frozen=True)

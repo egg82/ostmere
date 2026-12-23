@@ -23,7 +23,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
-from ..screen import CardView
+from ..views.choices import CardView
 from .party import if_empty
 from .picked import comes_off, lacks, not_built
 from .seen import could_start

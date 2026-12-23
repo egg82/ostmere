@@ -21,7 +21,7 @@ from ashfall_app.game.api import advance, forecast, party, visit
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from ashfall_app.game.screen import Party
+from ashfall_app.game.views.choices import Party
 from tests.economy.cardlife.test_parties import A, B, walk
 from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import DAY, HOUR
