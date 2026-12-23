@@ -84,7 +84,7 @@ def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> I
     pays = [(name, p) for name, entries in paid for p in entries]
     for name, record in [*((f"rate {r['id']}", r) for r in sheet["rates"]), *pays]:
         acts: Record = record.get("acts") or Record()
-        for key in ("on", "op", "of", "per", "scope", "for"):
+        for key in ("on", "op", "of", "per", "scope", "for", "in"):
             if (key == "on" or key in acts) and acts.get(key) not in words[key] | OPEN.get(key, set()):
                 yield f"{name}: {key} {acts.get(key)} isn't in the vocabulary"
         yield from (f"{name}: takes over {r}, which isn't an earlier rate" for r in record.get("takes_over", list[str]()) if r not in rates)

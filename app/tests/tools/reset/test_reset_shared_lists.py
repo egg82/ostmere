@@ -21,7 +21,7 @@ def test_a_split_list_is_read_whole_and_in_order(tmp_path: Path) -> None:
         shared(tmp_path, "gone")
 
 
-@pytest.mark.parametrize("key", ["on", "op", "of", "per", "scope", "for"])
+@pytest.mark.parametrize("key", ["on", "op", "of", "per", "scope", "for", "in"])
 def test_a_rate_that_acts_on_something_unlisted_is_found(key: str) -> None:
     sheets = copy.deepcopy(SHEETS)
     rate: Record = sheets[0]["rates"][0]
