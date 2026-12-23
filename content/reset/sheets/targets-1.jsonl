@@ -87,7 +87,7 @@
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_load_house", "ii-6/r_load_line"], "kind": "card", "ids": ["ii-6/load_house"]}
 {"field": "for", "phrase": "load", "rates": ["ii-7/r_room_share", "ii-7/r_rope_half"], "kind": "event", "ids": ["game:cart_trip"]}
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_scav_nest"], "kind": "none", "ids": []}
-{"field": "for", "phrase": "load", "rates": ["iii-8/r_clay_load"], "kind": "store", "ids": ["clay"]}
+{"field": "for", "phrase": "load", "rates": ["iii-8/r_clay_load"], "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "load", "rates": ["iv-1/r_mark_room"], "kind": "tag", "ids": ["warm_room"]}
 {"field": "for", "phrase": "load after the first", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "for", "phrase": "load_without_place", "kind": "measured", "ids": ["game:loads_unplaced"]}
@@ -200,6 +200,7 @@
 {"field": "for", "phrase": "working_keeper", "kind": "measured", "ids": ["game:keepers_working"]}
 {"field": "of", "phrase": "ambrose", "kind": "person", "ids": ["ambrose"]}
 {"field": "of", "phrase": "anchor", "kind": "card", "ids": ["iii-4/anchor"]}
+{"field": "of", "phrase": "anchor", "rates": ["iii-6/r_thin_source", "iii-7/r_thin_older"], "kind": "tag", "ids": ["working"]}
 {"field": "of", "phrase": "anne", "kind": "person", "ids": ["anne"]}
 {"field": "of", "phrase": "arcana", "kind": "skill", "ids": ["arcana"]}
 {"field": "of", "phrase": "at_home", "kind": "state", "ids": ["at_home"]}
@@ -228,6 +229,7 @@
 {"field": "of", "phrase": "building", "kind": "skill", "ids": ["building"]}
 {"field": "of", "phrase": "bundles", "kind": "store", "ids": ["bundles"]}
 {"field": "of", "phrase": "cairn_case", "kind": "card", "ids": ["v-4/cairn_case"]}
+{"field": "of", "phrase": "cairn_case", "rates": ["v-4/r_case_again"], "kind": "card", "ids": ["v-4/cairn_low", "v-4/cairn_leaning", "v-4/cairn_split", "v-4/cairn_tall", "v-4/cairn_capped", "v-4/cairn_unpick", "v-4/cairn_case"]}
 {"field": "of", "phrase": "cairn_unpick", "kind": "card", "ids": ["v-4/cairn_unpick"]}
 {"field": "of", "phrase": "camp", "kind": "card", "ids": ["iii-8/camp"]}
 {"field": "of", "phrase": "camp_bar", "kind": "state", "ids": ["camp_bar"]}
@@ -235,6 +237,7 @@
 {"field": "of", "phrase": "cans_full", "kind": "state", "ids": ["cans_full"]}
 {"field": "of", "phrase": "carry_loads", "kind": "store", "ids": ["carry_loads"]}
 {"field": "of", "phrase": "cart", "kind": "tag", "ids": ["cart"]}
+{"field": "of", "phrase": "cart", "rates": ["ii-6/r_bend_true"], "kind": "tag", "ids": ["road_walk", "cart"]}
 {"field": "of", "phrase": "cart_days", "kind": "store", "ids": ["cart_days"]}
 {"field": "of", "phrase": "cart_stop", "kind": "place", "ids": ["game:cart_stop"]}
 {"field": "of", "phrase": "cart_with", "kind": "state", "ids": ["cart_with"]}
@@ -264,6 +267,7 @@
 {"field": "of", "phrase": "clerk_name", "kind": "card", "ids": ["iv-3/clerk_name"]}
 {"field": "of", "phrase": "clerk_steps", "kind": "state", "ids": ["clerk_steps"]}
 {"field": "of", "phrase": "clerks_first", "kind": "card", "ids": ["iv-2/clerks_first"]}
+{"field": "of", "phrase": "clerks_first", "rates": ["iv-2/r_clerks_load"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
 {"field": "of", "phrase": "cold_gear", "kind": "card", "ids": ["v-1/cold_gear"]}
 {"field": "of", "phrase": "cold_lit", "kind": "state", "ids": ["cold_lit"]}
 {"field": "of", "phrase": "combat", "kind": "skill", "ids": ["combat"]}
@@ -316,9 +320,11 @@
 {"field": "of", "phrase": "fill_in", "kind": "card", "ids": ["v-1/fill_in"]}
 {"field": "of", "phrase": "final_way", "kind": "state", "ids": ["final_way"]}
 {"field": "of", "phrase": "first_face", "kind": "card", "ids": ["iii-1/first_face"]}
+{"field": "of", "phrase": "first_face", "rates": ["iii-1/r_face_hands"], "kind": "card", "ids": ["iii-1/dig_ore", "iii-2/dig_ore_iron"]}
 {"field": "of", "phrase": "first_pour", "kind": "card", "ids": ["iv-7/first_pour"]}
 {"field": "of", "phrase": "fish", "kind": "store", "ids": ["fish"]}
 {"field": "of", "phrase": "flats_drain", "kind": "card", "ids": ["iii-1/flats_drain"]}
+{"field": "of", "phrase": "flats_drain", "rates": ["iii-1/r_flats"], "kind": "card", "ids": ["iii-8/section", "iii-9/deep_section"]}
 {"field": "of", "phrase": "floor", "kind": "consumer", "ids": ["game:floor"]}
 {"field": "of", "phrase": "floor_again", "kind": "card", "ids": ["iii-1/floor_again"]}
 {"field": "of", "phrase": "floor_is", "kind": "state", "ids": ["floor_is"]}
@@ -381,8 +387,10 @@
 {"field": "of", "phrase": "in_wool", "kind": "state", "ids": ["in_wool"]}
 {"field": "of", "phrase": "iron", "kind": "store", "ids": ["iron"]}
 {"field": "of", "phrase": "iron_axes", "kind": "card", "ids": ["iii-2/iron_axes"]}
+{"field": "of", "phrase": "iron_axes", "rates": ["iii-2/r_axe_old"], "kind": "card", "ids": ["iii-1/fell_timber"]}
 {"field": "of", "phrase": "iron_nails", "kind": "card", "ids": ["iii-2/iron_nails"]}
 {"field": "of", "phrase": "iron_picks", "kind": "card", "ids": ["iii-2/iron_picks"]}
+{"field": "of", "phrase": "iron_picks", "rates": ["iii-2/r_pick_old"], "kind": "card", "ids": ["iii-1/dig_ore"]}
 {"field": "of", "phrase": "jar_lamps", "kind": "state", "ids": ["jar_lamps"]}
 {"field": "of", "phrase": "jars", "rates": ["iv-5/r_old_oil_burn", "iv-5/r_old_oil_burn_clear", "iv-5/r_jar"], "kind": "store", "ids": ["jars"]}
 {"field": "of", "phrase": "jars", "rates": ["iv-5/r_row_jars", "iv-5/r_row_cellar", "iv-5/r_row_dry"], "kind": "store", "ids": ["game:chandlery_jars"]}
@@ -409,6 +417,7 @@
 {"field": "of", "phrase": "lens_lift", "kind": "card", "ids": ["iv-4/lens_lift"]}
 {"field": "of", "phrase": "lens_office", "kind": "place", "ids": ["game:lens_office"]}
 {"field": "of", "phrase": "lens_strip", "kind": "card", "ids": ["iv-4/lens_strip"]}
+{"field": "of", "phrase": "lens_strip", "rates": ["iv-6/r_cold_shut"], "kind": "card", "ids": ["iv-4/lens_strip", "iv-5/row_strip"]}
 {"field": "of", "phrase": "lens_walk", "kind": "card", "ids": ["iv-4/lens_walk"]}
 {"field": "of", "phrase": "lens_whole", "kind": "state", "ids": ["lens_whole"]}
 {"field": "of", "phrase": "lesson_smith", "kind": "card", "ids": ["iii-3/lesson_smith"]}
@@ -554,6 +563,7 @@
 {"field": "of", "phrase": "spellcraft", "kind": "skill", "ids": ["spellcraft"]}
 {"field": "of", "phrase": "spirit_still", "kind": "card", "ids": ["iii-8/spirit_still"]}
 {"field": "of", "phrase": "splice", "kind": "card", "ids": ["iii-1/splice"]}
+{"field": "of", "phrase": "splice", "rates": ["iii-1/r_rope_whole"], "kind": "card", "ids": ["ii-7/lift"]}
 {"field": "of", "phrase": "stakes", "kind": "store", "ids": ["stakes"]}
 {"field": "of", "phrase": "stamp_office_street", "kind": "place", "ids": ["game:stamp_office_street"]}
 {"field": "of", "phrase": "stand_board", "kind": "card", "ids": ["v-5/stand_board"]}
@@ -582,6 +592,7 @@
 {"field": "of", "phrase": "ulric_is", "kind": "state", "ids": ["ulric_is"]}
 {"field": "of", "phrase": "vincent", "kind": "person", "ids": ["vincent"]}
 {"field": "of", "phrase": "walk", "kind": "tag", "ids": ["walk"]}
+{"field": "of", "phrase": "walk", "rates": ["iv-7/r_edge_wind"], "kind": "card", "ids": ["iv-7/road_2"]}
 {"field": "of", "phrase": "walked_meat", "kind": "store", "ids": ["walked_meat"]}
 {"field": "of", "phrase": "walker", "kind": "measured", "ids": ["game:walker"]}
 {"field": "of", "phrase": "wall", "kind": "consumer", "ids": ["game:wall"]}
@@ -975,8 +986,11 @@
 {"field": "scope", "phrase": "post guard", "kind": "place", "ids": ["post"]}
 {"field": "scope", "phrase": "post, eaten there", "kind": "place", "ids": ["post"]}
 {"field": "scope", "phrase": "post_elk", "kind": "card", "ids": ["ii-2/post_elk"]}
+{"field": "scope", "phrase": "post_elk", "rates": ["ii-2/r_haul_elk"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_patch", "kind": "card", "ids": ["ii-2/post_patch"]}
+{"field": "scope", "phrase": "post_patch", "rates": ["ii-2/r_haul_patch"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_road", "kind": "card", "ids": ["ii-2/post_road"]}
+{"field": "scope", "phrase": "post_road", "rates": ["ii-2/r_haul_road"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "post_walls", "kind": "card", "ids": ["ii-3/post_walls"]}
 {"field": "scope", "phrase": "pot", "kind": "place", "ids": ["game:pot"]}
 {"field": "scope", "phrase": "pot, all meat", "kind": "place", "ids": ["game:pot"]}
@@ -998,6 +1012,7 @@
 {"field": "scope", "phrase": "reserve", "kind": "when", "ids": ["table_way=reserve"]}
 {"field": "scope", "phrase": "retie_runs", "kind": "card", "ids": ["iii-8/retie_runs"]}
 {"field": "scope", "phrase": "ring_cache", "kind": "card", "ids": ["ii-2/ring_cache"]}
+{"field": "scope", "phrase": "ring_cache", "rates": ["ii-2/r_cache_reach", "ii-3/r_cache_rooted"], "kind": "none", "ids": []}
 {"field": "scope", "phrase": "road", "rates": ["i-5/r_road", "i-7/r_press_tired", "i-7/r_robert_hands"], "kind": "crew", "ids": ["road"]}
 {"field": "scope", "phrase": "road", "rates": ["iv-7/r_floor_count", "iv-7/r_floor_overrule"], "kind": "consumer", "ids": ["game:far_lamps"]}
 {"field": "scope", "phrase": "road", "rates": ["ii-6/r_bend_true"], "kind": "tag", "ids": ["road_walk", "cart"]}
