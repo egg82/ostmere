@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [a, b, c, d, e]
+        shard: [a, b, c, d, e, f]
     env:
       # app/tests/gates/test_household_names.py: the names, held only as this secret; unset (forks), it skips.
       OSTMERE_HOUSEHOLD_NAMES: ${{ secrets.OSTMERE_HOUSEHOLD_NAMES }}
@@ -124,7 +124,7 @@ jobs:
         working-directory: app
         run: python -m tools.shards "${{ matrix.shard }}" -q --durations=25 --durations-min=1
 
-  # Collection only (no database): the five shards of `tests` together collect exactly what one unsharded run does.
+  # Collection only (no database): the six shards of `tests` together collect exactly what one unsharded run does.
   shards-cover:
     needs: changes
     if: needs.changes.outputs.code == 'true'
