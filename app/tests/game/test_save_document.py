@@ -1,0 +1,123 @@
+"""EN76: the save as text. What was written comes back the same, and what isn't a save is refused."""
+import json
+from dataclasses import replace
+from enum import Enum
+from fractions import Fraction
+from typing import Any
+
+import pytest
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
+
+from ashfall_app.economy.state import Economy
+from ashfall_app.game.calendar import Calendar
+from ashfall_app.game.codec import codec
+from ashfall_app.game.page import Page
+from ashfall_app.game.save import TAGS, SaveFormatError, decode, encode, save_codec
+from ashfall_app.game.versions import SAVE_FORMAT
+from ashfall_app.story.state import Story
+from tests.game.late_save import late_save, small_save
+
+LATE_TEXT = encode(late_save())
+MOST_BYTES = 1_000_000
+"""Room over what late_save measured in December 2026, so that a save that grows several times over is noticed."""
+
+
+def changed(text: str, *path: str | int, to: object) -> str:
+    doc = json.loads(text)
+    at: Any = doc
+    for step in path[:-1]:
+        at = at[step]
+    at[path[-1]] = to
+    return json.dumps(doc)
+
+
+def test_a_late_save_comes_back_as_it_was():
+    late = late_save()
+    back = decode(LATE_TEXT)
+    assert back == late and encode(back) == LATE_TEXT
+    assert LATE_TEXT.startswith(f'{{"format":{SAVE_FORMAT},')
+    assert 100_000 < len(LATE_TEXT.encode()) < MOST_BYTES
+
+
+@pytest.mark.parametrize("part", [Calendar, Economy, Story, Page])
+@settings(max_examples=10, deadline=None, derandomize=True, suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
+@given(st.data())
+def test_any_part_of_a_save_comes_back_as_it_was(part: type[object], data: st.DataObject):
+    """`type` alone makes the values, so a new field is tried without being listed here."""
+    value, written = data.draw(st.from_type(part)), codec(part, TAGS)
+    text = json.dumps(written.write(value))
+    back = written.read(json.loads(text), "part")
+    assert back == value and json.dumps(written.write(back)) == text
+
+
+def test_equal_saves_give_equal_text():
+    late = late_save()
+    turned = replace(late, story=replace(late.story, states=dict(sorted(late.story.states.items(), reverse=True))))
+    assert turned == late and encode(turned) == LATE_TEXT
+
+
+@pytest.mark.parametrize(("path", "to", "says"), [
+    (("extra",), 1, "unknown ['extra']"),
+    (("story", "season", "extra"), 1, "save.story.season: missing [], unknown ['extra']"),
+    (("format",), SAVE_FORMAT + 1, "reads up to"),
+    (("format",), 0, "no format"),
+    (("format",), True, "no format"),
+    (("actions",), 1.0, "isn't a whole number"),
+    (("actions",), True, "save.actions: wanted int, found bool"),
+    (("calendar", "just_back"), 1, "save.calendar.just_back: wanted bool, found int"),
+    (("economy", "unpaid"), ["a", "a"], "the same value twice"),
+    (("economy", "raids", "untold"), [["post", None]], "wanted 3 values, found 2"),
+    (("story", "season", "phase"), "late", "not one of"),
+    (("economy", "time"), None, "save.economy.time: wanted int, found NoneType"),
+])
+def test_what_is_not_a_save_is_refused(path: tuple[str, ...], to: object, says: str):
+    text = encode(small_save())
+    assert decode(text) == small_save()
+    with pytest.raises(SaveFormatError) as e:
+        decode(changed(text, *path, to=to))
+    assert says in str(e.value)
+
+
+@pytest.mark.parametrize("text", ["", "[]", "{", '{"format":1}', "NaN"])
+def test_text_that_is_no_save_is_refused(text: str):
+    with pytest.raises(SaveFormatError):
+        decode(text)
+
+
+def test_a_name_that_is_there_twice_is_refused():
+    text = encode(small_save())
+    with pytest.raises(SaveFormatError, match="twice"):
+        decode(text.replace('"actions":', '"actions":1,"actions":', 1))
+
+
+def test_a_missing_field_is_refused():
+    doc = json.loads(encode(small_save()))
+    del doc["economy"]["arcana_from"]
+    with pytest.raises(SaveFormatError, match="missing \\['arcana_from'\\]"):
+        decode(json.dumps(doc))
+
+
+def test_only_exact_values_are_written():
+    wrongs: list[Any] = [1.5, Fraction(1, 3), True]
+    for wrong in wrongs:
+        with pytest.raises(ValueError):
+            encode(replace(small_save(), actions=wrong))
+    with pytest.raises(SaveFormatError):
+        encode(replace(small_save(), format=SAVE_FORMAT + 1))
+
+
+def test_every_class_of_a_union_has_its_own_word():
+    words = [word for _, word in TAGS]
+    assert len(set(words)) == len(words)
+    assert save_codec() is save_codec()
+
+
+class Hue(Enum):
+    RED = "red"
+
+
+@pytest.mark.parametrize("hint", [float, Fraction, dict[str, int], frozenset[int], str | Hue])
+def test_a_type_the_text_cannot_hold_is_refused_before_any_save(hint: object):
+    with pytest.raises(TypeError):
+        codec(hint, TAGS)

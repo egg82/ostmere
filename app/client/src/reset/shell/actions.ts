@@ -1,0 +1,69 @@
+// The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
+// was made against. What comes back goes to Held, and Held tells the shell.
+import type { Wire } from "../../api/reset";
+import type { Held } from "./held";
+import type { Reply, Server } from "./server";
+
+export type Action = Wire["ActRequest"]["action"];
+type Refused = Wire["Refused"];
+
+export class Actions {
+  private last: Promise<unknown> = Promise.resolve();
+
+  constructor(private readonly server: Server, private readonly held: Held) {}
+
+  open(): Promise<Refused | null> {
+    return this.inTurn(() => this.settle(() => this.server.open()));
+  }
+
+  /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
+  act(action: Action): Promise<Refused | null> {
+    const after = this.count();
+    return this.inTurn(() => this.settle(() => this.server.act({ after, action })));
+  }
+
+  /** What a card would say of this party. Nothing is sent. */
+  async party(card: string, people: string[]): Promise<Wire["Party"] | Refused | null> {
+    const got = await this.server.party({ after: this.count(), card, person_ids: people });
+    return got.kind === "party" ? got.party : got.kind === "refused" ? this.refusal(got) : null;
+  }
+
+  /** How things would stand after these. Nothing is saved. */
+  async preview(trying: Action[]): Promise<Wire["Preview"] | Refused | null> {
+    const got = await this.server.preview({ after: this.count(), trying });
+    return got.kind === "preview" ? got : got.kind === "refused" ? this.refusal(got) : null;
+  }
+
+  /** What the player has opened or dismissed, so that its mark clears. */
+  look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
+    return this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], ...ids });
+  }
+
+  private count(): number {
+    const view = this.held.view;
+    if (!view) throw new Error("nothing can be done before there is a view");
+    return view.actions;
+  }
+
+  private inTurn<T>(run: () => Promise<T>): Promise<T> {
+    const mine = this.last.then(run, run);
+    this.last = mine.catch(() => undefined);
+    return mine;
+  }
+
+  /** Asks until the answer is one the page can stand on: a server still catching up applied nothing and is asked again. */
+  private async settle(ask: () => Promise<Reply>): Promise<Refused | null> {
+    for (;;) {
+      const got = await ask();
+      if (got.kind === "refused") return this.refusal(got);
+      this.held.take(got);
+      if (got.kind === "view") return null;
+    }
+  }
+
+  /** A stale page is given the view it should have had. */
+  private refusal(got: Refused): Refused {
+    if (got.view) this.held.take({ kind: "view", view: got.view });
+    return got;
+  }
+}

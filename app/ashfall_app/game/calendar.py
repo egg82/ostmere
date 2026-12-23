@@ -1,0 +1,128 @@
+"""Dawns and visits (EN11, EN63, EN66, EN147 and the rulings 1 and 2 of engine.md's section 13). Times are seconds since the save
+began and are always passed in.
+
+A save has two counts of days. `dawns` is the real one. `days` is the story's, which `days:` reads: the same until the town starts
+again after the ending, and from then on it waits for the player."""
+from dataclasses import dataclass, replace
+from enum import Enum
+
+from ..story.state import Since
+
+DAY = 86_400
+WEEK = 7
+"""Days between turns after the ending (EN66)."""
+DAWN_HOUR = 5
+"""On the player's clock as the save begins. It decides `first_dawn`, which the save keeps, so a new hour is for new saves alone."""
+NEW_VISIT = 3_600
+"""Seconds since the page last asked for anything that make the next request a new visit (section 13, 1)."""
+LONG_AWAY = 3
+"""Days away that make a visit `just_back`, as format.md's "Conditions" has it."""
+
+
+@dataclass(frozen=True)
+class Calendar:
+    """A dawn is every 86,400 seconds from `first_dawn`."""
+
+    first_dawn: int
+    """In seconds since the save began, from the time zone given to new_save. It doesn't move."""
+    dawns: int = 0
+    days: int = 0
+    """The story's count. It stands still on the day of a turn after the ending until somebody looks in (EN147)."""
+    resumed: int | None = None
+    """`days` as the town started again after the ending. None before."""
+    visits: int = 0
+    visited_days: tuple[int, ...] = (0,)
+    """The count of dawns on each day looked in, oldest first. The day the save begins is one."""
+    last_seen: int = 0
+    """When the page last asked for anything, for the hour that makes a new visit."""
+    away: int = 0
+    """Dawns between this visit's day and the last day looked in before it."""
+    just_back: bool = False
+    """Both are this visit's, and stand until the next."""
+
+
+class Asks(Enum):
+    """What the page is doing as it asks."""
+
+    OPENS = "opens"
+    READS = "reads"
+    """A page that was open already. It may be open with nobody at it, so a dawn alone doesn't make this a visit."""
+    ACTS = "acts"
+
+
+@dataclass(frozen=True)
+class Look:
+    calendar: Calendar
+    began: bool
+    after_night: bool
+    """The visit is the first since a dawn: what the sheets' `light` waits for."""
+
+
+@dataclass(frozen=True)
+class Dawned:
+    calendar: Calendar
+    visited: bool
+    """Somebody looked in on the day that has just ended."""
+    turn: bool
+    """After the ending: a season turns with this dawn. Before it the story turns them (EN63)."""
+
+
+def first_dawn(second_of_day: int) -> int:
+    """From the player's own clock as the save begins, in seconds since their midnight. A save that begins at dawn has its first a day
+    later."""
+    if not 0 <= second_of_day < DAY:
+        raise ValueError(f"{second_of_day} isn't a time of day")
+    return (DAWN_HOUR * 3_600 - second_of_day - 1) % DAY + 1
+
+
+def next_dawn(calendar: Calendar) -> int:
+    return calendar.first_dawn + calendar.dawns * DAY
+
+
+def since(calendar: Calendar) -> Since:
+    """The stamp for something that happens now."""
+    return Since(calendar.days, len(calendar.visited_days))
+
+
+def days_since(calendar: Calendar, then: Since) -> int:
+    return calendar.days - then.dawn
+
+
+def visited_since(calendar: Calendar, then: Since) -> int:
+    """Days looked in after the one it happened on."""
+    return len(calendar.visited_days) - then.visited
+
+
+def dawn(calendar: Calendar) -> Dawned:
+    """The next dawn, at `next_dawn`."""
+    visited = calendar.visited_days[-1] == calendar.dawns
+    gone = None if calendar.resumed is None else calendar.days - calendar.resumed
+    held = gone is not None and gone > 0 and gone % WEEK == 0 and not visited
+    now = replace(calendar, dawns=calendar.dawns + 1, days=calendar.days + (not held))
+    return Dawned(now, visited, gone is not None and not held and (gone + 1) % WEEK == 0)
+
+
+def resume(calendar: Calendar) -> Calendar:
+    """The town starts again after the ending. A second time changes nothing."""
+    return calendar if calendar.resumed is not None else replace(calendar, resumed=calendar.days)
+
+
+def turns(calendar: Calendar) -> int:
+    """How many seasons have turned since the ending, with no top (EN147)."""
+    return 0 if calendar.resumed is None else (calendar.days - calendar.resumed) // WEEK
+
+
+def look_in(calendar: Calendar, now: int, asks: Asks) -> Look:
+    """A request from the page. The dawns up to `now` must have been counted. A `now` before the last request is read as that one."""
+    now = max(now, calendar.last_seen)
+    if now >= next_dawn(calendar):
+        raise ValueError(f"the dawn at {next_dawn(calendar)} comes before {now} and hasn't been counted")
+    seen = replace(calendar, last_seen=now)
+    new_day = calendar.dawns > calendar.visited_days[-1]
+    if not (asks is Asks.OPENS or now - calendar.last_seen >= NEW_VISIT or (asks is Asks.ACTS and new_day)):
+        return Look(seen, False, False)
+    away = calendar.dawns - calendar.visited_days[-1]
+    return Look(replace(
+        seen, visits=calendar.visits + 1, away=away, just_back=away >= LONG_AWAY > calendar.away,
+        visited_days=(*calendar.visited_days, calendar.dawns) if new_day else calendar.visited_days,
+    ), True, new_day)

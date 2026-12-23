@@ -11,13 +11,12 @@ from ..economy.steps import Landing, Odds
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.mixes.mixes import Mix
-from ..story.state import Said
 from .actions import Refusal
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import EndedView, EndView, Link, NoteView, PartView, SceneView, Spoken
 from .work import (
     CardChange,
-    CardGroup,
+    CardGroup, CardTap,
     DayView,
     GuardView,
     Matters,
@@ -134,6 +133,9 @@ class CardView:
     """`settings` as the card shows them."""
     count: str | None
     links: tuple[Link, ...]
+    work: int
+    """Seconds of one person's work in a stage, or in a round of a card with no stages."""
+    one_tap: CardTap | None
 
 
 @dataclass(frozen=True)
@@ -230,7 +232,6 @@ class View:
     skills: tuple[SkillView, ...]
     cards: tuple[CardView, ...]
     questions: tuple[QuestionView, ...]
-    journal: tuple[Said, ...]
     day: DayBar
     mixes: tuple[Mix, ...]
     orders: Orders
@@ -239,8 +240,6 @@ class View:
     """None before the first bill and after the last."""
     raids: tuple[RaidView, ...]
     needs: tuple[NeedView, ...]
-    screen: tuple[Mapping[str, object], ...]
-    """The page's records that hold: people at their spots, scenery, sounds, tabs."""
     words: Mapping[LineKey, str]
     """The page's own words that this view needs."""
     town: str

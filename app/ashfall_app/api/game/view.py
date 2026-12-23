@@ -8,7 +8,9 @@ from .work import Card, Changeable, Question
 
 
 class Word(Wire):
-    """One of the page's own words that this view needs."""
+    """One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since
+    other words share its id, and the plural of an item is `many/<id>`. The one text that can hold a blank in braces: the
+    page fills it from what is beside it in the view."""
 
     word: Id
     text: Words

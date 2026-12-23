@@ -1,0 +1,65 @@
+// Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
+import { el, setText } from "../../ui/dom";
+import { Pictured } from "../scene/picture";
+import type { Actions } from "./actions";
+import type { Art } from "./art";
+import { storyNow } from "./clock";
+import type { Held, Sent } from "./held";
+import type { Screen, ScreenContext, View } from "./screen";
+import { screens } from "./screens";
+import { wordIn } from "./words";
+
+export class Shell {
+  private readonly rows = screens();
+  private readonly ctx: ScreenContext;
+  private up: { id: string; screen: Screen } | null = null;
+  /** The view on screen: older than the held one while a screen is holding. */
+  private shown: View | null = null;
+  private shownAt = 0;
+
+  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art) {
+    this.ctx = {
+      actions, art,
+      word: (id, blanks) => {
+        if (!this.shown) throw new Error("no view is on screen");
+        return wordIn(this.shown, id, blanks);
+      },
+      now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
+      done: () => { if (this.held.view) this.show(this.held.view); },
+    };
+    held.onChange((sent) => this.changed(sent));
+  }
+
+  private changed(sent: Sent): void {
+    if (this.up?.screen.holding?.()) return;
+    if (sent.kind === "view") this.show(sent.view);
+    else this.showTownAsItWas(sent);
+  }
+
+  private show(view: View): void {
+    if (this.shown !== view) this.shownAt = performance.now();
+    this.shown = view;
+    this.root.removeAttribute("aria-busy");
+    const row = this.rows.find((r) => r.when(view));
+    if (!row) throw new Error("no screen for this view");
+    if (this.up?.id !== row.id) {
+      this.up?.screen.left?.();
+      this.up = { id: row.id, screen: row.make(this.ctx) };
+      this.root.replaceChildren(this.up.screen.node);
+    }
+    this.up.screen.draw(view);
+  }
+
+  private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {
+    if (this.root.getAttribute("aria-busy")) return;   // the same picture is up already
+    this.up = null;
+    const node = el("main", "town-screen as-it-was");
+    const name = el("h1", "screen-title");
+    const picture = new Pictured(this.art);
+    setText(name, sent.town);
+    picture.draw(sent.picture, null);
+    node.append(picture.node, name);
+    this.root.replaceChildren(node);
+    this.root.setAttribute("aria-busy", "true");
+  }
+}
