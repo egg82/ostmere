@@ -7,6 +7,8 @@ from fractions import Fraction
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .conditions import ALWAYS, Condition
 from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
+from .parts.after import After
+from .parts.kept import Holder, Laid
 from .parts.walkers import Floor, Walkers
 
 
@@ -188,26 +190,6 @@ class Cause:
 type ShownAs = CardTarget | PersonTarget | Cause
 
 
-class Holder(Enum):
-    """What a cap is the cap of when that isn't the town's store. What such a thing holds is its own."""
-
-    WALK_BAG = "walk_bag"
-    POOL = "pool"
-    CACHE = "cache"
-    LAMP_CAN = "lamp_can"
-    HEARTH_STACK = "hearth_stack"
-    ROAD_END = "road_end"
-    CELLAR = "cellar"
-    """Room on top of the store's own."""
-
-
-class Laid(Enum):
-    """The days a rate counts are a hurt's: off their feet, or off some work once they are up."""
-
-    BED = "bed"
-    WORK = "work"
-
-
 class Meant(Enum):
     """Which time, or which speed, a rate is about when that isn't a trip's own hours or how fast the work goes."""
 
@@ -215,14 +197,6 @@ class Meant(Enum):
     FLATS_AGAIN = "flats_again"
     LATE = "late"
     LEARNING = "learning"
-
-
-@dataclass(frozen=True)
-class After:
-    """It pays at this many dawns after the hours of `rate` are worked off."""
-
-    rate: EffectId
-    days: int
 
 
 @dataclass(frozen=True)
@@ -253,6 +227,8 @@ class Effect:
     upto: Bound | Fraction | None = None
     sized_hh: Fraction | None = None
     """On TOP: the hand-hours it takes to climb there, which sets how fast experience comes."""
+    same_pace: bool = False
+    """On TOP: its levels make no work faster."""
     cart_days: Fraction | None = None
     """The fleet's cart-days that this need ties up."""
     unit: str | None = None
@@ -298,3 +274,5 @@ class Effect:
     """The name of its row where a store's rate is opened up. Rates of one store with the same name are one row, with their sum."""
     out_as: str | None = None
     """The id of its words in the list of what is out."""
+    claim_as: str | None = None
+    """The id of its words on the day bar, where it takes some of somebody's day."""

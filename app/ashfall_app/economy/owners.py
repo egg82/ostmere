@@ -4,7 +4,8 @@ from collections import Counter
 from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
-from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Holder, Measured, On, Per, StateTarget, Target
+from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Measured, On, Per, StateTarget, Target
+from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
 from .hands.hours import cost_in_hours, is_less

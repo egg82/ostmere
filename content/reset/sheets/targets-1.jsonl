@@ -300,11 +300,11 @@
 {"field": "of", "phrase": "dune", "kind": "crew", "ids": ["dune"]}
 {"field": "of", "phrase": "dust", "kind": "store", "ids": ["dust"]}
 {"field": "of", "phrase": "edge_is", "kind": "state", "ids": ["edge_is"]}
-{"field": "of", "phrase": "edith_cant", "kind": "state", "ids": ["edith_cant"]}
+{"field": "of", "phrase": "edith", "kind": "person", "ids": ["edith"]}
 {"field": "of", "phrase": "edith_is", "kind": "state", "ids": ["edith_is"]}
 {"field": "of", "phrase": "edward", "kind": "person", "ids": ["edward"]}
 {"field": "of", "phrase": "eel_oil", "kind": "store", "ids": ["eel_oil"]}
-{"field": "of", "phrase": "elizabeth_cant", "kind": "state", "ids": ["elizabeth_cant"]}
+{"field": "of", "phrase": "elizabeth", "kind": "person", "ids": ["elizabeth"]}
 {"field": "of", "phrase": "elizabeth_is", "kind": "state", "ids": ["elizabeth_is"]}
 {"field": "of", "phrase": "facts", "kind": "store", "ids": ["game:facts"]}
 {"field": "of", "phrase": "far_anchor", "kind": "card", "ids": ["iii-5/far_anchor"]}
@@ -395,7 +395,6 @@
 {"field": "of", "phrase": "jars", "rates": ["iv-5/r_old_oil_burn", "iv-5/r_old_oil_burn_clear", "iv-5/r_jar"], "kind": "store", "ids": ["jars"]}
 {"field": "of", "phrase": "jars", "rates": ["iv-5/r_row_jars", "iv-5/r_row_cellar", "iv-5/r_row_dry"], "kind": "store", "ids": ["game:chandlery_jars"]}
 {"field": "of", "phrase": "john", "kind": "person", "ids": ["john"]}
-{"field": "of", "phrase": "john_cant", "kind": "state", "ids": ["john_cant"]}
 {"field": "of", "phrase": "john_is", "kind": "state", "ids": ["john_is"]}
 {"field": "of", "phrase": "kate", "kind": "person", "ids": ["kate"]}
 {"field": "of", "phrase": "keepers", "kind": "crew", "ids": ["keepers"]}
@@ -442,7 +441,6 @@
 {"field": "of", "phrase": "marian", "kind": "person", "ids": ["marian"]}
 {"field": "of", "phrase": "mark", "kind": "measured", "ids": ["game:mark"]}
 {"field": "of", "phrase": "martin", "kind": "person", "ids": ["martin"]}
-{"field": "of", "phrase": "martin_cant", "kind": "state", "ids": ["martin_cant"]}
 {"field": "of", "phrase": "martin_is", "kind": "state", "ids": ["martin_is"]}
 {"field": "of", "phrase": "mary", "kind": "person", "ids": ["mary"]}
 {"field": "of", "phrase": "meals", "kind": "store", "ids": ["meals"]}
@@ -478,7 +476,6 @@
 {"field": "of", "phrase": "oldest_case", "kind": "card", "ids": ["iv-6/oldest_case"]}
 {"field": "of", "phrase": "oldest_is", "kind": "state", "ids": ["oldest_is"]}
 {"field": "of", "phrase": "oliver", "kind": "person", "ids": ["oliver"]}
-{"field": "of", "phrase": "oliver_cant", "kind": "state", "ids": ["oliver_cant"]}
 {"field": "of", "phrase": "oliver_is", "kind": "state", "ids": ["oliver_is"]}
 {"field": "of", "phrase": "ore", "kind": "store", "ids": ["ore"]}
 {"field": "of", "phrase": "ore_cart", "kind": "card", "ids": ["iii-1/ore_cart"]}
@@ -589,7 +586,6 @@
 {"field": "of", "phrase": "trade_bed", "kind": "card", "ids": ["iii-8/trade_bed"]}
 {"field": "of", "phrase": "trade_run", "kind": "card", "ids": ["iii-8/trade_run"]}
 {"field": "of", "phrase": "ulric", "kind": "person", "ids": ["ulric"]}
-{"field": "of", "phrase": "ulric_cant", "kind": "state", "ids": ["ulric_cant"]}
 {"field": "of", "phrase": "ulric_is", "kind": "state", "ids": ["ulric_is"]}
 {"field": "of", "phrase": "vincent", "kind": "person", "ids": ["vincent"]}
 {"field": "of", "phrase": "walk", "kind": "tag", "ids": ["walk"]}

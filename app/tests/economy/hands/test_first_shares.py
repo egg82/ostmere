@@ -142,9 +142,11 @@ def test_the_share_goes_into_every_mix_that_the_players_rules_name() -> None:
     """Ruling 395, with one of them somebody else's too."""
     loop = days("hand", {OWN: {"cut": 5000}, WET: {"dig": 10_000}}, me=Day(OWN, (RULE, MixRule(Otherwise(), OWN))), m0=Day(WET))
     day = loop.economy.days[PLAYER]
-    assert day.active == day.rules[1].mix == OWN and day.rules[0].when == RULE.when
+    first, second = day.rules
+    assert isinstance(first, MixRule) and isinstance(second, MixRule)
+    assert day.active == second.mix == OWN and first.when == RULE.when
     assert parts_of(loop, OWN) == {"cut": 5000, "warm": 1700}
-    assert parts_of(loop, day.rules[0].mix) == {"dig": 8300, "warm": 1700} and parts_of(loop, WET) == {"dig": 10_000}
+    assert parts_of(loop, first.mix) == {"dig": 8300, "warm": 1700} and parts_of(loop, WET) == {"dig": 10_000}
 
 
 def test_what_a_mix_inside_theirs_has_of_it_counts() -> None:

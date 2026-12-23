@@ -9,7 +9,8 @@ import pytest
 from ashfall_app import catalogue_file
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.codec import dump
-from ashfall_app.design.effects import Do, Effect, Holder, On, Per, PersonTarget
+from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget
+from ashfall_app.design.parts.kept import Holder
 from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy import plan
 from ashfall_app.economy.hands.hours import cost_in_hours

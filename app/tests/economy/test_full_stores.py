@@ -7,7 +7,8 @@ import pytest
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
-from ashfall_app.design.effects import Do, Holder, On, Per
+from ashfall_app.design.effects import Do, On, Per
+from ashfall_app.design.parts.kept import Holder
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.economy.stores import OPENS_WITH
 from ashfall_app.engine.core.ids import CardId, StoreId

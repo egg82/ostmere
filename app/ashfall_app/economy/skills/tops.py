@@ -76,6 +76,12 @@ def _marks(of: _ById, lifts: tuple[EffectId, ...]) -> tuple[int, ...]:
     return tuple(accumulate(n for lift in lifts for n in steps(of.effects[lift])))
 
 
+@lru_cache(maxsize=256)
+def _quickens(of: _ById, lifts: tuple[EffectId, ...]) -> tuple[bool, ...]:
+    """Whether each level that the lifts opened makes work faster."""
+    return tuple(not of.effects[lift].same_pace for lift in lifts for _ in steps(of.effects[lift]))
+
+
 def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
     marks = _marks(_ById(effects), learned.lifts)
     risen = sum(mark <= learned.work.start_value for mark in marks)
@@ -84,7 +90,7 @@ def reach(learned: Learned, effects: Mapping[EffectId, Effect]) -> Reach:
 
 def speed(learned: Learned, effects: Mapping[EffectId, Effect]) -> Fraction:
     """The sheets' figures are for the level the player had as they began, so only what has come since counts."""
-    return FASTER ** (reach(learned, effects).level - learned.old)
+    return FASTER ** sum(_quickens(_ById(effects), learned.lifts)[:reach(learned, effects).level - learned.old])
 
 
 def faster(card: Card, facts: Facts, skills: Mapping[SkillId, Learned], effects: Mapping[EffectId, Effect]) -> Fraction:

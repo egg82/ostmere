@@ -28,7 +28,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     ui = shared(root, "ui-words")
-    out += [*twice(ui), *crews(sheets, ui)]
+    out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
@@ -47,6 +47,12 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
 
 
+def claims(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
+    """What the day bar calls each claim on a day is there, and no word is left over."""
+    want, have = {r["claim_as"] for s in sheets for r in s["rates"] if "claim_as" in r}, {w["id"] for w in ui if w["kind"] == "claim"}
+    yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no claim'}" for i in sorted(want ^ have))
+
+
 def _sounds(sheet: Sheet) -> Iterator[str]:
     yield from (f"screen {s['id']}: a caption goes on a sound that plays, in words" for s in sheet["screen"]
                 if "caption" in s and ("sound" not in s or s.get("plays") not in ("once", "bed") or not _said(s["caption"])))
@@ -54,8 +60,9 @@ def _sounds(sheet: Sheet) -> Iterator[str]:
 
 
 def _named(sheet: Sheet) -> Iterator[str]:
-    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet."""
-    own = {r["id"] for r in sheet["rates"]}
+    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet. A hurt names who has it."""
+    own, flags = {r["id"] for r in sheet["rates"]}, {s["id"] for s in sheet["states"] if s["kind"] == "flag"}
+    yield from (f"rate {r['id']}: a hurt is of a person, not of the flag {r['acts']['of']}" for r in sheet["rates"] if "hurt" in r and r["acts"]["of"] in flags)
     yield from (f"rate {r['id']}: it can't pay after {r['after']}" for r in sheet["rates"] if "after" in r and not (r["after"]["rate"] in own and r["after"]["days"] > 0))
     for offer in sheet["offers"]:
         answers: list[Record] = [*offer["answers"], *change_of(offer)["answers"]]

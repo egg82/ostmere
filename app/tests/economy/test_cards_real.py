@@ -105,7 +105,7 @@ def test_the_cards_of_first_light_and_of_the_forge(made: Catalogue) -> None:
         assert loop.run(DAY) is None and waits(loop.now().town, card) == (Wait.LIGHT,)
         lit = begun(apply(loop.economy, only, loop.live, (LightCame(),)).economy, only)
         done = lit.run(DAY)
-        if can_hurt(made, card, state_of(lit.economy, card.id).chances):
+        if can_hurt(card, state_of(lit.economy, card.id).chances):
             assert done is None and state_of(lit.economy, card.id).held
             lit = begun(apply(lit.economy, only, lit.live, (Watched(),)).economy, only)
             done = lit.run(DAY)

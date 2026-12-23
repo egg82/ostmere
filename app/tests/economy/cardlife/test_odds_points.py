@@ -7,7 +7,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, SkillTarget, Target, Top
 from ashfall_app.design.ids import PLAYER, EffectId, OutcomeId, PersonId
-from ashfall_app.economy.cardlife.odds import MARKS, WORST
+from ashfall_app.economy.cardlife.odds import WORST
 from ashfall_app.economy.skills.tops import steps as levels
 from ashfall_app.economy.state import Economy, Learned
 from ashfall_app.economy.steps import begin, odds
@@ -17,6 +17,7 @@ from tests.economy.cardlife.test_odds import FIRST_HOURS, able
 from tests.economy.cardlife.test_parties import WALK, walk
 from tests.economy.small import HOUR, OPEN, small
 from tests.economy.towns import facts_of
+from tests.story.small import state
 
 JOHN, DAVY, A = PersonId("john"), PersonId("davy"), PersonId("m0")
 LIFT = Effect(EffectId("lift"), On.TOP, "combat", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(SkillId("combat"), Top.OLD),),
@@ -44,7 +45,8 @@ FOUR = (comes("won", "0.5"), comes("lost", "0.2"), comes("hurt", "0.2", True), c
 
 
 def game(card: Card, *rates: Effect) -> Catalogue:
-    return small(LIFT, *rates, cards=(card,))
+    flags = (replace(state(f), mark_of=who) for f, who in (("john_arm", JOHN), ("davy_limp", DAVY)))
+    return replace(small(LIFT, *rates, cards=(card,)), states={s.id: s for s in flags})
 
 
 def risky(*outcomes: Outcome) -> Card:
@@ -138,6 +140,7 @@ def real(made: Catalogue, card: str, party: tuple[PersonId, ...], given: dict[Na
 def test_a_level_on_the_real_cards_moves_only_what_the_sheets_mark(made: Catalogue) -> None:
     lift = made.effects[COMBAT_LIFT]
     better = replace(begin(made, 20 * HOUR), skills={SkillId("combat"): Learned(Segment(0, levels(lift)[0], 0), (COMBAT_LIFT,))})
+    lower = set[str]()
     for name in FIRST_HOURS:
         card = made.cards[CardId(name)]
         worst = {str(o.id) for o in card.outcomes if o.worst}
@@ -146,15 +149,18 @@ def test_a_level_on_the_real_cards_moves_only_what_the_sheets_mark(made: Catalog
             there = sum((n for o, n in was.items() if o in worst), Fraction(0))
             off = min(Fraction(1), max(there - 1, Fraction(0))) if PLAYER in who else 0
             assert there - sum((n for o, n in now.items() if o in worst), Fraction(0)) == off, (name, who)
+            lower |= {name} if off else set()
+    assert lower
 
 
 def test_a_marked_party_of_every_real_card_still_adds_up_to_a_hundred(made: Catalogue) -> None:
-    flags: dict[Name, Value] = {(Fact.STATE, flag): True for flag in MARKS.values()}
+    flags: dict[Name, Value] = {(Fact.STATE, flag): True for flag in made.marks}
     flags |= {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "carried_up"): True}
+    assert made.marks == {"john_arm": "john", "davy_limp": "davy", "oliver_knee": "oliver", "baldwin_thumb": "baldwin"}
     moved = set[str]()
     for card in made.cards.values():
         if card.outcomes and isinstance(card.doer, ByParty):
-            party = tuple(MARKS)
+            party = tuple(made.marks.values())
             whole, less = (real(made, str(card.id), party, given) for given in (dict[Name, Value]({(Fact.OPENED, "iii-1"): True}), flags))
             if whole != less:
                 moved.add(str(card.id))

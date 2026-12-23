@@ -10,7 +10,7 @@ from ashfall_app.design.cards import Card, Outcome, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op
 from ashfall_app.design.ids import PLAYER, OutcomeId, StateId
-from ashfall_app.economy.cardlife.odds import HARM, can_hurt, roll
+from ashfall_app.economy.cardlife.odds import can_hurt, roll
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.state import Learned
@@ -37,7 +37,7 @@ def comes(name: str, odds: str, when: Condition = ALWAYS, **sets: SetTo) -> Outc
 
 
 def risky(when: Condition = ALWAYS, **more: Any) -> Card:
-    return walk(outcomes=(comes("won", "0.5"), replace(comes("hurt", "0.5", when), sets=HURT)), **more)
+    return walk(outcomes=(comes("won", "0.5"), replace(comes("hurt", "0.5", when), sets=HURT, harms=True)), **more)
 
 
 def game_with(card: Card) -> Catalogue:
@@ -74,7 +74,7 @@ def test_one_that_cannot_hurt_this_party_finishes_while_the_game_is_closed() -> 
     game = game_with(risky(when=Atom(Fact.SENT, str(WALK), Op.IS, str(B))))
     assert done(advance(sent(start(game), game, A), game, 2 * DAY).save) == 1
     assert done(advance(sent(start(game), game, B), game, 2 * DAY).save) == 0
-    never = game_with(walk(outcomes=(comes("won", "1"), replace(comes("hurt", "0"), sets=HURT))))
+    never = game_with(walk(outcomes=(comes("won", "1"), replace(comes("hurt", "0"), sets=HURT, harms=True))))
     assert done(advance(sent(start(never), never, A), never, 2 * DAY).save) == 1
 
 
@@ -135,19 +135,17 @@ def test_a_party_of_whom_nothing_can_come_is_refused_and_nothing_raises() -> Non
 
 NEVER_HURT = {"hunt_lone", "walk_1", "hunt_boar", "first_cart", "hunt_rut", "push_gallery", "drive_elk", "street_walk", "tahr_hunt",
               "walk_gully", "walk_ring", "walk_rocks", "north_walk", "scarp_walk"}
-"""Read one by one in the sheets. A card that is new here is read, then named here or its state in odds.HARM."""
+"""Read one by one in the sheets. A card that is new here is read, then named here or marked `harms` there (ruling 457)."""
 
 
 def test_what_can_hurt_is_what_the_outcome_says_and_a_worst_one_need_not() -> None:
-    made = game_of(risky())
     said = walk(outcomes=(comes("won", "1"), replace(comes("lost", "1"), harms=True), replace(comes("hurt", "1"), worst=True)))
-    assert can_hurt(made, said, ((OutcomeId("lost"), 1),))
-    assert not can_hurt(made, said, ((OutcomeId("lost"), 0), (OutcomeId("hurt"), 1), (OutcomeId("won"), 1)))
+    assert can_hurt(said, ((OutcomeId("lost"), 1),))
+    assert not can_hurt(said, ((OutcomeId("lost"), 0), (OutcomeId("hurt"), 1), (OutcomeId("won"), 1)))
 
 
 def test_every_real_card_that_can_hurt_somebody_is_known_to(made: Catalogue) -> None:
     cards = [card for card in made.cards.values() if card.outcomes]
-    calm = {str(c.id) for c in cards if not can_hurt(made, c, tuple((o.id, 1) for o in c.outcomes))}
+    calm = {str(c.id) for c in cards if not can_hurt(c, tuple((o.id, 1) for o in c.outcomes))}
     assert calm == NEVER_HURT
-    told = {state for card in cards for o in card.outcomes for state in o.sets}
-    assert HARM.keys() <= told
+    assert len(cards) - len(calm) == 44

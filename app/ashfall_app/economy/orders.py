@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.mixes import delete_mix
-from .state import Day, Economy, Mix, MixRule
+from .state import Day, Economy, Mix, Rule
 
 
 @dataclass(frozen=True)
@@ -29,7 +29,7 @@ class MixRun:
 @dataclass(frozen=True)
 class RulesSet:
     who: PersonId | CrewId
-    rules: tuple[MixRule, ...]
+    rules: tuple[Rule, ...]
 
 
 @dataclass(frozen=True)

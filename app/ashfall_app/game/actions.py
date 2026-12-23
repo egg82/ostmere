@@ -5,7 +5,7 @@ from enum import Enum
 from ..design.conditions import Value
 from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
 from ..economy.cards import Wait
-from ..economy.state import MixRule, Part, PartyRule
+from ..economy.state import Part, PartyRule, Rule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
 
 
@@ -59,7 +59,7 @@ class RunMix:
 @dataclass(frozen=True)
 class SetRules:
     who: PersonId | CrewId
-    rules: tuple[MixRule, ...]
+    rules: tuple[Rule, ...]
 
 
 @dataclass(frozen=True)

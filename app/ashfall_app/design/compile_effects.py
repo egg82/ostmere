@@ -5,9 +5,11 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import (After, Bound, CardTarget, Cause, Do, Effect, Holder, Laid, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
+from .effects import (Bound, CardTarget, Cause, Do, Effect, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
                       StoreTarget)
+from .parts.kept import Holder, Laid
 from .ids import EffectId, PersonId, StateId
+from .parts.after import After
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
@@ -32,6 +34,7 @@ class EffectCompiler:
                        hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
                        clears=None if record.get("clears") is None else StateId(str(record["clears"])),
                        out_as=None if record.get("out_as") is None else str(record["out_as"]),
+                       claim_as=None if record.get("claim_as") is None else str(record["claim_as"]),
                        head_start=_whole(record.get("head_start")),
                        after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
 
@@ -112,7 +115,7 @@ class EffectCompiler:
             raise ValueError("`person` is only for what comes with a trip")
         return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
-                      upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
+                      upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")), same_pace=bool(record.get("same_pace", False)),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
                       held_in=held_in, meant=meant, every=int(exact(acts.get("every", 1))),

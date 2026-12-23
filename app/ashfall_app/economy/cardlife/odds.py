@@ -5,8 +5,7 @@ from fractions import Fraction
 from hashlib import sha256
 from math import lcm
 
-from ...design.cards import AddTo, Card, Outcome, Sets, SetTo
-from ...design.catalogue import Catalogue
+from ...design.cards import Card
 from ...design.conditions import Atom, Fact, Name, Op, Value
 from ...design.effects import CardTarget, Do, Effect, Event, Measured, On
 from ...design.evaluate import first, reads
@@ -21,9 +20,6 @@ COMBAT = SkillId("combat")
 """The skill whose level moves the odds. The rate names it in words alone."""
 MARKED = Measured("game:marked_people")
 """What a rate on odds counts where it is per marked person in the party (EN107)."""
-MARKS: Mapping[PersonId, StateId] = {PersonId(who): StateId(flag) for who, flag in
-                                     (("john", "john_arm"), ("davy", "davy_limp"), ("oliver", "oliver_knee"), ("baldwin", "baldwin_thumb"))}
-"""Whose lasting mark is which flag. No record on a sheet says so."""
 LEAST_WORST = Fraction(1, 100)
 """Ruling 442."""
 LEAST_GOOD = Fraction(1, 20)
@@ -82,13 +78,10 @@ def roll(seed: int, card: CardId, turn: int, chances: tuple[tuple[OutcomeId, int
     raise ValueError(f"{card} has nothing to roll for")
 
 
-def can_hurt(catalogue: Catalogue, card: Card, chances: tuple[tuple[OutcomeId, int], ...]) -> bool:
+def can_hurt(card: Card, chances: tuple[tuple[OutcomeId, int], ...]) -> bool:
     """Of what can come of it for whoever went, something hurts or kills (EN51)."""
     could = {name for name, chance in chances if chance}
-    return any(o.id in could and any((
-        o.harms,
-        _untold(catalogue, card, o),  # until the sheets have `harms`: this line goes with everything under "The stand-in"
-    )) for o in card.outcomes)
+    return any(o.harms and o.id in could for o in card.outcomes)
 
 
 def _moved(town: Town, card: Card, party: tuple[PersonId, ...], chances: dict[OutcomeId, Fraction]) -> dict[OutcomeId, Fraction]:
@@ -110,8 +103,8 @@ def _moved(town: Town, card: Card, party: tuple[PersonId, ...], chances: dict[Ou
 def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Effect]) -> Fraction:
     """What goes onto the good outcome from all the others, or off it onto them where it is below none."""
     read = {name for o in card.outcomes for case in o.odds for name in reads(case.when)}
-    marked = sum(who in party and (Fact.STATE, flag) not in read and town.facts.holds(Atom(Fact.STATE, flag, Op.TRUE, None))
-                 for who, flag in MARKS.items())
+    marked = len({who for flag, who in town.plan.catalogue.marks.items() if who in party and (Fact.STATE, flag) not in read
+                  and town.facts.holds(Atom(Fact.STATE, flag, Op.TRUE, None))})
     out = Fraction(0)
     for effect in rates:
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
@@ -139,34 +132,3 @@ def _levelled(town: Town, party: tuple[PersonId, ...], rates: list[Effect]) -> F
     levels = reach(learned, town.plan.catalogue.effects).level - learned.old
     points = sum((e.amount for e in rates if WORST in e.reaches and e.op is Do.TAKE and isinstance(e.amount, Fraction)), Fraction(0))
     return points * levels / 100
-
-
-# The stand-in: until an outcome on the sheets says `harms` (ruling 457). It goes whole, with the one line in can_hurt that calls it.
-_STUNG = frozenset({"one", "two"})
-HARM: Mapping[StateId, frozenset[str]] = {StateId(name): values for name, values in {
-    **dict.fromkeys(("kept_deaths", "caught", "deep_hurt", "deep_hurt_2", "clawed", "hurt_by", "hurt_near", "hurt_far", "hurt_house", "birth_was",
-                     "fell_far", "fell_past", "fell_den", "crack_fell_1", "crack_fell_2", "crack_fell_3",
-                     "frost_1", "frost_2", "frost_3", "frost_4", "frost_5"), frozenset[str]()),
-    "cat_went": frozenset({"hurt"}), "dog_went": frozenset({"hurt", "killed"}), "wedge_went": frozenset({"burned", "killed"}),
-    "wasps_stung": _STUNG, "nest_stung": _STUNG}.items()}
-"""The states by which an outcome says that it hurt, laid up or killed somebody where nobody's own state does, each with the values that
-mean it, or none for any. No field on an outcome says so."""
-
-
-def _untold(catalogue: Catalogue, card: Card, outcome: Outcome) -> bool:
-    return hurts(catalogue, card, outcome) or _says_so(outcome.sets)
-
-
-def _says_so(sets: Sets) -> bool:
-    return any(state in HARM and (isinstance(to, AddTo) or to.value is not None and (not HARM[state] or to.value in HARM[state])) for state, to in sets.items())
-
-
-def hurts(catalogue: Catalogue, card: Card, outcome: Outcome) -> bool:
-    """Somebody is off their feet or worse by it, whether the outcome sets that or its line does as it is told."""
-    told = catalogue.lines.get(f"{card.id}={outcome.id}", ())
-    return any(_lays_up(catalogue, sets) for sets in (outcome.sets, *(line.sets for line in told)))
-
-
-def _lays_up(catalogue: Catalogue, sets: Sets) -> bool:
-    own = {name[1] for cases in catalogue.people.values() for case in cases for name in reads(case.when) if name[0] is Fact.STATE}
-    return any(str(state) in {*own, f"{PLAYER}_is"} and isinstance(to, SetTo) and to.value == "hurt" for state, to in sets.items())

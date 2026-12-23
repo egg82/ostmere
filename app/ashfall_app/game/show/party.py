@@ -20,14 +20,31 @@ from ..told import HurtView
 from ..work import Named
 from .desk import Desk, desk
 from .kept import kept_words
-from .picked import WHY, Picked, could_go, keeps, picked, unmet
+from .picked import WHY, Picked, could_go, keeps, not_built, picked, unmet
 from .said import called
 
 MEALS = StoreId("meals")
 
 
 def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
-    d, card = desk(save, catalogue, Seam()), catalogue.cards.get(card_id)
+    return _asked(desk(save, catalogue, Seam()), card_id, people)
+
+
+def if_empty(d: Desk, card: Card) -> Party | None:
+    """Those who leave with nothing more from the player (SC27), as the board would say of them if they were picked. Those the player has
+    named are set aside, and nobody is tapped."""
+    state = state_of(d.save.economy, card.id)
+    if not isinstance(card.doer, ByParty) or state.trip or not_built(card):
+        return None
+    town = d.at.town
+    unnamed = replace(town, economy=replace(town.economy, cards={**town.economy.cards, card.id: replace(state, next_party=())}))
+    now = parties.party_now(unnamed, card)
+    got = _asked(d, card.id, now.people) if now.goes and now.people else None
+    return got if isinstance(got, Party) else None
+
+
+def _asked(d: Desk, card_id: CardId, people: tuple[PersonId, ...]) -> Party | Refusal:
+    card = d.catalogue.cards.get(card_id)
     if card is None or card not in d.cards or not isinstance(card.doer, ByParty):
         return Refusal(Why.GONE)
     got = picked(d.at.town, card, people)
@@ -36,11 +53,11 @@ def party(save: Save, catalogue: Catalogue, card_id: CardId, people: tuple[Perso
     now, takes = got.now, got.takes
     on_top = {s: more for s, n in takes.items() if (more := n - asks(got.town, card, None).get(s, 0)) > 0}
     cant = {c.person: Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in now.cant}
-    away = {c.person for c in now.missing if c.why is parties.Why.GONE and unmet(d.at.town, c.person)}
-    others = tuple((p, why or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and ((why := cant.get(p)) is None or why.why is not Why.GONE))
+    unknown = {c.person for c in now.missing if c.why is parties.Why.GONE and unmet(d.at.town, c.person)}
+    others = tuple((p, cant.get(p) or _with(d.at.town, card, now, p)) for p in could_go(card.doer) if p not in now.people and not parties.away(d.at.town, p))
     return Party(
-        people=tuple(p for p in now.people if p not in away), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
-        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, others, away))
+        people=tuple(p for p in now.people if p not in unknown), odds=_odds(d.at.town, card, now.people), others=others, refusal=got.refusal, out=_out(got.town, card, got.trip), cold=(), coats=(),
+        food=on_top.get(MEALS, 0), fuel=tuple((s, n) for s, n in on_top.items() if s != MEALS), hurts=_hurts(d.at.town, now), names=_names(d, got, card, others, unknown))
 
 
 def _odds(town: Town, card: Card, people: tuple[PersonId, ...]) -> Odds | None:
@@ -60,7 +77,7 @@ def _with(town: Town, card: Card, now: parties.Party, person: PersonId) -> Odds 
 
 def _hurts(town: Town, now: parties.Party) -> tuple[HurtView, ...]:
     """Somebody the story put to bed has no days of their own, so nobody can say for how long."""
-    kept = {c.person for c in now.cant if c.why is parties.Why.HURT}
+    kept = {c.person for c in now.cant if c.why is parties.Why.HURT and not parties.away(town, c.person)}
     return tuple(HurtView(h.person, h.bed_until, h.work_until) for h in town.economy.hurts if h.person in kept)
 
 
@@ -76,11 +93,12 @@ def _out(town: Town, card: Card, trip: Trip) -> int | None:
     return seconds
 
 
-def _names(d: Desk, got: Picked, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:
+def _names(d: Desk, got: Picked, card: Card, others: tuple[tuple[PersonId, Refusal | Odds | None], ...], unknown: set[PersonId]) -> Mapping[tuple[Named, str], str]:
     """`unknown` are those picked whom the player hasn't met. They are counted and not named."""
     people = (*(p for p in got.now.people if p not in unknown), *(p for p, _ in others))
     out = {(Named.PERSON, str(p)): called(d, p, d.facts) for p in people}
     out |= {(Named.STORE, str(s)): d.words.own.get(f"item:{s}", "") for s in got.takes}
+    out |= {(Named.OUTCOME, o.id): d.words.own.get(f"outcome:{card.id}={o.id}", d.words.own.get(f"outcome:{o.id}", o.id)) for o in card.outcomes}   # with no word of its own, the sheets' id is the word (format.md)
     short_of = len(unknown) or got.now.least - len(got.now.people)
     out |= kept_words(d, (*(why for _, why in others if isinstance(why, Refusal)), *((got.refusal,) if got.refusal else ())), short_of)
     return {key: word for key, word in out.items() if word}

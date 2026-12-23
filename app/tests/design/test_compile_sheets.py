@@ -91,6 +91,7 @@ def test_an_outcome_says_that_it_is_the_worst_and_that_it_harms() -> None:
     unspoken = {p: "" if "/lines" in p else text for p, text in files().items()}
     records = [json.loads(line) for line in unspoken[path].splitlines()]
     card = next(r for r in records if r["id"] == "hunt_wolf")
+    card["outcomes"] = [{k: v for k, v in o.items() if k not in ("worst", "harms")} for o in card["outcomes"]]
     card["outcomes"][1]["worst"], card["outcomes"][-1]["harms"] = True, True
     made = compile_found(unspoken | {path: "\n".join(map(json.dumps, records))})[0]
     said = [(o.worst, o.harms) for o in made.cards[CardId("hunt_wolf")].outcomes]

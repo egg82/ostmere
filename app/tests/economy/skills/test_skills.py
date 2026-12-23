@@ -79,6 +79,21 @@ def test_nobody_elses_hours_raise_it() -> None:
     assert now(went(town(small(lift("a"), cards=(CARVE,)), {"carve": 1}, who="m1"), 40)).level == 0
 
 
+def test_a_level_that_keeps_the_pace_makes_no_card_faster() -> None:
+    """The first lift's three levels, at 4, 10 and 19 hours, leave the pace. Of the second's, 1 hour, 2.5 and 4.75 on, each quickens it."""
+    lifts = (replace(lift("a"), same_pace=True), lift("b", hours=0))
+    made = small(lifts[0], replace(lifts[1], sized_hh=Fraction(19, 4)), cards=(CARVE,), stores=("spoons",))
+    loop, had = town(made, {"carve": 1}), 0
+    hourly = list[Fraction]()
+    for hour in range(1, 24):
+        assert loop.run(hour * HOUR) is None
+        spoons = there(loop.economy, "spoons")
+        hourly.append(Fraction(spoons - had))
+        had = spoons
+    assert set(hourly[:19]) == {hourly[0]} and hourly[19] == hourly[0]
+    assert hourly[20] == hourly[0] * Fraction(11, 10) and hourly[22] == hourly[0] * Fraction(121, 100)
+
+
 def test_a_level_makes_its_card_a_tenth_faster() -> None:
     """Four hours at the first pace, six a tenth faster and ten a tenth faster again (the last nine to the top, one past it)."""
     loop = went(town(small(lift("a"), cards=(CARVE,), stores=("spoons",)), {"carve": 1}), 20)

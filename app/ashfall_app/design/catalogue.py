@@ -10,7 +10,8 @@ from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import Effect, On, StateTarget
 from .ids import BeatId, EffectId, PersonId, StateId, SumId
 from .opening.needs import Need
-from .records import Beat, Level, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
+from .parts.levels import Level
+from .records import Beat, Line, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
 CATALOGUE_FORMAT = 1
@@ -96,6 +97,11 @@ class Catalogue:
     @cached_property
     def hurts(self) -> tuple[Effect, ...]:
         return tuple(e for e in self.effects.values() if e.hurt)
+
+    @cached_property
+    def marks(self) -> Mapping[StateId, PersonId]:
+        """Whose lasting mark each flag is (EN107)."""
+        return {s.id: s.mark_of for s in self.states.values() if s.mark_of is not None}
 
     @cached_property
     def left_with(self) -> Mapping[StateId, PersonId]:

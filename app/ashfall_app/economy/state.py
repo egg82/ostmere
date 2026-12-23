@@ -6,78 +6,11 @@ from enum import Enum
 
 from ..design.conditions import Value
 from ..design.ids import BillId, ConsumerId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId
-from ..engine.core.ids import CardId, MixId, SkillId, StoreId
+from ..engine.core.ids import CardId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
-
-
-@dataclass(frozen=True)
-class CardShare:
-    card: CardId
-    share_bp: int
-
-
-@dataclass(frozen=True)
-class MixShare:
-    """Another mix dropped into this one, all its shares scaled by `share_bp`."""
-
-    mix: MixId
-    share_bp: int
-
-
-type Part = CardShare | MixShare
-
-
-@dataclass(frozen=True)
-class Mix:
-    """Basis points of one person's or crew's time. They add up to the whole at most; the rest is idle."""
-
-    id: MixId
-    name: str
-    """What the player called it. Empty for one the game had to make, which goes by the card it was made for until they name it."""
-    parts: tuple[Part, ...]
-
-
-@dataclass(frozen=True)
-class StoreLevel:
-    """Holds once the store is over, or under, `level`, and goes on holding until it is back at `until`. Engine units."""
-
-    store: StoreId
-    over: bool
-    level: int
-    until: int
-
-
-@dataclass(frozen=True)
-class SeasonIs:
-    season: str
-    """A value of the state `season`."""
-
-
-@dataclass(frozen=True)
-class Otherwise:
-    """Always holds."""
-
-
-type RuleKind = StoreLevel | SeasonIs | Otherwise
-
-
-@dataclass(frozen=True)
-class MixRule:
-    """While `when` holds, `mix` runs over the owner's own. The first rule that holds and whose mix can run wins."""
-
-    when: RuleKind
-    mix: MixId
-
-
-@dataclass(frozen=True)
-class Day:
-    """One person's or crew's time. `active` is the player's choice; a rule's mix over it is worked out, never saved."""
-
-    active: MixId | None
-    rules: tuple[MixRule, ...] = ()
-    on: tuple[int, ...] = ()
-    """The positions in `rules` of the StoreLevel rules that are latched on."""
+from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, Otherwise as Otherwise,
+                         Part as Part, Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, StoreLevel as StoreLevel, TapRule as TapRule)
 
 
 @dataclass(frozen=True)
@@ -246,6 +179,8 @@ class Learned:
     """Those of a part that has opened, which are being paid out."""
     old: int = 0
     """The level the player had as the sheets began."""
+    part: int = 0
+    """Of the next hand-second of `work`, in thousandths."""
 
 
 @dataclass(frozen=True)

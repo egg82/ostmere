@@ -9,7 +9,8 @@ from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId, StoreId
 from ..shares import NONE, WHOLE
-from ..state import CardShare, Day, Economy, MixRule, MixShare, Otherwise, RuleKind, SeasonIs, StoreLevel
+from ..stages import under_way
+from ..state import CardShare, Day, Economy, MixShare, Otherwise, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
 from ..stores import Town, amount_in
 
 type Shares = Mapping[CardId, Fraction]
@@ -21,14 +22,23 @@ class Runs:
     mix: MixId | None
     """What runs now: a rule's mix, or else the player's choice."""
     passed: tuple[int, ...]
-    """The positions of the rules that hold and are passed over, because their mix can't run."""
+    """The positions of the rules that hold and are passed over, because their mix or their line can't run."""
+    card: CardId | None = None
+    """The one card that has all of the hands in place of a mix: one that was tapped, or a line that a rule asks for."""
 
 
 def runs(town: Town, who: PersonId | CrewId) -> Runs:
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
+    if day.tap is not None and town.facts.holds(town.plan.catalogue.cards[day.tap].when):
+        return Runs(None, (), day.tap)
     for n, rule in enumerate(day.rules):
-        if _holds(rule.when, n in day.on, town.facts):
+        if isinstance(rule, TapRule):
+            if n in day.on and town.plan.catalogue.cards[rule.card].standing:
+                if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card):
+                    return Runs(None, tuple(passed), rule.card)
+                passed.append(n)
+        elif _holds(rule.when, n in day.on, town.facts):
             if not retired_in(town, rule.mix):
                 return Runs(rule.mix, tuple(passed))
             passed.append(n)
@@ -71,6 +81,12 @@ def shares_of(town: Town, mix: MixId | None) -> Shares:
     return out
 
 
+def shares_now(town: Town, who: PersonId | CrewId) -> Shares:
+    """What they do with their time by their own tap, rules and mix."""
+    now = runs(town, who)
+    return {now.card: WHOLE} if now.card is not None else shares_of(town, now.mix)
+
+
 def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId | None, of: Fraction,
              inside: tuple[MixId, ...]) -> list[tuple[CardId, Fraction]]:
     if mix is None or mix in inside:
@@ -83,34 +99,40 @@ def parts_in(mixes: Mapping[MixId, tuple[CardShare | MixShare, ...]], mix: MixId
 
 
 def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
-    return shares_of(town, runs(town, who).mix).get(card, NONE) > 0
+    return shares_now(town, who).get(card, NONE) > 0
 
 
 def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""
-    place = {card: n for n, card in enumerate(shares_of(town, runs(town, PLAYER).mix))}
+    place = {card: n for n, card in enumerate(shares_now(town, PLAYER))}
     return tuple(sorted(town.plan.jobs, key=lambda card: place.get(card.id, len(place))))
 
 
 def latched(economy: Economy) -> Mapping[PersonId | CrewId, Day]:
-    """Each day with the rules on that a store's level has set off and not yet let go."""
-    return {who: replace(day, on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
+    """Each day with the rules on that a store's level has set off and not yet let go, and with the tap whose bar is
+    still filling."""
+    return {who: replace(day, tap=day.tap if day.tap is not None and day.tap in economy.cards and under_way(economy.cards[day.tap]) else None, on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
             for who, day in economy.days.items()}
 
 
-def _on(economy: Economy, rule: MixRule, was: bool) -> bool:
+def _on(economy: Economy, rule: Rule, was: bool) -> bool:
     when = rule.when
     if not isinstance(when, StoreLevel):
         return False
-    there, line = amount_in(economy, when.store), when.until if was else when.level
+    there, line = amount_in(economy, when.store), when.until if was else _comes_on(rule, when)
     return there > line if when.over else there < line
+
+
+def _comes_on(rule: Rule, when: StoreLevel) -> int:
+    """The line a store has to be past. A rule that taps comes on at its level, and one with a mix past it."""
+    return when.level + (-1 if when.over else 1) * isinstance(rule, TapRule)
 
 
 def marks(economy: Economy) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, as measures.Turn."""
-    levels = [rule.when for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
-    return [(when.store, line + when.over) for when in levels for line in (when.level, when.until)]
+    levels = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
+    return [(when.store, line + when.over) for rule, when in levels for line in (_comes_on(rule, when), when.until)]
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:
@@ -121,6 +143,6 @@ def delete_mix(economy: Economy, mix: MixId) -> Economy:
 
 
 def _without(day: Day, mix: MixId) -> Day:
-    kept = [i for i, rule in enumerate(day.rules) if rule.mix != mix]
-    return Day(None if day.active == mix else day.active, tuple(day.rules[i] for i in kept),
-               tuple(new for new, old in enumerate(kept) if old in day.on))
+    kept = [i for i, rule in enumerate(day.rules) if isinstance(rule, TapRule) or rule.mix != mix]
+    return replace(day, active=None if day.active == mix else day.active, rules=tuple(day.rules[i] for i in kept),
+                   on=tuple(new for new, old in enumerate(kept) if old in day.on))

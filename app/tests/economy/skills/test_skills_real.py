@@ -8,7 +8,7 @@ from ashfall_app.design.evaluate import reads
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.ids import StateId
 from ashfall_app.economy.plan import plan_of
-from ashfall_app.economy.skills.pupils import UNMARKED, sharper_of
+from ashfall_app.economy.skills.pupils import sharper_of
 from ashfall_app.economy.skills.tops import lift_of, steps
 from ashfall_app.engine.core.ids import SkillId
 
@@ -55,6 +55,6 @@ def test_each_lesson_that_asks_says_who_has_it_if_left(made: Catalogue) -> None:
         assert {who, "left", "me"} <= set(values)
 
 
-def test_the_one_rate_without_its_field_is_there_and_still_without_it(made: Catalogue) -> None:
-    assert all(made.effects[name].meant is None for name in UNMARKED)
-    assert {s: [e.id for e in rates] for s, rates in sharper_of(made).items()} == {SkillId("arcana"): list(UNMARKED)}
+def test_what_makes_levels_come_faster_says_so_and_nothing_else_does(made: Catalogue) -> None:
+    """Ruling 446. One with a head start waits for E3k."""
+    assert {s: [str(e.id) for e in rates] for s, rates in sharper_of(made).items()} == {SkillId("arcana"): ["iv-2/r_arcana_sharper", "iv-6/r_years_teach"]}

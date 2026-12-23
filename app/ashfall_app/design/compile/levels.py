@@ -2,10 +2,12 @@
 from collections.abc import Mapping
 
 from ..ids import StateId
-from ..records import Level, Measures
+from ..parts.levels import Level, Measures
 from ..targets import exact
 from .source import Json, Source
 
+KINDS = {Measures.STORE: "store", Measures.SKILL: "skill", Measures.PRACTICE: "skill"}
+"""What the sheets call the thing measured, for those that a target can name."""
 SETS = {"at_most": True, "at_least": False}
 
 
@@ -22,8 +24,8 @@ def levels_of(src: Source) -> Mapping[str, Level]:
             raise ValueError("a second level for this state")
         if measures is Measures.RUNNING and of not in cards:
             raise ValueError(f"no card {of!r}")
-        if measures in (Measures.STORE, Measures.SKILL):
-            src.targets.target(measures.value, of)
+        if measures in KINDS:
+            src.targets.target(KINDS[measures], of)
         at_most, sets, ends = SETS[r["set"]], exact(r["level"]), None if r["ends"] is None else exact(r["ends"])
         if ends is not None and (ends < sets if at_most else ends > sets):
             raise ValueError("it would end where it is set")

@@ -7,11 +7,11 @@ from functools import cache
 
 from ...design.catalogue import Catalogue
 from ...design.ids import StateId
-from ...design.records import Level, Measures
+from ...design.parts.levels import Level, Measures
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..shares import NONE, Table
-from ..skills.tops import NEW, reach
+from ..skills.tops import HOUR, NEW, reach
 from ..stores import Town, amount_in
 
 type Reading = Callable[[Town, Table, str], int]
@@ -25,13 +25,18 @@ def _skill(town: Town, _: Table, of: str) -> int:
     return reach(town.economy.skills.get(SkillId(of), NEW), town.plan.catalogue.effects).level
 
 
+def _practice(town: Town, _: Table, of: str) -> int:
+    return town.economy.skills.get(SkillId(of), NEW).work.start_value
+
+
 def _running(town: Town, table: Table, of: str) -> int:
     state = town.economy.cards.get(CardId(of))
     return int(table.hands.get(CardId(of), NONE) > 0 or state is not None and (state.trip is not None or state.ends is not None))
 
 
 READINGS: Mapping[Measures, tuple[Reading, int]] = {
-    Measures.STORE: (_store, QUANTITY_SCALE), Measures.SKILL: (_skill, 1), Measures.RUNNING: (_running, 1), Measures.NEED: (_store, QUANTITY_SCALE)}
+    Measures.STORE: (_store, QUANTITY_SCALE), Measures.SKILL: (_skill, 1), Measures.PRACTICE: (_practice, HOUR),
+    Measures.RUNNING: (_running, 1), Measures.NEED: (_store, QUANTITY_SCALE)}
 """What each is read as, and how many of that make one of the sheets'."""
 
 
@@ -72,3 +77,8 @@ def kept(town: Town, table: Table) -> dict[str, int]:
 def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
     """Every mark of a store. A skill's level and a card's hands change only at an event the loop has already."""
     return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]
+
+
+def practice(catalogue: Catalogue) -> list[tuple[SkillId, int]]:
+    """Every mark of the work put into a skill, in hand-seconds."""
+    return [(SkillId(level.of), mark) for level in catalogue.levels.values() if level.measures is Measures.PRACTICE for mark in _marks(level)]

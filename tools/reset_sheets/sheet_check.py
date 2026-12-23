@@ -184,6 +184,7 @@ def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
             yield from (f"beat {beat['id']} has no words for {beat['says']}={v}" for v in names.values[beat["says"]] if v not in said)
             yield from (f"beat {beat['id']} says {v}, which is a beat's own id" for v in names.values[beat["says"]] if v in names.by["seen"])
         yield from (f"beat {beat['id']}: {w}" for w in names.unset(beat["sets"]))
+        yield from (f"beat {beat['id']}: {w}" for w in names.wrong(beat.get("bill_from", "always")))
         yield from (f"beat {beat['id']} waits for {p}, who isn't in that scene" for p in beat.get("waits_for", []) if p not in beat["who"])
         for undone in beat.get("reopens", []):
             yield from (f"beat {beat['id']}: {w}" for w in names.wrong(undone["when"]))
@@ -218,6 +219,10 @@ def _play(sheet: Sheet, names: Names) -> Iterator[str]:
         yield from (f"card {card['id']}: {w}" for n in card.get("needs", []) for w in names.wrong(n["until"]))
         for mark in card.get("marks", []):
             yield from (f"card {card['id']}: {w}" for w in [*names.wrong(mark["when"]), *names.unset(mark["sets"])])
+        if card.get("outcomes", [{}])[0].get("worst"):
+            yield f"card {card['id']}: its first outcome is the best and can't be a worst one"
+        if any(o.get("harms") for o in card.get("outcomes", [])) and any(o.get("worst") and not o.get("harms") for o in card["outcomes"]):
+            yield f"card {card['id']}: somebody can be hurt, so an outcome that hurts nobody isn't a worst one"
         for o in card.get("outcomes", []):
             yield from (f"card {card['id']}: {o['id']}: {w}" for w in [*names.wrong(o.get("when", "always")), *_odds(o["odds"], names)])
             if f"{card['id']}={o['id']}" not in said:

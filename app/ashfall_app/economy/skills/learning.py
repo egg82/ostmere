@@ -13,6 +13,8 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId, SkillId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
+from ..limits.levels import practice
+from ..settling.spans import moved
 from ..shares import NONE
 from ..state import Economy, Learned, Trip
 from ..stores import Town, acts
@@ -116,7 +118,8 @@ def gained(learned: Learned, more: int, top: int) -> Learned:
     there = learned.work.start_value
     kept = min(more, max(0, top - there))
     twice = min(kept, learned.ahead, max(0, top - there - kept))
-    return replace(learned, work=replace(learned.work, start_value=there + kept + twice), ahead=learned.ahead - twice)
+    now = there + kept + twice
+    return replace(learned, work=replace(learned.work, start_value=now), ahead=learned.ahead - twice, part=learned.part if now < top else 0)
 
 
 def practised(town: Town, each: Mapping[PersonId, Hands], to: int) -> Mapping[SkillId, Learned]:
@@ -126,7 +129,8 @@ def practised(town: Town, each: Mapping[PersonId, Hands], to: int) -> Mapping[Sk
     out = {skill: _at(learned, to) for skill, learned in town.economy.skills.items()}
     for skill, rate in rates.items():
         if skill in out:
-            out[skill] = gained(out[skill], _worked(rate, now, to), reach(out[skill], effects).whole)
+            more, part = divmod(out[skill].part + moved(rate, now, to), RATE_SCALE)
+            out[skill] = gained(replace(out[skill], part=part), more, reach(out[skill], effects).whole)
     for ident, hands in lessons.items():
         if skill := skill_of(town.plan.catalogue.cards[ident], town.facts):
             out[skill] = _save(out.get(skill, _at(NEW, to)), _worked(hands, now, to))
@@ -147,16 +151,17 @@ def _worked(rate: Fraction, since: int, to: int) -> int:
 
 
 def turns_at(town: Town, each: Mapping[PersonId, Hands]) -> list[tuple[Fraction, int]]:
-    """What a level or the end of a head start waits for: the pace as spans.reaches reads a rate, and the hand-seconds of work left."""
+    """What a level, an amount of practice or the end of a head start waits for: the pace, and what is left in thousandths of a
+    hand-second, as spans.reaches reads them."""
     out: list[tuple[Fraction, int]] = []
     for skill, rate in rising(town, each)[1].items():
         learned = town.economy.skills.get(skill, NEW)
-        mark = reach(learned, town.plan.catalogue.effects).next
-        if mark is None:
+        there, following = learned.work.start_value, reach(learned, town.plan.catalogue.effects).next
+        if following is None:
             continue
-        left = mark - learned.work.start_value
+        left = min([following, *(mark for of, mark in practice(town.plan.catalogue) if of == skill and mark > there)]) - there
         half = -(-left // 2)
-        out.append((rate / RATE_SCALE, min(half, learned.ahead) if learned.ahead else left))
+        out.append((rate, (min(half, learned.ahead) if learned.ahead else left) * RATE_SCALE - learned.part))
     return out
 
 

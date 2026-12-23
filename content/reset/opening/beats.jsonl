@@ -3,7 +3,7 @@
 {"id": "t_wall", "when": "stage:lay_to_dry>=1", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_wall"}
 {"id": "t_flint", "when": "scavenging_level_2", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_flint", "gives": [{"when": "always", "what": "flint", "amount": 1}]}
 {"id": "t_flint_2", "when": "scavenging_level_3", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_flint_2", "gives": [{"when": "always", "what": "flint", "amount": 1}]}
-{"id": "t_stack", "when": "woodcutting_running", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_stack"}
+{"id": "t_stack", "when": "first_woodcutting", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_stack"}
 {"id": "t_woodcutting_2", "when": "woodcutting_level_2", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_woodcutting_2"}
 {"id": "t_hungry", "when": "hungry", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_hungry"}
 {"id": "t_first_roots", "when": "first_forage", "lands": "now", "light": "day", "who": ["player"], "place": "town", "backdrop": "town", "sets": {}, "serves": "opening.toml triggers t_first_roots"}
