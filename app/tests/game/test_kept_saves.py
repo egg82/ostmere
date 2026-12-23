@@ -1,7 +1,7 @@
 """EN76: a save from every released format loads with everything it recorded, and the save's types can't change without a step."""
 import json
 from pathlib import Path
-from typing import cast
+from typing import Any
 
 from ashfall_app.game.codec import Json
 from ashfall_app.game.save import decode, encode
@@ -30,7 +30,8 @@ def test_every_kept_save_loads_with_all_it_had():
 
 
 def kept_doc() -> dict[str, Json]:
-    return cast(dict[str, Json], trimmed(json.loads(encode(late_save()))))
+    doc: Any = trimmed(json.loads(encode(late_save())))
+    return doc
 
 
 def test_the_save_that_would_be_kept_loads_and_has_every_kind_of_thing():
@@ -53,7 +54,7 @@ def test_a_changed_type_is_seen(tmp_path: Path):
 
 
 def drop_seed_part(doc: dict[str, Json]) -> dict[str, Json]:
-    return {**doc, "actions": cast(int, doc["actions"]) + 1, "added": []}
+    return {**doc, "actions": 0, "added": []}
 
 
 def test_a_step_that_loses_something_is_seen_unless_it_says_so():
@@ -67,8 +68,8 @@ def test_a_step_that_loses_something_is_seen_unless_it_says_so():
 
 
 def test_steps_run_in_order_from_the_saves_own_format():
-    steps = {n: Step(lambda d, n=n: {**d, "ran": [*cast(list[Json], d["ran"]), n]}, ("ran",)) for n in (1, 2, 3)}
-    assert upgraded({"format": 2, "ran": []}, steps, 4) == {"format": 4, "ran": [2, 3]}
+    steps = {n: Step(lambda d, n=n: {**d, "ran": f"{d['ran']}{n}"}, ("ran",)) for n in (1, 2, 3)}
+    assert upgraded({"format": 2, "ran": ""}, steps, 4) == {"format": 4, "ran": "23"}
 
 
 def test_true_and_one_are_not_the_same_value():

@@ -3,7 +3,7 @@ import json
 from dataclasses import replace
 from enum import Enum
 from fractions import Fraction
-from typing import Any, cast
+from typing import Any
 
 import pytest
 from hypothesis import HealthCheck, given, settings
@@ -99,9 +99,10 @@ def test_a_missing_field_is_refused():
 
 
 def test_only_exact_values_are_written():
-    for wrong in (1.5, Fraction(1, 3), True):
+    wrongs: list[Any] = [1.5, Fraction(1, 3), True]
+    for wrong in wrongs:
         with pytest.raises(ValueError):
-            encode(replace(small_save(), actions=cast(int, wrong)))
+            encode(replace(small_save(), actions=wrong))
     with pytest.raises(SaveFormatError):
         encode(replace(small_save(), format=SAVE_FORMAT + 1))
 

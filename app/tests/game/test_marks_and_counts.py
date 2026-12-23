@@ -113,7 +113,7 @@ def test_a_fixed_state_keeps_the_value_it_had_as_its_condition_first_held():
     after = reload(replace(small_save(), story=source.story)).story
     after = with_states(after, shut=True)
     fresh = facts_of(OfStory(after))
-    assert fresh.value((Fact.STATE, DEEP)) == "yes" and fix(after, STATES, fresh)[0] == after
+    assert fresh.value((Fact.STATE, DEEP)) == "yes" and fix(after, STATES, fresh) == (after, frozenset())
 
 
 # EN84

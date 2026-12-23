@@ -1,7 +1,7 @@
 """The save document. One JSON object, `format` first. Loading reads it as it is: nothing in it is replayed or worked out again."""
 import json
 from dataclasses import dataclass, field
-from typing import NoReturn, cast
+from typing import NoReturn
 
 from ..economy.state import Economy
 from ..engine.mixes.mixes import CardShare, SubMix
@@ -64,18 +64,17 @@ def decode(text: str) -> Save:
 def document(text: str) -> dict[str, Json]:
     """The JSON object, its `format` one this build can read."""
     try:
-        doc: object = json.loads(text, object_pairs_hook=_once, parse_float=_no_part, parse_constant=_no_part)
+        doc: Json = json.loads(text, object_pairs_hook=_once, parse_float=_no_part, parse_constant=_no_part)
     except (ValueError, RecursionError) as e:
         raise SaveFormatError(f"not a save: {e}") from e
     if not isinstance(doc, dict):
         raise SaveFormatError("not a save: no object")
-    found = cast(dict[str, Json], doc)
-    at = found.get("format")
+    at = doc.get("format")
     if type(at) is not int or at < 1:
         raise SaveFormatError("not a save: no format")
     if at > SAVE_FORMAT:
         raise SaveFormatError(f"the save is in format {at}, and this build reads up to {SAVE_FORMAT}")
-    return found
+    return doc
 
 
 def _once(pairs: list[tuple[str, Json]]) -> dict[str, Json]:

@@ -6,7 +6,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, fields, is_dataclass
 from enum import Enum
 from functools import cache
-from typing import Any, NewType, TypeAliasType, Union, cast, get_args, get_origin, get_type_hints
+from typing import Any, NewType, TypeAliasType, Union, get_args, get_origin, get_type_hints
 
 type Json = None | bool | int | str | list["Json"] | dict[str, "Json"]
 type Tags = tuple[tuple[type, str], ...]
@@ -35,6 +35,10 @@ class Codec:
 
 def _under(step: str, part: Codec) -> Shape:
     return tuple((step + at, word) for at, word in part.shape)
+
+
+def _is_record(kind: Any) -> bool:
+    return is_dataclass(kind)
 
 
 def bare(hint: Any) -> Any:
@@ -70,8 +74,8 @@ def codec(hint: Any, tags: Tags) -> Codec:
         return _mapping(args[0], codec(args[1], tags))
     if isinstance(kind, type) and issubclass(kind, Enum):
         return _enum(kind)
-    if is_dataclass(one):
-        return _record(cast(Any, one), tags)
+    if _is_record(one):
+        return _record(one, tags)
     raise TypeError(f"a save can't hold {hint}")
 
 
@@ -184,7 +188,7 @@ def _record(kind: type, tags: Tags, tag: str | None = None) -> Codec:
 def _union(found: tuple[Any, ...], tags: Tags) -> Codec:
     """Told apart by JSON type, and between classes by TAG."""
     plain: dict[type, Codec] = {kind: _plain(kind) for kind in PLAIN if kind in found}
-    classes = [cast(type, kind) for kind in found if is_dataclass(kind)]
+    classes: list[type] = [kind for kind in found if _is_record(kind)]
     if len(plain) + len(classes) != len(found):
         return _maybe(found, tags)
     words = dict(tags)
