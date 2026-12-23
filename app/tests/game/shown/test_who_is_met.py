@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, PersonId
 from ashfall_app.design.records import Slot
@@ -85,6 +86,18 @@ def test_a_party_counts_whoever_isnt_met_and_names_only_the_others():
         got = party(now, made, WALK, ())
         assert isinstance(got, Party)
         assert (BOB in (*got.people, *(p for p, _ in got.others))) is met and ((Named.PERSON, "bob") in got.names) is met
+
+
+def test_a_party_that_goes_by_itself_names_only_whom_the_player_has_met():
+    """Ruling 549: it goes all the same."""
+    made = game()
+    walk = made.cards[WALK]
+    assert isinstance(walk.doer, ByParty)
+    made = replace(made, cards={**made.cards, WALK: replace(walk, doer=replace(walk.doer, waits=small.flag("met")))})
+    save = begun(made)
+    for now, people in ((save, ()), (scene_read(save), (BOB,))):
+        [goes] = [c.if_empty for c in view(now, made).cards if c.card == WALK]
+        assert goes is not None and goes.people == people and ((Named.PERSON, "bob") in goes.names) is bool(people)
 
 
 def test_a_refusal_names_nobody_who_isnt_met():
