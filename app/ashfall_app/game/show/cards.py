@@ -31,7 +31,7 @@ from .picked import comes_off, lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
-from .kept import waited_on
+from .kept import found_at, waited_on
 from .head import change
 
 HOUR = 3600
@@ -89,12 +89,13 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     wants = asks(town, card, goes_now(town, card))
-    need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else None
     turn = _turn(d, card, state, ready)
     running, trip = under_way(state) or state.trip is not None, state.trip
     changes = _changes(state, takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) else None
     lacking = lacks(town, card) if Wait.TAP in why or card.standing else None
+    short = () if running or lacking is None else (store for store, _ in lacking.short)
+    need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_upside(d, card), *_left(d, card)), stage=min(state.stage + 1, card.stages or state.stage + 1), stages=card.stages,
