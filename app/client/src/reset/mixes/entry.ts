@@ -32,6 +32,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         return seg;
       }));
+      node.classList.toggle("first", view.opened !== null && view.mixes.length === 0);   // today's page has an amber button for it over the cards
       node.replaceChildren(el("span", "to-day-name", ctx.word("your_day")), " ", el("span", "to-day-mix", said), strip);
     },
   };

@@ -44,11 +44,11 @@ export function workPage(ctx: TabContext): Tab {
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
-  let under = false;
 
-  /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page. */
+  /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page.
+   *  In the opening the rest stand still, whatever is under way: a card done over and over would change groups at every tap. */
   const groupOf = (c: Card, view: View): Group =>
-    (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
+    (looked.of(c.card).size > 0 || (view.opened === null && view.ended.some((e) => e.card === c.card) && !going(view, c)) ? "changed" : view.opened !== null ? "could_start" : c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start");
 
   function draw(sent: View): void {
     shown = sent;
@@ -66,6 +66,7 @@ export function workPage(ctx: TabContext): Tab {
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, view) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(ctx.word(g.word), " ", el("span", "group-n", String(n)));
+      g.title.hidden = opening && g.group === "could_start";
       g.box.hidden = n === 0;
       place(g.list, mine.map((c) => rows.get(c.card)!.node));
     }
@@ -73,9 +74,6 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
-    const first = opening && view.mixes.length === 0;   // an empty day is no news: the way to a first mix waits under the work
-    if (first !== under) node.insertBefore(day.node, first ? empty : queue.node);
-    under = first;
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
     plan.draw(view);
