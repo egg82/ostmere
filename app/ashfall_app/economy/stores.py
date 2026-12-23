@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from ..design.cards import Card
 from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
-from ..design.effects import CardTarget, Do, Effect, On, StateTarget, StoreTarget, Target
+from ..design.effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
@@ -21,7 +21,7 @@ OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
 EATS = Fraction(1, 4)
 """Meals an hour for each mouth (the same, "Standing cards")."""
-MOUTHS, MEALS, DRY_WOOD = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood")
+MOUTHS, MEALS, DRY_WOOD, LAMP_OIL = ConsumerId("game:mouths"), StoreId("meals"), StoreId("dry_wood"), StoreId("lamp_nights")
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
 HEARTH = EffectId("i-1/r_hearth")
@@ -31,6 +31,10 @@ _HEARTH_LAST: Condition = Atom(Fact.STATE, "edward_work", Op.IS, "fire")
 SHUTS: Mapping[StoreId, tuple[tuple[Condition, tuple[EffectId, ...]], ...]] = {
     DRY_WOOD: ((_HEARTH_LAST, (*_RACK_AND_GAP, _CAMP, HEARTH)), (Not(_HEARTH_LAST), (*_RACK_AND_GAP, HEARTH, _CAMP)))}
 """Which fires go out first when a store is empty (EN56), as i-2's `wood_out` says it in words."""
+FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
+    "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
+"""What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
+from the town's."""
 
 
 @dataclass(frozen=True)
@@ -115,11 +119,22 @@ def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     return tuple((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget))
 
 
+def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in. A need below none is what another is spared."""
+    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.on is On.NEED)
+
+
+def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
+    """What each thing that burns by night wants of a store for one whole night, below 0 for what it spares."""
+    return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
+
+
 def uses(town: Town) -> tuple[Use, ...]:
     out: list[Use] = []
-    for effect in town.plan.even:
+    for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
         if acts(town, effect):
-            hourly = [(s, n / HOURS[effect.per]) for s, n in amounts(town, effect)]
+            flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
+            hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0)))
     hands = town.hands(town)
     out += [use for card in town.plan.standing if (use := _worked(town, card, hands.get(card.id, NONE)))]
@@ -207,7 +222,7 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
     return {store: Held(amount_in(town.economy, store) >= top, amount_in(town.economy, store) == 0,
                         tuple(card for card, s in wants if s == store), behind.get(store),
-                        town.economy.orders.splits.get(store, {}), first_out(town, store)) for store, top in caps.items()}
+                        town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ())) for store, top in caps.items()}
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
