@@ -47,6 +47,32 @@ p = await page(["largest_mix"], (s) => { s.act = () => Promise.resolve({ kind: "
 await press(0, ".queue-out");
 assert.equal(one(p, ".queue .refused").textContent, big.own_words.find((w) => w.word === "cant_now")!.text);
 
+// a card's own way in, by what the queue takes it as
+const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySelector(".card-head")!.dataset["card"] === id)!;
+const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".card-queue"); return b && !b.hidden ? b : null; };
+const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
+await (async () => { p = await page(["largest_mix"]); })();
+assert.equal(way("c01")!.textContent, "in Next");
+assert.equal(way("c00"), null);
+await empty(p);
+assert.equal(one(p, ".queue").hidden, true);
+way("c01")!.click();
+await wait(5);
+assert.deepEqual(sent(p), { kind: "set_queue", queue: [TAP] }, "one past the stage under way");
+p = await page(["largest_mix"]);
+await as((v) => ({ ...v, queued: [], queued_on: null, days: [], mixes: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "could_start" as const, ready_at: null } : c)) }))(p);
+way("c01")!.click();
+await wait(5);
+assert.deepEqual(sent(p), { kind: "set_queue", queue: [{ ...TAP, until_stages: 1 }] });
+p = await page(["largest_mix"]);
+await empty(p);
+way("c02")!.click();
+await wait(5);
+assert.deepEqual(sent(p), { kind: "set_queue", queue: [RUN] });
+await as((v) => ({ ...v, queued: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, one_tap: "start" as const } : c)) }))(p);
+assert.equal(way("c01"), null, "what can be started now is started");
+
 // after the opening none of it is there
 p = await page(["quiet"]);
+assert.equal(all(p, ".card-queue").filter((b) => !b.hidden).length, 0);
 assert.equal(one(p, ".queue").hidden, true);

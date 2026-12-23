@@ -70,7 +70,9 @@ function line(ctx: ScreenContext, ask: (action: Action | null) => void): Line {
   track.setAttribute("aria-hidden", "true");
   track.append(fill);
   tools.append(up, down, out);
-  node.append(name, facts, tools, track);
+  const words = el("span", "queue-words");
+  words.append(name, facts);
+  node.append(words, tools, track);
   return {
     node,
     draw: (row, place, view) => {

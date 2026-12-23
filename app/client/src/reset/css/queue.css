@@ -1,23 +1,27 @@
 /* "Next" (queue/): what the hands go on to, and a card's own way into it. */
 .queue { padding-bottom: 1.25rem; }
 .queue-list { list-style: none; margin: 0; padding: 0; }
-.queue-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem; align-items: center; padding: .5rem 1rem; border-top: 1px solid var(--rule); line-height: 1.35; }
+.queue-row { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; padding: .5rem 1rem; border-top: 1px solid var(--rule); line-height: 1.35; }
 .queue-row:last-child { border-bottom: 1px solid var(--rule); }
-.queue-name { grid-column: 1 / -1; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); overflow-wrap: anywhere; }
+.queue-words { flex: 1 1 9rem; min-width: 0; }
+.queue-name { display: block; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); overflow-wrap: anywhere; }
 .queue-facts { display: flex; flex-wrap: wrap; gap: 0 .75rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; color: var(--ink); }
 .queue-on::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.queue-tools { grid-column: 2; display: flex; gap: .25rem; }
+.queue-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; gap: .25rem; }
 .queue-tools > .quiet-button { min-width: 2.75rem; padding: 0 .8rem; font-size: var(--t-meta); }
 .queue-tools > :is(.queue-up, .queue-down) { padding: 0; }
 .queue-tools > :is(.queue-up, .queue-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentColor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
 .queue-tools > .queue-down::before { transform: translateY(-2px) rotate(225deg); }
 .queue-tools > [aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; opacity: .5; }
-.queue-track { grid-column: 1 / -1; height: 4px; margin-top: .4rem; background: var(--track); }
+.queue-track { flex: 0 0 100%; height: 4px; background: var(--track); }
 .queue-fill { display: block; height: 100%; background: var(--ember); }
 .queue > .refused:empty { display: none; }
-.queue > .refused { padding: .5rem 1rem 0; margin: 0; }
-@media (min-width: 700px) {
-  .queue-row { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .queue-name { grid-column: 1; }
-  .queue-tools { grid-column: 3; }
-}
+.queue > .refused { padding: .5rem 1rem; margin: 0; }
+
+.work-card:has(> .card-queue:not([hidden])) { display: flex; flex-wrap: wrap; align-items: center; }
+.work-card:has(> .card-queue:not([hidden])) > .card-top { flex: 1 1 11rem; min-width: 0; }
+.work-card:has(> .card-queue:not([hidden])) > :not(.card-top, .card-queue) { flex: 0 0 100%; min-width: 0; }
+.card-queue { margin: .25rem 1rem .25rem auto; padding: 0 .8rem; font-size: var(--t-meta); }
+.card-queue[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
+.work-card > .refused:empty { display: none; }
+.work-card > .refused { margin: 0; padding: 0 1rem .5rem; }

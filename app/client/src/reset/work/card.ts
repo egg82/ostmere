@@ -2,6 +2,7 @@
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { endedNodes } from "../party/ended";
+import { queueWay } from "../queue/way";
 import { named } from "../talk/leads";
 import { putNotes } from "../talk/notes";
 import { factOf, type Card } from "./facts";
@@ -20,6 +21,7 @@ export class CardRow {
   private readonly ended = el("div", "card-ended");
   private readonly notes = el("div", "card-notes");
   private readonly body = el("div", "card-body");
+  private readonly way;
   private parts: Part[] = [];
   private shown: { card: Card; view: View } | null = null;
   private open = false;
@@ -34,7 +36,8 @@ export class CardRow {
     title.append(this.head);
     this.top.append(title, this.under);
     this.body.hidden = true;
-    this.node.append(this.top, this.notes, this.ended, this.body);
+    this.way = queueWay(ctx);
+    this.node.append(this.top, this.way.button, this.way.said, this.notes, this.ended, this.body);
     this.head.addEventListener("click", () => { this.toggle(id); });
   }
 
@@ -58,6 +61,7 @@ export class CardRow {
     if (!changes.has("first_shown")) said.append(...markOf(ctx, changes, "new_stage", "need_met", "price"));
     said.append(el("span", "fact-words", fact.text));
     this.under.replaceChildren(place, " ", said);
+    this.way.draw(card, view);
     this.node.classList.toggle("marked", changes.size > 0);
     putNotes(this.notes, ctx.notes.beside(ctx, view, "card", card.card));
     this.ended.replaceChildren(...endedNodes(ctx, view, card.card));
