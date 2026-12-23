@@ -121,6 +121,7 @@ def economy(ids: Ids) -> Economy:
         tallies={f"hours:{p}": 10**9 for p in people},
         dusk=NOW + 20_000,
         arcana_from=7,
+        parted=frozenset({StoreId("wood")}),
     )
 
 

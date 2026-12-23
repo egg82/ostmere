@@ -1,0 +1,46 @@
+// Faults seen on the pictures: a tab's name breaking, a doing run on from a name, a place's name under its own cards, the stores'
+// tile squeezed by Back, a store's note twice, and a crew's day called as a person's. The fake DOM lays nothing out, so what
+// only a layout shows is held to its rule in the stylesheet; the widths are measured in a browser.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import type { Wire } from "../../src/api/reset";
+import type { FakeEl } from "../fake-dom";
+import { page, payload, type Page } from "./page";
+
+const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
+assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
+assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
+assert.ok(/^\.person-doing \{ display: block;/m.test(css("places")));
+assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
+
+const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
+const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
+const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
+const hard = payload<Wire["Shown"]>("place/hard").view;
+const names = hard.places.map((x) => x.name);
+
+// a card on a place's own page doesn't say the place; on the work page it does
+let p = await page(["place/hard"]);
+const under = (sel: string): string[] => all(p, `${sel} .card-under`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
+assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
+one(p, '.tab[data-tab="map"]').click();
+one(p, '.place-row[data-place="l1"]').click();
+assert.ok(all(p, ".places-tab .card-under").length > 0, "no cards on the place's page");
+assert.deepEqual(under(".places-tab"), []);
+
+// a crew's day has its own word, a person's theirs
+one(p, '.tab[data-tab="town"]').click();
+const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
+assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `The day for ${crew.name}`);
+assert.equal(one(p, `.to-person[data-owner="${person.owner}"]`).textContent, `${person.name}'s day`);
+
+// a store's note is once on every tab: at the store's row where the page draws it, else under the head
+const talk = payload<Wire["Shown"]>("talk/hard");
+const note = talk.view.notes.find((n) => n.beside?.to === "store")!;
+p = await page(["talk/hard"]);
+const at = (): string[] => all(p, `[data-note="${note.line}"]`).filter(seen).map((n) => n.parent!.className);
+assert.deepEqual(at(), ["head-notes"]);
+one(p, '.tab[data-tab="town"]').click();
+assert.deepEqual(at(), ["store-notes"]);
+one(p, '.tab[data-tab="work"]').click();
+assert.deepEqual(at(), ["head-notes"]);

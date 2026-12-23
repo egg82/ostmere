@@ -1,10 +1,13 @@
 // Puts the screen that the view calls for in the page, and leaves it alone while the player isn't finished with it.
+import { noteScreen } from "../../telemetry";
 import { Head } from "../head/head";
+import { Visits } from "../places/visits";
 import { Asking } from "../questions/asking";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
 import { AsItWas } from "./asitwas";
 import type { Art } from "./art";
+import { Opened } from "./fresh";
 import { storyNow } from "./clock";
 import type { Held, Sent } from "./held";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
@@ -12,13 +15,21 @@ import { screens } from "./screens";
 import { wordIn } from "./words";
 
 export class Shell {
+  private readonly asking: Asking;
   private readonly rows: readonly ScreenRow[];
   private readonly ctx: ScreenContext;
   private readonly head: Head;
-  private up: { id: string; screen: Screen } | null = null;
+  private up: { key: string; row: ScreenRow; screen: Screen } | null = null;
+  /** The one in the page: `up`'s, or a place opened over it. */
+  private mounted: Screen | null = null;
+  private readonly visits: Visits;
+  /** Screens with a place open over them, so that what was open and where they were is there again. */
+  private readonly under = new Map<string, Screen>();
   /** The view on screen: older than the held one while a screen is holding. */
   private shown: View | null = null;
-  /** How far down each screen the player was when it went. */
+  /** How far down the player was on each screen that isn't in the page. */
+  private readonly scrolls = new WeakMap<Screen, number>();
+  /** The same by row, for a screen that is made again. */
   private readonly places = new Map<string, number>();
   private shownAt = 0;
   /** Up while the server works through the time away. The screen that was up is hidden under it, and what is unsaved on it stays. */
@@ -28,25 +39,26 @@ export class Shell {
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
     pages: readonly ScreenRow[] = []) {
-    const asking = new Asking(() => this.ctx.done());
+    const asking = this.asking = new Asking(() => this.ctx.done());
     this.rows = screens(asking, pages);
     this.ctx = {
-      actions, art, asking, notes: new Notes(),
+      actions, art, asking, fresh: new Opened(actions), visited: { place: null }, notes: new Notes(),
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");
         return wordIn(this.shown, id, blanks);
       },
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
+      turned: () => { this.head.drawNotes(); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
-        if (asking.asked(this.shown)) asking.close();
-        if (asking.listed) asking.closeList();
         this.going = to;
-        if (this.up?.screen.goTo) this.arrive();
-        else this.ctx.done();
+        if (to.page === "card") { this.visits.clear(); asking.closeAll(); }
+        if (to.page === "card" || this.up?.row.goalOnly) this.ctx.done();
+        else this.arrive();
       },
     };
+    this.visits = new Visits(this.ctx, () => this.ctx.done());
     this.head = new Head(this.ctx);
     held.onChange((sent) => this.changed(sent));
   }
@@ -57,13 +69,19 @@ export class Shell {
     else this.showTownAsItWas(sent);
   }
 
-  /** Goes on to where the player asked to go, if the town is up. */
+  /** Goes on to where the player asked to go, if no scene is in front of it. A card is on the town's page. */
   private arrive(): void {
     const { going, up } = this;
-    if (!going || !up?.screen.goTo) return;
+    if (!going || !up || up.row.goalOnly || (going.page === "card" && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store") this.head.toStore(going.id);
-    else up.screen.goTo(going);
+    else if (going.page === "place") this.visits.open(going.id, this.over(up.row));
+    else up.screen.goTo!(going);
+  }
+
+  /** What a page opened now would be over. */
+  private over(row: ScreenRow): string {
+    return row.id === "question" ? this.asking.current! : row.id;
   }
 
   private show(view: View): void {
@@ -72,26 +90,60 @@ export class Shell {
     this.uncover();
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
-    const fresh = this.up?.id !== row.id;
-    if (fresh) {
-      if (this.up) this.places.set(this.up.id, window.scrollY);
-      const last = this.up?.screen;
-      last?.left?.();
-      this.up = { id: row.id, screen: row.make(this.ctx) };
-      if (last) last.node.replaceWith(this.up.screen.node);   // the head stays, and what is in focus or open in it
-      else this.root.replaceChildren(this.head.node, this.up.screen.node);
-    }
-    this.head.draw(view, !row.goalOnly, row.id === "home");
-    this.up!.screen.draw(view);
-    if (fresh) window.scrollTo(0, (row.keepsPlace && this.places.get(row.id)) || 0);
+    const over = row.goalOnly ? null : this.over(row);
+    this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));
+    const up = this.stand(row, row.id === "question" ? `question/${over}` : row.id);
+    const screen = this.visits.top(over) ?? up.screen;
+    const moved = this.mount(screen);
+    this.head.draw(view, !row.goalOnly, row.id === "home" && screen === up.screen, screen.node);
+    screen.draw(view);
+    this.head.drawNotes();
+    noteScreen(screen.where?.() ?? up.key);
+    if (moved) window.scrollTo(0, this.scrolls.get(screen) ?? 0);
+    if (!this.visits.any) this.letGo();
     this.arrive();
+  }
+
+  /** The screen of the row that is up, whether or not a page is over it. */
+  private stand(row: ScreenRow, key: string): { key: string; row: ScreenRow; screen: Screen } {
+    const last = this.up;
+    if (last?.key === key) return last;
+    if (last) {
+      const at = this.mounted === last.screen ? window.scrollY : this.scrolls.get(last.screen) ?? 0;
+      this.places.set(last.key, at);
+      if (this.visits.any) this.under.set(last.key, last.screen);
+      else last.screen.left?.();
+    }
+    let screen = this.under.get(key);
+    if (!screen) {
+      screen = row.make(this.ctx);
+      this.scrolls.set(screen, (row.keepsPlace && this.places.get(key)) || 0);
+    }
+    this.up = { key, row, screen };
+    return this.up;
+  }
+
+  /** Puts this one in the page. False: it was there. */
+  private mount(screen: Screen): boolean {
+    const was = this.mounted;
+    if (was === screen) return false;
+    this.mounted = screen;
+    if (!was) { this.root.replaceChildren(this.head.node, screen.node); return true; }
+    this.scrolls.set(was, window.scrollY);
+    was.node.replaceWith(screen.node);   // the head stays, and what is in focus or open in it
+    return true;
+  }
+
+  private letGo(): void {
+    for (const screen of this.under.values()) if (screen !== this.up?.screen) screen.left?.();
+    this.under.clear();
   }
 
   private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {
     if (!this.asItWas) {
       this.asItWas = new AsItWas(this.art, sent);
-      if (this.up) this.places.set(this.up.id, window.scrollY);
-      this.under(true);
+      if (this.mounted) this.scrolls.set(this.mounted, window.scrollY);
+      this.hide(true);
       this.root.prepend(this.asItWas.node);
       this.root.setAttribute("aria-busy", "true");
       window.scrollTo(0, 0);
@@ -103,13 +155,13 @@ export class Shell {
     if (!this.asItWas) return;
     this.asItWas.end();
     this.asItWas = null;
-    this.under(false);
+    this.hide(false);
     this.root.removeAttribute("aria-busy");
-    if (this.up) window.scrollTo(0, this.places.get(this.up.id) ?? 0);
+    if (this.mounted) window.scrollTo(0, this.scrolls.get(this.mounted) ?? 0);
   }
 
-  private under(hidden: boolean): void {
+  private hide(hidden: boolean): void {
     this.head.node.hidden = hidden;
-    if (this.up) this.up.screen.node.hidden = hidden;
+    if (this.mounted) this.mounted.node.hidden = hidden;
   }
 }
