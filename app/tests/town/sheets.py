@@ -69,7 +69,7 @@ def town(people: Rows = [], spots: list[Json] = [], scene: Rows = [], pages: lis
     assert not source.problems, source.problems
     cards = {CardId(n): replace(card(n), spot=(Case(ALWAYS, at),) if at else ()) for n, at in jobs.items()}
     kept = {StateId(s): StateDef(StateId(s), StateKind.CHOICE, (), None, None) for s in states}
-    return replace(small(), screens=screens, people=roster, cards=cards, states=small().states | kept)
+    return replace(small(), screens=screens, people=roster, cards=cards, states={**small().states, **kept})
 
 
 def facts(made: Catalogue, **state: Value) -> KeptFacts:
