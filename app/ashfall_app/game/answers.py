@@ -8,6 +8,7 @@ from ..story import questions, steps
 from ..story.questions import Choice
 from ..story.reading import Working
 from ..story.state import Said
+from . import blanks
 from .actions import GiveAnswer, Refusal, Why
 from .calendar import since
 from .known import Known, Seam
@@ -31,7 +32,8 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
     refusal = Refusal(Why.GONE) if choice is None else refused(choice, seam.known(save.economy, catalogue), facts)
     if refusal is not None:
         return refusal
-    told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar))
+    told = steps.answer(save.story, catalogue, facts, action.question, action.answer, since(save.calendar),
+                        blanks.numbers(save, catalogue, seam))
     return Given(taken_in(save, catalogue, told, seam)[1], told.lines)
 
 

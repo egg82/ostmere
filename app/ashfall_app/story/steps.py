@@ -8,6 +8,7 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name
 from ..design.ids import BeatId, PlaceId
 from ..design.records import Beat
+from ..design.saying.sums import Numbers, no_numbers
 from ..design.scenes.landing import last_stage
 from ..design.scenes.moves import Held
 from ..engine.core.ids import AnswerId, OfferId, StoreId
@@ -104,11 +105,11 @@ def turn(story: Story, catalogue: Catalogue, facts: Facts, now: Since) -> Told:
 
 
 def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
-           progress: Progress | None, store: Callable[[StoreId], Held]) -> Told:
+           progress: Progress | None, store: Callable[[StoreId], Held], numbers: Numbers = no_numbers) -> Told:
     """A visit's next step, None being its first: coming home with what was left and what is told without a scene, then a scene
     a step, `at_once` scenes last, then talk and new questions. A picked scene whose `when` has ended by its turn goes on waiting,
     and nothing takes its place (ruling 319). `store` is the stores as they are now."""
-    work = Working(story, catalogue, facts, arrival.now)
+    work = Working(story, catalogue, facts, arrival.now, numbers)
     if progress is None:
         return _opening(work, arrival)
     for n, name in enumerate(progress.picks):
@@ -152,9 +153,10 @@ def _told(work: Working) -> Told:
     return Told(work.story, (), (), (), work.changed)
 
 
-def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since) -> Told:
+def answer(story: Story, catalogue: Catalogue, facts: Facts, question: OfferId, choice: AnswerId, now: Since,
+           numbers: Numbers = no_numbers) -> Told:
     """A first answer, a second asking's, or a change. game/ has already checked that it can be given and paid for."""
-    work = Working(story, catalogue, facts, now)
+    work = Working(story, catalogue, facts, now, numbers)
     done = questions.answer(work, catalogue.questions[question], choice)
     return replace(_told(work), lines=done.lines, asks=done.asks)
 

@@ -7,9 +7,13 @@ from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.ids import ConsumerId, PersonId, StateId
+from ..design.facts import KeptFacts
+from ..design.saying.sums import Answer, no_numbers
 from ..design.scenes.moves import Held
+from ..design.sum_language import Ref
 from ..economy import steps as economy_steps
 from ..economy.cardlife.parties import busy_with
+from ..economy.numbers import TownNumbers
 from ..economy.state import CardState, Economy
 from ..economy.steps import Change, Dawn, Step
 from ..economy.stores import Town
@@ -44,6 +48,10 @@ class Known(Protocol):
         nothing here: they never stop an answer (format.md, Offers)."""
         ...
 
+    def numbers(self, facts: KeptFacts) -> Callable[[Ref], Answer]:
+        """What a line may say of the town (EN73). It raises NoNumber for what it can't answer."""
+        ...
+
     def arcana(self) -> int:
         """The player's Arcana level (EN84)."""
         ...
@@ -70,6 +78,9 @@ class NothingKnown:
 
     def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
         return {}
+
+    def numbers(self, facts: KeptFacts) -> Callable[[Ref], Answer]:
+        return no_numbers(facts)
 
     def arcana(self) -> int:
         return 0
@@ -105,6 +116,9 @@ class FromEconomy(NothingKnown):
 
     def due(self, cost: tuple[Effect, ...], facts: Facts) -> Mapping[StoreId, int]:
         return economy_steps.price(self.economy, self.catalogue, facts, cost)
+
+    def numbers(self, facts: KeptFacts) -> Callable[[Ref], Answer]:
+        return TownNumbers(self.economy, self.catalogue, facts)
 
 
 @dataclass(frozen=True)

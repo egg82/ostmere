@@ -76,7 +76,7 @@ def play(before: Working, beat: Beat, store: Callable[[StoreId], Held]) -> Playe
     moves = tuple(m for m in beat.moves if work.facts.holds(m.when))
     moved = come_to(moves, store, lambda count: _count(work, count))
     reopened = tuple(card for when, card in beat.reopens if work.facts.holds(when))
-    said = tuple(Said(line.id, fill(line, before.facts, moved, ()), before.now.dawn) for line in lines if line.text)
+    said = tuple(Said(line.id, fill(before, line, moved), before.now.dawn) for line in lines if line.text)
     scene = Scene(beat.id, said, moved, first)
     if said:
         work.change(replace(work.story, unshown=(*work.story.unshown, scene)))

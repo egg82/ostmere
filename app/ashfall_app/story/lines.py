@@ -1,12 +1,24 @@
-"""Which version of a line plays (EN71), and a line as the player sees it."""
-from collections.abc import Mapping
+"""Which version of a line plays (EN71), and a line as the player sees it (EN73)."""
+from collections.abc import Callable, Mapping
+from fractions import Fraction
+from functools import partial
 from itertools import groupby
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
-from ..design.ids import BUILT
-from ..design.records import Line, Slot
+from ..design.conditions import Facts, Value
+from ..design.evaluate import first
+from ..design.facts import KeptFacts
+from ..design.ids import BUILT, BeatId
+from ..design.records import Blank, Line, Slot
+from ..design.saying.sums import Answer, NoNumber, comes_to
+from ..design.saying.words import digits, said, words
+from ..design.sum_language import Ref
 from ..engine.core.ids import CardId, StoreId
+from ..engine.core.units import QUANTITY_SCALE
+from .reading import Working
+
+CARD = "card:"
+"""What a card's own lines play in. A plain number is in digits there and on the page's labels, and in words anywhere else (EN74)."""
 
 
 def speaks(line: Line, facts: Facts) -> bool:
@@ -21,13 +33,57 @@ def versions(catalogue: Catalogue, where: Slot | str, facts: Facts) -> tuple[Lin
     return tuple(line for line in held if line is not None)
 
 
-def fill(line: Line, facts: Facts, moved: Mapping[StoreId, int], built: tuple[CardId, ...]) -> str:
-    """The seam for item E9 (EN73): until then a line's blanks stand as written, but for an empty `{built}`. `moved` is what its
-    scene's gives and takes come to, and `built` what coming home names."""
-    empty = [] if built else [name for name, blank in line.blanks.items() if any(case.value == BUILT for case in blank.sum)]
-    if not empty:
-        return line.text
+UNKNOWN = "[?]"
+"""What a player sees where a run has no number for a blank: a mark, never a made-up number (EN73)."""
+
+
+def fill(work: Working, line: Line, moved: Mapping[StoreId, int] | None = None, built: tuple[CardId, ...] = ()) -> str:
+    """The line as somebody says it now. `moved` is what its scene's gives and takes come to, in engine units, and `built` what
+    coming home names."""
     text = line.text
-    for name in empty:
-        text = text.replace(f"{{{name}}}", "")
-    return " ".join(text.split())
+    for name, blank in line.blanks.items():
+        text = text.replace(f"{{{name}}}", _said(work, line, blank, moved or {}, built))
+    return " ".join(text.split()) if line.blanks else text
+
+
+def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...]) -> str:
+    try:
+        return worth(work, line, blank, moved, built)
+    except NoNumber:
+        return UNKNOWN
+
+
+def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...]) -> str:
+    """Raises NoNumber."""
+    which = first(blank.sum, work.facts.holds)
+    if which is None:
+        raise NoNumber(f"{line.id}: none of its cases holds")
+    if which == BUILT:
+        return " ".join(fill(work, told) for card in built for told in versions(work.catalogue, f"built:{card}", work.facts) if told.text)
+
+    def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
+        rest = work.numbers(facts)
+        return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
+    plain = digits if line.where is Slot.SCREEN or str(line.where).startswith(CARD) else words
+    return said(comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(_word, work.catalogue)), blank.style, plain)
+
+
+def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) -> Answer:
+    """In that scene's own lines what it really moved, and anywhere else what the scene says it moves."""
+    beat, item = work.catalogue.beats[BeatId(ref.parts[0])], StoreId(ref.parts[1])
+    if line.where in (beat.id, beat.says):
+        return Fraction(abs(moved.get(item, 0)), QUANTITY_SCALE)
+    found = [m for m in beat.moves if m.store == item and m.takes == (ref.kind == "takes")]
+    if not found or found[0].part or found[0].each is not None:
+        raise NoNumber(ref.text)
+    return found[0].amount
+
+
+def _word(catalogue: Catalogue, state: str, value: Value) -> str:
+    """What ui-words calls it, its own row before the one for every state."""
+    name = str(value).lower() if isinstance(value, bool) else str(value)
+    rows = {s.id: s for s in catalogue.screens if s.kind == "ui-words"}
+    for row in (f"value:{state}={name}", f"value:{state.rpartition('_')[0]}={name}", f"value:*={name}", f"skill:{name}"):
+        if row in rows:
+            return str(rows[row].fields["text"])
+    raise NoNumber(f"no word for {state}={name}")

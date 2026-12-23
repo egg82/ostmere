@@ -111,7 +111,7 @@ def test_352_what_was_finished_is_told_on_every_return_that_leaves_it_words(text
     lines = (OPENS, finished(text), line("hut.built", "built:hut"), line("mill.built", "built:mill", when=away(60)))
     book = catalogue((), lines, (card("hut"), card("shed"), card("mill")))
     done, *nothing = (look(owe(new(book), name, at=2 * 86_400), book, 5, World({name: 1})).home for name in ("hut", "shed", "mill"))
-    assert [x.text for x in done] == ["open", text]
+    assert [x.text for x in done] == ["open", text.replace("{what}", "hut.built")]
     for home_lines in (*nothing, look(new(book), book, 5).home):
         assert [x.text for x in home_lines] == ["open", *([] if unfinished is None else [unfinished])]
 
