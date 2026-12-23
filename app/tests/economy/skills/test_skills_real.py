@@ -8,7 +8,7 @@ from ashfall_app.design.evaluate import reads
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.ids import StateId
 from ashfall_app.economy.plan import plan_of
-from ashfall_app.economy.skills.pupils import LEFT, LESSONS, SHARPER, THE_PLAYER
+from ashfall_app.economy.skills.pupils import UNMARKED, sharper_of
 from ashfall_app.economy.skills.tops import lift_of, steps
 from ashfall_app.engine.core.ids import SkillId
 
@@ -46,11 +46,15 @@ def test_no_top_of_the_storys_waits_for_a_pick(made: Catalogue) -> None:
     assert picked <= {"iii-9/r_mine_top_late"}, "that one waits for two answers, and takes any"
 
 
-def test_the_tables_of_lessons_name_what_is_there(made: Catalogue) -> None:
-    doers = [made.cards[name].doer for name in LESSONS]
-    asking = {doer.crew.state for doer in doers if isinstance(doer, ByCrew) and isinstance(doer.crew, StateTarget)}
-    assert asking == LEFT.keys()
-    for state, who in LEFT.items():
+def test_each_lesson_that_asks_says_who_has_it_if_left(made: Catalogue) -> None:
+    """`me` is the player, `left` in the crew is who it is where the question was left."""
+    asking = [c for c in made.cards.values() if c.lesson and isinstance(c.doer, ByCrew) and isinstance(c.doer.crew, StateTarget)]
+    assert len(asking) == sum(c.left is not None for c in made.cards.values()) == len(made.left_with) == 8
+    for state, who in made.left_with.items():
         values = made.states[StateId(state)].values
-        assert who in values and "left" in values and THE_PLAYER & set(values)
-    assert all(name in made.effects for names in SHARPER.values() for name in names)
+        assert {who, "left", "me"} <= set(values)
+
+
+def test_the_one_rate_without_its_field_is_there_and_still_without_it(made: Catalogue) -> None:
+    assert all(made.effects[name].meant is None for name in UNMARKED)
+    assert {s: [e.id for e in rates] for s, rates in sharper_of(made).items()} == {SkillId("arcana"): list(UNMARKED)}

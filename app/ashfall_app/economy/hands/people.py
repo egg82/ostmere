@@ -73,7 +73,7 @@ class _Folk:
         return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self._state(named)
 
     def _state(self, named: Who) -> object:
-        return None if isinstance(named, PersonTarget | CrewTarget) else pupil(named.state, self.town.facts.value((Fact.STATE, named.state)))
+        return None if isinstance(named, PersonTarget | CrewTarget) else pupil(self.town.plan.catalogue, named.state, self.town.facts.value((Fact.STATE, named.state)))
 
     @cached_property
     def crew_of(self) -> Mapping[PersonId, CrewId]:

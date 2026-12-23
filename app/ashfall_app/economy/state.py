@@ -154,6 +154,8 @@ class Hurt:
     """The rate that names what they are kept off once they are up."""
     up: bool = False
     """They are out of bed, which waits for a visit."""
+    clears: tuple[StateId, ...] = ()
+    """The states that end as its days do."""
 
 
 class Ill(Enum):

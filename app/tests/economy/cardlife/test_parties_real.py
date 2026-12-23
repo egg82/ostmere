@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.cards import ByParty, Card, Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import StateTarget
+from ashfall_app.design.effects import Meant, On, StateTarget
 from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy.cards import send, state_of
@@ -80,3 +80,9 @@ def test_every_state_that_keeps_people_home_is_on_every_walk(made: Catalogue) ->
         named = {m.who.state for m in card.doer.leaves_out if m == Member(m.who, ALWAYS) and isinstance(m.who, StateTarget)}
         assert named >= {StateId(s) for s in STATES} and named & {"second_hurt", "second_off"}, card.id
         assert (first(card.doer.slots, facts.holds) or 0) >= card.doer.least, card.id
+
+
+def test_the_times_that_are_not_a_trips_own_say_which(made: Catalogue) -> None:
+    """Ruling 390: `in` on a `time` rate."""
+    meant = {e.id: e.meant for e in made.effects.values() if e.on is On.TIME and e.meant}
+    assert meant == {"iii-8/r_run_days": Meant.BETWEEN, "iv-2/r_trip_second": Meant.FLATS_AGAIN, "ii-6/r_bend_found": Meant.LATE}

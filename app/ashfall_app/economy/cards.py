@@ -13,6 +13,7 @@ from ..design.ids import PLAYER, PersonId, StateId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
 from .changes import held, shift
 from .fires import taken_along
@@ -215,8 +216,10 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
-    """A setting whose value isn't offered now falls to the first that is, and the card says so until the player changes it (EN39)."""
-    economy, sets = town.economy, list[Sets]()
+    """What the economy has to tell the story before anything else moves: what a healed hurt ends, and a setting whose value isn't
+    offered now, which falls to the first that is. The card says so until the player changes it (EN39)."""
+    economy, healed = mended(town.economy)
+    sets = list(healed)
     for card in town.plan.settable:
         state = state_of(economy, card.id)
         if finished(state, card) or not town.facts.holds(card.when):
