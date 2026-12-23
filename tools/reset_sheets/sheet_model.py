@@ -17,6 +17,11 @@ Record = dict[str, Any]
 Value = str | int | bool | list[str] | None
 ROOT = Path(__file__).resolve().parents[2] / "content/reset/sheets"
 FILES = ("states", "beats", "offers", "play", "lines", "people", "scene", "screen", "rates", "crews")
+OPENING = "i-0"
+OWN = ("opens", "thresholds", "needs", "carried")
+"""The files that only the opening has."""
+LENT = ("ui-words", "sums", "targets")
+"""The lists for every stretch that the opening brings lines of its own to."""
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 TALK = ("chatter", "nag", "journal", "screen")
 """The slots of the daily talk that a later stretch can close."""
@@ -118,7 +123,7 @@ def load(root: Path, upto: str | None = None) -> list[Sheet]:
     sheets: list[Sheet] = []
     for folder in sorted((p.parent for p in root.glob("*/stretch.json")), key=lambda p: story_order(p.name)):
         head = json.loads((folder / "stretch.json").read_text(encoding="utf-8"))
-        sheets.append(Sheet(folder.name, head, {k: _jsonl(folder, k) for k in FILES}))
+        sheets.append(Sheet(folder.name, head, {k: _jsonl(folder, k) for k in (*FILES, *OWN)}))
         if folder.name == upto:
             break
     if not sheets:
@@ -283,6 +288,7 @@ class Run:
 def shared(root: Path, stem: str) -> list[Record]:
     """Every record of a list that stands beside the stretches' folders, in one file or split into `<stem>-1.jsonl` and so on."""
     paths = sorted([*root.glob(f"{stem}.jsonl"), *root.glob(f"{stem}-*.jsonl")])
+    paths += [p for p in (root / OPENING / f"{stem}.jsonl",) if stem in LENT and p.exists()]
     if not paths:
         raise FileNotFoundError(f"no {stem}.jsonl in {root}")
     return [json.loads(line) for path in paths for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
