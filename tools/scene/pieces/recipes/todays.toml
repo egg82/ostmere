@@ -1,9 +1,4 @@
 # What today's scene code draws (pieces/today.py). todays.toml, a folder up, says which pieces these are.
-[camp_fire]
-laid = { today = "draw.parts.camp_fire 0" }
-lit = { today = "draw.parts.camp_fire 1" }
-flames = { today = "day_one.dayone_pieces.flames" }
-
 [camp_track]
 line = { today = "day_three.daythree_world.track walls" }
 
@@ -11,9 +6,12 @@ line = { today = "day_three.daythree_world.track walls" }
 furrows = { today = "day_three.daythree_world.field walls" }
 
 [clay_hearth]
-stage_1 = { today = "day_three.daythree_fire.hearth 1 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 1 @1 | day_three.daythree_fire.pot" }
-stage_2 = { today = "day_three.daythree_fire.hearth 2 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 2 @1 | day_three.daythree_fire.pot" }
-stage_3 = { today = "day_three.daythree_fire.hearth 3 @0 | draw.parts.camp_fire 1 | day_three.daythree_fire.hearth 3 @1 | day_three.daythree_fire.pot" }
+stage_1 = { today = "day_three.daythree_pieces.hearth 1" }
+stage_2 = { today = "day_three.daythree_pieces.hearth 2" }
+stage_3 = { today = "day_three.daythree_pieces.hearth 3" }
+flames_1 = { today = "day_three.daythree_pieces.flames_in 1" }
+flames_2 = { today = "day_three.daythree_pieces.flames_in 2" }
+flames_3 = { today = "day_three.daythree_pieces.flames_in 3" }
 
 [larder_flags]
 stage_1 = { today = "day_three.daythree_made.larder_floor 1" }
@@ -55,7 +53,7 @@ row = { today = "day_four.dayfour_world.ridge_shapes walls" }
 eyes = { today = "day_four.dayfour_world.eyes" }
 
 [worn_ground]
-paths = { today = "grounds.worn.paths town" }
+paths = { today = "grounds.worn.paths town | day_one.dayone_pieces.cleared" }
 
 [opened_ground]
 bare = { today = "day_one.dayone_pieces.cleared" }
@@ -74,6 +72,9 @@ flames = { today = "day_one.dayone_pieces.flames" }
 [opened_fireback]
 stones = { today = "day_one.dayone_pieces.fireback" }
 
+[opened_stool]
+stands = { today = "draw.parts.stool" }
+
 [opened_lean_to]
 built = { today = "day_one.dayone_pieces.lean_to" }
 
@@ -89,8 +90,31 @@ built = { today = "day_one.dayone_pieces.shelter" }
 [opened_woodstack]
 built = { today = "day_one.dayone_pieces.woodstack" }
 
+[opened_drying]
+bare = { today = "draw.parts.rack" }
+drying = { today = "draw.parts.wood_drying | draw.parts.rack" }
+
+[opened_birch]
+felled = { today = "draw.parts.birch 0 | draw.parts.birch 1" }
+
+[opened_snares]
+one = { today = "day_one.dayone.snare 0" }
+two = { today = "day_one.dayone.snare 0 | day_one.dayone.snare 1" }
+three = { today = "day_one.dayone.snare 0 | day_one.dayone.snare 1 | day_one.dayone.snare 2" }
+
 [opened_stones]
-few = { today = "day_one.dayone_pieces.stones" }
+one = { today = "draw.parts.stones_heap 0" }
+two = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1" }
+three = { today = "draw.parts.stones_heap 0 | draw.parts.stones_heap 1 | draw.parts.stones_heap 2" }
+
+[opened_damp]
+one = { today = "draw.parts.damp_heap 0" }
+two = { today = "draw.parts.damp_heap 0 | draw.parts.damp_heap 1" }
+three = { today = "draw.parts.damp_heap 0 | draw.parts.damp_heap 1 | draw.parts.damp_heap 2" }
+
+[opened_dry]
+one = { today = "draw.parts.dry_stack 0" }
+two = { today = "draw.parts.dry_stack 0 | draw.parts.dry_stack 1" }
 
 [scored_line]
 line = { today = "day_eight.dayeight_world.scored_line" }

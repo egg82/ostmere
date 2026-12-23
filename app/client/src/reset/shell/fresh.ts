@@ -4,6 +4,7 @@ import type { Actions } from "./actions";
 
 export class Opened {
   private readonly done = new Set<string>();
+  private readonly met = new Set<string>();
 
   constructor(private readonly actions: Actions) {}
 
@@ -15,6 +16,14 @@ export class Opened {
 
   /** The player has it in front of them. */
   open(id: string, isNew: boolean): void { this.openAll([[id, isNew]]); }
+
+  /** The town's picture is in front of them, drawing these: they are met. */
+  town(people: readonly string[]): void {
+    const ids = people.filter((p) => !this.met.has(p));
+    if (ids.length === 0) return;
+    for (const id of ids) this.met.add(id);
+    this.actions.look({ people_ids: ids }).catch(() => { for (const id of ids) this.met.delete(id); });
+  }
 
   /** Several at once, told in one request. */
   openAll(shown: readonly (readonly [id: string, isNew: boolean])[]): void {

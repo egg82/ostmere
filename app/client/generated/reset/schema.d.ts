@@ -832,6 +832,12 @@ export interface components {
              */
             other_ids: components["schemas"]["Id"][];
             /**
+             * People Ids
+             * @description Whom the town's picture draws while it is on screen: they have been met. Only those it does draw now are kept.
+             * @default []
+             */
+            people_ids: components["schemas"]["Id"][];
+            /**
              * Talk Ids
              * @description Lines of View.talk that have been on screen, and those of View.home once the player has gone on from them. Until then an
              *     answer's reply and the coming home come again with every view, a reload included.
@@ -1177,6 +1183,11 @@ export interface components {
              * @description The parts with ash in the air: the drawing `ash`, repeated from the picture's top left corner. Empty: none.
              */
             ash: components["schemas"]["Box"][];
+            /**
+             * Ash Amount
+             * @description How many times what falls in the opening. 0 where there is none.
+             */
+            ash_amount: number;
         };
         /**
          * Piece

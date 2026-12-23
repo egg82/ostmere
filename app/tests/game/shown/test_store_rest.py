@@ -9,7 +9,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effects import CardTarget, On, PersonTarget, ShownAs
 from ashfall_app.design.ids import PLAYER, EffectId
-from ashfall_app.economy.hands.people import in_town
 from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
@@ -59,8 +58,8 @@ def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[
 
 
 def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue) -> None:
-    here = set(in_town(desk(late_save(Ids.of(made)), made, Seam()).at.town))
-    known, away = min(here - {PLAYER}), min(set(made.people) - here - {PLAYER})
+    met = desk(late_save(Ids.of(made)), made, Seam()).met
+    known, away = min(met - {PLAYER}), min(set(made.people) - met)
     _, rows_of = named(made, PersonTarget(known))
     assert [name for source, name in rows_of if source == known] and "" not in dict(rows_of)
     assert away not in dict(named(made, PersonTarget(away))[1])

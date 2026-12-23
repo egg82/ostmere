@@ -148,7 +148,7 @@ LOOKS: list[Callable[[], Look]] = [
     lambda: Look(screens=frozenset({"book"})), lambda: Look(places=frozenset({PlaceId("post")})),
     lambda: Look(sheets=frozenset({"flats"})), lambda: Look(stores=frozenset({StoreId("wood")})),
     lambda: Look(questions=frozenset({OfferId("o_1")})), lambda: Look(read=frozenset({"day_0_1"})),
-    lambda: Look(cards={CARD: price(2)}),
+    lambda: Look(cards={CARD: price(2)}), lambda: Look(people=frozenset({PersonId("ann")})),
 ]
 
 

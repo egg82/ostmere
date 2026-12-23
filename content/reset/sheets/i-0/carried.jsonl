@@ -29,9 +29,15 @@
 {"keeps": "outlives", "id": "cook_roots", "to": "cook_pot", "until": "stage:cook_pot>=1"}
 {"keeps": "outlives", "id": "need_eating", "until": "stage:cook_pot>=1"}
 {"keeps": "card", "id": "build_fireback"}
+{"keeps": "card", "id": "make_stool"}
 {"keeps": "outlives", "id": "larder", "until": "larder_burned"}
 {"keeps": "outlives", "id": "smoke_rack", "until": "seen:B5"}
 {"keeps": "outlives", "id": "lean_to", "until": "seen:map_sheet"}
 {"keeps": "outlives", "id": "shelter", "until": "seen:B16"}
 {"keeps": "outlives", "id": "woodstack", "until": "!always"}
 {"keeps": "outlives", "id": "fireback", "until": "stage:clay_hearth>=1"}
+{"keeps": "outlives", "id": "stool", "until": "edward_is=town"}
+{"keeps": "card", "id": "lay_to_dry"}
+{"keeps": "outlives", "id": "drying_rail", "until": "seen:names_after"}
+{"keeps": "outlives", "id": "birch", "until": "seen:Z1"}
+{"keeps": "outlives", "id": "snares", "until": "seen:WA1"}

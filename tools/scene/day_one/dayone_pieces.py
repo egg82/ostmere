@@ -20,9 +20,12 @@ def cleared() -> Image.Image:
     return baked("cleared", parts.cleared(random.Random(7)))
 
 
+def ring() -> Image.Image:
+    return baked("ring", parts.at_fire(parts.campfire_split("camp_campfire_unlit")[0]))
+
+
 def camp_fire(lit: int) -> Image.Image:
-    ring, _ = parts.campfire_split("camp_campfire_unlit")
-    out = baked("ring", parts.at_fire(ring))
+    out = ring()
     out.alpha_composite(_wood(lit))
     return out
 

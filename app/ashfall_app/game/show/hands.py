@@ -8,10 +8,10 @@ from ...economy.bill.prices import on_list
 from ...economy.hands.bar import bar_of
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
-from ...economy.hands.mixes import retired_in, runs
+from ...economy.hands.mixes import retired, retired_in, runs, share_to
 from ...economy.hands.people import in_town
 from ...economy.shares import NONE
-from ...economy.state import CardShare, Day, Mix, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
@@ -24,9 +24,20 @@ ALL = 10_000
 
 
 def mixes(d: Desk) -> tuple[Mix, ...]:
-    """The player's own. A card the catalogue has lost is left out."""
-    return tuple(Mix(m.id, m.name, tuple(p for p in m.parts if not isinstance(p, CardShare) or p.card in d.catalogue.cards))
-                 for m in d.save.economy.mixes)
+    """The player's own. A card the catalogue has lost is left out, and a retired one stands as the card that has its share."""
+    return tuple(Mix(m.id, m.name, _parts(d, m)) for m in d.save.economy.mixes)
+
+
+def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
+    out: dict[CardId | MixId, CardShare | MixShare] = {}
+    for part in mix.parts:
+        if isinstance(part, MixShare):
+            out[part.mix] = part
+        elif part.card in d.catalogue.cards:
+            at = (share_to(d.at.town, part.card) if retired(d.at.town, part.card) else None) or part.card
+            had = out.get(at)
+            out[at] = CardShare(at, part.share_bp + (had.share_bp if had else 0))
+    return tuple(out.values())
 
 
 def greyed(d: Desk) -> dict[MixId, CardId]:
@@ -40,7 +51,7 @@ def days(d: Desk) -> tuple[DayView, ...]:
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = d.save.economy.days
-    people = [PLAYER, *(w for w in here if w in rows and w != PLAYER)]
+    people = [PLAYER, *(w for w in here if w in rows and w in d.met and w != PLAYER)]
     return tuple(_day(d, who, who in crews) for who in (*people, *(w for w in rows if w in crews and w not in here)))
 
 

@@ -16,6 +16,7 @@ from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR, card, rate
+from tests.game.shown.acquainted import knows
 from tests.story import small as story
 from tests.story.small import flag, sets
 
@@ -46,9 +47,10 @@ def book(*cards: Card, **more: Any) -> Catalogue:
 
 
 def start(made: Catalogue, **stores: int) -> Save:
+    """The player has met everybody."""
     save = new_save(made, 7, FIRST)
     held = {StoreId(s): put(units(n), 0) for s, n in sorted({"dry_wood": 3, **stores}.items())}
-    return story.with_states(replace(save, economy=replace(save.economy, stores=held)), lit=True)
+    return knows(story.with_states(replace(save, economy=replace(save.economy, stores=held)), lit=True), made.people)
 
 
 def with_mix(save: Save, name: str, **shares: int) -> Save:

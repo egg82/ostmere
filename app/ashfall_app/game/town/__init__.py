@@ -12,7 +12,7 @@ from ...economy.plan import NIGHTFALL
 from ...engine.core.ids import CardId
 from ..calendar import DAY, Calendar, next_dawn
 from ..drawn import Light, Picture
-from .ash import ash_over
+from .ash import ash_in
 from .company import Placed
 from .figures import Stand, burns_of, feet_of, grounds_of, layers_of, seated, standing, states_of, whereabouts
 from .files import files_of
@@ -102,7 +102,7 @@ def drawn(catalogue: Catalogue, facts: Facts, name: str, light: Light, now: Now 
     figures = tuple(files.figure(f) for f in sorted((*seats, *placed.figures()), key=lambda f: (f.y, f.x)) if inside(f.x, f.y))
     built = (first(catalogue.cards[card].spot, facts.holds) for card in now.built)
     return Picture(name, "" if page is None else _said(page.fields["name"], facts) or "", *size, light,
-                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), ash_over(record, facts, size))
+                   pieces, figures, focus(now, figures, [at[spot] for spot in built if spot in at and inside(*at[spot])]), *ash_in(record, facts, size, catalogue.states.values()))
 
 
 def picture(catalogue: Catalogue, facts: Facts, page: PlaceId, light: Light, now: Now = Now()) -> Picture | None:

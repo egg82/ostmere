@@ -46,13 +46,14 @@ def test_the_ash_in_the_air_is_clear_between_its_specks():
     assert 0 < sum(ash[1:]) < ash[0] / 100
 
 
-def test_the_wear_is_not_in_the_ground_and_laid_on_it_is_the_ground_as_it_was(monkeypatch: pytest.MonkeyPatch):
+@pytest.mark.parametrize("edge", [{}, {"scatter": 6}])
+def test_the_wear_is_not_in_the_ground_and_laid_on_it_is_the_ground_as_it_was(monkeypatch: pytest.MonkeyPatch, edge: dict[str, int]):
     tones = {"ash": (90, 90, 90, 255), "trodden": (60, 50, 40, 255), "water": (10, 20, 60, 255)}
 
     def plain(size: lay.Size, name: str, seed: int, box: object = None) -> Image.Image:
         return Image.new("RGBA", size, tones[name])
     monkeypatch.setattr(lay, "fill", plain)
-    shapes = [{"of": "trodden", "worn": True, "box": [10, 10, 80, 40]}, {"of": "water", "box": [60, 0, 90, 100]}]
+    shapes = [{"of": "trodden", "worn": True, "box": [10, 10, 80, 40], **edge}, {"of": "water", "box": [60, 0, 90, 100]}]
     recipe = {"floor": "ash", "shapes": shapes}
     fresh = lay.lay((100, 100), recipe)
     assert fresh.tobytes() == lay.lay((100, 100), {"floor": "ash", "shapes": [{"of": "ash", "box": [0, 0, 2, 2]}, shapes[1]]}).tobytes()
@@ -66,3 +67,16 @@ def test_the_wear_is_not_in_the_ground_and_laid_on_it_is_the_ground_as_it_was(mo
 def test_the_towns_ground_is_the_one_with_wear_to_come():
     assert {p for p, r in BOOK.items() if any(s.get("worn") for s in r.get("shapes", []))} == {"town"}
     assert [s["of"] for s in BOOK["town"]["shapes"] if not s.get("worn")] == ["damp", "damp", "water", "water"]
+    assert all(s["scatter"] for s in BOOK["town"]["shapes"] if s.get("worn"))
+
+
+def test_a_scattered_edge_goes_out_in_single_pixels_and_a_plain_one_does_not():
+    def on(rows: range, **edge: int) -> float:
+        """How much of these rows is in a shape whose top edge is about row 100."""
+        cut = lay.shape((400, 300), {"of": "ash", "box": [0, 100, 400, 300], **edge}, 1).crop((50, rows.start, 350, rows.stop))
+        assert not any(cut.histogram()[1:255])
+        return cut.histogram()[255] / (cut.width * cut.height)
+    out, rim, within = range(88, 94), range(97, 103), range(106, 112)
+    assert (on(out), on(within)) == (0, 1)
+    assert 0 < on(out, scatter=14) < 0.35 < on(rim, scatter=14) < 0.65 < on(within, scatter=14) < 1
+    assert (on(range(0, 70), scatter=14), on(range(130, 200), scatter=14)) == (0, 1)

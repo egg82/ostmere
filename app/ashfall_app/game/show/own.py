@@ -19,7 +19,7 @@ OWN_WORDS = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling
              "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
              "store_empty", "full", "retired", "retired_mix", "heading/stores", "heading/people", "more", "less",
              "mix_moved", "keep_mine", "use_saved", "mix_users", "heading/an_hour", "heading/which_mix",
-             "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "delete_mix_ruled", "delete_yes", "delete_no",
+             "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no",
              "heading/finished", "heading/still_waiting", "heading/lost",
              "heading/book", "new_pages", "new_page", "all_read", "first_new", "journal_empty", "people_empty", "happened_empty",
              "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",

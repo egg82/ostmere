@@ -2,7 +2,7 @@
 fills a view (ashfall_app/game/show): what may be shown is worked out here a second time, from the requirements."""
 import re
 from collections.abc import Iterable, Iterator, Mapping, Set
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import dataclass, fields, is_dataclass, replace
 from enum import Enum
 from typing import TypeGuard
 
@@ -13,13 +13,16 @@ from ashfall_app.design.cards import Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import EffectId, StateId
+from ashfall_app.design.ids import EffectId, PlaceId, StateId
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.state import CardShare
+from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.game.town import picture, town_light
+from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
 from ashfall_app.story.state import Said
@@ -69,11 +72,31 @@ def may(save: Save, catalogue: Catalogue) -> May:
     asks = {p for q in questions for p in catalogue.questions[OfferId(q)].who}
     lines = {line.id: line for each in catalogue.lines.values() for line in each}
     speakers = {lines[s.line].who for s in told if s.line in lines}
-    out = {p for s in save.economy.cards.values() for t in (s.trip, s.last_trip) if t for p in t.people}
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
-    town = {str(p) for p, cases in catalogue.people.items() if next((c.value for c in cases if facts.holds(c.when)), False)}
-    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | out | hurt | town),
+    met = _met(save, catalogue, told)
+    return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | asks | speakers | hurt | met),
                frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)), frozenset(s.line for s in told), frozenset(b.id for b in bill))
+
+
+def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
+    """Ruling 521: the people of each scene that has been read, whoever has said a line, and whom the town's picture draws or has been on
+    screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
+    story, waiting = save.story, (*save.story.unshown, *save.story.landed)
+    states, new = dict(story.states), {s.beat for s in waiting if s.first}
+    for scene in reversed(waiting):
+        states = {k: v for k, v in {**states, **scene.was}.items() if k not in scene.unset}
+    seen = {b: at for b, at in story.seen.items() if b not in new}
+    was = replace(save, story=replace(story, states=states, seen=seen))
+    facts = facts_of(was, catalogue, Seam())
+    at = now_of(catalogue, was.story, Loop(save.economy, catalogue, facts).now())
+    drawn = picture(catalogue, facts, PlaceId("town"), town_light(catalogue, facts, save.calendar, save.economy.time), at)
+    unread = {x.beat for x in waiting}
+    late = [s for e in save.page.last.ended if e.result.after in unread for s in e.result.lines]
+    held = {s.line for s in (*(s for x in waiting for s in x.lines), *late, *(save.page.last.talk if waiting else ()))}
+    lines = story.said - held | {s.line for s in told}
+    spoke = {x.who for each in catalogue.lines.values() for x in each if x.id in lines and x.text}
+    return {*(p for b in seen if b in catalogue.beats for p in catalogue.beats[b].who), *spoke, *save.page.looked.people,
+            *(f.person for f in (drawn.figures if drawn else ()))}
 
 
 def _told(save: Save, held: bool) -> list[Said]:

@@ -127,6 +127,7 @@
 .to-day > .twice-strip { grid-column: 1 / -1; height: 10px; }
 .to-day.waits > .twice-strip { opacity: .4; }
 .to-day.waits > .to-day-mix { color: var(--ink-hi); }
+.to-day.waits > .to-day-mix::first-letter { text-transform: uppercase; }
 
 @media (min-width: 48rem) {
   .mix-page { display: grid; grid-template: "head head" auto "day day" auto "body effect" minmax(0, 1fr) "said said" auto "dock dock" auto / minmax(0, 3fr) minmax(0, 2fr); max-width: 64rem; width: 100%; margin: 0 auto -1rem; font-size: var(--t-body); }

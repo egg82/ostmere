@@ -1643,7 +1643,8 @@
      "x1": 960,
      "y1": 832
     }
-   ]
+   ],
+   "ash_amount": 1
   },
   "people": [
    {
@@ -1832,7 +1833,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -1963,7 +1965,8 @@
        "x1": 960,
        "y1": 832
       }
-     ]
+     ],
+     "ash_amount": 1
     },
     "reached": null,
     "counts": [],
@@ -2565,6 +2568,10 @@
    {
     "word": "first_mix",
     "text": "Main"
+   },
+   {
+    "word": "mix_after",
+    "text": "then {mix}"
    },
    {
     "word": "delete_mix_ruled",

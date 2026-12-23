@@ -1,9 +1,11 @@
 """What the opening built is still drawn after it (ruling 527): a row of carried.jsonl names a scene record under `outlives`."""
 import json
+import tomllib
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import replace
 from functools import cache
+from pathlib import Path
 
 import pytest
 
@@ -15,7 +17,7 @@ from ashfall_app.design.ids import BeatId, PlaceId, StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance
-from ashfall_app.game.drawn import Light
+from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -26,6 +28,7 @@ from tests.design.design_sheets import compiled
 from tests.design.opening.opening_sheets import first_two, rows
 from tests.game.opening.test_handover import before, made, over
 
+ROOT = Path(__file__).resolve().parents[5]
 LARDER = {"keeps": "outlives", "id": "larder", "until": "stage:clay_hearth>=1"}
 """The scenario's own row, in place of the sheet's: its `until` is one that this test can start and stop."""
 
@@ -49,7 +52,7 @@ def drawn(save: Save, book: Catalogue, light: Light = Light.DAY) -> list[str]:
     return [p.piece for p in got.pieces]
 
 
-def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, states: Mapping[str, bool] | None = None) -> Save:
+def put_so(save: Save, *seen: str, stages: Mapping[str, int] | None = None, states: Mapping[str, bool | str] | None = None) -> Save:
     """The save with these scenes seen, stages finished and states set."""
     cards = {**save.economy.cards, **{CardId(c): CardState(stage=n) for c, n in (stages or {}).items()}}
     story = replace(save.story, seen={**save.story.seen, **{BeatId(b): Since(0, 1) for b in seen}},
@@ -77,6 +80,37 @@ def test_the_ground_is_worn_once_the_opening_has_ended_and_ever_after(light: Lig
     assert [("worn_ground" in drawn(save, compiled(), light)) for save in (was, now, later)] == [False, True, True]
 
 
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_fire_is_the_same_over_the_hand_over(light: Light) -> None:
+    was = put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1})
+    seen = [picture(compiled(), facts_of(save, compiled(), Seam()), PlaceId("town"), light) for save in (was, over(was))]
+    fires = [[p for p in got.pieces if p.piece == "opened_fire"] for got in seen if got is not None]
+    assert fires[0] and fires[0] == fires[1]
+
+
+@pytest.mark.parametrize("light", [Light.DARK, Light.DAY, Light.NIGHT])
+def test_the_bare_earth_round_the_fire_stays_over_the_hand_over_and_under_the_hearth(light: Light) -> None:
+    """The opening's own drawing of it ends; the worn ground's has the same earth in it, over the paths."""
+    recipes = tomllib.loads((ROOT / "tools/scene/pieces/recipes/todays.toml").read_text())
+    drawings = {piece: [layer.strip() for layer in recipes[piece][state]["today"].split("|")]
+                for piece, state in (("opened_ground", "bare"), ("worn_ground", "paths"))}
+    was = put_so(before("base"), stages={"clear_spot": 2})
+    now = over(was)
+    saves = (was, now, put_so(now, stages={"clay_hearth": 1}), put_so(now, stages={"clay_hearth": 3}))
+    grounds = [[piece for piece in drawn(save, compiled(), light) if piece in drawings] for save in saves]
+    assert grounds == [["opened_ground"], ["worn_ground"], ["worn_ground"], ["worn_ground"]]
+    assert {drawings[piece][-1] for (piece,) in grounds} == {"day_one.dayone_pieces.cleared"}
+
+
+@pytest.mark.parametrize("light", [Light.DAY, Light.NIGHT])
+def test_there_is_one_fire_and_the_hearth_has_it_once_it_is_begun(light: Light) -> None:
+    now = over(put_so(before("base"), stages={"ring_it": 1, "strike_fire": 1}))
+    seen = [picture(compiled(), facts_of(put_so(now, stages={"clay_hearth": n}), compiled(), Seam()), PlaceId("town"), light) for n in range(4)]
+    fires = [[(p.piece, p.state) for p in got.pieces if p.layer is Layer.FLAME] for got in seen if got is not None]
+    assert fires == [[("opened_fire", "flames")], *([("clay_hearth", f"flames_{n}")] for n in (1, 2, 3))]
+    assert "opened_fire" not in drawn(put_so(now, stages={"clay_hearth": 1}), compiled(), light)
+
+
 def test_a_scene_record_that_no_row_names_ends_with_the_opening() -> None:
     was = put_so(before("base"), stages={"ring_it": 1})
     fire = [r for r in with_larder().screens if r.kind == "scene" and r.id == "i-0/camp_fire"]
@@ -101,10 +135,12 @@ def test_the_until_of_a_scene_records_row_may_read_a_later_stretch() -> None:
 
 
 BUILT = {"larder": "build_larder", "smoke_rack": "build_smoke_rack", "lean_to": "build_lean_to", "shelter": "build_shelter",
-         "woodstack": "build_woodstack", "fireback": "build_fireback"}
+         "woodstack": "build_woodstack", "fireback": "build_fireback", "stool": "make_stool", "drying_rail": "lay_to_dry",
+         "snares": "set_snare"}
 """Each record that is carried, and the card that builds it."""
 PIECE = {"larder": "opened_larder", "smoke_rack": "opened_rack", "lean_to": "opened_lean_to", "shelter": "opened_shelter",
-         "woodstack": "opened_woodstack", "fireback": "opened_fireback"}
+         "woodstack": "opened_woodstack", "fireback": "opened_fireback", "stool": "opened_stool", "drying_rail": "opened_drying",
+         "snares": "opened_snares"}
 
 
 def ended(save: Save, name: str) -> Save | None:
@@ -115,12 +151,15 @@ def ended(save: Save, name: str) -> Save | None:
         case "lean_to": return put_so(save, "map_sheet")
         case "shelter": return put_so(save, "B16")
         case "fireback": return put_so(save, stages={"clay_hearth": 1})
+        case "stool": return put_so(save, states={"edward_is": "town"})
+        case "drying_rail": return put_so(save, "names_after")
+        case "snares": return put_so(save, "WA1")
         case _: return None
 
 
 def test_the_rows_are_those_of_the_ruling() -> None:
     drawn_after = {r["id"] for r in rows("carried") if r["keeps"] == "outlives"} & {r["id"] for r in rows("scene")}
-    assert drawn_after == {*BUILT, "worn_ground"}
+    assert drawn_after == {*BUILT, "worn_ground", "birch"}
 
 
 @pytest.mark.parametrize("name", BUILT)
@@ -135,6 +174,13 @@ def test_each_stands_before_and_after_the_hand_over_and_goes_at_its_until(name: 
 @pytest.mark.parametrize("name", BUILT)
 def test_what_was_never_built_isnt_drawn_after_it(name: str) -> None:
     assert PIECE[name] not in drawn(over(put_so(before("base"), stages={BUILT[name]: 0})), compiled())
+
+
+def test_the_felled_birch_lies_over_the_hand_over_until_its_until() -> None:
+    """It is no card's: the scene that the first cut tells is what the save keeps of it."""
+    was = put_so(before("base"), "t_stack")
+    now = over(was)
+    assert ["opened_birch" in drawn(save, compiled()) for save in (was, now, put_so(now, "Z1"))] == [True, True, False]
 
 
 def test_the_woodstack_never_goes() -> None:

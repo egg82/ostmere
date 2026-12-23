@@ -24,6 +24,11 @@ deer_lying = ["oval 30 4 outline | at 12 37", "_doe | sub 14 26 27 9 | at 12 30"
 elk_lying = ["oval 46 5 outline | at 14 58", "_elk | sub 16 34 38 16 | at 14 43", "_elk | sub 18 50 36 12 | size 34 4 | at 17 57", "_elk | sub 0 0 32 46 | at -2 8"]
 elk_grazing = ["_elk | clear 0 0 32 33 | clear 0 30 16 12", "_elk | sub 0 20 24 20 | lean -3 | at -4 40", "_elk | sub 16 32 10 14 | at 12 34", "_elk | sub 5 2 27 22 | lean -8 | at -10 22"]
 locked = ["_elk | flip", "_elk | at 49 1"]
+standing_12 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_standing | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
+standing_6 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_standing | each 20,10 48,18 76,10 104,18 132,10 160,18"]
+lying_12 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_lying | each 14,2 40,2 66,2 92,2 118,2 144,2 27,16 53,16 79,16 105,16 131,16 157,16"]
+lying_6 = ["oval 204 48 green | fade 0.8 | at 0 12", "deer_lying | each 20,10 48,18 76,10 104,18 132,10 160,18"]
+green = "oval 204 48 green | fade 0.8"
 
 [grey_cats]
 _cat = "1 | sub 8 17 12 18"
@@ -37,6 +42,7 @@ _grey = "1 | ramp stone"
 standing = "_grey"
 lantern_head = ["_grey | clear 0 0 16 7", "2 | sub 3 9 10 10 | swap blue+green stone | at 1 -2"]
 sitting = ["_grey | sub 0 0 16 15 | at 0 4", "_grey | sub 0 19 16 6 | size 16 4 | at 0 18"]
+rows = "standing | each 0,0 40,0 4,14 36,14 8,28 32,28"
 
 [brass_dog]
 _ribs = { rows = "swwwsswwwsswwwsswwwsswwws. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. kklmskklmskklmskklmskklms. .kklmskklmskklmskklmskklms .kklmskklmskklmskklmskksss ..kkssskklmskklmskksss.... ........kkssskksss........ ..........................", k = "ink", l = "brass3", m = "brass2", s = "brass1", w = "bone3" }

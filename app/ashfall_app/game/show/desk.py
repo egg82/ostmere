@@ -8,7 +8,7 @@ from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
-from ...design.ids import OPENING
+from ...design.ids import OPENING, PersonId, PlaceId
 from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
@@ -16,6 +16,7 @@ from ...design.scenes.moves import Held
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
+from ...economy.hands.mixes import retired
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
@@ -23,10 +24,17 @@ from ...engine.core.ids import LineKey, StoreId
 from ...story.lines import fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
+from ..drawn import Picture
 from ..known import FromEconomy, Seam
 from ..save import Save
+from ..town import picture, town_light
+from ..town.met import met
+from ..town.now import now_of
 from .before import before, unread
 from .own import own_words
+
+
+TOWN = PlaceId("town")
 
 
 class Words:
@@ -126,11 +134,22 @@ class Desk:
 
     def _shows(self, card: Card) -> bool:
         town = self.at.town
-        if unlisted(card):
+        if unlisted(card) or retired(town, card.id):
             return False
         if goes(card):
             return is_open(town, card)
         return not finished(state_of(town.economy, card.id), card) and not shut(town, card) and self.facts.holds(card.when)
+
+    @cached_property
+    def town_picture(self) -> Picture | None:
+        """The town as it was before any scene nobody has read, in the light of the story's clock, or the opening's first dark. The roster
+        isn't asked who is in it (ruling 521)."""
+        light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
+        return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, self.save.story, self.at))
+
+    @cached_property
+    def met(self) -> frozenset[PersonId]:
+        return met(self.real.story, self.real.page, self.save.story, self.catalogue, self.town_picture)
 
     @property
     def first_day(self) -> bool:

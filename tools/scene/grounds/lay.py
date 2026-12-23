@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from draw import kit, parts, rim, valley
 from draw.place import LIP, canvas
@@ -52,9 +52,18 @@ def _ragged(mask: Image.Image, rng: random.Random) -> Image.Image:
     return out
 
 
+def _scattered(mask: Image.Image, reach: int, seed: int) -> Image.Image:
+    """The mask with its edge gone out in single pixels, thinner the farther out, over about `reach` to each side."""
+    soft = mask.filter(ImageFilter.GaussianBlur(reach / 2))
+    grain = random.Random(seed).randbytes(mask.width * mask.height)
+    noise = kit.point(Image.frombytes("L", mask.size, grain), lambda v: min(v, 254))        # so the middle stays whole
+    return kit.point(ImageChops.subtract(soft, noise), lambda v: 255 if v else 0)
+
+
 def shape(size: Size, s: Shape, seed: int) -> Image.Image:
     """Where a shape is: `box`, an `oval` in a box, a `line` with its `wide`, or an area by its corners (`area`). Natural edges
-    are ragged; `built` ones are straight. Worked at the packs' 1x."""
+    are ragged; `built` ones are straight. Worked at the packs' 1x, and then `scatter`, how far an edge goes out in single
+    pixels, at the scene's own."""
     small = Image.new("L", (size[0] // 2, size[1] // 2))
     d = ImageDraw.Draw(small)
     if "box" in s:
@@ -69,7 +78,8 @@ def shape(size: Size, s: Shape, seed: int) -> Image.Image:
             d.ellipse((x - wide // 2, y - wide // 2, x + wide // 2, y + wide // 2), fill=255)
     else:
         d.polygon([(x // 2, y // 2) for x, y in s["area"]], fill=255)
-    return kit.resize(small if s.get("built") else _ragged(small, random.Random(seed)), size)
+    mask = kit.resize(small if s.get("built") else _ragged(small, random.Random(seed)), size)
+    return _scattered(mask, s["scatter"], seed) if "scatter" in s else mask
 
 
 def kinds(size: Size, recipe: Recipe) -> Image.Image:

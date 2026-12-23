@@ -92,6 +92,9 @@ _sticks = "1 | sub 14 12 24 24 | swap any wood"
 _ember = "_sticks | ramp char"
 laid = "_sticks | sub 0 6 24 12 | row 3 19"
 burnt = "laid | ramp char | speck flame 0.06 2"
+hot_ash = ["oval 70 16 soot | at -4 0", "oval 62 11 ash | fade 0.5 | at 0 3", "burnt | at 0 2", "rect 2 1 ember1 | each 5,13 16,14 29,13 44,14 58,11 63,6"]
+_flame = "burning_stick.flame_still | sub 9 0 7 8 | trim"
+alight = ["oval 70 16 soot | at -4 6", "oval 62 11 ember1 | fade 0.6 | at 0 9", "burnt | at 0 8", "_flame | each 1,4 9,2 17,5 25,0 33,3 41,1 49,4 56,3", "_flame | each 5,8 21,9 37,7 53,9"]
 
 [filter_bed]
 _trough = "1 | swap blue sacking"
@@ -99,12 +102,14 @@ bed = ["_trough", "rect 1 1 stone | each 5,3 9,4 14,3 18,4 21,3", "rect 1 1 ash 
 
 [burned_bones]
 ground = ["oval 70 22 soot | at -3 0", "oval 40 10 ink | at 8 6", "1 | at 0 3", "rect 1 1 ash | each 5,16 22,3 44,17 58,8 30,18"]
+scorched = ["oval 66 18 soot | fade 0.8", "oval 52 12 ink | at 7 3", "rect 1 1 ash | each 14,7 24,5 35,11 44,8 54,9"]
 
 [hair_wards]
 line = ["line 0 0 26 2 ink", "line 26 2 60 0 ink"]
 cord = ["line 0 0 10 2 ink", "line 10 2 22 0 ink", "line 22 0 30 3 ink", "line 0 1 10 3 bark", "line 10 3 22 1 bark", "line 22 1 30 4 bark"]
 tuft = ["line 0 0 5 6 ink", "line 3 0 5 6 bark", "line 6 0 5 6 ink", "line 9 1 5 6 bark", "rect 3 1 cord | at 4 6"]
 comb = ["rect 10 3 bone", "rect 1 4 bone | each 0,3 2,3 4,3 6,3 9,3", "rect 10 1 straw | at 0 2"]
+rope_hung = ["rect 2 22 bark | each 0,0 40,0", "line 1 2 20 8 cord", "line 20 8 41 2 cord", "line 1 3 20 9 wooddark", "line 20 9 41 3 wooddark", "line 8 6 8 16 cord", "line 9 6 9 16 wooddark", "rect 1 1 water | each 8,18 20,11 30,9"]
 
 [ore]
 _red = "1 | mul 0.95 0.72 0.72"
@@ -132,6 +137,24 @@ _tuft = "1 | sub 20 0 28 16 | trim"
 _water = ["warm_stream._far | row 2 32", "rect 64 10 water | at 0 7", "rect 64 1 mud | at 0 7", "rect 12 1 frost | fade 0.5 | each 8,12 40,14"]
 cress = ["_water", "_tuft | row 3 17 | at 3 -3", "_tuft | flip | row 3 17 | at 7 1"]
 sprouts = ["seed_cloth.cloth", "1 | sub 0 0 9 12 | trim | each 5,3 14,5"]
+_knees = "oval 3 3 mud | each 0,0 4,0"
+bare = ["_water", "oval 62 11 wooddark | at 1 0", "_knees | each 7,3 18,1 30,4 41,2 50,4 13,6 24,6 36,7 46,6"]
+_soil = ["oval 32 12 mud", "oval 28 9 wooddark | at 2 2"]
+small_green = ["_soil", "row | sub 0 0 14 8 | at 3 0", "row | sub 30 0 14 8 | at 16 1"]
+small_bare = ["_soil", "rect 1 1 mud | each 6,5 11,7 16,4 22,7 26,5"]
+small_white = "small_bare | dust frost 2 | speck frost 0.4"
+_cover = ["rect 20 7 hide2", "rect 20 1 hide3", "rect 1 7 hide3 | each 5,0 14,0"]
+small_green_covered = ["small_green", "_cover | at 6 2"]
+small_bare_covered = ["small_bare", "_cover | at 6 2"]
+small_white_covered = ["small_white", "_cover | at 6 2"]
+_cut = ["small_green", "rect 8 7 wooddark | at 22 3", "rect 1 2 green | each 23,6 26,7 28,5"]
+four = "_cut | each 0,0 36,0 0,16 36,16"
+_cut_covered = ["_cut", "_cover | at 6 2"]
+four_covered = "_cut_covered | each 0,0 36,0 0,16 36,16"
+_barley = ["_soil", "sown_beds.green | trim | size 26 14 | at 3 -5"]
+barley_four = "_barley | each 0,0 36,0 0,20 36,20"
+_barley_covered = ["_barley", "_cover | at 6 2"]
+barley_covered = "_barley_covered | each 0,0 36,0 0,20 36,20"
 
 [frost_things]
 _bucket = "2 | sub 0 0 18 17"
@@ -139,6 +162,7 @@ _lizard = { rows = "...hhhhhh... ..hkkyykkh.. .hykkkkkkyh. .hwwkkkkwwh. .hwikkkk
 bucket = ["_bucket", "_lizard | at 2 -5", "rect 1 1 frost | each 4,8 14,12 5,14 11,14"]
 jug = "3 | sub 0 0 16 13 | trim | ramp ice | rim frost 3"
 ring = ["ring 40 18 frost | speck ice2 0.3", "ring 36 15 frost | fade 0.5 | at 2 2"]
+shelf = ["flat_stone.stone | ramp stone | at 0 5", "_lizard | at 6 2", "ground_meat.meat | at 22 10"]
 
 [frosted_post]
 post = ["1 | trim", "rect 4 1 frost", "rect 1 1 frost | each 0,1 3,1 0,2 3,3 1,5"]
@@ -191,3 +215,6 @@ boy = ["full", "_plinth | at 18 18", "_boy | at 18 0"]
 boy_dry = ["dry", "_plinth | at 18 18", "_boy | at 18 0"]
 heron_halves = ["dry", "_plinth | at 18 18", "_heron | sub 0 13 19 13 | at 15 6", "_heron | sub 0 0 19 13 | turn | at 44 28"]
 heron_side = "_heron | turn"
+
+[wet_ground]
+warm_ring = ["ring 92 34 frost", "ring 90 32 frost | speck ice2 0.3 | at 1 1", "ring 86 29 frost | fade 0.6 | at 3 2", "patch | at 10 9"]
