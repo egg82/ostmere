@@ -57,17 +57,16 @@ def test_that_visit_is_day_one_and_the_tenth_day_and_the_weeks_go_by_it():
     assert paid == [10, 17]
 
 
-def test_the_next_season_goes_by_its_own_turn_and_the_next_still_waits_for_what_already_holds():
+def test_the_next_season_goes_by_its_own_turn():
     book_ = waiting(owed("a"))
-    lift = lifted(turned(begun(book_, hair=60), book_, "still"), book_, 3)
-    after = visit(lift, book_, FIRST + 2 * DAY + 60, True).save
-    clear = turned(after, book_, "clear", FIRST + 2 * DAY + 90)
+    after = visit(lifted(turned(begun(book_, hair=60), book_, "still"), book_, 3), book_, FIRST + 2 * DAY + 60, True).save
+    clear = turned(after, book_, "clear", FIRST + 4 * DAY + 60)
     assert has(clear) == 56
     paid = list[int]()
-    for dawn in range(3, 15):
+    for dawn in range(5, 16):
         before = has(clear)
         clear = advance(clear, book_, FIRST + dawn * DAY).save
-        paid += [dawn - 2 + 1] if has(clear) != before else []
+        paid += [dawn - 4 + 1] if has(clear) != before else []
         clear = visit(clear, book_, FIRST + dawn * DAY + 60, True).save
     assert paid == [10]
 

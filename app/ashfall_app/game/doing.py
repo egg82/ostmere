@@ -5,22 +5,25 @@ from dataclasses import replace
 from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
-from ..design.ids import PLAYER, CrewId, PersonId, StateId
+from ..design.ids import PLAYER, BillId, CrewId, PersonId, StateId
 from ..economy import orders
+from ..economy.bill.paying import lacking
+from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cards import is_open, state_of, taps
 from ..economy.hands.mixes import retired_in
 from ..economy.hands.people import crews_now, in_town
 from ..economy.stages import between, finished
 from ..economy.state import CardShare, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
-from ..economy.steps import Change, Chosen, Sent
+from ..economy.steps import BillPaid, Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import MixId
 from ..story import steps
 from . import answers
-from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
+from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
                       SetRules, SplitStore, Why)
 from .answers import Given
 from .calendar import since
+from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
@@ -39,8 +42,6 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _shown(save, catalogue, action, seam)
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
-        case SetOrder() | PayBill():
-            return Refusal(Why.NOT_BUILT)
         case _:
             asked = _change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
             return asked if isinstance(asked, Refusal) else _applied(save, catalogue, asked, seam)
@@ -48,10 +49,10 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
 
 def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Given:
     step = seam.apply(save.economy, catalogue, facts_of(save, catalogue, seam), (change,))
-    return Given(settled(replace(save, economy=step.economy), catalogue, seam), ())
+    return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SplitStore
+type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | PlacePerson | SplitStore | SetOrder | PayBill
 
 
 def _change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -75,6 +76,30 @@ def _change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: 
             return orders.Placed(person, crew) if person in crews[crew] else Refusal(Why.NOT_OFFERED)
         case SplitStore():
             return _split(save, catalogue, action, seam)
+        case SetOrder():
+            return _ordered(town, action)
+        case PayBill(line):
+            return _paid(town, line)
+
+
+def _ordered(town: Town, action: SetOrder) -> Change | Refusal:
+    if action.which is not OrderList.BILL:
+        return Refusal(Why.NOT_BUILT)
+    lines = {str(line.id): line for line in on_list(town)}
+    given = [str(name) for name in action.order]
+    if len(set(given)) < len(given):
+        return Refusal(Why.BAD_SHAPE)
+    if not given or lines.keys() != set(given):
+        return Refusal(Why.GONE)
+    return orders.BillOrdered(reordered(town, tuple(lines[name] for name in given)))
+
+
+def _paid(town: Town, name: BillId) -> Change | Refusal:
+    line = next((line for line in on_list(town) if line.id == name and by_hand(town, line)), None)
+    if line is None:
+        return Refusal(Why.GONE)
+    short = lacking(town, line, price(town, line))
+    return Refusal(Why.SHORT, short=tuple(short.items())) if short else BillPaid(name)
 
 
 def _shown(save: Save, catalogue: Catalogue, action: SceneShown, seam: Seam) -> Given | Refusal:

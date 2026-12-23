@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Not, Op, Value
 from ashfall_app.design.effects import CardTarget, Effect, Flow, On, Per, StoreTarget
 from ashfall_app.design.ids import BillId, EffectId, StateId
-from ashfall_app.design.records import Answer, Left, Question, StateKind
+from ashfall_app.design.records import Answer, Left, Question, Screen, StateKind
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.steps import town as town_now
@@ -54,7 +54,8 @@ def made(lines: tuple[BillLine, ...], effects: tuple[Effect, ...], cards: tuple[
     out = book(*cards, beats=(*turns, story.beat("lift_night", when=flag("lift")), story.beat("wake", when=flag("never"))),
                states=(season, story.state("lift"), story.state("never"), *flags, *ruled), questions=questions)
     names = {str(t.store) for e in effects for t in e.reaches if isinstance(t, StoreTarget)}
-    return replace(out, bill=lines, effects={**out.effects, **{e.id: e for e in effects}}, stores=out.stores | {StoreId(s) for s in names})
+    town = Screen("pages", "town", ALWAYS, {"name": "the town"})
+    return replace(out, bill=lines, screens=(*out.screens, town), effects={**out.effects, **{e.id: e for e in effects}}, stores=out.stores | {StoreId(s) for s in names})
 
 
 def begun(catalogue: Catalogue, season: str = "clear", states: Mapping[str, Value] | None = None, **stores: int) -> Save:

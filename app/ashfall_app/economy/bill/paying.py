@@ -1,6 +1,6 @@
 """The bill taken at its times (EN64). A line is paid whole or not at all, one that can't be paid is passed over for the next, and
 nobody owes. What a line sets goes back to `game`, for the story to put."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from ...design.cards import BillLine, Due, Sets
@@ -64,7 +64,7 @@ def pay(town: Town, line: BillLine) -> Billed:
     return Billed(replace(town.economy, unpaid=town.economy.unpaid - {line.id}), (line.sets,) if line.sets else ())
 
 
-def lacking(town: Town, line: BillLine, cost: Price) -> Mapping[StoreId, int]:
+def lacking(town: Town, line: BillLine, cost: Price) -> dict[StoreId, int]:
     """What there isn't enough of, and by how much. What an open build still wants comes before a line that is `after` it."""
     short: dict[StoreId, int] = {}
     for store, n in cost.stores.items():

@@ -122,6 +122,13 @@ def paid_on(calendar: Calendar, first: int) -> Dawn | None:
     return Dawn.WEEK if past else Dawn.TENTH_DAY
 
 
+def next_paid(calendar: Calendar, first: int) -> dict[Dawn, int]:
+    """When each of the bill's dawns next comes, as `paid_on` has it for somebody who looks in meanwhile."""
+    past = calendar.days - first - TENTH_DAY
+    ahead = {Dawn.TENTH_DAY: -past, Dawn.WEEK: WEEK - past} if past < 0 else {Dawn.WEEK: WEEK - past % WEEK}
+    return {what: next_dawn(calendar) + (days - 1) * DAY for what, days in ahead.items()}
+
+
 def resume(calendar: Calendar) -> Calendar:
     """The town starts again after the ending. A second time changes nothing."""
     return calendar if calendar.resumed is not None else replace(calendar, resumed=calendar.days)
