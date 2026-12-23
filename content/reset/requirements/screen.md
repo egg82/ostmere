@@ -163,6 +163,9 @@ Serves: `ii-3/screen.jsonl`, `share_bar`, `iii-4/screen.jsonl`, `claim_bar`, `iv
 **SC43.** A row whose store is full says so and says what is being wasted. A mix holding a retired card is greyed and names the card.
 Serves: `i-2/screen.jsonl`, `store_full` (GA8); S5. Carried by: `game/cards/wasted.ts`, `ui/hands/hands.ts`. Checked by: a look at both.
 
+**SC75.** Rules open from the mix bar. A rule is one line that says when it holds and which mix it sets, and the first in the list that holds is the one that runs, here or away. A rule can wait on two things: how much a store holds, with a second level where it lets go, or the season. Under them all is the mix for otherwise. Only stores on screen and seasons the player has lived through can be picked. The game never makes a rule, offers one or changes the order. A rule whose mix can't run is passed over and says so.
+Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules page. Checked by: a week away over a store that empties and fills, which changes mix at the two levels and nowhere else.
+
 ## The goal, the season and the stores
 
 **SC44.** One goal line is always on screen. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. Where it names a step that waits on a walk or a job, tapping it goes to that place or card.
