@@ -84,13 +84,12 @@ export function homeScreen(ctx: ScreenContext): Screen {
     button.addEventListener("click", () => { if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); });
     return { row, button, word, count, tab: null as Tab | null };
   });
-  const drafts = new Drafts(browserStore());
-  const tabCtx: TabContext = { ...ctx, toDay, drafts, recount };
+  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, talk.node, page, back.node, nav);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  const day = dayOver(ctx, node, drafts, () => { if (view) draw(view); });
+  const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string): void {
     if (view) day.open(owner, view);
