@@ -15,7 +15,7 @@ from .results import said
 from .state import Answered, Asked, Reply, Said, Since, Story
 
 DAY = 1
-"""The dawns between a question's card being seen and its being left (EN28)."""
+"""The dawns between a question's card being seen and the visit it can still be answered on, the last before it is left (EN28)."""
 
 
 @dataclass(frozen=True)
@@ -85,18 +85,17 @@ def passed_over(work: Working, just_back: bool) -> Settled:
     lines, asks = list[Said](), list[Effect | Move]()
     for question in work.catalogue.questions.values():
         on_screen = work.story.asked.get(question.id)
-        if on_screen is None or not _gone_past(work, question, on_screen, just_back):
+        if question.left is None or on_screen is None or on_screen.seen is None or just_back and not question.left.soon:
+            continue
+        if not (question.left.soon or on_screen.last_visit):
+            if work.now.dawn - on_screen.seen.dawn >= DAY:
+                asked = {**work.story.asked, question.id: replace(on_screen, last_visit=True)}
+                work.change(replace(work.story, asked=asked))
             continue
         done = _leave(work, question, on_screen)
         lines += done.lines
         asks += done.asks
     return Settled(tuple(lines), tuple(asks))
-
-
-def _gone_past(work: Working, question: Question, on_screen: Asked, just_back: bool) -> bool:
-    if question.left is None or on_screen.seen is None:
-        return False
-    return question.left.soon or not just_back and work.now.dawn - on_screen.seen.dawn >= DAY
 
 
 def _leave(work: Working, question: Question, on_screen: Asked) -> Settled:
@@ -159,40 +158,44 @@ def shown(work: Working) -> tuple[Shown, ...]:
 
 
 def choices(work: Working, question: Question) -> tuple[Choice, ...]:
-    """The answers on screen: those that can be picked, those greyed with their line, and the one that stands. Any other isn't there at
-    all (EN32). None if the question is neither asked nor changeable, or is held back."""
+    """The answers on screen, one to an id: those that can be picked, those greyed with their line, and the one that stands. Any other
+    isn't there at all (EN32), nor is a change to what already is so. None if the question is neither asked nor changeable, or is
+    held back."""
     if held_back(work.story, question.id):
         return ()
-    if question.id in work.story.asked:
-        answers = question.answers
-    else:
+    changing = question.id not in work.story.asked
+    if changing:
         answers = question.changes if can_change(work, question) else ()
+    else:
+        answers = question.answers
     standing = _standing(work, question, answers)
-    found = list[Choice]()
+    found = dict[AnswerId, Choice]()
     for each in answers:
-        stands, holds = each.id == standing, work.facts.holds(each.when)
-        can = holds and not (stands and question.id not in work.story.asked)
+        stands, holds = each is standing, work.facts.holds(each.when)
+        can = holds and not (changing and _is_so(work, question, each))
         grey = None if holds else next((case.value for case in each.greys if work.facts.holds(case.when)), None)
-        if holds or grey is not None or stands:
-            found.append(Choice(each, can, grey, _first(work, each.cost), stands))
-    return tuple(found)
+        if (can or grey is not None or stands) and (each.id not in found or can and not found[each.id].can):
+            found[each.id] = Choice(each, can, grey, _first(work, each.cost), stands)
+    return tuple(found.values())
 
 
-def _standing(work: Working, question: Question, answers: tuple[Answer, ...]) -> AnswerId | None:
+def _standing(work: Working, question: Question, answers: tuple[Answer, ...]) -> Answer | None:
     """The one whose settings are how things are: a scene can have changed them since. Of several, the last one given, then one that
     can't be picked again. None before the first answer."""
     if not work.settled(question):
         return None
     last = work.story.answered.get(question.id)
-    match = [a for a in answers if _is_so(work, question, a, last)]
+    match = [a for a in answers if _is_so(work, question, a)]
     match.sort(key=lambda a: (last is None or a.id != last.answer, work.facts.holds(a.when)))
-    return match[0].id if match else None
+    return match[0] if match else None
 
 
-def _is_so(work: Working, question: Question, each: Answer, last: Answered | None) -> bool:
-    """A flag it raised may have been read and dropped, so only the other settings count. With none, it is so if it was given."""
+def _is_so(work: Working, question: Question, each: Answer) -> bool:
+    """Every plain value it sets is so now. An amount added isn't compared, and with nothing to compare it is so if it was given. Asked
+    again, the question's own state is still the first answer, so it says nothing of now."""
     told: dict[Name, object] = {(Fact.STATE, StateId(name)): to.value for name, to in each.sets.items()
-                                if isinstance(to, SetTo) and name != question.id and to.value is not True}
+                                if isinstance(to, SetTo) and not (name == question.id and question.id in work.story.asked)}
     if not told:
+        last = work.story.answered.get(question.id)
         return last is not None and last.answer == each.id
     return all(work.facts.value(name) == value for name, value in told.items())

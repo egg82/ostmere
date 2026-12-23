@@ -12,7 +12,7 @@ from ashfall_app.game.page import Look
 from ashfall_app.game.visits import settled
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
-from tests.story.asking import costs, give, is_, left, on_screen, picks, question, reading, reply, see, state_of
+from tests.story.asking import costs, give, gone_past, is_, left, on_screen, picks, question, reading, reply, see, state_of
 from tests.story.small import World, beat, catalogue, flag, held, line, look, new, seen, sets, with_states
 
 Q = OfferId("q")
@@ -28,7 +28,7 @@ def test_en29_yes_no_and_left_are_kept_apart() -> None:
     save = see(look(new(book), book).save)
     save, _ = give(save, book, "a", "yes")
     save, _ = give(save, book, "b", "no")
-    save = look(save, book, 1).save
+    save = gone_past(save, book).save
     assert [save.story.answered[OfferId(q)].reply for q in "abc"] == [Reply.YES, Reply.NO, Reply.LEFT]
     assert [save.story.answered[OfferId(q)].answer for q in "abc"] == ["yes", "no", None]
 
@@ -86,7 +86,7 @@ def test_en33_an_answer_gives_things_and_one_left_pays_and_sets_too() -> None:
     assert isinstance(got, Given)
     assert ([x.line for x in got.lines], state_of(got.save, "way"), state_of(got.save, "heard")) == (["said"], "in", True)
     assert town.store(StoreId("meal")) == held(4)
-    later = look(got.save, book, 1, town)
+    later = gone_past(got.save, book, world=town)
     assert ([x.line for x in later.lines], state_of(later.save, "gone")) == (["passed"], "off")
     assert town.store(StoreId("wood")) == held(0), "it takes what is there (section 13, 14)"
 
@@ -124,10 +124,31 @@ def test_en30_what_stands_cannot_be_paid_for_again() -> None:
     assert picks(with_states(save, seed="eat"), book, "q") == ["sow"], "a scene has changed it since"
 
 
+def test_en30_versions_of_one_change_are_one_choice_the_first_that_holds() -> None:
+    first = (reply("open", does=sets(way="open")), reply("shut", does=sets(way="shut")))
+    changes = (reply("open", flag("built"), sets(way="open"), always("wood", 2)), reply("open", does=sets(way="open")),
+               reply("shut", flag("built"), sets(way="shut"), always("wood", 2)), reply("shut", does=sets(way="shut")))
+    book = catalogue(questions=(question("q", answers=first, changes=changes),))
+    save, _ = give(look(new(book), book).save, book, "q", "shut")
+    for built, wood in ((False, 0), (True, 2)):
+        now = with_states(save, built=built)
+        found = {c.answer.id: (c.can, sum(int(str(e.amount)) for e in c.cost)) for c in questions.choices(reading(now, book), book.questions[Q])}
+        assert picks(now, book, "q", lambda c: True) == ["open", "shut"] and found["open"] == (True, wood)
+        assert not found["shut"][0]
+
+
+def test_en30_another_change_that_comes_to_what_already_is_so_is_not_offered() -> None:
+    old, new_way = sets(way="old"), sets(way="new")
+    book = catalogue(questions=(question("q", answers=(reply("a", does=old), reply("b", does=old), reply("c", does=new_way)),
+                                         changes=(reply("a", does=old), reply("b", does=old), reply("c", does=new_way))),))
+    save, _ = give(look(new(book), book).save, book, "q", "a")
+    assert (picks(save, book, "q", lambda c: True), picks(save, book, "q")) == (["a", "c"], ["c"])
+
+
 def test_one_that_was_left_can_be_changed() -> None:
     changes = (reply("full", does=sets(guard="full")), reply("none", does=sets(guard="none")))
     book = catalogue(questions=(question("q", gone_past=left(does=sets(guard="none")), changes=changes),))
-    save = look(see(look(new(book), book).save), book, 1).save
+    save = gone_past(see(look(new(book), book).save), book).save
     assert (picks(save, book, "q"), picks(save, book, "q", lambda c: c.stands)) == (["full"], ["none"])
     changed, _ = give(save, book, "q", "full")
     now = changed.story.answered[Q]
@@ -156,4 +177,4 @@ def test_en28_opening_a_question_is_what_shows_its_card() -> None:
     book = catalogue(questions=(question("q", gone_past=left()),))
     save = look(new(book), book).save
     opened = looked_at(save, Look(questions=frozenset({Q})), frozenset())
-    assert (on_screen(look(save, book, 1).save), on_screen(look(opened, book, 1).save)) == (["q"], [])
+    assert (on_screen(gone_past(save, book).save), on_screen(gone_past(opened, book).save)) == (["q"], [])

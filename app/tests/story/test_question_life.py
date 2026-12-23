@@ -7,7 +7,7 @@ from ashfall_app.design.conditions import Not
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.game.visits import settled
 from ashfall_app.story.state import Reply
-from tests.story.asking import give, is_, is_open, left, on_screen, question, see, state_of
+from tests.story.asking import give, gone_past, is_, is_open, left, on_screen, question, see, state_of
 from tests.story.small import World, beat, both, catalogue, flag, look, new, seen, sets, state, with_states
 
 Q = OfferId("q")
@@ -33,11 +33,11 @@ def test_en27_it_goes_unanswered_as_its_when_stops_and_its_day_starts_again() ->
     back = look(with_states(gone, up=True), book, 1).save
     assert back.story.asked[Q].seen is None and back.story.answered == {}
     assert on_screen(look(see(back), book).save) == ["q"], "seen today for the first time since it came back"
-    assert look(see(back), book, 1).save.story.answered[Q].reply is Reply.LEFT
+    assert gone_past(see(back), book).save.story.answered[Q].reply is Reply.LEFT
 
 
 @pytest.mark.parametrize(("soon", "card_seen", "days", "is_left"), [
-    (False, True, 0, False), (False, True, 1, True), (False, True, 10, False), (False, False, 1, False),
+    (False, True, 0, False), (False, True, 1, False), (False, True, 10, False), (False, False, 1, False),
     (True, True, 0, True), (True, True, 1, True), (True, True, 10, True), (True, False, 1, False)])
 def test_en28_gone_past_again(soon: bool, card_seen: bool, days: int, is_left: bool) -> None:
     book = catalogue(questions=(question("q", gone_past=left(soon, sets(way="none"))),))
@@ -47,18 +47,26 @@ def test_en28_gone_past_again(soon: bool, card_seen: bool, days: int, is_left: b
     assert state_of(after, "way") == ("none" if is_left else None)
 
 
+@pytest.mark.parametrize(("days", "is_left"), [(0, True), (1, True), (10, False)])
+def test_en28_left_as_the_visit_after_the_last_it_can_be_answered_on_opens(days: int, is_left: bool) -> None:
+    book = catalogue(questions=(question("q", gone_past=left()),))
+    second = look(see(look(new(book), book).save), book, 1).save
+    assert second.story.asked[Q].last_visit
+    assert (on_screen(look(second, book, days).save) == []) == is_left
+
+
 def test_en28_the_day_counts_from_when_its_card_was_seen_not_from_when_it_was_asked() -> None:
     book = catalogue(questions=(question("q", gone_past=left()),))
     save = see(look(look(new(book), book).save, book, 2).save)
-    assert on_screen(look(save, book).save) == ["q"]
-    assert on_screen(look(save, book, 1).save) == []
+    assert on_screen(gone_past(look(save, book).save, book, 0).save) == []
+    assert not look(look(save, book).save, book).save.story.asked[Q].last_visit
 
 
-def test_en28_just_back_leaves_nothing_and_the_visit_after_does() -> None:
+def test_en28_just_back_is_not_the_last_visit_and_the_next_one_is() -> None:
     book = catalogue(questions=(question("q", gone_past=left()),))
     back = look(see(look(new(book), book).save), book, 10).save
-    assert on_screen(back) == ["q"]
-    assert on_screen(look(back, book, 1).save) == []
+    assert on_screen(back) == ["q"] and not back.story.asked[Q].last_visit
+    assert on_screen(gone_past(back, book).save) == []
 
 
 def test_en28_one_without_left_waits_for_ever() -> None:
@@ -76,7 +84,7 @@ def test_en31_asked_once_more_and_leaving_that_changes_nothing() -> None:
     second = look(with_states(save, twice=True), book, 1).save
     assert second.story.asked[Q].again
     before = second.story.answered[Q]
-    passed = look(see(second), book, 1).save
+    passed = gone_past(see(second), book).save
     assert (on_screen(passed), state_of(passed, "q"), state_of(passed, "way")) == ([], "yes", None)
     assert replace(passed.story.answered[Q], asked_again=False) == before
     assert on_screen(look(passed, book, 1).save) == [], "there is no third asking"

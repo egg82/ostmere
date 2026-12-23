@@ -25,6 +25,8 @@ class Asked:
     again: bool = False
     seen: Since | None = None
     """When its card was first on screen. The day before it can be left counts from then (EN28)."""
+    last_visit: bool = False
+    """A visit a day or more after that has begun, and it can still be answered. It is left as the next one opens."""
 
 
 class Reply(Enum):

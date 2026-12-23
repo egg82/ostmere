@@ -13,10 +13,11 @@ from ashfall_app.engine.core.ids import AnswerId, LineKey, OfferId, StoreId
 from ashfall_app.game.calendar import since
 from ashfall_app.game.known import Rest
 from ashfall_app.game.save import Save
+from ashfall_app.game.visits import LookedIn
 from ashfall_app.story import questions, steps
 from ashfall_app.story.reading import Working
 from ashfall_app.story.steps import Told
-from tests.story.small import ONE_ID, World, sets
+from tests.story.small import ONE_ID, World, look, sets
 
 
 def costs(store: str, amount: int, name: str = "") -> tuple[Effect, ...]:
@@ -61,6 +62,11 @@ def state_of(save: Save, name: str) -> Value:
 def see(save: Save) -> Save:
     """The page has shown every question it has."""
     return replace(save, story=steps.cards_seen(save.story, save.story.asked, since(save.calendar)))
+
+
+def gone_past(save: Save, book: Catalogue, days: int = 1, world: World | None = None) -> LookedIn:
+    """The last visit it can be answered on, a day after its card was seen, and the one that leaves it, after `days`."""
+    return look(look(save, book, 1, world).save, book, days, world)
 
 
 def reading(save: Save, book: Catalogue, world: World | None = None) -> Working:

@@ -11,7 +11,7 @@ from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.story import questions
 from ashfall_app.story.state import Reply
 from tests.design.design_sheets import SHEETS
-from tests.story.asking import give, is_open, on_screen, reading, see
+from tests.story.asking import give, gone_past, is_open, on_screen, reading, see
 from tests.story.small import look, new
 
 
@@ -49,7 +49,7 @@ def test_en28_en29_en31_every_question_is_left_as_its_sheet_says(made: Catalogue
     for q in made.questions.values():
         book = alone(made, replace(free(q), again=None))
         save = see(look(new(book), book).save)
-        same_day, next_day = look(save, book).save, look(save, book, 1).save
+        same_day, next_day = look(save, book).save, gone_past(save, book).save
         soon = q.left is not None and q.left.soon
         assert (on_screen(same_day) == [], on_screen(next_day) == []) == (soon, q.left is not None), q.id
         if q.left is not None:

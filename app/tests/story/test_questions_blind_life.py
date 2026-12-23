@@ -4,8 +4,8 @@ import pytest
 from ashfall_app.design.conditions import Atom, Condition, Fact, Not
 from ashfall_app.story.state import Reply
 
-from .blind import ASK, OTHER, World, ask, book_of, left, on_screen, opened, put, reply_of, state_of, visits
-from .small import flag, line, new, state
+from tests.story.blind import ASK, OTHER, World, ask, book_of, left, on_screen, opened, put, reply_of, state_of, visits
+from tests.story.small import both, flag, line, new, state
 
 
 def is_open(question: str) -> Condition:
@@ -24,8 +24,8 @@ def test_en27_another_opening_never_takes_it_off(through_a_state: bool) -> None:
 
 
 def test_en27_the_other_one_open_first_keeps_it_from_being_asked() -> None:
-    book = book_of(ask(when=Not(is_open(OTHER))), ask(OTHER))
-    assert on_screen(visits(book, 0)) == {OTHER}
+    book = book_of(ask(when=both(flag("on"), Not(is_open(OTHER)))), ask(OTHER))
+    assert on_screen(visits(book, 1, save=put(visits(book, 0), book, on=True))) == {OTHER}
 
 
 def test_en27_when_its_when_stops_it_is_unanswered_and_its_day_starts_again() -> None:

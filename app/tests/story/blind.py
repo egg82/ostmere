@@ -21,8 +21,8 @@ from ashfall_app.story import questions, steps
 from ashfall_app.story.reading import Working
 from ashfall_app.story.state import Reply
 
-from . import small
-from .small import ONE_ID, catalogue, held, new, sets, state
+from tests.story import small
+from tests.story.small import ONE_ID, catalogue, held, new, sets, state
 
 ASK, OTHER = OfferId("o_ask"), OfferId("o_other")
 FREE: Cases[tuple[Effect, ...]] = (Case(ALWAYS, ()),)
