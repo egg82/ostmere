@@ -31,5 +31,5 @@ def facts_of(catalogue: Catalogue, facts: Mapping[Name, Value]) -> KeptFacts:
 
 
 def holding(time: int = 0, **stores: int) -> Economy:
-    return Economy(time, {StoreId(s): put(StoreId(s), units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
+    return Economy(time, {StoreId(s): put(units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
                    (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {})

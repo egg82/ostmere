@@ -70,7 +70,7 @@ def went(loop: Loop, hours: Number) -> Loop:
 
 
 def there(economy: Economy, store: str) -> Fraction:
-    return Fraction(economy.stores[StoreId(store)].segment.start_value, QUANTITY_SCALE)
+    return Fraction(economy.stores[StoreId(store)].start_value, QUANTITY_SCALE)
 
 
 def counted(loop: Loop, name: str) -> Value:

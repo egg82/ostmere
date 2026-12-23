@@ -22,7 +22,7 @@ may import, so no clock, disk or unseeded chance gets in.
 
 ## What becomes of `engine`
 
-- Used as is: units, segments, ids, `StoreState`, `Pause`, `Mix`, threshold conditions and latches.
+- Used as is: units, segments, ids and `Pause`.
 - The method is kept and the code is not: event order, the firing cap, rebuild, the modifier stack, the forecast.
 - The rest goes when the old game is removed (item Z4).
 

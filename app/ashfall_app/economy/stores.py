@@ -11,7 +11,6 @@ from ..design.evaluate import first
 from ..design.ids import PLAYER, ConsumerId, EffectId
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
-from ..engine.core.state import StoreState
 from ..engine.core.units import QUANTITY_SCALE
 from .plan import HOURS, Plan, largest, signed
 from .shares import NONE, WHOLE, Held, Source, Use
@@ -180,12 +179,12 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
 
 
 def amount_in(economy: Economy, store: StoreId) -> int:
-    return economy.stores[store].segment.start_value if store in economy.stores else 0
+    return economy.stores[store].start_value if store in economy.stores else 0
 
 
-def put(store: StoreId, amount: int, time: int) -> StoreState:
+def put(amount: int, time: int) -> Segment:
     """The save keeps how much there is. How fast it changes is worked out, never saved."""
-    return StoreState(store, Segment(time, amount, 0))
+    return Segment(time, amount, 0)
 
 
 def is_short(economy: Economy, store: StoreId) -> bool:

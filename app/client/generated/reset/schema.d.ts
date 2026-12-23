@@ -304,6 +304,11 @@ export interface components {
             running: components["schemas"]["Id"] | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
+            /**
+             * Passed
+             * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
+             */
+            passed: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
         };
@@ -319,7 +324,7 @@ export interface components {
         };
         /**
          * DeleteMix
-         * @description Every rule that runs the mix is removed by the server in the same action.
+         * @description The server removes every rule that runs the mix, and takes it out of every mix that holds it, in the same action.
          */
         DeleteMix: {
             /**
@@ -613,6 +618,17 @@ export interface components {
             /** Things */
             things: components["schemas"]["Thing"][];
         };
+        /**
+         * Otherwise
+         * @description Always holds.
+         */
+        Otherwise: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "otherwise";
+        };
         Part: components["schemas"]["CardPart"] | components["schemas"]["MixPart"];
         /**
          * Party
@@ -899,12 +915,10 @@ export interface components {
         };
         /**
          * Rule
-         * @description While `when` holds and no `unless` does, `mix` runs. The first rule that is on wins.
+         * @description While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins.
          */
         Rule: {
-            when: components["schemas"]["Test"];
-            /** Unless */
-            unless: components["schemas"]["Test"][];
+            when: components["schemas"]["When"];
             mix: components["schemas"]["Id"];
         };
         /** RunMix */
@@ -989,6 +1003,15 @@ export interface components {
              * @description At most. Null: nothing is counting, and the card says so.
              */
             days_left: number | null;
+        };
+        /** SeasonIs */
+        SeasonIs: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "season";
+            season_id: components["schemas"]["Id"];
         };
         /** @description A length of time, in seconds. */
         Seconds: number;
@@ -1179,6 +1202,22 @@ export interface components {
             empties_at: components["schemas"]["At"] | null;
         };
         /**
+         * StoreLevel
+         * @description Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`.
+         */
+        StoreLevel: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "store";
+            store: components["schemas"]["Id"];
+            /** Over */
+            over: boolean;
+            level_units: components["schemas"]["Units"];
+            until_units: components["schemas"]["Units"];
+        };
+        /**
          * TapOn
          * @description What a line waits for: marked in the picture at x, y (pixels), with a button that has its name.
          */
@@ -1190,26 +1229,6 @@ export interface components {
             y: number;
         };
         /**
-         * Test
-         * @description The player's own condition. It starts at `on_level` and stops at `off_level`.
-         */
-        Test: {
-            watched: components["schemas"]["Watched"];
-            id: components["schemas"]["Id"];
-            turn: components["schemas"]["Turn"];
-            /**
-             * On Level
-             * @description Engine units for a store, a level for a skill, times done for a card; basis points of the cap where `on_of_cap` or `off_of_cap` says so.
-             */
-            on_level: number;
-            /** Off Level */
-            off_level: number;
-            /** On Of Cap */
-            on_of_cap: boolean;
-            /** Off Of Cap */
-            off_of_cap: boolean;
-        };
-        /**
          * Thing
          * @description Something on screen by its id and its name.
          */
@@ -1217,11 +1236,6 @@ export interface components {
             id: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
         };
-        /**
-         * Turn
-         * @enum {string}
-         */
-        Turn: "at_least" | "at_most";
         /** @description An amount of a store in engine units: 3600000 to one item. */
         Units: number;
         /**
@@ -1319,11 +1333,7 @@ export interface components {
             name: components["schemas"]["Words"];
             wasted: components["schemas"]["Rate"];
         };
-        /**
-         * Watched
-         * @enum {string}
-         */
-        Watched: "store" | "skill" | "card";
+        When: components["schemas"]["StoreLevel"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
         /**
          * Why
          * @enum {string}

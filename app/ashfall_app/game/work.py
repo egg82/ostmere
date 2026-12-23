@@ -84,6 +84,8 @@ class DayView:
     running: MixId | None
     """What runs now: a rule's mix over it, or the same."""
     rules: tuple[MixRule, ...]
+    passed: tuple[int, ...]
+    """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
 
