@@ -42,6 +42,7 @@ export function workPage(ctx: TabContext): Tab {
   let rows = new Map<string, CardRow>();
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
+  let under = false;
 
   /** A card that is news this visit, or whose job has just ended, stays with the news until the player leaves the page. */
   const groupOf = (c: Card, view: View): Group =>
@@ -50,7 +51,7 @@ export function workPage(ctx: TabContext): Tab {
   function draw(sent: View): void {
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
-    looked.take(view.cards);
+    looked.take(view.cards, opening);
     said.draw(opening ? view : null);
     const cards = view.cards.filter((c) => opening || c.group !== null);
     const steady = keepStill(node, rows);
@@ -70,6 +71,9 @@ export function workPage(ctx: TabContext): Tab {
     empty.textContent = groups.every((g) => g.box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     day.draw(view);
+    const first = opening && view.mixes.length === 0;   // an empty day is no news: the way to a first mix waits under the work
+    if (first !== under) node.insertBefore(day.node, first ? empty : queue.node);
+    under = first;
     queue.draw(view);
     if (opening && view.queued.every((q) => q.kind === "run" && rows.has(q.card))) queue.node.hidden = true;   // their cards say it
     drawStanding(ctx, view, standing, places);

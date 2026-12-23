@@ -5,8 +5,9 @@ import { Doing } from "./doing";
 import { type Card, runOf } from "./facts";
 import { runOnce } from "./run";
 
-/** `button` stands beside the card's head and `said` under it. `open`: the card is open, and has its own. */
-export function startWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Card, view: View, open: boolean): void } {
+/** `button` stands beside the card's head and `said` under it. `open`: the card is open, and has its own.
+ *  `started` is told of a tap on it. */
+export function startWay(ctx: ScreenContext, started: (card: string) => void): { button: HTMLElement; said: HTMLElement; draw(card: Card, view: View, open: boolean): void } {
   const button = el("button", "main-button card-go");
   button.type = "button";
   button.hidden = true;
@@ -22,6 +23,7 @@ export function startWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
   button.addEventListener("click", () => {
     if (!shown) return;
     tapFeedback();
+    started(shown.card.card);
     void doing.ask(runOnce(shown.view, shown.card) ?? { kind: "send", card: shown.card.card, person_ids: [] });
   });
   return {
