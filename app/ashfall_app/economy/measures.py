@@ -9,6 +9,7 @@ from ..design.ids import StateId
 from ..design.records import Question
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .plan import Plan
 from .shares import NONE, Table
 from .stores import DRY_WOOD, MEALS, POT_STANDS, Town, amount_in, is_out, tonight
 
@@ -21,6 +22,10 @@ FULL = "full:"
 """A tally by store: when it last became full. Absent while it isn't."""
 UNLIT = "unlit:"
 """A tally by state: the dusk that last found too little oil for the lamps it stands for. Absent when that dusk found enough."""
+ORE = StoreId("ore")
+DUG = "dug"
+"""A tally: the dusk of the last day that somebody was at the ore."""
+PEN_UNFED = StateId("pen_unfed")
 OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
 
 
@@ -133,6 +138,14 @@ DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "ta
 """Counts of the dawns that their condition holds at, which economy/night.py adds to. A tally of the state's own name."""
 
 
+PENNED: Condition = Atom(Fact.DONE, "cage_gate")
+
+
+def digging(plan: Plan, table: Table) -> bool:
+    """Somebody is at the ore, whether or not there is room for what comes up."""
+    return any(hands and (work := plan.catalogue.cards[card].standing) and ORE in dict(work.makes) for card, hands in table.hands.items())
+
+
 ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "no_meal": Row(_no_meal), "wood_out": _out("dry_wood"), "charwood_out": _out("charwood"), "no_fat": _out("fat"),
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
@@ -144,6 +157,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
     "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
+    PEN_UNFED: Row(lambda seen: PEN_UNFED in seen.town.economy.tallies),
     OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS}

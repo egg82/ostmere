@@ -17,7 +17,7 @@ from .cardlife.away import let_go
 from .cards import finish, paces, started, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import FULL, WEEK, Seen, counts, turns
+from .measures import DUG, FULL, WEEK, Seen, counts, digging, turns
 from .night import LIT, darkened, went_dark
 from .hands.claims import left_of, on_owed, pace
 from .hands.mixes import latched, marks, order_now
@@ -224,7 +224,8 @@ def after(at: Instant, to: int) -> Economy:
         done = min(left, moved(hands / RATE_SCALE, economy.time, to))
         cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
     claims = tuple(c for n, claim in enumerate(economy.claims) if (c := _worked(at, n, claim, to)))
-    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims)
+    tallies = {**economy.tallies, DUG: economy.dusk} if to > economy.time and digging(at.town.plan, at.table) else economy.tallies
+    return replace(economy, time=to, stores={s: stores[s] for s in sorted(stores)}, cards=cards, claims=claims, tallies=tallies)
 
 
 def _worked(at: Instant, place: int, claim: Claim, to: int) -> Claim | None:

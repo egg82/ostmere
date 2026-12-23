@@ -9,7 +9,7 @@ from ..design.effects import On, Per
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
-from .measures import DAYS, OIL_LOW, OIL_OUT, UNLIT
+from .measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from .plan import NIGHTFALL, town_stores
 from .shares import NONE
 from .state import Economy
@@ -109,6 +109,9 @@ def _days_counted(town: Town) -> dict[str, int]:
     for name, when in DAYS.items():
         if name in town.plan.catalogue.states and town.facts.holds(when):
             tallies[name] = tallies.get(name, 0) + 1
+    tallies.pop(PEN_UNFED, None)
+    if town.facts.holds(PENNED) and tallies.get(DUG) != town.economy.dusk:
+        tallies[PEN_UNFED] = town.economy.time
     return tallies
 
 

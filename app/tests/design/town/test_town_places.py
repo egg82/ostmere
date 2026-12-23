@@ -19,7 +19,6 @@ KNOWN: dict[Fault, tuple[tuple[str, ...], str]] = {
     ("full", "richard", "hearth_right"): (("i",), SEATS),
     ("full", "hugh", "woodstack"): (("iii",), SEATS),
     ("full", "humphrey", "post_store"): (("iii",), SEATS),
-    ("full", "davy", "post_store"): (("iii",), SEATS),
     ("full", "lettice", "post_store"): (("iii", "iv", "v", "after the acts"), SEATS),
     ("full", "helen", "stream"): (("iv", "v"), SEATS),
 }

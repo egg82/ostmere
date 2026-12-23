@@ -405,6 +405,7 @@
 {"field": "of", "phrase": "laid_up", "kind": "state", "ids": ["laid_up"]}
 {"field": "of", "phrase": "lamp_nights", "kind": "store", "ids": ["lamp_nights"]}
 {"field": "of", "phrase": "lamp_tended", "kind": "state", "ids": ["lamp_tended"]}
+{"field": "of", "phrase": "deer", "on": ["shown"], "kind": "card", "ids": ["i-5/hunt_deer"]}
 {"field": "of", "phrase": "lamps", "kind": "store", "ids": ["lamps"]}
 {"field": "of", "phrase": "lawrence_hand", "kind": "state", "ids": ["lawrence_hand"]}
 {"field": "of", "phrase": "lead", "kind": "store", "ids": ["lead"]}
@@ -735,6 +736,7 @@
 {"field": "scope", "phrase": "draught", "kind": "card", "ids": ["iii-3/draught"]}
 {"field": "scope", "phrase": "drift", "kind": "when", "ids": ["season=drift"]}
 {"field": "scope", "phrase": "dry_rooms", "kind": "none", "ids": []}
+{"field": "scope", "phrase": "drying_wall", "kind": "card", "ids": ["i-1/drying_wall"]}
 {"field": "scope", "phrase": "drying wall", "kind": "place", "ids": ["game:drying_wall"]}
 {"field": "scope", "phrase": "each Clear, once lit", "kind": "when", "ids": ["way_in_now=open"]}
 {"field": "scope", "phrase": "each standing guard", "kind": "state", "ids": ["guard_food", "guard_wood"]}

@@ -29,7 +29,7 @@ CARRIED = {
             "spot spot[].when spot[].spot",
     "lines": "id in seq who when text sets.* silent tap tap.name tap.spot struck fills.*",
     "rates": "id when amount takes_over cart_days sized_hh upto days as_they_leave acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
-             "acts.in acts.every acts.person from pool after.rate after.days goes_out_with",
+             "acts.in acts.every acts.person from pool after.rate after.days goes_out_with shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "

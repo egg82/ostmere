@@ -5,8 +5,8 @@ from fractions import Fraction
 
 from ..engine.core.ids import CardId, StoreId
 from .conditions import ALWAYS, Condition, Join
-from .effects import After, Bound, CardTarget, Do, Effect, Holder, Measured, On, Per, PersonTarget, SkillTarget, StoreTarget
-from .ids import EffectId
+from .effects import After, Bound, CardTarget, Cause, Do, Effect, Holder, Measured, On, Per, PersonTarget, ShownAs, SkillTarget, StoreTarget
+from .ids import EffectId, PersonId
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
@@ -25,7 +25,7 @@ class EffectCompiler:
         after: Record | None = record.get("after")
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
         return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
-                       out_of=self._out_of(record), pool=pool, goes_out_with=beside,
+                       out_of=self._out_of(record), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
                        after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
 
     def _out_of(self, record: Record) -> StoreId | None:
@@ -139,6 +139,21 @@ def reaches_store(effect: Effect, store: str) -> bool:
 def cards(effect: Effect) -> tuple[CardId, ...]:
     """Every card an effect names, in any of its three places."""
     return tuple(t.card for t in (*effect.reaches, *effect.within, *effect.each) if isinstance(t, CardTarget))
+
+
+def _shown_as(named: Record | None) -> ShownAs | None:
+    """That the name is there, and on the rates that have a row, is the sheets' own check (tools/reset_sheets/sheet_sources.py)."""
+    if named is None:
+        return None
+    match dict(named):
+        case {"card": str(card), **more} if not more:
+            return CardTarget(CardId(card))
+        case {"person": str(person), **more} if not more:
+            return PersonTarget(PersonId(person))
+        case {"word": str(word), **more} if not more:
+            return Cause(word)
+        case _:
+            raise ValueError(f"can't be shown as {named}")
 
 
 def _maybe(value: object) -> Fraction | None:
