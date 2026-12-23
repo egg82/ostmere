@@ -67,7 +67,7 @@ def test_with_the_players_hands_on_it_it_has_an_end_time_and_says_nothing():
     (made(), replace(UNDER_WAY, ends=9_000), None),
     (made(), UNDER_WAY, {CardId("late"): CardState(work=Segment(0, 0, 0), whole_day=True)}),
     (made(claimed=100), UNDER_WAY, None),
-    (made("ann"), UNDER_WAY, None),
+    (made("zed"), UNDER_WAY, None),
 ], ids=["not_under_way", "waits_for_a_visit", "runs_by_the_clock", "the_day_is_on_another", "claims_take_the_day", "not_the_players"])
 def test_one_that_waits_for_something_else_or_is_not_the_players_to_work_doesnt(catalogue: Catalogue, state: CardState,
                                                                              others: dict[CardId, CardState] | None):
