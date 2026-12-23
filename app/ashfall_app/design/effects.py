@@ -253,6 +253,8 @@ class Effect:
     upto: Bound | Fraction | None = None
     sized_hh: Fraction | None = None
     """On TOP: the hand-hours it takes to climb there, which sets how fast experience comes."""
+    same_pace: bool = False
+    """On TOP: its levels make no work faster."""
     cart_days: Fraction | None = None
     """The fleet's cart-days that this need ties up."""
     unit: str | None = None

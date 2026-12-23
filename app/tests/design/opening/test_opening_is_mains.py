@@ -151,6 +151,14 @@ def test_a_level_of_a_skill_takes_mains_work() -> None:
         assert [sum(hours[:n + 1]) * pace for n in range(len(hours))] == curve, skill
 
 
+def test_a_level_makes_work_faster_where_mains_does() -> None:
+    skills = {c["id"]: c["skill"] for c in old("cards") if "skill" in c}
+    quick = {(skills[m["id"]], t["when"]["value"]) for t in old("triggers") for m in t["outcome"].get("modifiers", ()) if m["target"] == "work"}
+    tops = [r for r in rows("rates") if r["acts"]["on"] == "top"]
+    levels = {(r["acts"]["of"], int(r["id"].rpartition("_")[2])): not r.get("same_pace", False) for r in tops}
+    assert quick and {level for level, faster in levels.items() if faster} == quick
+
+
 def said(where: str) -> list[str]:
     here = sorted((r for r in rows("lines") if r["in"] == where), key=lambda r: r["seq"])
     return [r["from"].removeprefix("old:") for r in here]
@@ -180,7 +188,8 @@ def test_a_trigger_gives_and_says_what_it_did() -> None:
         felt = [chips[trigger["when"]["id"]]] if trigger["when"]["id"] in chips else []
         assert said(name) == [*outcome.get("line_keys", ()), *felt], name
         paid = [r["value"] for r in rows("owed") if (r["kind"], r["id"], r["field"]) == ("triggers", name, "modifiers")]
-        assert paid == [m for m in outcome.get("modifiers", []) if (m["target"], m["id"]) != ("rate", "smoke_catch")], name
+        kept = [m for m in outcome.get("modifiers", []) if (m["target"], m["id"]) != ("rate", "smoke_catch")]
+        assert paid == [m for m in kept if m["target"] != "work" or m["id"] in ("smoke_catch", "smoke_roots")], name
 
 
 def test_what_a_load_of_the_smoke_rack_pays() -> None:

@@ -112,7 +112,7 @@ class EffectCompiler:
             raise ValueError("`person` is only for what comes with a trip")
         return Effect(EffectId(at), on, of, op, self._amount(at, record), per, acts.get("scope"), reaches, scope.targets,
                       self._when(record, (scope, each)), each=each.targets if "for" in acts or per is not Per.EACH else reaches, days=_whole(record.get("days")),
-                      upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")),
+                      upto=_upto(record.get("upto")), sized_hh=_maybe(record.get("sized_hh")), same_pace=bool(record.get("same_pace", False)),
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
                       held_in=held_in, meant=meant, every=int(exact(acts.get("every", 1))),

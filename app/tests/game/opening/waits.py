@@ -2,7 +2,6 @@
 from typing import Any
 
 RULES = "a rule of the player's that taps, and a mix that starts a card (F1j)"
-FASTER = "work a tenth faster at some levels only (F1e)"
 FIRST_BAR = "a fact for the first bar of a line of the mix, which has no `done:`"
 PAGE = "what a page shows, and when (F1h)"
 
@@ -11,7 +10,6 @@ WAITS: dict[tuple[str, str], str] = {
     **{("line", i): RULES for i in ("l_roots", "l_roast", "l_settled")},
     **{("done", i): RULES for i in ("forage", "roast_roots", "rest")}, ("beat", "H1"): RULES,
     **{("opens", i): RULES for i in ("cook_roots", "screen_fire", "weave_wattle", "tinder_fungus", "wattle", "wire")},
-    ("trigger", "camp_2"): FASTER, ("line", "l_camp_2"): FASTER,
     **{("done", i): FIRST_BAR for i in ("gather_wood", "scavenge", "woodcutting")},
     **{("opens", i): PAGE for i in ("nails", "flint", "camp")},
 }

@@ -216,55 +216,6 @@
 {"kind": "standing", "id": "snare_3", "field": "label_key", "value": "action_snare", "part": "F1e"}
 {"kind": "standing", "id": "evening_2", "field": "label_key", "value": "action_evening_2", "part": "F1h"}
 {"kind": "standing", "id": "night_2", "field": "label_key", "value": "action_night_2", "part": "F1h"}
-{"kind": "triggers", "id": "t_wc_4", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_4"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_5", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_5"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_6", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_6"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_7", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_7"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_8", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_8"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_9", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_9"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_10", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_10"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_11", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_11"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_12", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_12"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_13", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_13"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_14", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_14"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_15", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_15"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_16", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_16"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_17", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_17"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_18", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_18"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_19", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_19"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_20", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_20"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_7", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_7"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_8", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_8"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_9", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_9"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_10", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_10"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_11", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_11"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_12", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_12"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_13", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_13"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_14", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_14"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_15", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_15"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_16", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_16"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_17", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_17"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_18", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_18"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_19", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_19"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_20", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_20"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_3", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_3"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_4", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_4"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_5", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_5"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_6", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_6"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_7", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_7"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_8", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_8"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_9", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_9"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_10", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_10"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_11", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_11"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_12", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_12"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_13", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_13"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_14", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_14"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_15", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_15"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_16", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_16"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_17", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_17"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_18", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_18"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_19", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_19"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_20", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_20"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_cook_3", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_3"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_cook_3", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_3"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_cook_4", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_4"}, "part": "F1e"}
@@ -284,21 +235,6 @@
 {"kind": "triggers", "id": "t_cook_9", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_9"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_cook_10", "field": "modifiers", "value": {"target": "work", "id": "smoke_catch", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_10"}, "part": "F1e"}
 {"kind": "triggers", "id": "t_cook_10", "field": "modifiers", "value": {"target": "work", "id": "smoke_roots", "kind": "mul_bp", "amount_bp": 11000, "source": "cook_10"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_21", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_21"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_22", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_22"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_23", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_23"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_24", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_24"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_scav_25", "field": "modifiers", "value": {"target": "work", "id": "scavenge", "kind": "mul_bp", "amount_bp": 11000, "source": "scav_25"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_21", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_21"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_22", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_22"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_23", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_23"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_24", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_24"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_wc_25", "field": "modifiers", "value": {"target": "work", "id": "woodcutting", "kind": "mul_bp", "amount_bp": 11000, "source": "wc_25"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_21", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_21"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_22", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_22"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_23", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_23"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_24", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_24"}, "part": "F1e"}
-{"kind": "triggers", "id": "t_for_25", "field": "modifiers", "value": {"target": "work", "id": "forage", "kind": "mul_bp", "amount_bp": 11000, "source": "for_25"}, "part": "F1e"}
 {"kind": "camp", "id": "camp_1", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}
 {"kind": "camp", "id": "camp_2", "field": "pays_key", "value": "camp_pays_2", "part": "F1h"}
 {"kind": "camp", "id": "camp_3", "field": "pays_key", "value": "camp_pays_1", "part": "F1h"}

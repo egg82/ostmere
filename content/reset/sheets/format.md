@@ -429,7 +429,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
-- `sized_hh` on a skill's top is the work it takes to get there.
+- `sized_hh` on a skill's top is the work it takes to get there. `same_pace: true` beside it says that the levels it opens make no work faster.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.
   A card with the player in `with`, where that entry's `when` holds, waits while they are away or off their feet, and its `least` is 0 where they may go alone.
 - `seq` may be a decimal, to put a line between two others.
