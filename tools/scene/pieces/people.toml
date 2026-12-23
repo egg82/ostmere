@@ -47,8 +47,10 @@ sheet = "ink front linen3 7,11,13,3 | ink front linen1 7,13,13,1 | ink left line
 
 [wear.road_coat]
 sheet = "dress grey+pale+green deer 19 31 0 9 | dress grey+pale+green deer 19 31 17 25 | cloth deer 20 31 hands"
-over_front = "rect 5 9 lead2 | at 11 21"
-over_left = "rect 2 9 lead2 | at 8 21"
+_front = { rows = "dmmhm mdmhm mmdmm hmmdm hmmmd mhmmd mhdmm mdmhm dmmhm", h = "lead3", m = "lead2", d = "lead1" }
+_left = { rows = "hm md dm hm hd mh md dm hm", h = "lead3", m = "lead2", d = "lead1" }
+over_front = "_front | at 11 21"
+over_left = "_left | at 8 21"
 
 [wear.grey]
 sheet = "ink front greyhair3 9,14 12,13 15,14"
@@ -79,7 +81,7 @@ does = ["standing axe", "standing lamp"]
 [people.anne]
 coat = "slate"
 scarf = "ginger"
-does = ["bending rake", "bending spade", "sitting lamp", "standing bowl", "standing hammer", "standing knife", "standing lamp", "standing needle", "standing stone"]
+does = ["bending rake", "bending spade", "sitting lamp", "standing bowl", "standing hammer", "standing knife", "standing lamp", "standing needle", "standing stone", "walking lamp"]
 wears = ["heavy_coat+hood", "bound_hand", "bound_feet"]
 
 [people.stranger]
@@ -95,13 +97,13 @@ does = ["bending spear", "bending spoon", "standing hide", "standing knife", "st
 wears = ["heavy_coat", "blanket", "pack", "bound_arm", "bound_foot"]
 
 [people.sorrel]
-does = ["bending wood", "crouching book", "standing book", "standing paper", "standing stone", "standing wood"]
+does = ["bending wood", "crouching book", "sitting paper", "standing book", "standing paper", "standing stone", "standing wood"]
 wears = ["blanket"]
 
 [people.marian]
 coat = "char"
 scarf = "clay"
-does = ["bending axe", "bending spade", "bending wood", "standing hammer", "standing knife", "standing lamp", "standing spade", "standing stick", "standing wood"]
+does = ["bending axe", "bending spade", "bending wood", "standing covered_lamp", "standing hammer", "standing knife", "standing lamp", "standing spade", "standing stick", "standing wood", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "bound_arm", "bound_foot"]
 
 [people.nicholas]
@@ -119,7 +121,7 @@ wears = ["blanket"]
 [people.davy]
 coat = "slate"
 scarf = "blue"
-does = ["bending axe", "bending wood", "sitting needle", "standing bowl", "standing box", "standing lamp", "standing pail", "standing spear", "standing stone", "standing wood"]
+does = ["bending axe", "bending wood", "sitting needle", "standing bowl", "standing box", "standing covered_lamp", "standing lamp", "standing pail", "standing spear", "standing stone", "standing wood", "walking lamp"]
 wears = ["heavy_coat+hood", "heavy_coat", "blanket", "pack", "bound_arm", "sling", "bound_hand", "bound_foot", "bound_feet"]
 
 [people.lettice]
@@ -133,7 +135,7 @@ wears = ["blanket"]
 [people.oliver]
 coat = "bear"
 scarf = "deer"
-does = ["bending axe", "bending hide", "sitting knife", "standing hammer", "standing knife", "standing lamp"]
+does = ["bending axe", "bending hide", "sitting knife", "standing covered_lamp", "standing hammer", "standing knife", "standing lamp", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "sling", "bound_foot", "bound_knee"]
 
 [people.ulric]
@@ -149,11 +151,11 @@ wears = ["heavy_coat+hood"]
 [people.sybil]
 coat = "lead"
 scarf = "plum"
-does = ["bending axe", "bending hide", "bending spade", "bending stone", "sitting wood", "standing knife", "standing lamp", "standing paper", "standing sack"]
+does = ["bending axe", "bending hide", "bending spade", "bending stone", "sitting wood", "standing covered_lamp", "standing knife", "standing lamp", "standing paper", "standing sack", "walking lamp"]
 wears = ["heavy_coat+hood", "heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "bound_hand", "bound_foot", "bound_feet"]
 
 [people.ralph]
-does = ["standing hammer", "standing knife", "standing lamp"]
+does = ["standing covered_lamp", "standing hammer", "standing knife", "standing lamp", "walking lamp"]
 wears = ["blanket", "bound_arm"]
 
 [people.thompson]
@@ -163,13 +165,13 @@ wears = ["blanket"]
 [people.vincent]
 coat = "hide"
 scarf = "red"
-does = ["bending axe", "bending rake", "standing bowl", "standing lamp"]
+does = ["bending axe", "bending rake", "standing bowl", "standing covered_lamp", "standing lamp", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "sling", "bound_foot"]
 
 [people.florence]
 coat = "lead"
 scarf = "ash"
-does = ["sitting bowl", "standing bowl", "standing lamp", "standing spoon"]
+does = ["sitting bowl", "standing bowl", "standing covered_lamp", "standing lamp", "standing spoon", "walking lamp"]
 wears = ["heavy_coat+hood", "bound_hand", "bound_feet"]
 
 [people.constance]
@@ -181,13 +183,13 @@ wears = ["heavy_coat", "blanket", "pack"]
 [people.giles]
 coat = "bear"
 scarf = "green"
-does = ["bending axe", "bending rake", "standing lamp", "standing spear"]
+does = ["bending axe", "bending rake", "standing covered_lamp", "standing lamp", "standing spear", "walking lamp"]
 wears = ["heavy_coat+hood", "heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "sling", "bound_hand", "bound_foot", "bound_feet"]
 
 [people.lewis]
 coat = "hide"
 scarf = "ember"
-does = ["bending axe", "standing bowl", "standing hammer", "standing knife", "standing lamp"]
+does = ["bending axe", "standing bowl", "standing covered_lamp", "standing hammer", "standing knife", "standing lamp", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "sling", "bound_foot"]
 
 [people.francisca]
@@ -201,11 +203,11 @@ wears = ["blanket", "bound_arm", "sling"]
 [people.piers]
 coat = "wetwood"
 scarf = "white"
-does = ["standing book", "standing box", "standing lamp"]
+does = ["standing book", "standing box", "standing covered_lamp", "standing lamp", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "bound_arm", "bound_foot"]
 
 [people.kate]
-does = ["bending spoon", "crouching book", "crouching paper", "standing book", "standing paper"]
+does = ["bending spoon", "crouching book", "crouching paper", "sitting paper", "standing book", "standing paper"]
 
 [people.catherine]
 does = ["sitting lamp", "sitting rake", "standing needle", "standing pail"]
@@ -226,7 +228,7 @@ does = ["bending sack", "crouching net", "sitting net", "standing net"]
 [people.denis]
 coat = "hide"
 scarf = "thatch"
-does = ["bending broom", "bending spade", "crouching needle", "standing box", "standing lamp", "standing sack", "standing stone"]
+does = ["bending broom", "bending spade", "crouching needle", "standing box", "standing covered_lamp", "standing lamp", "standing sack", "standing stone", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack"]
 
 [people.bridget]
@@ -243,7 +245,7 @@ wears = ["blanket"]
 [people.hugh]
 coat = "bear"
 scarf = "rust"
-does = ["bending axe", "standing book", "standing lamp", "standing sack"]
+does = ["bending axe", "standing book", "standing covered_lamp", "standing lamp", "standing sack", "walking lamp"]
 wears = ["heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "sling", "bound_foot"]
 
 [people.owen]
@@ -253,11 +255,11 @@ does = ["standing bowl"]
 does = ["standing paper"]
 
 [people.lawrence]
-does = ["standing book", "standing paper", "standing sack"]
+does = ["sitting paper", "standing book", "standing paper", "standing sack"]
 wears = ["bound_hand", "road_coat"]
 
 [people.watson]
-does = ["sitting book", "standing book", "standing pail", "standing paper"]
+does = ["sitting book", "sitting paper", "standing book", "standing pail", "standing paper"]
 
 [people.thompson_old]
 does = ["sitting paper"]
@@ -293,3 +295,24 @@ wears = ["blanket"]
 
 [people.alexander]
 does = ["standing lamp", "standing pail", "standing stone"]
+
+[people.john]
+does = ["bending axe", "sitting bowl", "standing covered_lamp", "standing hide", "standing lamp", "standing spear", "walking lamp"]
+wears = ["blanket", "pack", "bound_arm", "bound_hand", "bound_foot", "bound_feet"]
+
+[people.lucy]
+does = ["bending stone", "bending wood", "standing spoon", "standing wood"]
+
+[people.martin]
+does = ["bending axe", "bending hammer", "bending spade", "bending stone", "sitting knife", "sitting spear", "standing covered_lamp", "standing hammer", "standing hide", "standing lamp", "standing sack", "standing spade", "standing spear", "standing stick", "standing wood", "walking lamp"]
+wears = ["blanket", "bound_foot"]
+
+[people.mary]
+does = ["bending spoon", "standing lamp", "standing spoon"]
+
+[people.player]
+does = ["sitting lamp", "sitting paper", "standing lamp", "walking lamp"]
+wears = ["blanket", "pack", "bound_arm", "bound_foot"]
+
+[people.richard]
+does = ["bending axe", "bending hammer", "bending spade", "bending stone", "bending wood", "standing spade", "standing spear", "standing wood"]
